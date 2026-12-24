@@ -10,13 +10,22 @@ export function configuration(mode) {
   const observation = { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, inquiry: 'observe', context: true };
   const arranged = { ...observation, arrange: true, joint: true, reflect: true };
   const adaptive={...arranged,disclose:true,recall:'transfer',inquiry:'active'};
+  const internal={...adaptive,recall:'local'};
+  const learned={...internal,study:true,induction:true,layers:true,combinations:true,supports:true,control:true};
   const presets = {
+    learned,
+    untrained:{...learned,induction:false},
+    unbound:{...learned,induction:false,combinations:false},
+    untracked:{...learned,layers:false},
+    uncoupled:{...learned,combinations:false},
+    unsupported:{...learned,supports:false},
+    unlinked:{...learned,control:false},
     recall: { ...adaptive, inquiry:'observe' },
     adaptive,
     shuffled: adaptive,
     fixed: { ...adaptive,recall:'fixed' },
     frequency: { ...adaptive,recall:'frequency' },
-    internal: { ...adaptive,recall:'local' },
+    internal,
     audit: {},
     shared: { align: true },
     dense: { align: true, populated: true },

@@ -14,10 +14,10 @@ export function environment() {
 export function inputs() {
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8',windowsHide:true}).trim();
   const code=git('ls-files','--cached','--others','--exclude-standard','--',
-    'src/gsa','src/logos-engine','src/sic/gsa*','src/sic/observed-command-frontier.ts',
+    'src/gsa','src/logos-engine','src/sic',
     'scripts/hid/transfer-run.mjs','scripts/hid/native.mjs','scripts/hid/strategy-views.mjs',
     'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs','scripts/unified/operations.mjs',
-    'src/sic/algebra',lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
+    lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
     'scripts/unified/sources.mjs','scripts/unified/panel.mjs')
     .split('\n').sort();
   const fingerprint=digest(code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]));
@@ -62,7 +62,7 @@ export function inspect(raw,manifest) {
 // No game, group label or choice of other partitions enters the child.
 export async function trainingPacket(policy,code) {
   const name=policy.replace(/^counted-/,'');
-  if(name==='internal')return [];
+  if(['internal','learned','unbound','untrained','untracked','uncoupled','unsupported','unlinked'].includes(name))return [];
   if(!['adaptive','recall','shuffled','frequency','fixed'].includes(name))return;
   const {outside}=await import('./partition.mjs');
   const examples=outside(code);

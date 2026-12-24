@@ -1,3 +1,4 @@
+import { actorStudy, type ActorStudy } from './actor-study.mjs';
 import { bestFirst } from './best-first.ts';
 import { readActorField } from '../sic/observed-actor-composition.ts';
 import {
@@ -344,6 +345,10 @@ export function interactionRoute(
 }
 
 export class Team {
+  private study?: ActorStudy;
+  share(world: unknown) {
+    this.study = actorStudy(world);
+  }
   private cargo = new Set<string>();
   private motion = new Map<string, number>();
   private agenda?: ReturnType<typeof obligations>;
@@ -369,6 +374,7 @@ export class Team {
   private pattern?: number[];
   private tested = new Set<number>();
   boundary() {
+    this.study?.boundary();
     this.stamp = undefined;
     this.agenda = undefined;
     this.pursuing = false;
@@ -448,6 +454,16 @@ export class Team {
     const { model: m, state: s } = initial;
     this.stamp = b.o.observation_ref;
     const who = f.scene.actors.indexOf(f.scene.active);
+    if (this.study) {
+      const roles = s.actors.map((_, i) => this.role(f, i, b.o));
+      this.study.prepare(m, s, f, roles, b.o.observation_ref);
+      const path = this.study.route(m, s, who, b.left, (t) => !this.blocked.has(edge(t.before, t.actor, t.action)));
+      if (path?.length) {
+        this.path = path;
+        this.pursuing = false;
+        this.agenda = undefined;
+      }
+    }
     // A surplus cross may be a control embedded in the floor.
     if (s.actors.length > m.goals.length) {
       const peer = s.actors.findIndex(
@@ -701,6 +717,7 @@ export class Team {
                 loads: after.loads,
                 route: this.path.map((t) => [t.actor, t.action]),
                 active: who,
+                ...this.study?.evidence(step),
               },
             },
           }
@@ -736,6 +753,7 @@ export class Team {
             .map(([k]) => cell(k)),
         );
         const mirrors = [...read.scene.tiles].filter(([k, t]) => t.mirror).map(([k]) => cell(k));
+        this.study?.reconcile(m, after, read, f, objects, mirrors);
         const pattern = this.pattern;
         if (!mirrors.length && pattern && after.reflectors.length === 1) {
           const fits = [...read.scene.tiles]
@@ -779,6 +797,11 @@ export class Team {
             )
               m.floor.add(p);
           }
+        const revision = this.study?.observe({
+          role: this.role(f, actor, b.o), actor, axis: m.controls[actor]!.find((v) => v.action === step.action)?.axis,
+          before: s, after: { actors: actual, loads: objects, reflectors: mirrors, supports: after.supports },
+          model: m, ref: next.o.observation_ref, source: b.o.observation_ref, field: read, prior: f, expected: after, select,
+        });
         const gatesMatch =
           !this.pursuing ||
           this.agenda!.gates.every((g) => {
@@ -928,6 +951,16 @@ export class Team {
             }
             initial.state = { ...after, loads: sort(objects), reflectors: mirrors };
           } else this.stop = true;
+        }
+        if (revision) {
+          const remaining = initial.state.subjects?.filter((p) => !revision.absent?.includes(p));
+          initial.state = { ...initial.state };
+          if (remaining?.length) initial.state.subjects = remaining;
+          else delete initial.state.subjects;
+          this.path = [];
+          this.pursuing = false;
+          this.agenda = undefined;
+          return false;
         }
         return ok;
       },

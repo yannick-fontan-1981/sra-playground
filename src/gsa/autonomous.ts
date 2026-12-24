@@ -327,6 +327,7 @@ export class Autonomous {
   share(world: unknown) {
     this.extension?.share?.(world);
     this.contact.share(world);
+    this.team.share(world);
   }
   perceive(b: Board) {
     return this.extension?.perceive?.(b);
