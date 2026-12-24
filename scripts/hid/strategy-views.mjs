@@ -88,14 +88,18 @@ export function project(raw, mode) {
       const b = await raw.send(command);
       if (b.frame.length) size = b.frame.length;
       if (b.frame.length && size !== b.frame[0].length) throw Error('Expected a square public raster');
-      const frame = b.frame.map((line, j) =>
+      const transform = pixels => pixels.map((line, j) =>
         line.map((_, i) => {
           const [x, y] = lookup(i, j, size - 1);
-          const color = b.frame[y][x];
+          const color = pixels[y][x];
           return mode === 'palette' ? (color * 5 + 3) % 16 : (mode === 'combined' || mode === 'shift') ? (color + 7) % 16 : color;
         }),
       );
-      return { ...b, frame, availableActionIds: b.availableActionIds.map(inv).sort((a, b) => a - b) };
+      // A film is a series of views of the same world. Never expose an
+      // untransformed animation alongside a projected terminal raster.
+      const frame=transform(b.frame);
+      const frames=b.frames?.map(transform);
+      return { ...b, frame, ...(frames?{frames}:{}), availableActionIds: b.availableActionIds.map(inv).sort((a, b) => a - b) };
     },
   };
 }

@@ -284,7 +284,13 @@ export async function play(game,fold,budgets,lens,examples,priors,engine,seed,sa
       notify?.();
     });
     const recovery=/^(?:counted-)?(?:modeling|remedial)$/.test(mode??'');
-    const publicView=()=>lens.observe({...view(current),...(recovery?{canUndo:!!current.canUndo,canReset:true}:{})});
+    const publicView=()=>{
+      const visible=view(current);
+      const snapshot=lens.observe({...visible,...(recovery?{canUndo:!!current.canUndo,canReset:true}:{})});
+      if(recovery&&current.frames?.length>1)
+        snapshot.frames=current.frames.map(frame=>lens.observe({...visible,frame}).frame);
+      return snapshot;
+    };
     child.send({board:publicView(),budgets,examples,priors,samples});
     for (;;) {
       if (!inbox.length) await Promise.race([new Promise(ok=>{notify=ok}),exit]);
@@ -319,6 +325,7 @@ export async function play(game,fold,budgets,lens,examples,priors,engine,seed,sa
       const before=current;
       current=await engine.send(req);
       steps.push({level:before.level,action:req.actionId,point:req.data,
+        ...(recovery&&current.frames?.length>1?{film:hash(current.frames),images:current.frames.length}:{}),
         changed:hash(before.frame)!==hash(current.frame),after:hash(view(current))});
       child.send(publicView());
     }

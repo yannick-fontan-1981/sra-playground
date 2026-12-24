@@ -185,7 +185,8 @@ export async function solo(code, board, game, target, budgets, limit, examples) 
       if (autonomous) {
         ({ packet, o } = await read());
         globalThis.uPhase?.('review');
-        const outcome = await autonomous.feedback({ o, rows: board.frame, inputs: [], left: left - 1 });
+        const outcome = await autonomous.feedback({ o, rows: board.frame, inputs: [], left: left - 1,
+          ...(autonomous.hostControls&&board.frames?{film:board.frames}:{}) });
         globalThis.uPhase?.();
         globalThis.i2Record('result', {
           ticket,

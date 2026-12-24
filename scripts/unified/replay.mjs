@@ -36,6 +36,10 @@ export async function replay(row,onStep) {
       b=await engine.send(req);
       assert.equal(digest(expose(b)),s.after,row.code+' / '+(i+1));
       assert.equal(digest(before.frame)!==digest(b.frame),s.changed);
+      if(s.film){
+        assert.equal(b.frames?.length,s.images);
+        assert.equal(digest(b.frames),s.film,row.code+' / film / '+(i+1));
+      }
       const credit=b.levelsCompleted-before.levelsCompleted;
       if(host){assert.equal(credit,0);assert.equal(b.level,before.level)}
       assert(credit===0||credit===1);

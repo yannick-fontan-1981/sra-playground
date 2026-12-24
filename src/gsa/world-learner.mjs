@@ -2,6 +2,7 @@
 // protocol. Hypotheses and adverse evidence survive a local restoration.
 // No teacher, case description, catalogue or recording is imported here.
 import {CoupledVessels} from './coupled-vessels.mjs';
+import {ProgramOrigin} from './program-origin.mjs';
 import {MobileRelay} from './mobile-relay.mjs';
 import {RemoteDisplay} from './remote-display.mjs';
 import {EffectField} from './effect-field.mjs';
@@ -12,7 +13,7 @@ export class WorldLearner {
     this.k=knowledge;
     this.options=options;
     this.field=new EffectField(knowledge);
-    this.labs=[new RemoteDisplay(knowledge),new CoupledVessels(knowledge),new MobileRelay(knowledge)];
+    this.labs=[new RemoteDisplay(knowledge),new CoupledVessels(knowledge),new ProgramOrigin(knowledge),new MobileRelay(knowledge)];
     this.totals={issued:0,confirmed:0,refuted:0,unresolved:0,novel:0,
       interventions:0,actual:0,restorations:0,exact:0};
   }
