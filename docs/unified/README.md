@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49a.** Priorité aux 50 premiers univers. Relier les mécanismes aux observations et aux décisions de GSA. Les 50 projections U48m restent partielles.
+**Reprise U49b.** Modèle du porteur et du symbole qualifié en exécution sur les 15 niveaux de LS19 et LS20. Continuer à couvrir les 48 autres études par les mécanismes actifs et préciser les contre-exemples.
 
 ## Où s'arrête le programme initial
 
@@ -2144,3 +2144,23 @@ Le périmètre prioritaire est celui des 50 premières études, soit 330 niveaux
 Le mode `counted-reliable-situated` reste le témoin. Les modes `instrumented`, `remedial`, `deliberate` et `modeling` du même protocole séparent observation passive, retour autorisé, proposition active et combinaison. Le repère commun est appliqué à l'ensemble. Les retours locaux alimentent des hypothèses conditionnelles dans Knowledge et un planificateur sur les changements réapplicables. Une observation contradictoire suspend leur emploi dans ce calcul. L'existence d'un tel calcul ne prouve pas qu'il est demandé par une décision.
 
 Une perte ou une impasse justifiée peut ouvrir un choix entre correction locale, annulation et reprise. La commande de l'hôte coûte un geste, ne rapporte aucun niveau et doit retrouver la vue attendue, menu compris. Il reste possible que deux états invisibles donnent cette vue. On conserve la branche réfutée et les preuves. Un geste numéroté n'est jamais assimilé par convention à Undo. Cinq tests ciblés et les 483 tests agrégés passent, ainsi que le contrôle de continuité SIC. Dans le premier essai exploratoire sur neuf univers, aucun retour n'a été demandé, les 20 niveaux sur 63 ont été conservés. Aucune amélioration attribuable à la reprise sur ce lot.
+
+## U49b · La commande déplace un corps, la demande porte sur un symbole
+
+La lecture des deux descriptions a conduit à une hypothèse commune. Si des motifs distants se correspondent à des échelles différentes, une station rencontrée par le porteur peut modifier le motif de la légende. GSA distingue alors famille, orientation et pigment. Il cherche une suite de contacts qui satisfasse les demandes en conservant les acquisitions, la réserve et les possibilités de recharge. Il prévoit les coïncidences mobiles, apprend les changements par contact et distingue une entrée incompatible d'une paroi permanente. Le code de décision n'importe ni dossier d'étude, ni trajectoire, ni identité du jeu.
+
+| Depuis le niveau 1 | Contrôle en observation | Proposition active | Gestes actifs par niveau |
+|---|---:|---:|---|
+| LS19 | 3/8 | 8/8 | 5, 31, 42, 65, 32, 45, 68, 60 |
+| LS20 | 3/7 | 7/7 | 13, 45, 41, 43, 56, 90, 80 |
+
+Les deux bras permettent les reprises. Aucune n'a été demandée ici. L'effet global des décisions du modèle sur ce couple déjà étudié vaut +2 jeux et +9 niveaux, à budget identique. Le contrôle s'arrête en 317 gestes et utilise 27,39 s de processeur cumulé pour les pilotes. Le bras actif consomme 716 gestes, 27,74 s et un pic de 477 136 Kio par pilote. Chacun des 716 gestes vient du programme `remote-display`. Les deux projections `combined` et `anti` donnent également 15/15 en 716 gestes chacune. Les huit exécutions ont été vérifiées en rejeu indépendant, soit 2 465 gestes. Il s'agit d'invariance perceptive sur des univers connus. La causalité propre de chaque règle et le transfert à des univers inédits restent distincts de cette comparaison.
+
+Exemples et limites du lien entre hypothèses et décisions
+
+- LS19, premier geste du niveau 6, ticket 176. Le rôle de changement de forme acquis précédemment manque à la vue. L'hypothèse d'une station cachée sous le mobile est formulée avant le départ et confirmée une fois le sol découvert.
+- LS19, niveau 7 et LS20, niveau 6. Une première demande accomplie peut être quittée. Sa case nettoyée et son maintien lors d'un changement ultérieur sont lus séparément. Les propriétés d'une nouvelle scène ne sont jamais comptées comme conséquences locales du dernier geste.
+- Sous occultation, les six retours lisibles conformes à la demande mémorisée côtoient un retour divergent et 76 lectures suspendues. Sur LS20, l'ancien essai complet de 362 gestes avait 59 erreurs de patrouille. Le calcul de la vitesse et de la phase à partir d'un segment orienté ramène ce nombre à 12 sur 312 lectures décidables, avec six gestes de plus. Les essais ont des parcours différents.
+- Les hypothèses de changement d'attribut sont encore erronées 6 fois sur 58 dans LS19 et 5 fois sur 47 dans LS20. Une victoire ne certifie pas que toutes les transitions possibles ont été apprises.
+
+[Trajectoires, anticipations, retours et contrôles](evidence/U49b-displays.json.gz) réunis par [l'audit hors pilote](../../scripts/unified/autonomous-models.mjs). L'audit apparie question et retour par geste, rôle, niveau, identifiant d'hypothèse et portée de l'étude. Une question vérifiée indique où chercher la preuve. Le nombre de liens ne prouve pas l'exhaustivité. Pour reproduire, lancer le panneau avec `counted-reliable-modeling` sur LS19 et LS20 en vues native, combined et anti puis `counted-reliable-remedial` en vue native. Dans chaque dossier de reçus, produire `checked.json.gz` avec `scripts/unified/replay.mjs` depuis `panel.json.gz`. Le programme d'audit prend en arguments la sortie gzip et les dossiers de reçus.

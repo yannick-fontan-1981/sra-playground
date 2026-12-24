@@ -1,6 +1,7 @@
 // Observe a peer and contribute through the same public request/return
 // protocol. Hypotheses and adverse evidence survive a local restoration.
 // No teacher, case description, catalogue or recording is imported here.
+import {RemoteDisplay} from './remote-display.mjs';
 import {EffectField} from './effect-field.mjs';
 import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
 
@@ -9,7 +10,7 @@ export class WorldLearner {
     this.k=knowledge;
     this.options=options;
     this.field=new EffectField(knowledge);
-    this.labs=[];
+    this.labs=[new RemoteDisplay(knowledge)];
     this.totals={issued:0,confirmed:0,refuted:0,unresolved:0,novel:0,
       interventions:0,actual:0,restorations:0,exact:0};
   }
@@ -50,7 +51,7 @@ export class WorldLearner {
       evidence:intervention.evidence,forecast:intervention.forecast,excluded:intervention.excluded}:undefined;
     const questions=[];
     for(const lab of this.labs){
-      const probe=lab.issue?.(b,vote,intervention?.issuer===lab?intervention:undefined);
+      const probe=lab.issue?.(b,vote,intervention?.issuer===lab?intervention:undefined,g);
       if(probe)questions.push(probe);
     }
     return {expected,questions,question};
