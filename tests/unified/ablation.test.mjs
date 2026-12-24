@@ -23,7 +23,7 @@ test('remove one or two capabilities without changing any other setting',()=>{
     assert.throws(()=>configuration(key));
 });
 test('each four-way comparison has matched settings and an explicit reference',()=>{
-  for(const name of ['cooperation','inheritance']){
+  for(const name of ['cooperation','inheritance','reacquisition']){
     const {cases,groups,factors,reference}=study(name);
     for(const [i,[c,v,arms]]of groups.entries()){
       assert.equal(new Set(arms).size,4);

@@ -5,21 +5,23 @@ import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { slices, subtractions, treatment, verifyIsolation } from './restrict.mjs';
+import { experiences, slices, subtractions, treatment, verifyIsolation } from './restrict.mjs';
 import { lab, evidence, selected, game, digest, read, save, capture, matchSet, totals, sum } from './harness.mjs';
 
 const file = fileURLToPath(import.meta.url);
 export function environment() {
   for (const k of Object.keys(process.env)) if (/^(HID_|GSA_|.*_CONTROL$)/.test(k)) delete process.env[k];
 }
-let exclusion,cuts,gates;
+let exclusion,cuts,gates,contacts;
 export function checkPacket(r){
   const arm=treatment(r.policy,!!r.separation);
   if(!arm){assert(!r.separation);return;}
   exclusion??=read(evidence+'U56-separation.json').summaries;
   if(slices.includes(arm))cuts??=read(evidence+'U56-withdrawals.json');
   if(subtractions.includes(arm))gates??=read(evidence+'U57-gates.json');
-  const rows=(subtractions.includes(arm)?gates:slices.includes(arm)?cuts:exclusion).filter(g=>g.test.includes(r.code));
+  if(experiences.includes(arm))contacts??=read(evidence+'U59b-register.json');
+  const rows=(experiences.includes(arm)?contacts:subtractions.includes(arm)?gates:slices.includes(arm)?cuts:exclusion)
+    .filter(g=>g.test.includes(r.code));
   assert.equal(rows.length,1);
   verifyIsolation(r.separation,rows[0].arms[arm].digest);
   assert.equal(r.donors,0);
@@ -33,11 +35,13 @@ export function inputs() {
     'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs','scripts/unified/operations.mjs',
     lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
     'scripts/unified/sources.mjs','scripts/unified/panel.mjs','scripts/unified/restrict.mjs',
-    'scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/hid/distill.mjs')
+    'scripts/unified/experience-bank.mjs','scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
   for(const p of [evidence+'U56-profiles.json.gz',evidence+'U56-separation.json',evidence+'U56-withdrawals.json',evidence+'U57-gates.json'])
     hashes.push([p,digest(read(p))]);
+  for(const p of [evidence+'U59a-experiences.json',evidence+'U59b-register.json'])
+    if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
   return {source:git('rev-parse','HEAD'),fingerprint,node:process.version};
 }
@@ -109,7 +113,8 @@ export async function worker(folder,manifest,codes,replace) {
     const {levels,group,fold,budgets}=game.get(code);
     const examples=await trainingPacket(manifest.policy,code);
     const arm=treatment(manifest.policy);
-    const priors=subtractions.includes(arm)?(await import('./withdrawals.mjs')).separate(arm,code):
+    const priors=experiences.includes(arm)?(await import('./experience-bank.mjs')).experiencePacket(arm,code):
+      subtractions.includes(arm)?(await import('./withdrawals.mjs')).separate(arm,code):
       slices.includes(arm)?(await import('./withdrawals.mjs')).subset(arm,code):
       arm?(await import('./heritage.mjs')).packet(arm,code):undefined;
     const result=await run({code,levels,group},fold,budgets,'native',examples,priors);

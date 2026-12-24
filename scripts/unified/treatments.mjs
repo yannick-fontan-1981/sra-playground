@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { read, evidence, digest } from './harness.mjs';
 import { inputs, worker, inspect, pathFor } from './panel.mjs';
-import { bankKeys } from './restrict.mjs';
+import { bankKeys,experiences } from './restrict.mjs';
 
 const file=fileURLToPath(import.meta.url);
 const views=['native','combined'];
@@ -42,6 +42,7 @@ const ablation=(a,b)=>['filtered-drop'+a+'plus'+b,'filtered-drop'+b,'filtered-dr
 
 export function study(name){
   const cases=[],groups=[],factors=[];
+  let reference=joint;
   const add=(c,v,modes,tests,names)=>{
     cases.push(...modes.map(k=>[c,v,counted(k)]));
     groups.push(...tests.map(t=>[c,v,t]));
@@ -55,6 +56,20 @@ export function study(name){
       for(const c of previous.anOnly.gains)
         add(c,view,histories.map(generated),oneBank.map(row=>row.map(generated)),
           banks.map(k=>[k,'remainder']));
+    }else if(name==='reacquisition'){
+      const observe=x=>x+'-recording';
+      const modes=['nobanks',...experiences,'episodesalone','filtered'].map(observe);
+      const noBand=['nobanks-unbanded','firsthand-unbanded'];
+      const tests=[
+        ['nobanks','horizontals','verticals','firsthand'].map(observe),
+        ['nobanks','minimalx','minimaly','minimalpair'].map(observe),
+        [...noBand,observe('nobanks'),observe('firsthand')],
+      ];
+      reference=observe('firsthand');
+      // Crossed controls are run on the positive recipient of the
+      // previous withdrawal. Generalization uses the full panel separately.
+      add('SKBN',view,[...modes,...noBand],tests,[['horizontal','vertical'],
+        ['one-horizontal','one-vertical'],['experience','compartments']]);
     }else if(name==='cooperation'){
       for(const [c,a,b]of interventions){
         const modes=ablation(a,b);
@@ -64,7 +79,7 @@ export function study(name){
   }
   assert.equal(cases.length,new Set(cases.map(r=>r.join('/'))).size);
   assert.equal(factors.length,groups.length);
-  return {cases,groups,factors,reference:joint};
+  return {cases,groups,factors,reference};
 }
 
 // Parallel children run the same view for their entire life. A fresh

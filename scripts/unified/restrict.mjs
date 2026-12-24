@@ -5,6 +5,8 @@ import { registerHooks } from 'node:module';
 import { createHash } from 'node:crypto';
 
 export const boundaries=['isolated','filtered','filteredhid','filteredan'];
+export const experiences=['firsthand','horizontals','verticals','minimalpair','minimalx','minimaly',
+  'replicatedx','reversed','unfinishedonly','refitted','renewed'];
 export const slices=['treeminus','treeonly','compositionminus','compositiononly','reversecomposition'];
 // Additional, separately registered contrasts. The no-data sham below
 // authorizes written methods without any measured contextual rates.
@@ -20,7 +22,7 @@ export function treatment(policy,receipt=false){
   const name=policy.replace(/^counted-/,'').split('-')[0];
   if(name==='isolated')return receipt?'isolated':undefined;
   if(name==='nobanks')return 'isolated';
-  if(boundaries.includes(name)||slices.includes(name)||subtractions.includes(name))return name;
+  if(boundaries.includes(name)||slices.includes(name)||subtractions.includes(name)||experiences.includes(name))return name;
 }
 // Policy names stay in the evaluator. The child only receives a known
 // autonomous preset. Supplying a memory never conveys the arm label.

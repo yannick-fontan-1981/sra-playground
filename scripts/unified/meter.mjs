@@ -20,6 +20,7 @@ export function meter() {
         pending = {
           ticket: v.ticket, source: v.source, strategy: v.strategy, prediction: !!v.prediction,
           reference: v.reference, localSource: v.localSource,
+          ...(v.analogy ? { analogy: structuredClone(v.analogy) } : {}),
           ...(v.exchange ? { exchange: structuredClone(v.exchange) } : {}),
           ...(lib ? {
             calls: counts(lib.calls), beforeArbitration: counts(lib.calls?.slice(0,lib.decisionStart)),

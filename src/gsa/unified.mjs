@@ -35,6 +35,7 @@ export function configuration(mode) {
     edged:{...generated,edgeContinuity:true},
     stableframe:{...generated,edgeContinuity:true,compartments:true},
     recording,
+    unbanded:{...recording,compartments:false},
     relativewalk:{...recording,relativeWalk:true},
     relativepose:{...recording,relativePose:true},
     trace:{...recording,remoteTrace:true},
