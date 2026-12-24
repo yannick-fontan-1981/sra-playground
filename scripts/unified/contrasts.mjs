@@ -82,9 +82,9 @@ const common=(a,b)=>{
 const same=(a,b)=>a.code===b.code&&a.view===b.view;
 export const casesFor=(codes,modes,view='native')=>codes.flatMap(c=>modes.map(p=>[c,view,'counted-'+p]));
 
-export async function compare(key,cases,reference,groups,diagnose=attribution,{allTraces=false}={}) {
+export async function compare(key,cases,reference,groups,diagnose=attribution,{allTraces=false,input=process.argv[2]}={}) {
   const head=evidence+key;
-  const root=process.argv[2]==='--replay'?undefined:process.argv[2];
+  const root=input==='--replay'?undefined:input;
   const packets=root?cases.map(([c,v,p])=>read(pathFor(root,p,v,c))):read(head+'.json.gz');
   assert.equal(packets.length,cases.length);
   const rows=packets.map((packet,i)=>{
@@ -115,7 +115,7 @@ export async function compare(key,cases,reference,groups,diagnose=attribution,{a
     contrasts.push({code,view,results,interaction:{games:delta(r=>+r.finished),
       levels:delta(r=>r.won),actions:delta(r=>r.steps.length)}});
   }
-  const proof=root||process.argv.includes('--replay')?await validate(rows):read(head+'-replay.json.gz');
+  const proof=root||input==='--replay'?await validate(rows):read(head+'-replay.json.gz');
   const comparisons=rows.map((r,i)=>{
     const base=rowsBy(r.code,r.view,reference);
     const rec=proof.runs[i];

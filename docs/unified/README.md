@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U57e.** La référence sans suggestions est établie. Terminer les retraits U57h et U58b, les dix transformations intégrales U58 et la vérification des correctifs de repère. Les premiers résultats de U57h distinguent déjà une permission d’une règle acquise.
+**Reprise U58c.** Neuf autres transformations sur 138 jeux et retraits par banque en cours. Tester la continuité des cadres partiellement occultés et la convergence des simulations après réfutation. Le nouveau repère reste expérimental.
 
 ## Critères
 
@@ -969,3 +969,21 @@ La [reconstruction](evidence/U57e-learning.json) rattache les preuves aux [reçu
 Ces populations se recoupent. Une justification négative peut étayer un diagnostic juste. Le classement des symptômes ne vérifie pas la cause de l’erreur. Aucun diagnostic de transfert n’est compté dans cette politique. EVAS possède une observation finale sans commande. Le décompte des gestes exclut cette observation. Les 193 290 questions générées au sens large ne sont pas des expériences supplémentaires. Les retraits restent indispensables pour établir une contribution au résultat.
 
 La reproduction emploie `node scripts/unified/panel.mjs ../sortie counted-filtered-generated native all 3` sur la version figée. Les vérifications depuis le code courant sont `node scripts/unified/metrics.mjs U57e-native`, `node scripts/unified/learning-audit.mjs` puis `node scripts/unified/replay.mjs docs/unified/evidence/U57e-native-runs.json.gz ../rejeu.json.gz`. Le contrôle mesure l’autonomie de la décision sous hypothèses écrites. Il ne démontre pas l’apprentissage de toutes les primitives sans connaissances humaines.
+
+## U58 · Premier contraste visuel intégral, avant correction
+
+Le pilote de U57e en [rotation horaire et décalage de palette](evidence/U58-combined.json) conserve les 22 chemins de U27, **21 jeux et 146 niveaux sur 149**, 4 742 gestes. Les dix jeux de composition en font partie, tous terminés, 62/62. Le [panel complet](evidence/U58-combined-runs.json.gz) atteint **47 jeux, 365 niveaux**, 14 133 gestes [rejoués](evidence/U58-combined-replay.json.gz), 3 086,153 s cumulées et 3 438,070 s CPU.
+
+Relativement au natif U57e, SB26 perd huit niveaux, SKBN quatre, SS06 deux, AR25, SWCH, GRAV, EVAS et SS09 un chacun. TU93, TRIA, DICO et SPOR avancent d’un niveau. Le bilan de −4 jeux et −15 niveaux mesure la sensibilité à la présentation. Il concerne les mêmes univers. La variation conjointe des axes et des couleurs ne permet pas d’isoler leur contribution sans les deux témoins séparés.
+
+## U58c · Ce que récupère la reconnaissance d’une bande
+
+Sur la [version e35d974f0](https://github.com/yannick-fontan-1981/sra-playground/commit/e35d974f05a4e1240ed2a650d6a21012a96e79f5), [les douze parties](evidence/U58c-controls.json.gz) démarrent de la première scène. Les [retraits](evidence/U58c-controls.json) et [rejeux](evidence/U58c-controls-replay.json.gz) comparent les commandes physiques après retour au même repère. Le premier bloc de deux colonnes résume les deux bras natifs identiques.
+
+| Jeu | Natif, niveaux | Natif, gestes | Vue combinée, sans bande | Avec bande |
+|---|---:|---:|---:|---:|
+| SB26 | 8/8 | 124 | 0/8 en 80 | 8/8 en 124 |
+| SKBN | 6/6 | 116 | 2/6 en 112 | 6/6 en 116 |
+| HOLE | 6/6 | 76 | 6/6 en 75 | 6/6 en 76 |
+
+Les trois trajectoires natives sont inchangées. Le traitement transformé les reproduit exactement. Le geste supplémentaire de HOLE est un coût réel. Le résultat ciblé de +2 jeux et +12 niveaux demande un contrôle intégral. Les 1 215 gestes en représentent 899 après dédoublonnage. Durée cumulée 226,617 s, CPU 198,688 s. Vérifier avec `node scripts/unified/bands.mjs --replay`.
