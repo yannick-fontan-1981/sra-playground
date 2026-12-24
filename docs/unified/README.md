@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U48m.** Cinquante situations modélisées dans le graphe commun. Distinguer la cohérence rétrospective sur les cas enseignés des prévisions nouvelles et de la construction autonome du modèle depuis des observations anonymes.
+**Reprise U48n.** Priorité absolue aux cinquante premiers univers, soit 330 niveaux et 194 propositions. Un scénario enseigné ne constitue pas un modèle construit par le pilote. Vérifier la perception, la prédiction, la révision et le choix natifs de chaque mécanisme.
 
 ## Où s'arrête le programme initial
 
@@ -2115,3 +2115,20 @@ Sur [LS19](distillation/models/LS19.json), la simulation invite à solliciter un
 | Mécanisme proposé par l’enseignant retrouvé parmi les corrections | 46 | 50 |
 
 Avec la grammaire élargie, 12 corrections sont uniques sous la restriction à une seule édition. Pour 32 des 38 ambigüités, une nouvelle suite d’interventions pourrait départager au moins deux explications dans le modèle. Les autres ne se distinguent pas avec les observables et les opérations de l’abstraction. Ces expériences calculées ne sont pas des replays natifs. La comparaison porte sur le corpus qui a motivé l’extension. Elle ne mesure pas encore son transfert.
+
+## U48n · Prévisions supplémentaires avant rejeu
+
+Les [hypothèses et commandes gelées](https://github.com/yannick-fontan-1981/sra-playground/commit/f0675295e63a161b5f060a80486d4eac1b89feeb) fixent les conditions avant exécution. Le calcul du résultat attendu est celui du modèle réduit, la traduction entre opérations et gestes est de l’enseignant. Les 28 variantes sur 17 jeux ont été exécutées deux fois depuis le premier niveau avec résultats identiques. Les 461 commandes des variantes sont comptées hors préfixes des niveaux antérieurs. [Résultats complets](distillation/prospective-results.json) vérifiables avec `node scripts/unified/check-prospective.mjs`.
+
+Les modèles rendent compte des 16 réussites prévues et de 7 des 12 échecs attendus. Les concurrents rendent compte de 21 résultats sur 28 contre 23 pour les modèles proposés. Le lot est orienté par les explications et ne mesure pas un transfert à des jeux inconnus.
+
+Sur LS20, une entrée supplémentaire compromet la fin, quatre la rendent à nouveau possible et un délai égal hors de la borne réussit. Sur KLOT, deux débits de sélection répartis sur deux corps suffisent à faire perdre, un seul laisse la fin possible. Reporter la sélection du deuxième canal sur PRTL ne répare pas la première liaison écrasée.
+
+| Prévision réfutée | Retour public | Révision à vérifier |
+|---|---|---|
+| GABA, deux variantes de rotation | Les répétitions après le premier pivot gardent exactement la même image, puis la suite gagne. | Vérifier la pose effective et le dégagement avant d’incrémenter une phase. |
+| LF52, une seule annulation | La suite regagne après un seul Undo. | Autoriser la sélection suivante à remplacer le foyer resté actif. |
+| R11L, petite dissymétrie | Un déplacement de quatre pixels sur une seule ancre conserve le crédit. | Conserver un domaine d’acceptation du milieu, à mesurer. |
+| SU15, autre point distant | Ce clic ne change aucun pixel du témoin stabilisé et la suite gagne. | Distinguer un point non pris en compte d’une commande qui laisse effectivement le temps s’écouler. |
+
+Les cinq prévisions initiales restent consultables. Aucune réécriture après mesure ne doit modifier leur score. Sur les cinquante mêmes jeux, le relevé autonome antérieur U32h compte 16 jeux terminés, 9 partiels, 25 sans niveau franchi et 116 niveaux sur 330. Ce résultat précède cette distillation.
