@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59i.** Qualifier le candidat U59j sur les 138 jeux et les transformations avant de choisir la référence. Tester la nouvelle lecture à échelle variable sur la même révision. Garder les retraits historiques U58b distincts.
+**Reprise U59j.** Rejouer les panels de fiabilité et les contrôles d’échelle. Conserver la série externe de c940ccd10 comme témoin gelé. Examiner hors qualification comment une contradiction pourrait faire réviser la mécanique de contact.
 
 ## Critères
 
@@ -1168,3 +1168,22 @@ node scripts/unified/dependence-tests.mjs qualified ../retraits
 node scripts/unified/resample.mjs --run ../echelle counted-reliable-coupledtrace combined all 3
 node scripts/unified/resample.mjs --write U59i-scale U59j-combined all ../echelle
 ```
+
+### U59e · Les gestes qui dépendent d’une relation extérieure
+
+Les [60 parties](evidence/U59e-controls.json.gz) de `8afff0cde` comptent 4 920 gestes, [1 580 au rejeu](evidence/U59e-controls-replay.json.gz) sur 20 parcours distincts. Durée cumulée 1 788,356 s et CPU 1 631,336 s. Les [contrastes](evidence/U59e-controls.json) séparent l’action du simple rappel.
+
+- LS19 passe de 2/8 en 87 gestes à 3/8 en 156. LS20 passe de 2/7 en 110 à 3/7 en 161. En natif et en combiné, les seules relations permettent le gain et les seules préférences ne le permettent pas. Le sous-ensemble C28 suffit, son complément ou son inversion suppriment le gain. La trace retrouve HOLE comme unique source de ce chemin. Sur les 33 consultations de LS19, une proposition de trajet différente est adoptée au geste 37. LS20 compte 13 consultations, dont 13 substitutions en natif et 12 en combiné. Une substitution du trajet ne change pas forcément son tout premier geste.
+- Sur RECR, les préférences de commande seules débloquent le premier niveau. Ajouter les préférences de site réduit le coût total de 90 à 85 gestes. Les seuls effets ou les seuls sites laissent 0/6 en 80 gestes. Sur ELAS, les huit bras restent à 0/6 en sept gestes. Les décisions divergent pourtant. Ces résultats persistent après transformation.
+
+### U59h · Distinguer une mauvaise généralisation d’une répétition
+
+Les [24 essais](evidence/U59h-controls.json.gz) de `49c40c834` comptent 1 180 gestes et [598 gestes rejoués](evidence/U59h-controls-replay.json.gz) sur 14 parcours. Durée cumulée 730,050 s et CPU 627,862 s. Sur ELAS les niveaux gagnés valent **0, 1, 0, 1** pour le socle, le contrôle des sources, le contraste local et leur réunion. Les deux succès utilisent 18 gestes. L’interaction est nulle. La préférence globale seule suffit également. La suppression de tous les sites ramène l’échec. Sur RECR les six conditions gagnent un niveau, la dernière coûte cinq gestes supplémentaires. Le contraste modifie le parcours sans améliorer le score. Ces [résultats](evidence/U59h-controls.json) sont identiques en natif et en combiné. Ils motivent le choix de l’appui de plusieurs familles sans le contraste pour le candidat.
+
+Le premier contrôle des caractéristiques confondait les axes de l’écran et de la décision. Le contrôleur reconstruit désormais les deux vecteurs du repère et l’origine, vérifie l’empreinte de l’image locale puis le retour du clic au bon pixel externe. Les 24 contrôles passent sur les mêmes reçus. Vérifier avec `node scripts/unified/self-audit.mjs --replay` et `node scripts/unified/reliability-audit.mjs --replay`.
+
+### U58 · Recoloration et miroir avant correction
+
+La [permutation affine de couleurs](evidence/U58-palette.json) donne 51 jeux et 380 niveaux en [14 229 gestes](evidence/U58-palette-runs.json.gz) [rejoués](evidence/U58-palette-replay.json.gz). Elle conserve 82 parcours physiques. EVAS perd un niveau et SPOR en gagne un. Temps cumulé 4 809,374 s et CPU 4 866,918 s.
+
+Le [miroir horizontal](evidence/U58-mirror.json) conserve 72 parcours physiques pour 48 jeux et 376 niveaux en [14 381 gestes](evidence/U58-mirror-runs.json.gz) [rejoués](evidence/U58-mirror-replay.json.gz). SB26 et GRAV perdent un niveau, SS06 et SS09 deux chacun. PRSM en gagne deux. Temps cumulé 6 450,844 s et CPU 5 724,855 s. Ces séries restent sur `3d9ca062b`, avant intégration des corrections perceptives.
