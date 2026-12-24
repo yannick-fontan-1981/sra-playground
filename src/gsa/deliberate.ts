@@ -1,4 +1,5 @@
-import { advance, type Board } from '../sic/context-board.ts';
+import type { Board } from '../sic/context-board.ts';
+import { move as advance } from './contact-motion.mjs';
 import { contactLibrary } from '../sic/contact-library.ts';
 import { expectedCoherences } from '../sic/expected-coherences.ts';
 import { contributions, jointObjective } from '../sic/algebra/causal-contribution.ts';

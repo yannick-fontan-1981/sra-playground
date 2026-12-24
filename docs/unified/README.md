@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U45.** U46 doit maintenant vérifier les représentations dépendant du rôle et l’invalidation des plans périmés. Comparer les départs, la chronologie et les coûts réels dans U47.
+**Reprise U46.** Figer le pilote counted-revised pour U47. Mesurer les effets du réexamen, du sol conditionnel, des supports fixes et mobiles et de leurs retraits. Comparer les 138 univers à U43.
 
 ## Critères
 
@@ -571,3 +571,13 @@ Les [quatre configurations autonomes](evidence/U45-extended.json) de la version 
 | Oui | Oui | 7 | 531 | 87 puis 80 |
 
 Les cinq premiers niveaux consomment respectivement 29, 54, 50, 57 et 74 gestes pour les quatre bras. L’interaction atteint +1 niveau. L’écart de +72 gestes totaux comprend l’accès à une scène supplémentaire. Les deux corrections conjointes économisent huit gestes sur le sixième niveau. Aucune victoire entière supplémentaire. À budget ordinaire, les 1 225 gestes d’HDL3, DIMS, DIM2 à DIM6 et HDDM sont strictement identiques à U43 dans le contrôle de développement. L’ambiguïté perceptive corrigée ne suffit donc pas à améliorer le panel.
+
+## U46 · Corriger un trajet après découverte et construire un support temporaire
+
+Le [réexamen des rôles](../../src/gsa/role-repair.mjs) commence par rejouer le reste du plan après exposition d’un matériau caché. Si la suite reste valide et atteint les conditions de livraison, elle reste en place. Sinon, le pilote écarte les gestes périmés. Lorsque deux rôles échangent sol et charge et que le sol révélé correspond au rôle actif, il peut faire dépendre le matériau laissé par une poussée de son auteur. Une couche explicitement observée conserve la priorité.
+
+Un deuxième diagnostic compare les destinations à la composante accessible. La [recherche de passages](../../src/gsa/cargo-passage.mjs) examine les acteurs identifiés comme supports dans la légende. Le fait de porter un acteur ne prouve pas que l’on puisse porter sa charge. La prévision forte décrit le support, la position et le moment du contact. Le [modèle de retour](../../src/gsa/contact-motion.mjs) vérifie la superposition effective, puis la révélation de la couche inférieure. La stratégie ordinaire de livraison garde la main quand elle offre déjà un plan complet.
+
+Le [transport sur supports fixes](../../src/gsa/static-transport.mjs) regroupe l’accès à une position de poussée et la poussée, avec un coût égal au nombre réel de gestes. Si le support doit [changer de position en cours de route](../../src/gsa/movable-supports.mjs), l’union des positions accessibles sert uniquement à estimer les distances. La recherche distingue l’emplacement de chaque acteur, le porteur indisponible sous une charge et les changements de sélection. Le plan complet est revérifié dans le simulateur avant engagement.
+
+Essai de développement avec les autres raisonnements en concurrence sur DIMS et DIM2 à DIM6. DIM3 passe de 1 à 6 niveaux, en 12, 38, 45, 62, 72 puis 79 gestes. Au niveau 2 le retour du geste 22 invalide l’ancien plan. Le choix d’une nouvelle représentation précède les deux passages avec supports fixes aux niveaux 4 et 5 puis le passage avec déplacements au niveau 6. Le niveau 7 reste ouvert. Aucun des cinq autres jeux ne progresse ou ne régresse. U47 doit séparer ces contributions et en vérifier la portée.

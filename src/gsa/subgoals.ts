@@ -1,4 +1,5 @@
-import { advance, type Board } from '../sic/context-board.ts';
+import type { Board } from '../sic/context-board.ts';
+import { move as advance } from './contact-motion.mjs';
 import { permitted } from '../sic/context-material.ts';
 import { relayAxes } from '../sic/observed-relay-plan.ts';
 import { contactLibrary } from '../sic/contact-library.ts';

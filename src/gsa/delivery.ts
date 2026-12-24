@@ -1,7 +1,8 @@
 import { minimumAssignment } from '../sic/minimum-assignment.ts';
 import { pushDistances } from '../sic/push-assignment.ts';
 import { stanceExpansion } from '../sic/stance-requirements.ts';
-import { advance, type Board } from '../sic/context-board.ts';
+import type { Board } from '../sic/context-board.ts';
+import { move as advance } from './contact-motion.mjs';
 import { relayAxes } from '../sic/observed-relay-plan.ts';
 import { bestFirst } from './best-first.ts';
 

@@ -1,7 +1,9 @@
 import { alternatives, relevance } from './deliberate.ts';
 import { composeSubgoals } from './subgoals.ts';
 import { deliveryPlan, counterPlan } from './delivery.ts';
-import { advance, confirms, directions, readBoard, type Board as Pose } from '../sic/context-board.ts';
+import { RoleRepair } from './role-repair.mjs';
+import { move as advance, represents as confirms } from './contact-motion.mjs';
+import { directions, readBoard, type Board as Pose } from '../sic/context-board.ts';
 import { exposeGround } from '../sic/context-delivery.ts';
 import { relayAxes } from '../sic/observed-relay-plan.ts';
 import type { Board, Prediction } from './autonomous.ts';
@@ -69,6 +71,10 @@ export function search(start: Pose, limit: number, max = 32000) {
   }
 }
 export class Roles {
+  private repair = new RoleRepair();
+  share(world: unknown) {
+    this.repair = new RoleRepair(world);
+  }
   private stage: number;
   private fold?: number;
   private source?: NonNullable<ReturnType<typeof counterPlan>>['proof'];
@@ -89,6 +95,7 @@ export class Roles {
   private confirmed = new Set<string>();
   private visited = new Map<string, Set<string>>();
   reset() {
+    this.repair.reset();
     if (this.pose && this.confirmed.size === directions.length) {
       this.remembered.clear();
       for (const [name, axes] of this.knowledge)
@@ -156,6 +163,16 @@ export class Roles {
       }
     }
     if (!this.route.length && before.delivery) {
+      const plan = this.repair.propose(before, b.left, b.o.observation_ref);
+      if (plan) {
+        this.pose = before = plan.board;
+        this.route = plan.steps;
+        this.expanded = true;
+        this.source = undefined;
+        this.alternative = undefined;
+      }
+    }
+    if (!this.route.length && before.delivery) {
       const route = composeSubgoals(before, b.left);
       if (route) {
         this.pose = before = route.pose;
@@ -184,6 +201,7 @@ export class Roles {
       this.stopped = true;
       return;
     }
+    const intent = this.repair.trace(before, this.route, b.o.observation_ref);
     const causal = this.stage >= 40 ? relevance(before, this.route, b.o.observation_ref, b.left) : undefined;
     return {
       ...(this.stage >= 40
@@ -191,6 +209,7 @@ export class Roles {
             induction: {
               kind: this.source ? 'rear' : 'model',
               ...this.source,
+              ...(intent ? { intent } : {}),
               plans: this.choices,
               alternative: this.alternative,
               causal,
@@ -251,6 +270,12 @@ export class Roles {
         if (this.source && (--this.source.distance <= 0 || a !== axis)) this.source = undefined;
         if (a === axis) {
           this.route.shift();
+          const revised = this.repair.receive(before, pose, this.route, b.o.observation_ref, next.o.observation_ref);
+          if (revised) {
+            this.route = [];
+            this.pose = revised;
+            this.source = undefined;
+          }
           if (!this.route.length) this.segment = undefined;
         }
         else {

@@ -17,7 +17,15 @@ export function configuration(mode) {
   const coordinated={...reciprocal,chain:true,relative:true};
   const diagnostic={...coordinated,diagnose:true};
   const repaired={...diagnostic,repairContacts:true,adaptFaces:true,prepareContacts:true};
+  const revised={...repaired,reviewRoles:true,carry:true,relocate:true,byRole:true,invalidate:true};
   const presets = {
+    revised,
+    fixedsupports:{...revised,relocate:false},
+    nocarry:{...revised,carry:false},
+    norebind:{...revised,byRole:false},
+    noinvalidate:{...revised,invalidate:false},
+    onlyredirect:{...revised,carry:false,byRole:false},
+    onlycarry:{...revised,invalidate:false,byRole:false},
     repaired,
     nofaces:{...repaired,adaptFaces:false},
     noprepare:{...repaired,prepareContacts:false},
