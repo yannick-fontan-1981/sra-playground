@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59u.** La reconnaissance d’une carte cachée et d’une recharge est en qualification. Reprendre par les 40 contrôles de la série access, puis rapprocher les campagnes complètes des 138 jeux et les mesures du candidat précédent.
+**Reprise U59u.** Pilote complet vérifié sur 138 jeux en U59r. La série access et les deux panneaux de U59u sont lancés à la révision 83c0c2551. Comparer le candidat aux 52 fins et 386 niveaux déjà établis.
 
 ## Relancer le pilote
 
@@ -1510,3 +1510,17 @@ Le [raisonnement sur les zones cachées](../../src/gsa/latent-fields.mjs) exige 
 **Repère de développement.** Le pilote est passé de 1/6 à 6/6 sur SWCH, en 11, 20, 26, 26, 48 et 44 gestes avec rejeu natif. Les deux étapes décisives à vérifier sont le transfert d’une estimation de recharge entre scènes puis celui d’une disposition relative. Une correction ultérieure écarte un fragment isolé de jauge pris pour un repère et évite un détour si le trajet prévu traverse déjà la recharge. Une nouvelle mesure sur code figé doit confirmer le résultat.
 
 **Contrôles fixés avant exécution.** La série [access](../../scripts/unified/treatments.mjs) prescrit vingt politiques dans chacune des deux vues de développement. Six croisements portent sur L03 et J08, la persistance et la complétude, l’enquête et le prolongement des cloisons, les cloisons et la réserve, le rappel d’un effet et la projection de disposition, enfin le transfert de l’estimation et le coût futur des contacts. Les dépendances en série peuvent neutraliser un organe en amont. Les retraits portent sur les fonctions disponibles dans l’architecture réelle. Les campagnes intégrales doivent contrôler les autres jeux et le risque d’un déclenchement intempestif.
+
+### U58 · Ensemble de référence avant correction visuelle
+
+La [dernière symétrie diagonale](evidence/U58-anti.json) donne 49 fins et 364 niveaux pour 14 136 [gestes](evidence/U58-anti-runs.json.gz) [rejoués](evidence/U58-anti-replay.json.gz). Les couleurs et l’orientation sont remises dans le repère natif pour comparer les séquences physiques. AR25, SWCH et SS09 perdent un niveau chacun, SB26 huit et SKBN six. TU93 en gagne un. Dans ce bras, 66 chemins restent identiques.
+
+Sur l’[ensemble des dix transformations et du natif](evidence/U58-robustness.json), 1 518 parties, 156 637 gestes et 53 475,534 secondes CPU. 47 jeux arrivent au bout dans chacune des onze vues, 53 jeux suivent exactement le même trajet dans toutes les vues, réussites et échecs confondus. La somme des minima individuels est de 357 niveaux. Cette borne mesure la robustesse et ne correspond à aucune partie unique. L’interaction de la rotation horaire et du décalage des couleurs sur les niveaux est nulle dans ce témoin. Malgré ces pertes sur le panel complet, les 22 jeux suivis donnent toujours 21 fins. Cela justifie la mesure sur les 138 jeux.
+
+### U59r · Navigation qualifiée au départ de chaque jeu
+
+La [révision 0da9eb900](https://github.com/yannick-fontan-1981/sra-playground/commit/0da9eb9001c4b1b0836d9c60f529371ad9a3e0ba) franchit [386 niveaux et termine 52 jeux](evidence/U59r-native.json). Les [14 458 gestes](evidence/U59r-native-runs.json.gz) sont [rejoués](evidence/U59r-native-replay.json.gz) pour 138 parties depuis le niveau 1. Les décisions coûtent 4 504,774 s CPU. Les 137 autres trajectoires sont celles de U59j. ETAG passe de 0/6 à 6/6, en 286 commandes contre 80 lors de l’échec. Les empreintes des décisions, des actions et de la mémoire fournie concordent avec le contrôle indépendant de la version 6f19972cc. Contre AN753, seize jeux progressent, douze sont nouvellement terminés et aucun ne perd de niveau. Pour les 300 niveaux communs, 6 862 commandes au lieu de 6 992.
+
+L’[audit des décisions](evidence/U59r-native-operations.json) retrouve 56 contrats sur 443, dont 49 avant l’action et sept seulement au retour. D02, C05 et K01 passent au stade de la décision, avec respectivement 47, 94 et 73 appels avant arbitrage. 58 opérations appartenant à 14 des 57 modules sont observées. Les trois contrats ont ainsi changé de rôle sans augmenter le total des contrats rencontrés.
+
+Dans les [journaux](evidence/U59r-learning-receipts.json.gz), le [contrôle de la connaissance](evidence/U59r-learning.json) relève 7 148 attentes émises par le modèle partagé, 6 592 confirmées, 208 réfutées et 348 non résolues. Le registre de réemploi du modèle recense 382 réemplois de 206 relations distinctes sur 43 jeux. Ce compteur a un périmètre plus étroit que celui des 10 627 prévisions de l’ensemble des compétences. Il ne mesure pas l’influence causale de chaque attente.
