@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59h.** Mesurer la fiabilité des préférences de site. Maintenir les sept bras du panel U59f/g sur f4f1ba33e pour éviter tout mélange avec la nouvelle étude.
+**Reprise U59i.** Qualifier le candidat U59j sur les 138 jeux et les transformations avant de choisir la référence. Tester la nouvelle lecture à échelle variable sur la même révision. Garder les retraits historiques U58b distincts.
 
 ## Critères
 
@@ -1145,3 +1145,26 @@ La première série U59e montre sur l’un des deux cas de transfert spatial des
 3. [Retraits](../../scripts/unified/treatments.mjs). Comparer les deux facteurs sur les deux destinataires, en natif et après rotation et recoloration. Ajouter une préférence globale seule et le retrait de toutes les préférences de site. Ces 24 essais sont exploratoires. La qualification exige le panel intégral. Les [tests](../../tests/unified/reliability.test.mjs) vérifient l’invariance des autres banques et le périmètre de la mémoire. Les 19 tests ciblés passent.
 
 Exécuter `node scripts/unified/reliability.mjs`, `node scripts/unified/treatments.mjs reliability ../local 1` et `node scripts/unified/reliability-audit.mjs ../local`. Le [contrôle](../../scripts/unified/reliability-audit.mjs) recalcule les caractéristiques de la région et son recouvrement uniquement sur les observations publiques antérieures.
+
+## U59i · Changement de pas d’échantillonnage
+
+Les [138 ouvertures](evidence/U59i-apertures.json) ont été rechargées depuis la première image et rapprochées par empreinte des observations U59a. Le [calibrage](../../scripts/unified/apertures.mjs) n’envoie à la politique que les dimensions courantes dans au moins deux familles extérieures à celle de la cible. Pour chaque partition, entre 55 et 79 familles autorisées donnent le même format de 64 par 64 pixels. La nouvelle taille de l’image, le facteur d’agrandissement et le sens des actions ne sont pas des paramètres de ce souvenir.
+
+Le [récepteur](../../src/gsa/sampling.mjs) s’exécute dans le pilote anonyme. Il recherche les intervalles de l’image qui peuvent correspondre à un échantillon familier, contrôle tous les pixels de chaque intervalle et n’agrège qu’en cas de solution unique. Une taille connue est toujours conservée. En cas d’ambiguïté ou de réfutation, il garde la pleine résolution et indique le motif. Une commande ponctuelle remonte vers le milieu de l’intervalle de l’observation en cours. Les [tests](../../tests/unified/sampling.test.mjs) incluent des grilles rectangulaires, des échelles fractionnaires, des ambiguïtés et une anomalie d’un pixel.
+
+Le [dispositif indépendant](../../scripts/unified/resample.mjs) impose au pilote, sur la vue déjà tournée et recolorée, un cycle de trois dimensions qui changent à chaque geste. Sur une grille initiale de 64 de côté, elles valent 128 × 192, 193 × 96 et 86 × 129. Le parent vérifie les images reçues et reconstituées, les commandes projetées, le rejeu public et la concordance des décisions avec la campagne sans agrandissement. La sonde ne qualifie que le rééchantillonnage sans perte par voisin le plus proche, avec origine commune. Elle ne teste ni flou, ni perte d’information, ni changement du rapport entre taille des objets et obstacles.
+
+## U59j · Choix préalable d’un candidat
+
+Retenir pour la qualification `counted-reliable-coupledtrace`. Les essais exploratoires natifs U59h retrouvent le niveau manquant de l’un des deux destinataires avec le seul appui de plusieurs familles. Le contraste après silence seul n’a pas produit ce résultat. Le candidat conserve donc un seul changement dans les préférences spatiales. Les règles écrites sont disponibles avec une autorisation neutre, les observations réutilisées proviennent de U59a, le pilote n’obtient ni nom, ni intervention d’un professeur. Il reste à comparer tous les jeux avec le témoin à banques filtrées. Un résultat inférieur sur un jeu natif devra être signalé même si d’autres jeux progressent.
+
+Les [retraits](../../tests/unified/final-withdrawals.test.mjs) sur cette politique conservent les derniers changements perceptifs et les traces d’expérience. La série historique `drop` reste disponible. Le nouveau préfixe `without` part du pilote révisé. Vérifier les 96 bras sur les mêmes douze jeux que U58b. Reprendre aussi les dix vues, la grille des interactions et le test d’échantillonnage. Le classement des jeux ne doit intervenir dans aucun choix du pilote.
+
+```sh
+node scripts/unified/apertures.mjs
+node scripts/unified/panel.mjs ../campagne counted-reliable-coupledtrace native all 3
+node scripts/unified/treatments.mjs qualified ../retraits 2
+node scripts/unified/dependence-tests.mjs qualified ../retraits
+node scripts/unified/resample.mjs --run ../echelle counted-reliable-coupledtrace combined all 3
+node scripts/unified/resample.mjs --write U59i-scale U59j-combined all ../echelle
+```

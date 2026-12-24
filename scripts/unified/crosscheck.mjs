@@ -49,6 +49,7 @@ export function repetition(label,panels){
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const [name,saveFlag]=process.argv.slice(2);
   const setups={
+    U59j:['U59j-controls',['U59j-native','U59j-combined']],
     U58b:['U58b-controls',['U57e-native','U58-combined']],
     U59e:['U59e-controls',['U59f-native','U59f-combined']],
   };

@@ -94,6 +94,13 @@ export function study(name){
       reference=run('selftaught');
       for(const code of ['ELAS','RECR'])add(code,view,modes.map(run),[core.map(run)],
         [['site-support','contrast-after-silence']]);
+    }else if(name==='qualified'){
+      reference='reliable-coupledtrace';
+      for(const [code,a,b]of interventions){
+        const omit=k=>'reliable-without'+k;
+        const modes=[omit(a+'plus'+b),omit(b),omit(a),reference];
+        add(code,view,modes,[modes],[[a,b]]);
+      }
     }else if(name==='cooperation'){
       for(const [c,a,b]of interventions){
         const modes=ablation(a,b);

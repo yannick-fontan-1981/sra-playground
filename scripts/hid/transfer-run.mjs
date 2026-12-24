@@ -78,7 +78,7 @@ async function impactProbe(mode) {
 
 async function decide() {
   const receive=async()=>(await once(process,'message'))[0];
-  const {board,budgets,examples,priors}=await receive();
+  const {board,budgets,examples,priors,samples}=await receive();
   const auditTables=priors&&(await import('../unified/restrict.mjs')).restrict(priors);
   const modules=new Set();
   const profiling=process.env.GSA_UNIFIED?.startsWith('counted-');
@@ -208,16 +208,23 @@ async function decide() {
       if (principles.at(-1)?.ticket===v.ticket) principles.at(-1).outcome=v.outcome;
     }
   };
-  const summary=await solo('anonymous',board,async request=>{
-    process.send({kind:'act',request});
-    return receive();
+  // A sampling prior contains only extents observed in other families.
+  // Geometry and the point inverse are computed in this isolated pilot.
+  const observations=[];
+  const sensor=samples&&(await import('../../src/gsa/sampling.mjs')).receptor(samples,(extent,visible,rows)=>{
+    observations.push({...extent,visible:hash(visible),decoded:hash(rows)});
+  });
+  const perceive=b=>sensor?sensor.read(b):b;
+  const summary=await solo('anonymous',perceive(board),async request=>{
+    process.send({kind:'act',request:sensor?sensor.send(request):request});
+    return perceive(await receive());
   },budgets.length,budgets.map(actions=>({actions})),250,examples);
   assert.equal(summary.mode,'gsa-only');
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
   process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,competitions,revisions,impact:audit?.(),...(simulations.length?{simulations}:{}),
     ...(telemetry?{unified:{...telemetry.close(),...(operations?operations():{})}}:{}),
-    ...(auditTables?{separation:auditTables()}:{}),
+    ...(auditTables?{separation:auditTables()}:{}),...(sensor?{observations}:{}),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   // A long level may exceed the IPC socket buffer. Wait until the parent
   // has received the whole record before closing the channel.
@@ -255,7 +262,7 @@ export async function run(game,fold,budgets,presentation='native',examples,prior
 
 // A separate benchmark may provide a parent-side device. The child sees
 // exactly the existing public packet and has no handle on that device.
-export async function play(game,fold,budgets,lens,examples,priors,engine,seed){
+export async function play(game,fold,budgets,lens,examples,priors,engine,seed,samples){
   const started=Date.now();
   let current=await engine.send({type:'load',code:game.code,level:1});
   assert.equal(current.level,1);
@@ -276,7 +283,7 @@ export async function play(game,fold,budgets,lens,examples,priors,engine,seed){
       inbox.push(msg);
       notify?.();
     });
-    child.send({board:lens.observe(view(current)),budgets,examples,priors});
+    child.send({board:lens.observe(view(current)),budgets,examples,priors,samples});
     for (;;) {
       if (!inbox.length) await Promise.race([new Promise(ok=>{notify=ok}),exit]);
       assert(inbox.length,'Pilot exited without a receipt');

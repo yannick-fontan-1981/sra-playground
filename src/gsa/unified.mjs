@@ -30,6 +30,8 @@ export function configuration(mode) {
   const matched={...calibrated,instrument:{simultaneous:true}};
   const generated={...matched,abduce:true,teachers:[]};
   const recording={...generated,edgeContinuity:true,compartments:true,episodes:true};
+  const coupledtrace={...recording,relativeWalk:true,remoteTrace:true};
+  if(typeof mode==='string'&&mode.startsWith('without'))return ablate(coupledtrace,mode.slice(7).split('plus'));
   if(typeof mode==='string'&&mode.startsWith('drop'))return ablate(generated,mode.slice(4).split('plus'));
   const presets = {
     edged:{...generated,edgeContinuity:true},
@@ -39,7 +41,7 @@ export function configuration(mode) {
     relativewalk:{...recording,relativeWalk:true},
     relativepose:{...recording,relativePose:true},
     trace:{...recording,remoteTrace:true},
-    coupledtrace:{...recording,relativeWalk:true,remoteTrace:true},
+    coupledtrace,
     relativeapproach:{...recording,relativeWalk:true,relativePose:true},
     compartments:{...generated,compartments:true},
     generated,

@@ -7,7 +7,8 @@ import { study } from './treatments.mjs';
 
 const [name,root]=process.argv.slice(2);
 const register=study(name);
-const label=name==='inheritance'?'U57h-controls':'U58b-controls';
+const label={inheritance:'U57h-controls',cooperation:'U58b-controls',qualified:'U59j-controls'}[name];
+assert(label);
 const {cases,groups,factors,reference}=register;
 
 function describe(r){
