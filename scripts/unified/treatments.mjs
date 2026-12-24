@@ -1,0 +1,104 @@
+// The factors and the games to be compared live exclusively in the
+// evaluator. Order controls measurement throughput, never pilot choices.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { read, evidence, digest } from './harness.mjs';
+import { inputs, worker, inspect, pathFor } from './panel.mjs';
+import { bankKeys } from './restrict.mjs';
+
+const file=fileURLToPath(import.meta.url);
+const views=['native','combined'];
+const counted=p=>'counted-'+p;
+const generated=k=>k+'-generated';
+const filters=['nobanks','defaultopen','effectsalone','defaulteffects','lawsalone','filteredhid','filtered'];
+const banks=Object.keys(bankKeys).filter(k=>!['effects','laws'].includes(k));
+const histories=['nobanks','filteredan','filtered',...banks.flatMap(k=>[k+'alone',k+'absent'])];
+const previous=read(evidence+'U56f-inheritance.json').contrasts;
+const filterArms=[
+  ['nobanks','defaultopen','effectsalone','defaulteffects'],
+  ['nobanks','lawsalone','effectsalone','filteredhid'],
+  ['defaultopen','lawsalone','defaulteffects','filteredhid'],
+];
+const oneBank=banks.map(k=>['nobanks',k+'alone',k+'absent','filtered']);
+
+// Register arms before reading their outcomes. Order: neither, A, B, both.
+const interventions=[
+  ['SS05','reflection','disclosure'],
+  ['SS06','returns','reserve'],
+  ['SS07','induction','combination'],
+  ['SS08','exchange','shape'],
+  ['TRCP','completion','mixtures'],
+  ['CWSE','joint','remote'],
+  ['TR87','hierarchy','edits'],
+  ['CRAF','joining','splitting'],
+  ['GARE','backward','relay'],
+  ['SELE','calibration','chain'],
+  ['PORT','frame','stream'],
+  ['DIM3','carry','rebind'],
+];
+const joint='filtered-generated';
+const ablation=(a,b)=>['filtered-drop'+a+'plus'+b,'filtered-drop'+b,'filtered-drop'+a,joint];
+
+export function study(name){
+  const cases=[],groups=[],factors=[];
+  const add=(c,v,modes,tests,names)=>{
+    cases.push(...modes.map(k=>[c,v,counted(k)]));
+    groups.push(...tests.map(t=>[c,v,t]));
+    factors.push(...names.map(t=>[c,v,t]));
+  };
+  for(const view of views){
+    if(name==='inheritance'){
+      for(const c of previous.hidOnly.gains)
+        add(c,view,filters.map(generated),filterArms.map(row=>row.map(generated)),
+          [['permissions','effects'],['laws','effects'],['context','effects']]);
+      for(const c of previous.anOnly.gains)
+        add(c,view,histories.map(generated),oneBank.map(row=>row.map(generated)),
+          banks.map(k=>[k,'remainder']));
+    }else if(name==='cooperation'){
+      for(const [c,a,b]of interventions){
+        const modes=ablation(a,b);
+        add(c,view,modes,[modes],[[a,b]]);
+      }
+    }else throw Error('Unknown experiment');
+  }
+  assert.equal(cases.length,new Set(cases.map(r=>r.join('/'))).size);
+  assert.equal(factors.length,groups.length);
+  return {cases,groups,factors,reference:joint};
+}
+
+// Parallel children run the same view for their entire life. A fresh
+// isolated policy process still plays each individual game.
+export async function qualify(root,name,parallelism=2){
+  const manifest=inputs();
+  assert(Number.isInteger(parallelism)&&parallelism>0&&parallelism<=12);
+  const {cases}=study(name);
+  for(const v of views){
+    const targets=cases.filter(([,view])=>view===v);
+    const bins=Array.from({length:parallelism},()=>[]);
+    for(const [i,t]of targets.entries())bins[i%bins.length].push(t);
+    await Promise.all(bins.map(tasks=>new Promise((resolve,reject)=>{
+      const p=spawn(process.execPath,[file,'--worker',root,JSON.stringify(manifest),JSON.stringify(tasks)],
+        {stdio:['ignore','inherit','inherit'],windowsHide:true});
+      p.once('exit',code=>code===0?resolve():reject(Error('Measurement worker exited '+code)));
+      p.once('error',reject);
+    })));
+    assert.deepEqual(inputs(),manifest,'Source changed during comparison');
+    const hashes=targets.map(([code,view,policy])=>{
+      const row=inspect(read(pathFor(root,policy,view,code)),{...manifest,view,policy});
+      assert.equal(row.source,manifest.source);
+      return row.receipt;
+    });
+    console.log(v,targets.length,digest(hashes));
+  }
+}
+
+if(process.argv[1]===file){
+  const [name,root,a,b]=process.argv.slice(2);
+  if(name==='--worker'){
+    const manifest=JSON.parse(a);
+    const tasks=JSON.parse(b);
+    assert(new Set(tasks.map(t=>t[1])).size<=1);
+    for(const [code,view,policy]of tasks)await worker(root,{...manifest,view,policy},[code],false);
+  }else await qualify(root,name,Number(a??2));
+}

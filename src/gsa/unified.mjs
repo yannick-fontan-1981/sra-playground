@@ -1,5 +1,6 @@
 // An explicit, reversible entry point. Legacy protocols keep their original
 // entry points and can be rerun in the same checkout.
+import { ablate } from './ablation.mjs';
 import { compose } from './composition.mjs';
 import { aligned } from './shared-frame.mjs';
 import { collaboration } from './collaboration.mjs';
@@ -28,6 +29,7 @@ export function configuration(mode) {
   const calibrated={...circulation,instrument:{}};
   const matched={...calibrated,instrument:{simultaneous:true}};
   const generated={...matched,abduce:true,teachers:[]};
+  if(typeof mode==='string'&&mode.startsWith('drop'))return ablate(generated,mode.slice(4).split('plus'));
   const presets = {
     generated,
     unguided:{...matched,teachers:[]},

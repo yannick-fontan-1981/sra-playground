@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U57c.** Consolider les essais sans professeur U57e–f et deux contrôles de la valeur propre des acquis HID et AN. Les transformations complètes de U58 utilisent également la version figée 3d9ca062b.
+**Reprise U57g.** Les contrôles complémentaires sont enregistrés avant qualification. Vérifier U57e–f sur 3d9ca062b, puis U57h et U58 sur le même pilote avec des facteurs retirés. Aucune intervention de ces témoins n’est le réglage par défaut.
 
 ## Critères
 
@@ -918,3 +918,11 @@ Face au socle 40/300, 11 nouveaux jeux et 80 niveaux, aucune perte de niveau. Le
 Le [croisement](evidence/U57c-controls.json) donne **+1 jeu, +5 niveaux et −18 gestes** en natif comme en rotation avec changement de palette. La mémoire acquise pendant la partie et les banques héritées sont distinctes. L’interaction avec ces banques est nulle. Le pilote sélectionne 18 commandes, effectue 57 rotations et tente six activations. Sur les 16 premières rotations il anticipe seulement le changement de symbole. Il prédit le symbole pour les 41 suivantes. Le premier crédit au geste 19 étaye un cycle de période 16 et une hypothèse de direction. Les cinq plans suivants citent ce retour antérieur. Les six crédits surviennent à l’échéance prévue, avec 19, 7, 9, 12, 13 et 21 gestes. Sans réemploi, le second niveau épuise le budget. Cela ne prouve pas l’impossibilité d’un autre raisonnement.
 
 Les [16 trajectoires](evidence/U57c-controls.json.gz) cumulent 376,457 s et 317,938 s CPU. Le [rejeu](evidence/U57c-controls-replay.json.gz) couvre 1 398 gestes, 916 après dédoublonnage exact. Vérifier avec `node scripts/unified/instruments.mjs --replay`.
+
+## U57g · Préenregistrement des retraits sur le pilote sans suggestions
+
+Les [essais enregistrés](../../scripts/unified/treatments.mjs) ciblent les huit jeux dont le score dépend d’une banque dans U56f. L’évaluation rejoue ces huit cas sur le pilote de U57d, dans les deux vues, avec les mêmes plis. Les [empreintes des huit retraits et des contrôles supplémentaires](evidence/U57-gates.json) suivent le même protocole que U56. Les cinq gains HID croisent les effets HID-08 et les lois HID-09. Le témoin de permission autorise toutes les méthodes sans expérience antérieure, en laissant le taux attendu à 0,5. On isole ainsi l’apport des fréquences au-delà du simple accès. Pour les trois gains AN, on garde chaque banque AN isolément puis on la retire de l’ensemble. Les essais sont ciblés après sélection sur les scores de U56. Ils ne permettent pas d’extrapoler une fréquence de transfert dans une population nouvelle.
+
+**Contrôle de coopération.** Les douze paires de facteurs sont fixées dans le même script. Les suppressions [partent toutes de la configuration finale](../../src/gsa/ablation.mjs). Les tests vérifient leur indépendance de configuration dans les deux ordres. Les quatre bras conservent les autres méthodes, y compris celles ajoutées depuis l’expérience historique. La nécessité d’une coopération est locale au jeu, au budget et au pilote. Un gain cumulé de niveaux ou une victoire ancienne conservée ne suffit pas à en compter une nouvelle. Une vue transformée ne double jamais le nombre de victoires nouvelles.
+
+Recalculer les deux registres avec `node scripts/unified/withdrawals.mjs` puis évaluer avec `node scripts/unified/treatments.mjs inheritance ../heritage 2` et `node scripts/unified/treatments.mjs cooperation ../cooperation 2`. La tête et l’empreinte doivent rester stables pendant chaque acquisition.

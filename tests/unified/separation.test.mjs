@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { digest, evidence, read, panel } from '../../scripts/unified/harness.mjs';
 import { ledger, packet } from '../../scripts/unified/heritage.mjs';
-import { boundaries, paths, restrict, treatment, preset } from '../../scripts/unified/restrict.mjs';
+import { separate, individual } from '../../scripts/unified/withdrawals.mjs';
+import { bankKeys, boundaries, paths, restrict, treatment, preset } from '../../scripts/unified/restrict.mjs';
 import { checkPacket } from '../../scripts/unified/panel.mjs';
 import { project } from '../../scripts/hid/strategy-views.mjs';
 
@@ -60,6 +61,28 @@ test('the two interventions act on different sets of libraries and withhold whol
       assert.deepEqual(tables['sic/choice-rationale-reviewed.json'].criteria,{});
     }
   }
+});
+
+test('single-bank controls are exact complements and the permissive control has no examples',()=>{
+  assert.deepEqual(individual(),read(evidence+'U57-gates.json'));
+  for(const {test}of archive.summaries){
+    const code=test[0],full=packet('filtered',code),empty=packet('isolated',code);
+    for(const [label,key]of Object.entries(bankKeys)){
+      const unit=separate(label+'alone',code),minus=separate(label+'absent',code);
+      assert.deepEqual(unit,{...empty,[key]:full[key]});
+      assert.deepEqual(minus,{...full,[key]:empty[key]});
+      assert.equal(preset('counted-'+label+'alone-generated'),'counted-generated');
+    }
+    const blank=separate('defaultopen',code);
+    const before=blank[bankKeys.laws];
+    for(const [k,m] of Object.entries(before)){
+      if(k==='contexts')assert.deepEqual(m,{});
+      else assert.deepEqual(m,{admitted:true,donors:0,yes:0,tests:0});
+    }
+    assert.deepEqual({...blank,[bankKeys.laws]:empty[bankKeys.laws]},empty);
+    assert.deepEqual(separate('defaulteffects',code),{...blank,[bankKeys.effects]:full[bankKeys.effects]});
+  }
+  assert.throws(()=>separate('unknown',panel[0].code));
 });
 
 test('the receipt rejects missing tables, a foreign fold, an extra donor or the wrong library',()=>{

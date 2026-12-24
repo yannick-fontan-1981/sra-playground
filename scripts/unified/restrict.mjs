@@ -6,13 +6,21 @@ import { createHash } from 'node:crypto';
 
 export const boundaries=['isolated','filtered','filteredhid','filteredan'];
 export const slices=['treeminus','treeonly','compositionminus','compositiononly','reversecomposition'];
+// Additional, separately registered contrasts. The no-data sham below
+// authorizes written methods without any measured contextual rates.
+export const bankKeys={
+  axes:'gsa/covariance.json',methods:'gsa/methods.json',episodes:'gsa/witnesses.json',
+  questions:'gsa/inquiry-sources.json',relations:'gsa/relational-sources.json',
+  goals:'sic/gsa-goal-memory.json',effects:'gsa/taught-model.mjs',laws:'gsa/semantic-prior.mjs',
+};
+export const subtractions=[...Object.keys(bankKeys).flatMap(k=>[k+'alone',k+'absent']),'defaultopen','defaulteffects'];
 // Keep the old U12 isolated (= no shared stream) distinct from an empty
 // set of learned tables. Only already signed U56a receipts use the old label.
 export function treatment(policy,receipt=false){
   const name=policy.replace(/^counted-/,'').split('-')[0];
   if(name==='isolated')return receipt?'isolated':undefined;
   if(name==='nobanks')return 'isolated';
-  if(boundaries.includes(name)||slices.includes(name))return name;
+  if(boundaries.includes(name)||slices.includes(name)||subtractions.includes(name))return name;
 }
 // Policy names stay in the evaluator. The child only receives a known
 // autonomous preset. Supplying a memory never conveys the arm label.
