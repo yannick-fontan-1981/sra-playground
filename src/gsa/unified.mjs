@@ -31,6 +31,7 @@ export function configuration(mode) {
   const generated={...matched,abduce:true,teachers:[]};
   if(typeof mode==='string'&&mode.startsWith('drop'))return ablate(generated,mode.slice(4).split('plus'));
   const presets = {
+    compartments:{...generated,compartments:true},
     generated,
     unguided:{...matched,teachers:[]},
     reinforced:{...matched,abduce:true},

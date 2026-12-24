@@ -1,6 +1,7 @@
 // A strip of repeated ticks is both a progress cue and a local reference.
 // Its edge gives a normal. Change between two credited panels identifies
 // a starting end. A cue is recomputed on every new panel, never from a key.
+import { separatedBand } from './margin-bands.mjs';
 function groups(line) {
   const back = line[0],
     parts = [];
@@ -303,7 +304,8 @@ export function coordinates({ swap, reverseX, reverseY, evidence }, width, heigh
   return { board, project, point, external };
 }
 export class VisualAxes {
-  constructor({ populated = false, progress = false } = {}) {
+  constructor({ populated = false, progress = false, compartments = false } = {}) {
+    this.compartments = compartments;
     this.populated = populated;
     this.progress = progress ? new ProgressEvidence() : undefined;
   }
@@ -320,6 +322,7 @@ export class VisualAxes {
       this.ready = true;
       this.ref = this.progress?.examine(b.rows, b.o.levels_completed) ??
         readBasis(b.rows, this.last, this.populated);
+      if (this.compartments && !this.ref) this.ref = separatedBand(margins(b.rows), this.last);
       if (this.ref && (this.ref.swap || this.ref.reverseX || this.ref.reverseY))
         this.map = coordinates(this.ref, b.rows[0].length, b.rows.length);
     }

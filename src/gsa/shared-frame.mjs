@@ -9,8 +9,8 @@ import {
 } from '../logos-engine/v6-native-observer.ts';
 
 export class SharedFrame {
-  constructor({ populated = false, progress = false, limit = 250 } = {}) {
-    this.axes = new VisualAxes({ populated, progress });
+  constructor({ populated = false, progress = false, compartments = false, limit = 250 } = {}) {
+    this.axes = new VisualAxes({ populated, progress, compartments });
     this.limit = limit;
   }
 

@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U57f.** Terminer la vérification intégrale U57e. Comparer les dépendances du pilote final avec U56f et les constats historiques. Qualifier les repères visuels supplémentaires avant toute promotion.
+**Reprise U58a.** Version de référence générative figée pour les dix séries U58. Mesurer séparément le mode expérimental compartments sur les trois séries de scènes candidates, puis sur le panel avant tout remplacement.
 
 ## Critères
 
@@ -943,3 +943,9 @@ L’interaction de −1 jeu, −6 niveaux et −163 gestes traduit une **redonda
 Au geste 96, une combinaison se produit mais sa marque est erronée. Le pilote rejette l’attribution exacte, enregistre la nouvelle marque, vérifie la restauration au geste 97 puis recalcule au 98. Les affectations possibles passent de huit à quatre. Les sept plans lancés aux gestes 1, 25, 55, 92, 98, 144 et 197 citent neuf réemplois d’une transformation mesurée auparavant. Les 242 gestes de construction comptent 235 confirmations, une réfutation et six crédits, auxquels s’ajoute une restauration confirmée.
 
 Dans le bras autonome, le retrait de la complétion de l’apport masqué et de la rétention des produits donne 2 niveaux en 134 gestes. La rétention seule donne le même résultat. La complétion seule en donne 3 en 171. Les deux ensemble en donnent 6 en 243. Interaction **+1 jeu, +3 niveaux et +72 gestes**. Cette coopération était déjà comptée sur TRCP, elle reste nécessaire avec le changement de source. Les [vingt parties](evidence/U57f-controls.json.gz) cumulent 889,867 s et 883,563 s CPU. Le [rejeu](evidence/U57f-controls-replay.json.gz) couvre les 3 628 gestes, dont 1 256 après dédoublonnage. Vérifier les hypothèses et leur antériorité avec `node scripts/unified/formations.mjs --replay`.
+
+## U58a · Le sens d’une bande marginale
+
+Le [détecteur de bande](../../src/gsa/margin-bands.mjs) est optionnel. Il complète le repère commun si les autres observations n’ont pas permis de l'orienter. Une séparation sur toute la largeur et un alignement de blocs régulièrement espacés dans la zone étroite fournissent une normale. L’intérieur des marques peut différer. Une disposition centrée sans indice latéral laisse le sens de lecture indéterminé. En présence de deux bandes opposées, le pilote s’abstient ou conserve une frontière unique reconnue au changement de scène. Aucune rotation pendant la vérification d’un geste.
+
+**Exploration.** Sur les 467 ouvertures de scènes atteintes par U57b, la lecture hors ligne repère 20 bandes supplémentaires sur trois jeux. HOLE et SKBN en ont six chacun, SB26 huit. Aux cinquième et sixième scènes de ce dernier, la conservation de la frontière est nécessaire pour lever l’ambiguïté entre deux côtés opposés. Cette mesure de perception n’est pas une mesure de performance. Le mode `counted-filtered-compartments` est séparé du pilote de référence `counted-filtered-generated`. Les [tests](../../tests/unified/shared-frame.test.mjs) incluent les huit symétries du rectangle avec changement de palette, les bandes contradictoires, le séparateur incomplet et les espacements irréguliers. 333 tests, 35 témoins de continuité et typage validés.
