@@ -1,0 +1,156 @@
+{
+  "code": "LKEY",
+  "view": "Des lignes associent des profilés, des stations de transformation éventuelles et des rangées de goupilles. Le foyer peut viser une ligne ou tenir un objet lors d’un échange. Un cadre vert et une trace d’essai sont des indices distincts de la présence d’une clé.",
+  "hidden": "Je représente les hauteurs ordonnées, leur écart signé à la demande, l’identité permutée à chaque échange et les opérateurs admis à chaque station. Le reçu d’ouverture peut survivre au déplacement de son fournisseur.",
+  "plan": "Déduire les profils intermédiaires possibles en remontant les transformations, filtrer les contributeurs par leur domaine atteignable puis intégrer le transport jusqu’à l’outil et le test explicite. Profiter des échanges qui préparent deux objectifs.",
+  "transfer": "Dans un atelier de découpe, comparer une pièce à son gabarit dans le repère du contact. Distinguer une opération qui permute les positions de celle qui transforme les valeurs à des postes fixes.",
+  "limit": "Un profil irréalisable avec les opérateurs connus peut devenir possible après découverte d’une nouvelle station. La compatibilité physique ne prouve pas qu’un reçu ait été émis.",
+  "reviews": [
+    {
+      "passages": "37-52,86-96,205-211,222-241",
+      "levels": [
+        1
+      ],
+      "law": "credit",
+      "coherences": [
+        "C01",
+        "C14",
+        "C15",
+        "C23"
+      ],
+      "evidence": "Une permutation place deux profils devant les rangées correspondantes. Les deux essais sont nécessaires au crédit dans le parcours décrit.",
+      "proposal": "La bonne relation porte sur l’alignement au contact. Il faut distinguer l’état compatible, le contrôle de l’objet et l’acte qui rend cette conformité acquise.",
+      "rival": "L’échange matériel suffit à ouvrir les deux lignes dès que les bonnes pièces s’y trouvent.",
+      "test": "Effectuer l’échange, omettre le premier essai et présenter seulement la seconde pièce. Rechercher le reçu absent.",
+      "status": "retain",
+      "assessment": "L’observation du cadre après chaque essai permet de dissocier la mise en correspondance et l’inscription de son effet.",
+      "principle": "Modéliser la conformité par les écarts entre interfaces. Vérifier si elle est reconnue spontanément ou doit être attestée par une opération distincte."
+    },
+    {
+      "passages": "207-209,249-268,279-287,459-465",
+      "levels": [
+        2,
+        3
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C09",
+        "C10",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Un profil est prêt mais l’autre est déjà à sa station. La transformation immédiate du second économise trois commandes. Une ligne ouverte reste utilisable comme fournisseur.",
+      "proposal": "La priorité doit inclure les services latéraux du déplacement, les préconditions de l’outil et le coût du retour à la station.",
+      "rival": "Toujours traiter l’objet déjà conforme ou condamner une station dès que sa propre demande est satisfaite.",
+      "test": "Inverser le choix des deux contributeurs en traitant la pièce non conforme avant le premier échange. Contrôler la double préparation et le nombre de commandes.",
+      "status": "retain",
+      "assessment": "L’itinéraire court indiqué exploite la station actuelle et le déplacement simultané du second profil. Il n’impose aucune priorité permanente aux tâches difficiles.",
+      "principle": "Comparer les plans par les préparations réutilisées et les transports évités. Distinguer la satisfaction d’une demande de la disponibilité de l’outil voisin."
+    },
+    {
+      "passages": "316-321,333-342,400-404,427-435",
+      "levels": [
+        4,
+        6
+      ],
+      "law": "phase",
+      "coherences": [
+        "C11",
+        "C15",
+        "C17"
+      ],
+      "evidence": "Miroir et décalage peuvent agir dans des ordres différents. Sur la dernière ligne de travail, deux compléments alternés sont séparés par des décalages de rangs.",
+      "proposal": "La composition doit suivre quelles valeurs occupent les positions touchées. Un opérateur auto-inverse peut avoir une contribution nette quand son domaine a été remappé.",
+      "rival": "Deux applications d’une même inversion se compensent même quand une permutation les sépare.",
+      "test": "Supprimer les deux applications séparées en conservant les déplacements intercalés. Comme témoin, répéter deux fois de suite le même masque sur place.",
+      "status": "narrow",
+      "assessment": "Les profils intermédiaires décrits réfutent la simplification sans vérification des positions. La condition de compensation est locale au domaine réellement transformé.",
+      "principle": "Avant de simplifier une suite d’inversions, transporter leur domaine à travers les permutations intermédiaires et comparer les éléments effectivement modifiés."
+    },
+    {
+      "passages": "359-367,400-405",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C06",
+        "C19",
+        "C20"
+      ],
+      "evidence": "Quatre porteurs sont visibles pour deux serrures réelles. Des profils ne peuvent fournir aucune demande avec les outils présents mais se déplacent encore lors des échanges.",
+      "proposal": "Séparer le rôle de fournisseur terminal de la participation au transport. Énumérer les formes accessibles avant d’engager un long déplacement.",
+      "rival": "Chaque objet ressemblant aux autres doit être présenté et toute ligne est une serrure à fermer.",
+      "test": "Comparer le domaine de transformations de chaque profil aux gabarits observés. Vérifier une fin qui laisse un fournisseur hors de la ligne déjà satisfaite.",
+      "status": "retain",
+      "assessment": "Le guide fournit un certificat d’exclusion relatif aux outils disponibles et une réussite avec services non simultanés. Une ligne vide peut encore servir au transport.",
+      "principle": "Limiter l’affectation des contributeurs par les états atteignables et préserver les autres occurrences dans le calcul des effets indirects."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le placement des profils reste exact mais le premier reçu devrait manquer."
+    },
+    {
+      "review": 2,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          11,
+          5,
+          3,
+          2,
+          4,
+          5,
+          1,
+          5,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Traiter le profil déjà au miroir avant le premier échange devrait préparer les deux demandes plus vite."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          17,
+          1
+        ],
+        [
+          25,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Les deux compléments ne visent pas les mêmes valeurs après les trois décalages et ne devraient pas s’annuler."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          17,
+          0,
+          3,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Sur le même support sans permutation deux compléments supplémentaires devraient se compenser."
+    }
+  ],
+  "trialInference": "Le premier essai ne peut être supprimé malgré l’alignement. La préparation préalable passe de onze à huit commandes. Sur le dernier montage, deux inversions sur place se compensent tandis que retirer celles séparées par un déplacement des rangs fait échouer la présentation. La position des opérandes importe autant que celle des outils."
+}

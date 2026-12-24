@@ -1,0 +1,137 @@
+{
+  "code": "CATL",
+  "view": "Des collections encadrées donnent des exemples étiquetés. Je segmente l’exemple courant et les références en séquences ordonnées malgré le changement d’échelle et je sépare la couleur d’un segment de celle d’un bouton de réponse.",
+  "hidden": "Plusieurs prédicats peuvent expliquer le même enseignement. Je conserve leurs accords et désaccords sur la question courante, leurs arguments de comptage, de position ou de groupement et la trace des validations.",
+  "plan": "Induire sur positifs et négatifs. Favoriser un prédicat simple si l’on doit répondre, expliciter les rivalités restantes puis conserver les opérateurs de mesure qui ont réussi quand la collection change.",
+  "transfer": "Pour classer des journaux de production, distinguer la présence d’un défaut, le nombre exact de défauts, leur contiguïté et leur regroupement en une seule période. Une réponse correcte peut être commune à plusieurs modèles.",
+  "limit": "Un agencement en anneau introduit une contiguïté supplémentaire. Si les boutons changent de fonction, revalider la correspondance entre classe et action avant de remettre en cause la règle.",
+  "reviews": [
+    {
+      "passages": "57-69,93-101,169-188,219-230,342-359",
+      "levels": [
+        1,
+        3
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C02",
+        "C13",
+        "C15"
+      ],
+      "evidence": "Les couleurs des segments, la classe et le retour sont des observations distinctes. Une occurrence d’une propriété suffit dans la première série. La troisième discrimine une quantité exacte.",
+      "proposal": "Construire des opérateurs qui transforment les segments en nombre d’occurrences, puis comparer plusieurs seuils, égalités et conditions supplémentaires.",
+      "rival": "Les exemples imposent une loi unique ou l’on peut conserver le même seuil en changeant seulement la couleur comptée.",
+      "test": "Chercher une proposition qui contient la couleur pertinente et trois exemplaires d’une autre. Comparer le jugement simple avec celui qui interdit cet ajout.",
+      "status": "narrow",
+      "assessment": "Des restrictions compatibles avec les démonstrations changent la réponse attendue sur des cas fournis. Les exemples seuls ne prouvent pas l’unicité de l’explication.",
+      "principle": "Conserver un ensemble d’explications compatibles et leur désaccord sur l’instance à décider. N’affirmer l’unicité que dans un espace explicitement borné."
+    },
+    {
+      "passages": "124-134,194-208,244-259,269-287",
+      "levels": [
+        2,
+        4,
+        5
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C02",
+        "C03",
+        "C13"
+      ],
+      "evidence": "L’égalité des bouts ne force pas le palindrome. Des teintes peuvent revenir à distance dans la quatrième collection et se répéter immédiatement dans la cinquième.",
+      "proposal": "Choisir la bonne unité de comparaison entre positions extrêmes, paire adjacente et bloc maximal de voisins identiques. La compression en blocs conserve certaines violations et en efface d’autres.",
+      "rival": "Une même interdiction générale de répétition ou un histogramme suffisent à ces classifications.",
+      "test": "Comparer une répétition immédiate et une répétition différée de même effectif. Tester un singleton et une séquence non symétrique à extrémités égales.",
+      "status": "retain",
+      "assessment": "Les exemples contenant un retour éloigné accepté dans une collection et refusé dans l’autre discriminent les domaines de quantification. Le singleton ne suffit pas à les départager.",
+      "principle": "Faire varier l’unité sur laquelle porte une relation. Vérifier les invariants et les distinctions perdues avant de comprimer un ordre en groupes."
+    },
+    {
+      "passages": "294-313,319-340,342-361",
+      "levels": [
+        6
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C13",
+        "C23"
+      ],
+      "evidence": "Deux contre-exemples satisfont chacun une seule condition du dernier classement. Les exemples positifs ont à la fois l’effectif requis et les mêmes extrémités.",
+      "proposal": "Réemployer deux opérateurs paramétrables. Conserver pour chaque refus un témoin de violation et pour chaque acceptation les deux preuves nécessaires.",
+      "rival": "Le décompte suffit à décider, ou l’égalité des extrémités est toute la loi et le nombre n’est qu’une coïncidence.",
+      "test": "Faire accepter tour à tour la première proposition qui respecte seulement le compte et la septième qui respecte seulement les extrémités. Garder les autres réponses constantes.",
+      "status": "retain",
+      "assessment": "Les deux cas isolent les deux conditions dans la famille examinée. La robustesse des réponses à une batterie donnée ne caractérise pas une loi sur les séquences inconnues.",
+      "principle": "Tester une conjonction avec un contre-exemple par composante qui conserve les autres conditions. Réutiliser les opérateurs en réestimant leurs arguments."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1,
+          [
+            57,
+            53
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Ajouter une exclusion des trois bleus explique encore les exemples mais devrait faire échouer la première décision."
+    },
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          4,
+          1,
+          [
+            57,
+            53
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Interdire les voisins identiques comme précédemment devrait rejeter à tort une séquence groupée."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          1,
+          [
+            44,
+            53
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Le nombre voulu sans égalité des bouts ne devrait pas être accepté."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          7,
+          1,
+          [
+            44,
+            53
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Des bouts égaux sans la quantité voulue ne devraient pas être acceptés."
+    }
+  ],
+  "trialInference": "Les quatre erreurs ciblées empêchent le crédit. La règle trop restrictive compatible avec les premiers exemples, l’interdiction des voisins importée dans le classement par blocs et les deux simplifications de la conjonction ont chacune un contre-exemple effectif. Ces tests portent sur les réponses fournies et ne prouvent pas une identification unique sur toute séquence."
+}

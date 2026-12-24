@@ -1,0 +1,150 @@
+{
+  "code": "CATR",
+  "view": "Des chambres séparées contiennent des mobiles et des cadres cibles. Les petits panneaux reprennent des paires de couleurs du plateau. Une commande peut modifier plusieurs voisinages dont les orientations diffèrent.",
+  "hidden": "Je distingue les occurrences de chaque mobile, les paires de classes commandées, leurs incidences dans les chambres et la contribution orientée de chaque voisin à la position au repos. L’occupation d’un cadre reste réversible.",
+  "plan": "Convertir chaque cible en exigences par axe. Relier les exigences qui utilisent la même relation et chercher un réglage conjoint. Autoriser la perte temporaire d’un centrage si les réglages finaux le restaurent.",
+  "transfer": "Un réseau de thermostats partage des commandes entre zones. Une température constante peut résulter de deux effets contraires. Déséquilibrer une seule contribution permet d’en mesurer l’existence et d’anticiper les effets distants.",
+  "limit": "La somme signée ne s’applique plus telle quelle avec hystérésis, effets à retard ou saturation inconnue. Un cadre qui se verrouille au contact imposerait aussi des contraintes sur les chemins intermédiaires.",
+  "reviews": [
+    {
+      "passages": "39-54,64-76,98-110,219-226,262-268",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C16",
+        "C22"
+      ],
+      "evidence": "Une commande peut agir sur plusieurs murs malgré leurs orientations différentes. Le cadre occupé est distinct du corps qui le recouvre.",
+      "proposal": "Conserver un nœud commun pour la relation et des incidences locales orientées. Projeter l’effet dans le repère de chacun des deux bénéficiaires.",
+      "rival": "Chaque commande ne déplace qu’un objet ou applique à tous les objets de même couleur le même vecteur absolu.",
+      "test": "Inverser une relation répétée sur deux axes et comparer les deux voisins concernés avec une occurrence de la même couleur sans cette relation.",
+      "status": "retain",
+      "assessment": "Les effets distants rapportés sur deux axes expliquent la nécessité de lier les occurrences par paires. La similarité des couleurs seules n’établit pas la causalité.",
+      "principle": "Séparer l’identité des occurrences d’une commande commune. Prédire une contribution locale dans chaque repère avant d’attribuer un effet global à la commande."
+    },
+    {
+      "passages": "73-75,104-119,309-317,359-367",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C13",
+        "C18"
+      ],
+      "evidence": "Une cible centrale s’obtient par compensation de deux contributions. Dans la quatrième disposition une cible est centrée au départ et doit changer ses deux relations.",
+      "proposal": "Le même résultat apparent peut être atteint par deux équilibres différents. Une équation locale d’égalité des contributions peut être contrainte ailleurs.",
+      "rival": "Un milieu indique l’absence d’influence et doit être protégé en interdisant toute action qui modifie un voisin.",
+      "test": "Changer un seul voisin puis le deuxième. Mesurer l’écart temporaire, la restauration et le changement concomitant sur une cible excentrée.",
+      "status": "retain",
+      "assessment": "Deux polarités communes peuvent maintenir le milieu. Le passage de l’une à l’autre par commandes unitaires impose de quitter cet équilibre.",
+      "principle": "Pour expliquer un effet nul, opposer absence de relation et compensation. Modifier une contribution seule puis reconstruire l’équilibre avec une attribution différente."
+    },
+    {
+      "passages": "413-420,469-477,528-543",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "independent",
+      "coherences": [
+        "C11",
+        "C17",
+        "C23",
+        "C27"
+      ],
+      "evidence": "Plusieurs centrages partagent des réglages. Une cible de bord impose une polarité qui se propage à des variables liées par égalité. La configuration finale est plus contrainte que son ordre de construction.",
+      "proposal": "Propager d’abord les contraintes imposées, puis rechercher une suite de modifications qui satisfait la configuration commune. L’indépendance des commandes peut coexister avec une forte dépendance des buts.",
+      "rival": "Les commandes dont les effets touchent les mêmes objets doivent être appliquées dans l’ordre exact du témoin.",
+      "test": "Inverser l’ordre de plusieurs modifications incidentes, puis omettre une seule modification ou l’exécuter deux fois. Comparer la satisfaction collective au repos.",
+      "status": "narrow",
+      "assessment": "La commutation est justifiée tant que seules les parités de réglages comptent et que toutes les étapes restent admises. Une occupation transitoire dangereuse changerait le verdict.",
+      "principle": "Distinguer dépendance des contraintes terminales et commutation des interventions. Vérifier que les chemins intermédiaires restent autorisés avant de réordonner."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            38,
+            51
+          ],
+          [
+            38,
+            51
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Une double inversion de la même relation devrait rendre le montage initial utilisable."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          2,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Enlever une inversion laisse une polarité différente de la configuration simultanée imposée."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          8,
+          [
+            52,
+            55
+          ],
+          [
+            56,
+            51
+          ],
+          [
+            31,
+            47
+          ],
+          [
+            14,
+            51
+          ],
+          [
+            10,
+            47
+          ],
+          [
+            52,
+            47
+          ],
+          [
+            6,
+            51
+          ],
+          [
+            35,
+            51
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Inverser entièrement l’ordre devrait conserver toutes les contributions stabilisées malgré d’autres écarts provisoires."
+    }
+  ],
+  "trialInference": "Une paire d’inversions supplémentaires préserve le succès. Omettre une modification du quatrième montage le fait échouer. La suite entièrement inversée du dernier montage gagne aussi. L’ordre est libre dans ces deux essais positifs alors que l’ensemble des effets requis est contraint."
+}

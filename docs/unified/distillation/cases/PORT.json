@@ -1,0 +1,131 @@
+{
+  "code": "PORT",
+  "view": "Je vois des îlots reliés par des marques appariées, un acteur, des indicateurs et une issue. Deux extrémités graphiquement semblables peuvent offrir des accès très différents selon les obstacles proches.",
+  "hidden": "Je distingue le graphe des pas ordinaires, la relation entre extrémités sous une configuration et le graphe des transitions exécutables par commande. Le dernier dépend de la position de départ, des visites déjà créditées et du câblage actuel.",
+  "plan": "Prévoir à chaque entrée la sortie réelle et les témoins de visite. Réviser les paires après une reconfiguration. Planifier à rebours un dernier accès à la cible avec toutes les obligations acquises, y compris les passages répétés qui ne rallument aucun voyant.",
+  "transfer": "Une ligne de convoyage peut associer deux postes à double sens alors que le véhicule chargé ne peut aborder l’un des deux que depuis une voie latérale. Séparer le lien logique de la manœuvre d’accès.",
+  "limit": "Un transport de masse peut être réellement irréversible. Une absence de retour depuis un endroit ne suffit à conclure ni à une règle orientée ni à un simple blocage du voisinage.",
+  "reviews": [
+    {
+      "passages": "25-37,158-188",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "credit",
+      "coherences": [
+        "C07",
+        "C10",
+        "C14"
+      ],
+      "evidence": "Les deux premiers transports du premier parcours mettent en jeu quatre extrémités. Le changement de sortie précède l’arrivée finale. Le début suivant réinitialise les obligations de visite.",
+      "proposal": "Représenter une visite comme un événement créditable à plusieurs endroits, distinct de la consommation finale de l’accès qu’elle libère.",
+      "rival": "Un indicateur compte le nombre brut de voyages et sa complétude délivre immédiatement le niveau.",
+      "test": "Comparer deux franchissements différents avec une répétition de la même paire. Distinguer le moment où l’issue change et le dernier pas qui donne le crédit.",
+      "status": "retain",
+      "assessment": "L’historique et l’itinéraire documenté distinguent l’achèvement des obligations, le déplacement résiduel et le passage entre deux problèmes.",
+      "principle": "Identifier ce qui s’accumule, le domaine de remise à zéro et le geste requis après accomplissement de la dernière obligation."
+    },
+    {
+      "passages": "98-120,196-210,238-249",
+      "levels": [
+        3,
+        5
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C13",
+        "C16"
+      ],
+      "evidence": "Une relation de partenariat réciproque s’observe dans des salles où sa réutilisation en sens inverse n’est pas immédiatement accessible. Un circuit peut suffire sans commutateur.",
+      "proposal": "Un retour effectif exige de pouvoir se replacer du bon côté puis pénétrer de nouveau. Le trajet vers l’entrée fait partie du coût du retour.",
+      "rival": "Un lien réciproque implique toujours une opération inverse disponible dès l’arrivée.",
+      "test": "Explorer depuis l’issue obtenue, chercher un prédécesseur local admissible et comparer le retour prévu depuis celui-ci avec celui tenté simplement en inversant la direction.",
+      "status": "narrow",
+      "assessment": "Le contraste entre les salles et le circuit autorise le partenariat réciproque comme hypothèse. Il invalide la déduction automatique d’une action inverse.",
+      "principle": "Construire une arête exécutable avec son approche, son déclencheur et sa reprise. Vérifier séparément la réciprocité de la relation et celle de l’action."
+    },
+    {
+      "passages": "98-120,218-235,258-279",
+      "levels": [
+        4,
+        6
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C11",
+        "C12",
+        "C17",
+        "C26"
+      ],
+      "evidence": "Après un changement du réseau certains points conservent leur emplacement mais se raccordent autrement. Deux reconfigurations participent au dernier trajet.",
+      "proposal": "Conserver plusieurs versions de la fonction de transport. Une expérience n’invalide une association que pour la configuration dans laquelle elle a été faite.",
+      "rival": "Une seconde arrivée différente signifie que la première correspondance était une mauvaise observation à effacer.",
+      "test": "Revenir à une extrémité après changement, relever la reprise puis retrouver si possible l’ancienne configuration pour retester l’association initiale.",
+      "status": "retain",
+      "assessment": "Le changement local décrit plusieurs routages cohérents. Il serait prématuré d’attribuer une loi périodique au seul compteur de déplacements.",
+      "principle": "Indexer les relations révisables par les interventions susceptibles de les modifier et conserver les versions antérieures tant que leur contexte peut revenir."
+    },
+    {
+      "passages": "258-319",
+      "levels": [
+        6
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C05",
+        "C09",
+        "C21"
+      ],
+      "evidence": "Le dernier témoin d’activation précède un retour immédiat par la liaison déjà comptée. Une variante raccourcie réordonne les visites.",
+      "proposal": "Un transport sans nouveau crédit local peut rétablir le bon accès après la dernière acquisition. Mesurer sa valeur sur la suite de la trajectoire.",
+      "rival": "Toute répétition qui n’ajoute plus de visite peut être supprimée comme un cycle improductif.",
+      "test": "Supprimer le retour seul, poursuivre avec les mêmes commandes et distinguer cet échec éventuel de l’existence d’un autre ordre plus court.",
+      "status": "retain",
+      "assessment": "La fonction de desserte justifie de ne pas élaguer automatiquement un aller-retour. Aucune nécessité universelle de l’ordre du témoin n’en découle.",
+      "principle": "Comparer les ressources acquises et les accès futurs avant de supprimer un retour. Une absence de gain immédiat peut masquer une mise en position indispensable."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          4,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Un aller-retour sans visite avant le trajet devrait préserver les obligations et le crédit final."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          18,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Supprimer le retour après la dernière activation devrait laisser la cible hors de portée du suffixe inchangé."
+    },
+    {
+      "review": 3,
+      "level": 4,
+      "edits": [
+        [
+          7,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans cette approche du changement de routage le trajet prédit depuis le second réseau devrait échouer."
+    }
+  ],
+  "trialInference": "Le détour ajouté à l’entrée est toléré. Omettre l’approche du quatrième parcours échoue, de même que supprimer le retour immédiatement après la dernière activation du sixième. Le second échec illustre une desserte utile sans visite supplémentaire, sans imposer cet ordre à toute solution."
+}

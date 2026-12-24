@@ -1,0 +1,207 @@
+{
+  "code": "PRTL",
+  "view": "Des commandes changent la couleur sélectionnée, des surfaces portent des bouches orientées, un corps libre peut se lier au personnage, des appuis commandent des passages. La traversée d’une séparation doit être examinée pour chaque type d’opération.",
+  "hidden": "Je représente une liaison réaffectable entre deux ouvertures avec leurs normales, un mouvement en cours, un support éventuel et une relation de portage. Un appui peut fournir une permission transitoire qui sert à construire un lien durable.",
+  "plan": "Partir de la réception stable requise et déterminer quel corps doit être transporté. Réserver les poids nécessaires, distinguer visée et déplacement, simuler la vitesse de sortie et tester quand un premier service est effectivement consommé.",
+  "transfer": "Dans un atelier une grille admet la visée d’un outil et retient les pièces. Une commande momentanée permet de monter un convoyeur qui reste utilisable après le relâchement. Essayer d’amener la pièce plutôt que l’opérateur.",
+  "limit": "Une porte qui se ferme peut aussi couper la liaison établie. Une pression fournie par un porteur ne prouve pas que sa charge seule fournirait la même pression après dépôt.",
+  "reviews": [
+    {
+      "passages": "85-96,121-132,216-252",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C13",
+        "C26"
+      ],
+      "evidence": "Le choix du canal et la pose ont des conséquences différentes. La grille laisse passer la visée, tout en contrariant le déplacement et la prise. Réaffecter une extrémité remplace sa position.",
+      "proposal": "Représenter les permissions par couple opération et obstacle. Distinguer le sélecteur persistant de l’intervention qui consomme le ciblage.",
+      "rival": "Un seul masque de murs suffit à prédire les actions réalisables et une sélection produit déjà la nouvelle ouverture.",
+      "test": "Comparer un tir et une traversée à travers la même séparation. Refaire l’essai en supprimant seulement la sélection courante, puis celle qui devait changer de canal.",
+      "status": "retain",
+      "assessment": "Les deux premières configurations distinguent un choix redondant de la construction effective du deuxième accès. La permission du tir ne s’étend pas à la prise.",
+      "principle": "Apprendre séparément les permissions de circulation, d’action à distance et de manipulation, ainsi que les réglages persistants dont chaque action dépend."
+    },
+    {
+      "passages": "261-284,398-413",
+      "levels": [
+        3
+      ],
+      "law": "transport",
+      "coherences": [
+        "C09",
+        "C19",
+        "C20",
+        "C21"
+      ],
+      "evidence": "La solution longue déplace le personnage vers la caisse. Poser une extrémité sous le corps libre le fait au contraire parvenir à proximité de l’appui de départ.",
+      "proposal": "Le sous-but relationnel est de rendre le poids disponible au poste de transfert. Il admet deux constructions opposées selon le bénéficiaire de la liaison.",
+      "rival": "Seul le corps contrôlé peut profiter du lien, il doit donc visiter personnellement la chambre distante.",
+      "test": "Créer la connexion avec la caisse libre, sans déplacement préalable du personnage, puis tester une prise, un dépôt et la sortie. Contrôler le résultat sans le dépôt.",
+      "status": "retain",
+      "assessment": "La variante courte publiée réfute le voyage obligatoire de l’acteur et conserve une vraie dépendance à la mise en appui avant le départ.",
+      "principle": "Lorsqu’un objectif requiert la rencontre de deux entités, simuler le déplacement de chacune, y compris la réaction spontanée d’un objet non contrôlé."
+    },
+    {
+      "passages": "60-73,288-308",
+      "levels": [
+        4
+      ],
+      "law": "match-pose",
+      "coherences": [
+        "C05",
+        "C14",
+        "C23"
+      ],
+      "evidence": "Après une chute, le corps peut ressortir sur une paroi et atteindre une plateforme opposée. Le contact en vol et la réception en appui diffèrent.",
+      "proposal": "Une liaison transporte aussi une composante de mouvement. Il faut prévoir la reprise, son orientation et la disponibilité d’un support au moment du crédit.",
+      "rival": "Chaque transfert remet le mouvement au repos et toute intersection avec le récepteur termine la tâche.",
+      "test": "Changer la durée de chute avant une même entrée, observer la portée de sortie et comparer un contact fugitif avec un contact stabilisé.",
+      "status": "narrow",
+      "assessment": "La portée explique l’intérêt de la chute. Les positions échantillonnées ne suffisent pas à reconstruire la loi exacte de conversion de vitesse.",
+      "principle": "Inclure l’état dynamique et les conditions de réception dans une prédiction de passage. Distinguer un contact transitoire d’une arrivée acceptée."
+    },
+    {
+      "passages": "312-323,339-349,415-427",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "substitution",
+      "coherences": [
+        "C07",
+        "C08",
+        "C19",
+        "C25"
+      ],
+      "evidence": "Un volet de tir peut être maintenu par un porteur déjà présent. Le lien survit à son départ. Dans la dernière configuration deux appuis éloignés restent nécessaires ensemble.",
+      "proposal": "Décrire pour chaque service son fournisseur possible, son consommateur et l’intervalle de maintien. Réaffecter un poids dès que la dépendance est éteinte.",
+      "rival": "Une caisse distincte doit être déposée pour chaque plaque rencontrée ou toutes les activations restent acquises après une visite.",
+      "test": "Garder la charge pendant la pose du lien. Dans le dernier montage, omettre le dépôt qui prend le relais du personnage quand celui-ci quitte la première plaque.",
+      "status": "retain",
+      "assessment": "La substitution est documentée pour la première ouverture, tandis que la simultanéité finale demande une persistance de service. L’équivalence des fournisseurs dépend de leur disponibilité.",
+      "principle": "Séparer la fonction exigée de son fournisseur et de sa durée. Réutiliser une ressource après le dernier consommateur et préserver les soutiens encore simultanément requis."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le premier canal étant déjà choisi, supprimer la resélection devrait préserver les deux bouches."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans changement de canal la seconde pose devrait écraser la première et interdire la liaison."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          21,
+          [
+            3,
+            51
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            50,
+            55
+          ],
+          [
+            56,
+            3
+          ],
+          [
+            56,
+            3
+          ],
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Le montage court décrit dans la source devrait transporter la caisse restée libre sans aller la chercher."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          5,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Si le porteur quitte le poste sans déposer le poids, la permission finale devrait disparaître.",
+      "control": [
+        [
+          3,
+          51
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          50,
+          55
+        ],
+        [
+          56,
+          3
+        ],
+        [
+          56,
+          3
+        ],
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "review": 4,
+      "level": 5,
+      "edits": [
+        [
+          5,
+          2
+        ],
+        [
+          10,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le porteur fournit le premier appui pendant la pose et devrait pouvoir conserver sa charge."
+    }
+  ],
+  "trialInference": "Le choix initial peut disparaître, le changement de canal ne peut pas disparaître dans cette suite. La collecte à distance en neuf gestes gagne au lieu des vingt et un du témoin local. Omettre son dépôt échoue. Garder le cube porté pendant le service provisoire gagne en dix-neuf gestes. On identifie ainsi deux substitutions et la limite temporelle de la seconde."
+}

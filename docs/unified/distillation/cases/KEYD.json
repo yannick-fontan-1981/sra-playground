@@ -1,0 +1,165 @@
+{
+  "code": "KEYD",
+  "view": "Je relie un motif denté, son négatif et un cadre d’inventaire sans confondre présence au sol, possession et demande. La forme, son orientation et les traces d’usage peuvent subsister quand le rôle change de couleur ou devient masqué.",
+  "hidden": "Je représente la capacité libre, le type et la provenance des possessions possibles, leur consommation éventuelle, les passages ouverts, les dépôts récupérables et la réserve d’actions. La fin d’un épisode peut transmettre une possession, à confirmer.",
+  "plan": "Planifier en remontant depuis une sortie admissible. Situer les besoins de capacité, dater les usages futurs et évaluer les emplacements de dépôt en incluant leur récupération. Comparer le coût d’une acquisition anticipée à celui d’un second voyage.",
+  "transfer": "Sur une tournée de maintenance, certains badges restent utilisables et d’autres sont remis au premier poste. Lorsque le sac est plein, choisir une cache sur une route de retour garantie et en conserver la raison.",
+  "limit": "Si un inventaire se réinitialise ou si les objets déposés disparaissent, la continuité supposée devient dangereuse. Un pictogramme commun ne prouve ni réutilisation ni transmission.",
+  "reviews": [
+    {
+      "passages": "39-45,73-83,150-165,172-179",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C01",
+        "C04",
+        "C10",
+        "C24"
+      ],
+      "evidence": "Le premier passage consomme la première clé. La seconde est emportée à l’issue. L’inventaire suivant est occupé mais son dessin a disparu et plusieurs verrous sont possibles.",
+      "proposal": "Transmettre une distribution de types soutenue par la dernière possession constatée. Choisir une ouverture qui met l’héritage à l’épreuve et garder le refus comme contre-évidence.",
+      "rival": "Le nouveau cadre plein représente un objet quelconque indépendant du parcours antérieur ou une simple décoration.",
+      "test": "Gagner le premier parcours par deux suffixes qui conservent l’acquisition. À l’entrée suivante confronter le premier verrou compatible à la possession mémorisée.",
+      "status": "narrow",
+      "assessment": "L’accord avec l’accès suivant appuie une hypothèse de continuité. Sans variante qui change réellement le type transmis on ne démontre pas la dépendance à l’épisode précédent.",
+      "principle": "Devant un état devenu illisible, conserver l’origine de la dernière information fiable. Revalider sa continuité par une action qui dépend de la propriété masquée."
+    },
+    {
+      "passages": "26-39,189-199,203-212",
+      "levels": [
+        3
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C06",
+        "C21",
+        "C25",
+        "C28"
+      ],
+      "evidence": "La première clé rencontrée sert après le premier verrou. La place unique doit servir entre-temps à une autre acquisition. Un dépôt au carrefour ménage la récupération.",
+      "proposal": "Stocker temporairement un objet peut créer deux services distincts, une capacité présente et un raccourci futur. Inclure la marche de retour dans le choix du dépôt.",
+      "rival": "Toute acquisition anticipée est utile si on la conserve ou il suffit de déposer n’importe où dès saturation.",
+      "test": "Supprimer le dépôt puis isolément la reprise sans modifier le reste. Vérifier à quel moment manque une place ou une possession.",
+      "status": "retain",
+      "assessment": "Les deux dépendances s’expliquent par les usages successifs de la place unique. La recherche contrainte rapportée justifie un dépôt dans son domaine sans imposer sa cellule exacte.",
+      "principle": "Ordonner les obligations de capacité et réserver un accès à la récupération. Évaluer un stockage par sa disponibilité au prochain besoin."
+    },
+    {
+      "passages": "73-80,216-223,237-247",
+      "levels": [
+        4,
+        5
+      ],
+      "law": "substitution",
+      "coherences": [
+        "C01",
+        "C10",
+        "C13",
+        "C20"
+      ],
+      "evidence": "Les contours orientés restent informatifs sans couleur. Avec deux places, une clé distinguée ouvre deux accès sans disparaître. Les essais avec dépôts supplémentaires dépensent inutilement la réserve.",
+      "proposal": "Apprendre séparément compatibilité, consommation et capacité. Une nouvelle observation du stock après usage peut rendre caduque une stratégie de libération.",
+      "rival": "Une clé est toujours consommée ou tout second type oblige au dépôt de la première possession.",
+      "test": "Conserver la clé après son premier usage, ramasser un autre type puis retester l’ancien. Rejouer seulement la dernière tentative en retirant les essais antérieurs.",
+      "status": "retain",
+      "assessment": "Le changement de capacité et l’outil durable expliquent l’alternative sans dépôt. On ne peut exporter la réutilisation à tout objet de même dessin.",
+      "principle": "Factoriser le droit d’usage, la persistance après usage et la place mobilisée. Réévaluer le besoin de libération quand l’un de ces paramètres change."
+    },
+    {
+      "passages": "286-308",
+      "levels": [
+        6
+      ],
+      "law": "residual",
+      "coherences": [
+        "C06",
+        "C10",
+        "C21",
+        "C25"
+      ],
+      "evidence": "La possession masquée doit être mise de côté puis reprise. Un second dépôt libère définitivement sa place pour le dernier verrou. Des accès restent fermés lors de la réussite.",
+      "proposal": "Un dépôt peut suspendre un service encore nécessaire ou clore un rôle devenu inutile. La distinction dépend des demandes restantes et du maintien des ouvertures passées.",
+      "rival": "Tout objet précédemment utile doit être récupéré avant de terminer et toutes les portes doivent être ouvertes.",
+      "test": "Ne pas reprendre le premier dépôt, puis comparer le résultat à la réussite laissant le second au sol. Inventorier les verrous réellement utilisés.",
+      "status": "retain",
+      "assessment": "Le parcours gagnant laisse des obligations apparentes non satisfaites et réfute leur nécessité globale. Un autre itinéraire pourrait choisir d’autres accès.",
+      "principle": "Tenir à jour les usages futurs de chaque ressource et fermer ceux déjà servis. Libérer sans récupération ce qui n’a plus de consommateur requis."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          25,
+          10,
+          1,
+          1,
+          4,
+          4,
+          1,
+          1,
+          1,
+          1,
+          4,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Un autre chemin du dialogue devrait offrir la même sortie après acquisition."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          10,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans dépôt au carrefour le premier emplacement devrait manquer pour prendre le type intermédiaire."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          22,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans reprise au retour il devrait manquer le type du verrou lointain."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          73
+        ]
+      ],
+      "predict": true,
+      "why": "La tentative finale de vingt-six gestes devrait suffire sans dépendre des trois essais abandonnés."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          13,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le premier dépôt est réversible et la suite devrait encore avoir besoin de la possession laissée au carrefour."
+    }
+  ],
+  "trialInference": "Les deux sorties du premier parcours fonctionnent. Retirer le dépôt ou la reprise du troisième fait perdre. Le cinquième se résout avec la seule tentative finale de vingt-six gestes. Le dernier échoue sans la récupération intermédiaire. La possibilité de jeter ou de stocker dépend donc du service futur, et la trace longue comporte des essais dont l’exécution n’est pas requise."
+}

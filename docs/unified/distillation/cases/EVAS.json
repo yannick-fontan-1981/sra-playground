@@ -1,0 +1,145 @@
+{
+  "code": "EVAS",
+  "view": "Un carré rayé se déplace vers les clics, un autre sert de cible et plusieurs corps orientés balayent des secteurs. Les murs dévient la marche et modifient les zones couvertes. Une même position de patrouille peut annoncer deux futurs selon le sens.",
+  "hidden": "Je distingue l’espace de marche, le parcours choisi automatiquement par le clic et ses états de sécurité successifs. Je conserve l’empreinte du mobile, les phases possibles des patrouilles, la durée effective et les épisodes de restauration.",
+  "plan": "Pour chaque destination proposée, développer le trajet réellement parcouru. Écarter toute interception intermédiaire. Chercher des points de passage et des fenêtres d’attente offrant une continuation, puis compresser si la sécurité reste démontrée.",
+  "transfer": "Une machine télécommandée suit son propre calculateur de trajectoire pour atteindre une destination. Traverser une zone balayée par une autre machine demande de prévoir la trajectoire exécutée et la disponibilité des refuges dans le temps.",
+  "limit": "Une attente considérée sûre au départ peut devenir dangereuse avant sa fin. Une même longueur de déplacement n’implique pas le même chemin. Un arrêt d’image n’établit aucune durée.",
+  "reviews": [
+    {
+      "passages": "40-60,74-84,106-118,195-202,236-242,494-506",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C13",
+        "C23"
+      ],
+      "evidence": "Un trajet commandé par un clic lointain contourne les obstacles fixes. Les approches directes de la cible du guide rencontrent néanmoins la surveillance.",
+      "proposal": "Le contrôleur respecte une géométrie différente de la sécurité. Insérer une destination intermédiaire peut choisir entre deux passages de même longueur.",
+      "rival": "Une cible libre atteignable par le calculateur local garantit un déplacement sûr jusqu’à elle.",
+      "test": "À partir du début comparer le clic direct et une suite segmentée. Conserver la première détection même si l’image renvoyée retrouve le départ.",
+      "status": "retain",
+      "assessment": "Les trajets segmentés du corpus sont déjà différents des chemins unitaires du texte. L’échec des directs dans le guide borne ce que l’on peut confier au contrôleur.",
+      "principle": "Tester la trajectoire qu’exécute réellement une commande de destination, y compris ses états intermédiaires et son départage des chemins équivalents."
+    },
+    {
+      "passages": "58-65,79-83,116-123,277-285,321-329,508-522",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "phase",
+      "coherences": [
+        "C11",
+        "C12",
+        "C21"
+      ],
+      "evidence": "Une attente peut avancer l’ensemble des patrouilles alors qu’un clic stationnaire ne fait pas nécessairement passer de temps. Un refuge cesse de l’être pendant une pause prolongée.",
+      "proposal": "Attribuer aux actions une durée observée et évaluer une pose comme intervalle sûr avec une heure de départ limite.",
+      "rival": "À position finale égale, toute action stationnaire convient pour temporiser et tout détour fermé est remplaçable par l’immobilité.",
+      "test": "Remplacer une attente par un clic sur la cellule occupée, puis opposer une marche segmentée à sa compression rectiligne qui conserve la durée parcourue.",
+      "status": "retain",
+      "assessment": "Le texte distingue une absence de mouvement et une progression de l’horloge. L’échec d’une substitution dépend du suffixe, sans prouver l’unicité de la fenêtre.",
+      "principle": "Mesurer le temps réellement fourni par chaque action et vérifier la sécurité pendant toute sa durée. Préparer une sortie de l’abri avant la fermeture de la fenêtre."
+    },
+    {
+      "passages": "369-375,416-422,468-492,508-533",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "budget",
+      "coherences": [
+        "C05",
+        "C12",
+        "C27"
+      ],
+      "evidence": "Des allers-retours ajustent le passage entre plusieurs surveillances. Une solution à peu de clics et une solution de durée minimale ne coïncident pas toujours.",
+      "proposal": "Conserver plusieurs compromis entre le coût des décisions et la durée exposée. Ne fusionner une série qu’après simulation des contrôles spatiaux et temporels.",
+      "rival": "Un petit nombre de commandes est toujours plus rapide et chaque retour géométrique peut être supprimé avant simulation.",
+      "test": "Fusionner une portion rectiligne, puis supprimer un aller-retour du cinquième parcours et une attente du dernier en gardant la suite des destinations.",
+      "status": "narrow",
+      "assessment": "L’écart entre coûts du quatrième parcours et les suppressions décrites interdisent d’assimiler les deux objectifs. Des alternatives existent si le trajet est recalculé.",
+      "principle": "Optimiser séparément le nombre d’interventions et le temps physique. Préserver le délai utile et les possibilités d’observation lors d’une compression."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          6,
+          [
+            50,
+            14
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Le point final direct devrait produire une exposition absente du parcours segmenté."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          5,
+          1,
+          [
+            15,
+            43
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Recliquer le point courant devrait retirer la durée d’une attente et changer l’exposition future."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          7,
+          [
+            7,
+            19
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Regrouper la montée rectiligne devrait garder le même chemin interne et les mêmes instants."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          16,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Enlever un aller-retour devrait avancer le passage à une phase dangereuse."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          20,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Retirer une attente devrait désynchroniser la traversée du dernier couloir."
+    }
+  ],
+  "trialInference": "Le premier clic direct échoue. Remplacer une attente par un clic stationnaire du troisième niveau échoue aussi. La compression rectiligne du quatrième gagne en vingt-six commandes. Retirer une boucle du cinquième ou une attente du dernier fait perdre. Les substitutions distinguent le délai utile du simple découpage d’une marche, sans mesurer à elles seules la phase de chaque garde."
+}

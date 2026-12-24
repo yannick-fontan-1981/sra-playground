@@ -1,0 +1,167 @@
+{
+  "code": "CAVA",
+  "view": "Je garde la proposition humaine initiale. La rareté du cavalier et de la cible en fait deux candidats au contrôle. Des cases mises en évidence près de l’un et un répertoire limité au clic permettent d’éprouver leur rôle. Les références de la légende, la couleur du récepteur et les objets singuliers suggèrent des obligations encore inconnues.",
+  "hidden": "La position de l’acteur, les acquisitions persistantes, la phase des accès, les appuis consommés et le budget restant déterminent les futurs disponibles. Je conserve séparément la géométrie des sauts, la permission actuelle et la conséquence d’une arrivée. Une destination peut être interactive même si elle ne porte pas l’indice ordinaire des cases vides.",
+  "plan": "Prévoir les destinations et l’effet du clic avant d’agir. Si deux interprétations restent viables, choisir un mouvement légal aux conséquences différentes. À partir de la cible préparer les obligations manquantes, explorer un mécanisme en chemin, réserver les appuis encore nécessaires, simuler les retours puis isoler le crédit de l’ancienne scène.",
+  "transfer": "Des postes d’une installation sont accessibles par un bras à portée discontinue. Une pièce peut occuper une destination utile et masquer son balisage habituel. La prise peut modifier le stock ou seulement tenir un capteur. Mesurer la persistance en quittant le poste.",
+  "limit": "La forme familière d’un pion ne prouve pas sa loi de mouvement. Une porte peut exiger le maintien simultané d’une pression ou la transformation de toutes les pièces correspondantes. Ne pas transférer d’emblée la collecte ni le saut particulier.",
+  "reviews": [
+    {
+      "passages": "77-94,122-137,195-211",
+      "levels": [
+        1
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C09",
+        "C11",
+        "C13"
+      ],
+      "evidence": "Au départ deux candidats singuliers et des emplacements de destination distinctifs justifient une question de contrôle. Les arrivées successives déplacent le même porteur et renouvellent les possibilités de clic.",
+      "proposal": "Les marques sont des permissions relatives à la position courante. Un mouvement peut à la fois révéler le contrôlé et échantillonner sa loi.",
+      "rival": "Le dessin sert de curseur fixe et les destinations correspondent à une sélection sans déplacement, ou toutes les marques sont permanentes.",
+      "test": "Prédire quel objet quittera sa place et quelle famille de décalages sera ensuite proposée. Tester un appui qui distingue les deux candidats et vérifier les possibilités refusées aux bords.",
+      "status": "retain",
+      "assessment": "Les décalages mesurés et le trajet indirect soutiennent une recherche sur les sauts. Une seule configuration n’identifie pas la règle complète avec les trous et les bords.",
+      "principle": "Conserver les hypothèses de contrôle concurrentes. Choisir une intervention qui distingue les acteurs et vérifier la prochaine relation de disponibilité."
+    },
+    {
+      "passages": "87-89,137-158,217-241,351-356",
+      "levels": [
+        2,
+        6
+      ],
+      "law": "latch",
+      "coherences": [
+        "C01",
+        "C07",
+        "C10",
+        "C14"
+      ],
+      "evidence": "La correspondance de deux marqueurs et de deux emplacements de légende accompagne le nouveau centre de la porte. Une visite suivie d’un retour au carrefour conserve le premier acquis.",
+      "proposal": "Le destinataire peut attendre l’accomplissement d’une famille entière. Le retour à une pose précédente peut être indispensable à la suite parce qu’il rapporte un changement de statut.",
+      "rival": "Il suffit d’activer une seule balise ou le contact doit être maintenu simultanément avec chaque repère.",
+      "test": "Quitter la première acquisition, constater ce qui persiste puis comparer l’entrée après une seule et après toutes les contributions prévues. Vérifier séparément l’ouverture et le crédit de passage.",
+      "status": "retain",
+      "assessment": "La collecte persistante explique le guide. La correspondance d’effectif suggère la complétude avant de connaître la nature exacte du service.",
+      "principle": "Rechercher l’ensemble des conditions portant la même marque. Distinguer accomplissement persistant, état à maintenir, accès rendu possible et occupation terminale."
+    },
+    {
+      "passages": "87-90,244-270,382-401",
+      "levels": [
+        3,
+        6
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C11",
+        "C17",
+        "C26"
+      ],
+      "evidence": "Une portion du sol reste apparente sur une classe de portes. Une cellule associe deux marques. Revoir la même place après son activation change les suites accessibles.",
+      "proposal": "Le dispositif peut échanger les états d’admission de deux familles. La nouvelle permission peut avoir pour prix la perte d’une route antérieure.",
+      "rival": "L’effet ouvre une porte isolée pour toujours ou change uniquement l’apparence des rails.",
+      "test": "Comparer les possibilités d’un même carrefour avant et après l’atterrissage, puis après une seconde bascule. Contrôler une ouverture et une fermeture distinctes.",
+      "status": "retain",
+      "assessment": "Les phases concurrentes et les domaines privés de commutateur du guide justifient de conserver la configuration du réseau dans la recherche.",
+      "principle": "Quand deux classes semblent complémentaires, tester une variation commune et recalculer les permissions gagnées et perdues dans chaque état."
+    },
+    {
+      "passages": "90-91,278-300,390-405",
+      "levels": [
+        4,
+        6
+      ],
+      "law": "transport",
+      "coherences": [
+        "C05",
+        "C09",
+        "C22"
+      ],
+      "evidence": "Un anneau se trouve sur le trajet d’une acquisition. Le témoin entre sur un anneau et peut jouer depuis une autre case, sans répétition automatique du transport.",
+      "proposal": "Choisir une exploration utile à deux fins. Le clic vise l’entrée alors que le calcul de la suite dépend de l’issue réelle et de son voisinage.",
+      "rival": "Les deux marques sont des collectables indépendants, un danger ou des dispositifs qui déclenchent indéfiniment leur partenaire.",
+      "test": "Comparer la case demandée, l’emplacement stabilisé et les sauts accessibles ensuite. Vérifier si on peut encore gagner par une autre route qui évite toutes les entrées.",
+      "status": "narrow",
+      "assessment": "Le guide trouve le transport indispensable au quatrième niveau et une route plus longue sans lui au dernier. L’utilité est conditionnelle à la topologie et au budget.",
+      "principle": "Tester un détour qui dessert déjà un sous-but. Mémoriser séparément son accès et son point de reprise, puis évaluer sa nécessité par une voie de remplacement."
+    },
+    {
+      "passages": "91-94,307-335,382-405",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C06",
+        "C10",
+        "C21",
+        "C28"
+      ],
+      "evidence": "La fissure annonce une hypothèse de fragilité. Le support change au départ. Après le huitième saut du cinquième parcours, un appui déjà légal ne devient utile qu’une fois une autre branche traitée.",
+      "proposal": "Une ressource d’accès peut être consommée quand on la quitte. Son premier usage doit tenir compte des besoins de retour des autres branches.",
+      "rival": "Toute fissure est fatale ou tout appui actuellement admis peut être emprunté sans coût de disponibilité future.",
+      "test": "Comparer l’arrivée précoce et tardive sur le même appui. Après dégagement vérifier si la case reste candidate, puis comparer le retour vers la seconde obligation.",
+      "status": "retain",
+      "assessment": "Le texte explique l’impasse précoce par la perte du passage. La trace positive seule ne prouve pas l’impossibilité absolue de récupération.",
+      "principle": "Dater la consommation d’un accès à l’entrée, au maintien ou au départ. Réserver une ressource à usage limité pour le dernier passage qui en dépend."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            21,
+            36
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Recliquer la place occupée devrait laisser inchangée la prochaine destination si elle signifie une permission relative."
+    },
+    {
+      "review": 2,
+      "level": 2,
+      "edits": [
+        [
+          3,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Omettre la boucle de la première acquisition retrouve le carrefour mais devrait maintenir la sortie fermée."
+    },
+    {
+      "review": 5,
+      "level": 5,
+      "edits": [
+        [
+          9,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Le même appui serait atteint depuis le même carrefour avant la collecte restante. L’accès ne devrait pas suffire au crédit."
+    },
+    {
+      "review": 2,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          6
+        ]
+      ],
+      "predict": false,
+      "why": "Omettre le retour complet au départ supprime l’acquisition rapportée par le détour et devrait interdire la fin du parcours."
+    }
+  ],
+  "trialInference": "La resélection est compatible avec la réussite. Supprimer la boucle à la première collecte ou celle du dernier parcours fait perdre le crédit. Le raccourci du cinquième parcours échoue aussi. Ces pertes concernent leurs continuations précises. Elles ne prouvent à elles seules ni la fragilité de tous les appuis ni l’absence d’un autre itinéraire."
+}

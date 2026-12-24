@@ -1,0 +1,166 @@
+{
+  "code": "KLOT",
+  "view": "Des corps rigides dont certains présentent une encoche partagent une grille. Le contour blanc semble désigner le destinataire des flèches. Une silhouette homologue au bord et une jauge suggèrent un objectif d’insertion sous budget.",
+  "hidden": "Je représente chaque corps par ses cellules occupées à partir d’une ancre, le corps sélectionné et le crédit disponible. Je distingue l’espace de passage partiel de la pose d’acceptation complète et j’attribue des intervalles aux places à libérer.",
+  "plan": "Depuis la prochaine translation de la cible, calculer les cellules manquantes. Pour chaque obstacle chercher une suite de rangements atteignables, garder les vides nécessaires et financer les changements de sélection. Autoriser des reculs qui produisent des places nouvelles.",
+  "transfer": "Pour sortir un meuble coudé d’une pièce encombrée, un espace de rangement temporaire peut devenir la voie de sortie. Programmer le départ de l’obstacle et compter les allers-retours de la personne qui le manipule.",
+  "limit": "Une rotation, une prise solidaire ou une poussée en chaîne invaliderait la simple translation de masques indépendants. Les tester avant d’exclure un corridor.",
+  "reviews": [
+    {
+      "passages": "61-71,89-96,205-213,237-244,415-425",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C05",
+        "C09",
+        "C21"
+      ],
+      "evidence": "La cible doit parfois s’éloigner de sa sortie. Le premier déplacement du témoin peut être différé et la remontée utile dans le second problème admet un contournement plus coûteux.",
+      "proposal": "Un recul s’explique par les cellules qu’il cède et non par une préférence abstraite pour le détour. Distinguer obligation de reculer et économie d’une remontée particulière.",
+      "rival": "Le premier obstacle traité est toujours le premier sous-but obligatoire et toute augmentation de distance peut être éliminée.",
+      "test": "Rejouer le déplacement de la cible avant celui du premier obstacle. Interdire séparément un sens et comparer faisabilité et surcoût.",
+      "status": "narrow",
+      "assessment": "Le guide oppose une recherche contrainte sans solution au premier problème et une alternative à coût accru au second. Ces certificats dépendent du modèle de mouvement.",
+      "principle": "Chercher la ressource offerte par un éloignement. Distinguer une condition nécessaire, une priorité économique et un ordre choisi parmi plusieurs."
+    },
+    {
+      "passages": "89-95,102-110,269-278,302-310",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "footprint",
+      "coherences": [
+        "C05",
+        "C06",
+        "C14",
+        "C23"
+      ],
+      "evidence": "Un carré demande plusieurs ouvertures à la fois. Une encoche peut contenir une autre pièce. Le corps coudé peut être partiellement engagé sans crédit final.",
+      "proposal": "Calculer la différence de masque entre départ et arrivée. Tester sur les cellules entrantes l’absence de conflit, puis vérifier la pose entière contre le destinataire.",
+      "rival": "Une seule vacance contiguë suffit ou le rectangle englobant de la pièce décrit exactement ses collisions.",
+      "test": "Chercher une translation dont l’encoche contient un voisin intact. Comparer le premier franchissement du seuil et la pose entièrement reçue.",
+      "status": "retain",
+      "assessment": "Le rangement du carré et les deux profondeurs d’engagement apportent des preuves complémentaires sur la disponibilité et l’acceptation.",
+      "principle": "Calculer les places nouvelles requises par le contour réel de chaque déplacement. Distinguer autorisation de passage et conformité complète au récepteur."
+    },
+    {
+      "passages": "335-343,369-377",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C06",
+        "C21",
+        "C25",
+        "C28"
+      ],
+      "evidence": "Le premier rangement devient ensuite une obstruction. Un autre bloqueur revient à une abscisse connue après que le corps principal a profité de son déplacement.",
+      "proposal": "Déplier un cycle apparent en prestations datées. Une cellule peut être successivement un dégagement, une réserve et une voie à rendre disponible.",
+      "rival": "Tout corps revenu sur son axe initial a annulé sa contribution et sa première sortie peut être supprimée.",
+      "test": "Conserver le retour mais supprimer la première mise à l’écart. Relever quel corps devait exploiter la vacance pendant cet intervalle.",
+      "status": "retain",
+      "assessment": "Le trajet utilise un corps plusieurs fois pour des consommateurs différents. Un cycle de noms ne suffit pas à exclure la réalisation.",
+      "principle": "Indexer un service par l’intervalle pendant lequel son résultat est consommé. Comparer le monde complet aux deux extrémités d’un retour."
+    },
+    {
+      "passages": "116-127,369-375,403-411,427-441",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "budget",
+      "coherences": [
+        "C04",
+        "C06",
+        "C17"
+      ],
+      "evidence": "À géométrie équivalente, une sélection perdue peut exiger deux commandes de plus. Un retour exact ne recharge pas les dépenses. La dernière marge annoncée est d’une commande.",
+      "proposal": "Conserver la sélection comme état de contrôle, tarifer sélections et refus et comparer des chemins par coût du prochain accès autant que par nombre de translations.",
+      "rival": "Un mouvement inverse annule toutes les conséquences économiques du précédent et un clic de resélection est sans coût.",
+      "test": "Répéter une puis deux fois la sélection initiale du dernier problème. Vérifier si le seuil de réussite correspond à la marge prévue.",
+      "status": "narrow",
+      "assessment": "La différence entre les deux comptages du cinquième problème motive le budget complet. Le tarif est à réestimer selon les retours visibles.",
+      "principle": "Tester quelle dépense survit à la restauration géométrique. Inclure les changements de contrôle dans le coût du chemin restant."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          5,
+          [
+            28,
+            31
+          ],
+          4,
+          2,
+          [
+            20,
+            31
+          ],
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La variante décrite commence en déplaçant la cible et devrait permettre le même rangement."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          5,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Retirer le premier décalage du bloqueur devrait priver le corps suivant de sa vacance."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            28,
+            39
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Une seule resélection devrait entrer dans la marge du dernier montage."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            28,
+            39
+          ],
+          [
+            28,
+            39
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Deux resélections devraient épuiser la marge malgré des positions initiales identiques."
+    }
+  ],
+  "trialInference": "Le premier dégagement et le déplacement de la cible peuvent changer d’ordre sans surcoût. Au dernier parcours enlever le déplacement temporaire échoue. Une resélection supplémentaire laisse gagner en vingt commandes, deux font perdre malgré la même configuration avant la translation. La réserve fait donc partie de l’état prédictif."
+}

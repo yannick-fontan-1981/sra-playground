@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U48g.** Vingt descriptions traitées, dont les onze retrouvées dans l’historique. Les [conclusions sur les interventions](distillation/trials.json) concernent les parcours du professeur.
+**Reprise U48h.** 30 descriptions sur 100 examinées avec des interventions natives. Reprendre les jeux à commandes indirectes, en distinguant les relations observées des choix de la démonstration.
 
 ## Où s'arrête le programme initial
 
@@ -2026,3 +2026,13 @@ Après HOLE, reprise d’[ELAS](distillation/cases/ELAS.json), [ETAG](distillati
 - **Information et intervention.** Dans GMAP, le retour sur une carte est dispensable une fois le chemin connu. Cela ne dit rien de la valeur de cette carte pour découvrir la route. Dans TICT, un raccourci à quatre gestes reproduit la tactique contre les réponses de cette partie. Une garantie exigerait le contrôle des autres réponses possibles.
 
 Les variantes sont choisies pour être discriminantes en connaissance des textes, parfois parce que le guide a déjà effectué le contraste. Elles documentent des limites de lois et ne constituent pas un échantillon aveugle.
+
+## U48h · Représenter ce qui change pendant un retour
+
+Les dix études suivantes portent le cumul à 30 jeux, 184 niveaux dans les périmètres des analyses et 124 propositions argumentées. Les 28 cohérences ont au moins une référence, ce qui indique un usage dans l’analyse du corpus. Chaque question d’exécution et chaque preuve de transfert demandent un test distinct.
+
+- [CAVA](distillation/cases/CAVA.json) et [PORT](distillation/cases/PORT.json) montrent la différence entre un retour qui rapporte un acquis et un retour qui fournit encore un accès après la dernière acquisition. Omettre ce dernier passage sur PORT fait échouer la continuation. Les hypothèses humaines de CAVA sur les deux acteurs possibles, la complétude et le détour informatif sont conservées.
+- [PRTL](distillation/cases/PRTL.json) permet de déplacer le bénéficiaire opposé. Faire venir la caisse gagne en neuf gestes, contre vingt et un dans le témoin local. Sans dépôt, les huit gestes restants ne suffisent plus. [KEYD](distillation/cases/KEYD.json) distingue la libération provisoire de la place et la fin des usages du porteur. [KLOT](distillation/cases/KLOT.json) sépare le budget de sélection du coût des translations.
+- La permutation intégrale des huit commandes du dernier [CATR](distillation/cases/CATR.json), dans l’ordre inverse, conserve le crédit. Dans [LKEY](distillation/cases/LKEY.json), deux inversions consécutives sur place se compensent. Retirer les deux inversions séparées par une permutation fait perdre. La distinction à prévoir porte sur le domaine des éléments touchés par l’opérateur.
+- [FOGW](distillation/cases/FOGW.json) et [EVAS](distillation/cases/EVAS.json) rendent la durée utile observable. L’un autorise une commande bloquée à faire avancer le monde. L’autre exige de distinguer l’attente d’un clic sans effet.
+- Sur [CATL](distillation/cases/CATL.json), deux essais retirent chacun une condition de la dernière classification. Les deux variantes échouent. D’autres expressions compatibles avec les exemples pourraient encore être équivalentes sur les questions réellement posées.

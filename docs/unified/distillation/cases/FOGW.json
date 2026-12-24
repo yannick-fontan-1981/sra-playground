@@ -1,0 +1,145 @@
+{
+  "code": "FOGW",
+  "view": "Un porteur à coins mobiles et des silhouettes circulant seules semblent liés aux demandes de la légende. La région opaque interrompt la visibilité. Les réceptacles et un intervenant accessible suggèrent des moyens indirects de satisfaire une demande.",
+  "hidden": "Je maintiens plusieurs associations possibles entre les objets qui disparaissent et ceux qui reviennent, leur phase, les continuations ouvertes et les engagements acquis. Les contacts et les risques doivent être prédits pour un même instant.",
+  "plan": "Rechercher des fenêtres où le porteur peut être en appui au moment de l’arrivée attendue, sans coïncider avec un danger. Si aucune réception n’est desservie, remonter à une intervention sur les trajets. Laisser passer une échéance si la suivante est plus sûre.",
+  "transfer": "Un opérateur doit être présent à quai quand arrive un colis identifié. Il peut régler un aiguillage ou attendre un retour. Une circulation manquée n’annule pas nécessairement les livraisons précédentes.",
+  "limit": "Une absence de visibilité peut correspondre à une destruction ou un remplacement. Deux silhouettes identiques peuvent avoir des rôles opposés. Le modèle de répétition doit rendre compte de chaque réapparition.",
+  "reviews": [
+    {
+      "passages": "40-54,74-85,126-141,144-155,265-270",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C04",
+        "C11",
+        "C13",
+        "C23"
+      ],
+      "evidence": "La forme et le porteur peuvent se rencontrer hors réception sans acquisition. La disparition sous une texture est suivie par une réapparition plausible.",
+      "proposal": "Une identité cachée reste hypothétique. L’événement recherché combine l’identité, l’arrivée sur un support compatible et la présence du porteur.",
+      "rival": "La première intersection annule la demande ou toute disparition en est la preuve.",
+      "test": "Opposer le croisement précoce à l’arrivée sur support. Prédire une fenêtre de réapparition et contrôler la demande après chaque rencontre.",
+      "status": "retain",
+      "assessment": "Les coïncidences sans acquisition excluent le contact seul. Les observations ne fixent pas une trajectoire cachée unique lorsque plusieurs mobiles se ressemblent.",
+      "principle": "Dissocier le suivi d’un objet invisible et la preuve de son acquisition. Tester le lieu, l’instant et la persistance de l’effet après sa réapparition possible."
+    },
+    {
+      "passages": "49-50,60-76,163-180,193-200",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "phase",
+      "coherences": [
+        "C11",
+        "C12",
+        "C21"
+      ],
+      "evidence": "Une direction vers le bord maintient le porteur tout en avançant la circulation. Une petite boucle retarde la traversée d’une voie dangereuse sans changer le point de départ.",
+      "proposal": "Le temps peut être un effet recherché d’une action spatialement nulle. Sa valeur dépend d’une échéance favorable, de la pose à conserver et du risque à chaque instant.",
+      "rival": "Un blocage arrête tout le monde et tout retour immédiat est inutile.",
+      "test": "Enlever une attente, la remplacer par une sortie suivie d’un retour de même durée puis raccourcir la boucle qui précède la traversée. Comparer l’échéance et la sécurité.",
+      "status": "retain",
+      "assessment": "Le guide distingue attente sur support et délai avant franchissement. Une compensation en durée est recevable si elle garde le receveur disponible au bon moment.",
+      "principle": "Évaluer un geste immobile par les autres changements qu’il laisse se produire. Associer chaque attente à son bénéficiaire, à une borne et à une contrainte de sécurité."
+    },
+    {
+      "passages": "185-201,232-247,271-272",
+      "levels": [
+        4,
+        6
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C09",
+        "C21",
+        "C26"
+      ],
+      "evidence": "Au début de deux parcours aucun récepteur adapté ne paraît prêt. Le contact avec un intervenant modifie les routes de plusieurs corps après un déplacement de celui-ci.",
+      "proposal": "Un objet fuyant peut fournir un service qui dépend de sa position finale. Chercher son état opérant au lieu de supposer que chaque contact provoque le résultat attendu.",
+      "rival": "Se rapprocher du support ou attendre au départ suffit à faire apparaître une arrivée admissible.",
+      "test": "Suivre les continuations pendant les contacts successifs puis comparer à une préparation de même durée qui évite le dernier contact.",
+      "status": "retain",
+      "assessment": "Le changement de route rapporté fournit un sous-but causal testable. Le seul fait que l’intervenant bouge au contact n’aurait pas suffi.",
+      "principle": "Si aucune continuation ne produit l’événement attendu, rechercher un régulateur accessible. Faire varier son état et vérifier l’effet distant sur les trajectoires utiles."
+    },
+    {
+      "passages": "72-76,208-219,232-247",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "latch",
+      "coherences": [
+        "C07",
+        "C10",
+        "C12",
+        "C25"
+      ],
+      "evidence": "Les deux demandes peuvent se fermer à des instants distincts. Lors de la première réception une autre occasion est manquée. Les phases ont changé depuis le parcours précédent.",
+      "proposal": "Séparer les acquis persistants des circulations qui repartent et de l’échec qui réinitialise une tentative. Reprendre le calcul du prochain rendez-vous après chaque événement.",
+      "rival": "Rater une occurrence annule tout ou les deux acquisitions doivent être simultanées.",
+      "test": "Après la première réception quitter le support, vérifier l’indicateur restant et attendre une autre occurrence. Comparer avec un trajet où le premier support est quitté juste avant la réception.",
+      "status": "narrow",
+      "assessment": "La persistance est étayée sur les parcours fournis. L’ordre choisi ne prouve pas que toute autre priorité soit impossible.",
+      "principle": "Apprendre la portée d’un échec ou d’un succès local. Conserver les engagements déjà satisfaits et réestimer la phase des besoins restants."
+    }
+  ],
+  "probes": [
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          12,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Avec un tour de moins le rendez-vous attendu au dix-huitième tour devrait manquer."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          12,
+          2,
+          3,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Un court dégagement réversible avant la réception devrait permettre le même rendez-vous si la voie est sûre."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          5,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Retirer les deux pas opposés devrait changer la phase de la traversée malgré la même position retrouvée."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          24,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Un départ anticipé du premier support devrait laisser une demande ou une échéance manquante."
+    }
+  ],
+  "trialInference": "Un tour de moins au troisième parcours échoue. Un dégagement suivi d’un retour de même durée y réussit. La petite boucle avant le franchissement du quatrième parcours et la dernière attente sur le premier support du sixième ne disparaissent pas sans perte dans les suites testées. Leur coût en temps a une valeur indépendante de la distance parcourue."
+}
