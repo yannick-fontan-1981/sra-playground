@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49u.** 21 dossiers sur 50 ont leur parcours autonome en trois vues, soit 139 des 330 niveaux. Vérification étendue du graphe des glissades en cours. Suite, fermetures par réflexion dans AR25.
+**Reprise U49u2.** Les 21 premiers dossiers qualifiés couvrent 139 niveaux. Contrôle du graphe AS66 terminé, exploitation du repère de réflexion en cours pour AR25.
 
 ## Où s'arrête le programme initial
 
@@ -2350,3 +2350,11 @@ Le [dossier AS66](distillation/cases/AS66.json) donne à GSA des hypothèses de 
 [Épreuve autonome](evidence/U49u-slides.json.gz) depuis le début. Le témoin atteint 2/9 en 136 gestes. Le pilote avec modélisation active franchit les neuf niveaux en 66 gestes dans chaque vue, avec 3, 3, 7, 4, 10, 8, 7, 9 et 15 commandes. 334 gestes rejoués, 4,64 s de processeur natif actif. Les 66 glissements et les 49 premiers mouvements adverses attendus concordent. Les 13 commandes sans translation, 19 traversées de bord et 5 changements effectifs de couleur sont conservés. Au dernier niveau, la première occupation est créée au geste 7, abandonnée au geste 11 et rétablie au 15 après installation de l’autre mobile.
 
 Les [264 autres commandes](evidence/U49u-other.json.gz) ont mis en évidence une erreur de dessin lors des 18 collisions. Le porteur reste devant le danger. Après correction, le [second contrôle](evidence/U49u-check.json.gz) concorde sur les états et trajectoires, y compris les 66 remises à zéro. Chaque intervention a été annulée par Undo et la vue d’origine retrouvée. Un contrôle plus étendu a ensuite mis en défaut l’ordre des mises à jour de deux corps, à pose finale identique. Le modèle confronte désormais l’ordre inverse à toute la séquence visible, y compris avant une restauration. Le test unitaire utilise un autre agencement. Reproduction des interventions par `node scripts/unified/glide-contrasts.mjs AS66`.
+
+## U49u2 · Parcourir les choix accessibles au-delà des solutions
+
+Le [contrôle du graphe](evidence/U49u-graph.json.gz) de glissement suit un arbre de préfixes calculés, en restaurant le parent par Undo ou en le reconstruisant après un crédit. Reproduction hors score par `node scripts/unified/glide-graph.mjs AS66`. Une expérience préalable de 14 commandes a permis de départager deux ordres de mise à jour au niveau 4. Elle est comptée à part. Aucun résultat de cette expérience n’est fourni au pilote autonome.
+
+Dans les neuf scènes natives, les quatre flèches ont été éprouvées à chacun des **4 645 états symboliques accessibles avant crédit**, soit 18 580 transitions et 130 049 images d’étapes physiques. Aucune divergence sur les signatures de cellules mobiles, les états retenus, la longueur des séquences et les crédits. On observe 18 503 Undo vérifiés et 77 reconstructions après passage de niveau. Les 1 395 collisions comprennent 160 contacts avant la moindre fuite. 757 situations d’arrivée sur un siège de type incompatible sont distinguées. Cette vérification porte sur le graphe proposé après étalonnage et sur les rôles visibles, sans prétention d’identifier tous les états internes donnant la même image.
+
+Le graphe donne une prédiction réfutable sur la nécessité des moyens. Si une flèche doit toujours déplacer au moins un porteur, le minimum total passe de 66 à 67 gestes, avec un geste de plus au niveau 8. Si chaque occupation compatible doit être maintenue une fois obtenue, le niveau 9 n’a plus de chemin dans le graphe. Cette seconde restriction est donc incompatible avec la résolution.
