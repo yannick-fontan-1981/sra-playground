@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U28.** Les retraits sur SS05 et les cinq partitions de la mémoire sont vérifiés. Tester les prédictions sans expérience locale, puis relier l’analogie au journal commun. Vérifier les deux séries complètes U27 sur 1bf094d9e.
+**Reprise U29.** Mémoire et contrôles de fréquence disponibles. U30 mettra à jour les attentes avec les essais locaux. U31 doit mesurer séparément l’effet sur l’action. Réconcilier les campagnes U27 dès leur clôture.
 
 ## Critères
 
@@ -340,3 +340,20 @@ node scripts/unified/partition.mjs
 ```
 
 Cette séparation porte sur la nouvelle mémoire. Le pilote historique conserve ses propres connaissances préalables et son exclusion par pli. Seul un test indépendant de ce pilote peut revendiquer ici une partition aussi stricte pour tout le processus.
+
+## U29 · Le contrôle par fréquence remet en cause l'analogie
+
+Le [moteur d'analogie](../../src/gsa/analogy.mjs) utilise la mémoire relationnelle existante. Il instancie des rôles locaux pour la cible et l'intervention. Il compare aussi les propriétés visibles par distance sur des classes discrètes. Chaque univers contribue au plus une voix par motif. Les égalités de distance restent incluses. Une observation discordante se conserve comme telle. Le [test indépendant](../../scripts/unified/transfer.mjs) produit l'attente avant de lire le retour, sans mettre à jour le prédicteur, même après le premier geste.
+
+[Scores de Brier](evidence/U29-predictions.json) par univers puis moyenne entre univers. Plus bas est meilleur. Le témoin neutre vaut 0,25. « Fréquence » utilise les autres jeux par famille de geste. « Relation » utilise les affectations exactes. « Proches » utilise les ressemblances avec indication des différences. « Combiné » donne plus de poids à la relation quand son nombre de témoins croît. « Mélangé » permute 16 fois les retours entre exemples de même famille de geste avant de recalculer le combiné.
+
+| Tâche | Essais | Univers | Fréquence | Relation | Proches | Combiné | Mélangé |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Changement au premier geste | 138 | 138 | 0,2066 | 0,2242 | 0,2093 | 0,2186 | 0,2152 |
+| Local au premier clic initial | 30 | 30 | 0,1147 | 0,1177 | 0,1244 | 0,1152 | 0,1268 |
+| Distant au premier clic initial | 30 | 30 | 0,2291 | 0,2307 | 0,2222 | 0,2238 | 0,2324 |
+| Changement, série entière | 1 334 | 138 | 0,2153 | 0,2327 | 0,2219 | 0,2257 | 0,2248 |
+| Local, série entière | 609 | 109 | 0,1153 | 0,1281 | 0,1183 | 0,1166 | 0,1230 |
+| Distant, série entière | 609 | 109 | 0,2247 | 0,2304 | 0,2226 | 0,2231 | 0,2344 |
+
+Seuls 30 jeux commencent ici par un clic. Le premier retour local positif ne survient que dans quatre d'entre eux. Prédire une absence systématique y réussit aussi souvent que le combiné. Sur la série distante, le combiné améliore la fréquence sur 55 jeux et la détériore sur 54, avec trois groupes favorables sur cinq. Sur le changement général, les cinq groupes sont défavorables au combiné. Les différences sont descriptives et ne justifient aucune substitution générale. Priorité à l'épreuve locale et à la comparaison avec et sans apport d'expérience. Cette étude ne change aucune commande du pilote. Pour réévaluer les [observations appariées](evidence/U29-predictions.json.gz), exécuter `node scripts/unified/transfer.mjs`.
