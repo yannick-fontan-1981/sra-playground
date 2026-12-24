@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59u.** Pilote complet vérifié sur 138 jeux en U59r. La série access et les deux panneaux de U59u sont lancés à la révision 83c0c2551. Comparer le candidat aux 52 fins et 386 niveaux déjà établis.
+**Reprise U59v.** Vérifier les deux vues de U59u et lancer l’expérience externe à partir du premier commit de barrier-assay. Dernière qualification native complète U59r, 52 jeux et 386 niveaux.
 
 ## Relancer le pilote
 
@@ -1524,3 +1524,13 @@ La [révision 0da9eb900](https://github.com/yannick-fontan-1981/sra-playground/c
 L’[audit des décisions](evidence/U59r-native-operations.json) retrouve 56 contrats sur 443, dont 49 avant l’action et sept seulement au retour. D02, C05 et K01 passent au stade de la décision, avec respectivement 47, 94 et 73 appels avant arbitrage. 58 opérations appartenant à 14 des 57 modules sont observées. Les trois contrats ont ainsi changé de rôle sans augmenter le total des contrats rencontrés.
 
 Dans les [journaux](evidence/U59r-learning-receipts.json.gz), le [contrôle de la connaissance](evidence/U59r-learning.json) relève 7 148 attentes émises par le modèle partagé, 6 592 confirmées, 208 réfutées et 348 non résolues. Le registre de réemploi du modèle recense 382 réemplois de 206 relations distinctes sur 43 jeux. Ce compteur a un périmètre plus étroit que celui des 10 627 prévisions de l’ensemble des compétences. Il ne mesure pas l’influence causale de chaque attente.
+
+### U59v · Expérience externe fixée avant observation
+
+La question est de savoir si une même perception peut conduire à des révisions causales différentes. Dans le [banc d’essai](../../scripts/unified/barrier-world.mjs), chaque disposition admet quatre lois cachées. Deux dispositifs peuvent débloquer un passage en une ou deux interventions et dans un ordre inversé. Un leurre est proche du mobile. Les quatre premières images d'une disposition sont identiques entre elles. Les couleurs, l’orientation, l’échelle, la position du dessin, les positions relatives et le côté accessible varient entre les dispositions. Le parent calcule le minimum exact et ne conserve que les tâches faisables en 27 gestes ou moins avant toute exécution du pilote. Le budget est de 36. L’agent ignore ce minimum et la loi tirée. On mesure donc aussi le coût de la découverte.
+
+**Réservation.** Le premier commit de [barrier-assay](../../scripts/unified/barrier-assay.mjs) sert de graine pour 24 nouvelles dispositions. Six autres sont réservées au développement. On écarte les équivalences de plan ou d’image initiale après symétrie, recoloration et réduction des lignes répétées, ainsi que les formes des ouvertures du panel. Les [tests](../../tests/unified/barrier-world.test.mjs) couvrent la visibilité, les effets des interventions, les bornes de distance et la séparation. Les 96 tâches sont appariées par disposition. Elles ne constituent pas 96 familles indépendantes, et a fortiori aucun jeu ARC supplémentaire.
+
+**Contrastes.** Six politiques dans chaque situation, soit 576 parties. Dans l'ordre, U59t, le mécanisme d’accès sans persistance ni complétude, puis le croisement sans les deux inférences, L03 seule, J08 seule et les deux. Chaque pilote est neuf, avec banques vides. Le contrôle reconstruit chaque image, vérifie les décisions jusqu'à la première divergence observable incluse, l'absence de commande enseignée et le coût. L’[audit](../../scripts/unified/access-audit.mjs) distingue propositions, réponses, prévisions et connaissances réellement rappelées en s'assurant pour chaque réemploi que la preuve existait avant sa consultation.
+
+Sur la première disposition de construction, trois réussites et un échec. Après une tentative sans effet, une modification du contexte peut rendre la même tentative utile. Il faut éprouver cette hypothèse sur des dispositions différentes de l’essai de départ. Autre risque distinct à surveiller dans le panel, l’accès au mécanisme de raisonnement peut être empêché en amont par une mauvaise identification du repère.
