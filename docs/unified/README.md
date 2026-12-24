@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59a.** Former une banque d’épisodes à partir de parties neuves sans les huit banques et sans enseignant, puis mesurer sa valeur hors du groupe source. Achever en parallèle les vues et les retraits enregistrés de U57–U58.
+**Reprise U59a.** Laisser l’observateur de 2d68d8645 recueillir les épisodes dans les 138 parties sans banque, vérifier leur provenance, puis comparer les transferts avec et sans variation. Les vues U58 et les retraits U58b se poursuivent.
 
 ## Critères
 
@@ -1009,3 +1009,18 @@ L’[observateur](../../src/gsa/episode-memory.mjs) reçoit la même image et la
 Les positions et commandes initiales restent dans les reçus pour l’audit. La transmission reprend le compilateur d’analogie structurelle. Les rôles sont renommés, les positions relatives au porteur et la direction signée. S’il observe uniquement des situations d’un axe, le compilateur peut conserver cette restriction. Les [tests](../../tests/unified/episode-memory.test.mjs) incluent le retrait de la variation, des objets dupliqués, plusieurs tailles, quatre directions et le défaut de chronologie. 338 tests, 35 témoins de continuité et typage vérifiés.
 
 **Protocole de qualification.** Exécuter `counted-nobanks-recording` en natif sur les 138 jeux, avec les deux corrections visuelles de U58 et les huit banques vides. Les suggestions humaines, SIC et LLM sont désactivées. Le retour est enregistré avant tout ajustement d’une banque. Reconstituer la bibliothèque hors du pli de chaque destinataire et de ses équivalents, en conservant les expériences éligibles même quand la partie source échoue. Comparer à la banque vide, aux souvenirs compilés antérieurs et au retrait des variations d’axe. Les univers qui ont motivé la conception sont connus. Un transfert entre deux de ces univers ne fournit pas une estimation aveugle sur des familles inédites.
+
+### U57h · Quelle connaissance change réellement l’issue ?
+
+Les [160 essais autonomes](evidence/U57h-controls.json.gz) de `afec67eb1` portent sur les huit bénéficiaires des banques U56f, en natif et en vue combinée. La [décomposition](evidence/U57h-controls.json) oppose notamment une autorisation des méthodes à probabilité neutre (`defaultopen`) à leur autorisation par les lois filtrées (`lawsalone`). Les essais isolent aussi chaque banque de la branche AN face au complément. La [synthèse](evidence/U57h-controls-effects.json) décrit pour chaque bras les niveaux, gestes et l’indice du premier parcours physique identique dans la comparaison, à partir de zéro.
+
+| Jeux | Niveaux natifs sans banque → avec | Observation décisive |
+|---|---|---|
+| SEQN, GRAV, THER | 0 → 6, 0 → 6, 1 → 6 | La simple autorisation reproduit les trois parcours complets en 47, 39 et 25 gestes. Les 333 consultations du témoin neutre renvoient 0,5. |
+| ELAS, RECR | 0 → 1 chacun | La table d’effets seule suffit au gain. RECR a deux parcours différents de 93 gestes. |
+| LS19, LS20 | 2 → 3 chacun | Les relations seules suffisent. Leur suppression annule le gain. Le parcours de LS19 varie aussi avec la mémoire de buts. |
+| SKBN | 2 → 6 | Les épisodes seuls reproduisent les 116 gestes gagnants. Leur retrait laisse 2 niveaux en 111 gestes, la banque vide en 112. |
+
+Les mêmes conclusions de score valent dans la vue combinée sauf GRAV qui plafonne à 5 et SKBN qui reste à 2 dans tous les bras. Ces essais précèdent les deux corrections de U58. Sur ces jeux et ces retraits, aucune interaction en niveaux. On ne peut attribuer les trois premières victoires aux probabilités apprises. Cette sélection ne suffit pas à conclure que les autres mémoires n’aident nulle part.
+
+[Rejeu](evidence/U57h-controls-replay.json.gz) de 14 689 gestes, 3 348 sur les 39 trajectoires distinctes. Durée cumulée 2 567,956 s et CPU 2 847,879 s. Vérifier avec `node scripts/unified/dependence-tests.mjs inheritance --replay`. Les journaux sont contrôlés sans enseignement actif.
