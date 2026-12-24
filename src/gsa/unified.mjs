@@ -40,6 +40,9 @@ export function configuration(mode) {
   const presets = {
     passages:{...layers,charts:directed},
     discoveries:{...layers,charts:exits},
+    translated:{...layers,charts:{...exits,translations:true}},
+    alternative:{...layers,charts:{...exits,relax:true}},
+    alternateframes:{...layers,charts:{...exits,relax:true,translations:true}},
     localwalk:{...layers,charts:{...exits,episodes:false,similarity:false}},
     witnesswalk:{...layers,charts:{...exits,similarity:false}},
     inferredwalk:{...layers,charts:{...exits,episodes:false}},

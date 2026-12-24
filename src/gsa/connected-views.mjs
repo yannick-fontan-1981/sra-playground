@@ -113,11 +113,11 @@ function predictions(run,entries,rooms,options){
   }
   return {specific,byType};
 }
-function routes(atlas,b,run){
+function routes(atlas,b,run,relax=false){
   const {rooms,current,model,options,records,stops}=atlas;
   const {pitch,width,target}=model;
   const {laws}=atlas;
-  if(laws)laws.update(run);
+  if(laws&&!relax)laws.update(run);
   const {specific,byType}=laws?{}:predictions(run,records,rooms,options);
   const {zone,position}=current;
   const queue=new Map([[site(zone,position),{zone,position,path:[]}]]);
@@ -132,7 +132,7 @@ function routes(atlas,b,run){
       const edge=site(node.zone,node.position)+'/'+d;
       if(stops.has(edge))continue;
       let transition;
-      if(laws)transition=laws.successor(node.zone,node.position,adjacent,d);
+      if(laws)transition=laws.successor(node.zone,node.position,adjacent,d,relax);
       else if(room.cells.has(adjacent)){
         const mark=label(node.zone,room,adjacent);
         const previous=sole(specific,site(node.zone,adjacent)+'/ACTION'+d);
@@ -144,7 +144,8 @@ function routes(atlas,b,run){
       }
       if(!transition)continue;
       const {at:p,zone:z,rule}=transition;
-      if(p!==node.position&&(p%width)-(node.position%width)!==pitch*dx)continue;
+      const edgeAt=transition.departure??p;
+      if(edgeAt!==node.position&&(edgeAt%width)-(node.position%width)!==pitch*dx)continue;
       const path=node.path.concat({d,...transition});
       const id=site(z,p);
       if(!queue.has(id))queue.set(id,{zone:z,position:p,path});
@@ -157,6 +158,10 @@ function routes(atlas,b,run){
         if(!probe||price<probe.price)probe={path,complete:false,price,analogy};
       }
     }
+  }
+  if(!probe&&options.relax&&!relax&&laws){
+    const revision=routes(atlas,b,run,true);
+    if(revision)return {...revision,relax:true};
   }
   return probe;
 }
@@ -199,6 +204,7 @@ export class ConnectedViews {
       evidence:this.records.map(q=>q.ref),complete,route:path,
       ...(this.laws?{constraints:this.laws.constraints()}:{}),
       ...(route.analogy?{analogy:route.analogy}:{}),
+      ...(route.relax?{revision:'alternative-approach'}:{}),
     };
     this.proposed=inference;
     return {condition,rule:complete?'chart-route':'chart-test',support:1+Number(complete)+Math.min(3,this.records.length),
@@ -251,23 +257,38 @@ export class ConnectedViews {
       this.stops.add(site(from,position)+'/'+d);
       return {from,to,stationary:true};
     }
-    if((!still&&next.at-position!==pitch*(dx+dy*width))||!this.rooms[from].cells.has(next.at)){
-      this.invalid=true;
-      return {lost:true};
+    let departure=next.at;
+    const adjacent=position+pitch*(dx+dy*width);
+    if((!still&&departure!==adjacent)||!this.rooms[from].cells.has(departure)){
+      // Consider transport only across different scenes and between
+      // two marked sites. Ambiguous origins are insufficient evidence.
+      const sites=[position,adjacent].filter(p=>label(from,this.rooms[from],p));
+      if(!this.options.translations||from===to||!next.cells.get(next.at)||sites.length!==1){
+        this.invalid=true;
+        return {lost:true};
+      }
+      departure=sites[0];
     }
-    const marked=!!label(from,this.rooms[from],next.at);
-    this.entered.add(site(from,next.at));
+    const onSite=departure===position,offset=next.at-departure;
+    const marked=!!label(from,this.rooms[from],departure);
+    this.entered.add(site(from,departure));
     const typed=marked||from!==to;
     let claim;
     if(typed){
       const k=this.world.knowledge;
-      claim=k.expect({scope:this.world.scope,subject:{from,site:next.at},relation:'enters-context',
+      claim=k.expect({scope:this.world.scope,subject:{from,site:departure},relation:'enters-context',
         object:vote?.first.zone??to,when:{direction:d},alternative:'unchanged scenery or another context'});
       k.justify(claim,to===(vote?.first.zone??to),{kind:'change-of-view',ref,source});
-      this.records.push({from,to,position:next.at,d,ref,claim});
-      this.laws?.record(from,next.at,d,to,still,ref);
+      if(this.options.translations&&from!==to){
+        const predicted=vote?.first.offset??offset;
+        const spatial=k.expect({scope:this.world.scope,subject:{from,site:departure},relation:'change-of-coordinates',
+          object:predicted,when:{direction:d,to},alternative:'destination changes the landing point'});
+        k.justify(spatial,predicted===offset,{kind:'observed-displacement',ref,source});
+      }
+      this.records.push({from,to,position:departure,d,ref,claim});
+      this.laws?.record(from,departure,d,to,onSite,ref,next.at);
     }
-    return {from,to,position:next.at,marked,...(still?{reverse:true}:{}),...(typed?{claim}:{}),
+    return {from,to,position:next.at,marked,...(onSite?{reverse:true}:{}),...(offset?{departure,offset}:{}),...(typed?{claim}:{}),
       ...(vote?{predicted:vote.first.zone,correct:vote.first.zone===to&&vote.first.at===next.at}:{})};
   }
 }

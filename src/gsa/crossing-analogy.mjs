@@ -16,24 +16,24 @@ export class Crossings {
     if(!label||!entry?.label)return;
     return {entry:entry.label,exit:label,delta:p-entry.position,source:entry.source};
   }
-  observe(from,p,to,source){
+  observe(from,p,to,source,landing=p){
     if(from===to)return;
     const previous=this.last;
     if(previous&&previous.to===from){
-      previous.back=previous.from===to&&previous.p===p;
+      previous.back=previous.from===to&&previous.landing===p&&previous.p===landing;
       previous.finish=source;
     }
     const context=this.bind(from,p);
     this.last=undefined;
     if(!this.arrivals.has(from))this.arrivals.set(from,null);
-    const landing=mark(this.rooms,to,p);
+    const arrival=mark(this.rooms,to,landing);
     // A later entrance to the same view can release a previously
     // disconnected component. Keep the first origin on return.
     const earlier=this.arrivals.get(to);
-    if(!this.arrivals.has(to)||earlier&&earlier.from===from&&earlier.position!==p){
-      this.arrivals.set(to,{position:p,label:landing,source,from});
+    if(!this.arrivals.has(to)||earlier&&earlier.from===from&&earlier.position!==landing){
+      this.arrivals.set(to,{position:landing,label:arrival,source,from});
       if(context){
-        const record={from,to,p,source,context};
+        const record={from,to,p,source,context,landing};
         this.samples.push(record);
         this.last=record;
       }

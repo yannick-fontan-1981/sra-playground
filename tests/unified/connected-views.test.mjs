@@ -180,3 +180,28 @@ test('a second ingress can expose a different part of an already discovered view
   assert.equal(match.context.delta,2);
   assert.equal(match.weight,2/3);
 });
+test('transport retains an observed offset across instances and inverts it for untried returns',()=>{
+  const rooms=[{cells:new Map([[12,'entry'],[18,'entry'],[23,'entry']])},
+    {cells:new Map([[11,'leave'],[17,'leave'],[19,'other']])}];
+  const laws=new PassageLaws(rooms,{...options,directional:true,stationary:true,translations:true});
+  laws.record(0,12,4,1,false,'first',11);
+  const run=session();
+  laws.update(run);
+  assert.equal(laws.successor(0,22,23,4),undefined);
+  assert.deepEqual(laws.successor(0,11,12,4),{zone:1,rule:'witness',offset:-1,at:11,departure:12});
+  assert.deepEqual(laws.successor(0,17,18,4),{zone:1,rule:'role',offset:-1,at:17,departure:18});
+  assert.deepEqual(laws.successor(1,11,10,3),{zone:0,rule:'converse',offset:1,at:12,departure:11,reverse:true});
+  assert.deepEqual(laws.successor(1,19,17,3),{zone:0,rule:'converse',offset:1,at:18,departure:17});
+  assert.equal(laws.successor(1,19,17,2),undefined);
+  assert.deepEqual(laws.successor(1,19,17,2,true),{zone:0,rule:'converse',offset:1,at:18,departure:17});
+});
+test('a blocked approach remains ineligible even during a broader second search',()=>{
+  const m=new PassageLaws([{cells:new Map([[1,'alpha']])},{cells:new Map([[1,'beta']])}],
+    {...options,directional:true,stationary:true,relax:true});
+  m.record(0,1,4,1,false,'start');
+  m.evidence(0,1,2,false);
+  m.update(session());
+  assert.equal(m.successor(0,3,1,2,true),undefined);
+  assert.equal(m.successor(0,2,1,3),undefined);
+  assert.deepEqual(m.successor(0,2,1,3,true),{zone:1,rule:'role',at:1});
+});

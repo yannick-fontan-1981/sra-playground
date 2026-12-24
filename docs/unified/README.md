@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59r.** Geler le pilote de découverte. Contrôler les 26 essais de retrait puis les 138 jeux sur les mêmes données que U59j. Conserver 51/380 comme référence jusqu’au rejeu du panel.
+**Reprise U59s.** Conserver les trois ouvertures de développement séparées du futur tirage. Traiter la composition de deux déplacements qui s’annulent. Le témoin natif du panel reste U59j.
 
 ## Relancer le pilote
 
@@ -1372,3 +1372,23 @@ La première tentative garde la première entrée de chaque lieu et atteint quat
 Le [protocole](../../scripts/unified/treatments.mjs) de la série `discoveries` fixe les contrôles avant leur exécution. Treize politiques en vue native et sur la vue tournée et recolorée. Trois interactions entre le transfert des conditions et les préférences de détour, entre les projections D02 et C05, puis entre les conditions d’entrée et les retours immobiles. Les trois témoins supplémentaires retirent la navigation, la portée locale des réfutations ou la proposition de réciprocité. Le même jeu a servi au développement. Les deux vues ne sont donc pas deux univers indépendants.
 
 Enfin comparer le coût et la cohérence des preuves réutilisées sur les 138 jeux avec [match-panel](../../scripts/unified/match-panel.mjs). La comparaison des coûts de deux campagnes de révisions différentes complète les six contrôles à code identique de U59o.
+
+### U59j · Historique vérifié par jeu
+
+Le [tableau des 138 jeux](evidence/U59j-history.csv) rapproche les quatre configurations de départ et 24 qualifications natives. La [reconstruction](../../scripts/unified/milestones.mjs) contrôle le tableau AN753, les parties, les rejoueurs et les chronologies. Chaque colonne conserve l’intégralité d’une campagne, échecs compris. Les colonnes de coût isolent les niveaux communs pour que les niveaux débloqués ne masquent pas le coût d’un même objectif.
+
+La [synthèse](evidence/U59j-history.json) distingue 51 fins, 24 progressions partielles et 63 jeux sans premier passage. Les régressions intermédiaires sur SELE en U56b et ELAS en U59f sont toutes deux récupérées en U59j. Aucun des 138 scores finaux n’est inférieur à celui d’une autre colonne U de cette sélection. Les gestes des passages communs diminuent sur huit jeux, dont 13 niveaux plus courts. Les 61 trajectoires modifiées par rapport à AN753 comprennent également des échecs.
+
+### U59s · Peut-on conserver la carte quand les coordonnées changent ?
+
+Le [générateur extérieur](../../scripts/unified/space-trials.mjs) construit des régions séparées. Seule la dernière région permet de réunir deux composantes de la première. Le sens, les couleurs, la taille de la grille et la disposition varient. Pour chaque carte, quatre lois présentent exactement les mêmes pixels et commandes au départ. Elles croisent la possibilité d’une entrée latérale et un décalage à la traversée. La recherche exhaustive de l’évaluateur retient seulement des scénarios où les quatre lois permettent une solution en au plus 32 commandes. La politique reçoit 64 gestes et n’a accès ni au graphe, ni aux longueurs, ni aux tirages, ni aux banques ARC. Les outils de génération ne sont pas importés par le processus de décision.
+
+Sur trois dispositions de **développement**, le [témoin](evidence/U59s-dev.json) obtient 5/12 en 578 gestes. Aucun des six cas avec décalage ne passe. La [révision](evidence/U59s-revision.json) donne 11/12 en 327 gestes. La proposition de transport distingue le site d’entrée de celui d’arrivée. D02 rappelle le déplacement et C05 peut proposer de l’appliquer à une autre occurrence ou d’en inverser le signe. Lorsqu’aucun itinéraire ni aucune expérience ne restent accessibles, le modèle peut aussi éprouver une approche moins restrictive encore compatible avec les preuves. Les deux modifications sont conjointes à ce stade.
+
+Les [premiers reçus](evidence/U59s-dev.json.gz) et ceux de la [révision](evidence/U59s-revision.json.gz) proviennent de versions de développement identifiées par empreinte avant le commit. Le [contrôle](../../scripts/unified/space-assay.mjs) rejoue chaque commande et impose l’identité des décisions entre lois jusqu’à divergence des observations, soit 172 puis 171 vérifications. La dernière erreur survient lorsqu’une entrée latérale et une translation s’annulent. Une coordonnée inchangée a été interprétée comme une activation sur place. La correction et les retraits requièrent un nouveau tirage.
+
+```sh
+node scripts/unified/milestones.mjs
+node scripts/unified/space-assay.mjs --verify U59s-dev
+node scripts/unified/space-assay.mjs --verify U59s-revision
+```
