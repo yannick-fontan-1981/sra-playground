@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U58d.** Mesurer séparément la continuité d’un contour, les bandes d’interface et leur combinaison. Les pilotes historiques restent disponibles. Étudier le transfert d’épisodes autonomes présents dans les retours graphiques.
+**Reprise U58d.** Vérifier l’effet du contenu des épisodes indépendamment des exemples historiques. Poursuivre la réévaluation des retraits et de toutes les vues. Conserver la référence U57e tant que le nouveau pilote n’a pas été qualifié partout.
 
 ## Critères
 
@@ -993,3 +993,7 @@ Les trois trajectoires natives sont inchangées. Le traitement transformé les r
 Au sixième niveau de GRAV transformé, le geste 35 provoque un rejet. Toutes les positions annoncées sont visibles. Une pièce et le premier pixel du bord ont la même couleur. Le [lecteur historique](../../src/gsa/semantic-relations.mjs) ne retrouve plus le rectangle. Le diagnostic de raisonnement attribué au symptôme de prévision doit donc être réexaminé. Le [lecteur alternatif](../../src/gsa/semantic-policy.mjs) teste le prolongement du bord complet et exige des côtés cohérents, un pas stable ainsi que les mêmes obstacles. Il lit la nouvelle image sans recevoir les positions prédites. Le contrôle vérifie la prévision pour la même image publique après le même geste.
 
 Trois témoins face à `generated` isolent l’effet. `compartments` active les bandes, `edged` la continuité du cadre, `stableframe` les deux. Les [tests géométriques](../../tests/unified/frames.test.mjs) emploient des dispositions rectangulaires, des changements de palette, huit orientations et trois échelles. Les 335 tests et les 35 essais de continuité passent. La déclaration de type a été complétée pour le nouveau paramètre.
+
+### U58d · Localisation du défaut par retrait
+
+Les [huit parties](evidence/U58d-controls.json.gz) de `726df6490` donnent 6/6 en 39 gestes dans les quatre bras natifs. En vue combinée les deux bras sans continuité du cadre restent à 5/6 en 44 gestes. Les deux avec continuité donnent 6/6 en 39 gestes. [Interaction nulle](evidence/U58d-controls.json) entre les corrections sur GRAV. Le [contrôle du geste 35](evidence/U58d-controls-repair.json) certifie les mêmes 35 gestes et les mêmes images jusqu’au point de divergence du diagnostic. Les huit positions sont bien prévues. Le contrôle identifie ainsi un défaut perceptif que le seul diagnostic de prévision rangeait dans le raisonnement. Il s’agit d’une correction écrite, pas d’une capacité générale du moteur à corriger ses lecteurs. Durée cumulée 142,825 s, CPU 102,532 s. Les [322 gestes](evidence/U58d-controls-replay.json.gz) en représentent 122 après dédoublonnage. Refaire le test avec `node scripts/unified/boundaries.mjs --replay`.
