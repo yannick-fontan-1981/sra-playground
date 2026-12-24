@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59j.** Les contrôles croisés et leurs répétitions indépendantes sont vérifiés. Les expériences de navigation restent distinctes de ce bilan. Poursuivre l’évaluation visuelle et les retraits de mémoire.
+**Reprise U59o.** Le témoin de calibration et le réemploi des correspondances sont entièrement mesurés. Étendre la qualification à la navigation et contrôler le coût de ses réussites à niveaux communs.
 
 ## Relancer le pilote
 
@@ -1465,3 +1465,22 @@ Pour chaque couple, les nombres indiquent les niveaux franchis sans les deux fon
 [Résultat](evidence/U59j-controls-effects.json) sur cet ensemble sélectionné pour l’attribution des gains. Les dix premières fins exigent les deux fonctions dans les deux vues au budget fixé. Cela représente **dix des onze nouvelles fins natives** par rapport à AN753. PORT était déjà acquis et son interaction vaut +3 seulement sous transformation. DIM3 reste incomplet à six niveaux sur huit. Une telle sélection ne mesure pas la fréquence de la coopération dans un univers tiré au hasard.
 
 Les [96 parties](evidence/U59j-controls.json.gz) représentent 16 449 gestes et 5 876,744 s CPU. Le [rejeu](evidence/U59j-controls-replay.json.gz) exécute 13 355 gestes sur 73 trajectoires après dédoublonnage strict. La [réplication](evidence/U59j-replication.json) compare les 12 traitements complets de chaque vue à leurs exécutions sur les 138 jeux. Les 3 032 gestes natifs et 3 039 transformés, les décisions, les révisions et les simulations concordent.
+
+### U59n · Une prévision mieux calibrée suffit-elle à améliorer une décision ?
+
+Les [60 exécutions](evidence/U59n-beliefs.json.gz) de la [révision 1533b93fc](https://github.com/yannick-fontan-1981/sra-playground/commit/1533b93fc204d85a2a081b8a736aa9cdf6dfb2ad) comparent les quatre traitements sur les quinze mêmes jeux. Les observations ont bien déclenché K06. La [comparaison](evidence/U59n-beliefs.json) couvre 6 324 commandes pour 4 141,872 s CPU. Après dédoublonnage, 2 404 commandes sont [rejouées](evidence/U59n-beliefs-replay.json.gz).
+
+| Poids | Prévisions mesurées | Score de Brier | Score neutre apparié | Jeux au trajet modifié |
+|---|---:|---:|---:|---:|
+| Actualisés | 97 | 0,1648 | 0,1738 | Référence |
+| Équiprobables | 97 | 0,1738 | 0,1738 | 0 |
+| Préférence pour la règle large | 98 | 0,1529 | 0,1731 | 4 |
+| Préférence pour la règle spécifique | 94 | 0,2213 | 0,1722 | 3 |
+
+[Constat](evidence/U59n-beliefs-effects.json) identique pour les résultats de chaque bras, 1 fin sur 15, 18 niveaux sur 101, 1 581 gestes. Le score de Brier est préférable quand il diminue. Les deux premiers bras évaluent les mêmes trajets. L’actualisation améliore légèrement la prévision face au poids neutre, sans modifier les décisions observées. Les deux préférences fixes changent les premières commandes sur des observations identiques, puis les suites divergent. Il faut alors comparer chaque score au témoin neutre des mêmes observations. Aucun gain de résolution ne peut être attribué à cette actualisation dans ce contrôle.
+
+### U59o · Réemploi des correspondances sur le panel complet
+
+La [campagne native](evidence/U59oall-native.json) finit 51 jeux, franchit 380 niveaux et conserve les [14 252 gestes](evidence/U59oall-native-runs.json.gz), [rejoués](evidence/U59oall-native-replay.json.gz). La [comparaison appariée](evidence/U59o-transfer.json) avec U59j retrouve les 138 trajectoires et les mêmes représentations et décisions après suppression des seuls compteurs et justificatifs du réemploi. Q02 est réellement exécuté 159 fois au lieu de 5 693. Les 5 534 réutilisations incluent 4 952 renommages. Elles concernent 80 jeux, dont 75 avec renommage. Tous les cas de réutilisation ici sont des correspondances univoques.
+
+Le CPU total des décisions passe de 5 456,338 à 4 511,208 secondes, soit 945,130 secondes de moins (17,3 %). Même en retirant les deux cas choisis lors du développement, la différence est de 369,241 secondes sur 136 jeux. Les deux campagnes correspondent à des révisions et charges différentes. Les retraits à version identique sur deux jeux isolent mieux le coût de l’opération. Les [journaux](evidence/U59o-learning-receipts.json.gz), leur [audit chronologique](evidence/U59o-learning.json) et le [détail par contrat](evidence/U59oall-native-operations.json) conservent les éléments pour refaire le contrôle.
