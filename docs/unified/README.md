@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49t.** 20 dossiers sur 50 ont désormais leur qualification séparée en trois vues sur 130 niveaux. Prochaine cible, glissements collectifs et peinture en transit dans AS66. Le contrôle collectif reste à faire.
+**Reprise U49u.** 21 dossiers sur 50 ont leur parcours autonome en trois vues, soit 139 des 330 niveaux. Vérification étendue du graphe des glissades en cours. Suite, fermetures par réflexion dans AR25.
 
 ## Où s'arrête le programme initial
 
@@ -2342,3 +2342,11 @@ Le [premier pilote](evidence/U49t-empirical.json.gz) franchit 6/6 en 240 gestes 
 | oui | oui | 67 | 7 |
 
 L’économie est de 158 gestes. Son interaction vaut −65 gestes économisés, les deux moyens évitent en partie les mêmes coûts. L’interaction est de +1 interception évitée. La baisse de coût est vérifiable, aucune victoire supplémentaire n’exige ces deux moyens dans cette expérience.
+
+## U49u · Échanger des places en poursuivant deux obligations
+
+Le [dossier AS66](distillation/cases/AS66.json) donne à GSA des hypothèses de glissement commun, couture des bords, peinture et rebond. Le modèle reconstruit le pas de la scène, les cavités, les butées, l’attache d’une touche de couleur et les corps à repère directionnel. La recherche s’effectue de pose stabilisée en pose stabilisée. Un créneau peut être préparé par une commande sans déplacement du porteur. Le contact dangereux se vérifie dès la mise à jour des corps et à chaque tour de glissement. La peinture est transmise à la suite du trajet, tandis que la condition terminale doit être satisfaite simultanément.
+
+[Épreuve autonome](evidence/U49u-slides.json.gz) depuis le début. Le témoin atteint 2/9 en 136 gestes. Le pilote avec modélisation active franchit les neuf niveaux en 66 gestes dans chaque vue, avec 3, 3, 7, 4, 10, 8, 7, 9 et 15 commandes. 334 gestes rejoués, 4,64 s de processeur natif actif. Les 66 glissements et les 49 premiers mouvements adverses attendus concordent. Les 13 commandes sans translation, 19 traversées de bord et 5 changements effectifs de couleur sont conservés. Au dernier niveau, la première occupation est créée au geste 7, abandonnée au geste 11 et rétablie au 15 après installation de l’autre mobile.
+
+Les [264 autres commandes](evidence/U49u-other.json.gz) ont mis en évidence une erreur de dessin lors des 18 collisions. Le porteur reste devant le danger. Après correction, le [second contrôle](evidence/U49u-check.json.gz) concorde sur les états et trajectoires, y compris les 66 remises à zéro. Chaque intervention a été annulée par Undo et la vue d’origine retrouvée. Un contrôle plus étendu a ensuite mis en défaut l’ordre des mises à jour de deux corps, à pose finale identique. Le modèle confronte désormais l’ordre inverse à toute la séquence visible, y compris avant une restauration. Le test unitaire utilise un autre agencement. Reproduction des interventions par `node scripts/unified/glide-contrasts.mjs AS66`.
