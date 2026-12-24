@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U32l.** L’apprentissage des clics d’une autre compétence pose C11 et C05 dans le modèle partagé. Le premier passage a retrouvé les cinq cases attendues. La mesure concerne le signal visible, indépendamment du score.
+**Reprise U59x.** Le contrôle natif après révision du contexte est terminé. Les résultats de transfert d’U32l restent à isoler du choix de commande.
 
 ## Où s'arrête le programme initial
 
@@ -1926,3 +1926,7 @@ Une famille de surfaces répétées peut porter un même signal. La [grammaire](
 C11 demande si une redistribution du signal se répète. C05 exige deux transitions consécutives observées, chacune ayant fait apparaître la marque ensuite choisie. La projection à deux pas est déposée **avant** le premier des deux gestes, pour chaque continuation prévue. Elle n'est évaluable que si la suite empruntée faisait partie de ces projections et si la seconde observation est disponible. Un crédit de niveau interrompt la mesure. Les preuves restent localisées dans le modèle et révocables. Deux confirmations sur des images encore inédites peuvent autoriser une analogie au premier clic d'une nouvelle scène, à proportions compatibles. L'échec du transfert ne réfute pas la loi d'origine.
 
 Le développement a utilisé CAVA. La relecture sur les 138 trajectoires de référence comparera l'observateur local à celui qui autorise le transfert ainsi qu'au maintien du signal précédent. Les critères sont les ensembles exacts de marques observées, les abstentions, les confirmations à deux pas et les changements d'étendue du support. Il s'agit de prévoir des signes visibles. La possibilité effective d'agir sur chaque site et son utilité pour gagner restent deux questions distinctes. L'autorité sur le clic appartient toujours au pilote initial.
+
+### U59x · Panel natif après la révision du contexte
+
+Le [résultat natif](evidence/U59x-native.json) reste de 53 jeux terminés et 391 niveaux. Les [138 trajectoires](evidence/U59x-native-runs.json.gz) et les 138 journaux de raisonnement coïncident avec U59w. Les [14 597 gestes](evidence/U59x-native-replay.json.gz) ont été rejoués. Coût CPU du pilote de 4 585,817 s. La [révision du monde](evidence/U59x-learning.json) et les [58 contrats observés](evidence/U59x-native-operations.json) restent mesurés indépendamment. Les 24 situations synthétiques supplémentaires réussies ne se traduisent donc ici par aucun gain natif.
