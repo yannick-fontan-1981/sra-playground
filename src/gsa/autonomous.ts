@@ -362,6 +362,7 @@ export class Autonomous {
     this.meetings = (world as { meetings?: Autonomous['meetings'] } | undefined)?.meetings;
     this.conduits = (world as { conduits?: Autonomous['conduits'] } | undefined)?.conduits;
     this.team.share(world);
+    this.transfer?.share(world);
     this.joint.share(world);
     this.roles.share(world);
     const options = (world as { options?: { reserve?: boolean; shareReturns?: boolean; edgeContinuity?: boolean } } | undefined)?.options;

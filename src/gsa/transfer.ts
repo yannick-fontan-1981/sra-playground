@@ -10,6 +10,7 @@ import {
 import { readPairedField, readPassageMark, type KnownPassage } from '../sic/paired-passage.ts';
 import { contact, ports, compile, type Projection } from './structural.ts';
 import { bestFirst } from './best-first.ts';
+import { reactionStudy } from './reaction-study.mjs';
 import type { Board, Prediction } from './autonomous.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 
@@ -65,11 +66,16 @@ export class Transfer {
   private route: Step[] = [];
   private backup: number;
   private chosen?: string;
+  private reactions?: ReturnType<typeof reactionStudy>;
+  share(world: unknown) {
+    this.reactions ??= reactionStudy(world);
+  }
   constructor(fold: number, analogical: boolean, backup = 0) {
     this.backup = backup;
     if (analogical) this.recall = compile(fold);
   }
   boundary() {
+    this.reactions?.boundary();
     this.chosen = undefined;
     this.layout = undefined;
     this.confirmed.clear();
@@ -197,6 +203,10 @@ export class Transfer {
       );
     // Both arms can learn a transition by a real experiment. Without a
     // projection a plan cannot silently assume a contact or cross a gap.
+    if (!this.route.length && joint && this.reactions) {
+      this.route = this.reactions.propose(field, start, b.left) ?? [];
+      this.chosen = undefined;
+    }
     if (!this.route.length) {
       this.route = solve(false) ?? [];
       if (!this.route.length && !proof) this.route = solve(true) ?? [];
@@ -222,13 +232,14 @@ export class Transfer {
     }
     const upcoming = this.route.find((s) => s.interaction);
     const projection = upcoming?.projection;
-    const procedure = this.chosen ? 'retro' : projection ? 'analog' : proof ? 'local' : 'trial';
+    const reaction = joint && this.reactions?.explanation(this.route);
+    const procedure = reaction ? 'inferred' : this.chosen ? 'retro' : projection ? 'analog' : proof ? 'local' : 'trial';
     const action_ref = 'ACTION' + (step.d + 1);
     return {
       rule: procedure + '-' + event + (step.interaction ? '-test' : '-approach'),
       cost: this.route.length,
       support: 11,
-      ...(this.chosen ? { induction: { kind: 'backup', cause: this.chosen } } : {}),
+      ...(reaction ? { induction: { reaction } } : this.chosen ? { induction: { kind: 'backup', cause: this.chosen } } : {}),
       command: { action_ref, data: {} },
       ...(projection
         ? { analogy: { ...projection, effect: event, distance: this.route.indexOf(upcoming!) + 1 } }
@@ -247,6 +258,8 @@ export class Transfer {
         this.layout = seen;
         const actual = pose(seen, step.after.seen);
         const ok = signature(actual) === signature(step.after);
+        if (joint && step.interaction && 'player' in seen)
+          this.reactions?.observe(start, step.d, actual, field, step.after, b.o.observation_ref, next.o.observation_ref);
         if (!ok) {
           this.rejected.add(signature(start) + '/' + step.d);
           if (step.interaction) {

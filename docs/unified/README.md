@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59j.** Rejouer les panels de fiabilité et les contrôles d’échelle. Conserver la série externe de c940ccd10 comme témoin gelé. Examiner hors qualification comment une contradiction pourrait faire réviser la mécanique de contact.
+**Reprise U59k.** Tester d’abord la révision mécanique sur les quatre scènes de développement, puis figer de nouveaux cas indépendants. U59j reste le candidat ARC en cours de qualification. Ne pas utiliser les résultats de U59d pour adapter son pilote.
 
 ## Critères
 
@@ -1187,3 +1187,13 @@ Le premier contrôle des caractéristiques confondait les axes de l’écran et 
 La [permutation affine de couleurs](evidence/U58-palette.json) donne 51 jeux et 380 niveaux en [14 229 gestes](evidence/U58-palette-runs.json.gz) [rejoués](evidence/U58-palette-replay.json.gz). Elle conserve 82 parcours physiques. EVAS perd un niveau et SPOR en gagne un. Temps cumulé 4 809,374 s et CPU 4 866,918 s.
 
 Le [miroir horizontal](evidence/U58-mirror.json) conserve 72 parcours physiques pour 48 jeux et 376 niveaux en [14 381 gestes](evidence/U58-mirror-runs.json.gz) [rejoués](evidence/U58-mirror-replay.json.gz). SB26 et GRAV perdent un niveau, SS06 et SS09 deux chacun. PRSM en gagne deux. Temps cumulé 6 450,844 s et CPU 5 724,855 s. Ces séries restent sur `3d9ca062b`, avant intégration des corrections perceptives.
+
+## U59k · Réviser une loi locale après contradiction
+
+Sur les quatre dispositions de développement distinctes du panel U59d, le [transfert](../../src/gsa/transfer.ts) peut correctement prévoir une poussée sur une case. Si une seconde charge se déplace en même temps, ou si la première va plus loin, le mécanisme historique refuse l’analogie puis recommence souvent la même recherche d’un geste isolé. Une répétition peut confirmer une relation plus pauvre tout en laissant le premier contre-exemple sans explication.
+
+L’[étude de réaction](../../src/gsa/reaction-study.mjs) enregistre les contacts visibles. Elle exige une entrée de l’acteur dans la position touchée, la conservation du nombre de charges et un appariement monotone sur chaque ligne de la poussée. L’absence de dépassement est une hypothèse de représentation. Le déplacement maximal observé suggère une portée provisoire. La translation d’une charge non touchée suggère une portée collective. La disponibilité des emplacements libérés et l’arrêt éventuel des suiveurs sont deux questions concurrentes. Chaque hypothèse doit restituer tous les contacts locaux enregistrés. Les variantes incompatibles sont retirées, les observations et les contradictions restent consultables.
+
+La première hypothèse compatible fournissant un trajet complet dans le budget courant reçoit une proposition. Les prévisions, les images antérieures, les paramètres reconstruits et les retours sont reliés au journal. En l’absence de trajet, les anciennes propositions restent accessibles. Les cas de changement du nombre d’objets, les mouvements hors axe et le franchissement mutuel ne permettent pas cette inférence. Les [quatre tests](../../tests/unified/reactions.test.mjs) couvrent notamment trois charges, une portée de trois ou quatre pas, les obstacles, une réfutation et les retraits croisés. Le typage passe.
+
+Cette expérience est facultative et indépendante de la référence ARC figée. `durationstudy` n’autorise que l’allongement, `groupstudy` la propagation, `reactionstudy` permet la composition. Comparer à `coupledtrace`, avec et sans le registre des contacts externes. Commencer par `node scripts/unified/outside.mjs --run ../essai development 4 1 reactionstudy`. Un nouveau tirage sera figé après les essais de développement. Les cas de U59d restent à part.
