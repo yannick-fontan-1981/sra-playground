@@ -1,0 +1,350 @@
+{
+  "source": "5cf0ac224b33d68fad580a99c7d9d18a042bbced",
+  "priorSource": "c105e4e08f21ea0b18583a9daf291c0de76c437d",
+  "previousJoint": {
+    "gained": [
+      "M0R0",
+      "KLOT",
+      "HDL2",
+      "HDLE"
+    ],
+    "lost": [],
+    "moreLevels": 29,
+    "fewerLevels": 0,
+    "net": 4,
+    "sameTrajectories": 133,
+    "regressions": [],
+    "longerWinningPrefixes": []
+  },
+  "matchedWins": {
+    "base": {
+      "levels": 195,
+      "before": 3409,
+      "after": 3262,
+      "faster": 12,
+      "slower": 1
+    },
+    "solo": {
+      "levels": 236,
+      "before": 3641,
+      "after": 3635,
+      "faster": 2,
+      "slower": 0
+    },
+    "hid": {
+      "levels": 259,
+      "before": 6757,
+      "after": 6619,
+      "faster": 10,
+      "slower": 2
+    },
+    "previous": {
+      "levels": 271,
+      "before": 5332,
+      "after": 5326,
+      "faster": 2,
+      "slower": 0
+    }
+  },
+  "controlSource": "4a10b2cde147998c718e4b6de706be74647e6d90",
+  "archiveGames": 137,
+  "addedControls": [
+    "HDDM"
+  ],
+  "totals": {
+    "base": {
+      "games": 138,
+      "complete": 20,
+      "levels": 195,
+      "steps": 9503
+    },
+    "solo": {
+      "games": 138,
+      "complete": 30,
+      "levels": 236,
+      "steps": 9263
+    },
+    "hid": {
+      "games": 138,
+      "complete": 30,
+      "levels": 259,
+      "steps": 12138
+    },
+    "joint": {
+      "games": 138,
+      "complete": 40,
+      "levels": 300,
+      "steps": 11901
+    }
+  },
+  "comparison": {
+    "composition": {
+      "gained": [
+        "LP85",
+        "CONN",
+        "PORT",
+        "FITE",
+        "TICT",
+        "SERI",
+        "ISOS",
+        "REWI",
+        "ONDE",
+        "DAME"
+      ],
+      "lost": [],
+      "moreLevels": 41,
+      "fewerLevels": 0,
+      "net": 10,
+      "sameTrajectories": 128,
+      "regressions": [],
+      "longerWinningPrefixes": [
+        {
+          "code": "LP85",
+          "level": 3,
+          "extra": 4
+        }
+      ]
+    },
+    "hid": {
+      "gained": [
+        "G50T",
+        "M0R0",
+        "MIND",
+        "KEYD",
+        "KLOT",
+        "SS02",
+        "SS03",
+        "SS04",
+        "HDL2",
+        "HDLE"
+      ],
+      "lost": [],
+      "moreLevels": 64,
+      "fewerLevels": 0,
+      "net": 10,
+      "sameTrajectories": 126,
+      "regressions": [],
+      "longerWinningPrefixes": []
+    },
+    "combined": {
+      "gained": [
+        "G50T",
+        "LP85",
+        "M0R0",
+        "MIND",
+        "CONN",
+        "KEYD",
+        "PORT",
+        "FITE",
+        "TICT",
+        "SERI",
+        "ISOS",
+        "REWI",
+        "KLOT",
+        "ONDE",
+        "DAME",
+        "SS02",
+        "SS03",
+        "SS04",
+        "HDL2",
+        "HDLE"
+      ],
+      "lost": [],
+      "moreLevels": 105,
+      "fewerLevels": 0,
+      "net": 20,
+      "sameTrajectories": 116,
+      "regressions": [],
+      "longerWinningPrefixes": [
+        {
+          "code": "LP85",
+          "level": 3,
+          "extra": 4
+        }
+      ]
+    },
+    "compositionWithHID": {
+      "gained": [
+        "LP85",
+        "CONN",
+        "PORT",
+        "FITE",
+        "TICT",
+        "SERI",
+        "ISOS",
+        "REWI",
+        "ONDE",
+        "DAME"
+      ],
+      "lost": [],
+      "moreLevels": 41,
+      "fewerLevels": 0,
+      "net": 10,
+      "sameTrajectories": 127,
+      "regressions": [],
+      "longerWinningPrefixes": [
+        {
+          "code": "LP85",
+          "level": 3,
+          "extra": 4
+        },
+        {
+          "code": "HDL2",
+          "level": 4,
+          "extra": 3
+        }
+      ]
+    },
+    "hidWithComposition": {
+      "gained": [
+        "G50T",
+        "M0R0",
+        "MIND",
+        "KEYD",
+        "KLOT",
+        "SS02",
+        "SS03",
+        "SS04",
+        "HDL2",
+        "HDLE"
+      ],
+      "lost": [],
+      "moreLevels": 64,
+      "fewerLevels": 0,
+      "net": 10,
+      "sameTrajectories": 126,
+      "regressions": [],
+      "longerWinningPrefixes": []
+    }
+  },
+  "withdrawals": [
+    {
+      "code": "REWI",
+      "wonWith": 6,
+      "wonWithout": 2,
+      "stepsWith": 31,
+      "stepsWithout": 180,
+      "prefix": 2,
+      "suffix": 0,
+      "rejoin": null,
+      "identicalHidWithoutTicketIds": true,
+      "affectedLevels": [
+        {
+          "level": 1,
+          "withView": 3,
+          "without": 80
+        },
+        {
+          "level": 2,
+          "withView": 5,
+          "without": 20
+        },
+        {
+          "level": 3,
+          "withView": 3,
+          "without": 80
+        },
+        {
+          "level": 4,
+          "withView": 8,
+          "without": null
+        },
+        {
+          "level": 5,
+          "withView": 7,
+          "without": null
+        },
+        {
+          "level": 6,
+          "withView": 5,
+          "without": null
+        }
+      ],
+      "view": 31,
+      "refuted": 0
+    },
+    {
+      "code": "HDL2",
+      "wonWith": 8,
+      "wonWithout": 8,
+      "stepsWith": 359,
+      "stepsWithout": 356,
+      "prefix": 80,
+      "suffix": 276,
+      "rejoin": {
+        "before": 81,
+        "after": 84
+      },
+      "identicalHidWithoutTicketIds": false,
+      "affectedLevels": [
+        {
+          "level": 4,
+          "withView": 62,
+          "without": 59
+        }
+      ],
+      "view": 4,
+      "refuted": 4
+    }
+  ],
+  "interactions": {
+    "additionalWins": [],
+    "aboveBest": [],
+    "belowBest": [],
+    "commonGain": [],
+    "effectOnCompletion": [],
+    "effectOnLevels": [],
+    "effectOnActions": [
+      "HDL2"
+    ],
+    "bothChangePath": [],
+    "newPaths": [
+      "HDL2"
+    ],
+    "compositions": 493,
+    "revisions": 3422,
+    "usedComposition": [
+      "LP85",
+      "CONN",
+      "PORT",
+      "FITE",
+      "TICT",
+      "SERI",
+      "ISOS",
+      "REWI",
+      "ONDE",
+      "DAME",
+      "HDL2"
+    ],
+    "usedRevisions": [
+      "G50T",
+      "M0R0",
+      "MIND",
+      "KEYD",
+      "KLOT",
+      "SS02",
+      "SS03",
+      "SS04",
+      "SS05",
+      "HDL3",
+      "HDL2",
+      "HDLE"
+    ],
+    "mixed": [
+      "HDL2"
+    ],
+    "changedCompositions": [
+      "HDL2"
+    ],
+    "changedRevisions": [
+      "HDL2"
+    ],
+    "commonPrefixCost": [
+      3409,
+      3268,
+      3403,
+      3262
+    ]
+  },
+  "recordsReplayed": 11901
+}

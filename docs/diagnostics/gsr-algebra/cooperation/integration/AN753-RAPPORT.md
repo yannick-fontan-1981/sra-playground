@@ -1,5 +1,7 @@
 # AN741–753 · Dix jeux de plus terminés par GSA
 
+[Mise à jour avec HID-13 sur les 138 jeux](AN753-SYNC-HID13.md) · 40 jeux terminés et 300 niveaux franchis. Le bilan ci-dessous conserve la version initiale de l’expérience.
+
 **Avec la révision HID-13 évaluée, GSA termine 36 jeux sur 138 et franchit 271 niveaux sur 931.** Sur le même code, retirer la composition ramène le score à 26 jeux et 230 niveaux. Le gain est de **10 jeux entiers et 41 niveaux**, sans perdre de niveau. LP85 L3 demande quatre gestes supplémentaires. En désactivant HID-13 des deux côtés, on mesure le même apport, de 20 à 30 jeux et de 195 à 236 niveaux. Les commandes et retours publics sont identiques sur les 128 autres jeux. Le critère [fixé au départ](AN741-PLAN.md) est atteint.
 
 [Résultats des 138 jeux](AN753-panel.csv) · [Bilan vérifiable](AN753-check.json) · [Interventions](AN753-final.json) · [Comparaison avec HID](AN753-audit.json) · [Rejeu des 138 parcours combinés](AN753-both-replay.json)
