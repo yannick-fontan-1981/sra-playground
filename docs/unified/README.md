@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59s.** Conserver les trois ouvertures de développement séparées du futur tirage. Traiter la composition de deux déplacements qui s’annulent. Le témoin natif du panel reste U59j.
+**Reprise U59f.** La comparaison brute des deux repères est complète. La qualification de la version fiable reste U59j. Isoler le décalage nul, vérifier les témoins puis poursuivre les épreuves extérieures.
 
 ## Relancer le pilote
 
@@ -1392,3 +1392,9 @@ node scripts/unified/milestones.mjs
 node scripts/unified/space-assay.mjs --verify U59s-dev
 node scripts/unified/space-assay.mjs --verify U59s-revision
 ```
+
+### U59f · Symétrie apparente des totaux
+
+La [vue combinée](evidence/U59f-combined.json) du pilote réappris sans critère de fiabilité, révision `f4f1ba33e`, retrouve les mêmes 51 fins et 379 niveaux que le natif en 14 225 gestes [enregistrés](evidence/U59f-combined-runs.json.gz) et [rejoués](evidence/U59f-combined-replay.json.gz). Les 22 jeux témoins donnent 21 fins et 146 niveaux sur 149 en 4 741 gestes. Temps cumulé 9 582,098 s, CPU 5 508,974 s. Sur 10 380 prévisions, 9 665 confirmations, 311 réfutations, 360 crédits et 44 changements non tranchés. Le [contrôle de réplication](evidence/U59e-replication.json) retrouve les quatre bras complets étudiés dans U59e pour chacune des deux vues, soit 409 gestes dans chaque condition.
+
+Face au natif de la même politique, 59 trajectoires physiques identiques. AR25, SWCH et EVAS perdent un niveau chacun. TU93, DICO et SPOR en gagnent un chacun. Face à la même vue de U58g, deux niveaux perdus, un sur ELAS et un sur TRIA. Les 379 passages communs passent de 9 994 à 9 944 gestes, dix plus courts et un plus long. Les 124 journaux modifiés ne changent que 27 chemins. Les résultats de U59f ne remplacent pas le candidat U59j.
