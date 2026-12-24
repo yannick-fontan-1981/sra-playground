@@ -50,6 +50,7 @@ export class SharedFrame {
     };
     const o = await measureNativeObservation(packet, b.o.revision, 'isolated');
     return { rows, o, left: b.left, inputs: deciding ? new ObservedInputDomain(this.limit).candidates(o) : [],
+      ...(b.film?{film:b.film.map(r=>this.map.board({...b,rows:r}).rows)}:{}),
       ...('canUndo' in b?{canUndo:b.canUndo,canReset:b.canReset}:{}) };
   }
 
