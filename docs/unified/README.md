@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59o.** Le témoin de calibration et le réemploi des correspondances sont entièrement mesurés. Étendre la qualification à la navigation et contrôler le coût de ses réussites à niveaux communs.
+**Reprise U59m.** Trois traitements extérieurs sur six sont terminés. Tester la composition des deux corrections et distinguer leur apport de celui des contacts transférés.
 
 ## Relancer le pilote
 
@@ -1484,3 +1484,9 @@ Les [60 exécutions](evidence/U59n-beliefs.json.gz) de la [révision 1533b93fc](
 La [campagne native](evidence/U59oall-native.json) finit 51 jeux, franchit 380 niveaux et conserve les [14 252 gestes](evidence/U59oall-native-runs.json.gz), [rejoués](evidence/U59oall-native-replay.json.gz). La [comparaison appariée](evidence/U59o-transfer.json) avec U59j retrouve les 138 trajectoires et les mêmes représentations et décisions après suppression des seuls compteurs et justificatifs du réemploi. Q02 est réellement exécuté 159 fois au lieu de 5 693. Les 5 534 réutilisations incluent 4 952 renommages. Elles concernent 80 jeux, dont 75 avec renommage. Tous les cas de réutilisation ici sont des correspondances univoques.
 
 Le CPU total des décisions passe de 5 456,338 à 4 511,208 secondes, soit 945,130 secondes de moins (17,3 %). Même en retirant les deux cas choisis lors du développement, la différence est de 369,241 secondes sur 136 jeux. Les deux campagnes correspondent à des révisions et charges différentes. Les retraits à version identique sur deux jeux isolent mieux le coût de l’opération. Les [journaux](evidence/U59o-learning-receipts.json.gz), leur [audit chronologique](evidence/U59o-learning.json) et le [détail par contrat](evidence/U59oall-native-operations.json) conservent les éléments pour refaire le contrôle.
+
+### U59m2 · Une correction de propagation, sur les mêmes tâches
+
+Cet [essai](evidence/U59m2.json) active seulement la propagation des effets sur un groupe. À banque constante, face à U59m0, il gagne huit tâches sans perte dans chacun des deux bras. Les huit gains se concentrent à chaque fois sur la loi des éléments liés. La correction de portée de U59m1 avait donné huit et neuf gains sur d’autres tâches. C’est ce que doit départager la composition des deux corrections.
+
+Sans les contacts ARC, 53 fins en 2 648 commandes, 23 optimales et 1 498,458 s CPU. Avec ces contacts, 65 fins en 2 312 commandes, 31 optimales et 1 405,032 s CPU. Les treize gains et la perte sur le cas 21 combinant les deux lois donnent un effet net de douze. Interaction de la correction avec la mémoire sur les succès, 65 − 53 − 57 + 45 = 0. Les [traces](evidence/U59m2.json.gz) permettent 2 291 comparaisons à historique indiscernable. Le [contrôle des contacts](evidence/U59m2-study.json) retrouve 423 correspondances sur 430 activations. Elles portent sur 24 géométries, chacune déclinée quatre fois.
