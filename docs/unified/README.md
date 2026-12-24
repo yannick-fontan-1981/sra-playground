@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49b.** Modèle du porteur et du symbole qualifié en exécution sur les 15 niveaux de LS19 et LS20. Continuer à couvrir les 48 autres études par les mécanismes actifs et préciser les contre-exemples.
+**Reprise U49c.** Les programmes actifs résolvent LS19, LS20 et LF52 sur les trois vues. Conserver la distinction entre décision autonome et essai d’impasse provoquée. L’axe suivant est la modélisation des quantités et des passages entre récipients. La qualification des 50 reste ouverte.
 
 ## Où s'arrête le programme initial
 
@@ -2164,3 +2164,22 @@ Exemples et limites du lien entre hypothèses et décisions
 - Les hypothèses de changement d'attribut sont encore erronées 6 fois sur 58 dans LS19 et 5 fois sur 47 dans LS20. Une victoire ne certifie pas que toutes les transitions possibles ont été apprises.
 
 [Trajectoires, anticipations, retours et contrôles](evidence/U49b-displays.json.gz) réunis par [l'audit hors pilote](../../scripts/unified/autonomous-models.mjs). L'audit apparie question et retour par geste, rôle, niveau, identifiant d'hypothèse et portée de l'étude. Une question vérifiée indique où chercher la preuve. Le nombre de liens ne prouve pas l'exhaustivité. Pour reproduire, lancer le panneau avec `counted-reliable-modeling` sur LS19 et LS20 en vues native, combined et anti puis `counted-reliable-remedial` en vue native. Dans chaque dossier de reçus, produire `checked.json.gz` avec `scripts/unified/replay.mjs` depuis `panel.json.gz`. Le programme d'audit prend en arguments la sortie gzip et les dossiers de reçus.
+
+## U49c · Une pièce peut transporter une possibilité de saut
+
+À partir d’une grille de silhouettes répétées, GSA distingue les places fixes, les places mobiles, les occupants, les appuis et les places proposées après sélection. L’effet sur l’objet franchi dépend du couple ordonné des rôles. La simulation déplace ensemble les supports soumis à la même commande, propage un blocage, suit les passagers sous défilement et mémorise les continuations minimales dont l’arrivée successive de passagers hors champ fournit la preuve. Une place hors écran ne reçoit jamais de clic. Lorsqu'un groupe est isolé, le planificateur cherche les conditions du dernier saut, les réceptions à libérer et les moyens d’amener les auxiliaires. Il peut ainsi vérifier le plan de sortie avant de construire le transport vers cette sortie.
+
+| LF52 depuis la première image | Niveaux | Gestes | Temps processeur du pilote |
+|---|---:|---:|---:|
+| Observation, reprises permises | 0/10 | 13 | 5,05 s |
+| Décision active, vue native | 10/10 | 688 | 25,36 s |
+| Décision active, vue combinée | 10/10 | 688 | 25,94 s |
+| Décision active, vue anti-diagonale | 10/10 | 694 | 25,49 s |
+
+Les [reçus et rejeux](evidence/U49c-relays.json.gz) couvrent les 2 083 commandes. Coûts natifs successifs de 8, 34, 46, 50, 89, 90, 144, 68, 114 et 45. Le premier saut du témoin n’a pas eu lieu. L’effet mesuré porte sur la proposition complète. Les quatre principes du dossier sont reliés à des observations prédites et testées dans le champ étudié. Cela ne mesure pas leurs effets individuels.
+
+- Les 178 ensembles de réceptions et 178 anticipations du crédit après saut concordent en natif. Il y a 162 réutilisations de preuves d'effets. Les arrivées de nouveaux véhicules depuis une file invisible et les bords de la caméra laissent 6 écarts sur 332 prévisions de déplacement. Sur les trois relations de pose, d’intermédiaire et de passager, 39 résultats ne peuvent pas être lus. La scène suivante ne fournit aucune preuve de la pose finale.
+- Le niveau 10 demande de pouvoir faire entrer un support chargé et un support vide dans le même alignement. Une autre condition porte sur la place à libérer sur la seconde île. La solution utilise 45 gestes du budget de 57. Le planificateur est borné et les trajets ne sont pas garantis minimaux.
+- [Deux expériences séparées](evidence/U49c-restorations.json.gz) injectent la seule réduction initiale sans suite simulable, puis rendent l’initiative au modèle. En observant la recoloration collective et l’absence de successeur, il écarte la transition. Undo restaure la sélection et permet de changer de source. Si on masque Undo, Reset restaure la première vue. Les deux branches coûtent 11 gestes sur 13, impasse et retour inclus. Ces expériences ne figurent pas dans le score autonome. Pour les reproduire, exécuter `node scripts/unified/relay-restoration.mjs LF52`. Le parcours autonome n’a eu besoin d’aucune de ces corrections.
+
+Même procédure de panneau et d’audit qu’en U49b. L'essai natif actif atteint un pic de 510 420 Kio. Les variantes vérifient le changement de présentation sur cet univers étudié. Le transfert à d’autres univers reste à mesurer.
