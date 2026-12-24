@@ -62,7 +62,7 @@ export function inspect(raw,manifest) {
 // No game, group label or choice of other partitions enters the child.
 export async function trainingPacket(policy,code) {
   const name=policy.replace(/^counted-/,'');
-  if(['internal','learned','collective','reciprocal','nobends','noimpulse','noclosure','nomasks','nostages','noswitches','nosites','noshape','nodistant','noproven','noexchange','nojoint','nosharedreturn','neither','noonline','noreserve','noestimates','noroute','nostructure',
+  if(['internal','learned','collective','reciprocal','coordinated','noorder','nochain','nobends','noimpulse','noclosure','nomasks','nostages','noswitches','nosites','noshape','nodistant','noproven','noexchange','nojoint','nosharedreturn','neither','noonline','noreserve','noestimates','noroute','nostructure',
     'nolocks','norelease','noapproach','noroster','nopolar','nofinal','unbound','untrained','untracked','uncoupled','unsupported','unlinked'].includes(name))return [];
   if(!['adaptive','recall','shuffled','frequency','fixed'].includes(name))return;
   const {outside}=await import('./partition.mjs');

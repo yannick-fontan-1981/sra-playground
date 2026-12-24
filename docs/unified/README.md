@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U41.** Quatre nouvelles victoires coopératives établies sur des jeux distincts. Vérifier la transmission des déplacements et les causes indirectes sur les scènes suivantes, puis reprendre le panel complet.
+**Reprise U42.** Lancer U43 sur les 138 univers natifs avec `counted-coordinated`, retirer séparément et ensemble le repère de départage et la chaîne de contacts, puis rejouer les décisions enregistrées.
 
 ## Critères
 
@@ -498,3 +498,11 @@ Le [plan factoriel](evidence/U41-controls.json) a été produit à `8cba55450`, 
 | SS13 · commandes conditionnelles × préparation du trajet | 2 | 2 | 2 | 5 | +3 |
 
 Les deux contrastes sur SS08 ont une interaction de +1 en jeux terminés, pour **une** nouvelle victoire coopérative, la quatrième établie depuis le démarrage. Le retrait de l’interprétation des rayons courbes laisse SS08 à 7 niveaux. Le retrait de la préférence pour la force prouvée le ramène à 3. Sans prévision des contacts distants, il en conserve 3. Sans interprétation des masques, il en conserve 5. Sans déplacement à la fermeture, il en conserve 6. Sans l’expérience de contact, il en conserve 7. Les 307 premiers gestes de ce dernier témoin sont communs. Le pilote complet intervient aux gestes 308–311. Le quatrième retour invalide la prévision ordinaire et établit une nouvelle relation. Le geste 312 démarre une simulation en 36 gestes avec la référence à cette correction. Les sept routes déposées des niveaux 2 à 8 reçoivent toutes le crédit attendu. SS13 reste partiellement résolu. La complémentarité en niveaux n’y vaut encore aucune victoire complète. Les effets incluent l’accès aux niveaux suivants et ne s’additionnent pas.
+
+## U42 · Prévoir une réaction en chaîne et transporter un choix entre repères
+
+Le [planificateur de pression](../../src/gsa/pressure-chain.mjs) part du passage à rendre praticable. Une commande durable jouxte une porte dont l’ouverture excentrée suggère le sens d’une impulsion. Il faut faire occuper la porte par une charge, activer une seconde commande, vérifier que tous les corps déplacés trouvent un appui, conserver la pression et trouver la suite du trajet des deux acteurs. Le modèle concurrent prévoit un blocage au premier contact. Une incompatibilité observable retire la prévision. Les charges mises en mouvement par la fermeture sont exclues du test de traction locale. Ce dernier prenait auparavant une causalité indirecte pour une contradiction.
+
+À l’entrée d’un univers, [le départage géométrique](../../src/gsa/relative-order.mjs) s’appuie sur un unique contact avec une charge et un second acteur, ou sur une séparation dont les composantes ont des grandeurs distinctes. Si une symétrie empêche d’orienter les axes, le pilote conserve l’ordre normal. Il garde la référence à l’observation et trie les directions des commandes, y compris après une transformation des couleurs. Cette convention reste une heuristique de recherche.
+
+Lors de l’essai initial avec tous les candidats, SS08, SS11 et SS13 atteignent respectivement 8, 2 et 6 niveaux sur 8 dans chacune des deux présentations. Le trajet simulé au sixième niveau de SS13 comporte 67 gestes. La suite reste ouverte. Les transformations des jeux déjà examinés évaluent la robustesse, elles ne constituent pas des univers inconnus.

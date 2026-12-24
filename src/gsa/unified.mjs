@@ -16,6 +16,9 @@ export function configuration(mode) {
   const reciprocal={...collective,reciprocal:true,recallShape:true,bends:true,remote:true,proven:true,staged:true,switches:true,masked:true,closure:true,impulse:true};
   const presets = {
     reciprocal,
+    coordinated:{...reciprocal,chain:true,relative:true},
+    noorder:{...reciprocal,chain:true},
+    nochain:{...reciprocal,relative:true},
     noimpulse:{...reciprocal,impulse:false},
     noclosure:{...reciprocal,closure:false},
     nomasks:{...reciprocal,masked:false},

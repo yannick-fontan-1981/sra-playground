@@ -1,6 +1,7 @@
 // Organize a joint investigation only where the public geometry and
 // earlier contacts warrant it. Never prescribe a sequence or assume that
 // opening a passage means the goal has been reached.
+import { interactions, cascade } from './pressure-chain.mjs';
 import { mechanicalQuestion, testImpulse, checkImpulse } from './impulse.mjs';
 import { Closure, Switches, restoreControls, activePanels, coveredCommand, loneSurface } from './conditional-evidence.mjs';
 import { Reciprocity, displacedSite, reciprocalPlan } from './reciprocity.mjs';
@@ -37,6 +38,7 @@ export class Collective {
     this.registered=new Set();
     this.shutter=undefined;
     this.coupling=undefined;
+    this.requests=[];
     this.forceTest=undefined;
     this.singles=[];
     this.restored=[];
@@ -106,6 +108,7 @@ export class Collective {
       for(const {control:p} of this.restored)if(!this.plates.includes(p))this.plates.push(p);
     }
     if(this.exchanges&&this.options.remote){
+      if(this.options.chain)this.requests=interactions(m,s,f);
       this.coupling=this.closure?.recover(m,s,f);
       if(this.options.impulse)this.forceTest=mechanicalQuestion(m,s,f,this.k,this.closure?.rule);
       this.opening=this.coupling?.alternative??displacedSite(m,s,f,known,this.covered?.to);
@@ -136,6 +139,10 @@ export class Collective {
   }
   propose(m,s,who,left,guard) {
     if(!this.enabled)return;
+    if(this.requests.length){
+      const preparation=cascade(m,s,who,left,guard,this.requests);
+      if(preparation)return preparation;
+    }
     if(this.forceTest&&!this.tested.has(this.forceTest.control)){
       const test=testImpulse(m,s,who,left,guard,this.forceTest);
       if(test){
@@ -247,6 +254,24 @@ export class Collective {
     this.switches?.observe(trial);
     this.closure?.observe(trial);
     if(!this.enabled)return;
+    for(const t of this.requests){
+      if(!before.loads.includes(t.origin)||!expected.loads.includes(t.target)||
+        !expected.actors.includes(t.control)||before.actors.includes(t.control))continue;
+      const moved=before.actors.indexOf(t.target);
+      const exposed=!after.loads.includes(t.origin)&&after.loads.includes(t.target);
+      const displaced=moved<0||after.actors[moved]===t.target+t.axis;
+      const contact=after.actors.includes(t.control);
+      if(!contact||!tile(f,t.target))continue;
+      const id=this.k.expect({scope:this.anchor,subject:{control:t.control},relation:'seat-by-closure',
+        object:{origin:t.origin,receiver:t.target},when:{occupied:moved>=0},
+        alternative:'the gate jams or its effect stops at the first contact'});
+      this.k.justify(id,exposed&&displaced,{kind:'load-delivery',ref,source,exposed,displaced,contact});
+      if(!exposed||!displaced){
+        this.requests=[];
+        if(m.observedPistons)delete m.observedPistons[t.origin];
+        return {contradiction:true};
+      }
+    }
     if(this.surfaceCheck){
       const {unseen,conflict}=this.surfaceCheck;
       for(const t of this.mixed){

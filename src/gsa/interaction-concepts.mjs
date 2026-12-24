@@ -49,14 +49,14 @@ export class Dispositions {
     this.models=new Map();
     this.changes=[];
   }
-  observe({role,actor,axis,before,after,model,ref,source}) {
+  observe({role,actor,axis,before,after,model,ref,source,external}) {
     const p=before.actors[actor], end=after.actors[actor];
     if(![1,-1,64,-64].includes(axis)||![p,p+axis].includes(end))return;
     const list=this.history.get(role)??[];
     const from=list.length;
     const occupied=q=>fields.some(k=>before[k].includes(q));
     for(const body of fields)for(const [i,q] of before[body].entries()) {
-      if(q===p)continue;
+      if(q===p||external?.has(q))continue;
       const when=geometry(p,q,axis);
       if(end===p){
         // A stopped approach against a wall or a second obstruction

@@ -1,6 +1,8 @@
 // Local transfer of interaction concepts. Only the preceding observations
 // of this pilot can license a hypothesis in a new scene. Never read the
 // benchmark name, ordinal, budget table, or the outcome of a later step.
+import { relativeOrder, orderControls } from './relative-order.mjs';
+import { indirectBodies } from './pressure-chain.mjs';
 import { Roster } from './reduced-roster.mjs';
 import { Collective } from './collective.mjs';
 import { Dispositions } from './interaction-concepts.mjs';
@@ -45,6 +47,11 @@ export class ActorStudy {
     this.retry=0;
   }
   prepare(m,s,f,roles,ref){
+    if(this.options.relative&&s.actors.length===m.goals.length){
+      const basis=this.basis??relativeOrder(s,cell(f.scene.active.cell));
+      if(basis&&!this.basis)this.basis={...basis,source:ref};
+      orderControls(m,this.basis);
+    }
     if(this.model===m)return;
     this.model=m;
     this.active=false;
@@ -72,7 +79,8 @@ export class ActorStudy {
     if(surfaces.length||substrate)m.observedLoadSupport=true;
     const conditional=this.options.control&&conditionalField(m,s,f,!!this.displacement);
     this.paint=surfacePaint(m,f);
-    const unknown=this.options.masked&&this.group?.exchanges&&s.reflectors.length;
+    const unknown=this.options.masked&&this.group?.exchanges&&
+      (s.reflectors.length||this.options.chain&&m.gates.length&&m.platforms?.length);
     const extra=this.options.layers&&m.plate!=null&&(unknown||m.gates.length&&s.reflectors.length)?unclassified(m,f):[];
     this.subjectMarks=new Set();
     if(extra.length&&extra.length<=4){
@@ -80,7 +88,7 @@ export class ActorStudy {
       for(const p of extra){m.floor.add(p);this.subjectMarks.add(mark(f,p));}
     }
     this.group?.anticipate(m,s,f,this.displacement);
-    this.applied={claims,patches,surfaces,...(substrate?{substrate}:{}),subjects:s.subjects??[],...conditional,...this.group?.report(),
+    this.applied={claims,patches,surfaces,...(this.basis?{basis:this.basis}:{}),...(substrate?{substrate}:{}),subjects:s.subjects??[],...conditional,...this.group?.report(),
       ...(this.roster?.using?{destination:this.roster.using}:{}),
       ...(conditional?.effect?{analogue:this.displacement}:{})};
   }
@@ -179,7 +187,8 @@ export class ActorStudy {
       return {rebuilt:true};
     }
     if(probe?.contradiction){this.plan=undefined;return {};}
-    this.studies.observe({role,actor,axis,before,after,model,ref,source});
+    const external=this.options.chain?indirectBodies(model,before,after):undefined;
+    this.studies.observe({role,actor,axis,before,after,model,ref,source,external});
     if(this.active&&this.options.online&&axis&&after.actors[actor]===before.actors[actor]+axis){
       const origin=before.actors[actor];
       const pulled=before.loads.includes(origin-axis)&&after.loads.includes(origin)&&
