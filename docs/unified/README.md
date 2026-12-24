@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U41.** Expérimenter la transmission d’une poussée entre charges et acteurs, puis mesurer counted-reciprocal avec les retraits. Conserver U39 comme référence.
+**Reprise U41.** Quatre nouvelles victoires coopératives établies sur des jeux distincts. Vérifier la transmission des déplacements et les causes indirectes sur les scènes suivantes, puis reprendre le panel complet.
 
 ## Critères
 
@@ -485,3 +485,16 @@ La transformation combinée donne SS07 8/8 (1/8 sans estimation de la force), SS
 **Premier résultat de développement.** SS08 montre au niveau 1 un échange indirect de charge au geste 19 et une permutation entre acteurs au geste 23. Sur le niveau 4, la tentative avec une force non vérifiée échoue au geste 49. La solution conservatrice aboutit en 77 gestes. Sur le niveau 5, deux commandes maintenues et un réflecteur repositionné permettent deux voyages. Le niveau 6 expose une même commande derrière une projection et le niveau 7 deux effets opposés sur des passages. Le premier essai accumulait 12 fausses réfutations parce qu’il ignorait un corps resté sur la commande. Le retour corrigé compte quatre confirmations de la transformation des appuis avant le dernier niveau. La [question mécanique](../../src/gsa/impulse.mjs) y coûte quatre gestes. Le déplacement et la disparition d’un réflecteur sont constatés avant de recalculer une route de 36 gestes. Le pilote complet atteint 8/8 en 347 gestes, tous vérifiés séparément à partir du départ natif. SS13 atteint alors 5/8. Ces scènes ont guidé la conception. Les mesures de qualification, de transfert et de causalité sont réservées à U43.
 
 Les [tests de rôle](../../tests/unified/reciprocity.test.mjs) comprennent des dispositions et commandes différentes, un retour incomplet, une orientation incompatible, une sortie bloquée, une action sans effet, un déplacement contradictoire et une commande demeurée occupée. L’activation de `counted-reciprocal` conserve le pilote U39 comme témoin indépendant.
+
+### U41 · Les deux lectures d’une victoire coopérative
+
+Le [plan factoriel](evidence/U41-controls.json) a été produit à `8cba55450`, avec des plafonds et un départ identiques par jeu. [Contrôle en rejeu](evidence/U41-controls-replay.json.gz) des 26 parties, soit 6 296 gestes au total et 3 388 exécutés après déduplication des séquences complètes identiques. `node scripts/unified/reciprocal.mjs --replay` vérifie les traces, les retours et l’antériorité des références. Les 39 références examinées sur SS08 et les 21 sur SS13 incluent les utilisations répétées d’une même connaissance.
+
+| Épreuve | Sans les deux | A seul | B seul | Ensemble | Interaction en niveaux |
+|---|---:|---:|---:|---:|---:|
+| SS08 · échange à distance × retour du groupe reconnu | 1 | 3 | 1 | 8 | +5 |
+| SS08 · commandes conditionnelles × préparation du trajet | 4 | 4 | 4 | 8 | +4 |
+| SS13 · échange à distance × retour du groupe reconnu | 1 | 1 | 2 | 5 | +3 |
+| SS13 · commandes conditionnelles × préparation du trajet | 2 | 2 | 2 | 5 | +3 |
+
+Les deux contrastes sur SS08 ont une interaction de +1 en jeux terminés, pour **une** nouvelle victoire coopérative, la quatrième établie depuis le démarrage. Le retrait de l’interprétation des rayons courbes laisse SS08 à 7 niveaux. Le retrait de la préférence pour la force prouvée le ramène à 3. Sans prévision des contacts distants, il en conserve 3. Sans interprétation des masques, il en conserve 5. Sans déplacement à la fermeture, il en conserve 6. Sans l’expérience de contact, il en conserve 7. Les 307 premiers gestes de ce dernier témoin sont communs. Le pilote complet intervient aux gestes 308–311. Le quatrième retour invalide la prévision ordinaire et établit une nouvelle relation. Le geste 312 démarre une simulation en 36 gestes avec la référence à cette correction. Les sept routes déposées des niveaux 2 à 8 reçoivent toutes le crédit attendu. SS13 reste partiellement résolu. La complémentarité en niveaux n’y vaut encore aucune victoire complète. Les effets incluent l’accès aux niveaux suivants et ne s’additionnent pas.
