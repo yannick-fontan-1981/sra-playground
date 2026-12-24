@@ -24,7 +24,10 @@ export function reliability(run,last) {
 }
 
 export class Recall {
-  constructor(knowledge,arm,examples) {
+  constructor(knowledge,arm,examples,fixedBeliefWeight) {
+    if(fixedBeliefWeight!==undefined&&(!Number.isFinite(fixedBeliefWeight)||fixedBeliefWeight<0||fixedBeliefWeight>1))
+      throw Error('Invalid belief weight');
+    this.fixedBeliefWeight=fixedBeliefWeight;
     if(!Array.isArray(examples)||(!examples.length&&arm!=='local'))throw Error('Missing isolated memory');
     this.arm=arm;
     this.k=knowledge;
@@ -66,7 +69,10 @@ export class Recall {
   compete(b,candidates,run){
     if(!candidates.length)return;
     this.view(b);
-    this.ready??=this.arm==='fixed'||candidates.length<2?{foreign:.5}:reliability(run,this.last);
+    // The comparison policies substitute a constant only when an update
+    // has evidence. The first decision and the two forecasts stay intact.
+    this.ready??=this.arm==='fixed'||candidates.length<2||!this.last?{foreign:.5}:
+      this.fixedBeliefWeight===undefined?reliability(run,this.last):{foreign:this.fixedBeliefWeight};
     const {foreign,witness}=this.ready;
     const priced=candidates.map(o=>{
       const {tests,token,result}=this.estimate(b,o.c);

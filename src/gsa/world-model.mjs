@@ -62,7 +62,7 @@ export class WorldModel {
     if(options.departure)this.meetings=new Meetings(this);
     if(options.distill)this.conduits=new Conduits(this);
     if(options.diagnose)this.diagnosis=new Diagnosis();
-    if(options.recall)this.memory=new Recall(knowledge,options.recall,options.examples);
+    if(options.recall)this.memory=new Recall(knowledge,options.recall,options.examples,options.fixedBeliefWeight);
     if(options.inquiry)this.research = new Research(this,options.inquiry);
   }
   boundary() {

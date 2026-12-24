@@ -94,6 +94,13 @@ export function study(name){
       reference=run('selftaught');
       for(const code of ['ELAS','RECR'])add(code,view,modes.map(run),[core.map(run)],
         [['site-support','contrast-after-silence']]);
+    }else if(name==='beliefs'){
+      if(view!=='native')continue;
+      const contracts=read(evidence+'U58g-native-operations.json').contracts;
+      const observed=contracts.find(x=>x.id==='K06').games;
+      reference='reliable-coupledtrace';
+      const modes=[reference,'reliable-equalbeliefs','reliable-broadbelief','reliable-specificbelief'];
+      for(const code of observed)add(code,view,modes,[],[]);
     }else if(name==='qualified'){
       reference='reliable-coupledtrace';
       for(const [code,a,b]of interventions){
@@ -121,6 +128,7 @@ export async function qualify(root,name,parallelism=2){
   const {cases}=study(name);
   for(const v of views){
     const targets=cases.filter(([,view])=>view===v);
+    if(!targets.length)continue;
     const bins=Array.from({length:parallelism},()=>[]);
     for(const [i,t]of targets.entries())bins[i%bins.length].push(t);
     await Promise.all(bins.map(tasks=>new Promise((resolve,reject)=>{

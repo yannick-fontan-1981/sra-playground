@@ -52,3 +52,16 @@ test('Withholding foreign examples actually sends an empty packet',async()=>{
   const m=new Recall(new Knowledge(),'local',[]);
   assert.equal(m.estimate(b(),trial.action).tests.remote.prior,.5);
 });
+test('a fixed weight replaces only the evidence-dependent update',()=>{
+  const choices=[1,2].map(i=>({id:i,value:i,c:trial.action}));
+  for(const weight of [undefined,0,.5,1]){
+    const m=new Recall(new Knowledge(),'local',[],weight),run=session();
+    assert.equal(m.compete(b(),choices,run).memory.foreign,.5);
+    m.last={ref:'first',foreign:.25,local:.75,actual:true};
+    const probe=m.compete(b('second'),choices,run).memory;
+    assert.equal(probe.foreign,weight??.25);
+    assert.equal(probe.witness,weight===undefined?'first':undefined);
+    assert.deepEqual(run.receipt().calls,weight===undefined?['K06']:[]);
+  }
+  for(const w of [NaN,-1,2,null])assert.throws(()=>new Recall(new Knowledge(),'local',[],w));
+});
