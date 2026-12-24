@@ -161,12 +161,14 @@ for (const g of games) {
     if (t !== r.full) delete t.plans;
   }
 }
-const html = readFileSync('scripts/hid/revision-view.html', 'utf8').replace('__DATA__', () =>
-  JSON.stringify({ games, summary, views, totals, frames, waves, labels, restricted }).replaceAll(
-    '<',
-    '\\u003c',
-  ),
-);
+const html = readFileSync('scripts/hid/revision-view.html', 'utf8')
+  .replaceAll('\r\n', '\n')
+  .replace('__DATA__', () =>
+    JSON.stringify({ games, summary, views, totals, frames, waves, labels, restricted }).replaceAll(
+      '<',
+      '\\u003c',
+    ),
+  );
 writeFileSync(join(dir, 'HID-13.html'), html);
 const csv = (v) => (v == null ? '' : '"' + String(v).replaceAll('"', '""') + '"');
 writeFileSync(

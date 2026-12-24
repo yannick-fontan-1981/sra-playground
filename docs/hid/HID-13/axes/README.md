@@ -43,6 +43,14 @@ Le workflow termine ses 195 tâches en 17 min 47 s avec un maximum de 20 lots si
 
 [Reçus et contrôles](runs.tar.gz) · [Images natives](frames.json.gz) · [Images transformées](projections.tar.gz)
 
+## Vérifications distinctes du score
+
+TypeScript, 105 tests GSA et 54 tests HID passent. La reconstruction depuis une archive Git vérifie les traces des deux dernières vagues, les 108 parties transformées du pilote et les 137 paires du contrôle d’autonomie. Le lecteur et le CSV sont reproductibles avec des fins de ligne Windows ou Unix.
+
+Un [contrôle SIC séparé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51470636055) reste en échec global. Les 35 lots de continuité ont réussi. La vérification locale des 35 manifestes et des reçus correspondants sur le même commit couvre 36 jeux, 226 niveaux et 11 553 gestes. DIMS termine ses sept niveaux sur GitHub. Les deux essais locaux de DIMS ont atteint le plafond de temps au niveau 6 après 323 puis 295 gestes sur ce niveau.
+
+La campagne complémentaire de SIC pour SS09 s’arrête au quatrième niveau après 141 gestes sur ce niveau, soit 358 au total. Le résultat et l’empreinte de la trace sont identiques dans [l’essai du 21 décembre](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50716906517/job/156500358528) et [celui du 24 décembre](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51470636055/job/159059323176). Cet échec entraîne celui de la réconciliation GitHub. Les données de ces contrôles restent extérieures aux décisions et aux mesures de GSA.
+
 ## Vérifier et revoir
 
 Depuis la racine du dépôt, avec Node 24 et tar, les commandes suivantes reconstruisent les mesures des deux vagues depuis les reçus, vérifient les empreintes des retours, puis créent le lecteur autonome et le CSV. Ouvrir `outputs/HID-13.html`. Le suffixe `#SS03/7/1/combined` montre le premier geste du niveau 7 après rotation et changement de couleurs.
