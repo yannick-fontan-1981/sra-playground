@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U57a.** Qualifier l’étalonnage sur le panel filtré puis par retraits et transformations. Les deux bras restants de U56f sont encore à consolider.
+**Reprise U56f.** Les quatre bras de mémoire sont vérifiés. Qualifier l’étalonnage, la formation de conjectures sans professeur et leurs retraits sur les mêmes observations.
 
 ## Critères
 
@@ -876,3 +876,18 @@ Trois opérations composables remplacent la recherche d'un bon clic par essais i
 Les [contrôles synthétiques](../../tests/unified/instrument.test.mjs) font varier taille, orientation, couleurs et ordre des symboles, avec un éditeur binaire rectangulaire de période 8, 12 ou 20. Le retrait de la mémoire entre scènes peut coûter des gestes sans faire perdre la partie. La perception reconnaît une seule ouverture sur les 138 de U28. La généralisation de l'ensemble à un autre jeu du panel n'est donc pas établie. Limites actuelles, cadres réguliers, repères discrets, liens visibles et hypothèse de propagation rectiligne. Ces primitives ne sont pas inventées par le pilote.
 
 L'évaluateur sépare désormais la banque du choix d'un mécanisme expérimental. `counted-filtered-calibrated` et `counted-nobanks-calibrated` transmettent le même mode interne à l'enfant. Les témoins coupent l'acquisition du cycle, le réemploi inter-scènes et la composition. 322 tests, 35 témoins de continuité et typage vérifiés. La qualification repart de la première image.
+
+## U56d–f · Isoler les contributions des deux héritages
+
+Le [croisement des quatre cohortes](evidence/U56f-inheritance.json) reprend les mêmes 138 univers et les mêmes cinq plis de séparation sur `4255fc273`. Chaque parcours démarre à la première image. Les 57 024 gestes des quatre bras ont été rejoués. Recalculer avec `node scripts/unified/inheritance.mjs`.
+
+| Banques après exclusion | Jeux | Niveaux | Gestes | Temps cumulé en s | CPU en s |
+|---|---:|---:|---:|---:|---:|
+| Aucune | 46 | 349 | 14 212 | 3 775,537 | 4 037,080 |
+| [HID](evidence/U56d-native.json) | 49 | 368 | 14 134 | 3 638,370 | 3 917,806 |
+| [AN](evidence/U56e-native.json) | 47 | 355 | 14 378 | 3 737,841 | 4 043,136 |
+| Deux ensembles | 50 | 374 | 14 300 | 3 897,704 | 4 180,276 |
+
+HID termine SEQN et GRAV (+6 chacun), THER (+5), avance sur ELAS et RECR (+1 chacun), soit trois jeux, 19 niveaux et 78 gestes économisés. AN termine SKBN (+4), avance sur LS19 et LS20 (+1 chacun), soit un jeu, six niveaux et 166 gestes en plus. Les gains concernent trois plis sur cinq. Les deux autres ne changent pas de score.
+
+L’interaction est **nulle jeu par jeu** sur les victoires, niveaux et nombres de gestes. Les deux familles modifient respectivement 13 et 24 trajectoires. Les deux modifications se rencontrent sur STCK et RECR où le chemin commun diffère des deux chemins isolés. La modification d’un chemin ne prouve aucune synergie de score. Des règles préécrites peuvent être déclenchées par l’admissibilité d’un principe appris. Le contraste établit la dépendance au contenu des banques ou à son accès, et ne suffit donc pas à établir l’invention de la méthode bénéficiaire. U56g isole un cas où la polarité du contenu compte.
