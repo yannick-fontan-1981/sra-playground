@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59k.** Tester d’abord la révision mécanique sur les quatre scènes de développement, puis figer de nouveaux cas indépendants. U59j reste le candidat ARC en cours de qualification. Ne pas utiliser les résultats de U59d pour adapter son pilote.
+**Reprise U59k.** Les analyses de la réaction après contact et du choix avant contact utilisent uniquement les dispositions de développement. Réserver une seconde série indépendante aux interactions entre ces deux mécanismes. Les panels ARC restent sur leurs révisions respectives.
 
 ## Critères
 
@@ -1197,3 +1197,23 @@ L’[étude de réaction](../../src/gsa/reaction-study.mjs) enregistre les conta
 La première hypothèse compatible fournissant un trajet complet dans le budget courant reçoit une proposition. Les prévisions, les images antérieures, les paramètres reconstruits et les retours sont reliés au journal. En l’absence de trajet, les anciennes propositions restent accessibles. Les cas de changement du nombre d’objets, les mouvements hors axe et le franchissement mutuel ne permettent pas cette inférence. Les [quatre tests](../../tests/unified/reactions.test.mjs) couvrent notamment trois charges, une portée de trois ou quatre pas, les obstacles, une réfutation et les retraits croisés. Le typage passe.
 
 Cette expérience est facultative et indépendante de la référence ARC figée. `durationstudy` n’autorise que l’allongement, `groupstudy` la propagation, `reactionstudy` permet la composition. Comparer à `coupledtrace`, avec et sans le registre des contacts externes. Commencer par `node scripts/unified/outside.mjs --run ../essai development 4 1 reactionstudy`. Un nouveau tirage sera figé après les essais de développement. Les cas de U59d restent à part.
+
+### U58g · Vérifier les corrections avant leur emploi conjoint
+
+Sur `fa91a0b4d`, le [panel natif](evidence/U58g-native.json) avec banques filtrées confirme **51 jeux et 380 niveaux**, [14 301 gestes](evidence/U58g-native-runs.json.gz) tous [rejoués](evidence/U58g-native-replay.json.gz). Les 138 commandes séquentielles par jeu prises dans leur ensemble reproduisent les 138 trajectoires de U57e. Les 15 journaux modifiés n’impliquent aucun gain comportemental. Temps cumulé 5 187,816 s et CPU 4 968,465 s. La comparaison des exécutions à une charge de calcul différente ne mesure pas isolément le coût des nouvelles fonctions. La première tentative d’un des deux processus de mesure n’avait pas accès aux dépendances locales de l’environnement Python. Après restauration de cet accès, les deux moitiés sont passées par la même vérification intégrale des sources et des résultats.
+
+### U59d · Transfert extérieur mesuré sur le premier tirage indépendant
+
+Graine et version `c940ccd1057e736947f006082180a1c0b2c5a520`. Les [192 exécutions](evidence/U59d-outside.json.gz) ont été vérifiées à partir de leur première image. Les contrôles comparent 1 996 décisions appariées avant divergence des observations. Le [rapport](evidence/U59d-outside.json) détaille coûts, changements de chemin, gains et pertes.
+
+| Loi du dispositif | Banque vide, sur 24 | Contacts ARC, sur 24 | Gains | Pertes | Gestes avant → après |
+|---|---:|---:|---:|---:|---|
+| Mouvement unitaire | 21 | 22 | 1 | 0 | 505 → 445 |
+| Mouvement prolongé | 8 | 12 | 4 | 0 | 759 → 661 |
+| Charges liées | 10 | 13 | 3 | 0 | 703 → 630 |
+| Deux modifications | 8 | 11 | 4 | 1 | 740 → 644 |
+| Total | **47/96** | **58/96** | **12** | **1** | **2 707 → 2 380** |
+
+Le nombre de parcours de longueur minimale passe de 21 à 34. Sur les 57 parcours différents, 12 gains et une perte, soit un solde de +11 et 327 gestes économisés. Durée cumulée 1 472,663 s puis 1 433,292 s. CPU 1 331,836 s puis 1 264,282 s. L’interaction entre les deux modifications de la *dynamique* vaut +11 succès sans mémoire et +8 avec mémoire. Ce terme exprime un écart à l’additivité des difficultés. Il ne mesure pas une coopération entre organes.
+
+Les 88 premières projections avant contact sont suivies de 32 confirmations ou crédits et de 56 réfutations. Dix gains et la seule perte viennent du deuxième ensemble. La valeur d’une proposition initiale et la justesse de sa prévision se séparent donc expérimentalement. Sur la disposition d’indice 22, avec les deux modifications, la mémoire conduit à un échec en 40 gestes contre une résolution en 16. En regroupant les quatre variantes de chaque géométrie, six dispositions ont un solde positif, 18 un solde nul. Cette dernière catégorie inclut la disposition avec une perte et un gain. L’expérience porte sur 24 dispositions distinctes et une famille visuelle accessible au lecteur. Elle ne permet pas de généraliser le taux de succès à d’autres univers. Vérifier avec `node scripts/unified/outside.mjs --verify U59d-outside`.
