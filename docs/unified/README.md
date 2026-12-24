@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U43.** Examiner les 94 échecs. U44–U47 doivent distinguer une lecture ambiguë, une contrainte impossible et une recherche interrompue. Contrôler la réparation séparément de l’augmentation des moyens de recherche.
+**Reprise U44.** Pour U45–U47, confronter les impasses signalées à des hypothèses alternatives, simuler les réparations et conserver un témoin sans réparation à budget identique.
 
 ## Critères
 
@@ -532,3 +532,21 @@ Le [contrôle croisé](evidence/U43-controls.json) ajoute au socle U41 le dépar
 Sur SS13, la prévision native du geste 246 annonce deux contacts aux gestes 260 et 290 et le passage au geste 312. Sur l’autre vue, ces quatre repères sont 241, 255, 285 et 307. L’interaction positive s’explique ici par l’accès à la scène où le deuxième mécanisme devient utile. Aucune nouvelle victoire entière ne peut être attribuée au couple A × B. La quatrième coopération native reste établie par les retraits d’U41. Ces deux jeux transformés sont suivis à part de la cohorte historique de 22.
 
 Pour reproduire, exécuter `node scripts/unified/panel.mjs <racine> counted-coordinated native all 5`, puis `node scripts/unified/metrics.mjs U43-native <racine> counted-coordinated native all U39-native` à la révision indiquée. Pour vérifier les contrastes archivés sans recalculer les décisions, exécuter `node scripts/unified/pressure.mjs --replay` sur la révision du rapport.
+
+## U44 · Distinguer les symptômes des explications
+
+Le [diagnostic](../../src/gsa/diagnosis.mjs) est branché sur le retour public du modèle du monde. Il cite la prévision, l’observation disponible, le test suivant et une cause concurrente. Il accepte aussi une impossibilité structurale signalée avant une décision. Un déplacement invisible peut indiquer une perte de suivi, une occultation, un blocage ou une exécution défaillante. Une détérioration attribuée à un emprunt exige une source et un score prévisionnel local comparable. En mode local, aucun donneur n’est disponible pour incriminer le transfert.
+
+Le [bilan des 429 scènes tentées](evidence/U44-review.json) se recalcule avec `node scripts/unified/symptoms.mjs`. Les colonnes indiquent les scènes avec au moins un signal. Les lignes peuvent se recouvrir.
+
+| Signal observé | Parmi 94 blocages | Parmi 335 passages |
+|---|---:|---:|
+| Quatre décisions sans prévision ni proposition concurrente | 89 | 15 |
+| Prévision de la stratégie réfutée | 45 | 48 |
+| Action prédite sans changement ni confirmation | 30 | 11 |
+| Test d’une relation locale contredit | 46 | 48 |
+| Mouvement à vérifier avec un test non résolu | 8 | 51 |
+| Répétition de transitions sans prévision | 1 | 3 |
+| Même image et commande, successeurs différents dans la scène | 1 | 0 |
+
+La dernière divergence sur SS10 justifie d’examiner les états cachés et l’histoire des interventions. L’absence de plan est fréquente avant un échec mais survient aussi dans les six niveaux gagnés de REGN. Elle ouvre un réexamen sans annuler l’exploration. Sur REGN, SS10, DIM6, HDL3, SMLP et SWCH, le mode `counted-diagnostic` reproduit les 879 gestes d’U43. Les alertes émises en direct sont identiques à leur reconstruction après coup. Le diagnostic seul n’ajoute aucune victoire. Les véritables contrastes de réparation suivent.

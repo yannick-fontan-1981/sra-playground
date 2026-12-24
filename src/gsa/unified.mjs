@@ -14,9 +14,11 @@ export function configuration(mode) {
   const learned={...internal,study:true,induction:true,layers:true,combinations:true,supports:true,control:true};
   const collective={...learned,collective:true,bounds:true,rendezvous:true,approach:true,condense:true,polar:true,project:true,release:true,reserve:true,online:true,shareReturns:true};
   const reciprocal={...collective,reciprocal:true,recallShape:true,bends:true,remote:true,proven:true,staged:true,switches:true,masked:true,closure:true,impulse:true};
+  const coordinated={...reciprocal,chain:true,relative:true};
+  const diagnostic={...coordinated,diagnose:true};
   const presets = {
     reciprocal,
-    coordinated:{...reciprocal,chain:true,relative:true},
+    coordinated,diagnostic,
     noorder:{...reciprocal,chain:true},
     nochain:{...reciprocal,relative:true},
     noimpulse:{...reciprocal,impulse:false},
