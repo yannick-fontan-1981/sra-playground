@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49s.** 19 dossiers sur 50 sont qualifiés séparément en trois vues sur leurs 124 niveaux. Suite immédiate, le trajet imposé et les rondes mobiles d’EVAS. Le contrôle collectif reste à faire.
+**Reprise U49t.** 20 dossiers sur 50 ont désormais leur qualification séparée en trois vues sur 130 niveaux. Prochaine cible, glissements collectifs et peinture en transit dans AS66. Le contrôle collectif reste à faire.
 
 ## Où s'arrête le programme initial
 
@@ -2323,3 +2323,22 @@ Dans le [dossier LKEY](distillation/cases/LKEY.json), une demande porte sur la c
 [Parcours depuis la première image](evidence/U49s-bench.json.gz) avec GSA décisionnaire, en natif et dans les deux transformations. Chaque version franchit les six niveaux en 105 gestes, respectivement 7, 8, 19, 22, 23 et 26. Le témoin passif s’arrête au premier niveau en 13 gestes. Le pilote actif consomme 4,24 s de processeur natif. Les 328 commandes ont été rejouées. Les 402 prévisions lisibles concordent, 18 restent indéterminées lors des transitions. La recherche retrouve les coûts de la comparaison optimisée du texte. Au dernier niveau, chaque demande a 160 préimages possibles mais un seul fournisseur présent. La planification combine les déplacements des deux pièces utiles avec les changements de rangs qui empêchent de simplifier deux transformations involutives.
 
 [Épreuves mécaniques](evidence/U49s-probes.json.gz) par `node scripts/unified/profile-contrasts.mjs LKEY`. Aux 105 décisions s’ajoutent 1 572 autres commandes, y compris les clics sur les trois colonnes, 105 remises à zéro, 46 retours négatifs, 10 refus aux bornes et 36 essais sur acquisition existante. Sur ce domaine, chaque projection mesurable ou crédit concorde. 1 566 restaurations par Undo et 6 reconstructions de préfixe ont permis ces bifurcations. Les tests unitaires incluent une même clé servant deux demandes et une correction de cible erronée. Les essais dans le jeu ne démontrent pas que toutes les zones cliquables sont reconnues au pixel près.
+
+## U49t · Éprouver une fenêtre de passage sur toute sa durée
+
+Le [dossier EVAS](distillation/cases/EVAS.json) fournit des hypothèses sur la priorité du parcours en largeur, l’attente, la cadence et l’angle des faisceaux. Le pilote relève la maille, les deux textures, les poses orientées et les intervalles de portée compatibles avec les pixels exposés. Il simule un rayon bloqué aux coins des murs, déplace le masque entier du curseur et conserve les observations après interception. L’horloge exclut les images de maintien et de flash. La planification combine positions et heures. Un autre chemin à durée égale peut remplacer des étapes s’il est vérifié sur toute la traversée. Une commande exploratoire engage au plus la durée d’une attente en territoire temporel inconnu.
+
+Le [premier pilote](evidence/U49t-empirical.json.gz) franchit 6/6 en 240 gestes avec 41 interceptions. Le test de disponibilité d’Undo était fait trop tôt, lors du retour d’expérience. La demande arrive désormais à l’arbitre qui consulte les contrôles lors de la décision. [Après correction](evidence/U49t-recovery.json.gz), 141 gestes dont 36 Undo. Cette correction s’applique aussi à la demande de retour de l’expérience précédente.
+
+[Résultat avec prévision et compression](evidence/U49t-escape.json.gz). Témoin 2/6 en 127 gestes. Pilote 6/6 en 67 gestes dans chacune des trois vues, 6, 6, 11, 19, 10 et 15 par niveau. 328 commandes rejouées. Temps processeur natif actif 4,28 s. Il y a 18 attentes et 5 Undo. Sept interceptions ont réfuté une traversée présumée praticable, dont une arrivée attendue. Les 13 comparaisons à temps déjà observé concordent. En extrapolation, 1 133 des 1 276 poses orientées individuelles coïncident, mais seuls 25 des 54 groupes de prévisions entièrement lisibles concordent intégralement, un groupe est indéterminé. La direction de sortie d’un virage inédit et la fin d’une pause restent particulièrement incertaines.
+
+[Expérience croisée](evidence/U49t-effects.json.gz) avec le programme isolé sur le même hôte par `node scripts/unified/shadow-effects.mjs EVAS`. Les quatre bras reprennent la compression et la borne commune. Le bras complet reproduit les 67 commandes et les empreintes des films natifs du pilote. Les jeux et niveaux restent constants.
+
+| Undo | Prévision des faisceaux | Gestes | Interceptions |
+|---|---|---:|---:|
+| non | non | 225 | 43 |
+| oui | non | 152 | 42 |
+| non | oui | 75 | 9 |
+| oui | oui | 67 | 7 |
+
+L’économie est de 158 gestes. Son interaction vaut −65 gestes économisés, les deux moyens évitent en partie les mêmes coûts. L’interaction est de +1 interception évitée. La baisse de coût est vérifiable, aucune victoire supplémentaire n’exige ces deux moyens dans cette expérience.

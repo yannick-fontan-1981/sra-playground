@@ -116,7 +116,7 @@ export class TimedReception extends Investigation {
     if(reset){
       m.exclusions.add([p,time].join());
       Object.assign(m,m.history[0].memory);
-      if(own&&next.canUndo)return {learned:true,blocked:true,back:1,reason:'destructive rendezvous'};
+      if(own)return {learned:true,blocked:true,back:1,reason:'destructive rendezvous'};
       m.history=[];
       return {learned:true,reason:'lost acquisitions and clock'};
     }
