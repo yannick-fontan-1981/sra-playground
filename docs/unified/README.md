@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59n.** Suivre le contraste de K06 sur les 15 jeux de U58g, puis comparer les décisions concernées à U59j. La variante U59f reste un témoin à cause de sa perte sur ELAS. Les contrôles visuels, de mémoire et le tirage U59m restent en cours.
+**Reprise U59n.** Les contrastes de réacquisition U59g1 à U59g5, les variantes visuelles, les essais K06 et le tirage U59m continuent. Après les 60 contrôles K06, produire leurs archives et comparer les trajectoires dynamiques au panel U59j.
 
 ## Relancer le pilote
 
@@ -1285,3 +1285,13 @@ Les [138 jeux retournés verticalement](evidence/U58-vertical.json) terminent à
 Sur `f4f1ba33e`, la [première reconstruction des banques](evidence/U59f-native.json) termine 51 jeux et 379 niveaux sur les 138 jeux. Les [14 241 gestes](evidence/U59f-native-runs.json.gz) sont [rejoués](evidence/U59f-native-replay.json.gz). Par rapport à U58g, 28 trajectoires et 123 journaux de décision changent. Le seul écart en niveaux est la perte du premier passage sur ELAS, de 1/6 à 0/6. Les 379 passages communs coûtent 9 956 gestes au lieu de 10 006, avec neuf passages plus courts et aucun plus long. La différence de coût total inclut aussi les échecs. Le temps cumulé atteint 6 822,055 s et le temps CPU du pilote 5 469,444 s.
 
 La liste de contrats se réduit à 56 sur le cycle complet, dont 46 avant l’action. K02 n’apparaît plus au retour. Les banques réapprises restent donc sous contrôle. Le critère d’au moins deux familles pour les préférences de position a été fixé avant la qualification de U59j. L’essai U59f révèle aussi de nouveaux appels à K06 sur MOTO, hors de la sélection de 15 jeux fixée pour U59n. La comparaison principale de U59n gardera la sélection d’origine.
+
+### U59g · Témoin sans aucune banque de données
+
+La [mesure à banques vides](evidence/U59g0-native.json) sur `f4f1ba33e` retrouve 47 jeux et 355 niveaux. Les [14 213 gestes](evidence/U59g0-native-runs.json.gz) ont tous été [rejoués](evidence/U59g0-native-replay.json.gz). Les trajectoires correspondent à celles du recueil U59a. Un seul journal de décision change. Ce retrait conserve les principes écrits du moteur. Durée cumulée 6 752,430 s, temps CPU 5 421,553 s.
+
+À version de moteur égale, le passage de ce témoin à U59f ajoute quatre fins de jeu et 24 niveaux sans perte. SKBN passe de 2 à 6, SEQN et GRAV de 0 à 6, THER de 1 à 6. LS19 et LS20 passent de 2 à 3 et RECR de 0 à 1. Ce contraste réunit plusieurs banques et autorisations. Il ne suffit pas pour départager leur contribution individuelle.
+
+### U59n · Qualité des prévisions sur les mêmes décisions
+
+Le [contrôle des 94 mises à jour](evidence/U58g-native-posteriors.json) relie chaque distribution au retour antérieur dont découle son poids. Dans 91 cas, le poids s’écarte de 1/2. Les 94 commandes ont toutes un retour observable. Sur ces mêmes commandes, le score de Brier pour la présence d’un effet à distance est de 0,171610 avec K06 et de 0,178840 à poids égaux. Plus le score est faible, meilleure est la prévision. Les actions ont été choisies avec le premier poids. Cette mesure conditionnelle ne permet pas de prédire le résultat d’une partie où la seconde pondération choisirait également les gestes. Vérifier par `node scripts/unified/belief-audit.mjs --verify-reference`.
