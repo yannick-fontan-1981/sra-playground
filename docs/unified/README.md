@@ -1825,3 +1825,41 @@ Les cinq campagnes U59g0, U59g1, U59g3, U59g4 et U59f étudiées ici ont les mê
 | [Ajout des effets et préférences](evidence/U59f-native.json) | 51 | 379 | [14 241](evidence/U59f-native-replay.json.gz) | 5 469,444 |
 
 La [première différence](evidence/U59g1-native-runs.json.gz) vient des permissions d’usage de méthodes déjà conçues, sans taux appris. Elle concerne SEQN et GRAV de 0 à 6, THER de 1 à 6. Le bénéfice de 17 niveaux ne peut donc pas être attribué à une connaissance induite. À permission constante, les contacts font passer SKBN de 2 à 6, puis les [relations observées](evidence/U59g4-native-runs.json.gz) font passer LS20 et LS19 de 2 à 3. Enfin RECR passe de 0 à 1. Ces différences conditionnelles suivent cet ordre précis. Les essais croisés indépendants restent nécessaires pour mesurer les interactions.
+
+### U32j · Résultats des 143 interventions
+
+Le [plan publié avant exécution](https://github.com/yannick-fontan-1981/sra-playground/commit/daed702a616f081f959c37707ae3c8d916200c9e) et les [réponses publiques](evidence/U59j-branches.json.gz) ont des empreintes distinctes. Le premier passage coûte 12 511 gestes, dont 143 alternatives. Les appels au vérificateur ont pris 294,314 s cumulées et 205,976 s CPU mesurées. Un deuxième passage sans réutilisation des réponses a rejoué les 12 511 gestes. Les deux séries, hors mesures de temps, sont identiques, d’empreinte `4a90cf4dcb2c929a0ff62591a88f5c12caa30243eece642aa7a29be7c2a1cf00`.
+
+**Critère fixé avant essai.** [89 premiers choix de désaccord](evidence/U59j-probe-results.json) dans 18 jeux. Une piste ne donne pas de verdict. Parmi les 88 cas mesurables, chaque direction est comparée aux deux témoins sur les mêmes cas, avec la réponse du témoin pour les abstentions.
+
+| Orientation de la zone testée | Réponses exactes émises | Dernière réponse sur ces cas | Majorité sur ces cas | Avec repli sur la dernière réponse, sur 88 | Avec repli sur la majorité, sur 88 |
+|---|---:|---:|---:|---:|---:|
+| Témoin seul | — | — | — | 24 | 56 |
+| Dans le sens du mouvement | 57/62 | 12 | 44 | 69 | 69 |
+| Quart de tour | 9/24 | 13 | 9 | 20 | 56 |
+| Demi-tour | 22/32 | 12 | 17 | 34 | 61 |
+| Trois quarts de tour | 15/32 | 11 | 17 | 28 | 54 |
+
+La projection directe gagne 50 jugements et en dégrade cinq face à la dernière réponse. Face à la majorité, ce sont 14 gains et une perte, pour un solde positif dans six jeux et nul dans les autres. Parmi les 22 désaccords entre orientations, elle donne onze avis évaluables et tous sont justes. La sélection cible les désaccords avec la dernière réponse, ce qui défavorise ce témoin. Les modèles n'ont ni la même couverture ni des essais statistiquement indépendants. Le [contrôle](../../scripts/unified/score-probes.mjs) distingue donc aussi les 31 premiers choix d’accord, où la projection directe et la dernière réponse font toutes deux 15/22, et les 23 choix secondaires, où elle fait 13/19 contre 15 pour la majorité. Sur les 143 interventions, 142 sont mesurables et la projection directe obtient 85/103 contre 68 pour la majorité. Sur les pistes privilégiées, toutes catégories confondues, elle reste inférieure à la majorité, 11/19 contre 14.
+
+**Effet de la commande.** Dans les [82 couples mesurables](evidence/U59j-paired-interventions.json) du critère principal, le changement de commande induit onze déplacements, en supprime 22 et en modifie 42. Six déplacements restent identiques et une piste reste immobile. Les 75 différences attestent une dépendance à l’intervention au préfixe considéré. Elles ne désignent pas le personnage et ne prouvent pas une utilité pour le but. Sept comparaisons restent ouvertes. Les gestes d’origine donnent trois crédits, les gestes alternatifs zéro. Parmi les 60 premiers choix de désaccord où le pilote explorait, la projection directe prévoit 42 déplacements conformes et en obtient 39. On compte alors six mises en mouvement et deux arrêts contre le choix initial. Aucun crédit n’est obtenu dans les deux bras de ce sous-ensemble. L’analyse de ce sous-ensemble est exploratoire.
+
+### U32j · Peut-on apprendre des essais supplémentaires ?
+
+L’[expérience exploratoire](../../scripts/unified/probe-learning.mjs) introduit un retour de la première alternative de désaccord seulement après l’étape correspondante du journal. Les prévisions à cette étape ne peuvent pas être créditées à cet apprentissage. On se limite à une observation par intervention au titre de C11. Les 88 mesures utilisables font naître dix ensembles de conditions et en retirent cinq. Les trajectoires ultérieures restent celles du pilote historique. Observer une branche abandonnée suppose ici un redémarrage extérieur, indisponible au pilote autonome.
+
+Les [199 mesures ultérieures](evidence/U59j-probe-learning.json.gz) sur les pistes étudiées de 15 jeux concernent des images qui n'avaient encore figuré dans aucun de ces essais de déplacement antérieurs de la partie. Les cas ont été sélectionnés après le lancement des interventions. Les nombres sont des réponses exactes.
+
+| Repli | Sans induction ni retour supplémentaire | Induction seule | Retour seul | Ensemble | Interaction |
+|---|---:|---:|---:|---:|---:|
+| Dernière réponse | 152 | 159 | 153 | 163 | +3 |
+| Majorité | 138 | 144 | 131 | 141 | +4 |
+
+Les deux interactions sont positives mais l'ajout de retours à l'induction améliore la première configuration de quatre réponses et en dégrade trois dans la seconde. En se limitant aux 84 essais ultérieurs de la loi précise sondée, la première configuration passe de 65 à 64 et la seconde de 64 à 56. Le gain global ne suffit pas à autoriser une révision systématique du modèle. Les rôles, les bornes de validité et le coût de l’enquête restent déterminants.
+
+```sh
+node --max-old-space-size=3584 scripts/unified/probe-branches.mjs U59j --verify
+node scripts/unified/score-probes.mjs U59j
+node scripts/unified/probe-learning.mjs U59j
+node --max-old-space-size=3584 scripts/unified/paired-interventions.mjs U59j ../u-lab/ground-tape
+```
