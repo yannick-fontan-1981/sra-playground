@@ -1,6 +1,7 @@
 // Link acquired attributes to the preceding hypotheses and only then
 // to their future uses. This runs offline on immutable autonomous receipts.
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { compare, casesFor } from './contrasts.mjs';
 import { Knowledge } from '../../src/gsa/knowledge.mjs';
 
@@ -11,13 +12,13 @@ const factors=[
 ];
 const modes=[...new Set([...factors.flat(),'noassembly','nocut','nocountertest','revised'])];
 const views=['native','combined'];
-function diagnose(r) {
+export function diagnose(r) {
   const {decisions,knowledge:{journal}}=r.unified;
   const k=new Knowledge(journal);
   const returns=new Map(decisions.map((x,i)=>[x.receipt.after,i+1]));
   const records=[],teaching={},routes=[],uses=[],restored=[];
   for(const {claim,source,id}of k.beliefs.proofs.values()){
-    if(!['coalescence','distilled'].includes(source.kind))continue;
+    if(!['coalescence','distilled','derived-test'].includes(source.kind))continue;
     const n=returns.get(source.ref);
     assert(n);
     const d=decisions[n-1];
@@ -28,7 +29,8 @@ function diagnose(r) {
     const notification=d.receipt.subscribers.world.network;
     const base=claim.replace('against/','');
     const agrees=claim===base;
-    if(source.kind==='distilled'){
+    if(source.kind!=='coalescence'){
+      assert.equal(source.kind==='derived-test',source.origin==='inferred');
       assert(v.trials.some(t=>t.id===base&&t.origin===source.origin));
       assert(notification.tests.some(t=>t.proof===id&&t.yes===agrees));
       if(source.origin==='human')assert(v.complete);
@@ -82,5 +84,5 @@ function diagnose(r) {
   return {records,teaching,routes,uses,restored};
 }
 
-await compare('U51-controls',views.flatMap(v=>casesFor(codes,modes,v)),'distilled',
+if(process.argv[1]===fileURLToPath(import.meta.url))await compare('U51-controls',views.flatMap(v=>casesFor(codes,modes,v)),'distilled',
   views.flatMap(v=>factors.map(q=>['TRCP',v,q])),diagnose);

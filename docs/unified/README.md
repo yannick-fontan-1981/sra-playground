@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U57g.** Les contrôles complémentaires sont enregistrés avant qualification. Vérifier U57e–f sur 3d9ca062b, puis U57h et U58 sur le même pilote avec des facteurs retirés. Aucune intervention de ces témoins n’est le réglage par défaut.
+**Reprise U57f.** Terminer la vérification intégrale U57e. Comparer les dépendances du pilote final avec U56f et les constats historiques. Qualifier les repères visuels supplémentaires avant toute promotion.
 
 ## Critères
 
@@ -926,3 +926,20 @@ Les [essais enregistrés](../../scripts/unified/treatments.mjs) ciblent les huit
 **Contrôle de coopération.** Les douze paires de facteurs sont fixées dans le même script. Les suppressions [partent toutes de la configuration finale](../../src/gsa/ablation.mjs). Les tests vérifient leur indépendance de configuration dans les deux ordres. Les quatre bras conservent les autres méthodes, y compris celles ajoutées depuis l’expérience historique. La nécessité d’une coopération est locale au jeu, au budget et au pilote. Un gain cumulé de niveaux ou une victoire ancienne conservée ne suffit pas à en compter une nouvelle. Une vue transformée ne double jamais le nombre de victoires nouvelles.
 
 Recalculer les deux registres avec `node scripts/unified/withdrawals.mjs` puis évaluer avec `node scripts/unified/treatments.mjs inheritance ../heritage 2` et `node scripts/unified/treatments.mjs cooperation ../cooperation 2`. La tête et l’empreinte doivent rester stables pendant chaque acquisition.
+
+## U57f · Redondance et complémentarité mesurées sur les mêmes gestes
+
+[Retraits croisés](evidence/U57f-controls.json) sur `3d9ca062b`, avec les dix configurations suivantes en natif et dans la vue combinée de TRCP. Les deux vues donnent les mêmes scores. Toutes les réussites ont exactement le même parcours physique.
+
+| Conjectures utilisables | Banques filtrées | Banques vides |
+|---|---:|---:|
+| Aucune des deux origines | 0/6 en 80 | 0/6 en 80 |
+| Propositions distillées seules | 6/6 en 243 | 6/6 en 243 |
+| Inférences autonomes seules | 6/6 en 243 | 6/6 en 243 |
+| Deux origines | 6/6 en 243 | non évalué |
+
+L’interaction de −1 jeu, −6 niveaux et −163 gestes traduit une **redondance**. Une seconde justification valide ne dépasse pas le plafond de six niveaux. Aucune conclusion sur la capacité de ces démarches à se corriger mutuellement sur ces trajectoires. Retirer les banques laisse ce résultat inchangé. Dans le bras autonome, le registre contient 197 prédictions élémentaires, dont 195 vérifiées positivement et deux indécises. Ces tests ne désignent pas 195 règles différentes.
+
+Au geste 96, une combinaison se produit mais sa marque est erronée. Le pilote rejette l’attribution exacte, enregistre la nouvelle marque, vérifie la restauration au geste 97 puis recalcule au 98. Les affectations possibles passent de huit à quatre. Les sept plans lancés aux gestes 1, 25, 55, 92, 98, 144 et 197 citent neuf réemplois d’une transformation mesurée auparavant. Les 242 gestes de construction comptent 235 confirmations, une réfutation et six crédits, auxquels s’ajoute une restauration confirmée.
+
+Dans le bras autonome, le retrait de la complétion de l’apport masqué et de la rétention des produits donne 2 niveaux en 134 gestes. La rétention seule donne le même résultat. La complétion seule en donne 3 en 171. Les deux ensemble en donnent 6 en 243. Interaction **+1 jeu, +3 niveaux et +72 gestes**. Cette coopération était déjà comptée sur TRCP, elle reste nécessaire avec le changement de source. Les [vingt parties](evidence/U57f-controls.json.gz) cumulent 889,867 s et 883,563 s CPU. Le [rejeu](evidence/U57f-controls-replay.json.gz) couvre les 3 628 gestes, dont 1 256 après dédoublonnage. Vérifier les hypothèses et leur antériorité avec `node scripts/unified/formations.mjs --replay`.
