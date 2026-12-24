@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U56a.** Quatre campagnes en cours sur 4255fc273. Conserver leurs empreintes et répéter les retraits de la relation de composition avec le journal des votes.
+**Reprise U56g.** Deux bras du panel rejoués. Finir U56d à U56f sur la même révision et tester l’induction de contrôles cycliques.
 
 ## Critères
 
@@ -834,3 +834,31 @@ Reconstruction sur un checkout complet avec `node scripts/unified/heritage.mjs` 
 Correction de nomenclature. Sur `4255fc273` uniquement, le bras `counted-isolated` de cette campagne vide les banques. Relancer aujourd'hui avec `counted-nobanks`. Les anciens modes `isolated` d’U12 décrivent un circuit d'observation fermé et gardent leur fonction. Les archives U56 sont distinguées par les attestations de chargement. Les [tests](../../tests/unified/separation.test.mjs) imposent la distinction.
 
 Le [contrôleur de campagne](../../scripts/unified/campaign.mjs) relie chaque crédit au préfixe vérifié en rejeu, compare les empreintes du journal et exige une observation commune avant la première divergence de mouvements. La [comparaison des quatre bras](../../scripts/unified/inheritance.mjs) porte sur les mêmes plis et les mêmes plafonds. Des [retraits complémentaires](../../scripts/unified/withdrawals.mjs) gardent ou retirent les relations de composition déjà admissibles. Un contrôle négatif inverse les soutiens et les objections sans modifier les observations indéterminées. Les essais exploratoires sur LS19 motivent une réplication ciblée en vue native et transformée avec une [trace du classement des trajets](../../scripts/unified/bridges.mjs). Cette sélection est postérieure à l'observation d'un écart. 319 tests et 35 témoins de continuité vérifiés.
+
+## U56b, U56c · Une contribution de la mémoire au-delà du groupe exclu
+
+Mêmes 138 jeux, 931 niveaux, plafonds et ouvertures à `4255fc273`. Les deux pilotes ont les mêmes primitives de perception et de raisonnement. Les suggestions génériques compilées d’U49 restent présentes. Les deux bras n'appellent aucun professeur.
+
+| Banques antérieures | Jeux terminés | Niveaux | Gestes rejoués | Secondes cumulées / CPU | Prévisions | Contrats avant retour / ensemble |
+|---|---:|---:|---:|---:|---:|---:|
+| [U56b, filtrées](evidence/U56b-native.json) | 50 | 374 | [14 300](evidence/U56b-native-replay.json.gz) | 3 897,704 / 4 180,276 | 10 282 | 46 / 57 |
+| [U56c, vides](evidence/U56c-native.json) | 46 | 349 | [14 212](evidence/U56c-native-replay.json.gz) | 3 775,537 / 4 037,080 | 9 994 | 46 / 56 |
+
+Face aux banques vides, **quatre victoires et 25 niveaux supplémentaires**, aucune perte de niveau. Gains de SKBN (+4), SEQN (+6), GRAV (+6), THER (+5), LS20, LS19, ELAS et RECR (+1 chacun). La première commande différente intervient aux gestes 23, 2, 2, 1, 72, 38, 3 et 3 respectivement. Sur 349 niveaux communs, le coût passe de 9 622 à 9 629 gestes, avec huit niveaux plus longs et un plus court. Les [journaux filtrés](evidence/U56b-native-runs.json.gz) et [les journaux sans banques](evidence/U56c-native-runs.json.gz) diffèrent sur 123 jeux, les trajectoires sur 35. Les prévisions se répartissent entre 9 508 confirmations, 376 réfutations, 356 crédits et 42 changements sans verdict avec les banques, contre 9 286, 336, 330 et 42 sans elles. Les opérations algébriques observées passent de 50 à 53 dans les mêmes 13 modules.
+
+Face à U55k, les parcours de CLRS, STCK, POLA, SELE, DICO et RECR changent. **SELE perd le premier niveau**. Les 374 niveaux communs conservent leurs 9 929 gestes. Au troisième geste de SELE, après deux directions sans réponse, la proposition de changement de modalité ne se déclenche plus. La qualification suivante devra apprendre à lier des commandes aux objets à partir du retour, sans restaurer les statistiques exclues.
+
+## U56g · Du clic aux directions, un transfert de relation
+
+Sur LS19, le [contrôle ciblé](evidence/U56g-controls.json) de `c2518bd4c` ne conserve pour la composition C28 que deux lignes admissibles du pli de HOLE. Elles décrivent 28 observations favorables au partage d'un opérande avec C07 et C21 après un clic. Les sources directionnelles appartiennent au groupe retiré. Dans la nouvelle situation, la [mémoire](../../src/gsa/knowledge-tree.mjs) retrouve le préfixe commun à ces deux modalités. Ce transfert d'une relation n'emporte ni emplacement ni commande.
+
+| Données conservées | Niveaux sur 8 | Gestes | Préfixe commun avec le bras complet de la même vue |
+|---|---:|---:|---:|
+| Toutes les données permises | 3 | 156 | 156 |
+| Aucune ou toutes sauf la mémoire relationnelle | 2 | 87 | 37 |
+| Mémoire relationnelle seule | 3 | 156 | 118 |
+| Toutes sauf les deux lignes de composition | 2 | 87 | 37 |
+| Ces deux lignes seules | 3 | 156 | 118 |
+| Ces deux lignes, polarité inversée | 2 | 87 | 37 |
+
+Valeurs identiques en natif et en rotation avec décalage de palette. Le journal du bras complet compte 33 votes sur les trajets, dont 16 modifient l'ordre. Un seul changement est effectivement repris sans verrou de continuation, au geste 37. La longueur maximale d'un tronçon passe de 16 à 12. La première différence de geste suit au tour 38. Les deux contrastes factoriels donnent une interaction nulle en jeux, niveaux et gestes. Le gain indépendant est d’un niveau, pour 69 gestes de plus, sans jeu terminé. Les [14 parties](evidence/U56g-controls.json.gz) cumulent 434,156 s et 366,046 s CPU, [1 632 gestes dont 972 après dédoublonnage](evidence/U56g-controls-replay.json.gz). Vérifier avec `node scripts/unified/bridges.mjs --replay`. Le cas a été choisi après inspection. Les deux vues d’un même jeu ne représentent pas deux transferts indépendants.
