@@ -1,0 +1,130 @@
+{
+  "code": "ELAS",
+  "view": "Une miniature et un grand quadrillage partagent couleurs et voisinages. Les intervalles vides et les dimensions irrégulières des cases sont informatifs. Des jonctions entre pièces de même couleur peuvent disparaître.",
+  "hidden": "Je conserve deux descriptions d’un même monde. La grille ordonne des piles avec un sommet visible et éventuellement sélectionné. Le rendu transforme les cases par leurs largeurs et hauteurs réelles. Plusieurs inventaires restent compatibles avec le même rendu.",
+  "plan": "Projeter la référence à une échelle commune sur les frontières mesurées. Déduire les obligations de surface par case et le nombre minimal d’occurrences utiles. Si une couleur manque, chercher d’abord des couches masquées. Ordonner extraction, rangement des surplus puis restauration des bons sommets.",
+  "transfer": "Une mosaïque est constituée de plaques extensibles dans des cadres de tailles différentes. Une grande zone rouge peut demander deux plaques. Un excédent peut rester dans une pile si seule la face exposée est contrôlée.",
+  "limit": "Si le poids total des couches compte aussi ou si recouvrir écrase la pièce antérieure, masquer ne résout pas la demande. Vérifier la réapparition après déplacement.",
+  "reviews": [
+    {
+      "passages": "20-36,149-161,219-261",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C04",
+        "C20"
+      ],
+      "evidence": "Des éléments déjà en place donnent une échelle plausible. La pièce déplacée peut changer d’aire en changeant de rangée, puis de dimensions sur les deux axes.",
+      "proposal": "La cellule fixe l’étendue visible du contenu. La position logique explique le déplacement et la métrique physique explique la conformité.",
+      "rival": "Les rectangles sont rigides ou la comparaison se fait en comptant les cases sans tenir compte de leur taille.",
+      "test": "Comparer l’aire d’un même sommet avant et après passage sur une ligne inégale. Vérifier si une seule échelle rend compte de plusieurs couleurs et des vides intérieurs.",
+      "status": "retain",
+      "assessment": "L’accord métrique impose davantage que l’ordre des teintes. Les échelles candidates du guide dépendent de cette copie.",
+      "principle": "Conserver plusieurs systèmes de mesure quand une action se définit dans un espace et que son résultat se juge dans un autre."
+    },
+    {
+      "passages": "110-127,281-290,314-322",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C04",
+        "C11",
+        "C17",
+        "C28"
+      ],
+      "evidence": "Une pièce non requise par la référence peut occuper la future place d’une autre. Un autre départ ne montre pas toutes les couleurs nécessaires.",
+      "proposal": "Le dépôt recouvre sans consommer. Déplacer le sommet peut révéler une ressource et créer une dette de restauration sur une case déjà correcte.",
+      "rival": "La nouvelle couleur écrase définitivement l’ancienne ou les pièces excédentaires doivent être éliminées.",
+      "test": "Recouvrir une case puis dégager le haut vers une troisième case. Prédire ce qui réapparaîtra et tester si l’ancienne pièce peut à son tour être sélectionnée.",
+      "status": "retain",
+      "assessment": "Les recouvrements et les révélations justifient une pile cachée. Son contenu initial ne peut pas être déclaré connu avant exposition.",
+      "principle": "Quand une demande semble dépasser le stock visible, chercher une couche inaccessible et tester un dégagement réversible avant d’inventer une source."
+    },
+    {
+      "passages": "358-365,404-411,467-471,693-697",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "joint",
+      "coherences": [
+        "C02",
+        "C06",
+        "C07",
+        "C13"
+      ],
+      "evidence": "Deux pièces de même couleur sont superposées et des régions homogènes doivent être composées de plusieurs sommets. Le total visible peut coïncider avec le total attendu tout en cachant un manque local.",
+      "proposal": "Les frontières de la grille contraignent l’effectif minimal par couleur. Une zone uniforme peut être une réunion de modules ou la superposition de plusieurs occurrences.",
+      "rival": "Chaque composante de couleur est un unique objet et l’égalité des nombres visibles prouve la complétude.",
+      "test": "Déplacer un seul morceau à une couture prédite. Observer le résidu sur sa case et l’indépendance des voisins. Recompter les demandes par cellule.",
+      "status": "narrow",
+      "assessment": "Le guide illustre les deux ambiguïtés. Le dénombrement fournit une borne inférieure et n’identifie pas toutes les pièces cachées.",
+      "principle": "Utiliser la structure porteuse pour déduire un besoin minimal, puis mettre à l’épreuve la multiplicité des objets que le rendu a fusionnés."
+    },
+    {
+      "passages": "123-127,395,455-463",
+      "levels": [
+        5
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C10",
+        "C17",
+        "C24"
+      ],
+      "evidence": "Un sommet décrit une boucle de quatre mouvements après sélection puis revient sur sa case. Le guide marque ce groupe comme élagable.",
+      "proposal": "L’identité du sommet successivement retiré et remis peut suffire à préserver toutes les piles rencontrées malgré les recouvrements intermédiaires.",
+      "rival": "Chaque case visitée empile une copie permanente ou le changement de sélection est requis pour la suite.",
+      "test": "Enlever la sélection et la boucle puis conserver les gestes suivants. Comparer à un retrait qui laisse le même sommet sur un autre support.",
+      "status": "narrow",
+      "assessment": "L’argument ne s’applique que si le même objet poursuit son mouvement sans nouvelle sélection ni réussite intermédiaire.",
+      "principle": "Vérifier la conservation des couches sous-jacentes et de la sélection nécessaire au geste suivant avant d’omettre une boucle."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Un déplacement sans sélection préalable ne devrait pas déplacer la pièce attendue."
+    },
+    {
+      "review": 4,
+      "level": 5,
+      "edits": [
+        [
+          66,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "La boucle du même sommet devrait être dispensable car la suite prépare sa propre source."
+    },
+    {
+      "review": 4,
+      "level": 5,
+      "edits": [
+        [
+          70,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "En conservant seulement trois côtés du contour, le même suffixe ne devrait plus rétablir la surface souhaitée."
+    }
+  ],
+  "trialInference": "Sans sélection, le déplacement seul échoue. Au cinquième niveau, on peut retirer en bloc la sélection et le tour complet et gagner en 78 gestes. Conserver la sélection et les trois premiers côtés seulement empêche le crédit. L’identité du sommet et sa position au retour comptent davantage que la simple longueur du détour."
+}

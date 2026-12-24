@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U48f.** Les textes complets sont figés. Première vague de dix jeux relue et confrontée à 34 variantes natives. Les scores du pilote n’ont pas été modifiés par le banc enseignant.
+**Reprise U48g.** Vingt descriptions traitées, dont les onze retrouvées dans l’historique. Les [conclusions sur les interventions](distillation/trials.json) concernent les parcours du professeur.
 
 ## Où s'arrête le programme initial
 
@@ -2016,3 +2016,13 @@ Les quatre autres analyses de la première vague sont [HANO](distillation/cases/
 Au dernier niveau de S5I5, un retrait de deux gestes réussit en 36 commandes et un autre échoue à coût égal. Sur VC33, on peut retirer deux lots inverses autour d’une opération intermédiaire, mais pas la préparation d’un relais. Sur HANO, la remise à zéro autorise le retrait matériel d’une tentative. Sur FT09, deux nouvelles bascules identiques préservent le crédit et la suppression d’une seule le retire.
 
 La question qui réunit ces cas est de savoir **quel événement ultérieur consomme l’effet intermédiaire**. Évaluer séparément la configuration finale, les ressources, la disponibilité de l’action et ce que le décideur a appris. Conserver les deux côtés d’un détour apparemment neutre si un autre geste utilise l’état transitoire. Demander une comparaison de continuations avant de déclarer le détour inutile.
+
+## U48g · Distinguer le réglage et son contexte
+
+Après HOLE, reprise d’[ELAS](distillation/cases/ELAS.json), [ETAG](distillation/cases/ETAG.json), [GARE](distillation/cases/GARE.json), [GLOB](distillation/cases/GLOB.json), [GMAP](distillation/cases/GMAP.json), [GRAV](distillation/cases/GRAV.json), [TICT](distillation/cases/TICT.json), [TRIA](distillation/cases/TRIA.json), [VOIS](distillation/cases/VOIS.json) et [WEAV](distillation/cases/WEAV.json). Le corpus cumulé contient vingt dossiers, 86 décisions et 70 variantes natives.
+
+- **Même réglage, autre effet.** Dans GRAV, déplacer deux bascules inverses de l’après à l’avant d’une mise en mouvement fait perdre le succès à coût constant. Dans TRIA, répéter le même réglage testé préserve la suite. Dans WEAV, on peut permuter deux groupes mais la permutation essayée dans un groupe échoue.
+- **Contribution hors du cadre.** Dans VOIS, retirer le transport du fournisseur central fait échouer le dernier niveau. Le retarder après une autre arrivée préserve le succès. L’objet a donc une échéance d’accès à rechercher sans lui imposer le premier rang.
+- **Information et intervention.** Dans GMAP, le retour sur une carte est dispensable une fois le chemin connu. Cela ne dit rien de la valeur de cette carte pour découvrir la route. Dans TICT, un raccourci à quatre gestes reproduit la tactique contre les réponses de cette partie. Une garantie exigerait le contrôle des autres réponses possibles.
+
+Les variantes sont choisies pour être discriminantes en connaissance des textes, parfois parce que le guide a déjà effectué le contraste. Elles documentent des limites de lois et ne constituent pas un échantillon aveugle.

@@ -1,0 +1,163 @@
+{
+  "code": "VOIS",
+  "view": "Des cubes initialement semblables changent d’aspect quand leurs voisinages changent. Un cadre définit ce qui sera lu et une miniature inclut parfois des vides. J’évalue si une couleur désigne l’identité du cube, sa place ou la relation qu’il entretient avec les autres.",
+  "hidden": "Je garde les positions et le cube sélectionné, les voisinages directs par direction, les contours de comparaison possibles et leur règle de recadrage. La contribution d’un voisin continue à exister même si le voisin n’est pas compté dans le dessin.",
+  "plan": "Remonter des couleurs de la miniature aux contraintes de voisinage, puis construire une occupation sans doublons. Distinguer les cases qui doivent rester vides des lieux hors évaluation. Affecter des fournisseurs partagés quand la ressource est limitée et simuler les accès avant de fermer le contour.",
+  "transfer": "Dans un réseau de capteurs, seuls les nœuds d’une zone sont évalués mais un relais extérieur peut fournir un lien à plusieurs d’entre eux. Tester si déplacer le relais change leurs états sans changer la liste des capteurs évalués.",
+  "limit": "Si la limite de la zone coupe également les interactions, le relais extérieur devient inutile. Si un signal traverse les diagonales, les configurations admissibles changent.",
+  "reviews": [
+    {
+      "passages": "155-174,250-256,285-320",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C04",
+        "C13",
+        "C16"
+      ],
+      "evidence": "Quand deux cubes isolés deviennent voisins, leur apparence change réciproquement. La direction et la diagonale peuvent différencier les réactions.",
+      "proposal": "La couleur est une propriété dérivée de la relation entre occupants. Un seul voisin peut produire une valeur selon le côté où il se trouve.",
+      "rival": "Le déplacement repeint le seul cube déplacé ou l’emplacement possède une couleur fixe.",
+      "test": "Former la paire dans les deux ordres, puis séparer les mêmes cubes. Comparer une paire verticale et une paire horizontale, enfin deux cubes seulement en diagonale.",
+      "status": "retain",
+      "assessment": "Le changement de l’objet immobile discrimine la relation du simple déplacement. Une paire seule ne permet pas de déduire le code de tous les degrés.",
+      "principle": "Avant de transporter une propriété visible, vérifier si elle est recalculée par les relations du porteur avec son voisinage."
+    },
+    {
+      "passages": "170-186,253-256,344-352",
+      "levels": [
+        2,
+        3
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C14",
+        "C27"
+      ],
+      "evidence": "La miniature suivante combine un centre entouré et des voisins soumis eux-mêmes à des exigences. Ajouter un cube modifie potentiellement plusieurs couleurs.",
+      "proposal": "Les contraintes portent sur un graphe commun. La réalisation d’un degré en un point impose des contributions réciproques aux autres sommets.",
+      "rival": "On peut corriger la couleur de chaque cube indépendamment en apportant un fournisseur.",
+      "test": "Comparer un coude et un alignement à degré égal. En ajoutant un voisin, recalculer aussi le statut des cases déjà justes et dénombrer celles qui le restent.",
+      "status": "retain",
+      "assessment": "Le guide distingue les obligations directionnelles d’une paire et les contraintes de degré pour un groupe. Un arrangement valable doit les satisfaire ensemble.",
+      "principle": "Propager les conséquences inverses des contraintes réciproques. Une intervention qui fournit une relation en reçoit également une."
+    },
+    {
+      "passages": "380-388,411-419,447-455",
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C05",
+        "C09",
+        "C24",
+        "C28"
+      ],
+      "evidence": "Un carré de quatre cubes nécessite un cinquième voisin extérieur. Le cadre suivant dépasse la taille de la référence. Au dernier niveau plusieurs masques sont possibles.",
+      "proposal": "Le domaine qui produit l’effet peut dépasser le domaine évalué. Rapprocher le motif d’un bord permet parfois d’apporter un voisin sans l’ajouter à la projection.",
+      "rival": "Tout objet utile doit apparaître dans la miniature ou tout objet extérieur est forcément sans effet.",
+      "test": "Déplacer un seul voisin juste au-delà de la frontière de lecture tout en gardant un contact. Comparer l’état du cube intérieur et les dimensions du motif visible.",
+      "status": "retain",
+      "assessment": "Les cas décrits exigent d’établir indépendamment le recadrage et la portée physique. Un contour de rendu ne constitue pas une paroi.",
+      "principle": "Construire séparément le domaine d’interaction, le domaine de sélection et le domaine sur lequel le succès est jugé."
+    },
+    {
+      "passages": "447-455,467-471,479-499,517-523",
+      "levels": [
+        6
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C06",
+        "C07",
+        "C19",
+        "C21"
+      ],
+      "evidence": "Un trou du masque peut accueillir un cube au service de quatre voisins. Le premier transport n’améliore aucune projection immédiate. Le guide permet aussi de donner le rôle à un autre cube.",
+      "proposal": "L’absence au centre de la cible peut correspondre à une absence d’évaluation. Un fournisseur dans cette zone libère plusieurs autres ressources.",
+      "rival": "Le centre doit rester physiquement vide ou seul le premier cube peut rendre le service.",
+      "test": "Retirer le transport au centre en gardant les autres blocs puis retarder son insertion jusqu’avant la fermeture de l’accès. Distinguer identité du fournisseur et disponibilité de la place.",
+      "status": "narrow",
+      "assessment": "Le guide décrit un fournisseur alternatif. Une position apparemment vide peut donc avoir une cause matérielle utile, sans qu’un trou soit toujours exploitable.",
+      "principle": "Examiner les zones non évaluées comme supports de contributions indirectes et comparer les échéances d’accès avant d’assigner une identité."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          8,
+          [
+            43,
+            23
+          ],
+          3,
+          3,
+          3,
+          [
+            15,
+            23
+          ],
+          4,
+          4,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Les déplacements des deux cubes vers une paire finale devraient être possibles dans l’ordre inverse si le voisinage est recalculé."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          6
+        ]
+      ],
+      "predict": false,
+      "why": "Sans le fournisseur central, les autres transports ne devraient pas suffire malgré la même projection extérieure prévue."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          11,
+          [
+            39,
+            35
+          ],
+          1,
+          1,
+          1,
+          1,
+          [
+            39,
+            3
+          ],
+          4,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Si le premier autre transport laisse l’entrée supérieure libre, il devrait être possible de différer l’installation du fournisseur central."
+    }
+  ],
+  "trialInference": "Inverser les transports de la paire initiale fonctionne. Au dernier niveau omettre le transport central empêche la victoire, mais reporter ce transport après l’arrivée du voisin gauche la conserve. La contribution intermédiaire est utile sans devoir arriver en premier. La vérification porte sur ces accès précis."
+}

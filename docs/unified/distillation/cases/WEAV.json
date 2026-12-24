@@ -1,0 +1,178 @@
+{
+  "code": "WEAV",
+  "view": "Des séries de boutons colorés prolongent chaque ligne et colonne. Le contour et la prochaine insertion désignent le fil commandé. Une miniature représente les couleurs visibles aux intersections. Les touches opposées peuvent choisir deux couches tout en avançant dans la même direction.",
+  "hidden": "Pour chaque fil, conserver identité, couleur actuelle, ordre des boutons et longueur déjà insérée. Pour chaque croisement, distinguer absence, dessous et dessus. Le premier segment y impose une obligation de complément au second. Une même projection peut provenir de plusieurs constructions.",
+  "plan": "Partir des couleurs exigées et chercher qui peut les fournir sur toute une ligne ou colonne. Réserver des couples de couches compatibles. Compiler chaque préfixe dans le repère du fil choisi. Si la vérification finale échoue, tester si une recoloration cohérente suffit avant de défaire l’entrelacement.",
+  "transfer": "Une image composée de stores horizontaux et verticaux doit rester opaque même derrière les bandes visibles. Si chaque store garde sa teinte sur toute sa longueur, la couleur de deux points distants peut imposer la même décision.",
+  "limit": "Une peinture locale indépendante ou une validation limitée au rendu final retire l’obligation de remplir les parties occultées. Tester la frontière de validation avec une couche manquante.",
+  "reviews": [
+    {
+      "passages": "63-69,164-183,265-269,298-305",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C11",
+        "C13",
+        "C24"
+      ],
+      "evidence": "Le bouton rapproche une couleur du métier et désigne le prochain emplacement. Deux commandes opposées avancent le front dans le même sens mais laissent des bandes différentes. Le deuxième départ ne fournit pas de fil déjà sélectionné.",
+      "proposal": "La commande choisit une couche relative du fil actif. Une sélection modifie aussi la disposition de la palette et donc la signification d’un clic ultérieur au même endroit.",
+      "rival": "Les directions déplacent un curseur dans la grille et chaque bouton désigne une couleur immuable.",
+      "test": "Comparer l’avancement après les deux touches sur un même fil. Après un changement de sélection, vérifier position des boutons et emplacement de la prochaine action.",
+      "status": "retain",
+      "assessment": "La projection de la touche dépend de la famille du fil. Les indices du premier départ sont insuffisants pour présumer une sélection lors du suivant.",
+      "principle": "Décoder les commandes depuis le référentiel et la sélection courants. Vérifier si l’intervention modifie sa propre interface."
+    },
+    {
+      "passages": "181-206,268-274,298-305,327-333",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C06",
+        "C07",
+        "C14",
+        "C23"
+      ],
+      "evidence": "Une fois les premiers fils posés, une case peut avoir la couleur souhaitée alors que son partenaire manque. Deux segments dans la même couche entrent en conflit.",
+      "proposal": "Une réservation invisible est requise pour compléter le croisement. Un refus local peut préserver le front d’insertion et autoriser le bon choix immédiatement après.",
+      "rival": "Une couleur correcte suffit et le prochain segment peut recouvrir librement la case.",
+      "test": "Arrêter avant un dernier segment masqué. Tester une couche déjà occupée puis la complémentaire. Vérifier si le refus a consommé le croisement et si le crédit dépend du remplissage complet.",
+      "status": "retain",
+      "assessment": "Le guide distingue refus individuel, succès visuel apparent et validation finale. Deux couches de même couleur restent deux engagements distincts.",
+      "principle": "Distinguer les contraintes d’existence des contraintes d’apparence. Une contribution invisible peut rester obligatoire même si elle n’altère plus l’image."
+    },
+    {
+      "passages": "356-363,387-393,419-425,451-461",
+      "levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C04",
+        "C07",
+        "C13",
+        "C27"
+      ],
+      "evidence": "Une ligne d’une même couleur peut être composée par plusieurs fils. Des motifs irréguliers interdisent de simplement alterner les couches. Deux fils de même teinte peuvent laisser la couche locale indéterminée.",
+      "proposal": "Les couleurs globales et les choix locaux sont des variables différentes. Une couleur imposée en un point contraint les autres intersections où le même fil apparaîtra.",
+      "rival": "Chaque case se décide séparément ou la seule attribution des couleurs fixe toutes les couches.",
+      "test": "Propager la couleur d’un fil entre ses apparitions visibles et confronter les contraintes restantes. Inverser les deux couches là où leurs teintes coïncident, en les maintenant opposées.",
+      "status": "retain",
+      "assessment": "Le guide distingue attribution parfois unique et choix de couches encore multiples. Les passages non périodiques se déduisent des obligations en face.",
+      "principle": "Décomposer une projection en causes persistantes et en décisions locales de visibilité. Conserver plusieurs décompositions lorsqu’elles expliquent le même résultat."
+    },
+    {
+      "passages": "269-274,485-508",
+      "levels": [
+        2,
+        4,
+        6
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C13",
+        "C15",
+        "C21"
+      ],
+      "evidence": "Des ordres complets de fils différents aboutissent à la même projection. Les segments d’un fil conservent cependant un ordre d’insertion.",
+      "proposal": "Deux blocs sont permutables si les couleurs, les réservations croisées et les sélections nécessaires restent satisfaisables. L’ordre interne d’un bloc demeure contraint.",
+      "rival": "Un témoin qui pose les horizontales en premier impose cette priorité à tous les plans.",
+      "test": "Déplacer un bloc vertical entier avant les horizontaux en conservant sa sélection et son ordre interne. Essayer séparément d’inverser deux segments d’un même fil.",
+      "status": "narrow",
+      "assessment": "La pluralité des parcours du guide justifie de rechercher un ordre partiel. Des couleurs identiques peuvent masquer certaines erreurs d’ordre.",
+      "principle": "Tester les permutations d’opérations complètes en protégeant les préconditions internes. Ne pas confondre indépendance des blocs et indépendance des gestes."
+    }
+  ],
+  "probes": [
+    {
+      "review": 4,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          16,
+          [
+            20,
+            15
+          ],
+          4,
+          3,
+          4,
+          [
+            15,
+            20
+          ],
+          2,
+          1,
+          2,
+          [
+            15,
+            26
+          ],
+          1,
+          2,
+          1,
+          [
+            15,
+            32
+          ],
+          2,
+          1,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Installer la première colonne avant les lignes devrait conserver les réservations complémentaires de chaque croisement."
+    },
+    {
+      "review": 2,
+      "level": 1,
+      "edits": [
+        [
+          13,
+          0,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Une tentative de couche occupée avant le premier ajout vertical devrait être refusée sans avancer le fil, puis permettre le bon ajout."
+    },
+    {
+      "review": 2,
+      "level": 1,
+      "edits": [
+        [
+          13,
+          1,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Le remplacement du bon ajout par une couche en conflit devrait laisser un préfixe incomplet à la fin."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          27,
+          2,
+          3,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Inverser deux décisions de couche du même fil vertical devrait contrarier les réservations des lignes."
+    }
+  ],
+  "trialInference": "La première colonne peut être insérée avant les lignes au deuxième niveau. Un conflit ajouté au premier est récupérable, mais remplacer l’ajout correct par le conflit empêche de terminer. L’échange interne tenté dans un fil du dernier niveau échoue à coût identique. Dans ces cas, la liberté de choisir l’ordre des fils n’autorise pas à permuter leurs obligations internes."
+}

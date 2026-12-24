@@ -1,0 +1,169 @@
+{
+  "code": "GRAV",
+  "view": "La direction déplace plusieurs objets vers un bord. Je distingue les caisses, les bordures auxquelles certaines ressemblent, les obstacles, les marques de maintien et un éventuel contrôle de mode. Un arrêt peut être une butée ou une fixation.",
+  "hidden": "Pour chaque occurrence je garde la position, le bord compatible, le contact direct et les hypothèses d’adhésion. Je mémorise le champ actif indépendamment du mode de rétention. Deux configurations avec autant d’objets immobilisés peuvent admettre des suites différentes.",
+  "plan": "Simuler le tassement jusqu’au repos en tenant compte des objets qui vont libérer une place. Pour chaque bord non satisfait, chercher une ligne d’approche et une butée. Si une fixation l’interdit, prévoir le champ qui gouvernera la libération, calculer les déplacements collectifs puis la restauration de chaque contact.",
+  "transfer": "Dans un plateau incliné couvert de zones aimantées, débrancher puis réactiver les aimants peut modifier la disposition si l’inclinaison persiste. Comparer la manœuvre à plat et sous pente.",
+  "limit": "Un système où la direction ne vaut qu’au moment de l’appui n’exécute aucun transport entre les bascules. Une attraction à distance invalide la règle de contact direct.",
+  "reviews": [
+    {
+      "passages": "40-51,148-156,196-205,284-319",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "joint",
+      "coherences": [
+        "C04",
+        "C07",
+        "C11",
+        "C23"
+      ],
+      "evidence": "Après un mouvement commun, un autre changement de direction laisse une caisse au bord et entraîne sa voisine. Plusieurs contacts sont recherchés dans le même état.",
+      "proposal": "Un champ global agit sur toutes les caisses encore libres. La contrainte d’une caisse peut dépendre du déplacement simultané de celle qui est devant.",
+      "rival": "Le joueur commande une caisse à la fois ou toute la file s’immobilise par propagation du collage.",
+      "test": "Changer le champ après un contact puis suivre la seconde caisse. Comparer le mouvement derrière une voisine qui part et derrière une voisine qui demeure sur le bord.",
+      "status": "retain",
+      "assessment": "La dissociation des mouvements étaye des statuts individuels. La priorité des micro-étapes doit rester confrontée aux images disponibles.",
+      "principle": "Pour une action globale, résoudre les dépendances de libération depuis le même état de départ et distinguer contact physique et liaison persistante."
+    },
+    {
+      "passages": "144-156,330-341,358-370",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C05",
+        "C06",
+        "C10",
+        "C27"
+      ],
+      "evidence": "Plusieurs caisses de même type demandent des places distinctes. Une caisse déjà fixée peut servir de butée ou bloquer une approche. Un pilier modifie le point d’arrêt.",
+      "proposal": "Une immobilisation est une ressource géométrique et une contrainte sur le futur. L’ordre d’acquisition peut décider de la possibilité de décaler une autre caisse.",
+      "rival": "Maximiser à chaque étape le nombre d’adhésions ou satisfaire une seule occurrence par type suffit.",
+      "test": "Comparer deux ordres avec les mêmes changements de direction. Observer si l’arrêt contre une caisse retenue donne ensuite accès à une autre ligne.",
+      "status": "retain",
+      "assessment": "Les configurations sélectives du troisième niveau et la nouvelle butée du quatrième montrent la perte d’information due au seul décompte.",
+      "principle": "Quand l’acquis demeure dans l’espace de travail, conserver sa pose et son incidence sur les passages futurs."
+    },
+    {
+      "passages": "175-183,389-402",
+      "levels": [
+        5
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C08",
+        "C13",
+        "C17",
+        "C25"
+      ],
+      "evidence": "Le guide compare deux bascules consécutives avant la sélection d’une direction et les mêmes bascules après une première descente. Le mode revient, les positions peuvent différer.",
+      "proposal": "Une action inverse peut annuler le réglage tout en laissant le processus agir entre les deux changements. Il faut inventer la variable persistante qui explique cette asymétrie.",
+      "rival": "Deux pressions sur un interrupteur sont toujours inutiles, quelle que soit la préparation.",
+      "test": "Déplacer la paire de bascules avant la descente puis la retirer. Insérer aussi une paire supplémentaire à l’ouverture. Conserver le reste pour mesurer l’influence de l’ordre.",
+      "status": "retain",
+      "assessment": "Le guide distingue deux contextes d’une même opération. La géométrie intermédiaire est un effet causal possible même quand le voyant final est identique.",
+      "principle": "Rechercher un processus actif entre deux réglages inverses. Comparer les mêmes gestes avant et après la mise en route du processus."
+    },
+    {
+      "passages": "421-429,665-680",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C06",
+        "C10",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Plusieurs adhésions acquises sont libérées ensemble au dernier niveau. Certaines trajectoires réactivent la rétention plus tôt que le témoin.",
+      "proposal": "Prêter un acquis peut libérer une autre trajectoire. L’objectif de retour est de rétablir les propriétés requises, sans reconstruire chaque position intermédiaire.",
+      "rival": "Les objets une fois fixés ne doivent plus bouger ou la désactivation doit durer un nombre fixe de pas.",
+      "test": "Comparer la suppression du relâchement, son déplacement avant préparation et une réactivation plus précoce. Suivre les occasions de contact encore possibles pour toutes les occurrences.",
+      "status": "narrow",
+      "assessment": "La recherche bornée du guide souligne l’importance du changement de mode, tout en montrant plusieurs durées réalisables. Cette nécessité ne vaut pas pour les premiers parcours.",
+      "principle": "Séparer la nécessité d’une fenêtre de liberté de la durée choisie pour l’utiliser. Vérifier le rétablissement de toutes les obligations."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          2,
+          4,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Les deux adhésions initiales devraient pouvoir être satisfaites dans l’ordre opposé."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          3,
+          2,
+          4,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Le changement d’ordre devrait modifier la butée qui prépare le déplacement latéral."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          3,
+          5,
+          5,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Déplacer les deux bascules avant la descente retire l’effet du champ pendant la libération."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          0,
+          5,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Une paire supplémentaire avant toute direction devrait ne coûter que deux gestes et préserver le résultat."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          4,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans phase de libération les contacts conservés devraient empêcher la redistribution nécessaire."
+    }
+  ],
+  "trialInference": "L’inversion des deux directions réussit au premier niveau, mais l’ordre testé au troisième échoue. Deux bascules supplémentaires avant tout champ conservent le crédit du cinquième niveau. Déplacer la paire existante avant la descente le supprime à coût constant. Cela réfute une annulation indépendante du contexte. La suppression de la fenêtre de libération du sixième témoin échoue également."
+}

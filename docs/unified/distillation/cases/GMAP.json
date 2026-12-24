@@ -1,0 +1,151 @@
+{
+  "code": "GMAP",
+  "view": "Les directions font passer entre salles entières. Le motif central peut être un plan dont les bords décrivent les accès. Les repères comparables peuvent annoncer une nouvelle source d’information ou la destination. J’évite d’inventer un personnage mobile quand seul le point de vue change.",
+  "hidden": "L’état physique inclut le lieu, les quantités par type, les sources déjà consommées et les permissions acquises. La mémoire de l’agent contient les fragments de plans et leur date de découverte. La gravure peut rester la même alors que la serrure a changé.",
+  "plan": "Remonter depuis une route plausible vers ses coupures. Pour chacune, chercher une clé accessible puis la situation qui convertit sa possession en ouverture. Si la route manque, viser la prochaine source d’information. À la réapparition d’une gravure, comparer ses prescriptions aux accès effectivement constatés.",
+  "transfer": "Un visiteur obtient une autorisation à un guichet et doit repasser par un sas pour activer son badge. Un panneau l’aide à trouver le sas mais sa lecture ne fait pas partie du mécanisme d’ouverture. Tester la persistance de l’accès après utilisation.",
+  "limit": "Dans un monde où lire une inscription valide réellement une quête, la connaissance de son contenu ne remplace pas la visite. Une carte de départ peut aussi être périmée.",
+  "reviews": [
+    {
+      "passages": "38-51,223-234,278-290,313-323",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C09",
+        "C13"
+      ],
+      "evidence": "La consultation d’un plan et l’entrée dans une nouvelle salle changent la vue. Une branche latérale donne un moyen d’accès tandis qu’une autre peut exposer un danger.",
+      "proposal": "Le contrôlable est une position dans un graphe de lieux. Un marqueur semblable à un but peut donner de l’information plutôt que le crédit final.",
+      "rival": "Le point au centre se déplace sur le dessin miniature et tous les repères de même couleur ont la même fonction.",
+      "test": "Prédire les bords que montrera la salle voisine. Vérifier leur cohérence avec la transition et distinguer acquisition d’un plan, changement d’inventaire et fin officielle.",
+      "status": "retain",
+      "assessment": "Les vues successives justifient la localisation topologique. Une branche de danger décrite dans le texte n’autorise pas à la connaître avant observation.",
+      "principle": "Quand la scène entière change, chercher le déplacement d’un point de vue ou d’une position relationnelle avant de postuler un mobile visible."
+    },
+    {
+      "passages": "163-191,348-358,790-796",
+      "levels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C11",
+        "C21",
+        "C23",
+        "C26"
+      ],
+      "evidence": "Un barrage bloque la route. La ressource correspondante est dans une autre salle. Collecte, consommation et autorisation de franchir sont des événements distincts. Les coupures suivantes s’ordonnent entre elles.",
+      "proposal": "La possession prépare une ouverture qui peut dépendre du côté d’arrivée. Une permission persistante remplace ensuite la possession de l’objet.",
+      "rival": "Il suffit de heurter une porte avec une clé ou chaque couleur de clé ouvre globalement toutes les arêtes associées.",
+      "test": "Comparer l’essai sans clé puis le retour après collecte. Dater la disparition de l’unité et le changement de porte. Revenir sur le lieu de la clé pour tester le renouvellement.",
+      "status": "narrow",
+      "assessment": "La description distingue l’entrée dans une salle et la tentative de franchissement. Un dessin symétrique ne suffit pas à inférer le côté déclenchant.",
+      "principle": "Distinguer acquisition, consommation, activation d’un droit et exercice de ce droit. Indexer chaque dépense par occurrence et sa conséquence par accès."
+    },
+    {
+      "passages": "223-238,389-402,424-432,468-483,539-545",
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C09",
+        "C13",
+        "C24",
+        "C28"
+      ],
+      "evidence": "La cinquième traversée révèle trois plans successifs. La première vue ne situe pas toutes les ressources. Le guide compare le retrait de la salle et celui de sa seule information.",
+      "proposal": "Une salle peut être nécessaire comme passage et utile comme information. Une route déjà instruite peut se passer de la seconde contribution.",
+      "rival": "Puisqu’un mot gagnant traverse la salle, consulter sa gravure est une condition mécanique du succès.",
+      "test": "Opposer un trajet connu et une recherche à vue partielle. À géométrie conservée, cacher la gravure uniquement au planificateur et comparer les incertitudes et les détours.",
+      "status": "retain",
+      "assessment": "Le texte rapporte que les mots déjà connus restent efficaces sans les informations. Cela ne prouve pas qu’une politique qui doit choisir seule saurait rejoindre la cible.",
+      "principle": "Retirer séparément la ressource physique et le signal qui aide à la découvrir. Évaluer la connaissance au moment où elle change le choix."
+    },
+    {
+      "passages": "520-539,784-792",
+      "levels": [
+        1
+      ],
+      "law": "credit",
+      "coherences": [
+        "C10",
+        "C13",
+        "C17"
+      ],
+      "evidence": "Un essai de franchissement fermé ajoute un geste au trajet. Une mauvaise branche restaure la tentative. Une reconsultation après ouverture peut être suivie d’un passage sans nouvelle collecte.",
+      "proposal": "Un échec peut consommer du budget sans perdre les acquis, ou restaurer une configuration antérieure. Les deux suites à reprendre diffèrent.",
+      "rival": "Une direction inefficace, une défaite et un retour sur le plan sont des annulations équivalentes.",
+      "test": "Tester les trois préfixes décrits. Comparer les commandes nécessaires ensuite pour récupérer la même permission et constater le crédit.",
+      "status": "retain",
+      "assessment": "Les variantes du guide séparent le refus récupérable et la restauration. La description de perte d’une vie reste sans compteur visible probant.",
+      "principle": "Après un échec, identifier chaque variable restaurée et préserver séparément les connaissances qui ne dépendent pas de la tentative."
+    }
+  ],
+  "probes": [
+    {
+      "review": 4,
+      "level": 1,
+      "edits": [
+        [
+          4,
+          0,
+          3,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Le retour à la gravure puis à la salle déclenchante ne devrait pas refermer la porte."
+    },
+    {
+      "review": 4,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          0,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Une tentative de franchissement à vide devrait être un refus récupérable par la suite d’origine."
+    },
+    {
+      "review": 4,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          4,
+          1,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "La branche de danger du guide devrait restaurer l’état de départ et rendre efficace la séquence complète."
+    },
+    {
+      "review": 2,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Retirer la collecte et le retour devrait laisser la coupure active malgré le même lieu apparent."
+    }
+  ],
+  "trialInference": "Reconsulter la gravure, rencontrer la serrure sans la clé puis poursuivre et subir une restauration avant de recommencer préservent ici la réussite. Omettre la collecte et le retour met le même suffixe en échec. Je sépare l’acquisition indispensable à ce chemin de l’usage informationnel de la gravure. Je n’ai pas mesuré la découverte de la route à l’aveugle."
+}

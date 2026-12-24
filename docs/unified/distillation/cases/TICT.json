@@ -1,0 +1,156 @@
+{
+  "code": "TICT",
+  "view": "Chaque grille contient des occupations exclusives et des lignes candidates. Les cadres marquent quelle grille reçoit le prochain clic. Deux marques différentes peuvent apparaître après une seule intervention. Un adversaire éventuel constitue une autre cause à modéliser.",
+  "hidden": "Conserver les grilles ordonnées, la grille active, les alignements encore possibles, les obligations locales et les réponses adverses compatibles avec l’historique. Un nul peut ouvrir une occasion sans compter comme victoire. Je n’utilise aucune connaissance du générateur de réponses.",
+  "plan": "Chercher d’abord un gain avant réponse. Sinon énumérer les répliques qui gagnent, bloquent ou laissent plusieurs menaces. Maintenir une politique défensive si le futur reste ambigu. Réévaluer après chaque réaction et comparer gagner ici à sauver l’accès à la grille suivante.",
+  "transfer": "Dans une négociation à plusieurs lots, un accord neutre sur un premier lot peut préserver une chance ultérieure. Une proposition qui n’aboutit que si l’autre partie oublie une objection ne constitue pas une garantie.",
+  "limit": "Si le niveau exige de gagner chaque plateau, accepter un nul devient insuffisant. Si la réaction est simultanée et peut annuler un alignement, il faut la simuler avant d’attribuer le crédit.",
+  "reviews": [
+    {
+      "passages": "56-69,267-275,299-311",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "joint",
+      "coherences": [
+        "C06",
+        "C11",
+        "C14"
+      ],
+      "evidence": "Le joueur pose une marque et l’adversaire peut en ajouter une autre dans la même réponse. Quand le joueur termine sa ligne au premier niveau, il n’y a plus de réplique.",
+      "proposal": "Un tour comporte deux temps et un test de fin entre eux. Une case qui complète immédiatement une ligne peut être préférable au blocage d’une menace.",
+      "rival": "Chaque clic place deux symboles sous contrôle du joueur, ou la décision se fait seulement après les deux poses.",
+      "test": "Comparer le nombre de marques ajoutées après une pose ordinaire et une pose qui complète une ligne. Vérifier l’ordre d’apparition et le changement officiel.",
+      "status": "retain",
+      "assessment": "Le premier alignement décrit fournit une frontière avant réponse. Il ne suffit pas à identifier les préférences du second acteur.",
+      "principle": "Distinguer les actions des participants et placer les tests de terminaison aux points où ils peuvent interrompre la réponse."
+    },
+    {
+      "passages": "167-174,269-277,315-334,479-494",
+      "levels": [
+        2,
+        5,
+        6
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C13",
+        "C15",
+        "C24"
+      ],
+      "evidence": "Deux poses du deuxième parcours laissent une possibilité de victoire adverse immédiate. Le témoin gagne parce que cette réplique n’a pas été jouée.",
+      "proposal": "La valeur d’une décision dépend du domaine de réponses encore possible. Conserver séparément succès observé, gain contre une politique estimée et gain garanti.",
+      "rival": "Un témoin gagnant répété prouve que l’adversaire ne choisira jamais une meilleure réplique.",
+      "test": "À chaque embranchement chercher une réponse légale qui défait la proposition. Distinguer une réfutation logique dans le modèle d’une fréquence mesurée sur de nouvelles parties.",
+      "status": "narrow",
+      "assessment": "La contre-branche du guide montre le risque. Répéter à graine fixée ne fournit aucune preuve d’indépendance ni de probabilité.",
+      "principle": "Quand le monde répond, valider une stratégie par les branches qu’elle couvre et conserver la réponse adverse la plus défavorable encore plausible."
+    },
+    {
+      "passages": "338-360,374-380,398-405,542-567",
+      "levels": [
+        3,
+        4,
+        5
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C06",
+        "C07",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Une menace simple peut être bloquée. Deux suites gagnantes sur des cellules distinctes exigent deux défenses. Un autre premier choix permet au quatrième niveau de gagner sur place.",
+      "proposal": "Je peux forcer l’adversaire à consommer sa capacité d’action en couvrant une menace, puis viser une position qui crée deux issues incompatibles avec son budget de défense.",
+      "rival": "Une suite de blocages rend nécessaire le nul initial ou tout motif à deux lignes constitue une fourchette.",
+      "test": "Compter les cases de gain distinctes après chaque réplique et vérifier que l’adversaire n’a pas de gain prioritaire. Confronter le premier parcours au chemin court du guide.",
+      "status": "retain",
+      "assessment": "Le quatrième niveau décrit une fourchette exploitable contre la politique observée. Deux lignes partageant la même case finale ne contraindraient pas deux réponses.",
+      "principle": "Créer des demandes concurrentes qui dépassent la capacité de réponse d’un autre agent, en contrôlant d’abord ses possibilités de finir."
+    },
+    {
+      "passages": "433-441,450-475,485-494",
+      "levels": [
+        6
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C09",
+        "C10",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Trois plateaux se ferment sans gain local avant l’ouverture d’un quatrième mieux disposé. Le profil adverse considéré sait défendre les trois premiers.",
+      "proposal": "La valeur d’un résultat local inclut la continuation qu’il autorise. Assurer la survie peut constituer le meilleur sous-but disponible.",
+      "rival": "Toute partie nulle est une impasse ou un progrès suffisant à créditer indépendamment de la suite.",
+      "test": "Vérifier la case active et la progression après un nul, essayer une commande sur le plateau de secours encore fermé et comparer l’ensemble des réponses à l’ouverture.",
+      "status": "narrow",
+      "assessment": "Le témoin et le raisonnement défensif se rejoignent ici. La nécessité de ces nuls reste conditionnelle à l’ensemble de réponses adverses considéré.",
+      "principle": "Attribuer à une étape intermédiaire la valeur des occasions qu’elle préserve et vérifier le seuil de succès global séparément."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          3,
+          1,
+          [
+            16,
+            45
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "La troisième marque à un autre coin ne devrait plus terminer la diagonale du premier témoin."
+    },
+    {
+      "review": 3,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          7,
+          [
+            6,
+            21
+          ],
+          [
+            14,
+            37
+          ],
+          [
+            6,
+            37
+          ],
+          [
+            22,
+            37
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "La fourchette décrite devrait terminer le quatrième niveau dès le premier plateau contre la réponse reproduite."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            48,
+            43
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Une tentative sur une grille inactive devrait conserver le jeu sur la première et laisser le témoin réussir."
+    }
+  ],
+  "trialInference": "Remplacer la dernière case du premier alignement enlève la victoire. Le raccourci proposé gagne en quatre clics au quatrième niveau sans passer par le secours. Au dernier niveau, une tentative prématurée sur la quatrième grille n’interdit pas la suite gagnante. Ces résultats sont ceux d’un déroulement fixé. Ils ne donnent aucune garantie contre une autre réponse légale."
+}

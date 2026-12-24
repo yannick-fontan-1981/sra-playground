@@ -1,0 +1,130 @@
+{
+  "code": "ETAG",
+  "view": "Un curseur et un petit repère de même empreinte sont séparés par des régions disjointes. Les éléments striés posés sur des bords ont une face privilégiée. Certains murs persistent après un déplacement alors qu’une partie de la carte change.",
+  "hidden": "La position contient une vue, une région et une situation de marche ou d’arrivée. Je mémorise la face d’entrée, les sorties déjà testées, les passages partenaires et les cartes compatibles avec ce que je vois. Une même position écran peut appartenir à deux lieux.",
+  "plan": "Rechercher les régions qui peuvent conduire à la cible puis l’entrée atteignable depuis le bon côté. À la transition, comparer la vue aux cartes connues et tester comment quitter le palier. Simuler le retour complet et son coût avant de s’engager dans une branche exploratoire.",
+  "transfer": "Un ascenseur dépose au même point du plan à un autre étage. Revenir au premier étage par une autre cage peut donner accès à l’autre côté d’un mur. Comparer les issues et les repères structurels avant de fusionner deux halls.",
+  "limit": "Une caméra qui suit l’acteur peut déplacer tout le décor sans changer de monde. Un passage à sens unique interdit d’utiliser automatiquement l’arc inverse.",
+  "reviews": [
+    {
+      "passages": "20-37,88-105,256-278,700-704",
+      "levels": [
+        1
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C13",
+        "C17"
+      ],
+      "evidence": "Au premier transfert, répéter la direction fait sortir du palier. Le sens inverse peut retourner à l’étage précédent sans déplacement dans le plan. Le guide signale une contradiction avec un commentaire.",
+      "proposal": "Le sens d’une action dépend de la manière dont l’acteur est arrivé. L’état de palier contient une relation d’entrée qui survit au changement de carte.",
+      "rival": "Faire demi-tour ramène directement sur la case initiale ou la répétition de la même direction est un aller-retour.",
+      "test": "Comparer la suite directe à une insertion du retour puis d’une nouvelle traversée. Tester une touche latérale et vérifier quelle carte et quelle cellule sont atteintes.",
+      "status": "retain",
+      "assessment": "Le rejeu et le correctif du guide donnent priorité à l’effet observé. Un retour vers l’origine peut encore demander une sortie distincte.",
+      "principle": "Distinguer traversée, état d’arrivée et dégagement. Une action inverse peut restaurer une composante sans restaurer toute la situation."
+    },
+    {
+      "passages": "149-164,280-321,340-357",
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C04",
+        "C05",
+        "C13",
+        "C24"
+      ],
+      "evidence": "Plusieurs étages conservent une grande partie de la géométrie. Un même étage peut être retrouvé dans une autre région et plusieurs puits peuvent desservir une liaison voisine.",
+      "proposal": "Une carte est une hypothèse d’identité étayée par les dispositions et les transitions. La région actuellement accessible affine cette identité pour la planification.",
+      "rival": "Deux vues qui se superposent sans translation correspondent forcément au même lieu, ou chaque traversée crée un lieu entièrement nouveau.",
+      "test": "Comparer les repères discriminants et les sorties après deux routes. Utiliser ensuite un chemin connu comme prédiction testable et rouvrir l’identité en cas d’écart.",
+      "status": "retain",
+      "assessment": "Les allers et retours par des régions différentes imposent une mémoire hiérarchisée. Une forte corrélation des murs ne tranche pas l’identité du lieu.",
+      "principle": "Conserver plusieurs localisations possibles jusqu’à une observation qui distingue leurs continuations. Réunir les cartes sans confondre leurs composantes accessibles."
+    },
+    {
+      "passages": "376-387,416-433,464-476",
+      "levels": [
+        3,
+        5,
+        6
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C05",
+        "C09",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Il faut parfois descendre pour rejoindre une autre montée. Un puits alternatif du troisième parcours atteint le résultat avec quatre gestes supplémentaires.",
+      "proposal": "Un changement de région sur un étage déjà visité peut ouvrir une route nouvelle malgré une dégradation de la distance verticale.",
+      "rival": "Seules les transitions montant vers l’étage du but peuvent contribuer au plan.",
+      "test": "Simuler deux arrivées au même étage et comparer leurs ensembles de passages atteignables. Confronter la voie directe et la voie descendante au coût de retour.",
+      "status": "narrow",
+      "assessment": "Les variantes rendent le trajet indirect explicable. Les distances calculées sur des cartes déjà connues ne mesurent pas le coût de découverte.",
+      "principle": "Évaluer le progrès par les accès nouvellement disponibles et leurs coûts futurs. Un retour spatial n’est redondant que s’il rétablit aussi les mêmes possibilités."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          0,
+          2,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Revenir immédiatement puis retraverser devrait rejoindre le même palier d’arrivée avant de reprendre le suffixe."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          0,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Un retour seul devrait consommer le pas de dégagement et laisser le reste de la route décalé d’une transition."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          0,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Une tentative latérale refusée à l’arrivée ne devrait pas changer de palier si la réserve suffit."
+    },
+    {
+      "review": 2,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          0,
+          2,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Un aller-retour initial teste si les directions opposées se compensent réellement avant une route passant par plusieurs régions."
+    }
+  ],
+  "trialInference": "Le retour puis la retraversée conservent le crédit. Insérer le retour seul le retire. Une tentative latérale et une autre petite boucle au niveau suivant laissent la suite réussir. J’en conclus qu’une commande apparemment inutile doit être comparée par l’état d’arrivée et la réserve. Le crédit seul ne distingue pas un refus d’une transition silencieuse."
+}

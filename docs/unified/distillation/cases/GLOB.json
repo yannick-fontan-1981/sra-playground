@@ -1,0 +1,122 @@
+{
+  "code": "GLOB",
+  "view": "Un panneau de flèches est visible avant qu’un objet soit contrôlé. Le réseau comporte des anneaux qui changent de taille et des ports entre eux. Je traite le placement initial, le lancement et les mouvements dans l’animation comme trois événements différents.",
+  "hidden": "Le but dépend de la position après tout un programme. Je conserve le graphe dirigé, l’origine choisie, l’armement, l’indice de l’instruction courante et les réactions locales possibles. Un passage peut rester praticable même si le placement y est interdit.",
+  "plan": "Partir des positions finales admissibles et remonter les antécédents de chaque instruction complète, réactions incluses. Garder plusieurs prédécesseurs, exclure les passages où le mobile serait détruit, puis tester une origine et vérifier le dernier état. Revoir la première flèche dont le paquet diverge.",
+  "transfer": "Dans un atelier automatisé, une même chaîne de tri est appliquée à toute pièce. Le choix du bac d’injection détermine l’arrivée. On peut rechercher les bacs en remontant les bifurcations sans disposer d’une commande de marche arrière.",
+  "limit": "Si le programme change lors du placement ou si le premier contact avec le but suffit, la position après le dernier symbole n’est plus le bon critère.",
+  "reviews": [
+    {
+      "passages": "38-46,119-121,158-165,219-230,382-391",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C11",
+        "C13",
+        "C20",
+        "C21"
+      ],
+      "evidence": "Au départ aucun mobile n’est posé. Une sélection fait apparaître une marque sans changer le mot. Le guide fournit un lancement par bouton ou par le cadre actif.",
+      "proposal": "Le joueur choisit une condition initiale pour un programme déjà présent. Deux interfaces peuvent déclencher la même opération si l’état est armé.",
+      "rival": "Le clic écrit une instruction ou une position cible puis les directions commandent librement chaque étape.",
+      "test": "Déclencher avant le placement, replacer le marqueur, contrôler le contenu de la bande et comparer le résultat obtenu par les deux moyens de lancement.",
+      "status": "retain",
+      "assessment": "L’invariance du programme et les variantes par clic soutiennent le rôle de l’origine. Une commande disponible peut être sans effet tant que le paramètre manque.",
+      "principle": "Découvrir quelles variables d’un processus sont choisies par l’agent et lesquelles évoluent selon un programme imposé."
+    },
+    {
+      "passages": "109-131,219-252,323-361",
+      "levels": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C13",
+        "C17"
+      ],
+      "evidence": "Les passages entre anneaux de tailles différentes peuvent converger. Sur un pôle, une action peut aboutir au point de départ. Une absence de port peut aussi donner une position inchangée.",
+      "proposal": "Pour remonter une trajectoire, je dois rechercher l’ensemble des origines compatibles avec une arrivée, y compris les boucles sur place.",
+      "rival": "Chaque direction possède une inverse et toute immobilité témoigne d’une commande refusée.",
+      "test": "Comparer deux passages convergents et le retour par la commande opposée. Suivre l’indice d’instruction après une position identique avant de conclure à un échec.",
+      "status": "narrow",
+      "assessment": "Le guide décrit des convergences et des annulations. La position seule laisse parfois plusieurs mécanismes compatibles.",
+      "principle": "Calculer les antécédents d’une transition dirigée sans présumer son inversibilité. Une transition invisible peut changer la suite."
+    },
+    {
+      "passages": "123-146,165-169,271-304,349-365",
+      "levels": [
+        3,
+        4,
+        6
+      ],
+      "law": "transport",
+      "coherences": [
+        "C12",
+        "C21",
+        "C22"
+      ],
+      "evidence": "Au troisième niveau cinq flèches engendrent six segments. Les suivants ajoutent des réactions en chaîne. Une arrivée intermédiaire sur le but peut être suivie d’un départ.",
+      "proposal": "L’unité à inverser est la transition entre deux frontières de programme. Elle inclut la réaction du terrain et ses éventuelles annulations.",
+      "rival": "Chaque segment consomme une instruction et le premier recouvrement de la cible clôt le processus.",
+      "test": "Comparer le nombre de déplacements à l’avancement du curseur d’instruction. Relever la propriété du terrain à chaque arrêt et contrôler le crédit après la fin du paquet.",
+      "status": "retain",
+      "assessment": "Le déplacement supplémentaire sous le même indice étaye la fermeture locale. Les images d’interpolation ne sont pas des décisions indépendantes.",
+      "principle": "Prévoir les effets en cascade avant de passer à la commande suivante. Vérifier le critère au moment où l’environnement l’évalue."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          1,
+          [
+            6,
+            44
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Le cadre activé de la première flèche devrait lancer la même réaction que la touche depuis le même placement."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Un déclenchement avant le choix de l’origine devrait être inerte puis permettre la même continuation."
+    },
+    {
+      "review": 2,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1,
+          [
+            22,
+            5
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Une autre origine hors de la préimage annoncée ne devrait pas atteindre la cible après le même mot."
+    }
+  ],
+  "trialInference": "Le clic sur le cadre activé remplace le lancement par la touche et un lancement avant armement ne compromet pas la suite. En changeant seulement l’origine testée, le même programme ne donne plus le crédit. Deux interfaces équivalentes à l’état armé ne sont donc pas deux moyens de diriger le trajet en cours."
+}

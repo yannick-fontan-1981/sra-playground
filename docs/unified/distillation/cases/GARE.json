@@ -1,0 +1,169 @@
+{
+  "code": "GARE",
+  "view": "Des corps longs occupent des lignes disjointes. Je repère les extrémités, les baies et les bras placés entre voies. Une boîte peut masquer la demande de sa baie. L’apparence correcte d’un chargement peut désigner une acceptation typée ou une place de transit.",
+  "hidden": "Je suis le rang des baies dans le repère du train et le contenu de chacune. Les bras relient des couples de lieux, sous condition de présence d’un donneur et de vacance du receveur. La phase sépare translation, arrêt et vagues successives de prise et dépôt.",
+  "plan": "À partir des destinations typées, remonter les relais et réserver les places à vider. Pour chaque train, prévoir quelle extrémité rejoint le clic, puis les alignements résultants. Réévaluer tous les bras après chaque vague jusqu’au repos et comparer les contenus avant de supprimer un déplacement répété.",
+  "transfer": "Une navette déplace un rack devant des postes de tri. Un colis bien placé peut servir temporairement de réserve, et un arrêt entre deux postes n’active aucun bras. Tester la prise au passage, à l’arrêt et après libération d’une place.",
+  "limit": "Si les manipulateurs travaillent pendant le mouvement, deux arrêts identiques ne garantissent pas la même cargaison. Il faut modéliser le parcours balayé.",
+  "reviews": [
+    {
+      "passages": "34-45,124-144,161-168,212-258",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "passage",
+      "coherences": [
+        "C04",
+        "C05",
+        "C11"
+      ],
+      "evidence": "Un clic sur une voie dégagée déplace un corps de plusieurs cases. L’extrémité qui le rejoint dépend du côté. Les chargements restent à leur rang jusqu’à l’arrêt.",
+      "proposal": "La destination de la commande est relative au bord du véhicule. Une intervention sur une voie peut donc présenter une baie éloignée au bon endroit.",
+      "rival": "Le clic désigne le centre du train ou fait passer automatiquement tous les colis rencontrés en chemin.",
+      "test": "Comparer les clics de part et d’autre du même véhicule. Chercher une prise quand la baie traverse l’alignement puis quand elle s’y immobilise.",
+      "status": "retain",
+      "assessment": "Le guide documente le transport solidaire puis le traitement à l’arrêt. Une permutation des véhicules oblige à relier à nouveau les extrémités aux baies.",
+      "principle": "Identifier le point de référence d’une commande étendue et l’instant où une rencontre devient une interaction."
+    },
+    {
+      "passages": "132-144,165-174,265-303,350-366",
+      "levels": [
+        3,
+        4,
+        5
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C06",
+        "C21",
+        "C22",
+        "C23"
+      ],
+      "evidence": "Une boîte peut descendre plusieurs étages dans une réponse. Un mouvement effectué à distance peut amorcer un ensemble de transferts alors qu’un clic inerte ne suffit pas.",
+      "proposal": "Une nouvelle disponibilité créée par un dépôt autorise une vague suivante. Les gestes externes et les étapes causales ne se comptent donc pas de la même manière.",
+      "rival": "Toute boîte ne franchit qu’un bras par geste ou chaque bras peut reprendre instantanément tout produit en cours de calcul.",
+      "test": "Comparer le même alignement lorsque le récepteur est occupé au début ou vient d’être libéré. Observer les séquences de retraits et les positions au repos.",
+      "status": "narrow",
+      "assessment": "Le relais du troisième niveau et les extractions suivantes soutiennent la distinction des vagues. L’ordre interne précis exige des vues intermédiaires accessibles.",
+      "principle": "Simuler une réaction jusqu’à un état stable en réservant les ressources de chaque vague. Ne pas introduire une commande fictive entre ses effets."
+    },
+    {
+      "passages": "169-173,350-405,434-450",
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C10",
+        "C13",
+        "C17",
+        "C27"
+      ],
+      "evidence": "Une boîte mal affectée peut être extraite et un train peut revenir au même endroit avec un nouveau contenu. Le guide propose de raccourcir la fin en changeant l’ordre des services.",
+      "proposal": "Répéter un emplacement est utile quand la charge ou le récepteur a changé. Réordonner les prises peut rendre une ancienne visite inutile.",
+      "rival": "Un aller-retour vers la même pose peut toujours être supprimé indépendamment des contenus.",
+      "test": "Comparer la suppression du retour avec une autre séquence qui alimente d’abord le relais inférieur. Contrôler le crédit et les obligations restées sans récepteur.",
+      "status": "retain",
+      "assessment": "Les variantes décrites recalculent les effets des commandes conservées. La seule répétition d’un lieu ne suffit pas à leur attribuer la même fonction.",
+      "principle": "Définir un service par son donneur, son bénéficiaire et son contenu. Après réordonnancement, recalculer les effets même si les commandes sont inchangées."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          4,
+          [
+            39,
+            23
+          ],
+          [
+            54,
+            13
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            4,
+            23
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Le guide propose une autre cadence minimale en préparant le terminal avant le chargement. Une autre répartition devrait donc aboutir en quatre clics."
+    },
+    {
+      "review": 3,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          25,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Les sept suppressions du guide doivent laisser un autre trajet gagnant en vingt-quatre clics."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          4,
+          [
+            4,
+            33
+          ],
+          [
+            59,
+            33
+          ],
+          [
+            54,
+            43
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Charger le relais avant de le déplacer à droite devrait rendre le premier détour inutile."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          2,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Effacer un aller-retour sur la seule base des poses devrait supprimer un service de transport indispensable au suffixe."
+    }
+  ],
+  "trialInference": "La cadence alternative initiale et les sept suppressions au niveau 4 aboutissent bien. Au dernier niveau, réorganiser les services permet de gagner en trois clics. Effacer brutalement l’aller-retour laisse deux gestes sans crédit. La différence confirme l’importance du contenu transporté entre les visites."
+}

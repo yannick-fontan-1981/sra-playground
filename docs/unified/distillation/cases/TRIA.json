@@ -1,0 +1,140 @@
+{
+  "code": "TRIA",
+  "view": "Le dessin modèle, le champ des cubes et les petites commandes ont chacun leur repère. Sélectionner un objet révèle son interface. La position de ses réglages compte autant que sa distance à la figure. Une indication de placement reste une proposition.",
+  "hidden": "À chaque identité j’associe les commandes disponibles et leurs réglages au moment où j’observe sa pose. Les déplacements dépendent des différences de réglage et d’un gain à mesurer. Je conserve les identités occultées, les traversées de bord et les affectations encore réalisables.",
+  "plan": "Chercher les translations de la figure qui respectent le contour et les trous. Établir les cases accessibles à chaque cube avec ses propres commandes. Chercher une affectation sans conflit puis une combinaison de réglages qui l’atteint, même si un premier changement rapproche du mauvais côté.",
+  "transfer": "Un chariot à réglages grossier et fin peut atteindre un même point par plusieurs couples de valeurs. D’autres chariots n’ont que le réglage grossier. Réserver les positions rares à ceux qui ont le moins de possibilités.",
+  "limit": "Si le levier commande une vitesse qui persiste, la valeur finale ne détermine plus le déplacement. Si le bord arrête au lieu de reboucler, les domaines accessibles changent.",
+  "reviews": [
+    {
+      "passages": "59-67,169-189,281-285,315-351",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "independent",
+      "coherences": [
+        "C11",
+        "C13",
+        "C20"
+      ],
+      "evidence": "Au départ un réglage rapproche deux cubes. Les niveaux suivants exposent plusieurs leviers et des contributions qui se combinent sur deux axes.",
+      "proposal": "L’action écrit une valeur de réglage. Le déplacement résulte de sa variation, puis se compose avec ceux des autres leviers.",
+      "rival": "Un clic répété commande un nouveau pas identique ou règle une vitesse durable.",
+      "test": "Sur une pose non terminale, répéter la même touche du panneau puis revenir au centre. Mesurer les déplacements et comparer l’ordre de deux réglages.",
+      "status": "retain",
+      "assessment": "Le guide signale un second appui sans mouvement. Une observation avec un cube ne suffit pas à fixer le gain sur les autres couleurs.",
+      "principle": "Séparer valeur de consigne, écart de consigne et effet physique. Tester l’idempotence avant de classer l’action comme impulsion."
+    },
+    {
+      "passages": "281-288,379-386,412-421,450-458",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C06",
+        "C07",
+        "C20",
+        "C28"
+      ],
+      "evidence": "Deux cubes de même couleur peuvent disposer de commandes différentes. Le dessin autorise plusieurs positions réalisables au quatrième niveau.",
+      "proposal": "L’affectation dépend des domaines accessibles. Un premier déplacement en sens apparemment défavorable peut permettre une somme de deux contributions autrement impossible.",
+      "rival": "Le cube le plus proche doit toujours occuper la destination indiquée ou minimiser sa distance à chaque clic.",
+      "test": "Fixer la place suggérée puis examiner une autre translation complète. Comparer les associations possibles quand on réserve à l’avance la seule place accessible à un cube peu mobile.",
+      "status": "retain",
+      "assessment": "Le guide trouve quatre origines valides dans une même scène. Le succès sans aide graphique écarte la nécessité du guide, sans supprimer le coût de découverte.",
+      "principle": "Raisonner conjointement sur l’emplacement du but et sur l’attribution des rôles. Évaluer les résidus après composition des leviers disponibles."
+    },
+    {
+      "passages": "286-288,464-470,504-510",
+      "levels": [
+        5
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C04",
+        "C05",
+        "C13"
+      ],
+      "evidence": "Des cubes traversent le bord et peuvent occuper temporairement une même place. Une couleur disparaît alors qu’une place distincte doit finalement lui être attribuée.",
+      "proposal": "Le domaine de mouvement peut être périodique et autoriser des superpositions qui seraient inadmissibles à l’arrivée.",
+      "rival": "Un dépassement du cadre bloque le geste ou une superposition détruit définitivement l’objet recouvert.",
+      "test": "Déplacer le sommet après superposition. Chercher la réapparition de l’autre objet, puis comparer une traversée et plusieurs petits déplacements vers le même bord.",
+      "status": "narrow",
+      "assessment": "Le témoin distingue superposition transitoire et composition finale. Une image unique après franchissement n’identifie pas le nombre de tours parcourus.",
+      "principle": "Évaluer séparément les configurations de transit et les conditions de satisfaction. Tester la persistance lors d’une disparition."
+    },
+    {
+      "passages": "514-520,559-575,580-591",
+      "levels": [
+        6
+      ],
+      "law": "match-pose",
+      "coherences": [
+        "C04",
+        "C13",
+        "C24"
+      ],
+      "evidence": "Des leviers commencent décentrés. Un retour au centre peut livrer un cube et une faible différence entre positions finales cacher plusieurs tours.",
+      "proposal": "La bonne origine est le couple pose et réglage observés simultanément. Un zéro graphique ne représente pas nécessairement un déplacement nul.",
+      "rival": "Le centre restaure invariablement la position de départ de l’objet.",
+      "test": "Observer un changement depuis deux réglages initiaux et comparer les pas avant réduction au bord. Garder plusieurs gains compatibles si les seules positions finales se confondent.",
+      "status": "retain",
+      "assessment": "Le guide oppose explicitement les origines décentrées et plusieurs affectations. Seul un changement assez informatif peut départager des gains périodiquement équivalents.",
+      "principle": "Ancrer une loi relative sur deux mesures synchrones et concevoir une seconde variation quand le rendu perd une partie du déplacement."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          3,
+          0,
+          [
+            25,
+            53
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Réécrire le premier réglage ne devrait pas déplacer une deuxième fois le cube."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          2,
+          2,
+          [
+            39,
+            53
+          ],
+          [
+            25,
+            53
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Deux leviers indépendants sur le même cube devraient donner la même pose dans l’ordre inverse."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le réglage isolé ne devrait pas suffire à désigner le cube à déplacer."
+    }
+  ],
+  "trialInference": "Un appui répété et un échange des deux premiers réglages conservent le succès du deuxième niveau. En revanche le réglage seul sans sélection échoue au premier. Ces résultats appuient la décomposition en sélection et réglages localement indépendants, sans certifier une loi affine sur tous les leviers."
+}
