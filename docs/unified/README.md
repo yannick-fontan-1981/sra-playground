@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U29.** Mémoire et contrôles de fréquence disponibles. U30 mettra à jour les attentes avec les essais locaux. U31 doit mesurer séparément l’effet sur l’action. Réconcilier les campagnes U27 dès leur clôture.
+**Reprise U29.** U27 qualifié sur les 138 jeux et les 22 transformations. Témoin actif stable, SS05 gagné. U30 met à l’essai le transfert en ligne. U31 doit retirer successivement la mémoire et son arbitrage.
 
 ## Critères
 
@@ -357,3 +357,19 @@ Le [moteur d'analogie](../../src/gsa/analogy.mjs) utilise la mémoire relationne
 | Distant, série entière | 609 | 109 | 0,2247 | 0,2304 | 0,2226 | 0,2231 | 0,2344 |
 
 Seuls 30 jeux commencent ici par un clic. Le premier retour local positif ne survient que dans quatre d'entre eux. Prédire une absence systématique y réussit aussi souvent que le combiné. Sur la série distante, le combiné améliore la fréquence sur 55 jeux et la détériore sur 54, avec trois groupes favorables sur cinq. Sur le changement général, les cinq groupes sont défavorables au combiné. Les différences sont descriptives et ne justifient aucune substitution générale. Priorité à l'épreuve locale et à la comparaison avec et sans apport d'expérience. Cette étude ne change aucune commande du pilote. Pour réévaluer les [observations appariées](evidence/U29-predictions.json.gz), exécuter `node scripts/unified/transfer.mjs`.
+
+### Qualification complète de U27, achevée pendant U29
+
+[Panel natif](evidence/U27-native.json) et [rejeu des 12 127 gestes](evidence/U27-native-replay.json.gz), [contrôle ciblé](evidence/U27-active.json), [rotation avec recoloration](evidence/U27-visual.json) et [rejeu des 4 742 gestes](evidence/U27-visual-replay.json.gz). Version 1bf094d9e, pilote seul, depuis le premier niveau. Aucun geste fourni par un professeur. Une trajectoire fraîche par jeu et par représentation.
+
+| Référence | Jeux | Niveaux | Gestes | CPU cumulé des pilotes |
+|---|---:|---:|---:|---:|
+| U27 natif | 41/138 | 306/931 | 12 127 | 3 734 s |
+| U27 rotation et palette | 21/22 | 146/149 | 4 742 | 803 s |
+| U27 huit témoins natifs, inclus dans la première ligne | 6/8 | 46/60 | 2 097 | 275 s |
+
+Seul SS05 change de chemin par rapport au natif U19 et au bras transformé U18. Les 300 niveaux déjà gagnés gardent exactement leur coût total de 6 989 gestes. Le cas restant sur les 22 est HDL3 à 5/8. Comparé à U26 actif, le retour aux enquêtes silencieuses change 19 trajectoires en plus de SS05 et coûte deux gestes sur SELE. Aucune perte de niveau. Dix modules algébriques et 46 opérations instrumentées sont appelés, 56 contrats sur 443 sont enregistrés dont 45 avant arbitrage. Aucun progrès sur le nombre de contrats. Les temps CPU intègrent la collecte des preuves.
+
+La lecture de la première erreur réduit le périmètre suivant. SS06 perd sa continuation après six actions confirmées au deuxième niveau. Sur SS07 une poussée attendue dès le premier geste du niveau 2 échoue. Il faut distinguer la perte de plan de la réfutation d'une dynamique. Ne pas augmenter l'horizon avant d'avoir vérifié cette différence.
+
+Reproduction sur la version figée avec `node scripts/unified/panel.mjs <sortie> counted-coupled native all 6` puis `node scripts/unified/panel.mjs <sortie> counted-coupled combined transformed 2`. Contrôler les archives par `node scripts/unified/metrics.mjs U27-native` et `node scripts/unified/metrics.mjs U27-visual`.
