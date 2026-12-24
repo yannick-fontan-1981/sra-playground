@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59a.** Laisser l’observateur de 2d68d8645 recueillir les épisodes dans les 138 parties sans banque, vérifier leur provenance, puis comparer les transferts avec et sans variation. Les vues U58 et les retraits U58b se poursuivent.
+**Reprise U58e.** Isoler le rôle des axes dans la planification à rebours, puis compléter les 138 parties sans mémoire de U59a, les vues et les retraits.
 
 ## Critères
 
@@ -1024,3 +1024,9 @@ Les [160 essais autonomes](evidence/U57h-controls.json.gz) de `afec67eb1` porten
 Les mêmes conclusions de score valent dans la vue combinée sauf GRAV qui plafonne à 5 et SKBN qui reste à 2 dans tous les bras. Ces essais précèdent les deux corrections de U58. Sur ces jeux et ces retraits, aucune interaction en niveaux. On ne peut attribuer les trois premières victoires aux probabilités apprises. Cette sélection ne suffit pas à conclure que les autres mémoires n’aident nulle part.
 
 [Rejeu](evidence/U57h-controls-replay.json.gz) de 14 689 gestes, 3 348 sur les 39 trajectoires distinctes. Durée cumulée 2 567,956 s et CPU 2 847,879 s. Vérifier avec `node scripts/unified/dependence-tests.mjs inheritance --replay`. Les journaux sont contrôlés sans enseignement actif.
+
+### U58e · Étendre la cohérence géométrique à une recherche à rebours
+
+SS06 constitue une contre-épreuve. Les 240 premiers gestes physiques sont communs aux parties native et transformée de U57e. Au septième niveau, la planification de l’accès à une cible déconnectée ordonne ses mouvements d’après les acteurs. La recherche de la face à atteindre et du chemin vers cette face emploie encore l’ordre des directions de l’écran. Deux chemins de même prix peuvent pourtant traverser des contrôles différents. Le choix peut écarter un moyen de franchir l’obstacle avant la simulation.
+
+Le [repère relatif](../../src/gsa/relative-order.mjs) déjà déduit des observations est transmis aux deux recherches dans [approach](../../src/gsa/approach.mjs). Le [test synthétique](../../tests/unified/pressure-chain.test.mjs) vérifie huit orientations et l’abandon de la préférence si un pas devient inaccessible. Les témoins sont `recording`, `relativewalk` (trajet), `relativepose` (orientation de la pièce) et `relativeapproach` (les deux). Les [comparaisons des présentations](../../scripts/unified/robustness.mjs) comptent séparément les parcours identiques au rejeu, les niveaux conservés et les niveaux supplémentaires. Un autre chemin peut avoir le même résultat.

@@ -51,6 +51,10 @@ export class ActorStudy {
       const basis=this.basis??relativeOrder(s,cell(f.scene.active.cell));
       if(basis&&!this.basis)this.basis={...basis,source:ref};
       orderControls(m,this.basis);
+      // Points of equal geometric cost can belong to different causal
+      // routes. Keep the public actor frame for the *backward* search too.
+      if(this.options.relativeWalk&&this.basis)m.routeAxes=this.basis.axes;
+      if(this.options.relativePose&&this.basis)m.poseAxes=this.basis.axes;
     }
     if(this.model===m)return;
     this.model=m;

@@ -20,7 +20,7 @@ const gated=(m,r,{span,at:q},p)=>m.gates.some(g=>
 export function approach(m,s,target){
   const stepCost=m.floor.size+m.water.size+1;
   const paths=s.actors.map(start=>bestFirst(start,p=>p,p=>distance(p,target),p=>p===target,p=>
-    relayAxes.map(a=>p+a).filter(q=>(m.floor.has(q)||m.water.has(q))&&!s.reflectors.includes(q))
+    (m.routeAxes??relayAxes).map(a=>p+a).filter(q=>(m.floor.has(q)||m.water.has(q))&&!s.reflectors.includes(q))
       .map(q=>({pose:q,step:q,price:stands(m,s,q)?1:stepCost+1})),
     stepCost*stepCost,stepCost*2)).filter(Boolean);
   const price=xs=>xs.reduce((a,p)=>a+(stands(m,s,p)?1:stepCost+1),0);
@@ -36,7 +36,7 @@ export function alignments(m,s) {
   const group=partitions(m,s);
   if(!s.reflectors.length||s.actors.some(p=>group.has(p))||origins(m,s,group).size)return [];
   const plans=[];
-  for(const [i,r] of s.reflectors.entries())for(const axis of relayAxes){
+  for(const [i,r] of s.reflectors.entries())for(const axis of m.poseAxes??relayAxes){
     const at=r+axis,stance=r-axis;
     if(!stands(m,s,at)||!stands(m,s,stance)||s.reflectors.includes(at))continue;
     const next={...s,reflectors:s.reflectors.map((v,k)=>i===k?at:v)};

@@ -3,6 +3,7 @@ import test from 'node:test';
 import { relativeOrder, orderControls } from '../../src/gsa/relative-order.mjs';
 import { interactions, transmit, indirectBodies, cascade } from '../../src/gsa/pressure-chain.mjs';
 import { relayAxes } from '../../src/sic/observed-relay-plan.ts';
+import { approach } from '../../src/gsa/approach.mjs';
 
 const state=(actors,loads)=>({actors,loads,supports:[],reflectors:[]});
 const key=p=>[p%64,p>>6].join();
@@ -10,6 +11,23 @@ const grid=(floor,water=[])=>({
   floor:new Set(floor),water:new Set(water),plate:null,gates:[],goals:[],arms:[],
   trigger:'pulse',capacity:[0,0],pull:[true,false],
   controls:[0,1].map(()=>relayAxes.map((axis,i)=>({axis,action:'move'+[3,1,4,2][i]})))});
+
+test('The backward approach orders equal walks by the same public relation across eight frames',()=>{
+  const p=978;
+  for(const x of relayAxes)for(const y of relayAxes.filter(d=>Math.abs(d)!==Math.abs(x))){
+    const s=state([p,p+4*x+3*y],[]);
+    const frame=relativeOrder(s,p);
+    const m=grid([p,p+x,p+y,p+x+y]);
+    m.routeAxes=frame.axes;
+    m.gates=[{cell:p+x,control:p+5*y}];
+    const q=approach(m,s,p+x+y);
+    assert.deepEqual(q.path,[p+x,p+x+y]);
+    assert.deepEqual(q.controls,[p+5*y]);
+    m.floor.delete(p+x);
+    assert.deepEqual(approach(m,s,p+x+y).path,[p+y,p+x+y]);
+    assert.deepEqual(approach(m,s,p+x+y).controls,[]);
+  }
+});
 
 test('Reflections and quarter turns carry the order of a contact, including renamed controls',()=>{
   const p=978;

@@ -29,11 +29,15 @@ export function configuration(mode) {
   const calibrated={...circulation,instrument:{}};
   const matched={...calibrated,instrument:{simultaneous:true}};
   const generated={...matched,abduce:true,teachers:[]};
+  const recording={...generated,edgeContinuity:true,compartments:true,episodes:true};
   if(typeof mode==='string'&&mode.startsWith('drop'))return ablate(generated,mode.slice(4).split('plus'));
   const presets = {
     edged:{...generated,edgeContinuity:true},
     stableframe:{...generated,edgeContinuity:true,compartments:true},
-    recording:{...generated,edgeContinuity:true,compartments:true,episodes:true},
+    recording,
+    relativewalk:{...recording,relativeWalk:true},
+    relativepose:{...recording,relativePose:true},
+    relativeapproach:{...recording,relativeWalk:true,relativePose:true},
     compartments:{...generated,compartments:true},
     generated,
     unguided:{...matched,teachers:[]},
