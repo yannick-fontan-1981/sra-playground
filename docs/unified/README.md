@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55h.** Planification de ressources prête. Typage, 307 tests et 35 témoins de continuité passés. Qualifier les retraits et le panel.
+**Reprise U55i.** 49 jeux, 369 niveaux, aucun recul natif. Continuer avec les transferts entre supports et les objectifs masqués.
 
 ## Critères
 
@@ -765,3 +765,19 @@ Le [calcul sur les multiensembles](../../src/gsa/production.mjs) répond à une 
 Le [pilote](../../src/gsa/workshop.mjs) vérifie ensuite la faisabilité en avant, produit les gestes dans le repère du joueur et compare le bilan annoncé au retour observable. Les règles d’usage ressortent comme attentes révisables dans la connaissance commune. Un changement de niveau vérifie l’objectif seul. Une lecture incomplète suspend cette compétence. Le plan suppose des transformations déterministes, sans capacité maximale ni pertes spontanées. Le solveur n’induit pas librement cette famille d’opérations.
 
 Les [tests](../../tests/unified/production.test.mjs) comparent le coût et l’existence d’un plan à une recherche en avant indépendante sur 600 systèmes bornés. Ils examinent également les catalyseurs, le double comptage, une encre zéro, un schéma rectangulaire original sous les huit orientations et l’abstention en cas de commande ambiguë. Les témoins séparent combinaison, décomposition, partage des produits, profondeur et actualisation des positions. Le mode à qualifier est `conserving`.
+
+## U55i · Faire servir un même produit à plusieurs obligations
+
+Le [panel natif](evidence/U55i-native.json) sur `baee38a93` donne **49/138 jeux et 369/931 niveaux**. CRAF seul change de 0 à 6, de 80 à 106 gestes. Les 363 niveaux communs conservent leurs 9 837 gestes. Les [14 394 gestes](evidence/U55i-native-runs.json.gz) sont [rejoués](evidence/U55i-native-replay.json.gz). Durées cumulées 2 874,189 s, CPU 3 220,597 s. Les 10 264 prévisions donnent 9 483 confirmations, 389 réfutations, 350 crédits et 42 changements sans verdict. Couverture instrumentée inchangée.
+
+Le [contrôle chronologique](../../scripts/unified/production.mjs) reconstruit les plans de CRAF en 9, 11, 16, 19, 24 et 27 gestes. Il vérifie les 45 prises, 28 placements, 16 transformations et 17 livraisons. Les six recherches développent 76 états et génèrent 265 transitions. Les 100 bilans visibles corroborent les prévisions, les six crédits interviennent au geste annoncé. Sur les 12 hypothèses de bilan, 94 décisions consultent une proposition déjà étayée, 89 une proposition étayée sur un autre plateau. La présence d’une preuve ne démontre pas sa nécessité.
+
+Sur 45 prises, 25 visent un emplacement différent de la position initiale. Figer les positions arrête la progression à 1/6. Le premier écart au geste 15 est une prise cyan au lieu du rose prévu. Restreindre le plan à une seule transformation ou ne conserver qu’un produit par opération échoue dès la troisième disposition. Le premier choix diffère au geste 21. Des témoins qui finissent sur le même parcours peuvent avoir des motifs d’abstention distincts.
+
+| Facteurs de CRAF | Aucun | A seul | B seul | A et B | Interaction jeux / niveaux / gestes |
+|---|---:|---:|---:|---:|---:|
+| A combinaison, B décomposition | 0 | 3 | 0 | 6 | +1 / +3 / −10 |
+| A décomposition, B coproduits | 2 | 2 | 3 | 6 | +1 / +3 / −10 |
+| A chaîne d’opérations, B coproduits | 2 | 2 | 2 | 6 | +1 / +4 / +6 |
+
+Les cellules sont les niveaux franchis sur six dans chacune des vues. Le retrait de combinaison exclut les règles réduisant le nombre de ressources. Celui de décomposition exclut les règles qui l’augmentent. Ces trois contrastes portent sur une seule victoire. Les [20 parties](evidence/U55i-controls.json) cumulent 571,397 s et 562,135 s CPU pour [1 902 gestes](evidence/U55i-controls.json.gz), [982 après dédoublonnage](evidence/U55i-controls-replay.json.gz). Le trajet physique complet est identique dans les deux vues. Le [contrôle des huit orientations](../../scripts/unified/production-views.mjs) retrouve les 848 projections du trajet natif. Il s’agit de vérifications sur le même trajet.
