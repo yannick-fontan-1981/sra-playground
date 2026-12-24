@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U32i.** Les conditions de déplacement expliquent mieux certaines pistes et se dégradent sur la piste privilégiée. Elles restent expérimentales. Qualification autonome de f14bf4cb4 et recherche des circonstances réfutant la relation en cours.
+**Reprise U32i.** Le contrôle natif U59u atteint 53 fins et 391 niveaux. Les erreurs de distance et de direction sont distinguées. Les conditions de déplacement restent sans autorité. Prochain contrôle sur les commandes alternatives proposées avant retour.
 
 ## Où s'arrête le programme initial
 
@@ -1765,3 +1765,28 @@ Les [sept expériences](evidence/U59j-conditional-effects.json.gz) portent sur l
 ```sh
 node scripts/unified/conditional-effects.mjs U59j
 ```
+
+### U32i · Une erreur de distance peut préserver la direction
+
+Le [rejeu des vecteurs](../../scripts/unified/motion-vectors.mjs) réutilise l’image précédant le geste suivant si son empreinte est celle du retour. Neuf images finales manquantes sont récupérées par rejeu depuis l’ouverture. Le suivi visuel retrouve le même verdict sur chacune des [4 778 pistes mesurables](evidence/U59j-motion-vectors.json.gz). Sur 396 écarts à la loi exacte, il y a 210 arrêts, 76 déplacements plus courts et 42 plus longs dans la direction attendue, 46 en sens inverse et 22 autres changements de direction. On rencontre 25 changements de vecteur à position, piste et commande identiques, dans huit jeux. Par exemple, les gestes 151 et 170 de SS04 donnent neuf puis trois pixels dans la même direction pour une attente de trois. L’échec d’une loi exacte ne suffit donc pas à établir la présence d’un obstacle.
+
+Les [dimensions de l’effet](../../src/gsa/effect-components.mjs) sont proposées par Codex. La même [procédure de comparaison](../../src/gsa/factored-motion.mjs) peut chercher une condition pour chacune. Une immobilité ne reçoit aucun verdict de direction ou de longueur. Une seule dimension incompatible exclut le vecteur. Pour l’affirmer toutes sont requises. Les témoins de chaque dimension partent de la première observation nominale et suivent les verdicts définis des essais retenus. Pour le vecteur complet les témoins directs de U32i sont conservés.
+
+| [Question](evidence/U59j-components.json.gz) | Réussites | Dernière réponse | Majorité |
+|---|---:|---:|---:|
+| Le mobile change-t-il de position ? | 21/27 | 18/27 | 18/27 |
+| S’il bouge, conserve-t-il le sens prévu ? | 3/3 | 2/3 | 3/3 |
+| S’il bouge, conserve-t-il la distance prévue ? | 12/16 | 12/16 | 15/16 |
+| Le vecteur complet se réalise-t-il ? | 26/33 | 25/33 | 26/33 |
+| Vecteur complet de la piste privilégiée | 2/7 | 6/7 | 5/7 |
+
+La procédure recomposée rejoint la précédente sur 29 occasions, en couvre quatre nouvelles et en perd 41. Son apport face au dernier verdict est de +1 sur 4 778, contre +2, +2 et +5 dans les trois contrôles d’orientation. La séparation des questions corrige une erreur d’interprétation. La procédure de recomposition reste au stade de diagnostic.
+
+```sh
+node --max-old-space-size=3584 scripts/unified/motion-vectors.mjs U59j ../u-lab/ground-tape
+node scripts/unified/component-study.mjs U59j
+```
+
+### U59u · Confirmation native de l’apprentissage des accès
+
+Les [138 jeux](evidence/U59u-native.json) donnent 53 fins, 391 niveaux pour 14 597 [gestes rejoués](evidence/U59u-native-replay.json.gz) et 4 561,192 s CPU. Les [trajectoires](evidence/U59u-native-runs.json.gz) et journaux de décision de 137 jeux reproduisent U59t. Seul SWCH change, de 1 à 6 niveaux et de 36 à 175 gestes. Les [10 772 prévisions de décision](evidence/U59u-native.json) comprennent 10 010 confirmations, 335 réfutations, 373 crédits et 54 changements distincts. Les [reçus](evidence/U59u-learning-receipts.json.gz) attestent [382 réemplois](evidence/U59u-learning.json) de contacts entre scènes dans 43 jeux. [51 contrats sont observés avant action](evidence/U59u-native-operations.json), sept autres seulement après. Le gain de SWCH vient de l’expérience sur les accès. Les nouvelles règles de U32 ne sont pas présentes dans cette version.
