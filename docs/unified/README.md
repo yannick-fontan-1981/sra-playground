@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59q.** Rejeu exploratoire à quatre passages sur ETAG. Mesurer la réutilisation d’une relation entre passages avant de changer la politique retenue.
+**Reprise U59r.** Geler le pilote de découverte. Contrôler les 26 essais de retrait puis les 138 jeux sur les mêmes données que U59j. Conserver 51/380 comme référence jusqu’au rejeu du panel.
 
 ## Relancer le pilote
 
@@ -1362,3 +1362,13 @@ L’[épreuve sur 138 jeux](evidence/U58-halfturn.json) atteint 47 fins et 367 n
 Le [modèle expérimental](../../src/gsa/passage-laws.mjs) conserve séparément trois sources de connaissance. D02 rapporte ce qui a déjà été tenté, C05 suggère une relation entre une apparence et un effet et K01 élimine des restrictions de direction incompatibles avec les réussites ou les échecs observés. La possibilité d’un retour sur place est révisable. L’identité des coordonnées à l’écran ne suffit plus à conclure à un échec. Ces inférences restent limitées aux environnements dont la grille et les marqueurs sont reconnaissables. L’hypothèse directrice la plus restrictive encore compatible est essayée la première.
 
 Dans une exécution de développement de `counted-reliable-passages` sur ETAG, le rejeu retrouve quatre passages en 6, 46, 44 et 56 gestes, puis un blocage après 80. À la 35e décision de la scène bloquée, la carte acquise permet de tracer un chemin de 49 gestes pour un solde de 45. Cette simulation n’atteste aucune victoire. Les [tests](../../tests/unified/connected-views.test.mjs) vérifient notamment le traitement des contradictions, le retour sur place, les effets concurrents et l’absence de nouvel appel algébrique en l’absence de nouvelles observations. Il reste à vérifier par retraits ce qui est nécessaire dans le jeu.
+
+### U59r · Relier deux découvertes successives
+
+Une forme déjà observée dans un autre lieu peut suggérer une condition d’approche. La destination reste locale. Un second mécanisme compare la forme à l’entrée et à la sortie ainsi que le déplacement entre ces deux sites. Si un trajet a conduit à un endroit nouveau, il peut encourager un détour homologue. Un retour par le point d’arrivée affaiblit la préférence. La [mémoire](../../src/gsa/crossing-analogy.mjs) conserve l’origine des observations. Le coût pondéré classe les détours possibles. Il ne modifie ni le budget réel ni la longueur des chemins simulés. Le pilote n’utilise aucune identité du jeu.
+
+La première tentative garde la première entrée de chaque lieu et atteint quatre niveaux sur six d’ETAG en 215 gestes. Avec une seconde entrée reconnue depuis le même lieu et une préférence qui tient compte de la distance restante, la partie de développement de `counted-reliable-discoveries` finit en **286 gestes** confirmés par rejeu. Détail par scène 6, 41, 42, 46, 71 et 80. Les plus longues suites finales prévues correctement avant de les jouer ont 5, 33, 27, 38, 41 et 66 commandes. Les observations restent traitées après chaque action. Le dernier passage épuise exactement le budget. Cette exécution oriente les retraits, sans entrer dans le total de référence.
+
+Le [protocole](../../scripts/unified/treatments.mjs) de la série `discoveries` fixe les contrôles avant leur exécution. Treize politiques en vue native et sur la vue tournée et recolorée. Trois interactions entre le transfert des conditions et les préférences de détour, entre les projections D02 et C05, puis entre les conditions d’entrée et les retours immobiles. Les trois témoins supplémentaires retirent la navigation, la portée locale des réfutations ou la proposition de réciprocité. Le même jeu a servi au développement. Les deux vues ne sont donc pas deux univers indépendants.
+
+Enfin comparer le coût et la cohérence des preuves réutilisées sur les 138 jeux avec [match-panel](../../scripts/unified/match-panel.mjs). La comparaison des coûts de deux campagnes de révisions différentes complète les six contrôles à code identique de U59o.

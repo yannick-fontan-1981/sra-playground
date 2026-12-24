@@ -133,3 +133,50 @@ test('incremental projections preserve competing outcomes and do not supersede d
   assert.deepEqual(m.crossing(0,0,3,false),{zone:1,rule:'witness'});
   assert.deepEqual(m.crossing(0,1,3,false),{zone:2,rule:'witness'});
 });
+
+import { Crossings,projectApproach } from '../../src/gsa/crossing-analogy.mjs';
+test('only the activation condition can transfer across contexts',()=>{
+  const rooms=[0,1,2].map(z=>({cells:new Map([[3,'bright'],[4,'dark']])}));
+  const laws=new PassageLaws(rooms,{...options,directional:true,across:true});
+  laws.record(0,3,1,1,false,'first');
+  laws.update(session());
+  assert.equal(laws.crossing(2,3,3,false),undefined);
+  assert.deepEqual(laws.crossing(2,3,1,false),{zone:2,rule:'unknown'});
+  assert.deepEqual(laws.constraints().find(x=>x.role==='2/bright').origins,['0/bright']);
+  laws.evidence(2,3,1,false);
+  laws.update(session());
+  assert.deepEqual(laws.crossing(2,3,3,false),{zone:2,rule:'unknown'});
+  assert.equal(projectApproach('2/b',new Map([['1/b',new Set([1])],['0/b',new Set([3])]]),new Map()),undefined);
+  laws.record(0,3,2,1,false,'other');
+  laws.update(session());
+  assert.equal(laws.constraints().find(x=>x.role==='0/bright').model,'axial');
+});
+test('a relative discovery earns support and an immediate return revises its preference',()=>{
+  const rooms=[0,1,2,3].map(z=>({cells:new Map([[z,'in'],[z+1,'out'],[z+2,'out']])}));
+  const log=new Crossings(rooms);
+  log.observe(0,1,1,'a');
+  assert.equal(log.anticipate(1,2),undefined);
+  log.observe(1,2,2,'b');
+  assert.equal(log.anticipate(2,4),undefined);
+  assert.equal(log.anticipate(2,3).weight,0.5);
+  log.observe(2,2,1,'c');
+  assert.equal(log.anticipate(2,3).weight,-0.5);
+  assert.deepEqual(log.anticipate(2,3).evidence,[['a','b','c']]);
+});
+test('a second ingress can expose a different part of an already discovered view',()=>{
+  const rooms=[
+    new Map([[1,'out']]),new Map([[1,'in'],[2,'out'],[3,'out']]),
+    new Map([[2,'in'],[3,'in'],[5,'out']]),new Map([[5,'in'],[7,'out']]),
+  ].map(cells=>({cells}));
+  const q=new Crossings(rooms);
+  q.observe(0,1,1,'a');
+  q.observe(1,2,2,'b');
+  q.observe(2,2,1,'c');
+  q.observe(1,3,2,'d');
+  q.observe(2,5,3,'e');
+  const match=q.anticipate(3,7);
+  assert.deepEqual(match.evidence,[['a','d','e'],['d','e',null]]);
+  assert.equal(match.supported,2);
+  assert.equal(match.context.delta,2);
+  assert.equal(match.weight,2/3);
+});

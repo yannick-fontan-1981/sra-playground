@@ -36,8 +36,20 @@ export function configuration(mode) {
   const charts={episodes:true,similarity:true,reverse:true,local:true};
   const layers={...coupledtrace,matches:'relational',charts};
   const directed={...charts,incremental:true,directional:true,stationary:true};
+  const exits={...directed,across:true,discoveries:true};
   const presets = {
     passages:{...layers,charts:directed},
+    discoveries:{...layers,charts:exits},
+    localwalk:{...layers,charts:{...exits,episodes:false,similarity:false}},
+    witnesswalk:{...layers,charts:{...exits,similarity:false}},
+    inferredwalk:{...layers,charts:{...exits,episodes:false}},
+    blindwalk:{...layers,charts:{...exits,directional:false,stationary:false}},
+    noreversal:{...layers,charts:{...exits,stationary:false}},
+    noapproach:{...layers,charts:{...exits,directional:false}},
+    nolocality:{...layers,charts:{...exits,local:false}},
+    noreciprocal:{...layers,charts:{...exits,reverse:false}},
+    across:{...layers,charts:{...directed,across:true}},
+    relativeexit:{...layers,charts:{...directed,discoveries:true}},
     nodirection:{...layers,charts:{...directed,directional:false}},
     noreturntrip:{...layers,charts:{...directed,stationary:false}},
     layers,

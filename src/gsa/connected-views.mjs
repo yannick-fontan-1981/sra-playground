@@ -150,8 +150,11 @@ function routes(atlas,b,run){
       if(!queue.has(id))queue.set(id,{zone:z,position:p,path});
       if(rule==='unknown'&&!atlas.entered.has(site(node.zone,p))){
         const gap=Math.abs(p%width-target.at%width)+Math.abs(Math.floor(p/width)-Math.floor(target.at/width));
-        const price=path.length+gap/pitch;
-        if(!probe||price<probe.price)probe={path,complete:false,price};
+        const analogy=laws?.discoveries?.anticipate(node.zone,p);
+        // Rank unverified discoveries by expected search cost. The
+        // actual constraint on the path length above remains unaltered.
+        const price=(path.length+gap/pitch)*(1-(analogy?.weight??0));
+        if(!probe||price<probe.price)probe={path,complete:false,price,analogy};
       }
     }
   }
@@ -195,6 +198,7 @@ export class ConnectedViews {
       from:this.origin,pitch:this.model.pitch,goal:this.model.target.at,
       evidence:this.records.map(q=>q.ref),complete,route:path,
       ...(this.laws?{constraints:this.laws.constraints()}:{}),
+      ...(route.analogy?{analogy:route.analogy}:{}),
     };
     this.proposed=inference;
     return {condition,rule:complete?'chart-route':'chart-test',support:1+Number(complete)+Math.min(3,this.records.length),

@@ -1,6 +1,7 @@
 // Recover directional preconditions and distinguish entering a site from
 // reversing a crossing while still on it. Local evidence supersedes a
 // proposed converse. Counterexamples must survive the change of view.
+import { Crossings,projectApproach } from './crossing-analogy.mjs';
 const opposite=[0,2,1,4,3];
 const site=(z,p)=>z+'/'+p;
 const pattern=(rooms,z,p)=>rooms[z].cells.get(p);
@@ -48,6 +49,7 @@ export class PassageLaws {
     this.facing=new Map();
     this.complement=new Map();
     this.applied=new Set();
+    if(options.discoveries)this.discoveries=new Crossings(rooms);
   }
   evidence(from,pos,d,observed){
     const kind=descriptor(this.rooms,from,pos);
@@ -61,6 +63,7 @@ export class PassageLaws {
   record(from,pos,d,to,still,source){
     const k=site(from,pos)+'/'+d;
     if(!still)this.evidence(from,pos,d,true);
+    this.discoveries?.observe(from,pos,to,source);
     const key=k+'/'+to+'/'+Number(still);
     if(!this.entries.has(key))this.entries.set(key,{from,pos,d,to,still,source});
   }
@@ -105,9 +108,25 @@ export class PassageLaws {
         }
       }
     }
-    for(const role of new Set([...this.facing.keys(),...this.complement.keys()])){
+    const known=new Set([...this.facing.keys(),...this.complement.keys()]);
+    if(this.options.across&&this.options.directional){
+      for(const [role,value]of this.deduced)
+        if(value?.origins&&(fresh.length||known.has(role)))this.deduced.delete(role);
+      for(const [z,r]of this.rooms.entries())for(const p of r.cells.keys()){
+        const role=descriptor(this.rooms,z,p);
+        if(!role||known.has(role)||this.deduced.has(role))continue;
+        const analogy=projectApproach(role,this.facing,this.complement);
+        if(!analogy)continue;
+        const test=compatibleApproaches(run,analogy.direction,this.samples.get(role));
+        if(test)this.deduced.set(role,{...test,origins:analogy.origins});
+      }
+    }
+    for(const role of known){
       if(!this.options.directional||this.deduced.has(role))continue;
-      const direction=sole(this.facing.has(role)?this.facing:this.complement,role);
+      const source=this.facing.has(role)?this.facing:this.complement;
+      // A second attested approach can falsify orientation without
+      // falsifying the less restrictive axis or free-entry models.
+      const direction=this.facing.has(role)?[...source.get(role)][0]:sole(source,role);
       this.deduced.set(role,compatibleApproaches(run,direction,this.samples.get(role)));
     }
   }
@@ -123,11 +142,16 @@ export class PassageLaws {
   }
   successor(z,p,next,d){
     const mark=descriptor(this.rooms,z,p),limit=this.deduced.get(mark);
-    if(limit&&!limit.admit(opposite[d])){
-      if(!limit.admit(d)||!this.options.stationary)return;
+    const limited=limit&&!limit.admit(opposite[d]);
+    // In the absence of approach filters, a reciprocal crossing can
+    // still be proposed by the observed direction of the counterpart.
+    const explicit=!this.options.directional&&this.options.stationary&&mark&&
+      sole(this.facing.has(mark)?this.facing:this.complement,mark)===d;
+    if(limited||explicit){
+      if(!explicit&&(!limit.admit(d)||!this.options.stationary))return;
       const back=this.crossing(z,p,d,true);
-      if(!back||back.zone===z)return;
-      return {...back,at:p,reverse:true};
+      if(back&&back.zone!==z)return {...back,at:p,reverse:true};
+      if(limited)return;
     }
     if(!this.rooms[z].cells.has(next))return;
     const out=this.crossing(z,next,d,false);
@@ -135,6 +159,7 @@ export class PassageLaws {
   }
   constraints(){
     return [...this.deduced].map(([role,test])=>({role,model:test?.model??'unresolved',
-      examples:[...(this.samples.get(role)??[])],candidates:test?.candidates??[]}));
+      examples:[...(this.samples.get(role)??[])],candidates:test?.candidates??[],
+      ...(test?.origins?{origins:test.origins}:{})}));
   }
 }

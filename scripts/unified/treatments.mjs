@@ -94,6 +94,18 @@ export function study(name){
       reference=run('selftaught');
       for(const code of ['ELAS','RECR'])add(code,view,modes.map(run),[core.map(run)],
         [['site-support','contrast-after-silence']]);
+    }else if(name==='discoveries'){
+      // Selection only in the experiment parent. These two recordings of one
+      // development universe are dependent replications.
+      reference='reliable-discoveries';
+      const policies=['passages','across','relativeexit','discoveries'];
+      const teams=['localwalk','witnesswalk','inferredwalk','discoveries'];
+      const directions=['blindwalk','noreversal','noapproach','discoveries'];
+      const extra=['matches','nolocality','noreciprocal'];
+      const prefix=list=>list.map(p=>'reliable-'+p);
+      const modes=prefix([...new Set([...extra,...policies,...teams,...directions])]);
+      add('ETAG',view,modes,[policies,teams,directions].map(prefix),
+        [['conditions-across-views','priority-by-analogy'],['D02','C05'],['directional','stationary']]);
     }else if(name==='matching'){
       if(view!=='native')continue;
       reference='reliable-coupledtrace';
