@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U46.** Figer le pilote counted-revised pour U47. Mesurer les effets du réexamen, du sol conditionnel, des supports fixes et mobiles et de leurs retraits. Comparer les 138 univers à U43.
+**Reprise U47.** Étudier les précédents SIC séparément des résultats GSA. Intégrer des suggestions falsifiables et les retirer une par une.
 
 ## Critères
 
@@ -581,3 +581,11 @@ Un deuxième diagnostic compare les destinations à la composante accessible. La
 Le [transport sur supports fixes](../../src/gsa/static-transport.mjs) regroupe l’accès à une position de poussée et la poussée, avec un coût égal au nombre réel de gestes. Si le support doit [changer de position en cours de route](../../src/gsa/movable-supports.mjs), l’union des positions accessibles sert uniquement à estimer les distances. La recherche distingue l’emplacement de chaque acteur, le porteur indisponible sous une charge et les changements de sélection. Le plan complet est revérifié dans le simulateur avant engagement.
 
 Essai de développement avec les autres raisonnements en concurrence sur DIMS et DIM2 à DIM6. DIM3 passe de 1 à 6 niveaux, en 12, 38, 45, 62, 72 puis 79 gestes. Au niveau 2 le retour du geste 22 invalide l’ancien plan. Le choix d’une nouvelle représentation précède les deux passages avec supports fixes aux niveaux 4 et 5 puis le passage avec déplacements au niveau 6. Le niveau 7 reste ouvert. Aucun des cinq autres jeux ne progresse ou ne régresse. U47 doit séparer ces contributions et en vérifier la portée.
+
+## U47 · Mesurer l’interaction d’une correction et d’un nouveau moyen
+
+Le [panel natif](evidence/U47-native.json) de `d7c26cc89` donne **44/138 et 340/931**, 13 931 gestes tous vérifiés en [rejeu indépendant](evidence/U47-native-replay.json.gz). Les 137 autres trajectoires et les coûts des 335 niveaux communs restent identiques à U43. Aucun recul. DIM3 progresse de cinq niveaux pour 296 gestes supplémentaires. Le coût cumulé des 138 exécutions est de 2 599 s, temps CPU du pilote de 2 935 s, maximum de mémoire résidentielle rapporté de 1 088 080 Kio. La charge machine varie. Aucune amélioration de vitesse n’est déduite.
+
+Les [douze contrôles](evidence/U47-controls.json) partent du premier écran. Le même résultat apparaît en vue native et après transformation combinée. Sans les deux mécanismes, le pilote gagne un niveau. Avec la correction du sol seule il en gagne trois. Le transport seul en gagne un. Ensemble ils en gagnent six. L’interaction vaut +3 niveaux et 0 jeu. Elle est conditionnelle à l’accès aux situations suivantes. L’invalidation seule plafonne à un niveau. Supprimer le déplacement des supports pendant l’acheminement ramène le score à cinq. Les dix contacts annoncés dans chaque vue correspondent à dix preuves avec le même support, la même case, le même matériau et les deux références attendues. Vérifier avec `node scripts/unified/carriage.mjs --replay`.
+
+La [reconstruction des diagnostics](evidence/U47-review.json) concorde avec les symptômes enregistrés en ligne sur les 138 jeux. 89 des 94 blocages et 15 des 340 niveaux franchis présentent une alerte d’épuisement. Un tel signal justifie l’examen d’une limite du modèle et ne suffit pas à désigner la correction. Les 94 jeux restants motivent le passage à des principes provenant d’autres expériences.
