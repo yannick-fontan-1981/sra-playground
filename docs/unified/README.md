@@ -1811,3 +1811,17 @@ Le [choix](../../scripts/unified/plan-probes.mjs) exclut la commande réellement
 node scripts/unified/previous-inputs.mjs U59j
 node --max-old-space-size=3584 scripts/unified/plan-probes.mjs U59j ../u-lab/ground-tape
 ```
+
+### U59g1 et U59g4 · Séparer principes, contacts et relations
+
+Les cinq campagnes U59g0, U59g1, U59g3, U59g4 et U59f étudiées ici ont les mêmes 138 départs et le même code `f4f1ba33e` d’empreinte `ebb57510de4`. Les deux cellules U59g1 et U59g4 ont été réexécutées après avoir détecté des dossiers de mesure incomplets ou de versions différentes. Seuls les lots homogènes avec rejeu complet entrent dans la comparaison.
+
+| Contenu accessible | Fins | Niveaux | Gestes vérifiés | CPU en s |
+|---|---:|---:|---:|---:|
+| [Banques vides](evidence/U59g0-native.json) | 47 | 355 | [14 213](evidence/U59g0-native-replay.json.gz) | 5 421,553 |
+| [Autorisations neutres sans données observées](evidence/U59g1-native.json) | 50 | 372 | [14 110](evidence/U59g1-native-replay.json.gz) | 5 467,898 |
+| [Ajout des contacts](evidence/U59g3-native.json) | 51 | 376 | [14 114](evidence/U59g3-native-replay.json.gz) | 5 388,503 |
+| [Ajout des relations](evidence/U59g4-native.json) | 51 | 378 | [14 234](evidence/U59g4-native-replay.json.gz) | 5 496,360 |
+| [Ajout des effets et préférences](evidence/U59f-native.json) | 51 | 379 | [14 241](evidence/U59f-native-replay.json.gz) | 5 469,444 |
+
+La [première différence](evidence/U59g1-native-runs.json.gz) vient des permissions d’usage de méthodes déjà conçues, sans taux appris. Elle concerne SEQN et GRAV de 0 à 6, THER de 1 à 6. Le bénéfice de 17 niveaux ne peut donc pas être attribué à une connaissance induite. À permission constante, les contacts font passer SKBN de 2 à 6, puis les [relations observées](evidence/U59g4-native-runs.json.gz) font passer LS20 et LS19 de 2 à 3. Enfin RECR passe de 0 à 1. Ces différences conditionnelles suivent cet ordre précis. Les essais croisés indépendants restent nécessaires pour mesurer les interactions.
