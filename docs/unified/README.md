@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U51.** Garder U51 comme témoin du pilote sans réécriture. Concevoir et mesurer des modifications de méthode révocables, puis réévaluer le panel.
+**Reprise U52.** Brancher la révision sur des alternatives de trajet et vérifier quelles innovations sont utilisées dans les scènes suivantes.
 
 ## Critères
 
@@ -636,3 +636,11 @@ Sans les deux premiers mécanismes, un niveau est gagné. L’interaction vaut 6
 **Provenance.** Le geste 96 établit l’effet collectif de deux sources mais réfute la valeur calculée. L’agent enregistre une autre valeur, vérifie la restauration de la scène au geste 97 puis ouvre un plan concurrent au geste 98. Les sept plans citent neuf réemplois accompagnés de preuves antérieures. Les confirmations de séparation, de résultat partagé et de complétude sont des observations corrélées. Les retraits portent sur leurs traductions opérationnelles et ne permettent pas d’attribuer la résolution à un enseignant.
 
 Le comptage retrouve 46 contrats avant le retour, 57 au total sur 443, 53 opérations dans 13 modules et des enquêtes émises pour les 28 cohérences. Les prévisions reçoivent 8 985 confirmations, 402 réfutations, 327 crédits et 42 changements sans verdict. Les expériences suivantes doivent modifier les méthodes de choix sur la base d’observations dont le rôle causal reste contrôlable. Les objectifs de 50 jeux et 350 niveaux restent ouverts.
+
+## U52 · Modifier une procédure de classement
+
+Le module historique [method-learning](../../src/gsa/method-learning.mjs) raffine une représentation temporelle et compare les pertes de prédiction sur un ensemble externe. La nouvelle [étude des méthodes](../../src/gsa/method-study.mjs) traite un autre problème. Elle révise la procédure qui ordonne des hypothèses à l’intérieur de la partie. Chaque opération insère, à une position variable du programme parent, une comparaison croissante ou décroissante sur un attribut déclaré. La grammaire finie ne génère aucun code arbitraire.
+
+L’agent journalise la prédiction de chaque concurrent avant le retour. Une modification candidate doit d’abord corriger une erreur sans sacrifier les exemples déjà expliqués. Elle reste ensuite silencieuse jusqu’à ce qu’elle anticipe une réponse que son parent manque dans une scène distincte. L’ordre des champs départage les ex æquo sur le score d’entraînement et leurs identifiants restent visibles. Une réussite du parent sur une erreur du descendant rétablit le parent. Un autre descendant peut être engendré à partir d’une méthode déjà apprise. La restauration modifie la procédure et préserve les observations.
+
+Les [tests de généalogie](../../tests/unified/method-study.test.mjs) vérifient deux générations, le retour au parent et à la racine, la séparation des scènes, les observations absentes et les erreurs de chronologie. Ces essais sur petits tableaux n’établissent encore aucun gain dans les jeux.
