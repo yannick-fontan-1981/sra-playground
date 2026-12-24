@@ -12,7 +12,22 @@ export function configuration(mode) {
   const adaptive={...arranged,disclose:true,recall:'transfer',inquiry:'active'};
   const internal={...adaptive,recall:'local'};
   const learned={...internal,study:true,induction:true,layers:true,combinations:true,supports:true,control:true};
+  const collective={...learned,collective:true,bounds:true,rendezvous:true,approach:true,condense:true,polar:true,project:true,release:true,reserve:true,online:true,shareReturns:true};
   const presets = {
+    collective,
+    nosharedreturn:{...collective,shareReturns:false},
+    neither:{...collective,reserve:false,shareReturns:false},
+    noonline:{...collective,online:false},
+    noreserve:{...collective,reserve:false},
+    noestimates:{...collective,bounds:false},
+    noroute:{...collective,project:false},
+    nostructure:{...collective,bounds:false,project:false},
+    nolocks:{...collective,rendezvous:false},
+    norelease:{...collective,release:false},
+    noapproach:{...collective,approach:false},
+    noroster:{...collective,condense:false},
+    nopolar:{...collective,polar:false},
+    nofinal:{...collective,condense:false,polar:false},
     learned,
     untrained:{...learned,induction:false},
     unbound:{...learned,induction:false,combinations:false},

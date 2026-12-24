@@ -37,7 +37,8 @@ export function echoLayers(m,s,f) {
       }
     }
     // Reciprocal assignments would let one ambiguous picture prove itself.
-    if(matches.length===1)occlusions.push(matches[0]);
+    for(const a of matches)if(!matches.some(b=>b.from===a.at&&b.at===a.from))
+      occlusions.push(a);
   }
   return occlusions.filter(t=>occlusions.filter(v=>v.at===t.at).length===1);
 }
@@ -85,4 +86,40 @@ export function unclassified(m,f) {
     if(n>1&&n+1<a.length&&new Set(a).size===2)unknown.push(p);
   }
   return unknown;
+}
+
+// An asymmetric appearance can be the superposition of two objects.
+// Infer local signatures by symmetry of an observed reflector. Only allow
+// differences on the transparent side, and require a unique orientation.
+export function concealedReflectors(m,s,f) {
+  const forms=[];
+  for(const [i,p] of s.reflectors.entries()){
+    const sample=at(f,p)?.pixels;
+    if(!sample)continue;
+    const n=Math.sqrt(sample.length);
+    if(!Number.isInteger(n)||n%2===0)continue;
+    for(const sx of [1,-1])for(const sy of [1,-1]){
+      const arms=m.arms[i].map(d=>d*(Math.abs(d)===1?sx:sy));
+      const pixels=sample.map((_,j)=>{
+        const x=j%n,y=Math.floor(j/n);
+        return sample[(sx>0?x:n-x-1)+(sy>0?y:n-y-1)*n];
+      });
+      forms.push({pixels,arms});
+    }
+  }
+  const inferred=[];
+  for(const [k,t] of f.scene.tiles) {
+    const p=cell(k);
+    if(t.uniform||m.water.has(p)||m.floor.has(p)||t.object||t.plate||t.gate)continue;
+    const matches=forms.filter(({pixels:pattern})=>{
+      const mask=pattern.map((_,j)=>j).filter(j=>pattern[j]!==f.shape.floor);
+      if(mask.length<3||!mask.every(j=>t.pixels[j]===pattern[j]))return false;
+      const extra=t.pixels.filter((v,j)=>v!==pattern[j]);
+      return extra.length>0&&extra.length<=pattern.length/3&&
+        extra.some(v=>f.scene.plates.some(k=>f.scene.tiles.get(k)?.plateAccent===v));
+    });
+    if(!matches.length||new Set(matches.map(v=>v.arms.slice().sort().join())).size!==1)continue;
+    inferred.push({p,...matches[0],observed:t.pixels});
+  }
+  return inferred;
 }

@@ -1,5 +1,5 @@
 import { VisualAxes } from './visual-axes.mjs';
-import { rankClaims } from './forecast-arbiter.mjs';
+import { rankClaims, reserveBudget, independent } from './forecast-arbiter.mjs';
 import { DisplacementLab } from './displacement-lab.mjs';
 import { SplitLab } from './split-lab.mjs';
 import { JointLab } from './joint-lab.mjs';
@@ -46,6 +46,8 @@ export type Board = {
   left: number;
 };
 export type Prediction = {
+  probe?: unknown;
+  shareReturn?: boolean;
   induction?: unknown;
   analogy?: Projection & { effect: string; distance: number };
   rule: string;
@@ -120,10 +122,16 @@ export class Autonomous {
   private cycles = permutations();
   private conditional = conditions();
   private grip = new Grip();
+  private budgetAware = false;
+  private shareReturns = false;
+  private secondary: { author: string; command: string; verified: boolean | null }[] = [];
+  parallelEvidence() {
+    return this.secondary;
+  }
   private team = new Team();
   private roles = new Roles();
   private twin = new TwinModel();
-  private last?: { board: Board; p: Prediction; landing?: boolean };
+  private last?: { board: Board; p: Prediction; landing?: boolean; peers?: Prediction[] };
   private rejected = new Set<string>();
   private attempts = new Map<string, number>();
   private local = new Map<string, string[]>();
@@ -274,9 +282,10 @@ export class Autonomous {
     };
     choices.sort((x, y) => score(y) - score(x));
     const prior = choices[0];
-    const forecasts = this.combineForecasts ? rankClaims(choices.map(c => ({
+    const claims = this.combineForecasts ? choices.map(c => ({
       author: c.rule, command: key(c.command), score: score(c), cost: c.cost, predicts: !!c.test,
-    }))) : undefined;
+    })) : undefined;
+    const forecasts = claims && rankClaims(this.budgetAware ? reserveBudget(claims, choices, b.left) : claims);
     // Preserve the opportunity to experiment when actionable merits tie.
     const merit = new Map(forecasts?.map(x => [choices[x.index]!, x.merit]));
     const value = (x: Prediction) => merit.get(x) ?? score(x);
@@ -302,7 +311,8 @@ export class Autonomous {
     const decision = this.extension?.arbitrate(b, p);
     if (decision) p = decision.p;
     if (!decision) p = this.inquiryLab.choose(b,p);
-    this.last = { board: b, p };
+    const peers = this.shareReturns ? independent(p,choices) : [];
+    this.last = { board: b, p, peers };
     return {
       source: b.o.observation_ref,
       command: key(p.command),
@@ -312,6 +322,9 @@ export class Autonomous {
       ...(decision ? { library: decision.trace } : {}),
       operations: p.operations,
       ...(p.induction ? { induction: p.induction } : {}),
+      ...(p.probe ? { probe: p.probe } : {}),
+      ...(peers.length ? { peers: peers.map(x=>({ author:x.rule, command:key(x.command), cost:x.cost,
+        intent:(x.induction as { intent?: unknown } | undefined)?.intent })) } : {}),
       ...(p.analogy ? { analogy: p.analogy } : {}),
       cost: p.cost,
       alternatives: choices.length,
@@ -328,6 +341,9 @@ export class Autonomous {
     this.extension?.share?.(world);
     this.contact.share(world);
     this.team.share(world);
+    const options = (world as { options?: { reserve?: boolean; shareReturns?: boolean } } | undefined)?.options;
+    this.budgetAware = !!options?.reserve;
+    this.shareReturns = !!options?.shareReturns;
   }
   perceive(b: Board) {
     return this.extension?.perceive?.(b);
@@ -352,10 +368,19 @@ export class Autonomous {
     const { board, p } = pending;
     this.last = undefined;
     const win = next.o.levels_completed > board.o.levels_completed;
+    this.secondary = [];
+    for (const other of pending.peers ?? []) {
+      // Only the speaker updates strategy credit. The peer checks its
+      // own expectation and keeps or revises its model and continuation.
+      const result = win ? null : await other.test?.(next);
+      if (win) this.team.credit(board,other,next);
+      this.secondary.push({author:other.rule,command:key(other.command),verified:result ?? null});
+    }
     this.inquiryLab.after(board,p.command,next,win);
     if (pending.landing) return this.landings.feedback(next.rows, win);
     this.extension?.feedback(board, p, next, win);
     if (win) {
+      this.team.credit(board, p, next);
       if (p.rule === 'contact-revision' || p.rule === 'compete-transport') this.contact.credit();
       if (p.rule.startsWith('compete-')) this.competition.credit();
       this.winners.set(p.rule, 1 + (this.winners.get(p.rule) ?? 0));

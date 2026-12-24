@@ -26,7 +26,6 @@ export function serializeGoals(m,s,who,left,guard=()=>true,{cap=6000,max=24}={})
       if(p<price&&m.goals.every(g=>state.actors.includes(g))){best=path;price=p;}
       return;
     }
-    if(!free)return;
     const actors=state.actors.map((p,i)=>i).filter(i=>!done.includes(i));
     actors.sort((a,b)=>Number(b===active)-Number(a===active));
     for(const i of actors){

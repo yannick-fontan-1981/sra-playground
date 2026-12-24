@@ -24,6 +24,45 @@ export function rankClaims(claims) {
     a.command.localeCompare(b.command) || a.author.localeCompare(b.author));
 }
 
+
+// A complete route consumes a portion of the remaining budget. A costly
+// inquiry that starts differently may use up its margin. Discount only
+// that competing experimental bid, in proportion to the margin consumed.
+// Neither a rule name nor a winner from the leaderboard enters this test.
+export function reserveBudget(claims,predictions,left) {
+  if(claims.length!==predictions.length||!Number.isFinite(left))throw Error('Incomplete comparison');
+  const plans=[];
+  for(const [i,p] of predictions.entries()){
+    const t=p.induction?.intent;
+    if(!t?.inference||!t.goals?.length||!t.goals.every(q=>t.arrival?.includes(q))||
+       !t.route?.length||!p.test||t.horizon!==claims[i].cost||t.horizon>left||claims[i].score<=0)continue;
+    plans.push({claim:claims[i],margin:left-t.horizon});
+  }
+  if(!plans.length)return claims;
+  return claims.map((c,i)=>{
+    const probe=predictions[i].induction?.revision;
+    if(!probe?.objective||!(probe.forecast?.length>0)||c.score<=0||
+      plans.some(t=>t.claim.command===c.command))return c;
+    const margin=Math.max(...plans.map(t=>t.margin));
+    const span=probe.forecast.length;
+    return {...c,available:margin,span,unadjusted:c.score,score:c.score*(1+margin)/(1+margin+span)};
+  });
+}
+
+// Distinct verifiers can justify the same action. A secondary forecast
+// must explicitly volunteer for this return. Never run the same closure
+// twice, even if arbitration provided a wrapped copy as the speaker.
+export function independent(issued,choices) {
+  const command=key(issued.command);
+  const used=new Set([issued.test]),peers=[];
+  for(const x of choices){
+    if(!x.shareReturn||!x.test||used.has(x.test)||key(x.command)!==command)continue;
+    used.add(x.test);
+    peers.push(x);
+  }
+  return peers;
+}
+
 export class ForecastHistory {
   #models = new Map();
   #runs = new Map();

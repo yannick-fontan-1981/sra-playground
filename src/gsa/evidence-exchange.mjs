@@ -78,6 +78,8 @@ export class EvidenceExchange {
       seq: ++this.#sequence, author, strategy: vote.strategy, action: vote.action,
       command: vote.command, source: vote.source, prediction: !!vote.prediction,
       hypothesis: vote.simulation?.hypothesis ?? vote.induction?.revision?.hypothesis,
+      ...(vote.peers?.length?{peers:vote.peers}:{}),
+      ...(vote.probe?{probe:vote.probe}:{}),
       ...(vote.induction?.intent?.inference?{inference:vote.induction.intent.inference}:{}),
       ...(vote.induction?.revision?.objective?{investigation:{
         intent:vote.induction.revision.objective,span:vote.induction.revision.forecast?.length,

@@ -123,7 +123,7 @@ export function compose(pilot, control = 'all', channel) {
       if (vote) {
         if (!channel) for (const s of observed) s.observe?.(b, vote.action, next, won);
         const outcome = await pilot.feedback(next);
-        return channel ? channel.settle(next, outcome) : outcome;
+        return channel ? channel.settle(next, outcome, pilot.parallelEvidence?.() ?? []) : outcome;
       }
       const matched = await p.verify(next, won);
       commitTrial(skill, trial);

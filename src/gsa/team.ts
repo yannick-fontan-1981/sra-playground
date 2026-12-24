@@ -33,11 +33,12 @@ const aim = (field: Field, p: number) => {
   return click([phase[0] + (p % 64) * pitch + (pitch >> 1), phase[1] + (p >> 6) * pitch + (pitch >> 1)]);
 };
 
-function world({ scene, shape }: Field) {
+function world({ scene, shape }: Field, reduced = false) {
   const actors = scene.actors.map((a) => cell(a.cell));
   const goals = scene.goals.map(cell),
     plate = scene.plates.length ? cell(scene.plates[0]!) : null;
-  if (actors.length < 2 || actors.length > 4 || goals.length < 2 || goals.length > actors.length) return;
+  const minimum = reduced ? 1 : 2;
+  if (actors.length < minimum || actors.length > 4 || goals.length < minimum || goals.length > actors.length) return;
   const state: RelayState = { actors, loads: [], reflectors: [], supports: [] };
   const model: RelayModel = {
     floor: new Set([...actors, ...goals]),
@@ -349,6 +350,10 @@ export class Team {
   share(world: unknown) {
     this.study = actorStudy(world);
   }
+  credit(b: Board, p: Prediction, next: Board) {
+    if (this.stamp === b.o.observation_ref && p.rule.startsWith('team-'))
+      this.study?.credit(p.induction, next.o.observation_ref);
+  }
   private cargo = new Set<string>();
   private motion = new Map<string, number>();
   private agenda?: ReturnType<typeof obligations>;
@@ -431,6 +436,13 @@ export class Team {
     if (!this.field) {
       this.field = readActorField(b.o, b.rows);
       this.initial = this.field && world(this.field);
+      if (!this.initial && this.study) {
+        const reassigned = this.study.recover(b.o, b.rows);
+        if (reassigned) {
+          this.field = reassigned;
+          this.initial = world(reassigned, true);
+        }
+      }
       if (this.field && this.initial)
         this.initial.model.controls = this.field.scene.actors.map((_, i) =>
           this.axes.bind(this.role(this.field!, i, b.o)),
@@ -723,6 +735,8 @@ export class Team {
           }
         : {}),
       rule,
+      ...this.study?.question(step),
+      shareReturn: forecast && !!this.study?.evidence(step).inference,
       command: select ? aim(f, s.actors[actor]!) : { action_ref: step.action, data: {} },
       cost: forecast ? horizon : this.path.length + Number(select),
       support: 16,
@@ -953,7 +967,7 @@ export class Team {
           } else this.stop = true;
         }
         if (revision) {
-          const remaining = initial.state.subjects?.filter((p) => !revision.absent?.includes(p));
+          const remaining = revision.observed ?? initial.state.subjects?.filter((p) => !revision.absent?.includes(p));
           initial.state = { ...initial.state };
           if (remaining?.length) initial.state.subjects = remaining;
           else delete initial.state.subjects;
