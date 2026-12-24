@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59j.** La vue combinée et le miroir de U59j sont terminés. Continuer les autres transformations, la vérification des 96 contrôles et les comparaisons avec les candidats de navigation.
+**Reprise U59j.** Les contrôles croisés et leurs répétitions indépendantes sont vérifiés. Les expériences de navigation restent distinctes de ce bilan. Poursuivre l’évaluation visuelle et les retraits de mémoire.
 
 ## Relancer le pilote
 
@@ -1442,3 +1442,26 @@ Pour la partie native complète, 47 appels D02, 94 C05, 73 K01, 24 mentions d’
 Les [décisions en vue combinée](evidence/U59j-combined-runs.json.gz) coûtent 50 gestes de moins que U58g dans cette même vue, à score inchangé sur chaque jeu. Les commandes physiques de 27 parties changent. Face à U59j natif, les gains d’un niveau sur TU93, TRIA, DICO et SPOR compensent trois pertes d’un niveau sur AR25, SWCH et EVAS. En [miroir](evidence/U59j-mirror-runs.json.gz), SB26 perd un niveau, SS09 deux, PRSM en gagne un.
 
 Dans chacune des deux transformations les 22 jeux historiques donnent **21 fins et 146 niveaux sur 149**. HDL3 reste à 5 sur 8. Les dix jeux de composition font **10 sur 10 et 62 sur 62**. La généralisation aux transformations d’un même jeu et la généralisation à d’autres mécanismes sont mesurées séparément.
+
+### U59j · Attribution causale des résolutions supplémentaires
+
+Pour chaque couple, les nombres indiquent les niveaux franchis sans les deux fonctions, avec A seule, avec B seule, puis en présence des deux. Les autres fonctions restent disponibles. Les retraits, les vues et les cibles ont été [définis avant mesure](../../scripts/unified/treatments.mjs). Les noms des deux fonctions dans le [rapport des retraits](evidence/U59j-controls.json) donnent l’ordre des colonnes. L’interaction porte ici sur les niveaux.
+
+| Jeu | A puis B | Natif | Rotation et palette | Interaction native |
+|---|---|---|---|---:|
+| SS05 | réflexion et dévoilement | 5 / 6 / 5 / 8 | 5 / 6 / 5 / 8 | +2 |
+| SS06 | retour et réserve | 7 / 7 / 7 / 8 | 7 / 7 / 7 / 8 | +1 |
+| SS07 | induction et combinaison | 1 / 3 / 1 / 8 | 1 / 3 / 1 / 8 | +5 |
+| SS08 | échange et forme | 1 / 3 / 1 / 8 | 1 / 3 / 1 / 8 | +5 |
+| TRCP | complétude et mélanges | 2 / 3 / 2 / 6 | 2 / 3 / 2 / 6 | +3 |
+| CWSE | décision conjointe et liaison distante | 0 / 0 / 0 / 6 | 0 / 0 / 0 / 6 | +6 |
+| TR87 | hiérarchie et révision | 3 / 4 / 3 / 6 | 3 / 4 / 3 / 6 | +2 |
+| CRAF | assemblage et séparation | 0 / 3 / 0 / 6 | 0 / 3 / 0 / 6 | +3 |
+| GARE | recherche à rebours et relais | 3 / 3 / 3 / 6 | 2 / 3 / 2 / 6 | +3 |
+| SELE | étalonnage et chaîne | 1 / 1 / 1 / 6 | 1 / 1 / 1 / 6 | +5 |
+| PORT | repère et transmission | 3 / 3 / 6 / 6 | 1 / 3 / 1 / 6 | 0 |
+| DIM3 | conservation des supports et réaffectation | 1 / 1 / 3 / 6 | 1 / 1 / 3 / 6 | +3 |
+
+[Résultat](evidence/U59j-controls-effects.json) sur cet ensemble sélectionné pour l’attribution des gains. Les dix premières fins exigent les deux fonctions dans les deux vues au budget fixé. Cela représente **dix des onze nouvelles fins natives** par rapport à AN753. PORT était déjà acquis et son interaction vaut +3 seulement sous transformation. DIM3 reste incomplet à six niveaux sur huit. Une telle sélection ne mesure pas la fréquence de la coopération dans un univers tiré au hasard.
+
+Les [96 parties](evidence/U59j-controls.json.gz) représentent 16 449 gestes et 5 876,744 s CPU. Le [rejeu](evidence/U59j-controls-replay.json.gz) exécute 13 355 gestes sur 73 trajectoires après dédoublonnage strict. La [réplication](evidence/U59j-replication.json) compare les 12 traitements complets de chaque vue à leurs exécutions sur les 138 jeux. Les 3 032 gestes natifs et 3 039 transformés, les décisions, les révisions et les simulations concordent.
