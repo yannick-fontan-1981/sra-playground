@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59m4.** U59u vérifié à 53 jeux et 391 niveaux. Le croisement anticipation et mémoire révèle une interférence sur le second tirage synthétique. En parallèle, les expériences de U32 portent sur les prévisions contradictoires avant une autre commande légale.
+**Reprise U59w.** Le repère à deux marges maintient 53 jeux et 391 niveaux sur le panel natif. U32j a testé les alternatives hors pilote. U32k examine maintenant leur influence pendant l’exploration.
 
 ## Où s'arrête le programme initial
 
@@ -1863,3 +1863,9 @@ node scripts/unified/score-probes.mjs U59j
 node scripts/unified/probe-learning.mjs U59j
 node --max-old-space-size=3584 scripts/unified/paired-interventions.mjs U59j ../u-lab/ground-tape
 ```
+
+### U59w · Retour au panel natif
+
+Les [138 parties](evidence/U59w-native.json) et leur [rejeu physique](evidence/U59w-native-replay.json.gz) confirment 53 jeux, 391 niveaux et 14 597 gestes. Les 138 suites de commandes et tous les crédits coïncident avec U59u. Un seul journal de raisonnement diffère, celui de SWCH. Les deux versions totalisent chacune 10 410 gestes jusqu'aux crédits communs. Le coût CPU cumulé passe de 4 561,192 à 4 632,171 s. Les charges concurrentes limitent l’interprétation fine de cette différence.
+
+Le [contrôle des traces](evidence/U59w-learning.json) retrouve 31 103 énoncés dont 688 contestés, 59 619 justifications et 20 893 tests. La [couverture instrumentée](evidence/U59w-native-operations.json) reste de 51 contrats appelés avant la décision et sept autres seulement après. Le bénéfice observé pour le repère à deux marges concerne le changement de présentation sur le cas ciblé. Le contrôle sur les 138 univers transformés reste distinct.
