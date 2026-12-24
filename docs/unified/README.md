@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U38.** Qualifier counted-collective sur le panel et mesurer séparément la marge, la double vérification, la réaffectation des rôles et les contrôles inversés.
+**Reprise U39.** 43 jeux, 322 niveaux. Étudier la réciprocité des déplacements et la composition de préconditions sous plusieurs simulations. Garder counted-collective comme témoin.
 
 ## Critères
 
@@ -457,3 +457,19 @@ Reproduction avec `node scripts/unified/panel.mjs <sortie> counted-learned nativ
 **U38.** Un [groupe plus petit](../../src/gsa/reduced-roster.mjs) peut retrouver la forme de la destination à partir d’une prévision terminale créditée. La correspondance des motifs et des acteurs doit être unique. Une [traversée à états alternés](../../src/gsa/polarity.mjs) exige une commande réversible qui préserve les appuis voisins. Le pilote simule le retour à l’état précédent et le trajet complet, changements de commande compris. Il contrôle la pose après chaque geste. Les capteurs, l’hypothèse de disparition par paires, la projection géométrique et la famille d’opérations de recherche ont été conçus avec l’aide des observations de développement. La découverte des rôles, des affectations et des trajets se fait en ligne. Une réussite sur ces scènes établit la faisabilité du mécanisme. Un transfert vers un univers nouveau exige une évaluation séparée.
 
 **Révision de l’arbitrage.** Une enquête de durée *d* qui commence par une autre commande qu’une route complète peut rendre cette route hors budget. Avec *m* gestes de marge, [l’arbitre](../../src/gsa/forecast-arbiter.mjs) multiplie la note de l’enquête par (1 + *m*) / (1 + *m* + *d*). Cette pondération reste une heuristique à comparer. L’accord sur le premier geste autorise la vérification séparée des prévisions déposées à temps. Il faut une inscription explicite, une commande identique au pixel près et un vérificateur distinct. Un retour réfutant le porte-parole peut confirmer le modèle concurrent. Seul le porte-parole actualise son compteur de victoires. Les participants ne gagnent pas d’actions supplémentaires. Les [tests unitaires](../../tests/unified/collective.test.mjs) couvrent aussi les refus ambigus, les passages obstrués et l’absence de crédit.
+
+### U39 · Expériences chronologiques et coopération
+
+Le [panel U39](evidence/U39-native.json) à la révision `6ba13091e` réunit **43 jeux entiers, 322 niveaux, 13 055 gestes**. Les [138 rejeux natifs](evidence/U39-native-replay.json.gz) confirment tous les gestes. Le coût cumulé est de 3 310,6 secondes, dont la mesure de temps processeur est distincte, 3 641,4 secondes. La pointe mesurée par processus est de 966 056 Kio. Face à U35, SS06 passe de 1 à 8 (+306 gestes), SS13 de 0 à 1 (+46 gestes). Aucun niveau perdu. Les trajectoires de SS09 et SS14 changent sans différence de résultat. Les prévisions vérifiées comptent 7 853 confirmations et 408 réfutations, auxquelles s’ajoutent 303 crédits et 42 changements. Les 322 passages sont comptés par la réponse native. Les appels instrumentés restent à 57 capacités différentes, dont 46 avant arbitrage, et 53 opérations dans 13 modules.
+
+[Essais par retrait](evidence/U39-controls.json) sur SS06. Les colonnes expriment les niveaux terminés sous le même plafond. Les lignes se recouvrent, elles expliquent ensemble **une** victoire supplémentaire nécessitant une coopération. L’écart à la somme est calculé dans chaque ligne en laissant tous les autres mécanismes constants.
+
+| A et B | Sans les deux | A seul | B seul | Ensemble | Interaction niveaux | Interaction jeux |
+|---|---:|---:|---:|---:|---:|---:|
+| Réserve de gestes et retour partagé | 7 | 7 | 7 | 8 | +1 | +1 |
+| Estimation de la force et simulation de trajet | 2 | 2 | 3 | 8 | +5 | +1 |
+| Réaffectation des participants et polarité | 7 | 7 | 7 | 8 | +1 | +1 |
+
+Au geste 333, les deux compétences avaient prévu la même commande. Le vérificateur de `contact-revision` la réfute, celui de `team-move` la confirme et conserve la suite du plan. En supprimant ce deuxième retour, le premier geste différent arrive juste après. Le lot complet gagne en 381 gestes. Les trois témoins de la première ligne échouent en 384. L’ablation des verrous limite le jeu à 4 niveaux, celle de la préparation de l’approche à 6. Retirer la neutralisation permet encore 8 niveaux mais demande 387 gestes. La révision en ligne du rôle contribue séparément au premier niveau de SS13, qui reste à zéro sans elle.
+
+La transformation combinée donne SS07 8/8 (1/8 sans estimation de la force), SS06 6/8, SS13 1/8 et SS08 0/8. Ce sous-ensemble de difficulté ne mesure pas le panel des 22 transformations. La robustesse sur SS06 reste incomplète. Les [vingt traces de contrôle](evidence/U39-controls.json.gz) totalisent 5 483 gestes dont 4 120 exécutés en rejeu après déduplication des trajectoires complètes identiques. Recalcul hors ligne avec `node scripts/unified/dependence.mjs --replay`. Le prochain essai vise le transfert de lois de mouvement concurrentes et la préparation de plusieurs conditions à la fois, en contrôlant les changements de représentation qui peuvent faire disparaître une solution.
