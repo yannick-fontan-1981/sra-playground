@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55c.** 47 jeux, 357 niveaux et 14 261 gestes vérifiés. Prochaine étape sur les relations entre mots et la modification des règles qui les relient.
+**Reprise U55d.** Mode lexical prêt, 301 tests et 35 témoins de continuité passés. Mesurer séparément la généralisation, le transfert des ordres et les révisions de règles.
 
 ## Critères
 
@@ -719,3 +719,11 @@ Le [contrôle chronologique](../../scripts/unified/fields.mjs) reconstruit les s
 Les cellules sont les niveaux réussis sur six, identiques dans les deux vues. Les interactions en gestes sont +144, +140 et −6. Les parcours qui entrent dans davantage de niveaux ont aussi davantage de gestes disponibles. Les deux premiers contrastes démontrent la nécessité conjointe sous les retraits testés sur **un seul jeu**. Le troisième montre une redondance partielle. Avec la mémoire, la question du geste 8 départage deux explications et économise un geste sur les 225 de la conduite directe. Les témoins sans changement par paire ou sans répulsion franchissent respectivement 3 et 2 niveaux.
 
 Les [24 essais](evidence/U55c-controls.json) cumulent 616,032 s, dont 515,067 s de CPU mesuré, et [2 658 gestes dont 2 338 exécutés après déduplication](evidence/U55c-controls-replay.json.gz). Pour vérifier, utiliser `node scripts/unified/fields.mjs --replay`. Ces essais séparent le gain de contrôle du pilote et les résultats d’étalonnage. Ils ne démontrent pas encore la réutilisation de cette combinaison dans un autre jeu. Prochain obstacle choisi pour sa différence structurelle, l’induction d’une grammaire et sa révision à partir de contre-exemples visibles.
+
+## U55d · Des relations observées à la révision du système de règles
+
+Le [lecteur](../../src/gsa/signs.mjs) cherche des suites de signes, des liaisons et un cadre de sélection. Il sépare l’alphabet du motif. Il essaie de reconnaître le même signe après rotation ou réflexion et distingue les cadres autour d’un mot de ceux autour d’une seule position. Les projections utilisent les coordonnées communes. Le [contrôleur](../../src/gsa/translation.mjs) observe les effets d’un changement local. Chaque succession reçoit une justification dans le graphe. La [mémoire](../../src/gsa/sign-memory.mjs) réutilise un ordre fermé dont chaque élément a un successeur non ambigu. Des témoignages discordants peuvent rendre le transfert indisponible.
+
+Le [calcul de relations](../../src/gsa/word-relations.mjs) aligne les segments de la question et les membres gauches par jointure de l’algèbre. Il conserve plusieurs découpages et compose les résultats intermédiaires par alphabet. Si la sélection porte sur les règles elles-mêmes, les deux expressions deviennent des contraintes. La recherche inverse lie les variables des règles, y compris celles qui réapparaissent, et conserve les écarts internes d’un groupe modifié par une même commande. Le coût inclut chaque édition et chaque déplacement du sélecteur. Les chemins d’alphabets sont simples. L’élagage par coût et les plafonds de recherche empêchent de prétendre à l’énumération générale de toutes les grammaires.
+
+Les [tests indépendants](../../tests/unified/translation.test.mjs) contrôlent les ambiguïtés, le partage des variables, la suspension des preuves, la composition, le refus d’un calcul incomplet et les impossibilités. Une recherche en largeur confirme le coût minimal de parcours sur les 1 538 combinaisons de sous-ensemble et position de départ d’anneaux de une à sept places. Ce résultat est limité à la navigation sur anneau avec éditions imposées. Le mode `lexical` permet la confrontation au panel, avec témoins sans invariance, sans composition, sans révision des règles et avec apprentissage des ordres limité à une scène.

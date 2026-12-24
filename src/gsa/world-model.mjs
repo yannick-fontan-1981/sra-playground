@@ -1,6 +1,7 @@
 // One semantic view and a reversible store for the entire episode.
 // A new public scene resets track identities, never the learned meanings.
 // No game catalogue, native dispatcher or external action script is visible.
+import { Translation } from './translation.mjs';
 import { FieldLab } from './field-lab.mjs';
 import { Meetings } from './meetings.mjs';
 import { Conduits } from './conduits.mjs';
@@ -48,6 +49,7 @@ export class WorldModel {
     this.stats = {views:0,types:0,questions:0,moves:0,links:0,issued:0,confirmed:0,
       refuted:0,unresolved:0,terminal:0,reuse:0,conflicts:0};
     this.options = options;
+    if(options.translation)this.translation=new Translation(this);
     if(options.coupledField)this.coupledField=new FieldLab(this);
     if(options.departure)this.meetings=new Meetings(this);
     if(options.distill)this.conduits=new Conduits(this);
@@ -57,6 +59,7 @@ export class WorldModel {
   }
   boundary() {
     this.scope = 'scene/'+(++this.serial);
+    this.translation?.boundary();
     this.coupledField?.boundary();
     this.meetings?.boundary();
     this.conduits?.boundary();
@@ -266,9 +269,10 @@ export class WorldModel {
     const network=this.conduits?.observe(event);
     const encounter=this.meetings?.observe(event);
     const motion=this.coupledField?.observe(event);
+    const language=this.translation?.observe(event);
     const diagnosis=this.diagnosis?.flush();
     this.pending=undefined;
-    return {...result,controls,...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
+    return {...result,controls,...(language?{language}:{}),...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
   }
   report() {
     return {stats:summary(this),claims:this.knowledge.keys.size,

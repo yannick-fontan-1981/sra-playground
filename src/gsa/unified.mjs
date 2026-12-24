@@ -21,7 +21,16 @@ export function configuration(mode) {
   const distilled={...revised,distill:true,completeMark:true,retainMixtures:true,contrastMixtures:true};
   const evolving={...distilled,departure:'learn'};
   const interacting={...evolving,coupledField:true};
+  const lexical={...interacting,translation:{}};
   const presets = {
+    lexical,
+    exactsigns:{...lexical,translation:{exact:true}},
+    directwords:{...lexical,translation:{single:true}},
+    frozenwords:{...lexical,translation:{frozen:true}},
+    literalwords:{...lexical,translation:{single:true,frozen:true}},
+    freshcycle:{...lexical,translation:{local:true}},
+    freshfrozen:{...lexical,translation:{local:true,frozen:true}},
+    freshdirect:{...lexical,translation:{local:true,single:true}},
     interacting,
     nocoupling:{...interacting,omitMotion:['sync']},
     noexposure:{...interacting,omitMotion:['effect']},
