@@ -1,0 +1,84 @@
+// Observe a peer and contribute through the same public request/return
+// protocol. Hypotheses and adverse evidence survive a local restoration.
+// No teacher, case description, catalogue or recording is imported here.
+import {EffectField} from './effect-field.mjs';
+import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
+
+export class WorldLearner {
+  constructor(knowledge,options={}){
+    this.k=knowledge;
+    this.options=options;
+    this.field=new EffectField(knowledge);
+    this.labs=[];
+    this.totals={issued:0,confirmed:0,refuted:0,unresolved:0,novel:0,
+      interventions:0,actual:0,restorations:0,exact:0};
+  }
+  boundary(){
+    this.field.reset();
+    for(const lab of this.labs)lab.boundary();
+    this.receipt=undefined;
+    this.recent=[];
+    this.frozen=false;
+  }
+  returned(next,outcome,action){
+    this.totals.restorations++;
+    const exact=outcome==='restored';
+    this.totals.exact+=Number(exact);
+    this.field.last=undefined;
+    this.recent=[];
+    if(!exact)this.field.reset();
+    for(const lab of this.labs)lab.resume?.(next,exact,action);
+    this.receipt={method:action.host,exact,remaining:this.field.slots.size};
+  }
+  consider(b){
+    this.receipt=undefined;
+    if(!this.options.active)return;
+    const proposals=[];
+    for(const lab of this.labs){
+      const bid=lab.propose(b,this.field);
+      if(bid&&bid.cost<=b.left&&b.o.available_action_refs.includes(bid.command.action_ref))
+        proposals.push({...bid,issuer:lab});
+    }
+    const best=proposals.sort((a,b)=>b.strength-a.strength||a.cost-b.cost)[0];
+    return best;
+  }
+  issue(b,vote,g,intervention){
+    const expected=this.field.anticipate(b,vote.action,g);
+    this.totals.issued+=expected.length;
+    if(intervention)this.totals.interventions++;
+    const question=intervention?{law:intervention.law,
+      evidence:intervention.evidence,forecast:intervention.forecast,excluded:intervention.excluded}:undefined;
+    const questions=[];
+    for(const lab of this.labs){
+      const probe=lab.issue?.(b,vote,intervention?.issuer===lab?intervention:undefined);
+      if(probe)questions.push(probe);
+    }
+    return {expected,questions,question};
+  }
+  observe(b,vote,next,credit,intervention){
+    const feedback=this.field.record(b,vote.action,next,credit);
+    this.totals.actual++;
+    for(const t of feedback.assessments){
+      if(t.matched===null)this.totals.unresolved++;
+      else if(t.matched){this.totals.confirmed++;if(t.novel)this.totals.novel++}
+      else this.totals.refuted++;
+    }
+    this.recent.push([key(vote.action),b.o.frame_hash,next.o.frame_hash]);
+    if(this.recent.length>12)this.recent.shift();
+    let assessment;
+    const reviews=[];
+    for(const lab of this.labs){
+      const author=intervention?.issuer===lab;
+      const check=lab.observe?.(b,vote,next,credit,author?intervention:undefined);
+      if(check){
+        reviews.push(check);
+        if(author)assessment=check;
+      }
+    }
+    this.receipt={...feedback,reviews};
+    return assessment;
+  }
+  summary(){
+    return {...this.totals,programs:this.labs.map(x=>x.summary?.()).filter(Boolean)};
+  }
+}

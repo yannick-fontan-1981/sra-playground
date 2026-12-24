@@ -22,16 +22,22 @@ export async function replay(row,onStep) {
     let used=0;
     for(const [i,s] of row.steps.entries()){
       assert.equal(b.level,s.level);assert.equal(b.levelsCompleted,s.level-1);
-      assert.equal(b.state,'NOT_FINISHED');assert(b.availableActionIds.includes(s.action));
+      const host=['undo','reset'].includes(s.action);
+      if(host){
+        if(s.action==='undo')assert(b.canUndo);
+      }else{
+        assert.equal(b.state,'NOT_FINISHED');assert(b.availableActionIds.includes(s.action));
+      }
       assert(++used<=game.get(row.code).budgets[s.level-1]);
       const before=b;
-      const req={type:'action',actionId:s.action,...(s.point?{data:s.point}:{})};
-      const physical=row.view==='native'?req:(await translator.send(req)).req;
-      actions.push([physical.actionId,physical.data?.x,physical.data?.y]);
+      const req=host?{type:s.action}:{type:'action',actionId:s.action,...(s.point?{data:s.point}:{})};
+      const physical=host||row.view==='native'?req:(await translator.send(req)).req;
+      actions.push([host?s.action:physical.actionId,physical.data?.x,physical.data?.y]);
       b=await engine.send(req);
       assert.equal(digest(expose(b)),s.after,row.code+' / '+(i+1));
       assert.equal(digest(before.frame)!==digest(b.frame),s.changed);
       const credit=b.levelsCompleted-before.levelsCompleted;
+      if(host){assert.equal(credit,0);assert.equal(b.level,before.level)}
       assert(credit===0||credit===1);
       if(credit){reached.push(i+1);used=0}
       if(onStep)await onStep(expose(before),expose(b),i,s);

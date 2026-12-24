@@ -283,7 +283,9 @@ export async function play(game,fold,budgets,lens,examples,priors,engine,seed,sa
       inbox.push(msg);
       notify?.();
     });
-    child.send({board:lens.observe(view(current)),budgets,examples,priors,samples});
+    const recovery=/^(?:counted-)?(?:modeling|remedial)$/.test(mode??'');
+    const publicView=()=>lens.observe({...view(current),...(recovery?{canUndo:!!current.canUndo,canReset:true}:{})});
+    child.send({board:publicView(),budgets,examples,priors,samples});
     for (;;) {
       if (!inbox.length) await Promise.race([new Promise(ok=>{notify=ok}),exit]);
       assert(inbox.length,'Pilot exited without a receipt');
@@ -298,6 +300,18 @@ export async function play(game,fold,budgets,lens,examples,priors,engine,seed,sa
           steps,...msg};
       }
       assert.equal(msg.kind,'act');
+      if(recovery&&['undo','reset'].includes(msg.request.type)){
+        const action=msg.request.type;
+        assert.deepEqual(msg.request,{type:action});
+        if(action==='undo')assert(current.canUndo);
+        const before=current;
+        current=await engine.send({type:action});
+        assert.equal(current.level,before.level);
+        assert.equal(current.levelsCompleted,before.levelsCompleted);
+        steps.push({level:before.level,action,changed:hash(before.frame)!==hash(current.frame),after:hash(view(current))});
+        child.send(publicView());
+        continue;
+      }
       const req=lens.physical(msg.request,current.frame[0].length);
       assert.equal(req.type,'action');
       assert.equal(current.state,'NOT_FINISHED');
@@ -306,7 +320,7 @@ export async function play(game,fold,budgets,lens,examples,priors,engine,seed,sa
       current=await engine.send(req);
       steps.push({level:before.level,action:req.actionId,point:req.data,
         changed:hash(before.frame)!==hash(current.frame),after:hash(view(current))});
-      child.send(lens.observe(view(current)));
+      child.send(publicView());
     }
   } finally {
     if (child.connected) child.kill();

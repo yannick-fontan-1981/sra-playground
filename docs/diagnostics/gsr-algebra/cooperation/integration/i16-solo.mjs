@@ -120,7 +120,7 @@ export async function solo(code, board, game, target, budgets, limit, examples) 
     const pilot = new GsaPilot(Number(process.env.GSA_FOLD));
     let { packet, o } = await read();
     while (actions - prior < budget.actions && board.levelsCompleted < level) {
-      if (board.state === 'GAME_OVER') {
+      if (board.state === 'GAME_OVER' && !autonomous?.hostControls) {
         reason = 'game_over';
         break;
       }
@@ -129,12 +129,28 @@ export async function solo(code, board, game, target, budgets, limit, examples) 
       const left = budget.actions - (actions - prior);
       globalThis.uPhase?.('decision');
       const vote = autonomous
-        ? await autonomous.decide({ o, rows: board.frame, inputs, left })
+        ? await autonomous.decide({ o, rows: board.frame, inputs, left,
+            ...(autonomous.hostControls?{canUndo:!!board.canUndo,canReset:!!board.canReset}:{}) })
         : pilot.choose(o, inputs, left, true);
       globalThis.uPhase?.();
       if (!vote) {
-        reason = 'frontier_exhausted';
+        reason = board.state==='GAME_OVER'?'game_over':'frontier_exhausted';
         break;
+      }
+      if (vote.host) {
+        assert(autonomous?.hostControls && vote.source === o.observation_ref);
+        assert(vote.host === 'undo' ? board.canUndo : vote.host === 'reset' && board.canReset);
+        const ticket = 'solo/' + ++actions;
+        globalThis.i2Record('pilot', { ticket, ...vote });
+        const priorCredit=board.levelsCompleted;
+        board=await game({type:vote.host});
+        assert.equal(board.levelsCompleted,priorCredit,'Restoration must not claim progress');
+        process.send({kind:'command-applied',sicAuthorized:false,levelsCompleted:priorCredit,command:{host:vote.host}});
+        hash.update(JSON.stringify([vote.host,board.frame,board.level,board.levelsCompleted,board.state]));
+        ({packet,o}=await read());
+        const outcome=await autonomous.feedback({o,rows:board.frame,inputs:[],left:left-1});
+        globalThis.i2Record('result',{ticket,outcome,after:o.observation_ref,modelReceipt:autonomous.modelReceipt?.()});
+        continue;
       }
       const c = vote.action ?? inputs.find((x) => observedCommandKey(x) === vote.command);
       assert(c && vote.source === o.observation_ref);
@@ -175,7 +191,7 @@ export async function solo(code, board, game, target, budgets, limit, examples) 
           ticket,
           outcome,
           after: o.observation_ref,
-          ...(unification ? { exchange: autonomous.receipt?.() } : {}),
+          ...(unification ? { exchange: autonomous.receipt?.(), modelReceipt:autonomous.modelReceipt?.() } : {}),
           ...(extension?.returned ? { validation: extension.returned } : {}),
         });
       }

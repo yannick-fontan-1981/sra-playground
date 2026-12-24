@@ -1,5 +1,6 @@
 // An explicit, reversible entry point. Legacy protocols keep their original
 // entry points and can be rerun in the same checkout.
+import { modelSession } from './model-session.mjs';
 import { ablate } from './ablation.mjs';
 import { compose } from './composition.mjs';
 import { aligned } from './shared-frame.mjs';
@@ -57,6 +58,10 @@ export function configuration(mode) {
     relationalinvention:{...experiment({indirect:true,retest:true}),paired:true,refine:'relations'},
     grounded:{...experiment({indirect:true,retest:true}),paired:true,refine:'graph'},
     situated,
+    instrumented:{...situated,models:{observe:true}},
+    remedial:{...situated,models:{recovery:true}},
+    modeling:{...situated,models:{active:true,recovery:true}},
+    deliberate:{...situated,models:{active:true}},
     witnessmotion:{...situated,motionInquiry:'observe'},
     askmotion:{...situated,motionInquiry:'act'},
     reversemotion:{...situated,motionInquiry:'reverse'},
@@ -282,5 +287,6 @@ export function unified(pilot, control, options) {
   const channel = options.stream ? collaboration(options.stream, listeners, options.ranking) : undefined;
   const committee = compose(pilot, control, channel);
   const team = knowledge ? withWorld(committee, pilot, knowledge) : committee;
-  return options.align ? aligned(team, options) : team;
+  const agent=options.models ? modelSession(team,knowledge,options.models) : team;
+  return options.align ? aligned(agent, options) : agent;
 }

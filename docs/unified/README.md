@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U48n.** Priorité absolue aux cinquante premiers univers, soit 330 niveaux et 194 propositions. Un scénario enseigné ne constitue pas un modèle construit par le pilote. Vérifier la perception, la prédiction, la révision et le choix natifs de chaque mécanisme.
+**Reprise U49a.** Priorité aux 50 premiers univers. Relier les mécanismes aux observations et aux décisions de GSA. Les 50 projections U48m restent partielles.
 
 ## Où s'arrête le programme initial
 
@@ -2132,3 +2132,15 @@ Sur LS20, une entrée supplémentaire compromet la fin, quatre la rendent à nou
 | SU15, autre point distant | Ce clic ne change aucun pixel du témoin stabilisé et la suite gagne. | Distinguer un point non pris en compte d’une commande qui laisse effectivement le temps s’écouler. |
 
 Les cinq prévisions initiales restent consultables. Aucune réécriture après mesure ne doit modifier leur score. Sur les cinquante mêmes jeux, le relevé autonome antérieur U32h compte 16 jeux terminés, 9 partiels, 25 sans niveau franchi et 116 niveaux sur 330. Ce résultat précède cette distillation.
+
+## U49a · Mesurer les révisions pendant que GSA joue
+
+Le périmètre prioritaire est celui des 50 premières études, soit 330 niveaux. Trois degrés de preuve restent séparés.
+
+- Une loi proposée depuis la lecture puis confrontée à un rejeu relève de la formation.
+- Une prévision vérifiée sur un retour public du pilote suppose une question émise avant le geste. Un changement de niveau censure les prévisions de pixels de l'ancienne scène.
+- Une intervention suppose une commande effectivement choisie par le mécanisme. Son effet sur la résolution exige une comparaison indépendante. Une sous-tâche, une prédiction locale juste ou un niveau gagné ne suffisent jamais à certifier un modèle complet.
+
+Le mode `counted-reliable-situated` reste le témoin. Les modes `instrumented`, `remedial`, `deliberate` et `modeling` du même protocole séparent observation passive, retour autorisé, proposition active et combinaison. Le repère commun est appliqué à l'ensemble. Les retours locaux alimentent des hypothèses conditionnelles dans Knowledge et un planificateur sur les changements réapplicables. Une observation contradictoire suspend leur emploi dans ce calcul. L'existence d'un tel calcul ne prouve pas qu'il est demandé par une décision.
+
+Une perte ou une impasse justifiée peut ouvrir un choix entre correction locale, annulation et reprise. La commande de l'hôte coûte un geste, ne rapporte aucun niveau et doit retrouver la vue attendue, menu compris. Il reste possible que deux états invisibles donnent cette vue. On conserve la branche réfutée et les preuves. Un geste numéroté n'est jamais assimilé par convention à Undo. Cinq tests ciblés et les 483 tests agrégés passent, ainsi que le contrôle de continuité SIC. Dans le premier essai exploratoire sur neuf univers, aucun retour n'a été demandé, les 20 niveaux sur 63 ont été conservés. Aucune amélioration attribuable à la reprise sur ce lot.

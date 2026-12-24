@@ -49,11 +49,13 @@ export class SharedFrame {
       available_action_refs: menu.available_action_refs,
     };
     const o = await measureNativeObservation(packet, b.o.revision, 'isolated');
-    return { rows, o, left: b.left, inputs: deciding ? new ObservedInputDomain(this.limit).candidates(o) : [] };
+    return { rows, o, left: b.left, inputs: deciding ? new ObservedInputDomain(this.limit).candidates(o) : [],
+      ...('canUndo' in b?{canUndo:b.canUndo,canReset:b.canReset}:{}) };
   }
 
   expose(b, vote) {
     if (!vote || !this.map) return vote;
+    if (vote.host) return {...vote,source:b.o.observation_ref};
     const p = this.map.project({ command: vote.action, induction: vote.induction });
     const action = p.command;
     if (!b.o.available_action_refs.includes(action.action_ref)) throw Error('Projection outside public menu');
@@ -77,6 +79,8 @@ export function aligned(agent, options) {
   const frame = new SharedFrame(options);
   let pending = false;
   return {
+    hostControls: agent.hostControls,
+    modelReceipt: () => agent.modelReceipt?.(),
     receipt: () => agent.receipt?.(),
     report: () => agent.report?.(),
     boundary() {

@@ -59,7 +59,8 @@ export function check(row) {
     for(let j=0;j<n;j++){
       const action=row.steps[i++];
       assert.equal(action.level,k+1);
-      assert(Number.isSafeInteger(action.action));
+      assert(Number.isSafeInteger(action.action)||
+        (/(^|-)(modeling|remedial)$/.test(row.policy)&&['undo','reset'].includes(action.action)));
       assert.equal(action.action===6,!!action.point);
       if(action.point)assert([action.point.x,action.point.y].every(x=>Number.isInteger(x)&&x>=0&&x<64));
       assert.match(action.after,/^[0-9a-f]{64}$/);

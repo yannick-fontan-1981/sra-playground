@@ -18,6 +18,8 @@ export function meter() {
         const lib = v.library;
         const q = lib?.agenda;
         pending = {
+          ...(v.modeling?{modeling:structuredClone(v.modeling)}:{}),
+          ...(v.restoration?{restoration:structuredClone(v.restoration)}:{}),
           ticket: v.ticket, source: v.source, strategy: v.strategy, prediction: !!v.prediction,
           reference: v.reference, localSource: v.localSource,
           ...(v.induction?.contactChoice ? { contactChoice: structuredClone(v.induction.contactChoice) } : {}),
@@ -43,6 +45,7 @@ export function meter() {
         if (!pending || pending.ticket !== v.ticket) throw Error('Return without its own prediction');
         pending.outcome = v.outcome;
         pending.after = v.after;
+        if(v.modelReceipt)pending.modelReceipt=structuredClone(v.modelReceipt);
         if (v.exchange) {
           if (pending.exchange?.seq !== v.exchange.seq) throw Error('Unpaired exchange receipt');
           pending.receipt = v.exchange;
