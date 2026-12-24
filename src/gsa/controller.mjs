@@ -59,6 +59,9 @@ export function controller(active, protect = true, rank = true, mixed = true, mo
       history = [];
       previous = undefined;
     },
+    perceive(b) {
+      return focus?.meaning?.world?.observe(b);
+    },
     async propose(b, available) {
       run = active ? session(rank) : undefined;
       if (!available || !b.o.available_action_refs.includes('ACTION6')) return;

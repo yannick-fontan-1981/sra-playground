@@ -78,6 +78,7 @@ export function aligned(agent, options) {
   let pending = false;
   return {
     receipt: () => agent.receipt?.(),
+    report: () => agent.report?.(),
     boundary() {
       if (pending) throw Error('Cannot rotate before feedback');
       frame.boundary();

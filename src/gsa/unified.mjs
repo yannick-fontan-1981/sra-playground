@@ -3,6 +3,7 @@
 import { compose } from './composition.mjs';
 import { aligned } from './shared-frame.mjs';
 import { collaboration } from './collaboration.mjs';
+import { WorldModel, withWorld } from './world-model.mjs';
 
 export function configuration(mode) {
   const frame = { align: true, populated: true, progress: true };
@@ -22,13 +23,18 @@ export function configuration(mode) {
     competition: { ...frame, stream: 'shared', ranking: 'skills' },
     agree: { ...frame, stream: 'shared', agreement: true },
     ranked: { ...frame, stream: 'shared', ranking: 'skills', agreement: true },
+    world: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true },
+    fragments: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, fragmentsOnly: true },
   };
   if (!Object.hasOwn(presets, mode)) throw Error('Unknown unified experiment');
   return Object.freeze(presets[mode]);
 }
 
 export function unified(pilot, control, options) {
-  const channel = options.stream ? collaboration(options.stream, [], options.ranking) : undefined;
-  const team = compose(pilot, control, channel);
+  const knowledge = options.world ? new WorldModel(options) : undefined;
+  const listeners = knowledge ? [['world',knowledge]] : [];
+  const channel = options.stream ? collaboration(options.stream, listeners, options.ranking) : undefined;
+  const committee = compose(pilot, control, channel);
+  const team = knowledge ? withWorld(committee, pilot, knowledge) : committee;
   return options.align ? aligned(team, options) : team;
 }

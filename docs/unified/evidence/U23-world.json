@@ -1,0 +1,661 @@
+{
+  "summary": {
+    "pathsChanged": 0,
+    "newlyObserved": {
+      "contrasts/compare": 806,
+      "contrasts/contrasts": 172,
+      "contrasts/recordTrial": 3433,
+      "grid-permanence/centre": 77802,
+      "grid-permanence/compatible": 21656,
+      "grid-permanence/detail": 35632,
+      "grid-tracking/contains": 4246,
+      "grid-tracking/dx": 392787,
+      "grid-tracking/dy": 388354,
+      "grid-tracking/focus": 3015,
+      "grid-tracking/forcedPairs": 58029,
+      "grid-tracking/groups": 3750,
+      "grid-tracking/marked": 3745
+    },
+    "totals": {
+      "confirmed": 2200,
+      "refuted": 86,
+      "unresolved": 83,
+      "controls": 352,
+      "issued": 2369,
+      "reuse": 38
+    },
+    "states": {
+      "may-play/open": 3508,
+      "responds-to/contested": 7,
+      "preceded/supported": 76,
+      "responds-to/supported": 33,
+      "controlled-by/open": 102,
+      "moves-by/supported": 290,
+      "moves-by/contested": 79,
+      "responds-to/open": 5,
+      "may-play/supported": 5,
+      "controlled-by/supported": 37,
+      "responds-to/refuted": 64
+    },
+    "paired": {
+      "fragments": {
+        "confirmed": 97,
+        "refuted": 12,
+        "unresolved": 7,
+        "controls": 0,
+        "issued": 116,
+        "reuse": 14
+      },
+      "shared": {
+        "confirmed": 846,
+        "refuted": 56,
+        "unresolved": 31,
+        "controls": 170,
+        "issued": 933,
+        "reuse": 14
+      }
+    }
+  },
+  "wide": [
+    {
+      "code": "CAVA",
+      "claims": 117,
+      "witnesses": 83,
+      "states": {
+        "may-play/open": 104,
+        "responds-to/contested": 1,
+        "preceded/supported": 6,
+        "responds-to/supported": 6
+      },
+      "checks": {
+        "confirmed": 38,
+        "refuted": 1,
+        "unresolved": 3,
+        "controls": 0,
+        "issued": 42,
+        "reuse": 12
+      },
+      "firstReuse": 8,
+      "log": "36958e0e3d19f0cad9faf1b9665b142c67b29616d2dede1982f4f8f8e317a88e"
+    },
+    {
+      "code": "PORT",
+      "claims": 123,
+      "witnesses": 92,
+      "states": {
+        "may-play/open": 87,
+        "controlled-by/open": 7,
+        "moves-by/supported": 13,
+        "moves-by/contested": 10,
+        "preceded/supported": 6
+      },
+      "checks": {
+        "confirmed": 28,
+        "refuted": 10,
+        "unresolved": 2,
+        "controls": 0,
+        "issued": 40,
+        "reuse": 0
+      },
+      "log": "cad045ae2b285ee6e387c347130cdbe650ebd245c6d24e2e36b7b31e01bae4b7"
+    },
+    {
+      "code": "REWI",
+      "claims": 194,
+      "witnesses": 6,
+      "states": {
+        "may-play/open": 183,
+        "preceded/supported": 6,
+        "responds-to/open": 5
+      },
+      "checks": {
+        "confirmed": 0,
+        "refuted": 0,
+        "unresolved": 0,
+        "controls": 0,
+        "issued": 0,
+        "reuse": 0
+      },
+      "log": "75962f8645b21cb6e9cca7adac5a50954bfbef9fdb7f6d86ee73600c7759ce3b"
+    },
+    {
+      "code": "SS02",
+      "claims": 609,
+      "witnesses": 623,
+      "states": {
+        "may-play/open": 560,
+        "controlled-by/open": 2,
+        "moves-by/supported": 32,
+        "may-play/supported": 1,
+        "preceded/supported": 8,
+        "controlled-by/supported": 6
+      },
+      "checks": {
+        "confirmed": 458,
+        "refuted": 0,
+        "unresolved": 8,
+        "controls": 113,
+        "issued": 466,
+        "reuse": 0
+      },
+      "log": "9e3af226341aced805dbf8753c3173b79aa38ddd905a484452bb38c344653cfd"
+    },
+    {
+      "code": "SS03",
+      "claims": 587,
+      "witnesses": 653,
+      "states": {
+        "may-play/open": 534,
+        "controlled-by/supported": 8,
+        "moves-by/supported": 34,
+        "may-play/supported": 1,
+        "preceded/supported": 8,
+        "controlled-by/open": 2
+      },
+      "checks": {
+        "confirmed": 439,
+        "refuted": 0,
+        "unresolved": 14,
+        "controls": 131,
+        "issued": 453,
+        "reuse": 0
+      },
+      "log": "a498d44861b4834b110f4f3ac800137864455000559ec699565d09af11681f29"
+    },
+    {
+      "code": "SS04",
+      "claims": 502,
+      "witnesses": 392,
+      "states": {
+        "may-play/supported": 1,
+        "may-play/open": 449,
+        "controlled-by/open": 8,
+        "moves-by/contested": 26,
+        "preceded/supported": 8,
+        "moves-by/supported": 8,
+        "controlled-by/supported": 2
+      },
+      "checks": {
+        "confirmed": 158,
+        "refuted": 26,
+        "unresolved": 7,
+        "controls": 6,
+        "issued": 191,
+        "reuse": 0
+      },
+      "log": "d6633bd830512fc96b6083dbee2c2e27793698bed820cda7346099ac3bbbbac0"
+    },
+    {
+      "code": "SS05",
+      "claims": 171,
+      "witnesses": 187,
+      "states": {
+        "may-play/supported": 1,
+        "may-play/open": 154,
+        "controlled-by/open": 2,
+        "moves-by/supported": 7,
+        "preceded/supported": 2,
+        "controlled-by/supported": 1,
+        "moves-by/contested": 4
+      },
+      "checks": {
+        "confirmed": 80,
+        "refuted": 4,
+        "unresolved": 2,
+        "controls": 31,
+        "issued": 86,
+        "reuse": 0
+      },
+      "log": "d20ecc4c177b6fa4eb61f647d4827c1c4009e6055bb333161d13645de3658a6e"
+    },
+    {
+      "code": "SS06",
+      "claims": 90,
+      "witnesses": 62,
+      "states": {
+        "may-play/open": 67,
+        "responds-to/supported": 1,
+        "controlled-by/supported": 2,
+        "moves-by/supported": 10,
+        "controlled-by/open": 3,
+        "preceded/supported": 1,
+        "responds-to/contested": 1,
+        "moves-by/contested": 3,
+        "responds-to/refuted": 2
+      },
+      "checks": {
+        "confirmed": 38,
+        "refuted": 4,
+        "unresolved": 2,
+        "controls": 2,
+        "issued": 44,
+        "reuse": 1
+      },
+      "firstReuse": 37,
+      "log": "411402d0995bd14cf7841db10664206fe5b320213b02204bac5a28898b41d76b"
+    },
+    {
+      "code": "SS07",
+      "claims": 65,
+      "witnesses": 39,
+      "states": {
+        "may-play/open": 48,
+        "responds-to/supported": 2,
+        "controlled-by/open": 4,
+        "moves-by/supported": 9,
+        "moves-by/contested": 1,
+        "preceded/supported": 1
+      },
+      "checks": {
+        "confirmed": 25,
+        "refuted": 1,
+        "unresolved": 1,
+        "controls": 0,
+        "issued": 27,
+        "reuse": 0
+      },
+      "log": "cdc780fd8ba574c60c6aa0089142a0b45165df6e488ba716fce123e159e1c058"
+    },
+    {
+      "code": "SS08",
+      "claims": 86,
+      "witnesses": 79,
+      "states": {
+        "may-play/open": 49,
+        "controlled-by/open": 8,
+        "moves-by/supported": 8,
+        "responds-to/supported": 1,
+        "preceded/supported": 1,
+        "moves-by/contested": 10,
+        "responds-to/refuted": 9
+      },
+      "checks": {
+        "confirmed": 40,
+        "refuted": 10,
+        "unresolved": 0,
+        "controls": 0,
+        "issued": 50,
+        "reuse": 1
+      },
+      "firstReuse": 38,
+      "log": "a8b882423d44e2af549853f5dbbd26a3a4065fe9b6a8ac7783038fe839530ed2"
+    },
+    {
+      "code": "SS09",
+      "claims": 208,
+      "witnesses": 115,
+      "states": {
+        "may-play/open": 169,
+        "responds-to/contested": 1,
+        "controlled-by/supported": 2,
+        "moves-by/supported": 14,
+        "controlled-by/open": 4,
+        "responds-to/supported": 2,
+        "preceded/supported": 2,
+        "moves-by/contested": 1,
+        "responds-to/refuted": 13
+      },
+      "checks": {
+        "confirmed": 74,
+        "refuted": 2,
+        "unresolved": 1,
+        "controls": 5,
+        "issued": 77,
+        "reuse": 2
+      },
+      "firstReuse": 53,
+      "log": "c6c8332005228c0da775ec509247d1078582df8a1c493c190fac4f3f3728990d"
+    },
+    {
+      "code": "SS10",
+      "claims": 186,
+      "witnesses": 212,
+      "states": {
+        "may-play/open": 120,
+        "controlled-by/open": 13,
+        "moves-by/supported": 30,
+        "responds-to/contested": 2,
+        "controlled-by/supported": 5,
+        "preceded/supported": 1,
+        "moves-by/contested": 7,
+        "responds-to/refuted": 8
+      },
+      "checks": {
+        "confirmed": 124,
+        "refuted": 9,
+        "unresolved": 0,
+        "controls": 9,
+        "issued": 133,
+        "reuse": 2
+      },
+      "firstReuse": 85,
+      "log": "e9084b4f8fd3171c92412f9f0b04393af0ccae32300daf0fa342b99ed44c7318"
+    },
+    {
+      "code": "SS11",
+      "claims": 105,
+      "witnesses": 225,
+      "states": {
+        "may-play/open": 62,
+        "controlled-by/open": 9,
+        "moves-by/supported": 10,
+        "responds-to/supported": 1,
+        "responds-to/contested": 1,
+        "controlled-by/supported": 1,
+        "preceded/supported": 1,
+        "responds-to/refuted": 10,
+        "moves-by/contested": 10
+      },
+      "checks": {
+        "confirmed": 171,
+        "refuted": 11,
+        "unresolved": 1,
+        "controls": 3,
+        "issued": 183,
+        "reuse": 2
+      },
+      "firstReuse": 32,
+      "log": "b952a1e8b0d14fdd345afdc49bad52c853c403adae584c74048953066c3e5285"
+    },
+    {
+      "code": "SS12",
+      "claims": 231,
+      "witnesses": 137,
+      "states": {
+        "may-play/open": 192,
+        "responds-to/contested": 1,
+        "controlled-by/open": 7,
+        "moves-by/supported": 14,
+        "controlled-by/supported": 1,
+        "responds-to/supported": 2,
+        "preceded/supported": 2,
+        "moves-by/contested": 5,
+        "responds-to/refuted": 7
+      },
+      "checks": {
+        "confirmed": 93,
+        "refuted": 6,
+        "unresolved": 2,
+        "controls": 1,
+        "issued": 101,
+        "reuse": 2
+      },
+      "firstReuse": 81,
+      "log": "dd589e13adfd972130b9797e7b803c582c4a1bea8b922f88cf521790a32dafc4"
+    },
+    {
+      "code": "HDL2",
+      "claims": 439,
+      "witnesses": 309,
+      "states": {
+        "may-play/open": 371,
+        "controlled-by/open": 8,
+        "moves-by/supported": 38,
+        "responds-to/supported": 10,
+        "preceded/supported": 8,
+        "controlled-by/supported": 4
+      },
+      "checks": {
+        "confirmed": 226,
+        "refuted": 0,
+        "unresolved": 15,
+        "controls": 27,
+        "issued": 241,
+        "reuse": 15
+      },
+      "firstReuse": 31,
+      "log": "d64375dffbcb9e7be7dc39a31c5e19a97d3ceb9f5c96be05a35ffdfaef6fd262"
+    },
+    {
+      "code": "HDL3",
+      "claims": 237,
+      "witnesses": 320,
+      "states": {
+        "may-play/open": 121,
+        "controlled-by/supported": 5,
+        "moves-by/supported": 59,
+        "may-play/supported": 1,
+        "preceded/supported": 5,
+        "controlled-by/open": 23,
+        "responds-to/supported": 6,
+        "moves-by/contested": 2,
+        "responds-to/refuted": 15
+      },
+      "checks": {
+        "confirmed": 206,
+        "refuted": 2,
+        "unresolved": 23,
+        "controls": 24,
+        "issued": 231,
+        "reuse": 1
+      },
+      "firstReuse": 302,
+      "log": "90bb7daae7e733d1aff56a5d01d0cbc76fefeeae7a6648dd03ed88df01490878"
+    },
+    {
+      "code": "FITE",
+      "claims": 43,
+      "witnesses": 12,
+      "states": {
+        "may-play/open": 31,
+        "preceded/supported": 6,
+        "controlled-by/open": 2,
+        "moves-by/supported": 4
+      },
+      "checks": {
+        "confirmed": 2,
+        "refuted": 0,
+        "unresolved": 2,
+        "controls": 0,
+        "issued": 4,
+        "reuse": 0
+      },
+      "log": "f2ab112f86bad013f7752f9d99164fce41c8ad84eb20534af54d979e1172890d"
+    },
+    {
+      "code": "ELAS",
+      "claims": 54,
+      "witnesses": 3,
+      "states": {
+        "may-play/open": 51,
+        "responds-to/supported": 2,
+        "preceded/supported": 1
+      },
+      "checks": {
+        "confirmed": 0,
+        "refuted": 0,
+        "unresolved": 0,
+        "controls": 0,
+        "issued": 0,
+        "reuse": 0
+      },
+      "log": "8d2f8f32a8eed677c0d2b9338888a82e57c5209a5151dfc9837990a06394871e"
+    },
+    {
+      "code": "LS20",
+      "claims": 159,
+      "witnesses": 3,
+      "states": {
+        "may-play/open": 156,
+        "preceded/supported": 3
+      },
+      "checks": {
+        "confirmed": 0,
+        "refuted": 0,
+        "unresolved": 0,
+        "controls": 0,
+        "issued": 0,
+        "reuse": 0
+      },
+      "log": "4b8684a5203d16fe00e0b9eafec642dc6d0536269934fff029914df771b27efe"
+    }
+  ],
+  "withdrawn": [
+    {
+      "code": "SS03",
+      "claims": 547,
+      "witnesses": 12,
+      "states": {
+        "may-play/open": 535,
+        "preceded/supported": 8,
+        "controlled-by/open": 2,
+        "moves-by/supported": 2
+      },
+      "checks": {
+        "confirmed": 2,
+        "refuted": 0,
+        "unresolved": 1,
+        "controls": 0,
+        "issued": 3,
+        "reuse": 0
+      },
+      "log": "0ca582a9b43e78ace963ee3dbccf0eed1dda422357b0e277ec9d904fafd3a9b3"
+    },
+    {
+      "code": "SS04",
+      "claims": 461,
+      "witnesses": 12,
+      "states": {
+        "may-play/open": 449,
+        "preceded/supported": 8,
+        "controlled-by/open": 2,
+        "moves-by/contested": 1,
+        "moves-by/supported": 1
+      },
+      "checks": {
+        "confirmed": 0,
+        "refuted": 1,
+        "unresolved": 0,
+        "controls": 0,
+        "issued": 1,
+        "reuse": 0
+      },
+      "log": "f9f6bbe4c2197eb1e81b8329b003cf0f72a8e538798af93343326d58a566ae98"
+    },
+    {
+      "code": "SS05",
+      "claims": 156,
+      "witnesses": 2,
+      "states": {
+        "may-play/open": 154,
+        "preceded/supported": 2
+      },
+      "checks": {
+        "confirmed": 0,
+        "refuted": 0,
+        "unresolved": 0,
+        "controls": 0,
+        "issued": 0,
+        "reuse": 0
+      },
+      "log": "07e1f6f01a07dc371a63d179c49d3b24979611c16e8b89fe7bffa808375d326e"
+    },
+    {
+      "code": "SS06",
+      "claims": 71,
+      "witnesses": 11,
+      "states": {
+        "may-play/open": 66,
+        "responds-to/supported": 1,
+        "preceded/supported": 1,
+        "responds-to/refuted": 3
+      },
+      "checks": {
+        "confirmed": 6,
+        "refuted": 0,
+        "unresolved": 0,
+        "controls": 0,
+        "issued": 6,
+        "reuse": 1
+      },
+      "firstReuse": 34,
+      "log": "8a8b1c7a99d6ef00c0fd7ff9151ee55bd60c43109d1dd615fa8f883337fcc199"
+    },
+    {
+      "code": "SS07",
+      "claims": 51,
+      "witnesses": 7,
+      "states": {
+        "may-play/open": 47,
+        "responds-to/supported": 1,
+        "controlled-by/open": 1,
+        "moves-by/supported": 1,
+        "preceded/supported": 1
+      },
+      "checks": {
+        "confirmed": 4,
+        "refuted": 0,
+        "unresolved": 1,
+        "controls": 0,
+        "issued": 5,
+        "reuse": 0
+      },
+      "log": "23b65fc465c16c0a9d66525b70503f61e83a4a824742fd3c103576c5ac155037"
+    },
+    {
+      "code": "SS08",
+      "claims": 61,
+      "witnesses": 31,
+      "states": {
+        "may-play/open": 48,
+        "responds-to/supported": 1,
+        "controlled-by/open": 1,
+        "moves-by/supported": 1,
+        "preceded/supported": 1,
+        "responds-to/refuted": 9
+      },
+      "checks": {
+        "confirmed": 19,
+        "refuted": 0,
+        "unresolved": 0,
+        "controls": 0,
+        "issued": 19,
+        "reuse": 1
+      },
+      "firstReuse": 38,
+      "log": "5dcbe81b29db068384b8f58b07289882157fd0cd150ac78328609bc19fb33112"
+    },
+    {
+      "code": "CAVA",
+      "claims": 117,
+      "witnesses": 83,
+      "states": {
+        "may-play/open": 104,
+        "responds-to/contested": 1,
+        "preceded/supported": 6,
+        "responds-to/supported": 6
+      },
+      "checks": {
+        "confirmed": 38,
+        "refuted": 1,
+        "unresolved": 3,
+        "controls": 0,
+        "issued": 42,
+        "reuse": 12
+      },
+      "firstReuse": 8,
+      "log": "36958e0e3d19f0cad9faf1b9665b142c67b29616d2dede1982f4f8f8e317a88e"
+    },
+    {
+      "code": "PORT",
+      "claims": 123,
+      "witnesses": 92,
+      "states": {
+        "may-play/open": 87,
+        "controlled-by/open": 7,
+        "moves-by/supported": 13,
+        "moves-by/contested": 10,
+        "preceded/supported": 6
+      },
+      "checks": {
+        "confirmed": 28,
+        "refuted": 10,
+        "unresolved": 2,
+        "controls": 0,
+        "issued": 40,
+        "reuse": 0
+      },
+      "log": "cad045ae2b285ee6e387c347130cdbe650ebd245c6d24e2e36b7b31e01bae4b7"
+    }
+  ]
+}

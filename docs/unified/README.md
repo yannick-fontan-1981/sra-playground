@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U19.** Le panel natif et les deux projections sont qualifiés au commit 0c1cee35a. Bilan dans la section U18–U19 et dans le [tableau des 138 jeux](evidence/U19-comparison.csv). U20–U23 doit établir si la continuité des objets et les preuves révisables améliorent les prédictions sur les actions exécutées par autrui.
+**Reprise U23.** Les journaux sont rejouables et le retrait sur huit jeux est contrôlé. U24–U27 doit confronter les rôles proposés aux expériences sélectionnées par le pilote.
 
 ## Critères
 
@@ -226,3 +226,33 @@ node scripts/unified/replay.mjs docs/unified/evidence/U19-native-runs.json.gz ..
 ```
 
 Pour reconstruire les deux rapports de transfert, employer `U18-visual ../u18 counted-ranked combined transformed U10` et `U18-transpose ../u18 counted-ranked transpose composition U10` avec le même script de mesure. Lancer le rejeu sur chaque fichier de parties. Le comparateur final en lecture seule refuse une série incomplète ou une empreinte divergente.
+
+## U20–U23 · Des objets aux propositions réfutables
+
+**U20.** Le coût du bus provenait en partie des copies d'un plateau entier même sans lecteur. La copie isolée intervient désormais à la lecture. Sur cinq lots identiques de 48 notifications issues de douze jeux, la médiane murale passe de 482 à 1,43 ms sans lecteur intéressé et de 476 à 473 ms avec lecteur. Ce [microtest](evidence/U20-cost.json) isole la distribution. Il ne mesure pas la vitesse du pilote complet.
+
+**U21.** Le contrôleur et les observateurs disposent d'une même vue sémantique. [Knowledge](../../src/gsa/knowledge.mjs) réutilise le graphe de preuves révisables. Une proposition relie un sujet, une relation, un objet, une portée, une condition et une alternative. Ses preuves favorables et contraires sont interrogeables, contestables et restaurables séparément. Une perception répétée lors d'une révision ne vaut pas deux témoins. Un crédit est enregistré avec son antécédent, sans imputer au mobile un déplacement vers le plateau suivant. Les pistes sont locales à la scène. Une loi de réponse au contact peut survivre à sa disparition. Les journaux réimportables restent extérieurs au joueur.
+
+**U22.** Le premier échec utile est visible au geste 84 de SS05. Après deux transitions créditées, la forme mobile comporte une pointe et un corps de couleurs distinctes. Le suivi conserve une boîte de 3 × 3, tandis que la segmentation sépare les pixels. [La réunion](../../src/gsa/object-field.mjs) demande une décomposition unique compatible avec la boîte suivie. Les fonctions de permanence et de contraste de l'algèbre redeviennent actives. Un changement de sens suivi d'un retour ou deux issues distinctes depuis la même vue soutiennent une hypothèse de contrôle. Une évolution spontanée synchronisée reste une rivale possible. Un arrêt réfute une loi de déplacement inconditionnelle, sans invalider automatiquement le rôle du mobile.
+
+| Contrôle à gestes strictement identiques | Prévisions | Confirmées | Réfutées | Indécidables | Indices de contrôle |
+|---|---:|---:|---:|---:|---:|
+| 8 jeux, fragments seuls | 116 | 97 | 12 | 7 | 0 |
+| 8 jeux, réunion autorisée | 933 | 846 | 56 | 31 | 170 |
+| 19 jeux, réunion autorisée | 2 369 | 2 200 | 86 | 83 | 352 |
+
+Le retrait sur 1 452 gestes isole l'effet de la réunion sur la **prédiction**. SS03 passe de 2 à 439 confirmations, SS04 de 0 à 158 et SS05 de 0 à 80. Le panel élargi conserve 8 jeux terminés et 76/141 niveaux en 3 739 gestes, tous rejoués. Le temps processeur cumulé des décideurs instrumentés y est de 564 s contre 587 s pour U19. La variation de charge interdit d'attribuer cet écart à l'optimisation.
+
+**U23.** [Étude](evidence/U23-world.json) et [journaux](evidence/U23-journals.json.gz). Le contrôle reconstruit les 27 journaux, relie chaque preuve à une action et vérifie que les prévisions reposent sur des observations antérieures concordantes. 38 réemplois d'une réponse au contact issue d'une scène antérieure, dont 12 sur CAVA dès le geste 8. On trouve 37 hypothèses de contrôle soutenues et 102 ouvertes. 79 mouvements et 7 réponses locales restent contestés. Sur 3 513 propositions de rôle distinctes, seules 5 ont un appui. Une possibilité évoquée sur la vue ne vaut ni enquête ni preuve. Aucun nouveau niveau n'est dû au modèle à cette étape.
+
+```sh
+node scripts/unified/overhead.mjs
+node scripts/unified/world-study.mjs
+# Pour refaire le retrait sur la version U23
+node scripts/unified/panel.mjs ../u22 counted-world native CAVA,PORT,REWI,SS02,SS03,SS04,SS05,SS06,SS07,SS08,SS09,SS10,SS11,SS12,HDL2,HDL3,FITE,ELAS,LS20 6
+node scripts/unified/panel.mjs ../u22 counted-fragments native SS03,SS04,SS05,SS06,SS07,SS08,CAVA,PORT 4
+```
+
+Reconstruire les mesures avec les mêmes listes et les identifiants U22-world et U22-fragments contre U19-native, puis lancer `node scripts/unified/world-study.mjs ../u22`. Les tests de persistance, de contact déplacé et recoloré, de contradiction, d'ambiguïté et de rupture au crédit sont dans `tests/unified/world-model.test.mjs`. Le contrôle TypeScript, les 123 tests GSA et unifiés et la continuité sur les témoins SIC archivés ont réussi.
+
+**Décision.** Lancer le contrôle global avec le modèle observateur. Relier les questions de rôle à des expériences abordables avec hypothèses rivales et critères de résultat. Mesurer combien de ces expériences changent réellement le choix, où elles aident et ce qu'elles coûtent.

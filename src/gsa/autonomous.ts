@@ -87,6 +87,7 @@ export function path<T>(
 }
 
 type Extension = {
+  perceive?(b: Board): unknown;
   boundary(): void;
   propose(b: Board, available: boolean): Promise<Prediction | undefined>;
   arbitrate(b: Board, p: Prediction): { p: Prediction; trace: unknown };
@@ -322,6 +323,10 @@ export class Autonomous {
       action: p.command,
     };
   }
+  perceive(b: Board) {
+    return this.extension?.perceive?.(b);
+  }
+
   peerForecast(b: Board, command: NativeCommand) {
     return this.control.forecast(b, command);
   }

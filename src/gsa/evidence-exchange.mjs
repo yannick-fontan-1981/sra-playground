@@ -23,6 +23,10 @@ const snapshot = ({ rows, o, left }) => ({
   rows: Object.freeze(rows.map((row) => Object.freeze(row.slice()))),
   o: copy(o), left, inputs: Object.freeze([]),
 });
+const identity = ({ o }) => Object.freeze({ o: Object.freeze({
+  observation_ref: o.observation_ref, frame_hash: o.frame_hash,
+  revision: o.revision, levels_completed: o.levels_completed,
+}) });
 const command = (a) => observedCommandKey(a);
 const pointOK = (b, { action_ref, data }) =>
   action_ref !== 'ACTION6' || (Number.isInteger(data?.x) && Number.isInteger(data?.y) &&
@@ -35,7 +39,9 @@ export class EvidenceExchange {
   #sequence = 0;
   #listen;
   #stream;
-  constructor(stream = 'shared') {
+  #eager;
+  constructor(stream = 'shared', { eager = false } = {}) {
+    this.#eager = eager;
     if (!Object.hasOwn(streams, stream)) throw Error('Unknown exchange control');
     this.#stream = stream;
     this.#listen = streams[stream];
@@ -59,9 +65,15 @@ export class EvidenceExchange {
         !b.o.available_action_refs.includes(vote.action.action_ref) ||
         !pointOK(b, vote.action) || command(vote.action) !== vote.command)
       throw Error('Stale or illegal decision');
+    // A dormant listener needs neither pixels nor masks. Without a receiver
+    // only the four public fields required to validate a return survive.
+    const eligible = this.#stream === 'closed' ? [] : [...this.#listeners].filter(
+      ([id, listener]) => id !== author && listener.ready?.() !== false,
+    );
     const prior = this.#last;
-    const before = (prior && prior.o.observation_ref === b.o.observation_ref &&
-      prior.o.frame_hash === b.o.frame_hash && prior.left === b.left) ? prior : Object.freeze(snapshot(b));
+    const before = !eligible.length && !this.#eager ? identity(b) :
+      (prior && prior.o.observation_ref === b.o.observation_ref &&
+       prior.o.frame_hash === b.o.frame_hash && prior.left === b.left) ? prior : Object.freeze(snapshot(b));
     const common = copy({
       seq: ++this.#sequence, author, strategy: vote.strategy, action: vote.action,
       command: vote.command, source: vote.source, prediction: !!vote.prediction,
@@ -70,13 +82,11 @@ export class EvidenceExchange {
     });
     const listeners = [];
     const expectations = {};
-    if (this.#stream !== 'closed') {
-      for (const [id, learner] of this.#listeners) {
-        if (id === author || learner.accept?.(before, common) === false) continue;
-        const forecast = learner.predict?.(before, common);
-        if (forecast !== undefined) expectations[id] = copy(forecast);
-        listeners.push([id, learner]);
-      }
+    for (const [id, learner] of eligible) {
+      if (learner.accept?.(before, common) === false) continue;
+      const forecast = learner.predict?.(before, common);
+      if (forecast !== undefined) expectations[id] = copy(forecast);
+      listeners.push([id, learner]);
     }
     const trial = Object.freeze({ ...common, expectations: Object.freeze(expectations) });
     this.#pending = { before, trial, listeners };
@@ -93,14 +103,16 @@ export class EvidenceExchange {
         next.o.revision <= before.o.revision || next.o.observation_ref === before.o.observation_ref)
       throw Error('Inconsistent exchange return');
     this.#pending = undefined;
-    const after = this.#last = Object.freeze(snapshot(next));
+    const deliver = listeners.length > 0 && this.#listen(!!gain);
+    const after = deliver || this.#eager ? Object.freeze(snapshot(next)) : identity(next);
+    this.#last = deliver || this.#eager ? after : undefined;
     const changed = before.o.frame_hash !== after.o.frame_hash;
     const event = Object.freeze({
       before, after, trial, credit: !!gain, changed, outcome,
       matched: copy(effects.filter((x) => x.command === trial.command)),
     });
     const learned = {};
-    if (this.#listen(!!gain)) {
+    if (deliver) {
       for (const [id, learner] of listeners) {
         const record = await learner.observe(event);
         // Distinguish receiving a return from changing a belief.

@@ -30,6 +30,10 @@ export class SemanticWorld {
     this.local = new Map();
   }
   observe(b) {
+    // The common sensor and the controller may request the very same
+    // measurement. A repeated raster with a new revision is a new event.
+    if (this.measured === b.o) return this.graph;
+    this.measured = b.o;
     const entities = b.o.entities,
       g = (this.graph = new WorldGraph(b.o.frame_hash, ++this.tick, this.ontology));
     const ids = (this.ids = new Map()),

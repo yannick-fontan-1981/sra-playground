@@ -9,9 +9,10 @@ const counts = (xs = []) => {
 export function meter() {
   const decisions = [];
   const start = process.cpuUsage();
-  let pending, previous;
+  let pending, previous, knowledge;
   return {
     event(kind, v) {
+      if (kind === 'knowledge') knowledge = v;
       if (kind === 'pilot') {
         if (pending) throw Error('Overlapping decisions');
         const lib = v.library;
@@ -53,7 +54,7 @@ export function meter() {
     },
     close() {
       if (pending) throw Error('Missing return');
-      return { cpu: process.cpuUsage(start), peakKiB: process.resourceUsage().maxRSS, decisions };
+      return { cpu: process.cpuUsage(start), peakKiB: process.resourceUsage().maxRSS, decisions, knowledge };
     },
   };
 }

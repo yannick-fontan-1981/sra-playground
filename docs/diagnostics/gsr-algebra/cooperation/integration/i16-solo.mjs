@@ -200,6 +200,7 @@ export async function solo(code, board, game, target, budgets, limit) {
       break;
     }
   }
+  if (unification && autonomous.report) globalThis.i2Record('knowledge', autonomous.report());
   return {
     code,
     target,

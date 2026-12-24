@@ -196,11 +196,11 @@ export class PassageMap {
       },
     };
   }
-  watches() {
+  listening() {
     return this.observing && !this.mirrored && !this.known?.outlet;
   }
   learnFromPeer({ before, after, trial, credit }) {
-    if (!this.watches()) return;
+    if (!this.listening()) return;
     // The acting skill may have continued for many steps without asking
     // this map for another plan. Rebind to the actual departure.
     const s = readPairedField(before.rows, this.goal);

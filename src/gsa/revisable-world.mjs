@@ -10,6 +10,7 @@ export class Beliefs {
     this.log = [];
     this.claims = new Map();
     this.proofs = new Map();
+    this.byClaim = new Map();
     this.suspended = new Set();
     for (const op of log) this.apply(op);
   }
@@ -28,6 +29,8 @@ export class Beliefs {
         throw Error('Conflicting proof ID');
       }
       this.proofs.set(id, op);
+      if (!this.byClaim.has(claim)) this.byClaim.set(claim, []);
+      this.byClaim.get(claim).push(op);
     } else if (kind === 'suspend' || kind === 'restore') {
       if (!this.proofs.has(id)) throw Error('Unknown proof');
       if (kind === 'suspend') this.suspended.add(id);
@@ -50,8 +53,8 @@ export class Beliefs {
     if (path.has(id)) return { id, cycle: true, valid: false };
     const via = new Set([...path, id]);
     const proofs = [];
-    for (const p of this.proofs.values()) {
-      if (p.claim !== id || this.suspended.has(p.id)) continue;
+    for (const p of this.byClaim.get(id) ?? []) {
+      if (this.suspended.has(p.id)) continue;
       const causes = p.premises.map((c) => this.explain(c, via));
       proofs.push({ proof: p.id, source: p.source, causes, valid: causes.every((c) => c.valid) });
     }

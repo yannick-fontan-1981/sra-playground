@@ -14,6 +14,7 @@ export function collaboration(stream, additional = [], ranking) {
       for (const [id, skill] of members) {
         if (skill.learnFromPeer) {
           bus.subscribe('compose-' + id, {
+            ready: () => skill.listening?.() ?? true,
             accept: (b, trial) => skill.watches?.(b, trial) ?? true,
             predict: (b, trial) => skill.peerForecast?.(b, trial),
             observe: (event) => skill.learnFromPeer(event),
