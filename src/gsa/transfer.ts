@@ -225,6 +225,16 @@ export class Transfer {
         }
       }
     }
+    const preview = joint ? this.reactions?.preview(field, start, b.left, this.route) : undefined;
+    if (preview?.record.changed) {
+      this.route = preview.path;
+      this.chosen = undefined;
+      const contact = this.route.at(-1)!;
+      const at = this.route.at(-2)?.after.at ?? start.at;
+      const near = move(at, contact.d);
+      const claim = project(at, contact.d, near, move(near, contact.d));
+      if (claim) contact.projection = claim;
+    }
     const step = this.route[0];
     if (!step) {
       this.stop = true;
@@ -239,7 +249,11 @@ export class Transfer {
       rule: procedure + '-' + event + (step.interaction ? '-test' : '-approach'),
       cost: this.route.length,
       support: 11,
-      ...(reaction ? { induction: { reaction } } : this.chosen ? { induction: { kind: 'backup', cause: this.chosen } } : {}),
+      ...(reaction || this.chosen || preview ? { induction: {
+        ...(reaction ? { reaction } : {}),
+        ...(this.chosen ? { kind: 'backup', cause: this.chosen } : {}),
+        ...(preview ? { contactChoice: preview.record } : {}),
+      } } : {}),
       command: { action_ref, data: {} },
       ...(projection
         ? { analogy: { ...projection, effect: event, distance: this.route.indexOf(upcoming!) + 1 } }

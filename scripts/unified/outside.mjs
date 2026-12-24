@@ -34,7 +34,7 @@ function library(arm){
   assert.equal(episodes.length,ledger.counts['advance-together']);
   return {...empty,[bankKeys.episodes]:episodes};
 }
-export function manifest(anchor,n,preset='coupledtrace'){
+export function manifest(anchor,n,preset='coupledtrace',withMemory=false){
   assert(n>=1&&n<=100&&Number.isInteger(n)&&anchor);
   const set=catalogue(anchor,n);
   if(anchor!=='development'){
@@ -45,7 +45,13 @@ export function manifest(anchor,n,preset='coupledtrace'){
   for(const [layout]of set.entries())for(const law of laws)for(const arm of order)
     assays.push({layout,law,arm});
   const version={...inputs(),experiment:source('scripts/unified/new-surfaces.mjs'),parent:source(file)};
-  return {version,anchor,set,horizon,preset,assays};
+  const projection=withMemory?read(evidence+'U59k-movement.json'):null;
+  if(projection&&anchor!=='development'){
+    const prior=read(evidence+'U59d-outside.json.gz').reg.set;
+    for(const r of set)assert(!prior.some(t=>r.layout===t.layout||r.shape===t.shape));
+  }
+  return {version,anchor,set,horizon,preset,assays,...(projection?{
+    memory:digest(projection),examples:projection.examples}:{})};
 }
 const expose=({frame,level,levelsCompleted,state,availableActionIds})=>
   ({frame,level,levelsCompleted,state,availableActionIds});
@@ -66,7 +72,7 @@ async function collect(reg,root,t){
   process.env.GSA_COMPOSE='all';
   process.env.GSA_UNIFIED='counted-'+arm+'-'+reg.preset;
   const priors=library(arm);
-  const run=await play({code:'external',levels:1},0,[horizon],surface(),[],priors,
+  const run=await play({code:'external',levels:1},0,[horizon],surface(),reg.examples??[],priors,
     experiment(world,law),seed);
   assert.equal(run.summary.authority,0);
   verifyIsolation(run.separation,digest(priors));
@@ -74,8 +80,8 @@ async function collect(reg,root,t){
   console.log(name,run.state,run.steps.length,run.ended-run.started);
 }
 
-async function dispatch(root,anchor,n,jobs,preset){
-  const reg=manifest(anchor,n,preset);
+async function dispatch(root,anchor,n,jobs,preset,withMemory){
+  const reg=manifest(anchor,n,preset,withMemory);
   const path=root+'/register.json';
   if(existsSync(path))assert.deepEqual(read(path),reg);
   else save(path,reg);
@@ -85,7 +91,7 @@ async function dispatch(root,anchor,n,jobs,preset){
     proc.once('error',reject);
     proc.once('exit',s=>s===0?resolve():reject(Error('Worker '+i+' exited '+s)));
   })));
-  assert.deepEqual(manifest(anchor,n,preset),reg);
+  assert.deepEqual(manifest(anchor,n,preset,withMemory),reg);
 }
 
 export function verify(reg,packet,trial){
@@ -142,6 +148,11 @@ export function verify(reg,packet,trial){
 const total=(rows,k)=>sum(rows,r=>r[k]);
 export function analysis(reg,packets){
   const {assays,set,anchor}=reg;
+  if(reg.memory){
+    const bank=read(evidence+'U59k-movement.json');
+    assert.equal(reg.memory,digest(bank));
+    assert.deepEqual(reg.examples,bank.examples);
+  }
   assert.equal(packets.length,assays.length);
   assert.deepEqual(set,catalogue(anchor,set.length));
   const rows=assays.map((t,i)=>verify(reg,packets[i],t));
@@ -184,11 +195,11 @@ export function analysis(reg,packets){
   return {source:reg.version,anchor,binding:digest(reg),reports,effects,matched,rows};
 }
 if(process.argv[1]===file){
-  const [mode,root,a,b,c,d]=process.argv.slice(2);
+  const [mode,root,a,b,c,d,condition]=process.argv.slice(2);
   if(mode==='--worker'){
     const reg=read(root+'/register.json');
     for(const [i,t]of reg.assays.entries())if(i%(+b)===+a)await collect(reg,root,t);
-  }else if(mode==='--run')await dispatch(root,a,+b,+c,d);
+  }else if(mode==='--run')await dispatch(root,a,+b,+c,d,condition==='trained');
   else if(mode==='--smoke'){
     const reg=manifest('development',4);
     await collect(reg,root,reg.assays[0]);

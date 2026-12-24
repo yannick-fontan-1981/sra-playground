@@ -20,6 +20,7 @@ export function meter() {
         pending = {
           ticket: v.ticket, source: v.source, strategy: v.strategy, prediction: !!v.prediction,
           reference: v.reference, localSource: v.localSource,
+          ...(v.induction?.contactChoice ? { contactChoice: structuredClone(v.induction.contactChoice) } : {}),
           ...(v.induction?.reaction ? { reaction: structuredClone(v.induction.reaction) } : {}),
           ...(v.analogy ? { analogy: structuredClone(v.analogy) } : {}),
           ...(v.exchange ? { exchange: structuredClone(v.exchange) } : {}),

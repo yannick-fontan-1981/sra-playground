@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59k.** Les analyses de la réaction après contact et du choix avant contact utilisent uniquement les dispositions de développement. Réserver une seconde série indépendante aux interactions entre ces deux mécanismes. Les panels ARC restent sur leurs révisions respectives.
+**Reprise U59l.** Contrôler le choix anticipé sur les seules données de construction. Geler ensuite les six conditions et un nouveau tirage. Les prototypes de réaction sont séparés du candidat ARC.
 
 ## Critères
 
@@ -1200,7 +1200,7 @@ Cette expérience est facultative et indépendante de la référence ARC figée.
 
 ### U58g · Vérifier les corrections avant leur emploi conjoint
 
-Sur `fa91a0b4d`, le [panel natif](evidence/U58g-native.json) avec banques filtrées confirme **51 jeux et 380 niveaux**, [14 301 gestes](evidence/U58g-native-runs.json.gz) tous [rejoués](evidence/U58g-native-replay.json.gz). Les 138 commandes séquentielles par jeu prises dans leur ensemble reproduisent les 138 trajectoires de U57e. Les 15 journaux modifiés n’impliquent aucun gain comportemental. Temps cumulé 5 187,816 s et CPU 4 968,465 s. La comparaison des exécutions à une charge de calcul différente ne mesure pas isolément le coût des nouvelles fonctions. La première tentative d’un des deux processus de mesure n’avait pas accès aux dépendances locales de l’environnement Python. Après restauration de cet accès, les deux moitiés sont passées par la même vérification intégrale des sources et des résultats.
+Sur `fa91a0b4d`, le [panel natif](evidence/U58g-native.json) avec banques filtrées confirme **51 jeux et 380 niveaux**, [14 301 gestes](evidence/U58g-native-runs.json.gz) tous [rejoués](evidence/U58g-native-replay.json.gz). Les séquences de commandes reproduisent les 138 trajectoires de U57e. Les 15 journaux modifiés n’impliquent aucun gain comportemental. Temps cumulé 5 187,816 s et CPU 4 968,465 s. La comparaison des exécutions à une charge de calcul différente ne mesure pas isolément le coût des nouvelles fonctions. La première tentative d’un des deux processus de mesure n’avait pas accès aux dépendances locales de l’environnement Python. Après restauration de cet accès, les deux moitiés sont passées par la même vérification intégrale des sources et des résultats.
 
 ### U59d · Transfert extérieur mesuré sur le premier tirage indépendant
 
@@ -1217,3 +1217,17 @@ Graine et version `c940ccd1057e736947f006082180a1c0b2c5a520`. Les [192 exécutio
 Le nombre de parcours de longueur minimale passe de 21 à 34. Sur les 57 parcours différents, 12 gains et une perte, soit un solde de +11 et 327 gestes économisés. Durée cumulée 1 472,663 s puis 1 433,292 s. CPU 1 331,836 s puis 1 264,282 s. L’interaction entre les deux modifications de la *dynamique* vaut +11 succès sans mémoire et +8 avec mémoire. Ce terme exprime un écart à l’additivité des difficultés. Il ne mesure pas une coopération entre organes.
 
 Les 88 premières projections avant contact sont suivies de 32 confirmations ou crédits et de 56 réfutations. Dix gains et la seule perte viennent du deuxième ensemble. La valeur d’une proposition initiale et la justesse de sa prévision se séparent donc expérimentalement. Sur la disposition d’indice 22, avec les deux modifications, la mémoire conduit à un échec en 40 gestes contre une résolution en 16. En regroupant les quatre variantes de chaque géométrie, six dispositions ont un solde positif, 18 un solde nul. Cette dernière catégorie inclut la disposition avec une perte et un gain. L’expérience porte sur 24 dispositions distinctes et une famille visuelle accessible au lecteur. Elle ne permet pas de généraliser le taux de succès à d’autres univers. Vérifier avec `node scripts/unified/outside.mjs --verify U59d-outside`.
+
+### U59k · Acquisition de possibilités concurrentes
+
+Le [recueil de développement](evidence/U59k-devbase.json.gz) sur les quatre dispositions de construction confirme [11 succès sur 16](evidence/U59k-devbase.json) avec ou sans les contacts issus d’ARC. Seules les 16 parties sans aucune banque alimentent cette nouvelle mémoire. Le [collecteur](../../scripts/unified/motor-experiences.mjs) rejoue le pilote, relit l’acteur, les objets et les destinations avant et après chaque intervention, et prend les correspondances entre positions observées. Il extrait 65 déplacements conservatifs, sans étiquette de succès ni nom de loi.
+
+Le [registre des témoins](evidence/U59k-movement.json) projette les possibilités observées sur au moins deux ouvertures indépendantes. La politique reçoit uniquement une amplitude observée et l’existence éventuelle d’un déplacement associé. Elle ne reçoit ni fréquence, ni source, ni couleur, ni position, ni commande. Les déplacements bornés par un obstacle peuvent suggérer une amplitude trop faible. Ce sont des explications candidates.
+
+### U59l · Préserver la possibilité de finir avant la première expérience
+
+Le [choix du contact](../../src/gsa/contact-choice.mjs) utilise les possibilités apprises sur d’autres scènes. Il parcourt les positions d’approche accessibles sans déplacer de charge, puis propage à rebours le coût des objectifs depuis les états terminaux accessibles sous chaque hypothèse. Un état hors budget n’est pas compté comme solution. Lorsque la limite de construction du graphe est atteinte, le pilote garde la décision précédente. Il n’attribue alors aucune impossibilité à la mécanique.
+
+La priorité va au nombre de modèles pour lesquels il subsiste un chemin complet. Une approche de remplacement doit aussi rester réalisable sous l’hypothèse ordinaire. En cas d’égalité, le pilote privilégie les interventions dont les résultats prévus permettent de départager davantage de modèles, puis la décision d’origine, le coût maximal des chemins et la longueur d’approche. La simulation d’un chemin ne le confirme pas. Les retours sont encore indispensables. Neuf [tests de contrôle](../../tests/unified/contact-choice.test.mjs) et de réaction passent, dont un abandon de recherche, un changement d’objectif intermédiaire et l’exclusion des répétitions d’une même source.
+
+Les exercices `development` avec cette mémoire servent uniquement à la mise au point sur les données de construction. La qualification de transfert utilisera un autre tirage après gel, excluant aussi les géométries de U59d. Les mécanismes à comparer seront le témoin sans révision, la portée seule, la propagation seule, les deux, la précaution seule et la précaution suivie de la révision. Tous recevront la même projection de quatre possibilités, dans un canal distinct des conseils et des contacts analogiques. Les commandes continueront d’être calculées par le pilote.

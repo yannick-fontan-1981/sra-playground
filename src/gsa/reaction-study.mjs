@@ -2,6 +2,7 @@
 // follow the unit, local forecast. Distances are measured, never supplied
 // by the device. The rank matching assumes no overtaking on a ray.
 import { bestFirst } from './best-first.ts';
+import { contactChoice, theories } from './contact-choice.mjs';
 
 const offsets=[[0,-1],[0,1],[-1,0],[1,0]];
 const point=p=>p.split(',').map(Number);
@@ -105,15 +106,23 @@ export class ReactionStudy {
   constructor(world){
     this.k=world.knowledge;
     this.options=world.options.reactions;
+    this.models=theories(this.options.anticipate?world.options.displacements??[]:[]);
     this.boundary();
   }
   boundary(){
     this.trials=[];
+    this.evaluated=false;
     this.possible=[];
     this.avoid=new Set();
     this.revision=false;
     this.choice=undefined;
     this.active=undefined;
+  }
+  preview(field,start,budget,original){
+    if(!this.models.length||this.trials.length||this.evaluated)return;
+    this.evaluated=true;
+    const neighbor=topology(field.floor);
+    return contactChoice(field,start,budget,original,this.models,(s,d,m)=>advance(s,d,neighbor,m));
   }
   observe(start,d,actual,field,expected,source,ref){
     if(!start.boxes.includes(add(start.at,d)))return;
@@ -129,7 +138,7 @@ export class ReactionStudy {
     this.trials.push({start,d,actual,neighbor:topology(field.floor),deltas:deltas??[],ref});
     if(deltas&&!same(actual,expected))this.revision=true;
     if(!this.revision)return;
-    this.possible=fit(this.trials,this.options);
+    if(this.options.reach||this.options.spread)this.possible=fit(this.trials,this.options);
     if(!this.possible.some(m=>equal(m,this.active?.model)))this.active=undefined;
   }
   propose(field,start,budget){

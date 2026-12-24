@@ -45,6 +45,8 @@ export function configuration(mode) {
     durationstudy:{...coupledtrace,reactions:{reach:true}},
     groupstudy:{...coupledtrace,reactions:{spread:true}},
     reactionstudy:{...coupledtrace,reactions:{reach:true,spread:true}},
+    cautious:{...coupledtrace,reactions:{anticipate:true}},
+    crosslearn:{...coupledtrace,reactions:{anticipate:true,reach:true,spread:true}},
     relativeapproach:{...recording,relativeWalk:true,relativePose:true},
     compartments:{...generated,compartments:true},
     generated,
@@ -200,6 +202,12 @@ export function configuration(mode) {
 }
 
 export function unified(pilot, control, options) {
+  // A motion observation is a possible effect, not a labelled winner.
+  // Never send these examples to the general recommendation memory.
+  if(options.examples?.some(x=>x.kind==='displacement')){
+    options={...options,displacements:options.examples.filter(x=>x.kind==='displacement'),
+      examples:options.examples.filter(x=>x.kind!=='displacement')};
+  }
   const knowledge = options.world ? new WorldModel(options) : undefined;
   const listeners = knowledge ? [['world',knowledge]] : [];
   const channel = options.stream ? collaboration(options.stream, listeners, options.ranking) : undefined;
