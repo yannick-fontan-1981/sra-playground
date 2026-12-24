@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U54.** Confronter les méthodes concurrentes sur les trajectoires d’UPST et mesurer l’incidence du classement sur le panel complet.
+**Reprise U55.** 46 jeux et 351 niveaux vérifiés. Le premier seuil de niveaux est dépassé. Prochaine recherche sur les lois locales, à distance et conditionnées par un champ, avant U56–U59.
 
 ## Critères
 
@@ -665,3 +665,21 @@ Le [banc de comparaisons](../../scripts/unified/revision.mjs) présente 64 situa
 Chaque colonne est un nombre de classements corrects sur 3 072. Les [résultats par règle](evidence/U54-revision.json) sont recalculables par `node scripts/unified/revision.mjs`. La récursion améliore les 48 cas de la première famille par rapport à la profondeur un, avec 45 cas parfaits. Sur les règles additives la profondeur trois bat le meilleur critère fixe dans 36 cas mais fait moins bien dans 11. Les annulations en cours d’apprentissage sont au nombre de 6 et 33 respectivement. Les conditions de départ et le nombre de situations ne suffisent pas toujours à reconnaître les critères pertinents.
 
 Ce banc supervisé mesure la révision d’un ordre de préférence, y compris sur des alternatives plus nombreuses. La première famille est représentable dans la grammaire choisie. Une compensation additive peut en sortir. Il ne s’agit ni de jeux ARC supplémentaires ni d’une mesure d’acquisition autonome du signal de supervision. Les effets sur la résolution réelle sont mesurés séparément.
+
+## U55 · Décisions modifiées et causalité sur le panel
+
+Le [contrôle des généalogies](../../scripts/unified/meetings.mjs) reconstruit les programmes dans l’ordre des reçus, avec prévision avant lecture du verdict. Il vérifie les extrémités, les choix, chaque preuve d’ouverture et les transitions entre programmes. Sur UPST, les six crédits arrivent après 3, 4, 10, 6, 17 et 16 gestes. Les 50 autres gestes ouvrent bien la liaison annoncée. Les observations des gestes 3 et 7 font entrer le premier changement en vigueur après le geste 7. Il change les décisions 11 et 26. Le deuxième changement arrive avec le dernier crédit, sans occasion de l’utiliser ensuite.
+
+| UPST | Natif | Rotation et recoloration |
+|---|---:|---:|
+| U51 | 1/6 en 33 | 1/6 en 26 |
+| Origine non pondérée | 4/6 en 46 | 4/6 en 52 |
+| Chaque critère fixe pris séparément, quatre témoins | 6/6 en 56 | 6/6 en 56 |
+| Une seule révision autorisée | 6/6 en 56 | 6/6 en 56 |
+| Procédure récursive | 6/6 en 56 | 6/6 en 56 |
+
+Les [16 essais](evidence/U55-controls.json) cumulent 299,338 s et 225,704 s CPU. Les [rejeux](evidence/U55-controls-replay.json.gz) couvrent 829 gestes dont 269 exécutés après mutualisation des parcours identiques. Dans chaque vue, tous les témoins réussis partagent les 56 gestes. Le choix de l’origine a donc un effet causal face au témoin non pondéré. Le succès n’exige pas la récursion sur ce jeu. La vue transformée contrôle la robustesse sur la même structure.
+
+Le [panel natif](evidence/U55-native.json) sur le code `470911e72` passe de 45 à **46 jeux sur 138** et de 346 à **351 niveaux sur 931**. UPST seul change, avec 21 gestes économisés sur le premier niveau déjà gagné. Aucune perte. Les [14 117 gestes](evidence/U55-native-runs.json.gz) ont été [rejoués](evidence/U55-native-replay.json.gz). Somme des durées de partie 2 579,775 s, CPU 2 920,442 s. Sur 9 809 prévisions, 9 033 confirmations, 402 réfutations, 332 crédits et 42 changements sans verdict. Les indicateurs instrumentés restent à 46 contrats avant retour, 57 sur 443 au total, 53 opérations de 13 modules et 28 cohérences donnant lieu à au moins une enquête.
+
+Pour reproduire les témoins, lancer les huit politiques de `scripts/unified/meetings.mjs` avec le préfixe `counted-` puis le contrôle sur le même répertoire de résultats. Avant la qualification finale, étudier la composition des effets locaux et distants sur les objets et l’apprentissage de leurs conditions. Conserver U55 comme témoin réversible.
