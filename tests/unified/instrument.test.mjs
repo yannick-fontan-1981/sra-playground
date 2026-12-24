@@ -43,7 +43,10 @@ test('controls rebind through palette, reflection, rotation, scale and non-squar
     const commands=menu.concat('ACTION1','ACTION2');
     for(let i=0;i<4;i++){
       const field=linkedControls(rows,commands);
+      const joint=linkedControls(rows,commands,true);
       assert(field);
+      assert.deepEqual(joint.panels,field.panels);
+      assert.deepEqual(joint.nodes,field.nodes);
       assert.equal(field.nodes.length,2);
       assert.equal(field.scale,s);
       assert.equal(field.read(rows).length,2);

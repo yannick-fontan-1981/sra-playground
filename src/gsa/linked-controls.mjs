@@ -2,6 +2,7 @@
 // No assumption about the number of terminals, palette, screen side,
 // actuator shape or pitch. A link is a proposal to test on selection.
 import { dirs, parts } from './causal-relations.mjs';
+import { correspond } from './assignments.mjs';
 import { groups, mode, range } from './skill-geometry.mjs';
 
 const gcd=(a,b)=>b?gcd(b,a%b):a;
@@ -88,7 +89,7 @@ function landmarks(m){
   return result;
 }
 
-function controls(m,nodes){
+function controls(m,nodes,simultaneous){
   const {grid,ground,edge,split,W}=m;
   const candidates=[];
   for(const wire of new Set(grid[split+1])){
@@ -102,7 +103,7 @@ function controls(m,nodes){
         for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(shapes[j][i])cells.push([i,j]);
         return {x:x+(w-1)/2,y:y+(h-1)/2,w,h,cells};
       });
-      const mapping=[];
+      const mapping=[],scores=[];
       let score=0;
       for(const p of panels){
         const fits=nodes.map((q,index)=>{
@@ -114,10 +115,21 @@ function controls(m,nodes){
             if([Math.ceil(x),Math.floor(x)].some(i=>i>=0&&i<W&&grid[y][i]===wire))hits++;
           }
           return {index,quality:hits/Math.max(1,count)};
-        }).sort((a,b)=>b.quality-a.quality);
+        });
+        if(simultaneous){
+          scores.push(fits.map(q=>q.quality));
+          continue;
+        }
+        fits.sort((a,b)=>b.quality-a.quality);
         if(fits[0].quality<.5||fits[0].quality===fits[1]?.quality)break;
         score+=fits[0].quality;
         mapping.push(fits[0].index);
+      }
+      if(simultaneous){
+        const binding=correspond(scores,.5);
+        if(!binding)continue;
+        score=binding.score;
+        mapping.push(...binding.mapping);
       }
       if(new Set(mapping).size!==nodes.length)continue;
       candidates.push({panels:nodes.map((_,i)=>panels[mapping.indexOf(i)]),wire,score,shape});
@@ -127,7 +139,7 @@ function controls(m,nodes){
   return candidates[0]?.score===candidates[1]?.score?undefined:candidates[0];
 }
 
-export function linkedControls(rows,menu){
+export function linkedControls(rows,menu,simultaneous=false){
   if(!menu.includes('ACTION6'))return;
   const s=pitch(rows),candidates=[];
   for(let turn=0;turn<4;turn++){
@@ -137,7 +149,7 @@ export function linkedControls(rows,menu){
     if(ports.length!==1)continue;
     const source=ports[0];
     for(const {ink,nodes,target}of landmarks(m)){
-      const linked=controls(m,nodes);
+      const linked=controls(m,nodes,simultaneous);
       if(!linked)continue;
       const {panels,shape,wire,score}=linked;
       const read=frame=>panels.map(p=>p.cells.map(([x,y])=>m.ink(frame,x,y)).join(','));

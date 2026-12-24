@@ -1,6 +1,7 @@
 // The assignment and the connectivity proof are separate. Test each
 // opening on the public raster, including effects remote from the click.
 import { Lessons } from './lessons.mjs';
+import { explainDemands } from './assignments.mjs';
 import { regularNetwork } from './regular-network.mjs';
 import { keyOf, region, routeNetwork } from './network-plan.mjs';
 
@@ -58,6 +59,33 @@ function readOpening(m,before,after,t){
   return {findings,agrees:unchanged&&stable&&receptions&&t.expected===result,result,shared,receptions};
 }
 
+// Infer offers from the mismatch between distinct demands, repeated
+// receivers and possible causes. The equality and exclusivity assumptions
+// apply only within a hypothesised connected region.
+function derive(m,known,lab){
+  const r=explainDemands(m.sources.map(x=>x.body),m.goals.map(g=>g.ink),(values,outcome)=>{
+    const observed=known.get(keyOf(values));
+    return observed===undefined?0:observed.result===outcome?1:-1;
+  });
+  if(!r)return;
+  // This observer knows direct transmission and convergence. A lone
+  // non-identity conversion would require a different visual experiment.
+  const {properties:p,requests,bindings}=r;
+  if(p.missing!==p.surplus)return;
+  const propositions=[
+    p.surplus>0&&lab.infer('excess-suppliers',['sources','required'],'shared-result',['distinct-results']),
+    p.receivers>1&&lab.infer('total-coverage',['receivers','required'],'credit',['incomplete']),
+    p.classes>1&&lab.infer('exclusive-results',['receivers','different'],'distinct-results',['shared-result']),
+  ];
+  const candidates=bindings.map(solution=>solution.map((slots,i)=>{
+    const sources=slots.map(j=>m.sources[j]);
+    const {receivers,label}=requests[i];
+    return {sources,goals:receivers.map(j=>m.goals[j].p),ink:label,
+      rule:known.get(keyOf(sources.map(x=>x.body)))?.id};
+  }));
+  return {properties:p,propositions,candidates};
+}
+
 export class Conduits {
   constructor(world) {
     this.k=world.knowledge;
@@ -112,15 +140,22 @@ export class Conduits {
       ['required','receivers','complete'],
       ['endpoints','different','separate'],
     ];
-    const [mix,cover,isolate]=cues.map(c=>this.lessons.ask(c,'connected','network').find(x=>x.admissible));
-    const plan=routeNetwork(this.field,this.laws(),{mix:!!mix,all:!!cover,isolate:!!isolate,
-      probe:this.options.contrastMixtures},b.left);
+    const known=this.laws();
+    const derivation=this.options.abduce?derive(this.field,known,this.lessons):undefined;
+    const [mix,cover,isolate]=cues.map((c,i)=>{
+      const external=this.lessons.ask(c,'connected','network');
+      const internal=derivation?.propositions[i];
+      return external.concat(internal||[]).filter(x=>x.admissible);
+    });
+    const supported=derivation?.propositions.every(t=>!t||t.admissible);
+    const plan=routeNetwork(this.field,known,{mix:!!mix.length,all:!!cover.length,isolate:!!isolate.length,
+      bindings:supported?derivation.candidates:undefined,probe:this.options.contrastMixtures},b.left);
     if(!plan){this.stopped=true;return}
     const m=this.field,from=b.o.observation_ref;
-    const assumptions=[mix,cover,isolate].filter(Boolean).map(t=>({id:t.id,origin:t.origin,prior:t.prior}));
+    const assumptions=[...mix,...cover,...isolate].map(t=>({id:t.id,origin:t.origin,prior:t.prior}));
     this.plan={...plan,from,mix,cover,isolate,index:0,inference:{method:'partition',from,
       pitch:m.s,ground:m.ground,masked:m.sources.filter(q=>!q.mask).map(q=>q.p),
-      assumptions,tests:[{method:'partition',cost:plan.steps.length}],...plan.summary}};
+      ...(supported?{derivation:derivation.properties}:{}),assumptions,tests:[{method:'partition',cost:plan.steps.length}],...plan.summary}};
   }
   propose(b){
     this.pending=undefined;
@@ -146,10 +181,11 @@ export class Conduits {
     const {participants,inputs}=expected;
     const joining=inputs.length>1&&!region(m,this.opened,participants[0]).has(participants[1]);
     const complete=cost===1&&v.summary.assignments.flatMap(a=>a.goals).length===m.goals.length;
-    const prompts=[joining&&v.mix,inputs.length===1&&expected.independent&&v.isolate,complete&&v.cover].filter(Boolean);
+    const prompts=[...(joining?v.mix:[]),...(inputs.length===1&&expected.independent?v.isolate:[]),
+      ...(complete?v.cover:[])];
     const trials=this.lessons.predict(prompts,source);
     const claim=joining?this.claim(inputs,expected.expected):undefined;
-    this.pending={source,expected,joining,complete,claim,data};
+    this.pending={source,expected,joining,complete,claim,data,combination:v.mix.map(q=>q.id)};
     const inference={...v.inference,forecast:{source,expected,joining,complete,claim,trials}};
     const check=a=>readOpening(m,b.rows,a.rows,expected).agrees;
     return {command,rule:'partition',operations:[],support:2+Math.min(m.goals.length,6),
@@ -178,7 +214,7 @@ export class Conduits {
     const z=readOpening(this.field,before.rows,after.rows,t.expected);
     if(t.complete&&z.agrees)z.findings.push('incomplete');
     const tests=this.lessons.receive(t.source,ref,z.findings);
-    if(t.joining&&z.shared&&tests.some(s=>s.origin==='sic'&&s.yes)){
+    if(t.joining&&z.shared&&tests.some(s=>t.combination.includes(s.id)&&s.yes)){
       const witness={kind:'coalescence',source:t.source,ref,sites:t.expected.participants,
         gate:t.expected.p,output:z.result,other:t.expected.others};
       const id=this.claim(t.expected.inputs,z.result);

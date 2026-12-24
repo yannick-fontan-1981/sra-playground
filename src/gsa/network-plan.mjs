@@ -73,14 +73,17 @@ function distinguish(m,plan,rivals){
 export function routeNetwork(m,known,options,budget){
   const candidates=[];
   let tried=0,expanded=0;
-  allocations(m,known,options.mix,options.all,groups=>{
+  const evaluate=groups=>{
     const sites=groups.map(g=>g.sources.map(x=>x.p).concat(g.goals));
     tried++;
     const x=separate(m,sites,budget,400,options.isolate);
     if(!x||!x.paths.flat().length)return;
     expanded+=x.expanded;
     candidates.push({groups,paths:x.paths,cost:x.paths.flat().length});
-  });
+  };
+  if(options.bindings){
+    for(const groups of options.bindings)evaluate(groups);
+  }else allocations(m,known,options.mix,options.all,evaluate);
   const ranked=candidates.sort(compare);
   if(!ranked.length)return;
   const plan=ranked[0];

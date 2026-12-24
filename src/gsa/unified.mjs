@@ -26,7 +26,17 @@ export function configuration(mode) {
   const conserving={...functional,production:{}};
   const circulation={...conserving,transport:{}};
   const calibrated={...circulation,instrument:{}};
+  const matched={...calibrated,instrument:{simultaneous:true}};
+  const generated={...matched,abduce:true,teachers:[]};
   const presets = {
+    generated,
+    unguided:{...matched,teachers:[]},
+    reinforced:{...matched,abduce:true},
+    independentcorrespondence:{...generated,instrument:{}},
+    singlesupply:{...generated,retainMixtures:false},
+    nohiddeninput:{...generated,completeMark:false},
+    directinput:{...generated,completeMark:false,retainMixtures:false},
+    matched,
     calibrated,
     independentcontrols:{...calibrated,instrument:{single:true}},
     freshcontrols:{...calibrated,instrument:{local:true}},

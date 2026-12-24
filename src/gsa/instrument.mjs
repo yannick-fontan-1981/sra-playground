@@ -90,7 +90,7 @@ export class Instrument {
     if(this.stopped)return;
     const source=b.o.observation_ref;
     if(!this.field){
-      const field=linkedControls(b.rows,b.o.available_action_refs);
+      const field=linkedControls(b.rows,b.o.available_action_refs,this.options.simultaneous);
       if(!field||!b.left){this.stopped=true;return}
       this.field=field;
       this.initial=field.read(b.rows);

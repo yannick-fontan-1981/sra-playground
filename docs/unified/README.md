@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U56f.** Les quatre bras de mémoire sont vérifiés. Qualifier l’étalonnage, la formation de conjectures sans professeur et leurs retraits sur les mêmes observations.
+**Reprise U57d.** Figer le pilote generated pour les 138 parties filtrées, les témoins de formation des hypothèses et les variations perceptives. Consolider aussi U57b–c sur l’étalonnage seul.
 
 ## Critères
 
@@ -891,3 +891,11 @@ Le [croisement des quatre cohortes](evidence/U56f-inheritance.json) reprend les 
 HID termine SEQN et GRAV (+6 chacun), THER (+5), avance sur ELAS et RECR (+1 chacun), soit trois jeux, 19 niveaux et 78 gestes économisés. AN termine SKBN (+4), avance sur LS19 et LS20 (+1 chacun), soit un jeu, six niveaux et 166 gestes en plus. Les gains concernent trois plis sur cinq. Les deux autres ne changent pas de score.
 
 L’interaction est **nulle jeu par jeu** sur les victoires, niveaux et nombres de gestes. Les deux familles modifient respectivement 13 et 24 trajectoires. Les deux modifications se rencontrent sur STCK et RECR où le chemin commun diffère des deux chemins isolés. La modification d’un chemin ne prouve aucune synergie de score. Des règles préécrites peuvent être déclenchées par l’admissibilité d’un principe appris. Le contraste établit la dépendance au contenu des banques ou à son accès, et ne suffit donc pas à établir l’invention de la méthode bénéficiaire. U56g isole un cas où la polarité du contenu compte.
+
+## U57d · Former une explication à partir de contraintes simultanées
+
+La [même opération d’affectation](../../src/gsa/assignments.mjs) sert à deux tâches. Elle retrouve une bijection entre repères et commandes même si un lien est localement ambigu. Elle cherche aussi une partition des causes possibles d’un ensemble de résultats. Le solveur fini est repris de l’algèbre partagée. L’énumération incomplète n’autorise aucune conclusion, une égalité globale de scores laisse la correspondance ouverte.
+
+Pour expliquer des demandes simultanées, le pilote regroupe les marques de même type, tente de conserver les correspondances directes et déduit le nombre de causes en excès. Il construit des explications exclusives à un ou deux apports, essaie d’abord les transformations déjà établies et vérifie leur compatibilité globale. Les [conjectures](../../src/gsa/conduits.mjs) ont un identifiant propre, une alternative et un test annoncé avant le geste. Leur preuve provient du retour public. Une coalescence observée exige le verdict d’un test de combinaison, quelle que soit son origine. La conversion unaire inédite reste hors de portée de ce planificateur.
+
+Le mode `counted-filtered-generated` désactive les trois sources de suggestions de U49. Il conserve les connaissances écrites du moteur, ses primitives et les données admissibles hors du groupe évalué. `counted-nobanks-generated` vide en plus les huit banques. Les univers ayant motivé la conception ne sont pas des tests aveugles. Les [tests d’affectation](../../tests/unified/assignments.test.mjs) incluent les 512 matrices d’incidence 3 × 3. Suite de 328 tests, 35 témoins de continuité et typage validés.

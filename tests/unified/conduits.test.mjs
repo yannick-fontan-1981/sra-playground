@@ -42,6 +42,22 @@ test('find the complementary marks on unfamiliar networks and prove terminal sep
   }
 });
 
+test('a complete matching can generate predicted tests without importing a teacher rule',()=>{
+  const knowledge=new Knowledge();
+  const lab=new Conduits({knowledge,options:{completeMark:true,teachers:[],abduce:true}});
+  const b=board(field(3,n=>(n+4)%16,5));
+  const p=lab.propose(b);
+  const v=p.induction.intent.inference;
+  assert(v.assumptions.length>0);
+  assert(v.assumptions.every(q=>q.origin==='inferred'&&q.prior.state==='open'));
+  assert.equal(lab.lessons.rules.length,0);
+  assert.equal(v.derivation.possible,1);
+  assert.equal(v.derivation.classes,2);
+  assert.equal(v.derivation.surplus,0);
+  assert.equal(v.assignments.length,2);
+  assert(!knowledge.beliefs.proofs.size);
+});
+
 test('two independent paths may conflict through an unused surface',()=>{
   const m={floor:new Set([65,67,193,195,130]),gates:new Set([66,194])};
   const groups=[[65,67],[193,195]];

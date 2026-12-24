@@ -42,7 +42,8 @@ export class Lessons {
   constructor(knowledge,origins=['llm','human','sic'],statements=principles) {
     this.k=knowledge;
     this.pending=new Map();
-    this.rules=statements.map(distill).filter(r=>origins.includes(r.origin));
+    this.rules=origins.length?statements.map(distill).filter(r=>origins.includes(r.origin)):[];
+    this.generated=new Set();
   }
   // context identifies which observable conditions are stable across scenes
   // within this universe. Declare it before selecting a candidate action.
@@ -59,12 +60,25 @@ export class Lessons {
     }
     return suggestions;
   }
+  // A conjecture with an internal derivation goes through the same
+  // prospective test. It cannot be supplied by the teacher interface.
+  infer(subject,given,expect,against){
+    if(!valid(given,observations)||!outcomes.has(expect)||!valid(against,outcomes)||against.includes(expect))
+      throw Error('Invalid inferred relation');
+    const id=this.k.expect({scope:'derivation',subject,relation:'anticipates',object:expect,
+      when:{given:[...given].sort()},alternative:against});
+    this.generated.add(id);
+    const prior=this.k.status(id);
+    return {id,given,expect,against,origin:'inferred',prior,admissible:prior.no===0};
+  }
   predict(suggestions,before) {
     if(!before||this.pending.has(before))throw Error('Duplicate or missing observation');
     const claims=suggestions.map(({id,origin})=>{
       const {relation,object,alternative,when,scope}=this.k.meaning(id);
-      if(scope!=='lessons'||relation!=='anticipates'||!this.rules.some(r=>r.origin===origin&&
-        r.expect===object&&String(r.given)===String(when.given)&&String(r.against)===String(alternative)))
+      const accepted=origin==='inferred'?scope==='derivation'&&this.generated.has(id):
+        scope==='lessons'&&this.rules.some(r=>r.origin===origin&&r.expect===object&&
+          String(r.given)===String(when.given)&&String(r.against)===String(alternative));
+      if(relation!=='anticipates'||!accepted)
         throw Error('No such suggestion');
       return {id,origin,expect:object,against:alternative};
     });
@@ -84,7 +98,7 @@ export class Lessons {
       const yes=measured.includes(expect);
       const no=against.some(x=>measured.includes(x));
       if(yes===no)return [];
-      const proof=this.k.justify(id,yes,{kind:'distilled',source:before,ref,origin,measured});
+      const proof=this.k.justify(id,yes,{kind:origin==='inferred'?'derived-test':'distilled',source:before,ref,origin,measured});
       return [{id,origin,yes,proof}];
     });
   }
