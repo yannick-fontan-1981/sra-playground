@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U42.** Lancer U43 sur les 138 univers natifs avec `counted-coordinated`, retirer séparément et ensemble le repère de départage et la chaîne de contacts, puis rejouer les décisions enregistrées.
+**Reprise U43.** Examiner les 94 échecs. U44–U47 doivent distinguer une lecture ambiguë, une contrainte impossible et une recherche interrompue. Contrôler la réparation séparément de l’augmentation des moyens de recherche.
 
 ## Critères
 
@@ -506,3 +506,29 @@ Le [planificateur de pression](../../src/gsa/pressure-chain.mjs) part du passage
 À l’entrée d’un univers, [le départage géométrique](../../src/gsa/relative-order.mjs) s’appuie sur un unique contact avec une charge et un second acteur, ou sur une séparation dont les composantes ont des grandeurs distinctes. Si une symétrie empêche d’orienter les axes, le pilote conserve l’ordre normal. Il garde la référence à l’observation et trie les directions des commandes, y compris après une transformation des couleurs. Cette convention reste une heuristique de recherche.
 
 Lors de l’essai initial avec tous les candidats, SS08, SS11 et SS13 atteignent respectivement 8, 2 et 6 niveaux sur 8 dans chacune des deux présentations. Le trajet simulé au sixième niveau de SS13 comporte 67 gestes. La suite reste ouverte. Les transformations des jeux déjà examinés évaluent la robustesse, elles ne constituent pas des univers inconnus.
+
+## U43 · Qualification croisée du passage de relais
+
+Sur le pilote `d5e153cfa`, le [panel natif](evidence/U43-native.json) passe de **43 jeux et 322 niveaux à 44 jeux et 335 niveaux**. Les [138 trajectoires](evidence/U43-native-runs.json.gz) sont [rejouées intégralement](evidence/U43-native-replay.json.gz), 13 635 gestes sur 13 635. Aucun univers perdant face à U39 ou U19. Les 322 niveaux en commun passent de 8 261 gestes à 8 258. Le total augmente de 580 gestes. Le temps cumulé des parties est de 2 797,9 s, le temps processeur mesuré de 3 153,7 s et le maximum par processus de 963 676 Kio. La charge concurrente interdit d’attribuer la différence de durée à un algorithme précis.
+
+| Écart natif avec U39 | Niveaux avant | Après | Gestes avant | Après |
+|---|---:|---:|---:|---:|
+| SS08 | 1 | 8 | 90 | 347 |
+| SS11 | 1 | 2 | 271 | 329 |
+| SS13 | 1 | 6 | 126 | 392 |
+| SS06 | 8 | 8 | 381 | 380 |
+
+SS10 et SS12 changent de trajectoire à résultat et coût en gestes égaux. Depuis U19 les quatre jeux nouvellement terminés sont SS05, SS06, SS07 et SS08. Le gain total atteint 35 niveaux. Les 94 autres univers restent incomplets. Les 9 253 décisions assorties d’une prévision comprennent 8 489 confirmations, 406 réfutations, 316 transitions créditées et 42 changements sans verdict précis. L’instrumentation retrouve 46 contrats avant le retour, 57 sur toutes les étapes parmi 443, 53 opérations dans 13 modules et 28 cohérences avec enquête émise au moins une fois. Ces décomptes n’établissent pas la nécessité de chaque opération.
+
+Le [contrôle croisé](evidence/U43-controls.json) ajoute au socle U41 le départage dans un repère local (A) et la transmission d’une poussée (B). Les [16 exécutions](evidence/U43-controls.json.gz) représentent 4 545 gestes, dont 2 279 [rejoués après déduplication](evidence/U43-controls-replay.json.gz). Le [vérificateur](../../scripts/unified/pressure.mjs) rattache le choix du repère à la première image, compare les axes après rotation et vérifie les deux réceptions au moment annoncé.
+
+| Niveaux franchis | Sans A ni B | A | B | A et B | Interaction |
+|---|---:|---:|---:|---:|---:|
+| SS08 natif | 8 | 8 | 8 | 8 | 0 |
+| SS13 natif | 5 | 5 | 6 | 6 | 0 |
+| SS08 tourné et recoloré | 0 | 8 | 0 | 8 | 0 |
+| SS13 tourné et recoloré | 1 | 5 | 1 | 6 | +1 |
+
+Sur SS13, la prévision native du geste 246 annonce deux contacts aux gestes 260 et 290 et le passage au geste 312. Sur l’autre vue, ces quatre repères sont 241, 255, 285 et 307. L’interaction positive s’explique ici par l’accès à la scène où le deuxième mécanisme devient utile. Aucune nouvelle victoire entière ne peut être attribuée au couple A × B. La quatrième coopération native reste établie par les retraits d’U41. Ces deux jeux transformés sont suivis à part de la cohorte historique de 22.
+
+Pour reproduire, exécuter `node scripts/unified/panel.mjs <racine> counted-coordinated native all 5`, puis `node scripts/unified/metrics.mjs U43-native <racine> counted-coordinated native all U39-native` à la révision indiquée. Pour vérifier les contrastes archivés sans recalculer les décisions, exécuter `node scripts/unified/pressure.mjs --replay` sur la révision du rapport.
