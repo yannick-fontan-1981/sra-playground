@@ -11,8 +11,7 @@ import { inspect } from './panel.mjs';
 import { gridPermanence } from '../../src/sic/algebra/grid-permanence.ts';
 import { dirs } from '../../src/gsa/causal-relations.mjs';
 
-export function facing(rows,decision){
-  const ref=decision.reference;
+export function inBasis(rows,ref){
   let local=rows;
   if(ref){
     const [left,top]=ref.origin;
@@ -21,6 +20,10 @@ export function facing(rows,decision){
     local=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>
       rows[top+y*dy[1]+x*dx[1]][left+x*dx[0]+y*dy[0]]));
   }
+  return local;
+}
+export function facing(rows,decision){
+  const local=inBasis(rows,decision.reference);
   assert(decision.exchange.source.endsWith(':frame:'+digest(local).slice(0,16)));
   return local;
 }

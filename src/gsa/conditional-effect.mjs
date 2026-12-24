@@ -78,14 +78,22 @@ export class EffectInquiry{
     this.sequence=0;
     this.step=0;
   }
+  // Preview does not open a trial or leave behind an unchosen hypothesis.
+  preview(p){return this.#prepare(p).proposal}
   propose(p){
-    if(this.pending||!Number.isInteger(p.at)||p.at<=this.step||!p.frame)throw Error('Non-causal order');
+    const question=this.#prepare(p);
+    const {s}=question;
+    if(s&&!this.states.has(s.key))this.states.set(s.key,s);
+    this.pending=question;
     this.step=p.at;
-    if(!accepts(p)){this.pending={};return {status:'inapplicable'}}
+    return question.proposal;
+  }
+  #prepare(p){
+    if(this.pending||!Number.isInteger(p.at)||p.at<=this.step||!p.frame)throw Error('Non-causal order');
+    if(!accepts(p))return {proposal:{status:'inapplicable'}};
     checkQuestion(p);
     const key=JSON.stringify([p.law[0],p.coherence]);
-    if(!this.states.has(key))this.states.set(key,{key,rows:[],claim:p.law[0],track:p.track,coherence:p.coherence,blocked:new Set()});
-    const s=this.states.get(key);
+    const s=this.states.get(key)??{key,rows:[],claim:p.law[0],track:p.track,coherence:p.coherence,blocked:new Set()};
     if(s.track!==p.track)throw Error('A movement cannot change its subject');
     const origins=[];
     if(s.current)origins.push(s);
@@ -100,8 +108,7 @@ export class EffectInquiry{
     const transfer=origins.length>0&&origins[0]!==s;
     const proposal={...vote,source:origins.map(o=>o.current.id),transfer,versions:rules.length,
       conjuncts:rules.length?Math.max(...rules.map(q=>q.terms.length)):0};
-    this.pending={p,s,origins,proposal};
-    return proposal;
+    return {p,s,origins,proposal};
   }
   record(response){
     if(!this.pending)throw Error('No announced question');
