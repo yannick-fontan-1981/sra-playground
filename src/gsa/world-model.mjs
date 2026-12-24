@@ -1,6 +1,7 @@
 // One semantic view and a reversible store for the entire episode.
 // A new public scene resets track identities, never the learned meanings.
 // No game catalogue, native dispatcher or external action script is visible.
+import { Conduits } from './conduits.mjs';
 import { Diagnosis } from './diagnosis.mjs';
 import { Recall } from './recall.mjs';
 import { Research } from './research.mjs';
@@ -45,12 +46,14 @@ export class WorldModel {
     this.stats = {views:0,types:0,questions:0,moves:0,links:0,issued:0,confirmed:0,
       refuted:0,unresolved:0,terminal:0,reuse:0,conflicts:0};
     this.options = options;
+    if(options.distill)this.conduits=new Conduits(this);
     if(options.diagnose)this.diagnosis=new Diagnosis();
     if(options.recall)this.memory=new Recall(knowledge,options.recall,options.examples);
     if(options.inquiry)this.research = new Research(this,options.inquiry);
   }
   boundary() {
     this.scope = 'scene/'+(++this.serial);
+    this.conduits?.boundary();
     this.diagnosis?.boundary();
     this.tracker.reset();
     this.research?.boundary();
@@ -254,9 +257,10 @@ export class WorldModel {
     const analogy=this.memory?.receive(event);
     this.diagnosis?.observe({trial,credit,changed:event.changed,outcome:event.outcome,
       from:before.o.frame_hash,to:after.o.frame_hash,after:after.o.observation_ref,review:{...result,analogy}});
+    const network=this.conduits?.observe(event);
     const diagnosis=this.diagnosis?.flush();
     this.pending=undefined;
-    return {...result,controls,...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
+    return {...result,controls,...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
   }
   report() {
     return {stats:summary(this),claims:this.knowledge.keys.size,

@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49.** Mettre à l’épreuve les conjectures de complétude, de séparation et de résultat commun sur des topologies variables.
+**Reprise U50.** Figer counted-distilled pour comparer les 138 univers à U47 et isoler la contribution de chaque mécanisme en vue native et transformée.
 
 ## Critères
 
@@ -605,3 +605,13 @@ La [reconstruction des diagnostics](evidence/U47-review.json) concorde avec les 
 **U49.** Le [protocole de distillation](../../src/gsa/lessons.mjs) accepte des constellations de prédicats, une conséquence attendue et ses réfutations possibles. Le vocabulaire et les champs sont bornés. Les observations humaines sur l’ambiguïté du contrôle et la complétude inspirent deux conjectures. Les autres proviennent de la lecture des expériences SIC et de propositions de composition du LLM. La traduction dans ce langage est explicite et reste un travail de conception. Aucun dialogue, service ni professeur ne tourne pendant l’évaluation.
 
 La déclaration ouvre une question dans le même graphe que les autres compétences. Une indication n’y ajoute aucune preuve. La prédiction doit précéder son retour. Une réponse absente ou ambiguë conserve le doute, une contradiction suspend l’emploi et le changement de scène n’apporte qu’un éventuel crédit officiel. Les [tests](../../tests/unified/lessons.test.mjs) couvrent le refus de consignes opérationnelles, le retrait sélectif d’un apport, les contradictions, la restauration et la séparation des contextes. Les huit indications enregistrées n’ont pas toutes un consommateur dans le pilote. La première application cherchera à relier des objets sans modifier les groupes voisins.
+
+## U50 · Attribuer des ressources et tester leur composition
+
+La [lecture de réseaux](../../src/gsa/regular-network.mjs) cherche parmi différents pas et décalages des motifs complémentaires. Le corps variable avec marque fixe peut fournir l’attribut demandé par la marque variable sur un fond commun. Lorsque la marque se confond avec son support, une cellule uniforme à l’intérieur du réseau redevient une source possible. Des interprétations visuelles à égalité entraînent une abstention.
+
+Le [planificateur](../../src/gsa/network-plan.mjs) confronte trois indications. Chercher à satisfaire l’ensemble des récepteurs, prévoir un effet commun si plusieurs sources se rejoignent, préserver les résultats incompatibles. Il considère des apports directs ou par paires. Le [calcul des interférences](../../src/gsa/separate.mjs) prend en compte les régions libres que personne ne traverse volontairement. Si deux ouvertures rapprochent des groupes incompatibles, deux branches essaient de renoncer à l’une ou l’autre. La recherche a un plafond et peut manquer une affectation. Elle ne garantit pas un arbre minimal.
+
+Le [pilote](../../src/gsa/conduits.mjs) propose ensuite d’avancer dans la branche qui départage le plus d’explications par geste. La compétence vérifie les ouvertures et les participants sur le retour public. Son dernier contrôle vérifie également l’état des récepteurs reliés. Deux sources peuvent prendre la même valeur sans produire le résultat attendu. Le journal enregistre alors la confirmation de l’effet collectif, la réfutation de la valeur prédite et la nouvelle association. La commande de retour disponible est une hypothèse de réversibilité, payante. Seule la restitution de l’image de départ autorise le nouveau plan.
+
+Sur les cinq cas de développement U48, la première confrontation avec les autres compétences franchit les six niveaux de TRCP en 24, 30, 37, 52, 53 et 47 gestes. Les quatre autres résultats restent identiques. Le pilote isolé conserve cette trajectoire après renforcement de la vérification des réceptions. Les [tests de structure](../../tests/unified/conduits.test.mjs) varient les dimensions, la palette et le repère. Ils couvrent aussi le conflit introduit par une surface libre et la réfutation par changement distant. U51 doit encore mesurer chaque apport dans le pilote complet.

@@ -109,6 +109,7 @@ export class Autonomous {
   private split = new SplitLab();
   private displacement = new DisplacementLab();
   private contact = new ContactLab();
+  private conduits?: { propose: (b: Board) => Prediction | undefined };
   private competition = new Competition();
   private strategy = new Strategy();
   private relations = new RelationSearch(this.strategy.detours);
@@ -241,6 +242,7 @@ export class Autonomous {
     };
     const oriented = this.axes.proposer(b);
     offer(this.semantic.propose(b));
+    offer(this.conduits?.propose(b));
     offer(oriented(this.strategy));
     offer(this.competition.propose(b));
     offer(this.contact.propose(b, choices.length > 0));
@@ -340,6 +342,7 @@ export class Autonomous {
   share(world: unknown) {
     this.extension?.share?.(world);
     this.contact.share(world);
+    this.conduits = (world as { conduits?: Autonomous['conduits'] } | undefined)?.conduits;
     this.team.share(world);
     this.joint.share(world);
     this.roles.share(world);

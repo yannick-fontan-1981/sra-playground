@@ -18,7 +18,17 @@ export function configuration(mode) {
   const diagnostic={...coordinated,diagnose:true};
   const repaired={...diagnostic,repairContacts:true,adaptFaces:true,prepareContacts:true};
   const revised={...repaired,reviewRoles:true,carry:true,relocate:true,byRole:true,invalidate:true};
+  const distilled={...revised,distill:true,completeMark:true,retainMixtures:true,contrastMixtures:true};
   const presets = {
+    distilled,
+    nohint:{...distilled,teachers:['human','llm']},
+    noassembly:{...distilled,teachers:['sic','llm']},
+    nocut:{...distilled,teachers:['human','sic']},
+    nofill:{...distilled,completeMark:false},
+    noformula:{...distilled,retainMixtures:false},
+    directonly:{...distilled,completeMark:false,teachers:['human','llm']},
+    unobserved:{...distilled,completeMark:false,retainMixtures:false},
+    nocountertest:{...distilled,contrastMixtures:false},
     revised,
     fixedsupports:{...revised,relocate:false},
     nocarry:{...revised,carry:false},
