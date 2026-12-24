@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59p.** Le premier cas de développement a franchi une scène. Étudier les contraintes d’entrée et de sortie, la mémoire des changements de vue et leur coût, puis rejouer des retraits sur une version gelée. La qualification U59j à 51/380 reste la référence.
+**Reprise U59o.** Les six contrôles du coût Q02 sont rejoués. Comparer la réutilisation sur tous les jeux. Le candidat de référence U59j reste à 51/380.
 
 ## Relancer le pilote
 
@@ -1341,3 +1341,14 @@ Une intervention directionnelle déplace une petite marque d’un pas. Une marqu
 L’essai de développement sur ETAG a révélé une erreur de portée. La première prévision est démentie par un passage fermé. La stratégie entière est ensuite pénalisée et un détour valide, déjà proposé au geste 3, ne passe plus l’arbitrage. Le [réexamen](../../src/gsa/review.ts) permet à une prévision d’expliciter les conditions visées par sa réfutation. Dans cet essai elles sont le lieu, la position et la direction. Le geste fautif reste rejeté. Un autre trajet peut encore être éprouvé.
 
 L’essai initial se termine à 0/6 en 80 gestes, celui avec pénalité locale à 1/6 en 90 gestes, dont dix pour le premier passage confirmé en rejeu natif. Le deuxième niveau révèle des restrictions directionnelles. Ces essais de développement ont précédé le gel du code. Les [tests indépendants](../../tests/unified/connected-views.test.mjs) portent sur deux échelles et deux palettes, l’ambiguïté du mobile, le transfert par rôle, une hypothèse de réciprocité et le passage à un détour après contradiction. L’expérience reste désactivée dans le candidat U59j.
+
+### U59o · Coût de l’affectation et contrôle de la réutilisation
+
+Le [contrôle](../../scripts/unified/match-audit.mjs) de la révision [8d5051a85](https://github.com/yannick-fontan-1981/sra-playground/commit/8d5051a85f8470ee4b7d315f94c2749ae2730910) vérifie la bijection lorsque la solution est unique, les arêtes, l’antériorité de chaque référence et le statut de la preuve source. Les trois exécutions de chaque jeu donnent les mêmes commandes, les mêmes connaissances et les mêmes décisions après retrait des seuls compteurs Q02 et des informations de réutilisation. Sur les [480 gestes](evidence/U59o-matching.json.gz) des six parties, il y a [160 gestes distincts à rejouer](evidence/U59o-matching-replay.json.gz).
+
+| Jeu | Calcul à chaque fois | Identité stricte | Structure conservée | Réutilisations dont renommages |
+|---|---:|---:|---:|---:|
+| ETAG | 340,266 s | 39,000 s | 21,734 s | 78 dont 61 |
+| HDDM | 322,297 s | 60,875 s | 39,406 s | 77 dont 54 |
+
+Le [décompte des exécutions](evidence/U59o-matching-effects.json) passe respectivement de 80 à 6 puis 2 et de 80 à 9 puis 3. Dans les six cas, **aucun passage** en 80 gestes. Les durées CPU incluent le reste de la décision. La sélection préalable de deux jeux coûteux interdit de généraliser la taille du bénéfice. Le [rapport](evidence/U59o-matching.json) se contrôle avec `node scripts/unified/match-audit.mjs --replay`.
