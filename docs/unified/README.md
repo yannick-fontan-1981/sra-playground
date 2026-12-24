@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U32i.** Le contrôle natif U59u atteint 53 fins et 391 niveaux. Les erreurs de distance et de direction sont distinguées. Les conditions de déplacement restent sans autorité. Prochain contrôle sur les commandes alternatives proposées avant retour.
+**Reprise U59m4.** U59u vérifié à 53 jeux et 391 niveaux. Le croisement anticipation et mémoire révèle une interférence sur le second tirage synthétique. En parallèle, les expériences de U32 portent sur les prévisions contradictoires avant une autre commande légale.
 
 ## Où s'arrête le programme initial
 
@@ -1790,3 +1790,7 @@ node scripts/unified/component-study.mjs U59j
 ### U59u · Confirmation native de l’apprentissage des accès
 
 Les [138 jeux](evidence/U59u-native.json) donnent 53 fins, 391 niveaux pour 14 597 [gestes rejoués](evidence/U59u-native-replay.json.gz) et 4 561,192 s CPU. Les [trajectoires](evidence/U59u-native-runs.json.gz) et journaux de décision de 137 jeux reproduisent U59t. Seul SWCH change, de 1 à 6 niveaux et de 36 à 175 gestes. Les [10 772 prévisions de décision](evidence/U59u-native.json) comprennent 10 010 confirmations, 335 réfutations, 373 crédits et 54 changements distincts. Les [reçus](evidence/U59u-learning-receipts.json.gz) attestent [382 réemplois](evidence/U59u-learning.json) de contacts entre scènes dans 43 jeux. [51 contrats sont observés avant action](evidence/U59u-native-operations.json), sept autres seulement après. Le gain de SWCH vient de l’expérience sur les accès. Les nouvelles règles de U32 ne sont pas présentes dans cette version.
+
+### U59m4 · Effet de l’anticipation seule
+
+Sur les [mêmes 96 tâches synthétiques](evidence/U59m4.json) que U59m0, l’anticipation seule mène à 52 succès en 2 690 gestes sans banque et 53 en 2 665 gestes avec les contacts appris, pour respectivement 1 536,859 et 1 548,722 s CPU. Le [bilan par trajectoire](evidence/U59m4.json.gz) de la mémoire recouvre trois gains et deux pertes. Face à U59m0, on observe 15 gains et huit pertes sans banque, six gains et dix pertes avec banque. L’interaction entre anticipation et mémoire est donc de −11 succès. Sur [160 enquêtes d’anticipation](evidence/U59m4-study.json), 92 changent la proposition. Aucune prévision de mouvement de la révision de portée ou de propagation n’est activée par cette configuration. L’anticipation seule est inférieure à U59m3 dans les deux conditions.
