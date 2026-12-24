@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49f.** Six univers ont maintenant une décision prédictive vérifiée à toutes leurs étapes. Le lot suivant traite les effets d’un réglage partagé sur plusieurs occurrences et leurs buts conjoints.
+**Reprise U49g.** Sept univers achevés sur les trois vues avec la décision du modèle. La question suivante porte sur des réglages composables dont l’effet est la différence entre deux positions de commande.
 
 ## Où s'arrête le programme initial
 
@@ -2213,3 +2213,11 @@ Dans [CATL](evidence/U49f-words.json.gz), le témoin s'arrête à 0/6 après 13 
 Les prédicats retenus dans l'ordre sont la présence d’un symbole, l'égalité des extrémités, un compte exact, la différence entre voisins, la non-répétition des étiquettes après compression en blocs et la conjonction d’un dénombrement et d’une égalité. Le dernier est construit avec deux paramètres mesurés dans la collection. Une équivalence prédit aussi les exemples. GSA produit de lui-même une séquence de deux symboles distincts ne contenant pas le symbole compté. Les deux propriétés sont alors fausses, la conjonction et l’équivalence divergent. L’interface ne permet pas de soumettre librement cette question. On conserve la rivalité.
 
 Dans une [évaluation séparée](evidence/U49f-contrasts.json.gz), retirer chaque séquence et toutes ses occurrences des exemples avant de reformuler une règle permet de la classer correctement 120 fois sur 120. Ces mêmes collections avaient servi à concevoir les familles de prédicats. Il s’agit d'une validation interne. L’injection d’une erreur à la troisième soumission provoque la perte des deux premières inscriptions. Le pilote confronte le refus à l'autre classe, conserve les observations antérieures, reconnaît la restauration automatique et termine les six niveaux en 11 commandes chacun. Reproduction avec `node scripts/unified/class-contrasts.mjs CATL`.
+
+## U49g · Une relation, plusieurs occurrences et deux repères
+
+Les intervalles réguliers délimitent les chambres. Le panneau réduit associe un réglage à la paire non ordonnée des teintes situées de part et d’autre. GSA estime le signe par les poses observées dans les miniatures et vérifie que les mêmes relations expliquent la scène entière. Une occurrence peut participer à plusieurs équilibres. Un centrage par compensation admet plusieurs signes. Le solveur propage les combinaisons admissibles par axe, puis cherche le moins de changements de réglage en gardant les contraintes sur les autres chambres.
+
+[CATR](evidence/U49g-influence.json.gz) passe de 1/6 en 129 gestes dans le contrôle à 6/6 en 33 réglages dans chaque vue. Les 228 commandes ont été rejouées. Le pilote natif actif utilise 3,41 s de processeur et 273 440 Kio au pic. Ses 33 hypothèses de réglage, 33 prévisions de pose et 33 prévisions de clôture concordent. Le lecteur de fin d'animation recherche les anciennes miniatures et les identités visibles avant le changement de tableau. Le compteur du niveau ne sert pas de preuve de position.
+
+[Interventions contrôlées](evidence/U49g-contrasts.json.gz) avec `node scripts/unified/influence-contrasts.mjs CATR`. Depuis chaque ouverture, les 56 commandes ont été inversées puis rétablies. Pour les 260 paires de commandes distinctes d'un même tableau, les deux ordres ont produit les mêmes poses finales et les mêmes réglages. Les 1 152 effets unitaires, prédits avant l’intervention, ont été contrôlés dans les images natives. Cette commutation n’implique pas que la même commande apporte toujours le même nombre de cibles. L’énumération **symbolique** de tous les réglages donne une solution par tableau, à des distances de 3, 4, 5, 6, 7 et 8 changements. Ce dernier résultat reste relatif au modèle de forces.
