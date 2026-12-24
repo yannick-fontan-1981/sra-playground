@@ -106,6 +106,26 @@ export function study(name){
       const modes=prefix([...new Set([...extra,...policies,...teams,...directions])]);
       add('ETAG',view,modes,[policies,teams,directions].map(prefix),
         [['conditions-across-views','priority-by-analogy'],['D02','C05'],['directional','stationary']]);
+    }else if(name==='access'){
+      // Development case only. A transformed rendering is a second
+      // measurement of that same universe. Separate full-panel controls
+      // test for unintended activations.
+      const use=mode=>'reliable-'+mode;
+      const final='analogicalaccess';
+      reference=use(final);
+      const tests=[
+        ['noaccesslogic','noconsequence','noabduction',final],
+        ['nomapnorules','singlebarrier','noaccessmap',final],
+        ['nofieldnoroute','noboundary','noinspection',final],
+        ['nofencenofuel','nosupply','noboundary',final],
+        ['norecallnolayout','noalignment','norecall',final],
+        ['nobudgetmemory','nohorizon','nolastinggauge',final],
+      ];
+      const modes=[...new Set(['alternateframes','singletexture',...tests.flat()])];
+      add('SWCH',view,modes.map(use),tests.map(q=>q.map(use)),
+        [['L03','J08'],['retained-layout','all-constituents'],
+         ['survey','aligned-boundary'],['aligned-boundary','gauge'],
+         ['recall-control','correspondence'],['refill-transfer','remaining-contacts']]);
     }else if(name==='matching'){
       if(view!=='native')continue;
       reference='reliable-coupledtrace';

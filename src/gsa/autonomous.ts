@@ -93,7 +93,7 @@ type Extension = {
   share?(world: unknown): void;
   perceive?(b: Board): unknown;
   boundary(): void;
-  propose(b: Board, available: boolean): Promise<Prediction | undefined>;
+  propose(b: Board, available: boolean, landmarks?: unknown): Promise<Prediction | undefined>;
   arbitrate(b: Board, p: Prediction): { p: Prediction; trace: unknown };
   feedback(b: Board, p: Prediction, next: Board, won: boolean): void;
 };
@@ -267,7 +267,8 @@ export class Autonomous {
     offer(oriented(this.joint));
     offer(oriented(this.split, true));
     offer(this.displacement.propose(b));
-    offer(this.relations.propose(b));
+    const relation = this.relations.propose(b);
+    offer(relation);
     if (b.o.available_action_refs.includes('ACTION6')) {
       offer(this.conditional(b));
       offer(this.cycles(b));
@@ -281,7 +282,8 @@ export class Autonomous {
     offer(this.twin.predict(b));
     if (!choices.length) offer(this.transfer?.predict(b));
     if (!choices.length) offer(this.experiments?.predict(b));
-    if (this.extension) offer(await this.extension.propose(b, !choices.length));
+    if (this.extension)
+      offer(await this.extension.propose(b, !choices.length, this.relations.landmarks(relation)));
     const score = (p: Prediction) => {
       const history = this.local.get(p.rule) ?? [];
       const corroborated = history.length >= 2 && agreement.run(history.slice(-2)) === 'supported';

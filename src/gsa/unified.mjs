@@ -37,12 +37,35 @@ export function configuration(mode) {
   const layers={...coupledtrace,matches:'relational',charts};
   const directed={...charts,incremental:true,directional:true,stationary:true};
   const exits={...directed,across:true,discoveries:true};
+  const spaces={...layers,charts:{...exits,relax:true,translations:true}};
+  const access={abduction:true,propagation:true,remember:true,completion:true,inset:true,
+    fields:true,enclosure:true,reserve:true,recall:true,retainGauge:true,horizon:true,layout:true};
+  const experiment=changes=>({...spaces,access:{...access,...changes}});
   const presets = {
     passages:{...layers,charts:directed},
     discoveries:{...layers,charts:exits},
     translated:{...layers,charts:{...exits,translations:true}},
     alternative:{...layers,charts:{...exits,relax:true}},
-    alternateframes:{...layers,charts:{...exits,relax:true,translations:true}},
+    alternateframes:spaces,
+    analogicalaccess:experiment(),
+    noaccesslogic:experiment({abduction:false,propagation:false}),
+    noconsequence:experiment({propagation:false}),
+    noabduction:experiment({abduction:false}),
+    noaccessmap:experiment({remember:false}),
+    singlebarrier:experiment({completion:false}),
+    singletexture:experiment({inset:false}),
+    noinspection:experiment({fields:false}),
+    noboundary:experiment({enclosure:false}),
+    nosupply:experiment({reserve:false}),
+    noalignment:experiment({layout:false}),
+    norecall:experiment({recall:false}),
+    nohorizon:experiment({horizon:false}),
+    nolastinggauge:experiment({retainGauge:false}),
+    nomapnorules:experiment({remember:false,completion:false}),
+    nofieldnoroute:experiment({fields:false,enclosure:false}),
+    nofencenofuel:experiment({enclosure:false,reserve:false}),
+    norecallnolayout:experiment({recall:false,layout:false}),
+    nobudgetmemory:experiment({retainGauge:false,horizon:false}),
     localwalk:{...layers,charts:{...exits,episodes:false,similarity:false}},
     witnesswalk:{...layers,charts:{...exits,similarity:false}},
     inferredwalk:{...layers,charts:{...exits,episodes:false}},

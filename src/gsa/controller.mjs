@@ -63,8 +63,12 @@ export function controller(active, protect = true, rank = true, mixed = true, mo
     perceive(b) {
       return focus?.meaning?.world?.observe(b);
     },
-    async propose(b, available) {
+    async propose(b, available, landmarks) {
       run = active ? session(rank,shared?.assignments,b.o.observation_ref) : undefined;
+      if(run && shared?.access){
+        const intervention=shared.access.propose(b,run,landmarks);
+        if(intervention)return intervention;
+      }
       if(run && available && shared?.navigation){
         const crossing=shared.navigation.propose(b,run);
         if(crossing)return crossing;

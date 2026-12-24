@@ -121,6 +121,11 @@ const inverse=d=>d%2?d+1:d-1;
 const axis=d=>d<=2?'y':'x';
 export class RelationSearch {
  constructor(detours){this.detours=detours}
+ landmarks(proposal){
+  const m=this.model;
+  if(!m?.pitch||!proposal)return;
+  return {actor:m.start,target:m.target,pitch:m.pitch,sign:{...m.sign},support:proposal.support};
+ }
  history=new Map();
  boundary(){this.model=undefined;this.done=false}
  propose(board){
