@@ -1,0 +1,70 @@
+{
+  "title": "Le contact prépare une projection et le transfert du contrôle termine le service",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Le contact suffirait à rendre le partenaire autonome pour franchir l’obstacle.",
+  "limit": "L’impulsion utile est représentée comme une seule opération dirigée. Le sens de projection doit rester compatible avec la séparation et les autres agents en mouvement.",
+  "entities": {
+    "lanceur": "actor",
+    "partenaire": "participant",
+    "barriere": "passage",
+    "cavite": "destination"
+  },
+  "initial": "selected.lanceur",
+  "hidden": "prepared.partenaire",
+  "objective": "reached.cavite",
+  "laws": [
+    [
+      "touch.lanceur.partenaire",
+      "selected.lanceur",
+      "prepared.partenaire"
+    ],
+    [
+      "launch.lanceur",
+      "prepared.partenaire selected.lanceur",
+      "crossed.partenaire.barriere"
+    ],
+    [
+      "switch.partenaire",
+      "",
+      "!selected.lanceur selected.partenaire"
+    ],
+    [
+      "approach.partenaire",
+      "selected.partenaire prepared.partenaire crossed.partenaire.barriere",
+      "reached.cavite"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "crossed.partenaire.barriere"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "touch.lanceur.partenaire launch.lanceur switch.partenaire approach.partenaire",
+      "change": "touch.lanceur.partenaire switch.partenaire approach.partenaire"
+    },
+    {
+      "probe": 2,
+      "reference": "touch.lanceur.partenaire launch.lanceur switch.partenaire approach.partenaire",
+      "change": "touch.lanceur.partenaire launch.lanceur approach.partenaire"
+    }
+  ],
+  "coherences": [
+    "C05",
+    "C07",
+    "C09",
+    "C11",
+    "C12",
+    "C13",
+    "C19",
+    "C21",
+    "C22",
+    "C28"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "title": "Un aller-retour de la pince échange une charge quand un objet est à portée",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Toute extension suivie du retrait pourrait être supprimée comme la variation de hauteur.",
+  "limit": "La portée transversale et l’ordre du stock sont maintenus constants. Un objet en contact mais seulement poussé peut ne pas revenir avec la pince.",
+  "entities": {
+    "pince": "instrument",
+    "charge": "resource",
+    "hauteur": "site",
+    "support": "destination"
+  },
+  "initial": "free.pince",
+  "hidden": "linked.pince.charge",
+  "objective": "filled.support",
+  "laws": [
+    [
+      "raise.pince",
+      "",
+      "at.pince.hauteur"
+    ],
+    [
+      "lower.pince",
+      "",
+      "!at.pince.hauteur"
+    ],
+    [
+      "extend.pince",
+      "!at.pince.hauteur free.pince",
+      "linked.pince.charge !free.pince"
+    ],
+    [
+      "retract.pince",
+      "linked.pince.charge",
+      "holds.pince.charge"
+    ],
+    [
+      "place.pince",
+      "holds.pince.charge !at.pince.hauteur",
+      "filled.support"
+    ]
+  ],
+  "contrast": {
+    "rule": 4,
+    "side": "condition",
+    "remove": "holds.pince.charge"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "extend.pince retract.pince place.pince",
+      "change": "extend.pince place.pince"
+    },
+    {
+      "probe": 2,
+      "reference": "raise.pince lower.pince extend.pince retract.pince place.pince",
+      "change": "extend.pince retract.pince place.pince"
+    },
+    {
+      "probe": 3,
+      "reference": "raise.pince lower.pince extend.pince retract.pince place.pince",
+      "change": "raise.pince lower.pince place.pince"
+    }
+  ],
+  "coherences": [
+    "C02",
+    "C04",
+    "C06",
+    "C07",
+    "C08",
+    "C19",
+    "C21",
+    "C25",
+    "C27"
+  ]
+}

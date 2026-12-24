@@ -1,0 +1,74 @@
+{
+  "title": "Une liaison déjà créditée peut rester nécessaire à l’accès final",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Une fois toutes les visites marquées la dernière position ne compterait plus pour rejoindre le but.",
+  "limit": "Les autres visites ont été acquises avant la situation. Le modèle compare la dernière activation au retour par un lien déjà compté. La permutation des partenaires n’est valable que pour la configuration visitée.",
+  "entities": {
+    "mobile": "actor",
+    "liaison": "mediator",
+    "commutateur": "instrument",
+    "sortie": "destination",
+    "registre": "indicator"
+  },
+  "initial": "active.liaison",
+  "hidden": "routed.liaison",
+  "objective": "reached.sortie",
+  "laws": [
+    [
+      "switch.commutateur",
+      "active.liaison",
+      "routed.liaison"
+    ],
+    [
+      "cross.mobile.liaison",
+      "routed.liaison !far.mobile",
+      "visited.registre far.mobile"
+    ],
+    [
+      "cross.mobile.liaison",
+      "routed.liaison far.mobile",
+      "!far.mobile"
+    ],
+    [
+      "enter.mobile.sortie",
+      "visited.registre !far.mobile",
+      "reached.sortie"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "!far.mobile"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "switch.commutateur cross.mobile.liaison cross.mobile.liaison enter.mobile.sortie",
+      "change": "switch.commutateur cross.mobile.liaison enter.mobile.sortie"
+    },
+    {
+      "probe": 3,
+      "reference": "switch.commutateur cross.mobile.liaison cross.mobile.liaison enter.mobile.sortie",
+      "change": "cross.mobile.liaison cross.mobile.liaison enter.mobile.sortie"
+    }
+  ],
+  "coherences": [
+    "C05",
+    "C07",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C16",
+    "C17",
+    "C21",
+    "C26"
+  ]
+}

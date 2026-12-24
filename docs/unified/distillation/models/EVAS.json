@@ -1,0 +1,78 @@
+{
+  "title": "Une commande et une unité de temps ne sont pas la même grandeur",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Chaque clic même sur le lieu présent ferait avancer la patrouille jusqu’à la même ouverture.",
+  "limit": "Le danger est représenté par sa seule fenêtre de traversée pertinente, à trajet fixé. Les approches lointaines doivent être découpées en positions intermédiaires.",
+  "entities": {
+    "mobile": "actor",
+    "garde": "competitor",
+    "abri": "support",
+    "couloir": "passage",
+    "sortie": "destination"
+  },
+  "initial": "at.mobile.abri",
+  "hidden": "clear.couloir",
+  "objective": "reached.sortie",
+  "laws": [
+    [
+      "wait.mobile",
+      "at.mobile.abri",
+      "clear.couloir"
+    ],
+    [
+      "point.mobile",
+      "at.mobile.abri",
+      ""
+    ],
+    [
+      "detour.mobile",
+      "at.mobile.abri",
+      "clear.couloir"
+    ],
+    [
+      "cross.mobile",
+      "clear.couloir",
+      "reached.sortie !at.mobile.abri"
+    ],
+    [
+      "cross.mobile",
+      "!clear.couloir",
+      "caught.garde.mobile !at.mobile.abri"
+    ]
+  ],
+  "contrast": {
+    "rule": 1,
+    "side": "effect",
+    "add": "clear.couloir"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "wait.mobile cross.mobile",
+      "change": "point.mobile cross.mobile"
+    },
+    {
+      "probe": 4,
+      "reference": "detour.mobile cross.mobile",
+      "change": "cross.mobile"
+    },
+    {
+      "probe": 5,
+      "reference": "wait.mobile cross.mobile",
+      "change": "cross.mobile"
+    }
+  ],
+  "coherences": [
+    "C05",
+    "C11",
+    "C12",
+    "C13",
+    "C21",
+    "C23",
+    "C27"
+  ]
+}

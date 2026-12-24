@@ -1,0 +1,87 @@
+{
+  "title": "Supprimer une erreur d’édition change aussi l’adresse de la donnée à reprendre",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "L’ancienne adresse de réparation resterait valable en supprimant l’échange fautif.",
+  "limit": "Le programme aval est résumé par la consommation du jeton attendu. Le fait de pouvoir supprimer un échange n’implique pas qu’on puisse supprimer une référence à un sous-programme.",
+  "entities": {
+    "jeton": "resource",
+    "origine": "site",
+    "reprise": "site",
+    "bloc": "program",
+    "sortie": "destination"
+  },
+  "initial": "at.jeton.origine",
+  "hidden": "ready.bloc",
+  "objective": "produced.sortie",
+  "laws": [
+    [
+      "swap.jeton",
+      "at.jeton.origine",
+      "!at.jeton.origine at.jeton.reprise"
+    ],
+    [
+      "read.origine",
+      "at.jeton.origine",
+      "ready.bloc"
+    ],
+    [
+      "read.reprise",
+      "at.jeton.reprise",
+      "ready.bloc"
+    ],
+    [
+      "execute.bloc",
+      "ready.bloc",
+      "produced.sortie"
+    ],
+    [
+      "undo.reprise",
+      "at.jeton.reprise",
+      "!at.jeton.reprise selected.jeton"
+    ],
+    [
+      "undo.origine",
+      "selected.jeton",
+      "!selected.jeton at.jeton.origine"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "at.jeton.reprise"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "swap.jeton read.reprise execute.bloc",
+      "change": "read.origine execute.bloc"
+    },
+    {
+      "probe": 3,
+      "reference": "swap.jeton read.reprise execute.bloc",
+      "change": "read.reprise execute.bloc"
+    },
+    {
+      "probe": 4,
+      "reference": "swap.jeton read.reprise execute.bloc",
+      "change": "swap.jeton undo.reprise undo.origine read.origine execute.bloc"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C07",
+    "C12",
+    "C13",
+    "C14",
+    "C17",
+    "C21",
+    "C24"
+  ]
+}

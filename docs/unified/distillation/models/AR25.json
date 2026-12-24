@@ -1,0 +1,60 @@
+{
+  "title": "L’objet et le repère de projection sont deux causes manipulables",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Le réglage du repère serait disponible même lorsque seule la source est encore commandée.",
+  "limit": "Deux écarts dans le repère et des changements de sélection sont modélisés. La forme de l’image réfléchie et les pixels cachés nécessitent une simulation géométrique complémentaire.",
+  "entities": {
+    "source": "member",
+    "axe": "instrument",
+    "image": "marker",
+    "motif": "reference"
+  },
+  "initial": "selected.source",
+  "hidden": "selected.axe",
+  "objective": "aligned.image.motif",
+  "laws": [
+    [
+      "move.source",
+      "selected.source",
+      "ready.source"
+    ],
+    [
+      "switch.axe",
+      "selected.source",
+      "!selected.source selected.axe"
+    ],
+    [
+      "set.axe",
+      "selected.axe ready.source",
+      "aligned.image.motif"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "selected.axe"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "move.source switch.axe set.axe",
+      "change": "move.source set.axe"
+    }
+  ],
+  "coherences": [
+    "C02",
+    "C03",
+    "C04",
+    "C06",
+    "C07",
+    "C11",
+    "C13",
+    "C15",
+    "C21",
+    "C27"
+  ]
+}

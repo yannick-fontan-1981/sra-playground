@@ -1,0 +1,85 @@
+{
+  "title": "Une image stable peut masquer une transition entre démonstration et édition",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Le premier clic du dessin pourrait inscrire son trait dès la présentation initiale.",
+  "limit": "Deux contributions représentent la partie variable du motif. Elles ne fixent pas la géométrie complète de son effet ni le sens de tir requis par une autre disposition.",
+  "entities": {
+    "editeur": "instrument",
+    "premier": "marker",
+    "second": "marker",
+    "issue": "passage"
+  },
+  "initial": "",
+  "hidden": "ready.editeur",
+  "objective": "open.issue",
+  "laws": [
+    [
+      "start.editeur",
+      "",
+      "ready.editeur"
+    ],
+    [
+      "draw.premier",
+      "",
+      "ready.editeur"
+    ],
+    [
+      "draw.premier",
+      "ready.editeur",
+      "active.premier"
+    ],
+    [
+      "draw.second",
+      "ready.editeur",
+      "active.second"
+    ],
+    [
+      "fire.editeur",
+      "active.premier active.second",
+      "open.issue"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "ready.editeur"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "start.editeur draw.premier draw.second fire.editeur",
+      "change": "draw.premier draw.second fire.editeur"
+    },
+    {
+      "probe": 2,
+      "reference": "start.editeur draw.premier draw.second fire.editeur",
+      "change": "start.editeur draw.second draw.premier fire.editeur"
+    },
+    {
+      "probe": 6,
+      "reference": "start.editeur draw.premier draw.second fire.editeur",
+      "change": "draw.premier draw.premier draw.second fire.editeur"
+    },
+    {
+      "probe": 7,
+      "reference": "start.editeur draw.premier draw.second fire.editeur",
+      "change": "start.editeur draw.premier draw.second fire.editeur"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C02",
+    "C05",
+    "C07",
+    "C09",
+    "C11",
+    "C13",
+    "C21",
+    "C26",
+    "C28"
+  ]
+}

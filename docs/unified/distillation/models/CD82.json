@@ -1,0 +1,64 @@
+{
+  "title": "Une empreinte presque invisible peut rester nécessaire sous la dernière couche",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Les couches s’ajouteraient sans écrasement quelle que soit la zone commune.",
+  "limit": "Deux régions du même masque sont distinguées. L’intersection est partiellement masquée mais la bordure subsiste. Des empreintes disjointes ne sont pas soumises à cette priorité.",
+  "entities": {
+    "fond": "instrument",
+    "detail": "instrument",
+    "bord": "site",
+    "centre": "site",
+    "motif": "reference"
+  },
+  "initial": "",
+  "hidden": "covered.centre",
+  "objective": "matches.bord.motif matches.centre.motif",
+  "laws": [
+    [
+      "stamp.fond",
+      "",
+      "matches.bord.motif covered.centre"
+    ],
+    [
+      "stamp.fond",
+      "covered.centre",
+      "!matches.centre.motif"
+    ],
+    [
+      "stamp.detail",
+      "",
+      "matches.centre.motif covered.centre"
+    ]
+  ],
+  "contrast": {
+    "rule": 1,
+    "side": "effect",
+    "remove": "!matches.centre.motif"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "stamp.fond stamp.detail",
+      "change": "stamp.detail"
+    },
+    {
+      "probe": 3,
+      "reference": "stamp.fond stamp.detail",
+      "change": "stamp.detail stamp.fond"
+    }
+  ],
+  "coherences": [
+    "C02",
+    "C04",
+    "C06",
+    "C11",
+    "C13",
+    "C15",
+    "C21",
+    "C27"
+  ]
+}

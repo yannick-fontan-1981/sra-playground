@@ -1,0 +1,72 @@
+{
+  "title": "La place libérée doit devenir une butée pour deux mouvements liés",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Dégager la place suffirait même si le corps déplacé s’arrête trop tôt.",
+  "limit": "Le mouvement relatif des deux participants est condensé dans une poussée commune. Cette hypothèse locale ne résout pas la question du relais de la dernière scène.",
+  "entities": {
+    "direct": "participant",
+    "reflet": "participant",
+    "auxiliaire": "mediator",
+    "loge": "site",
+    "appui": "site",
+    "point": "destination"
+  },
+  "initial": "at.auxiliaire.loge",
+  "hidden": "ready.appui",
+  "objective": "reached.direct.point reached.reflet.point",
+  "laws": [
+    [
+      "shift.auxiliaire",
+      "at.auxiliaire.loge",
+      "!at.auxiliaire.loge free.loge"
+    ],
+    [
+      "park.auxiliaire",
+      "free.loge",
+      "ready.appui at.auxiliaire.appui"
+    ],
+    [
+      "move.direct",
+      "free.loge",
+      "reached.direct.point"
+    ],
+    [
+      "move.direct",
+      "free.loge ready.appui",
+      "reached.reflet.point"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "ready.appui"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "shift.auxiliaire park.auxiliaire move.direct",
+      "change": "park.auxiliaire move.direct"
+    },
+    {
+      "probe": 3,
+      "reference": "shift.auxiliaire park.auxiliaire move.direct",
+      "change": "shift.auxiliaire move.direct"
+    }
+  ],
+  "coherences": [
+    "C03",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C11",
+    "C13",
+    "C21",
+    "C25",
+    "C27"
+  ]
+}

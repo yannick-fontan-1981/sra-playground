@@ -1,0 +1,83 @@
+{
+  "title": "Une destination légale peut rester sans succès tant qu’une collecte manque",
+  "reviews": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "foil": "Le dernier passage observé ou un seul des deux marqueurs suffirait à lever la condition.",
+  "limit": "Le saut légal est résumé par l’arrivée sur un embranchement accessible. L’ouverture n’est démontrée ici que pour des acquisitions persistantes. Une pression simultanée ou une transformation de classe réclame un autre test de maintien.",
+  "entities": {
+    "mobile": "actor",
+    "premier": "member",
+    "second": "member",
+    "porte": "passage",
+    "appui": "support",
+    "registre": "indicator"
+  },
+  "initial": "free.appui",
+  "hidden": "ready.porte",
+  "objective": "accepted.porte",
+  "laws": [
+    [
+      "collect.mobile.premier",
+      "free.appui !spent.premier",
+      "spent.premier holds.registre.premier"
+    ],
+    [
+      "collect.mobile.second",
+      "!spent.second",
+      "spent.second holds.registre.second"
+    ],
+    [
+      "check.registre",
+      "holds.registre.premier holds.registre.second",
+      "ready.porte"
+    ],
+    [
+      "enter.mobile.porte",
+      "ready.porte",
+      "accepted.porte"
+    ],
+    [
+      "leave.mobile.appui",
+      "free.appui",
+      "!free.appui"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "holds.registre.premier"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "collect.mobile.premier collect.mobile.second check.registre enter.mobile.porte",
+      "change": "collect.mobile.second check.registre enter.mobile.porte"
+    },
+    {
+      "probe": 4,
+      "reference": "collect.mobile.second collect.mobile.premier check.registre enter.mobile.porte",
+      "change": "collect.mobile.second check.registre enter.mobile.porte"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C05",
+    "C06",
+    "C07",
+    "C09",
+    "C10",
+    "C11",
+    "C13",
+    "C14",
+    "C17",
+    "C21",
+    "C22",
+    "C26",
+    "C28"
+  ]
+}

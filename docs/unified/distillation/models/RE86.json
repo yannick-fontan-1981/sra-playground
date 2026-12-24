@@ -1,0 +1,66 @@
+{
+  "title": "Le dernier mouvement d’une déformation peut être saturé sans que le précédent le soit",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Le corps serait déjà assez mince avant les deux derniers réglages.",
+  "limit": "Les deux états d’épaisseur sont relatifs au même passage. Ils ne fixent pas la limite de transformation dans l’autre sens ni la déformation obtenue sous une autre butée.",
+  "entities": {
+    "corps": "participant",
+    "butee": "obstacle",
+    "fente": "passage",
+    "bas": "destination"
+  },
+  "initial": "at.corps.butee",
+  "hidden": "fits.corps.fente",
+  "objective": "reached.bas",
+  "laws": [
+    [
+      "press.corps",
+      "at.corps.butee !fits.corps.fente",
+      "fits.corps.fente"
+    ],
+    [
+      "press.corps",
+      "at.corps.butee fits.corps.fente",
+      "fits.corps.fente"
+    ],
+    [
+      "descend.corps",
+      "fits.corps.fente",
+      "reached.bas"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "fits.corps.fente"
+  },
+  "bindings": [
+    {
+      "probe": 3,
+      "reference": "press.corps press.corps descend.corps",
+      "change": "press.corps descend.corps"
+    },
+    {
+      "probe": 4,
+      "reference": "press.corps press.corps descend.corps",
+      "change": "descend.corps"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C02",
+    "C05",
+    "C06",
+    "C11",
+    "C13",
+    "C15",
+    "C18",
+    "C19",
+    "C21",
+    "C27"
+  ]
+}

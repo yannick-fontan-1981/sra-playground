@@ -1,0 +1,93 @@
+{
+  "title": "Deux codes intermédiaires peuvent donner la même lecture si les deux tables se correspondent",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Pour le deuxième codage la table terminale suffirait et la première correspondance n’aurait pas à être réglée.",
+  "limit": "Deux solutions textuellement motivées sont représentées par leurs compatibilités. La découverte des cycles des glyphes et les trajets pour les éditer restent des opérations distinctes de cette simulation.",
+  "entities": {
+    "amont": "instrument",
+    "aval": "instrument",
+    "premier": "marker",
+    "second": "marker",
+    "mot": "reference"
+  },
+  "initial": "",
+  "hidden": "encodes.amont.premier encodes.amont.second",
+  "objective": "matches.aval.mot",
+  "laws": [
+    [
+      "set.amont.premier",
+      "",
+      "encodes.amont.premier !encodes.amont.second"
+    ],
+    [
+      "set.amont.second",
+      "",
+      "encodes.amont.second !encodes.amont.premier"
+    ],
+    [
+      "set.aval.premier",
+      "",
+      "reads.aval.premier !reads.aval.second"
+    ],
+    [
+      "set.aval.second",
+      "",
+      "reads.aval.second !reads.aval.premier"
+    ],
+    [
+      "compose.aval",
+      "encodes.amont.premier reads.aval.premier",
+      "matches.aval.mot"
+    ],
+    [
+      "compose.aval",
+      "encodes.amont.second reads.aval.second",
+      "matches.aval.mot"
+    ]
+  ],
+  "contrast": {
+    "rule": 5,
+    "side": "condition",
+    "remove": "encodes.amont.second"
+  },
+  "bindings": [
+    {
+      "probe": 4,
+      "reference": "set.amont.premier set.aval.premier compose.aval",
+      "change": "set.amont.second compose.aval"
+    },
+    {
+      "probe": 5,
+      "reference": "set.amont.premier set.aval.premier compose.aval",
+      "change": "set.amont.second set.aval.second compose.aval"
+    },
+    {
+      "probe": 6,
+      "reference": "set.amont.premier set.aval.premier compose.aval",
+      "change": "set.aval.premier set.amont.premier compose.aval"
+    },
+    {
+      "probe": 7,
+      "reference": "set.amont.second set.aval.second compose.aval",
+      "change": "set.aval.second compose.aval"
+    }
+  ],
+  "coherences": [
+    "C02",
+    "C07",
+    "C11",
+    "C12",
+    "C13",
+    "C15",
+    "C18",
+    "C19",
+    "C21",
+    "C24",
+    "C27"
+  ]
+}

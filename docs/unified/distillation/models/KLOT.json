@@ -1,0 +1,82 @@
+{
+  "title": "Déplacer un bloqueur pour réserver une vacance sous contrainte de coût",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Une nouvelle sélection de l’objet déjà choisi ne consommerait aucune marge du montage.",
+  "limit": "La marge ne représente que les gestes qui peuvent être ajoutés au dernier témoin sans dépasser son budget. La disponibilité spatiale doit être confirmée pour toute l’empreinte.",
+  "entities": {
+    "bloc": "member",
+    "corps": "member",
+    "loge": "support",
+    "marge": "resource",
+    "sortie": "destination"
+  },
+  "initial": "at.bloc.loge free.marge",
+  "hidden": "over.marge",
+  "objective": "reached.sortie",
+  "laws": [
+    [
+      "clear.bloc",
+      "at.bloc.loge",
+      "!at.bloc.loge free.loge"
+    ],
+    [
+      "choose.corps",
+      "free.marge",
+      "!free.marge"
+    ],
+    [
+      "choose.corps",
+      "!free.marge",
+      "over.marge"
+    ],
+    [
+      "cross.corps",
+      "free.loge !over.marge",
+      "!free.loge at.corps.loge"
+    ],
+    [
+      "exit.corps",
+      "at.corps.loge !over.marge",
+      "reached.sortie"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "effect",
+    "remove": "over.marge"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "clear.bloc cross.corps exit.corps",
+      "change": "cross.corps exit.corps"
+    },
+    {
+      "probe": 3,
+      "reference": "clear.bloc cross.corps exit.corps",
+      "change": "choose.corps clear.bloc cross.corps exit.corps"
+    },
+    {
+      "probe": 4,
+      "reference": "clear.bloc cross.corps exit.corps",
+      "change": "choose.corps choose.corps clear.bloc cross.corps exit.corps"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C05",
+    "C06",
+    "C09",
+    "C14",
+    "C17",
+    "C21",
+    "C23",
+    "C25",
+    "C28"
+  ]
+}

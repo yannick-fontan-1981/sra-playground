@@ -1,0 +1,85 @@
+{
+  "title": "Conserver la position du centre en compensant deux contributions",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Une seule ancre pourrait changer sans aucune conséquence sur le centre.",
+  "limit": "Les configurations comparées ont deux points d’appui et un décalage symétrique testé. L’équation exacte du centre et la tolérance spatiale en dehors de cette variation restent ouvertes.",
+  "entities": {
+    "gauche": "participant",
+    "droite": "participant",
+    "centre": "marker",
+    "zone": "destination"
+  },
+  "initial": "",
+  "hidden": "balanced.centre",
+  "objective": "accepted.zone",
+  "laws": [
+    [
+      "spread.gauche",
+      "",
+      "shifted.gauche !balanced.centre"
+    ],
+    [
+      "spread.droite",
+      "",
+      "shifted.droite !balanced.centre"
+    ],
+    [
+      "measure.centre",
+      "!shifted.gauche !shifted.droite",
+      "balanced.centre"
+    ],
+    [
+      "measure.centre",
+      "shifted.gauche shifted.droite",
+      "balanced.centre"
+    ],
+    [
+      "measure.centre",
+      "!shifted.gauche shifted.droite",
+      "!balanced.centre"
+    ],
+    [
+      "check.zone",
+      "balanced.centre",
+      "accepted.zone"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "shifted.droite"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "measure.centre check.zone",
+      "change": "spread.gauche spread.droite measure.centre check.zone"
+    },
+    {
+      "probe": 3,
+      "reference": "measure.centre check.zone",
+      "change": "spread.gauche measure.centre check.zone"
+    },
+    {
+      "probe": 4,
+      "reference": "measure.centre check.zone",
+      "change": "measure.centre check.zone"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C02",
+    "C03",
+    "C05",
+    "C06",
+    "C07",
+    "C13",
+    "C18",
+    "C21",
+    "C28"
+  ]
+}

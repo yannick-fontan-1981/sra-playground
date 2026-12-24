@@ -1,0 +1,89 @@
+{
+  "title": "Revenir avant une consommation qui isole un survivant sans perdre la leçon du mauvais saut",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Le premier saut n’engagerait pas l’intermédiaire et laisserait disponible la réduction concurrente.",
+  "limit": "La restauration est explicitement testée pour la première bifurcation et non postulée sur tout hôte. Les deux annulations coûtent deux commandes contre une pour la reprise totale. La mémoire de l’agent est hors de la scène restaurée.",
+  "entities": {
+    "sauteur": "actor",
+    "appui": "resource",
+    "survivant": "participant",
+    "depart": "site",
+    "reception": "destination"
+  },
+  "initial": "free.appui at.sauteur.depart",
+  "hidden": "isolated.survivant",
+  "objective": "reached.reception",
+  "laws": [
+    [
+      "choose.sauteur",
+      "at.sauteur.depart",
+      "selected.sauteur"
+    ],
+    [
+      "jump.sauteur",
+      "selected.sauteur free.appui",
+      "!selected.sauteur !free.appui isolated.survivant"
+    ],
+    [
+      "reduce.survivant",
+      "free.appui !selected.sauteur",
+      "reached.reception"
+    ],
+    [
+      "undo.sauteur",
+      "isolated.survivant",
+      "!isolated.survivant free.appui selected.sauteur"
+    ],
+    [
+      "undo.appui",
+      "selected.sauteur",
+      "!selected.sauteur"
+    ],
+    [
+      "reset.depart",
+      "",
+      "free.appui !isolated.survivant !selected.sauteur"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "free.appui"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "reduce.survivant",
+      "change": "choose.sauteur jump.sauteur reduce.survivant"
+    },
+    {
+      "probe": 2,
+      "reference": "reduce.survivant",
+      "change": "choose.sauteur jump.sauteur undo.sauteur undo.appui reduce.survivant"
+    },
+    {
+      "probe": 3,
+      "reference": "reduce.survivant",
+      "change": "choose.sauteur jump.sauteur reset.depart reduce.survivant"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C05",
+    "C06",
+    "C09",
+    "C11",
+    "C13",
+    "C14",
+    "C17",
+    "C19",
+    "C21",
+    "C25",
+    "C28"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Les positions des terminaux et la géométrie interne contraignent ensemble la jonction",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Une translation correcte et le même nombre de terminaux suffiraient pour raccorder les pièces.",
+  "limit": "Les translations expriment les écarts relatifs dans une zone où leurs deux ordres sont testés. La croissance de la pièce modifie l’espacement requis et peut aussi créer une collision ailleurs.",
+  "entities": {
+    "piece": "participant",
+    "voisine": "participant",
+    "ports": "member",
+    "horizontal": "instrument",
+    "vertical": "instrument"
+  },
+  "initial": "ready.ports",
+  "hidden": "compatible.ports.voisine",
+  "objective": "linked.piece.voisine",
+  "laws": [
+    [
+      "shift.horizontal",
+      "",
+      "aligned.piece.horizontal"
+    ],
+    [
+      "shift.vertical",
+      "",
+      "aligned.piece.vertical"
+    ],
+    [
+      "reshape.piece",
+      "ready.ports",
+      "compatible.ports.voisine"
+    ],
+    [
+      "join.piece.voisine",
+      "aligned.piece.horizontal aligned.piece.vertical compatible.ports.voisine",
+      "linked.piece.voisine"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "compatible.ports.voisine"
+  },
+  "bindings": [
+    {
+      "probe": 3,
+      "reference": "reshape.piece shift.vertical shift.horizontal join.piece.voisine",
+      "change": "shift.vertical shift.horizontal join.piece.voisine"
+    },
+    {
+      "probe": 4,
+      "reference": "reshape.piece shift.vertical shift.horizontal join.piece.voisine",
+      "change": "reshape.piece shift.horizontal shift.vertical join.piece.voisine"
+    }
+  ],
+  "coherences": [
+    "C02",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C09",
+    "C11",
+    "C13",
+    "C21",
+    "C23",
+    "C24",
+    "C28"
+  ]
+}

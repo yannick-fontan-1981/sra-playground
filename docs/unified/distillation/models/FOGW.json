@@ -1,0 +1,82 @@
+{
+  "title": "Le point de rencontre ne suffit pas si l’autre participant n’est pas dans la bonne phase",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Il suffirait d’occuper le récepteur même pendant un passage décalé.",
+  "limit": "Les actions de délai sont des segments de trajectoire distincts qui couvrent un même changement de phase dans les variantes testées. L’occultation ne prouve pas l’identité du porteur en dehors de la fenêtre.",
+  "entities": {
+    "receveur": "actor",
+    "porteur": "participant",
+    "support": "destination",
+    "voie": "passage"
+  },
+  "initial": "at.receveur.support",
+  "hidden": "near.porteur",
+  "objective": "visited.support",
+  "laws": [
+    [
+      "delay.receveur",
+      "at.receveur.support",
+      "near.porteur"
+    ],
+    [
+      "detour.receveur.voie",
+      "at.receveur.support",
+      "near.porteur"
+    ],
+    [
+      "meet.porteur",
+      "near.porteur at.receveur.support",
+      "visited.support"
+    ],
+    [
+      "leave.receveur",
+      "at.receveur.support",
+      "!at.receveur.support"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "near.porteur"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "delay.receveur meet.porteur",
+      "change": "meet.porteur"
+    },
+    {
+      "probe": 2,
+      "reference": "delay.receveur meet.porteur",
+      "change": "detour.receveur.voie meet.porteur"
+    },
+    {
+      "probe": 3,
+      "reference": "detour.receveur.voie meet.porteur",
+      "change": "meet.porteur"
+    },
+    {
+      "probe": 4,
+      "reference": "delay.receveur meet.porteur leave.receveur",
+      "change": "leave.receveur delay.receveur meet.porteur"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C07",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C21",
+    "C23",
+    "C25",
+    "C26"
+  ]
+}

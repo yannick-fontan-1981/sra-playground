@@ -1,0 +1,78 @@
+{
+  "title": "Distinguer la rotation inverse qui renseigne et la compensation de son décalage",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Le premier essai inverse n’aurait aucune incidence sur le nombre de rotations suivantes.",
+  "limit": "Le décalage est relatif à la position de départ et la fin regroupe les rotations utiles. Une restitution physique par action inverse et une annulation hôte sont deux causes distinctes du même retour observé.",
+  "entities": {
+    "jeton": "member",
+    "anneau": "instrument",
+    "repere": "destination"
+  },
+  "initial": "ready.anneau",
+  "hidden": "offset.jeton",
+  "objective": "matches.jeton.repere",
+  "laws": [
+    [
+      "reverse.anneau",
+      "ready.anneau",
+      "offset.jeton"
+    ],
+    [
+      "forward.anneau",
+      "offset.jeton",
+      "!offset.jeton"
+    ],
+    [
+      "undo.anneau",
+      "offset.jeton",
+      "!offset.jeton"
+    ],
+    [
+      "finish.anneau",
+      "!offset.jeton",
+      "matches.jeton.repere"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "!offset.jeton"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "finish.anneau",
+      "change": "reverse.anneau finish.anneau"
+    },
+    {
+      "probe": 2,
+      "reference": "finish.anneau",
+      "change": "reverse.anneau forward.anneau finish.anneau"
+    },
+    {
+      "probe": 3,
+      "reference": "finish.anneau",
+      "change": "reverse.anneau undo.anneau finish.anneau"
+    }
+  ],
+  "coherences": [
+    "C02",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C11",
+    "C13",
+    "C17",
+    "C18",
+    "C21",
+    "C22",
+    "C23",
+    "C27"
+  ]
+}

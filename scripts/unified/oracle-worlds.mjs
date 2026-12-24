@@ -49,9 +49,18 @@ for(const file of files){
         evidence:src[arm].trajectory,distinct:prediction!==alternative});
     }
   }
-  const result=identify(revise(spec,contrast),samples);
+  const foilSpec=revise(spec,contrast);
+  const limited=identify(foilSpec,samples,{interference:false});
+  const result=identify(foilSpec,samples);
   const inverse={rule:contrast.rule,side:contrast.side,...(contrast.add?{remove:contrast.add}:{add:contrast.remove})};
-  const repair={status:result.status,tested:result.tested,possible:result.edits.length,includesOriginal:result.edits.some(x=>digest(x)===digest(inverse))};
+  const repair={status:result.status,tested:result.tested,possible:result.edits.length,includesOriginal:result.edits.some(x=>digest(x)===digest(inverse)),
+    limited:{possible:limited.edits.length,includesOriginal:limited.edits.some(x=>digest(x)===digest(inverse))}};
+  if(result.edits.length>1){
+    const viable=result.edits.map(edit=>compileWorld(revise(foilSpec,edit)));
+    const next=seek(viable,'separate',1024);
+    if(next.status==='found')repair.experiment={path:next.path,answers:new Set(next.results.map(v=>JSON.stringify(v))).size};
+    else repair.experiment={status:next.status};
+  }
   const ids=[...new Set(checks.map(t=>t.evidence))];
   const controls=checks.filter(t=>t.arm==='reference');
   const variants=checks.filter(t=>t.arm==='changed');
@@ -70,7 +79,8 @@ const metrics={studies:list.length,terms:sum(x=>x.terms),relations:sum(x=>x.rela
   clauses:sum(x=>x.clauses),edits:sum(x=>x.proposed),generatedRivals:sum(x=>x.synthetic),
   multiStepProbes:sum(x=>x.probe.path.length>1),commonPlans:sum(x=>Array.isArray(x.common)),
   variants:sum(x=>x.variants),consistent:sum(x=>x.matched),
-  repaired:sum(x=>x.repair.possible>0),originalRecovered:sum(x=>x.repair.includesOriginal),
+  simpleRepair:sum(x=>x.repair.limited.possible>0),simpleOriginal:sum(x=>x.repair.limited.includesOriginal),
+  moreTests:sum(x=>!!x.repair.experiment?.path),repaired:sum(x=>x.repair.possible>0),originalRecovered:sum(x=>x.repair.includesOriginal),
   uniqueWithinGrammar:sum(x=>x.repair.status==='single'),mainOnly:sum(x=>x.favored&&!x.opposed),rivalOnly:sum(x=>x.opposed&&!x.favored),
   mixed:sum(x=>x.opposed&&x.favored),undecided:sum(x=>!x.opposed&&!x.favored)};
 const target=folder+'worlds.json',report={metrics,cases};

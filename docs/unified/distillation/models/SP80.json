@@ -1,0 +1,75 @@
+{
+  "title": "Une émission infructueuse peut laisser les réglages disponibles pour une réparation locale",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Il faudrait annuler toute émission ratée avant de modifier encore un réglage.",
+  "limit": "La prochaine émission part après dissipation du premier signal. Des fronts encore présents ou une réserve irréversiblement débitée poseraient un autre problème de reprise.",
+  "entities": {
+    "relais": "instrument",
+    "coude": "instrument",
+    "signal": "participant",
+    "gauche": "destination",
+    "droite": "destination"
+  },
+  "initial": "ready.relais",
+  "hidden": "locked.relais",
+  "objective": "reached.gauche reached.droite",
+  "laws": [
+    [
+      "shift.coude",
+      "!locked.relais",
+      "aligned.coude"
+    ],
+    [
+      "emit.signal",
+      "!aligned.coude",
+      "missed.signal"
+    ],
+    [
+      "emit.signal",
+      "aligned.coude ready.relais",
+      "reached.gauche reached.droite"
+    ],
+    [
+      "undo.signal",
+      "missed.signal",
+      "!missed.signal !locked.relais"
+    ]
+  ],
+  "contrast": {
+    "rule": 1,
+    "side": "effect",
+    "add": "locked.relais"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "shift.coude emit.signal",
+      "change": "emit.signal"
+    },
+    {
+      "probe": 4,
+      "reference": "shift.coude emit.signal",
+      "change": "emit.signal shift.coude emit.signal"
+    },
+    {
+      "probe": 5,
+      "reference": "shift.coude emit.signal",
+      "change": "emit.signal undo.signal shift.coude emit.signal"
+    }
+  ],
+  "coherences": [
+    "C05",
+    "C07",
+    "C11",
+    "C13",
+    "C17",
+    "C21",
+    "C22",
+    "C23",
+    "C28"
+  ]
+}

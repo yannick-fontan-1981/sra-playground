@@ -1,0 +1,62 @@
+{
+  "title": "Un essai de programme peut déposer un point de reprise indispensable au suivant",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Toute exécution intermédiaire pourrait être ignorée une fois les instructions connues.",
+  "limit": "Conserver un point de reprise observable ne prouve pas que tous les autres attributs du corps ou tous les mots de l’éditeur survivent. Le cas où le danger restaure l’origine est laissé hors de cette projection.",
+  "entities": {
+    "amorce": "program",
+    "suite": "program",
+    "corps": "actor",
+    "depart": "site",
+    "reprise": "site",
+    "arrivee": "destination"
+  },
+  "initial": "at.corps.depart",
+  "hidden": "known.amorce",
+  "objective": "reached.arrivee",
+  "laws": [
+    [
+      "read.amorce",
+      "",
+      "known.amorce"
+    ],
+    [
+      "launch.amorce",
+      "at.corps.depart",
+      "!at.corps.depart at.corps.reprise"
+    ],
+    [
+      "launch.suite",
+      "at.corps.reprise",
+      "reached.arrivee"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "at.corps.reprise"
+  },
+  "bindings": [
+    {
+      "probe": 3,
+      "reference": "launch.amorce launch.suite",
+      "change": "launch.suite"
+    }
+  ],
+  "coherences": [
+    "C02",
+    "C05",
+    "C10",
+    "C11",
+    "C12",
+    "C14",
+    "C15",
+    "C17",
+    "C21",
+    "C27"
+  ]
+}

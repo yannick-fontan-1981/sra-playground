@@ -1,0 +1,82 @@
+{
+  "title": "La présence d’un tour supplémentaire et son influence locale se compensent parfois",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Attendre à distance aurait les mêmes conséquences qu’exercer une influence locale ou ne pas ajouter de tour.",
+  "limit": "Les deux corrections locales sont mises dans une classe commune pour cette fin de parcours. Le maintien dans la fenêtre n’autorise pas à supposer que d’autres délais soient également tolérés.",
+  "entities": {
+    "mobile": "participant",
+    "voisin": "participant",
+    "champ": "instrument",
+    "zone": "destination"
+  },
+  "initial": "aligned.mobile.zone aligned.voisin.zone",
+  "hidden": "drift.mobile",
+  "objective": "captured.mobile captured.voisin",
+  "laws": [
+    [
+      "wait.champ",
+      "",
+      "drift.mobile"
+    ],
+    [
+      "hold.champ",
+      "",
+      "!drift.mobile"
+    ],
+    [
+      "share.champ",
+      "",
+      "!drift.mobile"
+    ],
+    [
+      "finish.zone",
+      "aligned.mobile.zone !drift.mobile",
+      "captured.mobile"
+    ],
+    [
+      "finish.zone",
+      "aligned.voisin.zone",
+      "captured.voisin"
+    ]
+  ],
+  "contrast": {
+    "rule": 0,
+    "side": "effect",
+    "remove": "drift.mobile"
+  },
+  "bindings": [
+    {
+      "probe": 4,
+      "reference": "hold.champ finish.zone",
+      "change": "share.champ finish.zone"
+    },
+    {
+      "probe": 5,
+      "reference": "hold.champ finish.zone",
+      "change": "finish.zone"
+    },
+    {
+      "probe": 6,
+      "reference": "hold.champ finish.zone",
+      "change": "wait.champ finish.zone"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C04",
+    "C06",
+    "C07",
+    "C09",
+    "C11",
+    "C12",
+    "C19",
+    "C21",
+    "C23",
+    "C27"
+  ]
+}

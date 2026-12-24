@@ -1,0 +1,66 @@
+{
+  "title": "Deux tests satisfaits séparément ne suffisent pas à justifier un classement positif",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Une quantité correcte justifierait à elle seule une réponse positive.",
+  "limit": "Les tests sont des propriétés mesurées sur une proposition, sans modification de la suite examinée. Les exemples antérieurs n’imposent ni la quantité ni la symétrie dans une autre série.",
+  "entities": {
+    "sequence": "member",
+    "extremites": "marker",
+    "effectif": "indicator",
+    "classe": "reference"
+  },
+  "initial": "",
+  "hidden": "eligible.classe",
+  "objective": "accepted.sequence",
+  "laws": [
+    [
+      "measure.sequence",
+      "",
+      "matches.sequence.effectif"
+    ],
+    [
+      "compare.extremites",
+      "",
+      "equal.extremites"
+    ],
+    [
+      "classify.sequence",
+      "matches.sequence.effectif equal.extremites",
+      "eligible.classe"
+    ],
+    [
+      "submit.sequence",
+      "eligible.classe",
+      "accepted.sequence"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "equal.extremites"
+  },
+  "bindings": [
+    {
+      "probe": 3,
+      "reference": "measure.sequence compare.extremites classify.sequence submit.sequence",
+      "change": "measure.sequence classify.sequence submit.sequence"
+    },
+    {
+      "probe": 4,
+      "reference": "measure.sequence compare.extremites classify.sequence submit.sequence",
+      "change": "compare.extremites classify.sequence submit.sequence"
+    }
+  ],
+  "coherences": [
+    "C02",
+    "C03",
+    "C07",
+    "C13",
+    "C15",
+    "C23"
+  ]
+}

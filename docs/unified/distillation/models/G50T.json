@@ -1,0 +1,77 @@
+{
+  "title": "Un retour peut produire un collaborateur dont le calendrier dépend du trajet antérieur",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Le retour créerait toujours un soutien ponctuel à temps, même après un détour de l’enregistrement.",
+  "limit": "Le retard exprime ici un désaccord au seul instant de traversée comparé. Une attente plus longue ou un autre enregistrement peuvent rendre l’action de nouveau utile. Le retour interne n’est pas une annulation publique.",
+  "entities": {
+    "mobile": "actor",
+    "copie": "participant",
+    "trajet": "program",
+    "plaque": "support",
+    "porte": "passage"
+  },
+  "initial": "recording.trajet",
+  "hidden": "late.copie ready.plaque",
+  "objective": "crossed.porte",
+  "laws": [
+    [
+      "loop.mobile",
+      "recording.trajet",
+      "late.copie"
+    ],
+    [
+      "record.mobile.plaque",
+      "recording.trajet",
+      "contains.trajet.plaque"
+    ],
+    [
+      "restart.trajet",
+      "recording.trajet",
+      "!recording.trajet active.copie"
+    ],
+    [
+      "play.copie",
+      "active.copie contains.trajet.plaque !late.copie",
+      "ready.plaque"
+    ],
+    [
+      "cross.mobile.porte",
+      "ready.plaque",
+      "crossed.porte"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "!late.copie"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "record.mobile.plaque restart.trajet play.copie cross.mobile.porte",
+      "change": "restart.trajet play.copie cross.mobile.porte"
+    },
+    {
+      "probe": 2,
+      "reference": "record.mobile.plaque restart.trajet play.copie cross.mobile.porte",
+      "change": "loop.mobile record.mobile.plaque restart.trajet play.copie cross.mobile.porte"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C08",
+    "C09",
+    "C10",
+    "C12",
+    "C13",
+    "C21",
+    "C23",
+    "C24",
+    "C26",
+    "C28"
+  ]
+}

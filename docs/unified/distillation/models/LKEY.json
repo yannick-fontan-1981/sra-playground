@@ -1,0 +1,65 @@
+{
+  "title": "La conformité du profil permet une validation dont le reçu est distinct",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Un profil correct à son poste vaudrait validation automatique de la première demande.",
+  "limit": "La simulation distingue le dépôt du reçu et le transport du profil. Le calcul des hauteurs requises et des décalages entre rangées est condensé en une compatibilité locale.",
+  "entities": {
+    "profil": "member",
+    "autre": "member",
+    "premiere": "destination",
+    "seconde": "destination",
+    "registre": "indicator"
+  },
+  "initial": "matches.profil.premiere matches.autre.seconde",
+  "hidden": "holds.registre.premiere",
+  "objective": "accepted.seconde",
+  "laws": [
+    [
+      "check.profil",
+      "matches.profil.premiere",
+      "holds.registre.premiere"
+    ],
+    [
+      "move.profil",
+      "matches.profil.premiere",
+      "!matches.profil.premiere"
+    ],
+    [
+      "check.autre",
+      "matches.autre.seconde holds.registre.premiere",
+      "accepted.seconde"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "holds.registre.premiere"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "check.profil check.autre",
+      "change": "check.autre"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C06",
+    "C09",
+    "C10",
+    "C11",
+    "C14",
+    "C15",
+    "C17",
+    "C19",
+    "C20",
+    "C21",
+    "C23",
+    "C28"
+  ]
+}

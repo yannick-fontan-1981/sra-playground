@@ -1,0 +1,84 @@
+{
+  "title": "Affecter deux extrémités distinctes puis faire transiter une charge",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "La deuxième pose créerait une liaison même si elle remplace l’ouverture du premier canal.",
+  "limit": "L’épreuve porte sur la sélection et la conservation de deux liens. Le mouvement en sortie, le maintien par un poids et les pertes de vitesse ne sont pas identifiés par le premier montage.",
+  "entities": {
+    "canal": "instrument",
+    "autre": "instrument",
+    "entree": "site",
+    "sortie": "site",
+    "corps": "participant"
+  },
+  "initial": "selected.canal",
+  "hidden": "linked.entree.sortie",
+  "objective": "reached.corps.sortie",
+  "laws": [
+    [
+      "choose.canal",
+      "",
+      "selected.canal !selected.autre"
+    ],
+    [
+      "choose.autre",
+      "",
+      "!selected.canal selected.autre"
+    ],
+    [
+      "place.entree",
+      "selected.canal",
+      "at.canal.entree"
+    ],
+    [
+      "place.sortie",
+      "at.canal.entree selected.autre",
+      "linked.entree.sortie"
+    ],
+    [
+      "place.sortie",
+      "selected.canal",
+      "!at.canal.entree"
+    ],
+    [
+      "cross.corps",
+      "linked.entree.sortie",
+      "reached.corps.sortie"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "selected.autre"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "choose.canal place.entree choose.autre place.sortie cross.corps",
+      "change": "place.entree choose.autre place.sortie cross.corps"
+    },
+    {
+      "probe": 2,
+      "reference": "choose.canal place.entree choose.autre place.sortie cross.corps",
+      "change": "choose.canal place.entree place.sortie cross.corps"
+    }
+  ],
+  "coherences": [
+    "C05",
+    "C07",
+    "C08",
+    "C09",
+    "C13",
+    "C14",
+    "C19",
+    "C20",
+    "C21",
+    "C23",
+    "C25",
+    "C26"
+  ]
+}

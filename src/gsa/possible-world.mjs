@@ -119,7 +119,7 @@ export function revise(spec,{rule,side,remove,add}){
 // Generate simpler explanations and possible missing prerequisites from
 // the actual graph. Only diagnostic public observations can select one.
 // Test partial interventions as well as omissions. Never change the goal.
-export function* revisions(spec) {
+export function* revisions(spec,{interference=true}={}) {
   const w=compileWorld(spec);
   const cues=new Set(w.coherences);
   const condition=cues.intersection(new Set(['C05','C06','C07','C08','C09','C13','C14',
@@ -135,6 +135,21 @@ export function* revisions(spec) {
         // testing whether the missing phase writes the opposite value.
         if(w.rules.some(s=>s.op===r.op&&s.pre.includes(opposite(f))&&s.post.includes(f)))
           yield {rule,side:'effect',add:opposite(f)};
+      }
+    }
+    // Regress the next operation to its necessary conditions. It is
+    // possible for a previous intervention to make a condition false:
+    // e.g. using the last place, losing a support, or letting a timer run.
+    // This edit can invent an effect even if the preceding event was
+    // previously believed to leave the scene completely unchanged.
+    if(interference && ['C06','C10','C25','C27'].some(x=>cues.has(x))){
+      const protectedFacts=new Set(w.rules.filter(q=>q.op!==r.op).flatMap(q=>q.pre));
+      if(cues.has('C27')||cues.has('C10'))for(const t of w.goal)protectedFacts.add(t);
+      for(const f of protectedFacts){
+        if(r.post.some(g=>strip(f)===strip(g))||r.pre.includes(opposite(f)))continue;
+        if(r.pre.includes(f)&&w.rules.some(q=>q.op===r.op&&q.pre.includes(opposite(f))&&q.post.includes(f))
+          &&['C11','C17','C25'].some(x=>cues.has(x)))continue;
+        yield {rule,side:'effect',add:opposite(f)};
       }
     }
     if(!condition)continue;
@@ -182,7 +197,7 @@ export function explainWorld(spec,knowledge,scope,graph=new WorldGraph(scope,0,o
 // Infer repairs without seeing the proposed edit. A negative outcome alone
 // never proves a missing condition. All retained repairs must also reproduce
 // every positive example; contradictory simultaneous writes eliminate a model.
-export function identify(spec,samples) {
+export function identify(spec,samples,options) {
   const rows=samples.map(({steps,start,observed})=>{
     check(typeof observed==='boolean' && Array.isArray(steps),'Missing supervised observation');
     return {steps,start:start===undefined?undefined:new Set(start),observed};
@@ -203,7 +218,7 @@ export function identify(spec,samples) {
   if(explains(source))return {status:'compatible',tested:0,edits:[]};
   const edits=[];
   let tested=0;
-  for(const edit of revisions(spec)){
+  for(const edit of revisions(spec,options)){
     tested++;
     if(explains(compileWorld(revise(spec,edit))))edits.push(edit);
   }

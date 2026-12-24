@@ -1,0 +1,72 @@
+{
+  "title": "Un mouvement sans déplacement peut modifier la fenêtre de sortie",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Un arrêt au même endroit garantirait les mêmes possibilités de traversée.",
+  "limit": "La fenêtre libre résume un intervalle pendant lequel toute l’empreinte traverse. Le délai minimal et la périodicité ne sont pas inférés de ces seules omissions.",
+  "entities": {
+    "mobile": "actor",
+    "butee": "obstacle",
+    "patrouille": "competitor",
+    "couloir": "passage",
+    "siege": "destination"
+  },
+  "initial": "at.mobile.butee",
+  "hidden": "clear.couloir",
+  "objective": "reached.siege",
+  "laws": [
+    [
+      "loop.mobile",
+      "at.mobile.butee",
+      "clear.couloir"
+    ],
+    [
+      "wait.mobile.butee",
+      "at.mobile.butee",
+      "clear.couloir"
+    ],
+    [
+      "cross.mobile.couloir",
+      "clear.couloir",
+      "reached.siege !at.mobile.butee"
+    ],
+    [
+      "cross.mobile.couloir",
+      "!clear.couloir",
+      "near.patrouille.mobile"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "clear.couloir"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "loop.mobile cross.mobile.couloir",
+      "change": "cross.mobile.couloir"
+    },
+    {
+      "probe": 3,
+      "reference": "wait.mobile.butee cross.mobile.couloir",
+      "change": "cross.mobile.couloir"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C05",
+    "C07",
+    "C08",
+    "C11",
+    "C12",
+    "C21",
+    "C23",
+    "C25",
+    "C27"
+  ]
+}

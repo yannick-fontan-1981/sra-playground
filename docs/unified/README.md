@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U48l.** Le premier lot de vingt situations dispose de modèles exécutables. Les fichiers des enseignants restent hors du pilote. Étendre la modélisation aux autres scènes et mesurer la formation de modèles depuis les seules observations publiques.
+**Reprise U48m.** Cinquante situations modélisées dans le graphe commun. Distinguer la cohérence rétrospective sur les cas enseignés des prévisions nouvelles et de la construction autonome du modèle depuis des observations anonymes.
 
 ## Où s'arrête le programme initial
 
@@ -2098,3 +2098,20 @@ Dans [le moteur commun](../../src/gsa/possible-world.mjs), une entité joue un r
 Sur [LS19](distillation/models/LS19.json), la simulation invite à solliciter une station couverte sans en sortir. Après le treizième geste du deuxième niveau, une ou deux tentatives contre le mur ne changent aucun pixel et conduisent à l’échec avec le même suffixe. La sortie suivie du retour modifie dix-huit pixels du signe et deux de réserve. Le nombre de gestes est contrôlé, le temps interne reste incertain. Sur [HANO](distillation/models/HANO.json), tenter les deux transports directs sans tampon échoue. Ces trois vérifications supplémentaires portent le registre à 240 variantes pour 56 descriptions.
 
 **Portée de la preuve.** Les états et les projections des gestes en opérations ont été explicités après lecture des descriptions et, en général, des résultats. Les deux projections peuvent coïncider quand l’hypothèse est justement que la différence de chemin est sans effet. Leur accord est une vérification de cohérence, sans valeur de test aveugle ni de victoire autonome. Les projections n’entrent pas dans le pilote. Les scénarios réduisent les déplacements, les réglages ou les échanges en opérations de sens. Chaque fiche fixe la limite de cette réduction. Relancer `node scripts/unified/oracle-worlds.mjs` pour contrôler [les simulations et leurs liens aux essais](distillation/worlds.json).
+
+## U48m · Cinquante modèles causaux partiels
+
+[Registre des modèles](distillation/models) · [programmes, essais et diagnostics](distillation/worlds.json) · [corpus des interventions](distillation/trials.json)
+
+**Ce que le moteur exécute.** Au moins un sous-problème de chacun des cinquante premiers univers est exprimé par des entités qui jouent des rôles, des relations observables ou cachées, des opérations et un but. Par exemple [CAVA](distillation/models/CAVA.json) distingue deux acquisitions persistantes et l’ouverture. [PORT](distillation/models/PORT.json) distingue la visite déjà créditée d’une traversée encore utile. [KEYD](distillation/models/KEYD.json) produit un plan en cinq opérations qui inclut le dépôt temporaire puis la reprise de la possession différée. [G50T](distillation/models/G50T.json) modélise la création d’un collaborateur par un retour interne, avec le risque d’une arrivée trop tardive. [SP80](distillation/models/SP80.json) offre une réparation locale après émission et [LF52](distillation/models/LF52.json) distingue le coût de deux annulations de celui d’un redémarrage.
+
+**Mesure arrêtée à cinquante.** Le moteur calcule des programmes dans les cinquante abstractions. Il faut plusieurs opérations pour départager les deux hypothèses initiales dans 32 cas. Les 241 clauses portent sur 255 propositions locales, dont 52 cachées. Les 123 variations traduites en opérations sont compatibles avec les résultats natifs déjà connus. Il s’agit de reconstructions explicatives par l’enseignant. Elles ne sont ni une extraction des pixels par le pilote ni un test de découverte.
+
+**Invention à partir d’une cohérence.** Une première grammaire ne trouvait aucune réparation pour [KLOT](distillation/models/KLOT.json) et [SU15](distillation/models/SU15.json). Une sélection peut épuiser la marge malgré la stabilité de l’image. Une attente peut laisser dériver un objet. Pour C06, C10, C25 ou C27, on remonte des prérequis d’une opération à une intervention antérieure qui pourrait leur nuire. Un geste qui semblait sans influence peut ainsi acquérir un effet proposé, contrôlable et retirable. L’extension sert aussi à expliquer la perte d’un support sur [DC22](distillation/models/DC22.json) et l’écrasement d’un détail sur [CD82](distillation/models/CD82.json).
+
+| Correction à partir du modèle concurrent | Sans interférence | Avec interférence |
+|---|---:|---:|
+| Au moins une correction compatible avec les deux branches | 48 | 50 |
+| Mécanisme proposé par l’enseignant retrouvé parmi les corrections | 46 | 50 |
+
+Avec la grammaire élargie, 12 corrections sont uniques sous la restriction à une seule édition. Pour 32 des 38 ambigüités, une nouvelle suite d’interventions pourrait départager au moins deux explications dans le modèle. Les autres ne se distinguent pas avec les observables et les opérations de l’abstraction. Ces expériences calculées ne sont pas des replays natifs. La comparaison porte sur le corpus qui a motivé l’extension. Elle ne mesure pas encore son transfert.

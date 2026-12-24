@@ -1,0 +1,78 @@
+{
+  "title": "Une possession inutile maintenant doit parfois rester récupérable",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Le premier verrou ouvrirait aussi le dernier accès sans reprise de la clé différée.",
+  "limit": "L’intermédiaire consomme sa clé, un emplacement seulement est disponible. Une clé réutilisable ou une capacité supérieure change le meilleur calendrier.",
+  "entities": {
+    "mobile": "actor",
+    "longue": "resource",
+    "courte": "resource",
+    "depot": "support",
+    "proche": "passage",
+    "loin": "passage"
+  },
+  "initial": "holds.mobile.longue",
+  "hidden": "free.mobile",
+  "objective": "open.proche open.loin",
+  "laws": [
+    [
+      "store.mobile.longue",
+      "holds.mobile.longue",
+      "!holds.mobile.longue at.longue.depot free.mobile"
+    ],
+    [
+      "take.mobile.courte",
+      "free.mobile !spent.courte",
+      "!free.mobile holds.mobile.courte"
+    ],
+    [
+      "enter.mobile.proche",
+      "holds.mobile.courte",
+      "!holds.mobile.courte spent.courte open.proche free.mobile"
+    ],
+    [
+      "recover.mobile.longue",
+      "at.longue.depot free.mobile",
+      "!at.longue.depot !free.mobile holds.mobile.longue"
+    ],
+    [
+      "enter.mobile.loin",
+      "open.proche holds.mobile.longue",
+      "open.loin"
+    ]
+  ],
+  "contrast": {
+    "rule": 4,
+    "side": "condition",
+    "remove": "holds.mobile.longue"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "store.mobile.longue take.mobile.courte enter.mobile.proche recover.mobile.longue enter.mobile.loin",
+      "change": "take.mobile.courte enter.mobile.proche recover.mobile.longue enter.mobile.loin"
+    },
+    {
+      "probe": 3,
+      "reference": "store.mobile.longue take.mobile.courte enter.mobile.proche recover.mobile.longue enter.mobile.loin",
+      "change": "store.mobile.longue take.mobile.courte enter.mobile.proche enter.mobile.loin"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C04",
+    "C06",
+    "C10",
+    "C13",
+    "C20",
+    "C21",
+    "C24",
+    "C25",
+    "C28"
+  ]
+}

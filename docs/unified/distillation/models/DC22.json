@@ -1,0 +1,80 @@
+{
+  "title": "Le support du pivot doit rester sous le corps pendant la transformation",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Une reconfiguration avant le pivot pourrait laisser le même trajet praticable.",
+  "limit": "La présence du porteur au centre est traitée comme une garantie locale. La tenue d’une plateforme exige une autre relation de prise, distincte du simple maintien d’un sol.",
+  "entities": {
+    "corps": "actor",
+    "pivot": "support",
+    "appui": "support",
+    "axe": "instrument",
+    "bras": "instrument",
+    "rive": "destination"
+  },
+  "initial": "safe.appui",
+  "hidden": "supported.corps",
+  "objective": "reached.rive",
+  "laws": [
+    [
+      "advance.corps",
+      "safe.appui",
+      "at.corps.pivot supported.corps"
+    ],
+    [
+      "turn.axe",
+      "!at.corps.pivot",
+      "!safe.appui"
+    ],
+    [
+      "turn.axe",
+      "",
+      "ready.axe"
+    ],
+    [
+      "turn.bras",
+      "",
+      "ready.bras"
+    ],
+    [
+      "cross.corps",
+      "supported.corps ready.axe ready.bras",
+      "reached.rive"
+    ]
+  ],
+  "contrast": {
+    "rule": 1,
+    "side": "effect",
+    "remove": "!safe.appui"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "advance.corps turn.axe turn.bras cross.corps",
+      "change": "turn.axe advance.corps turn.bras cross.corps"
+    },
+    {
+      "probe": 2,
+      "reference": "advance.corps turn.axe turn.bras cross.corps",
+      "change": "advance.corps turn.bras turn.axe cross.corps"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C05",
+    "C06",
+    "C08",
+    "C09",
+    "C10",
+    "C12",
+    "C13",
+    "C21",
+    "C25",
+    "C26",
+    "C27"
+  ]
+}

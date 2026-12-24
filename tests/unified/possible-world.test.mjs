@@ -70,3 +70,27 @@ test('unbound, contradictory and unrelated edits fail closed',()=>{
   assert.throws(()=>x.next(x.start,'prime.pad'),/conflict/);
   assert.throws(()=>x.next(x.start,'other.pad'),/Unknown/);
 });
+
+test('an eroded prerequisite can be proposed even after a seemingly inert operation',()=>{
+  const spec={...model,coherences:['C06','C21','C27'],hidden:'spent.pad',initial:'',
+    laws:[['arm.pad','','ready.pad'],['touch.pad','ready.pad',''],
+      ['try.gate','ready.pad !spent.pad','open.gate']]};
+  const rows=[
+    {steps:['arm.pad','try.gate'],observed:true},
+    {steps:['arm.pad','touch.pad','arm.pad','try.gate'],observed:false},
+    {steps:['touch.pad','arm.pad','try.gate'],observed:true},
+  ];
+  const found=identify(spec,rows);
+  assert(found.edits.some(x=>x.rule===1&&x.side==='effect'&&x.add==='spent.pad'));
+  assert.equal(identify(spec,rows,{interference:false}).status,'unexplained');
+  assert.equal(identify({...spec,coherences:['C21']},rows).status,'unexplained');
+});
+
+test('the joint search retains independently useful goals and does not mix branches',()=>{
+  const other=compileWorld({...model,laws:[
+    ['prime.pad','charged.load','!charged.load !open.gate'],['try.gate','charged.load','open.gate']]});
+  const w=compileWorld(model);
+  assert.equal(seek([w,other]).status,'impossible');
+  assert.deepEqual(seek([other]).path,['try.gate']);
+  assert.deepEqual(seek([w]).path,['prime.pad','try.gate']);
+});

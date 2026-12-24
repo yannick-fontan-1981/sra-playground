@@ -1,0 +1,95 @@
+{
+  "title": "Deux changements de polarité compensent la perte provisoire d’un centrage partagé",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Le centrage de la première chambre suffirait sans rétablir l’équilibre de sa voisine.",
+  "limit": "Les forces et le sens sont ramenés à deux contributions requises. La relaxation réelle doit encore être suivie si les positions finales peuvent dépendre de l’ordre.",
+  "entities": {
+    "premier": "instrument",
+    "second": "instrument",
+    "cadre": "destination",
+    "voisin": "destination"
+  },
+  "initial": "",
+  "hidden": "active.premier active.second",
+  "objective": "centered.cadre centered.voisin",
+  "laws": [
+    [
+      "turn.premier",
+      "!active.premier",
+      "active.premier"
+    ],
+    [
+      "turn.premier",
+      "active.premier",
+      "!active.premier"
+    ],
+    [
+      "turn.second",
+      "!active.second",
+      "active.second"
+    ],
+    [
+      "turn.second",
+      "active.second",
+      "!active.second"
+    ],
+    [
+      "settle.cadre",
+      "active.premier",
+      "centered.cadre"
+    ],
+    [
+      "settle.cadre",
+      "active.premier active.second",
+      "centered.voisin"
+    ],
+    [
+      "turn.premier",
+      "",
+      "!centered.cadre !centered.voisin"
+    ],
+    [
+      "turn.second",
+      "",
+      "!centered.voisin"
+    ]
+  ],
+  "contrast": {
+    "rule": 5,
+    "side": "condition",
+    "remove": "active.second"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "turn.premier turn.second settle.cadre",
+      "change": "turn.premier turn.premier turn.premier turn.second settle.cadre"
+    },
+    {
+      "probe": 2,
+      "reference": "turn.premier turn.second settle.cadre",
+      "change": "turn.premier settle.cadre"
+    },
+    {
+      "probe": 3,
+      "reference": "turn.premier turn.second settle.cadre",
+      "change": "turn.second turn.premier settle.cadre"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C07",
+    "C11",
+    "C13",
+    "C16",
+    "C17",
+    "C18",
+    "C22",
+    "C23",
+    "C27"
+  ]
+}

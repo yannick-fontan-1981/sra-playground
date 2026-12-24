@@ -1,0 +1,75 @@
+{
+  "title": "Des constructions indépendantes deviennent une protection conjointe pendant la dérive",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "La traversée elle-même protégerait le corps sans plafond intermédiaire.",
+  "limit": "Le départ n’est lancé qu’après la préparation. Chaque appui représente une zone distincte de la trajectoire future et le changement de vue est regroupé dans la traversée.",
+  "entities": {
+    "corps": "actor",
+    "amont": "support",
+    "milieu": "support",
+    "aval": "support",
+    "couloir": "passage",
+    "issue": "destination"
+  },
+  "initial": "",
+  "hidden": "safe.couloir",
+  "objective": "reached.issue",
+  "laws": [
+    [
+      "build.amont",
+      "",
+      "fixed.amont"
+    ],
+    [
+      "build.milieu",
+      "",
+      "fixed.milieu"
+    ],
+    [
+      "build.aval",
+      "",
+      "fixed.aval"
+    ],
+    [
+      "assess.couloir",
+      "fixed.amont fixed.milieu fixed.aval",
+      "safe.couloir"
+    ],
+    [
+      "launch.corps",
+      "safe.couloir",
+      "reached.issue"
+    ]
+  ],
+  "contrast": {
+    "rule": 4,
+    "side": "condition",
+    "remove": "safe.couloir"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "build.amont build.milieu build.aval assess.couloir launch.corps",
+      "change": "assess.couloir launch.corps"
+    },
+    {
+      "probe": 2,
+      "reference": "build.amont build.milieu build.aval assess.couloir launch.corps",
+      "change": "build.aval build.milieu build.amont assess.couloir launch.corps"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C05",
+    "C09",
+    "C10",
+    "C13",
+    "C21",
+    "C23",
+    "C28"
+  ]
+}
