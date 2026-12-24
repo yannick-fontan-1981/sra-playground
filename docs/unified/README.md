@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U52.** Brancher la révision sur des alternatives de trajet et vérifier quelles innovations sont utilisées dans les scènes suivantes.
+**Reprise U53.** Éprouver la récursion hors du jeu de développement, retirer les changements de méthode et rejouer le panel avec le pilote evolving.
 
 ## Critères
 
@@ -644,3 +644,11 @@ Le module historique [method-learning](../../src/gsa/method-learning.mjs) raffin
 L’agent journalise la prédiction de chaque concurrent avant le retour. Une modification candidate doit d’abord corriger une erreur sans sacrifier les exemples déjà expliqués. Elle reste ensuite silencieuse jusqu’à ce qu’elle anticipe une réponse que son parent manque dans une scène distincte. L’ordre des champs départage les ex æquo sur le score d’entraînement et leurs identifiants restent visibles. Une réussite du parent sur une erreur du descendant rétablit le parent. Un autre descendant peut être engendré à partir d’une méthode déjà apprise. La restauration modifie la procédure et préserve les observations.
 
 Les [tests de généalogie](../../tests/unified/method-study.test.mjs) vérifient deux générations, le retour au parent et à la racine, la séparation des scènes, les observations absentes et les erreurs de chronologie. Ces essais sur petits tableaux n’établissent encore aucun gain dans les jeux.
+
+## U53 · Apprendre d’où commencer une recherche de trajet
+
+Le [lecteur de compartiments](../../src/gsa/chambers.mjs) repère les insertions symétriques dans des cloisons et en déduit deux côtés, les régions connexes et les participants. Un flanc peut être en partie occulté. La [stratégie de rencontre](../../src/gsa/encounters.mjs) considère les interactions entre groupes de taille compatible, la croissance d’une nouvelle forme, la mise en relation de plusieurs groupes en cours de transformation et le rapprochement avec une forme singulière. C’est une famille de stratégies conçue pour l’étude des interactions entre groupes. Les déplacements des individus et les conditions exactes d’une transformation restent incertains.
+
+La [révision en ligne](../../src/gsa/meetings.mjs) modifie la racine de la recherche parmi les compartiments déjà reliés. Le premier calcul compte seulement les ouvertures restantes. Les procédures concurrentes classent les emplacements par des propriétés mesurées avant le choix. Un crédit consécutif à l’ouverture d’un passage vers la cible supposée étiquette le côté de départ de ce passage. Cette étiquette ne prouve ni l’identité du participant arrivé ni la cause de la victoire.
+
+Premier essai autonome sur UPST. Le classement révisé résout six niveaux en 56 gestes, contre quatre pour la recherche sans changement de racine. Aux deux premières arrivées, le classement par taille maximale d’une forme apparue depuis le début de la scène se trouve à égalité avec deux autres critères. L’ordre des champs départage les trois candidats. Les variantes fixes par taille et masse reproduisent les mêmes décisions. Il faut donc séparer deux questions. Le changement de racine aide-t-il le pilote dans ce jeu ? La capacité de révision apporte-t-elle une amélioration face à un critère fixe lorsque les régularités à découvrir diffèrent ?

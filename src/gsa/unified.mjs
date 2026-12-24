@@ -19,7 +19,15 @@ export function configuration(mode) {
   const repaired={...diagnostic,repairContacts:true,adaptFaces:true,prepareContacts:true};
   const revised={...repaired,reviewRoles:true,carry:true,relocate:true,byRole:true,invalidate:true};
   const distilled={...revised,distill:true,completeMark:true,retainMixtures:true,contrastMixtures:true};
+  const evolving={...distilled,departure:'learn'};
   const presets = {
+    evolving,
+    staticorigin:{...distilled,departure:'unweighted'},
+    rawextent:{...distilled,departure:'largest'},
+    rawmass:{...distilled,departure:'mass'},
+    rawcount:{...distilled,departure:'population'},
+    rawemergence:{...distilled,departure:'emergence'},
+    firstedit:{...evolving,editDepth:1},
     distilled,
     nohint:{...distilled,teachers:['human','llm']},
     noassembly:{...distilled,teachers:['sic','llm']},
