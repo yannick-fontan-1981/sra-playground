@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U32h.** Deux effets doivent rester distincts. Un changement perceptible ne prouve pas un déplacement conforme. Qualification autonome de la version f14bf4cb4 en cours. Vue combinée U59r et comparaison des déplacements U59j vérifiées.
+**Reprise U32h.** Projection des interventions mesurée face à la dernière réponse et à la majorité des mouvements. Protocole d'essai des conditions de déplacement fixé avant les nouveaux essais. Qualification autonome de f14bf4cb4 en cours.
 
 ## Où s'arrête le programme initial
 
@@ -1729,3 +1729,15 @@ node --max-old-space-size=3584 scripts/unified/movement-audit.mjs U59j ../u-lab/
 Avec [rotation et recoloration](evidence/U59r-combined.json), les [138 parties](evidence/U59r-combined-runs.json.gz) donnent 52 jeux, 387 niveaux et 14 446 [gestes rejoués](evidence/U59r-combined-replay.json.gz), pour 4 679,480 secondes CPU. Par rapport à U59j dans la même vue, seul le chemin d’ETAG change. Il passe de zéro à six niveaux, de 80 à 286 gestes. Les [contrôles indépendants](evidence/U59r-replication.json) d’ETAG reproduisent les trajectoires physiques et les journaux de la campagne, en natif et sous transformation, lors d’une exécution distincte. Les deux révisions de code sont enregistrées dans cette preuve.
 
 Par rapport au natif de U59r, 59 chemins physiques restent identiques. AR25, SWCH et EVAS perdent chacun un niveau, TU93, TRIA, DICO et SPOR en gagnent chacun un. Le total sous transformation masque donc trois reculs locaux.
+
+### U32h · Témoin de fréquence du mouvement et protocole suivant de U32–35
+
+Pour les 88 cas précédents, la [reconstitution chronologique](../../scripts/unified/condition-trials.mjs) obtient 73 réponses exactes pour la majorité des déplacements de la piste sous la même commande et 74 en répétant son dernier résultat, face aux 82 accords de la condition sur l’image. Ce résultat est rétrospectif sur les cas couverts par cette condition, avec une sélection strictement antérieure au retour pour la piste. Il ne permet pas de calculer l’utilité d’une révision des gestes.
+
+Le [jeu de mesures](evidence/U59j-condition-trials.json.gz) plus large comprend 5 031 propositions avec une seule piste admissible, une loi connue pour cette commande et au moins une des trois attentes de répétition, dépendance au contexte ou compatibilité. Une situation apparaît une seule fois avec priorité à C11 puis C24 puis C15. Il y a 4 778 déplacements vérifiables et 253 absences de verdict. Les témoins directs réussissent respectivement 4 500 et 4 531 déplacements. Les décomptes antérieurs du vecteur incluent la preuve initiale du mouvement et toutes les observations antérieures de cette loi, même en dehors des cas retenus. Les retours sont séparés des prémisses. Les mesures pivotées et les verdicts restent chez l’évaluateur.
+
+**Décision avant essai.** Réouvrir U32–35 sur le lien entre une condition et l’effet qu’elle explique. Une attente de répétition C11 ou une question de dépendance au contexte C24 peut susciter une recherche de condition sur un déplacement déjà modélisé. Le seul accord C15 n’y suffit pas. Une règle doit expliquer deux observations de signes opposés de la même loi. Conserver les explications minimales concurrentes qui satisfont les preuves, s’abstenir en cas de désaccord, contrôler séparément la composition de deux conditions et l’application à un autre mouvement du même objet. Annoncer la conformité au vecteur avant de lire le retour. Mesurer sur toutes les pistes observables le résultat contre la dernière observation et la majorité, avec repli sur le même témoin en cas d’abstention. Inclure les trois rotations de contrôle et isoler les six jeux de développement. L’historique U59j sert au développement du modèle. Une vérification de reproduction sur les mêmes trajectoires, même avec un autre logiciel, ne représente pas un test sur des univers inconnus.
+
+```sh
+node --max-old-space-size=3584 scripts/unified/condition-trials.mjs U59j ../u-lab/ground-tape
+```
