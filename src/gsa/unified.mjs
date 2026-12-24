@@ -53,6 +53,8 @@ export function configuration(mode) {
     probecontext:{...experiment({retest:true}),paired:true},
     probefeature:{...experiment({indirect:true}),paired:true},
     conditionalprobe:{...experiment({indirect:true,retest:true}),paired:true},
+    relationalinvention:{...experiment({indirect:true,retest:true}),paired:true,refine:'relations'},
+    grounded:{...experiment({indirect:true,retest:true}),paired:true,refine:'graph'},
     noaccesslogic:experiment({abduction:false,propagation:false}),
     noconsequence:experiment({propagation:false}),
     noabduction:experiment({abduction:false}),

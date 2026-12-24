@@ -13,14 +13,14 @@ const units = [
   ['visits', 'depth'],
   ['link', 'previousLink'],
 ];
-export function grammar(rows, typed = true) {
+export function grammar(rows, typed = true, dimensions = units) {
   const fields = [...new Set(rows.flatMap((r) => Object.keys(r)))].sort();
   return fields.flatMap((left) => {
     const values = [...new Set(rows.map((m) => m[left]).filter(Number.isFinite))].sort((a, b) => a - b);
     if (values.length < 2) return [];
     return [
       ...values.slice(0, -1),
-      ...fields.filter((r) => r !== left && (!typed || units.some((g) => g.includes(left) && g.includes(r)))),
+      ...fields.filter((r) => r !== left && (!typed || dimensions.some((g) => g.includes(left) && g.includes(r)))),
     ].map((right) => ({ left, right }));
   });
 }
