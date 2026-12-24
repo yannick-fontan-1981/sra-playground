@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U45.** Recalculer les quatre bras à horizon élargi sur un code figé. Garder la comparaison séparée du panel. U46 doit appliquer un diagnostic de contraintes aux tâches de livraison et U47 les vérifier à budget constant.
+**Reprise U45.** U46 doit maintenant vérifier les représentations dépendant du rôle et l’invalidation des plans périmés. Comparer les départs, la chronologie et les coûts réels dans U47.
 
 ## Critères
 
@@ -558,3 +558,16 @@ Le [calcul des engagements](../../src/gsa/engagement.mjs) compare les contacts e
 La recherche sépare les chemins libres des mouvements sous charge. Elle s’arrête aux engagements nécessaires, aux changements d’outil et aux destinations, avec une variante qui admet un détour. Chaque raccourci trouvé est rejoué geste par geste dans le modèle avant la première proposition. Une prévision de changement d’outil est confrontée à l’observation suivante. Une contradiction explicite retire la route. Les diagnostics d’horizon n’autorisent aucun dépassement de budget. Cette recherche bornée reste incomplète et une absence de trajet ne prouve pas l’impossibilité du problème.
 
 Le [protocole de stress](../../scripts/unified/horizon.mjs) attribue à chaque niveau un quart de gestes supplémentaires dans **une expérience séparée**. Les contrôles officiels restent inchangés. Le premier essai autonome sur HDL3 à ce plafond atteint 7/8 en 531 gestes. Le sixième niveau en consomme 87, le suivant 80. Les deux positions opposées ont des témoins, et les deux passages ont lieu au terme prévu. Au plafond officiel le premier trajet est irrecevable et le score de référence demeure 5/8.
+
+### U45 · Résultat du contrôle à plafond distinct
+
+Les [quatre configurations autonomes](evidence/U45-extended.json) de la version `069cf8a6b` partent du même premier écran, avec 100 gestes par niveau au lieu de 80 et sans donneur externe. Les [parties brutes](evidence/U45-extended.json.gz) sont archivées à part et les 1 718 gestes contrôlés par `node scripts/unified/horizon.mjs`. La colonne `excess` mesure tous les gestes au-delà du plafond ordinaire, y compris sur les scènes non terminées.
+
+| Révision de la forme | Recherche des engagements | Niveaux | Gestes totaux | Coût du passage supplémentaire |
+|---|---|---:|---:|---|
+| Non | Non | 5 | 364 | — |
+| Non | Oui | 5 | 364 | — |
+| Oui | Non | 6 | 459 | 95 |
+| Oui | Oui | 7 | 531 | 87 puis 80 |
+
+Les cinq premiers niveaux consomment respectivement 29, 54, 50, 57 et 74 gestes pour les quatre bras. L’interaction atteint +1 niveau. L’écart de +72 gestes totaux comprend l’accès à une scène supplémentaire. Les deux corrections conjointes économisent huit gestes sur le sixième niveau. Aucune victoire entière supplémentaire. À budget ordinaire, les 1 225 gestes d’HDL3, DIMS, DIM2 à DIM6 et HDDM sont strictement identiques à U43 dans le contrôle de développement. L’ambiguïté perceptive corrigée ne suffit donc pas à améliorer le panel.
