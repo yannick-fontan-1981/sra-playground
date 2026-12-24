@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59d.** Clore les 138 acquisitions U59a et lancer les 32 essais U59b. Les scènes construites U59d recevront leurs graines du commit qui fige la banque. Vérifier séparément les témoins visuels et de coopération.
+**Reprise U59b.** Utiliser le SHA de ce premier registre comme graine et version figée de la qualification externe U59d. Rejouer les 32 essais de U59b. Mesurer séparément la réacquisition des relations et des effets.
 
 ## Critères
 
@@ -1076,3 +1076,13 @@ Les transformations de l’interface ne mettent pas à l’épreuve une nouvelle
 **Protocole avant mesure.** Quatre scènes avec la graine `development` pour le développement, exclues de la qualification. Le premier essai sans banque atteint son but en 23 gestes, minimum indépendant. Les [tests](../../tests/unified/new-surfaces.test.mjs) vérifient la conservation des objets, les barrières, les quatre retours pour une même intervention et la reproduction du tirage. Figer les 24 nouvelles dispositions en prenant comme graine le SHA complet du premier commit contenant `U59b-register.json`. Contrôler les doublons de géométrie et les signatures d’ouverture. Tester les 96 situations avec la banque vide et avec la seule banque de contacts acquis sur le panel, sans réentraînement sur les variantes. Le [protocole d’exécution](../../scripts/unified/outside.mjs) relance le même processus anonyme et vérifie que deux histoires visibles identiques conduisent aux mêmes gestes jusqu’à leur première différence. Les budgets, les observations publiques et les commandes sont vérifiés au rejeu. Les variantes d’une disposition sont corrélées.
 
 Reproduire avec `node scripts/unified/outside.mjs --run ../externe SHA 24 2 coupledtrace`, puis `node scripts/unified/outside.mjs --write ../externe U59d-outside`. Aucun résultat sur cette série ne servira à modifier le pilote évalué.
+
+### U59a · Acquisition des preuves sans banques antérieures
+
+Les [138 parties](evidence/U59a-native.json) de `2d68d8645` terminent **47 jeux et 355 niveaux**, [14 213 gestes](evidence/U59a-native-runs.json.gz) [rejoués intégralement](evidence/U59a-native-replay.json.gz), durée cumulée 3 721,242 s et CPU 4 019,518 s. Les 46 contrats de décision et 56 sur tout le cycle proviennent du comptage d’exécutions. Le [bilan des journaux](evidence/U59a-learning.json) distingue 30 358 hypothèses locales dont 8 223 étayées, 6 232 réfutées, 682 contestées et 15 221 ouvertes. Les 58 089 justifications et 392 réemplois de preuves antérieures au niveau sur 42 jeux ne sont pas des compétences supplémentaires. Les [reçus sources](evidence/U59a-learning-receipts.json.gz) ne contiennent aucune recommandation de professeur.
+
+Le retrait des banques conserve les onze nouveaux succès natifs par rapport au socle combiné. Il perd cependant quatre jeux (SKBN, SEQN, GRAV et THER) et quatre niveaux sur d’autres jeux. Ce bras est donc réservé à l’acquisition. Face à U57e, l’écart de −25 niveaux se répartit sur les huit jeux identifiés précédemment. Les versions diffèrent aussi par la perception et l’observateur, ce qui impose des retraits appariés avant toute attribution.
+
+Le [registre des expériences](evidence/U59a-experiences.json) comprend 52 annonces avant contact sur dix jeux. Le contrôle de l’identité et de la géométrie conserve 31 déplacements conjoints et écarte 14 refus, 3 pertes d’identité et 4 résultats indéterminés. SS06 et SS07 en fournissent onze chacun. Neuf proviennent de parties incomplètes, trois de SS10, quatre de SS11 et deux de SS22. Tous les donneurs appartiennent au même groupe d’exclusion. La diversité de ces exemples ne démontre donc pas un accord entre groupes sources indépendants.
+
+Les [cinq bibliothèques](evidence/U59b-register.json) contiennent ces 31 exemples pour 113 destinataires éligibles, zéro pour les 25 autres. Pour les quatre groupes autorisés, la sélection minimale associe les gestes 76 de SS06 et 202 de SS07. Aucun résultat de SKBN n’a servi à ce choix. Vérifier avec `node scripts/unified/learning-audit.mjs --verify U59a-native U59a-learning U57e-native`, `node scripts/unified/observations.mjs` et `node scripts/unified/experience-bank.mjs`.
