@@ -1,0 +1,70 @@
+{
+  "title": "Le réglage n’a de sens que relativement à l’objet sélectionné et à la valeur précédente",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Le levier s’appliquerait au mobile pertinent sans qu’une sélection soit nécessaire.",
+  "limit": "Deux réglages indépendants sont représentés dans leur domaine non saturé. Le passage par un bord ou une occultation pourrait rendre la permutation indécidable à partir des seuls pixels.",
+  "entities": {
+    "cube": "member",
+    "horizontal": "instrument",
+    "vertical": "instrument"
+  },
+  "initial": "",
+  "hidden": "selected.cube",
+  "objective": "aligned.cube.horizontal aligned.cube.vertical",
+  "laws": [
+    [
+      "select.cube",
+      "",
+      "selected.cube"
+    ],
+    [
+      "set.horizontal",
+      "selected.cube !active.horizontal",
+      "active.horizontal aligned.cube.horizontal"
+    ],
+    [
+      "set.vertical",
+      "selected.cube !active.vertical",
+      "active.vertical aligned.cube.vertical"
+    ]
+  ],
+  "contrast": {
+    "rule": 1,
+    "side": "condition",
+    "remove": "selected.cube"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "select.cube set.horizontal set.vertical",
+      "change": "select.cube set.horizontal set.horizontal set.vertical"
+    },
+    {
+      "probe": 2,
+      "reference": "select.cube set.horizontal set.vertical",
+      "change": "select.cube set.vertical set.horizontal"
+    },
+    {
+      "probe": 3,
+      "reference": "select.cube set.horizontal",
+      "change": "set.horizontal",
+      "start": "aligned.cube.vertical"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C11",
+    "C13",
+    "C20",
+    "C24",
+    "C28"
+  ]
+}

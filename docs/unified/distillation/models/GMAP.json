@@ -1,0 +1,78 @@
+{
+  "title": "Distinguer l’acquisition, la conversion en permission et la mémoire du passage",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Le retour à la salle activerait le passage sans aucune acquisition précédente.",
+  "limit": "La gravure représente une information, la permission représente une propriété du monde. La réouverture d’une autre porte ou une mort peuvent invalider une partie seulement de ces états.",
+  "entities": {
+    "mobile": "actor",
+    "cle": "resource",
+    "porte": "passage",
+    "gravure": "display",
+    "sortie": "destination"
+  },
+  "initial": "visible.gravure",
+  "hidden": "known.gravure",
+  "objective": "reached.sortie",
+  "laws": [
+    [
+      "read.gravure",
+      "visible.gravure",
+      "known.gravure"
+    ],
+    [
+      "collect.mobile.cle",
+      "!spent.cle",
+      "holds.mobile.cle spent.cle"
+    ],
+    [
+      "return.mobile.porte",
+      "holds.mobile.cle",
+      "open.porte !holds.mobile.cle"
+    ],
+    [
+      "cross.mobile.porte",
+      "open.porte",
+      "reached.sortie"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "holds.mobile.cle"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "collect.mobile.cle return.mobile.porte cross.mobile.porte",
+      "change": "collect.mobile.cle return.mobile.porte read.gravure return.mobile.porte cross.mobile.porte"
+    },
+    {
+      "probe": 2,
+      "reference": "collect.mobile.cle return.mobile.porte cross.mobile.porte",
+      "change": "cross.mobile.porte collect.mobile.cle return.mobile.porte cross.mobile.porte"
+    },
+    {
+      "probe": 4,
+      "reference": "collect.mobile.cle return.mobile.porte cross.mobile.porte",
+      "change": "return.mobile.porte cross.mobile.porte"
+    }
+  ],
+  "coherences": [
+    "C05",
+    "C09",
+    "C10",
+    "C11",
+    "C13",
+    "C17",
+    "C21",
+    "C23",
+    "C24",
+    "C26",
+    "C28"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Une extension commune exige aussi le dégagement du récepteur éloigné",
+  "reviews": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "foil": "La seule libération de la zone proche autoriserait le déploiement.",
+  "limit": "Les quarts de tour utiles sont regroupés en une préparation. La géométrie exacte des articulations et les collisions de chaque étape doivent ensuite être prédites pour les gestes réels.",
+  "entities": {
+    "commande": "instrument",
+    "bras": "participant",
+    "annexe": "participant",
+    "couloir": "passage",
+    "marque": "reference"
+  },
+  "initial": "free.couloir",
+  "hidden": "ready.annexe",
+  "objective": "aligned.bras.marque extended.annexe",
+  "laws": [
+    [
+      "turn.annexe",
+      "!extended.annexe",
+      "ready.annexe"
+    ],
+    [
+      "shorten.bras",
+      "!short.bras",
+      "short.bras"
+    ],
+    [
+      "lengthen.bras",
+      "short.bras",
+      "!short.bras"
+    ],
+    [
+      "extend.commande",
+      "free.couloir ready.annexe !short.bras",
+      "aligned.bras.marque extended.annexe"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "ready.annexe"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "shorten.bras lengthen.bras turn.annexe extend.commande",
+      "change": "turn.annexe extend.commande"
+    },
+    {
+      "probe": 3,
+      "reference": "turn.annexe extend.commande",
+      "change": "extend.commande"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C06",
+    "C07",
+    "C10",
+    "C11",
+    "C17",
+    "C21",
+    "C22",
+    "C23",
+    "C27",
+    "C28"
+  ]
+}

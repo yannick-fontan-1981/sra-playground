@@ -1,0 +1,77 @@
+{
+  "title": "Réserver un appui lors d’une décomposition du transfert",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "La grande pièce pourrait être déplacée même quand le petit élément la recouvre.",
+  "limit": "Deux étages suffisent à représenter le dégagement et le retour. Le déplacement de chaque sommet comprend le choix et la dépose. Le coût d’une tour plus grande ne se lit pas dans cette réduction.",
+  "entities": {
+    "petit": "member",
+    "grand": "member",
+    "source": "support",
+    "tampon": "support",
+    "cible": "support"
+  },
+  "initial": "at.petit.source at.grand.source free.tampon free.cible",
+  "hidden": "selected.petit",
+  "objective": "at.petit.cible at.grand.cible",
+  "laws": [
+    [
+      "touch.petit",
+      "!selected.petit",
+      "selected.petit"
+    ],
+    [
+      "touch.petit",
+      "selected.petit",
+      "!selected.petit"
+    ],
+    [
+      "place.petit.tampon",
+      "selected.petit at.petit.source free.tampon",
+      "!selected.petit !at.petit.source !free.tampon at.petit.tampon"
+    ],
+    [
+      "carry.grand.cible",
+      "at.grand.source !at.petit.source free.cible !selected.petit",
+      "!at.grand.source at.grand.cible !free.cible"
+    ],
+    [
+      "place.petit.cible",
+      "selected.petit at.petit.tampon at.grand.cible",
+      "!selected.petit !at.petit.tampon at.petit.cible free.tampon"
+    ],
+    [
+      "place.petit.cible",
+      "selected.petit at.petit.source at.grand.cible",
+      "!selected.petit !at.petit.source at.petit.cible"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "!at.petit.source"
+  },
+  "bindings": [
+    {
+      "probe": 3,
+      "reference": "touch.petit place.petit.tampon carry.grand.cible touch.petit place.petit.cible",
+      "change": "touch.petit touch.petit touch.petit place.petit.tampon carry.grand.cible touch.petit place.petit.cible"
+    },
+    {
+      "probe": 4,
+      "reference": "touch.petit place.petit.tampon carry.grand.cible touch.petit place.petit.cible",
+      "change": "carry.grand.cible touch.petit place.petit.cible"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C06",
+    "C07",
+    "C19",
+    "C21",
+    "C28"
+  ]
+}

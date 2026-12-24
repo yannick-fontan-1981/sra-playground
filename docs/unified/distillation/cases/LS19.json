@@ -160,7 +160,34 @@
       ],
       "predict": true,
       "why": "Le détour de recharge peut être retiré à cette position si le service suivant reste accessible et les premières acquisitions persistent."
+    },
+    {
+      "review": 2,
+      "level": 2,
+      "edits": [
+        [
+          14,
+          2,
+          2,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Deux sollicitations dans le mur sous la station consomment deux gestes sans la quitter. Elles ne devraient pas fournir la transformation de réentrée."
+    },
+    {
+      "review": 2,
+      "level": 2,
+      "edits": [
+        [
+          14,
+          2,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Une sollicitation unique vers le mur élimine l’ambiguïté d’une double activation de valeur. La station devrait rester désarmée."
     }
   ],
-  "trialInference": "Le même retrait géométrique de deux pas peut économiser un détour aux niveaux 3 et 7 et détruire un réarmement au niveau 2. L’effet à conserver porte sur les propriétés que la boucle laisse disponibles, avec la réserve comme condition de faisabilité. Les deux raccourcis sont ceux proposés dans le texte."
+  "trialInference": "Enlever deux pas peut économiser un détour aux niveaux 3 et 7 ou supprimer le réarmement au niveau 2. Sur la station après le treizième geste du deuxième niveau, la sortie et la réentrée changent dix-huit pixels du signe en plus des deux pixels de réserve. Un ou deux appuis dans le mur ne changent aucun pixel et l’ancien suffixe échoue. C’est un contrôle du nombre de commandes, pas du temps interne. Le test sépare la nouvelle entrée d’une sollicitation immobile."
 }

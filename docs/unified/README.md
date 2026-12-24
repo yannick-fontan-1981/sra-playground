@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U48k.** 56 descriptions examinées. Priorité à l’exécution de la modélisation issue des cinquante premières études, puis compléter les autres sources.
+**Reprise U48l.** Le premier lot de vingt situations dispose de modèles exécutables. Les fichiers des enseignants restent hors du pilote. Étendre la modélisation aux autres scènes et mesurer la formation de modèles depuis les seules observations publiques.
 
 ## Où s'arrête le programme initial
 
@@ -2086,3 +2086,15 @@ Sur [TU93](distillation/cases/TU93.json), la route latérale du deuxième niveau
 Sur [LOGI](distillation/cases/LOGI.json), protéger la valeur présente d’une égalité bloque la solution. Les deux ordres de bascule gagnent en traversant un désaccord. Une chute de l’indicateur ne suffit donc pas à justifier une annulation. [CONN](distillation/cases/CONN.json) dissocie la création d’une menace évitable et une parade indispensable au plan. Sur [WA30](distillation/cases/WA30.json), substituer un déplacement à une attente au moment de l’interception a réfuté ma prévision. Le tour consommé ne garantit pas la conservation de la pose.
 
 Sur [MIND](distillation/cases/MIND.json), le dernier niveau accepte directement une réponse déjà fournie en six clics. La variante qui justifie cette réponse en introduisant deux essais discriminants gagne en vingt-quatre clics. Seule cette dernière étudie comment réduire les hypothèses. La découverte autonome des règles reste une évaluation distincte.
+
+## U48l · Des hypothèses aux mondes possibles
+
+Dans [le moteur commun](../../src/gsa/possible-world.mjs), une entité joue un rôle dans des relations. Une loi indique quand une intervention modifie ces relations et ce qu’elle laisse intact. Toutes les conséquences lisent le même état préalable. Une contradiction entre écritures simultanées invalide le modèle. Les faits latents sont séparés des indications observables. Une donnée absente hors du petit domaine déclaré reste inconnue. Les liens dans `WorldGraph` et les hypothèses de `Knowledge` restent ouverts à leur création.
+
+À partir des [études](distillation/models), le moteur cherche sans plan fourni une réalisation du but, une expérience départageant deux interprétations et une voie commune quand elle existe. Il peut ensuite repartir de l’explication rivale qui a échoué et proposer des corrections de prérequis ou de conséquences à partir du graphe et des cohérences déclarées. Il garde toutes les corrections qui expliquent aussi les témoins positifs. La distinction entre deux mondes dépend de ce que l’on pourrait observer. Un changement caché sans conséquence observable ne les départage jamais.
+
+**Première mesure.** Vingt sous-problèmes, 102 clauses et 50 variantes natives projetées. Pour onze paires, distinguer les mondes dans la simulation exige plus d’une intervention. Dans les vingt situations, la liste des réparations admissibles contient l’édition qui retrouve le modèle proposé. Cinq seulement sont uniques dans la grammaire explorée. Cette grammaire a été élargie pendant l’étude pour reconnaître notamment un prérequis consommé par son propre usage. Un accord sur une fin de parcours ne prouve pas chaque effet intermédiaire.
+
+Sur [LS19](distillation/models/LS19.json), la simulation invite à solliciter une station couverte sans en sortir. Après le treizième geste du deuxième niveau, une ou deux tentatives contre le mur ne changent aucun pixel et conduisent à l’échec avec le même suffixe. La sortie suivie du retour modifie dix-huit pixels du signe et deux de réserve. Le nombre de gestes est contrôlé, le temps interne reste incertain. Sur [HANO](distillation/models/HANO.json), tenter les deux transports directs sans tampon échoue. Ces trois vérifications supplémentaires portent le registre à 240 variantes pour 56 descriptions.
+
+**Portée de la preuve.** Les états et les projections des gestes en opérations ont été explicités après lecture des descriptions et, en général, des résultats. Les deux projections peuvent coïncider quand l’hypothèse est justement que la différence de chemin est sans effet. Leur accord est une vérification de cohérence, sans valeur de test aveugle ni de victoire autonome. Les projections n’entrent pas dans le pilote. Les scénarios réduisent les déplacements, les réglages ou les échanges en opérations de sens. Chaque fiche fixe la limite de cette réduction. Relancer `node scripts/unified/oracle-worlds.mjs` pour contrôler [les simulations et leurs liens aux essais](distillation/worlds.json).

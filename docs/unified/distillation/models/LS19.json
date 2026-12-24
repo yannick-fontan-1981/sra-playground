@@ -1,0 +1,80 @@
+{
+  "title": "Sous le mobile une station doit être quittée pour agir de nouveau",
+  "reviews": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "foil": "Une commande de visite agirait déjà sous l’occupant, sans nouvelle entrée.",
+  "limit": "L’état initial est celui d’une station couverte et d’un signe à une correction de la demande. La réserve est supposée suffisante à cet endroit. Le nombre de pas ne permet pas de le supposer pour une autre route.",
+  "entities": {
+    "mobile": "actor",
+    "station": "instrument",
+    "capsule": "resource",
+    "signe": "marker",
+    "porte": "destination"
+  },
+  "initial": "at.mobile.station charged.mobile",
+  "hidden": "ready.station",
+  "objective": "accepted.porte",
+  "laws": [
+    [
+      "leave.mobile.station",
+      "at.mobile.station",
+      "!at.mobile.station ready.station visible.station"
+    ],
+    [
+      "visit.mobile.station",
+      "ready.station",
+      "!ready.station !visible.station at.mobile.station matches.signe.porte"
+    ],
+    [
+      "take.mobile.capsule",
+      "!spent.capsule",
+      "charged.mobile spent.capsule"
+    ],
+    [
+      "enter.mobile.porte",
+      "matches.signe.porte charged.mobile",
+      "accepted.porte"
+    ]
+  ],
+  "contrast": {
+    "rule": 1,
+    "side": "condition",
+    "remove": "ready.station"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "leave.mobile.station visit.mobile.station enter.mobile.porte",
+      "change": "enter.mobile.porte"
+    },
+    {
+      "probe": 4,
+      "reference": "leave.mobile.station visit.mobile.station enter.mobile.porte",
+      "change": "visit.mobile.station visit.mobile.station enter.mobile.porte"
+    },
+    {
+      "probe": 5,
+      "reference": "leave.mobile.station visit.mobile.station enter.mobile.porte",
+      "change": "visit.mobile.station enter.mobile.porte"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C06",
+    "C10",
+    "C11",
+    "C13",
+    "C14",
+    "C17",
+    "C20",
+    "C21",
+    "C23",
+    "C24",
+    "C27"
+  ]
+}

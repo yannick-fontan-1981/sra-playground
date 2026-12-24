@@ -1,0 +1,69 @@
+{
+  "title": "Deux modes de lancement doivent exécuter le même mot depuis la bonne origine",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Le programme rejoindrait la cible dès qu’un placement quelconque l’arme.",
+  "limit": "La bonne origine est une classe de préimages. Le détail du mot et de ses réactions locales est condensé en un pas de programme qui ne doit être exécuté qu’après un placement.",
+  "entities": {
+    "mobile": "actor",
+    "mot": "program",
+    "depart": "source",
+    "ecart": "source",
+    "cible": "destination"
+  },
+  "initial": "",
+  "hidden": "ready.mot",
+  "objective": "at.mobile.cible",
+  "laws": [
+    [
+      "place.mobile.depart",
+      "!ready.mot",
+      "ready.mot at.mobile.depart"
+    ],
+    [
+      "place.mobile.ecart",
+      "!ready.mot",
+      "ready.mot at.mobile.ecart"
+    ],
+    [
+      "start.mot",
+      "ready.mot at.mobile.depart",
+      "at.mobile.cible !at.mobile.depart !ready.mot"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "at.mobile.depart"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "place.mobile.depart start.mot",
+      "change": "place.mobile.depart start.mot"
+    },
+    {
+      "probe": 2,
+      "reference": "place.mobile.depart start.mot",
+      "change": "start.mot place.mobile.depart start.mot"
+    },
+    {
+      "probe": 3,
+      "reference": "place.mobile.depart start.mot",
+      "change": "place.mobile.ecart start.mot"
+    }
+  ],
+  "coherences": [
+    "C05",
+    "C11",
+    "C12",
+    "C13",
+    "C17",
+    "C20",
+    "C21",
+    "C22"
+  ]
+}

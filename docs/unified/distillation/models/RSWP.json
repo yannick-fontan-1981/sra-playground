@@ -1,0 +1,87 @@
+{
+  "title": "Le lancement évalue ensemble les affectations conservées et celles que l’on vient de modifier",
+  "reviews": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "foil": "Tout opérateur intermédiaire pourrait être désactivé dès lors que les deux extrémités sont réglées.",
+  "limit": "L’application ne représente que le premier tour de la correction publiée. Des transports alternatifs ou un autre calendrier peuvent rendre un autre opérateur admissible.",
+  "entities": {
+    "amont": "participant",
+    "centre": "participant",
+    "aval": "participant",
+    "matiere": "resource",
+    "commande": "destination"
+  },
+  "initial": "ready.centre free.matiere",
+  "hidden": "free.matiere",
+  "objective": "filled.commande",
+  "laws": [
+    [
+      "set.amont",
+      "!ready.amont",
+      "ready.amont"
+    ],
+    [
+      "set.amont",
+      "ready.amont",
+      "!ready.amont"
+    ],
+    [
+      "set.centre",
+      "!ready.centre",
+      "ready.centre"
+    ],
+    [
+      "set.centre",
+      "ready.centre",
+      "!ready.centre"
+    ],
+    [
+      "set.aval",
+      "!ready.aval",
+      "ready.aval"
+    ],
+    [
+      "set.aval",
+      "ready.aval",
+      "!ready.aval"
+    ],
+    [
+      "start.commande",
+      "ready.amont ready.centre ready.aval free.matiere",
+      "!free.matiere filled.commande"
+    ]
+  ],
+  "contrast": {
+    "rule": 6,
+    "side": "condition",
+    "remove": "ready.centre"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "set.amont set.aval start.commande",
+      "change": "set.amont set.centre set.aval start.commande"
+    },
+    {
+      "probe": 2,
+      "reference": "set.amont set.aval start.commande",
+      "change": "set.aval set.amont start.commande"
+    }
+  ],
+  "coherences": [
+    "C06",
+    "C07",
+    "C09",
+    "C12",
+    "C13",
+    "C19",
+    "C20",
+    "C21",
+    "C23",
+    "C28"
+  ]
+}

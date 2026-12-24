@@ -132,7 +132,27 @@
       ],
       "predict": true,
       "why": "Sélectionner puis désélectionner le même sommet devrait conserver la capacité de livrer la pile avec le même nombre de dépôts."
+    },
+    {
+      "review": 2,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          2
+        ],
+        [
+          5,
+          1,
+          [
+            15,
+            51
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Si le sommet doit être dégagé avant la base, deux transferts directs successifs depuis la source ne peuvent déposer la pile correcte."
     }
   ],
-  "trialInference": "Le crédit persiste après retrait des premières tentatives, respectivement en 10 et 30 gestes. Deux clics supplémentaires de sélection et désélection préservent aussi le premier succès. Le nombre de gestes, le coût en dépôts et les effets d’apprentissage sont donc à comptabiliser séparément."
+  "trialInference": "Le crédit persiste après retrait des premières tentatives, respectivement en 10 et 30 gestes. Deux clics supplémentaires de sélection et désélection préservent aussi le premier succès. En revanche, deux tentatives directes de la source vers la cible sans dégagement du sommet échouent. Cela réfute la version dans laquelle la base serait manipulable à travers le sommet dans cette configuration. Les gestes, les transferts et les acquis de l’exploration se comptent séparément."
 }

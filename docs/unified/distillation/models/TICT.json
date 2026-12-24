@@ -1,0 +1,94 @@
+{
+  "title": "Deux menaces indépendantes survivent à une seule parade",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Le nombre de marques déposées suffirait, quelle que soit leur place.",
+  "limit": "Les réponses sont explicitement choisies comme branches du modèle. Planifier un déroulement favorable ne prouve pas encore la victoire contre toutes les réponses possibles.",
+  "entities": {
+    "joueur": "actor",
+    "adversaire": "competitor",
+    "coin": "site",
+    "centre": "site",
+    "autre": "site",
+    "ligne": "destination"
+  },
+  "initial": "free.coin free.centre",
+  "hidden": "ready.joueur",
+  "objective": "filled.ligne",
+  "laws": [
+    [
+      "begin.joueur",
+      "",
+      "started.ligne"
+    ],
+    [
+      "extend.joueur",
+      "started.ligne",
+      "ready.joueur"
+    ],
+    [
+      "block.adversaire.coin",
+      "free.coin",
+      "!free.coin"
+    ],
+    [
+      "block.adversaire.centre",
+      "free.centre",
+      "!free.centre"
+    ],
+    [
+      "complete.joueur.coin",
+      "ready.joueur free.coin",
+      "filled.ligne"
+    ],
+    [
+      "complete.joueur.autre",
+      "ready.joueur",
+      "marked.autre"
+    ],
+    [
+      "fork.joueur",
+      "started.ligne",
+      "ready.centre ready.joueur"
+    ],
+    [
+      "complete.joueur.centre",
+      "ready.centre free.centre",
+      "filled.ligne"
+    ]
+  ],
+  "contrast": {
+    "rule": 5,
+    "side": "effect",
+    "add": "filled.ligne"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "begin.joueur extend.joueur complete.joueur.coin",
+      "change": "begin.joueur extend.joueur complete.joueur.autre"
+    },
+    {
+      "probe": 2,
+      "reference": "begin.joueur fork.joueur block.adversaire.coin complete.joueur.centre",
+      "change": "begin.joueur fork.joueur block.adversaire.centre complete.joueur.coin"
+    }
+  ],
+  "coherences": [
+    "C06",
+    "C07",
+    "C09",
+    "C10",
+    "C11",
+    "C13",
+    "C14",
+    "C15",
+    "C21",
+    "C24",
+    "C28"
+  ]
+}

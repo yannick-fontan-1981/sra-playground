@@ -1,0 +1,72 @@
+{
+  "title": "Un croisement réserve une couche à l’autre fil et un refus ne doit pas avancer la lecture",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Un nouveau segment pourrait recouvrir la couche occupée et être accepté comme complément.",
+  "limit": "Le changement de couleur est tenu constant pendant ce test. La réserve porte sur un croisement, les obligations de la suite doivent ensuite être propagées sur tout le fil.",
+  "entities": {
+    "ligne": "member",
+    "colonne": "member",
+    "dessus": "support",
+    "dessous": "support"
+  },
+  "initial": "free.dessus free.dessous",
+  "hidden": "advanced.colonne",
+  "objective": "placed.ligne placed.colonne",
+  "laws": [
+    [
+      "over.ligne",
+      "free.dessus !placed.ligne",
+      "!free.dessus placed.ligne"
+    ],
+    [
+      "under.colonne",
+      "free.dessous !advanced.colonne",
+      "!free.dessous placed.colonne advanced.colonne"
+    ],
+    [
+      "over.colonne",
+      "free.dessus !advanced.colonne",
+      "!free.dessus placed.colonne advanced.colonne"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "free.dessus"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "over.ligne under.colonne",
+      "change": "under.colonne over.ligne"
+    },
+    {
+      "probe": 2,
+      "reference": "over.ligne under.colonne",
+      "change": "over.ligne over.colonne under.colonne"
+    },
+    {
+      "probe": 3,
+      "reference": "over.ligne under.colonne",
+      "change": "over.ligne over.colonne"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C06",
+    "C07",
+    "C11",
+    "C13",
+    "C14",
+    "C15",
+    "C21",
+    "C23",
+    "C24",
+    "C27"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Restaurer le mode de rétention ne restitue pas la position de la matière",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "La position après réactivation dépendrait seulement du mode final, même sous un champ actif.",
+  "limit": "La simulation suit une adhésion déjà établie et l’état de son récepteur après un changement de champ. Elle ne fixe pas l’ordre de tassement de tous les corps.",
+  "entities": {
+    "masse": "member",
+    "verrou": "instrument",
+    "champ": "instrument",
+    "appui": "support",
+    "bord": "destination"
+  },
+  "initial": "active.verrou at.masse.appui",
+  "hidden": "active.champ",
+  "objective": "at.masse.bord active.verrou",
+  "laws": [
+    [
+      "direct.champ",
+      "",
+      "active.champ"
+    ],
+    [
+      "toggle.verrou",
+      "active.verrou",
+      "!active.verrou"
+    ],
+    [
+      "toggle.verrou",
+      "!active.verrou",
+      "active.verrou"
+    ],
+    [
+      "toggle.verrou",
+      "active.verrou active.champ at.masse.appui",
+      "!at.masse.appui at.masse.bord"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "active.champ"
+  },
+  "bindings": [
+    {
+      "probe": 3,
+      "reference": "direct.champ toggle.verrou toggle.verrou",
+      "change": "toggle.verrou toggle.verrou direct.champ"
+    },
+    {
+      "probe": 4,
+      "reference": "direct.champ toggle.verrou toggle.verrou",
+      "change": "toggle.verrou toggle.verrou direct.champ toggle.verrou toggle.verrou"
+    },
+    {
+      "probe": 5,
+      "reference": "direct.champ toggle.verrou toggle.verrou",
+      "change": "direct.champ"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C10",
+    "C11",
+    "C13",
+    "C17",
+    "C21",
+    "C23",
+    "C25",
+    "C27",
+    "C28"
+  ]
+}

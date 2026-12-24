@@ -1,0 +1,88 @@
+{
+  "title": "Prendre une charge et changer son empreinte avant la couverture",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Une charge déjà liée pourrait être déposée dans n’importe quelle orientation une fois son porteur proche du support.",
+  "limit": "Les quatre poses sont distinguées relativement à une rangée et supposent un espace libre pour pivoter. D’autres formes présentent des symétries et certains pivots sont bloqués.",
+  "entities": {
+    "porteur": "actor",
+    "barre": "resource",
+    "rang": "destination",
+    "espace": "passage"
+  },
+  "initial": "free.espace upright.barre",
+  "hidden": "linked.porteur.barre",
+  "objective": "covers.barre.rang !linked.porteur.barre",
+  "laws": [
+    [
+      "hold.porteur.barre",
+      "!linked.porteur.barre",
+      "linked.porteur.barre"
+    ],
+    [
+      "turn.porteur.barre",
+      "linked.porteur.barre free.espace upright.barre",
+      "!upright.barre aligned.barre.rang"
+    ],
+    [
+      "turn.porteur.barre",
+      "linked.porteur.barre free.espace aligned.barre.rang",
+      "!aligned.barre.rang reversed.barre"
+    ],
+    [
+      "turn.porteur.barre",
+      "linked.porteur.barre free.espace reversed.barre",
+      "!reversed.barre sideways.barre"
+    ],
+    [
+      "turn.porteur.barre",
+      "linked.porteur.barre free.espace sideways.barre",
+      "!sideways.barre upright.barre"
+    ],
+    [
+      "place.barre.rang",
+      "linked.porteur.barre aligned.barre.rang",
+      "covers.barre.rang !linked.porteur.barre !free.espace"
+    ]
+  ],
+  "contrast": {
+    "rule": 5,
+    "side": "condition",
+    "remove": "aligned.barre.rang"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "hold.porteur.barre turn.porteur.barre place.barre.rang",
+      "change": "hold.porteur.barre place.barre.rang"
+    },
+    {
+      "probe": 2,
+      "reference": "hold.porteur.barre turn.porteur.barre place.barre.rang",
+      "change": "hold.porteur.barre turn.porteur.barre turn.porteur.barre turn.porteur.barre turn.porteur.barre turn.porteur.barre place.barre.rang"
+    },
+    {
+      "probe": 3,
+      "reference": "hold.porteur.barre turn.porteur.barre place.barre.rang",
+      "change": "hold.porteur.barre hold.porteur.barre turn.porteur.barre place.barre.rang"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C10",
+    "C11",
+    "C13",
+    "C17",
+    "C20",
+    "C21",
+    "C23",
+    "C27"
+  ]
+}

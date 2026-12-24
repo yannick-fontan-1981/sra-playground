@@ -1,0 +1,81 @@
+{
+  "title": "Une continuité provisoire peut transmettre la correction au-delà de sa propre empreinte",
+  "reviews": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "foil": "La correction centrale atteindrait aussi la poche éloignée sans relais.",
+  "limit": "Le modèle ne traite que les poches liées par une coque à restaurer. Les valeurs chromatiques sont remplacées par leurs fonctions de pont et de finition. Le coût total exige de compter chaque réglage et chaque application.",
+  "entities": {
+    "outil": "instrument",
+    "coque": "mediator",
+    "centre": "member",
+    "poche": "member",
+    "motif": "reference"
+  },
+  "initial": "matches.coque.motif",
+  "hidden": "linked.centre.poche",
+  "objective": "matches.coque.motif matches.centre.motif matches.poche.motif",
+  "laws": [
+    [
+      "prepare.outil.coque",
+      "matches.coque.motif",
+      "!matches.coque.motif linked.centre.poche"
+    ],
+    [
+      "set.outil.motif",
+      "",
+      "ready.outil"
+    ],
+    [
+      "apply.outil.centre",
+      "ready.outil",
+      "matches.centre.motif"
+    ],
+    [
+      "apply.outil.centre",
+      "ready.outil linked.centre.poche",
+      "matches.poche.motif"
+    ],
+    [
+      "restore.outil.coque",
+      "linked.centre.poche",
+      "!linked.centre.poche matches.coque.motif"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "linked.centre.poche"
+  },
+  "bindings": [
+    {
+      "probe": 3,
+      "reference": "prepare.outil.coque set.outil.motif apply.outil.centre restore.outil.coque",
+      "change": "prepare.outil.coque set.outil.motif apply.outil.centre restore.outil.coque"
+    },
+    {
+      "probe": 4,
+      "reference": "prepare.outil.coque set.outil.motif apply.outil.centre restore.outil.coque",
+      "change": "set.outil.motif apply.outil.centre restore.outil.coque"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C07",
+    "C10",
+    "C13",
+    "C17",
+    "C20",
+    "C21",
+    "C22",
+    "C24",
+    "C27",
+    "C28"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "title": "Le sommet sélectionné peut quitter puis retrouver son support sous une autre apparence",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Le trajet du sommet serait indifférent dès que les autres surfaces sont replacées.",
+  "limit": "La boucle représente quatre changements de rang sans variation du masque logique. L’existence d’autres objets sous la surface reste à examiner quand la pile est modifiée.",
+  "entities": {
+    "sommet": "member",
+    "autre": "member",
+    "origine": "support",
+    "flanc": "support",
+    "angle": "support",
+    "bord": "support",
+    "surface": "reference"
+  },
+  "initial": "at.sommet.origine",
+  "hidden": "selected.sommet",
+  "objective": "matches.autre.surface",
+  "laws": [
+    [
+      "choose.sommet",
+      "",
+      "selected.sommet"
+    ],
+    [
+      "down.sommet",
+      "selected.sommet at.sommet.origine",
+      "!at.sommet.origine at.sommet.flanc"
+    ],
+    [
+      "across.sommet",
+      "selected.sommet at.sommet.flanc",
+      "!at.sommet.flanc at.sommet.angle"
+    ],
+    [
+      "rise.sommet",
+      "selected.sommet at.sommet.angle",
+      "!at.sommet.angle at.sommet.bord"
+    ],
+    [
+      "back.sommet",
+      "selected.sommet at.sommet.bord",
+      "!at.sommet.bord at.sommet.origine"
+    ],
+    [
+      "align.autre",
+      "at.sommet.origine",
+      "matches.autre.surface !selected.sommet"
+    ]
+  ],
+  "contrast": {
+    "rule": 5,
+    "side": "condition",
+    "remove": "at.sommet.origine"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "choose.sommet down.sommet across.sommet rise.sommet back.sommet align.autre",
+      "change": "align.autre"
+    },
+    {
+      "probe": 3,
+      "reference": "choose.sommet down.sommet across.sommet rise.sommet back.sommet align.autre",
+      "change": "choose.sommet down.sommet across.sommet rise.sommet align.autre"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C06",
+    "C07",
+    "C10",
+    "C11",
+    "C13",
+    "C17",
+    "C20",
+    "C24",
+    "C28"
+  ]
+}

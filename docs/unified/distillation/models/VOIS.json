@@ -1,0 +1,75 @@
+{
+  "title": "Un objet hors de l’image évaluée peut fournir deux contributions simultanées",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Les deux positions du motif suffiraient sans voisin générateur.",
+  "limit": "La relation de voisinage est abstraite au repos. Un déplacement qui ferme l’accès au centre ou une autre orientation de l’empreinte impose de réexaminer les bénéficiaires.",
+  "entities": {
+    "gauche": "member",
+    "droite": "member",
+    "centre": "mediator",
+    "motif": "reference"
+  },
+  "initial": "",
+  "hidden": "ready.centre",
+  "objective": "matches.gauche.motif matches.droite.motif",
+  "laws": [
+    [
+      "place.centre",
+      "",
+      "ready.centre"
+    ],
+    [
+      "place.gauche",
+      "",
+      "ready.gauche"
+    ],
+    [
+      "place.droite",
+      "",
+      "ready.droite"
+    ],
+    [
+      "inspect.motif",
+      "ready.gauche ready.droite ready.centre",
+      "matches.gauche.motif matches.droite.motif"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "ready.centre"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "place.centre place.gauche place.droite inspect.motif",
+      "change": "place.gauche place.droite inspect.motif"
+    },
+    {
+      "probe": 3,
+      "reference": "place.centre place.gauche place.droite inspect.motif",
+      "change": "place.gauche place.centre place.droite inspect.motif"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C09",
+    "C13",
+    "C14",
+    "C16",
+    "C19",
+    "C21",
+    "C24",
+    "C27",
+    "C28"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Une sortie change de vue et impose encore un pas de dégagement",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Le dégagement vers la suite pourrait être fait depuis les deux côtés du lien.",
+  "limit": "On représente seulement une liaison testée et l’accès qui la suit. Une même case d’écran peut correspondre à d’autres vues ou à une autre face d’arrivée.",
+  "entities": {
+    "mobile": "actor",
+    "palier": "passage",
+    "porte": "passage",
+    "salle": "destination"
+  },
+  "initial": "at.mobile.palier",
+  "hidden": "entered.porte",
+  "objective": "at.mobile.salle",
+  "laws": [
+    [
+      "cross.mobile.porte",
+      "at.mobile.palier",
+      "!at.mobile.palier entered.porte at.mobile.porte"
+    ],
+    [
+      "return.mobile.palier",
+      "at.mobile.porte",
+      "!entered.porte at.mobile.palier !at.mobile.porte"
+    ],
+    [
+      "leave.mobile.porte",
+      "entered.porte",
+      "!entered.porte !at.mobile.porte at.mobile.salle"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "condition",
+    "remove": "entered.porte"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "cross.mobile.porte leave.mobile.porte",
+      "change": "cross.mobile.porte return.mobile.palier cross.mobile.porte leave.mobile.porte"
+    },
+    {
+      "probe": 2,
+      "reference": "cross.mobile.porte leave.mobile.porte",
+      "change": "cross.mobile.porte return.mobile.palier leave.mobile.porte"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C05",
+    "C09",
+    "C13",
+    "C17",
+    "C21",
+    "C24",
+    "C28"
+  ]
+}

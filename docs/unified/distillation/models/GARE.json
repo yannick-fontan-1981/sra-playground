@@ -1,0 +1,78 @@
+{
+  "title": "Un relais à sa place initiale peut être revenu chargé",
+  "reviews": [
+    1,
+    2,
+    3
+  ],
+  "foil": "Seul l’alignement des véhicules compterait pour le service final.",
+  "limit": "La vague de chargement est décrite à son arrêt stable. Les autres véhicules sont résumés par l’opération d’amont. Le déplacement à vide présumé inutile doit être testé à nouveau lorsque les donneurs changent.",
+  "entities": {
+    "navette": "participant",
+    "donneur": "participant",
+    "colis": "resource",
+    "quai": "support",
+    "arrivee": "support",
+    "depot": "destination"
+  },
+  "initial": "at.navette.quai holds.donneur.colis",
+  "hidden": "ready.donneur",
+  "objective": "holds.depot.colis",
+  "laws": [
+    [
+      "supply.donneur",
+      "holds.donneur.colis",
+      "ready.donneur"
+    ],
+    [
+      "load.navette",
+      "ready.donneur at.navette.quai",
+      "holds.navette.colis !holds.donneur.colis !ready.donneur"
+    ],
+    [
+      "cross.navette",
+      "at.navette.quai",
+      "!at.navette.quai at.navette.arrivee"
+    ],
+    [
+      "return.navette",
+      "at.navette.arrivee",
+      "!at.navette.arrivee at.navette.quai"
+    ],
+    [
+      "deliver.navette.depot",
+      "at.navette.arrivee holds.navette.colis",
+      "holds.depot.colis !holds.navette.colis"
+    ]
+  ],
+  "contrast": {
+    "rule": 4,
+    "side": "condition",
+    "remove": "holds.navette.colis"
+  },
+  "bindings": [
+    {
+      "probe": 3,
+      "reference": "cross.navette supply.donneur return.navette load.navette cross.navette deliver.navette.depot",
+      "change": "supply.donneur load.navette cross.navette deliver.navette.depot"
+    },
+    {
+      "probe": 4,
+      "reference": "cross.navette supply.donneur return.navette load.navette cross.navette deliver.navette.depot",
+      "change": "cross.navette supply.donneur load.navette deliver.navette.depot"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C05",
+    "C06",
+    "C10",
+    "C11",
+    "C13",
+    "C17",
+    "C21",
+    "C22",
+    "C23",
+    "C27"
+  ]
+}

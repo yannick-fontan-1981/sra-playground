@@ -1,0 +1,75 @@
+{
+  "title": "Transférer la matière et transporter le corps sont deux relations distinctes",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "Préparer les deux rives transporterait automatiquement le corps avec le liquide.",
+  "limit": "Le seuil est ici résumé par une alimentation et un débit groupé. Le contrôle des quantités exactes et de l’accès aux autres sorties appartient à la projection de chaque rive.",
+  "entities": {
+    "reserve": "source",
+    "relais": "mediator",
+    "bassin": "container",
+    "corps": "actor",
+    "vanne": "passage"
+  },
+  "initial": "charged.reserve",
+  "hidden": "ready.vanne",
+  "objective": "at.corps.bassin filled.bassin",
+  "laws": [
+    [
+      "feed.reserve.relais",
+      "charged.reserve",
+      "!charged.reserve charged.relais"
+    ],
+    [
+      "pump.relais.bassin",
+      "charged.relais",
+      "!charged.relais filled.bassin ready.vanne"
+    ],
+    [
+      "cross.corps.vanne",
+      "ready.vanne",
+      "at.corps.bassin"
+    ],
+    [
+      "drain.bassin.relais",
+      "filled.bassin",
+      "!filled.bassin !ready.vanne charged.relais"
+    ]
+  ],
+  "contrast": {
+    "rule": 1,
+    "side": "effect",
+    "add": "at.corps.bassin"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "feed.reserve.relais pump.relais.bassin cross.corps.vanne",
+      "change": "pump.relais.bassin cross.corps.vanne"
+    },
+    {
+      "probe": 3,
+      "reference": "feed.reserve.relais pump.relais.bassin cross.corps.vanne",
+      "change": "feed.reserve.relais pump.relais.bassin"
+    }
+  ],
+  "coherences": [
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C10",
+    "C13",
+    "C17",
+    "C18",
+    "C21",
+    "C23",
+    "C26",
+    "C27",
+    "C28"
+  ]
+}

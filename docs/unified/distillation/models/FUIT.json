@@ -1,0 +1,66 @@
+{
+  "title": "Le bloc peut fermer un passage tout en encombrant encore son porteur",
+  "reviews": [
+    1,
+    2
+  ],
+  "foil": "La position du bloc suffirait au piège et le poursuivant pourrait capturer tout en restant lié.",
+  "limit": "Le mouvement du fuyard est condensé en possibilité de fuite. La perte d’un tour lors du relâchement reste une autre cause plausible. Le modèle ne dit pas que toutes les captures nécessitent un bloc.",
+  "entities": {
+    "poursuivant": "actor",
+    "fuyard": "competitor",
+    "bloc": "obstacle",
+    "issue": "passage"
+  },
+  "initial": "near.poursuivant.bloc open.issue",
+  "hidden": "linked.poursuivant.bloc",
+  "objective": "caught.fuyard",
+  "laws": [
+    [
+      "grab.poursuivant.bloc",
+      "near.poursuivant.bloc",
+      "linked.poursuivant.bloc"
+    ],
+    [
+      "move.poursuivant.bloc",
+      "linked.poursuivant.bloc",
+      "!open.issue at.bloc.issue"
+    ],
+    [
+      "release.poursuivant.bloc",
+      "linked.poursuivant.bloc",
+      "!linked.poursuivant.bloc"
+    ],
+    [
+      "approach.poursuivant.fuyard",
+      "!open.issue !linked.poursuivant.bloc",
+      "caught.fuyard"
+    ]
+  ],
+  "contrast": {
+    "rule": 3,
+    "side": "condition",
+    "remove": "!linked.poursuivant.bloc"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "grab.poursuivant.bloc move.poursuivant.bloc release.poursuivant.bloc approach.poursuivant.fuyard",
+      "change": "move.poursuivant.bloc approach.poursuivant.fuyard"
+    },
+    {
+      "probe": 2,
+      "reference": "grab.poursuivant.bloc move.poursuivant.bloc release.poursuivant.bloc approach.poursuivant.fuyard",
+      "change": "grab.poursuivant.bloc move.poursuivant.bloc approach.poursuivant.fuyard"
+    }
+  ],
+  "coherences": [
+    "C05",
+    "C08",
+    "C09",
+    "C11",
+    "C13",
+    "C17",
+    "C25"
+  ]
+}

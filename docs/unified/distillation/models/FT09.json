@@ -1,0 +1,96 @@
+{
+  "title": "Deux bascules qui partagent un voisin peuvent s’annuler sur lui tout en corrigeant les bords",
+  "reviews": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "foil": "La première commande ne pourrait pas activer un voisin éteint contrairement à la seconde.",
+  "limit": "Le sous-réseau comporte deux sources et une conséquence partagée. Sa parité n’engage pas les zones à trois valeurs, les cellules libres ou celles qui refusent la propagation.",
+  "entities": {
+    "gauche": "instrument",
+    "droite": "instrument",
+    "milieu": "member"
+  },
+  "initial": "",
+  "hidden": "",
+  "objective": "active.gauche active.droite !active.milieu",
+  "laws": [
+    [
+      "press.gauche",
+      "!active.gauche",
+      "active.gauche"
+    ],
+    [
+      "press.gauche",
+      "active.gauche",
+      "!active.gauche"
+    ],
+    [
+      "press.gauche",
+      "!active.milieu",
+      "active.milieu"
+    ],
+    [
+      "press.gauche",
+      "active.milieu",
+      "!active.milieu"
+    ],
+    [
+      "press.droite",
+      "!active.droite",
+      "active.droite"
+    ],
+    [
+      "press.droite",
+      "active.droite",
+      "!active.droite"
+    ],
+    [
+      "press.droite",
+      "!active.milieu",
+      "active.milieu"
+    ],
+    [
+      "press.droite",
+      "active.milieu",
+      "!active.milieu"
+    ]
+  ],
+  "contrast": {
+    "rule": 2,
+    "side": "effect",
+    "remove": "active.milieu"
+  },
+  "bindings": [
+    {
+      "probe": 2,
+      "reference": "press.gauche press.droite",
+      "change": "press.gauche press.gauche press.gauche press.droite"
+    },
+    {
+      "probe": 3,
+      "reference": "press.gauche press.droite",
+      "change": "press.droite"
+    },
+    {
+      "probe": 4,
+      "reference": "press.gauche press.droite",
+      "change": "press.droite press.gauche"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C05",
+    "C07",
+    "C11",
+    "C13",
+    "C20",
+    "C22",
+    "C24",
+    "C27"
+  ]
+}

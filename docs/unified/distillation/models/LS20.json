@@ -1,0 +1,126 @@
+{
+  "title": "Le seuil demande la conjonction d’une forme, d’une teinte et d’une orientation",
+  "reviews": [
+    1,
+    2,
+    3,
+    5,
+    7
+  ],
+  "foil": "Il suffirait de rejoindre le seuil avec la silhouette et la teinte, quelle que soit l’orientation du signe.",
+  "limit": "La portée est le sous-problème des corrections avant le contrôle. Le dernier écart est mesuré relativement à la demande. Le coût des trajets, les autres entrées et les rencontres mobiles doivent être recalculés dans la scène.",
+  "entities": {
+    "mobile": "actor",
+    "borne": "instrument",
+    "atelier": "instrument",
+    "bain": "instrument",
+    "reserve": "resource",
+    "capsule": "resource",
+    "signe": "marker",
+    "seuil": "destination"
+  },
+  "initial": "ready.borne charged.reserve matches.signe.atelier matches.signe.bain last.signe",
+  "hidden": "ready.borne",
+  "objective": "accepted.seuil",
+  "laws": [
+    [
+      "visit.mobile.borne",
+      "ready.borne charged.reserve",
+      "!ready.borne at.mobile.borne"
+    ],
+    [
+      "visit.mobile.borne",
+      "ready.borne charged.reserve first.signe",
+      "!first.signe second.signe"
+    ],
+    [
+      "visit.mobile.borne",
+      "ready.borne charged.reserve second.signe",
+      "!second.signe last.signe"
+    ],
+    [
+      "visit.mobile.borne",
+      "ready.borne charged.reserve last.signe",
+      "!last.signe turned.signe"
+    ],
+    [
+      "visit.mobile.borne",
+      "ready.borne charged.reserve turned.signe",
+      "!turned.signe first.signe"
+    ],
+    [
+      "leave.mobile.borne",
+      "at.mobile.borne",
+      "ready.borne !at.mobile.borne"
+    ],
+    [
+      "reshape.atelier.signe",
+      "charged.reserve",
+      "matches.signe.atelier"
+    ],
+    [
+      "tint.bain.signe",
+      "charged.reserve",
+      "matches.signe.bain"
+    ],
+    [
+      "spend.mobile.reserve",
+      "charged.reserve",
+      "!charged.reserve"
+    ],
+    [
+      "take.mobile.capsule",
+      "!spent.capsule",
+      "charged.reserve spent.capsule"
+    ],
+    [
+      "arrive.mobile.seuil",
+      "charged.reserve turned.signe matches.signe.atelier matches.signe.bain",
+      "accepted.seuil"
+    ]
+  ],
+  "contrast": {
+    "rule": 10,
+    "side": "condition",
+    "remove": "turned.signe"
+  },
+  "bindings": [
+    {
+      "probe": 1,
+      "reference": "visit.mobile.borne leave.mobile.borne arrive.mobile.seuil",
+      "change": "arrive.mobile.seuil"
+    },
+    {
+      "probe": 2,
+      "reference": "visit.mobile.borne leave.mobile.borne arrive.mobile.seuil",
+      "change": "visit.mobile.borne leave.mobile.borne arrive.mobile.seuil"
+    },
+    {
+      "probe": 3,
+      "reference": "visit.mobile.borne leave.mobile.borne visit.mobile.borne leave.mobile.borne visit.mobile.borne leave.mobile.borne arrive.mobile.seuil",
+      "change": "visit.mobile.borne leave.mobile.borne visit.mobile.borne leave.mobile.borne arrive.mobile.seuil",
+      "start": "ready.borne charged.reserve matches.signe.atelier matches.signe.bain first.signe"
+    },
+    {
+      "probe": 4,
+      "reference": "tint.bain.signe reshape.atelier.signe arrive.mobile.seuil",
+      "change": "tint.bain.signe arrive.mobile.seuil",
+      "start": "ready.borne charged.reserve turned.signe"
+    }
+  ],
+  "coherences": [
+    "C01",
+    "C04",
+    "C06",
+    "C07",
+    "C10",
+    "C11",
+    "C13",
+    "C14",
+    "C17",
+    "C21",
+    "C24",
+    "C27",
+    "C28"
+  ]
+}
