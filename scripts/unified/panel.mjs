@@ -5,11 +5,23 @@ import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { boundaries, verifyIsolation } from './restrict.mjs';
 import { lab, evidence, selected, game, digest, read, save, capture, matchSet, totals, sum } from './harness.mjs';
 
 const file = fileURLToPath(import.meta.url);
 export function environment() {
   for (const k of Object.keys(process.env)) if (/^(HID_|GSA_|.*_CONTROL$)/.test(k)) delete process.env[k];
+}
+let exclusion;
+export function checkPacket(r){
+  const arm=r.policy.replace(/^counted-/,'');
+  if(!boundaries.includes(arm))return;
+  exclusion??=read(evidence+'U56-separation.json').summaries;
+  const rows=exclusion.filter(g=>g.test.includes(r.code));
+  assert.equal(rows.length,1);
+  verifyIsolation(r.separation,rows[0].arms[arm].digest);
+  assert.equal(r.donors,0);
+  assert.equal(r.memoryDigest,digest([]));
 }
 export function inputs() {
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8',windowsHide:true}).trim();
@@ -18,9 +30,13 @@ export function inputs() {
     'scripts/hid/transfer-run.mjs','scripts/hid/native.mjs','scripts/hid/strategy-views.mjs',
     'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs','scripts/unified/operations.mjs',
     lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
-    'scripts/unified/sources.mjs','scripts/unified/panel.mjs')
+    'scripts/unified/sources.mjs','scripts/unified/panel.mjs','scripts/unified/restrict.mjs',
+    'scripts/unified/heritage.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
-  const fingerprint=digest(code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]));
+  const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
+  for(const p of [evidence+'U56-profiles.json.gz',evidence+'U56-separation.json'])
+    hashes.push([p,digest(read(p))]);
+  const fingerprint=digest(hashes);
   return {source:git('rev-parse','HEAD'),fingerprint,node:process.version};
 }
 export function select(name) {
@@ -57,11 +73,13 @@ export function inspect(raw,manifest) {
       row.steps[i].level<=row.won);
   }
   const audit=digest(decisions);
-  return {...row,source:r.source,fingerprint:r.fingerprint,cpuUs:cpu.user+cpu.system,peakKiB,audit,receipt:sha256};
+  checkPacket(r);
+  return {...row,...(r.separation?{separation:r.separation}:{}),source:r.source,fingerprint:r.fingerprint,cpuUs:cpu.user+cpu.system,peakKiB,audit,receipt:sha256};
 }
 // No game, group label or choice of other partitions enters the child.
 export async function trainingPacket(policy,code) {
   const name=policy.replace(/^counted-/,'');
+  if(boundaries.includes(name))return [];
   if(['circulation','forwardflow','onehop','onewayhop','visibleload','literalflow','elementaryflow','elementaryhop'].includes(name))return [];
   if(['conserving','nojoin','nosplit','unchangedsize','oneproduct','unsharedsplit','immediate','immediatesingle','fixedcatalogue'].includes(name))return [];
   if(['functional','freshfunctional','lexical','exactsigns','directwords','frozenwords','literalwords','freshcycle','freshfrozen','freshdirect'].includes(name))return [];
@@ -88,7 +106,10 @@ async function worker(folder,manifest,codes,replace) {
     if(!replace&&existsSync(path)){inspect(read(path),manifest);console.log('checked',code);continue}
     const {levels,group,fold,budgets}=game.get(code);
     const examples=await trainingPacket(manifest.policy,code);
-    const result=await run({code,levels,group},fold,budgets,'native',examples);
+    const arm=manifest.policy.replace(/^counted-/,'');
+    const priors=boundaries.includes(arm)?(await import('./heritage.mjs')).packet(arm,code):undefined;
+    const result=await run({code,levels,group},fold,budgets,'native',examples,priors);
+    if(priors)assert.equal(result.separation.digest,digest(priors));
     const packet=examples?{memoryDigest:digest(examples),donors:examples.length}:{};
     const receipt=JSON.parse(JSON.stringify({...manifest,...result,...packet}));
     const raw={receipt,sha256:digest(receipt)};

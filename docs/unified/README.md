@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55k.** 50 jeux, 375 niveaux. Évaluer la séparation stricte des connaissances antérieures puis les transformations sur le panel.
+**Reprise U56a.** Comparer sur 138 jeux les quatre bras d’exclusion des connaissances compilées, puis croiser rotation et palette.
 
 ## Critères
 
@@ -807,3 +807,24 @@ Le [contrôle chronologique](../../scripts/unified/transport.mjs) retrouve 4, 6,
 | Les deux vues, regroupement des préparations | 3 | 3 | 3 | 6 | +1 / +3 / −35 |
 
 Les nombres de niveaux incluent les relais des autres compétences après abstention. Les témoins limités à la marche avant ou aux demandes visibles franchissent trois niveaux en 143 gestes en natif et deux en 90 gestes en vue transformée. Limiter la propagation à un seul support en conserve trois en 92 gestes. Ces contrastes portent sur **un seul jeu**. Les [18 parties](evidence/U55k-controls.json) cumulent 833,019 s et 875,236 s CPU pour [1 758 gestes](evidence/U55k-controls.json.gz), dont [1 202 après dédoublonnage](evidence/U55k-controls-replay.json.gz). La qualification suivante doit séparer les sources antérieures, y compris les connaissances déjà compilées dans le moteur.
+
+## U56a · Contrôler aussi les mémoires compilées
+
+L'absence de donneurs U28 ne garantit pas une évaluation sans exemple du jeu. Les acquis HID‑08 et HID‑09 agrégés contenaient des statistiques des 137 jeux antérieurs. Les ressources historiques AN utilisaient leur propre pli. Une partie autonome d’U55k reste une mesure sur un panel connu. L'attribution d'un transfert exige d'autres témoins.
+
+Le [préparateur hors pilote](../../scripts/unified/heritage.mjs) reconstitue les deux modèles HID à empreinte identique avec les [statistiques par source HID‑08](evidence/U56-profiles.json.gz) et le journal HID‑09. Il retrouve aussi les 80 tables de préférences de but de l'apprentissage historique. Les identités servent à supprimer les exemples **avant** l'agrégation, selon la clôture U28. Cinq groupes de 50, 25, 25, 25 et 13 jeux sont successivement exclus. Ni pli, ni groupe d'origine, ni ouverture visuellement équivalente au sens U28 ne sont communs au test et à l'entraînement. Des équivalences dynamiques invisibles à l'ouverture restent possibles.
+
+| Bras | Profils et lois HID | Les six mémoires AN |
+|---|---|---|
+| `isolated` | vides | vides |
+| `filteredhid` | hors groupe | vides |
+| `filteredan` | vides | hors groupe |
+| `filtered` | hors groupe | hors groupe |
+
+Les mémoires AN concernent covariance, témoins, méthodes, enquêtes, relations et préférences. Le [registre](evidence/U56-separation.json) donne les effectifs, les sources écartées et les empreintes des 20 préparations. La même banque vide sert dans les cinq groupes. Les règles écrites, représentations et capacités apprises en cours de partie restent actives dans les quatre bras. Un essai sans banque ne mesure donc pas un apprentissage depuis une table rase.
+
+Le [contrôle de chargement](../../scripts/unified/restrict.mjs) précède les imports du pilote. Chaque enfant a le même mode de décision, le même indice constant zéro, aucun exemple U28 et aucune étiquette de jeu ou de projection. Il charge les huit banques projetées et trois remplacements périphériques. Les justifications destinées à l'interface et la politique de frontière sont vides. Des programmes V6, seule subsiste la configuration de mesure des séries visuelles, sans stratégie exécutable. Cinq autres ressources JSON sont fixes et inventoriées. Le premier essai a effectivement bloqué un chargement non classé. Les reçus contrôlent les listes de chargements et l'empreinte de la préparation. Ce contrôle du chemin d'import ne constitue pas un cloisonnement de sécurité du système d'exploitation.
+
+Reconstruction sur un checkout complet avec `node scripts/unified/heritage.mjs` puis `node --test tests/unified/separation.test.mjs`. La réextraction facultative des statistiques originales utilise `--from ../hid08-native` avec les parties historiques disponibles. Les contrôles injectent une mauvaise empreinte, des sources manquantes, un pli étranger et un donneur supplémentaire. La nouvelle projection `shift` reproduit exactement le décalage de palette de `combined`, afin d'isoler son interaction avec la rotation. La projection historique `palette` utilise une autre permutation.
+
+316 tests, 35 témoins de continuité et typage vérifiés. Les sondes CAVA et PORT valident le raccordement des quatre bras. Les mesures de panel suivent.

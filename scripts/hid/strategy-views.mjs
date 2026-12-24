@@ -13,6 +13,7 @@ export const projections = [
   'counterclockwise',
   'anti',
   'combined',
+  'shift',
 ];
 const mode = process.env.HID_VIEW;
 if (mode && !process.send) {
@@ -46,6 +47,7 @@ export function project(raw, mode) {
   const identity = (x, y) => [x, y];
   const maps = {
     palette: identity,
+    shift: identity,
     mirror: (x, y, n) => [n - x, y],
     transpose: (x, y) => [y, x],
     vertical: (x, y, n) => [x, n - y],
@@ -90,7 +92,7 @@ export function project(raw, mode) {
         line.map((_, i) => {
           const [x, y] = lookup(i, j, size - 1);
           const color = b.frame[y][x];
-          return mode === 'palette' ? (color * 5 + 3) % 16 : mode === 'combined' ? (color + 7) % 16 : color;
+          return mode === 'palette' ? (color * 5 + 3) % 16 : (mode === 'combined' || mode === 'shift') ? (color + 7) % 16 : color;
         }),
       );
       return { ...b, frame, availableActionIds: b.availableActionIds.map(inv).sort((a, b) => a - b) };

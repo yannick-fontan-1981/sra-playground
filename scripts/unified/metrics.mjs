@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { check, evidence, selected, digest, matchSet, read, save, sum, compare, baseline } from './harness.mjs';
+import { check, evidence, selected, digest, matchSet, read, save, sum, totals, compare, baseline } from './harness.mjs';
 import { select, pathFor, inspect } from './panel.mjs';
 
 const tally=(hist,key,n=1)=>{hist[key]=(hist[key]??0)+n};
@@ -96,16 +96,16 @@ export function summarize(prefix,root,policy,view='native',set='all',control='ba
   const a=read(result);
   matchSet(a.rows,select(a.set));
   const pick=rs=>rs.filter(r=>r.view===a.view&&a.rows.some(q=>q.code===r.code));
-  const reference=a.control==='baseline'?pick(baseline):a.control==='dense'?
+  const reference=a.control==='absolute'?null:a.control==='baseline'?pick(baseline):a.control==='dense'?
     pick(read(evidence+'U05-runs.json.gz').rows.filter(r=>r.policy==='dense')):
     pick(read(evidence+a.control+'-runs.json.gz').rows);
   const analysis={policy:a.policy,view:a.view,set:a.set,control:a.control,
-    fingerprint:a.rows[0].fingerprint,comparison:compare(reference,a.rows),
+    fingerprint:a.rows[0].fingerprint,comparison:reference?compare(reference,a.rows):{after:totals(a.rows)},
     metrics:measure(a.rows),trajectories:digest(a.rows.map(r=>r.hash)),audit:digest(a.rows.map(r=>r.audit))};
   if(root)save(report,analysis);
   else assert.deepEqual(analysis,read(report));
   const {comparison:c,metrics:m}=analysis;
-  console.log(prefix,c.after,c.changes,'regressions',c.losses,'contracts',m.capacities.all,m.capacities.before,
+  console.log(prefix,c.after,...(reference?[c.changes,'regressions',c.losses]:['no comparison']),'contracts',m.capacities.all,m.capacities.before,
     'controller',m.controller,'predictions',m.forecasts,'coherences',m.coherences.coverage);
   return analysis;
 }

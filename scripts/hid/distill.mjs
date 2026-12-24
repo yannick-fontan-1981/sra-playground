@@ -2,6 +2,7 @@
 // No board, game key, ink, route, action ticket or coordinate is emitted to GSA.
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
@@ -27,12 +28,12 @@ function glossary(code){
  const mentions=Object.fromEntries(Object.entries(lexicon).map(([k,re])=>[k,lines.findIndex(line=>re.test(line))+1]).filter(([,l])=>l));
  return {digest:hash(text),mentions};
 }
-function lesson(code,allowPractice=false){
+function lesson(code,allowPractice=false,root=inputs,withGlossary=true){
  const file=code+'.json.gz';
- const path=allowPractice&&additional&&existsSync(join(additional,file))?join(additional,file):join(inputs,file);
+ const path=allowPractice&&additional&&existsSync(join(additional,file))?join(additional,file):join(root,file);
  const levels=JSON.parse(gunzipSync(readFileSync(path)));
  assert.equal(levels.length,catalog.find(g=>g.code===code).levels);
- const effects={},actions={},sites={},ledger=[],doc=glossary(code);
+ const effects={},actions={},sites={},ledger=[],doc=withGlossary?glossary(code):undefined;
  let total=0;
  for(const [i,t] of levels.entries()){
    assert(t.l===i+1&&t.code===code&&t.steps.length);
@@ -85,7 +86,7 @@ function lesson(code,allowPractice=false){
 }
 // Equal donor weight, limited context, smoothing and an independent game for
 // a generalization label. A one-donor rule remains exploratory.
-function combine(lessons){
+export function combine(lessons){
  const model={effects:{},actions:{},sites:{},support:{}};
  for(const key of ['effects','actions','sites']){
   const donors={};
@@ -104,6 +105,14 @@ function combine(lessons){
  }
  return model;
 }
+// Export only sufficient statistics. The evaluation parent never needs
+// a glossary, the raw gestures or the level labels of a teacher.
+export function profile(code,root){
+ const {effects,actions,sites}=lesson(code,false,root,false);
+ return {effects,actions,sites};
+}
+if(process.argv[1]===fileURLToPath(import.meta.url))main();
+function main(){
 mkdirSync(out,{recursive:true});
 const lessons=order.map(c=>lesson(c));
 function save(name,selected){
@@ -148,3 +157,4 @@ for(const [i,l] of lessons.entries()){
 }
 writeFileSync(join(out,'lessons.json.gz'),gzipSync(JSON.stringify(lessons.map(l=>l.audit))));
 writeFileSync(join(out,'inventory.json'),JSON.stringify(summaries)+'\n');
+}

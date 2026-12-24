@@ -77,6 +77,9 @@ async function impactProbe(mode) {
 }
 
 async function decide() {
+  const receive=async()=>(await once(process,'message'))[0];
+  const {board,budgets,examples,priors}=await receive();
+  const auditTables=priors&&(await import('../unified/restrict.mjs')).restrict(priors);
   const modules=new Set();
   const profiling=process.env.GSA_UNIFIED?.startsWith('counted-');
   const operations=profiling && (await import('../unified/operations.mjs')).measureOperations();
@@ -142,8 +145,6 @@ async function decide() {
     }
   }
   const {solo}=await import('../../docs/diagnostics/gsr-algebra/cooperation/integration/i16-solo.mjs');
-  const receive=async()=>(await once(process,'message'))[0];
-  const {board,budgets,examples}=await receive();
   const methods={},feedback={},events=[],principles=[],controls=[],intents=[],lessons=[],semantics=[],experiments=[],explanations=[],strategies=[],competitions=[],revisions=[];
   const inc=(map,k)=>map[k]=(map[k]??0)+1;
   globalThis.i1Level=()=>{};
@@ -216,6 +217,7 @@ async function decide() {
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
   process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,competitions,revisions,impact:audit?.(),...(simulations.length?{simulations}:{}),
     ...(telemetry?{unified:{...telemetry.close(),...(operations?operations():{})}}:{}),
+    ...(auditTables?{separation:auditTables()}:{}),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   // A long level may exceed the IPC socket buffer. Wait until the parent
   // has received the whole record before closing the channel.
@@ -243,7 +245,7 @@ function schedule() {
 const view=({frame,level,levelsCompleted,state,availableActionIds})=>
   ({frame,level,levelsCompleted,state,availableActionIds});
 
-export async function run(game,fold,budgets,presentation='native',examples) {
+export async function run(game,fold,budgets,presentation='native',examples,priors) {
   const lens=surface(presentation);
   const {dispatcher}=await import('./native.mjs');
   const seed=parseInt(hash(lens.seedDomain+'/'+game.code).slice(0,8),16);
@@ -254,7 +256,7 @@ export async function run(game,fold,budgets,presentation='native',examples) {
   assert.equal(current.levelsCompleted,0);
   assert.equal(current.levelCount,game.levels);
   const opening=hash(view(current)),steps=[];
-  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,GSA_COMPOSE:process.env.GSA_COMPOSE,GSA_UNIFIED:process.env.GSA_UNIFIED,REVISION_CONTROL:process.env.REVISION_CONTROL,COMPETITION_CONTROL:process.env.COMPETITION_CONTROL,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:String(fold),
+  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,GSA_COMPOSE:process.env.GSA_COMPOSE,GSA_UNIFIED:priors?(process.env.GSA_UNIFIED?.startsWith('counted-')?'counted-circulation':'circulation'):process.env.GSA_UNIFIED,REVISION_CONTROL:process.env.REVISION_CONTROL,COMPETITION_CONTROL:process.env.COMPETITION_CONTROL,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:priors?'0':String(fold),
     GSA_A11:'1',GSA_A12:'1',GSA_AN:'1',GSA_NIGHT:'228c',GSA_I16:'1',GSA_I11:'1',GSA_GOAL:'1',
     GSA_ADMISSION:'1',GSA_ROUTING:'1',GSA_I3:'1'}});
   try {
@@ -267,7 +269,7 @@ export async function run(game,fold,budgets,presentation='native',examples) {
       inbox.push(msg);
       notify?.();
     });
-    child.send({board:lens.observe(view(current)),budgets,examples});
+    child.send({board:lens.observe(view(current)),budgets,examples,priors});
     for (;;) {
       if (!inbox.length) await Promise.race([new Promise(ok=>{notify=ok}),exit]);
       assert(inbox.length,'Pilot exited without a receipt');
