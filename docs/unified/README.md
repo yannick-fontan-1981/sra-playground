@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55f.** 302 tests, typage et 35 témoins de continuité passés. Évaluer séparément l’unicité et la mémoire dans les deux vues.
+**Reprise U55g.** 48 jeux, 363 niveaux. Les 138 parcours sont conservés. La mémoire économise 41 gestes sur TR87 après contrôle de cohérence.
 
 ## Critères
 
@@ -747,3 +747,11 @@ Les [18 essais](evidence/U55e-controls.json) représentent [2 062 gestes](eviden
 Dans la dernière proposition sans mémoire, un même mot autorise deux traductions distinctes dans le même canal. La [nouvelle condition](../../src/gsa/word-relations.mjs) du mode `functional` exige l’unicité de la sortie par entrée dans chaque paire d’alphabets. Elle vérifie aussi les règles que la dérivation n’utilise pas. Une relation volontairement multivoque peut rendre ce choix inadapté. La version précédente reste accessible sous `lexical`. Le [test indépendant](../../tests/unified/translation.test.mjs) sépare une collision, une réparation par édition et un changement de canal.
 
 Le [contrôle factoriel](../../scripts/unified/consistency.mjs) distingue maintenant l’apport de la mémoire et celui de la contrainte. Il reconstruit l’affectation proposée avant de consulter le crédit, dans les quatre configurations, y compris en cas d’échec. Les essais de mise au point servent à formuler ce diagnostic. Sa réplication porte sur le cas connu et sa transformation, sans prétention de validation sur des univers nouveaux.
+
+## U55g · Le contrôle corrige l’attribution causale précédente
+
+Le [nouveau contrôle](evidence/U55g-controls.json) de TR87 part de quatre pilotes sur chacune des deux vues. Sans mémoire ni unicité, 5/6 en 196 gestes. La dernière dérivation de 21 gestes propose deux sorties différentes pour la même entrée et le crédit manque au geste 180. Les 16 gestes restants n’y remédient pas. L’unicité seule change la dérivation et gagne au geste 180. Avec la mémoire, les deux pilotes gagnent en 139 gestes avec la même trajectoire. L’interaction vaut **−1 jeu et −1 niveau**, une redondance sur ce succès. Les [huit essais](evidence/U55g-controls.json.gz) représentent [1 308 gestes, 1 030 après dédoublonnage](evidence/U55g-controls-replay.json.gz), 185,992 s cumulées et 155,533 s CPU.
+
+La mémoire devient utile par son économie. Sous la même contrainte, les gestes d’investigation passent de 65 à 21, les gestes planifiés de 115 à 118. Bénéfice net de **41 gestes**. L’échec précédent ne permet plus de conclure que la mémoire est indispensable pour finir. Le gain sous sa seule activation en U55e reste un effet du premier mécanisme à contrainte absente. Ces mesures concernent l’apprentissage entre plateaux d’un même jeu.
+
+Le [panel complet](evidence/U55g-native.json) sur `f14051ac2` reproduit les 138 parcours de U55e sans le moindre changement. **48 jeux, 363 niveaux**, [14 368 gestes](evidence/U55g-native-runs.json.gz) [rejoués](evidence/U55g-native-replay.json.gz), 2 655,124 s cumulées et 3 009,198 s CPU. Même nombre de prévisions et de contrats instrumentés. Les conditions de charge changent entre exécutions, ce qui interdit d’interpréter les écarts de durée comme un gain systématique.
