@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59b.** Terminer le recueil U59a de 2d68d8645 avant de former les cinq banques. Rejouer et auditer les acquisitions, puis lancer les 32 contrôles préenregistrés et les essais complets.
+**Reprise U58g.** Comparer la politique corrigée de fa91a0b4d aux références native et combinée. Terminer la constitution des données autonomes de U59a puis qualifier leur réemploi.
 
 ## Critères
 
@@ -1058,3 +1058,9 @@ Le but est de distinguer une analogie réellement tirée de nouvelles parties d�
 Les [32 parties enregistrées](../../scripts/unified/treatments.mjs) portent sur le bénéficiaire du retrait U57h, en natif et en vue combinée. Les trois croisements sont les deux axes en conservant tous les témoins, les deux axes avec un seul exemple de chacun et les témoins acquis avec la correction des bandes. Dans chaque groupe autorisé, le choix des deux premiers témoins compatibles privilégie des jeux distincts. La répétition du même exemple, l’inversion de l’incidence et la restriction aux seules parties incomplètes contrôlent respectivement la quantité, le sens et l’apport des échecs. `firsthand` utilise seulement les nouveaux contacts. `refitted` remplace les poussées antérieures en laissant les autres relations intactes. `renewed` remplace toute la banque d’épisodes. Les deux dernières conditions conservent les sept autres banques filtrées.
 
 Une fois les reçus de U59a vérifiés, exécuter `node scripts/unified/observations.mjs --write` puis `node scripts/unified/experience-bank.mjs --write`. Figer la source avant `node scripts/unified/treatments.mjs reacquisition ../mesures 2` puis `node scripts/unified/analogy-audit.mjs ../mesures`. Ne pas choisir le contenu d’une banque en fonction d’une réussite sur la cible.
+
+### U58f · Contrôle de la réutilisation au niveau suivant
+
+Les [huit parties](evidence/U58f-controls.json.gz) de `2566009ef` terminent deux niveaux sur huit en 137 gestes identiques dans les quatre bras natifs. Dans les deux essais natifs avec détection, une justification existe sans être choisie pour le plan. En vue combinée, les deux bras sans transfert gagnent un niveau en 92 gestes. Les deux avec transfert en gagnent deux en 135 gestes. Le [journal](evidence/U58f-controls.json) relie le geste 2 du premier niveau à l’hypothèse de portée 2. Elle est employée dès le début du deuxième niveau au geste 51. La durée annoncée est 26 et le crédit arrive au geste 76. Aucune interaction avec l’ordre du trajet. Ce transfert local entre niveaux conserve une explication plausible du succès sans prouver l’identité de l’objet disparu.
+
+Les 1 002 gestes représentent 364 [rejoués](evidence/U58f-controls-replay.json.gz) sur trois parcours. Coût cumulé 302,028 s et CPU 347,846 s. Le troisième niveau reste non résolu. Vérifier avec `node scripts/unified/remote-audit.mjs --replay`. Les 347 tests et le typage passent sur la version incluant les premières vérifications de la banque. Les six tests ciblés après ajout de la trace analogique passent également.
