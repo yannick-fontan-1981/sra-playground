@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U32h.** Projection des interventions mesurée face à la dernière réponse et à la majorité des mouvements. Protocole d'essai des conditions de déplacement fixé avant les nouveaux essais. Qualification autonome de f14bf4cb4 en cours.
+**Reprise U32i.** Les conditions de déplacement expliquent mieux certaines pistes et se dégradent sur la piste privilégiée. Elles restent expérimentales. Qualification autonome de f14bf4cb4 et recherche des circonstances réfutant la relation en cours.
 
 ## Où s'arrête le programme initial
 
@@ -1740,4 +1740,28 @@ Le [jeu de mesures](evidence/U59j-condition-trials.json.gz) plus large comprend 
 
 ```sh
 node --max-old-space-size=3584 scripts/unified/condition-trials.mjs U59j ../u-lab/ground-tape
+```
+
+### U32i · Départager les explications d’une loi contestée
+
+La nouvelle [induction](../../src/gsa/conditional-effect.mjs) porte directement sur la conformité au déplacement observé. Une répétition C11 ou une dépendance au contexte C24 motive la question. L'identité de la loi et le type d'attente fixent la portée des observations. La grammaire est fournie, les conditions sont recherchées par le programme. Il conserve toutes les séparations minimales compatibles avec les preuves, suspend la prévision si les explications se contredisent et ne compose deux termes que si chacun explique un contre-exemple distinct. Le réemploi exige de plus une épreuve réussie sur une image nouvelle et une autre loi de la même piste sous la même attente. Une réfutation du transfert laisse la règle d’origine intacte.
+
+Les [sept expériences](evidence/U59j-conditional-effects.json.gz) portent sur les mêmes 4 778 déplacements. Deux témoins reçoivent les mêmes informations précédentes et gardent chacun leur réponse quand l'invention s'abstient. L'[évaluateur](../../scripts/unified/conditional-effects.mjs) ne donne à chaque apprenant qu’un repère à la fois, aucune fréquence de référence et aucun verdict avant sa prévision. Il réinitialise l’apprentissage à chaque univers.
+
+| Modèle | Prévisions propres exactes | Écart au dernier verdict | Écart à la majorité |
+|---|---:|---:|---:|
+| Une condition, emploi local | 42/47 | +6 | +12 |
+| Composition, emploi local | 45/50 | +7 | +12 |
+| Une condition, réemploi | 60/67 | +6 | +12 |
+| Composition et réemploi | 63/70 | +7 | +12 |
+| Contexte tourné de 90° | 8/10 | +3 | +2 |
+| Contexte tourné de 180° | 52/56 | +9 | +9 |
+| Contexte tourné de 270° | 27/31 | +5 | +3 |
+
+**Lecture des effets.** L'interaction entre composition et réemploi est nulle, sans prévision exigeant les deux mécanismes. Les trois prévisions composées sont justes, toutes sur SS04. Le réemploi fournit 18 réponses justes sur 20, autant que les témoins, dont deux corrections et deux dégradations. Le cas complet forme 59 ensembles de règles et en retire six. Une prévision demeure sans verdict. Les 70 cas mesurés viennent de dix jeux, tous en dehors des six jeux initiaux. Retirer les répétitions du même couple image et loi conserve ces 70 cas. Face au dernier verdict, on passe de 4 531 à 4 538 réponses correctes sur 4 778. AS66, ETAG, SS08 et SS13 gagnent en exactitude, M0R0 et LS19 en perdent. Face à la majorité, on passe de 4 500 à 4 512. Le témoin à 180° dépasse la projection directe face au dernier verdict. On ne peut attribuer le bénéfice au seul terrain abordé.
+
+**Limite décisive.** Après examen des résultats, les 1 856 occasions sur la piste privilégiée du modèle montrent 5 prévisions exactes sur 11, contre 10 pour la dernière réponse et huit à la majorité. Les six erreurs portent sur M0R0, LS19 et SS04. Ailleurs, le rapport est de 58/59 contre 46 et 43. Ce sont des pistes d’objets, sans garantie qu’ils soient contrôlés. Cette partition est exploratoire et ne sert pas de filtre d’amélioration a posteriori. Aucune autorité sur la commande n’est accordée à cette procédure expérimentale.
+
+```sh
+node scripts/unified/conditional-effects.mjs U59j
 ```
