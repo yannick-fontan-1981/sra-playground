@@ -1,0 +1,157 @@
+{
+  "code": "DC22",
+  "view": "Un acteur et sa destination sont séparés par des discontinuités. Les boutons ont des correspondants sur le terrain, les petits marqueurs sont accessibles, un rail semble guider un outil. La limite graphique entre interface et scène reste provisoire.",
+  "hidden": "Je maintiens l’ensemble des cellules d’appui avant et après chaque commande, les capacités acquises, celles qui dépendent de la position, les phases de pont, la liaison entre pince et support et la configuration des transports.",
+  "plan": "Dériver les supports manquants depuis la cible. Rechercher une position préservée pour changer la configuration, un détour pour obtenir une commande absente et un plan de transport du terrain. Vérifier tous les effets d’un bouton, y compris hors du point de transfert.",
+  "transfer": "Sur un quai mobile, une commande de rotation peut aussi aiguiller un véhicule présent. Déplacer d’abord la plateforme à vide, depuis un îlot sûr, puis tester le même signal en charge.",
+  "limit": "La validité d’un support avant son déplacement n’implique ni transport du passager ni maintien après déplacement. Un retour observé dans une animation ne suffit pas à postuler une commande d’annulation.",
+  "reviews": [
+    {
+      "passages": "26-36,53-65,114-131,185-197",
+      "levels": [
+        1,
+        4
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C06",
+        "C26",
+        "C27"
+      ],
+      "evidence": "Une commande inverse deux passerelles à la fois. Un pont pivote autour d’une cellule conservée. Plus tard un seul réglage rétracte une structure et en déploie une autre.",
+      "proposal": "Pour chaque reconfiguration, calculer l’intersection des anciens et nouveaux appuis et y chercher un poste de commande accessible avant de planifier la traversée.",
+      "rival": "Toute cellule du pont peut servir de lieu d’attente pendant une rotation ou une rétraction.",
+      "test": "Avancer la rotation avant l’arrivée au pivot. Comparer avec la même rotation au pivot en échangeant l’ordre des deux réglages voisins.",
+      "status": "retain",
+      "assessment": "Le pivot relie les deux chemins sans rupture de support. L’existence de postes stables doit être vérifiée à chaque phase du mécanisme.",
+      "principle": "Avant de réorienter un accès sous charge, calculer les points d’appui communs et le chemin qui rejoint puis quitte chacun de ces points."
+    },
+    {
+      "passages": "139-150,161-170,251-255,268-270",
+      "levels": [
+        2,
+        3,
+        6
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C09",
+        "C10",
+        "C21",
+        "C25"
+      ],
+      "evidence": "Un détour inférieur rend visible la commande d’un pont éloigné. Un transfert mène à un autre déblocage. Certaines commandes ultérieures se désactivent dès que l’on quitte la case colorée.",
+      "proposal": "Représenter un droit d’agir par sa source et sa durée. Il peut se transporter avec l’agent ou disparaître hors du poste qui l’accorde.",
+      "rival": "Tous les boutons sont disponibles dès le départ ou toute commande apparue après visite reste utilisable partout.",
+      "test": "Comparer un clic avant la visite, sur le poste puis après départ. Mesurer la transformation distante même si la marque du bouton reste colorée.",
+      "status": "retain",
+      "assessment": "L’acquisition durable d’un sélecteur et les permissions locales ont des effets temporels différents. La simple présence de l’icône ne suffit pas à les confondre.",
+      "principle": "Quand une capacité manque, chercher une action qui la procure. Tester séparément acquisition, maintien local et conservation après départ."
+    },
+    {
+      "passages": "213-229,251-258,280-285",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "attachment",
+      "coherences": [
+        "C04",
+        "C08",
+        "C13",
+        "C21"
+      ],
+      "evidence": "Le cadre se déplace sans la plateforme avant la commande de prise. Après la prise la plateforme suit l’outil. Le rail organise la mobilité de l’outil sans devenir un sol pour l’acteur.",
+      "proposal": "Attribuer à la pince une relation de couplage qui change quelles entités reçoivent les translations. Son intérêt est de créer une voie que l’agent empruntera plus tard.",
+      "rival": "Déplacer le cadre déplace toujours la plateforme ou le rail constitue lui-même un accès pour le personnage.",
+      "test": "Supprimer seulement la prise et rejouer le même trajet de l’outil. Comparer le déplacement de la charge, puis l’accès attendu au transfert.",
+      "status": "retain",
+      "assessment": "Le contraste rapporté avant et après la prise motive une liaison réversible. Certaines collisions et l’ordre interne des réactions restent inconnus.",
+      "principle": "Tester si une action lie des objets en comparant la transmission du même déplacement avant et après le contact. Distinguer le trajet de l’outil de l’accès qu’il construit."
+    },
+    {
+      "passages": "255-258,268-272,280-289,487-492",
+      "levels": [
+        6
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C12",
+        "C13",
+        "C26"
+      ],
+      "evidence": "La commande rose peut orienter la voie et déclencher un transfert sous une condition de position et de code. Une perte d’appui observée est suivie d’une restitution.",
+      "proposal": "Décomposer la commande en effets partiellement conditionnels. Après récupération comparer la scène, les commandes disponibles et la réserve avant de reprendre le plan.",
+      "rival": "Chaque bouton a un effet unique et une animation qui restaure la pose met nécessairement tout le système dans l’état précédent.",
+      "test": "Comparer l’activation depuis un îlot et depuis un portail avec deux codes. Retirer le clic de perte d’appui et vérifier la viabilité du suffixe.",
+      "status": "narrow",
+      "assessment": "Une succession d’effets est décrite dans les deux contextes. Une récupération locale ne démontre pas l’absence de pénalité ni l’existence d’une annulation volontaire.",
+      "principle": "Pour un même signal, inventorier les effets invariants et conditionnels et vérifier les dimensions qui restent modifiées après une apparente récupération."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          9,
+          2,
+          [
+            47,
+            20
+          ],
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "La rotation avant le dernier déplacement vers le pivot risque de retirer le support utilisé."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          10,
+          2,
+          [
+            49,
+            37
+          ],
+          [
+            47,
+            20
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Au centre, les deux reconfigurations devraient conserver le support dans les deux ordres."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          9,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans la prise le cadre devrait effectuer son déplacement à vide et manquer la plateforme attendue."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          80,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le clic ayant provoqué perte et restitution paraît évitable si aucune dépendance ultérieure ne consomme la pénalité."
+    }
+  ],
+  "trialInference": "Anticiper la rotation échoue, permuter les réglages au pivot réussit. Sans la prise la longue manipulation n’aboutit plus. Retirer le clic de perte et restitution du dernier niveau conserve le crédit en cent soixante-huit gestes. Une récupération observée peut informer sur une erreur qu’il est inutile de reproduire."
+}

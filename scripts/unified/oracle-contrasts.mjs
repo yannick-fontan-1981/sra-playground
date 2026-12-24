@@ -21,7 +21,7 @@ function packet(b) {
 function edit(sequence,[start,drop,...insert]) {
   assert(Number.isInteger(start)&&start>0&&Number.isInteger(drop)&&drop>=0);
   assert(start-1+drop<=sequence.length,'invalid edit');
-  for(const action of insert)assert(Number.isInteger(action)&&action>0&&action<7&&action!==6||
+  for(const action of insert)assert(action==='undo'||action==='reset'||Number.isInteger(action)&&action>0&&action<=7&&action!==6||
     Array.isArray(action)&&action.length===2&&action.every(n=>Number.isInteger(n)&&n>=0&&n<64));
   return sequence.toSpliced(start-1,drop,...insert);
 }
@@ -62,18 +62,21 @@ async function trial(code,tape,level,edits,control){
         const prior=frame(b);
         if(i<start&&(!custom||!i))assert.equal(hash(prior),hash(t.steps[i].grid),code+' public prefix '+l+'/'+(i+1));
         const actionId=Array.isArray(a)?6:a;
-        if(!b.availableActionIds.includes(actionId)){
+        const recovery=a==='undo'||a==='reset';
+        if(recovery ? a==='undo'&&!b.canUndo : !b.availableActionIds.includes(actionId)){
           assert(target&&edits&&i>=start-1);
           reason='unavailable';
           break;
         }
-        b=await e.send({type:'action',actionId,...(actionId===6?{data:{x:a[0],y:a[1]}}:{})});
+        b=await e.send(recovery?{type:a}:{type:'action',actionId,...(actionId===6?{data:{x:a[0],y:a[1]}}:{})});
         path.push(a);
         frames.push(packet(b));
         const won=b.levelsCompleted===l;
         if(target&&!won&&frame(b)!==prior)changed++;
         if(!custom&&i+1<start)assert.equal(hash(frame(b)),hash(t.steps[i+1]?.grid??t.end),code+' control '+l+'/'+(i+1));
-        if(won||b.state!=='NOT_FINISHED'){
+        // A public recovery can follow a failure. Never cross a credited boundary.
+        const canRecover=b.state==='GAME_OVER'&&['undo','reset'].includes(moves[i+1]);
+        if(won||b.state!=='NOT_FINISHED'&&!canRecover){
           reason=won?'credit':b.state;
           break;
         }

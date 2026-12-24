@@ -1,0 +1,139 @@
+{
+  "code": "G50T",
+  "view": "Une destination se trouve au-delà de dispositifs reliés à des commandes distantes. Le changement d’emplacement actif dans la légende et la présence simultanée de plusieurs corps suggèrent que le retour au départ transforme la fonction d’une histoire.",
+  "hidden": "Je distingue l’acteur contrôlé maintenant, les corps qui rejouent une histoire, un mobile indépendant, les activations persistantes, les maintiens et les impulsions. Une exploration peut modifier à la fois le savoir de l’agent et la chronologie de son futur collaborateur.",
+  "plan": "Remonter les dépendances depuis la destination. Identifier qui peut satisfaire chaque besoin, sur quel intervalle et avec quel retard. Avant toute reprise, prédire si le trajet écoulé sera supprimé ou conservé, puis vérifier la divergence entre trajectoire active et trajectoire rejouée.",
+  "transfer": "Dans un atelier programmable, un passage de calibration peut être enregistré comme tâche d’un automate. Le début de l’essai suivant doit confirmer si le programme est encore actif avant de lancer une tâche dépendante.",
+  "limit": "Une réapparition au point initial peut être une nouvelle phase productive, une remise à zéro ou une conséquence d’échec. Les distinguer par les changements de légende et la présence d’effets de l’histoire, avant d’effacer le plan.",
+  "reviews": [
+    {
+      "passages": "36-45,92-99,166-182,190-195",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C04",
+        "C08",
+        "C13",
+        "C24"
+      ],
+      "evidence": "Après l’enregistrement le corps actif revient au départ. Un autre refait le trajet précédent puis maintient l’ouverture pendant la traversée. Le deuxième dispositif rend un maintien dépendant du premier.",
+      "proposal": "Le retour apparent peut être une opération de production. Réserver une histoire à un service, car les essais précédents peuvent en faire partie.",
+      "rival": "La commande efface l’essai comme un redémarrage et le retour au même endroit autorise à oublier tout le préfixe.",
+      "test": "Retirer le trajet qui préparait la plaque et son enregistrement. Répéter avec un aller-retour ajouté au préfixe et observer le retard d’activation.",
+      "status": "retain",
+      "assessment": "Les présences simultanées et leurs déplacements divergents établissent une différence fonctionnelle avec une restauration complète. Le retard n’est tolérable que dans la marge de passage.",
+      "principle": "Qualifier une reprise par ce qui est effacé, conservé ou rejoué. Garder l’information apprise dans tous les cas et réévaluer les obligations temporelles du monde."
+    },
+    {
+      "passages": "215-221,246-262,275-281",
+      "levels": [
+        3,
+        4,
+        5
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C08",
+        "C10",
+        "C12",
+        "C23"
+      ],
+      "evidence": "Une visite peut suffire à déplacer durablement un obstacle. Une autre permission demande une présence continue. Le transfert coïncide avec la première de plusieurs impulsions enregistrées.",
+      "proposal": "Décrire les services par leurs fenêtres d’effet. Un mécanisme à impulsion peut fournir plusieurs occasions mais seules certaines sont consommées.",
+      "rival": "Finir un trajet sur chaque commande suffit ou toutes les réactivations de la démonstration sont indispensables.",
+      "test": "Retirer seulement les deux réactivations tardives du premier enregistrement puis supprimer aussi la première entrée. Vérifier le même trajet du dernier corps.",
+      "status": "retain",
+      "assessment": "L’événement utile décrit coïncide avec la première entrée. L’économie des suivantes est une hypothèse conditionnelle à la trajectoire du consommateur.",
+      "principle": "Identifier si le consommateur exige une visite passée, un maintien ou un événement synchrone. Ne programmer des répétitions que pour les fenêtres encore utiles."
+    },
+    {
+      "passages": "308-325,353-372,397-403",
+      "levels": [
+        6,
+        7
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C09",
+        "C21",
+        "C26",
+        "C28"
+      ],
+      "evidence": "Les premières ouvertures intéressent un mobile autonome. Celui-ci atteint une commande dont dépend le trajet d’une autre instance, qui donnera elle-même l’accès au dernier transfert.",
+      "proposal": "Une entité autonome devient auxiliaire si son futur est modifiable et si son effet ferme une dépendance. Prévoir les obligations de chacun dans l’ordre causal.",
+      "rival": "Seules les portes situées sur le chemin du contrôlé méritent une intervention ou un mobile d’apparence distincte est nécessairement un danger.",
+      "test": "Raccourcir le premier maintien qui dessert le mobile et garder la suite. Suivre ensuite ses possibilités de commande avant de conclure à un rôle favorable.",
+      "status": "retain",
+      "assessment": "La dérivation rend testable un but indirect sur un itinéraire tiers. L’utilité ne signifie pas que le mobile partage l’intention du contrôleur.",
+      "principle": "Raisonner à rebours à travers plusieurs bénéficiaires. Faire varier l’accès d’un tiers quand l’un de ses effets peut préparer notre propre continuation."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          5
+        ]
+      ],
+      "predict": false,
+      "why": "La nouvelle traversée sans production du premier soutien devrait rencontrer la porte fermée."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          4,
+          3
+        ]
+      ],
+      "predict": false,
+      "why": "Le retour préalable risque de retarder le maintien après l’instant du franchissement."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          12,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Le premier transfert consomme la première impulsion et devrait tolérer la suppression des deux suivantes."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          11,
+          5
+        ]
+      ],
+      "predict": false,
+      "why": "Enlever aussi la première entrée devrait priver le récepteur de toute impulsion."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le raccourci du premier maintien devrait empêcher le trajet préparatoire du tiers."
+    }
+  ],
+  "trialInference": "Le soutien initial manque si on retire son enregistrement. Un aller-retour avant ce soutien empêche aussi la fin. Au quatrième parcours, supprimer les deux dernières impulsions fonctionne mais supprimer aussi la première fait échouer le transfert. Le maintien préparant le trajet du tiers résiste au raccourcissement testé. Un retour créateur de collaborateurs ne doit pas être classé comme un simple redémarrage."
+}

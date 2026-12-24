@@ -1,0 +1,136 @@
+{
+  "code": "AS66",
+  "view": "Des carrés, des cavités orientées et des bandes colorées suggèrent un emboîtement typé. Les commandes déplacent potentiellement plusieurs corps. Des marques de direction sur des volumes différents motivent une hypothèse de circulation autonome.",
+  "hidden": "Je conserve la topologie des bords, les obstacles, la couleur de chaque mobile et la phase de chaque danger. Je distingue les positions traversées de la pose stabilisée et les contacts avec une matière traversable des collisions avec une paroi.",
+  "plan": "Remonter depuis l’ouverture de chaque siège jusqu’à une butée préparatoire, simuler le glissement intégral avec ses effets en transit et prévoir l’état des autres mobiles à chaque arrêt. Mesurer si l’on peut quitter puis rétablir une occupation.",
+  "transfer": "Un convoyeur collectif fait avancer des pièces jusqu’aux butées et applique un traitement au passage. En immobilisant une pièce contre une paroi on peut guider l’autre ou gagner une phase sûre.",
+  "limit": "Si le bord détruit la pièce, si un obstacle masque une teinte ou si un logement verrouille son contenu, la boucle et la restauration planifiées changent. Les tester séparément.",
+  "reviews": [
+    {
+      "passages": "15-25,33-36,50-64,95-100,111-116,205-211",
+      "levels": [
+        1,
+        2,
+        7
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C11",
+        "C21"
+      ],
+      "evidence": "Un glissement traverse plusieurs cellules avant arrêt. Le deuxième problème permet une réapparition sur le bord opposé et le septième enchaîne plusieurs franchissements.",
+      "proposal": "Construire un graphe dont les sommets sont les poses où une nouvelle commande devient disponible. Une discontinuité visuelle peut être une continuité de trajet.",
+      "rival": "Le déplacement s’arrête à volonté sur chaque cellule ou le pourtour visible est nécessairement une paroi.",
+      "test": "Comparer la distance parcourue jusqu’à deux butées, vérifier la reprise du même mobile de l’autre côté et prévoir une approche par la bouche.",
+      "status": "retain",
+      "assessment": "Le chemin indirect devient intelligible après révision des bords. Le pas en pixels doit être recalibré même si l’opérateur persiste.",
+      "principle": "Déduire les points de décision réels d’une trajectoire continue et apprendre les raccordements aux frontières avant de juger une destination inaccessible."
+    },
+    {
+      "passages": "50-64,127-133,184-190,222-228,252-258",
+      "levels": [
+        3,
+        6,
+        8,
+        9
+      ],
+      "law": "phase",
+      "coherences": [
+        "C11",
+        "C12",
+        "C23"
+      ],
+      "evidence": "Deux gestes opposés rendent sa position au mobile mais changent celle d’une patrouille. Le dernier trajet utilise aussi des gestes bloqués et exige de préserver le corps entier des contacts.",
+      "proposal": "Une commande peut régler l’échéance même si les positions contrôlées ne changent pas. L’horloge des dangers n’est pas nécessairement celle des cellules parcourues.",
+      "rival": "Un retour géométrique est une annulation ou chaque cellule parcourue fait avancer les autres acteurs d’autant.",
+      "test": "Supprimer la première boucle puis le délai contre la butée du dernier trajet. Comparer une trajectoire de longueur variable avec le nombre de changements des marqueurs.",
+      "status": "retain",
+      "assessment": "La chronologie décrite rend les attentes prédictives. La présence de plusieurs mobiles diagonaux demande de réapprendre leurs rebonds.",
+      "principle": "Établir ce qui fait avancer chaque processus. Avant d’éliminer un détour, confronter la phase prévue des obstacles à toute l’empreinte du trajet suivant."
+    },
+    {
+      "passages": "33-37,146-151,164-169,205-210,254-255",
+      "levels": [
+        4,
+        5,
+        7,
+        9
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C01",
+        "C21",
+        "C23"
+      ],
+      "evidence": "Des accents colorés de parois suggèrent un type requis. Des bandes de teintes apparentées changent le mobile lors de la traversée. Deux traitements successifs interviennent dans le dernier parcours.",
+      "proposal": "La même teinte peut désigner une demande ou un opérateur. Propager l’état modifié sur le reste du trajet en tenant compte de l’ordre des contacts.",
+      "rival": "Chaque contact avec la teinte sert de transformation ou seul le lieu d’arrêt est susceptible de traiter le corps.",
+      "test": "Comparer l’aspect après un passage à travers une bande et après un arrêt contre un bras, puis suivre la teinte de sortie d’une succession de bandes.",
+      "status": "narrow",
+      "assessment": "Le dernier traitement observé domine sur le chemin décrit. Cela ne prouve pas que toutes les transformations chromatiques écrasent les précédentes.",
+      "principle": "Distinguer marque de compatibilité et changement de propriété. Simuler les effets intermédiaires dans l’ordre où le mobile les rencontre."
+    },
+    {
+      "passages": "146-153,242-264",
+      "levels": [
+        4,
+        9
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C08",
+        "C25",
+        "C27"
+      ],
+      "evidence": "Le contrôle est collectif mais les arrêts diffèrent. Un premier siège occupé est ensuite quitté pour préparer l’autre et restauré en fin de parcours.",
+      "proposal": "Un but local satisfait doit conserver une obligation de vérification tant que les commandes suivantes peuvent en chasser l’occupant.",
+      "rival": "Toujours interdire toute transition qui dégrade un appariement déjà correct.",
+      "test": "Chercher les solutions qui n’abandonnent aucun siège déjà apparié et comparer avec une séquence autorisant la sortie provisoire et la restauration.",
+      "status": "retain",
+      "assessment": "Le résultat négatif du guide est borné au modèle sans remise à zéro. Le témoin donne une construction positive pour la restauration.",
+      "principle": "Distinguer un acquis mémorisé d’une condition qui doit rester vraie au terme commun. Autoriser une dégradation contrôlée si la restauration est prévue."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          0,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Pousser encore vers la même butée sans patrouille devrait préserver le trajet."
+    },
+    {
+      "review": 2,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Enlever le détour de réglage devrait mettre le passage en conflit avec la patrouille malgré le même départ."
+    },
+    {
+      "review": 2,
+      "level": 9,
+      "edits": [
+        [
+          8,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Retirer l’attente contre la butée devrait exposer la sortie temporaire du premier siège."
+    }
+  ],
+  "trialInference": "Répéter un mouvement contre une butée sans patrouille laisse gagner. Omettre le retour initial du sixième parcours ou les deux immobilisations du dernier ne le permet plus. Le retour visuellement neutre et la commande de même effet spatial peuvent ainsi fournir un changement de phase. Leur nécessité hors des continuations observées n’est pas établie."
+}

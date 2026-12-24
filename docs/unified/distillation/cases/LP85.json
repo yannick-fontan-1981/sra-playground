@@ -1,0 +1,213 @@
+{
+  "code": "LP85",
+  "view": "Des marques minuscules encadrent un centre vide homologue à un carré plein. Des commandes déplacent les contenus de nombreuses positions. Aux intersections, plusieurs commandes peuvent reprendre le même contenu.",
+  "hidden": "Je maintiens les positions, leurs occupants et la portée de chaque permutation séparément. Je distingue les supports locaux et distants, les écarts cycliques, les zones de stockage et les préimages de chaque destination.",
+  "plan": "Déduire le dernier mouvement collectif capable de terminer plusieurs buts ensemble. Préparer ses préimages par des réglages qui préservent les autres obligations. Après une sonde, calculer le nouveau décalage ou restaurer l’état antérieur en conservant le sens de transport appris.",
+  "transfer": "Sur un réseau de carrousels, sortir temporairement une pièce sur la voie de garage permet de déphaser deux composants qui tournaient ensemble. Contrôler la place de réinsertion avant de relancer le mouvement commun.",
+  "limit": "Si un contenu se duplique ou disparaît dans une zone opaque, la conservation doit être réexaminée. Une seule permutation terminale compatible ne suffit pas à identifier tout le câblage.",
+  "reviews": [
+    {
+      "passages": "38-46,87-94,142-155,518-519",
+      "levels": [
+        1
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C04",
+        "C11",
+        "C17"
+      ],
+      "evidence": "Les marques fixes suggèrent une destination implicite. Le témoin effectue cinq pas d’un sens, le dialogue insère d’abord une sonde opposée et doit alors faire six pas.",
+      "proposal": "L’expérience a modifié l’état du monde tout en établissant une loi utile. Comparer une compensation par commande opposée avec une annulation qui conserve cette connaissance.",
+      "rival": "La découverte du sens est gratuite et la longueur du trajet depuis l’état intact reste correcte après la sonde.",
+      "test": "Insérer le clic inverse et rejouer les cinq commandes, puis ajouter le pas compensateur ou annuler la sonde avant de reprendre le plan.",
+      "status": "retain",
+      "assessment": "Les deux récits motivent une réparation mesurable sans remise à zéro obligatoire. Le coût relatif dépend des commandes disponibles.",
+      "principle": "Après une sonde utile, conserver la loi apprise et recalculer la distance au but depuis l’état produit. Comparer compensation directe et restauration contrôlée."
+    },
+    {
+      "passages": "161-170,178-187,195-201",
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "law": "transport",
+      "coherences": [
+        "C04",
+        "C05",
+        "C21",
+        "C22"
+      ],
+      "evidence": "Un carré peut sortir de sa boucle par une intersection. Deux circuits partagent des positions et des panneaux visuellement séparés se déplacent ensemble.",
+      "proposal": "Reconstituer la portée d’une commande par les occupations qui varient à distance. Une intersection est un point de transfert potentiel entre domaines d’action.",
+      "rival": "Chaque panneau possède son propre réglage indépendant et il suffit de rapprocher le premier occupant de sa cible.",
+      "test": "Relever les changements hors panneau lors d’une rotation puis différer le transfert hors de la boucle. Observer si la commande suivante déplace encore la charge.",
+      "status": "retain",
+      "assessment": "Les changements éloignés et les accès croisés expliquent le besoin de déplacer une occupation hors du support actif.",
+      "principle": "Identifier les régions réellement couplées par un opérateur et les lieux où une autre commande peut en reprendre ou en soustraire un occupant."
+    },
+    {
+      "passages": "215-231,271-285",
+      "levels": [
+        5,
+        7
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C06",
+        "C18",
+        "C21",
+        "C27"
+      ],
+      "evidence": "Une rotation globale conserve l’écart relatif de deux occupants. Une rangée locale peut en déplacer un seul. Un autre circuit impose de quitter une cible juste avant de la rétablir.",
+      "proposal": "Un écart invariant sous les commandes communes appelle une opération asymétrique. Le stockage protège un occupant d’une étape précise puis le restitue.",
+      "rival": "Appliquer davantage le même décalage global finira par donner tout appariement ou toute cible occupée doit rester protégée sur place.",
+      "test": "Supprimer l’étape de sortie vers la colonne et celle de restitution en conservant l’opération intermédiaire. Examiner la phase des deux circuits.",
+      "status": "retain",
+      "assessment": "Les possibilités locales justifient une parenthèse de protection. La bonne position absolue peut devoir être sacrifiée pour réparer une relation entre deux positions.",
+      "principle": "Détecter l’invariant qui empêche le but. Mettre temporairement un élément hors du domaine de la transformation commune et prévoir sa réintroduction."
+    },
+    {
+      "passages": "235-250,291-311",
+      "levels": [
+        6,
+        8
+      ],
+      "law": "joint",
+      "coherences": [
+        "C02",
+        "C07",
+        "C13",
+        "C23"
+      ],
+      "evidence": "Une configuration combine rayon et orientation. La dernière utilise deux cycles locaux pour préparer les têtes de trois circuits avant un déclenchement commun observé une fois.",
+      "proposal": "Construire les préparations en remontant depuis les préimages des destinations. N’imposer un ordre entre elles que si leurs domaines se perturbent.",
+      "rival": "La cible géométriquement la plus proche est toujours la bonne pose préparatoire et la commande commune est connue partout.",
+      "test": "Permuter les deux préparations latérales du dernier problème en préservant le dernier déclenchement. Comparer la destination des trois occupants.",
+      "status": "narrow",
+      "assessment": "L’explication par préimages est testable même si l’effet de la commande commune sur les positions non discriminées reste incertain.",
+      "principle": "Pour une transformation finale commune, chercher les positions antérieures requises et préparer leur conjonction en conservant les incertitudes sur les autres effets."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            59,
+            33
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Une sonde de sens opposé devrait laisser manquer un pas si le plan reste inchangé."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            59,
+            33
+          ],
+          [
+            4,
+            33
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Une commande supplémentaire dans le sens du trajet devrait compenser le décalage acquis."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            59,
+            33
+          ],
+          "undo"
+        ]
+      ],
+      "predict": true,
+      "why": "L’annulation publique devrait restaurer la position initiale tout en laissant utilisable la loi observée."
+    },
+    {
+      "review": 3,
+      "level": 7,
+      "edits": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans mise à l’écart temporaire la commande commune entraînerait le carré à protéger."
+    },
+    {
+      "review": 4,
+      "level": 8,
+      "edits": [
+        [
+          1,
+          9,
+          [
+            49,
+            35
+          ],
+          [
+            49,
+            35
+          ],
+          [
+            49,
+            35
+          ],
+          [
+            49,
+            35
+          ],
+          [
+            49,
+            35
+          ],
+          [
+            49,
+            30
+          ],
+          [
+            49,
+            30
+          ],
+          [
+            49,
+            30
+          ],
+          [
+            49,
+            30
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les deux cycles de préparation paraissent agir sur des têtes distinctes avant la dernière permutation commune."
+    }
+  ],
+  "trialInference": "Après la sonde inverse le trajet intact échoue. Le pas de compensation et Undo rendent chacun la réussite en sept gestes, contre cinq au départ. Enlever le stockage et la restitution du septième échoue malgré la symétrie apparente de ces deux interventions. Les deux préparations latérales du dernier peuvent être échangées sans perte."
+}

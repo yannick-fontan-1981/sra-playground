@@ -1,0 +1,156 @@
+{
+  "code": "AR25",
+  "view": "Plusieurs masques de silhouettes semblables se distribuent autour de bandes. Un marqueur de sélection désigne une source ou un axe. Je distingue les corps, leurs images dépendantes et les supports qui attendent une couverture.",
+  "hidden": "Je représente chaque transformation par son repère et ses sources. Je conserve les images composées pendant les occultations. Je calcule le résidu du support demandé après union des contributions plutôt que de compter les formes visibles.",
+  "plan": "Déduire un axe à partir des symétries attendues, le confronter aux mouvements réels puis coordonner les poses des sources. Placer d’abord les pièces dont peu de poses couvrent le support et revérifier le résidu après chaque réglage global.",
+  "transfer": "Pour préparer une impression répétée par miroirs, ajuster la ligne de symétrie peut corriger de nombreux écarts à la fois. Tester ensuite la couverture par les motifs directs et leurs copies.",
+  "limit": "Si l’impression extérieure est interdite ou si une copie réagit indépendamment, une simple inclusion dans l’union cesse de suffire. Tester ces deux questions avant de généraliser.",
+  "reviews": [
+    {
+      "passages": "22-32,36-46,54-62,73-80",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C03",
+        "C11",
+        "C13"
+      ],
+      "evidence": "Une source et son image se déplacent en sens opposés sur un axe et ensemble sur l’autre. La bande elle-même devient ensuite contrôlable. L’orientation change d’un problème à l’autre.",
+      "proposal": "Distinguer translation de la source et réglage du paramètre de transformation. Une action sur le paramètre peut corriger plusieurs écarts systématiques.",
+      "rival": "Chaque forme grise est un mobile indépendant à sélectionner ou le déplacement de la ligne n’affecte que son dessin.",
+      "test": "Faire varier la source parallèlement puis perpendiculairement à l’axe. Changer le contrôle et déplacer la ligne seule. Comparer ce qui reste fixe dans la paire.",
+      "status": "retain",
+      "assessment": "Les effets rapportés justifient deux causes distinctes de déplacement de l’image. Reconstituer le repère limite l’erreur de transférer des directions absolues.",
+      "principle": "Identifier séparément une cause, son image et le paramètre de leur relation. Chercher un réglage collectif quand les erreurs partagent une même structure."
+    },
+    {
+      "passages": "93-101,113-121,135-140",
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C03",
+        "C04",
+        "C07",
+        "C15"
+      ],
+      "evidence": "Des barres contribuent ensemble à une cible. Deux axes produisent des images composées. Une même forme peut avoir une continuité diagonale et devenir partiellement cachée.",
+      "proposal": "Fermer la famille des transformations en composant les réflexions observées et projeter les couches séparément avant d’expliquer l’union visible.",
+      "rival": "Le nombre de composantes visibles donne le nombre de sources et deux axes ne produisent que deux images simples.",
+      "test": "Suivre une source quand une copie est recouverte et prédire sa réapparition ainsi que la copie située de l’autre côté des deux axes.",
+      "status": "retain",
+      "assessment": "La quatrième région expliquée par composition évite de postuler un actionneur supplémentaire. Les masques doivent rester vérifiables par déplacement.",
+      "principle": "Avant de créer un nouvel objet contrôlé, composer les dépendances connues et vérifier leurs projections lors d’une séparation des couches."
+    },
+    {
+      "passages": "156-168,180-198,225-229",
+      "levels": [
+        7,
+        8
+      ],
+      "law": "residual",
+      "coherences": [
+        "C02",
+        "C06",
+        "C21",
+        "C27"
+      ],
+      "evidence": "Un motif compact peut être contenu dans une contribution plus large. Une autre cible demande une partition exacte et une pièce n’y a qu’une pose possible. Le dialogue et le témoin diffèrent sur l’ordre.",
+      "proposal": "Utiliser les placements encore compatibles comme mesure de contrainte. Distinguer tout couvrir et couvrir sans surplus. La priorité de la pièce contrainte sert la recherche.",
+      "rival": "L’identité stricte des masques est toujours requise et une pièce compacte doit nécessairement être déplacée en premier.",
+      "test": "Comparer une réussite avec excédent à une partition sans marge. Dans le dernier placement permuter les deux translations orthogonales de la pièce contrainte.",
+      "status": "narrow",
+      "assessment": "Les deux ordres documentés pour le motif compact interdisent une priorité absolue. Une pose finale unique ne détermine pas son chemin de construction.",
+      "principle": "Calculer le résidu à couvrir sous la règle de surplus admise. Réduire d’abord les domaines de pose les plus contraints sans imposer l’ordre des déplacements."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          15,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Échanger les deux composantes de la translation devrait encore aligner l’image de la même source."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans transfert de sélection le mouvement suivant devrait agir sur le mauvais paramètre."
+    },
+    {
+      "review": 3,
+      "level": 8,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le premier essai latéral est indiqué comme dispensable au réglage des axes."
+    },
+    {
+      "review": 3,
+      "level": 8,
+      "edits": [
+        [
+          19,
+          16,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La même pose de la pièce la plus contrainte devrait rester accessible avec les deux segments échangés."
+    }
+  ],
+  "trialInference": "Les composantes de la première translation sont permutables. Le changement de sélection du deuxième niveau reste nécessaire à cette suite. Au dernier, enlever le premier essai donne un succès en quarante-sept commandes et permuter les deux segments de la pièce contrainte réussit également. L’unicité d’une pose ne fixe pas le chemin."
+}

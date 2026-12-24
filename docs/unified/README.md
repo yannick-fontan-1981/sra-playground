@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U48h.** 30 descriptions sur 100 examinées avec des interventions natives. Reprendre les jeux à commandes indirectes, en distinguant les relations observées des choix de la démonstration.
+**Reprise U48i.** 40 dossiers argumentés. Undo, Reset et la réparation directe font partie des branches à considérer après une expérience utile ou une impasse comprise. Les essais contrôlés sur 100 jeux sont indépendants du nombre de dossiers terminés.
 
 ## Où s'arrête le programme initial
 
@@ -2036,3 +2036,33 @@ Les dix études suivantes portent le cumul à 30 jeux, 184 niveaux dans les pér
 - La permutation intégrale des huit commandes du dernier [CATR](distillation/cases/CATR.json), dans l’ordre inverse, conserve le crédit. Dans [LKEY](distillation/cases/LKEY.json), deux inversions consécutives sur place se compensent. Retirer les deux inversions séparées par une permutation fait perdre. La distinction à prévoir porte sur le domaine des éléments touchés par l’opérateur.
 - [FOGW](distillation/cases/FOGW.json) et [EVAS](distillation/cases/EVAS.json) rendent la durée utile observable. L’un autorise une commande bloquée à faire avancer le monde. L’autre exige de distinguer l’attente d’un clic sans effet.
 - Sur [CATL](distillation/cases/CATL.json), deux essais retirent chacun une condition de la dernière classification. Les deux variantes échouent. D’autres expressions compatibles avec les exemples pourraient encore être équivalentes sur les questions réellement posées.
+
+## U48i · Apprendre d’une branche puis reprendre
+
+[AS66](distillation/cases/AS66.json), [AR25](distillation/cases/AR25.json), [BP35](distillation/cases/BP35.json), [CD82](distillation/cases/CD82.json), [CN04](distillation/cases/CN04.json), [DC22](distillation/cases/DC22.json), [G50T](distillation/cases/G50T.json), [KA59](distillation/cases/KA59.json), [LF52](distillation/cases/LF52.json) et [LP85](distillation/cases/LP85.json) portent le corpus à 40 études. On y trouve 159 propositions, dont 104 retenues dans leur portée, 50 restreintes, quatre rejetées et une encore ouverte.
+
+**À chaque découverte utile ou impasse expliquée**, enregistrer ce qui a distingué les hypothèses, l’état de départ, l’action, l’attente, l’effet observé et la cause à ne pas reproduire dans ce contexte. Examiner la continuation, la réparation locale, Undo vers la dernière bifurcation utile et Reset du niveau. Comparer coût de reprise, perte d’acquis encore nécessaires, risque de modifier le monde et crédibilité de la correction. Vérifier chaque retour par l’observation publique. Conserver la connaissance de l’expérience et les contre-exemples, invalider les prévisions de la branche abandonnée. Si le retour ne correspond pas, revoir l’explication et le plan. Ne pas répéter à l’identique une erreur comprise.
+
+Sur LF52 le saut concurrent échoue avec la suite initiale. Deux Undo et le bon choix gagnent en 12 commandes. Un Reset et le bon choix gagnent en 11. Le chemin sans l’essai en coûte huit. Sur LP85, après une sonde inverse, la compensation et Undo conduisent tous deux à sept commandes, contre cinq sans exploration. Sur G50T le retour peut créer un collaborateur qui rejoue la sonde. Retirer la dernière activation nécessaire fait perdre, mais les deux impulsions postérieures à la consommation peuvent disparaître. Sur DC22 la perte d’appui et sa récupération sont évitables une fois la cause apprise.
+
+### Mesure indépendante du mécanisme de retour
+
+Le [banc de reprise](../../scripts/unified/oracle-recovery.mjs) lance chaque branche depuis le premier niveau. Pour le premier parcours gagnant d’au moins deux gestes, il insère une commande différente après une ou deux commandes. Il privilégie le contraste public, sans sélectionner sur la réussite ultérieure. Les [reçus](distillation/recovery.json.gz) distinguent état d’entrée, état précédant la sonde, observation obtenue et fidélité de toute la continuation. Ils distinguent aussi les commandes publiques de l’interface et l’action numérotée du jeu.
+
+| Intervention après la sonde | Niveaux gagnés | Continuations identiques au témoin | Commandes des branches testées |
+| --- | ---: | ---: | ---: |
+| Poursuivre avec la suite connue | 42/100 | 15 | 1 006 |
+| Undo public puis même suite | 100/100 | 100 | 1 116 |
+| Reset public puis reconstruction | 99/100 | 99 | 1 308 |
+| Action 7 du jeu quand proposée | 76/77 | 71 | 931 |
+
+Le témoin sans ajout compte 916 gestes. La recherche des sondes a essayé 168 commandes dans des branches séparées, pour 486 gestes préfixes inclus. Ces coûts portent sur les niveaux étudiés et excluent l’accès aux niveaux antérieurs communs. Sur les 87 situations où l’entrée, la pose précédente et l’effet de sonde sont distincts et l’effet diffère de la prévision initiale, les trois premiers bras donnent 34, 87 et 86 crédits. Sur FOGW le Reset public a laissé la vue de la sonde inchangée et la reprise prescrite échoue. L’action 7 perd une continuation auparavant gagnante sur SB26. L’utiliser comme synonyme d’Undo serait une erreur.
+
+Les trajectoires du professeur donnent la suite de contrôle. **Ceci qualifie l’interface de reprise**, sans prouver que l’agent autonome découvre le moment utile de reprendre, ni que l’état caché est identique dans toutes ses dimensions. Le contrôle des observations compare les pixels stabilisés, les actions admissibles, la progression et le statut. L’historique de l’interface reste hors du moteur.
+
+```sh
+node scripts/unified/oracle-recovery.mjs "$HID08_COMPLETE" "$SORTIE_VIDE"
+node scripts/unified/oracle-recovery-ledger.mjs --check "$SORTIE_VIDE"
+```
+
+Le second programme peut vérifier le registre du dépôt seul, sans argument.

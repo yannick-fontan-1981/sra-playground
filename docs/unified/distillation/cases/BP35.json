@@ -1,0 +1,146 @@
+{
+  "code": "BP35",
+  "view": "Un curseur semble glisser verticalement après les déplacements latéraux ou les clics sur le décor. Une fenêtre mobile découpe les couloirs et plusieurs familles de blocs ont des bordures proches. Le signe isolé rencontré dans un espace accessible motive une destination persistante.",
+  "hidden": "Je sépare la position dans le monde de la position à l’écran. L’état inclut l’orientation de la dérive, les blocs supprimés ou construits, les butées sûres, les contacts dangereux et les dépendances envers une cible momentanément invisible.",
+  "plan": "Prévoir l’arrêt complet après une modification du terrain. Si le prochain arrêt est dangereux, fabriquer une protection avant de libérer le passage. Chercher un détour ou une inversion qui rétablisse une approche compatible avec l’objectif connu.",
+  "transfer": "Dans un canal dont le courant change de sens, préparer une retenue avant de retirer une vanne. Un même point de l’image peut commander plusieurs éléments successifs si la caméra suit le flotteur.",
+  "limit": "Un motif de même couleur mais sans bordure peut être une matière façonnable. Ne transférer ni danger ni suppression d’après la palette seule. Les essais risqués du dialogue demandent une preuve distincte du trajet gagnant.",
+  "reviews": [
+    {
+      "passages": "25-31,37-48,63-75,90-96",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C04",
+        "C09",
+        "C13"
+      ],
+      "evidence": "Ouvrir le plafond provoque une remontée et découvre une nouvelle région. Le texte sépare un test dangereux demandé du trajet réussi qui n’en contient pas les captures.",
+      "proposal": "Lier les changements de décor à un décalage de fenêtre et mémoriser la propriété de danger avec son niveau de preuve. L’expérimentation initiale peut avoir un coût absent de la solution.",
+      "rival": "Deux clics superposés touchent la même cellule et le témoin inclut toute la découverte du danger.",
+      "test": "Estimer le déplacement des repères fixes après chaque clic. Vérifier la présence du contact et de la restauration dans la trace avant de les inscrire comme expérience.",
+      "status": "narrow",
+      "assessment": "Le témoin rend observable un parcours sûr. Le dialogue motive une hypothèse de danger, sans permettre d’attribuer cette découverte au seul rejeu fourni.",
+      "principle": "Distinguer les preuves d’apprentissage des preuves d’exécution. Recaler les objets sur le monde après chaque déplacement de fenêtre."
+    },
+    {
+      "passages": "148-159,171-183,241-249",
+      "levels": [
+        3,
+        4,
+        7
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C05",
+        "C09",
+        "C21",
+        "C23"
+      ],
+      "evidence": "Une matière peut être retirée ou créée. Trois activations protègent une traversée. D’autres clics changent la direction du mouvement automatique et consomment le déclencheur.",
+      "proposal": "Un bloc est obstacle ou butée selon la direction et le prochain service. Inverser la dérive exige une prédiction du trajet libéré et de sa première interception.",
+      "rival": "Tout dégagement accroît la mobilité utile et le clic sur un objet ne modifie que sa propre cellule.",
+      "test": "Supprimer les trois préparations de protection puis permuter leur ordre sans en diminuer le nombre. Vérifier le passage exécuté après la préparation.",
+      "status": "retain",
+      "assessment": "L’usage de la même famille pour construire et dégager interdit une préférence uniforme pour le vide. L’ordre des constructions reste à tester localement.",
+      "principle": "Qualifier une occupation par le mouvement qu’elle arrête ou interdit. Préparer une interception sûre avant d’autoriser une progression automatique."
+    },
+    {
+      "passages": "193-201,216-225,241-247",
+      "levels": [
+        5,
+        6,
+        7
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C05",
+        "C10",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Une cible apparaît avant que le chemin ne soit parcourable. Un détour l’éloigne ou la masque tout en donnant accès à une autre inversion et à des supports.",
+      "proposal": "Suspendre la poursuite directe mais conserver son obligation d’approche. Associer chaque détour au sens de déplacement et aux ouvertures qu’il doit procurer au retour.",
+      "rival": "La disparition de la cible oblige à chercher un autre objectif ou la visibilité dès le départ prouve l’accessibilité.",
+      "test": "Reconstituer le chemin de retour avec l’ancienne direction puis avec celle acquise pendant le détour. Vérifier la persistance du passage déjà ouvert.",
+      "status": "retain",
+      "assessment": "La cible retrouvée après les changements de gravité justifie un but persistant. Le détour n’est motivé que tant qu’il répare un accès manquant.",
+      "principle": "Conserver une destination identifiée hors du champ et réviser les conditions d’approche. Donner au détour une postcondition observable avant le retour."
+    },
+    {
+      "passages": "266-280,293-306,347-355",
+      "levels": [
+        8,
+        9
+      ],
+      "law": "recursion",
+      "coherences": [
+        "C01",
+        "C11",
+        "C22",
+        "C27"
+      ],
+      "evidence": "Une matière sans marque de danger est retirée au centre et des voisins se forment. Les clics répétés à la même hauteur apparente prolongent une cheminée qui se reconstitue plus loin.",
+      "proposal": "Le produit d’une transformation fournit à la fois l’arrêt et la matière du prochain pas. La capacité de répétition dépend des voisins disponibles et du déplacement du repère.",
+      "rival": "La matière disparaît simplement et tous les clics au même pixel après la première ouverture sont superflus.",
+      "test": "Supprimer une application au milieu des sept avancées, comparer la hauteur accessible et examiner la matière résiduelle autour du nouveau vide.",
+      "status": "narrow",
+      "assessment": "Les cheminées documentent une construction itérée. Les frontières et voisins déjà pleins interdisent de présumer une propagation inconditionnelle.",
+      "principle": "Avant de répéter une intervention, prédire les supports qu’elle détruit et ceux qu’elle recrée, puis identifier lequel fournit l’entrée de l’itération suivante."
+    }
+  ],
+  "probes": [
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          6,
+          3
+        ]
+      ],
+      "predict": false,
+      "why": "Retirer le plafond artificiel devrait exposer le retour au danger ou manquer la bonne sortie."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          6,
+          3,
+          [
+            20,
+            34
+          ],
+          [
+            29,
+            33
+          ],
+          [
+            33,
+            33
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les trois supports avant le départ paraissent indépendants tant que le porteur ne traverse pas encore."
+    },
+    {
+      "review": 4,
+      "level": 9,
+      "edits": [
+        [
+          18,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Même à coordonnées identiques une étape de croissance en moins devrait décaler l’ouverture de la rangée suivante."
+    }
+  ],
+  "trialInference": "Sans les trois plafonds, la tentative se termine par une défaite au sixième geste. L’ordre inverse des trois constructions conserve la réussite. Retirer un des clics répétés de la dernière cheminée fait échouer la suite. L’apparente répétition d’une position d’écran ne rend donc pas un geste redondant."
+}

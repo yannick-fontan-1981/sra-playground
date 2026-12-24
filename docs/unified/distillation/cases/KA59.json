@@ -1,0 +1,126 @@
+{
+  "code": "KA59",
+  "view": "Des formes vertes présentent une zone centrale de contrôle et des cavités compatibles. Une arête apparaît au contact. Des croix diffèrent des corps que l’on sait sélectionner et certains dispositifs se remplissent puis s’étendent sans nouvelle sélection.",
+  "hidden": "Je distingue les identités fusionnées visuellement, les masques de collision, les possibilités de sélection, les contacts orientés, les régions accessibles à pied ou par projection et les phases de poussoirs déplaçables.",
+  "plan": "Raisonner depuis chaque cavité et les changements de région requis. Déterminer quel corps peut propulser quel autre et depuis quelle face. Conserver les lanceurs disponibles avant de les ranger, déplacer le mécanisme si sa zone d’action manque à la prochaine projection.",
+  "transfer": "Pour approvisionner deux zones séparées, une grue mobile peut devoir commencer par transférer un second engin qui lui renverra ensuite la charge. L’emplacement final de chaque engin ne devient prioritaire qu’après son dernier service.",
+  "limit": "Un corps non sélectionné peut être provisoirement inaccessible au contrôle. Une distance de projection observée sur une trajectoire libre ne donne pas la distance de toutes les projections.",
+  "reviews": [
+    {
+      "passages": "36-41,86-93,162-174,183-193",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "transport",
+      "coherences": [
+        "C05",
+        "C07",
+        "C13",
+        "C21"
+      ],
+      "evidence": "Après contact une nouvelle entrée déplace le voisin tandis que le fournisseur reste sur place. Les deux corps contribuent ensuite à des réceptions différentes.",
+      "proposal": "Le contact arme une relation de transmission. Les commandes suivantes doivent être interprétées relativement au foyer et à la face d’appui, y compris quand deux corps de même teinte se touchent.",
+      "rival": "La seconde silhouette suit automatiquement le premier acteur ou deux formes jointes ne sont plus qu’un seul mobile.",
+      "test": "Omettre la commande après contact puis omettre seulement la sélection du corps éloigné. Comparer la répartition entre compartiments et l’occupation finale.",
+      "status": "retain",
+      "assessment": "La distinction entre approche, lancement et transfert de contrôle explique les deux services. Le déplacement forcé a sa propre règle d’arrêt.",
+      "principle": "Séparer l’accès au contact, la transmission d’une force et l’attribution du contrôle. Réidentifier les corps après leur séparation."
+    },
+    {
+      "passages": "209-217,232-240,313-327",
+      "levels": [
+        3,
+        4,
+        7
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C09",
+        "C19",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Une croix peut être transportée sans être le destinataire direct des directions. Un premier lanceur en transfère un autre dans la région de la charge. Deux barres servent avant leur placement définitif.",
+      "proposal": "La présence d’un opérateur dans un compartiment est elle-même un sous-but. Calculer les services restants du lanceur après chaque livraison avant de le rendre indisponible.",
+      "rival": "Diriger chaque forme vers sa cavité dès que possible ou supposer que la forme de la charge lui donne une commande propre.",
+      "test": "Empêcher le premier transfert de l’opérateur du quatrième problème. Vérifier quel futur contact avec la charge perd son fournisseur.",
+      "status": "retain",
+      "assessment": "La chaîne décrite motive une préparation à plusieurs intermédiaires. L’absence de sélection de la croix dans une démonstration ne suffit pas à l’exclure universellement.",
+      "principle": "Quand aucune action directe ne déplace une charge dans sa région, envisager d’y acheminer le moyen d’action et réserver ses futurs services."
+    },
+    {
+      "passages": "42-45,259-271,283-294,313-325",
+      "levels": [
+        5,
+        6,
+        7
+      ],
+      "law": "phase",
+      "coherences": [
+        "C11",
+        "C12",
+        "C21",
+        "C22"
+      ],
+      "evidence": "Le premier clic sur le dispositif ne produit pas de changement visible. Une pulsation révèle une poussée et le dispositif peut ensuite lui-même être projeté pour agir ailleurs.",
+      "proposal": "Modéliser un générateur de mouvement comme objet mobile. Une sonde négative informe sur un contrôle direct sans écarter l’action différée, et sa suppression ne doit pas altérer la phase utile.",
+      "rival": "Un clic sans résultat visible prouve que le dispositif est décoratif ou qu’il faut recommencer le même test jusqu’à ce qu’il réagisse.",
+      "test": "Supprimer le premier clic du cinquième trajet, puis confronter les phases lors des passages. Comparer les zones d’effet avant et après déplacement du poussoir.",
+      "status": "narrow",
+      "assessment": "Le dispositif participe activement même si la sonde locale est négative. L’utilité de cette sonde pour apprendre demeure distincte de son utilité mécanique.",
+      "principle": "Après un essai sans effet immédiat, conserver la limite apprise et tester une autre causalité, telle qu’une activation périodique ou le déplacement de la source elle-même."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le contact seul ne devrait pas projeter le partenaire du bon côté de la séparation."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          9,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le corps éloigné devrait rester hors de sa cavité si le foyer ne change pas."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans lancer le second opérateur vers le bas le relais de la charge devrait manquer."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le clic informatif initial semble sans effet mécanique sur la phase requise pour la traversée."
+    }
+  ],
+  "trialInference": "Sans le geste qui suit le contact, la projection ne remplit plus son rôle. Omettre la sélection du partenaire ou le lancement de l’opérateur du relais fait perdre aussi. En revanche le premier clic exploratoire du cinquième problème peut être omis sans compromettre le parcours en vingt-quatre commandes. Son résultat négatif a une valeur d’apprentissage indépendante."
+}

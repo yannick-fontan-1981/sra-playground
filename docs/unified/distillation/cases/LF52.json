@@ -1,0 +1,198 @@
+{
+  "code": "LF52",
+  "view": "Un ensemble de jetons homologues sans cible fixe suggère de chercher une relation de voisinage. Après sélection, une réception possible apparaît au-delà d’un intermédiaire. Des supports circulent avec ou sans charge, des pièces de morphologies différentes survivent à certains sauts.",
+  "hidden": "Je représente le triplet départ, intermédiaire et réception, la consommation conditionnelle, les supports transportables et leurs passagers, les positions à libérer et l’ensemble atteignable des futurs couples. Je conserve la mauvaise branche connue même après restauration physique.",
+  "plan": "Déduire une réduction possible du nombre d’objets d’une classe. Comparer les continuations avant de choisir entre deux réductions. Transporter une réception, un intermédiaire ou un survivant, puis libérer l’arrivée après le dernier service de l’auxiliaire.",
+  "transfer": "Pour réunir des équipes sur des îlots, un ponton peut accueillir un participant ou fournir l’appui intermédiaire. Le dernier ponton utile doit parfois être dégagé pour permettre la réunion.",
+  "limit": "Une baisse de population n’est informative sur le but qu’après vérification du crédit. Une pièce conservée peut être utile même si son aspect suggère la même catégorie que les éléments à réduire.",
+  "reviews": [
+    {
+      "passages": "43-48,177-192",
+      "levels": [
+        1
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C09",
+        "C13",
+        "C14",
+        "C17"
+      ],
+      "evidence": "Deux premiers sauts réduisent la population. Un seul prépare la paire suivante du témoin. Le texte décrit une branche grisée et une restauration qui ne figurent pas dans les huit gestes gagnants.",
+      "proposal": "Évaluer une réduction par les futures adjacences. Après une impasse instructive, conserver la direction qui isole le survivant, annuler la manœuvre ou restaurer le départ puis choisir l’autre paire.",
+      "rival": "Tout premier saut qui diminue le nombre est équivalent ou le retour au point de départ doit effacer ce qu’a enseigné l’impasse.",
+      "test": "Jouer le saut horizontal opposé. Comparer la continuation gagnante reprise telle quelle, après annulation des deux clics et après une remise à zéro du niveau. Vérifier le coût de la reprise.",
+      "status": "retain",
+      "assessment": "Le mauvais choix décrit discrimine les suites malgré la même baisse. La possibilité de reprise dépend de l’interface et le savoir acquis doit modifier la décision suivante.",
+      "principle": "Comparer les futurs encore constructibles après des gains immédiats égaux. En cas d’impasse expliquée, conserver le contre-exemple, restaurer une pose utile et choisir la branche qui évite sa cause."
+    },
+    {
+      "passages": "95-101,198-212,219-226,275-281",
+      "levels": [
+        2,
+        3,
+        5
+      ],
+      "law": "transport",
+      "coherences": [
+        "C04",
+        "C05",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Une réception vide mobile permet d’embarquer le dernier jeton d’une région. Ailleurs un support chargé déplace l’intermédiaire lui-même. Plusieurs unités peuvent répondre ensemble.",
+      "proposal": "Chercher quel membre du triplet de déplacement manque. Une réception peut devenir un véhicule dès la fin du saut. La même commande peut préparer un autre embarquement distant.",
+      "rival": "Seul le sauteur a une position à régler et la forme d’une réception vide détermine seule son utilité future.",
+      "test": "Retirer la préparation du support avant les trois sauts de la ligne supérieure, puis suivre séparément la charge et l’espace disponible à l’arrivée.",
+      "status": "retain",
+      "assessment": "Le rôle du transporteur change selon son occupation. Un milieu transporté élargit la famille de moyens pour un même saut futur.",
+      "principle": "Représenter un déplacement par ses participants nécessaires et rendre chacun potentiellement mobile. Réévaluer le rôle du support après chaque prise en charge."
+    },
+    {
+      "passages": "245-250,307-313,338-343,371-382,400-406",
+      "levels": [
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "law": "substitution",
+      "coherences": [
+        "C04",
+        "C11",
+        "C19",
+        "C21"
+      ],
+      "evidence": "Des plots demeurent après franchissement, puis des auxiliaires mobiles peuvent être alternativement sauteurs et intermédiaires. Les paires transportent ainsi une possibilité de saut sans élimination.",
+      "proposal": "Dissocier la loi spatiale commune du sort de l’intermédiaire. Une paire coopérante peut déplacer une capacité de passage en se relayant.",
+      "rival": "Tout saut retire le milieu et toute action sans élimination retarde le progrès.",
+      "test": "Après le premier franchissement observer si l’intermédiaire peut encore agir. Omettre le dernier saut de préparation d’une paire et comparer la position de relais requise.",
+      "status": "retain",
+      "assessment": "La conservation est observée sur certains couples de rôles. Une morphologie proche ne garantit pas le même effet pour toutes les orientations possibles.",
+      "principle": "Apprendre l’effet d’une interaction par paire de rôles. Chercher des séquences qui déplacent un moyen d’action sans consommer les partenaires."
+    },
+    {
+      "passages": "431-456",
+      "levels": [
+        10
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C06",
+        "C14",
+        "C21",
+        "C25"
+      ],
+      "evidence": "Les supports se gênent sur les embranchements. Deux gestes de saut servent à sortir des auxiliaires de l’arrivée terminale, alors que plusieurs restent visibles à la victoire.",
+      "proposal": "Un auxiliaire peut devenir un obstacle une fois sa prestation consommée. Le domaine de la réduction exclut ici certains corps encore actifs.",
+      "rival": "Tout auxiliaire doit être supprimé ou une fois les deux derniers candidats voisins leur rapprochement suffit.",
+      "test": "Retirer les quatre clics de dégagement mais conserver le dernier saut. Contrôler la disponibilité de sa réception et la population au crédit.",
+      "status": "retain",
+      "assessment": "La trace fournit une fin avec des auxiliaires présents et une réception libre. Elle ne prouve pas la priorité de mouvement de toutes les unités encombrées.",
+      "principle": "Après le dernier service d’un auxiliaire, vérifier s’il occupe une ressource exigée pour finir et le déplacer sans en faire un objectif de réduction."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            24,
+            19
+          ],
+          [
+            12,
+            19
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "L’autre premier saut devrait isoler un survivant et interdire le chemin initial."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            24,
+            19
+          ],
+          [
+            12,
+            19
+          ],
+          "undo",
+          "undo"
+        ]
+      ],
+      "predict": true,
+      "why": "Revenir avant le choix du mauvais sauteur devrait rendre disponible l’autre réduction."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            24,
+            19
+          ],
+          [
+            12,
+            19
+          ],
+          "reset"
+        ]
+      ],
+      "predict": true,
+      "why": "Une remise à zéro publique devrait permettre le même choix corrigé en un geste de reprise."
+    },
+    {
+      "review": 2,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          8
+        ]
+      ],
+      "predict": false,
+      "why": "Sans transporter la réception le dernier saut de la ligne ne devrait plus permettre l’embarquement."
+    },
+    {
+      "review": 3,
+      "level": 8,
+      "edits": [
+        [
+          7,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Raccourcir le relais d’un seul saut devrait enlever le voisin nécessaire pour la suite."
+    },
+    {
+      "review": 4,
+      "level": 10,
+      "edits": [
+        [
+          97,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "L’arrivée destinée au dernier saut resterait occupée par un auxiliaire."
+    }
+  ],
+  "trialInference": "Le saut concurrent suivi du trajet inchangé échoue. Après ce saut, deux Undo publics puis la branche correcte gagnent en douze commandes. Un Reset puis cette branche gagnent en onze. La trace intacte en compte huit. Les trois autres omissions testées font perdre, qu’il s’agisse du transport de la réception, du relais mobile ou du dégagement de l’arrivée. L’essai corrigé vérifie la possibilité de reprendre, sans attribuer au pilote la découverte autonome du bon choix."
+}

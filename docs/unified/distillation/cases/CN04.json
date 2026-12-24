@@ -1,0 +1,129 @@
+{
+  "code": "CN04",
+  "view": "Des pièces portent des groupes de marqueurs à espacements réguliers. La sélection révèle des éléments absents des silhouettes sombres. Un point interne peut être une commande qui transforme la forme sélectionnée.",
+  "hidden": "Je distingue la géométrie intrinsèque révisable de chaque pièce, sa pose rigide, ses ports encore libres, les paires de jonctions et les encombrements des corps. Une liaison en préparation ne compte pas comme une jonction certifiée.",
+  "plan": "Comparer les vecteurs entre ports, chercher les orientations qui alignent sans conflit, réserver des ports pour fermer la chaîne ou le cycle. Si l’écart interne est incompatible avec toute rotation, chercher une transformation préalable de la pièce.",
+  "transfer": "Un raccord à entraxe variable peut nécessiter un déploiement avant l’assemblage. Le bon nombre de vis et un alignement apparent ne suffisent pas si les boîtiers occupent le même volume.",
+  "limit": "Une connexion peut autoriser une superposition de corps ou une réutilisation de port dans un autre univers. Les échecs isolés ne donnent pas la liste complète des contacts interdits.",
+  "reviews": [
+    {
+      "passages": "22-26,32-45,51-56",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "footprint",
+      "coherences": [
+        "C05",
+        "C06",
+        "C13",
+        "C23"
+      ],
+      "evidence": "Deux orientations opposées alignent l’axe des marqueurs. L’une fait se toucher les corps et l’autre permet la réception. Ensuite les jonctions locales consomment des ports utiles aux autres pièces.",
+      "proposal": "Évaluer simultanément la compatibilité positive des interfaces et les exclusions spatiales. Une configuration localement alignée peut être inutilisable.",
+      "rival": "La superposition des repères suffit à chaque assemblage et le premier partenaire compatible peut être fixé définitivement.",
+      "test": "Comparer deux orientations qui conservent l’axe, recalculer les centres après rotation et contrôler le côté où se trouve la matière. Vérifier ensuite les ports disponibles pour les voisins.",
+      "status": "retain",
+      "assessment": "Le contraste narré apporte une contrainte de côté et de place. Un simple retrait de rotations ne garantit pas la même superposition si l’ancre se déplace.",
+      "principle": "Pour valider une jonction, rechercher à la fois la coïncidence des interfaces, l’absence de conflit des corps et la disponibilité des autres engagements."
+    },
+    {
+      "passages": "70-76,89-101",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C04",
+        "C07",
+        "C09",
+        "C24"
+      ],
+      "evidence": "Sélectionner une pièce révèle ses marqueurs. Des cycles utilisent les deux terminaux d’un même objet avec des partenaires différents. Une pose provisoire doit encore être corrigée à la fin.",
+      "proposal": "La sélection est aussi une mesure. Mémoriser les ports dans le repère propre de chaque pièce et réactiver leur projection après chaque déplacement pertinent.",
+      "rival": "Toute pièce sombre est inerte ou les deux ports d’une pièce doivent rejoindre le même partenaire.",
+      "test": "Changer le foyer sans mouvement puis revenir à la pièce masquée pour comparer sa géométrie. Vérifier les deux jonctions séparées du cycle.",
+      "status": "retain",
+      "assessment": "La sélection explique le changement de visibilité tandis que les cycles réfutent une obligation d’apparier les terminaux par pièce entière.",
+      "principle": "Ne pas supprimer une propriété masquée par le mode d’observation. Conserver les obligations au niveau des interfaces et tester les cycles entre plusieurs partenaires."
+    },
+    {
+      "passages": "108-116,127-144,160-162",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C02",
+        "C11",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Les clics internes font apparaître de nouvelles jonctions sur une pièce. Sur une autre, l’espacement varie de six à quinze pixels sans changement du nombre de marqueurs.",
+      "proposal": "Une incohérence de distance interne est un diagnostic contre les seules transformations rigides. Chercher une commande de morphologie avant de multiplier les essais de translation.",
+      "rival": "Un changement conservant le nombre de ports est décoratif ou une rotation supplémentaire finira par résoudre tout écart.",
+      "test": "Supprimer une étape de déploiement puis celle qui modifie seulement la distance. Conserver en témoin une permutation de translations aboutissant à la même pose.",
+      "status": "retain",
+      "assessment": "Les longueurs entre repères changent sans ajout systématique de repères. Cette grandeur sépare la transformation de forme de l’orientation.",
+      "principle": "Quand un invariant des actions connues contredit le but, rechercher une opération qui modifie cet invariant et reconstituer les compatibilités après intervention."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Une unique rotation devrait laisser le corps du côté incompatible dans la suite testée."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le dernier groupe d’interfaces de la pièce préparée devrait manquer."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          25,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Un réglage de moins devrait conserver le nombre de terminaux mais manquer leur écart."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          9,
+          5,
+          2,
+          2,
+          4,
+          4,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Regrouper les déplacements vers le bas puis vers la droite devrait préserver la pose relative du premier partenaire."
+    }
+  ],
+  "trialInference": "La rotation unique échoue dans le suffixe essayé. Cet échec ne certifie pas lui-même l’alignement du témoin négatif décrit. Enlever une croissance ou le dernier changement d’écartement fait échouer les deux montages tardifs. En revanche, regrouper les translations vers la même pose dans le dernier réussit. Le repère interne diffère donc de la simple position."
+}
