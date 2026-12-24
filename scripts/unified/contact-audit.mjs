@@ -22,19 +22,21 @@ export function inspectStudy(reg,packet){
   const targets=[...field.targets].map(p=>p.split(',').map(Number));
   const observations=[],announced=[],sourceFacts=[];
   const tests=[];
-  let inquiry,firstContact;
+  let inquiry,firstContact,origin;
   for(const [i,d]of ds.entries()){
     const step=r.steps[i];
     assert.equal(d.exchange.command,'ACTION'+step.action);
     assert(d.exchange.source.endsWith(digest(board.frame).slice(0,16)));
     const prior=pose(field);
     if(d.contactChoice){
-      assert.equal(i,0);
+      assert.equal(inquiry,undefined);
+      assert.equal(firstContact,undefined);
+      origin=i;
       inquiry=d.contactChoice;
       assert.deepEqual(inquiry.models,theories(reg.examples));
       for(const v of [inquiry.prior,inquiry.selected]){
         assert.equal(v.feasible,v.estimates.filter(x=>x!==null).length);
-        assert(v.estimates.every(x=>x===null||x>=v.approach&&x<=reg.horizon));
+        assert(v.estimates.every(x=>x===null||x>=v.approach&&x+i<=reg.horizon));
         assert(v.distinguished<=inquiry.models.length);
       }
       assert(inquiry.selected.feasible>=inquiry.prior.feasible);
@@ -72,12 +74,16 @@ export function inspectStudy(reg,packet){
       firstContact=i+1;
       if(inquiry){
         const v=inquiry.selected;
-        assert.deepEqual([v.approach,v.at,v.d],[firstContact,prior.at,step.action-1]);
+        assert.deepEqual([v.approach,v.at,v.d],[firstContact-origin,prior.at,step.action-1]);
         const outcomes=inquiry.models.map(m=>simulate(prior,v.d,field.floor,m));
         assert.equal(new Set(outcomes.map(signature)).size,v.distinguished);
       }
     }
-    observations.push({contact,d:step.action-1,start:prior,next,floor:field.floor,deltas:delta??[]});
+    const [px,py]=prior.at.split(',').map(Number);
+    const [dx,dy]=[[0,-1],[0,1],[-1,0],[1,0]][step.action-1];
+    const touched=prior.boxes.includes([px+dx,py+dy].join());
+    const changedCargo=digest(prior.boxes)!==digest(next.boxes);
+    observations.push({contact,touched,changedCargo,d:step.action-1,start:prior,next,floor:field.floor,deltas:delta??[]});
     if(prediction){
       const matched=signature(prediction.first)===signature(next);
       if(!d.receipt.credit)assert.equal(matched,d.outcome==='confirmed');
@@ -100,6 +106,9 @@ export function inspectStudy(reg,packet){
   if(inquiry)assert(firstContact);
   return {...t,won:r.summary.levels,steps:ds.length,firstContact:firstContact??null,
     revisited:!!inquiry,redirected:!!inquiry?.changed,
+    ...(inquiry?{proposed:origin+1,approach:inquiry.selected.approach,
+      touchedBefore:observations.slice(0,origin).some(x=>x.touched),
+      movedBefore:observations.slice(0,origin).some(x=>x.changedCargo)}:{}),
     active:tests.length,matching:tests.filter(q=>q.matched).length,
     witness:sourceFacts.length,refused:sourceFacts.filter(t=>!t.matched).length,
     commitments:announced,verified:announced.some(t=>t.verified)};

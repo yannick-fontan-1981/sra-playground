@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { digest,evidence,read } from '../../scripts/unified/harness.mjs';
+import { inspectStudy } from '../../scripts/unified/contact-audit.mjs';
 import { contrast } from '../../scripts/unified/reaction-matrix.mjs';
 
 const row=(i,pattern)=>({case:[i,'x'],values:pattern.split('').map(c=>({won:+c,path:c,
@@ -23,4 +25,17 @@ test('paired signs use only non-tied distinct layouts',()=>{
   assert.equal(d.layout.positive,3);
   assert.equal(d.layout.signTwoSided,0.25);
   assert.deepEqual(d.joint,[]);
+});
+test('forecast dates start at the proposal, with prior physical contacts counted separately',()=>{
+  const {reg,packets}=read(evidence+'U59l-dev.json.gz');
+  const record=packets.find(p=>p.run.unified.decisions.findIndex(d=>d.contactChoice)>0);
+  const r=inspectStudy(reg,record);
+  assert.equal(r.firstContact,r.proposed+r.approach-1);
+  assert.equal(r.touchedBefore,false);
+  assert.equal(r.movedBefore,false);
+  const choice=record.run.unified.decisions[r.proposed-1].contactChoice;
+  choice.selected.approach++;
+  choice.prior.approach++;
+  record.hash=digest(record.run);
+  assert.throws(()=>inspectStudy(reg,record));
 });
