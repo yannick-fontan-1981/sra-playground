@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55.** 46 jeux et 351 niveaux vérifiés. Le premier seuil de niveaux est dépassé. Prochaine recherche sur les lois locales, à distance et conditionnées par un champ, avant U56–U59.
+**Reprise U55a.** Étalonnage du simulateur séparé du pilote. Prochaine étape, identifier ses paramètres au fil de la partie et planifier avec les seules images publiques.
 
 ## Critères
 
@@ -683,3 +683,13 @@ Les [16 essais](evidence/U55-controls.json) cumulent 299,338 s et 225,704 s CPU.
 Le [panel natif](evidence/U55-native.json) sur le code `470911e72` passe de 45 à **46 jeux sur 138** et de 346 à **351 niveaux sur 931**. UPST seul change, avec 21 gestes économisés sur le premier niveau déjà gagné. Aucune perte. Les [14 117 gestes](evidence/U55-native-runs.json.gz) ont été [rejoués](evidence/U55-native-replay.json.gz). Somme des durées de partie 2 579,775 s, CPU 2 920,442 s. Sur 9 809 prévisions, 9 033 confirmations, 402 réfutations, 332 crédits et 42 changements sans verdict. Les indicateurs instrumentés restent à 46 contrats avant retour, 57 sur 443 au total, 53 opérations de 13 modules et 28 cohérences donnant lieu à au moins une enquête.
 
 Pour reproduire les témoins, lancer les huit politiques de `scripts/unified/meetings.mjs` avec le préfixe `counted-` puis le contrôle sur le même répertoire de résultats. Avant la qualification finale, étudier la composition des effets locaux et distants sur les objets et l’apprentissage de leurs conditions. Conserver U55 comme témoin réversible.
+
+## U55a · Séparer les causes d’un changement simultané
+
+Avant U56, le panel laisse 92 jeux incomplets. Une famille de difficultés associe des commandes indépendantes, des objets qui s’entraînent au contact et des effets distants. Le [lecteur de repères](../../src/gsa/compass.mjs) propose une grille si les bords répètent une même texture et lit un sélecteur circulaire indépendamment de la position du mobile. Les deux mesures restent dans le repère reçu, avec projection inverse des gestes. Trois coins suffisent quand le marqueur de direction cache le quatrième.
+
+Le [simulateur](../../src/gsa/coupling.mjs) compose des lois paramétrées par des rôles. Il propage les contacts directs et les déplacements à distance avec leurs blocages, calcule l’occultation entre cellules et distingue changement d’aspect, déplacement et retour à l’état antérieur. Un rayon peut ainsi atteindre un objet sans le déplacer. Les [cinq essais construits](../../tests/unified/coupling.test.mjs) contrôlent notamment les huit orientations sur deux pas de grille et les cas où le lecteur doit s’abstenir.
+
+Le [diagnostic](../../scripts/unified/calibration.mjs) utilise des [observations de développement](evidence/U55a-calibration.json.gz) de CWSE. Sur 2 250 gestes avec répétition, il reste 711 couples image–action distincts, 573 images de départ et 593 images en comptant les retours conservés. Le fichier contient les images, les couples triés par empreinte et une annotation fonctionnelle issue de ces essais. Il ne fournit aucune décision au pilote. Neuf couples dont la configuration se termine ont pour critère la satisfaction simultanée de toutes les destinations. Le contrôle sur les 702 autres porte sur la position, la direction, les types et les positions des objets ainsi que l’absence de fin prédite.
+
+`node scripts/unified/calibration.mjs` retrouve 711 résultats sur 711 avec l’annotation, puis autant après rotation et permutation des encres. Retirer isolément l’entraînement par contact donne 605, le mouvement solidaire 683, la répulsion 665, le changement par exposition 635, le retour dans l’ombre 668, le regroupement 703 et les occultations par les autres objets 698. Ce sont des écarts de prévision sur le matériau de construction du modèle. Ni l’attribution autonome des rôles, ni un gain de résolution, ni le transfert à un autre univers n’en découlent.
