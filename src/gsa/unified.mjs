@@ -22,7 +22,10 @@ export function configuration(mode) {
   const evolving={...distilled,departure:'learn'};
   const interacting={...evolving,coupledField:true};
   const lexical={...interacting,translation:{}};
+  const functional={...lexical,translation:{functional:true}};
   const presets = {
+    functional,
+    freshfunctional:{...functional,translation:{functional:true,local:true}},
     lexical,
     exactsigns:{...lexical,translation:{exact:true}},
     directwords:{...lexical,translation:{single:true}},

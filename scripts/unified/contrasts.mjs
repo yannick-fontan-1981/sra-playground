@@ -82,7 +82,7 @@ const common=(a,b)=>{
 const same=(a,b)=>a.code===b.code&&a.view===b.view;
 export const casesFor=(codes,modes,view='native')=>codes.flatMap(c=>modes.map(p=>[c,view,'counted-'+p]));
 
-export async function compare(key,cases,reference,groups,diagnose=attribution) {
+export async function compare(key,cases,reference,groups,diagnose=attribution,{allTraces=false}={}) {
   const head=evidence+key;
   const root=process.argv[2]==='--replay'?undefined:process.argv[2];
   const packets=root?cases.map(([c,v,p])=>read(pathFor(root,p,v,c))):read(head+'.json.gz');
@@ -101,7 +101,9 @@ export async function compare(key,cases,reference,groups,diagnose=attribution) {
     assert.equal(r.opening,origin.opening);
     assert.equal(r.seed,origin.seed);
     assert.equal(r.fingerprint,rows[0].fingerprint);
-    if(r.policy==='counted-'+reference)trace.push({code:r.code,view:r.view,...diagnose(packets[i].receipt)});
+    if(allTraces||r.policy==='counted-'+reference){
+      trace.push({code:r.code,view:r.view,...(allTraces?{policy:r.policy}:{}),...diagnose(packets[i].receipt)});
+    }
   }
   const contrasts=[];
   for(const [code,view,arms] of groups){

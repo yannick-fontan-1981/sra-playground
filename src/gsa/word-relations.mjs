@@ -120,6 +120,21 @@ export function editWalk(offsets,start) {
   return input;
 }
 
+// Equal inputs in the same channel must agree under a functional
+// interpretation. Constraints include rows that the chosen parse did not
+// need. Changing a visible rule changes the entire proposed grammar.
+export function consistentBindings(rules,bound) {
+  const observed=new Map();
+  for(const [i,{from,to}] of rules.entries()){
+    const input=bound.get(2*i)?.word??from.tokens;
+    const output=bound.get(2*i+1)?.word??to.tokens;
+    const id=key([from.c,to.c,input]);
+    if(observed.has(id)&&!same(observed.get(id),output))return false;
+    observed.set(id,output);
+  }
+  return true;
+}
+
 // Reverse the question. Both the source and destination phrase are now
 // fixed. Search for consistent edits to the rules. Reusing a rule requires
 // reusing its bindings. Intermediate words are shared across stages.
@@ -142,7 +157,7 @@ export function induceRules(scene,cycles,options={}) {
       if(left===input.length){
         const stages=[...chain,{out,taken}];
         if(!last)return solve(j+1,out,0,[],[],stages,price);
-        if(!same(out,to.tokens))return;
+        if(!same(out,to.tokens)||options.functional&&!consistentBindings(scene.rules,bound))return;
         const edits=items.map((_,k)=>bound.get(k)?.n??0);
         const code=key(edits);
         if(unique.has(code))return;

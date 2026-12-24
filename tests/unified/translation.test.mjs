@@ -96,3 +96,17 @@ test('two distinct words can constrain the same variable and conflict',()=>{
   const s=table([rule(1,'a',2,'x')],block(1,'aa'),block(2,'xy'),'rules');
   assert.equal(chooseEdits(s,c),undefined);
 });
+
+test('a functional table cannot license conflicting outputs by using a duplicate rule',()=>{
+  const cycles=new Map([[1,['a']],[2,[...'xy']]]);
+  const twice=[rule(1,'a',2,'x'),rule(1,'a',2,'y')];
+  const incompatible=table(twice,block(1,'aa'),block(2,'xy'),'rules');
+  assert(chooseEdits(incompatible,cycles));
+  assert.equal(chooseEdits(incompatible,cycles,{functional:true}),undefined);
+  const coherent=table(twice,block(1,'aa'),block(2,'xx'),'rules');
+  const p=chooseEdits(coherent,cycles,{functional:true});
+  assert.equal(p.edits[1],0);
+  assert.equal(Math.abs(p.edits[3]),1);
+  const other=table([...twice.slice(0,1),rule(1,'a',3,'y')],block(1,'a'),block(2,'x'),'rules');
+  assert(chooseEdits(other,cycles,{functional:true}));
+});

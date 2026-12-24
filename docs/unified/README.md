@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55e.** 48 jeux, 363 niveaux et aucun recul natif. Vérifier la cause de l’échec sans mémoire, puis reprendre le raisonnement sur les ressources.
+**Reprise U55f.** 302 tests, typage et 35 témoins de continuité passés. Évaluer séparément l’unicité et la mémoire dans les deux vues.
 
 ## Critères
 
@@ -741,3 +741,9 @@ Le [contrôle](../../scripts/unified/translation.mjs) reconstruit la connaissanc
 | A mémoire entre plateaux, B composition des relations | 3 | 3 | 5 | 6 | +1 / +1 |
 
 Les [18 essais](evidence/U55e-controls.json) représentent [2 062 gestes](evidence/U55e-controls.json.gz), dont [1 828 exécutés après dédoublonnage](evidence/U55e-controls-replay.json.gz), 353,805 s cumulées et 274,582 s CPU. Les trois interactions concernent une seule victoire. Le mécanisme précis du dernier échec sans mémoire mérite un retrait supplémentaire. La table révisée autorise deux sorties pour le même mot dans le même canal. Un témoin d’existence de la traduction souhaitée ne garantit donc pas qu’elle sera retenue.
+
+## U55f · Identifier une hypothèse concurrente à la mémoire
+
+Dans la dernière proposition sans mémoire, un même mot autorise deux traductions distinctes dans le même canal. La [nouvelle condition](../../src/gsa/word-relations.mjs) du mode `functional` exige l’unicité de la sortie par entrée dans chaque paire d’alphabets. Elle vérifie aussi les règles que la dérivation n’utilise pas. Une relation volontairement multivoque peut rendre ce choix inadapté. La version précédente reste accessible sous `lexical`. Le [test indépendant](../../tests/unified/translation.test.mjs) sépare une collision, une réparation par édition et un changement de canal.
+
+Le [contrôle factoriel](../../scripts/unified/consistency.mjs) distingue maintenant l’apport de la mémoire et celui de la contrainte. Il reconstruit l’affectation proposée avant de consulter le crédit, dans les quatre configurations, y compris en cas d’échec. Les essais de mise au point servent à formuler ce diagnostic. Sa réplication porte sur le cas connu et sa transformation, sans prétention de validation sur des univers nouveaux.
