@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U58e.** Isoler le rôle des axes dans la planification à rebours, puis compléter les 138 parties sans mémoire de U59a, les vues et les retraits.
+**Reprise U58e.** Reprendre les 96 retraits de coopération dans un dossier neuf après réparation du témoin. Conserver les mesures de U59a et de géométrie sous leurs versions figées.
 
 ## Critères
 
@@ -1030,3 +1030,7 @@ Les mêmes conclusions de score valent dans la vue combinée sauf GRAV qui plafo
 SS06 constitue une contre-épreuve. Les 240 premiers gestes physiques sont communs aux parties native et transformée de U57e. Au septième niveau, la planification de l’accès à une cible déconnectée ordonne ses mouvements d’après les acteurs. La recherche de la face à atteindre et du chemin vers cette face emploie encore l’ordre des directions de l’écran. Deux chemins de même prix peuvent pourtant traverser des contrôles différents. Le choix peut écarter un moyen de franchir l’obstacle avant la simulation.
 
 Le [repère relatif](../../src/gsa/relative-order.mjs) déjà déduit des observations est transmis aux deux recherches dans [approach](../../src/gsa/approach.mjs). Le [test synthétique](../../tests/unified/pressure-chain.test.mjs) vérifie huit orientations et l’abandon de la préférence si un pas devient inaccessible. Les témoins sont `recording`, `relativewalk` (trajet), `relativepose` (orientation de la pièce) et `relativeapproach` (les deux). Les [comparaisons des présentations](../../scripts/unified/robustness.mjs) comptent séparément les parcours identiques au rejeu, les niveaux conservés et les niveaux supplémentaires. Un autre chemin peut avoir le même résultat.
+
+### U58b · Correction du témoin de retrait
+
+L’essai sur `afec67eb1` s’est arrêté sur une enquête non clôturée en retirant la transmission. Le canal historique `closed` coupait en même temps le retour indispensable au modèle commun et l’apprentissage indirect des compétences. Les 37 reçus du lot interrompu ne sont pas mélangés aux mesures de remplacement. Pour tester la transmission sur une politique comportant le modèle commun, [l’intervention](../../src/gsa/ablation.mjs) coupe les prévisions et les retours des pairs. Elle conserve l’observation publique par le modèle du monde de l’action choisie, son retour et la clôture de l’enquête. Le [test](../../tests/unified/exchange.test.mjs) vérifie deux auteurs, l’absence d’écoute des pairs, l’appariement et la transition de niveau. Les anciennes conditions sans modèle restent disponibles. Cette mesure isole donc l’apprentissage direct des pairs au-delà de la mémoire commune.

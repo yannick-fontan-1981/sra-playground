@@ -4,7 +4,10 @@ import { ForecastHistory } from './forecast-arbiter.mjs';
 // Listening is opt-in. Only a capability that knows how to interpret an
 // observed action registers. An observed action never calls its own verifier.
 export function collaboration(stream, additional = [], ranking) {
-  const bus = new EvidenceExchange(stream);
+  // Withdraw peer learning independently of the ordinary pre/post
+  // transaction. An open world investigation must still see its own return.
+  const peers = stream !== 'private';
+  const bus = new EvidenceExchange(peers ? stream : 'shared');
   const history = ranking ? new ForecastHistory() : undefined;
   let issued;
   return {
@@ -12,7 +15,7 @@ export function collaboration(stream, additional = [], ranking) {
     compare: history ? (b, bids, first) => history.compare(b, bids, first) : undefined,
     attach(pilot, members) {
       for (const [id, skill] of members) {
-        if (skill.learnFromPeer) {
+        if (peers && skill.learnFromPeer) {
           bus.subscribe('compose-' + id, {
             ready: () => skill.listening?.() ?? true,
             accept: (b, trial) => skill.watches?.(b, trial) ?? true,
@@ -21,7 +24,7 @@ export function collaboration(stream, additional = [], ranking) {
           });
         }
       }
-      if (pilot.learnFromPeer) bus.subscribe('pilot', {
+      if (peers && pilot.learnFromPeer) bus.subscribe('pilot', {
         predict: (b, trial) => pilot.peerForecast?.(b, trial.action),
         observe: ({ before, after, trial, credit }) =>
           pilot.learnFromPeer(before, trial.action, after, credit),

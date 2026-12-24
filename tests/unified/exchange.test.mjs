@@ -45,6 +45,29 @@ test('Observers predict before the return, see one immutable event and receive n
   await assert.rejects(()=>bus.settle(board(2),'confirmed'),/without/);
   bus.boundary();
 });
+test('withdrawing peer transmission still closes every investigation on the selected action',async()=>{
+  let pending=0;
+  const world={
+    predict(_b,t){assert.equal(pending,0);pending=t.seq;return {probe:pending}},
+    observe({trial,credit}){assert.equal(pending,trial.seq);pending=0;return {credit}},
+  };
+  const noPeer={
+    peerForecast(){assert.fail('no indirect forecast')},
+    learnFromPeer(){assert.fail('no indirect feedback')},
+  };
+  const ch=collaboration('private',[['world',world]]);
+  ch.attach(noPeer,[['route',noPeer]]);
+  ch.boundary();
+  for(const [i,author]of ['pilot','compose-route'].entries()){
+    const vote=ch.issue(board(i+1),candidate('observation/'+(i+1)),author);
+    assert.deepEqual(vote.exchange.expectations,{world:{probe:i+1}});
+    assert.equal(pending,i+1);
+    await ch.settle(board(i+2,i),i?'credit':'still');
+    assert.equal(pending,0);
+    assert.deepEqual(ch.receipt().subscribers,{world:{credit:!!i}});
+  }
+});
+
 test('Withdrawals affect peers only, including at the boundary',async()=>{
   for(const [arm,expected] of [['closed',[]],['shared',[false,true]],['sham',[false,true]],
     ['transitions',[false]],['credits',[true]]]) {

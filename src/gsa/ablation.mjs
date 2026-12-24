@@ -31,7 +31,7 @@ export function ablate(reference,labels){
     }else if(Object.hasOwn(movement,k)){
       (state.omitMotion??=[]).push(movement[k]);
       state.omitMotion.sort();
-    }else if(k==='stream')state.stream='closed';
+    }else if(k==='stream')state.stream=state.world?'private':'closed';
     else if(k==='arbitration')state.ranking=undefined;
     else if(k==='revision')state.editDepth=1;
     else if(k==='departure')state.departure='unweighted';
