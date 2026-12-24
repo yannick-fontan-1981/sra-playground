@@ -25,7 +25,13 @@ export function configuration(mode) {
   const functional={...lexical,translation:{functional:true}};
   const conserving={...functional,production:{}};
   const circulation={...conserving,transport:{}};
+  const calibrated={...circulation,instrument:{}};
   const presets = {
+    calibrated,
+    independentcontrols:{...calibrated,instrument:{single:true}},
+    freshcontrols:{...calibrated,instrument:{local:true}},
+    independentscenes:{...calibrated,instrument:{single:true,local:true}},
+    fixedcontrols:{...calibrated,instrument:{fixed:true}},
     circulation,
     forwardflow:{...circulation,transport:{forward:true}},
     onehop:{...circulation,transport:{oneHop:true}},

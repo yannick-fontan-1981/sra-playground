@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { digest, evidence, read, panel } from '../../scripts/unified/harness.mjs';
 import { ledger, packet } from '../../scripts/unified/heritage.mjs';
-import { boundaries, paths, restrict, treatment } from '../../scripts/unified/restrict.mjs';
+import { boundaries, paths, restrict, treatment, preset } from '../../scripts/unified/restrict.mjs';
 import { checkPacket } from '../../scripts/unified/panel.mjs';
 import { project } from '../../scripts/hid/strategy-views.mjs';
 
@@ -13,6 +13,11 @@ test('the original isolated observation switch does not mean disabling the data 
   assert.equal(treatment('counted-nobanks'),'isolated');
   assert.equal(treatment('counted-isolated',true),'isolated');
   assert.equal(treatment('counted-filtered'),'filtered');
+  assert.equal(treatment('counted-filtered-calibrated'),'filtered');
+  assert.equal(preset('counted-nobanks-calibrated'),'counted-calibrated');
+  assert.equal(preset('counted-filtered-calibrated'),'counted-calibrated');
+  assert.equal(preset('filteredhid'),'circulation');
+  assert.throws(()=>preset('counted-filtered-other-arm'));
 });
 
 test('unfiltered sufficient statistics regenerate the original tables before partitioning',()=>{

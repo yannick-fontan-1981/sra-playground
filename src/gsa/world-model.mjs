@@ -7,6 +7,7 @@ import { Translation } from './translation.mjs';
 import { FieldLab } from './field-lab.mjs';
 import { Meetings } from './meetings.mjs';
 import { Conduits } from './conduits.mjs';
+import { Instrument } from './instrument.mjs';
 import { Diagnosis } from './diagnosis.mjs';
 import { Recall } from './recall.mjs';
 import { Research } from './research.mjs';
@@ -51,6 +52,7 @@ export class WorldModel {
     this.stats = {views:0,types:0,questions:0,moves:0,links:0,issued:0,confirmed:0,
       refuted:0,unresolved:0,terminal:0,reuse:0,conflicts:0};
     this.options = options;
+    if(options.instrument)this.instrument=new Instrument(this);
     if(options.transport)this.transport=new Conveyor(this);
     if(options.production)this.production=new Workshop(this);
     if(options.translation)this.translation=new Translation(this);
@@ -63,6 +65,7 @@ export class WorldModel {
   }
   boundary() {
     this.scope = 'scene/'+(++this.serial);
+    this.instrument?.boundary();
     this.transport?.boundary();
     this.production?.boundary();
     this.translation?.boundary();
@@ -278,9 +281,10 @@ export class WorldModel {
     const language=this.translation?.observe(event);
     const balance=this.production?.observe(event);
     const transfer=this.transport?.observe(event);
+    const calibration=this.instrument?.observe(event);
     const diagnosis=this.diagnosis?.flush();
     this.pending=undefined;
-    return {...result,controls,...(transfer?{transfer}:{}),...(balance?{balance}:{}),...(language?{language}:{}),...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
+    return {...result,controls,...(calibration?{calibration}:{}),...(transfer?{transfer}:{}),...(balance?{balance}:{}),...(language?{language}:{}),...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
   }
   report() {
     return {stats:summary(this),claims:this.knowledge.keys.size,

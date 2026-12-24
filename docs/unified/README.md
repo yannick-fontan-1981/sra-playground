@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U56g.** Deux bras du panel rejoués. Finir U56d à U56f sur la même révision et tester l’induction de contrôles cycliques.
+**Reprise U57a.** Qualifier l’étalonnage sur le panel filtré puis par retraits et transformations. Les deux bras restants de U56f sont encore à consolider.
 
 ## Critères
 
@@ -862,3 +862,17 @@ Sur LS19, le [contrôle ciblé](evidence/U56g-controls.json) de `c2518bd4c` ne c
 | Ces deux lignes, polarité inversée | 2 | 87 | 37 |
 
 Valeurs identiques en natif et en rotation avec décalage de palette. Le journal du bras complet compte 33 votes sur les trajets, dont 16 modifient l'ordre. Un seul changement est effectivement repris sans verrou de continuation, au geste 37. La longueur maximale d'un tronçon passe de 16 à 12. La première différence de geste suit au tour 38. Les deux contrastes factoriels donnent une interaction nulle en jeux, niveaux et gestes. Le gain indépendant est d’un niveau, pour 69 gestes de plus, sans jeu terminé. Les [14 parties](evidence/U56g-controls.json.gz) cumulent 434,156 s et 366,046 s CPU, [1 632 gestes dont 972 après dédoublonnage](evidence/U56g-controls-replay.json.gz). Vérifier avec `node scripts/unified/bridges.mjs --replay`. Le cas a été choisi après inspection. Les deux vues d’un même jeu ne représentent pas deux transferts indépendants.
+
+## U57a · Apprendre à régler des commandes liées à distance
+
+**Origine de la question.** SELE est le seul jeu à perdre un niveau au passage à U56b. Les essais de développement ont fait varier des réglages visibles et leurs effets sur le crédit public. Deux réglages identiques ne franchissent pas la deuxième disposition. Une chaîne de directions approximatives échoue sur la suivante. Une autre chaîne, utilisant les diagonales, réussit. Ces scènes sont connues lors de la conception du langage d'hypothèses. Aucune trajectoire ni valeur à atteindre n'est fournie à la partie évaluée.
+
+Trois opérations composables remplacent la recherche d'un bon clic par essais isolés.
+
+1. La [perception des liaisons](../../src/gsa/linked-controls.mjs) propose un ensemble de commandes, des terminaisons, un point d'émission et un récepteur. Elle mesure la continuité d'une liaison à travers une séparation de deux régions et cherche une correspondance bijective. La sélection doit modifier la marque distante attendue. L'échelle entière, la base de coordonnées et la paire de directions sont déduites de l'image et du menu.
+2. L'[étalonnage](../../src/gsa/instrument.mjs) réutilise la mémoire des successeurs symboliques de U55d. La commande active doit changer seule. La période n'est acceptée qu'après un tour fermé. Une configuration de faible entropie propose une expérience d'ancrage. L'hypothèse reste ouverte jusqu'au retour officiel. Deux sens de parcours restent possibles. Les preuves d'orientation dépendent de l'ancrage, de la clôture du cycle et du crédit. Leur suspension se propage.
+3. La [simulation](../../src/gsa/bearing-plans.mjs) prévoit la première interception d'un rayon. Elle compare des chaînes sans boucle, le défaut d'alignement et le coût des changements. Une terminaison non visitée est pénalisée. Une solution plus courte reste admissible. En l'absence d'un ancrage transmis, le pilote peut explorer des décalages concurrents. Le retour démentant un réglage invalide cette combinaison. Un crédit teste la conjonction, sans certifier expérimentalement chaque collision invisible.
+
+Les [contrôles synthétiques](../../tests/unified/instrument.test.mjs) font varier taille, orientation, couleurs et ordre des symboles, avec un éditeur binaire rectangulaire de période 8, 12 ou 20. Le retrait de la mémoire entre scènes peut coûter des gestes sans faire perdre la partie. La perception reconnaît une seule ouverture sur les 138 de U28. La généralisation de l'ensemble à un autre jeu du panel n'est donc pas établie. Limites actuelles, cadres réguliers, repères discrets, liens visibles et hypothèse de propagation rectiligne. Ces primitives ne sont pas inventées par le pilote.
+
+L'évaluateur sépare désormais la banque du choix d'un mécanisme expérimental. `counted-filtered-calibrated` et `counted-nobanks-calibrated` transmettent le même mode interne à l'enfant. Les témoins coupent l'acquisition du cycle, le réemploi inter-scènes et la composition. 322 tests, 35 témoins de continuité et typage vérifiés. La qualification repart de la première image.

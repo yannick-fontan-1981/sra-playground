@@ -9,10 +9,19 @@ export const slices=['treeminus','treeonly','compositionminus','compositiononly'
 // Keep the old U12 isolated (= no shared stream) distinct from an empty
 // set of learned tables. Only already signed U56a receipts use the old label.
 export function treatment(policy,receipt=false){
-  const name=policy.replace(/^counted-/,'');
+  const name=policy.replace(/^counted-/,'').split('-')[0];
   if(name==='isolated')return receipt?'isolated':undefined;
   if(name==='nobanks')return 'isolated';
   if(boundaries.includes(name)||slices.includes(name))return name;
+}
+// Policy names stay in the evaluator. The child only receives a known
+// autonomous preset. Supplying a memory never conveys the arm label.
+export function preset(policy){
+  const [name,choice,...rest]=policy.replace(/^counted-/,'').split('-');
+  assert(!rest.length&&treatment(name,true));
+  const selected=choice??'circulation';
+  assert(/^[a-z]+$/.test(selected));
+  return (policy.startsWith('counted-')?'counted-':'')+selected;
 }
 export const paths=[
   'gsa/covariance.json','gsa/methods.json','gsa/witnesses.json',
