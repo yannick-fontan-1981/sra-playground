@@ -15,7 +15,7 @@ function groups(line) {
   }
   return parts;
 }
-function tickSets(rows) {
+function tickSets(rows, allowSmall = false) {
   const h = rows.length,
     w = rows[0].length;
   const strips = [];
@@ -44,7 +44,7 @@ function tickSets(rows) {
       if (new Set(inks).size > 3 || inks.some((v, k) => k > 0 && v !== inks[k - 1] && inks.indexOf(v) < k))
         continue;
       const height = j + 1 - y;
-      if (len * height < 2 || height > len * 2) continue;
+      if ((!allowSmall && len * height < 2) || height > len * 2) continue;
       // A single adjacent gauge often anchors the leading end even
       // when a progress indicator itself is centered.
       const bars = a.filter((p) => p.len > pitch);
@@ -97,6 +97,48 @@ function* margins(rows) {
     }
   }
 }
+// A small periodic mark is weak spatial evidence. Two equal, adjacent
+// displacements of its change front, each after a public credit, determine
+// the direction. Do not assume the end nearest the margin is the start.
+export class ProgressEvidence {
+  constructor() {
+    this.strips = new Map();
+  }
+
+  examine(rows, completed) {
+    const continuous = Number.isInteger(completed) && completed === this.completed + 1;
+    const current = new Map();
+    const supported = [];
+    for (const { swap, reverseY, local } of margins(rows)) {
+      for (const t of tickSets(local, true)) {
+        const shape = [swap, reverseY, local.length, local[0].length, t.pitch,
+          t.ticks.length, t.len, t.height, t.offset, t.start, t.end, t.back].join();
+        const last = continuous && this.strips.get(shape);
+        const next = { ticks: t.ticks };
+        current.set(shape, next);
+        if (!last) continue;
+        const changed = t.ticks.flatMap((ink, i) => ink === last.ticks[i] ? [] : [i]);
+        const width = changed.length;
+        if (!width || width > 2 || changed.at(-1) - changed[0] + 1 !== width) continue;
+        const pos = changed[0];
+        const prior = last.front;
+        const step = prior && pos - prior.pos;
+        if (prior && prior.width === width && step === prior.direction) {
+          next.front = { ...prior, pos, support: prior.support + 1 };
+          supported.push({ swap, reverseY, reverseX: step < 0, ticks: t.ticks,
+            support: next.front.support, evidence: 'advancing strip' });
+        } else if (pos === 0 || pos + width === t.ticks.length) {
+          next.front = { pos, width, direction: pos === 0 ? 1 : -1, support: 1 };
+        }
+      }
+    }
+    this.strips = current;
+    this.completed = completed;
+    const distinct = new Set(supported.map((t) => [t.swap, t.reverseY, t.reverseX].join()));
+    if (distinct.size === 1) return supported[0];
+  }
+}
+
 // Compare whole strips, rather than the most conspicuous single patch.
 // A new candidate has to be strictly longer in ticks and no worse on
 // density, thickness or edge distance. Never drop a tracked candidate.
@@ -261,8 +303,9 @@ export function coordinates({ swap, reverseX, reverseY, evidence }, width, heigh
   return { board, project, point, external };
 }
 export class VisualAxes {
-  constructor({ populated = false } = {}) {
+  constructor({ populated = false, progress = false } = {}) {
     this.populated = populated;
+    this.progress = progress ? new ProgressEvidence() : undefined;
   }
   boundary() {
     this.last = this.fresh ? undefined : this.ref;
@@ -275,7 +318,8 @@ export class VisualAxes {
   prepare(b) {
     if (!this.ready) {
       this.ready = true;
-      this.ref = readBasis(b.rows, this.last, this.populated);
+      this.ref = this.progress?.examine(b.rows, b.o.levels_completed) ??
+        readBasis(b.rows, this.last, this.populated);
       if (this.ref && (this.ref.swap || this.ref.reverseX || this.ref.reverseY))
         this.map = coordinates(this.ref, b.rows[0].length, b.rows.length);
     }

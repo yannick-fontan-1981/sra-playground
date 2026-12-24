@@ -8,6 +8,7 @@ export function configuration(mode) {
     audit: {},
     shared: { align: true },
     dense: { align: true, populated: true },
+    progressing: { align: true, populated: true, progress: true },
   };
   if (!Object.hasOwn(presets, mode)) throw Error('Unknown unified experiment');
   return Object.freeze(presets[mode]);

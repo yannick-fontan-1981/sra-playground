@@ -9,8 +9,8 @@ import {
 } from '../logos-engine/v6-native-observer.ts';
 
 export class SharedFrame {
-  constructor({ populated = false, limit = 250 } = {}) {
-    this.axes = new VisualAxes({ populated });
+  constructor({ populated = false, progress = false, limit = 250 } = {}) {
+    this.axes = new VisualAxes({ populated, progress });
     this.limit = limit;
   }
 
@@ -31,6 +31,7 @@ export class SharedFrame {
       directions: [1, 2, 3, 4].map((d) => map?.external(d) ?? d),
       provisional: ref.reverseX === undefined,
       ...(ref.ticks ? { marks: ref.ticks.length } : {}),
+      ...(ref.support ? { credits: ref.support } : {}),
     };
   }
 

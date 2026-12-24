@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U09.** La variante intégrée a reproduit les 22 témoins transformés. Essai suivant, apprendre l’orientation par la succession de changements après crédit en complément de l’indice spatial. La campagne native complète sera reconduite avec les mécanismes groupés.
+**Reprise U11.** La robustesse atteint 20/22 (140/149). Prochain contrôle, conserver le score sur les 138 parties natives puis comparer la transmission à l’observation historique. Le registre des vues est indépendant de celui des victoires natives.
 
 ## Critères
 
@@ -109,3 +109,25 @@ node scripts/unified/parity.mjs
 ```
 
 Le lanceur accepte une cohorte ou une liste de codes dans le processus d’évaluation. Il sépare chaque pilote dans un processus, contrôle l’empreinte des sources et lie chaque geste à un retour. Le champ `source` désigne le parent Git au démarrage d’un essai, `fingerprint` identifie le contenu des sources effectivement observées. Une extension en cours d’essai invalide la comparaison.
+
+## U10–U11 · Réviser l’orientation après des crédits
+
+La classe `ProgressEvidence` dans [visual-axes](../../src/gsa/visual-axes.mjs) suit aussi les petites marques isolées en bordure. Une marque d’un seul pixel ne vaut aucune indication d’orientation isolément. Si, après deux transitions créditées, le même front de modification part d’une extrémité et avance d’un intervalle à la fois, la direction observée peut contredire l’alignement supposé d’après la marge. Le signal est retiré si les fronts divergent ou ne progressent plus. L’algorithme ne connaît ni la palette, ni le nombre de niveaux attendu, ni le nom de l’univers.
+
+| Épreuve comparée au repère spatial U05 | Jeux terminés | Niveaux | Gestes | CPU pilote cumulé |
+|---|---:|---:|---:|---:|
+| Natif, quatre cas exposés | 4 → 4 | 24 → 24 | 266 → 266 | 88,07 s |
+| Rotation et palette, 22 jeux | **19 → 20** | **137 → 140** | 4 566 → 4 516 | 701,17 s |
+| Axes échangés, 10 jeux | 10 → 10 | 62 → 62 | 606 → 564 | 168,89 s |
+
+Le [registre des 36 essais](evidence/U10-runs.json.gz), leur [comparaison](evidence/U10-11.json) et le [rejeu de 5 346 retours](evidence/U11-replay.json.gz) distinguent les effets. Sur 15 jeux tournés, le signal avance de façon crédible dans 64 ouvertures de niveau. Seul FITE change de trajectoire dans cette vue. Les trois premiers niveaux passent en 24, 14 et 6 gestes dans les deux cas. Au quatrième, l’agent réutilise enfin la bonne orientation. Il passe en 11 gestes au lieu d’échouer en 78, puis en 10 et 7. Au total 72 gestes au lieu de 122, 6/6 au lieu de 3/6. Pour la transposition, FITE conserve 6/6 et passe de 112 à 70 gestes. Aucun des gains en représentations transformées ne s’ajoute au score des parties natives.
+
+Les comparaisons ciblées sur les images d’ouverture archivées désignaient les quatre parties natives à vérifier. MEMO, DNOI et SYME changent de parcours à score et coût constants. FITE retrouve la même suite. Les tests synthétiques vérifient les huit isométries et les cas contradictoires ou sans crédit. Le contrôle suivant doit porter sur les 138 trajectoires natives, y compris celles sans changement anticipé.
+
+```sh
+node scripts/unified/panel.mjs ../u10 progressing native FITE,MEMO,DNOI,SYME 2
+node scripts/unified/panel.mjs ../u10 progressing combined transformed 5
+node scripts/unified/panel.mjs ../u10 progressing transpose composition 3
+node scripts/unified/progress.mjs ../u10
+node scripts/unified/replay.mjs docs/unified/evidence/U10-runs.json.gz ../replay-u11.json.gz
+```

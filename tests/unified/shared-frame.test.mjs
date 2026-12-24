@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readBasis, coordinates } from '../../src/gsa/visual-axes.mjs';
+import { readBasis, coordinates, ProgressEvidence } from '../../src/gsa/visual-axes.mjs';
 import { aligned } from '../../src/gsa/shared-frame.mjs';
 import { measureNativeObservation, publicFrameHash } from '../../src/logos-engine/v6-native-observer.ts';
 
@@ -79,5 +79,34 @@ test('Public click, forecast, menu, and terminal observation stay in one basis f
     await assert.rejects(()=>agent.feedback(before),/No frame/);
     agent.boundary();
     assert.deepEqual(before.rows,copy);
+  }
+});
+
+function moving(index, flags=0, oppose=false) {
+  const rows=blank();
+  const ticks=Array.from({length:7},(_,i)=>i<index?6:i===index?9:8);
+  marks(rows,61,ticks,2,1);
+  if (oppose) marks(rows,2,ticks,2,1);
+  return transform(rows,flags);
+}
+test('Small marks acquire direction only after two consistent credited displacements',()=>{
+  for(let i=0;i<8;i++) {
+    const track=new ProgressEvidence();
+    assert.equal(readBasis(moving(0,i)),undefined);
+    assert.equal(track.examine(moving(0,i),0),undefined);
+    assert.equal(track.examine(moving(1,i),1),undefined);
+    const basis=track.examine(moving(2,i),2);
+    assert.equal(basis.support,2);
+    const screen=coordinates(basis,64,64);
+    const raw={rows:moving(2,i),o:{available_action_refs:[]}};
+    assert.deepEqual(screen.board(raw).rows,moving(2));
+    assert.equal(track.examine(moving(3,i),3).support,3);
+    assert.equal(track.examine(moving(2,i),4),undefined);
+  }
+});
+test('Missing credits, repeated observations and contradictory strips are not support',()=>{
+  for(const [steps,opposed] of [[[0,0,0],false],[[0,1,4],false],[[0,1,2],true]]){
+    const track=new ProgressEvidence();
+    for(const [i,n] of steps.entries()) assert.equal(track.examine(moving(i,0,opposed),n),undefined);
   }
 });
