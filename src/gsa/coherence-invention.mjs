@@ -78,7 +78,7 @@ function proofFor(k,id,coherence,value,source,ref){
   if(!proof||!active(k,proof.id))throw Error('Unwitnessed indicator outcome');
   return proof.id;
 }
-function attach(k,graph,id,root){
+export function attach(k,graph,id,root){
   if(!graph)return;
   for(const claim of [id,root]){
     const label='knowledge/'+claim;

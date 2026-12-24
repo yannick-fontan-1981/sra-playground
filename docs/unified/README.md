@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59w.** Le repère à deux marges maintient 53 jeux et 391 niveaux sur le panel natif. U32j a testé les alternatives hors pilote. U32k examine maintenant leur influence pendant l’exploration.
+**Reprise U32k.** Un concept révisable peut maintenant orienter un geste exploratoire. Le protocole des quatre bras est fixé avant le panel. La version sans substitution reste le point de comparaison.
 
 ## Où s'arrête le programme initial
 
@@ -1869,3 +1869,20 @@ node --max-old-space-size=3584 scripts/unified/paired-interventions.mjs U59j ../
 Les [138 parties](evidence/U59w-native.json) et leur [rejeu physique](evidence/U59w-native-replay.json.gz) confirment 53 jeux, 391 niveaux et 14 597 gestes. Les 138 suites de commandes et tous les crédits coïncident avec U59u. Un seul journal de raisonnement diffère, celui de SWCH. Les deux versions totalisent chacune 10 410 gestes jusqu'aux crédits communs. Le coût CPU cumulé passe de 4 561,192 à 4 632,171 s. Les charges concurrentes limitent l’interprétation fine de cette différence.
 
 Le [contrôle des traces](evidence/U59w-learning.json) retrouve 31 103 énoncés dont 688 contestés, 59 619 justifications et 20 893 tests. La [couverture instrumentée](evidence/U59w-native-operations.json) reste de 51 contrats appelés avant la décision et sept autres seulement après. Le bénéfice observé pour le repère à deux marges concerne le changement de présentation sur le cas ciblé. Le contrôle sur les 138 univers transformés reste distinct.
+
+### U32k · L'invention peut-elle améliorer un choix d'exploration ?
+
+La [nouvelle enquête](../../src/gsa/movement-inquiry.mjs) ne reçoit que les observations et commandes publiques de la partie en cours. Elle part d'une proposition de déplacement de l'arbre du monde et d'une question C11 ou C24. Elle exige un déplacement observé, une exception mesurée, une piste visible non ambiguë et un ensemble non vide de conditions minimales concordantes. L'hypothèse entre dans le graphe comme une proposition ouverte. Une observation ultérieure distincte permet de l'éprouver. La révocation d'une observation indispensable suspend l'inférence, y compris en présence d'autres témoins du même signe.
+
+Le pilote conserve toutes les procédures, plans et investigations déjà retenus. L'intervention remplace seulement une exploration directionnelle libre (`repeat` ou `frontier`). Il faut au moins trois gestes disponibles et une alternative légale non essayée sur cette image. La condition prévoit que l'objet parcourra à nouveau le vecteur nominal malgré une dernière exception. La discrimination et la valeur expérimentale passent par L08, T01, T02 et K04. Elles mesurent la capacité à distinguer deux réponses, sans supposer un bénéfice de jeu. Au plus trois substitutions par scène et une par hypothèse et loi. Les hypothèses émises sur les gestes non choisis ne reçoivent aucun verdict.
+
+**Comparaison prévue sur le panel natif.** Chaque politique part de la première image. Même budget de jeu, séparation des donneurs, même graine et même socle que U32h. Les essais de mise au point sur onze jeux ont déjà permis d'observer des substitutions sur LS19. Ils ne sont pas un jeu de validation vierge. Les 138 jeux sont connus du développement. L’objectif principal est le nombre de jeux terminés et de niveaux réellement franchis, avec examen des reculs jeu par jeu. Sont également mesurés le coût, le premier point de divergence, les vies des concepts et les prévisions de déplacement réellement examinées.
+
+| Politique | Choix de commande |
+|---|---|
+| `witnessmotion` | Enquête et apprentissage sans substitution |
+| `askmotion` | Substitution d'après la zone projetée devant l'objet |
+| `reversemotion` | Même principe avec projection à 180° |
+| `frequentmotion` | Témoin de fréquence sans conditions apprises. Une fois par loi, si les succès sont au moins aussi fréquents que les exceptions et que le dernier cas était une exception |
+
+La fréquence utilise la même exigence de piste, de commande, d'échec récent, de budget et de question. La couverture de ses interventions peut être différente. Les simulations de laboratoire de U32j n'entrent ni dans ces banques, ni dans les décisions, ni dans les scores. Le [contrôle indépendant](../../scripts/unified/live-inquiry.mjs) reconstitue les pistes, les possibilités, le choix expérimental et les prévisions avant de juger l'effet sur l'image suivante. Un changement de niveau n'est pas interprété comme un déplacement.

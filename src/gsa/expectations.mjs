@@ -331,8 +331,10 @@ export class Expectations {
       };
     }
     if(research&&jobs){
-      const proposal=research.offer(b,jobs,choice,run,this.log,
-        free&&!reach&&!visit&&!contrast?.continuation&&choice.kind==='prior'&&!this.motorRoutine);
+      const willing=free&&!reach&&!visit&&!contrast?.continuation&&choice.kind==='prior';
+      const gesture=research.world.probes?.offer(b,choice,run,this.log,willing);
+      if(gesture)choice={...gesture,ids:questions(gesture.id)};
+      const proposal=research.offer(b,jobs,choice,run,this.log,willing&&!gesture&&!this.motorRoutine);
       if(proposal)choice={...proposal,ids:questions(proposal.id)};
     }
     const selected = choice.p;

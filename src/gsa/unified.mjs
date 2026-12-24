@@ -41,6 +41,7 @@ export function configuration(mode) {
   const access={abduction:true,propagation:true,remember:true,completion:true,inset:true,
     fields:true,enclosure:true,reserve:true,recall:true,retainGauge:true,horizon:true,layout:true};
   const experiment=changes=>({...spaces,access:{...access,...changes}});
+  const situated={...experiment({indirect:true,retest:true}),paired:true,refine:'intervention'};
   const presets = {
     passages:{...layers,charts:directed},
     discoveries:{...layers,charts:exits},
@@ -55,7 +56,11 @@ export function configuration(mode) {
     conditionalprobe:{...experiment({indirect:true,retest:true}),paired:true},
     relationalinvention:{...experiment({indirect:true,retest:true}),paired:true,refine:'relations'},
     grounded:{...experiment({indirect:true,retest:true}),paired:true,refine:'graph'},
-    situated:{...experiment({indirect:true,retest:true}),paired:true,refine:'intervention'},
+    situated,
+    witnessmotion:{...situated,motionInquiry:'observe'},
+    askmotion:{...situated,motionInquiry:'act'},
+    reversemotion:{...situated,motionInquiry:'reverse'},
+    frequentmotion:{...situated,motionInquiry:'frequency'},
     noaccesslogic:experiment({abduction:false,propagation:false}),
     noconsequence:experiment({propagation:false}),
     noabduction:experiment({abduction:false}),

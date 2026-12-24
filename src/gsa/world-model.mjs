@@ -15,6 +15,7 @@ import { Diagnosis } from './diagnosis.mjs';
 import { EpisodeMemory } from './episode-memory.mjs';
 import { Recall } from './recall.mjs';
 import { Research } from './research.mjs';
+import { MovementInquiry } from './movement-inquiry.mjs';
 import { CoherenceInvention } from './coherence-invention.mjs';
 import { Knowledge } from './knowledge.mjs';
 import { SemanticWorld } from './semantic-world.mjs';
@@ -72,6 +73,7 @@ export class WorldModel {
     if(options.recall)this.memory=new Recall(knowledge,options.recall,options.examples,options.fixedBeliefWeight);
     if(options.inquiry)this.research = new Research(this,options.inquiry);
     if(options.refine&&this.research)this.invention=new CoherenceInvention(knowledge);
+    if(options.motionInquiry&&this.research)this.probes=new MovementInquiry(this,options.motionInquiry);
   }
   boundary() {
     this.scope = 'scene/'+(++this.serial);
@@ -87,6 +89,7 @@ export class WorldModel {
     this.diagnosis?.boundary();
     this.tracker.reset();
     this.research?.boundary();
+    this.probes?.boundary();
     this.memory?.boundary();
     this.left = new Map();
     this.active = undefined;
@@ -177,6 +180,8 @@ export class WorldModel {
     if(this.invention)view.distinctions=this.invention.issue(view,this.observation,b.o.frame_hash,
       this.options.refine==='relations'?undefined:this.graph,
       this.options.refine==='intervention'?{frame:b.rows,left:this.left,command:trial.command,scope:this.scope}:undefined);
+    const experiment=this.probes?.issue(view,b,trial);
+    if(experiment)view.movementInquiry=experiment;
     return view;
   }
 
@@ -290,6 +295,7 @@ export class WorldModel {
     const controls=right?this.learnMotion(event,right):[];
     const inquiry=this.research?.settle(event);
     const distinctions=this.invention?.settle(inquiry,after.o.observation_ref);
+    const movementInquiry=this.probes?.settle(event);
     const analogy=this.memory?.receive(event);
     this.diagnosis?.observe({trial,credit,changed:event.changed,outcome:event.outcome,
       from:before.o.frame_hash,to:after.o.frame_hash,after:after.o.observation_ref,review:{...result,analogy}});
@@ -305,7 +311,7 @@ export class WorldModel {
     const diagnosis=this.diagnosis?.flush();
     const episode=this.episodes?.receive(event);
     this.pending=undefined;
-    return {...result,controls,...(distinctions?{distinctions}:{}),...(access?{access}:{}),...(passage?{passage}:{}),...(episode?{episode}:{}),...(calibration?{calibration}:{}),...(transfer?{transfer}:{}),...(balance?{balance}:{}),...(language?{language}:{}),...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
+    return {...result,controls,...(movementInquiry?{movementInquiry}:{}),...(distinctions?{distinctions}:{}),...(access?{access}:{}),...(passage?{passage}:{}),...(episode?{episode}:{}),...(calibration?{calibration}:{}),...(transfer?{transfer}:{}),...(balance?{balance}:{}),...(language?{language}:{}),...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
   }
   report() {
     return {stats:summary(this),claims:this.knowledge.keys.size,
