@@ -1,0 +1,198 @@
+{
+  "code": "LS20",
+  "view": "J’isole le mobile par sa réponse aux directions. Une figure enfermée sans accès plausible et une figure plus petite dans un cadre accessible peuvent tenir les deux places d’une comparaison. Les motifs isolés sur les chemins sont des causes candidates. Je distingue le lieu où se trouve l’acteur, ce que la légende affiche et ce que chaque entrée semble exiger.",
+  "hidden": "Je garde simultanément la carte connue et ses zones masquées, la pose du mobile, le contenu orienté de la légende, les exigences encore actives, les effets déjà mesurés des stations, leurs positions et phases, la réserve visible et les sources non consommées. Je ne fusionne deux arrivées au même endroit que si elles offrent encore les mêmes suites.",
+  "plan": "Je pars de l’entrée souhaitée. Je calcule les écarts de silhouette, de pose et de valeur, puis les opérations connues qui peuvent en fermer un sans rouvrir les autres. Je simule les accès, les transports imposés, les rencontres, les ressources et le départ qui évite une activation de trop. Si une opération manque, je cherche un porteur plausible accessible en réservant de quoi revenir. Je confronte la prédiction au prochain état stable et au crédit séparément.",
+  "transfer": "Pour composer un cachet, une presse règle la gravure, une autre sa teinte et un convoyeur livre l’objet. Deux lots peuvent exiger des gravures différentes. Un premier lot accepté puis conservé autorise à reconfigurer la même presse. Vérifier cette conservation avant de partager l’outil.",
+  "limit": "Dans une serrure qui lit seulement la classe de forme, la rotation est indifférente. Dans un circuit sous tension, modifier le premier réglage peut annuler une satisfaction antérieure. Les deux situations interdisent de transporter le plan entier.",
+  "reviews": [
+    {
+      "passages": "40-70,126-149,286-304",
+      "levels": [
+        1
+      ],
+      "law": "match-pose",
+      "coherences": [
+        "C01",
+        "C04",
+        "C13",
+        "C28"
+      ],
+      "evidence": "Deux dessins de tailles différentes ont la même silhouette après un quart de tour. Au sixième déplacement, la grande figure tourne. L’entrée au treizième franchit la frontière.",
+      "proposal": "La figure inaccessible renseigne sur un état modifiable ailleurs. La petite est une exigence locale. La rotation qui permet de reconnaître la paire peut précisément être l’écart qu’il faut corriger.",
+      "rival": "Le cadre accepte toute variante de la même famille, ou constitue une sortie ordinaire indépendante de la légende.",
+      "test": "Conserver le cadre et l’approche. Comparer l’entrée avant et après une unique rotation sur deux essais indépendants. Le modèle strict prédit deux issues différentes.",
+      "status": "narrow",
+      "assessment": "La transformation et la réussite une fois l’accord obtenu sont observées. La nécessité de l’accord reste à isoler. Le parcours humain en quinze gestes et le rejeu en treize sont deux témoins distincts.",
+      "principle": "Normaliser ce qui relève de l’affichage. Conserver comme différences à tester les propriétés effacées pour reconnaître une famille."
+    },
+    {
+      "passages": "149-169,312-332",
+      "levels": [
+        2
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C11",
+        "C17",
+        "C21"
+      ],
+      "evidence": "Une même station produit trois changements aux gestes 17, 23 et 25. Le départ intermédiaire laisse la correction visible. La troisième activation atteint le motif voulu.",
+      "proposal": "Le contact est ponctuel et réutilisable. Pour répéter une opération, le plan doit inclure le moyen de réarmer son déclencheur.",
+      "rival": "Le changement dépend du temps passé près du mécanisme ou s’annule spontanément au départ.",
+      "test": "Comparer une sortie suivie d’une réentrée à un détour de même durée sans nouveau contact. Vérifier la stabilité au départ puis l’effet supplémentaire seulement à la rencontre.",
+      "status": "retain",
+      "assessment": "Le détour jusqu’à la recharge et le très court aller-retour conduisent au même type d’activation. On peut réutiliser les transitions mesurées sans extrapoler tout le cycle.",
+      "principle": "Apprendre ensemble l’effet d’une intervention, le moyen de la rendre à nouveau disponible et le moment de cesser de la répéter."
+    },
+    {
+      "passages": "201-227,324-332,794-798",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "law": "budget",
+      "coherences": [
+        "C06",
+        "C11",
+        "C24"
+      ],
+      "evidence": "Au deuxième niveau, les prises aux gestes 20 et 40 reconstituent la barre. Le débit affiché change entre niveaux et un pas du premier niveau ne coûte rien de visible.",
+      "proposal": "Une réserve borne chaque portion entre deux ravitaillements. Une source détruite par son usage change les futurs possibles, même à position égale.",
+      "rival": "Il s’agit d’objets à collecter obligatoirement ou d’un simple compteur de distance.",
+      "test": "Comparer les barres avant et après passage, puis un retour sur le même lieu. Tenter un trajet qui conserve une source inutilisée et qui reste réalisable selon la réserve.",
+      "status": "narrow",
+      "assessment": "Les restaurations pendant le parcours soutiennent la gestion par étapes. Une jauge de rendu ne justifie ni un coût interne exact ni une règle à réserve nulle.",
+      "principle": "Calculer la faisabilité jusqu’au prochain renouvellement puis jusqu’à une issue. Mémoriser les sources restantes et une marge pour les coûts incertains."
+    },
+    {
+      "passages": "171-199,352-355,389-401",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "transport",
+      "coherences": [
+        "C05",
+        "C22",
+        "C24"
+      ],
+      "evidence": "Au troisième niveau, le huitième pas vers le haut est suivi d’un mouvement à droite dans la même réponse. Les bandes du suivant conduisent à des arrêts différents.",
+      "proposal": "L’entrée sur une portion du chemin remplace une arête ordinaire par un mouvement imposé. La commande suivante doit partir de l’arrêt stabilisé.",
+      "rival": "Le déplacement est un saut instantané de longueur fixe ou une succession d’actions librement choisies.",
+      "test": "Suivre les positions intermédiaires à l’intérieur d’une réponse. Comparer deux couloirs de longueurs différentes et vérifier où le contrôle revient.",
+      "status": "retain",
+      "assessment": "Le texte documente des captures intermédiaires et plusieurs longueurs. Il laisse ouverte la règle de collision avec un objet traversé. La série locale de grilles stables ne mesure pas l’animation.",
+      "principle": "Distinguer l’entrée, la trajectoire imposée et le premier état contrôlable. Ne compter comme actions que les interventions disponibles."
+    },
+    {
+      "passages": "149-169,346-366,373-401",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "independent",
+      "coherences": [
+        "C04",
+        "C07",
+        "C27"
+      ],
+      "evidence": "La couleur change seule au geste 19 du troisième niveau. Au suivant, après trois corrections de couleur, le geste 32 remplace le masque sans perdre la couleur obtenue.",
+      "proposal": "Si aucune rotation n’atteint la silhouette voulue, inventer une dimension de forme indépendante. Chercher un autre mécanisme même si sa marque ressemble à celle du précédent.",
+      "rival": "Une série plus longue de rotations suffit à tout corriger, ou chaque changement de forme réinitialise les autres propriétés.",
+      "test": "Énumérer l’orbite des rotations puis relever, pour chaque nouveau contact, la classe du masque, sa pose et sa valeur avant et après. Rejeter une conservation dès qu’elle échoue.",
+      "status": "retain",
+      "assessment": "La nouvelle silhouette tombe hors de l’orbite précédente et la couleur reste acquise. L’ordre couleur puis forme a réussi. La commutation des opérations demeure inconnue.",
+      "principle": "Un but hors de portée des transformations connues invite à inventer une autre opération. Vérifier ce qu’elle préserve avant de composer les corrections."
+    },
+    {
+      "passages": "229-246,405-439,493-504",
+      "levels": [
+        5,
+        6,
+        7
+      ],
+      "law": "phase",
+      "coherences": [
+        "C12",
+        "C23"
+      ],
+      "evidence": "Sur le cinquième parcours, deux modifications consécutives sont visibles aux gestes 35 et 36. Au septième, un porteur mobile rejoint aussi le mobile contrôlé deux fois, aux gestes 60 et 61.",
+      "proposal": "Le déclencheur est une coïncidence future entre deux trajectoires. Une case revisitée en sens inverse peut annoncer un autre avenir. Il faut aussi simuler la sortie du rendez-vous.",
+      "rival": "Le passage sur l’ancienne position suffit, ou l’action se déclenche à chaque tick indépendamment de la rencontre.",
+      "test": "À approche égale, décaler l’arrivée par une boucle légale dont le coût et l’effet temporel sont mesurés. Comparer coïncidence finale, croisement et visite d’une position libérée.",
+      "status": "narrow",
+      "assessment": "La série soutient des rencontres répétées, sans trancher tous les croisements. Une période ajustée sur le parcours complet doit être réapprise depuis le préfixe visible.",
+      "principle": "Planifier une interception et son dégagement dans le produit des positions et des phases. Un raccourci spatial peut défaire la rencontre."
+    },
+    {
+      "passages": "442-475,718-750",
+      "levels": [
+        6
+      ],
+      "law": "latch",
+      "coherences": [
+        "C10",
+        "C14",
+        "C27"
+      ],
+      "evidence": "Au geste 25 un premier cadre disparaît sans crédit de niveau. Au geste 83, repasser avec une configuration différente ne le rétablit pas. La seconde entrée produit le crédit au geste 86.",
+      "proposal": "Le monde peut enregistrer des acquisitions locales irréversibles pendant qu’un instrument commun est réaffecté. Le but devient l’ensemble des exigences encore ouvertes.",
+      "rival": "Les deux cibles doivent être satisfaites simultanément ou le premier cadre est seulement caché par l’acteur.",
+      "test": "Observer le support dégagé, modifier le réglage, puis inspecter à nouveau le premier site en poursuivant le second. S’il se réarme, remettre sa condition dans le plan.",
+      "status": "retain",
+      "assessment": "La persistance après réaffectation discrimine effectivement les deux lectures dans cette scène. L’ordre inverse et le caractère indispensable du premier passage ne sont pas établis.",
+      "principle": "Distinguer crédit local, maintien de l’acquis et fin globale. Autoriser le partage séquentiel d’un moyen après un test de persistance."
+    },
+    {
+      "passages": "68,483-515,565-579,800",
+      "levels": [
+        7
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C05",
+        "C13",
+        "C24",
+        "C28"
+      ],
+      "evidence": "La cible devient lisible au geste 9. La correction de pose manque toujours après les autres transformations. Le porteur recherché ne devient entièrement visible qu’au geste 47 et le retour rejoint la cible.",
+      "proposal": "La perception dépend du point de vue. La cible distante reste une obligation mémorisée. L’opération manquante donne une valeur précise aux frontières encore inexplorées.",
+      "rival": "Sortir du champ efface le contenu du monde ou transporte sur une autre carte. Toute silhouette sombre constituerait une paroi.",
+      "test": "Recouper deux vues sur des repères fixes puis revisiter une région après occultation. Tester si les motifs stables reprennent leurs relations, sans figer les positions des objets mobiles.",
+      "status": "retain",
+      "assessment": "La conservation de la géométrie et le retour préparé soutiennent une carte partielle. La carte reconstituée a posteriori ne peut pas guider le premier choix.",
+      "principle": "Quand une précondition reste sans producteur connu, chercher de nouvelles informations en conservant une voie de retour. Distinguer absence observée, occultation et état périmé."
+    },
+    {
+      "passages": "7-21,300-304,330,718-750,790-802",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "law": "credit",
+      "coherences": [
+        "C13",
+        "C14",
+        "C21"
+      ],
+      "evidence": "Le premier paquet gagnant livre déjà une vue de la scène suivante. Deux routes de longueurs différentes aboutissent au même premier crédit.",
+      "proposal": "Il faut attribuer le changement de score à la transition depuis l’ancienne scène et rechercher les sous-buts partagés par les routes.",
+      "rival": "Chaque différence entre la dernière vue avant l’entrée et la première du monde suivant serait produite localement par l’entrée.",
+      "test": "Confronter les dernières images de l’ancienne scène au but prévu. Si elles manquent, garder le crédit et laisser les propriétés finales inconnues. Comparer des parcours sans le détour suspect.",
+      "status": "reject",
+      "assessment": "Je rejette l’attribution de tous les changements au geste terminal. Le changement de décor et les routes alternatives invalident cette explication globale. La nécessité de chaque sous-but exige un retrait ciblé.",
+      "principle": "Isoler la frontière de réussite avant d’apprendre une cause. Une trace réussie justifie une possibilité, les nécessités demandent des essais d’omission."
+    }
+  ]
+}

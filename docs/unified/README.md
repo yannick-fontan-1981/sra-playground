@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U32l.** Les 14 252 gestes de référence ont été rejoués. Le transfert d’une scène à l’autre est observé sur CAVA. Aucune autre partie n’a fourni de prédiction de cette forme.
+**Reprise U48d.** La priorité revient aux descriptions de raisonnement des 100 jeux. Le [registre](distillation/sources.json) sépare les sources des [analyses de Codex](distillation/cases). Chaque verdict doit avoir une portée explicite.
 
 ## Où s'arrête le programme initial
 
@@ -1954,3 +1954,31 @@ Hors du jeu de développement, 1 785 contacts sont donc retenus. C11 obtient 21 
 ```sh
 node --max-old-space-size=2688 scripts/unified/signal-study.mjs U59j
 ```
+
+## U48d · Reprendre la distillation du raisonnement
+
+Le [traitement HID-08](../../scripts/hid/distill.mjs) relevait la première mention de six familles de mots et une empreinte du texte. HID-09 opposait ensuite des explications d’effets de commandes. Les verdicts sur ces traces ne suffisent pas pour attribuer à l’agent la compréhension des arguments des auteurs. La présente reprise traite cette lacune de U48–51.
+
+Le [registre](distillation/sources.json) trouve 100 dossiers. Les 89 textes nommés `<JEU>_description_raisonnement.md` sont identiques à ceux de HID-08. ETAG, GARE et TICT ont un dialogue du premier niveau sans ce texte. ELAS, GLOB, GMAP, GRAV, HOLE, TRIA, VOIS et WEAV ont des enregistrements de gestes seuls. Pour ces onze cas, identifier les reconstructions de Codex et limiter les hypothèses aux observations publiques. Les sources restent hors du pilote.
+
+668 enregistrements manuels portent sur 627 couples jeu et niveau. Plusieurs chemins décrivent parfois le même niveau. Sur les 636 niveaux du panel des cent jeux, les captures historiques HID-08 complétées comptent 15 046 gestes, 624 parcours avec crédit et 12 sans crédit. 626 suivent un enregistrement manuel, parfois jusqu’à une frontière anticipée. La pratique et une tentative autonome complètent le corpus. Ce sont des témoins d’enseignement. Les résultats autonomes sont comptabilisés séparément.
+
+### Lecture des décisions
+
+- Chaque [dossier](distillation/cases) sépare le percept, l’état à conserver, le plan, un contexte de transfert et un cas qui l’interdit. Les arguments se lisent dans l’ordre des éléments de `reviews`.
+- `passages` désigne les lignes du texte source. D désigne le dialogue et T un niveau de la trace publique. `levels` précise la portée de la discussion. `evidence` reprend les indices de la source. Codex formule une explication, une rivale et un test discriminant. Le test peut rester à faire. La décision motivée est dans `assessment`.
+- `retain` retient une proposition dans ses conditions documentées. `narrow` réduit la portée. `reject` écarte la lecture indiquée. `open` conserve l’indécision. Le principe reformulé est ce qui mérite un nouvel essai. Les codes C renvoient aux [28 cohérences](../../src/sic/coherence-patterns.json). Une correspondance documentaire ne prouve ni activation, ni utilité causale, ni victoire.
+- Le contrôle automatisé vérifie les références, les niveaux, les empreintes et la structure des arguments. Le jugement sémantique est celui de Codex. Les expériences qui mettent des prévisions à l’épreuve ont leur propre décompte.
+
+### [LS20](distillation/cases/LS20.json)
+
+Une symétrie utilisée pour reconnaître une parenté peut précisément cacher la différence que l’on doit corriger. Si le masque requis est hors de l’orbite des rotations, il faut proposer une autre transformation, vérifier ce qu’elle conserve, puis trouver comment l’activer. Au sixième niveau, reconfigurer l’instrument devient utile seulement si le premier acquis persiste. Le septième introduit le coût de retrouver un moyen occulté et de revenir à la cible.
+
+Le guide distingue le témoignage humain du premier niveau en quinze commandes du parcours enregistré en treize. Il reconstruit les intentions ultérieures. Le résultat autonome de référence est 3/7, indépendant des sept niveaux du témoin. Le contraste de 2 à 3 sur le retrait d’une relation issue de HOLE mesure une contribution antérieure. Il ne peut être porté au crédit de cette lecture.
+
+```sh
+node scripts/unified/oracle-corpus.mjs "$ORACLES" "$HID08_COMPLETE" --check
+node scripts/unified/oracle-reviews.mjs "$ORACLES" "$HID08_COMPLETE"
+```
+
+Les deux variables désignent le répertoire des oracles et les captures publiques HID-08 complétées. Le second contrôle fonctionne aussi sans répertoires locaux avec les seules références versionnées.
