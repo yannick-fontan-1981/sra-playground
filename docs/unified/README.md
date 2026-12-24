@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59x.** Les quatre retraits croisés sur 96 situations nouvelles distinguent le gain de contexte du gain de coût. Le pilote U32k est mesuré séparément sur la base native.
+**Reprise U59j.** Deux rotations de U59j sont vérifiées. La qualification des versions suivantes continue sur leurs propres témoins. U32k mesure quatre politiques de choix exploratoire.
 
 ## Où s'arrête le programme initial
 
@@ -1905,3 +1905,14 @@ Les 24 gains interviennent tous avec la loi inversée en séquence. Aucun recul.
 ```sh
 node scripts/unified/condition-assay.mjs --verify
 ```
+
+### U59j · Deux rotations sur la version de référence
+
+Ces deux mesures sont figées sur U59j, soit 51 fins et 380 niveaux en natif. Chaque vue part des 138 premières images. Comparaisons des actions après retour au repère physique.
+
+| Rotation | Fins | Niveaux | Gestes rejoués | CPU en secondes | Chemins physiques identiques |
+|---|---:|---:|---:|---:|---:|
+| [Quart de tour horaire](evidence/U59j-clockwise.json) | 51 | 381 | [14 298](evidence/U59j-clockwise-replay.json.gz) | 5 598,235 | 71 |
+| [Demi-tour](evidence/U59j-halfturn.json) | 50 | 377 | [14 304](evidence/U59j-halfturn-replay.json.gz) | 5 542,748 | 69 |
+
+Un quart de tour [modifie le score](evidence/U59j-clockwise-runs.json.gz) sur AR25 et SWCH (−1 chacun), TU93, TRIA et DICO (+1 chacun). Le demi-tour [fait reculer](evidence/U59j-halfturn-runs.json.gz) SB26 de 8 à 7 et SS09 de 2 à 0 sur huit niveaux chacun. La répétition des crédits après transformation ne suffit pas à attester l'invariance d'un raisonnement.
