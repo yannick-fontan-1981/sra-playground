@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59g.** Réévaluer les dépendances après le choix du candidat final. En parallèle, comparer les six retraits du réapprentissage et isoler l’effet des préférences spatiales dans les contextes rares.
+**Reprise U59h.** Mesurer la fiabilité des préférences de site. Maintenir les sept bras du panel U59f/g sur f4f1ba33e pour éviter tout mélange avec la nouvelle étude.
 
 ## Critères
 
@@ -1135,3 +1135,13 @@ Les [quatre bras](evidence/U58b-controls.json) désignent le retrait simultané 
 **Dix nouvelles victoires natives** par rapport à AN753 exigent chacune les deux facteurs dans ces conditions de retrait. Le [bilan](evidence/U58b-controls-effects.json) en retrouve neuf sur cette vue transformée, avant correction de SS06. PORT reproduit l’interaction de +3 niveaux et +27 gestes sur cette vue. Il était déjà résolu en natif. DIM3 reste incomplet à 6/8. Les classes de mécanismes et les cas ont été sélectionnés à partir des découvertes précédentes. Ces dépendances ne prouvent ni la minimalité des solutions ni leur fréquence sur des jeux inconnus.
 
 Recalculer avec `node scripts/unified/dependence-tests.mjs cooperation --replay`, puis `node scripts/unified/crosscheck.mjs U58b`. Les [tests](../../tests/unified/replication.test.mjs) vérifient aussi qu’une interaction totale nulle peut masquer une synergie et une redondance locales. Le [calcul U59g](../../scripts/unified/reacquired.mjs) conserve ces écarts par jeu.
+
+## U59h · Une prévision correcte de silence peut masquer un mauvais choix
+
+La première série U59e montre sur l’un des deux cas de transfert spatial des clics de bordure sans effet alors que l’ancien témoin change l’état par une intervention intérieure. Pour le contexte de déplacement sans réponse suivi d’un clic, les seules préférences dans quatre [groupes d’apprentissage](evidence/U59h-register.json) proviennent de deux clics d’une seule famille. Le cinquième groupe, qui l’exclut, n’en a aucune. Les préférences de commande sont maintenues. L’essai n’introduit ni règle de couleur, ni préférence pour une coordonnée.
+
+1. [Appui indépendant](../../scripts/unified/reliability.mjs). Une préférence de site conditionnelle appuyée par une seule famille cède la place à la préférence générale si celle-ci dispose d’au moins deux familles. Plusieurs témoins d’une famille ne valent pas une réplication. Même des familles distinctes pourraient enseigner des préférences opposées, cette vérification ne porte que sur le nombre de sources.
+2. [Contraste local](../../src/gsa/taught-inquiry.mjs). Tant que l’image demeure inchangée, la ressemblance maximale des attributs d’un site avec ceux d’un précédent clic inerte pondère la pénalité existante de répétition. La pénalité ne s’accumule pas. Une observation modifiée ou un nouveau niveau annule cette mémoire.
+3. [Retraits](../../scripts/unified/treatments.mjs). Comparer les deux facteurs sur les deux destinataires, en natif et après rotation et recoloration. Ajouter une préférence globale seule et le retrait de toutes les préférences de site. Ces 24 essais sont exploratoires. La qualification exige le panel intégral. Les [tests](../../tests/unified/reliability.test.mjs) vérifient l’invariance des autres banques et le périmètre de la mémoire. Les 19 tests ciblés passent.
+
+Exécuter `node scripts/unified/reliability.mjs`, `node scripts/unified/treatments.mjs reliability ../local 1` et `node scripts/unified/reliability-audit.mjs ../local`. Le [contrôle](../../scripts/unified/reliability-audit.mjs) recalcule les caractéristiques de la région et son recouvrement uniquement sur les observations publiques antérieures.

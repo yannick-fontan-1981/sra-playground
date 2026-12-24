@@ -5,6 +5,21 @@ import {actionRole,anticipate,context,affordances,featureScore,flatten,kind,outc
 const point = (x,y)=>x+64*y;
 const identify=(id,at)=>id===6?id+'/'+at:String(id);
 
+// A silent point intervention supports a local contrast, not a permanent
+// ban. Only an unchanged image admits this comparison. A new observation
+// can change the meaning of two otherwise identical sites.
+export class SilentSites {
+  samples=[];
+  observed(changed,part){
+    if(changed)this.samples=[];
+    else if(part)this.samples.push(new Set(part.features));
+  }
+  similarity(part){
+    if(!part||!this.samples.length)return 0;
+    return Math.max(...this.samples.map(s=>part.features.filter(f=>s.has(f)).length/part.features.length));
+  }
+}
+
 // Generic remedy for a stalled experiment. The learned tendencies can order
 // new probes, never overrule a supported plan or provide terminal credit.
 export class TaughtInquiry {
@@ -16,10 +31,19 @@ export class TaughtInquiry {
   follow=false;
   inert=new Set();
   directionalResponse=false;
+  contrasts=prior.contrastWhenStill?new SilentSites():undefined;
   observe(b,p,next){
     const id=Number(p.command.action_ref.slice(6)),data=p.command.data;
     const at=id===6?point(data.x,data.y):undefined;
     const changed=b.o.frame_hash!==next.o.frame_hash;
+    if(this.contrasts){
+      let part;
+      if(id===6&&!changed){
+        const scene=regions(flatten(b.rows));
+        part=scene.parts[scene.labels[at]];
+      }
+      this.contrasts.observed(changed,part);
+    }
     if(changed&&kind(id)==='move')this.directionalResponse=true;
     if(!changed)this.inert.add(kind(id));
     this.silent=changed?0:this.silent+1;
@@ -55,10 +79,11 @@ export class TaughtInquiry {
       const continuation=this.follow && id!==6;
       // After a successful selection contrast it with the complementary
       // operation. A second click has to compete on visible evidence.
+      const overlap=this.contrasts?.similarity(part)??0;
       const score=rating+visual+Number(part?.reference??false)*.35+Number(continuation)*1.3+Number(switchMode&&id===6)*.6
         + (part?.features[0]==='0-compact' ? .15:0) - (part?.area<4 ? .25:0)
-        - .38*(continuation?0:this.touched.get(key)??0);
-      if(score>0)candidates.push({score,id,at,role,effect,support,part});
+        - .38*(continuation?0:Math.max(this.touched.get(key)??0,overlap));
+      if(score>0)candidates.push({score,id,at,role,effect,support,part,overlap});
     };
     for(const id of ids){
       if(id!==6)offer(id);
@@ -68,7 +93,7 @@ export class TaughtInquiry {
     const eccentricity=p=>p.at===undefined?0:Math.abs(p.at%64-31.5)+Math.abs((p.at>>6)-31.5);
     const best=candidates.sort((a,b)=>b.score-a.score||eccentricity(a)-eccentricity(b))[0];
     if(!best)return;
-    const {id,at,role,effect,support,part}=best;
+    const {id,at,role,effect,support,part,overlap}=best;
     const world=new WorldGraph(b.o.frame_hash,this.used);
     const source=world.node('cause','intervention',{role});
     const target=world.node('response','display',{features:part?.features??[]});
@@ -77,7 +102,7 @@ export class TaughtInquiry {
     return {rule:'taught-inquiry',cost:1,support:1,operations:['R02'],
       command:{action_ref:'ACTION'+id,data},
       induction:{taught:{schema:hypothesis.schema,ctx,role,effect,support,
-        features:part?.features??[],alternative:candidates.find(c=>c.role!==role)?.role}},
+        features:part?.features??[],...(overlap?{overlap}:{}),alternative:candidates.find(c=>c.role!==role)?.role}},
       test:next=>outcome(grid,flatten(next.rows),id,at,false)===effect};
   }
 }

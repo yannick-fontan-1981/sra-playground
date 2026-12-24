@@ -87,6 +87,13 @@ export function study(name){
         add(code,view,modes.map(run),[core.map(run),prefs.map(run),observations.map(run)],
           [['relations','actions-and-effects'],['commands','sites'],['choices','outcomes']]);
       }
+    }else if(name==='reliability'){
+      const core=['selftaught','reliable','contrasting','prudent'];
+      const run=k=>k+'-coupledtrace';
+      const modes=[...core,'pooledsites','nositesprior'];
+      reference=run('selftaught');
+      for(const code of ['ELAS','RECR'])add(code,view,modes.map(run),[core.map(run)],
+        [['site-support','contrast-after-silence']]);
     }else if(name==='cooperation'){
       for(const [c,a,b]of interventions){
         const modes=ablation(a,b);

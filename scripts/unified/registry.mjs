@@ -2,10 +2,11 @@
 // imports restrict.mjs only. No cohort, score or identity reaches it.
 import assert from 'node:assert/strict';
 import { read,evidence } from './harness.mjs';
-import { experiences,induced,slices,subtractions,treatment,verifyIsolation } from './restrict.mjs';
+import { experiences,induced,guarded,slices,subtractions,treatment,verifyIsolation } from './restrict.mjs';
 
 const registry=new Map();
 export function registryFile(arm){
+  if(guarded.includes(arm))return 'U59h-register.json';
   if(induced.includes(arm))return 'U59e-register.json';
   if(experiences.includes(arm))return 'U59b-register.json';
   if(subtractions.includes(arm))return 'U57-gates.json';
@@ -25,6 +26,7 @@ export function verifyLibrary(row){
   verifyIsolation(row.separation,entries[0].arms[arm].digest);
 }
 export async function forPilot(arm,code){
+  if(guarded.includes(arm))return (await import('./reliability.mjs')).reliable(arm,code);
   if(induced.includes(arm))return (await import('./refit.mjs')).refitted(arm,code);
   if(experiences.includes(arm))return (await import('./experience-bank.mjs')).experiencePacket(arm,code);
   if(subtractions.includes(arm))return (await import('./withdrawals.mjs')).separate(arm,code);

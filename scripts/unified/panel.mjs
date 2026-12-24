@@ -27,14 +27,14 @@ export function inputs() {
     'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs','scripts/unified/operations.mjs',
     lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
     'scripts/unified/sources.mjs','scripts/unified/panel.mjs','scripts/unified/restrict.mjs',
-    'scripts/unified/registry.mjs','scripts/unified/refit.mjs','scripts/unified/self-training.mjs',
+    'scripts/unified/registry.mjs','scripts/unified/refit.mjs','scripts/unified/reliability.mjs','scripts/unified/self-training.mjs',
     'scripts/unified/experience-bank.mjs','scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
   for(const p of [evidence+'U56-profiles.json.gz',evidence+'U56-separation.json',evidence+'U56-withdrawals.json',evidence+'U57-gates.json'])
     hashes.push([p,digest(read(p))]);
   for(const p of [evidence+'U59a-experiences.json',evidence+'U59b-register.json',
-                  evidence+'U59e-register.json',evidence+'U59e-public.json.gz'])
+                  evidence+'U59e-register.json',evidence+'U59e-public.json.gz',evidence+'U59h-register.json'])
     if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
   return {source:git('rev-parse','HEAD'),fingerprint,node:process.version};
