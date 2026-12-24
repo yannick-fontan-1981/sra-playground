@@ -335,3 +335,15 @@ export class VisualAxes {
     };
   }
 }
+
+// Reversible views expose the same frame to readers of physical points
+// and symbolic strings. A reader can retain a basis for later observations.
+export function* orientations(rows,fixed){
+  for(const swap of [false,true])for(const reverseY of [false,true])for(const reverseX of [false,true]){
+    if(fixed&&(swap!==fixed.swap||reverseY!==fixed.reverseY||reverseX!==fixed.reverseX))continue;
+    const basis={swap,reverseX,reverseY};
+    const map=coordinates(basis,rows[0].length,rows.length);
+    const local=map.board({rows,o:{available_action_refs:[]}}).rows;
+    yield {local,basis,point:map.point,axes:[1,2,3,4].map(d=>map.external(d))};
+  }
+}

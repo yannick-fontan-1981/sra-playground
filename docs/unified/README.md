@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55g.** 48 jeux, 363 niveaux. Les 138 parcours sont conservés. La mémoire économise 41 gestes sur TR87 après contrôle de cohérence.
+**Reprise U55h.** Planification de ressources prête. Typage, 307 tests et 35 témoins de continuité passés. Qualifier les retraits et le panel.
 
 ## Critères
 
@@ -755,3 +755,13 @@ Le [nouveau contrôle](evidence/U55g-controls.json) de TR87 part de quatre pilot
 La mémoire devient utile par son économie. Sous la même contrainte, les gestes d’investigation passent de 65 à 21, les gestes planifiés de 115 à 118. Bénéfice net de **41 gestes**. L’échec précédent ne permet plus de conclure que la mémoire est indispensable pour finir. Le gain sous sa seule activation en U55e reste un effet du premier mécanisme à contrainte absente. Ces mesures concernent l’apprentissage entre plateaux d’un même jeu.
 
 Le [panel complet](evidence/U55g-native.json) sur `f14051ac2` reproduit les 138 parcours de U55e sans le moindre changement. **48 jeux, 363 niveaux**, [14 368 gestes](evidence/U55g-native-runs.json.gz) [rejoués](evidence/U55g-native-replay.json.gz), 2 655,124 s cumulées et 3 009,198 s CPU. Même nombre de prévisions et de contrats instrumentés. Les conditions de charge changent entre exécutions, ce qui interdit d’interpréter les écarts de durée comme un gain systématique.
+
+## U55h · Ressources, multiplicité et planification à rebours
+
+L’[orientation](../../src/gsa/visual-axes.mjs) expose maintenant les mêmes huit vues aux lecteurs de mots et de ressources, avec les projections inverses des touches et des points. Le [lecteur de ressources](../../src/gsa/resource-display.mjs) recherche un séparateur répété, un registre de quantités, des emplacements par groupes et des demandes visuelles liées par l’identité des tokens. L’ordre entre transformation et livraison lève une ambiguïté de réflexion. Chaque lecture retrouve les positions dans le registre ainsi que les objets en main et les commandes allumées. La grammaire visuelle des petits cadres et du séparateur est conçue à la main. Elle reste sensible à l’échelle et à l’organisation graphique.
+
+Le [calcul sur les multiensembles](../../src/gsa/production.mjs) répond à une autre question que la réécriture de mots. L’ordre peut disparaître du stock tout en restant important lors du chargement. Pour une règle consommant F et produisant T et une obligation B, la précondition est F + max(0, B − T) par type. Ajouter F en dernier empêche de consommer un produit avant de l’avoir fabriqué. La recherche remonte depuis toutes les demandes simultanées, conserve les répétitions et la réutilisation de coproduits, paie chaque opération et borne le travail. Un échec au plafond reste indécis.
+
+Le [pilote](../../src/gsa/workshop.mjs) vérifie ensuite la faisabilité en avant, produit les gestes dans le repère du joueur et compare le bilan annoncé au retour observable. Les règles d’usage ressortent comme attentes révisables dans la connaissance commune. Un changement de niveau vérifie l’objectif seul. Une lecture incomplète suspend cette compétence. Le plan suppose des transformations déterministes, sans capacité maximale ni pertes spontanées. Le solveur n’induit pas librement cette famille d’opérations.
+
+Les [tests](../../tests/unified/production.test.mjs) comparent le coût et l’existence d’un plan à une recherche en avant indépendante sur 600 systèmes bornés. Ils examinent également les catalyseurs, le double comptage, une encre zéro, un schéma rectangulaire original sous les huit orientations et l’abstention en cas de commande ambiguë. Les témoins séparent combinaison, décomposition, partage des produits, profondeur et actualisation des positions. Le mode à qualifier est `conserving`.

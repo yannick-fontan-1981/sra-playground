@@ -23,7 +23,17 @@ export function configuration(mode) {
   const interacting={...evolving,coupledField:true};
   const lexical={...interacting,translation:{}};
   const functional={...lexical,translation:{functional:true}};
+  const conserving={...functional,production:{}};
   const presets = {
+    conserving,
+    nojoin:{...conserving,production:{noJoin:true}},
+    nosplit:{...conserving,production:{noSplit:true}},
+    unchangedsize:{...conserving,production:{noSplit:true,noJoin:true}},
+    oneproduct:{...conserving,production:{oneProduct:true}},
+    unsharedsplit:{...conserving,production:{oneProduct:true,noSplit:true}},
+    immediate:{...conserving,production:{immediate:true}},
+    immediatesingle:{...conserving,production:{immediate:true,oneProduct:true}},
+    fixedcatalogue:{...conserving,production:{fixed:true}},
     functional,
     freshfunctional:{...functional,translation:{functional:true,local:true}},
     lexical,

@@ -1,15 +1,4 @@
-import { coordinates } from './visual-axes.mjs';
-
-const orient=(rows,swap,reverseX,reverseY)=>{
-  const map=coordinates({swap,reverseX,reverseY},rows[0].length,rows.length);
-  const local=map.board({rows,o:{available_action_refs:[]}}).rows;
-  return {local,axes:[1,2,3,4].map(d=>map.external(d))};
-};
-function* views(rows){
-  for(const swap of [false,true])for(const y of [false,true])for(const x of [false,true]){
-    yield orient(rows,swap,x,y);
-  }
-}
+import { orientations as views } from './visual-axes.mjs';
 
 // The sign is an orbit of a binary mask. The paper colour is an
 // independent attribute, so identical signs need not mean the same thing.
