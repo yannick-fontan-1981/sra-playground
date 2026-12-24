@@ -4,6 +4,22 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Reprise U59m.** Le premier commit contenant le vérificateur de U59m désigne le tirage prospectif et la version de l’agent. Comparer les six conditions, puis vérifier chaque prédiction et chaque retour. Les campagnes ARC U58, U58g, U59f, U59g et U59j restent distinctes.
 
+## Relancer le pilote
+
+Depuis la racine du dépôt, avec Node.js 24 et les ressources Python locales du projet, ces commandes lancent le [pilote autonome instrumenté](../../scripts/unified/run.mjs). Les versions de qualification sont indiquées dans les résultats. Le programme affiche le répertoire de preuve dès le départ, puis vérifie les retours des actions sur le moteur natif. Les parties commencent au niveau 1.
+
+```sh
+npm run gsa:run -- --games CAVA,PORT --out ../essai-gsa
+npm run gsa:run -- --check ../essai-gsa
+npm run gsa:run -- --games transformed --view combined
+npm run gsa:run -- --games all --jobs 4
+npm run gsa:run -- --games all --jobs 4 --memory none
+```
+
+Le mode par défaut emploie les relations et les effets réappris avec exclusion de la famille testée, puis exige plusieurs familles pour les préférences spatiales. Le dernier essai retire les banques de données. Tous deux conservent les principes écrits. Le code de sélection des jeux et de préparation des banques reste dans le processus parent. Aucune commande de professeur n'est fournie.
+
+Pour reprendre un essai interrompu, relancer la même ligne avec le même répertoire. Le nombre de processus peut changer. Le pilote vérifie la version, les paramètres et l’intégrité des parties déjà enregistrées. Un nouveau répertoire est nécessaire si le code ou la sélection a changé. Sans `--out`, un répertoire temporaire distinct est créé. Le fichier `result.json` donne les niveaux atteints, les coûts, les appels et la comparaison à AN753 en vue native. Le mode `--check` revérifie les parties et exécute le rejeu, sans lancer une nouvelle recherche. L’essai fonctionnel sur CAVA et PORT, la reprise avec deux processus et le rejeu séparé retrouvent tous 12 niveaux et 193 commandes.
+
 ## Critères
 
 Un jeu terminé exige une partie chronologique du niveau 1 au retour public `WIN`. Une exécution neuve par jeu, une seule décision à la fois, graine et plafonds par niveau issus du [panel AN741](../diagnostics/gsr-algebra/cooperation/integration/AN741-panel.json). Aucune action fournie par SIC, un oracle, un humain ou un LLM. Les conditions d’apprentissage et de contrôle sont distinctes. Un jeu bloqué rend ses niveaux suivants inaccessibles. Une projection visuelle reste le même univers. Les mesures sont détaillées par jeu, y compris le coût des échecs.
