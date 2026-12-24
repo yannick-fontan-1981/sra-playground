@@ -1,6 +1,7 @@
 // Local transfer of interaction concepts. Only the preceding observations
 // of this pilot can license a hypothesis in a new scene. Never read the
 // benchmark name, ordinal, budget table, or the outcome of a later step.
+import { RemoteTrace } from './remote-trace.mjs';
 import { relativeOrder, orderControls } from './relative-order.mjs';
 import { indirectBodies } from './pressure-chain.mjs';
 import { Roster } from './reduced-roster.mjs';
@@ -25,6 +26,7 @@ export class ActorStudy {
     this.k=knowledge;
     this.options=options;
     this.studies=new Dispositions(this.k);
+    if(options.remoteTrace)this.remoteTrace=new RemoteTrace(this.k);
     this.footing=new SupportEvidence(this.k);
     if(options.condense)this.roster=new Roster(this.k);
     if(options.collective)this.group=new Collective(this.k,options);
@@ -177,6 +179,7 @@ export class ActorStudy {
   }
   observe({role,actor,axis,before,after,model,ref,source,field,prior,expected,select}){
     if(select)return;
+    this.remoteTrace?.observe({role,actor,axis,before,after,prior,field,ref,source});
     // Sample the public marks, including those now on a control. Omitting
     // an observed body from the return would fabricate a release on every
     // unchanged frame. Its simulated location is not evidence of occupancy.
@@ -266,7 +269,10 @@ export class ActorStudy {
     }
   }
   question(step){return this.questionSteps?.has(step)?{probe:this.trial}:{};}
-  evidence(step){return this.plan&&this.path.has(step)?{inference:this.plan}:{};}
+  evidence(step){
+    const inference=this.plan&&this.path.has(step)?this.plan:this.remoteTrace?.paths.get(step);
+    return inference?{inference}:{};
+  }
 }
 
 export function actorStudy(world) {

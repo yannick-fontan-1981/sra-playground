@@ -37,6 +37,8 @@ export function configuration(mode) {
     recording,
     relativewalk:{...recording,relativeWalk:true},
     relativepose:{...recording,relativePose:true},
+    trace:{...recording,remoteTrace:true},
+    coupledtrace:{...recording,relativeWalk:true,remoteTrace:true},
     relativeapproach:{...recording,relativeWalk:true,relativePose:true},
     compartments:{...generated,compartments:true},
     generated,

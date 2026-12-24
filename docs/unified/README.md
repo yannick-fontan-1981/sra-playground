@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U58f.** Qualifier le transfert d’une transformation distante, conserver la seule préférence de trajet identifiée en U58e, puis consolider les vues et les acquisitions.
+**Reprise U58f.** Croiser le transfert d’un effet distant avec le repère du trajet, comparer les 138 jeux et séparer les exemples d’apprentissage des contrôles.
 
 ## Critères
 
@@ -1044,3 +1044,9 @@ La [décision commune jusqu’au geste 240](evidence/U58e-controls-decision.json
 ### U58 · Rotation seule sur les 138 jeux
 
 Le [contrôle de rotation](evidence/U58-clockwise.json) de `3d9ca062b` termine 47 jeux et 365 niveaux en [14 191 gestes](evidence/U58-clockwise-runs.json.gz) [rejoués](evidence/U58-clockwise-replay.json.gz). Il reproduit 67 parcours natifs. Il perd 18 niveaux natifs et en acquiert trois autres. La rotation avec recoloration atteint le même total par un autre ensemble de niveaux perdus et gagnés (19 et 4). Les 22 jeux témoins conservent 21 victoires et 146 niveaux. Coûts cumulés de la rotation seule 4 006,568 s et 4 343,831 s CPU.
+
+## U58f · Une transformation partielle peut renseigner sur la portée d’un mouvement
+
+Deux objets portant le même motif sont hors contact du mobile. L’un suit exactement son déplacement. L’autre disparaît pendant que sa destination théorique, auparavant uniforme, acquiert un nouveau motif. Le [raisonnement](../../src/gsa/remote-trace.mjs) inscrit une hypothèse sur la portée de l’action dans le modèle commun avec sa source et l’autre explication possible. La portée est bornée par le témoin intact. L’hypothèse ne prétend pas avoir reconnu l’objet disparu. Un refus sur une case libre rend la relation contestée. Un rôle distinct n’y a pas accès.
+
+En présence d’obligations simultanées, la [planification](../../src/gsa/team.ts) peut essayer cette hypothèse s’il manque une observation directe du mouvement conjoint. Elle l’applique aux charges et laisse inchangé le modèle des autres acteurs. Son identifiant accompagne les gestes du plan. Les [tests](../../tests/unified/remote-trace.test.mjs) incluent les huit orientations, la présence accidentelle d’un autre motif, le cas d’une portée excessive et la contestation. Les quatre bras sont `recording`, `relativewalk`, `trace` et `coupledtrace`. Le [contrôle](../../scripts/unified/remote-audit.mjs) vérifie l’antériorité de chaque justification utilisée et la durée jusqu’au crédit.

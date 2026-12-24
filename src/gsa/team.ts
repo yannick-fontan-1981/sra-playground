@@ -525,13 +525,21 @@ export class Team {
     if (!this.path.length && this.agenda) {
       const { gates, required } = this.agenda;
       // Extrapolate measured cargo reach to nearby peers until contradicted.
+      const transfer: { id: string; span: number; actor: number }[] = [];
       const jointMotion = s.actors.map((_, i) => {
-        const pieceReach = this.motion.get(this.role(f, i, b.o));
+        const identity = this.role(f, i, b.o);
+        const pieceReach = this.motion.get(identity);
+        const claim = !pieceReach && !m.jointMotion?.[i] && this.study?.remoteTrace?.range(identity);
+        if (claim) {
+          transfer.push({ ...claim, actor: i });
+          return { pieceReach: claim.span, peerReach: 0 };
+        }
         return m.jointMotion?.[i] ?? (pieceReach ? { pieceReach, peerReach: pieceReach } : undefined);
       });
       const route = interactionRoute({ ...m, gates, jointMotion }, s, who, b.left, this.blocked, required);
       if (route?.length) {
         this.path = route;
+        if (transfer.length) this.study?.remoteTrace?.assign(route, transfer);
         this.pursuing = true;
       } else this.agenda = undefined;
     }

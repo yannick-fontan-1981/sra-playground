@@ -4,6 +4,10 @@ import type { readActorField } from '../sic/observed-actor-composition.ts';
 
 type Field = NonNullable<ReturnType<typeof readActorField>>;
 export interface ActorStudy {
+  remoteTrace?: {
+    range(role: string): { id: string; span: number } | undefined;
+    assign(steps: RelayStep[], claims: { id: string; span: number; actor: number }[]): void;
+  };
   boundary(): void;
   credit(proposal: unknown, ref: string): void;
   recover(o: Board['o'], rows: Board['rows'], surplus?: boolean): Field | undefined;
