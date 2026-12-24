@@ -8,7 +8,9 @@ import { inputs, worker, inspect, pathFor } from './panel.mjs';
 import { bankKeys,experiences } from './restrict.mjs';
 
 const file=fileURLToPath(import.meta.url);
+import { views as transformed } from './robustness.mjs';
 const views=['native','combined'];
+const perspectives=name=>name==='margins'?['native',...transformed]:views;
 const counted=p=>'counted-'+p;
 const generated=k=>k+'-generated';
 const filters=['nobanks','defaultopen','effectsalone','defaulteffects','lawsalone','filteredhid','filtered'];
@@ -48,7 +50,7 @@ export function study(name){
     groups.push(...tests.map(t=>[c,v,t]));
     factors.push(...names.map(t=>[c,v,t]));
   };
-  for(const view of views){
+  for(const view of perspectives(name)){
     if(name==='inheritance'){
       for(const c of previous.hidOnly.gains)
         add(c,view,filters.map(generated),filterArms.map(row=>row.map(generated)),
@@ -126,6 +128,10 @@ export function study(name){
         [['L03','J08'],['retained-layout','all-constituents'],
          ['survey','aligned-boundary'],['aligned-boundary','gauge'],
          ['recall-control','correspondence'],['refill-transfer','remaining-contacts']]);
+    }else if(name==='margins'){
+      reference='reliable-pairedaccess';
+      const modes=['alternateframes','pairedmargin','analogicalaccess','pairedaccess'].map(t=>'reliable-'+t);
+      add('SWCH',view,modes,[modes],[['ticks-beside-bar','conditional-access']]);
     }else if(name==='matching'){
       if(view!=='native')continue;
       reference='reliable-coupledtrace';
@@ -163,7 +169,7 @@ export async function qualify(root,name,parallelism=2){
   const manifest=inputs();
   assert(Number.isInteger(parallelism)&&parallelism>0&&parallelism<=12);
   const {cases}=study(name);
-  for(const v of views){
+  for(const v of perspectives(name)){
     const targets=cases.filter(([,view])=>view===v);
     if(!targets.length)continue;
     const bins=Array.from({length:parallelism},()=>[]);

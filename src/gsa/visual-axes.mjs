@@ -16,7 +16,27 @@ function groups(line) {
   }
   return parts;
 }
-function tickSets(rows, allowSmall = false) {
+// A ruler with tall ticks can also be a grid. Accept it as a marginal
+// reference only when the same band contains a separate, longer bar
+// and both components share the same top and bottom. The bar may have
+// several colours. Its length and position, not its ink, are evidence.
+function pairedBar(rows, y, j, back, left, right, pitch) {
+  if (y < 1 || j + 1 >= rows.length) return false;
+  const row = rows[j];
+  for (let k = y; k < j; k++) if (row.some((v, i) => rows[k][i] !== v)) return false;
+  if ([y - 1, j + 1].some(k => !rows[k].every(v => v === back))) return false;
+  const sides = new Set();
+  for (let i = 0; i < row.length;) {
+    if (row[i] === back) { i++; continue; }
+    const start = i;
+    while (i < row.length && row[i] !== back) i++;
+    if (i - start < Math.max(j - y + 2, pitch * 2)) continue;
+    if (i <= left) sides.add(-1);
+    if (start > right) sides.add(1);
+  }
+  return sides.size === 1;
+}
+function tickSets(rows, allowSmall = false, paired = false) {
   const h = rows.length,
     w = rows[0].length;
   const strips = [];
@@ -45,7 +65,9 @@ function tickSets(rows, allowSmall = false) {
       if (new Set(inks).size > 3 || inks.some((v, k) => k > 0 && v !== inks[k - 1] && inks.indexOf(v) < k))
         continue;
       const height = j + 1 - y;
-      if ((!allowSmall && len * height < 2) || height > len * 2) continue;
+      if (!allowSmall && len * height < 2) continue;
+      if (paired ? height <= len * 2 || !pairedBar(rows, y, j, back, l, end, pitch)
+        : height > len * 2) continue;
       // A single adjacent gauge often anchors the leading end even
       // when a progress indicator itself is centered.
       const bars = a.filter((p) => p.len > pitch);
@@ -151,11 +173,11 @@ function dominates(b, a) {
     b.offset <= a.offset
   );
 }
-function ruler(rows, prior, populated) {
+function ruler(rows, prior, populated, paired = false) {
   const markers = new Map();
   const options = [];
   for (const { swap, reverseY, local } of margins(rows)) {
-    for (const t of tickSets(local)) {
+    for (const t of tickSets(local, false, paired)) {
       const shape = [
         swap,
         reverseY,
@@ -174,7 +196,7 @@ function ruler(rows, prior, populated) {
       // Prefer a continuing strip, then a multicolour sequence, then
       // the outermost one. Reject unresolved, equally salient axes.
       const strength = Number(!!previous) * 4 + Number(new Set(t.ticks).size > 1) * 2 + 1 / (1 + t.offset);
-      options.push({ swap, reverseX, reverseY, shape, ticks: t.ticks, evidence: 'progress strip', strength });
+      options.push({ swap, reverseX, reverseY, shape, ticks: t.ticks, evidence: paired ? 'ticks beside bar' : 'progress strip', strength });
     }
   }
   if (populated && !options.some((o) => o.shape === prior?.shape)) {
@@ -304,7 +326,8 @@ export function coordinates({ swap, reverseX, reverseY, evidence }, width, heigh
   return { board, project, point, external };
 }
 export class VisualAxes {
-  constructor({ populated = false, progress = false, compartments = false } = {}) {
+  constructor({ populated = false, progress = false, compartments = false, paired = false } = {}) {
+    this.paired = paired;
     this.compartments = compartments;
     this.populated = populated;
     this.progress = progress ? new ProgressEvidence() : undefined;
@@ -323,6 +346,7 @@ export class VisualAxes {
       this.ref = this.progress?.examine(b.rows, b.o.levels_completed) ??
         readBasis(b.rows, this.last, this.populated);
       if (this.compartments && !this.ref) this.ref = separatedBand(margins(b.rows), this.last);
+      if (this.paired && !this.ref) this.ref = ruler(b.rows, this.last, this.populated, true);
       if (this.ref && (this.ref.swap || this.ref.reverseX || this.ref.reverseY))
         this.map = coordinates(this.ref, b.rows[0].length, b.rows.length);
     }

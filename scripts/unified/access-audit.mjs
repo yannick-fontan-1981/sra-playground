@@ -7,7 +7,7 @@ import { digest,evidence,read,save,sum } from './harness.mjs';
 import { study } from './treatments.mjs';
 import { compare } from './contrasts.mjs';
 
-const label='U59u-access';
+const labels={access:'U59u-access',margins:'U59w-margins'};
 const local=d=>d.receipt.subscribers.world?.access;
 const increment=(o,k,count=1)=>{o[k]=(o[k]??0)+count};
 const meanings={
@@ -111,8 +111,8 @@ export function accessHistory(r){
     r.transfer).map(x=>x.id)).size,audit:digest(ds)};
 }
 
-export function summarize(report){
-  const {reference,factors}=study('access');
+export function summarize(report,name='access'){
+  const {reference,factors}=study(name);
   const results=report.comparisons.map((row,i)=>{
     const trace=report.trace[i];
     assert.deepEqual([row.policy,row.code,row.view],[trace.policy,trace.code,trace.view]);
@@ -136,11 +136,13 @@ export function summarize(report){
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const {cases,groups,reference}=study('access');
-  const input=process.argv[2]??null;
+  const name=process.argv[3]??'access',label=labels[name];
+  assert(Object.hasOwn(labels,name));
+  const {cases,groups,reference}=study(name);
+  const input=process.argv[2]==='--verify'?null:process.argv[2]??null;
   await compare(label,cases,reference,groups,accessHistory,{input,allTraces:true});
   const head=evidence+label;
-  const stats=summarize(read(head+'.json'));
+  const stats=summarize(read(head+'.json'),name);
   if(input&&input!=='--replay')save(head+'-effects.json',stats);
   assert.deepEqual(read(head+'-effects.json'),stats);
   console.log(stats.teams,stats.gestures,stats.cpuMs);

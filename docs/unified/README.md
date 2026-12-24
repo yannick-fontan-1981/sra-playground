@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59v.** Vérifier les deux vues de U59u et lancer l’expérience externe à partir du premier commit de barrier-assay. Dernière qualification native complète U59r, 52 jeux et 386 niveaux.
+**Reprise U59w.** Effectuer les 44 retraits appariés sur le repère élargi et l'accès, puis contrôler les deux panels de 138. Résultats natifs vérifiés jusqu’à U59r. L’essai externe U59v est lancé sur f9e37663c.
 
 ## Relancer le pilote
 
@@ -1534,3 +1534,28 @@ La question est de savoir si une même perception peut conduire à des révision
 **Contrastes.** Six politiques dans chaque situation, soit 576 parties. Dans l'ordre, U59t, le mécanisme d’accès sans persistance ni complétude, puis le croisement sans les deux inférences, L03 seule, J08 seule et les deux. Chaque pilote est neuf, avec banques vides. Le contrôle reconstruit chaque image, vérifie les décisions jusqu'à la première divergence observable incluse, l'absence de commande enseignée et le coût. L’[audit](../../scripts/unified/access-audit.mjs) distingue propositions, réponses, prévisions et connaissances réellement rappelées en s'assurant pour chaque réemploi que la preuve existait avant sa consultation.
 
 Sur la première disposition de construction, trois réussites et un échec. Après une tentative sans effet, une modification du contexte peut rendre la même tentative utile. Il faut éprouver cette hypothèse sur des dispositions différentes de l’essai de départ. Autre risque distinct à surveiller dans le panel, l’accès au mécanisme de raisonnement peut être empêché en amont par une mauvaise identification du repère.
+
+### U59u · Quatre connaissances réemployées sur un cas de développement
+
+Dans les [40 contrôles indépendants](evidence/U59u-access.json), les [journaux](evidence/U59u-access.json.gz) couvrent 2 628 gestes [vérifiés en rejeu](evidence/U59u-access-replay.json.gz), pour 626,574 s CPU. La version complète native atteint les six niveaux en 175 gestes, le témoin en atteint un en 36. Les [retraits](evidence/U59u-access-effects.json) mesurent des effets conditionnels à cette architecture. Un blocage précoce peut empêcher d'évaluer une capacité en aval.
+
+| Mécanismes A et B | Sans les deux | A | B | A et B | Interaction sur les niveaux |
+|---|---:|---:|---:|---:|---:|
+| L03 et J08 | 1 | 1 | 6 | 6 | 0 |
+| Persistance de la disposition et complétude des conditions | 1 | 1 | 1 | 6 | +5 |
+| Enquête sur la partie cachée et prolongement de la cloison | 2 | 5 | 2 | 6 | +1 |
+| Prolongement et gestion de la réserve | 2 | 2 | 5 | 6 | +1 |
+| Rappel du dispositif et projection de disposition | 4 | 5 | 4 | 6 | +1 |
+| Transfert de la recharge et coût des contacts restants | 4 | 6 | 4 | 6 | 0 |
+
+C'est **une seule victoire** où plusieurs dépendances se recouvrent. Ni les interactions ni les retraits ne s’additionnent. Il y a 14 appels de chaque contrat avant arbitrage. L03 peut être retiré tout en conservant le résultat avec J08. La prise en compte du coût des contacts futurs économise quatre gestes. La prévision intégrale la plus longue du trajet final encore valide, avec confirmation des intermédiaires et du gain, couvre 0, 4, 5, 5, 2 et 10 gestes selon le niveau, pour la seule stratégie d'accès.
+
+Le pilote mesure au geste 36 un gain de réserve de 12. Au geste 87 il réutilise cette quantité, avec une réserve estimée à 25 pour un besoin de 29. Il réemploie aussi la relation entre intervention et changement du terrain observée au geste 12 et deux dispositions enregistrées aux gestes 34 et 60. Elles suggèrent 23 cloisons communes au geste 137. Les neuf consultations de recharge, trois d'effet distant et 78 de disposition entre niveaux correspondent à **quatre faits distincts**. Leur ancrage provient des observations publiquement accessibles dans cette partie.
+
+En rotation et recoloration, les vingt politiques échouent toutes au premier niveau en 30 gestes chacune. La première séquence de même coût est choisie selon l’ordre des axes. Elle mène cette fois à une série de déplacements bloqués. La conservation du contexte et l'arbitrage en aval n'ont pas eu l'occasion de remédier à ce défaut.
+
+### U59w · Éprouver la coopération entre deux organes sur les orientations
+
+Les [repères visuels](../../src/gsa/visual-axes.mjs) ignoraient les marques étroites et très hautes. Une répétition de formes allongées isolée peut aussi bien représenter des objets de la scène. Le candidat admet comme nouvel indice une répétition accompagnée d’une barre distincte dans une bande en marge, avec des limites communes vérifiables. Il s'abstient devant des indices concurrents de même force. Le [repère commun](../../src/gsa/shared-frame.mjs) transmet la même géométrie aux compétences. Les [tests](../../tests/unified/paired-margin.test.mjs) varient épaisseur, nombre, couleurs, orientation et segmentation de la barre et contrôlent plusieurs contre-exemples.
+
+Le diagnostic des 138 premières images de U28 trouve un seul déclenchement supplémentaire, sur SWCH. Sur les ouvertures de ses six niveaux vues durant le développement, les huit orientations se ramènent au même dessin. Ce constat limite la portée du résultat. Le plan [margins](../../scripts/unified/treatments.mjs) croise le repère ajouté et la stratégie d’accès dans onze vues. Les 44 essais sur cet univers documenteront la dépendance à la perception. Les autres jeux seront évalués séparément.

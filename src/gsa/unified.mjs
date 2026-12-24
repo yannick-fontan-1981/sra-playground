@@ -48,6 +48,8 @@ export function configuration(mode) {
     alternative:{...layers,charts:{...exits,relax:true}},
     alternateframes:spaces,
     analogicalaccess:experiment(),
+    pairedmargin:{...spaces,paired:true},
+    pairedaccess:{...experiment(),paired:true},
     noaccesslogic:experiment({abduction:false,propagation:false}),
     noconsequence:experiment({propagation:false}),
     noabduction:experiment({abduction:false}),
