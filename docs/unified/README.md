@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55j.** Transport, propagation et obligations masquées prêts. Typage, 312 tests et 35 témoins de continuité passés. Vérifier le panel et les retraits.
+**Reprise U55k.** 50 jeux, 375 niveaux. Évaluer la séparation stricte des connaissances antérieures puis les transformations sur le panel.
 
 ## Critères
 
@@ -791,3 +791,19 @@ Le [simulateur](../../src/gsa/transport.mjs) suit les quantités par emplacement
 La recherche initiale geste par geste atteint son plafond sur une disposition avec des changements de sens. Augmenter dix fois le plafond n’a pas suffi lors de la mise au point. La nouvelle recherche prépare une rencontre en déplaçant son origine et sa destination dans les deux ordres possibles. Elle interrompt cette préparation à la première conséquence et facture chaque déplacement. Les distances entre emplacements guident la recherche. Elle peut manquer une manœuvre d’attente ou un détour utile. Aucune garantie d’optimalité. La représentation des supports exige des voies distinctes, des places de capacité unitaire et une géométrie régulière.
 
 Les [tests](../../tests/unified/transport.test.mjs) couvrent la conservation, les cycles, une marque masquée, la remise en question des hypothèses de propagation et le coût des préparations. Un diagramme rectangulaire indépendant est soumis à 48 combinaisons de taille, de palette et de repère. Le mode `circulation` ajoute cette compétence à l’arbitrage commun. Le [contrôle des preuves](../../scripts/unified/transport.mjs) sépare les hypothèses réellement départagées, les réponses découvertes et leur réutilisation.
+
+## U55k · Vérifier la circulation des ressources
+
+Le [panel natif](evidence/U55k-native.json) sur `797f92ec6` atteint **50/138 jeux et 375/931 niveaux** avec les connaissances historiques. GARE seul change depuis U55i, de 0 à 6 niveaux et de 80 à 57 gestes. Les 369 acquisitions communes conservent leurs 9 943 gestes. Les [14 371 gestes](evidence/U55k-native-runs.json.gz) sont [rejoués](evidence/U55k-native-replay.json.gz) indépendamment. Temps cumulés 2 979,897 s et CPU 3 342,657 s. Sur 10 297 prévisions, 9 519 sont confirmées, 380 réfutées, 356 aboutissent à un crédit et 42 restent sans verdict. 57 contrats distincts sont instrumentés sur 443, dont 46 avant retour. 13 modules et 53 opérations remontent au compteur. Les 28 cohérences émettent des investigations. Ces décomptes ne mesurent pas la causalité.
+
+Le [contrôle chronologique](../../scripts/unified/transport.mjs) retrouve 4, 6, 2, 16, 18 et 11 gestes sur GARE, avec ou sans rotation et recoloration. Sur les 57 gestes, le simulateur prévoit 67 transferts, dont 12 gestes à effets multiples, 15 préparations et six crédits terminaux. Les 11 plans développent 412 états et engendrent 2 547 transitions. Cinq demandes auparavant invisibles deviennent observables aux gestes 11, 14, 16, 29 et 47. Les plans ultérieurs invoquent six fois ces découvertes. Le [contrôle de projection](../../scripts/unified/transport-views.mjs) recalcule 456 décisions sur les huit orientations du trajet commun.
+
+| Vue et facteur B couplé à la propagation sur plusieurs supports (A) | Aucun | A seul | B seul | A et B | Interaction jeux / niveaux / gestes |
+|---|---:|---:|---:|---:|---:|
+| Native, retour autorisé | 3 | 3 | 3 | 6 | +1 / +3 / −35 |
+| Rotation et recoloration, retour autorisé | 2 | 2 | 3 | 6 | +1 / +3 / −35 |
+| Native, découverte des demandes | 3 | 3 | 3 | 6 | +1 / +3 / −35 |
+| Rotation et recoloration, découverte des demandes | 2 | 2 | 3 | 6 | +1 / +3 / −35 |
+| Les deux vues, regroupement des préparations | 3 | 3 | 3 | 6 | +1 / +3 / −35 |
+
+Les nombres de niveaux incluent les relais des autres compétences après abstention. Les témoins limités à la marche avant ou aux demandes visibles franchissent trois niveaux en 143 gestes en natif et deux en 90 gestes en vue transformée. Limiter la propagation à un seul support en conserve trois en 92 gestes. Ces contrastes portent sur **un seul jeu**. Les [18 parties](evidence/U55k-controls.json) cumulent 833,019 s et 875,236 s CPU pour [1 758 gestes](evidence/U55k-controls.json.gz), dont [1 202 après dédoublonnage](evidence/U55k-controls-replay.json.gz). La qualification suivante doit séparer les sources antérieures, y compris les connaissances déjà compilées dans le moteur.
