@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U32k.** Un concept révisable peut maintenant orienter un geste exploratoire. Le protocole des quatre bras est fixé avant le panel. La version sans substitution reste le point de comparaison.
+**Reprise U59x.** Les quatre retraits croisés sur 96 situations nouvelles distinguent le gain de contexte du gain de coût. Le pilote U32k est mesuré séparément sur la base native.
 
 ## Où s'arrête le programme initial
 
@@ -1886,3 +1886,22 @@ Le pilote conserve toutes les procédures, plans et investigations déjà retenu
 | `frequentmotion` | Témoin de fréquence sans conditions apprises. Une fois par loi, si les succès sont au moins aussi fréquents que les exceptions et que le dernier cas était une exception |
 
 La fréquence utilise la même exigence de piste, de commande, d'échec récent, de budget et de question. La couverture de ses interventions peut être différente. Les simulations de laboratoire de U32j n'entrent ni dans ces banques, ni dans les décisions, ni dans les scores. Le [contrôle indépendant](../../scripts/unified/live-inquiry.mjs) reconstitue les pistes, les possibilités, le choix expérimental et les prévisions avant de juger l'effet sur l'image suivante. Un changement de niveau n'est pas interprété comme un déplacement.
+
+### U59t et U59x · Déplacement, contexte et coût
+
+Le [panel U59t sous rotation et recoloration](evidence/U59t-combined.json) donne 52 jeux et 387 niveaux en 14 446 [gestes rejoués](evidence/U59t-combined-replay.json.gz) pour 4 819,987 s CPU. Comme en natif, les 138 suites de commandes et de crédits reproduisent U59r. Seul le journal de raisonnement d'ETAG change.
+
+Le [banc U59x](evidence/U59x-outside.json) croise deux mécanismes sur 24 nouvelles dispositions déclinées sous quatre lois. Les [384 parties](evidence/U59x-outside.json.gz) sont distinctes du panel ARC. Le vérificateur retrouve 2 650 comparaisons de décisions sur préfixes communs et contrôle les preuves précédant les interventions.
+
+| Mécanismes de choix | Succès sur 96 | Gestes | Optimum atteint | Tests confirmés | CPU en secondes |
+|---|---:|---:|---:|---:|---:|
+| Témoin à deux marges | 72 | 2 092 | 36 | 0 | 1 028,080 |
+| Indice indirect seul | 72 | 2 063 | 36 | 48 | 1 025,784 |
+| Nouvel essai après changement de contexte | 96 | 1 776 | 36 | 24 | 1 002,516 |
+| Ensemble | 96 | 1 718 | 36 | 72 | 984,454 |
+
+Les 24 gains interviennent tous avec la loi inversée en séquence. Aucun recul. L'interaction vaut zéro en réussites. L'indice indirect économise 29 gestes sans la révision de contexte et 58 avec elle. L'interaction vaut donc −29 gestes. Le nombre d'optima ne progresse pas. Les 72 confirmations mesurent les conséquences précises attendues du geste, sans démontrer que chaque geste était nécessaire pour gagner. L'élaboration de ces deux principes a été assistée par Codex. Le choix de les appliquer dans les 384 parties est autonome.
+
+```sh
+node scripts/unified/condition-assay.mjs --verify
+```
