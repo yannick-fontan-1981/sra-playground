@@ -66,7 +66,7 @@ function contacts(m, p, unit, tiles, who) {
   }
   return result;
 }
-function bind(rows, rings, allowSockets) {
+function bind(rows, rings, allowSockets, partial) {
   const n = rings[0].w,
     w = rows[0].length,
     dx = rings[0].x % n,
@@ -132,7 +132,9 @@ function bind(rows, rings, allowSockets) {
         continue;
       }
       const corners = [0, n - 1, n * n - n, n * n - 1];
-      if (corners.every((i) => a[i] === ink) && palette.has(ink)) {
+      const present=corners.filter(i=>a[i]===ink).length;
+      if ((present===4||partial&&present===3&&a[center]===ink) && palette.has(ink)) {
+        if(present===3)(m.partial??=[]).push(p);
         if (
           a[center] !== ink &&
           [-1, 1, n, -n].every((d) => a[center + d] === a[center]) &&
@@ -214,7 +216,7 @@ function bind(rows, rings, allowSockets) {
   }
   return m;
 }
-export function handleField(rows, minRings = 2, allowSockets = false) {
+export function handleField(rows, minRings = 2, allowSockets = false, partial = false) {
   const groups = new Map();
   for (const v of parts(rows)) {
     if (v.w !== v.h || v.w % 2 === 0 || v.w < 5 || v.w > 9 || v.size < 4 * (v.w - 1)) continue;
@@ -232,7 +234,7 @@ export function handleField(rows, minRings = 2, allowSockets = false) {
   }
   const found = [...groups.values()]
     .filter((a) => a.length >= minRings)
-    .map((a) => bind(rows, a, allowSockets))
+    .map((a) => bind(rows, a, allowSockets, partial))
     .filter(Boolean);
   return found.length === 1 ? found[0] : undefined;
 }

@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U44.** Pour U45–U47, confronter les impasses signalées à des hypothèses alternatives, simuler les réparations et conserver un témoin sans réparation à budget identique.
+**Reprise U45.** Recalculer les quatre bras à horizon élargi sur un code figé. Garder la comparaison séparée du panel. U46 doit appliquer un diagnostic de contraintes aux tâches de livraison et U47 les vérifier à budget constant.
 
 ## Critères
 
@@ -550,3 +550,11 @@ Le [bilan des 429 scènes tentées](evidence/U44-review.json) se recalcule avec 
 | Même image et commande, successeurs différents dans la scène | 1 | 0 |
 
 La dernière divergence sur SS10 justifie d’examiner les états cachés et l’histoire des interventions. L’absence de plan est fréquente avant un échec mais survient aussi dans les six niveaux gagnés de REGN. Elle ouvre un réexamen sans annuler l’exploration. Sur REGN, SS10, DIM6, HDL3, SMLP et SWCH, le mode `counted-diagnostic` reproduit les 879 gestes d’U43. Les alertes émises en direct sont identiques à leur reconstruction après coup. Le diagnostic seul n’ajoute aucune victoire. Les véritables contrastes de réparation suivent.
+
+## U45 · Modifier une représentation quand une opération nécessaire manque
+
+Le [calcul des engagements](../../src/gsa/engagement.mjs) compare les contacts exigés par une charge aux formes visibles sur les acteurs et les outils accessibles en principe. Si les rotations sont possibles, l’inventaire seul ne permet pas de conclure qu’une face manque. Sinon, une station symétrique peut produire deux orientations. Chaque hypothèse est évaluée dans un modèle séparé. Le pilote conserve un trajet existant s’il en a déjà un. Il peut aussi tester la conservation du nombre de faces observées lors d’une transformation et reprendre une lecture où une encoche masque un coin.
+
+La recherche sépare les chemins libres des mouvements sous charge. Elle s’arrête aux engagements nécessaires, aux changements d’outil et aux destinations, avec une variante qui admet un détour. Chaque raccourci trouvé est rejoué geste par geste dans le modèle avant la première proposition. Une prévision de changement d’outil est confrontée à l’observation suivante. Une contradiction explicite retire la route. Les diagnostics d’horizon n’autorisent aucun dépassement de budget. Cette recherche bornée reste incomplète et une absence de trajet ne prouve pas l’impossibilité du problème.
+
+Le [protocole de stress](../../scripts/unified/horizon.mjs) attribue à chaque niveau un quart de gestes supplémentaires dans **une expérience séparée**. Les contrôles officiels restent inchangés. Le premier essai autonome sur HDL3 à ce plafond atteint 7/8 en 531 gestes. Le sixième niveau en consomme 87, le suivant 80. Les deux positions opposées ont des témoins, et les deux passages ont lieu au terme prévu. Au plafond officiel le premier trajet est irrecevable et le score de référence demeure 5/8.

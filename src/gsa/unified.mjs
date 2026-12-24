@@ -16,7 +16,11 @@ export function configuration(mode) {
   const reciprocal={...collective,reciprocal:true,recallShape:true,bends:true,remote:true,proven:true,staged:true,switches:true,masked:true,closure:true,impulse:true};
   const coordinated={...reciprocal,chain:true,relative:true};
   const diagnostic={...coordinated,diagnose:true};
+  const repaired={...diagnostic,repairContacts:true,adaptFaces:true,prepareContacts:true};
   const presets = {
+    repaired,
+    nofaces:{...repaired,adaptFaces:false},
+    noprepare:{...repaired,prepareContacts:false},
     reciprocal,
     coordinated,diagnostic,
     noorder:{...reciprocal,chain:true},

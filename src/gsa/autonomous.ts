@@ -341,6 +341,7 @@ export class Autonomous {
     this.extension?.share?.(world);
     this.contact.share(world);
     this.team.share(world);
+    this.joint.share(world);
     const options = (world as { options?: { reserve?: boolean; shareReturns?: boolean } } | undefined)?.options;
     this.budgetAware = !!options?.reserve;
     this.shareReturns = !!options?.shareReturns;

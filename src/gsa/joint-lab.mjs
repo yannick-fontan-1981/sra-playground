@@ -1,3 +1,4 @@
+import { diagnoseContacts, restorePlan } from './engagement.mjs';
 import { point } from './plan-points.mjs';
 // Read connectors as local signed edge profiles. A double pin fits a
 // double recess. A bent tab and its counterpart also have a free axis.
@@ -54,8 +55,8 @@ function station(m, a) {
         return { k: m.n * v, style: r < 0 ? 'up' : 'down', tab: v > 0 };
     }
 }
-export function interfaces(rows) {
-  const m = handleField(rows, 1, true);
+export function interfaces(rows,partial=false) {
+  const m = handleField(rows, 1, true,partial);
   if (!m || !m.actors.length || m.boxes.length !== m.goals.length) return;
   const actor = m.actors.map((p) => form(m, rows, p, m.body));
   const loads = m.boxes.map((p, i) => form(m, rows, p, m.inks[i]));
@@ -164,7 +165,7 @@ export function jointMove(m, s, action) {
   const t = { ...s, p };
   if (valid(m, t)) return t;
 }
-function objective(m) {
+export function objective(m,retainObserved=false) {
   // Project possible motion of an isolated load. Constrain every step by an
   // actual attachment point; include rotations and changing its connector.
   const key = (p, a) => String.fromCharCode(p, ...a.map((x) => x + 6)),
@@ -197,7 +198,8 @@ function objective(m) {
     if (t) {
       const next = a.slice();
       next[m.deltas.indexOf(t.k)] = code(m, t);
-      if (next.filter(Boolean).length <= 2) add(p, next, item);
+      const ceiling=retainObserved?Math.max(2,a.filter(Boolean).length):2;
+      if (next.filter(Boolean).length <= ceiling) add(p, next, item);
     }
   }
   for (const [j, g] of m.goals.entries()) {
@@ -268,8 +270,8 @@ function* transitions(m, s) {
       }
   }
 }
-export function connect(m, start, budget, limit = m.size > 1 ? 6400 : 65000) {
-  const measure = objective(m),
+export function connect(m, start, budget, limit = m.size > 1 ? 6400 : 65000, retainObserved=false) {
+  const measure = objective(m,retainObserved),
     seen = new Map(),
     buckets = [];
   let count = 0,
@@ -307,7 +309,11 @@ export class JointLab {
   constructor() {
     this.boundary();
   }
+  share(world) {
+    this.world=world?.options?.repairContacts&&world.diagnosis?world:undefined;
+  }
   boundary() {
+    this.evidence=undefined;
     this.m = undefined;
     this.path = [];
     this.done = false;
@@ -316,7 +322,8 @@ export class JointLab {
   propose(b) {
     if (this.done || ![1, 2, 3, 4, 5].every((d) => b.o.available_action_refs.includes('ACTION' + d))) return;
     if (!this.m) {
-      const m = interfaces(b.rows);
+      const m = interfaces(b.rows)??(this.world?.options.adaptFaces?interfaces(b.rows,true):undefined);
+      if(m?.partial)this.world.diagnosis.investigate('tracking',b.o.observation_ref,{partial:m.partial});
       if (!m) {
         this.done = true;
         return;
@@ -333,9 +340,23 @@ export class JointLab {
       this.done = true;
       return;
     }
-    const m = this.m,
-      s = this.s;
-    if (!this.path.length) this.path = connect(m, s, b.left) ?? [];
+    let m = this.m;
+    const s = this.s;
+    if (!this.path.length) {
+      const system={imprint,jointMove,objective,connect};
+      const problem=this.world?diagnoseContacts(m,s,system):undefined;
+      // Preserve any complete incumbent. An unfulfilled local
+      // requirement can still be bypassed by moving a different load.
+      this.path=connect(m,s,b.left)??[];
+      if(!this.path.length&&problem){
+        const repaired=restorePlan(m,s,b.left,b.o.observation_ref,system,this.world,problem);
+        if(repaired){
+          m=this.m=repaired.model;
+          this.path=repaired.path;
+          this.evidence=repaired.evidence;
+        }
+      }
+    }
     if (!this.path.length) {
       this.done = true;
       return;
@@ -352,6 +373,7 @@ export class JointLab {
       support: 26,
       operations: ['C01', 'S03', 'R03'],
       induction: {
+        ...(this.evidence?{intent:{inference:this.evidence}}:{}),
         revision: {
           objective: 'engage complementary connectors',
           before: s,
@@ -362,6 +384,30 @@ export class JointLab {
       test: (after) => {
         this.ref = after.o.observation_ref;
         this.path.shift();
+        const changed=d===5&&this.evidence&&s.p.flatMap((p,i)=>{
+          const tool=m.fixtures.get(p);
+          if(tool?.style!=='pin'||i>=m.size)return [];
+          const edge=m.deltas.indexOf(tool.k);
+          if(t.f[i][edge]===s.f[i][edge]||t.f[i][edge]!==6)return [];
+          return [{p,k:tool.k,i}];
+        });
+        if(changed?.length){
+          const {knowledge,diagnosis}=this.world;
+          for(const {p,k,i} of changed){
+            const a=tile(m,after.rows,p+k);
+            const yes=section(m,a,-k,v=>v===m.body)==='pin';
+            const alt=section(m,tile(m,after.rows,p-k),k,v=>v===m.body)==='pin';
+            if(yes===alt)continue;
+            const id=knowledge.expect({subject:{p},relation:'projects-on',object:k,
+              scope:this.evidence.from,when:{body:i},alternative:-k});
+            knowledge.justify(id,yes,{kind:'contact-tool',ref:after.o.observation_ref,source:b.o.observation_ref});
+            if(!yes){
+              diagnosis.investigate('orientation',after.o.observation_ref,{id,alternative:-k});
+              this.done=true;
+              return false;
+            }
+          }
+        }
         if (!agrees(m, t, after.rows) || !this.path.length) {
           this.done = true;
           return false;
