@@ -24,7 +24,16 @@ export function configuration(mode) {
   const lexical={...interacting,translation:{}};
   const functional={...lexical,translation:{functional:true}};
   const conserving={...functional,production:{}};
+  const circulation={...conserving,transport:{}};
   const presets = {
+    circulation,
+    forwardflow:{...circulation,transport:{forward:true}},
+    onehop:{...circulation,transport:{oneHop:true}},
+    onewayhop:{...circulation,transport:{forward:true,oneHop:true}},
+    visibleload:{...circulation,transport:{visibleOnly:true}},
+    literalflow:{...circulation,transport:{visibleOnly:true,oneHop:true}},
+    elementaryflow:{...circulation,transport:{elementary:true}},
+    elementaryhop:{...circulation,transport:{elementary:true,oneHop:true}},
     conserving,
     nojoin:{...conserving,production:{noJoin:true}},
     nosplit:{...conserving,production:{noSplit:true}},

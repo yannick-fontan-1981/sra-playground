@@ -1,6 +1,7 @@
 // One semantic view and a reversible store for the entire episode.
 // A new public scene resets track identities, never the learned meanings.
 // No game catalogue, native dispatcher or external action script is visible.
+import { Conveyor } from './conveyor.mjs';
 import { Workshop } from './workshop.mjs';
 import { Translation } from './translation.mjs';
 import { FieldLab } from './field-lab.mjs';
@@ -50,6 +51,7 @@ export class WorldModel {
     this.stats = {views:0,types:0,questions:0,moves:0,links:0,issued:0,confirmed:0,
       refuted:0,unresolved:0,terminal:0,reuse:0,conflicts:0};
     this.options = options;
+    if(options.transport)this.transport=new Conveyor(this);
     if(options.production)this.production=new Workshop(this);
     if(options.translation)this.translation=new Translation(this);
     if(options.coupledField)this.coupledField=new FieldLab(this);
@@ -61,6 +63,7 @@ export class WorldModel {
   }
   boundary() {
     this.scope = 'scene/'+(++this.serial);
+    this.transport?.boundary();
     this.production?.boundary();
     this.translation?.boundary();
     this.coupledField?.boundary();
@@ -274,9 +277,10 @@ export class WorldModel {
     const motion=this.coupledField?.observe(event);
     const language=this.translation?.observe(event);
     const balance=this.production?.observe(event);
+    const transfer=this.transport?.observe(event);
     const diagnosis=this.diagnosis?.flush();
     this.pending=undefined;
-    return {...result,controls,...(balance?{balance}:{}),...(language?{language}:{}),...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
+    return {...result,controls,...(transfer?{transfer}:{}),...(balance?{balance}:{}),...(language?{language}:{}),...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
   }
   report() {
     return {stats:summary(this),claims:this.knowledge.keys.size,

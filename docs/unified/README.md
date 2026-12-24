@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55i.** 49 jeux, 369 niveaux, aucun recul natif. Continuer avec les transferts entre supports et les objectifs masqués.
+**Reprise U55j.** Transport, propagation et obligations masquées prêts. Typage, 312 tests et 35 témoins de continuité passés. Vérifier le panel et les retraits.
 
 ## Critères
 
@@ -781,3 +781,13 @@ Sur 45 prises, 25 visent un emplacement différent de la position initiale. Fige
 | A chaîne d’opérations, B coproduits | 2 | 2 | 2 | 6 | +1 / +4 / +6 |
 
 Les cellules sont les niveaux franchis sur six dans chacune des vues. Le retrait de combinaison exclut les règles réduisant le nombre de ressources. Celui de décomposition exclut les règles qui l’augmentent. Ces trois contrastes portent sur une seule victoire. Les [20 parties](evidence/U55i-controls.json) cumulent 571,397 s et 562,135 s CPU pour [1 902 gestes](evidence/U55i-controls.json.gz), [982 après dédoublonnage](evidence/U55i-controls-replay.json.gz). Le trajet physique complet est identique dans les deux vues. Le [contrôle des huit orientations](../../scripts/unified/production-views.mjs) retrouve les 848 projections du trajet natif. Il s’agit de vérifications sur le même trajet.
+
+## U55j · Transfert entre supports, causalité et découverte de préconditions
+
+Le [lecteur](../../src/gsa/transport-display.mjs) examine les huit repères, extrait des signes encadrés, des supports mobiles, des intervalles de mouvement, des liaisons dirigées et des emplacements dont l’usage reste à découvrir. Une convention de lecture distingue les objets, les marques de destination et les dépôts incompatibles. Une marque cachée devient une question dans le [pilote](../../src/gsa/conveyor.mjs). Le premier plan cherche à dégager une place pour voir ce qu’elle demande. Sa réponse rejoint la connaissance révisable et conditionne le plan suivant. Une proposition concurrente peut également dévoiler une marque.
+
+Le [simulateur](../../src/gsa/transport.mjs) suit les quantités par emplacement. Après le déplacement d’un support, il propage les transferts permis par les alignements et les places vacantes. Il confronte le résultat à deux hypothèses plus restreintes, circulation dans un seul sens et absence de relais au cours d’un geste. Une observation qui ne les distingue pas ne les départage pas. Des preuves contraires peuvent réviser l’hypothèse retenue. Les règles graphiques et les possibilités de propagation sont conçues à partir d’essais sur des images publiques.
+
+La recherche initiale geste par geste atteint son plafond sur une disposition avec des changements de sens. Augmenter dix fois le plafond n’a pas suffi lors de la mise au point. La nouvelle recherche prépare une rencontre en déplaçant son origine et sa destination dans les deux ordres possibles. Elle interrompt cette préparation à la première conséquence et facture chaque déplacement. Les distances entre emplacements guident la recherche. Elle peut manquer une manœuvre d’attente ou un détour utile. Aucune garantie d’optimalité. La représentation des supports exige des voies distinctes, des places de capacité unitaire et une géométrie régulière.
+
+Les [tests](../../tests/unified/transport.test.mjs) couvrent la conservation, les cycles, une marque masquée, la remise en question des hypothèses de propagation et le coût des préparations. Un diagramme rectangulaire indépendant est soumis à 48 combinaisons de taille, de palette et de repère. Le mode `circulation` ajoute cette compétence à l’arbitrage commun. Le [contrôle des preuves](../../scripts/unified/transport.mjs) sépare les hypothèses réellement départagées, les réponses découvertes et leur réutilisation.

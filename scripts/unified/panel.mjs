@@ -62,6 +62,7 @@ export function inspect(raw,manifest) {
 // No game, group label or choice of other partitions enters the child.
 export async function trainingPacket(policy,code) {
   const name=policy.replace(/^counted-/,'');
+  if(['circulation','forwardflow','onehop','onewayhop','visibleload','literalflow','elementaryflow','elementaryhop'].includes(name))return [];
   if(['conserving','nojoin','nosplit','unchangedsize','oneproduct','unsharedsplit','immediate','immediatesingle','fixedcatalogue'].includes(name))return [];
   if(['functional','freshfunctional','lexical','exactsigns','directwords','frozenwords','literalwords','freshcycle','freshfrozen','freshdirect'].includes(name))return [];
   if(['interacting','nocoupling','noexposure','isolatedmotion','nocontactpeer','nomemorymotion','noprobesmotion','nomemoryprobe','noattraction','nopairs','norepel'].includes(name))return [];
