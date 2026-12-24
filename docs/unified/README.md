@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59f.** Qualifier les banques réapprises sur tout le panel avec le lanceur corrigé et les six retraits U59g. Poursuivre U58 et les séries externes figées. Ne substituer aucun bras avant comparaison par jeu.
+**Reprise U59g.** Réévaluer les dépendances après le choix du candidat final. En parallèle, comparer les six retraits du réapprentissage et isoler l’effet des préférences spatiales dans les contextes rares.
 
 ## Critères
 
@@ -1110,3 +1110,28 @@ Reproduire avec `node scripts/unified/treatments.mjs reacquisition ../contacts 2
 ### U59f–g · Qualification du réapprentissage
 
 La première tentative en panel avec `selftaught` a révélé une attente circulaire entre la capture et le lanceur, avant toute mesure. La capture charge maintenant le vérificateur à la demande. Tous les bras du nouveau panel repartent de la même révision. Les retraits croisent autorisation neutre et contacts, puis relations et effets sur la base ainsi obtenue. La différence entre une bibliothèque écrite autorisée par défaut et des attestations réellement apprises restera explicite.
+
+### U58b · Quelles nouvelles victoires dépendent vraiment d’une coopération ?
+
+Les [96 parties](evidence/U58b-controls.json.gz) au SHA `b0fb875e1` donnent 16 163 gestes. Le [rejeu](evidence/U58b-controls-replay.json.gz) en exécute 12 521 sur 71 parcours après dédoublonnage. Temps cumulé 4 511,547 s et CPU 4 783,580 s. Le [rapprochement indépendant](evidence/U58b-replication.json) vérifie les 24 bras complets par rapport à U57e natif et U58 combiné. Mêmes banques, décisions, résultats, commandes et effets, sur 3 032 gestes natifs et 2 969 transformés. Le [témoin](../../scripts/unified/crosscheck.mjs) refuse aussi un journal changé avec un résultat identique.
+
+Les [quatre bras](evidence/U58b-controls.json) désignent le retrait simultané des deux mécanismes, A seul, B seul puis les deux ensemble. Tous les autres organes restent actifs. Les interactions portent sur les niveaux franchis. La dernière colonne ne couvre qu’une vue tournée et recolorée.
+
+| Jeu | A et B | Natif, quatre bras | Interaction | Vue combinée, quatre bras |
+|---|---|---|---:|---|
+| SS05 | Réflexion et divulgation des effets | 5, 6, 5, 8 | +2 | 5, 6, 5, 8 |
+| SS06 | Partage des retours et réserve de gestes | 7, 7, 7, 8 | +1 | 6, 6, 6, 6 |
+| SS07 | Induction et combinaison | 1, 3, 1, 8 | +5 | 1, 3, 1, 8 |
+| SS08 | Échange réciproque et rappel des formes | 1, 3, 1, 8 | +5 | 1, 3, 1, 8 |
+| TRCP | Marque complète et mélanges | 2, 3, 2, 6 | +3 | 2, 3, 2, 6 |
+| CWSE | Synchronisation et effet à distance | 0, 0, 0, 6 | +6 | 0, 0, 0, 6 |
+| TR87 | Hiérarchie et réécriture | 3, 4, 3, 6 | +2 | 3, 4, 3, 6 |
+| CRAF | Assemblage et séparation | 0, 3, 0, 6 | +3 | 0, 3, 0, 6 |
+| GARE | Raisonnement à rebours et relais | 3, 3, 3, 6 | +3 | 2, 3, 2, 6 |
+| SELE | Étalonnage et enchaînement | 1, 1, 1, 6 | +5 | 1, 1, 1, 6 |
+| PORT | Repère et écoute des pairs | 3, 3, 6, 6 | 0 | 1, 3, 1, 6 |
+| DIM3 | Conservation et réattribution du rôle | 1, 1, 3, 6 | +3 | 1, 1, 3, 6 |
+
+**Dix nouvelles victoires natives** par rapport à AN753 exigent chacune les deux facteurs dans ces conditions de retrait. Le [bilan](evidence/U58b-controls-effects.json) en retrouve neuf sur cette vue transformée, avant correction de SS06. PORT reproduit l’interaction de +3 niveaux et +27 gestes sur cette vue. Il était déjà résolu en natif. DIM3 reste incomplet à 6/8. Les classes de mécanismes et les cas ont été sélectionnés à partir des découvertes précédentes. Ces dépendances ne prouvent ni la minimalité des solutions ni leur fréquence sur des jeux inconnus.
+
+Recalculer avec `node scripts/unified/dependence-tests.mjs cooperation --replay`, puis `node scripts/unified/crosscheck.mjs U58b`. Les [tests](../../tests/unified/replication.test.mjs) vérifient aussi qu’une interaction totale nulle peut masquer une synergie et une redondance locales. Le [calcul U59g](../../scripts/unified/reacquired.mjs) conserve ces écarts par jeu.
