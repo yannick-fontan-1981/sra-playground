@@ -25,6 +25,57 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Consigne supplémentaire de Yannick sur l'invention.** Toute invention revendiquée au titre de cette exigence doit pouvoir remonter à une relation du modèle et à une cohérence attendue. Elle doit décrire le manque ou la contradiction, la distinction proposée et un moyen de la réfuter. Les mécanismes antérieurs restent évalués selon ce qu'ils font réellement. Une proposition de Codex intégrée au programme reste une intervention de conception, même quand l’exécution est autonome.
 
+## Modèle du monde et cohérences attendues à U59j
+
+Trois évaluations se côtoient. On peut enregistrer plusieurs attentes pour le même geste. Les nombres de la première et de la deuxième ligne ne s’additionnent pas.
+
+| Objet mesuré | Émis | Confirmés | Réfutés | Sans verdict |
+|---|---:|---:|---:|---:|
+| [Prévisions locales du modèle](evidence/U59j-learning.json) sur les contacts et déplacements | 6 928 | 6 374 | 210 | 344 |
+| [Indicateurs des 28 cohérences](evidence/U59j-coherences.json) | 28 286 | 13 219 | 7 021 | 8 046 |
+| [Prévisions attachées aux décisions](evidence/U59j-native.json) | 10 348 | 9 611 | 333 | 42 changements et 362 crédits séparés |
+
+Le [modèle](../../src/gsa/world-model.mjs) fait entrer des rôles supposés en relation avec les [schémas préexistants](../../src/gsa/world-schema.mjs). Le [registre des preuves](../../src/gsa/knowledge.mjs) conserve le sujet, la relation, l’objet, la portée, les conditions et l’alternative. À la fin des parties, 30 677 propositions sont définies, dont 15 604 ouvertes, 8 283 soutenues, 6 114 réfutées et 676 contestées. Une proposition soutenue peut encore être fausse. Il y a 382 réemplois de 206 relations de contact distinctes dans une scène ultérieure de 43 jeux. Ces chiffres portent sur le réemploi pendant une partie.
+
+**Lecture des 28 cohérences.** La colonne « Jeux » compte les jeux donnant au moins un verdict. « Conflits » compte les propositions qui ont reçu les deux signes dans leur propre contexte. Le [contrôle](../../scripts/unified/coherence-profile.mjs) vérifie pour chaque émission le programme choisi, sa conséquence attendue, son ancrage dans le modèle et les preuves datées du retour. Une absence de verdict n'est jamais enregistrée comme une réfutation. Les noms résument les [questions](../../src/sic/coherence-patterns.json). Les [indicateurs exécutés](../../src/gsa/investigation.mjs) peuvent être plus faibles. C15, par exemple, constate un changement de la scène après un accord. Cela ne démontre pas que les deux raisonnements ont compris le but.
+
+| Cohérence | Émissions | Oui | Non | Indécis | Jeux | Conflits |
+|---|---:|---:|---:|---:|---:|---:|
+| C01 · Effet lié à une marque | 392 | 7 | 377 | 8 | 65 | 1 |
+| C02 · Motif à compléter | 5 | 2 | 3 | 0 | 4 | 0 |
+| C03 · Correspondance par symétrie | 99 | 3 | 94 | 2 | 27 | 0 |
+| C04 · Grandeur conservée | 1000 | 436 | 6 | 558 | 29 | 3 |
+| C05 · Continuité du passage | 5593 | 19 | 0 | 5574 | 4 | 0 |
+| C06 · Occupation exclusive | 3 | 0 | 0 | 3 | 0 | 0 |
+| C07 · Résultat conjoint | 256 | 42 | 0 | 214 | 1 | 0 |
+| C08 · Maintien sous appui | 7 | 0 | 7 | 0 | 1 | 0 |
+| C09 · Effet d’un accès nouveau | 11 | 5 | 6 | 0 | 5 | 0 |
+| C10 · Conservation d’un acquis | 90 | 42 | 0 | 48 | 1 | 0 |
+| C11 · Répétition d’un effet | 4673 | 4394 | 177 | 102 | 101 | 63 |
+| C12 · Évolution spontanée | 13 | 2 | 11 | 0 | 4 | 0 |
+| C13 · Départage de deux prévisions | 76 | 74 | 0 | 2 | 24 | 0 |
+| C14 · Satisfaction conjointe du but | 68 | 6 | 62 | 0 | 1 | 0 |
+| C15 · Accord entre recommandations | 7921 | 7559 | 167 | 195 | 107 | 63 |
+| C16 · Réciprocité d’un effet | 11 | 7 | 4 | 0 | 5 | 0 |
+| C17 · Réversibilité | 8 | 8 | 0 | 0 | 5 | 0 |
+| C18 · Compensation | 5 | 0 | 0 | 5 | 0 | 0 |
+| C19 · Substitution fonctionnelle | 268 | 1 | 146 | 121 | 31 | 0 |
+| C20 · Équivalence de deux interfaces | 654 | 55 | 7 | 592 | 30 | 0 |
+| C21 · Enchaînement possible | 208 | 40 | 0 | 168 | 3 | 0 |
+| C22 · Transmission d’une impulsion | 4 | 0 | 1 | 3 | 1 | 0 |
+| C23 · Coïncidence de conditions | 76 | 42 | 0 | 34 | 1 | 0 |
+| C24 · Dépendance à la source | 6361 | 210 | 5940 | 211 | 105 | 72 |
+| C25 · Désactivation après relâchement | 28 | 28 | 0 | 0 | 1 | 0 |
+| C26 · Levée d’un blocage | 180 | 160 | 13 | 7 | 30 | 5 |
+| C27 · Préservation pendant une correction | 68 | 37 | 0 | 31 | 1 | 0 |
+| C28 · Production d’un prérequis | 208 | 40 | 0 | 168 | 3 | 0 |
+
+Sur 3 998 propositions portant sur un indicateur, 207 ont des preuves opposées. Elles concernent six cohérences. C06 et C18 n'ont aucun verdict. Huit autres n’ont donné un verdict que dans un seul jeu. C05 reste indécidable dans 5 574 cas sur 5 593. Une enquête possible ne garantit donc ni un bon test ni une information utile. Le pilote a choisi 101 déviations de curiosité dont 92 sans programme de cohérence associé à la commande. Les neuf autres regroupent seize associations. On ne dispose pour aucune des 28 d’une estimation isolée de victoires gagnées par sa seule activation.
+
+[U59r](evidence/U59r-coherences.json) conserve les 207 conflits, sur 4 037 propositions et 28 808 émissions. Cela désigne des occasions de revoir les concepts. Pour en revendiquer une amélioration, il faut distinguer observation manquante, prédiction contradictoire, séparation des situations qui l’ont motivée, puis réussite ou échec sur les suivantes. Les six familles de contradictions ne sont pas six inventions.
+
+Pour reproduire ces calculs, exécuter `node scripts/unified/coherence-profile.mjs U59j` ou remplacer le nom par `U59r`. Les [journaux de U59j](evidence/U59j-learning-receipts.json.gz) sont vérifiés contre les trajectoires du panel avant agrégation.
+
 ## Relancer le pilote
 
 Depuis la racine du dépôt, avec Node.js 24 et les ressources Python locales du projet, ces commandes lancent le [pilote autonome instrumenté](../../scripts/unified/run.mjs). Les versions de qualification sont indiquées dans les résultats. Le programme affiche le répertoire de preuve dès le départ, puis vérifie les retours des actions sur le moteur natif. Les parties commencent au niveau 1.
