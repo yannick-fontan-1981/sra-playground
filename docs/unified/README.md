@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U58.** La rotation antihoraire est rejouée sur les 138 jeux. Achever le témoin diagonal avant la comparaison des dix vues. Poursuivre en parallèle les contrôles d’apprentissage et de navigation U59.
+**Reprise U59r.** Les contrôles de navigation ETAG sont rejoués en deux vues. Mesurer les autres jeux sur les campagnes U59r et U59t et vérifier le transfert aux cartes inédites.
 
 ## Relancer le pilote
 
@@ -1416,3 +1416,17 @@ Avec révision, l’effet des contacts ARC se décompose en 16 gains et trois pe
 ### U58 · Rotation antihoraire avant correction
 
 La [campagne](evidence/U58-counterclockwise.json) atteint 49 fins et 365 niveaux, pour [14 151 gestes](evidence/U58-counterclockwise-runs.json.gz) tous [rejoués](evidence/U58-counterclockwise-replay.json.gz) et 6 316,091 s CPU. Le trajet après inversion de la rotation est identique sur 66 jeux. Par rapport à U57e natif, TU93 gagne un niveau. AR25 et SWCH en perdent un chacun, SB26 huit, SKBN quatre, SS09 deux. Le bilan de −15 niveaux recouvre un gain et cinq pertes.
+
+### U59r · Une condition de passage et le choix d’un détour se complètent
+
+Le [contrôle complet](evidence/U59r-discoveries.json) emploie la [révision 6f19972cc](https://github.com/yannick-fontan-1981/sra-playground/commit/6f19972cc61ba247328cac4c6c7220f17e17a70d). Une première exécution a été écartée. Le nom de retrait de la direction existait déjà pour une autre fonction. La nouvelle série utilise `nofacing`, qui désactive bien le raisonnement directionnel et ramène K01 à zéro appel. Les 26 [parties](evidence/U59r-discoveries.json.gz) comprennent 5 336 gestes dont 4 192 à [rejouer](evidence/U59r-discoveries-replay.json.gz) sur 22 trajectoires distinctes. Coût total de décision 1 093,662 s CPU.
+
+| A et B | Sans A ni B | A seul | B seul | Ensemble | Interaction en niveaux |
+|---|---:|---:|---:|---:|---:|
+| Conditions transférées entre lieux, détour par analogie | 4 | 4 | 5 | 6 | +1 |
+| Historique D02, inférence par rôle C05 avec les lois qu’elle permet d’établir | 1 | 2 | 6 | 6 | −1 |
+| Conditions directionnelles, retour sans déplacement visible | 1 | 6 | 1 | 6 | 0 |
+
+Les [deux vues](evidence/U59r-discoveries-effects.json) donnent les mêmes niveaux. Le premier croisement établit une fin qui requiert cette coopération, comptée une seule fois. Au deuxième, la mémoire exacte aide en l’absence de l’inférence. Le plafond à six limite l’addition des gains. Le résultat ne démontre aucun préjudice de cette mémoire. Le troisième isole le besoin des conditions directionnelles. Retirer la réciprocité fait passer le résultat de six à quatre, retirer la portée locale des réfutations ne coûte plus de niveau avec cette version.
+
+Pour la partie native complète, 47 appels D02, 94 C05, 73 K01, 24 mentions d’analogie dans les décisions dont quatre à l’occasion d’un passage. Les suites prévues avant action et vérifiées position par position ont les longueurs 5, 33, 27, 38, 41 et 66. Le retour de crédit tient lieu d’observation de la dernière arrivée. Ces nombres sont contrôlés par [passage-audit](../../scripts/unified/passage-audit.mjs) qui vérifie aussi que les exemples d’analogie précèdent les propositions. Les deux bras avec ou sans mémoire exacte atteignent le même score final. La fréquence d’appel de D02 ne suffit donc pas à lui attribuer ce succès.
