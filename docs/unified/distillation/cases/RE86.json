@@ -1,0 +1,126 @@
+{
+  "code": "RE86",
+  "view": "Des contours manipulables et de petits repères fixes proposent des alignements. Un point blanc change de porteur. Des sources chromatiques et des butées distinctes peuvent modifier la couleur ou la géométrie du contour en mouvement.",
+  "hidden": "Je conserve les corps, leurs segments et leurs intersections indépendamment des composantes visibles. Je distingue l’attribution éventuelle d’une cible, les transformations acquises, les contacts latéraux et l’état de transit.",
+  "plan": "Reconstruire les lignes ou les coins qui expliquent les marques. Tester quelle forme peut les couvrir, y compris après modification. Prévoir les contacts de toute la silhouette le long du trajet puis réexaminer l’affectation des autres corps.",
+  "transfer": "Une structure articulée doit traverser un atelier de traitement. Une barre périphérique peut toucher la peinture alors que le centre en est loin. Plier pour passer puis déployer pour assembler peut conserver le traitement utile.",
+  "limit": "La conservation d’un périmètre constatée sur une famille de cadres reste locale. Une nouvelle butée peut bloquer tout le corps, déplacer une seule branche ou déclencher un autre effet.",
+  "reviews": [
+    {
+      "passages": "36-43,97-102,147-153,171-177,196-202",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C02",
+        "C13",
+        "C15"
+      ],
+      "evidence": "L’intersection de deux paires de repères permet de positionner une croix. Des diagonales ou un contour fermé expliquent d’autres motifs. Trois formes de même couleur se recouvrent.",
+      "proposal": "Dériver une cible comme ensemble de relations entre segments et petits indices, puis tester la couverture par une occurrence dont le contrôle a été établi.",
+      "rival": "Relier tout ce qui a une couleur commune et ramener chaque objet au centre moyen d’un groupe de repères.",
+      "test": "Changer de foyer sans translation et vérifier quel ensemble de traits le suit. Comparer l’appariement d’un segment et d’une croix aux mêmes points.",
+      "status": "retain",
+      "assessment": "La géométrie des directions discrimine des attributions ambiguës en couleur. Un passage d’un trait sur un autre n’est pas une fusion persistante.",
+      "principle": "Utiliser les relations entre les indices pour construire la destination d’une forme. Suivre les occurrences par leur réponse au contrôle pendant les recouvrements."
+    },
+    {
+      "passages": "221-227,248-254,308-316",
+      "levels": [
+        4,
+        5,
+        7
+      ],
+      "law": "substitution",
+      "coherences": [
+        "C01",
+        "C06",
+        "C19",
+        "C27"
+      ],
+      "evidence": "Une croix acquiert la couleur d’un fournisseur, puis plusieurs corps peuvent porter la même teinte. Un choix qui satisfait localement le bleu dans le septième problème est remis en cause.",
+      "proposal": "Retenir une affectation compatible avec le reste des besoins. Le mécanisme de coloration donne à une forme initialement incompatible la possibilité d’assumer une autre fonction.",
+      "rival": "La première couverture de bonne couleur est définitive ou seul un acteur déjà assorti à une cible peut l’occuper.",
+      "test": "Après un premier placement, chercher une affectation pour les repères résiduels. Si elle est impossible sous les transformations apprises, annuler le choix ou déplacer le premier corps et permuter les rôles.",
+      "status": "retain",
+      "assessment": "La réaffectation observée motive le retour sur un choix déjà correct. L’impossibilité se rapporte toujours au domaine des formes que l’on sait construire.",
+      "principle": "Avant de réserver un contributeur polyvalent, vérifier les obligations qui n’admettent aucun autre fournisseur. Rouvrir un placement local si une demande reste sans solution."
+    },
+    {
+      "passages": "278-295,354-360,365-373",
+      "levels": [
+        6,
+        8
+      ],
+      "law": "footprint",
+      "coherences": [
+        "C05",
+        "C11",
+        "C18",
+        "C21"
+      ],
+      "evidence": "Près de la butée le cadre se rétrécit et s’allonge. Une branche de croix s’arrête pendant que l’autre progresse. Le dernier parcours alterne formes de coloration, de traversée et d’arrivée.",
+      "proposal": "Apprendre des déformations conditionnelles par la différence entre le mouvement attendu d’un solide et celui de chaque partie. Un changement de forme transitoire peut éviter un mauvais contact.",
+      "rival": "Deux mouvements opposés annulent toujours leurs effets ou un arrêt du centre est un échec total.",
+      "test": "Retirer la contraction et le retour du sixième problème puis comparer l’omission du dernier geste à la butée et d’un geste encore déformant au huitième.",
+      "status": "retain",
+      "assessment": "Les dimensions suivies montrent une transformation de forme avant la pose. Il faut distinguer la limite atteinte de la répétition encore productive.",
+      "principle": "Mesurer les déplacements relatifs des parties au contact d’un obstacle. Prévoir une forme de transit et une forme terminale séparément et détecter la saturation de l’opérateur."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          12,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans le transfert de contrôle le reste des commandes devrait déplacer la première contribution déjà posée."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          13,
+          6
+        ]
+      ],
+      "predict": false,
+      "why": "Les trois mouvements vers la butée et les trois mouvements opposés devraient changer les proportions malgré leur somme nulle."
+    },
+    {
+      "review": 3,
+      "level": 8,
+      "edits": [
+        [
+          69,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le dernier réglage à la butée est indiqué comme saturé et devrait être dispensable."
+    },
+    {
+      "review": 3,
+      "level": 8,
+      "edits": [
+        [
+          63,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Retirer deux pas devrait excéder la marge de saturation et laisser une forme trop large pour la descente."
+    }
+  ],
+  "trialInference": "L’omission du transfert de sélection et le retrait de six mouvements opposés autour de la première déformation font échouer la suite. Au dernier tableau la suppression du pas saturé gagne en cent quatre-vingt-trois commandes, mais supprimer deux réglages fait perdre. La saturation et l’inutilité de la série complète sont bien distinctes."
+}

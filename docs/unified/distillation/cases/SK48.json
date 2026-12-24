@@ -1,0 +1,143 @@
+{
+  "code": "SK48",
+  "view": "Un modèle fixe associe une suite de couleurs à une racine et à un axe. Dans la scène des poignées, des rails, des tiges et des objets peuvent reproduire cette relation. La position d’un objet par rapport à la pointe détermine sa prochaine interaction.",
+  "hidden": "Je distingue portée, direction du rail, ordre depuis la racine, objets portés, objets seulement poussés et traversées multiples. Les demandes s’adressent à des supports précis. Une pièce excédentaire reste un obstacle ou une ressource.",
+  "plan": "Construire le prochain rang voulu en préparant des approches sur le bon axe. Si le préfixe est faux, défaire les prises fautives ou revenir à une bifurcation utile, stocker les objets à réutiliser et simuler l’encombrement complet à chaque reprise.",
+  "transfer": "Pour charger des anneaux sur des broches, le premier objet à dégager n’est pas toujours le premier du produit fini. Une pièce peut rester sur la broche receveuse pendant que l’outil se retire.",
+  "limit": "Le premier témoin local est le trajet de quatorze gestes déjà débarrassé des sondes du guide. Les dernières scènes d’essai ne constituent pas des réussites. L’orientation et l’identité contrôlée doivent être réapprises quand une seconde poignée apparaît.",
+  "reviews": [
+    {
+      "passages": "22-33,80-103,109-115",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C02",
+        "C04",
+        "C21"
+      ],
+      "evidence": "La référence veut une autre suite que l’ordre de rencontre des objets libres. Se rétracter recrée une marge d’approche. Le deuxième problème exige de décaler plusieurs pièces avant la prise.",
+      "proposal": "Fixer un préfixe de chargement et calculer la pose d’entrée pour le prochain rang. Une poussée latérale peut réorganiser les fournisseurs sans les inscrire sur la tige.",
+      "rival": "Prendre systématiquement la pièce la plus proche suffit si les quantités finales conviennent ou toute poussée rend l’objet solidaire.",
+      "test": "Supprimer la rétraction après la première prise puis choisir la rangée immédiatement voisine au lieu de passer devant. Vérifier ordre, maintien et accroche.",
+      "status": "retain",
+      "assessment": "Le contour du modèle code une suite et une racine. La correspondance des effectifs seuls n’explique pas la manœuvre d’acquisition.",
+      "principle": "Construire l’ordre depuis le support de référence et préparer l’accès au prochain rang avant d’ajouter une ressource. Séparer poussée et prise durable."
+    },
+    {
+      "passages": "141-147,171-178,190-197",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "attachment",
+      "coherences": [
+        "C06",
+        "C07",
+        "C08",
+        "C25"
+      ],
+      "evidence": "Un même objet peut être traversé par la tige de travail et une tige fixe. Le retrait peut transférer la charge tout en conservant la réception. Une exploration revient à sa hauteur de départ.",
+      "proposal": "Autoriser des liaisons multiples avec contraintes d’axe. La libération de l’outil et le maintien de la charge sont deux résultats à vérifier séparément.",
+      "rival": "Chaque cube appartient à un support exclusif ou toute rétraction de l’outil retire les éléments arrivés.",
+      "test": "Supprimer l’aller-retour de hauteur sans autre service puis comparer avec la suppression de la prise et du rapprochement qui suivent, également opposés.",
+      "status": "narrow",
+      "assessment": "Des relations simultanées expliquent le transfert. Le retour géométrique de l’outil seul ne détermine pas l’état de la charge.",
+      "principle": "Représenter séparément chaque liaison de maintien et son axe. Comparer les charges et les contacts extérieurs avant de supprimer un mouvement inverse."
+    },
+    {
+      "passages": "207-215,228-237,255-270",
+      "levels": [
+        5
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C02",
+        "C06",
+        "C19",
+        "C27"
+      ],
+      "evidence": "Le chargement initial de trois objets identiques ne peut recevoir le premier élément différent sans démontage. Une partie seulement des objets est nécessaire et un obstacle limite la portée pendant les déplacements.",
+      "proposal": "Un stock déjà porté peut être une erreur structurelle. Comparer réparation par retrait, création d’une réserve latérale et reconstruction d’une suite équivalente avec d’autres occurrences.",
+      "rival": "Il faut préserver tout chargement acquis ou utiliser chaque exemplaire disponible dans la construction finale.",
+      "test": "Omettre les premiers gestes qui vident la tige et conserver la suite. Relever le premier conflit de rang ou d’encombrement sur la descente.",
+      "status": "retain",
+      "assessment": "La correction commence par défaire ce qui bloque la tête de la suite. Le long témoin ne prouve pas la nécessité de tous ses rangements.",
+      "principle": "Si le premier rang obligatoire est inaccessible, envisager le démontage de la structure actuelle. Conserver les ressources utiles sans figer arbitrairement l’identité des exemplaires équivalents."
+    },
+    {
+      "passages": "277-291,295-303,T6,T7,T8",
+      "levels": [
+        6,
+        7,
+        8
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C03",
+        "C11",
+        "C13"
+      ],
+      "evidence": "Le texte décrit deux orientations au début du sixième niveau et ne documente pas les deux derniers. Dans les essais des trois, les déplacements initiaux ont deux amplitudes de changement très différentes et des saturations.",
+      "proposal": "Conserver deux hypothèses de commande, l’une locale à la poignée active et l’autre commune aux axes du monde. Chercher un transfert de foyer qui les sépare.",
+      "rival": "Les directions gardent exactement leur fonction précédente sur toute poignée ou les deux commandes sont indissociables.",
+      "test": "Après une translation étalon, sélectionner l’autre poignée si elle répond, répéter la direction et comparer axe de translation et extension. Annuler la sonde si elle compromet une prise.",
+      "status": "open",
+      "assessment": "Les différences observées dans les essais ne prouvent pas la règle de transfert. La source ne fournit pas de résolution de ces trois configurations.",
+      "principle": "Quand un outil apparaît sous une autre orientation, confronter une commande liée au repère de l’outil à une commande liée au monde, en contrôlant l’identité active."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          8,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans retrait après la première prise l’entrée axiale suivante devrait manquer."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          35,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Le détour de hauteur est présenté comme une exploration sans service conservé."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          37,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "L’extension opposée au retrait suivant doit au contraire apporter une charge supplémentaire."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          7
+        ]
+      ],
+      "predict": false,
+      "why": "La suite préparée pour un outil vidé ne devrait pas pouvoir réordonner le stock encore monté."
+    }
+  ],
+  "trialInference": "Le retrait préparatoire du premier parcours ne peut être omis dans la suite. Au quatrième, le détour de hauteur peut disparaître mais retirer les deux gestes suivants fait perdre malgré des directions opposées. Les sept gestes initiaux de déchargement au cinquième ne peuvent disparaître en bloc. Aucun crédit supplémentaire n’est inféré pour les scènes d’essai."
+}

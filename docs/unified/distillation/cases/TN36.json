@@ -1,0 +1,129 @@
+{
+  "code": "TN36",
+  "view": "Une pièce et un récepteur apparenté suggèrent une configuration terminale. Des modules de traits, un bouton de lancement et une zone d’exemples séparée motivent l’hypothèse que le geste agit sur une instruction avant d’agir sur le corps.",
+  "hidden": "Je distingue l’état de l’éditeur, les effets appris des mots, le corps et ses propriétés, la position de reprise et les étapes temporelles de chaque lancement. Le retour du corps ne garantit ni l’effacement du programme ni le retour de toute l’expérience.",
+  "plan": "Déduire la dernière pose admissible, proposer une suite d’effets, traduire les effets dans les mots étayés puis modifier seulement les différences. Si la capacité est trop courte, découper par états de reprise réels et prévoir à quel pas chaque danger sera rencontré.",
+  "transfer": "Un bras programmable peut conserver sa liste d’ordres après une simulation échouée, retrouver sa position de départ ou reprendre depuis une station atteinte. Réparer le premier ordre fautif en conservant les segments valides.",
+  "limit": "Un exemple peut enseigner un opérateur sans exécuter le programme cible. Le nombre de places du démonstrateur, sa position initiale et sa cadence ne doivent pas être transférés aveuglément.",
+  "reviews": [
+    {
+      "passages": "32-45,77-83,153-159,172-178,191-201",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C02",
+        "C11",
+        "C15",
+        "C21"
+      ],
+      "evidence": "Un déplacement de cinq pas se traduit d’abord par cinq mots simples. Les exemples suivants révèlent des instructions sur un autre support. Un obstacle nécessite ensuite un détour.",
+      "proposal": "Induire l’opération élémentaire par différence entre exécutions et réassembler les effets dans la capacité réelle, sans copier la longueur du démonstrateur.",
+      "rival": "Les traits indiquent des déplacements directs ou chaque vignette doit être rejouée dans le monde à résoudre avant la validation.",
+      "test": "Retirer les quatre demandes d’exemples du programme de détour en conservant les opérations d’encodage. Comparer la position finale à celle du programme complet.",
+      "status": "retain",
+      "assessment": "La démonstration peut rester indispensable à l’apprentissage sans être une précondition mécanique de l’exécution du code déjà connu.",
+      "principle": "Séparer découverte d’une instruction, élaboration du programme et exécution. Transférer un effet vérifié en réestimant le format de la machine destinataire."
+    },
+    {
+      "passages": "216-231,243-253",
+      "levels": [
+        4,
+        5
+      ],
+      "law": "footprint",
+      "coherences": [
+        "C05",
+        "C14",
+        "C21",
+        "C27"
+      ],
+      "evidence": "Une pièce trop grande doit devenir petite avant le passage. Ensuite le récepteur requiert une grande pièce transformée et orientée. Un lancement partiel restitue la pose initiale.",
+      "proposal": "Un programme valide doit satisfaire les gabarits de transit et le contrat de livraison à des instants différents. Un essai partiel peut renseigner sans imposer de reprendre l’édition à zéro.",
+      "rival": "La taille finale doit être conservée tout le long ou le retour de la pièce efface nécessairement les instructions.",
+      "test": "Omettre la vérification intermédiaire et les deux éditions opposées, conserver les mots productifs et contrôler la réception finale.",
+      "status": "retain",
+      "assessment": "Le retour apparent du monde se distingue de la persistance de l’éditeur. Les deux inversions inutilisées ne fournissent pas la réduction elle-même.",
+      "principle": "Attribuer une condition à chaque étape de transit et une autre à la livraison. Après un essai, vérifier quel support d’édition persiste avant de le reconstruire."
+    },
+    {
+      "passages": "274-299,308-335",
+      "levels": [
+        6,
+        7
+      ],
+      "law": "phase",
+      "coherences": [
+        "C10",
+        "C12",
+        "C17",
+        "C21"
+      ],
+      "evidence": "La première exécution du sixième trajet atteint une reprise durable. Au dernier, le premier essai vertical échoue sur une ligne active et revient au début. Une reprise latérale change le rang temporel du franchissement.",
+      "proposal": "Un lancement est utile s’il révèle un mécanisme ou transporte effectivement l’état vers une nouvelle origine. Le meilleur point de reprise peut raccourcir le délai avant un passage dangereux.",
+      "rival": "Toute exécution non terminale peut être omise ou tout échec implique de recommencer l’intégralité des réglages.",
+      "test": "Enlever la première exécution réussie vers une dalle, puis isolément l’essai qui a révélé le danger. Conserver dans chaque cas l’édition ultérieure et comparer les crédits.",
+      "status": "retain",
+      "assessment": "La règle de reprise est sélective. Le contre-exemple à conserver porte sur le moment du franchissement depuis une origine particulière, pas sur l’interdiction de toute montée.",
+      "principle": "Choisir une reprise pour son effet sur les étapes suivantes et leurs échéances. Conserver l’information d’une tentative réinitialisée et éviter de rejouer l’échec déjà compris."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "La consultation d’exemples ne devrait pas être mécaniquement requise si le codage des instructions est connu."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          9,
+          3
+        ],
+        [
+          13,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Les consultations, l’exécution partielle et la paire d’éditions compensées semblent supprimables une fois la loi connue."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          7,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le premier lancement place effectivement le corps à l’origine nécessaire au deuxième programme."
+    },
+    {
+      "review": 3,
+      "level": 7,
+      "edits": [
+        [
+          12,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le lancement qui révèle le danger restaure le départ et paraît évitable une fois ce danger anticipé."
+    }
+  ],
+  "trialInference": "La suppression des démonstrations du troisième parcours et celle des vérifications et corrections du quatrième conservent le crédit. L’exécution qui mène à la première reprise du sixième ne disparaît pas sans perte. Au dernier, retirer l’essai qui révèle le danger permet de terminer en cinquante-deux gestes. La différence réside dans l’état de reprise requis après l’apprentissage."
+}

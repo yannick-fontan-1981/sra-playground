@@ -1,0 +1,272 @@
+{
+  "code": "TR87",
+  "view": "Des paires de groupes reliées évoquent un dictionnaire de réécriture. Les crochets identifient le terme modifiable. Je suis l’identité des glyphes malgré les rotations et j’apprends séparément les commandes de navigation et de mutation.",
+  "hidden": "Je représente les alphabets de chaque couche, les longueurs des côtés, leurs différences de phase, les lectures compatibles, les positions du foyer et un éventuel mot intermédiaire invisible. Un exemple fixe peut contraindre plusieurs dictionnaires.",
+  "plan": "Si la sortie est libre, segmenter la source puis composer les traductions. Si les règles sont libres, remonter des répétitions de la sortie vers les codes intermédiaires cohérents. Comparer les affectations complètes par le coût des mutations et des changements de foyer.",
+  "transfer": "Pour déduire une conversion entre deux formats, distinguer le cas où les tables sont fixes de celui où seuls les couples d’entrée et de sortie sont donnés. Deux codages intermédiaires différents peuvent fournir le même résultat externe.",
+  "limit": "L’équivalence des dictionnaires sur un exemple ne prouve pas leur équivalence sur un autre mot. Un cycle complet de mutation peut être utile à sa mesure puis superflu une fois sa longueur connue.",
+  "reviews": [
+    {
+      "passages": "34-44,93-115,129-138,171-181",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C02",
+        "C13",
+        "C15"
+      ],
+      "evidence": "Le premier traitement associe des identités unitaires. Un symbole se développe ensuite en bloc et des suites de plusieurs symboles peuvent former une seule entrée.",
+      "proposal": "Découvrir les unités du langage par les deux côtés des liaisons et conserver plusieurs segmentations jusqu’à ce qu’une contrainte de sortie distingue les lectures.",
+      "rival": "Chaque tuile est toujours une entrée et doit être transformée indépendamment en une seule autre tuile.",
+      "test": "Comparer les longueurs et prédire le groupe de sorties qui change pour une même entrée, puis vérifier les frontières des groupes lors de la validation.",
+      "status": "retain",
+      "assessment": "Les expansions et contractions observées excluent la traduction strictement terme à terme. La lecture unique dépend du dictionnaire courant.",
+      "principle": "Inférer la taille des unités par les relations visibles. Tester la compatibilité de la segmentation entière avant de valider chaque traduction locale."
+    },
+    {
+      "passages": "212-237,524-536",
+      "levels": [
+        4
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C11",
+        "C12",
+        "C21"
+      ],
+      "evidence": "Les deux familles de règles sont mêlées et un type intermédiaire les relie. Les quatorze premières mutations font deux tours complets avant le changement utile de la première sortie.",
+      "proposal": "Construire le mot intermédiaire par compatibilité de type. Mémoriser la période de réglage et dissocier le coût de sa découverte du chemin de réalisation.",
+      "rival": "Les deux cycles complets modifient un état de validation caché ou la table reconnue précédemment reste valable sans relecture.",
+      "test": "Retirer les deux tours, puis retirer une mutation de plus. Vérifier le mot final et l’acceptation en conservant les autres éditions.",
+      "status": "retain",
+      "assessment": "La composition relie les types qui ne disposent d’aucun dictionnaire direct. La mesure de la période peut servir sans exiger son exécution répétée.",
+      "principle": "Composer des opérateurs par leurs types communs. Une fois une périodicité constatée, tester l’omission de tours complets sans confondre leur valeur informative et leur effet résiduel."
+    },
+    {
+      "passages": "253-264,289-301,320-355",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C02",
+        "C13",
+        "C19",
+        "C24"
+      ],
+      "evidence": "Les crochets se déplacent dans les règles tandis que le mot d’entrée et le résultat restent fixes. Le dernier montage ne montre aucune représentation intermédiaire dans l’exemple.",
+      "proposal": "Inverser la direction du problème. Les motifs égaux ou inversés de la sortie imposent des relations entre variables latentes sans fixer tous leurs noms.",
+      "rival": "Il faut toujours corriger le mot résultat ou retrouver exactement le dictionnaire de la démonstration.",
+      "test": "Proposer une table qui inverse le codage des deux extrémités, maintenir les liaisons aval compatibles et vérifier la même traduction finale.",
+      "status": "retain",
+      "assessment": "Le changement du domaine éditable suffit à ouvrir une tâche de synthèse. La compatibilité d’un dictionnaire alternatif avec le modèle doit encore être éprouvée dans l’environnement.",
+      "principle": "Déterminer quelles variables de la relation sont libres avant de choisir le sens de résolution. Évaluer des explications alternatives par leurs conséquences observables."
+    },
+    {
+      "passages": "69-81,320-335,357-365,392-410",
+      "levels": [
+        6
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C18",
+        "C27"
+      ],
+      "evidence": "Les deux lettres d’une paire éditée se décalent ensemble. La différence interne est conservée. Le modèle décrit 420 dictionnaires compatibles avec un candidat de vingt-trois commandes.",
+      "proposal": "Résoudre la structure des variables liées avant les phases individuelles. Le coût de visite des côtés modifiables peut favoriser une autre affectation pourtant équivalente sur l’exemple. Distinguer pour chaque alphabet l’identité canonique du rang observé dans le cycle d’édition.",
+      "rival": "Toutes les phases des deux lettres sont indépendantes ou l’édition dans l’ordre visuel est toujours optimale.",
+      "test": "Atteindre d’abord la dernière sortie par navigation arrière puis parcourir les variables requises. Décaler volontairement une composante couplée dans la construction alternative.",
+      "status": "narrow",
+      "assessment": "La conservation de l’écart est documentée. Le minimum annoncé reste relatif à l’espace de dictionnaires et de navigations du modèle.",
+      "principle": "Exploiter les invariants des paramètres couplés pour éliminer les constructions impossibles et comparer les coûts de navigation des solutions restantes."
+    }
+  ],
+  "probes": [
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          14
+        ]
+      ],
+      "predict": true,
+      "why": "Retirer deux cycles complets devrait maintenir le premier glyphe avant les mutations utiles."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          15
+        ]
+      ],
+      "predict": false,
+      "why": "Une mutation utile en moins devrait au contraire compromettre la composition."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          36,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "La correction d’un dépassement non consommé devrait pouvoir disparaître avec l’erreur."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          89,
+          3,
+          1,
+          1,
+          4,
+          1,
+          1,
+          4,
+          1,
+          4,
+          2,
+          4,
+          2,
+          2,
+          4,
+          4,
+          2,
+          2,
+          4,
+          1,
+          1,
+          4,
+          4,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "J’ai reconstruit la navigation pour le second dictionnaire proposé dans le texte en commençant par le dernier côté puis en revenant au premier."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          89,
+          3,
+          1,
+          1,
+          1,
+          4,
+          1,
+          1,
+          4,
+          1,
+          4,
+          2,
+          4,
+          1,
+          4,
+          4,
+          2,
+          2,
+          4,
+          1,
+          1,
+          4,
+          4,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "La première traduction attribuait aux glyphes terminaux le cycle de leurs numéros. Appliquer le cycle effectivement observé au lieu de l’ordre numérique devrait valider la seconde table."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          89,
+          3,
+          2,
+          2,
+          4,
+          1,
+          1,
+          1,
+          4,
+          1,
+          4,
+          2,
+          4,
+          2,
+          4,
+          2,
+          4,
+          2,
+          2,
+          4,
+          1,
+          1,
+          4,
+          4,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Les véritables cycles devraient également produire le dictionnaire initial du professeur en vingt-quatre commandes."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          9,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Supprimer la mutation de la première paire devrait rendre le dictionnaire court incohérent avec le codage aval.",
+      "control": [
+        3,
+        1,
+        1,
+        1,
+        4,
+        1,
+        1,
+        4,
+        1,
+        4,
+        2,
+        4,
+        1,
+        4,
+        4,
+        2,
+        2,
+        4,
+        1,
+        1,
+        4,
+        4,
+        2
+      ]
+    }
+  ],
+  "trialInference": "Retirer les deux tours gagne, retirer une mutation de plus échoue. Le dépassement corrigé est inutile. Ma première synthèse de vingt-trois gestes a échoué parce que j’ai confondu numérotation des glyphes et cycle de mutation du dernier alphabet. En suivant le cycle mesuré, l’autre dictionnaire gagne en vingt-trois commandes et celui du témoin en vingt-quatre, contre quatre-vingt-neuf initialement. Supprimer une modification couplée du plan court fait perdre. Ce contraste valide deux explications sur le même exemple, sans identifier une traduction unique."
+}

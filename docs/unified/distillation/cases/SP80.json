@@ -1,0 +1,177 @@
+{
+  "code": "SP80",
+  "view": "Une source et plusieurs cavités suggèrent un phénomène de distribution. Les barres sélectionnables, leurs extrémités, les concavités coudées et les frontières donnent des indices sur les trajets possibles après libération.",
+  "hidden": "Je conserve les poses des dispositifs, les émissions candidates, les fronts avec leur direction, les traces déjà déposées, les prises réalisées et les sorties non capturées. Les masques superposés peuvent définir un seul obstacle effectif.",
+  "plan": "Dériver depuis chaque ouverture la direction nécessaire, puis les sorties et les relais capables de l’alimenter. Simuler les branches ensemble. Après une libération informative, comparer la réparation locale après dissipation, Undo et Reset selon ce que l’interface a réellement gardé.",
+  "transfer": "Pour configurer une distribution de billes, deux obstacles peuvent former un déflecteur plus grand et deux branches converger vers la même voie. Après une fuite, localiser la première dérivation manquée et préserver les réglages qui fonctionnent.",
+  "limit": "Les contacts avec un bord ou un chemin déjà occupé peuvent absorber, bloquer ou distribuer. Une arrivée visuellement plausible ne suffit pas à établir le traitement des autres branches.",
+  "reviews": [
+    {
+      "passages": "37-49,139-151,159-176",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C05",
+        "C07",
+        "C21"
+      ],
+      "evidence": "La source touche déjà la barre un pas avant le bon réglage. Ses sorties restent alors décalées. Trois cavités demandent ensuite un premier étage de distribution et deux relais.",
+      "proposal": "Planifier avec les extrémités de sortie comme variables. Une branche d’un premier étage peut servir d’entrée à une autre transformation avant toute réception.",
+      "rival": "Tout contact avec une barre active les deux cavités ou le centre du dispositif doit simplement recouvrir la source.",
+      "test": "Libérer après deux déplacements plutôt que trois. Ensuite, modifier l’ordre de préparation des relais sans modifier leur position à la libération.",
+      "status": "retain",
+      "assessment": "Le décalage attendu des sorties et le réseau suivant expliquent une précision qui dépasse la simple interception. Les étapes de réglage peuvent être indépendantes.",
+      "principle": "Partir des sorties requises et calculer les entrées de chaque relais. Distinguer l’interception d’un flux de sa distribution conforme."
+    },
+    {
+      "passages": "188-198,224-233,259-276,299-323",
+      "levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "law": "joint",
+      "coherences": [
+        "C05",
+        "C07",
+        "C22",
+        "C23"
+      ],
+      "evidence": "Plusieurs émissions partagent la scène. Deux barres se recouvrent pour délimiter une nouvelle largeur. Une réception latérale demande une incidence qu’un trajet vertical direct ne fournit pas.",
+      "proposal": "Simuler la frontière de l’union des obstacles, les directions après contact et la concurrence avec les traces déjà présentes. Distinguer ce que la circulation couvre de ce qui s’échappe.",
+      "rival": "Chaque barre traite séparément une copie du front et toute occupation de la bonne colonne satisfait la cavité.",
+      "test": "Comparer les branches prévues si les deux barres ne se recouvrent plus. Déplacer le premier réglage du coude sans changer les autres contributions et vérifier l’incidence.",
+      "status": "narrow",
+      "assessment": "Le modèle rend compte des exemples composés. L’ordre des rencontres à plusieurs fronts ne peut être extrapolé à partir des seules configurations réussies.",
+      "principle": "Lorsque des transformations se superposent, calculer la frontière effective et les conflits de propagation avant d’additionner les effets attendus de chaque composant."
+    },
+    {
+      "passages": "145-151,344-366",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C11",
+        "C13",
+        "C17",
+        "C28"
+      ],
+      "evidence": "Le dialogue rapporte une reprise après fuite qui laisse les dispositifs en place. Le témoin fourni n’a besoin que d’une libération réussie au départ.",
+      "proposal": "Une libération précoce peut être une expérience utile si ses effets peuvent être annulés ou se dissipent. Conserver l’erreur de sortie et corriger le réglage qui l’explique.",
+      "rival": "Chaque libération manquée détruit les réglages ou il faut toujours recommencer au premier geste pour tester une correction.",
+      "test": "Libérer une étape trop tôt puis essayer le décalage manquant avec et sans Undo. Vérifier si la même configuration finale est encore accessible.",
+      "status": "narrow",
+      "assessment": "La conservation des réglages est une hypothèse du guide. La commande publique et la restauration automatique doivent être distinguées avant de choisir une réparation.",
+      "principle": "Après un essai global, mesurer quelles préparations ont survécu. Reprendre au premier lien causal en défaut en gardant le résultat de la sonde et les réglages encore valides."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une interception à sorties décalées ne devrait pas suffire aux deux prises."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          7,
+          [
+            13,
+            17
+          ],
+          4,
+          4,
+          4,
+          [
+            34,
+            25
+          ],
+          4,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Les réglages des relais droit et gauche devraient être permutables avant la libération."
+    },
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          6,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Un pas de moins dans le placement du coude devrait décaler la sortie latérale."
+    },
+    {
+      "review": 3,
+      "level": 1,
+      "edits": [
+        [
+          3,
+          0,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Après dissipation d’un essai décalé une correction locale d’un cran pourrait suffire."
+    },
+    {
+      "review": 3,
+      "level": 1,
+      "edits": [
+        [
+          3,
+          0,
+          5,
+          "undo"
+        ]
+      ],
+      "predict": true,
+      "why": "Une annulation publique de la libération précoce devrait garder les deux premiers réglages pour corriger."
+    },
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          18,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le tableau situe le réglage vertical final du coude au geste dix-huit. L’omettre devrait décaler la réception latérale."
+    },
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          6,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Le premier retrait sur la barre intermédiaire réussit. Deux crans de moins pourraient rompre le second étage de distribution."
+    }
+  ],
+  "trialInference": "La libération décalée échoue. Après la sonde, une correction directe réussit en cinq gestes, Undo puis correction en six. Les relais peuvent être préparés dans l’autre ordre. La troisième prévision est contredite et sa description de la pièce est erronée. Le geste six touche la barre intermédiaire, pas le coude. En retirer un gagne en dix-huit gestes, en retirer deux échoue. L’omission ciblée du geste dix-huit, véritable dernier réglage du coude, échoue."
+}

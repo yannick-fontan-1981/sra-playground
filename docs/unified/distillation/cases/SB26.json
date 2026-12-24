@@ -1,0 +1,198 @@
+{
+  "code": "SB26",
+  "view": "Des contours ordonnés donnent un résultat à expliquer. Des jetons pleins ressemblent à des données, des jetons creux reprennent la couleur de cadres secondaires. L’inventaire et le nombre de places ne suffisent pas toujours à inscrire toutes les valeurs demandées.",
+  "hidden": "Je représente les emplacements, le lieu actuel de chaque jeton, les références à des sous-rangées, la position de lecture, les points de reprise et le préfixe de sortie déjà vérifié. Le programme et son exécution ne sont pas la même chose.",
+  "plan": "Chercher une décomposition du résultat compatible avec le stock et les données fixes, puis simuler la sortie jusqu’à la longueur exigée. Réparer en place les échanges dont on suit les objets. Sinon annuler jusqu’au premier choix erroné sans répéter l’affectation réfutée.",
+  "transfer": "Pour composer un document depuis des blocs partagés, distinguer le nombre de définitions de celui des occurrences imprimées. Un fragment commun peut être appelé depuis plusieurs rubriques et reprendre au bon emplacement après développement.",
+  "limit": "Une validation qui s’arrête après le préfixe demandé ne prouve pas la terminaison générale. Une commande de retour de l’interface doit être distinguée d’une instruction du programme assemblé.",
+  "reviews": [
+    {
+      "passages": "39-45,90-98,206-216,233-241,265-273",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C02",
+        "C07",
+        "C21"
+      ],
+      "evidence": "La première référence est réalisable par disposition directe. Les suivantes comportent des appels préinstallés, dont deux frères entourant une valeur qui doit encore être émise.",
+      "proposal": "Traiter le lien comme une substitution structurée. Reprendre la rangée appelante après développement de la sous-rangée, en préservant l’ordre de chaque occurrence.",
+      "rival": "Tout jeton émet sa couleur propre ou l’entrée dans un cadre secondaire abandonne le reste de la rangée.",
+      "test": "Comparer le nombre d’émissions exigé à la capacité directe. Garder les définitions correctes et échanger deux valeurs du programme principal.",
+      "status": "retain",
+      "assessment": "La longueur et la suite centrale du troisième montage distinguent l’appel d’une simple émission colorée. L’action de validation demeure séparée de l’édition.",
+      "principle": "Quand le support est trop court pour le résultat, tester une représentation indirecte. Vérifier le développement et la reprise après chaque élément développé."
+    },
+    {
+      "passages": "297-305,329-336,398-406",
+      "levels": [
+        4,
+        5,
+        7
+      ],
+      "law": "recursion",
+      "coherences": [
+        "C02",
+        "C04",
+        "C07",
+        "C24"
+      ],
+      "evidence": "Un appel doit être placé selon une donnée préinstallée. Deux occurrences d’un même sous-mot utilisent une seule définition et deux appels. Une autre sortie exige deux profondeurs d’imbrication.",
+      "proposal": "Si une ressource littérale manque mais qu’un motif revient, factoriser le motif et affecter les emplacements par contraintes de longueur, d’ordre et de stock.",
+      "rival": "Chaque occurrence consomme un nouveau jeton littéral et une définition ne peut servir qu’une fois.",
+      "test": "Omettre l’un des deux jetons d’appel en laissant la définition intacte. Contrôler séparément la forme des sorties imbriquées à la reprise.",
+      "status": "retain",
+      "assessment": "La rareté du stock et la répétition exacte motivent un partage de définition. Des valeurs égales hors du motif ne justifieraient pas nécessairement le même partage.",
+      "principle": "Distinguer les ressources physiques de leurs emplois symboliques. Factoriser un sous-ensemble répété si sa réutilisation préserve l’ordre et les contraintes restantes."
+    },
+    {
+      "passages": "361-390",
+      "levels": [
+        6
+      ],
+      "law": "residual",
+      "coherences": [
+        "C04",
+        "C13",
+        "C17",
+        "C21"
+      ],
+      "evidence": "La démonstration place une valeur erronée, l’expulse par échange puis réutilise le jeton retrouvé ailleurs. La source propose une construction directe de dix-neuf gestes à éprouver.",
+      "proposal": "Une réparation locale peut préserver la progression si l’on suit l’objet déplacé. Pour un nouvel essai, supprimer l’erreur et ses réparations exige de recalculer l’origine de la ressource.",
+      "rival": "La valeur expulsée est perdue ou l’on peut conserver l’ancienne suite de clics après avoir simplement retiré l’échange.",
+      "test": "Reconstruire directement en dix-neuf commandes puis comparer la prise de la valeur à sa nouvelle ou à son ancienne adresse. Tester aussi Undo juste après le mauvais dépôt.",
+      "status": "retain",
+      "assessment": "La conservation à travers l’échange est documentée. Le trajet raccourci et la réparation par annulation donnent des prédictions distinctes sur le lieu de reprise.",
+      "principle": "Après une correction, recalculer les positions des ressources non consommées. Retirer une erreur du plan implique aussi de retirer les dépendances qu’elle a créées."
+    },
+    {
+      "passages": "430-470",
+      "levels": [
+        8
+      ],
+      "law": "recursion",
+      "coherences": [
+        "C12",
+        "C14",
+        "C21"
+      ],
+      "evidence": "Le programme rappelle son entrée après six émissions. Le récepteur accepte la deuxième occurrence du motif une fois les douze valeurs visibles.",
+      "proposal": "Un cycle qui produit des éléments peut répondre à une demande finie. Simuler sous borne de production et distinguer une boucle sans émission d’une répétition productive.",
+      "rival": "Tout cycle d’appels est interdit ou tout cycle qui émet finit spontanément par se terminer.",
+      "test": "Retirer le dernier rappel et comparer la longueur produite. Contrôler qu’une acceptation après le préfixe observé ne vaut pas une preuve de terminaison générale.",
+      "status": "narrow",
+      "assessment": "La trace donne un exemple accepté de répétition productive. Rien ne démontre l’acceptation d’un suffixe arbitraire ni la politique de coupure dans tous les cas.",
+      "principle": "Séparer la satisfaction d’une demande de longueur finie de la terminaison du générateur. Borner l’expansion et détecter les cycles improductifs."
+    }
+  ],
+  "probes": [
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          5,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Une définition correcte dépourvue de son deuxième appel ne devrait pas fournir la deuxième occurrence."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          11,
+          6,
+          [
+            47,
+            58
+          ],
+          [
+            25,
+            23
+          ]
+        ],
+        [
+          19,
+          1,
+          [
+            31,
+            58
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Éviter l’erreur et prendre la donnée à sa place d’origine devrait réaliser la variante courte du guide."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          11,
+          6,
+          [
+            47,
+            58
+          ],
+          [
+            25,
+            23
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "L’ancienne adresse de reprise ne devrait plus contenir la donnée en l’absence de l’échange."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          13,
+          4,
+          "undo",
+          "undo",
+          [
+            47,
+            58
+          ],
+          [
+            25,
+            23
+          ]
+        ],
+        [
+          19,
+          1,
+          [
+            31,
+            58
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Après annulation de la mauvaise sélection et du dépôt, la réparation directe devrait garder les premiers blocs."
+    },
+    {
+      "review": 4,
+      "level": 8,
+      "edits": [
+        [
+          15,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Supprimer la référence de retour devrait empêcher la seconde émission de la séquence."
+    }
+  ],
+  "trialInference": "Omettre un appel ou le rappel final empêche le crédit. La construction de dix-neuf gestes proposée sans essai dans la source gagne désormais en rejeu natif, si la prise est recalée sur l’emplacement initial du jeton. Garder l’adresse de la réparation historique échoue. Avec deux Undo après la mauvaise pose et le recalage, la correction gagne aussi en vingt-trois gestes."
+}

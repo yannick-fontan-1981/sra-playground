@@ -1,0 +1,152 @@
+{
+  "code": "R11L",
+  "view": "Des fils relient plusieurs petits terminaux à une balise. Des traits entourent un centre vide. D’autres positions colorées n’ont aucun fil. Je distingue ancre contrôlée, balise dérivée, cible composée et ressource de signature.",
+  "hidden": "Je maintiens l’appartenance au même système, la contribution de chaque ancre au centre, les domaines de collision du centre et des ancres, la signature orientée de la balise et les composants encore accessibles.",
+  "plan": "Chercher la préimage d’un centre admissible en fixant provisoirement toutes les ancres sauf une. Si elle est inaccessible, redistribuer les contributions et vérifier les positions intermédiaires. Raisonner à rebours depuis les signatures constructibles avant le déplacement.",
+  "transfer": "Une plateforme suspendue à plusieurs points peut viser le même centre par des ancrages différents. La déplacer dans un passage étroit peut exiger de réorganiser les points de suspension avant de recentrer.",
+  "limit": "Seul le premier parcours est gagnant dans le corpus de relecture. Les cinq suivants contiennent des essais. Le texte fournit des constructions et des mesures partielles, insuffisantes pour certifier la loi de moyenne ou l’admission à chaque étage.",
+  "reviews": [
+    {
+      "passages": "35-44,201-224,505-517",
+      "levels": [
+        1
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C03",
+        "C07",
+        "C13",
+        "C18"
+      ],
+      "evidence": "Avec deux ancres les six observations citées sont compatibles avec le milieu. Les clics de sélection déplacent le contraste. Le trajet intermédiaire précède deux extrémités centrées sur la cible.",
+      "proposal": "Une somme constante des contributions peut définir une famille de solutions. Calculer le point complémentaire puis tester un autre écart symétrique, de préférence sans le placement intermédiaire.",
+      "rival": "Les ancres doivent occuper deux points imposés ou c’est la balise qu’il faut cliquer directement.",
+      "test": "Passer directement aux deux extrémités, écarter chaque extrémité de quatre pixels en sens opposés puis modifier une seule extrémité pour déplacer le centre.",
+      "status": "retain",
+      "assessment": "La moyenne explique les mesures et fournit une prévision plus forte que le trajet répété. Un centrage réussi ne détermine pas la tolérance ni la règle d’arrondi.",
+      "principle": "Pour identifier une position dérivée, modifier une contribution seule puis compenser avec une autre. Tester plusieurs configurations de même résultat prévu."
+    },
+    {
+      "passages": "235-251,263-276,503-519,T2,T3",
+      "levels": [
+        2,
+        3
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C06",
+        "C07",
+        "C21"
+      ],
+      "evidence": "Le guide distingue les obstacles admis pour les ancres de ceux admis pour les balises. Il propose un regroupement de quatre ancres pour faire passer un centre entre deux ouvertures décalées.",
+      "proposal": "Rechercher une trajectoire dans l’espace des configurations et évaluer l’accessibilité du centre après chaque déplacement d’un terminal. Une contribution isolée peut manquer de marge.",
+      "rival": "Toute configuration dont les extrémités sont légales est atteignable et la balise suit toujours la dernière ancre déplacée.",
+      "test": "À déplacement comparable d’un terminal, mesurer la fraction transmise à deux, trois et quatre contributions. Comparer le franchissement dans les deux ordres de transfert.",
+      "status": "narrow",
+      "assessment": "La géométrie motive ce calcul, mais les essais des autres niveaux ne démontrent ni toutes les fractions ni le seuil précis de contact.",
+      "principle": "Séparer les contraintes des points de commande et de leur résultat collectif. Vérifier chaque configuration intermédiaire avant de valider une construction inverse."
+    },
+    {
+      "passages": "290-302,319-330,349-361,519,T4,T5,T6",
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "law": "joint",
+      "coherences": [
+        "C01",
+        "C02",
+        "C06",
+        "C28"
+      ],
+      "evidence": "Des cibles excédentaires possèdent les mêmes couleurs dans des positions différentes. La présence d’une ressource verte sur une moitié ne fournit pas le vert demandé sur l’autre.",
+      "proposal": "Représenter une demande comme masque orienté. Éliminer les attributions sans fournisseur pour une région précise, puis planifier le contact de la balise avec les ressources qui manquent.",
+      "rival": "Une couleur disponible n’importe où peut servir toute partie et chaque cible apparente est une obligation indépendante.",
+      "test": "Comparer une composition manquant la moitié droite et une construction complète de même palette. Vérifier si un second contact remplace ou compose le premier et si le fournisseur reste utilisable.",
+      "status": "narrow",
+      "assessment": "Les descriptions motivent l’exclusion par manque d’une contribution orientée. La réutilisation et l’ordre des contacts restent des questions expérimentales ouvertes.",
+      "principle": "Un inventaire de propriétés ne suffit pas à établir une construction. Vérifier leur emplacement, leur compatibilité et les conditions sous lesquelles elles peuvent être combinées."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le détour d’une ancre semble dispensable si le placement absolu est libre."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          2,
+          [
+            47,
+            21
+          ]
+        ],
+        [
+          5,
+          1,
+          [
+            31,
+            21
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Un écart symétrique plus grand devrait garder le même milieu avec une autre paire d’appuis."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          3,
+          1,
+          [
+            55,
+            21
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Décaler une seule extrémité sans compenser devrait sortir le centre de la zone acceptée."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          5,
+          [
+            43,
+            21
+          ],
+          [
+            27,
+            58
+          ],
+          [
+            35,
+            21
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Échanger les rôles des ancres devrait permettre d’utiliser le contrôle initial et d’économiser une sélection."
+    }
+  ],
+  "trialInference": "Omettre le placement intermédiaire réussit. Écarter les deux extrémités en sens opposés en gardant leur somme réussit aussi, tandis que déplacer une seule extrémité de douze pixels fait perdre le crédit. Échanger les rôles des ancres permet de gagner en trois gestes au lieu de cinq. La conservation de la somme est étayée à deux ancres, avec une tolérance encore à déterminer."
+}

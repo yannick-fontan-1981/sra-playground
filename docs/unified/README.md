@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U48i.** 40 dossiers argumentés. Undo, Reset et la réparation directe font partie des branches à considérer après une expérience utile ou une impasse comprise. Les essais contrôlés sur 100 jeux sont indépendants du nombre de dossiers terminés.
+**Reprise U48j.** 50 études et 205 variantes contrôlées. Poursuivre les descriptions restantes et conserver les réfutations de lois trop fortes, y compris celles qui proviennent d’une erreur d’interprétation de l’expérience.
 
 ## Où s'arrête le programme initial
 
@@ -2066,3 +2066,13 @@ node scripts/unified/oracle-recovery-ledger.mjs --check "$SORTIE_VIDE"
 ```
 
 Le second programme peut vérifier le registre du dépôt seul, sans argument.
+
+## U48j · Effet caché, formes et programmes à construire
+
+Le cumul comprend 194 décisions couvrant 330 niveaux dans les périmètres étudiés. Six résultats de crédit contredisent une prévision sur 205 tests. Le nombre de réponses conformes ne mesure pas la performance d’un pilote autonome. Les variantes sont informées par le texte, parfois révisées après réfutation et rejouées à partir d’une référence connue.
+
+**Géométrie ou identité.** [M0R0](distillation/cases/M0R0.json) distingue enlever une obstruction et la convertir en butée. [R11L](distillation/cases/R11L.json) permet de conserver le milieu en changeant les deux points d’appui. Le changement d’un seul hors de cette compensation fait perdre. L’échange des rôles gagne en trois commandes au lieu de cinq. [RE86](distillation/cases/RE86.json) sépare la déformation du déplacement. Le dernier pas saturé du huitième trajet peut disparaître, deux retraits font perdre. [SK48](distillation/cases/SK48.json) distingue un aller-retour de hauteur et une prise suivie d’une rétraction. Les essais sans crédit ne deviennent pas des solutions. La question des relais sur M0R0 au sixième niveau et celle de la seconde poignée sur SK48 restent ouvertes. Sur R11L les cinq dernières constructions restent à vérifier au-delà du texte.
+
+**Révision des propositions.** Sur [SC25](distillation/cases/SC25.json) un premier geste sans effet visible stabilisé reste nécessaire dans le plan essayé. Le remplacer par une autre direction ou répéter le premier point fonctionne. Une phase d’amorçage jusque-là omise explique ces résultats. Le parcours court adapté au sens de la scène gagne en treize gestes. Sur [SP80](distillation/cases/SP80.json), la troisième prédiction visait par erreur un geste de barre au lieu du coude. Le retrait de ce geste fonctionne, le retrait de deux ne fonctionne plus. L’essai corrigé sur le coude échoue bien. Après une libération décalée, réparer sur place est moins coûteux que l’annuler puis régler. Sur [SU15](distillation/cases/SU15.json), la nécessité supposée de l’avant-dernier geste est réfutée deux fois. Répéter le point précédent ou ne rien faire réussit. L’ajout d’un délai distant échoue.
+
+**Programme appris et programme exécuté.** Le raccourci de [SB26](distillation/cases/SB26.json) proposé dans le texte gagne en dix-neuf gestes au lieu de vingt-trois à condition de recalculer la place de la ressource après suppression d’un échange fautif. Deux Undo réparent aussi cette erreur. [TN36](distillation/cases/TN36.json) sépare un lancement qui produit une reprise et un essai de danger dispensable une fois connu. Au dernier [TR87](distillation/cases/TR87.json), la première reconstruction a échoué à cause de la confusion entre ordre des numéros et cycle d’édition. Une fois le cycle corrigé, le dictionnaire du témoin gagne en 24 commandes au lieu de 89 et une autre factorisation gagne en 23. Ce sont deux réalisations vérifiées du même exemple. La généralité de leurs traductions reste une autre question.

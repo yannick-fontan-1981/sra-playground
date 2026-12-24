@@ -1,0 +1,186 @@
+{
+  "code": "SU15",
+  "view": "Je sépare les échantillons de demande, les régions qui peuvent les recevoir, les carrés de plusieurs tailles, les glyphes mobiles et les effets momentanés des clics. Les variations de taille après contact suggèrent plusieurs familles de transformation.",
+  "hidden": "Je représente un champ d’influence borné, les portées, les participants à une fusion, le changement de rang par rencontre, la dérive indépendante et la validité simultanée des réceptions. Les ressources potentiellement communes doivent être réservées.",
+  "plan": "Vérifier d’abord si le type voulu existe. Sinon construire plusieurs plans inverses à partir des transformations observées. Simuler tous les mobiles pendant chaque clic, y compris les branches qui progressent spontanément, et rechercher une fenêtre d’arrivée commune.",
+  "transfer": "Dans un atelier, deux lots identiques peuvent provenir d’un assemblage ou d’une réduction. Préparer le premier tout en surveillant l’évolution autonome du second, puis isoler les produits pour éviter une nouvelle transformation.",
+  "limit": "Une hiérarchie visuelle ne prouve ni la règle de fusion ni son inverse. La masse équivalente ne remplace pas une simulation des contacts, des déplacements et de la disponibilité des types.",
+  "reviews": [
+    {
+      "passages": "34-43,77-82,191-205,212-217",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C01",
+        "C09",
+        "C11",
+        "C21"
+      ],
+      "evidence": "Une suite de clics rapproche un carré déjà compatible. À l’étape suivante aucun carré demandé n’est initialement présent, mais des paires rapprochées produisent un rang supérieur.",
+      "proposal": "Distinguer absence d’accès et absence du type lui-même. Une action locale peut d’abord fabriquer le bénéficiaire puis assurer son transport à une autre échelle.",
+      "rival": "Le clic fixe directement une destination à toute distance ou seuls les objets visibles dès l’entrée peuvent être acceptés.",
+      "test": "Viser directement la zone depuis le départ au lieu des sept rapprochements, puis observer le type et la portée après réunion d’une paire.",
+      "status": "retain",
+      "assessment": "La calibration et la chaîne de fabrication rendent compte de buts différents pour une même action. Le domaine d’influence doit être réappris après changement de taille.",
+      "principle": "Avant de chercher une route, vérifier si son bénéficiaire existe déjà. Sinon remonter les transformations étayées et prévoir la mobilité du produit."
+    },
+    {
+      "passages": "236-241,260-265,287-292",
+      "levels": [
+        3,
+        4,
+        5
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C04",
+        "C06",
+        "C07",
+        "C27"
+      ],
+      "evidence": "Deux demandes se partagent exactement les composants disponibles. Une scène ultérieure contient au contraire un excédent et des mobiles qui s’approchent pendant les actions.",
+      "proposal": "Réserver des composants distincts pour les exigences simultanées. L’équivalence en unités initiales donne une borne et non une garantie de fabrication.",
+      "rival": "Fusionner tout ce qui est possible ne peut qu’améliorer la situation ou tout composant doit être consommé.",
+      "test": "Suivre le coût en composants du produit déjà conforme. Comparer sa préservation et sa réutilisation anticipée, en comptant les autres demandes encore constructibles.",
+      "status": "retain",
+      "assessment": "L’inventaire contraint l’allocation et le surplus n’impose pas une fabrication. Un transport ou un contact parasite peut encore empêcher le plan.",
+      "principle": "Conserver les ressources nécessaires aux buts concurrents et distinguer une capacité théorique de production d’une chaîne d’interactions réellement disponible."
+    },
+    {
+      "passages": "313-325,339-354",
+      "levels": [
+        6,
+        7
+      ],
+      "law": "substitution",
+      "coherences": [
+        "C09",
+        "C12",
+        "C19",
+        "C21"
+      ],
+      "evidence": "Une rencontre fait descendre le rang d’un carré sans supprimer le mobile. Un clic éloigné laisse produire cette rencontre. Deux produits identiques sont ensuite obtenus par fusion et déclassement en parallèle.",
+      "proposal": "Un intervenant dangereux pour une ressource peut devenir le fournisseur d’une transformation nécessaire. Une fois le type atteint, il faut empêcher une nouvelle rencontre.",
+      "rival": "Toute fabrication suit la chaîne ascendante et tout clic hors portée est sans effet utile sur la préparation.",
+      "test": "Remplacer le clic lointain par un autre également éloigné et comparer avec sa suppression. Vérifier les types sur les deux côtés avant les placements.",
+      "status": "retain",
+      "assessment": "La distinction entre contribution temporelle et spatiale permet une substitution vérifiable. La baisse de rang observée n’est pas une inversion exacte de fusion.",
+      "principle": "Chercher des voies de production différentes pour un même résultat et réévaluer le rôle d’un agent autonome dès que son effet utile a été consommé."
+    },
+    {
+      "passages": "361-367,388-405",
+      "levels": [
+        8,
+        9
+      ],
+      "law": "joint",
+      "coherences": [
+        "C06",
+        "C07",
+        "C12",
+        "C23"
+      ],
+      "evidence": "Deux classes d’objets peuvent fusionner selon des hiérarchies différentes. Dans le dernier problème une paire rapprochée se déplace ensemble avant qu’une action n’en affecte qu’un membre.",
+      "proposal": "Chercher un centre d’action dans la différence de deux zones de portée. Une séparation sélective peut réparer une dégradation provisoire de l’autre arrivée.",
+      "rival": "Tout bénéficiaire déjà posé est acquis et les clics peuvent être calculés indépendamment pour chaque produit.",
+      "test": "Remplacer l’avant-dernier clic sélectif par la répétition du clic partagé. Vérifier chacun des trois types sur la même image d’arrivée.",
+      "status": "retain",
+      "assessment": "Les déplacements conjoints puis sélectifs décrits soutiennent une réception simultanée. D’autres points du champ pourraient fournir la même distinction.",
+      "principle": "Pour isoler l’effet d’un geste de portée locale, rechercher une position qui atteint le bénéficiaire utile et épargne celui à préserver, puis vérifier leur dérive commune."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          7,
+          [
+            46,
+            17
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Un clic sur le point final devrait être trop lointain pour réaliser le transport."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          3,
+          1,
+          [
+            58,
+            59
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Un autre point éloigné devrait laisser passer le même temps sans attirer les deux protagonistes."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Supprimer le temps de la première rencontre devrait dérégler la transformation prévue."
+    },
+    {
+      "review": 4,
+      "level": 9,
+      "edits": [
+        [
+          17,
+          1,
+          [
+            11,
+            52
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Répéter le centre d’action partagé devrait manquer la séparation des deux bénéficiaires."
+    },
+    {
+      "review": 4,
+      "level": 9,
+      "edits": [
+        [
+          17,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le centre exact n’est pas indispensable, mais l’absence de cet instant pourrait laisser le mobile hors de sa région."
+    },
+    {
+      "review": 4,
+      "level": 9,
+      "edits": [
+        [
+          17,
+          1,
+          [
+            60,
+            59
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Un clic éloigné devrait distinguer le déplacement local de la seule progression du temps autonome."
+    }
+  ],
+  "trialInference": "Le point final seul ne fournit pas le transport. Au sixième problème, substituer une autre cible lointaine gagne, supprimer la durée entraîne une défaite. Au dernier, répéter le clic partagé ou retirer le dix-septième clic gagne encore, contrairement à mes deux prévisions. Le remplacer par un clic éloigné échoue. La sélectivité prévue est une possibilité, pas une nécessité de cette suite, et un délai quelconque n’est pas équivalent à son absence."
+}

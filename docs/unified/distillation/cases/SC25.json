@@ -1,0 +1,217 @@
+{
+  "code": "SC25",
+  "view": "De petites cartes proposent des dessins homologues à une grille de saisie. Un corps bicolore parcourt des supports irréguliers. Des balises, des cibles éloignées et des passages obstrués motivent plusieurs effets possibles des dessins.",
+  "hidden": "Je distingue l’aide, le motif en cours et le monde modifié. Je garde la taille et l’orientation du corps, le pas associé, les destinations de transport plausibles, les ouvertures déjà obtenues et l’énergie encore disponible.",
+  "plan": "Choisir le changement du monde qui ouvrirait une continuation. Retrouver le motif susceptible de l’obtenir, vérifier sa réalisation et réviser la pose de tir ou de transport. En cas d’erreur de saisie, comparer la réparation du motif et l’annulation du dernier ajout avant de refaire toute la commande.",
+  "transfer": "Un panneau de contrôle peut exprimer des fonctions par des motifs composés. La même commande de projection a une portée différente selon le sens du dispositif et sa position après réglage de la précision.",
+  "limit": "Une grille ressemblant à une carte peut être une saisie. L’ordre des touches pourrait aussi faire partie de la loi. Le motif accompli ne suffit pas à certifier son effet dans toutes les poses.",
+  "reviews": [
+    {
+      "passages": "49-60,123-160,279-296",
+      "levels": [
+        1
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C02",
+        "C11",
+        "C13"
+      ],
+      "evidence": "Le premier ordre donne une démonstration sans mouvement stabilisé. La composition d’un motif sur quatre positions réduit l’acteur, efface la saisie et rend possible un couloir étroit.",
+      "proposal": "La carte et la surface de saisie partagent des coordonnées relatives. Le but du dessin est un effet sur un autre domaine, distinct de la simple exposition de la recette.",
+      "rival": "Chaque cellule ordonne une translation ou seule la suite temporelle précise, indépendamment de la forme, déclenche la réduction.",
+      "test": "Retirer l’amorçage, puis permuter deux composantes du motif en conservant l’ensemble des positions touchées et le trajet qui suit.",
+      "status": "narrow",
+      "assessment": "Le changement de taille et le nouveau pas soutiennent la commande composée. La permutation testée réussit. L’amorçage laisse le même rendu mais sa suppression a un effet. Une phase d’entrée latente doit rester dans le modèle avant le premier dessin.",
+      "principle": "Quand un motif est présenté à une autre échelle, rechercher un espace de saisie homologue. Tester ce qui dépend des positions, de leur ordre et de la validation."
+    },
+    {
+      "passages": "302-309,317-325,335-349",
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "law": "match-pose",
+      "coherences": [
+        "C05",
+        "C09",
+        "C21",
+        "C26"
+      ],
+      "evidence": "Une recette amène le corps sur une autre plateforme. Une autre permet d’agir sur un bloc qui commande une bande. Le positionnement fin et l’orientation préparent le tir.",
+      "proposal": "Une transformation de taille modifie aussi le pas accessible. Elle peut rendre atteignable la bonne ligne de tir même si le corps ne doit pas franchir le passage.",
+      "rival": "Le dessin correspondant à la cible suffit à produire l’ouverture quelle que soit la position du lanceur.",
+      "test": "Supprimer l’orientation préalable en conservant le motif de tir. En contraste, supprimer uniquement les rappels d’aide qui ne changent pas la pose.",
+      "status": "retain",
+      "assessment": "Les effets distants et le recalage fin justifient de simuler la pose d’émission. Il faut distinguer l’observation de l’aide et l’exécution dans le monde.",
+      "principle": "Pour agir à distance, rechercher une pose d’émission compatible et les transformations qui rendent cette pose atteignable. Mesurer l’effet distant séparément de l’activation."
+    },
+    {
+      "passages": "347-349,357-371,389-402",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C05",
+        "C07",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Un détour ouvre deux verrous avant le transport vers la sortie. Plus tard une première ouverture donne accès au deuxième poste et des ressources apparaissent sur la route.",
+      "proposal": "Composer les moyens par l’état qu’ils doivent laisser au suivant. Une préparation peut générer le financement d’un retour et modifier l’accessibilité d’une seconde intervention.",
+      "rival": "Rejoindre au plus tôt la plateforme finale suffit ou les deux commandes distantes sont toujours indépendantes.",
+      "test": "Omettre le premier tir du dernier montage en gardant les déplacements et l’autre traitement. Relever la première perte de continuation ou de ressource.",
+      "status": "retain",
+      "assessment": "Le premier accès décrit fournit une raison de l’ordre. Un échec du trajet conservé ne démontrerait pas seul l’impossibilité de tout autre contournement.",
+      "principle": "Relier chaque sous-but à une condition observable de l’opération suivante et intégrer au calcul les ressources produites en même temps que l’ouverture."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La présentation initiale devrait être dispensable une fois le motif connu."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          2,
+          [
+            25,
+            56
+          ],
+          [
+            31,
+            50
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les deux premières composantes échangées gardent le même motif final."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans orientation vers le bloc distant la mise en œuvre du dessin ne devrait plus ouvrir le passage voulu."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          4,
+          2
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Les trois consultations de cartes devraient pouvoir disparaître si les recettes sont connues."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          11,
+          3
+        ]
+      ],
+      "predict": false,
+      "why": "Sans le premier tir l’accès au second poste devrait rester compromis."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1,
+          [
+            31,
+            50
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Après la réfutation, si la démonstration consomme la première entrée, répéter le premier clic du motif devrait rendre sa composante manquante."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Si la première action amorce seulement l’interface une autre direction devrait pouvoir la remplacer."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1,
+          [
+            31,
+            50
+          ],
+          3,
+          3,
+          3,
+          3,
+          [
+            31,
+            50
+          ],
+          [
+            35,
+            55
+          ],
+          [
+            31,
+            60
+          ],
+          [
+            25,
+            56
+          ]
+        ],
+        [
+          2,
+          12
+        ]
+      ],
+      "predict": true,
+      "why": "En adaptant au sens de cette scène la variante courte du dialogue, quatre pas en grande forme puis quatre en petite devraient suffire."
+    }
+  ],
+  "trialInference": "La première hypothèse est réfutée. Supprimer l’amorçage sans autre correction empêche le gain malgré une image stabilisée identique. Une autre direction ou le premier clic répété fonctionne. La variante courte adaptée au côté visible gagne en treize gestes, contre dix-sept. Permuter deux composantes du motif et omettre les consultations ultérieures est possible. La pose de tir et le premier déverrouillage restent utiles aux continuations testées."
+}

@@ -1,0 +1,131 @@
+{
+  "code": "M0R0",
+  "view": "Deux petites occurrences homologues sans récepteur tiers suggèrent une rencontre. Les murs permettent des réponses asymétriques. Des points internes et des bandes associées à des motifs colorés introduisent des hypothèses d’auxiliaire ou de passage conditionnel.",
+  "hidden": "Je garde les identités indépendantes de l’ordre gauche-droite, la transformation de chaque commande dans chaque repère, le mode de contrôle, les obstacles déplaçables, les pressions actuelles et les positions de passage commun.",
+  "plan": "Remonter depuis une jonction. Prévoir le déplacement des deux corps pour chaque commande. Corriger une seule composante grâce à une butée, fabriquer cette butée si elle manque, puis échanger les rôles de gardien et de voyageur.",
+  "transfer": "Deux chariots couplés par une commande commune doivent se rejoindre. Bloquer temporairement l’un contre un gabarit libère un réglage relatif. Dans une seconde machine le mouvement peut être inversé malgré des symboles identiques.",
+  "limit": "Le texte ne documente que le départ du sixième problème. La trace complémentaire explore sans le terminer. Ni les signes des mouvements ni le comportement des portes n’y sont présumés intégralement connus.",
+  "reviews": [
+    {
+      "passages": "34-43,94-98,185-190,212-218",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C03",
+        "C11",
+        "C13"
+      ],
+      "evidence": "Les deux mobiles progressent en sens horizontaux opposés. Un mur peut n’en retenir qu’un alors que le terrain n’est pas symétrique. Le pas varie ensuite.",
+      "proposal": "Le contrôle agit par deux transformations locales, suivies de deux épreuves d’admission. La dissymétrie du terrain crée la possibilité de modifier leur écart.",
+      "rival": "Toute action commune conserve nécessairement l’écart relatif ou le dessin de la carte doit être symétrique pour justifier une commande réfléchie.",
+      "test": "Choisir un mouvement admis d’un seul côté puis un mouvement commun aux deux. Mesurer les décalages individuels et prévoir l’alignement avant une entrée commune.",
+      "status": "retain",
+      "assessment": "Le contrôle commun explique deux mouvements différents. La rencontre suggérée est renforcée par le crédit, sans en déduire une orientation de touche universelle.",
+      "principle": "Mesurer les effets d’une même commande sur chaque bénéficiaire et séparer transformation de repère et refus local. Utiliser un refus pour corriger un écart."
+    },
+    {
+      "passages": "241-248,278-297,302-310",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C06",
+        "C09",
+        "C21",
+        "C27"
+      ],
+      "evidence": "Sélectionner un point suspend le contrôle de la paire. Un auxiliaire doit libérer une jonction et être garé à l’emplacement qu’un autre corps occupait pour fournir une butée.",
+      "proposal": "Choisir le rangement par son deuxième service. Le déplacement initial du compagnon produit la place nécessaire à sa propre immobilisation future.",
+      "rival": "Éloigner un obstacle en tout lieu libre suffit ou la libération du couloir est le seul effet à rechercher.",
+      "test": "Omettre la libération initiale de la place puis raccourcir le rangement tout en conservant la correction ultérieure. Rechercher si le compagnon est encore retenu.",
+      "status": "retain",
+      "assessment": "Le dégagement et la construction d’un appui sont deux contraintes d’un même déplacement. L’échec d’une variante ne démontre pas que l’unique solution soit ce rangement.",
+      "principle": "Choisir où garer un obstacle en évaluant les passages qu’il libère et les futures corrections qu’il permet par sa nouvelle présence."
+    },
+    {
+      "passages": "319-333",
+      "levels": [
+        5
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C08",
+        "C21",
+        "C25"
+      ],
+      "evidence": "Un mobile maintient un accès pour le second, qui gagne à son tour un poste commandant le passage du premier. La direction vers l’intérieur a changé.",
+      "proposal": "Représenter les soutiens réciproques comme une suite de créneaux. Le voyageur doit finir assez tôt pour devenir le prochain gardien sans interrompre un service non consommé.",
+      "rival": "Une seule instance peut rester gardien jusqu’au terme ou les ouvertures sont acquises une fois pour toutes.",
+      "test": "Contrôler à chaque départ le maintien de l’ouverture, puis mesurer si les commandes du voyageur entraînent le gardien hors de sa position.",
+      "status": "retain",
+      "assessment": "Les soutiens alternés du récit justifient une planification par relais. La présence des bandes seules n’aurait pas établi leur durée.",
+      "principle": "Déplier les dépendances réciproques en rôles temporaires et vérifier la stabilité du fournisseur pendant chaque déplacement du bénéficiaire."
+    },
+    {
+      "passages": "372-379,T6",
+      "levels": [
+        6
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C01",
+        "C13",
+        "C26"
+      ],
+      "evidence": "La dernière image décrite contient deux chambres, des couples de couleurs et un point auxiliaire. Les essais de la trace changent des bandes entières lors de déplacements successifs sans aboutir au crédit.",
+      "proposal": "Tester une dépendance des passages à l’occupation plutôt que d’importer le sens horizontal et toutes les associations de la scène précédente.",
+      "rival": "Les bandes pourraient suivre une phase ou une autre relation, et le point pourrait ne pas changer la topologie comme précédemment.",
+      "test": "Faire entrer puis sortir un seul candidat du motif pendant que l’autre reste contre une butée. Comparer deux traversées à positions contrôlées puis restaurer le point d’essai.",
+      "status": "open",
+      "assessment": "La variation corrélée est exploitable mais le témoin ne sépare pas toutes les causes et ne franchit pas ce niveau. Je laisse la structure exacte des relais ouverte.",
+      "principle": "Devant une configuration partiellement familière, transférer la question expérimentale et suspendre l’ancienne attribution jusqu’à une intervention discriminante."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          0,
+          "undo",
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Annuler le premier mouvement de calibration puis le rétablir devrait conserver la construction du rendez-vous."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans libération de la place initiale le rangement de l’auxiliaire devrait être perturbé."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          6,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Un pas de moins dans la préparation devrait laisser manquer la butée au moment de la correction."
+    }
+  ],
+  "trialInference": "Après Undo le mouvement de calibration peut être rétabli et le premier parcours reste gagnant. L’omission du dégagement initial et le raccourcissement du rangement au quatrième font tous deux échouer la suite. Cela soutient la préparation de l’appui, sans décider du rôle des points de la sixième scène."
+}
