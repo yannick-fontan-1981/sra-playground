@@ -250,6 +250,12 @@ export async function run(game,fold,budgets,presentation='native',examples,prior
   const {dispatcher}=await import('./native.mjs');
   const seed=parseInt(hash(lens.seedDomain+'/'+game.code).slice(0,8),16);
   const engine=dispatcher(seed);
+  return play(game,fold,budgets,lens,examples,priors,engine,seed);
+}
+
+// A separate benchmark may provide a parent-side device. The child sees
+// exactly the existing public packet and has no handle on that device.
+export async function play(game,fold,budgets,lens,examples,priors,engine,seed){
   const started=Date.now();
   let current=await engine.send({type:'load',code:game.code,level:1});
   assert.equal(current.level,1);
