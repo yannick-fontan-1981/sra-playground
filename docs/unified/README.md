@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U32l.** CAVA donne 33 ensembles de marques exacts sur 37 et 21 enchaînements exacts sur 22 suivis. Le parcours reste celui du planificateur. La mesure sur les autres univers reste séparée.
+**Reprise U32l.** Les 14 252 gestes de référence ont été rejoués. Le transfert d’une scène à l’autre est observé sur CAVA. Aucune autre partie n’a fourni de prédiction de cette forme.
 
 ## Où s'arrête le programme initial
 
@@ -1943,4 +1943,14 @@ Quatre écarts surviennent aux gestes 23, 39, 62 et 65. Au geste 23, trois des s
 
 ```sh
 node scripts/unified/signal-study.mjs U32l
+```
+
+### U32l · Limite de généralisation observée sur le panel
+
+Le [rejeu de 14 252 gestes sur les 138 trajectoires U59j](evidence/U59j-signals.json.gz) compare deux observateurs indépendants, avec et sans transmission entre scènes. Les 99 jeux qui utilisent le clic cumulent 5 029 clics. La recherche d'un signal distinctif sur une famille de sites répétée retient 1 868 contacts. Les calculs portent sur le préfixe public, suivi de son retour. La politique située dans le pilote d'origine reste fixée.
+
+Hors du jeu de développement, 1 785 contacts sont donc retenus. C11 obtient 21 occasions supplémentaires, une sur FT09, quatorze sur AMZE et six sur DAME. Aucune n'induit de règle satisfaisant les contraintes de séparation exacte. Aucune prévision géométrique n'est émise hors CAVA. C05, qui demande ici deux nouvelles marques successivement choisies et de même type, ne trouve pas de tel enchaînement ailleurs. Cette expérience ne démontre pas de transfert entre jeux. Un pilote qui s'intéresserait aussi au déplacement, à la conservation ou à la transformation des signes sur les objets pourrait tirer davantage de ces clics. Cette proposition reste à tester.
+
+```sh
+node --max-old-space-size=2688 scripts/unified/signal-study.mjs U59j
 ```
