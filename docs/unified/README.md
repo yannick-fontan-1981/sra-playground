@@ -3899,3 +3899,23 @@ Les tests changent la propriété discriminante sur une disposition synthétique
 | Prévisions confirmées, réfutées, indécidables | 35 084, 12 154, 3 772 | 35 572, 12 241, 3 827 |
 
 Sur FT09 et CATL le passage est de 0 à 6 niveaux chacun. Le troisième parcours changé est HDDM, toujours à zéro en 80 gestes. Il fournit les six classifications supplémentaires parmi 54. L'apparition d'un autre groupe à l'écran pouvait être prise pour un changement de question sans que l'ancienne ait disparu. U101 corrige ce contrôle. [Vérification des déductions et des gestes composés](evidence/U100-base-examples.json.gz), [prévisions comparées](evidence/U100-base-forecasts.json.gz) et [plans de déplacement](evidence/U100-base-plans.json.gz).
+
+### U102a · Apprendre une réponse locale à partir des essais des professeurs
+
+Quelle propriété visible permet de prévoir que l'objet visé va changer ? Le [même vocabulaire](../../src/gsa/factors/comparisons.mjs) décrit les rôles dans plusieurs groupements simultanés. Un élément peut être l'exception d'une ligne, l'un de plusieurs exemplaires de même forme et le contenant d'une cavité. L'élève apprend des séparations entre observations à partir de ces relations et des descripteurs de U61. Les [arbres transmis](evidence/U102-normalized.json.gz) ne contiennent que des tests, des nombres de sources et des fréquences. L'affectation aux cinq partitions de U83 reste externe au pilote. Les familles testées sont exclues de l'apprentissage de chaque partition.
+
+Les 2 564 clics des démonstrations couvrent 236 105 objets bornés. Les 2 449 où l'objet était repérable parmi plusieurs choix proviennent de 35 jeux. En donnant à un premier ex æquo parmi *n* objets le crédit 1/*n*, la prévision du choix passe de 79,24 à 142,99 équivalents corrects. Onze jeux progressent et quatorze reculent. Le gain sur LF52 dépasse le gain total. **Cette imitation est écartée.**
+
+L'[enquête](../../scripts/unified/teach-comparisons.mjs) utilise aussi les interventions de contrôle. Elle relève une modification sur au moins un pixel de la région avant le clic. Le changement de niveau empêche cette lecture. Les 2 337 observations du choix initial et les 2 732 observations de gestes alternatifs permettent de comparer des paires de cibles depuis une même situation. Une cible qui donne deux réponses opposées pour le même critère est retirée de cette comparaison. Il reste 1 000 paires discriminantes sur quinze jeux pour le changement local. Une égalité de probabilité compte pour une demi-réussite.
+
+| Prévision hors famille | Apparence | Relations | Moyenne des deux |
+|---|---:|---:|---:|
+| Changement local sur 1 000 paires | 637,5 | 739 | 739,5 |
+| Taux local moyen par jeu | 57,82 % | 61,02 % | 67,77 % |
+| Changement d'un autre objet sur 1 278 paires | 737 | 485 | 489,5 |
+
+Sept jeux progressent sur le changement local et quatre reculent. Les gains incluent TN36, HANO et TICT. Les pertes concernent GARE, BP35, CAVA et SU15. Le changement visible d'une zone peut aussi être spontané. Ce test ne suffit donc pas à établir le contrôle ni à identifier un objectif. Le prédicteur à distance est écarté.
+
+Dans les [mesures absolues](evidence/U102-comparisons.json.gz), le quart de tour avec permutation des couleurs conserve chaque description. Avec un agrandissement supplémentaire par deux, 113 567 descriptions d'apparence et 88 423 de structure changent. Le [repère commun](../../src/gsa/factors/scene.mjs) calcule le plus grand pas compatible avec les dimensions de l'image et chaque frontière visible. Il est aussi employé pour les motifs et les régions intérieures. Dans les [mesures relatives](evidence/U102-units.json.gz), les deux transformations conservent exactement chaque paire de descriptions, chaque objet visé et chaque constat d'effet. L'archive conserve les permutations pour revérifier ces égalités. Le pas vaut un sur chacune des images natives de cet échantillon. Les deux [leçons](evidence/U102-contacts.json.gz) sur images natives coïncident.
+
+Pour reproduire, exécuter `node scripts/unified/teach-comparisons.mjs --show` pour réapprendre et vérifier les résultats des archives, ou fournir à la place de `--show` le répertoire des traces et des deux contrôles de précédence pour refaire l'extraction. Les variantes perceptives n'entrent jamais dans l'entraînement.

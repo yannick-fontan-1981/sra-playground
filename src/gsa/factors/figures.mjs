@@ -1,20 +1,15 @@
 // A figure may occupy one component, several fragments on the same
 // support, or a contact group. Reduce only exact integer replications.
 // The resulting relation survives renaming colours and moving both ends.
-import {by,key,contains,taxicab,midpoint} from './scene.mjs';
+import {by,key,contains,taxicab,midpoint,period} from './scene.mjs';
 
-function gcd(a,b){return b?gcd(b,a%b):a}
 export function lattice(parts){
   const x=Math.min(...parts.map(t=>t.x)),y=Math.min(...parts.map(t=>t.y));
   const r=Math.max(...parts.map(t=>t.r)),s=Math.max(...parts.map(t=>t.s));
   const w=r+1-x,h=s+1-y;
   const pixels=new Int32Array(w*h).fill(-1);
   for(const t of parts)for(const [a,b] of t.mask)pixels[(t.y+b-y)*w+t.x+a-x]=t.color;
-  let scale=gcd(w,h);
-  for(let i=0;i<pixels.length&&scale>1;i++){
-    if(i%w&&pixels[i]!==pixels[i-1])scale=gcd(scale,i%w);
-    if(i>=w&&pixels[i]!==pixels[i-w])scale=gcd(scale,Math.floor(i/w));
-  }
+  const scale=period(w,h,(x,y)=>pixels[y*w+x]);
   return {a:w/scale,b:h/scale,w,h,pixels,scale,bbox:[x,y,r,s]};
 }
 export function reduce(parts){

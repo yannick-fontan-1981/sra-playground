@@ -2,21 +2,16 @@
 // largest uniform sampling unit allowed by all its internal boundaries.
 // No colour is designated as foreground, background or marker.
 import {frames} from './lattice.mjs';
-import {by,key,midpoint,contains} from './scene.mjs';
+import {by,key,midpoint,contains,period} from './scene.mjs';
 import {orient} from './orbits.mjs';
 import {vocabulary} from './symbols.mjs';
 import {contrastGroups,apply} from './cases.mjs';
 import {proposeInterventions,evidence,learnScope,different} from './interventions.mjs';
 
-const gcd=(a,b)=>b?gcd(b,a%b):a;
 export function detail(s,bbox){
   const [x,y,r,v]=bbox;
   if(x<0||y<0||r>=s.w||v>=s.h||x>r||y>v)return;
-  let scale=gcd(r-x+1,v-y+1);
-  for(let j=y;j<=v&&scale>1;j++)for(let i=x;i<=r;i++){
-    if(i>x&&s.rows[j][i]!==s.rows[j][i-1])scale=gcd(scale,i-x);
-    if(j>y&&s.rows[j][i]!==s.rows[j-1][i])scale=gcd(scale,j-y);
-  }
+  const scale=period(r-x+1,v-y+1,(i,j)=>s.rows[y+j][x+i]);
   const tokens=[];
   for(let j=y;j<=v;j+=scale)for(let i=x;i<=r;i+=scale)tokens.push(s.rows[j][i]);
   return {a:(r+1-x)/scale,b:(v+1-y)/scale,scale,tokens,bbox,p:midpoint(bbox)};

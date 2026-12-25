@@ -3,6 +3,19 @@
 import {geometricComponents} from '../../logos-engine/v6-native-observer.ts';
 import {WorldGraph} from '../world-schema.mjs';
 
+// Greatest common sampling period that reproduces every observed
+// boundary. A homogeneous magnification changes the period in the
+// same proportion. Internal edges constrain it even at the margins.
+export const gcd=(a,b)=>b?gcd(b,a%b):a;
+export function period(w,h,pixel){
+  let scale=gcd(w,h);
+  for(let y=0;y<h&&scale>1;y++)for(let x=0;x<w&&scale>1;x++){
+    if(x&&pixel(x,y)!==pixel(x-1,y))scale=gcd(scale,x);
+    if(y&&pixel(x,y)!==pixel(x,y-1))scale=gcd(scale,y);
+  }
+  return scale;
+}
+export const grain=s=>s.grain??=period(s.w,s.h,(x,y)=>s.rows[y][x]);
 export const unit=[[0,0],[0,-1],[0,1],[-1,0],[1,0]];
 export const move=d=>d>=1&&d<=4;
 export const key=([x,y])=>x+','+y;
