@@ -3648,3 +3648,11 @@ Les démonstrations spécialisées traitent le rendez-vous comme une condition d
 Sur les 1 302 attentes à un geste, 313 sont impossibles à trancher. Parmi les 1 170 interventions alternatives, 270 sont indécidables. Le nombre d'univers offrant une comparaison exploitable est 19 dans chaque colonne. Les observations d'un même geste peuvent concerner plusieurs motifs. Sur les interventions vérifiables, le dernier critère gagne 144 réponses sur LS20 et 30 sur FOGW par rapport à l'immobilité, en perd cinq sur DC22 et reste à égalité ailleurs. Une rotation et une permutation de palette donnent 844 et 732. En doublant aussi l'échelle, on obtient 852 sur 1 003 et 741 sur 912. Ce sont des mesures de prévision sur les expériences des professeurs. Le test de décision autonome est distinct.
 
 Commande de production `node scripts/unified/teach-rhythm.mjs <dossier des démonstrations et interventions>`. Contrôle de l'archive avec `--show`.
+
+### U88d · Vérification séparée des maillons d'une chaîne
+
+Après la correction U88c, les douze conditions sur `677233cb4` totalisent [106 520 gestes rejoués](evidence/U88c-results.json.gz). Les quatre comparaisons appariées donnent 79 niveaux en l'absence des deux contributions, 79 avec la relation apprise seule, 79 avec la composition seule et 80 ensemble. L'interaction vaut **+1 niveau sur VC33, +25 gestes et 0 jeu complet**. Les six jeux entièrement résolus sont préservés. Le score reste identique sur les 137 autres jeux. Il manque une deuxième démonstration de ce bénéfice en résolution.
+
+Les retraits du traitement des dépendances imbriquées, de la préservation des maillons, de la description de leur forme, du départage ou de l'isolement ramènent à 79. La variante sans pondération conserve 80. Le retrait explicite de la couleur dans l'analogie conduit à 78 niveaux et reproduit la condition précédemment mal nommée. Les pertes portent sur le même univers et ne peuvent être additionnées.
+
+[Mesures prospectives](evidence/U88c-all-forecasts.json.gz) et [expériences de restauration](evidence/U88c-trials.json.gz). De 17 à 25 expériences, de 2 à 6 réemplois, de 1 à 4 nouvelles vérifications après réemploi. Les expériences à comparaison contrôlée restent au nombre de trois, celles suivies d'un crédit dans cet audit restent au nombre d'une. Ce dernier compteur ne détermine pas le score du jeu.
