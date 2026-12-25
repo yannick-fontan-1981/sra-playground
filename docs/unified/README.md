@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U61.** Les parcours des 50 professeurs sont reproductibles. Le premier moteur commun strict échoue à transférer leur réussite. Priorité aux tests qui distinguent le choix de l’opération du choix de sa cible, puis à l’induction des effets et des préconditions.
+**Reprise U61a.** L’essai du professeur sur des branches qu’il écarte donne des contre-exemples à la règle « l’image change donc l’objet est contrôlé ». Distinguer les réponses locales, les changements de la scène et les variations périphériques avant de favoriser une catégorie d’action.
 
 ## Où s'arrête le programme initial
 
@@ -2645,3 +2645,9 @@ Moyennes par jeu, ex æquo partagés. La cible terminale est estimée à partir 
 Les 3 235 gestes sont vérifiés en rejeu natif. Les deux bras ont la même empreinte et divergent sur 49 jeux. Gain d'un niveau sur LP85 et pertes d'un niveau sur LS20, GRAV et CATR. Les nombres moindres de gestes et de secondes s'expliquent en partie par des arrêts plus précoces. Aucune restauration. Les victoires locales ne démontrent ni la validité de chaque principe ni la réutilisation du raisonnement des 50 professeurs. En particulier la prédiction du choix d'un objet sous condition d'un clic ne renseigne pas sur l'opportunité de cliquer. La priorité suivante est l'arbitrage expérimental des opérations et la révision des possibilités d'action.
 
 Reproduction depuis les observations U60 avec `node scripts/unified/teach-relations.mjs ../u-lab/teaching 0 1` puis le même script avec `fit` à la place de `0 1`. Lancer `panel.mjs` sur les codes U60 avec `counted-factoredraw` et `counted-factored` en vue `native`, puis `replay.mjs panel.json.gz checked.json.gz` pour chaque dossier. [L'agrégateur](../../scripts/unified/factored-results.mjs) reçoit le fichier de sortie et les dossiers vérifiés. Les archives conservent les commandes, les empreintes d'observation, les décisions résumées et les premiers écarts.
+
+## U61a · Interventions hors score chez un professeur
+
+Les [1 148 alternatives](evidence/U49at-branches.json.gz) lancées pendant U49at sont achevées. Le [protocole](../../scripts/unified/echo-contrasts.mjs) expérimente quatre autres actions à chacune des 287 étapes de G50T. Les 1 148 annulations restituent l'image d'origine et le même compteur de niveaux. L'identité de toutes les variables invisibles n'est pas garantie. Le pilote du parcours de référence n'a pas reçu les résultats. Les 1 934 prévisions de son propre parcours concordent. Sur les 7 640 prévisions alternatives, on compte 21 erreurs réparties sur 20 interventions. Les obstacles déplacés sont en cause 20 fois, les répétitions visibles une fois. Tous les écarts suivent une opération d'enregistrement ou d'effacement.
+
+Sur 555 refus de déplacement du mobile, l'image change tout de même 267 fois. Ce contre-exemple justifie de dissocier le changement de l'image, le changement de l'objet supposé contrôlé et la capacité d'anticiper sa position. Le mécanisme spécialisé n'est pas chargé dans le moteur commun. Le fichier des branches n'entre dans aucun des apprentissages U61.
