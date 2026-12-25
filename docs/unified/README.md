@@ -3773,7 +3773,7 @@ Le choix de la profondeur trois est exploratoire, après comparaison. Le solde s
 
 ### U99b · Interroger la règle avant le geste et vérifier son effet après
 
-Dans `factoredcases`, le [prévisionniste](../../src/gsa/factors/forecaster.mjs) pose aussi ces questions pendant le choix du geste. Le pilote reçoit les deux jugements appris sur d'autres groupes. Il doit reconstruire la règle et ses exemples avec ses propres observations. Nouvelle limite de niveau, undo ou reset vident la série servant à cette induction. Le [contrôle](../../scripts/unified/case-results.mjs) régénère les exemples, expressions et conséquences depuis le rejeu public, puis vérifie séparément l'arbitrage des prédictions et leur poids dans la décision.
+Dans `factoredcases`, le [prévisionniste](../../src/gsa/factors/forecaster.mjs) pose aussi ces questions pendant le choix du geste. Le pilote reçoit les deux jugements appris sur d'autres groupes. Il doit reconstruire la règle et ses exemples avec ses propres observations. Le passage de niveau, l'undo ou le reset effacent le contexte immédiat des trois derniers gestes et le cache de réponses. La mémoire d'au plus 32 exemples par question reste disponible dans cet univers. Le [contrôle](../../scripts/unified/case-results.mjs) régénère les exemples, expressions et conséquences depuis le rejeu public, puis vérifie séparément l'arbitrage des prédictions et leur poids dans la décision.
 
 Un premier essai sans pondération fait tomber GLOB de six niveaux à deux. Au geste 27, une faible majorité proche de 0,521 remplace une probabilité proche de 0,197. Le moteur interpole donc entre la prévision antérieure et la prévision corrigée selon la marge du jugement le plus prudent sur l'indifférence. Ce réglage est informé par cet échec. Les suppressions `prudence` et `decision` permettent de mesurer les deux extrêmes.
 
@@ -3832,3 +3832,16 @@ Les trois vues donnent les mêmes chiffres. Ces observations sont dépendantes. 
 Pour LS19, le recrutement et le transport font passer le score de 3 à 7 uniquement ensemble. Le transport seul avec le recrutement mais sans le guidage atteint 5. La conservation des attributs fait gagner deux niveaux sur LS19 et la mémoire de bordure en fait gagner un sur LS20, de manière indépendante. Le guidage et l'élargissement de la recherche compensent en partie la même insuffisance. La valeur négative indique ici un recouvrement. Le bras complet conserve les gains de chaque mécanisme individuel. Retirer les deux fait régresser LS19 de 3 à 2 face à U94 tandis que LS20 passe de 3 à 4, malgré le total inchangé de 86. Les six jeux terminés restent les mêmes.
 
 La suppression `course` conserve toutes les actions. Avec `estimate` retiré, un parcours change et le coût total augmente de six gestes, à score identique. [Prévisions et erreurs](evidence/U96-all-forecasts.json.gz), [état des plans](evidence/U96-all-plans.json.gz), [essais de restauration](evidence/U96-trials.json.gz).
+
+### U99c · Les effets se prédisent mieux, le nombre de niveaux reste stable
+
+[Comparaison à code identique](evidence/U99-base-results.json.gz) au commit `9d1a74b05`, [prévisions](evidence/U99-base-forecasts.json.gz), [simulations](evidence/U99-base-plans.json.gz) et [audit des cas](evidence/U99-base-reasoning.json.gz). Les 19 099 gestes ont été rejoués. Dans les deux bras, huit jeux terminés et 95 niveaux sur 931. Les parcours modifiés sont LF52, TICT, REWI, TRCP, SS16, RSRV et PRSM. Le pilote dépense 15 gestes de moins sur TICT, 12 de plus sur RSRV. Il passe de 9 551 à 9 548 gestes et de 910,511 à 983,133 secondes de processeur. Les demandes d'annulation passent de 77 à 84 avec six resets dans les deux bras et respectivement 78 et 85 restaurations exactes.
+
+Sur 119 jeux une expression locale produit une hypothèse évaluable. Le pilote en tient compte dans ses prévisions sur 71 jeux. Il révise 757 réponses dont 490 corrections et 267 erreurs nouvelles. Les avis portant sur une composition de deux tests en expliquent 389, avec un solde de +81. Les soldes par jeu donnent 44 hausses et 21 baisses dont SS11 (−10). Le score quadratique cumulé passe de 1 857,23 à 1 803,13 sur les 8 550 questions évaluables. Le changement de niveau en masque 83 autres. Sur 265 cas, la pondération déplace aussi le sens de la préférence de décision. La modification d'une préférence ne garantit aucun changement du geste.
+
+| Jeux | Questions | Prévision initiale correcte | Expression seule correcte | Arbitrage correct | Solde de l'arbitrage |
+|---|---:|---:|---:|---:|---:|
+| 50 démontrés | 2 462 | 1 677 | 1 869 | 1 729 | +52 |
+| 88 autres | 6 088 | 3 767 | 4 014 | 3 938 | +171 |
+
+Le bénéfice prédictif s'étend aux jeux hors démonstration. La règle locale réussit plus de classifications sur les actions de l'élève que la règle arbitrée. La tendance s'inverse sur les interventions de contrôle des professeurs en U99a. Une règle apprise pour une population peut être mal adaptée à une autre. Le retrait de l'arbitrage pendant la décision reste à mesurer séparément.
