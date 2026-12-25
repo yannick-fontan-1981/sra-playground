@@ -3513,3 +3513,18 @@ Le niveau 2 de VC33 est l'unique contribution dans les deux calculs, donc **un s
 | Relations et comparaison U90b | 6 | 82 | 8 943 | 617,1 | 77 | 6 |
 
 Le parcours diffère dans 65 univers. **Les seuls niveaux supplémentaires sont le troisième et le quatrième d'AS66.** Aucune perte de niveau. Le cinquième reste bloqué. La comparaison rétrospective des positions porte sur les mêmes 6 770 réponses lisibles de U90b. La géométrie se trompe 1 175 fois, la règle des autres jeux 953 fois et sa révision locale 598 fois. On garde les 1 455 réponses indécidables à part. Sur 4 758 commandes accompagnées d'une comparaison, 2 108 reçoivent une contribution non nulle. Les prévisions de placement par support restent consultatives. Les retraits du vote et des données d'apprentissage doivent encore établir la contribution des différents mécanismes au gain.
+
+### U94a · Comment expliquer une translation plus longue que prévu ?
+
+La description humaine de LS20 suggère d'expliquer séparément le déplacement commandé et une impulsion. Le [modèle](../../src/gsa/factors/drift.mjs) soustrait la translation attendue du déplacement obtenu par des parties solidaires. Il recherche une limite visible dont la normale explique le mouvement additionnel. Il confronte la distance constante à plusieurs conditions de passage selon la part libre de l'empreinte. Les désaccords éliminent des hypothèses. La distance seule requiert une répétition quand aucune hypothèse de support n'explique la première rencontre.
+
+[Expérience](../../scripts/unified/teach-drift.mjs) et [résultats par situation](evidence/U94-drift.json.gz) sur les 50 démonstrations. Une alternative est jugée depuis la même observation, puis écartée de l'apprentissage. Le pilote hors ligne reçoit à chaque étape seulement l'effet de la commande de la démonstration. Sur 530 rencontres candidates, la règle ou ses témoins interviennent 36 fois.
+
+| Commandes | Cas | Mouvement simple correct | Distance fixe correcte | Transfert dès le premier indice correct | Transfert conditionnel correct |
+|---|---:|---:|---:|---:|---:|
+| Démonstration | 22 | 1 | 0 | 20 | 21 |
+| Alternatives | 14 | 0 | 0 | 13 | 13 |
+
+Le transfert conditionnel émet **34 prévisions de poussée, dont 33 exactes**, toutes dans LS20. Dans les deux autres situations, sur ETAG, le premier exemple n'avait pas de support reconnu. Le mécanisme garde cette observation et laisse la prévision ordinaire s'appliquer. Une des deux réponses est ainsi correcte. Cette correction provient de l'analyse des erreurs. Le résultat reste exploratoire pour la généralisation.
+
+Les mêmes 36 témoins ont été retrouvés avec les mêmes décisions et verdicts après rotation, renommage de la palette et changement d'échelle. Le nombre total de rencontres candidates tombe à 523 pour chacune des deux transformations. On ne conclut ni à une perception intégralement invariante ni à un transfert positif entre jeux. Relecture avec `node scripts/unified/teach-drift.mjs --show`. Pour recalculer, fournir à la place de l'option le répertoire de démonstrations et d'essais contrastés.
