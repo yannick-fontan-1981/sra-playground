@@ -3165,3 +3165,45 @@ Les témoins physiques apprennent uniquement des répétitions observées, celui
 Le retrait de la procédure d'ordre U80d coupait aussi le dernier témoignage utilisé pour chercher le destinataire d'un transfert. L'interaction observée mélangeait donc une dépendance de câblage avec le raisonnement sur les préconditions. Une observation appartient désormais à l'épisode. Elle donne à tous les consommateurs le geste public, ses deux images, leurs différences intérieures et marginales, les déplacements compatibles et l'effet. L'ordre et le transfert y accèdent indépendamment. Un changement de segmentation peut modifier les correspondances inférées. La mesure à partir de l'image visible reste alors disponible séparément.
 
 Le même enregistrement sert à la révision des effets, à la calibration, à la projection et au raisonnement sur l'ordre. Un retour, un changement de niveau ou une discontinuité empêche de prendre une ancienne commande pour le geste précédent. Les tests vérifient notamment le cas d'un destinataire possible sans chargement de la procédure d'ordre, puis le retour. Les prises de décision anciennes restent comparables par rejeu. La nouvelle mesure des quatre configurations emploiera la version de cette étape, sans les projections supplémentaires. 884 tests, continuité et types réussis.
+
+### U80b · Registre des retraits sur les 138 jeux
+
+**[Mesure complète](evidence/U80-register.json.gz)**. La référence et 34 retraits couvrent 4 830 parcours et 301 970 gestes contrôlés par rejeu natif. Les traces identiques sont conservées une fois, soit 1 140 suites distinctes. À la différence des retraits de procédures, on conserve ici la production de candidats et on remplace seulement les jugements appris par des votes neutres. Les retraits ont été joués sur la révision U80a. La référence reproduit toutes les suites de U79r.
+
+Chaque ligne mesure l'effet d'ajouter la leçon dans le système où toutes les autres sont déjà présentes. « Comparables » compte les jeux avec contraste pour l'évaluation hors groupe de la leçon. L'aire est celle du classement sur ces jeux. « Modifiés » compte les parcours autonomes modifiés sur 138. Les colonnes 50 et 88 comptent les niveaux nets, d'abord dans le premier corpus avec exclusion du groupe testé, puis en dehors de ce corpus. Un multiplicateur indique plusieurs niveaux d'écart. Les jeux extérieurs sont connus du projet et ne constituent pas 88 découvertes inédites.
+
+| Jugement | Comparables | Aire | Modifiés | 50 | 88 | Niveaux gagnés | Niveaux perdus |
+|---|---:|---:|---:|---:|---:|---|---|
+| roles.translated | 27 | 0,801 | 93 | +1 | +2 | REGN ETAG GRAV×2 POLA SNAR | AS66×2 SELE |
+| roles.addressed | 35 | 0,528 | 102 | +3 | +3 | GLOB×4 AMZE RECR RLAI×4 | GORI UPST ONDE CATR |
+| roles.approached | 26 | 0,641 | 45 | +1 | +1 | FITE×2 AS66 | SWCH |
+| roles.reached | 40 | 0,640 | 106 | +5 | 0 | LP85 LS20 GLOB×3 THER AMZE | SWCH FITE |
+| roles.responded | 50 | 0,631 | 107 | +1 | +7 | REGN CONN×3 ETAG THER×2 AMZE RECR | POLA |
+| methods.family | 29 | 0,812 | 66 | -1 | +1 | POLA RECR | CD82 SELE |
+| sites.point | 21 | 0,572 | 45 | +6 | +10 | CONN GLOB×6 DICO×2 THER×2 RLAI×5 | – |
+| sites.shift | 38 | 0,628 | 43 | +6 | +4 | LF52 GLOB×5 POLA THER×2 AMZE | – |
+| sites.source | 23 | 0,692 | 28 | +1 | +2 | LF52 THER×2 | – |
+| sites.destination | 23 | 0,574 | 28 | +1 | +2 | LF52 THER×2 | – |
+| purposes.visit | 40 | 0,586 | 27 | +3 | +4 | CONN×3 GLOB×3 AMZE | – |
+| purposes.finish | 30 | 0,587 | 27 | +3 | +4 | CONN×3 GLOB×3 AMZE | – |
+| purposes.activate | 6 | 0,604 | 0 | 0 | 0 | – | – |
+| precedence.enabled | 44 | 0,745 | 37 | 0 | +3 | POLA THER×2 | – |
+| precedence.progress | 50 | 0,571 | 0 | 0 | 0 | – | – |
+| precedence.retracted | 43 | 0,562 | 0 | 0 | 0 | – | – |
+| precedence.choice | 50 | 0,718 | 32 | 0 | +1 | POLA | – |
+| delivery.delivery | 9 | 0,775 | 0 | 0 | 0 | – | – |
+| delivery.receiver | 9 | 0,687 | 0 | 0 | 0 | – | – |
+| delivery.release | 4 | 0,380 | 0 | 0 | 0 | – | – |
+| delivery.transport | 4 | 0,738 | 0 | 0 | 0 | – | – |
+| rewrite.effect | 26 | 0,631 | 22 | 0 | +2 | THER×2 | – |
+| rewrite.insert | 26 | 0,675 | 0 | 0 | 0 | – | – |
+| rewrite.copy | 27 | 0,701 | 0 | 0 | 0 | – | – |
+| rewrite.remote | 26 | 0,591 | 0 | 0 | 0 | – | – |
+| rewrite.necessary | 9 | 0,786 | 40 | +2 | +2 | LF52 AS66 THER×2 | – |
+| rewrite.preferred | 22 | 0,619 | 0 | 0 | 0 | – | – |
+
+**Ce qui se transfère.** 15 leçons ont un effet marginal net positif. Le choix de la famille d'actions déplace quatre résultats et son bilan net est nul. 11 retraits ne changent aucun geste, ce qui laisse ouverte une influence sur les seules hypothèses, la qualité des prévisions ou une possible redondance. L'aire d'une leçon ne prédit pas à elle seule sa contribution. Ainsi, les quatre jugements appris sur le transfert de matière sont sans effet sur les commandes alors que le retrait de la procédure de transfert modifie les résultats. Sur LS20, reconnaître l'objet finalement atteint change d'un niveau le résultat. Aucune conclusion sur l'ensemble de la modélisation de ce jeu ne s'en déduit.
+
+Les effets marginaux ne s'additionnent pas. Sur les 88 autres jeux, l'ensemble des jugements sur les lieux apporte 10 niveaux nets et les jugements sur les rôles en apportent 6 dans deux retraits différents. Toutes leçons confondues, l'écart net est de 9. Sur les 138 jeux, les 27 leçons ensemble apportent 27 niveaux et en coûtent 7. Tester en priorité la décision de renoncer à un rôle mal prédit, les groupes de retraits aux effets identiques et l'apprentissage d'une condition avant de répéter une intervention.
+
+Vérification par `reuse-audit.mjs docs/unified/evidence/U80-register.json.gz --show`. Ajouter le nom d'une leçon ou le code d'un jeu pour accéder au détail. Le registre associe chaque retrait aux preuves de rejeu, aux coûts, aux prévisions, aux modèles évalués et aux changements de parcours.
