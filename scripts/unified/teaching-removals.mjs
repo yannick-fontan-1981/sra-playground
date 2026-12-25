@@ -38,7 +38,7 @@ export function combine(terms,method='omit'){
 const newer=['recurrence','pair','mobility','relationship','judges','autonomy','credence',
   'orientation','discrimination','contacts','effects','partners','layout','transport'];
 function baseline(name){
-  const parsed=/^factoredneutral(all|early|recent|means)at(landmarks|permutation|centres|context)$/.exec(name);
+  const parsed=/^factoredneutral(all|early|recent|means)at(landmarks|permutation|centres|context|revision)$/.exec(name);
   if(!parsed)return;
   return {epoch:parsed[1],pilot:'factored'+parsed[2]};
 }

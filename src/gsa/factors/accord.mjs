@@ -15,7 +15,7 @@ import {candidates,inspect,cues,predicates} from './instruments.mjs';
 import {checkTree,predict} from './induction.mjs';
 import {Quantity} from './quantity.mjs';
 import {potential} from './supplies.mjs';
-import {alternatives,hasRange,onward} from './search.mjs';
+import {alternatives,hasRange,onward,reconsider} from './search.mjs';
 import {motionModels} from './supports.mjs';
 
 const address=v=>key(v.display.p)+'/'+key(v.target.p);
@@ -224,19 +224,28 @@ export class Accord{
     return this.offers={list,groups};
   }
 
+  // Evidence for a satisfied condition and evidence for the mechanism
+  // that established it have independent lifetimes. Ask about the goal
+  // only while the current observation still supports the comparison.
+  satisfaction(v){
+    if(!v.alike)return;
+    const proof=this.reached.get(address(v));
+    if(proof?.match&&(proof.match!==identity(v.display)||proof.match!==identity(v.target)))return;
+    return proof;
+  }
   offer(e,raw,menu,left,original,plans,field){
     const s=field?.scene??raw,bodies=field?.bodies??original;
     const {list,groups:direct}=this.prepare(raw,original,s,e.surface,field?.live);
     const groups=field?.groups()??direct;
     if(!list.length||!this.laws.memory.size||!groups.length||!menu.some(move))return;
-    const satisfied=list.filter(v=>v.alike&&this.reached.has(address(v)));
+    const satisfied=list.filter(v=>this.satisfaction(v));
     const objectives=satisfied.length?satisfied:list;
     const proposals=[],projected=new Map();
     for(const [law,rule]of this.laws.memory){
       if(!law.startsWith('contact/')||rule.mode==='paint')continue;
       const prior=this.certified.has(law);
       for(const v of objectives){
-        if(v.alike&&!this.reached.has(address(v)))continue;
+        if(v.alike&&!this.satisfaction(v))continue;
         if(!prior&&!this.held.has(address(v)))continue;
         for(const group of groups){
           const cells=possibilities(s,group,law,v,this.anchors,this.catalog,this.laws,this.options);
@@ -268,6 +277,8 @@ export class Accord{
           if(prior)best.utility+=.45+evidence(this.certified.get(law),profile(v,s,this.retain))*.2;
           if(v.uncertain)best.utility-=.07;
           if(satisfied.length)best.utility+=.6;
+          const condition=this.satisfaction(v);
+          if(condition?.match)best.calculation.observed=condition;
           best.calculation.beneficiary=prior;
           best.calculation.support=rule.samples;
           best.calculation.rejections=rule.rejected;
@@ -325,8 +336,9 @@ export class Accord{
       const granted=[];
       for(const v of list){
         if(!v.alike)continue;
-        const evidence=this.reached.get(address(v));
-        if(!evidence)continue;
+        const evidence=this.satisfaction(v);
+        // Entering successfully cannot certify an unobserved cause.
+        if(!evidence?.law)continue;
         const q=centerOf(s,v.target);
         const near=c.p?contains(v.target.bbox,c.p):move(c.d)&&groups.some(g=>
           taxicab(at(g.center,unit[c.d],g.rate*g.sign[+!!unit[c.d][1]]),q)<=g.rate/2);
@@ -354,6 +366,7 @@ export class Accord{
     if(!this.options.noAperture)e.surface?.measure(n);
     const affected=inspect(n,readings(n),this.options.recruit&&!this.options.noConserve),learned=[];
     const carried=new Set();
+    let attained;
     for(const v of list){
       // The display must actually change. Its agreement with an
       // occluded requirement remains conditional on that requirement.
@@ -364,7 +377,17 @@ export class Accord{
       const next={...v,display:x.after,alike:x.acquired};
       this.held.set(k,next);
       if(!x.acquired)this.reached.delete(k);
-      if(causes.length!==1)continue;
+      if(causes.length!==1){
+        if(this.options.attainment&&x.acquired&&!v.alike){
+          const intention=p.plan.calculation;
+          if(intention?.id===k&&intention.want===identity(x.after)){
+            attained={ref,id:k,match:identity(x.after),conditional:!observed,
+              ...!observed&&{references:v.recalled.refs}};
+            this.reached.set(k,attained);
+          }
+        }
+        continue;
+      }
       const r=causes[0];
       const relation=kind(v,r),law=pulse(r.role+'/'+relation,r.item.structure);
       const mark=law+'@'+key(x.was.p)+'/'+x.was.identity;
@@ -391,7 +414,8 @@ export class Accord{
       const p1=destination(p.plan.group,event.delta);
       const ok=p1&&key(p1)===key(forecast.next);
       if(ok&&figureAt(n,p.plan.slot).some(t=>forecast.expected.includes(identity(t))))
-        this.previous={ref,id:forecast.id,next:p.plan.route[1],target:forecast.want};
+        this.previous={ref,id:forecast.id,next:p.plan.route[1],target:forecast.want,
+          ...this.options.resimulate&&{tail:p.plan.route.slice(1)}};
     }
     if(forecast?.contact){
       const result=learned.find(x=>x.law===forecast.contact&&x.id===forecast.id);
@@ -406,7 +430,7 @@ export class Accord{
         this.denied.add(forecast.contact+'@'+key(forecast.p));
       }
     }
-    return learned.length||consumption||push.length?{...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
+    return attained||learned.length||consumption||push.length?{...attained&&{attained},...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
   }
 }
 
@@ -586,6 +610,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     if(budget){
       amount=state.amount-1;
       const candidate=refills.get(key(p));
+      if(options.strictBoundary&&candidate&&!(used&(1<<candidate.index))&&state.amount===1)return;
       if(candidate&&!(used&(1<<candidate.index))){
         used|=1<<candidate.index;
         amount=budget.capacity;
@@ -594,7 +619,13 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     }
     const hits=state.hits+Number(!!marker);
     const urgent=!options.noMargin&&!!deposit&&state.amount===1;
-    return {state:{p:edge.state,time,x,hits,used,amount,rushed:state.rushed||urgent},risk:edge.risk+(urgent ? 4 : deposit ? .3 : 0),p,marker,choices,unseen,method,related,deposit,push};
+    // A consumable spent before trying an unexplained interaction is
+    // unavailable if that interaction has to be repeated. Price one
+    // possible departure and return. Never prohibit the reverse order.
+    const exposed=!!(options.flexible&&unseen&&state.used&&!state.hits);
+    const risk=edge.risk+(urgent ? 4 : deposit ? .3 : 0)+(exposed?2:0);
+    return {state:{p:edge.state,time,x,hits,used,amount,rushed:state.rushed||urgent},risk,exposed,
+      p,marker,choices,unseen,method,related,deposit,push};
   };
   // An intermediate satisfaction may leave an impossible continuation.
   // Check the remaining range by projecting ordinary movement from there
@@ -643,6 +674,13 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     else if(fast){run=search();run.expanded+=more.expanded}
     else run.expanded=more.expanded;
   }
+  const past=e.accord.previous;
+  let check;
+  if(past?.tail&&past.id===address(v)&&past.target===want){
+    const commands=past.tail.map(d=>({d}));
+    const trial=reconsider(run,start,operations,goals[0],commands,{...cost,key:t=>t.d});
+    check={...trial,ref:past.ref};
+  }
   const take=i=>run.paths.find(x=>x.goal.i===i);
   const stepwise=e.surface?.active&&!options.noPreferAction;
   const short=take(2);
@@ -660,7 +698,9 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
   if(v.alike&&act)return;
   const projection=first.state.p;
   const subject=site(s,v.display),required=site(s,v.target);
-  const calculation={id:address(v),...run.guided&&{guided:true},ref:rule.last,display:v.display.p,target:v.target.p,
+  const calculation={id:address(v),...check&&{check},...chosen.verifiedPrefix&&{reused:true},
+    ...trace.some(t=>t.exposed)&&{exposure:trace.findIndex(t=>t.exposed)+1},
+    ...run.guided&&{guided:true},ref:rule.last,display:v.display.p,target:v.target.p,
     ...changing.length&&{orbits:changing.map(x=>({law:x.item,locations:x.rhythm.locations,
       ref:x.rhythm.ref,support:x.rhythm.support,hidden:x.rhythm.hidden}))},
     ...reserve&&{further:v.further,exits,remaining:trace.at(-1).state.amount,spent:trace.at(-1).state.used},
@@ -689,6 +729,11 @@ export function bindTransformation(plan,graph,ask,e){
   if(!r)return;
   const display=graph.node('comparison','display',{bounds:v.display.bbox});
   const target=graph.node('reference','site',{bounds:v.target.bbox});
+  if(r.observed){
+    const status=graph.node('agreement','satisfaction',r.observed);
+    graph.link(display,'correspondence',target,r.observed.conditional?'memory':'observation');
+    graph.link(display,'dependence',status);
+  }
   let appearance;
   if(r.station){
     const station=graph.node('stimulus','station',{p:r.station});

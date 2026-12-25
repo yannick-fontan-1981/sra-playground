@@ -83,6 +83,59 @@ export function alternatives(initial,operators,goals,{identify,remaining,limit=1
   return {paths:paths.map(({goal,value,next})=>({goal,value,path:trace(next)})),
     expanded:Math.min(limit,expanded),evaluated,cut:expanded>limit};
 }
+// A bounded search is not guaranteed to find its own previous solution.
+// Treat a suffix as one more candidate, under the CURRENT operators and
+// goals. No credit for an old value, result or state is carried over.
+export function reconsider(run,initial,operators,goal,commands,{remaining,avoid,key=t=>t}={}){
+  const check={attempted:0,selected:false};
+  if(!commands?.length||goal.holds(initial))return check;
+  const by=new Map();
+  for(const op of operators){
+    const name=key(op.command);
+    if(!by.has(name))by.set(name,[]);
+    by.get(name).push(op);
+  }
+  let state=initial,cost=0,risk=0;
+  const path=[];
+  for(const command of commands){
+    let edge,op;
+    for(const item of by.get(key(command))??[]){
+      if(!path.length&&avoid?.(item))continue;
+      check.attempted++;
+      const next=item.project(state);
+      if(!next)continue;
+      // A command may have distinct phase-dependent projections.
+      // Two available responses make this continuation ambiguous.
+      if(edge)return check;
+      op=item;
+      edge=next;
+    }
+    if(!edge)return check;
+    cost+=edge.cost??1;
+    risk+=edge.risk??0;
+    if(cost>remaining||!Number.isFinite(cost+risk))return check;
+    path.push({command:op.command,edge});
+    state=edge.state;
+    if(!goal.holds(state,edge))continue;
+    const value=goal.worth(state,edge)-goal.charge(cost,risk);
+    if(!Number.isFinite(value))return check;
+    const index=run.paths.findIndex(t=>t.goal===goal);
+    const proposed=run.paths[index];
+    check.value=value;
+    if(proposed){
+      check.previous=proposed.value;
+      if(!(value>proposed.value+1e-10))return check;
+    }
+    const choice={goal,value,path,verifiedPrefix:true};
+    if(proposed)run.paths[index]=choice;
+    else run.paths.push(choice);
+    run.paths.sort((a,b)=>b.value-a.value);
+    check.selected=true;
+    return check;
+  }
+  return check;
+}
+
 // Spatial shortlist. In the event of a tie preserve the exact order of
 // the unindexed goals. The original predicate still has the last word.
 export function atSites(goals,count){
