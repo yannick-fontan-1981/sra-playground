@@ -3666,3 +3666,21 @@ Si des exigences analogues subsistent ailleurs, la [recherche](../../src/gsa/fac
 Le premier prototype privait LS19 d'une partie de son mobile et retombait à un niveau. Le passage pendant lequel le code a changé a été écarté. Un [contre-exemple de continuité](../../tests/unified/meeting.test.mjs) couvre la correction. Le nouveau contrôle de 20 univers donne 35 niveaux sur 147, deux jeux terminés, 2 811 gestes rejoués. LS19 conserve ses sept niveaux, LS20 passe de quatre à six. Les actions payées pour les deux niveaux supplémentaires sont 55 puis 99. Les suites finales anticipées et suivies sans valeur manquante portent sur onze puis vingt-deux gestes.
 
 Sur LS20, 120 contacts mobiles apparaissent dans les plans révisés. Seuls les quatorze annoncés pour l'intervention immédiatement exécutée comptent comme tests directs. Les quatorze arrivées et les quatorze effets prédits sont vérifiés. Une première arrivée sans crédit et avec une autre exigence visible est aussi vérifiée. Ces résultats ne prouvent pas l'indépendance de la commande dans tous les contextes. Les retraits individuels, les variantes et le panel entier sont nécessaires pour déterminer la portée de ce progrès.
+
+### U98a · Quel contenu réapparaîtrait à cet endroit ?
+
+L'analyse des professeurs qui conservent une carte ou un état sous une occultation suggère de séparer l'observation présente de la dernière valeur connue. La [mémoire expérimentale](../../src/gsa/factors/surface.mjs) traite comme écran possible le matériau le plus fréquent de la première vue, s'il est unique et couvre au moins un tiers de l'image. Quand ce matériau recouvre une position déjà vue, la mémoire conserve le moment dans lequel son autre valeur a été observée. Une position encore inconnue ne reçoit aucun souvenir. Ce critère inclut des déplacements d'objets et des transformations réelles. Il ne suffit pas à diagnostiquer un brouillard.
+
+[Expérience](../../scripts/unified/teach-surfaces.mjs) sur les [50 séquences et leurs alternatives](evidence/U98-surfaces.json.gz). Chaque question est conditionnelle à la réapparition d'une matière différente de l'écran. Sur les gestes alternatifs, seulement 109 295 des 2 788 384 questions portant sur un pixel reçoivent une réponse. Les 1 482 interventions concernées couvrent 43 jeux. Les pixels d'un même changement sont dépendants.
+
+| Source de la prédiction | Démonstrations sur 166 198 | Alternatives sur 109 295 |
+|---|---:|---:|
+| Matière la plus commune dans la carte mémorisée | 73 651 | 48 877 |
+| Voisin visible le plus proche ou matière commune en cas d'ambiguïté | 70 286 | 41 731 |
+| Dernier contenu au même endroit | 116 074 | 88 248 |
+| Arbitrage d'après les succès et échecs des instants précédents | 119 592 | 88 350 |
+| Sélecteur appris sur les autres groupes de jeux | 115 758 | 87 992 |
+
+La mémoire par position l'emporte sur le voisinage dans 37 jeux, perd dans six (HOLE, S5I5, AR25, CN04, RE86 et SU15). Elle gagne sur 993 interventions et perd sur 320. L'arbitrage local améliore le total des alternatives de 102 pixels, avec une baisse dans sept jeux. Le sélecteur appris corrige 70 pixels et dégrade 326 autres au bilan des interventions. Il dégrade FUIT, GABA et GARE sans gain net par univers. Seules les réponses aux gestes du parcours d'entraînement entrent dans l'induction, avec un poids égal par donneur et retrait du groupe destinataire. Le sélecteur appris reste hors du chemin de décision.
+
+Le quart de tour avec recoloration préserve exactement les mesures des 50 univers. Sous doublement supplémentaire, les résultats de la mémoire par position sont multipliés par quatre. La concurrence entre les plus proches voisins peut changer et l'arbitrage local tombe à 352 787 sur 437 180, contre 352 992 pour le rappel direct. Il ne s'agit ni de nouveaux exemples indépendants ni de gains de niveaux. Reproduction avec `node scripts/unified/teach-surfaces.mjs <dossier des traces>`, puis vérification des empreintes, des trois vues et des apprentissages avec `--show`.
