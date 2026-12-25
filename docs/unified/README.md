@@ -2887,3 +2887,33 @@ L'[avis](../../src/gsa/factors/purposes.mjs) exige deux estimations favorables, 
 | CONN | 7 | 22 | 0 | 0 |
 
 Une régression sur les 30 essais transformés, CONN en réflexion verticale de 2 à 0. Les transformations de GLOB qui progressent préservent toutes deux l'orientation. Le développement se poursuit sur le chemin expérimental `factoredpurpose`. La robustesse et les résultats du moteur historique restent des critères de remplacement.
+
+### U73 · Retirer la préparation pour apprendre ce qu'elle rend possible
+
+[Comparaisons publiques et arbres appris](evidence/U73-precedence.json.gz) · [138 paires natives](evidence/U73-results.json.gz) · [contrôles, transformations et prévisions](evidence/U73-plans.json.gz)
+
+**Distillation hors évaluation.** Dans une démonstration X → A → Y → B, quelle conséquence aurait B depuis X ? On rejoue depuis l'ouverture de chaque univers. On ne traverse aucune frontière de niveau pour construire une paire. La commande B doit déjà figurer au menu en X. Sur les 8 444 commandes des 50 professeurs, 8 098 paires admissibles. Les 3 674 répétitions de la même commande partagent leur témoin avec A. Les 4 424 autres font chacune l'objet d'une intervention. On vérifie l'image, le menu, le statut, le niveau, puis le retour au point de départ et la suite de la démonstration. Un seul B sans A termine directement le niveau (EVAS). Il faut reconstruire le préfixe de 21 gestes. Total de 17 312 commandes dont 4 423 annulations expérimentales, en plus des contrôles déjà présents dans les démonstrations. Un second passage indépendant sur BP35 et G50T donne la même empreinte pour chaque série.
+
+Sur les **4 424 commandes distinctes**, 198 crédits immédiats exigent A dans cette comparaison, 717 réponses visibles disparaissent sans A. Dans 681 autres cas, B seul change uniquement la périphérie et B après A change aussi le centre. Cet indice est plus faible. Il peut s'agir d'un compteur ou de l'effacement d'une marque. 27 essais sans préparation conduisent à un échec public. Une dépendance locale n'établit ni la nécessité d'un trajet complet ni l'identité de l'état latent.
+
+**Apprentissage.** 1 729 paires retenues avec les répétitions, dont 1 708 avec choix comparable. L'image après B n'intervient que dans les étiquettes. Pour chaque groupe U28 on retire le groupe entier des donneurs. Le processus de décision ne reçoit que les arbres anonymes sur les relations entre le geste, la transformation et les candidats. Même épreuve sur chaque jeu retiré, puis moyenne par jeu. Choix du second geste en tête avec partage des ex æquo sur les 50 jeux, 7,61 % au hasard, 18,51 % par simple chronologie, 20,15 % par contrastes (16 mieux, 10 moins bien). Aire sous la courbe de 0,7180 contre 0,7172. La discrimination d'un effet conditionnel atteint 0,7449 sur les 44 jeux qui offrent les deux classes. Le signal de victoire immédiate est faible (0,5713). Le classement porte sur les démonstrations, sans assimiler tous les autres gestes à des fautes.
+
+**Autonomie.** Dans `factoredorder`, une absence d'effet de B déjà constatée sur la même image et avec le même menu permet de tester B après A. La mémoire d'un instrument récompensé exige en plus un crédit local. Le premier geste après restauration n'hérite pas d'une préparation interrompue. Seul le rôle d'une opération ou d'une forme actuellement unique peut être rappelé entre niveaux. Sur 224 attentes confrontées, 132 réponses visibles et 92 absences, 127 prévisions correctes et 97 contredites. 150 décisions retenues avec un poids non nul dans 56 jeux. 38 trajectoires changent. Le bras sans ordre reproduit les 138 trajectoires U72.
+
+| Comparaison native | Jeux finis | Niveaux | Gestes | Annulations | CPU instrumenté |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sans séquence | 4 | 60 | 8 617 | 44 | 582 s |
+| Avec séquence | 4 | 61 | 8 617 | 45 | 600 s |
+
+Aucune perte de niveau. Les 50 premiers restent à 3 jeux et 31/330. POLA, hors des 50, passe de 0 à 1. Au geste 5, l'agent retente après un clic la direction qui était restée sans effet au geste 3. FITE, TRIA et GLOB économisent deux gestes chacun. 2 709 prévisions de victoire, 243 vérifiées, 1 061 réfutées et 1 405 abandonnées. Cinq confirmations de plus sur GLOB, toutes à un geste, pour onze erreurs. Aucune prévision de victoire sur POLA.
+
+| Contraste appris | Rappel local | POLA | GLOB | FITE | TRIA |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Chronologie | Non | 0 | 2 | 4 | 1 |
+| Comparaison | Non | 1 | 1 | 4 | 1 |
+| Chronologie | Oui | 0 | 6 | 4 | 1 |
+| Comparaison | Oui | 1 | 6 | 4 | 1 |
+
+Dans ce tableau, l'avis de possibilité et le témoin local restent actifs. Seul l'arbre de choix est réappris sur toutes les paires dans le contrôle chronologique. POLA gagne par l'effet du contraste. Sur GLOB, interaction de +1 niveau parce que le rappel compense une interférence. Le socle U72 gagnait déjà ce jeu. L'avis sans exigence de témoin descend de 25 à 20 niveaux sur les 12 jeux de développement. Sur les dix transformations, POLA gagne le premier niveau dans six vues (quart de tour horaire, combinaison, miroir, palette, décalage et transposition) contre zéro. GLOB reste à 29 niveaux et 3 résolutions, sans perte par vue.
+
+**Reprise.** Après `distill-records.mjs`, exécuter `scripts/unified/precedence-probes.mjs <dossier> <part> <nombre>`, puis `teach-precedence.mjs` avec les mêmes arguments et enfin `teach-precedence.mjs <dossier> fit`. Les preuves incluent 26 408 gestes autonomes rejoués sur tous les bras. 811 tests, continuité et vérification des types passent. Suite prioritaire, permettre au même moteur de choisir et de payer une comparaison, de distinguer une annulation de marque d'une transformation et de vérifier le transport d'un objet.
