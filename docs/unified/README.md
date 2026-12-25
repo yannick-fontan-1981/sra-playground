@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96 et **93 sur 931 pour U97**. Les huit configurations terminent six jeux. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
+**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96, 93 pour U97 et **95 sur 931 pour U98**. U98 termine huit jeux, les huit versions précédentes en terminent six. Sur les 50 jeux démontrés, l'élève en termine sept et franchit 63 niveaux sur 330. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
 
 ## Où s'arrête le programme initial
 
@@ -3729,3 +3729,21 @@ L'essai isolé des derniers niveaux réutilisait des souvenirs du pilote des niv
 Après correction, l'essai depuis la première image sur les mêmes 20 jeux que U97b atteint 37 niveaux sur 147, quatre jeux complets et 2 776 gestes vérifiés. Les deux nouvelles réussites complètes sont LS19 en 342 gestes et LS20 en 411. AS66 conserve ses quatre niveaux avec 28 gestes de moins. Les 17 autres parcours sont identiques. Pour les deux derniers niveaux, les suites finales de 15 et 14 gestes proposées avant l'arrivée sont suivies sans opération symbolique manquante. Sur les quinze niveaux des deux jeux, une arrivée annoncée reste réfutée. Les seize contacts mobiles prévus pour le geste immédiatement exécuté ont eu l'effet annoncé.
 
 Le rejeu complémentaire de 753 gestes retrouve les références de 521 points utilisés dans 99 décisions. Il retrouve aussi 19 mises à jour portant sur des objectifs rappelés, dont 14 conditionnelles. Les 53 prévisions de découverte offrent 30 confirmations et 23 réfutations. La détection d'une couverture possible dans cinq jeux, l'exploration dans trois et le recours à une exigence rappelée dans deux sont des observations distinctes. Les deux progrès concernent une seule famille déjà examinée par le concepteur. Contrôler les retraits et le panel entier avant d'en déduire une généralisation.
+
+### U98c · Vérification de la carte commune sur les 138 jeux
+
+[Deux bras de même version](evidence/U98-base-results.json.gz) au commit `5c2c5c0d9`, [prévisions](evidence/U98-base-forecasts.json.gz), [simulations](evidence/U98-base-plans.json.gz) et [contrôle indépendant de la provenance](evidence/U98-base-map.json.gz). Les 19 137 gestes ont été rejoués. Quatre parcours changent, dont AS66 de 170 à 142 gestes et CGWL toujours à 20. Les deux gains de niveau achèvent LS19 et LS20. Aucun niveau perdu.
+
+| Mesure | U97 | U98 |
+|---|---:|---:|
+| Jeux terminés et niveaux sur 931 | 6 et 93 | 8 et 95 |
+| Gestes | 9 586 | 9 551 |
+| Temps processeur du pilote en secondes | 784,197 | 826,090 |
+| Undo et reset | 83 et 6 | 77 et 6 |
+| Retours à l'état attendu | 84 | 78 |
+| Prévisions confirmées, réfutées, indécidables | 35 055, 12 254, 3 757 | 35 105, 12 193, 3 760 |
+| Suites gagnantes prévues avec variables déterminées | 13 | 15 |
+
+La couverture possible s'active dans 23 jeux. Les 54 tentatives de nouvelle vue sur quatre jeux en confirment 30 et en réfutent 24. Le troisième univers utilisant une référence rappelée, GARE, fournit quatre révisions conditionnelles supplémentaires, sans modification de la décision. Le contrôle de 833 gestes retrouve chaque référence annoncée. Les 99 décisions et les 521 points rappelés restent tous sur la même famille LS. Parmi les 614 reprises de simulation, 285 divergent. Les 15 suites finales vérifiées ne valent donc pas 15 plans complets trouvés dès l'ouverture.
+
+Le bilan sur les 50 univers démontrés atteint 7 jeux et 63 niveaux sur 330. Sur les 88 autres, RLAI reste le seul jeu terminé et le total reste à 32 sur 601. Le gain n'a donc pas encore de contrepartie en dehors de l'ensemble étudié.
