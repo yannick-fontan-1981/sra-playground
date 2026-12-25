@@ -67,13 +67,15 @@ export class Transactions{
     const requested=this.request;
     const rule=this.rule;
     if(!requested||!exact||host!=='reset'){
-      this.boundary();return;
+      const opening=this.initial;
+      this.boundary();this.initial=opening;return;
     }
     this.agenda=this.request=undefined;
     this.restored=true;this.rule=rule;this.counters.returned++;
   }
   returnTo(b,start,current){
     if(!this.request||!b.canReset||!start||this.restored||this.options.noReturn||this.options.noRecovery)return;
+    if(this.request.after!=null&&this.request.after!==current.frame_hash){this.request=undefined;return}
     if(this.request.length+1>b.left||start.hash===current.frame_hash)return;
     return {host:'reset',before:start,ref:current.observation_ref,
       question:'a projected route is available before this branch',
@@ -117,6 +119,7 @@ export class Transactions{
   }
   observe(p,n,credit,next){
     const action=p.plan.transaction,previous=this.agenda;
+    this.request=undefined;
     this.agenda=undefined;
     if(credit){
       if(action)this.counters.credited++;
@@ -145,10 +148,12 @@ export class Transactions{
     this.rule=rule;this.counters.learned++;
     // Any initial route must be constructible with the same law.
     // Use the public opening, not a fabricated snapshot of a past turn.
-    if(!this.options.noReturn&&this.initial&&next.canReset&&
+    // Feedback has no host capabilities. Decide may authorize a reset
+    // on the next observation, after charging it against the same budget.
+    if(!this.options.noReturn&&this.initial&&
        !this.solve(n,next.left)){
       const old=this.solve(this.initial,next.left-1);
-      if(old)this.request=old.plan.route;
+      if(old)this.request={length:old.plan.route.length,after:next.o.frame_hash};
     }
     return {learned:rule.schema.form,frame:rule.frame,return:this.request?.length};
   }

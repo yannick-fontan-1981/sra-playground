@@ -160,7 +160,18 @@ export function inspectPlans(folder){
   const rows=group.rows.map(row=>{
     const d=read(join(folder,row.code+'.json.gz')).receipt.unified.decisions;
     const {code,won,levels,view,hash}=row;
-    return {code,won,levels,view,hash,...audit(row,d),...experiments(row,d)};
+    const resets=[];
+    for(const [i,s] of row.steps.entries()){
+      if(s.action!=='reset')continue;
+      const first=row.steps.findIndex(t=>t.level===s.level);
+      const opening=first?row.steps[first-1].after:row.opening;
+      const receipt=d[i].modelReceipt;
+      if(receipt?.exact)assert(d[i].after.endsWith(':frame:'+d[i].restoration.expected));
+      resets.push({at:i,level:s.level,reason:d[i].restoration?.reason,
+        expected:d[i].restoration?.expected,actual:d[i].after,
+        exact:receipt?.exact,opening,after:s.after,returned:s.after===opening});
+    }
+    return {code,won,levels,view,hash,...audit(row,d),...experiments(row,d),...resets.length&&{resets}};
   });
   const total={};
   for(const r of rows)for(const [k,n] of Object.entries(r.counts))total[k]=(total[k]??0)+n;

@@ -65,3 +65,23 @@ test('a paid return must fit the remaining budget and preserve its premises',()=
   const b=restore();b.restore(false,'reset');assert(!b.rule);
   const c=restore();c.restore(true,'undo');assert(!c.rule);
 });
+test('post-action feedback can propose a restart, but only the next decision can authorize it',()=>{
+  const rows=words=>Array.from({length:4},(_,i)=>words.slice(i*5,(i+1)*5).map(v=>+(v==='occupied')));
+  const opening=sample(0,1,7),end=sample(5,7);
+  const initial={rows:rows(opening),observation:'start'};
+  const question={site:items[5],space:places,scene:{observation:'during'},
+    previous:{scene:initial,address:0,edits:[0,5],content:opening.map(x=>x==='occupied'?'B':'A')}};
+  const attempt=()=>{
+    const engine=new Transactions();engine.initial=initial;
+    const result=engine.observe({plan:{rewrite:{q:question}}},{rows:rows(end)},false,
+      {left:5,o:{frame_hash:'blocked'}});
+    assert.equal(result.return,4);
+    return engine;
+  };
+  const h=attempt(),state={frame_hash:'blocked'},start={hash:'initial'};
+  assert(!h.returnTo({left:5,canReset:false},start,state));
+  assert.equal(h.returnTo({left:5,canReset:true},start,state).host,'reset');
+  const other=attempt();
+  assert.equal(other.returnTo({left:5,canReset:true},start,{frame_hash:'unrelated'}),undefined);
+  assert.equal(other.request,undefined);
+});
