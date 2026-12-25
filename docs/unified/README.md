@@ -5106,3 +5106,21 @@ Les 120 parcours utilisent le même moteur et les mêmes groupes d'enseignement 
 | Diagonale inverse | 3 / 21 | 5 / 34 | 2 → 2 | [Deux jeux](evidence/U118v-anti-results.json.gz) · [Quatre jeux](evidence/U118w-anti-results.json.gz) · [Contrôle](evidence/U118v-anti-coupling.json.gz) |
 
 Avec les leçons, 57 des 60 variantes sont gagnées, soit 368 niveaux en 8 589 gestes. Les cinq jeux autres que RLAI sont gagnés dans les dix vues. Sans les leçons, 33 variantes sont gagnées, soit 238 niveaux en 4 832 gestes. DNOI, SERI et SYME restent rigoureusement identiques entre les deux conditions, commande par commande dans chaque vue. Les leçons ajoutent 42 niveaux sur SKBN, 70 sur SS02 et 21 sur RLAI, avec une perte de trois niveaux sur RLAI au demi-tour. Ces 60 variantes correspondent à six jeux choisis pour leur succès natif. Elles ne sont ni indépendantes ni des univers supplémentaires.
+
+### U119d · Les groupes de professeurs interchangeables ont-ils le même effet dans le jeu ?
+
+Les [33 expériences](evidence/U119d-donors.json.gz) de `197415f25` sur SS02 livrent des paquets tous différents au même élève. Les 11 722 gestes ont été rejoués et les arbres réappris à partir des sources retenues lors de la vérification. Les parties ont consommé 1 035,812 secondes de processeur cumulées hors vérification. La leçon de destination est la seule à fournir des paramètres appris. Les vingt donneurs sans réapparition restent présents dans toutes les conditions.
+
+| Parmi les sept donneurs montrant une réapparition | Parcours | Niveaux dans chaque parcours | Gestes par parcours |
+|---|---:|---:|---:|
+| Aucun | 1 | 1 / 8 | 59 |
+| Un seul à la fois | 7 | 1 / 8 | 59 |
+| Chaque paire | 21 | 8 / 8 | 450 |
+| DC22, G50T, KEYD et LS20 | 1 | 8 / 8 | 450 |
+| BP35, FUIT et KLOT | 1 | 8 / 8 | 450 |
+| Tous sauf LS20 | 1 | 8 / 8 | 450 |
+| Les sept | 1 | 8 / 8 | 450 |
+
+Les 25 parcours gagnants empruntent exactement la même suite de gestes que dans la condition à une seule leçon de U118c. L'indice de confiance initial de la destination varie entre 0,612 et 0,806. Les huit parcours en échec suivent eux aussi une même trajectoire. Il y a donc deux comportements distincts. Ces répétitions mesurent la robustesse au retrait de sources sur un seul univers.
+
+**Apport de LS20.** La démonstration comporte trois réapparitions suivies d'un franchissement et une sans franchissement. La retirer modifie l'arbre et fait passer l'indice de 0,735 à 0,806. La commande reste inchangée. Sa présence dans la formation est établie. Sa nécessité individuelle pour terminer SS02 est réfutée dans cette comparaison. Le changement de comportement entre un et deux donneurs s'interprète avec le seuil de réplication de U119c. Il ne prouve pas que deux démonstrations soient suffisantes en général.
