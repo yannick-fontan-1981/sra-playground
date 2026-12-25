@@ -36,20 +36,37 @@ export function equations(p,commands,m){
   for(const u of [actor,...objects,...aim])checkPoint(m,u);
   const [h,k]=pattern??[[0,0],[0,0]];
   if(pattern)assert(Math.abs(h[0])+Math.abs(h[1])===1);
+  const z=p.conditions,opened=[];
+  if(z){
+    assert(p.entry);
+    assert.deepEqual(z.mutable,m.cells.filter(t=>z.types.some(v=>v.before===t.code)).map(t=>t.source));
+    for(const point of [...(z.sites??[]),...(z.passages??[])])checkPoint(m,point);
+  }
+  const clear=(where,group)=>z?.sites?.every(point=>present(point,group)||z.acceptsActor&&!different(where,point));
   let pos=actor,group=objects,moved=0;
   for(const [i,c]of commands.entries()){
     assert(Number.isInteger(c)&&move(c));
     const v=unit[c],next=add(pos,v,stride);
     const origin=add(pos,rotate(h,v),stride);
     let end=add(pos,rotate(k,v),stride),relays=0;
-    const carries=present(origin,group);
+    const carries=present(origin,group),converted=[];
+    if(z){
+      if(present(next,z.mutable))assert(present(next,opened));
+      if(present(next,z.passages??[]))assert(clear(pos,group));
+    }
     if(carries){
       const step=[end[0]-origin[0],end[1]-origin[1]];
       if(p.entry&&different(origin,end)){
         while(present(end,group)){end=add(end,step,1);relays++}
       }
       assert(!present(end,group));
-      group=group.map(t=>different(t,origin)?t:end).sort(sorted);
+      if(z&&present(end,z.passages??[]))assert(clear(pos,group));
+      if(z&&present(end,z.mutable)&&!present(end,opened)){
+        const rule=z.types.find(t=>t.before===m.hit(end).code);
+        converted.push({p:end,expected:rule.after});
+        opened.push(end);
+        group=group.filter(t=>different(t,origin));
+      }else group=group.map(t=>different(t,origin)?t:end).sort(sorted);
       checkPoint(m,end);
       moved++;
     }
@@ -57,6 +74,13 @@ export function equations(p,commands,m){
     assert(!present(next,group));
     checkPoint(m,next);
     assert.deepEqual(future[i],[next,group]);
+    if(i===0&&z){
+      assert.deepEqual(z.converted,converted);
+      const remote=(z.passages??[]).filter(t=>different(t,next)&&!present(t,group));
+      assert.deepEqual(z.remote,remote.map(p=>({p,expected:clear(next,group)?z.now:z.old})));
+      const ambiguous=remote.length>0&&present(next,z.sites)&&z.sites.every(t=>present(t,group)||!different(t,next));
+      assert.deepEqual(z.rival,ambiguous?remote.map(()=>clear(next,group)?z.old:z.now):undefined);
+    }
     pos=next;
   }
   if(p.entry)assert.deepEqual(pos,aim[0]);else assert.deepEqual(group,aim);
@@ -100,7 +124,7 @@ function observer(map,p){
       const current=cell.fragments.find(x=>x.tone===main.tone);
       return !!current&&2*main.mask.filter(i=>current.mask.includes(i)).length>=main.mask.length;
     });
-    if(passengers.length!==stock.length||passengers.includes(a))return;
+    if((p.conditions?passengers.length>stock.length:passengers.length!==stock.length)||passengers.includes(a))return;
     return [a.source,passengers.map(x=>x.source)];
   };
 }
@@ -184,16 +208,93 @@ function delivery(steps,list,i,route){
   return list[i+route.length-1].outcome==='credit'?'credited':'unrewarded';
 }
 const claim=d=>d.modeling?.question?.dependent??(d.restoration?.question?.witness&&d.restoration.question);
+// Resolve the names in a compound forecast against the observations
+// preceding its use. Reconstruct access from the step through the opening,
+// not from any privileged terrain or simulator state.
+function conditionOrigin(p,i,first,images,sources,steps,list,history){
+  const z=p.conditions;
+  if(!z)return;
+  assert.equal(z.episode,p.entry.transfer);
+  const j=sources.get(z.episode),past=list[j].modeling.question.dependent;
+  assert(j<first&&list[j].outcome==='credit');
+  const site=observation(images.get(first).before,p);
+  if(z.mark){
+    assert.deepEqual(site.signs.get(z.mark)?.map(t=>t.source),z.sites);
+    assert.deepEqual(site.cells.filter(t=>t.code===z.old).map(t=>t.source),z.passages);
+  }
+  if(!history.has(z.episode)){
+    assert.deepEqual(p.witness,past.witness);
+    const read=(k,side)=>observation(images.get(k)[side],past);
+    const actor=(k,side)=>unique(read(k,side),past.witness[0]);
+    if(z.mark){
+      const change=sources.get(z.change),through=sources.get(z.crossed);
+      assert(change<through&&through<j);
+      assert.equal(steps[change].level,steps[j].level);
+      const walked=actor(through,'after').source;
+      const original=read(sources.get(past.trigger),'before');
+      assert.deepEqual(original.signs.get(z.mark)?.map(t=>t.source),past.aim);
+      assert.equal(read(change,'before').hit(walked).code,z.old);
+      assert.equal(read(change,'after').hit(walked).code,z.now);
+      assert.equal(read(through,'before').hit(walked).code,z.now);
+      const covers=present(actor(change,'after').source,past.aim);
+      assert.equal(covers,z.revision?.from??z.acceptsActor);
+    }
+    for(const t of z.types){
+      const start=sources.get(t.ref),entered=sources.get(t.entered),left=sources.get(t.used);
+      assert(start<entered&&entered<left&&left<j);
+      assert.equal(steps[start].level,steps[j].level);
+      const m=read(start,'before'),n=read(start,'after'),tiles=m.signs.get(past.witness[1]);
+      const previous=unique(m,past.witness[0]).p,v=unit[steps[start].action];
+      const cells=tiles.map(t=>t.p),[h,k]=past.pattern;
+      const origin=add(previous,rotate(h,v),1);
+      const delta=rotate([k[0]-h[0],k[1]-h[1]],v);
+      assert(present(origin,cells)&&delta.some(Boolean));
+      assert.deepEqual(unique(n,past.witness[0]).p,add(previous,v,1));
+      let end=add(origin,delta,1);
+      while(present(end,cells))end=add(end,delta,1);
+      const point=m.at(end).source;
+      assert.equal(m.at(end).code,t.before);
+      assert.equal(n.at(end).code,t.after);
+      assert.notEqual(t.before,t.after);
+      assert.deepEqual(actor(entered,'after').source,point);
+      assert.deepEqual(actor(left,'before').source,point);
+      assert.equal(read(left,'after').hit(point).code,t.after);
+      assert(site.cells.some(x=>x.code===t.before));
+    }
+    history.set(z.episode,digest([z.types,z.mark,z.old,z.now,z.sites,z.passages,z.change,z.crossed,z.revision?.from??z.acceptsActor]));
+  }
+  assert.equal(history.get(z.episode),digest([z.types,z.mark,z.old,z.now,z.sites,z.passages,z.change,z.crossed,z.revision?.from??z.acceptsActor]));
+  if(z.revision){
+    const r=sources.get(z.revision.ref);
+    assert(r>=first&&r<i);
+    const old=list[r],forecast=old.modeling.question.dependent.conditions;
+    assert(forecast.rival?.length);
+    assert.equal(forecast.acceptsActor,z.revision.from);
+    assert.notEqual(z.acceptsActor,z.revision.from);
+    const fact=old.modeling.question.hypotheses.find(t=>t.relation==='surfaceResponse');
+    const measured=old.modelReceipt.observed.find(t=>t.id===fact.id);
+    assert.equal(measured.matched,false);
+    assert.deepEqual(measured.actual,forecast.converted.map(t=>t.expected).concat(forecast.rival));
+  }
+}
+function response(d,p,m){
+  const r=p.conditions;
+  if(!r)return;
+  const requests=r.converted.concat(r.remote);
+  if(!requests.length)return;
+  const actual=m&&requests.map(t=>m.hit(t.p).code);
+  return test(d,'surfaceResponse',requests.map(t=>t.expected),actual);
+}
 async function evaluate(row,decisions,visit){
   const {code,hash,steps,won,policy}=row,events=[];
   if(!decisions.some(claim))return {code,hash,events,won};
   const [packet]=await trainingPacket(policy,code);
-  const images=new Map(),sources=new Map(),tests=new Map(),credits=new Map();
+  const images=new Map(),sources=new Map(),tests=new Map(),credits=new Map(),history=new Map();
   let first;
   await visit(row,(before,after,i,step)=>{
     if(!i||steps[i-1].level!==step.level){
       first=i;
-      images.clear();tests.clear();
+      history.clear();tests.clear();
     }
     const d=decisions[i],q=d.modeling?.question,p=claim(d);
     assert(!sources.has(d.source));
@@ -222,6 +323,7 @@ async function evaluate(row,decisions,visit){
     if(!tests.has(id))tests.set(id,origin(p,i,t,first,images,steps,packet?.coupling,packet?.entry));
     const readout=tests.get(id);
     if(!restoration||d.modelReceipt.exact)assert.deepEqual(readout(matrix),[p.actor,p.objects]);
+    conditionOrigin(p,i,first,images,sources,steps,decisions,history);
     const moves=equations(p,route,matrix);
     checkGate(p,i,sources,images);
     const start=i+Number(restoration);
@@ -241,11 +343,15 @@ async function evaluate(row,decisions,visit){
     assert(before.availableActionIds.includes(step.action));
     const credit=after.levelsCompleted>before.levelsCompleted;
     assert.equal(d.outcome==='credit',credit);
-    const seen=credit?undefined:readout(observation(after.frame,p));
+    const next=credit?undefined:observation(after.frame,p);
+    const seen=next&&readout(next);
     const correct=test(d,'jointPositions',p.future[0],seen);
     if(route.length===1)test(d,'jointOutcome',true,credit);
     else assert(q.hypotheses.every(x=>x.relation!=='jointOutcome'));
-    events.push({...receipt,expanded:q.expansion??0,correct,credit});
+    const status=response(d,p,next);
+    events.push({...receipt,expanded:q.expansion??0,correct,credit,...p.conditions&&{
+      conditions:true,converted:p.conditions.converted.length,revised:!!p.conditions.revision,
+      alternate:!!p.conditions.rival,surface:status,inner:p.crossed??0}});
   });
   return {code,hash,won,events};
 }
@@ -263,7 +369,10 @@ export function summarize(rows){
     credited:succeeded.length,prepared:longest.filter(n=>n>1).length,longest:Math.max(0,...longest),
     remote:count(t=>t.remote),recalled:count(t=>t.recalled),
     confirmed:count(t=>t.correct===true),refuted:count(t=>t.correct===false),
-    unknown:count(t=>t.correct==null),expanded:sum(decisions,t=>t.expanded)};
+    unknown:count(t=>t.correct==null),expanded:sum(decisions,t=>t.expanded),
+    ...decisions.some(t=>t.conditions)&&{conditional:{count:count(t=>t.conditions),
+      changed:sum(decisions,t=>t.converted??0),alternate:count(t=>t.alternate),revised:count(t=>t.revised),
+      terrain:count(t=>t.surface===true),incorrect:count(t=>t.surface===false),inner:sum(decisions,t=>t.inner??0)}}};
 }
 async function checkSeries(folder,visit){
   const {manifest,proof,rows}=collect(folder),out=[];

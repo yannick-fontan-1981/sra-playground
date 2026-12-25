@@ -50,7 +50,11 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {pursue:checkpoint.pursuit&&!cut.includes('pursuit'),
+  return {combineConditions:checkpoint.conditions&&!cut.includes('preconditions'),
+    noRequirement:cut.includes('coverrule'),noConversion:cut.includes('conversion'),
+    noReassign:cut.includes('reassign'),noBypass:cut.includes('bypass'),
+    noClearing:cut.includes('clearing'),noSegments:cut.includes('segments'),
+    pursue:checkpoint.pursuit&&!cut.includes('pursuit'),
     noHistory:cut.includes('trackcredit'),noExpected:cut.includes('trackestimate'),
     noObservationProof:cut.includes('trackproof'),observePursuit:cut.includes('trackweight'),
     entryEnabled:checkpoint.entries&&!cut.includes('entries'),

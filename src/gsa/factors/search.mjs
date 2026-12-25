@@ -37,8 +37,35 @@ class Open{
     }
   }
 }
+// Keep distinct estimates of the same future. Each takes its turn
+// nominating the next state. The state and the dominance table are
+// shared, so the same node is never expanded a second time.
+class Competing{
+  constructor(estimates){
+    if(!estimates.length)throw Error('At least one ordering required');
+    this.heaps=estimates.map(f=>new Open(f));
+  }
+  push(node){
+    for(const heap of this.heaps)heap.push({state:node.state,cost:node.cost,risk:node.risk,node});
+  }
+  *[Symbol.iterator](){
+    const streams=this.heaps.map(h=>h[Symbol.iterator]());
+    let i=0;
+    while(true){
+      const stream=streams[i++%streams.length];
+      let next;
+      do{
+        next=stream.next();
+        if(next.done)return;
+      }while(next.value.node.picked);
+      const node=next.value.node;
+      node.picked=true;
+      yield node;
+    }
+  }
+}
 export function alternatives(initial,operators,goals,{identify,remaining,limit=1800,avoid,eligible,estimate,complete,dominates}){
-  const start={state:initial,cost:0,risk:0},queue=estimate?new Open(estimate):[start],best=new Map(),reached=new Map();
+  const start={state:initial,cost:0,risk:0},queue=Array.isArray(estimate)?new Competing(estimate):estimate?new Open(estimate):[start],best=new Map(),reached=new Map();
   if(estimate)queue.push(start);
   best.set(identify(initial),dominates?[start]:0);
   let evaluated=0,expanded=0;
@@ -46,7 +73,8 @@ export function alternatives(initial,operators,goals,{identify,remaining,limit=1
     if(node.inferior)continue;
     if(++expanded>limit||complete?.(node.state,node.edge))break;
     if(node.cost>=remaining)continue;
-    for(const op of operators){
+    const actions=typeof operators==='function'?operators(node.state,remaining-node.cost,node.cost===0):operators;
+    for(const op of actions){
       if(node.cost===0&&avoid?.(op))continue;
       const edge=op.project(node.state);
       if(!edge)continue;
@@ -177,3 +205,38 @@ export function onward(start,successors,identify,options,limit){
   return routes;
 }
 export const hasRange=(routes,spent,left)=>routes.some(r=>!(r.mask&spent)&&left>r.steps);
+// Collapse a region in which only one variable varies. Unit steps stay
+// explicit on every edge so their costs, forecasts and subsequent checks
+// are identical to those of the primitive path.
+export function untilChange(operators,holds,identity,changes,avoid,counts){
+  return (initial,remaining,first)=>{
+    const reached=new Set([identity(initial)]),candidates=[];
+    const queue=[{state:initial,length:0}];
+    for(const t of queue){
+      if(t.length>=remaining)continue;
+      if(counts.expanded>=counts.limit){counts.cut=true;break}
+      counts.expanded++;
+      for(const op of operators){
+        if(first&&!t.length&&avoid?.(op))continue;
+        const edge=op.project(t.state);
+        if(!edge)continue;
+        if((edge.cost??1)!==1||edge.risk)throw Error('Expected unit steps');
+        const {state}=edge;
+        const w={command:op.command,edge,parent:t,state,length:t.length+1};
+        if(!changes(initial,state)&&!holds(state,edge)){
+          const key=identity(state);
+          if(!reached.has(key)){
+            reached.add(key);
+            queue.push(w);
+          }
+          continue;
+        }
+        const segment=[];
+        for(let x=w;x.parent;x=x.parent)segment.push({command:x.command,edge:x.edge});
+        segment.reverse();
+        candidates.push({command:segment[0].command,project:()=>({state,cost:w.length,segment})});
+      }
+    }
+    return candidates;
+  };
+}

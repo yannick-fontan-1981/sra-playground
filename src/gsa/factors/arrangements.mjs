@@ -1,9 +1,11 @@
 // Search over an observed relation, not over known configurations.
 // Current control and the unordered distribution of the other actors
-// jointly determine the next state. No component can be moved twice.
+// jointly determine the next state. A certified change in the ground
+// also becomes a state variable for subsequent access.
 import {unit,move,at,key} from './scene.mjs';
 import {offset} from './couplings.mjs';
-import {alternatives,reconsider} from './search.mjs';
+import {alternatives,reconsider,untilChange} from './search.mjs';
+import {priorities} from './substances.mjs';
 import {assign} from './permutation.mjs';
 
 export function sign(moves){return moves.join(',')}
@@ -14,6 +16,12 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
   const reaching=!!contract.entry;
   const atGoal=sign(target);
   const squares=m.cells.length;
+  const need=model.requirement;
+  if(need&&!reaching)throw Error('An access intention needs a destination');
+  const stocked=i=>floors[i]||need?.mutable.has(i)||need?.passages.has(i);
+  const satisfied=(actor,items)=>need.sites.every(i=>items.includes(i)||need.acceptsActor&&i===actor);
+  const pathOpen=(i,x)=>floors[i]||need&&(x.changed.includes(i)||
+    need.passages.has(i)&&satisfied(x.actor,x.items));
   const add=(p,d)=>ids.get(key(at(m.cells[p].p,d)));
   const reverse=Array.from({length:squares},()=>[]);
   const source=Array.from({length:squares},()=>[]);
@@ -22,11 +30,11 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
     const v=unit[d],from=offset(h,v),to=offset(k,v);
     const translation=[to[0]-from[0],to[1]-from[1]];
     const route=floors.map((ok,i)=>{
-      if(!ok)return;
+      if(!ok&&!stocked(i))return;
       const next=add(i,v),old=add(i,from),last=add(i,to);
-      if(!floors[next])return;
+      if(!stocked(next))return;
       if(reaching)entries[next].push(i);
-      if(floors[old]&&floors[last]){
+      if(stocked(old)&&stocked(last)){
         reverse[last].push(old);source[old].push(i);
       }
       return {old,last,next};
@@ -35,15 +43,21 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
       const r=route[x.actor];
       if(!r)return;
       const {old,next}=r;
-      let items=x.items,last=r.last,partners=0;
+      let items=x.items,last=r.last,partners=0,changed=x.changed;
+      if(need&&!pathOpen(next,x))return;
       if(items.includes(old)){
         if(contract.relay&&last!==old){
           while(items.includes(last)){last=add(last,translation);partners++}
         }
-        if(!floors[last]||items.includes(last)||next===last||next!==old&&items.includes(next))return;
-        items=items.map(t=>t===old?last:t).sort(asc);
+        if(items.includes(last)||next===last||next!==old&&items.includes(next))return;
+        if(pathOpen(last,x))items=items.map(t=>t===old?last:t).sort(asc);
+        else if(need?.mutable.has(last)){
+          if(items.length<=need.sites.length-Number(need.acceptsActor))return;
+          items=items.filter(t=>t!==old);
+          changed=[...changed,last].sort(asc);
+        }else return;
       }else if(items.includes(next))return;
-      return {state:{actor:next,items},partners};
+      return {state:need?{actor:next,items,changed}:{actor:next,items},partners};
     }};
   });
   // Distances in the reverse relation relax collisions and control.
@@ -78,7 +92,7 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
     for(const x of s.items)for(const y of source[x])gap=Math.min(gap,travel(s.actor,y));
     return d+gap;
   }
-  const initial={actor,items:places};
+  const initial=need?{actor,items:places,changed:[]}:{actor,items:places};
   const holds=s=>reaching?s.actor===target[0]:sign(s.items)===atGoal;
   if(holds(initial))return;
   const lb=estimate(initial);
@@ -90,13 +104,22 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
     const checked=reconsider(continuation,initial,operations,contractGoal,suffix,{remaining:budget,avoid});
     if(checked.selected)return {path:continuation.paths[0].path,expanded:0,cut:false,checked,lb};
   }
-  const result=alternatives(initial,operations,[contractGoal],{
-    limit,remaining:budget,complete:holds,estimate,identify:s=>s.actor+'@'+sign(s.items),avoid
+  const approaches=contract.search?.approaches??[false,true];
+  const prioritiesOf=need&&approaches.length?approaches.map(occupied=>{
+    const bias=priorities(model,entries,reverse,source,travel,assign,occupied);
+    return t=>estimate(t)+bias(t);
+  }):estimate;
+  const effort={expanded:0,limit:2000000};
+  const grouped=need&&!contract.search?.noSegments&&untilChange(operations,holds,x=>x.actor,(a,b)=>a.items!==b.items,avoid,effort);
+  const result=alternatives(initial,grouped||operations,[contractGoal],{
+    limit,remaining:budget,complete:holds,estimate:prioritiesOf,identify:s=>s.actor+'@'+sign(s.items)+(need?'#'+sign(s.changed):''),avoid
   });
+  if(grouped)for(const x of result.paths)x.path=x.path.flatMap(t=>t.edge.segment);
   const checked=reconsider(result,initial,operations,contractGoal,suffix,{remaining:budget,avoid});
   const path=result.paths[0]?.path;
-  return {path,expanded:result.expanded,cut:result.cut,blocked:!path&&!result.cut,
-    checked,possible:estimates.size,lb};
+  const cut=result.cut||!!effort.cut;
+  return {path,expanded:result.expanded,cut,blocked:!path&&!cut,
+    checked,possible:estimates.size,lb,...grouped&&{effort:effort.expanded}};
 }
 
 export function access(m,menu,left,tried,change){
