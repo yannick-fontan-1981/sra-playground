@@ -4581,3 +4581,16 @@ Un exemple de la différence entre activité et effet sur le comportement est fo
 ### U112e · Changement du modèle de transport et comportement natif
 
 L'[essai comparatif](evidence/U112-base-results.json.gz) sur 138 jeux à `f062cc305` donne dans les deux conditions 16 jeux et 144 niveaux sur 931. Les 19 640 commandes sont vérifiées. U112 consomme 9 818 gestes contre 9 822 pour U111, chacun avec 85 annulations et six remises à zéro. Les quatre gestes économisés concernent LP85. Les 137 autres trajectoires sont identiques. Les [prévisions de redistribution](evidence/U112-base-distribution.json.gz) passent de 147 à 148 réussites sur 267 observables. REWI apporte cette confirmation supplémentaire. Une prévision supplémentaire sur PORT reste sans réponse visible. Les 19 victoires sous alternance de U112c n'ont pas d'équivalent démontré sur ce panel.
+
+### U110v · Les leçons face à quatre transformations des 138 jeux
+
+**Protocole.** L'élève de U109 à `ebff15739` reçoit soit tous les paramètres calculés avec les exclusions de U109e, soit le paquet neutre. Aucun geste des professeurs n'entre dans le contrôle. Chacune des 70 920 commandes des huit conditions a été rejouée. Les deuxième et troisième colonnes indiquent les couples jeux terminés / niveaux.
+
+| Vue | Neutre | Enseigné | Niveaux gagnés / perdus | 50 avec démonstrations | 88 sans démonstration | Gestes neutre / enseigné |
+|---|---:|---:|---:|---:|---:|---:|
+| [Rotation et changement de palette](evidence/U110v-combined-results.json.gz) | 11 / 102 | 13 / 116 | 24 / 10 | 64 → 72 | 38 → 44 | 8 557 / 8 673 |
+| [Transposition](evidence/U110v-transpose-results.json.gz) | 12 / 102 | 13 / 121 | 27 / 8 | 66 → 75 | 36 → 46 | 8 514 / 8 698 |
+| [Réflexion horizontale](evidence/U110v-mirror-results.json.gz) | 10 / 107 | 15 / 135 | 36 / 8 | 64 → 88 | 43 → 47 | 8 667 / 9 321 |
+| [Changement de palette](evidence/U110v-palette-results.json.gz) | 11 / 106 | 16 / 144 | 43 / 5 | 67 → 94 | 39 → 50 | 8 672 / 9 818 |
+
+Sur les 88 jeux sans démonstration, le gain net va de quatre à onze niveaux. RLAI est le seul jeu supplémentaire terminé de ce groupe dans chaque comparaison. Les quatre transformations conservent simultanément dix jeux terminés sans leçons et treize avec les leçons. Les trois ajouts dans cette intersection sont LP85, PORT et RLAI. CATR perd un niveau dans les quatre comparaisons. LS19 perd quatre niveaux sous la transformation combinée et cinq sous la transposition. Dans cette dernière vue, la résolution complète disparaît. Sous la réflexion, les régressions sur les 88 atteignent sept niveaux malgré un solde positif de quatre. Ces résultats servent à définir les essais de U113. Ils ne valent pas une nouvelle épreuve à l'aveugle.
