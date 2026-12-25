@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U64.** Le meilleur bras du moteur commun strict sur les 138 jeux est factoredlocal avec 31 niveaux et aucun jeu complet. Les conditions apprises restent disponibles pour la simulation. Les activer directement dans l’arbitrage donne une régression nette d’un niveau. Aucun remplacement du moteur historique.
+**Reprise U65.** L’analogie entre arguments de règles améliore les interventions dans les 50 mini-modèles. Aucune attribution à une victoire native. Employer maintenant le même arbitrage contrefactuel pour les objets et les surfaces du moteur autonome.
 
 ## Où s'arrête le programme initial
 
@@ -2739,3 +2739,32 @@ Les 690 parcours et 38 763 gestes ont été rejoués. Aucune réinitialisation n
 Les quatre derniers bras donnent une interaction arithmétique de +5 niveaux. RECR contribue +4 par compensation de deux pertes. Aucun niveau n'exige les deux sources. Sur TICT, le couplage seul perd un niveau. Le meilleur bras reste la référence expérimentale `factoredlocal`. L'architecture d'observation est commune, mais la valeur prédictive d'une action ne dit pas si elle rapproche d'un objectif. Aucun de ces résultats n'autorise à remplacer les pilotes historiques.
 
 Reproduction après U63 avec `node scripts/unified/teach-conditions.mjs ../u-lab/teaching 0 1` puis `fit`. Lancer et rejouer les cinq bras dans l'ordre du tableau, avec le préfixe `counted-`, en séparant les 50 jeux U60 et leur complément. Donner les dix dossiers vérifiés à `factored-results.mjs` après le nom de sortie. Les dossiers d'un même bras sont réunis avec contrôle des destinataires et de l'empreinte.
+
+## U65 · Transférer des conditions et des effets entre modèles
+
+Les 50 [modèles abstraits](distillation/models) comportent 241 clauses. Pour chacune, on masque toutes les conditions ou tous les effets. Le dictionnaire des propositions, les types des objets, l'état initial et l'autre moitié de la clause sont fournis. Le [langage d'arguments](../../src/gsa/factors/arguments.mjs) distingue les positions, les rôles communs, les liaisons, les oppositions et les remplacements. Il compare les symboles par identité, indépendamment de leur nom. La même induction que pour les rôles apprend sur les autres groupes U28. Ces modèles sont les sous-problèmes écrits antérieurement, pas des épisodes ARC complets. L'espace des propositions est déjà donné. Sa découverte depuis l'image reste une tâche distincte.
+
+| [Reconstruction d'un seul coup](evidence/U65-clauses.json.gz) | Exactement rétablies | Premier littéral juste | Hasard | Plan valide sur le modèle d'origine |
+|---|---:|---:|---:|---:|
+| Conditions, objectif masqué pour l'induction | 48/241 | 68,28 % | 14,33 % | 162/241 |
+| Conditions, objectif communiqué | 49/241 | 64,86 % | 14,33 % | 163/241 |
+| Effets, objectif masqué pour l'induction | 49/241 | 54,27 % | 14,59 % | 144/241 |
+| Effets, objectif communiqué | 49/241 | 55,94 % | 14,59 % | 144/241 |
+
+Les premières places sont partagées entre ex æquo sur les 202 conditions et 240 effets non vides. Le planificateur du laboratoire reçoit toujours l'objectif pour rechercher le plan après reconstruction. Sans la partie masquée, il obtient respectivement 138 et 102 plans valides. Les versions induites sans objectif pour le classement gagnent 38 et 59 cas et en perdent 14 et 17. Elles prédisent à tort un succès dans 51 et 40 cas. Une autre route peut parfois suffire sans rétablir la loi.
+
+### Réviser par l'action
+
+L'[expérience](../../scripts/unified/probe-clauses.mjs) confie chaque cas à une interface qui restitue seulement les propositions visibles et la satisfaction de l'objectif. Les hypothèses prévoient les conséquences d'un même plan. Le [comparateur](../../src/gsa/factors/inquiry.mjs) tient compte de l'accord, de la valeur discriminante et du coût. Les observations éliminent les hypothèses contredites. Une restauration rétablit l'état physique en conservant les réfutations. Au plus douze hypothèses et seize commandes, restaurations comprises. Le chercheur actif écarte les transitions conflictuelles et replanifie, ce qui différencie son témoin du premier test.
+
+| [Objectifs abstraits atteints sur 241](evidence/U65-interventions.json.gz) | Conditions masquées | Effets masqués |
+|---|---:|---:|
+| Hypothèse de l'omission seule | 151 | 101 |
+| Hypothèses apprises, sans retour | 224 | 212 |
+| Hypothèses apprises, avec retour | 228 | 212 |
+| Correspondances permutées, moyenne de douze contrôles | 217,17 | 177,67 |
+| Étendue des contrôles | 215 à 220 | 169 à 196 |
+
+Chaque permutation conserve le nombre d'hypothèses, leurs tailles, leurs recouvrements, les signes et le budget. Elle modifie leur liaison aux atomes. Sur les conditions, la liaison apprise fait mieux que la moyenne de ces contrôles dans 23 modèles, aussi bien dans 22 et moins bien dans cinq. Pour les effets, la répartition est 33, 13 et 4. Les essais appris coûtent 781 et 652 gestes, contre 768,17 et 541 en moyenne pour les contrôles. Les cinq réinitialisations permettent quatre réussites supplémentaires dans les modèles CAVA, DC22, EVAS et G50T. Aucune annulation n'a été préférée. Trois régressions face à l'omission seule subsistent pour les conditions, dans GABA, LF52 et SK48. Les interprétations peuvent toutes être réfutées.
+
+La [reconstruction](../../scripts/unified/transfer-clauses.mjs) et les interventions s'exécutent dans cet ordre avec Node. Le second calcul lit l'archive du premier. Les représentations écrites à la main et leurs vocabulaires restent hors du chemin des décisions natives.
