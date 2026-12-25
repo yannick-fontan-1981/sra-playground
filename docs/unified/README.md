@@ -5083,3 +5083,26 @@ L'interaction des deux familles vaut +1 jeu, +3 niveaux et +221 gestes. RLAI app
 Sur 91 lectures initiales ambiguës de huit jeux, l'origine indiquée par les observations ultérieures fait partie des découpages à égalité 74 fois. Après exclusion de la famille testée, la [comparaison](../../src/gsa/factors/phase.mjs) en retrouve 44 au lieu de 26, avec 26 gains et huit pertes. FUIT apporte à lui seul vingt gains. Sans ce jeu, le total diminue de deux. Les [tests](../../tests/unified/phase.test.mjs) contrôlent les égalités et l'absence d'effet sur une lecture déjà déterminée.
 
 **Décision.** Garder cette possibilité en expérience, désactivée dans le pilote de référence. Le décompte concerne des axes de grille réévalués au fil d'une même partie. Il ne permet pas de conclure à un progrès sur des univers indépendants.
+
+### U118e · L'enseignement et les conditions d'accès sur les mêmes 138 jeux
+
+Le [plan factoriel complet](evidence/U118-results.json.gz) compare quatre interventions à `d6f570712` sur 37 532 gestes rejoués. Sans leçons, ajouter le raisonnement sur les conditions d'accès laisse les 8 669 gestes, les onze jeux et les 106 niveaux inchangés. Avec les leçons, seul le parcours de SS02 change. Le bilan passe de 17 jeux et 153 niveaux à 18 jeux et 159 niveaux. L'interaction vaut +1 jeu, +6 niveaux et +350 gestes. SS02 donne respectivement 1, 2, 1 et 8 niveaux. Les six niveaux supplémentaires ne correspondent pas à six épreuves à point de départ commun. Aucune des deux versions sans leçons n'a atteint le troisième niveau.
+
+### U118f · Dix changements de vue des six jeux gagnés hors démonstrations
+
+Les 120 parcours utilisent le même moteur et les mêmes groupes d'enseignement que U118d. Les deux séries complémentaires concernent SKBN et SS02 puis DNOI, SERI, SYME et RLAI. Les 13 421 gestes ont été rejoués. Les contrôles détaillés des positions portent sur les deux premiers jeux.
+
+| Vue | Sans leçons, jeux / niveaux | Avec leçons, jeux / niveaux | RLAI, niveaux | Preuves |
+|---|---:|---:|---|---|
+| Rotation et palette | 4 / 29 | 6 / 38 | 4 → 6 | [Deux jeux](evidence/U118v-combined-results.json.gz) · [Quatre jeux](evidence/U118w-combined-results.json.gz) · [Contrôle](evidence/U118v-combined-coupling.json.gz) |
+| Axes échangés | 3 / 22 | 6 / 38 | 3 → 6 | [Deux jeux](evidence/U118v-transpose-results.json.gz) · [Quatre jeux](evidence/U118w-transpose-results.json.gz) · [Contrôle](evidence/U118v-transpose-coupling.json.gz) |
+| Décalage des couleurs | 3 / 21 | 6 / 38 | 2 → 6 | [Deux jeux](evidence/U118v-shift-results.json.gz) · [Quatre jeux](evidence/U118w-shift-results.json.gz) · [Contrôle](evidence/U118v-shift-coupling.json.gz) |
+| Reflet gauche-droite | 4 / 27 | 6 / 38 | 2 → 6 | [Deux jeux](evidence/U118v-mirror-results.json.gz) · [Quatre jeux](evidence/U118w-mirror-results.json.gz) · [Contrôle](evidence/U118v-mirror-coupling.json.gz) |
+| Permutation de palette | 3 / 21 | 6 / 38 | 2 → 6 | [Deux jeux](evidence/U118v-palette-results.json.gz) · [Quatre jeux](evidence/U118w-palette-results.json.gz) · [Contrôle](evidence/U118v-palette-coupling.json.gz) |
+| Demi-tour | 3 / 24 | 5 / 34 | 5 → 2 | [Deux jeux](evidence/U118v-halfturn-results.json.gz) · [Quatre jeux](evidence/U118w-halfturn-results.json.gz) · [Contrôle](evidence/U118v-halfturn-coupling.json.gz) |
+| Reflet haut-bas | 3 / 23 | 6 / 38 | 4 → 6 | [Deux jeux](evidence/U118v-vertical-results.json.gz) · [Quatre jeux](evidence/U118w-vertical-results.json.gz) · [Contrôle](evidence/U118v-vertical-coupling.json.gz) |
+| Quart de tour | 4 / 29 | 6 / 38 | 4 → 6 | [Deux jeux](evidence/U118v-clockwise-results.json.gz) · [Quatre jeux](evidence/U118w-clockwise-results.json.gz) · [Contrôle](evidence/U118v-clockwise-coupling.json.gz) |
+| Quart de tour opposé | 3 / 21 | 5 / 34 | 2 → 2 | [Deux jeux](evidence/U118v-counterclockwise-results.json.gz) · [Quatre jeux](evidence/U118w-counterclockwise-results.json.gz) · [Contrôle](evidence/U118v-counterclockwise-coupling.json.gz) |
+| Diagonale inverse | 3 / 21 | 5 / 34 | 2 → 2 | [Deux jeux](evidence/U118v-anti-results.json.gz) · [Quatre jeux](evidence/U118w-anti-results.json.gz) · [Contrôle](evidence/U118v-anti-coupling.json.gz) |
+
+Avec les leçons, 57 des 60 variantes sont gagnées, soit 368 niveaux en 8 589 gestes. Les cinq jeux autres que RLAI sont gagnés dans les dix vues. Sans les leçons, 33 variantes sont gagnées, soit 238 niveaux en 4 832 gestes. DNOI, SERI et SYME restent rigoureusement identiques entre les deux conditions, commande par commande dans chaque vue. Les leçons ajoutent 42 niveaux sur SKBN, 70 sur SS02 et 21 sur RLAI, avec une perte de trois niveaux sur RLAI au demi-tour. Ces 60 variantes correspondent à six jeux choisis pour leur succès natif. Elles ne sont ni indépendantes ni des univers supplémentaires.
