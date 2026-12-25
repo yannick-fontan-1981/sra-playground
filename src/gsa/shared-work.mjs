@@ -6,14 +6,14 @@ import {firstSeen,circulation,traceOrigins} from './work-origins.mjs';
 
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const summary=s=>[s.stock,s.where];
-const savings=(m,t)=>m.gauge-Math.floor(m.gauge*m.elapsed/t);
-const bound=m=>m.clocks.length?Math.max(...m.clocks)-m.elapsed:m.gauge;
+import {durations,compatible,horizon,spans} from './quantized-reserve.mjs';
+const bound=m=>horizon(m.clocks,m.elapsed,m.gauge);
 export function observedShift(m,s,charge){
   // An edit should not spend time. Estimate the duration from the
   // completed count of work events and the *visible* reserve only.
   if(!charge)return;
   m.elapsed++;
-  m.clocks=m.clocks.filter(t=>t>=m.elapsed&&savings(m,t)===s.reserve);
+  m.clocks=compatible(m.clocks,m.gauge,m.elapsed,s.reserve);
   if(s.hot.some(Boolean)&&!m.delay.some(Boolean))m.delay.fill(1);
 }
 export function rationale(m,jobs,stage,index){
@@ -34,7 +34,7 @@ export class SharedWork extends Investigation {
     if(!licensed(b,5)||!licensed(b,6)||[1,2,3,4].some(d=>licensed(b,d)))return;
     const m=shiftDisplay(b.rows);
     if(!m||!same(masks(m,m.state),m.state.visible))return;
-    m.elapsed=0;m.clocks=range(m.gauge*2).map(i=>i+1);
+    m.elapsed=0;m.clocks=durations(m.gauge);
     m.history=[];m.circulation=circulation(m);m.state.identities=firstSeen(m.state);
     if(this.delay)m.delay.fill(this.delay);
     return m;
@@ -100,7 +100,7 @@ export class SharedWork extends Investigation {
         read:v=>v?.people.every(Boolean)?v.people:undefined,laws:['substitution','reservation'],
         coherences:['C06','C07','C19','C20','C21'],rival:'workers return home or block one another in transit'});
     }
-    const debits=[...new Set(m.clocks.map(n=>Math.ceil(m.gauge*(n-m.elapsed-1)/n)))];
+    const debits=spans(m.clocks,m.gauge,m.elapsed+1);
     if(!m.charged||debits.length===1)facts.push({relation:'remaining-reserve',expect:m.charged?debits[0]:m.state.reserve,
       read:v=>v?.reserve,laws:['residual','reservation'],coherences:['C11','C21','C27'],
       rival:'one debit per worker or per click'});

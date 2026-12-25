@@ -36,7 +36,7 @@ export function pullback(values, targets, operators, left) {
 }
 
 // Parallel lanes can form one cycle (raster scan, alternating or path order).
-function lanes(positions) {
+export function lanes(positions) {
   const rings = [],
     axes = [0, 1].map((i) =>
       groups(range(positions.length), (j) => positions[j][i]).sort(([a], [b]) => a - b),
@@ -76,7 +76,7 @@ function lanes(positions) {
   }
   return { align, rings };
 }
-function orderTests(controls, f, geometry, models) {
+export function orderTests(controls, f, geometry, models) {
   const { positions, targets, size } = f;
   const mean = [0, 1].map(
     (d) => [...targets.keys()].reduce((s, j) => s + positions[j][d] + (size - 1) / 2, 0) / targets.size,
@@ -94,6 +94,22 @@ function orderTests(controls, f, geometry, models) {
   return controls.sort(
     (a, b) => fresh(b) - fresh(a) || a.distance - b.distance || a.key[0] - b.key[0] || a.key[1] - b.key[1],
   );
+}
+export function inferOrbit(field, g, values, after) {
+  const { positions, targets } = field;
+  const slots = [...targets.keys()];
+  g.other ??= [
+    ...radialSlotPermutations(positions, slots),
+    ...measureBentSlotCycles(positions, slots),
+  ];
+  g.cycles ??= [
+    ...g.rings,
+    ...diagonalSlotContours(positions),
+    ...(positions.length <= 64 ? orbitCycles(positions) : []),
+  ];
+  const fit = [...fitOrbit(values, after, g.cycles), ...consistent(g.other, values, after)];
+  const kept = [...new Map(fit.map((t) => [t.join(), t])).values()];
+  return kept.length ? kept : fitDisjointSlotCycles(values, after, positions, g.cycles);
 }
 export class Orbits {
   boundary() {
@@ -156,20 +172,7 @@ export class Orbits {
         let kept;
         if (law.length) kept = consistent(law, values, after);
         else if (!same(values, after)) {
-          const g = this.geometry,
-            slots = [...targets.keys()];
-          g.other ??= [
-            ...radialSlotPermutations(positions, slots),
-            ...measureBentSlotCycles(positions, slots),
-          ];
-          g.cycles ??= [
-            ...g.rings,
-            ...diagonalSlotContours(positions),
-            ...(positions.length <= 64 ? orbitCycles(positions) : []),
-          ];
-          const fit = [...fitOrbit(values, after, g.cycles), ...consistent(g.other, values, after)];
-          kept = [...new Map(fit.map((t) => [t.join(), t])).values()];
-          if (!kept.length) kept = fitDisjointSlotCycles(values, after, positions, g.cycles);
+          kept = inferOrbit(this.field, this.geometry, values, after);
         }
         this.laws.set(id, kept ?? []);
         if (!kept?.length) return false;
