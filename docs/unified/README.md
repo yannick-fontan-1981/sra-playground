@@ -3207,3 +3207,26 @@ Chaque ligne mesure l'effet d'ajouter la leçon dans le système où toutes les 
 Les effets marginaux ne s'additionnent pas. Sur les 88 autres jeux, l'ensemble des jugements sur les lieux apporte 10 niveaux nets et les jugements sur les rôles en apportent 6 dans deux retraits différents. Toutes leçons confondues, l'écart net est de 9. Sur les 138 jeux, les 27 leçons ensemble apportent 27 niveaux et en coûtent 7. Tester en priorité la décision de renoncer à un rôle mal prédit, les groupes de retraits aux effets identiques et l'apprentissage d'une condition avant de répéter une intervention.
 
 Vérification par `reuse-audit.mjs docs/unified/evidence/U80-register.json.gz --show`. Ajouter le nom d'une leçon ou le code d'un jeu pour accéder au détail. Le registre associe chaque retrait aux preuves de rejeu, aux coûts, aux prévisions, aux modèles évalués et aux changements de parcours.
+
+### U80c · La coopération résiste-t-elle à un départ identique ?
+
+Les [sept parcours par jeu](evidence/U80-crosses.json.gz) couvrent 57 815 commandes et 559 suites distinctes. Chaque vérification croise deux groupes de jugements du même moteur, avec le même budget depuis la première image. L'ordre des colonnes est celui de la formule d'interaction.
+
+| Groupes A et B | Sans A ni B | A | B | Ensemble | Interaction sur les niveaux | Sur les jeux |
+|---|---:|---:|---:|---:|---:|---:|
+| Rôles et lieux, autres jugements conservés | 54 | 59 | 63 | 76 | +8 | +2 |
+| Rôles et lieux réunis, puis tout le reste | 56 | 65 | 54 | 76 | +13 | +1 |
+
+Les fréquences seules produisent 56 niveaux, comme la neutralisation complète. Un seul parcours diffère, avec six gestes supplémentaires. Dans le second croisement, **quatre premières ouvertures** exigent l'association des deux groupes dans les conditions testées, LF52, CONN, THER et AMZE. SELE montre l'interférence inverse. Les autres différences incluent l'accès à des niveaux que les autres configurations n'ont pas atteints.
+
+Pour le premier croisement, les huit niveaux accessibles à la seule combinaison concernent CONN, GLOB et RLAI. [Une expérience conditionnelle](evidence/U80-openings.json.gz) demande aux quatre élèves de regagner le préfixe complet en gardant les mêmes jugements. Les retraits ont lieu seulement à l'ouverture étudiée. Les gestes antérieurs, l'empreinte publique et le bilan de l'élève à l'entrée sont comparés avant de prendre en compte l'essai. Les 280 parcours ultérieurs coûtent 24 664 gestes dont 14 476 dans les préfixes. Chaque parcours est contrôlé en rejeu.
+
+| Ouvertures couplées, rôles × lieux | Sans les deux | Rôles | Lieux | Ensemble | Interaction |
+|---|---:|---:|---:|---:|---:|
+| 138 ouvertures initiales | 23 | 26 | 27 | 30 | 0 |
+| 70 ouvertures suivantes déjà atteintes par le moteur complet | 41 | 42 | 44 | 46 | +1 |
+| Total conditionnel | 64 | 68 | 71 | 76 | +1 |
+
+Aucune des 208 ouvertures à histoire commune ne donne une réussite réservée à la paire de jugements. La combinaison apporte 18 passages et en perd 6 contre leur absence. Le +1 mesure des interactions de signes différents, incluant des corrections et des redondances. Le +8 depuis le début des jeux intègre la dépendance aux niveaux précédents. Les résultats conditionnels ne sont pas un nouveau score sur 931. L'expérience ne couvre pas les ouvertures inaccessibles à la référence.
+
+Relecture par `cooperation-audit.mjs docs/unified/evidence/U80-crosses.json.gz --show` et `conditional-results.mjs --show`. Les préfixes expérimentaux proviennent des exécutions U80d conservées avant la refonte de l'observation.
