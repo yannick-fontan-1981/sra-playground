@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
-import {trainingPacket} from './panel.mjs';
 import {digest,evidence,read,save,sum} from './harness.mjs';
 import {readProbes,candidate,consequence} from './precedence-probes.mjs';
 import {mentors} from './distill-records.mjs';
@@ -33,6 +32,7 @@ export async function capture(dir,m,outside=false){
   const extra=outside?independent(dir,m):undefined;
   const paired=new Map(extra?.rows.map(t=>[t.index,t]));
   const tables=controls.map(t=>new Map(t.rows.map(r=>[r.index,r])));
+  const {trainingPacket}=await import('./panel.mjs');
   const [{conditions,judges}]=await trainingPacket('factoredcases',m.code);
   const teacher=new Forecaster(conditions,null,{cases:true},judges);
   const lines=present(),rows=[];

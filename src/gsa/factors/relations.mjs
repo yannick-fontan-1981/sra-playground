@@ -220,6 +220,34 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
       margin:comparison.increase-comparison.loss};
   }
   const best=sorted[0];
+  if(!options.silent&&best.forecast?.adjustment){
+    const choice=compareProposals(sorted,options);
+    if(choice){
+      const {plan,preference}=choice;
+      return {...plan,bodies,options:sorted.length,utility:best.utility,preference,
+        margin:preference.gain-preference.loss};
+    }
+  }
   return {...best,bodies,options:sorted.length,margin:best.utility-(sorted[1]?.utility??0)};
+}
+// The lesson was acquired from comparisons within a kind of command.
+// Do not change the chosen operation, the budget test or the priority
+// of an unrelated plan. Reconsider its realization among true peers.
+export function compareProposals(sorted,options={}){
+  const first=sorted[0],source=first.forecast.adjustment;
+  let improvement=0,choice;
+  for(const plan of sorted.slice(1)){
+    if(family(plan.command.d)!==family(first.command.d))continue;
+    if(!options.anyPurpose&&plan.relation!==first.relation)continue;
+    const target=plan.forecast?.adjustment;
+    if(!target)continue;
+    const gain=target.increase-source.increase;
+    const loss=first.utility-plan.utility;
+    if(gain-loss>improvement){
+      improvement=gain-loss;
+      choice={plan,preference:{initial:first.command,relation:first.relation,source,target,gain,loss}};
+    }
+  }
+  return choice;
 }
 export function pointRole(s,c){return c.p?locus(s,c.p):undefined}

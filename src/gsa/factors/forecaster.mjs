@@ -3,6 +3,7 @@
 import {experience,clearHistory,binding,votes,remember,continuation,localRules,
   readings,estimate,checkRules,measurable} from './conditions.mjs';
 import {move,displacements,key} from './scene.mjs';
+import {compress,checkComparisons,conditioned,revise} from './discrimination.mjs';
 import {Recurrence} from './recurrence.mjs';
 import {measurements} from './changes.mjs';
 import {Experiments} from './case-evidence.mjs';
@@ -16,7 +17,12 @@ export function models(lessons){
 }
 const zero=()=>({n:0,loss:0,issued:0,correct:0,positive:0});
 export class Forecaster{
-  constructor(lessons,trees,options,judges){
+  constructor(lessons,trees,options,judges,discrimination){
+    if(options?.discrimination){
+      this.comparisons=checkComparisons(discrimination);
+      this.keepFrequency=!!options.keepFrequency;
+      this.comparable=!!options.comparable;
+    }
     this.normal=new Map();
     if(options?.cases){
       this.experiments=new Experiments({...options,noAmount:options.noCardinality});
@@ -36,7 +42,7 @@ export class Forecaster{
     if(restoring)this.analogy?.restore();
     else this.analogy?.boundary();
   }
-  question(b,name,explain=false){
+  question(b,name,explain=false,adjust=true){
     const vector=votes(this.memory,b,name);
     const weight=this.weights.get(name)??this.rules.map(()=>1);
     const parts=[];
@@ -47,8 +53,18 @@ export class Forecaster{
       parts.push({p,weight:weight[i],terms});
     }
     const affirmed=b.tests?.find(t=>t.name===name&&t.used);
-    return {name,probability:affirmed?.probability??value/mass,parts,
+    const result={name,probability:affirmed?.probability??value/mass,parts,
       ...affirmed&&{original:value/mass,decision:affirmed.decision}};
+    if(!adjust||!this.comparisons)return result;
+    const proof=explain?[]:undefined;
+    const sample=compress(vector),relative=conditioned(this.comparisons,sample,proof);
+    const baseline=result.probability,initial=result.decision??baseline;
+    result.probability=revise(baseline,relative);
+    result.projected=revise(initial,relative);
+    result.decision=this.keepFrequency||this.comparable?initial:result.projected;
+    if(explain)result.refinement={baseline,initial,relative,proof,advised:!this.keepFrequency};
+    else result.comparison=[baseline,result.probability,sample];
+    return result;
   }
   contrast(s,c,b){
     if(this.recent?.s!==s)this.recent={s,by:new Map()};
@@ -56,7 +72,7 @@ export class Forecaster{
     if(memo.has(id))return memo.get(id);
     const tests=this.experiments.ask(s.raw??s,c).flatMap(t=>{
       if(!t.answer)return [];
-      const prior=this.question(b,t.name).probability;
+      const prior=this.question(b,t.name,false,false).probability;
       const choice={...t,prior};
       const challenged=(prior>.5)!==t.answer.label;
       const verdict=this.judges&&prefer(this.judges,choice);
@@ -95,7 +111,12 @@ export class Forecaster{
     const credibility=this.normal.get(best.name)??this.detail[best.name];
     const quality=credibility?.n?Math.max(0,1-credibility.loss/credibility.n*3):1;
     const repeat=this.repetition&&(plan.registration||!this.repetition.options.bound)?this.repetition.contribution(c):0;
-    return {b,focus:best.name,score:.6*(value(best)-.5)*experience*quality+repeat,repeat};
+    const score=.6*(value(best)-.5)*experience*quality+repeat;
+    if(!this.comparable||this.keepFrequency)return {b,focus:best.name,score,repeat};
+    const projected=proposals.reduce((a,r)=>a.projected>=r.projected?a:r);
+    const increase=.6*(projected.projected-value(best))*experience*quality;
+    return {b,focus:best.name,score,repeat,adjustment:{increase,source:value(best),target:projected.projected,
+      feature:projected.name,quality,experience}};
   }
   observe(s,c,n,b,forecasts,menu,reading,ref){
     const delta=reading?.delta??displacements(s,n);

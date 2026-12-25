@@ -18,6 +18,7 @@ export function environment() {
 const student=policy=>policy.replace(/^counted-/,'').split('without')[0];
 const paired=policy=>edition(student(policy)).analogy&&!withdrawals(policy).includes('pairedprobe');
 const invariant=policy=>edition(student(policy)).invariant;
+const discriminates=policy=>edition(student(policy)).discrimination&&!withdrawals(policy).includes('discrimination');
 const contacts=policy=>edition(student(policy)).contacts&&!withdrawals(policy).includes('contacts');
 const absolute=policy=>withdrawals(policy).includes('relativeunit');
 const judgement=policy=>edition(student(policy)).cases&&!withdrawals(policy).some(t=>t==='cases'||t==='judges');
@@ -128,6 +129,7 @@ export function checkPacket(r){
       ...motion(r.policy)&&{mobility:relation('U89-passages','all')},
       ...comparisons(r.policy)&&{relationship:relation('U91-relations','match')},
       ...judgement(r.policy)&&{judges:relation('U99-judges')},
+      ...discriminates(r.policy)&&{discrimination:relation('U104-weights','conditional')},
       ...contacts(r.policy)&&{contacts:relation(absolute(r.policy)?'U102-contacts':'U102-normalized')},
       ...effects(r.policy)&&{effects:relation('U90-contrasts',objective(r.policy))},
       ...partners(r.policy)&&{partners:relation('U88-dyads',partnerModel(r.policy))},
@@ -154,7 +156,7 @@ export function inputs() {
     'scripts/unified/teach-precedence.mjs','scripts/unified/precedence-probes.mjs','scripts/unified/interventions.mjs',
     'scripts/unified/relation-experiment.mjs','scripts/unified/teach-delivery.mjs','scripts/unified/teach-rewrite.mjs','scripts/unified/teach-recurrence.mjs',
     'scripts/unified/teach-analogy.mjs','scripts/unified/analogy-transfer.mjs','scripts/unified/teach-invariance.mjs','scripts/unified/teach-dyads.mjs',
-    'scripts/unified/teach-permission.mjs','scripts/unified/teach-reactions.mjs','scripts/unified/teach-correspondences.mjs','scripts/unified/teach-cases.mjs','scripts/unified/teach-comparisons.mjs',
+    'scripts/unified/teach-permission.mjs','scripts/unified/teach-reactions.mjs','scripts/unified/teach-correspondences.mjs','scripts/unified/teach-cases.mjs','scripts/unified/teach-comparisons.mjs','scripts/unified/teach-discrimination.mjs','scripts/unified/forecast-appraisal.mjs',
     'scripts/unified/distill-records.mjs','scripts/unified/harness.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
@@ -164,7 +166,7 @@ export function inputs() {
                   evidence+'U63-grounding.json.gz',evidence+'U64-conditions.json.gz',evidence+'U68-sites.json.gz',evidence+'U72-purposes.json.gz',
                   evidence+'U73-precedence.json.gz',evidence+'U75-delivery.json.gz',evidence+'U77-rewrite.json.gz',evidence+'U81-recurrence.json.gz',
                   evidence+'U83-analogy.json.gz',evidence+'U83-transfer.json.gz',evidence+'U86-invariance.json.gz',evidence+'U88-dyads.json.gz',
-                  evidence+'U89-passages.json.gz',evidence+'U90-contrasts.json.gz',evidence+'U91-relations.json.gz',evidence+'U99-judges.json.gz',evidence+'U102-normalized.json.gz',evidence+'U102-contacts.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
+                  evidence+'U89-passages.json.gz',evidence+'U90-contrasts.json.gz',evidence+'U91-relations.json.gz',evidence+'U99-judges.json.gz',evidence+'U102-normalized.json.gz',evidence+'U104-weights.json.gz',evidence+'U102-contacts.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
                   evidence+'U59e-register.json',evidence+'U59e-public.json.gz',evidence+'U59h-register.json'])
     if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
@@ -232,6 +234,7 @@ export async function trainingPacket(policy,code) {
     const {relationshipFor}=await import('./teach-correspondences.mjs');
     const {judgesFor}=await import('./teach-cases.mjs');
     const {contactFor}=await import('./teach-comparisons.mjs');
+    const {discriminationFor}=await import('./teach-discrimination.mjs');
     const source=repetitionSource(name);
     const {conditionsFor}=await import('./teach-conditions.mjs');
     return [{...base!=='factoredverbs'&&{roles:priorFor(code)},
@@ -246,6 +249,7 @@ export async function trainingPacket(policy,code) {
              ...motion(name)&&{mobility:mobilityFor(code)},
              ...comparisons(name)&&{relationship:relationshipFor(code)},
              ...judgement(name)&&{judges:judgesFor(code)},
+             ...discriminates(name)&&{discrimination:discriminationFor(code)},
              ...contacts(name)&&{contacts:contactFor(code,absolute(name))},
              ...effects(name)&&{effects:prioritiesFor(code,objective(name))},
              ...partners(name)&&{partners:dyadsFor(code,partnerModel(name))},

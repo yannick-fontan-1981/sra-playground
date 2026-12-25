@@ -48,3 +48,47 @@ test('paired future comparisons respect reversal, certainty and missing channels
   assert.equal(compare(tree,[null],[1]),0);
   assert.equal(compare(tree,[.6],[.6]),0);
 });
+import {trainingPacket} from '../../scripts/unified/panel.mjs';
+import {configuration} from '../../src/gsa/factors/agent.mjs';
+import {Forecaster} from '../../src/gsa/factors/forecaster.mjs';
+import {binding,remember} from '../../src/gsa/factors/conditions.mjs';
+import {scan} from '../../src/gsa/factors/scene.mjs';
+
+test('the forecaster separates commands sharing an operation and can abstain from steering',()=>{
+  const s=scan([[0,0,0],[0,1,0],[0,0,0]]),c={d:1},d={d:3};
+  const probe=(keepFrequency=false)=>{
+    const engine=new Forecaster(null,null,{discrimination:true,keepFrequency},null,[{term:'command',weight:4}]);
+    const h=engine.memory,read=(x,raw=false)=>engine.question(binding(h,s,x),'shifted',true,!raw);
+    assert.equal(read(c).probability,read(d).probability);
+    remember(h,binding(h,s,c),{shifted:true});
+    remember(h,binding(h,s,d),{shifted:false});
+    assert.equal(read(c,true).probability,read(d,true).probability);
+    assert.equal(read(c).refinement.proof[0].term,'command');
+    assert(read(c).probability>read(d).probability);
+    if(keepFrequency)assert.equal(read(c).decision,read(d).decision);
+    else assert(read(c).decision>read(d).decision);
+    return read(c).probability;
+  };
+  assert.equal(probe(),probe(true));
+});
+test('the advice packet is compact and withdrawals do not transmit hidden models',async()=>{
+  const policy='factoreddiscrimination';
+  const [a]=await trainingPacket(policy,'LS20');
+  const [b]=await trainingPacket(policy+'withoutdiscrimination','LS20');
+  const {discrimination,...base}=a;
+  assert.deepEqual(base,b);
+  assert.deepEqual(discrimination,discriminationFor('LS20'));
+  assert.equal(configuration(policy).observationOnly,true);
+  assert.equal(configuration(policy+'withoutcorrectedchoice').keepFrequency,true);
+});
+import {compareProposals} from '../../src/gsa/factors/relations.mjs';
+test('a correction can reorder equivalent probes without promoting a different operation or goal',()=>{
+  const plan=(d,relation,utility,increase)=>({command:{d},relation,utility,forecast:{adjustment:{increase}}});
+  const first=plan(1,'translation',1,.01),peer=plan(4,'translation',.99,.05);
+  const other=plan(2,'delivery',1,.5),point=plan(6,'translation',1,.6);
+  assert.equal(compareProposals([first,other,point,peer]).plan,peer);
+  assert.equal(compareProposals([first,other,point]),undefined);
+  assert.equal(compareProposals([first,other,point],{anyPurpose:true}).plan,other);
+  assert.equal(compareProposals([first,{...peer,utility:.90}]),undefined);
+  assert.equal(compareProposals([first,{...peer,utility:1,forecast:first.forecast}]),undefined);
+});
