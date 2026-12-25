@@ -54,7 +54,11 @@ export function cues(s,v,c,sites){
 export function inspect(n,visible=figures(n),conserve=false){
   const seen=by(visible,t=>key(t.p));
   return ({display:a,target:b})=>{
-    const slot=seen.get(key(a.p))?.filter(t=>sameSlot(t,a));
+    const alternatives=seen.get(key(a.p))?.filter(t=>sameSlot(t,a));
+    // Compare complete observations of the same support first. A
+    // disconnected fragment can mimic the previous geometric operation.
+    const whole=alternatives?.filter(t=>t.measured&&t.a===a.a&&t.b===a.b&&t.scale===a.scale);
+    const slot=whole?.length?whole:alternatives;
     const stable=seen.get(key(b.p))?.some(t=>t.identity===b.identity&&sameSlot(t,b));
     if(!stable||!slot?.length||slot.some(t=>t.identity===a.identity))return;
     const count=t=>t.palette.split(',').length;

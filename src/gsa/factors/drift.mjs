@@ -26,26 +26,26 @@ export function borders(s,g,q){
 }
 // Compare free travel with a constant distance. Keep both explanations
 // until a different amount of space distinguishes them.
-function space(s,g,q,coverage){
+function space(s,g,q,coverage,unknown){
   const [x,y,x1,y1]=region(g,q);
   if(x<0||y<0||x1>=s.w||y1>=s.h)return false;
   let clear=0;
-  const passes=t=>g.floor.has(t.color)||g.parts.includes(t);
+  const passes=t=>t.color===unknown||g.floor.has(t.color)||g.parts.includes(t);
   if(coverage==='center')return passes(s.label(q));
   for(let v=y;v<=y1;v++)for(let u=x;u<=x1;u++)clear+=Number(passes(s.label([u,v])));
   if(coverage==='some')return clear>0;
   return coverage==='all'?clear===g.w*g.h:2*clear>g.w*g.h;
 }
-function freeDistance(s,g,q,d,coverage){
+function freeDistance(s,g,q,d,coverage,unknown){
   let count=0;
-  while(space(s,g,at(q,d,(count+1)*g.rate),coverage))count++;
+  while(space(s,g,at(q,d,(count+1)*g.rate),coverage,unknown))count++;
   return count;
 }
 export const proposal=(g,c)=>at(g.center,unit[c.d],g.rate*g.sign[+!!unit[c.d][1]]);
 export class Drift {
   rules=new Map();
   constructor(options={}){this.options=options}
-  observe(s,groups,c,event,ref){
+  observe(s,groups,c,event,ref,unknown){
     if(!event||!move(c.d))return [];
     const result=[];
     for(const g of groups){
@@ -62,10 +62,14 @@ export class Drift {
         rule.yes++;
         rule.ref=ref;
         const free=Object.fromEntries(rule.coverage.map(k=>[k,freeDistance(s,g,q,normal,k)]));
-        rule.coverage=rule.coverage.filter(k=>free[k]===distance);
+        // A strip that is still occluded is not evidence of a wall.
+        // Retain hypotheses compatible with either end of the interval.
+        const upper=unknown==null?free:Object.fromEntries(rule.coverage.map(k=>
+          [k,freeDistance(s,g,q,normal,k,unknown)]));
+        rule.coverage=rule.coverage.filter(k=>free[k]<=distance&&distance<=upper[k]);
         if(rule.distance!==distance)rule.distance=null;
         this.rules.set(relation,rule);
-        result.push({relation,q,actual,normal,distance,free,ref});
+        result.push({relation,q,actual,normal,distance,free,...upper!==free&&{upper},ref});
       }
     }
     return result;

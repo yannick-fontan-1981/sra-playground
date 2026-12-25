@@ -19,7 +19,7 @@ import {alternatives,hasRange,onward} from './search.mjs';
 import {motionModels} from './supports.mjs';
 
 const address=v=>key(v.display.p)+'/'+key(v.target.p);
-const site=(s,t)=>s.all[t.members[0]];
+const site=(s,t)=>s.mapRole?s.mapRole(s.all[t.members[0]]):s.all[t.members[0]];
 const same=(x,y)=>x.identity===y.identity&&sameSlot(x,y);
 const identity=t=>form(t);
 const pulse=(v,k)=>v+'|'+k;
@@ -62,6 +62,41 @@ function surround(s,t){
   if(bounded.length<2)return;
   const common=bounded.filter(x=>bounded.filter(t=>t.color===x.color).length>2);
   return common[0]?.color;
+}
+// A former comparison suggests the geometry of the variable and the
+// surrounding frame of its counterpart. Test these requirements when
+// looking behind an obscuring region. Do not turn a refill into a goal
+// just because no better example can be seen yet.
+function neutralTarget(memory,s,groups,v){
+  for(const g of groups){
+    const d=v.target.p.map((x,j)=>Math.round((x-g.center[j])/g.rate));
+    const p=at(g.center,d,g.rate);
+    const token=atSite(s,g,p);
+    if(!token)continue;
+    const op=memory.memory.get(pulse('contact/remote',token.structure));
+    if(op?.samples>op?.rejected&&inferRole(op))return false;
+  }
+  return true;
+}
+function plausible(v,s,memory){
+  const prior=[...memory.values()].flat();
+  if(prior.length<2)return true;
+  const p=profile(v,s,true);
+  if(p.scale&&prior.every(q=>q.scale===-p.scale))return false;
+  const matched=prior.filter(q=>q.area===p.area&&q.hues===p.hues&&q.targetHues===p.targetHues);
+  if(!matched.length)return false;
+  if(matched.every(q=>q.shared)&&!p.shared){
+    const rim=t=>{
+      const [x,y,u,b]=t.bbox;
+      const edges=[[x-1,t.p[1]],[u+1,t.p[1]],[t.p[0],y-1],[t.p[0],b+1]];
+      const colors=edges.map(z=>s.label(z)?.color);
+      return colors.find(c=>c!=null&&colors.filter(k=>k===c).length>=3);
+    };
+    const left=rim(v.display);
+    if(left==null||left!==rim(v.target))return false;
+  }
+  if(matched.every(q=>q.side===-1)&&p.side===1)return false;
+  return true;
 }
 function profile(v,s,retain){
   const scale=Math.sign(v.display.scale-v.target.scale);
@@ -128,6 +163,7 @@ export class Accord{
     }
     if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
+    this.positions=new Map();
     this.rejected=new Set();this.depots=new Map();
     this.catalog=new Map();this.held=new Map();this.shapes=new Map();this.anchors=new Map();this.reached=new Map();
     this.previous=undefined;this.denied=new Set();this.offers=undefined;
@@ -136,16 +172,32 @@ export class Accord{
     if(this.options.timed)this.clock=new Rhythm();
     this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;
   }
-  prepare(s,bodies){
-    const groups=carriers(bodies,this.shapes);
+  prepare(raw,bodies,s=raw,atlas,live){
+    if(!this.options.noAperture){
+      atlas?.measure(raw);
+      if(s!==raw)atlas?.measure(s);
+    }
+    const groups=live??carriers(bodies,this.shapes);
     if(this.clock){
-      if(this.clock.tick<0)this.clock.observe(visible(s),undefined,s.observation);
+      if(this.clock.tick<0)this.clock.observe(visible(raw),undefined,raw.observation);
       for(const g of groups)g.timed=itineraries(this.clock,g,this.options);
     }
     let pairs=candidates(s);
     if(this.certified.size){
       if(!this.options.noVariants)pairs=extend(s,pairs,this.held);
-      const affinity=v=>Math.max(...[...this.certified.values()].map(h=>evidence(h,profile(v,s,this.retain))))-
+      if(atlas?.active&&!this.options.noSupportFilter)pairs=pairs.filter(v=>plausible(v,s,this.certified));
+      if(atlas?.active&&!this.options.noFunctionalTarget){
+        const entries=pairs.filter(v=>neutralTarget(this.laws,s,groups,v));
+        if(entries.length)pairs=entries;
+      }
+      for(const v of pairs){
+        if(!s.remembered?.(v.target)){
+          const k=address(v);
+          this.positions.set(k,1+(this.positions.get(k)??0));
+        }
+      }
+      const support=v=>atlas?.active&&!this.options.noFunctionalTarget?Math.log2(1+Math.min(10,this.positions.get(address(v))??0)):0;
+      const affinity=v=>support(v)+Math.max(...[...this.certified.values()].map(h=>evidence(h,profile(v,s,this.retain))))-
         (v.uncertain ? .25 : 0)+.5*Number(this.held.has(address(v)));
       const top=Math.max(...pairs.map(affinity));
       const related=this.options.timed&&!this.options.noReserve?
@@ -158,12 +210,24 @@ export class Accord{
           .map(x=>x.target.p);
       }
     }
-    const list=relevant(s,pairs,this.held);
+    let list=relevant(s,pairs,this.held);
+    if(atlas?.active&&!this.options.noSupportFilter)list=list.filter(v=>plausible(v,s,this.certified));
+    if(atlas?.active&&!this.options.noFunctionalTarget){
+      const max=Math.max(...list.map(v=>v.display.a*v.display.b));
+      list=list.filter(v=>!list.some(z=>v!==z&&z.display.a*z.display.b===max&&
+        z.display.a*z.display.b>v.display.a*v.display.b&&contains(z.display.bbox,v.display.p)&&contains(z.target.bbox,v.target.p)));
+    }
+    for(const t of list){
+      t.recalled=s.remembered?.(t.target);
+      if(atlas&&this.certified.size&&!s.remembered?.(t.display))atlas.mark(t,raw);
+    }
     return this.offers={list,groups};
   }
 
-  offer(e,s,menu,left,bodies,plans){
-    const {list,groups}=this.prepare(s,bodies);
+  offer(e,raw,menu,left,original,plans,field){
+    const s=field?.scene??raw,bodies=field?.bodies??original;
+    const {list,groups:direct}=this.prepare(raw,original,s,e.surface,field?.live);
+    const groups=field?.groups()??direct;
     if(!list.length||!this.laws.memory.size||!groups.length||!menu.some(move))return;
     const satisfied=list.filter(v=>v.alike&&this.reached.has(address(v)));
     const objectives=satisfied.length?satisfied:list;
@@ -214,6 +278,13 @@ export class Accord{
             const indication=cues(s,v,best.command,contact);
             const score=predict(this.ranker,indication,proof,predicates);
             best.calculation.comparison={score,proof,indication};
+          }
+          if(e.surface?.active&&!this.options.noPreferAction){
+            if(best.calculation.kind==='arrival')best.utility+=1.5;
+            else if(best.calculation.kind==='agreement'||best.calculation.kind==='response')
+              best.utility+=best.calculation.contacts[0]?.assumed ? .8 : 1.8;
+            else if(best.calculation.kind==='quantity'&&reading?.remaining<reading?.capacity/2)
+              best.utility+=1.3;
           }
           proposals.push(best);
         }
@@ -277,12 +348,17 @@ export class Accord{
       const blocked=move(c.d)&&!event.delta.pairs.length;
       this.clock.resolve(visible(n),opKey(c),ref,blocked,this.options);
     }
-    const push=this.options.noDrift?[]:this.drift.observe(s,groups,c,event,ref);
+    const masked=e.surface?.active&&!this.options.noInterval?e.surface.shade:undefined;
+    const push=this.options.noDrift?[]:this.drift.observe(s,groups,c,event,ref,masked);
     const causes=localStimulus(s,c,groups,event,this.catalog);
+    if(!this.options.noAperture)e.surface?.measure(n);
     const affected=inspect(n,readings(n),this.options.recruit&&!this.options.noConserve),learned=[];
     const carried=new Set();
     for(const v of list){
-      const x=affected(v);
+      // The display must actually change. Its agreement with an
+      // occluded requirement remains conditional on that requirement.
+      const observed=affected(v);
+      const x=observed??(v.recalled?inspect(n,[...readings(n),v.target],true)(v):undefined);
       if(!x)continue;
       const k=address(v);
       const next={...v,display:x.after,alike:x.acquired};
@@ -298,16 +374,16 @@ export class Accord{
         rule=this.laws.add(law,x.was,x.after,ref);
       }
       if(x.acquired){
-        rule.acquired++;
-        this.reached.set(k,{law,ref});
+        if(observed)rule.acquired++;
+        this.reached.set(k,{law,ref,conditional:!observed});
         const {target}=v;
         const id=key(target.p)+'/'+target.identity;
-        if(!e.agreements.has(id))e.agreements.set(id,{original:x.was,updated:x.after,target,ref,against:0});
+        if(observed&&!e.agreements.has(id))e.agreements.set(id,{original:x.was,updated:x.after,target,ref,against:0});
       }
       if(r.role==='contact'){
         this.anchors.set(key(r.p),{p:r.p,law,item:r.item,ref});
       }
-      learned.push({id:k,law,ref,op:[...rule.possible.keys()],agrees:x.acquired,from:x.was.identity,to:x.after.identity});
+      learned.push({id:k,law,ref,...v.recalled&&{recalled:v.recalled,conditional:!observed},op:[...rule.possible.keys()],agrees:x.acquired,from:x.was.identity,to:x.after.identity});
     }
     const forecast=p.plan.calculation;
     this.previous=undefined;
@@ -391,6 +467,12 @@ function possibilities(s,group,law,v,anchors,catalog,memory,options){
     add(at(center,delta,rate));
   }
   if(options.recruit)recruit(cells,v,options.noNovel?[]:novel);
+  if(s.original&&!options.noUnlocated&&[...memory.memory.values()].some(rule=>inferRole(rule)==='orient')){
+    // A concrete witness for the complementary operation in another
+    // configuration makes it worthwhile to protect the shape, even
+    // when the intervention site is still outside the visible field.
+    for(const x of cells.values())x.complement=true;
+  }
   return cells;
 }
 // Solve a relaxed problem before spending the search budget on physical
@@ -562,7 +644,13 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     else run.expanded=more.expanded;
   }
   const take=i=>run.paths.find(x=>x.goal.i===i);
-  const chosen=take(0)??(budget&&take(3))??take(1)??take(2);
+  const stepwise=e.surface?.active&&!options.noPreferAction;
+  const short=take(2);
+  const supply=budget?take(3):undefined;
+  const urgent=supply&&(!short||short.path.length+2>=budget.remaining||
+    budget.remaining<budget.capacity/3||short.path.length>supply.path.length+budget.remaining*.6);
+  const chosen=stepwise?take(0)??(urgent?supply:short)??take(1)??supply:
+    take(0)??supply??take(1)??short;
   if(!chosen)return;
   const {path,goal:purpose}=chosen;
   const trace=path.map(t=>t.edge),first=trace[0];
@@ -576,6 +664,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     ...changing.length&&{orbits:changing.map(x=>({law:x.item,locations:x.rhythm.locations,
       ref:x.rhythm.ref,support:x.rhythm.support,hidden:x.rhythm.hidden}))},
     ...reserve&&{further:v.further,exits,remaining:trace.at(-1).state.amount,spent:trace.at(-1).state.used},
+    ...v.recalled&&{recalled:v.recalled},
     before:identity(v.display),want,p:act?.p??stop?.deposit??q,law,length:path.length,
     next:first.p,station:act?.p,heading:pose(start.p),
     kind:['arrival','agreement','response','quantity'][purpose.i],
@@ -589,7 +678,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
       ...options.recruit&&{ref:t.marker.operator?.last,related:t.related,assumed:!t.marker.operator}}]:[]),
     ...first.marker?{contact:first.marker.item,expected:first.choices.map(identity)}:{expected:[identity(v.display)]}};
   return {command:path[0].command,utility:.86+chosen.value,projection,
-    relation:'transformation',terms:[bodies[group.i].t,subject,required],route:path.map(t=>t.command.d),
+    relation:'transformation',terms:[s.mapRole?s.mapRole(bodies[group.i].t):bodies[group.i].t,subject,required],route:path.map(t=>t.command.d),
     calculation,slot:v,group,expanded:run.expanded,cut:run.cut,alternatives:run.paths.length};
 }
 function figureAt(n,v){

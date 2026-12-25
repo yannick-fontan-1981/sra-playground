@@ -1,5 +1,6 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
+import {Atlas} from './atlas.mjs';
 import {Accord,bindTransformation} from './accord.mjs';
 import {Knowledge} from '../knowledge.mjs';
 import {scan,representation,move,key,unit,at,displacements} from './scene.mjs';
@@ -34,7 +35,11 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {timed:checkpoint.timed&&!cut.includes('rhythm'),plainClock:cut.includes('phaseproof'),
+  return {survey:checkpoint.survey&&!cut.includes('survey'),noRebuild:cut.includes('rebuild'),
+    noSeek:cut.includes('seek'),noAperture:cut.includes('aperture'),noInterval:cut.includes('interval'),
+    noSupportFilter:cut.includes('supportshape'),noFunctionalTarget:cut.includes('functional'),
+    noUnlocated:cut.includes('unlocated'),noPreferAction:cut.includes('preferaction'),
+    timed:checkpoint.timed&&!cut.includes('rhythm'),plainClock:cut.includes('phaseproof'),
     noContrast:cut.includes('independent'),noActor:cut.includes('actor'),noReserve:cut.includes('reserve'),
     noUrgency:cut.includes('urgency'),noGating:cut.includes('gating'),unconditional:cut.includes('clocks'),
     recruit:checkpoint.composition&&!cut.includes('structure'),
@@ -82,7 +87,7 @@ function justification(models,t){
     const guards=[],belief=predict(tree,t.facts,guards);
     if(belief!==.5)clauses.push({role:name,guards,belief});
   }
-  return {id:t.i,box:t.bbox,clauses};
+  return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
   constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship){
@@ -149,6 +154,7 @@ export class Reasoner{
     this.recover=undefined;
     const s=this.cached?.ref===ref?this.cached.scene:this.view(rows);
     s.observation=ref;
+    if(this.options.survey)e.surface??=new Atlas(s,this.models);
     if(!e.origins.size)for(const [kind,items] of s.kinds)e.origins.set(kind,items.map(t=>t.p));
     const stamp=tag(s);
     if(!this.alternatives.has(stamp))this.alternatives.set(stamp,new Map());
@@ -205,6 +211,8 @@ export class Reasoner{
       ask('entryWithAgreement',plan.terms.at(-1),!partial,partial?'this alone gives credit':'an additional condition is required',()=>false);
       facts.at(-1).credit=true;
     }
+    if(plan.sample?.length)ask('freshEvidence',plan.terms[0],true,'no new area is observed',n=>
+      plan.sample.some(k=>n.rows[Math.floor(k/n.w)][k%n.w]!==e.surface.shade));
     bindTransformation(plan,graph,ask,e);
     bindRegistration(plan,s,graph,ask);
     const restoration=bindRepair(plan,graph,ask,e);
@@ -240,7 +248,7 @@ export class Reasoner{
     const weighted=this.predictor.question(prior.b,prior.focus,true);
     const question={calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
-      expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
+      discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
     this.pending={ref,c,s,test,previous,passage,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
@@ -260,6 +268,7 @@ export class Reasoner{
       if(p.host==='reset'||!exact)this.history=[];else this.history.pop();
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
       this.accord?.restore();
+      e.surface=undefined;
       if(p.experimental)this.study.restored(next);
       else this.study?.abandon();
       this.recover=undefined;this.cached=undefined;e.previous=undefined;
@@ -279,6 +288,7 @@ export class Reasoner{
         this.stats.separations=(this.stats.separations??0)+1;
       }
     }
+    if(n&&!this.options.noAperture)e.surface?.measure(n);
     const event=transition(p.s,p.c,n,p.ref);
     e.previous=event;
     const registration=retained(e,p.plan,p.s,n,this.options);
@@ -331,7 +341,8 @@ export class Reasoner{
       if(o.state==='GAME_OVER')this.recover='the tested branch ended in failure';
     }
     const accord=this.accord?.observe(e,p,n,event,credit,ref);
-    this.last={observed,effects,accord,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    const surface=n&&e.surface?.revise(n,ref,p.s,e.surface.groups,event);
+    this.last={observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }

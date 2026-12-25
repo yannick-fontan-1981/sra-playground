@@ -175,7 +175,8 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
       utility:.35+(evidence?.yes?.2:0)-use(e,c)});
   }
   if(space)space.offer(e,s,menu,left,plans,options);
-  e.accord?.offer(e,s,menu,left,bodies,plans);
+  const field=e.surface?.offer(e,s,menu,left,bodies,plans,options);
+  e.accord?.offer(e,s,menu,left,bodies,plans,field);
   forecaster?.analogy?.offer(e,s,plans,left);
   const observed=forecaster?.repetition;
   if(options.registration&&observed?.scene===s)register(s,observed.current,plans,menu,left,e,options);

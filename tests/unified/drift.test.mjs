@@ -59,3 +59,16 @@ test('a single displacement without an identified floor remains a local observat
   model.observe(a.s,[a.g],a.c,a.land(),2);
   assert.deepEqual(model.projector(next.s,next.g)(next.q).to,[4,13]);
 });
+test('a censored landing keeps the law compatible with the unseen portion, a visible counterexample removes it',()=>{
+  const a=example(),b=example(true);
+  const hidden=a.s.rows.map(row=>row.map((v,x)=>x>=11&&x<=14?9:v));
+  const model=new Drift(),control=new Drift();
+  const [r]=model.observe(scan(hidden),[a.g],a.c,a.land(),'partial',9);
+  assert(r.free.most<r.distance);
+  assert.equal(r.upper.most,r.distance);
+  assert.deepEqual(model.projector(b.s,b.g)(b.q).to,[4,16]);
+  control.observe(scan(hidden),[a.g],a.c,a.land(),'partial');
+  assert.equal(control.projector(b.s,b.g)(b.q),undefined);
+  model.observe(a.s,[a.g],a.c,a.land(7),'visible',9);
+  assert.equal(model.projector(b.s,b.g)(b.q),undefined);
+});
