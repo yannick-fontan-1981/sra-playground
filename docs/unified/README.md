@@ -4456,3 +4456,18 @@ Le [bilan vérifié](evidence/U109t-lessons.json.gz) repose sur [cinq conditions
 Le taux de base change sept trajectoires sans modifier un seul score. Les leçons récentes isolées apportent quatre niveaux mais en retirent deux. En présence des 27 premières, elles changent 77 trajectoires et ajoutent sept niveaux à LP85 et trois à VC33. L'interaction vaut 144 − 134 − 108 + 106 = **+8 niveaux** et **+1 jeu terminé**. Elle se répartit entre LP85 (+6), VC33 (+4), GRAV (−2), COMB (+1) et RLAI (−1). L'association dans COMB récupère une performance du socle. Les six franchissements qui nécessitent la combinaison dans les parcours, cinq sur LP85 et un sur VC33, ne sont jamais accessibles dans les quatre conditions à la fois. Un seul blocage peut masquer tous les niveaux ultérieurs.
 
 Sur les 88 univers sans démonstration, les leçons récentes modifient 55 trajectoires par rapport aux premiers arbres seuls et coûtent onze gestes supplémentaires. Chaque score reste identique. Les gains de généralisation constatés sur ce groupe peuvent donc être reproduits intégralement en limitant les données aux premiers arbres. Cela ne dit pas ce qui serait perdu en enlevant aussi les mécanismes programmés depuis U80. Le prochain critère de décision est l'avantage d'une méthode sur des scènes tenues à l'écart après le gel de cette méthode, en contrôlant les effets négatifs sur les mêmes cas.
+
+### U109f · La même résolution peut dépendre de raisonnements différents selon le repère
+
+Les six transformations ne changent ni la règle ni le budget de LP85. Elles changent ce que voit le pilote. Les cinq conditions par transformation représentent 2 404 gestes rejoués. Le témoin U108 franchit un niveau dans chaque cas. Les quatre autres conditions conservent le planificateur et changent la disponibilité de la préférence acquise entre coûts et celle d'un déplacement ordinal. Les deux premières colonnes numériques, comme la troisième, comptent des niveaux sur huit.
+
+| Vue | Ni préférence ni rang | Préférence seule | Rang seul | Ensemble | Gestes ensemble | Interaction |
+|---|---:|---:|---:|---:|---:|---:|
+| [Rotation et recoloration](evidence/U109v-combined-results.json.gz) · [prévisions](evidence/U109v-combined-distribution.json.gz) | 3 | 3 | 8 | 8 | 102 | 0 |
+| [Échange des axes](evidence/U109v-transpose-results.json.gz) · [prévisions](evidence/U109v-transpose-distribution.json.gz) | 5 | 8 | 5 | 8 | 99 | 0 |
+| [Réflexion selon l’autre diagonale](evidence/U109v-anti-results.json.gz) · [prévisions](evidence/U109v-anti-distribution.json.gz) | 5 | 3 | 5 | 8 | 100 | 5 |
+| [Réflexion horizontale](evidence/U109v-mirror-results.json.gz) · [prévisions](evidence/U109v-mirror-distribution.json.gz) | 4 | 8 | 5 | 8 | 104 | -1 |
+| [Permutation des couleurs](evidence/U109v-palette-results.json.gz) · [prévisions](evidence/U109v-palette-distribution.json.gz) | 3 | 8 | 5 | 8 | 99 | -2 |
+| [Décalage des couleurs](evidence/U109v-shift-results.json.gz) · [prévisions](evidence/U109v-shift-distribution.json.gz) | 3 | 8 | 5 | 8 | 99 | -2 |
+
+La combinaison assure la réussite dans les six vues. Dans la vue tournée et recolorée, le déplacement ordinal suffit à conserver huit niveaux. Lors d'un échange des axes, c'est la préférence apprise qui suffit. Avec la réflexion selon l'autre diagonale, la combinaison ajoute trois niveaux au meilleur retrait et récupère aussi deux niveaux perdus par la préférence utilisée seule. L'interaction de cinq ne donne pas cinq coopérations indépendantes. Aucun des trois niveaux supplémentaires n'est ouvert dans les quatre conditions. Sur 41 fins de niveau annoncées par le calcul de placement dans ces six parties, 41 sont confirmées. Cela ne valide pas toutes les étapes intermédiaires du plan.
