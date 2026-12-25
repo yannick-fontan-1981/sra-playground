@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96, 93 pour U97 et **95 sur 931 pour U98**. U98 termine huit jeux, les huit versions précédentes en terminent six. Sur les 50 jeux démontrés, l'élève en termine sept et franchit 63 niveaux sur 330. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
+**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96, 93 pour U97, 95 pour U98 et U99 puis **107 sur 931 pour U100**. U100 termine dix jeux. Sur les 50 jeux démontrés, l'élève en termine neuf et franchit 75 niveaux sur 330. Sur les 88 autres, il en termine un et franchit 32 niveaux sur 601. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
 
 ## Où s'arrête le programme initial
 
@@ -3883,3 +3883,19 @@ La première passe de U100 avait débouché sur six choix de réponse sans progr
 Les 64 prévisions intermédiaires complètes correspondent à l'observation suivante, dont cinq affectations multiples. Les six autres actions donnent un crédit prévu, sans accès aux anciennes surfaces. Les cinq premiers ensembles ordonnés d'actions sont suivis depuis l'ouverture. La recherche du cinquième atteint sa borne de calcul. Au sixième, une révision raccourcit la solution d'un geste. Deux actions affectent une valeur provisoire différente de la demande finale. Les 68 suites suivies sur 70 prévisions incluent leurs suffixes.
 
 Les tests changent la propriété discriminante sur une disposition synthétique sans aucune cavité. Le rapport entre largeur et hauteur y devient informatif. La combinaison complète observée dans les démonstrations des professeurs reste limitée à une seule source. La réutilisation d'une primitive, la généralisation à une disposition synthétique et une victoire autonome hors de la famille de développement restent trois mesures distinctes.
+
+### U100c · Deux résolutions complètes sur le panel des 138 jeux
+
+[Comparaison de même version](evidence/U100-base-results.json.gz) sur `75a4e079c`. Les 19 197 gestes ont été rejoués, sans perte de niveau. Le coût augmente de 101 gestes car deux campagnes complètes deviennent accessibles. Le temps processeur est indicatif dans ces contrôles concurrents. Les deux nouvelles résolutions sont dans les jeux étudiés. La partition par groupe retire les données de la famille lors de l'estimation des leçons. Elle ne rend pas aveugle la conception des primitives à partir des professeurs.
+
+| Indicateur | U99 | U100 |
+|---|---:|---:|
+| Jeux terminés, niveaux | 8 et 95 | 10 et 107 |
+| Dont 50 jeux de démonstration | 7 et 63 | 9 et 75 |
+| Dont 88 autres jeux | 1 et 32 | 1 et 32 |
+| Nombre de gestes | 9 548 | 9 649 |
+| Processeur du pilote en secondes | 1 051,219 | 1 033,277 |
+| Undo, reset, restaurations vérifiées | 84, 6 et 85 | 84, 6 et 85 |
+| Prévisions confirmées, réfutées, indécidables | 35 084, 12 154, 3 772 | 35 572, 12 241, 3 827 |
+
+Sur FT09 et CATL le passage est de 0 à 6 niveaux chacun. Le troisième parcours changé est HDDM, toujours à zéro en 80 gestes. Il fournit les six classifications supplémentaires parmi 54. L'apparition d'un autre groupe à l'écran pouvait être prise pour un changement de question sans que l'ancienne ait disparu. U101 corrige ce contrôle. [Vérification des déductions et des gestes composés](evidence/U100-base-examples.json.gz), [prévisions comparées](evidence/U100-base-forecasts.json.gz) et [plans de déplacement](evidence/U100-base-plans.json.gz).
