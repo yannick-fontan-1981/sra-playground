@@ -3380,3 +3380,21 @@ La modélisation précédente posait une question par corps. On construit une se
 Les 339 comparaisons discriminantes de la cinquième ligne et les 339 commandes du professeur décrites plus haut sont deux sélections différentes. La règle de déplacement obtient 75,58 % sur la distinction générale et 40,01 % dans la cinquième ligne. Les rôles ne sont donc pas interchangeables. L'observation d'un effet distinctif laisse son utilité pour le but à vérifier.
 
 Relecture par `node scripts/unified/teach-reactions.mjs --show`. Pour recalculer les différences à partir des images, fournir le chemin des démonstrations et des contrôles à la place de `--show`.
+
+### U82 · Effets distincts sur la prévision et sur la résolution
+
+[Neuf parcours complets de 138 jeux, 79 264 gestes rejoués](evidence/U82-results.json.gz) · [Contrôle des prévisions sur leurs trajectoires respectives](evidence/U82-all-forecasts.json.gz). Les neuf essais terminent chacun six jeux. Le processeur est celui du pilote cumulé sur les parcours et varie avec la charge de la machine.
+
+| Condition | Niveaux | Gestes | CPU en secondes | Annulations et remises à zéro | Trajectoires modifiées face au socle |
+|---|---:|---:|---:|---:|---:|
+| U79r, transaction | 76 | 8 787 | 629,8 | 52 + 6 | 0 |
+| Persistance non conditionnée au plan | 75 | 8 731 | 655,7 | 50 + 6 | 102 |
+| U82 complet | 77 | 8 834 | 623,6 | 52 + 6 | 31 |
+| Sans les règles de répétition | 77 | 8 834 | 676,6 | 52 + 6 | 30 |
+| Sans révision locale des attentes | 77 | 8 834 | 669,9 | 52 + 6 | 31 |
+| Sans les repères homologues | 76 | 8 788 | 703,5 | 52 + 6 | 31 |
+| Sans protection des rapports satisfaits | 76 | 8 788 | 710,0 | 52 + 6 | 31 |
+| Apprentissage sur les seules observations passives | 77 | 8 834 | 693,0 | 52 + 6 | 31 |
+| Contrôle par les séries de répétition | 77 | 8 834 | 688,9 | 52 + 6 | 30 |
+
+La persistance non conditionnée gagne un niveau sur CONN et LOGI et en perd un sur REGN, THER et AMZE. U82 complet préserve chacun des niveaux du socle et en gagne un sur S5I5. Sur 12 726 questions tranchées, la révision réduit les erreurs de 6 194 à 4 372. La retirer modifie sept parcours du moteur complet sans perte de niveau. Retirer les règles apprises de répétition change douze parcours et conserve aussi le gain. Les deux retraits individuels portant sur les repères et la protection enlèvent en revanche le niveau supplémentaire. Ce gain ne peut donc pas être attribué à l'amélioration de la prévision des répétitions.
