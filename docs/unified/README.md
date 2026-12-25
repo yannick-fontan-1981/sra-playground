@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96, 93 pour U97, 95 pour U98 et U99, 107 pour U100, 113 pour U101, 125 pour U105 puis **137 sur 931 pour U106**. U106 termine quinze jeux. Sur les 50 jeux démontrés, l'élève en termine onze et franchit 87 niveaux sur 330. Sur les 88 autres, il en termine quatre et franchit 50 niveaux sur 601. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
+**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96, 93 pour U97, 95 pour U98 et U99, 107 pour U100, 113 pour U101, 125 pour U105, 137 pour U106 puis **144 sur 931 pour U109**. U109 termine seize jeux. Sur les 50 jeux démontrés, l'élève en termine douze et franchit 94 niveaux sur 330. Sur les 88 autres, il en termine quatre et franchit 50 niveaux sur 601. Le même moteur privé des paramètres appris termine onze jeux et franchit 106 niveaux, dont 39 sur les 88 autres jeux. L'échec sur les nouvelles situations de U110b limite l'interprétation de ces résultats. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
 
 ## Où s'arrête le programme initial
 
@@ -4368,3 +4368,49 @@ Dans les 80 situations à règle alternante, le moteur complet échoue 80 fois. 
 Le prochain travail porte sur la relation entre un objet, une place et un repère, la sélection des interventions en présence de plusieurs hypothèses et la révision des effets supposés constants. Une première expérience locale avec les contours augmente les possibilités de planifier mais ramène SB26 de huit à six niveaux en multipliant les gestes exploratoires inutiles. Elle n'est pas retenue telle quelle.
 
 **Robustesse sur jeux natifs.** Quatre comparaisons supplémentaires sur les 138 jeux ont été programmées avant lecture des scores transformés, avec et sans leçons, dans les vues rotation et recoloration, transposition, réflexion et permutation des couleurs. La définition de ces vues appartient au contrôleur de l'expérience. Les transformations ne sont pas communiquées au pilote.
+
+### U108c · Contrôles de la destination proposée
+
+Les [six conditions](evidence/U108-results.json.gz) sur les 138 jeux représentent 58 518 commandes vérifiées. Le retrait de l'orientation apprise modifie les parcours DIM6, DIM3 et HDL3. Le retrait des centres de rotation ou de l'accord entre ressources et repères modifie celui de LP85. Avec tous les indices, le pilote utilise 85 annulations au lieu de 84, pour un coût total inchangé de 9 753 gestes. Les scores restent identiques. Les [prévisions](evidence/U108-all-forecasts.json.gz), [retours](evidence/U108-trials.json.gz) et [plans](evidence/U108-all-plans.json.gz) restent accessibles pour chaque condition.
+
+### U109c · Valeur marginale de l'apprentissage et de la nouvelle procédure
+
+**Conditions.** Trois versions au commit `ebff15739`, 138 départs à la première image, 931 niveaux possibles, même budget de commandes par niveau, aucune décision demandée à un tiers. Les [parcours vérifiés](evidence/U109-base-results.json.gz) comprennent 28 243 commandes rejouées. Sur cette construction, U108 reproduit les 138 trajectoires précédentes.
+
+| Mesure | Sans les paramètres appris | Avec leçons avant redistribution | Avec leçons et redistribution |
+|---|---:|---:|---:|
+| Jeux terminés sur 138 | 11 | 15 | 16 |
+| Niveaux sur 931 | 106 | 137 | 144 |
+| Jeux terminés sur les 50 | 8 | 11 | 12 |
+| Niveaux sur 330 | 67 | 87 | 94 |
+| Jeux terminés sur les 88 sans démonstration | 3 | 4 | 4 |
+| Niveaux sur 601 | 39 | 50 | 50 |
+| Commandes | 8 672 | 9 753 | 9 818 |
+| Annulations | 70 | 85 | 85 |
+| Réinitialisations | 0 | 6 | 6 |
+| Secondes processeur des pilotes | 1 053,552 | 1 235,395 | 1 242,684 |
+
+Par rapport à la première colonne, la dernière modifie 130 parcours. Elle apporte 43 franchissements et en retire cinq. Les nouvelles résolutions complètes sont LP85, LS20, LS19, GLOB et RLAI. Aucune ancienne résolution complète n'est perdue. Les régressions concernent CATR, FITE et GORI pour un niveau chacun, ONDE pour deux niveaux. Les 88 destinataires hors entraînement gagnent quinze niveaux et en perdent quatre. Seul RLAI est un jeu supplémentaire entièrement résolu dans ce groupe. La mémoire des professeurs joue donc un rôle mesurable. Les procédures communes en conservent une grande partie en son absence.
+
+Par rapport à la deuxième colonne, la dernière ajoute les sept niveaux restants de LP85. C'est le seul changement de parcours. LP85 termine en 99 gestes. Les autres jeux démontrent combien la prédiction et l'usage dans une décision peuvent diverger.
+
+Le [contrôle des prévisions](evidence/U109-base-distribution.json.gz) trouve 13 jeux avec prévisions de redistribution et un seul avec interventions guidées par cette lecture. Il vérifie 147 prévisions sur 267 observables. Huit autres n'ont pas d'issue visible. Parmi les gestes associés à un autre raisonnement, 92 prévisions sur 203 sont exactes. Pour LP85, le moteur prépare 24 essais et exécute 71 gestes de placement. Il développe 32 810 états et son plus long plan proposé comporte 15 gestes. Il annonce correctement les sept clôtures qui faisaient défaut.
+
+### U109d · Décomposer le seul gain sur LP85
+
+Les [21 conditions](evidence/U109x-results.json.gz) du même moteur représentent 1 741 gestes rejoués. La vérification des [distributions](evidence/U109x-all-distribution.json.gz), des [autres prévisions](evidence/U109x-all-forecasts.json.gz), des [essais](evidence/U109x-trials.json.gz) et des [plans](evidence/U109x-all-plans.json.gz) permet de distinguer la réussite et les justifications.
+
+| Retrait | Niveaux sur 8 | Gestes |
+|---|---:|---:|
+| Aucun | 8 | 99 |
+| Cible structurée, exploration des commandes ou calcul du placement, séparément | 1 | 34 |
+| Préférence acquise entre les six coûts | 5 | 96 |
+| Intersection des observations | 5 | 88 |
+| Préférence et intersection | 4 | 75 |
+| Déplacement d'un rang | 8 | 99 |
+| Préférence et déplacement d'un rang | 3 | 55 |
+| Contrôles opposés | 8 | 114 |
+| Mise en commun des essais de plusieurs commandes | 8 | 102 |
+| Sélection du coût le plus soutenu, remplacée par le vote pondéré | 8 | 128 |
+
+L'interaction de la préférence acquise et de l'intersection est de 8 − 5 − 5 + 4 = **+2 niveaux**. Les deux mécanismes ensemble rendent accessibles trois niveaux de plus que le meilleur des retraits simples. La cinquième clôture est redondante. Les trois suivantes ne disposent pas d'un départ commun dans les quatre conditions. On ne peut attribuer trois coopérations indépendantes à ces seules données. L'interaction entre la préférence et le déplacement d'un rang est de 8 − 8 − 5 + 3 = **−2 niveaux**. Ici, deux effets se recouvrent. Le retrait des observations issues des autres raisonnements conserve les 99 gestes. Aucune nécessité du partage pour cette victoire n'est démontrée.
