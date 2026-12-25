@@ -4336,3 +4336,35 @@ Sur sept jeux de développement, `counted-factoredpermutation` franchit 26 nivea
 Le [protocole](../../scripts/unified/novel-evaluation.mjs) évalue 20 tirages de 32 bits après gel, soit 240 situations, l'état de chaque élève étant recréé avant chaque essai. L'élève voit les pixels, le menu et les conséquences de ses actions. Il ignore le tirage, le nombre de commandes utiles, les règles, le changement de phase, la cible du générateur et la distance. Le maximum de 24 gestes inclut les annulations et les réinitialisations. Le plein apprentissage provient du groupe disposant des 50 donneurs. Les deux paquets disponibles sur ce périmètre doivent être identiques. La référence précédente, le moteur privé des leçons et le moteur complet sont comparés aux mêmes tâches. Le repère aléatoire bénéficie de la connaissance des quatre commandes valides et d'un calcul exact de la probabilité d'atteindre le but avant la limite.
 
 Les [contrôles](../../tests/unified/novel-scenes.test.mjs) recomptent les distances sur les seules positions occupées, vérifient les restaurations et rejettent un rejeu altéré. Un essai technique sur la graine zéro a déjà montré une faiblesse. Aucun des douze parcours du moteur complet ne produit un plan de redistribution. Cette graine et les graines utilisées dans les tests sont exclues des tirages. L'épreuve a été conçue par l'auteur du système. Elle mesure une extension des mécanismes et la résistance à des changements de règle. Elle ne constitue ni une famille de problèmes entièrement inconnue ni un ajout aux 138 jeux. Toute version modifiée après constat devient une expérience de développement sur ces mêmes cas. Un nouveau tirage doit confirmer la correction.
+
+### U106e · Contrôler la contribution de chaque moitié sur les 138 jeux
+
+Les [dix conditions](evidence/U106-results.json.gz) représentent 97 284 commandes suivies d'un rejeu. Les [séries](evidence/U106-all-series.json.gz), les [prévisions](evidence/U106-all-forecasts.json.gz), les [retours](evidence/U106-trials.json.gz) et les [plans](evidence/U106-all-plans.json.gz) permettent de vérifier les modalités du calcul.
+
+| Construction de correspondances | Recherche de valeurs manquantes | Jeux terminés | Niveaux | Gestes |
+|---|---|---:|---:|---:|
+| Absente | Absente | 13 | 125 | 9 686 |
+| Présente | Absente | 14 | 131 | 9 808 |
+| Absente | Présente | 14 | 131 | 9 631 |
+| Présente | Présente | 15 | 137 | 9 753 |
+
+L'interaction est nulle, y compris par jeu et en coût. L'union ajoute TR87 et SERI indépendamment. Les retraits de la crédence, de la prévision des quantités ou du partage de ces observations laissent les 138 trajectoires inchangées. Priver le moteur de la mémoire des opérateurs allonge le seul parcours de TR87 de 22 gestes. Le second processus d’extraction de U104e est terminé. Les 7 766 alternatives des 50 jeux donnent à nouveau l'empreinte `17319066afe62f598a5ca0474721cdf38477f07e8d2d95decaaf9914f4555876` après les derniers rejeux.
+
+### U110b · Échec de la première épreuve prospective
+
+Le [tirage et les parcours](evidence/U110-novel.json.gz) ont été obtenus avec la version `f916a46f7` sur les vingt premières graines tirées après le gel. Le calcul vérifie chaque commande et chaque empreinte d'observation dans une instance réinitialisée. Les 240 situations se répartissent en vingt groupes corrélés. Elles ne constituent pas 240 observations indépendantes.
+
+| Pilote | Réussites | Gestes | Plans de redistribution exécutés | Temps processeur en secondes |
+|---|---:|---:|---:|---:|
+| Avant redistribution | 2 | 5 696 | 0 | 100,362 |
+| Avec redistribution sans leçons | 3 | 5 702 | 0 | 95,714 |
+| Ensemble des leçons | 2 | 5 696 | 0 | 102,676 |
+| Tirage uniforme des commandes utiles | 2,689 attendues | | | |
+
+Le moteur complet reproduit exactement les 240 suites de gestes du premier. Il fait une prévision correcte sur 1 881 des 4 347 distributions observables, plus deux prévisions invérifiables. Les prévisions concernent tous les ensembles suivis. Leur unité est la distribution sur un ensemble de places et non le geste. Les cas comparables sont différents entre conditions. Les 2 réussites n'ont fait l'objet d'aucune prévision de victoire par cette méthode. Aucun avantage sur le repère aléatoire n'est établi.
+
+Dans les 80 situations à règle alternante, le moteur complet échoue 80 fois. Seulement 83 des 1 398 distributions prévues correspondent à l'image suivante. Sur les 76 parties où une réfutation a été enregistrée, la prochaine prévision vérifiable est fausse dans les 76 cas. Cela signale au moins deux problèmes distincts. La lecture de la destination dépend trop du mode de dessin. L'explication stable d'une commande reste privilégiée même quand l'observation justifie d'envisager une fonction dépendante du contexte.
+
+Le prochain travail porte sur la relation entre un objet, une place et un repère, la sélection des interventions en présence de plusieurs hypothèses et la révision des effets supposés constants. Une première expérience locale avec les contours augmente les possibilités de planifier mais ramène SB26 de huit à six niveaux en multipliant les gestes exploratoires inutiles. Elle n'est pas retenue telle quelle.
+
+**Robustesse sur jeux natifs.** Quatre comparaisons supplémentaires sur les 138 jeux ont été programmées avant lecture des scores transformés, avec et sans leçons, dans les vues rotation et recoloration, transposition, réflexion et permutation des couleurs. La définition de ces vues appartient au contrôleur de l'expérience. Les transformations ne sont pas communiquées au pilote.
