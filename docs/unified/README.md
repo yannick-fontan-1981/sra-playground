@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U63.** Les prévisions des spécialistes sont appariées à des effets observables. Les 25 correspondances retenues sont des pistes. Il reste à en apprendre les conditions communes, puis à les tester sur d’autres jeux.
+**Reprise U64.** Le meilleur bras du moteur commun strict sur les 138 jeux est factoredlocal avec 31 niveaux et aucun jeu complet. Les conditions apprises restent disponibles pour la simulation. Les activer directement dans l’arbitrage donne une régression nette d’un niveau. Aucun remplacement du moteur historique.
 
 ## Où s'arrête le programme initial
 
@@ -2701,3 +2701,41 @@ On compare une propriété annoncée ou sa variation depuis le dernier retour co
 La comparaison conditionnelle oppose les effets d'une même commande au sein d'un même niveau. Les coordonnées de clic peuvent changer. Elle exige trois observations minoritaires cumulées et une concordance pondérée d'au moins 75 %. Une alternance de période deux aussi performante à 0,10 près suffit pour exclure le cas. Les cinq séries de HANO échouent à ce contrôle. Dans CAVA, une variation en marge covarie avec le changement de collecte. Cela ne permet de conclure ni à l'identité du compteur ni au déverrouillage de la sortie. Dans M0R0, la variation conjointe des deux positions annoncées concorde avec le déplacement de plusieurs composantes. Une même pièce multicolore pourrait encore expliquer cette mesure.
 
 Cette exploration sélectionne des hypothèses parmi de nombreux essais corrélés. Son test interne utilise des niveaux des mêmes jeux. Les données U63 n'entrent pas dans la décision U62 et le score autonome reste inchangé. Pour reproduire, après U60, exécuter `node scripts/unified/teach-forecasts.mjs ../u-lab/teaching 0 1`, puis la même commande avec `fit` à la place de `0 1`.
+
+## U64 · Apprendre de quelles circonstances dépend un effet
+
+Le [langage d'antécédents](../../src/gsa/factors/conditions.mjs) sert à toutes les propriétés mesurées. On mémorise les deux résultats possibles en fonction de la commande, du type d'opérande, du contact anticipé, du résultat précédent et de leurs combinaisons. La [distillation](../../scripts/unified/teach-conditions.mjs) construit une expression pondérée de ces antécédents. Chaque ajout doit aider au moins trois sources. Le [moteur](../../src/gsa/factors/forecaster.mjs) reçoit uniquement les termes et leurs petits poids entiers. Il instancie les circonstances avec ses propres observations, garde les relations apprises après une restauration et efface l'historique immédiat. Les hypothèses en concurrence sont réévaluées après l'observation.
+
+Les 25 liens U63 fournissent 2 915 signaux d'enseignement après regroupement des doublons et exclusion des désaccords. Le parent retire le groupe du destinataire avant d'induire le programme. Dans les trois groupes du corpus, il reste 7, 12 et 15 sources porteuses de signaux. Les deux groupes extérieurs disposent de 17 sources. Le contenu des questions ne parvient jamais au décideur.
+
+### Comparaison sur les mêmes actions
+
+Les [évaluations séquentielles](evidence/U64-conditions.json.gz) utilisent les gestes des professeurs et les images passées. Le modèle prédit les effets avant de recevoir chaque retour, en excluant les changements de niveau et les restaurations. La première colonne mesure l'erreur quadratique des probabilités sur 190 662 jugements, moyennée par jeu. La seconde donne le taux équilibré sur 870 couples jeu et mesure où les deux résultats existent. Une probabilité de 0,5 vaut une demi-réussite.
+
+| Source des règles | Brier moyen ↓ | Exactitude équilibrée ↑ |
+|---|---:|---:|
+| Fréquence par famille d'action, locale | 0,11666 | 53,91 % |
+| Prévisions des professeurs | 0,09457 | 63,45 % |
+| Effets réels aux mêmes endroits que les prévisions | 0,09556 | 63,74 % |
+| Effets réels échantillonnés sans les questions, mêmes sources et volumes | 0,09122 | 62,40 % |
+| Effets réels sur tous les donneurs admissibles, au plus 256 chacun | 0,09020 | 61,63 % |
+
+Le transfert des prévisions réduit le Brier face à la fréquence locale dans 48 jeux. Il dégrade GRAV et CATR. Sur 576 couples variables où la mesure elle-même n'apparaît dans aucune leçon retenue du groupe d'entraînement, le Brier moyen passe de 0,15813 à 0,13225. Prédire un autre effet à partir de ses propres retours est une forme de transfert de méthode. Les contrôles montrent que la sélection des circonstances est plus prometteuse que la reprise de la valeur proposée. Les deux dernières variantes connaissent encore les gestes choisis par les professeurs.
+
+### Choix autonome depuis la première image
+
+[Les cinq bras](evidence/U64-results.json.gz) partagent la même empreinte, les mêmes budgets et le même départ. Les trajectoires peuvent différer. Le Brier autonome n'a donc pas l'interprétation appariée de la comparaison précédente. Les prévisions des 28 propriétés applicables sont comptées séparément des questions focales sur le mobile et le destinataire.
+
+| Bras | 50 jeux | 88 autres | Total sur 931 | Gestes | CPU pilote (s) | Undo | Brier autonome |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| factoredraw, expérience locale | 8 | 21 | 29 | 7 849 | 298,82 | 61 | 0,1360 |
+| factoredlocal, rôles et familles, fréquence locale | 10 | 21 | 31 | 7 906 | 344,03 | 35 | 0,1389 |
+| factoredteach, conditions des prévisions | 10 | 18 | 28 | 7 585 | 330,27 | 37 | 0,1291 |
+| factoredbroad, conditions des retours publics | 10 | 18 | 28 | 7 677 | 340,54 | 38 | 0,1223 |
+| factored, conditions combinées | 9 | 21 | 30 | 7 746 | 317,10 | 37 | 0,1229 |
+
+Les 690 parcours et 38 763 gestes ont été rejoués. Aucune réinitialisation ni victoire complète. Sur les 88 jeux hors démonstrations, les deux conditions combinées gagnent un niveau sur REGN, LOGI et RECR et deux sur FITE et SNAR face à l'expérience locale. Elles en perdent un sur SEQN, GORI, POLA, SELE et RLAI et deux sur ONDE. Ces jeux sont absents de la distillation U60. Plusieurs étaient déjà connus des études historiques.
+
+Les quatre derniers bras donnent une interaction arithmétique de +5 niveaux. RECR contribue +4 par compensation de deux pertes. Aucun niveau n'exige les deux sources. Sur TICT, le couplage seul perd un niveau. Le meilleur bras reste la référence expérimentale `factoredlocal`. L'architecture d'observation est commune, mais la valeur prédictive d'une action ne dit pas si elle rapproche d'un objectif. Aucun de ces résultats n'autorise à remplacer les pilotes historiques.
+
+Reproduction après U63 avec `node scripts/unified/teach-conditions.mjs ../u-lab/teaching 0 1` puis `fit`. Lancer et rejouer les cinq bras dans l'ordre du tableau, avec le préfixe `counted-`, en séparant les 50 jeux U60 et leur complément. Donner les dix dossiers vérifiés à `factored-results.mjs` après le nom de sortie. Les dossiers d'un même bras sont réunis avec contrôle des destinataires et de l'empreinte.

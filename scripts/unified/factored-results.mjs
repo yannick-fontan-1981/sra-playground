@@ -112,14 +112,32 @@ export function interaction(base,onlyA,onlyB,both){
     jointWins:sum(perGame,t=>t.required),jointLosses:sum(perGame,t=>t.broken),perGame};
 }
 
+// Multiple folders per arm must have disjoint recipients and the same
+// code, schedule, policy and projection. Five arms means one independent
+// reference followed by a complete factorial in the supplied order.
+export function joint(parts){
+  assert(parts.length);
+  const groups=Object.groupBy(parts,t=>t.manifest.policy);
+  const arms=Object.values(groups).map(bins=>{
+    const manifest=bins[0].manifest;
+    for(const b of bins)assert.deepEqual(b.manifest,manifest);
+    const rows=bins.flatMap(b=>b.rows);
+    matchSet(rows,rows.map(r=>r.code));
+    const modules=Object.assign({},...bins.map(b=>b.modules));
+    for(const [id,names] of Object.entries(modules))assert.equal(id,digest(names));
+    return {manifest,summary:summarize(rows),modules,proof:bins.map(t=>t.proof),rows};
+  });
+  const contrasts=arms.slice(1).map(a=>contrast(arms[0],a));
+  const factorial=[4,5].includes(arms.length)?interaction(...arms.slice(-4)):undefined;
+  return {arms,contrasts,factorial};
+}
+
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [out,...folders]=process.argv.slice(2);
-  const arms=folders.map(collect);
-  assert(arms.length);
-  const contrasts=arms.slice(1).map(a=>contrast(arms[0],a));
-  const factorial=arms.length===4?interaction(...arms):undefined;
+  const result=joint(folders.map(collect));
+  const {arms,contrasts,factorial}=result;
   if(factorial)console.log('interaction',factorial.games,factorial.levels,factorial.actions,'joint',factorial.jointWins,factorial.jointLosses);
-  save(out,{arms,contrasts,factorial});
+  save(out,result);
   for(const {manifest,summary} of arms)console.log(manifest.policy,summary);
   for(const {changes,...rest} of contrasts)console.log(rest);
 }

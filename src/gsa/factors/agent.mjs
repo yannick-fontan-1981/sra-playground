@@ -3,20 +3,22 @@
 import {Knowledge} from '../knowledge.mjs';
 import {scan,representation,move,key,unit,at,displacements} from './scene.mjs';
 import {checkPrior,readings,predict,checkTree} from './induction.mjs';
+import {Forecaster} from './forecaster.mjs';
 import {family,vocabulary} from './interaction.mjs';
 import {add,assimilate,episode,opKey} from './effects.mjs';
 import {propose,pointRole} from './relations.mjs';
 
 export function configuration(name){
-  if(!['factored','factoredraw','factoredroles','factoredverbs','factoredreactive','factoredforward'].includes(name))
+  if(!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
+       'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
+  return {silent:name==='factoredsilent',noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
 }
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
   const packet=examples[0]??{};
-  if(Object.keys(packet).some(k=>!['roles','methods'].includes(k)))throw Error('Unexpected lesson');
-  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary));
+  if(Object.keys(packet).some(k=>!['roles','methods','conditions'].includes(k)))throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions);
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -30,17 +32,19 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses};
 }
 export class Reasoner{
-  constructor(models,options={},methods){
+  constructor(models,options={},methods,conditions){
+    this.predictor=new Forecaster(conditions);
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
   }
   boundary(){
+    this.predictor.boundary();
     this.world=episode();this.world.credits=this.credits;this.world.activity.evidence=this.evidence;
     this.history=[];this.alternatives=new Map();this.pending=undefined;this.recover=undefined;
     this.initial=undefined;this.known=undefined;this.cached=undefined;this.stats.scenes++;
   }
-  report(){return {factored:this.stats}}
+  report(){return {factored:{...this.stats,forecasts:this.predictor.totals,observations:this.predictor.detail}}}
   modelReceipt(){return this.last}
   view(rows){return readings(scan(rows),this.models)}
   decide(b){
@@ -63,7 +67,7 @@ export class Reasoner{
     const stamp=tag(s);
     if(!this.alternatives.has(stamp))this.alternatives.set(stamp,new Map());
     e.tried=this.alternatives.get(stamp);
-    const plan=propose(e,s,menu,left,this.options,this.methods);
+    const plan=propose(e,s,menu,left,this.options,this.methods,this.predictor);
     if(!plan||plan.utility<-.8)return;
     const c=plan.command,a=action(c);
     if(!menu.includes(c.d))throw Error('Unlicensed initiative');
@@ -96,10 +100,13 @@ export class Reasoner{
       }
     }
     if(!facts.length)ask('effect',null,true,'no visual consequence',n=>tag(n)!==stamp);
-    const question={operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
+    const prior=plan.forecast;
+    const forecasts=this.predictor.slate(prior.b,c);
+    const weighted=this.predictor.question(prior.b,prior.focus,true);
+    const question={condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
-    this.pending={ref,c,s,facts,completed:o.levels_completed,terms:plan.terms,
+    this.pending={ref,c,s,facts,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
       snapshot:{hash:o.frame_hash,tracks:new Map(e.tracks),ref}};
     this.stats.made++;
@@ -118,6 +125,7 @@ export class Reasoner{
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
       this.recover=undefined;this.cached=undefined;
       this.last={method:p.host,exact};
+      this.predictor.boundary();
       this.stats.restored+=Number(exact);
       return exact?'restored':'changed';
     }
@@ -138,7 +146,9 @@ export class Reasoner{
       if(last&&p.immediate)add(this.credits,last.facts);
       add(this.evidence,family(p.c.d));
     }else{
+      const readings=this.predictor.observe(p.s,p.c,n,p.prior.b,p.forecasts);
       effects=assimilate(e,p.s,p.c,n,ref);
+      effects.conditional={property:p.prior.focus,actual:readings[p.prior.focus]};
       this.cached={ref,scene:n};
       if(o.state==='GAME_OVER')this.recover='the tested branch ended in failure';
     }

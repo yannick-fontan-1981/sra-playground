@@ -116,7 +116,7 @@ function pointProbes(e,s,menu){
   }
   return choices;
 }
-export function propose(e,s,menu,left,options,methods){
+export function propose(e,s,menu,left,options,methods,forecaster){
   const {ranked,bodies}=ground(e,s);
   const plans=[...directProbes(e,s,menu,ranked),...pointProbes(e,s,menu)];
   const route=!options.noPlan&&translation(e,s,menu,left,bodies);
@@ -131,6 +131,11 @@ export function propose(e,s,menu,left,options,methods){
     const evidence=fit.get(family(plan.command.d));
     plan.operation=evidence;
     plan.utility+=evidence.score;
+    if(forecaster){
+      plan.bodies=bodies;
+      plan.forecast=forecaster.consider(s,plan.command,plan);
+      if(!options.silent)plan.utility+=plan.forecast.score;
+    }
   }
   const sorted=plans.filter(x=>Number.isFinite(x.utility)).sort((a,b)=>b.utility-a.utility);
   if(!sorted.length)return;

@@ -117,7 +117,7 @@ test('the two lessons can be subtracted independently without changing the learn
     const split=partition.cohorts.find(t=>t.test.includes(m.code));
     assert(fold.donors.every(c=>split.train.includes(c)));
     assert.equal(digest(operationsFor(m.code)),fold.hash);
-    const [both]=await trainingPacket('factored',m.code);
+    const [both]=await trainingPacket('factoredlocal',m.code);
     assert.deepEqual(both,{roles:priorFor(m.code),methods:fold.methods});
     assert.deepEqual(await trainingPacket('factoredraw',m.code),[]);
     assert.deepEqual(await trainingPacket('factoredroles',m.code),[{roles:both.roles}]);
