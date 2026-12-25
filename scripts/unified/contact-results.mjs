@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {sum,digest,read,save} from './harness.mjs';
 import {collect} from './factored-results.mjs';
 import {replay} from './replay.mjs';
+import {audits} from './public-audits.mjs';
 import {mentors} from './distill-records.mjs';
 import {configuration} from '../../src/gsa/factors/agent.mjs';
 import {scan,locus} from '../../src/gsa/factors/scene.mjs';
@@ -39,7 +40,7 @@ export function summary(rows){
     changedUnit:events.filter(t=>t.u!==1).length,indecisive:events.filter(t=>t.outcome==null).length,
     all:accuracy(events),outside:accuracy(outside),probes:accuracy(events.filter(t=>t.probe)),altered:accuracy(events.filter(t=>t.revised))};
 }
-export async function verify(row,decisions,options){
+export async function verify(row,decisions,options,visit=replay){
   const {code,hash,won}=row,events=[];
   const entry={code,hash,won,events,replayed:0};
   assert.equal(decisions.length,row.steps.length);
@@ -48,7 +49,7 @@ export async function verify(row,decisions,options){
     return entry;
   }
   const model=new Contacts(contactFor(code,options.absoluteScale),options);
-  const result=await replay(row,(before,after,i,x)=>{
+  const result=await visit(row,(before,after,i,x)=>{
     const d=decisions[i],question=d.modeling?.question,q=question?.contact;
     if(x.action!==6){assert(!q);return}
     const s=scan(before.frame),t=locus(s,[x.point.x,x.point.y]);
@@ -88,23 +89,23 @@ export async function verify(row,decisions,options){
   entry.replayed=result.count;
   return entry;
 }
-export async function inspect(folder){
+export async function inspect(folder,visit=replay){
   const {manifest,proof,rows:source}=collect(folder);
   const options=configuration(manifest.policy.replace(/^counted-/,'')),rows=[];
   for(const row of source){
     const list=read(join(folder,row.code+'.json.gz')).receipt.unified.decisions;
-    rows.push(await verify(row,list,options));
+    rows.push(await verify(row,list,options,visit));
   }
   return {manifest,proof,summary:summary(rows),rows,hash:digest(rows)};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [file,...folders]=process.argv.slice(2),show=folders[0]==='--show';
-  const arms=show?read(file):[];
-  if(!show)for(const name of folders)arms.push(await inspect(name));
+  const arms=show?read(file):[],audit=audits();
+  if(!show)for(const name of folders)arms.push(await inspect(name,audit.visit));
   for(const arm of arms){
     assert.equal(digest(arm.rows),arm.hash);
     assert.deepEqual(summary(arm.rows),arm.summary);
     console.log(arm.manifest.policy,arm.manifest.view,arm.summary);
   }
-  if(!show)save(file,arms);
+  if(!show){console.log(audit.counts);save(file,arms)}
 }

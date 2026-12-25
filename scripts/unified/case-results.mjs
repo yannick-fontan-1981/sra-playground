@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {read,digest,save,sum} from './harness.mjs';
 import {collect} from './factored-results.mjs';
 import {replay} from './replay.mjs';
+import {audits} from './public-audits.mjs';
 import {scan} from '../../src/gsa/factors/scene.mjs';
 import {transition} from '../../src/gsa/factors/changes.mjs';
 import {configuration} from '../../src/gsa/factors/agent.mjs';
@@ -17,14 +18,14 @@ const tally=()=>({questions:0,adjusted:0,reversed:0,prior:0,local:0,final:0,unkn
 // the local expressions, sources, judged contradictions and measured
 // consequences. Comparisons use the same actions, so tell nothing on
 // their own about the causal effect of using an expectation to choose.
-export async function verify(row,decisions,options,models){
+export async function verify(row,decisions,options,models,visit=replay){
   const {code,hash,won}=row,totals=tally();
   const learner=new Experiments({...options,noAmount:options.noCardinality});
   const list=[];
   if(!decisions.some(d=>d.modeling?.question?.inferences))return {code,hash,won,totals,list};
   assert(options.cases);
   let scene;
-  const checked=await replay(row,(before,after,i,x)=>{
+  const checked=await visit(row,(before,after,i,x)=>{
     const d=decisions[i],tests=d.modeling?.question?.inferences??[];
     if(typeof x.action!=='number'){
       assert(!tests.length);
@@ -90,23 +91,23 @@ export function totals(rows){
     used:changes.length,gains:changes.filter(t=>t.totals.better>t.totals.worse).length,
     losses:changes.filter(t=>t.totals.better<t.totals.worse).length};
 }
-export async function inspect(folder){
+export async function inspect(folder,visit=replay){
   const {manifest,proof,rows:source}=collect(folder);
   const options=configuration(manifest.policy.replace(/^counted-/,'')),rows=[];
   for(const row of source){
     const decisions=read(join(folder,row.code+'.json.gz')).receipt.unified.decisions;
-    rows.push(await verify(row,decisions,options,options.cases&&!options.localCases?judgesFor(row.code):undefined));
+    rows.push(await verify(row,decisions,options,options.cases&&!options.localCases?judgesFor(row.code):undefined,visit));
   }
   return {manifest,proof,summary:totals(rows),rows,hash:digest(rows)};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [file,...folders]=process.argv.slice(2),show=folders[0]==='--show';
-  const arms=show?read(file):[];
-  if(!show)for(const folder of folders)arms.push(await inspect(folder));
+  const arms=show?read(file):[],audit=audits();
+  if(!show)for(const folder of folders)arms.push(await inspect(folder,audit.visit));
   for(const arm of arms){
     assert.equal(digest(arm.rows),arm.hash);
     assert.deepEqual(totals(arm.rows),arm.summary);
     console.log(arm.manifest.policy,arm.summary);
   }
-  if(!show)save(file,arms);
+  if(!show){console.log(audit.counts);save(file,arms)}
 }

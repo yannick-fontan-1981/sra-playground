@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {read,digest,save,sum} from './harness.mjs';
 import {collect} from './factored-results.mjs';
 import {replay} from './replay.mjs';
+import {audits} from './public-audits.mjs';
 import {scopeFor} from './teach-locality.mjs';
 import {withdrawals} from '../../src/gsa/factors/editions.mjs';
 import {configuration} from '../../src/gsa/factors/agent.mjs';
@@ -51,14 +52,14 @@ export function verifyRoute(row,chain,i){
   }
   return true;
 }
-export async function verify(row,decisions,policy){
+export async function verify(row,decisions,policy,visit=replay){
   const options=configuration(policy);
   const {code,hash,won}=row,events=[],fields=[],chain=new Map();
   if(!decisions.some(d=>d.modeling?.question?.regularity||d.modeling?.question?.field))return {code,hash,won,events,fields};
   assert(options.regular);
   const transmitted={},autonomy=withdrawals(policy).includes('autonomy')?undefined:scopeFor(code);
   let e;
-  const checked=await replay(row,(before,after,i,x)=>{
+  const checked=await visit(row,(before,after,i,x)=>{
     const level=x.level,d=decisions[i],q=d.modeling?.question;
     const opening=!i||row.steps[i-1].level!==level;
     if(!opening&&x.action!==6)return;
@@ -119,23 +120,23 @@ export function aggregate(rows){
     routes:n(t=>t.accepted),openings:n(t=>t.opening&&t.accepted),
     longest:Math.max(0,...all.filter(t=>t.accepted).map(t=>t.claim))};
 }
-export async function inspect(folder){
+export async function inspect(folder,visit=replay){
   const {manifest,proof,rows:source}=collect(folder),rows=[];
   const policy=manifest.policy.replace(/^counted-/,'');
   for(const row of source){
     const list=read(join(folder,row.code+'.json.gz')).receipt.unified.decisions;
-    rows.push(await verify(row,list,policy));
+    rows.push(await verify(row,list,policy,visit));
   }
   return {manifest,proof,summary:aggregate(rows),rows,hash:digest(rows)};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [file,...folders]=process.argv.slice(2),show=folders[0]==='--show';
-  const arms=show?read(file):[];
-  if(!show)for(const name of folders)arms.push(await inspect(name));
+  const arms=show?read(file):[],audit=audits();
+  if(!show)for(const name of folders)arms.push(await inspect(name,audit.visit));
   for(const arm of arms){
     assert.equal(digest(arm.rows),arm.hash);
     assert.deepEqual(aggregate(arm.rows),arm.summary);
     console.log(arm.manifest.policy,arm.manifest.view,arm.summary);
   }
-  if(!show)save(file,arms);
+  if(!show){console.log(audit.counts);save(file,arms)}
 }

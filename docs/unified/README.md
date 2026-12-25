@@ -4093,3 +4093,17 @@ Le [contrôle des quatorze configurations](evidence/U98-results.json.gz) a exéc
 La première et la troisième ligne portent sur le dernier niveau de LS19. Elles qualifient la même victoire. La deuxième porte sur celui de LS20. Dans ce cas le cadre entier inclut les îlots détachés et la mesure du déplacement conserve plusieurs distances compatibles avec l'occultation. Dans la dernière ligne les gains portent sur des jeux différents et s'additionnent. Le retrait de la prise en compte d'une opération encore non localisée fait également perdre un niveau sur LS19.
 
 Les [origines des observations](evidence/U98-all-map.json.gz), les [prévisions](evidence/U98-all-forecasts.json.gz), les [retours](evidence/U98-trials.json.gz) et les [simulations](evidence/U98-all-plans.json.gz) accompagnent les résultats.
+
+### U104 · La prévision des effets et le choix de ce qui importe
+
+Les [deux configurations](evidence/U104-base-results.json.gz) au commit `b60caa470` ont exécuté et rejoué 19 083 gestes sur les 138 jeux. La correction est appliquée 583 fois sur 78 jeux. Les deux colonnes d'erreur portent sur les **mêmes gestes** de l'agent expérimental, chacune calculée avant d'en connaître la conséquence.
+
+| Prévisions vérifiables | Nombre | Erreur initiale | Après correction | Jeux améliorés | Jeux dégradés |
+|---|---:|---:|---:|---:|---:|
+| Jeux démontrés | 70 690 | 0,12643 | 0,10647 | 47 | 3 |
+| Autres jeux | 147 269 | 0,12855 | 0,11561 | 84 | 4 |
+| Ensemble | 217 959 | 0,12786 | 0,11264 | 131 | 7 |
+
+Les [prévisions appariées](evidence/U104-base-distinctions.json.gz) montrent un gain de précision de l'élève hors des 50 démonstrations. Les [parcours autonomes](evidence/U104-base-forecasts.json.gz) répondent à une autre question. Les 78 jeux où l'arbitrage intervient changent de parcours. Les deux versions finissent onze jeux. CONN passe de trois niveaux à quatre, FITE de quatre à deux et AS66 de quatre à un. RLAI conserve six niveaux en passant de 229 à 125 gestes, RECR reste à deux en passant de 207 à 171 gestes. Le total passe de 113 à 109 niveaux et de 9 709 à 9 374 gestes. Le coût processeur du pilote augmente de 857,529 à 908,887 secondes. La seule amélioration de la prévision physique ne justifie donc pas de promouvoir ce classement.
+
+**Reproduction des contrôles.** Les évaluations natives exécutent et rejouent chaque parcours indépendamment. Pour les vérifications supplémentaires de la portée, du contact et des règles induites, les [audits](../../scripts/unified/public-audits.mjs) partagent les observations publiques de deux parcours strictement identiques dans une même commande. Chaque contrôle vérifie à nouveau toutes les empreintes et reconstruit ses propres hypothèses. Le décompte en fin de commande distingue les gestes de ce second rejeu des réexamens. Aucun pilote ne reçoit ce contenu.
