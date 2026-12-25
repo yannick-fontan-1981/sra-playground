@@ -4726,3 +4726,27 @@ Les [huit conditions](evidence/U115x-results.json.gz) à `a0f90f33c` partent de 
 Le [relevé des projections](evidence/U115x-coupling.json.gz) confirme 140 positions jointes sur 140 vérifiables pour la condition complète. Sept positions finales sont masquées par la transition de niveau. Huit annonces de franchissement donnent sept succès. Sur SKBN les six suites gagnantes annoncées puis intégralement suivies mesurent 22, 10, 19, 18, 21 et 19 gestes. Les cinq dernières couvrent le niveau dès son ouverture. Après le quatrième geste du premier niveau, l'annulation vérifiée retrouve la disposition qui permet le premier de ces trajets. Le retrait de ce seul type de retour conserve les autres possibilités d'annulation.
 
 Sur SS03, un placement initialement pris pour une victoire n'a pas suffi. L'agent anticipe ensuite les neuf gestes d'accès vers une nouvelle destination. Le premier niveau coûte 42 gestes et le deuxième épuise ses 33 gestes sans succès. Sans prolongement, le premier niveau est tout de même franchi en 56 gestes. Le retrait du nouvel arbre reproduit exactement les deux trajectoires. Son amélioration statistique hors jeu en U115a n'est donc pas une cause démontrée de ces deux résultats. Les effets des autres retraits ne sont pas additifs.
+
+### U115d · Cinq victoires en dehors des cinquante professeurs
+
+**Mesure principale.** Même version `a0f90f33c`, première image de chaque jeu, budget décompté, apprentissage local autorisé dans les deux conditions. Un témoin reçoit les mêmes procédures avec les leçons neutralisées. Le [bilan et les traces](evidence/U115t-results.json.gz) vérifient les 18 550 commandes, annulations et remises à zéro comprises.
+
+| Population native | Témoin, jeux / niveaux / gestes | Enseigné, jeux / niveaux / gestes | Niveaux gagnés | Niveaux perdus | Solde |
+|---|---:|---:|---:|---:|---:|
+| 50 avec démonstrations | 8 / 65 / 2 573 | 12 / 94 / 3 447 | 30 | 1 | +29 |
+| 88 sans démonstration | 3 / 41 / 6 096 | 5 / 58 / 6 434 | 21 | 4 | +17 |
+| Ensemble | 11 / 106 / 8 669 | 17 / 152 / 9 881 | 51 | 5 | +46 |
+
+| Jeu sans démonstration | Témoin | Enseigné | Gestes avec leçons |
+|---|---:|---:|---:|
+| DNOI | 6 | 6 | 59 |
+| SERI | 6 | 6 | 25 |
+| SYME | 6 | 6 | 78 |
+| RLAI | 2 | 6 | 229 |
+| SKBN | 0 | 6 | 114 |
+
+Les cinq victoires totalisent 505 gestes. Le nombre de jeux sans démonstration dont au moins un niveau est franchi passe de 16 à 21. Les autres gains sont REGN +1, CONN +3, DICO +2, THER +2, AMZE +1, SNAR +1 et RECR +1. Les reculs persistent sur GORI −1, FITE −1 et ONDE −2. CATR −1 complète le bilan sur les cinquante. Aucune victoire complète n'est perdue. Le temps processeur cumulé passe de 1 082,597 à 1 237,619 secondes. Le moteur passe de 72 à 89 annulations et de zéro à six remises à zéro.
+
+**Portée.** Deux victoires complètes sur les 88 dépendent ici du paquet de leçons. Le retrait ne supprime ni l'architecture écrite à partir de l'étude des jeux, ni l'induction locale. Les 88 sont absents des démonstrations U60. Plusieurs ont servi au développement, dont SKBN. Ce décompte ne mesure donc pas 88 découvertes en aveugle. La comparaison avec U114 distingue la nouveauté de U115 de l'effet de l'ensemble des leçons.
+
+Le [contrôle des déplacements prévus](evidence/U115t-coupling.json.gz) dans la condition enseignée compte 168 décisions de ce type. Il vérifie 159 prévisions de positions, en réfute une et laisse huit images terminales indéterminées. Sur dix annonces de victoire, huit correspondent à un franchissement précédé d'une suite annoncée. Les deux premières sorties de SS02 et SS03 ont nécessité un prolongement après un objectif intermédiaire pris pour une victoire. Le témoin confirme 80 prévisions de positions, en réfute deux et laisse deux images terminales indéterminées. Deux de ses sept annonces de victoire aboutissent.
