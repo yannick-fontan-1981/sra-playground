@@ -7,7 +7,7 @@ import {family,suitability} from './interaction.mjs';
 import {centerOf,discrepancies} from './figures.mjs';
 import {motionModels} from './supports.mjs';
 import {deliberate} from './inquiry.mjs';
-import {alternatives} from './search.mjs';
+import {alternatives,atSites} from './search.mjs';
 
 export function ground(e,s){
   const ranked=s.objects.map(t=>aspects(e,s,t)).sort((a,b)=>b.score-a.score||b.t.area-a.t.area);
@@ -37,13 +37,13 @@ function translation(e,s,menu,left,bodies,agreements,options){
   if(!bodies.length||!menu.some(move))return;
   const subjects=new Set(bodies.map(r=>r.t.i));
   const differences=options.noForms?[]:discrepancies(s);
-  const models=motionModels(e,s,bodies);
+  const models=motionModels(e,s,bodies,options);
   const start=bodies.map(t=>t.t.p);
   const goals=[];
   for(const [i,a] of bodies.entries()){
     for(const [j,v] of bodies.entries()){
       if(j<=i||!v||v.t.shape!==a.t.shape)continue;
-      goals.push({relation:'coincidence',actors:[a.t,v.t],holds:p=>key(p[i])===key(p[j]),
+      goals.push({relation:'coincidence',body:i,actors:[a.t,v.t],holds:p=>key(p[i])===key(p[j]),
         worth:()=>2,charge:fee});
     }
     for(const link of agreements){
@@ -54,7 +54,7 @@ function translation(e,s,menu,left,bodies,agreements,options){
       const steps=[0,1].map(d=>Math.round((center[d]-a.t.p[d])/a.rate));
       if(!steps.some(Boolean))continue;
       const site=at(a.t.p,steps,a.rate);
-      goals.push({relation:'correspondence',actors:[a.t,t],site,link,
+      goals.push({relation:'correspondence',body:i,actors:[a.t,t],site,link,
         holds:p=>p[i][0]===site[0]&&p[i][1]===site[1],worth:()=>2.1,charge:fee});
     }
     const target=new Map();
@@ -73,16 +73,16 @@ function translation(e,s,menu,left,bodies,agreements,options){
       if(!target.has(k)||target.get(k).importance<importance)target.set(k,{t,site,importance});
     }
     for(const {t,site,importance} of target.values()){
-      goals.push({relation:'contact',actors:[a.t,t],site,
+      goals.push({relation:'contact',body:i,actors:[a.t,t],site,
         holds:p=>p[i][0]===site[0]&&p[i][1]===site[1],worth:()=>importance,charge:fee});
     }
   }
   if(!goals.length)return;
-  const searches=[];
+  const searches=[],eligible=atSites(goals,bodies.length);
   for(const model of models){
     const operations=menu.filter(move).map(d=>({command:{d},project:p=>model.project(p,d)}));
     const run=alternatives(start,operations,goals,
-      {identify:p=>p.join('/'),remaining:left,avoid:op=>use(e,op.command)>0,
+      {eligible,identify:p=>p.join('/'),remaining:left,avoid:op=>use(e,op.command)>0,
        limit:Math.min(2700,Math.max(80,Math.floor(240000/goals.length)))});
     searches.push(run);
     if(!run.paths.length||!run.paths[0].path.some(t=>t.edge.uncertain))break;

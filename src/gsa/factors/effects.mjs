@@ -8,13 +8,14 @@ import {context,consequence,update} from './interaction.mjs';
 export const opKey=c=>String(c.d)+(c.p?'@'+key(c.p):'');
 export const localKey=(s,c)=>c.p?'point/'+(locus(s,c.p)?.facts??'absent'):'command/'+c.d;
 export const add=(map,k,by=1)=>map.set(k,by+(map.get(k)??0));
+export const materialKey=counts=>[...counts].sort(([a],[b])=>a-b).map(t=>t.join(':')).join('|');
 export function frequent(counts){
   if(!counts)return;
   let best,n=0;
   for(const [k,v] of counts)if(v>n){best=k;n=v}
   return best;
 }
-const fresh=()=>({moves:0,steps:new Map(),sign:[[0,0],[0,0]],floor:new Map(),causes:new Set(),last:undefined});
+const fresh=()=>({moves:0,steps:new Map(),sign:[[0,0],[0,0]],floor:new Map(),carpets:new Map(),causes:new Set(),last:undefined});
 export const episode=()=>({activity:context(),agreements:new Map(),denied:new Map(),impaired:new Set(),origins:new Map(),tracks:new Map(),visited:new Map(),tried:new Map(),surfaces:new Map(),
   failures:new Set(),tested:new Map(),credits:new Map(),contact:new Map(),emissions:new Map(),changes:new Map()});
 export function projection(s,c,actor,rate,sign){
@@ -63,7 +64,7 @@ function revise(e,s,c,n,fixed,pairs){
   }
   return refused;
 }
-function motion(e,s,n,c,old,now,d,ref,previous,updated){
+function motion(e,s,n,c,old,now,d,ref,previous,updated,arrivals){
   const record=previous.get(old.signature)??(old.copies===1?e.surfaces.get(old.kind):undefined)??fresh();
   const length=taxicab(old.p,now.p);
   if(!move(c.d)||!length||length>Math.max(old.scale*3,Math.min(s.w,s.h)/5))return;
@@ -72,11 +73,22 @@ function motion(e,s,n,c,old,now,d,ref,previous,updated){
   const same=d[axis]*unit[c.d][axis]>0;
   record.moves++;record.causes.add(c.d);
   add(record.steps,length);record.sign[axis][same?0:1]++;
+  const revealed=new Map();
   for(const [x,y] of old.mask){
     const a=x+old.x,b=y+old.y;
     const tone=n.rows[b][a];
-    if(tone!==old.color)add(record.floor,tone);
+    if(tone===old.color)continue;
+    add(record.floor,tone);
+    const layer=n.label([a,b]);
+    // A sparse repeated mark disappears at the new site while one
+    // reappears on departure. Nearest-neighbour matching alone cannot
+    // rule out this occlusion in favour of a moving foreground object.
+    if(!arrivals.has(layer?.i)||layer.copies>1&&layer.area*3<old.area)add(revealed,tone);
   }
+  // A completed crossing supplies a sample of the support exposed
+  // under the departing body. Partial occlusions are inconclusive.
+  if([...revealed.values()].reduce((n,x)=>n+x,0)===old.area)
+    add(record.carpets,materialKey(revealed));
   const q=locus(s,now.p);
   if(q&&q.i!==old.i)add(e.contact,q.facts);
   record.last=ref;
@@ -89,7 +101,8 @@ export function assimilate(e,s,c,n,ref){
   const refused=revise(e,s,c,n,fixed,pairs);
   const updated=new Map();
   for(const [sig,t] of e.tracks)if(fixed.has(sig))updated.set(sig,t);
-  for(const {old,now,d} of pairs)motion(e,s,n,c,old,now,d,ref,e.tracks,updated);
+  const arrivals=new Set(pairs.map(t=>t.now.i));
+  for(const {old,now,d} of pairs)motion(e,s,n,c,old,now,d,ref,e.tracks,updated,arrivals);
   e.tracks=updated;
   const cue=localKey(s,c);
   const observation=consequence(s,n,c,{pairs,lost,gain});

@@ -2,9 +2,9 @@
 // Compare an ordinary passage against the possibility that an unfamiliar
 // texture is disruptive. A repeated pattern need not be dangerous.
 import {move,key,unit,at,scan,taxicab} from './scene.mjs';
-import {frequent,refusal,add} from './effects.mjs';
+import {frequent,refusal,add,materialKey} from './effects.mjs';
 
-export function field(s,bodies){
+export function field(s,bodies,{noMaterials=false,noMarks=false}={}){
   const occupied=new Set(bodies.map(r=>r.t.i));
   const planes=new Set(s.all.filter(t=>!t.bounded&&t.area*5>=s.h*s.w).map(t=>t.color));
   const caches=bodies.map(()=>new Map());
@@ -13,33 +13,39 @@ export function field(s,bodies){
     if(cache.has(z))return cache.get(z);
     const r=bodies[i],t=r.t,floor=frequent(r.observation.floor);
     let foreign=0,outside=false,broad=0,texture=0;
-    const material=new Map();
+    const material=new Map(),composition=new Map(),spots=new Set();
+    let mixed=false;
     for(const [a,b] of t.mask){
       const x=q[0]+t.x+a-t.p[0],y=q[1]+t.y+b-t.p[1];
       const u=s.label([x,y]);
       if(!u){outside=true;break}
+      if(occupied.has(u.i))mixed=true;else add(composition,u.color);
       if(occupied.has(u.i)||u.color===floor)continue;
       foreign++;
       if(!u.bounded||u.scale>r.rate*3)broad++;
-      if(u.copies>2&&u.area*3<t.area)texture++;
+      if(u.copies>(noMarks?2:1)&&u.area*3<t.area){texture++;spots.add(u.i)}
       add(material,u.color);
     }
     const fraction=foreign/t.area;
     const middle=s.label(q);
     const blocked=outside||!middle||(!occupied.has(middle.i)&&middle.color!==floor&&
       (!middle.bounded||planes.has(middle.color)&&middle.area>=r.rate*r.rate)&&floor!=null);
-    const unfamiliar=foreign>0;
-    const irregular=texture>0||broad>0;
-    const signature=[...material].sort(([a],[b])=>a-b).map(t=>t.join(':')).join('|');
-    const result={blocked,unfamiliar,irregular,texture,signature,fraction,
-      risk:!foreign?0:Math.min(2,.10+.35*fraction+Number(irregular)*.48+texture/t.area)};
+    // A single dot can be a marker. Its presence on a previously
+    // crossed material is not independent evidence of a disruption.
+    const traversed=noMaterials||mixed||outside||!foreign?0:
+      (r.observation.carpets?.get(materialKey(composition))??0);
+    const unfamiliar=foreign>0&&!traversed;
+    const irregular=(noMarks?texture>0:spots.size>1)||broad>0;
+    const signature=materialKey(material);
+    const result={blocked,unfamiliar,irregular,texture,signature,fraction,traversed,
+      risk:!unfamiliar?0:Math.min(2,.10+.35*fraction+Number(irregular)*.48+texture/t.area)};
     cache.set(z,result);
     return result;
   };
 }
 
-export function motionModels(e,s,bodies){
-  const support=field(s,bodies);
+export function motionModels(e,s,bodies,options){
+  const support=field(s,bodies,options);
   const project=(places,d,strict)=>{
     let risk=0,uncertain=false,disputed=false;
     const state=places.map((p,i)=>{
@@ -65,7 +71,7 @@ export function footprintKey(t,p){return t.kind+'@'+key(p)}
 // A return to an earlier configuration is stronger evidence than one
 // missed forecast. We require simultaneous relocation, or loss of the
 // round. Cache the failed transition without naming a fixed material.
-export function assessDisruption(e,plan,s,n,terminal){
+export function assessDisruption(e,plan,s,n,terminal,options){
   if(!plan.projection||!move(plan.command.d))return;
   const moved=plan.bodies.map((r,i)=>({r,q:plan.projection[i]})).filter(({r,q})=>taxicab(r.t.p,q)>0);
   if(!moved.length)return;
@@ -80,7 +86,7 @@ export function assessDisruption(e,plan,s,n,terminal){
       origins.every(q=>matches.some(v=>key(v.p)===key(q)));
   });
   if(!terminal&&!returns)return;
-  const support=field(s,plan.bodies),suspects=moved.filter(({r,q})=>support(plan.bodies.indexOf(r),q).unfamiliar);
+  const support=field(s,plan.bodies,options),suspects=moved.filter(({r,q})=>support(plan.bodies.indexOf(r),q).unfamiliar);
   if(suspects.length===1)e.impaired.add(footprintKey(suspects[0].r.t,suspects[0].q));
   const which=suspects.length?suspects:moved;
   return {cause:returns?'return':'terminal',suspects:which.map(({r,q})=>[r.t.i,q]),isolated:suspects.length===1};

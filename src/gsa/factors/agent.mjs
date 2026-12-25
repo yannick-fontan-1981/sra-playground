@@ -12,11 +12,11 @@ import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
   const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!['','parts','forms','partsforms'].includes(cut))throw Error('Unknown ablation');
+  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?$/.test(cut))throw Error('Unknown ablation');
   if(!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {noForms:cut.includes('forms'),noParts:cut.includes('parts'),
+  return {noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
     silent:name==='factoredsilent',noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
 }
 export function agent(options,examples=[]){
@@ -178,7 +178,7 @@ export class Reasoner{
       if(p.plan.agreement&&p.plan.route.length===1)p.plan.agreement.against++;
       effects.conditional={property:p.prior.focus,actual:readings[p.prior.focus]};
       this.cached={ref,scene:n};
-      const setback=assessDisruption(e,p.plan,p.s,n,o.state==='GAME_OVER');
+      const setback=assessDisruption(e,p.plan,p.s,n,o.state==='GAME_OVER',this.options);
       if(setback){
         effects.disruption=setback;
         if(setback.cause==='return'&&setback.isolated)this.recover='a novel contact restored a previous configuration';
