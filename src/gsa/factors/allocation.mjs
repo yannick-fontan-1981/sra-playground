@@ -349,11 +349,14 @@ export function distributionProof(z){
     inputs:path.map(t=>t.command.command),assumed:path.map(t=>!!t.command.guessed),
     final:path.length===1};
 }
-export function bindDistribution(memory,s,plan,ask,facts){
+export function bindDistribution(memory,s,plan,ask,facts,projection=ask){
   const readings=predictions(memory,s,plan.command,plan);
-  for(const {g,proof}of readings)ask('redistributed',null,true,
-    'the next visible allocation will contradict the projected permutation',
-    n=>{const v=readSites(g,n.raw??n);return !!v&&same(v,proof.value)},undefined,proof);
+  for(const {g,proof}of readings){
+    const request=plan.movement?.f?.g===g?projection:ask;
+    request('redistributed',null,true,
+      'the next visible allocation will contradict the projected permutation',
+      n=>{const v=readSites(g,n.raw??n);return !!v&&same(v,proof.value)},undefined,proof);
+  }
   const z=plan.movement;
   if(z?.path?.length===1){
     ask('jointPlacement',null,true,'the simultaneous alignment is insufficient or the transition differs',()=>false);

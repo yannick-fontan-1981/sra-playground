@@ -38,7 +38,7 @@ export function combine(terms,method='omit'){
 const newer=['recurrence','pair','mobility','relationship','judges','autonomy','credence',
   'orientation','discrimination','contacts','effects','partners','layout','transport'];
 function baseline(name){
-  const parsed=/^factoredneutral(all|early|recent|means|only[a-z]+|except[a-z]+)at(landmarks|permutation|centres|context|revision|association|coupled|outcome)$/.exec(name);
+  const parsed=/^factoredneutral(all|early|recent|means|only[a-z]+|except[a-z]+)at(landmarks|permutation|centres|context|revision|association|coupled|outcome|pursuit)$/.exec(name);
   if(!parsed)return;
   return {epoch:parsed[1],pilot:'factored'+parsed[2]};
 }
@@ -67,8 +67,9 @@ function neutralized(packet,{epoch,pilot}){
   assert(subset||['all','recent','early','means'].includes(epoch));
   const [given]=packet;
   const keys=[...Object.keys(families),...newer.filter(k=>k!=='transport'||pilot!=='factoredlandmarks')];
-  if(['factoredcoupled','factoredoutcome'].includes(pilot))keys.push('coupling');
-  if(pilot==='factoredoutcome')keys.push('entry');
+  const destination=['factoredoutcome','factoredpursuit'].includes(pilot);
+  if(destination||pilot==='factoredcoupled')keys.push('coupling');
+  if(destination)keys.push('entry');
   assert.deepEqual(Object.keys(given).sort(),keys.sort());
   const names=subset?.[2].split('plus')??[];
   for(const k of names)assert(keys.includes(k),'Unknown lesson group');

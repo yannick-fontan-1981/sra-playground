@@ -148,8 +148,8 @@ export class Delivery{
       p.utility+=vote;
     }
   }
-  bind(graph,plan,ask){
-    this.inquiry.bind(graph,plan,ask);
+  bind(graph,plan,ask,projection=ask){
+    this.inquiry.bind(graph,plan,projection);
     const q=this.context,d=plan.delivery;
     if(!q||!d)return;
     this.counts.read++;

@@ -1,5 +1,6 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
+import {Pursuit} from './pursuit.mjs';
 import {checkEntry} from './landings.mjs';
 import {checkCoupling} from './couplings.mjs';
 import {Companions} from './companion.mjs';
@@ -49,7 +50,10 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {entryEnabled:checkpoint.entries&&!cut.includes('entries'),
+  return {pursue:checkpoint.pursuit&&!cut.includes('pursuit'),
+    noHistory:cut.includes('trackcredit'),noExpected:cut.includes('trackestimate'),
+    noObservationProof:cut.includes('trackproof'),observePursuit:cut.includes('trackweight'),
+    entryEnabled:checkpoint.entries&&!cut.includes('entries'),
     noRelay:cut.includes('propagation'),noRelayTransfer:cut.includes('transfermotion'),
     dependent:checkpoint.coupled&&!cut.includes('dependent'),
     noRecallCompanion:cut.includes('carrymotion'),noResizeMotion:cut.includes('resizemotion'),
@@ -190,6 +194,10 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.pursue){
+      this.world.pursuit=this.pursuit??=new Pursuit(this.options);
+      this.pursuit.reset();
+    }
     if(this.contacts)this.world.contacts=this.contacts;
     if(this.autonomy)this.world.autonomy=this.autonomy;
     if(this.options.completion){
@@ -282,18 +290,24 @@ export class Reasoner{
       facts.push({id,relation,subject,expect,alternative,read,estimate,...basis&&{basis}});
       return id;
     };
+    const proof=(field)=>(...args)=>{
+      const id=ask(...args);
+      if(this.pursuit&&plan.route?.length)facts.at(-1)[field]=true;
+      return id;
+    };
+    const projection=proof('projection'),position=proof('position');
     if(plan.agreement&&plan.route?.length===1){
       const hypothesis=plan.agreement.model;
       ask(hypothesis.expects,plan.terms.at(-1),true,hypothesis.alternative,()=>false);
       facts.at(-1).credit=true;
     }
     this.sequence?.bind(graph,plan,ask);
-    this.delivery?.bind(graph,plan,ask);
+    this.delivery?.bind(graph,plan,ask,projection);
     this.revision?.bind(plan,ask);
-    this.transactions?.bind(plan,ask);
+    this.transactions?.bind(plan,projection);
     bindValue(plan,ask);
-    e.companion?.bind(plan,ask,facts);
-    const distribution=e.permutations&&bindDistribution(e.permutations,s.raw??s,plan,ask,facts);
+    e.companion?.bind(plan,projection,facts);
+    const distribution=e.permutations&&bindDistribution(e.permutations,s.raw??s,plan,ask,facts,projection);
     const projected=e.trend&&!this.options.noTime?anticipate(e.trend,s.rows,c,e.credence,this.options):[];
     bindTime(ask,projected);
     bindClassification(plan,ask);
@@ -316,11 +330,11 @@ export class Reasoner{
       ask('entryWithAgreement',plan.terms.at(-1),!partial,partial?'this alone gives credit':'an additional condition is required',()=>false);
       facts.at(-1).credit=true;
     }
-    if(plan.sample?.length)ask('freshEvidence',plan.terms[0],true,'no new area is observed',n=>
+    if(plan.sample?.length)projection('freshEvidence',plan.terms[0],true,'no new area is observed',n=>
       plan.sample.some(k=>n.rows[Math.floor(k/n.w)][k%n.w]!==e.surface.shade));
-    bindTransformation(plan,graph,ask,e);
-    bindRegistration(plan,s,graph,ask);
-    const restoration=bindRepair(plan,graph,ask,e);
+    bindTransformation(plan,graph,projection,e);
+    bindRegistration(plan,s,graph,projection);
+    const restoration=bindRepair(plan,graph,projection,e);
     if(plan.reuse)ask('transferredResponse',plan.terms[0],true,
       'the role has changed or is inactive in this disposition',()=>e.previous?.public.facts.region);
     const previous=plan.practice&&this.sequence.previous.old;
@@ -333,7 +347,7 @@ export class Reasoner{
     if(move(c.d)){
       for(const [i,r] of plan.bodies.entries()){
         const p=plan.projection?.[i]??at(r.t.p,unit[c.d],r.sign[+!!unit[c.d][1]]*r.rate);
-        ask('placement',r.t,p,'a refusal or another direction changes the destination',n=>{
+        position('placement',r.t,p,'a refusal or another direction changes the destination',n=>{
           const matches=n.kinds.get(r.t.kind)??[];
           if(r.t.ambiguous||matches.some(t=>t.ambiguous))return;
           if(matches.length===1&&r.t.copies===1)return matches[0].p;
@@ -353,7 +367,7 @@ export class Reasoner{
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
     const field=this.options.regular&&c.d===6?inspectField(e,s,menu,c.p,remaining):undefined;
-    const question={...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -379,6 +393,7 @@ export class Reasoner{
       const exact=o.frame_hash===p.before.hash;
       if(p.host==='reset'||!exact)this.history=[];else this.history.pop();
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
+      this.pursuit?.reset();
       this.accord?.restore();
       e.permutations?.restore(p.host,exact);
       e.companion?.restore(exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(','));
@@ -425,6 +440,7 @@ export class Reasoner{
       this.stats[matched==null?'unknown':matched?'yes':'no']++;
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
+    this.pursuit?.observe(p.plan,p.ref,p.facts,observed,credit,p.judgements);
     if(p.judgements)this.appraisal.resolveTogether(p.judgements.map((forecast,i)=>({forecast,truth:observed[i].matched})),ref);
     if(this.mobility&&!this.options.fixedMotion){
       const evidence=p.passage.map(({forecast,index})=>({forecast,truth:observed[index].actual}));

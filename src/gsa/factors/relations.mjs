@@ -215,6 +215,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
       if(!options.silent)plan.utility+=plan.forecast.score;
     }
   }
+  e.pursuit?.assess(plans);
   const sorted=plans.filter(x=>Number.isFinite(x.utility)).sort((a,b)=>b.utility-a.utility);
   if(!sorted.length)return;
   const choice=e.contacts?.compare(s,sorted);
