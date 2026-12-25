@@ -153,3 +153,43 @@ export function infer(model,fields){
   if(!best)return;
   return {...best,...rival&&{rival},total,other,ties,dissent,examples:model.examples};
 }
+// If a population is itself being checked, withhold one whole
+// context at a time. Do not turn a single disputed site into a rule.
+// A tie between incompatible explanations remains a real ambiguity.
+export function contrastGroups(cases,context,options={}){
+  const groups=new Map();
+  for(const t of cases){
+    const k=context(t);
+    if(!groups.has(k))groups.set(k,[]);
+    groups.get(k).push(t);
+  }
+  if(groups.size<3||groups.size>64||cases.length>512)return [];
+  const answers=new Map();
+  for(const omit of [undefined,...groups.keys()]){
+    const training=omit===undefined?cases:cases.filter(t=>context(t)!==omit);
+    if(!training.length)continue;
+    const model=induceCases(training,options);
+    if(!model)continue;
+    const program=model.solutions[0],predicted=[],labels=new Map(),errors=[];
+    for(const [i,t] of cases.entries()){
+      const answer=infer(model,t.fields);
+      if(!answer||answer.dissent)break;
+      predicted.push(answer.label);
+      if(answer.label!==t.label)errors.push(i);
+      else if(context(t)!==omit){
+        const label=t.label;
+        if(!labels.has(label))labels.set(label,new Set());
+        labels.get(label).add(context(t));
+      }
+    }
+    if(predicted.length!==cases.length||labels.size<2||Math.min(...[...labels.values()].map(g=>g.size))<2)continue;
+    const k=JSON.stringify(predicted);
+    const score=cases.length-errors.length-program.cost*.2;
+    if(!answers.has(k)||answers.get(k).score<score){
+      answers.set(k,{program,predicted,errors,score,training:training.length,groups:groups.size,
+        included:omit===undefined?groups.size:groups.size-1,...omit!==undefined&&{omit}});
+    }
+    if(!errors.length)break;
+  }
+  return [...answers.values()].sort((a,b)=>b.score-a.score);
+}

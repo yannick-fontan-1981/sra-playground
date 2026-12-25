@@ -1,34 +1,8 @@
 import {unmet} from './inset-constraints.mjs';
 
-// Each action is a column. Omit rows without a required final value.
-// The returned alternatives differ only in their unconstrained choices.
-export function togglePlan(masks,demands){
-  const n=masks.length;
-  const rows=demands.flatMap((goal,i)=>goal==null?[]:
-    [[...masks.map(set=>Number(set.includes(i))),Number(goal)]]);
-  const pivots=[];
-  for(let i=0;i<n;i++){
-    const j=pivots.length,k=rows.findIndex((a,t)=>t>=j&&a[i]);
-    if(k<0)continue;
-    [rows[j],rows[k]]=[rows[k],rows[j]];
-    for(const t of rows)if(t!==rows[j]&&t[i])for(let q=i;q<=n;q++)t[q]^=rows[j][q];
-    pivots.push(i);
-  }
-  if(rows.slice(pivots.length).some(t=>t[n]))return;
-  const free=masks.flatMap((_,i)=>pivots.includes(i)?[]:[i]);
-  const limit=Math.min(14,free.length);
-  let best,other;
-  for(let v=0;v<(1<<limit);v++){
-    const used=free.filter((_,k)=>k<limit&&(v>>k&1));
-    const path=used.slice();
-    for(const [j,i] of pivots.entries()){
-      if(used.reduce((a,k)=>a^rows[j][k],rows[j][n]))path.push(i);
-    }
-    if(!best||path.length<best.length){other=best;best=path}
-    else if(!other||path.length<other.length)other=path;
-  }
-  return {path:best,rank:pivots.length,free:free.length,alternative:other?.length??null,other:other??null,exhaustive:free.length<=limit};
-}
+import {togglePlan} from './factors/interventions.mjs';
+export {togglePlan};
+
 export const affectedBy=(t,form)=>form==='self'?[t.index]:
   form==='neighbours'?t.within.filter(i=>i!==t.index):t.within;
 export function scope(m,i){

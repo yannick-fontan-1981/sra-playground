@@ -1,5 +1,7 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
+import {bindIntervention,reflect} from './insets.mjs';
+import {bindClassification} from './examples.mjs';
 import {Atlas} from './atlas.mjs';
 import {Accord,bindTransformation} from './accord.mjs';
 import {Knowledge} from '../knowledge.mjs';
@@ -35,7 +37,12 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {cases:checkpoint.cases&&!cut.includes('cases'),localCases:cut.includes('judges'),
+  return {interpret:checkpoint.interpret&&!cut.includes('examples'),
+    noPanel:cut.includes('enclosure'),noPersist:cut.includes('persist'),
+    noNeighborhood:cut.includes('neighborhoods'),noInherit:cut.includes('inherit'),
+    noVocabulary:cut.includes('vocabulary'),noCoupling:cut.includes('coupling'),
+    noSpread:cut.includes('spread'),noMarkLink:cut.includes('linkage'),noSplit:cut.includes('split'),
+    cases:checkpoint.cases&&!cut.includes('cases'),localCases:cut.includes('judges'),
     noExemplars:cut.includes('exemplars'),noCounterparts:cut.includes('counterparts'),
     noJoin:cut.includes('conjunction'),noOrder:cut.includes('ordering'),noToken:cut.includes('literals'),noCardinality:cut.includes('cardinality'),
     undamped:cut.includes('prudence'),observeCases:cut.includes('decision'),
@@ -116,6 +123,7 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.interpret)this.world.transmitted=this.transmitted??={};
     if(this.accord){this.accord.boundary();this.world.accord=this.accord}
     if(this.dependencies)this.world.dependencies=this.dependencies;
     if(this.mobility){
@@ -198,6 +206,8 @@ export class Reasoner{
     this.delivery?.bind(graph,plan,ask);
     this.revision?.bind(plan,ask);
     this.transactions?.bind(plan,ask);
+    bindClassification(plan,ask);
+    bindIntervention(plan,ask);
     const passage=[];
     let responseTest;
     if(this.mobility&&plan.bodies.length&&move(c.d)){
@@ -250,7 +260,7 @@ export class Reasoner{
     const prior=plan.forecast;
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
-    const question={...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={...plan.reconcile&&{projection:plan.reconcile.proof},...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -305,7 +315,7 @@ export class Reasoner{
     const observed=[];
     for(const q of p.facts){
       const actual=q.credit?credit:n?q.read(n):
-        credit&&['activationAfterContact','enablesResponse'].includes(q.relation)?true:undefined;
+        credit&&['activationAfterContact','enablesResponse','furtherExample','allObligations'].includes(q.relation)?true:undefined;
       this.predictor.repetition?.local?.resolve(q.estimate,actual,ref);
       const matched=actual==null?null:JSON.stringify(actual)===JSON.stringify(q.expect);
       const proof=matched==null?null:this.memory.justify(q.id,matched,{ref,kind:'future-observation',actual});
@@ -347,7 +357,8 @@ export class Reasoner{
     }
     const accord=this.accord?.observe(e,p,n,event,credit,ref);
     const surface=n&&e.surface?.revise(n,ref,p.s,e.surface.groups,event);
-    this.last={observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    const interpretation=reflect(e,p,n,credit,ref);
+    this.last={interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }
