@@ -51,8 +51,8 @@ export function cues(s,v,c,sites){
 }
 // Inspect the candidate by its own observable slot. If two figures
 // superpose, do not count an edit while the initial figure is still there.
-export function inspect(n){
-  const seen=by(figures(n),t=>key(t.p));
+export function inspect(n,visible=figures(n)){
+  const seen=by(visible,t=>key(t.p));
   return ({display:a,target:b})=>{
     const slot=seen.get(key(a.p))?.filter(t=>sameSlot(t,a));
     const stable=seen.get(key(b.p))?.some(t=>t.identity===b.identity&&sameSlot(t,b));

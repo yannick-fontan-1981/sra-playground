@@ -1,5 +1,6 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
+import {Accord,bindTransformation} from './accord.mjs';
 import {Knowledge} from '../knowledge.mjs';
 import {scan,representation,move,key,unit,at,displacements} from './scene.mjs';
 import {checkPrior,readings,predict,checkTree} from './induction.mjs';
@@ -33,7 +34,11 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {motion:checkpoint.motion,untrimmed:cut.includes('trim'),
+  return {conforms:checkpoint.conforms&&!cut.includes('accord'),
+    noAmount:cut.includes('amount'),noMargin:cut.includes('margin'),
+    noVariants:cut.includes('variants'),isolateProperties:cut.includes('property'),
+    noCarryLaw:cut.includes('law'),noDrift:cut.includes('drift'),
+    motion:checkpoint.motion,untrimmed:cut.includes('trim'),
     fixedMotion:cut.includes('motionhistory'),silentResponse:cut.includes('influence'),
     chains:checkpoint.chains,barePartners:cut.includes('linkshape'),flatNeed:cut.includes('flatten'),
     noChainGuard:cut.includes('chaincare'),combine:checkpoint.chains&&!cut.includes('combine'),
@@ -58,8 +63,8 @@ export function configuration(policy){
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
   const packet=examples[0]??{};
-  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects'].includes(k)))throw Error('Unexpected lesson');
-  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects);
+  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship'].includes(k)))throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship);
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -73,9 +78,10 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship){
     if(options.motion)this.response=new Response(effects,options);
     if(options.motion)this.mobility=new PassageEvidence(mobility,options);
+    if(options.conforms)this.accord=new Accord(options,relationship);
     if(partners)this.dependencies=new Dependencies(partners,options);
     if(options.transactions&&!options.noProjection)this.transactions=new Transactions(options);
     if(rewrite)this.revision=new Revision(rewrite,options);
@@ -94,6 +100,7 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.accord){this.accord.boundary();this.world.accord=this.accord}
     if(this.dependencies)this.world.dependencies=this.dependencies;
     if(this.mobility){
       this.world.response=this.response;
@@ -186,6 +193,11 @@ export class Reasoner{
         passage.push({id,point,...cue,forecast,index:facts.length-1});
       }
     }
+    if(plan.calculation?.aligned&&plan.calculation.kind==='arrival'&&plan.calculation.length===1){
+      ask('entryWithAgreement',plan.terms.at(-1),true,'an additional condition is required',()=>false);
+      facts.at(-1).credit=true;
+    }
+    bindTransformation(plan,graph,ask,e);
     bindRegistration(plan,s,graph,ask);
     const restoration=bindRepair(plan,graph,ask,e);
     if(plan.reuse)ask('transferredResponse',plan.terms[0],true,
@@ -218,7 +230,7 @@ export class Reasoner{
     const prior=plan.forecast;
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
-    const question={...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -239,6 +251,7 @@ export class Reasoner{
       const exact=o.frame_hash===p.before.hash;
       if(p.host==='reset'||!exact)this.history=[];else this.history.pop();
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
+      this.accord?.restore();
       if(p.experimental)this.study.restored(next);
       else this.study?.abandon();
       this.recover=undefined;this.cached=undefined;e.previous=undefined;
@@ -309,7 +322,8 @@ export class Reasoner{
       }
       if(o.state==='GAME_OVER')this.recover='the tested branch ended in failure';
     }
-    this.last={observed,effects,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    const accord=this.accord?.observe(e,p,n,event,credit,ref);
+    this.last={observed,effects,accord,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }
