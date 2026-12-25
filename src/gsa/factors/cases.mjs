@@ -193,3 +193,38 @@ export function contrastGroups(cases,context,options={}){
   }
   return [...answers.values()].sort((a,b)=>b.score-a.score);
 }
+// Some demonstrations associate a unique answer with a measured
+// property of a set. Fit a key and keep tied keys. This also works
+// for more than two classes, including single exemplars per class.
+// All values at test time must have been observed on the exemplar side.
+export function matchCases(examples,queries,options={}){
+  if(!examples.length||!queries.length)return;
+  const programs=[];
+  const training=examples.map(x=>prepare(x.fields)),test=queries.map(x=>prepare(x.fields));
+  if(new Set(examples.map(x=>x.label)).size<2)return;
+  for(const field of Object.keys(training[0])){
+    const ops=[...!options.noAmount?['size','distinct']:[],
+      ...!options.noOrder?['first','last',...!options.noAmount?['groups']:[]]:[]];
+    for(const op of ops){
+      const left={field,op},keys=training.map(x=>measure(x,left)),needs=test.map(x=>measure(x,left));
+      if(options.noAmount&&options.quantities?.includes(field))continue;
+      if(keys.includes(undefined)||needs.includes(undefined))continue;
+      const seen=new Map();
+      let conflict=false;
+      for(const [i,k]of keys.entries()){
+        if(seen.has(k)&&examples[i].label!==examples[seen.get(k)].label){conflict=true;break}
+        seen.set(k,i);
+      }
+      if(conflict||needs.some(k=>!seen.has(k)))continue;
+      const indices=needs.map(k=>seen.get(k)),coverage=new Set(indices).size;
+      if(coverage<2)continue;
+      programs.push({left,keys,needs,indices,coverage,labels:indices.map(i=>examples[i].label)});
+    }
+  }
+  programs.sort((a,b)=>b.coverage-a.coverage);
+  const claim=programs[0];
+  if(!claim)return;
+  const tied=programs.filter(r=>r.coverage===claim.coverage);
+  const dissent=tied.filter(t=>t.labels.some((k,i)=>k!==claim.labels[i]));
+  return {claim,conflicts:dissent.length,alternatives:tied.slice(1)};
+}

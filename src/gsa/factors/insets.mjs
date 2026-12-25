@@ -4,6 +4,7 @@
 import {frames} from './lattice.mjs';
 import {by,key,midpoint,contains} from './scene.mjs';
 import {orient} from './orbits.mjs';
+import {vocabulary} from './symbols.mjs';
 import {contrastGroups,apply} from './cases.mjs';
 import {proposeInterventions,evidence,learnScope,different} from './interventions.mjs';
 
@@ -154,10 +155,9 @@ export function extendDomain(s,known,occupied){
         }
       }
       if(reached.size<2)continue;
-      const group=[...reached],colors=[...new Set(group.map(x=>x.color))];
-      if(group.length!==colors.length||known.some(k=>!colors.includes(k)))continue;
-      if(![0,1].some(axis=>group.every(u=>u.p[axis]===t.p[axis])))continue;
-      possibilities.push({colors,locations:group.map(x=>x.bbox)});
+      const list=vocabulary([...reached]);
+      if(!list?.axes.length||known.some(k=>!list.groups.has(k)))continue;
+      possibilities.push({colors:list.labels,locations:list.locations});
     }
   }
   if(possibilities.length===1)return possibilities[0];

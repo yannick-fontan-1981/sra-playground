@@ -3,6 +3,8 @@
 // direction, side of the image, alphabet, separator or sample count.
 import {by,inside,contains,key} from './scene.mjs';
 import {induceCases,infer} from './cases.mjs';
+import {tokens} from './symbols.mjs';
+export {tokens};
 
 export const dimension=t=>key([t.a,t.b]);
 export function lines(group,axis){
@@ -19,14 +21,6 @@ function disjoint(group){
     }
   }
   return true;
-}
-export function tokens(items,labels){
-  const colors=new Set(labels),result=[];
-  for(const group of by(items.filter(t=>colors.has(t.color)),t=>t.shape).values()){
-    const buckets=by(group,t=>t.color);
-    if(buckets.size===colors.size&&group.length===colors.size)result.push(buckets);
-  }
-  return result;
 }
 export function panels(s){
   const ideas=[];
@@ -72,6 +66,9 @@ export function panels(s){
 export function answers(s,options={}){
   const possible=[];
   for(const data of panels(s)){
+    // The border and every item can all be made of the very same
+    // material. This identity is compatible with grouping alone.
+    if(options.nonTrivial&&data.cases.every(x=>x.fields.items.every(v=>v===x.label)))continue;
     const model=induceCases(data.cases,options);
     if(!model)continue;
     for(const query of data.queries){
@@ -119,6 +116,10 @@ export function bindClassification(plan,ask){
   ask('furtherExample',plan.terms[0],true,'the same query remains or the relation has no next case',n=>{
     const alternatives=panels(n).filter(t=>t.axis===study.axis&&JSON.stringify(t.reference)===anchor);
     if(!alternatives.length)return;
-    return alternatives.some(t=>t.queries.some(q=>JSON.stringify(q.fields)!==same));
+    // An unrelated option elsewhere is not evidence that the question
+    // being answered disappeared. Track the exact sites as well.
+    const persists=alternatives.some(t=>t.queries.some(q=>JSON.stringify(q.fields)===same&&
+      JSON.stringify(q.group.map(x=>x.bbox))===JSON.stringify(study.query.sites)));
+    return !persists&&alternatives.some(t=>t.queries.some(q=>JSON.stringify(q.fields)!==same));
   });
 }

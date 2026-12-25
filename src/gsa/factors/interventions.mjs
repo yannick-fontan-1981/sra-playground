@@ -114,3 +114,122 @@ export function proposeInterventions(values,allowed,signals,history,options={}){
   return {...solution,index,op:ops[index],scope,alternatives:guesses[index],
     masks,wrong,domain,prediction};
 }
+// Take a connected component in the current state. The relation that
+// permits transmission need not be the relation that receives its effect.
+export function extend(seed,neighbors,passes,receives=()=>true){
+  const reached=new Set([seed]);
+  for(const i of reached)for(const j of neighbors[i])if(!reached.has(j)&&passes(j))reached.add(j);
+  return [...reached].filter(receives).sort((a,b)=>a-b);
+}
+export function influences(neighbors,values,needs,seed){
+  const equal=j=>values[j]===values[seed],sameTarget=j=>needs[j]===needs[seed];
+  return {sign:'assignment',predictions:{
+    direct:[seed],
+    equivalent:extend(seed,neighbors,i=>equal(i)&&sameTarget(i)),
+    filtered:extend(seed,neighbors,equal,sameTarget),
+    flood:extend(seed,neighbors,equal),
+  }};
+}
+export const success=(goal,values)=>goal.every((v,i)=>v===null||values[i]===v);
+function assigned(state,op,mask){
+  const values=state.values.slice();
+  for(const j of mask)values[j]=op.value;
+  return {active:op.value,values};
+}
+function applyTask(spec,state,variable,value,form,path){
+  const {neighbors,needs}=spec;
+  if(state.active!==value)path.push({select:value});
+  const op=influences(neighbors,state.values,needs,variable);
+  const mask=op.predictions[form];
+  const step={variable,value,mask};
+  path.push(step);
+  return assigned(state,step,mask);
+}
+// Group changes which demand one setting. Consider the orders in which
+// to make these changes. Already connected recipients can lower the
+// cost. Reject actions that undo a completed group in this search.
+function schedule(spec,start,form,stats,limit){
+  const {needs,alphabet}=spec,cache=new Map();
+  function visit(q){
+    if(success(needs,q.values))return [];
+    const key=q.active+'/'+q.values.join();
+    if(cache.has(key))return cache.get(key);
+    if(stats.states>=limit){stats.cut=true;return}
+    stats.states++;
+    cache.set(key,undefined);
+    const tasks=new Set(needs.filter((v,i)=>v!=null&&v!==q.values[i]));
+    let best;
+    for(const v of tasks){
+      if(!alphabet.includes(v))continue;
+      const prefix=[];
+      let z=q;
+      for(const [i,k]of needs.entries()){
+        if(v!==k||z.values[i]===k)continue;
+        const next=applyTask(spec,z,i,k,form,prefix);
+        if(next.values.some((x,j)=>x!==needs[j]&&z.values[j]===needs[j])){z=undefined;break}
+        z=next;
+      }
+      if(!z||best&&prefix.length>=best.length)continue;
+      const tail=visit(z);
+      if(tail&&(!best||prefix.length+tail.length<best.length))best=prefix.concat(tail);
+    }
+    cache.set(key,best);
+    return best;
+  }
+  return visit(start);
+}
+function bridges(spec,state,form){
+  const result=[];
+  const {needs,neighbors,alphabet}=spec;
+  if(form!=='filtered')return result;
+  for(const [i,group]of neighbors.entries()){
+    if(needs[i]==null||group.length<2)continue;
+    const colors=new Set(group.map(j=>state.values[j]));
+    for(const hue of colors){
+      if(hue===state.values[i]||hue===needs[i]||!alphabet.includes(hue))continue;
+      const parts=new Map();
+      for(const j of group){
+        if(state.values[j]!==hue||needs[j]==null||needs[j]===hue)continue;
+        const k=needs[j];
+        if(!parts.has(k))parts.set(k,new Set());
+        parts.get(k).add(influences(neighbors,state.values,needs,j).predictions[form].join());
+      }
+      const linked=[...parts.values()].reduce((n,s)=>n+s.size-1,0);
+      if(linked>0)result.push({variable:i,value:hue,linked});
+    }
+  }
+  return result.sort((a,b)=>b.linked-a.linked);
+}
+export function assign(spec,state,history,options={}){
+  const {needs,neighbors}=spec;
+  if(!needs.length||needs.length!==state.values.length||success(needs,state.values))return;
+  const applicable=history.forms.get('assignment');
+  const forms=options.noSpread?['direct']:applicable?.length?applicable:['direct','equivalent','filtered','flood'];
+  const stats={states:0,cut:false,detours:0};
+  const limit=options.limit??1536;
+  let best;
+  function attempt(s,form,prefix,borrowed){
+    const path=schedule(spec,s,form,stats,limit);
+    if(!path)return;
+    const full=prefix.concat(path);
+    if(!best||full.length<best.path.length)best={form,path:full,borrowed};
+  }
+  // Identical predictions for the current state may differ later.
+  // Resolve this on the first discriminating observation.
+  for(const form of forms)attempt(state,form,[],[]);
+  if(!options.noBridge&&best){
+    for(const form of forms){
+      if(form!=='filtered')continue;
+      for(const edge of bridges(spec,state,form).slice(0,8)){
+        const prefix=[],z=applyTask(spec,state,edge.variable,edge.value,form,prefix);
+        if(prefix.length>=best.path.length)continue;
+        stats.detours++;
+        attempt(z,form,prefix,[edge]);
+      }
+    }
+  }
+  if(!best)return;
+  const first=best.path[0],next=first.select!=null?{...state,active:first.select}:assigned(state,first,first.mask);
+  const op=first.select==null?influences(neighbors,state.values,needs,first.variable):undefined;
+  return {...best,next,op,forms,stats,done:success(needs,next.values)};
+}

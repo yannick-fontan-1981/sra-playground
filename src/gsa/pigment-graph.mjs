@@ -1,6 +1,7 @@
 // Inventory cut once, colors read often. Contact across a common color
 // should not collapse two geometrically distinct obligations.
 import {measure,components} from '../logos-engine/v6-topological-recolor-geometry.ts';
+import {extend} from './factors/interventions.mjs';
 import {orientations} from './visual-axes.mjs';
 import {range} from './law-program.mjs';
 
@@ -88,10 +89,9 @@ export function pigmentGraph(rows,ref='opening'){
 }
 export const scopes=['connected','restricted','filtered'];
 export function affected(m,values,seed,rule){
-  const reached=new Set([seed]);
-  for(const i of reached)for(const j of m.regions[i].neighbors)
-    if(values[j]===values[seed]&&(rule!=='restricted'||m.need[seed]===m.need[j]))reached.add(j);
-  return [...reached].filter(j=>rule!=='filtered'||m.need[j]===m.need[seed]).sort((a,b)=>a-b);
+  return extend(seed,m.regions.map(r=>r.neighbors),
+    j=>values[j]===values[seed]&&(rule!=='restricted'||m.need[seed]===m.need[j]),
+    j=>rule!=='filtered'||m.need[j]===m.need[seed]);
 }
 export function applyInk(m,s,op,rule='filtered'){
   if(op.select!=null)return {ink:op.select,values:s.values};

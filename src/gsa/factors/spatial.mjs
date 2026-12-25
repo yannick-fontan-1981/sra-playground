@@ -58,7 +58,7 @@ export class Spatial{
     const opinions=new Map();
     const trust=(1+this.good)/(1+this.good+this.bad);
     for(const plan of plans){
-      if(!plan.command.p||plan.field)continue;
+      if(!plan.command.p||plan.field||!plan.terms.length)continue;
       const found=associations.get(plan.terms[0].i);
       if(!found||!contains(found.cell.t.bbox,plan.command.p))continue;
       const {area,cell}=found,b=cell.belief;

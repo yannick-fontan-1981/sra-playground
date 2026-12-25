@@ -2,6 +2,7 @@
 // are independent operations. A stationary site can be a destination,
 // interaction locus and landmark at the same time.
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
+import {propose as assign} from './topology.mjs';
 import {offer} from './insets.mjs';
 import {suggest} from './examples.mjs';
 import {register} from './alignment.mjs';
@@ -178,6 +179,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   }
   suggest(s,menu,options,e,plans);
   offer(s,menu,options,e,plans);
+  assign(s,menu,options,e,plans);
   if(space)space.offer(e,s,menu,left,plans,options);
   const field=e.surface?.offer(e,s,menu,left,bodies,plans,options);
   e.accord?.offer(e,s,menu,left,bodies,plans,field);
