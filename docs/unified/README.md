@@ -4142,3 +4142,21 @@ Les [treize campagnes](evidence/U99-results.json.gz) ont exécuté et rejoué 12
 Sans aucune influence sur le choix, les 95 niveaux sont conservés. Ces écarts montrent une protection contre des interventions nuisibles lorsque la nouvelle procédure agit. Ils ne donnent aucun niveau supplémentaire par rapport à U98. Les retraits croisés de la conjonction avec l'ordre ou avec la désignation d'une valeur donnent une interaction nulle en niveaux et respectivement −11 et −22 en gestes.
 
 L'[audit des hypothèses](evidence/U99-all-reasoning.json.gz) montre notamment que la suppression du contrôle par les alternatives améliore l'erreur agrégée des prévisions propres à ce parcours, malgré la perte sur AMZE. Chaque parcours possède ses [estimations](evidence/U99-all-forecasts.json.gz), ses [retours](evidence/U99-trials.json.gz) et ses [plans](evidence/U99-all-plans.json.gz).
+
+### U106a · Apprendre quand une suite est prévisible
+
+Une observation peut se répéter le long d'un axe ou au fil des actions. Dans les deux cas on peut masquer un terme, induire une relation entre les autres et confronter sa prévision à ce qui a été masqué. La [même algèbre](../../src/gsa/factors/laws.mjs) accepte des valeurs opaques, des quantités ou des phases. Elle réutilise le calcul de couverture de U105. Une substitution entre éléments observés et une correspondance entre blocs passent par [le même calcul de dérivations](../../src/gsa/factors/equations.mjs). Les autres mécanismes proposent des périodes, des retours symétriques, des déplacements ou des variations du déplacement. Il s'agit de primitives écrites, à distinguer de la leçon acquise.
+
+La [leçon](../../scripts/unified/teach-series.mjs) est la fiabilité d'une explication selon le nombre de vérifications, la répétition d'un geste, les contradictions et les propriétés de la série. Les films publics de U60 donnent 2 983 925 occurrences de mesures variables, dont 58 641 suites distinctes après normalisation par monde. La notation du dernier terme ne sert jamais à choisir la première différence ni les propriétés de l'explication. Les séries identiques, issue comprise, n'ont qu'une voix par monde pendant l'apprentissage. Deux issues distinctes du même préfixe sont conservées. Chaque monde donneur a le même poids. Les positions, les couleurs, les réponses et les commandes demeurent hors de l'[arbre transmis](evidence/U106-credence.json.gz).
+
+[Évaluation après exclusion du destinataire et de sa parenté](evidence/U106-series.json.gz). On mesure l'erreur quadratique de la probabilité que la relation prédise correctement la valeur masquée. La référence est le taux de réussite des relations chez les donneurs. Plusieurs propositions sur la même série se partagent sa voix.
+
+| Acquisition et application | Séries avec proposition | Référence | Apprise | Mondes améliorés |
+|---|---:|---:|---:|---:|
+| Tous les supports | 7 991 | 0,24541 | 0,22064 | 44/50 |
+| Uniquement dans le temps puis dans l'espace | 175 | 0,25356 | 0,22799 | 16/19 |
+| Uniquement dans l'espace puis dans le temps | 7 816 | 0,24873 | 0,24246 | 29/49 |
+
+Dans la première ligne l'erreur augmente sur AS66, ETAG, KA59, SB26, SC25 et TICT. Sur les 556 177 occurrences pondérées par fréquence, le bilan général reste favorable (0,21940 à 0,16467). En revanche le transfert temporel vers l'espace se dégrade de 0,18196 à 0,22150 sur ses 5 037 occurrences. Le transfert en sens inverse passe de 0,23793 à 0,11924. Le décompte par fréquence réintroduit les pixels d'un même objet, qui ne sont pas autant de confirmations indépendantes. L'accord brut des propositions avec les dernières valeurs des séries distinctes est de 57,0 %. Les relations s'abstiennent sur les 50 650 autres suites. Aucune victoire n'est attribuée à cette mesure.
+
+Reproduction par `node scripts/unified/teach-series.mjs <dossier-des-films-U60>`, puis `node scripts/unified/teach-series.mjs --show`. Cette deuxième commande reconstitue les hypothèses, les arbres, les contrôles et les transferts à partir des mesures archivées. Les [tests](../../tests/unified/masked-laws.test.mjs) altèrent la valeur masquée, les unités, les noms des symboles et les segmentations possibles.
