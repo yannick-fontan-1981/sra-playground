@@ -3435,3 +3435,20 @@ Le score est l'aire de classement avec égalités partagées, moyenne par situat
 | précises, sans règles de répétition | apprise | 78 | 8 846 | 644,2 | 8 | 21 / 39 |
 
 Le terme d'interaction des quatre premières configurations vaut zéro en jeux, en niveaux et en gestes. Aucune hausse ou baisse par jeu ne masque une interaction. Le niveau gagné sur VC33 provient du test de la paire. Le rappel change deux trajectoires à partir du bras avec paires seules, sans modifier les niveaux. Le rappel strict obtient plus de réponses parmi ses propres choix. Les gestes diffèrent, les deux proportions ne mesurent donc pas une même population. La contrainte sur la paire préserve le niveau d'AMZE que perd l'élargissement. Sans projection vers les repères, S5I5 et VC33 perdent chacun un niveau par rapport au moteur complet.
+
+### U82 × U86 · Repères, protection et invariance
+
+[Le retrait croisé manquant de U82](evidence/U82-cross-results.json.gz) porte sur les mêmes 138 jeux. Les trois autres conditions sont aussi dans le tableau U82. Écarter simultanément la projection vers un repère homologue et la protection d'une relation satisfaite donne 76 niveaux. Chaque fonction seule donne 76. Leur présence conjointe donne 77. Sur S5I5, les quatre résultats sont 0, 0, 0, 1 et les dépenses 18, 18, 18, 64 gestes. **Interaction de +1 niveau, zéro jeu entier, +46 gestes.** Le premier niveau part de la même image dans les quatre cas. Aucun autre jeu ne contribue à l'interaction en niveaux. Ce résultat porte sur la combinaison des deux procédures, sans prouver une contribution des règles apprises de répétition.
+
+[Six parcours de U86](evidence/U86-results.json.gz) · [Contrôle des prévisions](evidence/U86-all-forecasts.json.gz). 53 005 gestes rejoués. Chacun des six bras termine six jeux et effectue 52 annulations et six réinitialisations.
+
+| Condition | Niveaux | Gestes | Secondes CPU pilote | Réponses après rappel / rappels |
+|---|---:|---:|---:|---:|
+| Analogie U83 | 78 | 8 846 | 670,9 | 21 / 39 |
+| Analogie U86, contour normalisé | 78 | 8 846 | 645,0 | 21 / 28 |
+| Sans indice de couleur dans l'analogie | 78 | 8 846 | 688,1 | 0 / 8 |
+| Sans mémoire des rôles | 78 | 8 846 | 672,8 | 0 / 0 |
+| Sans essai par paire | 77 | 8 834 | 650,7 | 14 / 20 |
+| Sans projection vers les repères | 76 | 8 787 | 630,2 | 0 / 0 |
+
+La normalisation change deux trajectoires, sans gain ni régression en niveaux. Elle obtient autant de réponses après rappel avec onze rappels de moins. L'interprétation reste conditionnée aux actions effectivement choisies. La mesure des comparaisons transformées de U86a ne constitue pas une résolution de jeu transformé.
