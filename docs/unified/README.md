@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49ak.** 37 jeux sur 50 et 247 niveaux sur 330 qualifiés individuellement. Poursuivre par ETAG, puis les 12 derniers succès historiques avant la vérification d’ensemble.
+**Reprise U49al.** 38 jeux sur 50 et 253 niveaux sur 330 qualifiés individuellement. Poursuivre par GARE et les 11 autres succès historiques avant la vérification d’ensemble.
 
 ## Où s'arrête le programme initial
 
@@ -2508,3 +2508,13 @@ Le [raisonnement FT09](distillation/cases/FT09.json) sépare deux échelles. La 
 Sur [199 expériences distinctes](evidence/U49ak-alternatives.json.gz), les 465 clics concordent. Cela inclut les 24 supports des exemples initiaux, 25 instructions, 11 échantillons de légende, des cycles complets de longueur deux et trois et 23 séquences avec effets communs. Dans la cinquième scène, 29 contraintes de valeur et 30 commandes laissent une liberté. Les deux solutions de 21 et 22 clics gagnent effectivement avec des valeurs finales différentes pour le support libre. La solution de 21 clics peut augmenter le nombre de défauts de 12 à 15 au premier geste et jusqu’à 18 au troisième. Dans la dernière scène, les 22 colonnes sont indépendantes, la réparation unique demande 13 entrées et le pilote commence par une expérience intérieure discriminante. La recherche de coût borne le nombre de variables libres énumérées. La borne n’est atteinte dans aucune de ces scènes.
 
 Les [premières mesures](evidence/U49ak-constraints.json.gz) laissaient de côté la dernière image autonome. En [relisant la grille terminale](evidence/U49ak-repair.json.gz), les 375 prévisions concordent aussi bien en observation du collègue qu’en conduite. Le résultat reste 6/6 en 75 clics pour le témoin et pour les trois vues actives, soit 4, 7, 14, 16, 21 et 13. Les 300 gestes ont été rejoués. Le natif actif prend 4,08 s de processeur contre 8,66 s. La quatrième scène a bien besoin de la seizième commande sur cette trajectoire.
+
+## U49al · Prévoir un changement de carte avant de découvrir son contenu
+
+Le [raisonnement ETAG](distillation/cases/ETAG.json) distingue l’étage, la salle et la face d’entrée d’un passage. Le curseur masque le centre du palier. La bordure et la réglette permettent de prévoir sa position sur un autre plan et la direction de sortie. Le mouvement inverse ramène sur le palier initial avant de restituer le sol au pas suivant. GSA n’ajoute une carte qu’après l’avoir vue et conserve les composantes séparées. Il cherche un chemin dans les états orientés et représente le coût de retour depuis une frontière inconnue. La jauge arrondie définit un intervalle de budgets affiné même par un choc. Le plafond externe reste indépendant.
+
+Les [507 expériences alternatives](evidence/U49al-alternatives.json.gz) depuis la trajectoire active incluent 154 marches, 228 blocages, 42 inversions, 42 reprises et 41 changements d’étage. Les contrôles observables de pose, victoire, carte déjà connue et jauge concordent. Six des transferts alternatifs réussissent sans prolongement du sol de ce côté. La continuité axiale du sol est une préférence révisable. Elle n’est jamais exigée.
+
+Le [plan factoriel depuis le départ](evidence/U49al-interaction.json.gz) isole cette préférence et la possibilité de payer une annulation pour conserver la carte apprise. Sans les deux, la cinquième scène reste hors budget après 32 commandes, avec 49 gestes nécessaires sur le graphe connu pour 48 encore disponibles. Le pilote isolé s’arrête à 4/6. Avec annulation seule, les cinq annulations ramènent le total à 288 pour 6/6. La continuité seule et les deux ensemble donnent 6/6 en 266 gestes sans annulation. L’interaction sur les niveaux vaut −2 par recouvrement de deux bénéfices, sans dégradation quand on les combine.
+
+Le [pilote complet](evidence/U49al-floors.json.gz) garde 6/6 en 266 gestes dans chacune des trois vues, soit 6, 28, 40, 46, 66 et 80. La dernière scène ne laisse aucune marge externe. Le témoin termine en 286. Les 1 084 gestes ont été rejoués. Les 1 324 prévisions du pilote natif et les 1 424 sur les décisions du témoin concordent. Temps processeur natif de 6,27 s contre 21,53 s.
