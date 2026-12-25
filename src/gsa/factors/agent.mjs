@@ -1,5 +1,6 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
+import {checkEntry} from './landings.mjs';
 import {checkCoupling} from './couplings.mjs';
 import {Companions} from './companion.mjs';
 import {Permutations,bindDistribution} from './allocation.mjs';
@@ -48,7 +49,9 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {dependent:checkpoint.coupled&&!cut.includes('dependent'),
+  return {entryEnabled:checkpoint.entries&&!cut.includes('entries'),
+    noRelay:cut.includes('propagation'),noRelayTransfer:cut.includes('transfermotion'),
+    dependent:checkpoint.coupled&&!cut.includes('dependent'),
     noRecallCompanion:cut.includes('carrymotion'),noResizeMotion:cut.includes('resizemotion'),
     noSurfaceRecall:cut.includes('groundmotion'),noRemoteAccess:cut.includes('remoteaccess'),
     noHazardReturn:cut.includes('deadends'),relaxAssignment:cut.includes('motionbound'),
@@ -142,8 +145,8 @@ export function configuration(policy){
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
   const packet=examples[0]??{};
-  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy','credence','orientation','transport','coupling'].includes(k)))throw Error('Unexpected lesson');
-  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship,packet.judges,packet.contacts,packet.discrimination,packet.autonomy,packet.credence,packet.orientation,packet.transport,packet.coupling);
+  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy','credence','orientation','transport','coupling','entry'].includes(k)))throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship,packet.judges,packet.contacts,packet.discrimination,packet.autonomy,packet.credence,packet.orientation,packet.transport,packet.coupling,packet.entry);
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -157,7 +160,8 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry){
+    if(entry)this.entry=checkEntry(entry);
     if(coupling)this.coupling=checkCoupling(coupling);
     if(transport)this.transport=checkTransport(transport);
     if(orientation)this.orientation=checkReference(orientation);
@@ -246,7 +250,7 @@ export class Reasoner{
     if(!this.alternatives.has(stamp))this.alternatives.set(stamp,new Map());
     e.tried=this.alternatives.get(stamp);
     const graph=representation(s,ref,this.stats.made);
-    if(this.options.dependent&&menu.some(move))e.companion??=new Companions(this.options,this.continuity??={},this.coupling);
+    if(this.options.dependent&&menu.some(move))e.companion??=new Companions(this.options,this.continuity??={},this.coupling,this.entry);
     if(this.options.permutations)e.permutations??=new Permutations(s,this.transport,this.options,this.supports??={});
     const first=this.options.orientGoals&&!e.intentions;
     if(first){

@@ -11,17 +11,21 @@ const asc=(x,y)=>x-y;
 export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassigned=false}={}){
   const {actor,places,target,ids,floors,m,contract}=model;
   const {h,k}=contract,count=places.length;
+  const reaching=!!contract.entry;
   const atGoal=sign(target);
   const squares=m.cells.length;
   const add=(p,d)=>ids.get(key(at(m.cells[p].p,d)));
   const reverse=Array.from({length:squares},()=>[]);
   const source=Array.from({length:squares},()=>[]);
+  const entries=reaching&&Array.from({length:squares},()=>[]);
   const operations=actions.filter(move).map(d=>{
     const v=unit[d],from=offset(h,v),to=offset(k,v);
+    const translation=[to[0]-from[0],to[1]-from[1]];
     const route=floors.map((ok,i)=>{
       if(!ok)return;
       const next=add(i,v),old=add(i,from),last=add(i,to);
       if(!floors[next])return;
+      if(reaching)entries[next].push(i);
       if(floors[old]&&floors[last]){
         reverse[last].push(old);source[old].push(i);
       }
@@ -30,13 +34,16 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
     return {command:d,project:x=>{
       const r=route[x.actor];
       if(!r)return;
-      const {old,last,next}=r;
-      let items=x.items;
+      const {old,next}=r;
+      let items=x.items,last=r.last,partners=0;
       if(items.includes(old)){
-        if(!floors[last]||items.includes(last)||next!==old&&items.includes(next))return;
+        if(contract.relay&&last!==old){
+          while(items.includes(last)){last=add(last,translation);partners++}
+        }
+        if(!floors[last]||items.includes(last)||next===last||next!==old&&items.includes(next))return;
         items=items.map(t=>t===old?last:t).sort(asc);
       }else if(items.includes(next))return;
-      return {state:{actor:next,items}};
+      return {state:{actor:next,items},partners};
     }};
   });
   // Distances in the reverse relation relax collisions and control.
@@ -45,7 +52,7 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
   const estimates=new Map();
   const bounds=target.map(g=>{
     const distance=new Map([[g,0]]),todo=[g];
-    for(const p of todo)for(const t of reverse[p]){
+    for(const p of todo)for(const t of (reaching?entries:reverse)[p]){
       if(!distance.has(t)){distance.set(t,distance.get(p)+1);todo.push(t)}
     }
     return distance;
@@ -64,6 +71,7 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
     estimates.set(key,dist);return dist;
   }
   function estimate(s){
+    if(reaching)return bounds[0].get(s.actor)??Infinity;
     const d=remaining(s.items);
     if(d===0)return 0;
     let gap=Infinity;
@@ -71,12 +79,17 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
     return d+gap;
   }
   const initial={actor,items:places};
-  const holds=s=>sign(s.items)===atGoal;
+  const holds=s=>reaching?s.actor===target[0]:sign(s.items)===atGoal;
   if(holds(initial))return;
   const lb=estimate(initial);
   if(lb>budget)return {blocked:true,lb,cut:false,expanded:0};
   const contractGoal={holds,worth:()=>1,charge:n=>n};
   const avoid=op=>attempted?.has(String(op.command));
+  if(reaching&&suffix?.length){
+    const continuation={paths:[]};
+    const checked=reconsider(continuation,initial,operations,contractGoal,suffix,{remaining:budget,avoid});
+    if(checked.selected)return {path:continuation.paths[0].path,expanded:0,cut:false,checked,lb};
+  }
   const result=alternatives(initial,operations,[contractGoal],{
     limit,remaining:budget,complete:holds,estimate,identify:s=>s.actor+'@'+sign(s.items),avoid
   });

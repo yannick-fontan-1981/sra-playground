@@ -2,6 +2,7 @@
 // relative displacement, a compatible cohort and a complete distribution.
 // Goals and motion remain separate claims all the way to credit.
 import {move} from './scene.mjs';
+import {faced,proposeEntry} from './landings.mjs';
 import {tiles} from './tiling.mjs';
 import {emblems,unique,id,signature,reuse,transferSubstrates} from './marks.mjs';
 import {MotionEvents,balanced,signal,estimate} from './couplings.mjs';
@@ -75,15 +76,17 @@ function positions(a,actor=a.actor,items=a.places){
 function prove(a,path){
   const [actor,objects]=positions(a);
   return {actor,objects,aim:a.target.map(p=>a.m.cells[p].source),
-    witness:[a.contract.tag,a.contract.contact],trigger:a.contract.ref,pattern:[a.contract.h,a.contract.k],
+    ...a.contract.entry&&{entry:a.contract.entry,relays:path.map(t=>t.edge.partners)},
+    witness:[a.contract.tag,a.contract.contact],trigger:a.contract.ref,pattern:a.places.length?[a.contract.h,a.contract.k]:null,
     stride:a.m.stride,phase:a.m.phase,recalled:!!a.contract.recalled,comparison:a.contract.comparison,
     future:path.map(({edge:{state}})=>positions(a,state.actor,state.items))};
 }
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 export class Companions extends MotionEvents{
-  constructor(options={},continuity={},lesson){
+  constructor(options={},continuity={},lesson,entry){
     super();
     this.options=options;this.continuity=continuity;this.lesson=lesson;
+    this.entry=options.entryEnabled?entry:undefined;
     this.vacant=new Set();this.free=new Set();this.samplesOfGround=[];
     this.success=0;
   }
@@ -92,7 +95,9 @@ export class Companions extends MotionEvents{
     this.initiated=true;
     this.origin=s;
     const memory=this.continuity;
-    if(!memory.episode||this.options.noRecallCompanion)return;
+    const intent=proposeEntry(s,memory,this.entry);
+    if(intent)this.seek(intent);
+    if(this.contract||!memory.episode||this.options.noRecallCompanion)return;
     const match=reuse(s,memory,this.options.noResizeMotion);
     if(!match)return;
     const {tag,goal,contact,m}=match,{h,k,episode}=memory,d=m.stride;
@@ -105,9 +110,37 @@ export class Companions extends MotionEvents{
     this.contract={tag,h,k,contact,goal:targets.map(id),initial:m,
       n:stock.length,applies:fingerprint(m,{x:stock[0],tag:contact}),ref:episode,recalled:true};
   }
+  seek(intent){
+    const {m,actor,destination,note,comparison}=intent;
+    const {d,tag,ref}=note;
+    const relation=this.options.noRelayTransfer||this.options.noRecallCompanion?undefined:this.continuity;
+    const contact=relation?.tag===tag&&relation.d===d?relation.contact:undefined;
+    const stock=m.signs.get(contact)??[];
+    if(stock.includes(actor)||stock.includes(destination))return;
+    const applies=stock.length?fingerprint(m,{x:stock[0],tag:contact}):()=>false;
+    const h=stock.length?relation.h:[0,0],k=stock.length?relation.k:[0,0];
+    this.vacant=new Set(this.options.noSurfaceRecall?[]:note.floor);
+    this.free=new Set([id(destination)]);
+    this.selected={d,tag,phase:m.phase,support:0};
+    this.contract={tag,h,k,contact:stock.length?contact:null,goal:[id(destination)],initial:m,n:stock.length,
+      applies,ref,recalled:true,relay:!this.options.noRelay,entry:{symbol:note.symbol,comparison,sourcePhase:note.phase,...stock.length&&{transfer:relation.episode}}};
+  }
+  remember(s,c,ref,step){
+    if(!this.entry||!move(c.d)||step?.dependent&&!step.dependent.extension&&!step.dependent.entry)return;
+    if(step?.dependent?.entry&&step.dependent.future.length===1){
+      // Credit was obtained at the planned place. A later overlay
+      // should not replace the visible mark that nominated it.
+      this.continuity.entry={...this.continuity.entry,ref,floor:[...this.vacant]};
+      return;
+    }
+    const option=faced(s,this.selected,c);
+    if(!option?.lesson)return;
+    const floor=this.contract?[...this.vacant]:[...new Set(this.samplesOfGround.filter(t=>!t.contact&&t.cell.copies>1).map(t=>t.cell.code))];
+    this.continuity.entry={...option.lesson,ref,floor,phase:this.selected.phase};
+  }
   retain(step,ref){
     const z=this.contract;
-    if(!z||this.strikes||step?.dependent?.future.length!==1)return;
+    if(!z||this.strikes||step?.dependent?.future.length!==1||z.entry)return;
     const m=z.initial;
     const goal=signature(m,z.goal.map(k=>m.cells.find(x=>id(x)===k)));
     if(!goal)return;
@@ -138,7 +171,8 @@ export class Companions extends MotionEvents{
     this.back=this.suffix=this.junctions=undefined;
     if(!this.contract?.recalled)return;
     // A failed transfer is not a local refutation of all possible dynamics.
-    delete this.continuity.episode;
+    if(this.contract.entry)delete this.continuity.entry;
+    else delete this.continuity.episode;
     this.selected=this.contract=undefined;
     this.free.clear();this.vacant.clear();
     this.strikes=false;this.success=0;
@@ -158,7 +192,7 @@ export class Companions extends MotionEvents{
   }
   after(s,n,c,ref,step,menu,left){
     this.back=this.suffix=undefined;
-    if(!n){this.retain(step,ref);return}
+    if(!n){this.remember(s,c,ref,step);this.retain(step,ref);return}
     this.observed=undefined;
     if(!move(c.d)||this.strikes)return;
     this.integrate(this.see(s,n,c,ref));
@@ -171,6 +205,10 @@ export class Companions extends MotionEvents{
       this.suffix=step.route.slice(1);
     }
     if(!a)return;
+    if(this.contract.entry){
+      if(prior?.future.length===1)this.reject();
+      return;
+    }
     const was=contextOf(this,s);
     this.recordRemote(was,a,ref);
     if(this.options.noHazardReturn||!was||left<3||sign(a.places)===sign(a.target)||
@@ -201,14 +239,22 @@ export class Companions extends MotionEvents{
     this.begin(s);
     const a=contextOf(this,s);
     if(!a)return;
-    const done=sign(a.places)===sign(a.target);
+    const done=!a.contract.entry&&sign(a.places)===sign(a.target);
     const answer=done?access(a,menu,left,e.tried,this.junctions):
-      plan(a,menu,left,e.tried,{suffix:this.suffix,unassigned:this.options.relaxAssignment});
-    if(!answer?.path)return;
+      plan(a,menu,left,e.tried,{suffix:this.suffix,limit:a.contract.entry?65000:30000,unassigned:this.options.relaxAssignment});
+    if(!answer?.path){
+      if(a.contract.entry){
+        this.back=this.suffix=undefined;
+        this.contract=this.selected=undefined;
+        this.vacant.clear();this.free.clear();
+        this.success=0;
+      }
+      return;
+    }
     const {path}=answer,proof=prove(a,path);
     if(done)proof.extension=answer.extension;
     else Object.assign(proof,{bound:answer.lb,checked:answer.checked});
-    const prior=a.contract.comparison?.prior??.5;
+    const prior=(a.contract.entry??a.contract).comparison?.prior??.5;
     const support=(this.success+1)/(this.success+2);
     plans.push({relation:'dependent',command:{d:path[0].command},terms:[],dependent:proof,
       expanded:answer.expanded,cut:answer.cut,route:path.map(t=>t.command),

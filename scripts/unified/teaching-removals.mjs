@@ -38,7 +38,7 @@ export function combine(terms,method='omit'){
 const newer=['recurrence','pair','mobility','relationship','judges','autonomy','credence',
   'orientation','discrimination','contacts','effects','partners','layout','transport'];
 function baseline(name){
-  const parsed=/^factoredneutral(all|early|recent|means|only[a-z]+|except[a-z]+)at(landmarks|permutation|centres|context|revision|association|coupled)$/.exec(name);
+  const parsed=/^factoredneutral(all|early|recent|means|only[a-z]+|except[a-z]+)at(landmarks|permutation|centres|context|revision|association|coupled|outcome)$/.exec(name);
   if(!parsed)return;
   return {epoch:parsed[1],pilot:'factored'+parsed[2]};
 }
@@ -67,7 +67,8 @@ function neutralized(packet,{epoch,pilot}){
   assert(single||['all','recent','early','means'].includes(epoch));
   const [given]=packet;
   const keys=[...Object.keys(families),...newer.filter(k=>k!=='transport'||pilot!=='factoredlandmarks')];
-  if(pilot==='factoredcoupled')keys.push('coupling');
+  if(['factoredcoupled','factoredoutcome'].includes(pilot))keys.push('coupling');
+  if(pilot==='factoredoutcome')keys.push('entry');
   assert.deepEqual(Object.keys(given).sort(),keys.sort());
   if(single)assert(keys.includes(single[2]),'Unknown lesson group');
   function flatten(x){

@@ -11,6 +11,7 @@ import {unit,key,move,scan} from '../../src/gsa/factors/scene.mjs';
 import {tiles} from '../../src/gsa/factors/tiling.mjs';
 import {emblems,unique} from '../../src/gsa/factors/marks.mjs';
 import {MotionEvents,estimate,signal} from '../../src/gsa/factors/couplings.mjs';
+import {reading,rank} from '../../src/gsa/factors/landings.mjs';
 
 const sorted=(a,b)=>a[1]-b[1]||a[0]-b[0];
 const different=(a,b)=>key(a)!==key(b);
@@ -24,30 +25,41 @@ function checkPoint(m,point){
 export function equations(p,commands,m){
   const {actor,objects,aim,pattern,stride,future}=p;
   assert(commands.length&&commands.length===future.length);
-  assert(objects.length&&objects.length===aim.length);
+  if(p.entry){
+    assert.equal(aim.length,1);
+    assert.equal(p.relays.length,commands.length);
+    assert.equal(!!p.entry.transfer,!!objects.length);
+    assert.equal(!!p.pattern,!!objects.length);
+  }else assert(objects.length&&objects.length===aim.length);
   assert.equal(new Set(aim.map(key)).size,aim.length);
   assert.equal(new Set([actor,...objects].map(key)).size,objects.length+1);
   for(const u of [actor,...objects,...aim])checkPoint(m,u);
-  const [h,k]=pattern;
-  assert(Math.abs(h[0])+Math.abs(h[1])===1);
+  const [h,k]=pattern??[[0,0],[0,0]];
+  if(pattern)assert(Math.abs(h[0])+Math.abs(h[1])===1);
   let pos=actor,group=objects,moved=0;
   for(const [i,c]of commands.entries()){
     assert(Number.isInteger(c)&&move(c));
     const v=unit[c],next=add(pos,v,stride);
-    const origin=add(pos,rotate(h,v),stride),end=add(pos,rotate(k,v),stride);
+    const origin=add(pos,rotate(h,v),stride);
+    let end=add(pos,rotate(k,v),stride),relays=0;
     const carries=present(origin,group);
     if(carries){
+      const step=[end[0]-origin[0],end[1]-origin[1]];
+      if(p.entry&&different(origin,end)){
+        while(present(end,group)){end=add(end,step,1);relays++}
+      }
       assert(!present(end,group));
       group=group.map(t=>different(t,origin)?t:end).sort(sorted);
       checkPoint(m,end);
       moved++;
     }
+    if(p.entry)assert.equal(p.relays[i],relays);
     assert(!present(next,group));
     checkPoint(m,next);
     assert.deepEqual(future[i],[next,group]);
     pos=next;
   }
-  assert.deepEqual(group,aim);
+  if(p.entry)assert.deepEqual(pos,aim[0]);else assert.deepEqual(group,aim);
   if(p.extension){
     assert.equal(moved,0);
     assert.deepEqual(pos,p.extension.destination);
@@ -68,6 +80,13 @@ function observation(rows,p){
 // of the *same* oriented material, not just a colour match.
 function observer(map,p){
   const [lead,load]=p.witness,stock=map.signs.get(load);
+  if(!load){
+    assert(p.entry&&!p.objects.length);
+    return m=>{
+      const a=unique(m,lead);
+      if(a)return [a.source,[]];
+    };
+  }
   assert.equal(stock?.length,p.objects.length);
   const parts=stock[0].fragments;
   const main=parts.find(x=>x.tag===load);
@@ -103,18 +122,35 @@ export function reference(p,i,sources,steps,decisions){
   if(p.recalled){
     assert(steps[t].level<steps[i].level);
     assert.equal(decisions[t].outcome,'credit');
-    const old=decisions[t].modeling.question.dependent;
-    assert.equal(old.future.length,1);
-    assert.deepEqual(old.pattern,p.pattern);
+    if(!p.entry||p.entry.transfer){
+      const last=p.entry?sources.get(p.entry.transfer):t;
+      assert(Number.isInteger(last)&&last<=t);
+      assert.equal(decisions[last].outcome,'credit');
+      const old=decisions[last].modeling.question.dependent;
+      assert.equal(old.future.length,1);
+      assert.deepEqual(old.pattern,p.pattern);
+    }
     assert(!p.comparison);
   }else assert.equal(steps[t].level,steps[i].level);
   return t;
 }
-function origin(p,i,t,first,images,steps,lesson){
+function origin(p,i,t,first,images,steps,lesson,entry){
   const base=p.recalled?first:t;
   const older=images.get(base);
   assert(older);
   const map=observation(older.before,p);
+  if(p.entry){
+    const target=unique(map,p.entry.symbol);
+    assert(target);
+    assert.deepEqual(p.aim,[target.source]);
+    const [tag]=p.witness;
+    const a={tag,d:p.stride};
+    const {mask,lesson:goal}=reading(map,a,target,{...a,symbol:p.entry.symbol});
+    assert.equal(goal.symbol,p.entry.symbol);
+    const guards=[],prior=rank(entry,mask,guards);
+    assert.deepEqual(p.entry.comparison,{mask,guards,prior});
+    assert(prior>.5&&prior>entry.belief);
+  }
   if(!p.recalled){
     const tracker=new MotionEvents();
     tracker.selected={d:p.stride,tag:p.witness[0],phase:p.phase};
@@ -152,7 +188,7 @@ async function evaluate(row,decisions,visit){
   const {code,hash,steps,won,policy}=row,events=[];
   if(!decisions.some(claim))return {code,hash,events,won};
   const [packet]=await trainingPacket(policy,code);
-  const images=new Map(),sources=new Map(),tests=new Map();
+  const images=new Map(),sources=new Map(),tests=new Map(),credits=new Map();
   let first;
   await visit(row,(before,after,i,step)=>{
     if(!i||steps[i-1].level!==step.level){
@@ -163,13 +199,27 @@ async function evaluate(row,decisions,visit){
     assert(!sources.has(d.source));
     sources.set(d.source,i);
     images.set(i,{before:before.frame,after:after.frame});
+    if(d.outcome==='credit')credits.set(i,{before:before.frame,step,decision:d});
     if(!p)return;
     const restoration=!q;
     const t=reference(p,i,sources,steps,decisions);
+    if(p.entry){
+      const earlier=credits.get(t);
+      if(earlier.decision.modeling?.question?.dependent?.entry){
+        assert.equal(earlier.decision.modeling.question.dependent.entry.symbol,p.entry.symbol);
+        assert.equal(earlier.decision.modeling.question.dependent.future.length,1);
+      }else{
+        const from=emblems(tiles(scan(earlier.before),p.stride,p.entry.sourcePhase));
+        const actor=unique(from,p.witness[0]);
+        assert(actor&&move(earlier.step.action));
+        const target=unique(from,p.entry.symbol);
+        assert.deepEqual(target?.p,add(actor.p,unit[earlier.step.action],1));
+      }
+    }
     const route=restoration?p.commands:q.steps;
     const matrix=observation(restoration?after.frame:before.frame,p);
-    const id=digest([t,p.phase,p.stride,p.witness,p.pattern,p.comparison,p.aim]);
-    if(!tests.has(id))tests.set(id,origin(p,i,t,first,images,steps,packet?.coupling));
+    const id=digest([t,p.phase,p.stride,p.witness,p.pattern,p.comparison,p.entry,p.aim]);
+    if(!tests.has(id))tests.set(id,origin(p,i,t,first,images,steps,packet?.coupling,packet?.entry));
     const readout=tests.get(id);
     if(!restoration||d.modelReceipt.exact)assert.deepEqual(readout(matrix),[p.actor,p.objects]);
     const moves=equations(p,route,matrix);
@@ -177,7 +227,8 @@ async function evaluate(row,decisions,visit){
     const start=i+Number(restoration);
     const receipt={i,level:step.level,t,pattern:p.pattern,recalled:p.recalled,
       remote:!!p.extension,length:route.length,stride:p.stride,count:p.objects.length,
-      moves,prior:p.comparison?.prior,delivery:delivery(steps,decisions,start,route)};
+      ...p.entry&&{entry:true,chains:p.relays.filter(Boolean).length,prior:p.entry.comparison.prior},
+      moves,...!p.entry&&{prior:p.comparison?.prior},delivery:delivery(steps,decisions,start,route)};
     if(restoration){
       assert(['undo','reset'].includes(step.action));
       assert.equal(p.ref,decisions[i-1].source);
