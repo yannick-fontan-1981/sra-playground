@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49w2.** 23 jeux et 156 niveaux contrôlés sur trois vues. Contre-épreuves d’appuis effectuées, CD82 en qualification.
+**Reprise U49x.** 24 jeux et 162 niveaux contrôlés sur trois vues. Prochain cas CN04, découverte et assemblage d’interfaces cachées.
 
 ## Où s'arrête le programme initial
 
@@ -2378,3 +2378,11 @@ L’[épreuve autonome](evidence/U49w-gravity.json.gz) passe de 0/9 en 21 gestes
 ## U49w2 · Effet d’une préparation omise
 
 La [contre-épreuve de terrain](evidence/U49w-supports.json.gz) repart des préfixes de l’essai actif. Elle retire un clic puis conserve la commande suivante à l’identique. Les 59 couples de résultats diffèrent. Dans dix situations, l’omission provoque une mort évitée par la préparation. Cinq concernent la construction d’une butée, trois une inversion et deux une propagation. Un autre cas est inverse, lors de l’expérience volontaire du danger. Les 48 autres écarts de terrain ou de pose ne prouvent pas à eux seuls une nécessité pour la victoire. Les 32 commandes internes de rétraction restituent les signatures de départ. Les 150 Undo de l’hôte ramènent aux images, états et crédits attendus. Reproduction par `node scripts/unified/drift-contrasts.mjs docs/unified/evidence/U49w-gravity.json.gz` hors évaluation.
+
+## U49x · Retrouver l’ordre nécessaire des couches
+
+Le [raisonnement CD82](distillation/cases/CD82.json) distingue sélection, déplacement périphérique, grande application et outil secondaire. La reconnaissance utilise le coin de référence, les cadres des nuances, la toile, le corps et sa petite partie. La face projette un demi-plan, la petite partie son étendue mesurée. GSA cherche la dernière peinture compatible avec tous les pixels encore exposés. Un excès est permis si une couche déjà justifiée le recouvrira. La recherche mémorise la zone encore visible et la pose du prochain dépôt. Elle minimise déplacements, sélections et applications, puis simule en avant depuis la toile réellement lue. Un dépôt contradictoire peut être repris depuis cette toile en révisant l’empreinte sur les contrastes observables.
+
+L’[essai autonome](evidence/U49x-paint.json.gz) passe de 0/6 en 80 gestes d’observation à 6/6 en 70 gestes par vue, répartis en 5, 6, 16, 14, 13 et 16. Les 290 gestes sont rejoués. Le natif actif consomme 5,24 s de processeur. Ses 280 prévisions concordent, y compris sur la dernière toile visible du film public. Le modèle accepte les six ouvertures attendues sur les 330. Au niveau 5, 42 des 50 pixels d’une couche sont recouverts par la suite.
+
+Les [essais indépendants](evidence/U49x-poses.json.gz) couvrent toutes les directions, les nuances et les applications disponibles aux huit poses des six scènes. Les 520 résultats concordent, dont la diagonale et les petites applications absentes du témoin initial. 519 Undo et une reconstruction rétablissent les points de départ. Échanger chaque paire de dépôts successifs donne 13 autres programmes. Les 3 paires disjointes préservent la victoire. Les 10 autres provoquent de 9 à 34 différences, toutes anticipées. Au niveau 3 l’intersection de 40 pixels n’en laisse que 34 faux après les couches ultérieures. Ces essais distinguent les relations d’ordre nécessaires des raccourcis de déplacement.
