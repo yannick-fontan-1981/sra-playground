@@ -2,7 +2,7 @@
 // Learn the period of a *relation between sightings*. A gap does not
 // count as a confirming observation. A visible contradiction cancels
 // the cycle before any subsequent use.
-import {key,by} from './scene.mjs';
+import {key,by,move,unit} from './scene.mjs';
 import {readings} from './variables.mjs';
 import {form} from './orbits.mjs';
 const track=t=>t.scale+'/'+t.identity;
@@ -42,7 +42,16 @@ function cycleAt(series,n){
     table.set(phase,q);
   }
   if(table.size<n||locations.size<2||tests.size<2)return;
-  return {period:n,table,support,separated,variety:variety.size};
+  let contrary=0;
+  for(const [j,q] of series.entries()){
+    if(!q)continue;
+    const d=Number(q.command);
+    if(!move(d))continue;
+    const axis=unit[d][0]?1:0;
+    const before=series[j-1];
+    if(before?.index===q.index-1&&before.p[axis]!==q.p[axis])contrary++;
+  }
+  return {period:n,table,support,separated,variety:variety.size,contrary};
 }
 export function oscillation(series){
   const n=series.length;
@@ -55,6 +64,7 @@ export function oscillation(series){
 }
 const pos=(cycle,i)=>cycle.table.get(i%cycle.period).p;
 export class Rhythm{
+  events=new EventClock();
   sequences=new Map();
   confirmed=new Map();
   tick=-1;
@@ -82,6 +92,26 @@ export class Rhythm{
       if(motion)this.confirmed.set(name,{...motion,ref,latest:index,t});
     }
     return rejected;
+  }
+  // A missed displacement, an advance and a hidden reading are different
+  // observations. Calibrate once per actual command, never per fragment.
+  resolve(items,command,ref,blocked,options){
+    const facts=this.forecasts().filter(t=>t.distinct).map(t=>{
+      const p=items.get(t.name)?.p;
+      return {truth:p?key(t.to)===key(p):null,fixed:p?key(t.from)===key(p):null,didMove:!blocked};
+    });
+    const held=blocked&&!options.unconditional&&this.events.held(false);
+    this.events.update(facts);
+    if(held)return [];
+    return this.observe(items,command,ref);
+  }
+  autonomous(){
+    const parts=new Set();
+    for(const {t,period,separated,support,contrary,latest}of this.confirmed.values()){
+      if(latest!==this.tick||!separated||support<period)continue;
+      if(contrary)for(const i of t.members)parts.add(i);
+    }
+    return parts;
   }
   forecasts(delay=1){
     const list=[];
@@ -129,4 +159,56 @@ export class EventClock{
     this.advances+=Number(yes);
     this.waits+=Number(no);
   }
+}
+
+// Relate the carrier clock to any independent token whose trajectory is
+// visible. A gap beneath a carrier can be predicted but supplies no proof.
+export function itineraries(clock,group,{plainClock=false,noGating=false}={}){
+  const out=[];
+  if(!clock)return out;
+  const align=p=>p.map((x,j)=>group.center[j]+Math.round((x-group.center[j])/group.rate)*group.rate);
+  for(const report of clock.forecasts()){
+    const {from,cycle,hidden}=report;
+    if(!plainClock&&!(noGating?report.separated:clock.events.credible(report.separated)))continue;
+    const {t}=cycle;
+    const w=t.a*t.scale,h=t.b*t.scale;
+    if(w>group.w||h>group.h)continue;
+    if(!hidden&&group.parts.some(u=>t.members.includes(u.i)))continue;
+    const p=align(from);
+    if(hidden&&key(p)!==key(group.center))continue;
+    const structure=shapeCode(t);
+    const locations=Array.from({length:cycle.period},(_,i)=>align(trajectory(report,i)));
+    const mark={structure,a:t.a,b:t.b,hollow:t.tokens.includes(-1),
+      objects:[...new Set(t.tokens.filter(x=>x>=0))].map(color=>({color}))};
+    out.push({p,locations,mark,from,ref:cycle.ref,separated:cycle.separated,support:cycle.support,hidden});
+  }
+  // Several readings of the same moving motif must not count as
+  // independent causes. Suppress a strict fragment on the same path.
+  return out.filter(t=>!out.some(other=>t!==other&&
+    other.mark.a*other.mark.b>t.mark.a*t.mark.b&&
+    other.locations.length===t.locations.length&&
+    other.locations.every((p,j)=>key(p)===key(t.locations[j]))));
+}
+export function itinerary(paths,p,item){
+  const match=paths.filter(x=>key(x.p)===key(p)&&(!item||x.mark.structure===item.structure));
+  if(match.length===1)return match[0];
+}
+export const isAt=(route,p,delay)=>key(route.locations[delay%route.locations.length])===key(p);
+export function atTime(markers){
+  const staticMap=new Map(),changing=[],periods=new Set();
+  for(const [k,t]of markers){
+    if(t.rhythm){
+      changing.push(t);
+      periods.add(t.rhythm.locations.length);
+    }else staticMap.set(k,t);
+  }
+  const phase=changing.length?t=>[...periods].map(d=>t%d).join('/'):()=>'';
+  const find=(p,time)=>{
+    const fixed=staticMap.get(key(p));
+    const matches=changing.filter(t=>isAt(t.rhythm,p,time));
+    if(!matches.length)return fixed;
+    if(matches.length!==1||fixed)return null;
+    return {...matches[0],p};
+  };
+  return {phase,find,changing};
 }

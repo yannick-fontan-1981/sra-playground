@@ -34,7 +34,10 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {recruit:checkpoint.composition&&!cut.includes('structure'),
+  return {timed:checkpoint.timed&&!cut.includes('rhythm'),plainClock:cut.includes('phaseproof'),
+    noContrast:cut.includes('independent'),noActor:cut.includes('actor'),noReserve:cut.includes('reserve'),
+    noUrgency:cut.includes('urgency'),noGating:cut.includes('gating'),unconditional:cut.includes('clocks'),
+    recruit:checkpoint.composition&&!cut.includes('structure'),
     noNovel:cut.includes('novel'),noSubstitute:cut.includes('transport'),noGuide:cut.includes('guide'),
     noWidth:cut.includes('width'),noEstimate:cut.includes('estimate'),
     noCourse:cut.includes('course'),noConserve:cut.includes('retain'),noRim:cut.includes('rim'),
@@ -198,7 +201,8 @@ export class Reasoner{
       }
     }
     if(plan.calculation?.aligned&&plan.calculation.kind==='arrival'&&plan.calculation.length===1){
-      ask('entryWithAgreement',plan.terms.at(-1),true,'an additional condition is required',()=>false);
+      const partial=!!plan.calculation.further;
+      ask('entryWithAgreement',plan.terms.at(-1),!partial,partial?'this alone gives credit':'an additional condition is required',()=>false);
       facts.at(-1).credit=true;
     }
     bindTransformation(plan,graph,ask,e);

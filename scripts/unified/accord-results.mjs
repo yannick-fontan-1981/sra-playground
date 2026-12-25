@@ -30,6 +30,7 @@ export function verify(row,decisions){
   const events={landing:tally(),recharge:tally(),change:tally(),steady:tally(),entry:tally(),expense:tally()};
   let inherited=0,renewed=0,votes=0;
   const composition={guided:0,continuations:0,methods:{},unknown:0};
+  const timing={tracked:0,intercepts:0,landed:tally(),changed:tally(),preserved:0,partial:tally(),continuing:tally()};
   for(const [i,d]of decisions.entries()){
     const {level}=steps[i],t=d.modelReceipt?.accord;
     const credit=level<=won&&steps[i+1]?.level!==level;
@@ -51,6 +52,29 @@ export function verify(row,decisions){
           assert(Number.isInteger(item.after)&&item.after>previous&&item.after<=length);
           previous=item.after;
         }
+      }
+      if(r.orbits){
+        timing.tracked++;
+        for(const o of r.orbits){
+          const j=seen.get(o.ref);
+          assert(j<i&&steps[j].level===level);
+          assert(o.locations.length>=2&&o.support>=2);
+        }
+      }
+      for(const step of contacts)if(step.meeting){
+        timing.intercepts++;
+        assert(r.orbits?.some(o=>o.law===step.law&&
+          String(o.locations[step.after%o.locations.length])===String(step.meeting)));
+        if(step.after===1){
+          assert.deepEqual(r.next,step.meeting);
+          record(timing.landed,fact(d,'interception'));
+          record(timing.changed,fact(d,'transformation'));
+        }
+      }
+      if(r.further&&kind==='arrival'){
+        assert(r.further.length>0&&r.further.every(p=>String(p)!==String(r.target)));
+        assert(r.exits.some(x=>!(x.mask&r.spent)&&x.steps<r.remaining));
+        timing.preserved++;
       }
       if(r.guided)composition.guided++;
       if(r.continuation!=null){
@@ -113,8 +137,11 @@ export function verify(row,decisions){
       if(kind==='arrival'){
         if(length===1&&r.aligned){
           const proof=fact(d,'entryWithAgreement');
-          assert.equal(proof,credit);
-          record(events.entry,proof);
+          assert.equal(proof,r.further?!credit:credit);
+          if(r.further){
+            record(timing.continuing,proof);
+            record(timing.partial,fact(d,'intermediateArrival'));
+          }else record(events.entry,proof);
         }
         const check=compare(steps,won,i,q.steps);
         assert(!r.unresolved||r.speculative);
@@ -146,6 +173,7 @@ export function verify(row,decisions){
   const best=new Map();
   for(const p of paths)if(!p.exploratory&&p.status==='verified'&&!best.has(p.level))best.set(p.level,p);
   return {code:row.code,hash:row.hash,won,events,paths,teaching,laws:learned.size,
+    ...(timing.tracked||timing.preserved)&&{timing},
     established:established.size,inherited,renewed,votes,composition,best:[...best.values()]};
 }
 export function totals(rows){
@@ -158,7 +186,11 @@ export function totals(rows){
   const composition={guided:sum(counts,t=>t.guided),continuations:sum(counts,t=>t.continuations),
     unknown:sum(counts,t=>t.unknown),methods:Object.fromEntries(methods.map(m=>[m,
       Object.fromEntries(Object.keys(tally()).map(k=>[k,sum(counts,t=>t.methods[m]?.[k]??0)]))]))};
-  return {...counts.length&&{composition},learning:rows.filter(r=>r.laws).length,laws:sum(rows,r=>r.laws),credited:sum(rows,r=>r.established),
+  const temporal=rows.filter(r=>r.timing).map(r=>r.timing);
+  const timing=Object.fromEntries(Object.keys(temporal[0]??{}).map(k=>[k,
+    typeof temporal[0][k]==='number'?sum(temporal,t=>t[k]):
+      Object.fromEntries(Object.keys(tally()).map(v=>[v,sum(temporal,t=>t[k][v])]))]));
+  return {...temporal.length&&{timing},...counts.length&&{composition},learning:rows.filter(r=>r.laws).length,laws:sum(rows,r=>r.laws),credited:sum(rows,r=>r.established),
     used:used.map(r=>r.code),inherited:sum(rows,r=>r.inherited),renewed:sum(rows,r=>r.renewed),votes:sum(rows,r=>r.votes),
     outcomes,paths:paths.length,diverged:paths.filter(p=>p.status==='diverged').length,
     exploratory:paths.filter(p=>p.exploratory).length,verified:best.length,

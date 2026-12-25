@@ -3,6 +3,7 @@
 // interaction locus and landmark at the same time.
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
 import {register} from './alignment.mjs';
+import {carriers} from './carrier.mjs';
 import {offerRepair} from './restoration.mjs';
 import {aspects,frequent,believe,opKey,localKey,refusal} from './effects.mjs';
 import {weight} from './purposes.mjs';
@@ -15,7 +16,21 @@ import {alternatives,atSites} from './search.mjs';
 export function ground(e,s){
   const ranked=s.objects.map(t=>aspects(e,s,t)).sort((a,b)=>b.score-a.score||b.t.area-a.t.area);
   const bodies=[];
+  const timed=e.accord?.certified.size&&!e.accord.options.noContrast?e.accord.clock?.autonomous():undefined;
+  const other=timed?.size&&ranked.some(r=>r.confidence&&r.observation.moves&&!timed.has(r.t.i));
+  const retained=e.accord?.contributors;
+  // Remember which actor contributed, never trim an actor to its
+  // single recognisable part. A co-moving neighbour may have been
+  // occluded at the last transition of the previous scene.
+  const preferred=new Set();
+  if(retained?.size&&!e.accord.options.noActor){
+    const moving=ranked.filter(r=>r.confidence&&r.observation.moves&&!timed?.has(r.t.i));
+    for(const g of carriers(moving))if(g.parts.some(t=>retained.has(t.shape)))
+      for(const t of g.parts)preferred.add(t.i);
+  }
   for(const r of ranked){
+    if(other&&timed.has(r.t.i))continue;
+    if(preferred.size&&!preferred.has(r.t.i))continue;
     if(!r.confidence||!r.observation.moves)continue;
     if(bodies.some(b=>contains(b.t.bbox,r.t.p)||contains(r.t.bbox,b.t.p)))continue;
     if(bodies.some(b=>b.t.kind!==r.t.kind&&b.score>r.score+.3))continue;

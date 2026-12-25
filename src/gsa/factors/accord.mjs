@@ -8,12 +8,14 @@ import {readings,extend,difference,projectChange,replace} from './variables.mjs'
 import {key,move,taxicab,contains,at,unit} from './scene.mjs';
 import {carriers,atSite,destination,motif} from './carrier.mjs';
 import {form,sameSlot} from './orbits.mjs';
+import {Rhythm,visible,itineraries,itinerary,atTime,isAt} from './rhythm.mjs';
+import {opKey} from './effects.mjs';
 import {centerOf} from './figures.mjs';
 import {candidates,inspect,cues,predicates} from './instruments.mjs';
 import {checkTree,predict} from './induction.mjs';
 import {Quantity} from './quantity.mjs';
 import {potential} from './supplies.mjs';
-import {alternatives} from './search.mjs';
+import {alternatives,hasRange,onward} from './search.mjs';
 import {motionModels} from './supports.mjs';
 
 const address=v=>key(v.display.p)+'/'+key(v.target.p);
@@ -31,7 +33,7 @@ function relevant(s,pairs,held){
   const entries=new Map(pairs.map(v=>[address(v),v]));
   for(const [k,v] of held){
     const active=remember(v,all);
-    if(active)entries.set(k,active);
+    if(active)entries.set(k,{...active,further:entries.get(k)?.further??v.further});
   }
   return [...entries.values()];
 }
@@ -94,7 +96,10 @@ function localStimulus(s,c,groups,event,catalog){
     for(const group of groups){
       const p=destination(group,event.delta);
       if(!p||taxicab(p,group.center)!==group.rate)continue;
-      const item=tokenAt(catalog,s,group,p);
+      const prior=tokenAt(catalog,s,group,p);
+      const routes=group.timed??[];
+      const arrival=routes.filter(t=>isAt(t,p,1));
+      const item=arrival.length===1?arrival[0].mark:prior&&!itinerary(routes,p,prior)?prior:undefined;
       if(item)bindings.push({p,item,role:'contact',group,scale:group.rate});
     }
   }
@@ -106,6 +111,7 @@ const kind=(a,r)=>atSlot(a.display,r)?'direct':atSlot(a.target,r)?'opposite':'re
 export class Accord{
   laws=new Transformations();
   certified=new Map();
+  contributors=new Set();
   drift=new Drift();
   constructor(options={},ranker){
     this.options=options;
@@ -117,25 +123,40 @@ export class Accord{
     if(this.options.noCarryLaw){
       this.laws=new Transformations();
       this.certified.clear();
+      this.contributors.clear();
       this.drift=new Drift();
     }
+    if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
     this.rejected=new Set();this.depots=new Map();
     this.catalog=new Map();this.held=new Map();this.shapes=new Map();this.anchors=new Map();this.reached=new Map();
     this.previous=undefined;this.denied=new Set();this.offers=undefined;
   }
   restore(){
+    if(this.options.timed)this.clock=new Rhythm();
     this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;
   }
   prepare(s,bodies){
     const groups=carriers(bodies,this.shapes);
+    if(this.clock){
+      if(this.clock.tick<0)this.clock.observe(visible(s),undefined,s.observation);
+      for(const g of groups)g.timed=itineraries(this.clock,g,this.options);
+    }
     let pairs=candidates(s);
     if(this.certified.size){
       if(!this.options.noVariants)pairs=extend(s,pairs,this.held);
       const affinity=v=>Math.max(...[...this.certified.values()].map(h=>evidence(h,profile(v,s,this.retain))))-
         (v.uncertain ? .25 : 0)+.5*Number(this.held.has(address(v)));
       const top=Math.max(...pairs.map(affinity));
+      const related=this.options.timed&&!this.options.noReserve?
+        pairs.filter(v=>affinity(v)>=top-.75):[];
       pairs=pairs.filter(v=>affinity(v)>=top||this.held.has(address(v)));
+      for(const v of pairs){
+        v.further=related.filter(x=>x!==v&&same(x.display,v.display)&&
+          key(x.target.p)!==key(v.target.p)&&x.target.mass===v.target.mass&&
+          surround(s,x.target)!=null&&surround(s,x.target)===surround(s,v.target))
+          .map(x=>x.target.p);
+      }
     }
     const list=relevant(s,pairs,this.held);
     return this.offers={list,groups};
@@ -242,11 +263,19 @@ export class Accord{
           const saved=this.certified.get(evidence.law)??[];
           saved.push(profile(v,s,this.retain));
           this.certified.set(evidence.law,saved);
+          if(move(c.d)&&this.options.timed)for(const g of groups){
+            if(taxicab(at(g.center,unit[c.d],g.rate*g.sign[+!!unit[c.d][1]]),q)<=g.rate/2)
+              for(const part of g.parts)this.contributors.add(part.shape);
+          }
           granted.push(evidence.ref);
         }
       }
       if(granted.length)return {granted};
       return;
+    }
+    if(this.clock){
+      const blocked=move(c.d)&&!event.delta.pairs.length;
+      this.clock.resolve(visible(n),opKey(c),ref,blocked,this.options);
     }
     const push=this.options.noDrift?[]:this.drift.observe(s,groups,c,event,ref);
     const causes=localStimulus(s,c,groups,event,this.catalog);
@@ -338,7 +367,8 @@ function possibilities(s,group,law,v,anchors,catalog,memory,options){
       const colors=token.objects?.map(x=>x.color)??[];
       const paint=shift&&shift.every(t=>colors.includes(t));
       const role=inferRole(operator)??(paint?'paint':undefined);
-      const slot={item,p,local:!!local,operator,role,itemToken:token};
+      const rhythm=itinerary(group.timed??[],p,token);
+      const slot={item,p,local:!!local,operator,role,itemToken:token,rhythm};
       if(role)cells.set(key(p),slot);
       else novel.push(slot);
       return;
@@ -352,7 +382,8 @@ function possibilities(s,group,law,v,anchors,catalog,memory,options){
   };
   const {center,rate}=group;
   const old=anchors.get(key(center));
-  if(old)add(center,old);
+  for(const track of group.timed??[])if(track.hidden)add(track.p,{item:track.mark});
+  if(old&&!(group.timed??[]).some(t=>t.mark.structure===old.item.structure))add(center,old);
   for(const t of s.objects){
     if(t.scale>Math.max(group.w,group.h)||group.parts.includes(t))continue;
     const delta=t.p.map((x,j)=>Math.round((x-center[j])/rate));
@@ -411,8 +442,9 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
   const goal=centerOf(s,v.target),want=identity(v.target);
   const {rate,center,pose}=group;
   const q=at(center,goal.map((x,j)=>Math.round((x-center[j])/rate)),rate);
-  const start={p:bodies.map(r=>r.t.p),x:v.display,rushed:false,hits:0,used:0,amount:budget?.remaining};
-  const keyOf=({p,x,used,rushed})=>Number(rushed)+'#'+key(pose(p))+'#'+(x?identity(x):'?')+'#'+used;
+  const {phase,find,changing}=atTime(cells);
+  const start={time:0,p:bodies.map(r=>r.t.p),x:v.display,rushed:false,hits:0,used:0,amount:budget?.remaining};
+  const keyOf=({p,x,used,rushed,time})=>phase(time)+'/'+Number(rushed)+'#'+key(pose(p))+'#'+(x?identity(x):'?')+'#'+used;
   const drift=e.accord.drift.projector(s,group);
   const model=motionModels(e,s,bodies,options)[0];
   const transitions=new Map(),moves=new Map();
@@ -445,7 +477,9 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     const motion=project(state.p,d);
     if(!motion)return;
     const {edge,p,push}=motion;
-    const marker=cells.get(key(p));
+    const time=state.time+1;
+    const marker=find(p,time);
+    if(marker===null)return;
     let x=state.x,choices,unseen,method,related;
     if(marker){
       if(!x||v.alike)return;
@@ -478,10 +512,32 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     }
     const hits=state.hits+Number(!!marker);
     const urgent=!options.noMargin&&!!deposit&&state.amount===1;
-    return {state:{p:edge.state,x,hits,used,amount,rushed:state.rushed||urgent},risk:edge.risk+(urgent ? 4 : deposit ? .3 : 0),p,marker,choices,unseen,method,related,deposit,push};
+    return {state:{p:edge.state,time,x,hits,used,amount,rushed:state.rushed||urgent},risk:edge.risk+(urgent ? 4 : deposit ? .3 : 0),p,marker,choices,unseen,method,related,deposit,push};
   };
+  // An intermediate satisfaction may leave an impossible continuation.
+  // Check the remaining range by projecting ordinary movement from there
+  // to an unspent supply or another requirement. This is a lower bound:
+  // changing a property again may require additional motion.
+  const reserve=v.further?.length&&budget&&!options.noReserve;
+  let exits;
+  const sufficient=t=>{
+    if(!reserve)return true;
+    if(!exits){
+      exits=onward(t.p,places=>menu.filter(move).flatMap(d=>{
+        const y=project(places,d);
+        return y?[y.edge.state]:[];
+      }),places=>key(pose(places)),places=>{
+        const p=pose(places),store=refills.get(key(p)),routes=[];
+        if(store)routes.push({p,mask:1<<store.index});
+        if(v.further.some(z=>taxicab(z,p)<rate/2))routes.push({p,mask:0});
+        return routes;
+      },budget.capacity);
+    }
+    return hasRange(exits,t.used,t.amount);
+  };
+  const arrival=t=>(t.x?identity(t.x)===want:!!t.hits)&&key(pose(t.p))===key(q);
   const goals=[
-    {holds:t=>(t.x?identity(t.x)===want:!!t.hits)&&key(pose(t.p))===key(q),worth:()=>3.8},
+    {holds:t=>arrival(t)&&sufficient(t),worth:()=>3.8},
     {holds:t=>t.x&&identity(t.x)===want&&t.hits,worth:()=>2.8},
     {holds:t=>t.hits>0,worth:()=>2.2},
     {holds:t=>t.used,worth:()=>2.4}
@@ -491,15 +547,18 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
   const estimate=()=>guide(v.display,[...cells.values()],step,want,q,pose,rate);
   const dominates=(a,b)=>a.cost<=b.cost&&a.risk<=b.risk&&
     (a.state.used&b.state.used)===a.state.used&&(!budget||a.state.amount>=b.state.amount);
-  const identify=t=>t.p.map(key).join(';')+'#'+(t.x?identity(t.x):'?');
+  const identify=t=>phase(t.time)+'/'+t.p.map(key).join(';')+'#'+(t.x?identity(t.x):'?');
   const cost={remaining:left,avoid:op=>e.tried.get(String(op.command.d))>0};
-  let run=alternatives(start,operations,goals,{identify:keyOf,limit:options.recruit&&!options.noWidth?6000:1800,...cost});
+  const fast=directed&&changing.length&&!options.noEstimate&&!options.noUrgency;
+  const search=()=>alternatives(start,operations,goals,{identify:keyOf,limit:options.recruit&&!options.noWidth?6000:1800,...cost});
+  let run=fast?{paths:[],expanded:0}:search();
   if(directed&&!run.paths.some(t=>t.goal.i===0)){
     const more=alternatives(start,operations,goals,{identify,limit:10000,...cost,
       estimate:options.noEstimate?undefined:estimate(),dominates,complete:goals[0].holds});
     more.guided=!options.noEstimate;
     more.expanded+=run.expanded;
     if(more.paths.some(t=>t.goal.i===0))run=more;
+    else if(fast){run=search();run.expanded+=more.expanded}
     else run.expanded=more.expanded;
   }
   const take=i=>run.paths.find(x=>x.goal.i===i);
@@ -514,6 +573,9 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
   const projection=first.state.p;
   const subject=site(s,v.display),required=site(s,v.target);
   const calculation={id:address(v),...run.guided&&{guided:true},ref:rule.last,display:v.display.p,target:v.target.p,
+    ...changing.length&&{orbits:changing.map(x=>({law:x.item,locations:x.rhythm.locations,
+      ref:x.rhythm.ref,support:x.rhythm.support,hidden:x.rhythm.hidden}))},
+    ...reserve&&{further:v.further,exits,remaining:trace.at(-1).state.amount,spent:trace.at(-1).state.used},
     before:identity(v.display),want,p:act?.p??stop?.deposit??q,law,length:path.length,
     next:first.p,station:act?.p,heading:pose(start.p),
     kind:['arrival','agreement','response','quantity'][purpose.i],
@@ -523,7 +585,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     shifts:trace.flatMap((t,j)=>t.push?[{after:j+1,...t.push}]:[]),
     rushed:trace.at(-1).state.rushed,budget,uptake:first.deposit,
     provisions:trace.flatMap((v,j)=>v.deposit?[{p:v.deposit,after:j+1}]:[]),
-    contacts:trace.flatMap((t,j)=>t.marker?[{after:j+1,effect:t.choices.map(identity),law:t.marker.item,method:t.method,role:t.marker.role,
+    contacts:trace.flatMap((t,j)=>t.marker?[{after:j+1,effect:t.choices.map(identity),law:t.marker.item,meeting:t.marker.rhythm&&t.p,method:t.method,role:t.marker.role,
       ...options.recruit&&{ref:t.marker.operator?.last,related:t.related,assumed:!t.marker.operator}}]:[]),
     ...first.marker?{contact:first.marker.item,expected:first.choices.map(identity)}:{expected:[identity(v.display)]}};
   return {command:path[0].command,utility:.86+chosen.value,projection,
@@ -550,6 +612,15 @@ export function bindTransformation(plan,graph,ask,e){
     if(group.parts.every(t=>delta.fixed.has(t.signature)))return group.center;
     return destination(group,delta);
   };
+  if(r.contacts[0]?.meeting&&r.contacts[0].after===1)
+    ask('interception',plan.terms[0],r.contacts[0].meeting,'the actor misses the predicted intersection',position);
+  if(r.further&&r.kind==='arrival'&&r.length===1&&r.aligned){
+    ask('intermediateArrival',plan.terms[0],true,'the actor fails to arrive or no other requirement is visible',n=>{
+      const p=position();
+      if(!p)return;
+      return key(p)===key(r.next)&&readings(n).some(t=>r.further.some(q=>key(q)===key(t.p)));
+    });
+  }
   if(r.shifts[0]?.after===1){
     ask('projectedLanding',plan.terms[0],r.next,'ordinary motion or a different stop',position);
   }

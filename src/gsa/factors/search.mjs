@@ -105,3 +105,22 @@ export function atSites(goals,count){
     return selected;
   };
 }
+// Project what is still reachable *after* an intermediate objective.
+// Only geometry is checked here. Another visit may require a fresh
+// transformation. This necessary check cannot certify the whole suffix.
+// Plans spending different resources can have different continuations.
+export function onward(start,successors,identify,options,limit){
+  const open=[{state:start,steps:0}],known=new Set([identify(start)]),routes=[];
+  for(const {state,steps}of open){
+    if(steps>=limit)continue;
+    for(const next of successors(state)){
+      const k=identify(next);
+      if(known.has(k))continue;
+      known.add(k);
+      open.push({state:next,steps:steps+1});
+      for(const option of options(next))routes.push({...option,steps:steps+1});
+    }
+  }
+  return routes;
+}
+export const hasRange=(routes,spent,left)=>routes.some(r=>!(r.mask&spent)&&left>r.steps);
