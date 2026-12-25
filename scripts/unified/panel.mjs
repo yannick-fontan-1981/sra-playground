@@ -18,6 +18,8 @@ export function environment() {
 const student=policy=>policy.replace(/^counted-/,'').split('without')[0];
 const paired=policy=>edition(student(policy)).analogy&&!policy.split('without')[1]?.includes('pairedprobe');
 const invariant=policy=>edition(student(policy)).invariant;
+const partners=policy=>edition(student(policy)).chains&&!policy.split('without')[1]?.includes('partners');
+const partnerModel=policy=>policy.includes('linkshape')?'bare':'full';
 const layouts=policy=>edition(student(policy)).analogy&&!policy.split('without')[1]?.includes('layout');
 const recurs=policy=>edition(student(policy)).recurrence&&!policy.split('without')[1]?.includes('recurrence');
 const repetitionSource=policy=>policy.includes('passive')?'passive':policy.includes('streak')?'control':'models';
@@ -114,6 +116,7 @@ export function checkPacket(r){
       ...rewritten&&{rewrite:rewritten},
       ...recurrence&&{recurrence},
       ...paired(r.policy)&&{pair:relation('U83-analogy')},
+      ...partners(r.policy)&&{partners:relation('U88-dyads',partnerModel(r.policy))},
       ...layouts(r.policy)&&{layout:invariant(r.policy)?
         relation('U86-invariance',r.policy.includes('ink')?'withoutInk':'invariant'):relation('U83-transfer','live')},
       ...rulesFor(r.policy,rules.rules,rules.controls.broad)}];
@@ -136,7 +139,7 @@ export function inputs() {
     'scripts/unified/teach-forecasts.mjs','scripts/unified/teach-conditions.mjs','scripts/unified/teach-sites.mjs','scripts/unified/teach-purposes.mjs',
     'scripts/unified/teach-precedence.mjs','scripts/unified/precedence-probes.mjs','scripts/unified/interventions.mjs',
     'scripts/unified/relation-experiment.mjs','scripts/unified/teach-delivery.mjs','scripts/unified/teach-rewrite.mjs','scripts/unified/teach-recurrence.mjs',
-    'scripts/unified/teach-analogy.mjs','scripts/unified/analogy-transfer.mjs','scripts/unified/teach-invariance.mjs',
+    'scripts/unified/teach-analogy.mjs','scripts/unified/analogy-transfer.mjs','scripts/unified/teach-invariance.mjs','scripts/unified/teach-dyads.mjs',
     'scripts/unified/distill-records.mjs','scripts/unified/harness.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
@@ -145,7 +148,7 @@ export function inputs() {
   for(const p of [evidence+'U61-role-priors.json.gz',evidence+'U62-operations.json.gz',
                   evidence+'U63-grounding.json.gz',evidence+'U64-conditions.json.gz',evidence+'U68-sites.json.gz',evidence+'U72-purposes.json.gz',
                   evidence+'U73-precedence.json.gz',evidence+'U75-delivery.json.gz',evidence+'U77-rewrite.json.gz',evidence+'U81-recurrence.json.gz',
-                  evidence+'U83-analogy.json.gz',evidence+'U83-transfer.json.gz',evidence+'U86-invariance.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
+                  evidence+'U83-analogy.json.gz',evidence+'U83-transfer.json.gz',evidence+'U86-invariance.json.gz',evidence+'U88-dyads.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
                   evidence+'U59e-register.json',evidence+'U59e-public.json.gz',evidence+'U59h-register.json'])
     if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
@@ -207,6 +210,7 @@ export async function trainingPacket(policy,code) {
     const {analogyFor}=await import('./teach-analogy.mjs');
     const {layoutFor}=await import('./analogy-transfer.mjs');
     const {invariantFor}=await import('./teach-invariance.mjs');
+    const {dyadsFor}=await import('./teach-dyads.mjs');
     const source=repetitionSource(name);
     const {conditionsFor}=await import('./teach-conditions.mjs');
     return [{...base!=='factoredverbs'&&{roles:priorFor(code)},
@@ -218,6 +222,7 @@ export async function trainingPacket(policy,code) {
              ...rewrite(name)&&{rewrite:rewriteFor(code,name.includes('chronology'))},
              ...recurs(name)&&{recurrence:recurrenceFor(code,source==='passive'?source:source==='control')},
              ...paired(name)&&{pair:analogyFor(code)},
+             ...partners(name)&&{partners:dyadsFor(code,partnerModel(name))},
              ...layouts(name)&&{layout:invariant(name)?invariantFor(code,name.includes('ink')):layoutFor(code)},
              ...rulesFor(name,conditionsFor(code),conditionsFor(code,'broad'))}];
   }

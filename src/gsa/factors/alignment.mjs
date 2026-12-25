@@ -115,6 +115,22 @@ function reversed(scene,h){
   const first=alternatives.sort((a,b)=>taxicab(a.p,source.p)-taxicab(b.p,source.p))[0];
   return first&&{d:6,p:first.point};
 }
+// Demand agreement on both the operation and the horizon. Several
+// descriptions of one mark or several marks on one actor contribute
+// only one witness. A second independent prediction can outvote a probe.
+function simultaneous(t,all,inverse){
+  const result=[];
+  const taken=new Set([t.motion.now.i,...t.mark.parts.map(u=>u.i)]);
+  for(const u of all){
+    if(u.left!==t.left||taken.has(u.motion.now.i)||u.mark.parts.some(z=>taken.has(z.i)))continue;
+    const source=u.motion.now.p,axis=inverse?minus(u.motion.d):u.motion.d;
+    taken.add(u.motion.now.i);
+    for(const z of u.mark.parts)taken.add(z.i);
+    result.push({source,axis,projection:at(source,axis),end:u.predicted,witness:centre(u),
+      id:u.motion.now.i,members:u.mark.parts.map(k=>k.i),weight:relevance(u)});
+  }
+  return result;
+}
 export function register(scene,h,plans,menu,left,e,options={}){
   if(!h)return;
   const achieved=e.registrations??[];
@@ -135,13 +151,14 @@ export function register(scene,h,plans,menu,left,e,options={}){
     const command=inverse?reversed(scene,h):h.c;
     if(!command||!menu.includes(command.d)||seen.has(opKey(command))||e.tried.has(opKey(command)))continue;
     const n=Math.abs(t.left),source=t.motion.now,axis=inverse?minus(t.motion.d):t.motion.d;
-    const weight=relevance(t);
+    const others=options.combine?simultaneous(t,actionable,inverse):[];
+    const weight=relevance(t)+others.reduce((n,u)=>n+u.weight,0)/(1+others.length);
     const projection=at(source.p,axis);
     seen.add(opKey(command));
     plans.push({command,terms:[source,...t.mark.parts],relation:'registration',utility:.25+weight-.15*inverse,
       route:Array.from({length:n},()=>command.p??command.d),
       registration:{source:source.p,axis,witness:centre(t),end:t.predicted,alternative:!options.noCounterpart&&command.p&&reversed(scene,{...h,c:command}),
-        reference:t.mark.parts.map(u=>u.p),projection,n,weight,inverse,mask:t.mask}});
+        reference:t.mark.parts.map(u=>u.p),projection,n,weight,inverse,mask:t.mask,...others.length&&{others}}});
   }
 }
 export function bindRegistration(plan,scene,graph,ask){
@@ -155,6 +172,16 @@ export function bindRegistration(plan,scene,graph,ask){
   graph.echo(graph.link(origin,'stationTarget',point,'hypothesis'),[{axis,source,projection}]);
   ask('registrationStep',marker,true,'the effect changes or the marker disappears',
     n=>newOccupation(marker,projection,scene,n.raw??n));
+  for(const u of plan.registration.others??[]){
+    const t=scene.objects.find(t=>t.i===u.id);
+    const end=graph.node('concurrent/'+u.id,'site',{witness:u.witness,end:u.end});
+    for(const member of u.members)graph.link(end,'member','o'+member);
+    const linked=graph.node('actor/'+u.id,'station',{source:u.source});
+    graph.link(linked,'marker','o'+u.id);
+    graph.echo(graph.link(linked,'stationTarget',end,'hypothesis'),[{source:u.source,projection:u.projection}]);
+    ask('concurrentStep',t,true,'the other observed displacement follows a different rule',
+      n=>newOccupation(t,u.projection,scene,n.raw??n));
+  }
 }
 // A mark already present in the input cannot by itself show arrival.
 // Colour occupancy can survive a merge that destroys an exact shape.
@@ -167,14 +194,21 @@ function satisfied({token,dest},scene){
   const x=dest[0]+token.x-token.p[0],y=dest[1]+token.y-token.p[1];
   return token.mask.every(([a,b])=>scene.rows[y+b]?.[x+a]===token.color);
 }
-export function retained(e,plan,scene,n){
+export function retained(e,plan,scene,n,options={}){
   const r=plan.registration;
   if(!r||r.n!==1||!plan.command.p||!n)return;
   const token=plan.terms[0],dest=r.projection;
   if(!newOccupation(token,dest,scene,n))return;
   const control=locus(scene,plan.command.p);
   if(!control)return;
-  const controls=[plan.command,r.alternative].filter(Boolean).map(opKey);
+  // Reopening any link may undo the achieved state. Conservatively
+  // charge a probe of its counterpart while the result remains visible.
+  const involved=[plan.command,r.alternative];
+  if(options.chains&&!options.noChainGuard)for(const t of plan.repair?.links??[]){
+    involved.push(t.command);
+    if(t.command.p&&!options.noCounterpart)involved.push(reversed(scene,{c:t.command,altered:new Set()}));
+  }
+  const controls=[...new Set(involved.filter(Boolean).map(opKey))];
   const entries=e.registrations??=[];
   entries.push({token,dest,kind:homologous(control),controls});
   return {confirmed:dest,controls:controls.length};

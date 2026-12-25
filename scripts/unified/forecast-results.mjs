@@ -49,6 +49,33 @@ export function calibration(steps,decisions){
   }
   return {paired,by};
 }
+export function coincident(p,q,d,credited){
+  const seen=new Set();
+  const primary=q.hypotheses.find(h=>h.relation==='registrationStep');
+  const results=[];
+  for(const item of p.others){
+    assert(item.members.length);
+    assert.equal(seen.has(item.id),false);
+    assert.notEqual(primary.subject,'o'+item.id);
+    seen.add(item.id);
+    for(const id of item.members){
+      assert(!seen.has(id));
+      seen.add(id);
+    }
+    assert.deepEqual(item.projection,vector(item.source,item.axis,1));
+    assert.deepEqual(item.end,vector(item.source,item.axis,p.n));
+    assert(item.axis.some(x=>x!==0));
+    assert(item.axis.every((x,k)=>!x||item.witness[k]===item.end[k]));
+    const j=q.hypotheses.findIndex(t=>t.relation==='concurrentStep'&&t.subject==='o'+item.id);
+    assert(j>=0);
+    const observed=d.modelReceipt.observed[j];
+    assert.equal(observed.id,q.hypotheses[j].id);
+    if(credited)assert.equal(observed.matched,null);
+    results.push(observed.matched);
+  }
+  assert.equal(results.length,q.hypotheses.filter(t=>t.relation==='concurrentStep').length);
+  return results;
+}
 export function auditReasoning(row,decisions){
   const {steps}=row;
   assert.equal(steps.length,decisions.length);
@@ -93,6 +120,7 @@ export function auditReasoning(row,decisions){
     const credited=row.won>=level&&steps[i+1]?.level!==level;
     if(credited)assert.equal(matched,null);
     const record={at:i,level,matched,credited,proposal:q.prospect.id,...p};
+    if(p.others)record.additional=coincident(p,q,d,credited);
     if(matched||credited)known.set(d.source,record);
     if(d.modelReceipt.registration){
       assert(matched&&p.n===1);

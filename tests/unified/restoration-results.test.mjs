@@ -34,3 +34,16 @@ test('the denial, restoration and second intervention require the same action an
     assert.throws(()=>confirmTrial(t.row,t.ds,t.events,5));
   }
 });
+test('contradictory judgements about chronology and a controlled experiment remain separate',()=>{
+  const {row,ds,events}=trial();
+  const r=ds[5],q=r.modeling.question;
+  q.hypotheses.unshift({relation:'enablesResponse',expect:false},{relation:'registrationStep'});
+  r.modelReceipt.observed.unshift({matched:false,actual:true},{matched:true});
+  assert(confirmTrial(row,ds,events,5).responsive);
+  q.restoration.recovery='hypothesis';
+  Object.assign(q.hypotheses.at(-1),{id:'hypothesis',expect:true,basis:{refusal:'r',preparation:'s'}});
+  r.modelReceipt.observed.at(-1).id='hypothesis';
+  assert(confirmTrial(row,ds,events,5).responsive);
+  q.hypotheses.at(-1).basis.preparation='r';
+  assert.throws(()=>confirmTrial(row,ds,events,5));
+});
