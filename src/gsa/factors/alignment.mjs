@@ -2,7 +2,7 @@
 // specify a value on a reachable axis, or a full location. Project the
 // same relation without binding it to a particular kind of command.
 import {at,by,contains,key,locus,midpoint,span,taxicab} from './scene.mjs';
-import {encode} from './induction.mjs';
+import {encode,predict,checkTree} from './induction.mjs';
 import {opKey} from './effects.mjs';
 import {homologous,analogues} from './similarity.mjs';
 
@@ -75,9 +75,20 @@ export function relation(s,h,motion,mark,cap,opposite=false){
     parallel:h.pairs.some(t=>t!==motion&&key(t.d)===key(d))};
   return {motion,mark,left,predicted,traits};
 }
-export function projections(scene,h,cap=Infinity,opposite=false){
+export function projections(scene,h,cap=Infinity,opposite=false,map){
   if(!h?.tracks.length)return [];
   const marks=anchors(scene,h.altered);
+  if(map?.framing.length){
+    const visible=new Map(scene.objects.map(t=>[t.signature,t]));
+    const index=m=>m.parts.map(u=>u.i).sort((a,b)=>a-b).join('/');
+    const used=new Set(marks.map(index));
+    for(const {q:{m}} of map.framing){
+      const parts=m.parts.map(t=>visible.get(t.signature));
+      if(parts.some(t=>!t||h.altered.has(t.i)))continue;
+      const id=index({parts});
+      if(!used.has(id)){marks.push({...m,parts});used.add(id)}
+    }
+  }
   const colour=by(marks,t=>t.material),shape=by(marks.filter(t=>t.parts.length===1),t=>t.parts[0].shape);
   const variants=[];
   for(const {t} of h.tracks){
@@ -90,6 +101,7 @@ export function projections(scene,h,cap=Infinity,opposite=false){
   }
   const unique=new Set(variants.map(t=>t.left));
   for(const r of variants){
+    if(map&&r.traits.mark)r.support=related(scene,r,map);
     r.traits.unanimous=unique.size===1;
     r.mask=encode(r.traits,signs);
   }
@@ -104,7 +116,9 @@ export function relevance(t){
   // Support is relative to alternative referents with the same mark.
   // A full point registration constrains both axes, a line only one.
   const support=t.mark.parts.length/(t.motion.now.count-1);
-  return support*(1+Number(a.meeting))*(1+.2*Number(a.unopposed)+.2*Number(a.steady));
+  const influence=t.support?.support??0;
+  const weight=t.support?1+(t.support.learned-.5)/2+influence:1;
+  return weight*support*(1+Number(a.meeting))*(1+.2*Number(a.unopposed)+.2*Number(a.steady));
 }
 function reversed(scene,h){
   const c=h.c;
@@ -142,7 +156,7 @@ export function register(scene,h,plans,menu,left,e,options={}){
     if(busy)plan.utility-=1;
     else if(achieved.some(t=>t.kind===homologous(symbol)&&satisfied(t,scene)))plan.utility+=.4;
   }
-  const fresh=projections(scene,h,left,true);
+  const fresh=projections(scene,h,left,true,options.noOrientChoice?undefined:e.intentions);
   const actionable=fresh.filter(t=>t.left!==0&&relevance(t)>.5);
   const seen=new Set();
   for(const t of actionable.sort((a,b)=>relevance(b)-relevance(a)||Math.abs(a.left)-Math.abs(b.left))){
@@ -157,7 +171,7 @@ export function register(scene,h,plans,menu,left,e,options={}){
     seen.add(opKey(command));
     plans.push({command,terms:[source,...t.mark.parts],relation:'registration',utility:.25+weight-.15*inverse,
       route:Array.from({length:n},()=>command.p??command.d),
-      registration:{source:source.p,axis,witness:centre(t),end:t.predicted,alternative:!options.noCounterpart&&command.p&&reversed(scene,{...h,c:command}),
+      registration:{...t.support&&{orientation:t.support},source:source.p,axis,witness:centre(t),end:t.predicted,alternative:!options.noCounterpart&&command.p&&reversed(scene,{...h,c:command}),
         reference:t.mark.parts.map(u=>u.p),projection,n,weight,inverse,mask:t.mask,...others.length&&{others}}});
   }
 }
@@ -212,4 +226,233 @@ export function retained(e,plan,scene,n,options={}){
   const entries=e.registrations??=[];
   entries.push({token,dest,kind:homologous(control),controls});
   return {confirmed:dest,controls:controls.length};
+}
+// The same geometric evidence can constrain a quantity, a trajectory,
+// or the destination of a reordering. Work with doubled centres, so a
+// cell of even width does not shift under reflections or enlargement.
+const centres=new WeakMap();
+const point=t=>[t.x+t.r,t.y+t.s];
+const halfway=(v,i)=>(v[0][i]+v[1][i])/2;
+function coversCenter(s,c,materials){
+  for(let x=Math.floor(c[0]/2);x<=Math.ceil(c[0]/2);x++)
+    for(let y=Math.floor(c[1]/2);y<=Math.ceil(c[1]/2);y++)
+      if(materials.includes(s.rows[y][x]))return true;
+  return false;
+}
+function around(s,m){
+  const center=[m.box[0]+m.box[2],m.box[1]+m.box[3]];
+  const hollow=!coversCenter(s,center,[m.material]);
+  const surround=hollow&&[0,1].every(i=>m.parts.some(t=>point(t)[i]<center[i])&&m.parts.some(t=>point(t)[i]>center[i]));
+  return {...m,hollow,surround};
+}
+function outsideBox(t,b){
+  return point(t).some((v,i)=>v<2*b[i]||v>2*b[i+2]);
+}
+const squareDistance=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
+export function orbits(s){
+  if(centres.has(s))return centres.get(s);
+  const proposals=[];
+  for(const members of s.cells.values()){
+    const same=members.filter(t=>t.a===t.b&&t.rectangular&&t.margin>0);
+    // Dense, interchangeable grids do not resolve a privileged centre.
+    if(same.length<4||same.length>192)continue;
+    const address=new Map(same.map(t=>[key(point(t)),t]));
+    const groups=new Map();
+    for(let i=0;i<same.length;i++)for(let j=0;j<i;j++){
+      const pair=[point(same[j]),point(same[i])];
+      const c=[halfway(pair,0),halfway(pair,1)];
+      const [a,b]=[pair[0][0]-c[0],pair[0][1]-c[1]];
+      const u=address.get(key([c[0]-b,c[1]+a])),v=address.get(key([c[0]+b,c[1]-a]));
+      if(!u||!v||u.i<same[j].i||v.i<same[j].i)continue;
+      const pieces=[same[j],same[i],u,v],k=key(c);
+      const r2=a*a+b*b;
+      if(!groups.has(k))groups.set(k,{center:c,rings:[]});
+      groups.get(k).rings.push({pieces,r2});
+    }
+    for(const {center,rings} of groups.values()){
+      const single=ring=>ring.pieces.every(t=>t.color===ring.pieces[0].color);
+      const uniform=by(rings.filter(single),t=>t.pieces[0].color);
+      const mixed=rings.filter(t=>!single(t));
+      const variants=[...uniform.values()];
+      if(mixed.length>1)variants.push(mixed);
+      for(const bands of variants){
+        const outer=Math.max(...bands.map(t=>t.r2)),inner=Math.min(...bands.map(t=>t.r2));
+        if(outer>2*inner)continue;
+        const parts=bands.flatMap(t=>t.pieces);
+        const materials=[...new Set(parts.map(t=>t.color))];
+        // Reject a broader shell if it cuts through nearer material.
+        if(same.some(t=>materials.includes(t.color)&&!parts.includes(t)&&
+          squareDistance(point(t),center)<=outer))continue;
+        const box=[Math.min(...parts.map(t=>t.x)),Math.min(...parts.map(t=>t.y)),
+          Math.max(...parts.map(t=>t.r)),Math.max(...parts.map(t=>t.s))];
+        const p=midpoint(box),[a,b]=span(box);
+        const blocked=coversCenter(s,center,materials);
+        const regular=s.objects.filter(t=>key(point(t))===key(center)&&t.a<a&&t.b<b&&t.repeats>1);
+        const isolated=same.every(t=>!materials.includes(t.color)||parts.includes(t)||
+          squareDistance(point(t),center)>2*outer);
+        if(!regular.length&&!isolated)continue;
+        proposals.push({parts,p,box,a,b,center,materials,regular,isolated,blocked,
+          hollow:!blocked,surround:true,material:materials.length===1?materials[0]:undefined});
+      }
+    }
+  }
+  centres.set(s,proposals);
+  return proposals;
+}
+export function implied(s){
+  const all=orbits(s);
+  const structural=new Set(all.flatMap(q=>q.parts));
+  const result=[];
+  for(const mark of all){
+    const peers=s.objects.filter(t=>mark.materials.includes(t.color)&&!structural.has(t)&&
+      t.a<mark.a&&t.b<mark.b&&t.area>=mark.parts[0].area);
+    const atSite=peers.filter(t=>key(point(t))===key(mark.center));
+    const outside=peers.filter(t=>outsideBox(t,mark.box));
+    if(!outside.length&&!atSite.length)continue;
+    const relatives=all.filter(t=>t.materials.some(k=>mark.materials.includes(k)));
+    result.push({...mark,peers,atSite,outside,related:relatives.length});
+  }
+  return result;
+}
+// A plausible destination needs an independent occupant. Group by the
+// displaced property before comparing references. For a hollow mark we
+// can test occupation directly. An opaque mark may only be approached.
+export const directions=['component','surround','hollow','rotation','composite','sameColor','sameForm',
+  'simple','matchingSize','fits','interior','compact','alike','solo','many','unique','echo',
+  'specific','distinct','station','balanced','centered','isolated','aligned','congruent','small',
+  'movable','embedded','separate','common'];
+export function references(s){
+  const targets=implied(s),sets=assemblies(s,{},targets);
+  const repeated=new Set(targets.flatMap(t=>t.parts));
+  const simple=anchors(s,new Set()).filter(r=>!r.parts.some(t=>repeated.has(t))).map(m=>around(s,m));
+  const sites=[],all=[...targets,...simple];
+  const goods=by(s.objects.filter(t=>!repeated.has(t)),t=>t.color);
+  for(const m of all){
+    const marked=m.materials??[m.material];
+    const tokens=marked.flatMap(t=>goods.get(t)??[]);
+    const center=m.center??[m.box[0]+m.box[2],m.box[1]+m.box[3]];
+    if(!tokens.length||tokens.length>24)continue;
+    const outside=t=>!m.parts.includes(t)&&outsideBox(t,m.box);
+    const eligible=t=>!m.parts.includes(t)&&t.margin>0;
+    const kinds=by(tokens.filter(eligible),t=>t.kind);
+    for(const members of kinds.values()){
+      const actor=members[0];
+      if(!members.some(outside))continue;
+      const solo=members.length===1;
+      const marks=m.parts.length;
+      const clear=members.every(t=>t.a<=m.a&&t.b<=m.b);
+      if(!m.center&&!m.hollow&&!m.surround&&!solo&&members.length>3)continue;
+      const d=members.map(t=>squareDistance(center,point(t)));
+      const occupied=d.includes(0);
+      const station=m.regular?.some(t=>t.shape===actor.shape)??false;
+      const traits={component:marks===1,surround:m.surround,hollow:m.hollow,
+        rotation:!!m.center,composite:marks>1,sameColor:marked.length===1,sameForm:m.parts.every(t=>t.shape===actor.shape),
+        simple:actor.rectangular,matchingSize:m.parts.every(t=>t.area===actor.area),fits:clear,interior:members.every(t=>t.margin>=t.scale),
+        compact:actor.area*2>=actor.a*actor.b,alike:tokens.length===members.length+Number(marks===1),
+        solo,many:members.length>2,unique:members.length===tokens.length,echo:actor.repeats>actor.copies,
+        specific:actor.repeats===actor.copies,distinct:members.length<tokens.length/2,station,
+        balanced:members.length===(m.related??1),centered:!!m.regular?.length,isolated:!!m.isolated,
+        aligned:members.some(t=>point(t).some((v,i)=>v===center[i])),
+        congruent:m.a===actor.a&&m.b===actor.b,small:actor.scale<=Math.max(m.a,m.b),
+        movable:members.every(t=>!t.encloses.length),embedded:members.every(t=>t.container),
+        separate:m.parts.every(t=>t.neighbors.size<=1),common:actor.copies>1};
+      const mask=encode(traits,directions);
+      const structured=!!m.center&&sets.some(t=>t.stock.includes(actor)&&t.marks.includes(m));
+      const claim={m,center,structured,blocked:new Set([...repeated,...m.parts].filter(t=>t.kind===actor.kind).map(t=>t.signature)),members,actor,nearest:Math.min(...d),occupied,mask,traits};
+      if(!occupied&&remaining(claim,s)===0)continue;
+      sites.push(claim);
+    }
+  }
+  return sites;
+}
+export function preserves(m,n){
+  return m.parts.every(t=>t.mask.every(([x,y])=>n.rows[t.y+y]?.[t.x+x]===t.color));
+}
+export function remaining(q,n){
+  const {actor,center}=q;
+  const x=(center[0]+1-actor.a)/2,y=(center[1]+1-actor.b)/2;
+  if(q.m.hollow&&Number.isInteger(x)&&Number.isInteger(y)&&
+     actor.mask.every(([i,j])=>n.rows[y+j]?.[x+i]===actor.color))return 0;
+  let nearest=Infinity;
+  for(const t of n.kinds.get(actor.kind)??[]){
+    if(!t.margin||q.blocked.has(t.signature))continue;
+    nearest=Math.min(nearest,squareDistance(point(t),center));
+  }
+  if(Number.isFinite(nearest))return nearest;
+}
+// Prefer an explanation which accounts for all occurrences of
+// an identified kind of object. The roles of target and supply must not share
+// an observation. Keep the looser hypotheses for ranking and revision.
+export function assemblies(s,options={},ordered=implied(s)){
+  const groups=by(ordered.filter(m=>m.material!=null),m=>m.material);
+  const result=[];
+  for(const [color,marks] of groups){
+    const structural=new Set(marks.flatMap(t=>t.parts));
+    const peers=(s.inks.get(color)??[]).filter(t=>!structural.has(t)&&t.bounded&&t.margin>0);
+    for(const stock of by(peers,t=>t.shape).values()){
+      const first=stock[0];
+      const supported=m=>m.regular.some(t=>t.shape===first.shape);
+      const coherent=marks.filter(m=>first.a<=m.a&&first.b<=m.b&&
+        (supported(m)||!marks.some(q=>supported(q)&&q.parts.some(t=>m.parts.includes(t)))));
+      if(!coherent.length||!options.partial&&coherent.length!==stock.length)continue;
+      const atoms=new Set(coherent.flatMap(t=>t.parts));
+      if(atoms.size!==structural.size||atoms.size!==coherent.reduce((n,t)=>n+t.parts.length,0))continue;
+      const measured=coherent.every(supported);
+      if(!measured&&coherent.some(t=>!t.isolated||t.regular.length||first.area<=t.parts[0].area))continue;
+      result.push({marks:coherent,stock,color,measured,complete:stock.length===peers.length});
+    }
+  }
+  return result;
+}
+export function checkReference(tree){return checkTree(tree,directions)}
+export function propensity(q,tree,options={}){
+  const guards=[];
+  // The learned score ranks convergence relative to competing pairings.
+  // The separate geometric argument can license a trial even in a domain
+  // where the training games contain no analogous displacement.
+  const learned=predict(tree,q.mask,guards,directions);
+  const support=!options.noConsilience&&q.structured?.5:0;
+  return {learned,guards,support,rank:learned+support};
+}
+// The opening image defines provisional goals. Keep *all* tied
+// explanations and their rivals. Re-evaluate the physical witness after
+// every change, including a restoration, without leaking a terminal frame.
+export function intentions(scene,tree,options={}){
+  const rows=references(scene).filter(q=>!q.occupied&&(!options.noRings||!q.m.center));
+  const hypotheses=rows.map(q=>({q,...propensity(q,tree,options)}));
+  const grouped=by(hypotheses,t=>t.q.actor.kind);
+  const top=hypotheses.reduce((x,t)=>Math.max(x,t.rank),-Infinity);
+  const selected=hypotheses.filter(t=>t.rank===top);
+  const framing=hypotheses.filter(t=>t.support);
+  const proof={count:rows.length,ties:selected.length,frames:framing.length,
+    ...selected.length&&{best:top},...selected.length<=24&&{goals:selected.map(t=>({
+      site:t.q.m.p,members:t.q.m.parts.map(u=>u.i),stock:t.q.members.map(u=>u.i),
+      guards:t.guards,prior:t.learned,support:t.support
+    }))}};
+  return {grouped,selected,framing,proof};
+}
+export function bindGoals(map,graph){
+  if(!map.proof.goals)return;
+  for(const [i,t]of map.selected.entries()){
+    const {q}=t;
+    const target=graph.node('opening/goal/'+i,'site',{center:q.center,marks:q.m.p});
+    for(const m of q.m.parts)graph.link(target,'member','o'+m.i);
+    const available=graph.node('opening/supply/'+i,'station',{size:q.members.length});
+    for(const actor of q.members)graph.link(available,'marker','o'+actor.i);
+    graph.echo(graph.link(available,'stationTarget',target,'hypothesis'),
+      [{relative:t.learned,reasons:t.guards,initial:q.nearest}]);
+  }
+}
+// Only a measured displacement whose witness is still present can be
+// revalued by a prior. Neither the prior nor the geometry is a command.
+function related(scene,t,map){
+  const list=map.grouped.get(t.motion.now.kind);
+  if(!list)return;
+  const found=list.filter(({q})=>key(q.m.p)===key(t.mark.p)&&preserves(q.m,scene)&&
+    q.m.parts.length===t.mark.parts.length&&q.m.parts.every(u=>t.mark.parts.some(v=>v.signature===u.signature)));
+  const best=Math.max(...found.map(a=>a.rank));
+  const selected=found.filter(a=>a.rank===best);
+  if(selected.length!==1)return;
+  const {learned,guards,support}=selected[0];
+  return {learned,guards,support};
 }
