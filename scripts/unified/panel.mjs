@@ -15,6 +15,7 @@ export function environment() {
   for (const k of Object.keys(process.env)) if (/^(HID_|GSA_|.*_CONTROL$)/.test(k)) delete process.env[k];
 }
 const student=policy=>policy.replace(/^counted-/,'').split('without')[0];
+const rewrite=policy=>edition(student(policy)).rewrite&&!policy.split('without')[1]?.includes('rewrite');
 const delivery=policy=>edition(student(policy)).delivery&&!policy.split('without')[1]?.includes('delivery');
 const sequence=policy=>edition(student(policy)).precedence&&!policy.split('without')[1]?.includes('order');
 const seek=policy=>edition(student(policy)).purpose&&!policy.includes('priors');
@@ -57,6 +58,14 @@ export function checkPacket(r){
       transport=control?f.control:f.models;
       assert.equal(digest(transport),control?f.comparison:f.hash);
     }
+    let rewritten;
+    if(rewrite(r.policy)){
+      const f=read(evidence+'U77-rewrite.json.gz').folds.find(t=>t.test.includes(r.code));
+      assert(f&&!f.donors.includes(r.code));
+      const control=r.policy.includes('chronology');
+      rewritten=control?f.control:f.models;
+      assert.equal(digest(rewritten),control?f.comparison:f.hash);
+    }
     const memory=base.endsWith('raw')?[]:[{
       ...!base.endsWith('verbs')&&{roles:fold.models},
       ...!base.endsWith('roles')&&{methods:method.methods},
@@ -64,6 +73,7 @@ export function checkPacket(r){
       ...roles&&{purposes:roles.models},
       ...precedence&&{precedence},
       ...transport&&{delivery:transport},
+      ...rewritten&&{rewrite:rewritten},
       ...rulesFor(r.policy,rules.rules,rules.controls.broad)}];
     assert.equal(r.memoryDigest,digest(memory));
   }
@@ -83,7 +93,7 @@ export function inputs() {
     'scripts/unified/experience-bank.mjs','scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/unified/teach-relations.mjs','scripts/unified/teach-operations.mjs',
     'scripts/unified/teach-forecasts.mjs','scripts/unified/teach-conditions.mjs','scripts/unified/teach-sites.mjs','scripts/unified/teach-purposes.mjs',
     'scripts/unified/teach-precedence.mjs','scripts/unified/precedence-probes.mjs',
-    'scripts/unified/relation-experiment.mjs','scripts/unified/teach-delivery.mjs',
+    'scripts/unified/relation-experiment.mjs','scripts/unified/teach-delivery.mjs','scripts/unified/teach-rewrite.mjs',
     'scripts/unified/distill-records.mjs','scripts/unified/harness.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
@@ -146,6 +156,7 @@ export async function trainingPacket(policy,code) {
     const {purposesFor}=await import('./teach-purposes.mjs');
     const {orderFor}=await import('./teach-precedence.mjs');
     const {transferFor}=await import('./teach-delivery.mjs');
+    const {rewriteFor}=await import('./teach-rewrite.mjs');
     const {conditionsFor}=await import('./teach-conditions.mjs');
     return [{...base!=='factoredverbs'&&{roles:priorFor(code)},
              ...base!=='factoredroles'&&{methods:operationsFor(code)},
@@ -153,6 +164,7 @@ export async function trainingPacket(policy,code) {
              ...seek(name)&&{purposes:purposesFor(code)},
              ...sequence(name)&&{precedence:orderFor(code,name.includes('contrast'))},
              ...delivery(name)&&{delivery:transferFor(code,name.includes('receiver'))},
+             ...rewrite(name)&&{rewrite:rewriteFor(code,name.includes('chronology'))},
              ...rulesFor(name,conditionsFor(code),conditionsFor(code,'broad'))}];
   }
   if(treatment(policy))return [];

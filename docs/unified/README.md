@@ -2979,3 +2979,26 @@ Les 137 trajectoires hors SB26 sont identiques. Les 50 premiers donnent 5/50 et 
 * L'ordre d'apparition des changements apporte une information absente du seul état final. Sur les dix vues de SB26, son retrait laisse 6 résolutions et 76 niveaux, sa présence 10 résolutions et 80 niveaux. Sur la vue native, aucun gain de score pour ce seul facteur.
 
 Le transfert des substitutions à d'autres mécanismes reste à établir. On ne connaît ici qu'un monde bénéficiaire et ses transformations. 20 691 gestes rejoués sur ces bras. 831 tests, continuité et types validés. Pour reproduire, appliquer à `factoredreference` les retraits `withoutreference`, `withoutsubstitution`, `withoutconfirmation`, `withoutpreview`, `withouttiming`, `withoutcycle` et `withoutrivals`. Suite prioritaire, extraire une relation effectivement partagée par les démonstrations de plusieurs mondes et en tester le transfert hors groupe.
+
+### U77 · Distinguer ce qui change sur une case et ce qu'une préparation rend possible
+
+Les explications de LF52, LP85 et CAVA invitent à séparer emplacement, contenu et signal temporaire. Celles de TICT et KEYD ajoutent deux objections importantes. Une apparition distante peut être un effet spontané. Le même geste après un déplacement peut atteindre une autre case. Pour tester ces principes dans les traces des 50 professeurs, on suit un cadre de places répétées ou la maille exposée par un déplacement. La même représentation s'applique au clic, au mouvement et à l'action sur place. L'apprentissage utilise les interventions publiques de U73. Aucun nom de jeu, position, couleur, code d'action ou séquence n'est transmis dans ces arbres.
+
+**[Leçons et groupes exclus](evidence/U77-rewrite.json.gz).** Sur 50 sources, 37 offrent des adresses interprétables. 5 508 lectures, dont 1 594 directes et 3 914 par l'intermédiaire d'un porteur. Parmi 1 460 comparaisons de deux gestes depuis le même état sur deux cases distinctes du même cadre, 766 ont exactement une réponse locale. Sur 22 jeux et avec poids égaux par jeu, le classement hors groupe donne 61,9 % contre 56,0 % en prenant l'ordre seul comme étiquette et 50 % au hasard.
+
+Quand le second geste modifie la case visée, l'expérience sans préparation sur **la même case** laisse 635 comparaisons, dont 299 où l'effet local disparaît. Douze univers fournissent au moins un tel exemple. Neuf fournissent les deux classes, avec une aire sous la courbe moyenne de 0,786. Un changement de case n'établit ni l'identité de l'occupant ni l'utilité du geste pour la victoire. Une copie désigne une apparence présente ailleurs.
+
+**[Décisions](evidence/U77-results.json.gz) et [contrôles](evidence/U77-plans.json.gz).** L'influence du modèle sur le choix est limitée aux modifications distantes dans un contexte majoritairement stable. Un échec local réduit la confiance. Les quatre autres prévisions portant sur la case, une apparition, une copie et un effet distant sont confrontées séparément au prochain écran. Sur 79 jeux avec décision observée dans ce cadre, 7 220 réponses conformes, 2 407 contradictions et 102 non observables. Dans 51 jeux au moins une décision porte sur un candidat à une préparation. Ce décompte inclut des prédictions d'absence.
+
+| Bras | Jeux terminés | Niveaux | Gestes | CPU instrumenté |
+| --- | ---: | ---: | ---: | ---: |
+| Sans la relation, mêmes 138 trajectoires que U76 | 6 | 72 | 8 581 | 626 s |
+| Participation conditionnelle | 6 | 73 | 8 659 | 653 s |
+
+Sur les 50, 5 jeux, 43/330 en 2 302 gestes. Sur le panel entier, 41 trajectoires changent et seul AS66 progresse de 1 à 2 niveaux. Le retrait de la mémoire locale annule ce gain. Le même gain existe avec une prime uniforme à tout changement distant localisé. Il n'y a donc pas de preuve d'une victoire nécessitant l'arbre appris seul. Aucun recul natif par rapport à U76. 61 retours arrière, 6 reprises et 67 restaurations exactes.
+
+Sur les 18 jeux de diagnostic, le socle donne 41/118, la version retenue 42. Voter librement selon la probabilité de réaction donne 30, dont un gain sur CATR annulé par les pertes ailleurs. Supprimer la condition de stabilité donne 39 et fait perdre trois niveaux de RLAI. Retirer la mémoire locale donne 41 avec une amélioration de FITE et des pertes sur CONN et AS66. Remplacer la dépendance apprise par une prime uniforme donne 35 et fait reculer GLOB, LS19, LS20 et AMZE. La sélection conditionnelle limite donc plusieurs interférences.
+
+**Régression sous transformation.** Sur dix vues de AS66, 27 puis 28 niveaux sur 90. Trois gains d'un niveau en recoloration, décalage et réflexion verticale. Perte de deux niveaux en rotation antihoraire. RLAI conserve 48/60 et sept résolutions dans les mêmes vues. Un gain agrégé ne suffit pas à conclure à l'invariance.
+
+Reproduire avec `teach-rewrite.mjs` après U73 puis `factoredrewrite` et les retraits `withoutrewrite`, `withoutguard`, `withoutstability`, `withoutexperience` et `withoutnecessity`. Empreinte identique après réapprentissage, contrôle de l'empreinte des modèles transmis dans chaque reçu, 28 859 gestes rejoués, 837 tests, continuité et types validés. Étape suivante, mesurer l'interaction entre les rôles appris en U68 et les changements conditionnels.
