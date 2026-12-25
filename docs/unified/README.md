@@ -4440,3 +4440,19 @@ Le [même calcul de placement](../../src/gsa/factors/allocation.mjs) peut mainte
 Une lecture est d'abord mise à l'épreuve en observant les actions des autres raisonnements. Pour obtenir une exploration prioritaire il faut une modification des valeurs qui admet une redistribution, ou un bilan favorable des prévisions vérifiables des scènes antérieures. Ce bilan ne compte que les prévisions émises avant une modification touchant les ressources concernées. La commande du dernier succès ne fait pas partie de la mémoire. Une prédiction incompatible compte à charge. Les actions sans effet sur ces ressources ne démontrent pas l'aptitude du modèle à prévoir un mouvement.
 
 Sur les deux parcours de développement, l'exploration immédiate coûte deux niveaux sur SB26. L'exigence stricte d'un nouvel exemple sur chaque scène permet à SB26 de terminer mais arrête LP85 après trois niveaux. Le report du bilan des prévisions restaure les deux résolutions en 124 et 103 gestes. Ces essais diagnostiques précèdent le contrôle comparatif complet. Les 240 cas de U110 sont désormais un ensemble de développement. Un nouveau tirage de vingt graines doit être comparé à la version figée. Les résultats restent séparés du panel natif.
+
+### U109e · Ce que les leçons récentes apportent au-delà du socle initial
+
+Le [bilan vérifié](evidence/U109t-lessons.json.gz) repose sur [cinq conditions complètes](evidence/U109t-results.json.gz) et 45 594 commandes rejouées. Les 21 familles d'entrées ont été contrôlées sur les cinq groupes d'exclusion. Leur vérification porte sur les donneurs déclarés, la séparation des empreintes de forme, les contenus transmis et l'identité du programme étudiant, des budgets et des ouvertures. Elle ne démontre pas l'absence de toute parenté sémantique. On maintient les procédures de U109 dans les cinq conditions.
+
+| Données reçues | Jeux complets | Niveaux | 50 avec démonstrations | 88 sans démonstration | Commandes |
+|---|---:|---:|---:|---:|---:|
+| Taux de base seuls | 11 | 106 | 67 | 39 | 8 678 |
+| Aucune distinction apprise | 11 | 106 | 67 | 39 | 8 672 |
+| 27 premiers arbres seuls | 15 | 134 | 84 | 50 | 9 690 |
+| 18 arbres et coefficients récents seuls | 11 | 108 | 69 | 39 | 8 736 |
+| Ensemble | 16 | 144 | 94 | 50 | 9 818 |
+
+Le taux de base change sept trajectoires sans modifier un seul score. Les leçons récentes isolées apportent quatre niveaux mais en retirent deux. En présence des 27 premières, elles changent 77 trajectoires et ajoutent sept niveaux à LP85 et trois à VC33. L'interaction vaut 144 − 134 − 108 + 106 = **+8 niveaux** et **+1 jeu terminé**. Elle se répartit entre LP85 (+6), VC33 (+4), GRAV (−2), COMB (+1) et RLAI (−1). L'association dans COMB récupère une performance du socle. Les six franchissements qui nécessitent la combinaison dans les parcours, cinq sur LP85 et un sur VC33, ne sont jamais accessibles dans les quatre conditions à la fois. Un seul blocage peut masquer tous les niveaux ultérieurs.
+
+Sur les 88 univers sans démonstration, les leçons récentes modifient 55 trajectoires par rapport aux premiers arbres seuls et coûtent onze gestes supplémentaires. Chaque score reste identique. Les gains de généralisation constatés sur ce groupe peuvent donc être reproduits intégralement en limitant les données aux premiers arbres. Cela ne dit pas ce qui serait perdu en enlevant aussi les mécanismes programmés depuis U80. Le prochain critère de décision est l'avantage d'une méthode sur des scènes tenues à l'écart après le gel de cette méthode, en contrôlant les effets négatifs sur les mêmes cas.
