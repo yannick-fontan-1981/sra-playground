@@ -84,3 +84,27 @@ test('combined removals and their complements intervene on disjoint sets of lear
     assert.throws(()=>checkPacket({policy,code,modules,factorModules,memoryDigest:digest(packet)}));
   }
 });
+
+test('withdraw any one group of lessons or its complement without changing the deployed policy',async()=>{
+  const code=read(evidence+'U61-role-priors.json.gz').folds[0].test[0];
+  const base='factoredcontext';
+  const original=await trainingPacket(base,code);
+  const empty=await trainingPacket('factoredneutralallatcontext',code);
+  for(const name of Object.keys(original[0])){
+    for(const mode of ['only','except']){
+      const policy='factoredneutral'+mode+name+'atcontext';
+      assert.equal(studentPolicy(policy),base);
+      const packet=neutral(original,removed(policy));
+      for(const k of Object.keys(original[0])){
+        const strip=(k===name)===(mode==='only');
+        assert.deepEqual(packet[0][k],(strip?empty:original)[0][k]);
+      }
+      if(name==='transport'){
+        assert.deepEqual(await trainingPacket(policy,code),packet);
+        checkPacket({policy,code,modules,factorModules,memoryDigest:digest(packet)});
+      }
+    }
+  }
+  assert.throws(()=>neutral(original,removed('factoredneutralonlymissingatcontext')));
+  assert.deepEqual(original,await trainingPacket(base,code));
+});

@@ -4550,3 +4550,24 @@ La condition observée peut désormais être conservée même quand l'explicatio
 **Développement.** Sur LS19 transposé, une recherche interrompue à 6 000 états substituait un trajet sans réserve à une suite qui était encore valable. Sur LS20 transposé, un itinéraire consommait une ressource avant de vérifier un effet ensuite répété. Sur la dernière scène sous visibilité limitée, l'état voulu apparaissait un geste avant la date prévue. La lecture de la condition a permis de poursuivre le plan malgré l'échec de la prévision du contact. Les deux jeux sont apparentés. Ces constats ne démontrent pas un transfert entre familles.
 
 **Contrôles prévus.** Conserver les mêmes paquets que U112 et comparer les huit combinaisons des trois modifications sur les deux jeux en vue native, transposée et tournée avec changement des couleurs. Mesurer aussi l'interdiction de la dernière unité. Le [contrôle des citations](../../scripts/unified/continuation-results.mjs) vérifie le lien entre les propositions successives, l'accord avec l'objectif antérieur, le caractère conditionnel des souvenirs, les références et les pixels accessibles. Les [tests](../../tests/unified/reconsider.test.mjs) incluent l'absence de cause, le refus d'une justification future et la réinterprétation d'un même geste dans deux phases. La comparaison générale doit distinguer les 50 jeux avec professeurs et les 88 autres. Les cas de développement restent signalés séparément.
+
+### U112c · Une simulation conditionnelle peut réussir malgré des leçons parfois nuisibles
+
+**Épreuve.** La version `f062cc305` a reçu [vingt nouveaux tirages](evidence/U112-novel.json.gz) après le gel. La validation a rejoué 42 730 gestes, vérifié les départs identiques des trois variantes de chaque présentation, les limites de 24 commandes et la séparation des tirages de U110 et U111. Il y a vingt groupes liés de douze situations. Ces problèmes mettent en jeu un même principe de réallocation. Ils ne représentent pas 240 jeux indépendants. L'espérance sous choix uniforme parmi les quatre commandes utiles est de 3,23 victoires.
+
+| Intervention | Ordre visible /80 | Brouillé /80 | Alternance /80 | Total /240 | Fins justes / fausses | Gestes |
+|---|---:|---:|---:|---:|---:|---:|
+| U111 | 46 | 21 | 0 | 67 | 58 / 87 | 5 396 |
+| U112 sans leçons | 26 | 7 | 34 | 67 | 60 / 19 | 5 587 |
+| Sans recherche de phase | 54 | 25 | 0 | 79 | 77 / 98 | 5 304 |
+| Sans rapprochement des commandes | 54 | 25 | 4 | 83 | 81 / 91 | 5 292 |
+| Sans planification par phase | 54 | 25 | 0 | 79 | 77 / 100 | 5 304 |
+| Sans premier essai fondé sur le rôle | 53 | 20 | 22 | 95 | 92 / 104 | 5 338 |
+| Sans essai par gain d'information | 50 | 27 | 17 | 94 | 85 / 103 | 5 270 |
+| U112 | 54 | 25 | 19 | 98 | 95 / 116 | 5 239 |
+
+Le solde sur U111 est de +31, avec 43 réussites nouvelles et douze pertes. Le solde par tirage est positif 14 fois, négatif trois fois. Le solde sur le témoin sans leçons est lui aussi de +31, avec 61 gains et trente pertes, douze tirages positifs et cinq négatifs. Sur l'alternance, la recherche de phase et sa prise en compte dans le plan sont chacune nécessaires aux 19 succès sur ces tirages. Chaque dernier geste de ces réussites emploie une période de deux. Dix-huit annoncent la fin. Le retrait du rapprochement des commandes coûte quinze succès nets. Le retrait de toutes les leçons **apporte** quinze succès nets sur cette même loi. Cela invite à dissocier la valeur du raisonnement de la confiance dans les préférences apprises.
+
+Sur les situations alternantes de U112, les prévisions des plans de période deux sont vérifiées 319 fois sur 324 si les permutations restantes conduisent à une même image, 272 fois sur 536 si elles laissent plusieurs images possibles. Respectivement seize et trois issues de ces prévisions restent masquées. L'accord des permutations dépend des regroupements et de la période supposés. Les cinq échecs du premier groupe le rappellent. Les 116 fausses annonces de fin sur l'ensemble limitent la portée de 95 annonces justes.
+
+**Diagnostic suivant.** Le [retrait d'un groupe de leçons ou de son complément](../../scripts/unified/teaching-removals.mjs) intervient sur les informations remises à l'élève sans lui transmettre le nom du retrait. Croiser le choix d'un coût de déplacement et toutes les autres leçons sur ces mêmes tirages. Vérifier les extrêmes par égalité des parcours. Le gain éventuel d'une révision demande d'autres tirages.
