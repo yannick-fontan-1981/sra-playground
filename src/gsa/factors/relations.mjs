@@ -189,6 +189,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   forecaster?.analogy?.offer(e,s,plans,left);
   const observed=forecaster?.repetition;
   if(options.registration&&observed?.scene===s)register(s,observed.current,plans,menu,left,e,options);
+  e.permutations?.offer(e,s,menu,left,plans);
   if(options.repair)offerRepair(e,s,menu,left,plans);
   if(experiment){
     const ready=plans.filter(p=>opKey(p.command)===opKey(experiment));

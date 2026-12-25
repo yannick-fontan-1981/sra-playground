@@ -1,5 +1,7 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
+import {Permutations,bindDistribution} from './allocation.mjs';
+import {checkTransport} from './permutation.mjs';
 import {Appraisal} from './appraisal.mjs';
 import {anticipate,bindTime} from './progression.mjs';
 import {validateSequence} from './credence.mjs';
@@ -44,7 +46,12 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {orientGoals:checkpoint.orientGoals&&!cut.includes('goals'),noConsilience:cut.includes('consilience'),
+  return {permutations:checkpoint.permutations&&!cut.includes('permutations'),
+    noArrange:cut.includes('arrange'),noOpposite:cut.includes('opposite'),
+    noIntersection:cut.includes('intersection'),noDistributionSharing:cut.includes('distribution'),
+    noDiscovery:cut.includes('discovercontrols'),noPooling:cut.includes('pooling'),noShift:cut.includes('ordinal'),
+    poolReasons:cut.includes('maximal'),
+    orientGoals:checkpoint.orientGoals&&!cut.includes('goals'),noConsilience:cut.includes('consilience'),
     noRings:cut.includes('rings'),noOrientChoice:cut.includes('orientchoice'),
     appraisal:checkpoint.calibrated&&!cut.includes('appraisal'),
     completion:checkpoint.completion&&!cut.includes('completion'),noEquations:cut.includes('equations'),
@@ -113,8 +120,8 @@ export function configuration(policy){
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
   const packet=examples[0]??{};
-  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy','credence','orientation'].includes(k)))throw Error('Unexpected lesson');
-  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship,packet.judges,packet.contacts,packet.discrimination,packet.autonomy,packet.credence,packet.orientation);
+  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy','credence','orientation','transport'].includes(k)))throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship,packet.judges,packet.contacts,packet.discrimination,packet.autonomy,packet.credence,packet.orientation,packet.transport);
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -128,7 +135,8 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport){
+    if(transport)this.transport=checkTransport(transport);
     if(orientation)this.orientation=checkReference(orientation);
     if(options.appraisal)this.appraisal=new Appraisal();
     if(credence)this.credence=validateSequence(credence);
@@ -211,6 +219,7 @@ export class Reasoner{
     if(!this.alternatives.has(stamp))this.alternatives.set(stamp,new Map());
     e.tried=this.alternatives.get(stamp);
     const graph=representation(s,ref,this.stats.made);
+    if(this.options.permutations)e.permutations??=new Permutations(s,this.transport,this.options);
     const first=this.options.orientGoals&&!e.intentions;
     if(first){
       e.intentions=intentions(s,this.orientation,this.options);
@@ -251,6 +260,7 @@ export class Reasoner{
     this.revision?.bind(plan,ask);
     this.transactions?.bind(plan,ask);
     bindValue(plan,ask);
+    const distribution=e.permutations&&bindDistribution(e.permutations,s.raw??s,plan,ask,facts);
     const projected=e.trend&&!this.options.noTime?anticipate(e.trend,s.rows,c,e.credence,this.options):[];
     bindTime(ask,projected);
     bindClassification(plan,ask);
@@ -310,7 +320,7 @@ export class Reasoner{
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
     const field=this.options.regular&&c.d===6?inspectField(e,s,menu,c.p,remaining):undefined;
-    const question={...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -359,6 +369,7 @@ export class Reasoner{
       }
     }
     if(n&&!this.options.noAperture)e.surface?.measure(n);
+    e.permutations?.observe(p.c,p.s.raw??p.s,n?.raw??n,p.plan);
     const event=transition(p.s,p.c,n,p.ref);
     e.previous=event;
     const registration=retained(e,p.plan,p.s,n,this.options);

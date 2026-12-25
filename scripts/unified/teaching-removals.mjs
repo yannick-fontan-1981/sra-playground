@@ -32,8 +32,20 @@ export function combine(terms,method='omit'){
   selections(terms);
   return 'factored'+method+terms.map(k=>k.replace('.','')).sort().join('plus');
 }
+// A contemporary student must retain its full machinery in the
+// counterfactual. Only the anonymous evidence supplied by the parent
+// changes. Retain the original 27-tree boundary used in U80.
+const newer=['recurrence','pair','mobility','relationship','judges','autonomy','credence',
+  'orientation','discrimination','contacts','effects','partners','layout','transport'];
+function baseline(name){
+  const parsed=/^factoredneutral(all|early|recent|means)at(landmarks|permutation)$/.exec(name);
+  if(!parsed)return;
+  return {epoch:parsed[1],pilot:'factored'+parsed[2]};
+}
 export function removed(policy){
   const name=clean(policy);
+  const control=baseline(name);
+  if(control)return control;
   const group=/^factored(omit|keep|flat)(.*)$/.exec(name);
   if(group){
     const [,method,list]=group;
@@ -46,12 +58,33 @@ export function removed(policy){
   return intervention.get(name);
 }
 export function studentPolicy(policy){
-  return removed(policy)?policy.replace(clean(policy),'factoredtransaction'):policy;
+  const q=removed(policy);
+  return q?policy.replace(clean(policy),q.pilot??'factoredtransaction'):policy;
 }
 function empty(){return {belief:.5,yes:0,no:0}}
+function neutralized(packet,{epoch,pilot}){
+  assert(['all','recent','early','means'].includes(epoch));
+  const [given]=packet;
+  const keys=[...Object.keys(families),...newer.filter(k=>k!=='transport'||pilot==='factoredpermutation')];
+  assert.deepEqual(Object.keys(given).sort(),keys.sort());
+  function flatten(x){
+    if(Number.isFinite(x.belief))return epoch==='means'?{belief:x.belief,yes:x.yes,no:x.no}:empty();
+    assert(!Array.isArray(x));
+    return Object.fromEntries(Object.entries(x).map(([k,t])=>[k,flatten(t)]));
+  }
+  const entries=Object.entries(given).map(([k,v])=>{
+    const early=Object.hasOwn(families,k);
+    if(epoch==='early'&&!early||epoch==='recent'&&early)return [k,v];
+    if(k==='discrimination')return [k,[]];
+    if(k==='transport')return [k,v.map(()=>500)];
+    return [k,flatten(v)];
+  });
+  return [Object.fromEntries(entries)];
+}
 export function neutral(packet,term){
   if(!term)return packet;
   assert.equal(packet.length,1);
+  if(term.epoch)return neutralized(packet,term);
   const {method,terms}=typeof term==='string'?{method:'omit',terms:[term]}:term;
   assert(['omit','keep','flat'].includes(method));
   const selected=new Set(selections(terms));
