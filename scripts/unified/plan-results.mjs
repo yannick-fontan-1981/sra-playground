@@ -19,6 +19,58 @@ export function compare(steps,won,i,path){
       return {status:credit&&j+1===path.length?'verified':'refuted',taken:j+1};
   }
 }
+// A complete paired trial has six paid commands, including the original
+// preparation. Check both returns, the reproduction of A and both B's
+// against the independently replayed public hashes.
+export function experiments(row,decisions){
+  const {steps,opening}=row;
+  const same=(a,b)=>a.action===b.action&&a.point?.x===b.point?.x&&a.point?.y===b.point?.y;
+  const evidence=[],reuse=[];
+  for(const [i,d] of decisions.entries()){
+    const q=d.modeling?.question;
+    if(q?.practice){
+      const receipt=d.modelReceipt.experiment;
+      assert(receipt.reapplied);
+      const trial=evidence.find(e=>decisions[e.start].source===q.practice.source);
+      assert(trial&&trial.start+5<i);
+      reuse.push({at:i,from:trial.start,renewed:receipt.renewed});
+    }
+    const t=q?.experiment;
+    if(t?.stage!=='together')continue;
+    const start=i-5;
+    assert(start>=0);
+    const [a,back,b,rewind,repeat,last]=steps.slice(start,i+1);
+    const expected=start?steps[start-1].after:opening;
+    assert.equal(a.level,last.level);
+    assert.equal(t.source,decisions[start].source);
+    for(const [delta,phase] of [[2,'alone'],[4,'reproduce'],[5,'together']]){
+      const phaseData=decisions[start+delta].modeling.question.experiment;
+      assert.equal(phaseData.stage,phase);
+      assert.equal(phaseData.source,t.source);
+      assert.deepEqual(phaseData.question,t.question);
+      assert.equal(phaseData.tag,t.tag);
+    }
+    for(const r of [back,rewind]){
+      assert(['undo','reset'].includes(r.action));
+      assert.equal(r.after,expected);
+    }
+    assert(same(a,repeat)&&same(b,last));
+    assert.equal(a.after,repeat.after);
+    const outcome=d.modelReceipt.experiment;
+    assert.equal(outcome.control.total,decisions[start+2].modelReceipt.experiment.difference.total);
+    evidence.push({start,level:a.level,trigger:t.tag,question:t.question,
+      control:b.after,together:last.after,sameEnd:b.after===last.after,outcome});
+  }
+  const counts=row.learning.omissions;
+  if(counts){
+    assert.equal(evidence.length,counts.complete);
+    assert.equal(reuse.length,counts.reuse);
+    assert.equal(reuse.filter(t=>t.renewed).length,counts.confirmed);
+    assert.equal(evidence.filter(t=>t.outcome.residue?.cancel).length,counts.cancel);
+  }
+  if(counts?.begun)return {experiments:{counts,evidence,reuse}};
+  return {};
+}
 export function audit(row,decisions){
   const {steps,won}=row;
   const counts={issued:0,verified:0,refuted:0,diverged:0,unresolved:0};
@@ -77,7 +129,7 @@ export function inspectPlans(folder){
   const rows=group.rows.map(row=>{
     const d=read(join(folder,row.code+'.json.gz')).receipt.unified.decisions;
     const {code,won,levels,view,hash}=row;
-    return {code,won,levels,view,hash,...audit(row,d)};
+    return {code,won,levels,view,hash,...audit(row,d),...experiments(row,d)};
   });
   const total={};
   for(const r of rows)for(const [k,n] of Object.entries(r.counts))total[k]=(total[k]??0)+n;

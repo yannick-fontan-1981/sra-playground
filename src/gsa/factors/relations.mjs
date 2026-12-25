@@ -147,9 +147,9 @@ function pointProbes(e,s,menu){
   }
   return choices;
 }
-export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],space,sequence){
+export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],space,sequence,experiment,study){
   const {ranked,bodies}=ground(e,s);
-  const plans=[...directProbes(e,s,menu,ranked),...pointProbes(e,s,menu)];
+  let plans=[...directProbes(e,s,menu,ranked),...pointProbes(e,s,menu)];
   const route=!options.noPlan&&translation(e,s,menu,left,bodies,agreements,options,space);
   if(route)plans.push(route);
   if(menu.includes(5)){
@@ -158,7 +158,13 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
       utility:.35+(evidence?.yes?.2:0)-use(e,c)});
   }
   if(space)space.offer(e,s,menu,left,plans,options);
+  if(experiment){
+    const ready=plans.filter(p=>opKey(p.command)===opKey(experiment));
+    const recipient=pointRole(s,experiment);
+    plans=ready.length?ready:[{command:experiment,terms:recipient?[recipient]:[],relation:'responseTo',utility:0}];
+  }
   sequence?.offer(plans);
+  study?.offer(sequence?.previous,plans);
   const fit=suitability(e.activity,s,menu,methods);
   for(const plan of plans){
     const evidence=fit.get(family(plan.command.d));

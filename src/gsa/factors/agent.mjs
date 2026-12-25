@@ -5,6 +5,8 @@ import {scan,representation,move,key,unit,at,displacements} from './scene.mjs';
 import {checkPrior,readings,predict,checkTree} from './induction.mjs';
 import {recordAgreement,bindMatch,correspondences} from './figures.mjs';
 import {assessDisruption,decompose} from './supports.mjs';
+import {edition} from './editions.mjs';
+import {Omission,response} from './omission.mjs';
 import {validatePrecedence,Sequence} from './precedence.mjs';
 import {checkPurposes} from './purposes.mjs';
 import {checkSites} from './site-roles.mjs';
@@ -17,13 +19,15 @@ import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
   const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?(order)?(contrast)?(recall)?(witness)?$/.test(cut))throw Error('Unknown ablation');
-  if(!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
-       'factoredsilent','factoredreactive','factoredforward','factoredspace','factoredpurpose','factoredorder'].includes(name))
+  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?(order)?(contrast)?(recall)?(witness)?(experiments)?(locality)?(selection)?(practice)?$/.test(cut))throw Error('Unknown ablation');
+  const checkpoint=edition(name);
+  if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
+       'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
   return {noExposure:cut.includes('exposure'),noReliability:cut.includes('reliability'),noAxes:cut.includes('axes'),noCaution:cut.includes('caution'),noExchange:cut.includes('exchange'),noRedirect:cut.includes('redirect'),noDepletion:cut.includes('depletion'),
-    spatial:['factoredspace','factoredpurpose','factoredorder'].includes(name),
-    purpose:['factoredpurpose','factoredorder'].includes(name),noRecall:cut.includes('recall'),noWitness:cut.includes('witness'),noConsensus:cut.includes('consensus'),noRevision:cut.includes('revision'),noSupport:cut.includes('support'),
+    spatial:checkpoint.spatial,purpose:checkpoint.purpose,
+    probe:checkpoint.probe&&!cut.includes('experiments')&&!cut.includes('order'),
+    noLocal:cut.includes('locality'),noSelect:cut.includes('selection'),noPractice:cut.includes('practice'),noRecall:cut.includes('recall'),noWitness:cut.includes('witness'),noConsensus:cut.includes('consensus'),noRevision:cut.includes('revision'),noSupport:cut.includes('support'),
     noBlend:cut.includes('blend'),noJoint:cut.includes('joint'),noWalk:cut.includes('walk'),noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
     silent:name==='factoredsilent',noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
 }
@@ -47,6 +51,7 @@ function justification(models,t){
 export class Reasoner{
   constructor(models,options={},methods,conditions,prior,purposes,precedence){
     if(precedence)this.sequence=new Sequence(validatePrecedence(precedence),options);
+    if(options.probe)this.study=new Omission(options);
     if(prior)checkSites(prior);
     if(purposes)checkPurposes(purposes);
     if(options.spatial)this.space=new Spatial(prior,purposes,options);
@@ -56,12 +61,12 @@ export class Reasoner{
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
   }
   boundary(){
-    this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();
+    this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.study?.boundary();
     this.world=episode();this.world.credits=this.credits;this.world.activity.evidence=this.evidence;
     this.history=[];this.alternatives=new Map();this.pending=undefined;this.recover=undefined;
     this.initial=undefined;this.known=undefined;this.cached=undefined;this.stats.scenes++;
   }
-  report(){return {factored:{...this.stats,prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,forecasts:this.predictor.totals,observations:this.predictor.detail}}}
+  report(){return {factored:{...this.stats,prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,forecasts:this.predictor.totals,observations:this.predictor.detail}}}
   modelReceipt(){return this.last}
   view(rows){return readings(scan(rows),this.models)}
   decide(b){
@@ -70,6 +75,12 @@ export class Reasoner{
     this.last=undefined;
     const menu=o.available_action_refs.map(k=>Number(k.slice(6)));
     this.initial??={hash:o.frame_hash,ref};
+    const returnTo=p=>{
+      this.pending=p;
+      return {host:p.host,source:ref,strategy:'reconsider',restoration:{reason:p.experimental,question:p.question,expected:p.before.hash}};
+    };
+    const control=this.study?.returnTo(b,this.history.length);
+    if(control)return returnTo(control);
     if(this.recover&&!this.options.noRecovery&&left>1){
       const host=this.history.length&&b.canUndo?'undo':b.canReset?'reset':undefined;
       if(host){
@@ -88,8 +99,11 @@ export class Reasoner{
     const graph=representation(s,ref,this.stats.made);
     const agreements=this.options.noForms?[]:correspondences(e,s);
     for(const [i,link] of agreements.entries())link.model=bindMatch(graph,link,i);
-    const plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements,this.space,this.sequence);
-    if(!plan||plan.utility<-.8)return;
+    const test=this.study?.next(b);
+    const plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements,this.space,this.sequence,test?.act,this.study);
+    const experiment=this.study?.initiate(this.sequence,b,plan,this.history.at(-1),this.initial,this.history.length);
+    if(experiment)return returnTo(experiment);
+    if(!plan||!test&&plan.utility<-.8)return;
     const c=plan.command,a=action(c);
     if(!menu.includes(c.d))throw Error('Unlicensed initiative');
     const facts=[];
@@ -106,6 +120,9 @@ export class Reasoner{
       facts.at(-1).credit=true;
     }
     this.sequence?.bind(graph,plan,ask);
+    const previous=plan.practice&&this.sequence.previous.old;
+    if(plan.practice)ask('activationAfterContact',null,true,
+      'the operation is inert or only erases the first mark',n=>response(previous,s,n)?.novel>0);
     if(plan.field)this.space.bind(plan,graph,ask);
     const term=pointRole(s,c);
     if(term)ask('addressed-change',term,true,'the addressed role is inert or affects only a remote site',
@@ -131,12 +148,12 @@ export class Reasoner{
     const prior=plan.forecast;
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
-    const question={sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
+    const question={experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
-    this.pending={ref,c,s,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
+    this.pending={ref,c,s,test,previous,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
-      snapshot:{hash:o.frame_hash,tracks:new Map(e.tracks),ref}};
+      snapshot:{hash:o.frame_hash,status:o.state,menu:o.available_action_refs.join(','),tracks:new Map(e.tracks),ref}};
     this.stats.made++;
     this.stats.operations[plan.relation]=(this.stats.operations[plan.relation]??0)+1;
     add(e.tried,opKey(c));add(e.tested,c.d);
@@ -151,6 +168,8 @@ export class Reasoner{
       const exact=o.frame_hash===p.before.hash;
       if(p.host==='reset'||!exact)this.history=[];else this.history.pop();
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
+      if(p.experimental)this.study.restored(next);
+      else this.study?.abandon();
       this.recover=undefined;this.cached=undefined;
       this.space?.restore(p.host);this.sequence?.restore();
       this.last={method:p.host,exact,prospects:this.prospects.observe(null,ref,false)};
@@ -168,11 +187,12 @@ export class Reasoner{
       }
     }
     const sequence=this.sequence?.observe(p,n,credit,o);
+    const experiment=this.study?.receive(p.test?.stage,p,next,credit,n);
     const spatial=this.space?.learn(p,n,credit,ref);
     const observed=[];
     for(const q of p.facts){
       const actual=q.credit?credit:n?q.read(n):
-        credit&&q.relation==='enablesResponse'?true:undefined;
+        credit&&['activationAfterContact','enablesResponse'].includes(q.relation)?true:undefined;
       const matched=actual==null?null:JSON.stringify(actual)===JSON.stringify(q.expect);
       const proof=matched==null?null:this.memory.justify(q.id,matched,{ref,kind:'future-observation',actual});
       this.stats[matched==null?'unknown':matched?'yes':'no']++;
@@ -203,7 +223,7 @@ export class Reasoner{
       }
       if(o.state==='GAME_OVER')this.recover='the tested branch ended in failure';
     }
-    this.last={observed,effects,sequence,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={observed,effects,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }

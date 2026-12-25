@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { treatment } from './restrict.mjs';
+import {edition} from '../../src/gsa/factors/editions.mjs';
 import { verifyLibrary,forPilot } from './registry.mjs';
 import { lab, evidence, selected, game, digest, read, save, capture, matchSet, totals, sum } from './harness.mjs';
 
@@ -14,12 +15,12 @@ export function environment() {
   for (const k of Object.keys(process.env)) if (/^(HID_|GSA_|.*_CONTROL$)/.test(k)) delete process.env[k];
 }
 const student=policy=>policy.replace(/^counted-/,'').split('without')[0];
-const sequence=policy=>student(policy)==='factoredorder'&&!policy.split('without')[1]?.includes('order');
-const seek=policy=>['factoredpurpose','factoredorder'].includes(student(policy))&&!policy.includes('priors');
-const lesson=policy=>['factoredspace','factoredpurpose','factoredorder'].includes(student(policy))&&!policy.includes('bare');
+const sequence=policy=>edition(student(policy)).precedence&&!policy.split('without')[1]?.includes('order');
+const seek=policy=>edition(student(policy)).purpose&&!policy.includes('priors');
+const lesson=policy=>edition(student(policy)).spatial&&!policy.includes('bare');
 function rulesFor(policy,teacher,images){
   const name=student(policy);
-  if(['factoredraw','factoredlocal','factoredspace','factoredpurpose','factoredorder','factoredroles','factoredverbs'].includes(name))return {};
+  if(edition(name).shared||['factoredraw','factoredlocal','factoredroles','factoredverbs'].includes(name))return {};
   return {conditions:name==='factoredteach'?[teacher]:name==='factoredbroad'?[images]:[teacher,images]};
 }
 export function checkPacket(r){
