@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49al.** 38 jeux sur 50 et 253 niveaux sur 330 qualifiés individuellement. Poursuivre par GARE et les 11 autres succès historiques avant la vérification d’ensemble.
+**Reprise U49am.** 39 jeux sur 50 et 259 niveaux sur 330 qualifiés individuellement. Poursuivre par GRAV, puis les 10 autres succès historiques avant la vérification d’ensemble.
 
 ## Où s'arrête le programme initial
 
@@ -2518,3 +2518,15 @@ Les [507 expériences alternatives](evidence/U49al-alternatives.json.gz) depuis 
 Le [plan factoriel depuis le départ](evidence/U49al-interaction.json.gz) isole cette préférence et la possibilité de payer une annulation pour conserver la carte apprise. Sans les deux, la cinquième scène reste hors budget après 32 commandes, avec 49 gestes nécessaires sur le graphe connu pour 48 encore disponibles. Le pilote isolé s’arrête à 4/6. Avec annulation seule, les cinq annulations ramènent le total à 288 pour 6/6. La continuité seule et les deux ensemble donnent 6/6 en 266 gestes sans annulation. L’interaction sur les niveaux vaut −2 par recouvrement de deux bénéfices, sans dégradation quand on les combine.
 
 Le [pilote complet](evidence/U49al-floors.json.gz) garde 6/6 en 266 gestes dans chacune des trois vues, soit 6, 28, 40, 46, 66 et 80. La dernière scène ne laisse aucune marge externe. Le témoin termine en 286. Les 1 084 gestes ont été rejoués. Les 1 324 prévisions du pilote natif et les 1 424 sur les décisions du témoin concordent. Temps processeur natif de 6,27 s contre 21,53 s.
+
+## U49am · Réserver un exemplaire et prévoir le détail d’une réaction
+
+Le [raisonnement GARE](distillation/cases/GARE.json) a conduit à étendre la lecture des supports et la recherche de transport existantes. Le clic vise une cellule découverte, en prenant pour origine l’extrémité qui lui fait face. Les rangs se déplacent ensemble. À l’arrêt, tous les transferts d’une vague partent du même instantané. Les marques portées par les bras sont lues dans les images publiques. Une place libérée peut servir à la vague suivante. Le calcul distingue le mouvement du corps, la série de prises, les dépôts, les stocks en vol et la satisfaction simultanée des demandes. Le choix de deux services incompatibles reste ouvert avant observation.
+
+Une affectation injective réserve les exemplaires, y compris ceux d’un même type. Sous les hypothèses de conservation et de rôle des rangs terminaux, une demande cachée a une seule forme possible dans les scènes 3, 5 et 6. Les trois formes prédites sont effectivement révélées par l’extraction. Dans la quatrième, deux possibilités subsistent pour chacune des deux places masquées. GSA les découvre par intervention. Un rang qui se découvre générique peut perdre son rôle supposé même s’il est rempli à nouveau pendant la même commande.
+
+Dans le [plan factoriel](evidence/U49am-interaction.json.gz), les quatre bras finissent depuis la première scène. Avec la mécanique par vagues et une seule pondération de recherche, GSA dépense 52 gestes. La seule comparaison de plusieurs pondérations réduit ce nombre à 45, la seule déduction sur les exemplaires à 48 et leur combinaison à 41. Économie de 7 et 4 gestes, interaction nulle. Les bras sans cette déduction paient respectivement une et deux annulations après acquisition des marques. Le témoin historique est distinct de ce socle.
+
+Les [1 095 clics alternatifs](evidence/U49am-contrasts.json.gz) comprennent 82 clics inertes et 35 reprises. Il y a 90 réactions dont la première vague comporte un transfert distant. Le modèle à une vague donne un état final différent dans 56 cas, celui à sens unique dans 61. Les 6 233 contrôles concordent. Un clic de la cinquième scène donne deux prévisions concurrentes pour un récepteur convoité. L’observation départage les deux traces. Cet accord ensembliste ne prouve aucune priorité universelle. Les 1 089 annulations et six reconstructions de la branche de référence servent uniquement aux essais hors score.
+
+Le [pilote complet](evidence/U49am-exchanges.json.gz) termine 6/6 en 41 clics dans chacune des trois vues, soit 4, 5, 2, 13, 13 et 4. Le témoin en utilise 57. Les 180 gestes ont été rejoués indépendamment. Les 239 prévisions en conduite et les 334 sur les commandes du témoin concordent. Processeur natif de 4,74 s contre 12,25 s. Le planificateur pondéré reste incomplet et ne revendique pas un minimum.

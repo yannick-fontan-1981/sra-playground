@@ -98,7 +98,7 @@ function estimate(scene,graph,state){
 export function transport(scene,state,budget,options={}){
   if(options.visibleOnly)scene={...scene,goals:scene.goals.filter(g=>g.want>0)};
   if(!scene.goals.length)return;
-  const graph=topology(scene);
+  const graph=topology(scene),simulate=options.reaction??flow;
   const hidden=scene.goals.filter(g=>g.want<0);
   const solved=p=>hidden.length?hidden.some(g=>!p.slots[g.k]):
     scene.goals.every(g=>p.slots[g.k]===g.want);
@@ -114,7 +114,7 @@ export function transport(scene,state,budget,options={}){
     if(options.elementary){
       for(const [i,targets]of graph.starts.entries())for(const q of targets){
         if(pose.x[i]===q)continue;
-        const step={i,q},result=flow(scene,pose,step,options);
+        const step={i,q},result=simulate(scene,pose,step,options);
         if(result)out.push({pose:result.state,step:[step],price:1});
       }
       generated+=out.length;
@@ -125,7 +125,7 @@ export function transport(scene,state,budget,options={}){
       const step=[];
       for(const a of list){
         if(p.x[a.i]===a.q)continue;
-        const result=flow(scene,p,a,options);
+        const result=simulate(scene,p,a,options);
         if(!result)return;
         step.push(a);
         p=result.state;
@@ -151,7 +151,7 @@ export function transport(scene,state,budget,options={}){
   };
   const cost=p=>{
     const d=estimate(scene,graph,p);
-    if(Number.isFinite(d))return 3*d;
+    if(Number.isFinite(d))return (options.weight??3)*d;
   };
   const steps=bestFirst(state,key,cost,solved,moves,budget,options.limit??50000);
   if(steps)return {steps:steps.flat(),expanded,generated,discover:hidden.length>0};

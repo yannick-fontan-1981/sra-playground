@@ -174,7 +174,7 @@ export function readTransport(rows){
   return candidates[0]?.layout;
 }
 
-export function readLoads(rows,scene){
+export function readLoads(rows,scene,{inFlight=false}={}){
   const {basis,carriers,s,n,neutral,token}=scene,r=(s-1)/2;
   const {local,point}=orientations(rows,basis).next().value;
   const x=[],slots=Array(n).fill(0),marks=slots.slice();
@@ -207,5 +207,13 @@ export function readLoads(rows,scene){
       marks[first+i]=tile.c===neutral||tile.c===token?v:-1;
     }
   }
-  return {state:{x,slots},forms,marks,point};
+  const result={state:{x,slots},forms,marks,point};
+  // In an intermediate observation the missing stock may be visible
+  // on the connector itself. Read its glyph independently of the donor.
+  if(inFlight)result.air=scene.links.flatMap(({from,to,x},id)=>{
+    const y=(carriers[from].y+carriers[to].y)/2;
+    const t=badge(local,x,y,r);
+    return t&&t.c===token&&!blank(t)?[[id,form(t)]]:[];
+  });
+  return result;
 }
