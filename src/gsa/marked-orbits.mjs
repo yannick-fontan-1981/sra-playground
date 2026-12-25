@@ -2,6 +2,7 @@ import {geometricComponents} from '../logos-engine/v6-native-observer.ts';
 import {measureOrbitField,orbitValues} from '../logos-engine/v6-orbit-constraints.ts';
 import {click} from './law-program.mjs';
 import {orientations} from './visual-axes.mjs';
+import {protectedIntervals} from './protected-intervals.mjs';
 import {lanes,orderTests,pullback} from './orbit-model.mjs';
 import {durations,horizon} from './quantized-reserve.mjs';
 
@@ -91,16 +92,6 @@ export function requirements(f,ops,path){
     if(!law.every(p=>src.every((j,i)=>p[j]===next[i])))return;
     src=next;chain.unshift(src);
   }
-  const reserves=[];
-  for(let j=0;j<src.length;j++){
-    for(let start=1;start<path.length;start++){
-      const k=chain[start][j];
-      if(k===chain[start-1][j])continue;
-      let end=start;
-      while(end<path.length&&chain[end+1][j]===k)end++;
-      if(end>start&&end<path.length&&chain.slice(start,end).some((p,i)=>p.some((v,t)=>v!==chain[start+i+1][t])))
-        reserves.push({j,k,start,end,return:chain[end+1][j]===chain[start-1][j]});
-    }
-  }
+  const reserves=protectedIntervals(chain).filter(h=>h.start>0&&h.end<path.length);
   return {src,chain,reserves};
 }
