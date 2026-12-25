@@ -3058,3 +3058,21 @@ Le protocole [teaching-removals](../../scripts/unified/teaching-removals.mjs) re
 Plan avant bilan sur 138 jeux, toujours avec le même élève U79r. 27 retraits unitaires, six retraits de familles de plusieurs arbres, un retrait total et un témoin complet. Comparer les 50 univers étudiés en excluant le groupe testé, puis les 88 hors corpus. Consigner les gains et les pertes dans le sens « avec apprentissage moins sans », le premier geste divergent, le coût et les changements de réussite complète. Confronter ces mesures à la qualité prédictive sur les traces tenues à l'écart. Un chemin différent ne démontre pas une aide et une absence d'effet marginal ne prouve pas une redondance. Aucune sélection d'arbre en fonction du jeu évalué.
 
 Contrôle technique préalable sur LF52, LS20, THER, HANO et CAVA, 1 527 gestes vérifiés. 14/33 niveaux avec la mémoire complète, 10/33 sans ses 27 arbres, 12/33 en neutralisant seulement la prédiction d'un effet sur le support, 14/33 en neutralisant seulement la reconnaissance du receveur. Ce groupe a été choisi pour tester le protocole et ne mesure pas une fréquence générale.
+
+### U80b · Réutilisation, validation prédictive et effet sur les parties
+
+[Le vérificateur](../../scripts/unified/reuse-audit.mjs) rapproche les essais natifs et les observations des professeurs avec une clé de preuve par trajectoire. Il contrôle les groupes d'exclusion et la non-coïncidence des empreintes publiques de forme. Ce dernier contrôle n'exclut pas des parentés sémantiques non repérées. Les 88 jeux hors du corpus n'ont fourni aucun exemple positif ou négatif de ces arbres. Ils ont déjà servi aux évaluations du chantier et ne constituent donc pas un nouveau panel aveugle.
+
+Le témoin du commit `be9c7f7ea` reproduit mot pour mot les 138 trajectoires de U79r. Les retraits des règles de préparation et de réécriture font respectivement perdre 3 niveaux (POLA et THER) et 4 niveaux (LF52, AS66 et THER). THER figure dans les deux comparaisons, ces nombres ne s'additionnent pas. Avec ou sans les quatre arbres de transfert d'objets, les 138 trajectoires sont identiques. Mesurer séparément le retrait du mécanisme de raisonnement et le retrait de ce qu'il apprend est donc indispensable. Les contrôles par arbre et le bilan agrégé suivent dans le même registre.
+
+Reproduction à partir de la révision `be9c7f7ea` avec les dépendances du projet et les ressources locales de Pyodide. Pour chaque clé produite par `teaching-removals.mjs` et pour le témoin `factoredtransaction`, exécuter `panel.mjs <racine>-<clé>-native counted-<clé> native all 3` puis `replay.mjs` sur le fichier `panel.json.gz` de chaque répertoire pour obtenir `checked.json.gz` à ses côtés. Les scripts résident dans `scripts/unified/`. Ensuite, `reuse-audit.mjs <archive>.json.gz <racine>` vérifie l'ensemble. L'option `--show` en deuxième argument relit les preuves et peut être suivie du nom d'un arbre ou d'un jeu.
+
+**[Retrait des 27 arbres ensemble](evidence/U80b-results.json.gz)**. Témoin à support nul et probabilité 1/2, même programme et mêmes budgets. Les deux exécutions totalisent 16 919 commandes contrôlées en rejeu natif indépendant.
+
+| Population | Niveaux sans / avec | Jeux terminés sans / avec | Gestes sans / avec |
+|---|---:|---:|---:|
+| 50 étudiés, groupe écarté | 33 / 44 | 4 / 5 | 1 944 / 2 351 |
+| 88 hors corpus | 23 / 32 | 0 / 1 | 6 188 / 6 436 |
+| Ensemble | 56 / 76 | 4 / 6 | 8 132 / 8 787 |
+
+Gains bruts de 27 niveaux sur 14 univers, dont les deux nouvelles fins GLOB et RLAI. Pertes de sept niveaux sur SWCH, GORI, FITE, SELE, ONDE (deux) et CATR. Les 137 parcours différents ne sont pas 137 progrès. Coût processeur cumulé de l'élève sur cette machine, 515 s sans apprentissage transmis et 633 s avec, pour des longueurs de parties différentes. Le témoin conserve l'architecture commune, y compris des principes généralisés manuellement. Il isole la valeur marginale des arbres appris, sans quantifier le coût scientifique de leur conception. Aucune de ces mesures ne transforme les 50 démonstrations complètes en 50 victoires autonomes.
