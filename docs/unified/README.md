@@ -3239,3 +3239,19 @@ La première version qui faisait voter toute analogie modifiait de nombreux choi
 2. Après un passage réussi, la nouvelle disposition offre-t-elle un moyen de reproduire un geste dont la progression vers un repère a été vérifiée, ou qui a permis de franchir le niveau ? Le rôle rappelé rend un essai plus plausible. L'hypothèse de réponse se juge sur l'observation suivante. Un échec local prime sur la ressemblance. Une annulation ou une reprise ne valide pas une nouvelle disposition.
 
 Les deux questions se retirent séparément. Les témoins peuvent aussi relâcher l'unicité de la paire ou employer l'identité stricte de forme et de couleur entre scènes. Le paquet contient uniquement des arbres validés après exclusion du groupe testé. Toutes les commandes passent par la même proposition et le même arbitrage. Le candidat attend sa comparaison autonome. 887 tests, continuité et types réussis.
+
+### U86a · Changer d'échelle sans changer de rôle
+
+Une même fonction calcule maintenant la répétition intégrale exacte des pixels d'une figure et d'un symbole. Elle conserve les lacunes et les différences de contour. On peut comparer les proportions, les voisinages et la répétition dans la population même si la taille ou l'orientation a changé. L'expérience fait varier uniquement la seconde image de chaque paire. Chaque point de l'image d'origine reste associé au même objet et à la réponse déjà mesurée. Le témoin ne rejoue donc pas un jeu agrandi.
+
+| [Classement d'une autre commande active](evidence/U86-invariance.json.gz) | Réponse en tête | Aire |
+|---|---:|---:|
+| Comparaison U83, image originale | 72,94 % | 0,733 |
+| Comparaison U83, seconde image tournée et doublée | 66,35 % | 0,655 |
+| Comparaison normalisée, images originales | 74,74 % | 0,740 |
+| Comparaison normalisée, rotation et agrandissement | 74,74 % | 0,740 |
+| Comparaison normalisée sans rapprochement de couleurs | 60,67 % | 0,677 |
+
+Les 3 812 comparaisons issues de 184 couples de dispositions dans 37 jeux conservent exactement les mêmes prédicats après la transformation imposée. Le hasard atteint 28,51 %. Sur les images originales, le premier choix s'améliore dans 20 jeux et se dégrade dans 12. LP85 présente le plus grand recul. La suppression des relations de couleur retire des indices utiles. Ce contrôle ne mesure pas un changement bijectif de palette.
+
+`teach-invariance.mjs <dir>` reconstruit les cas depuis les ouvertures U83. `--show` vérifie les groupes, les arbres, les empreintes des prédicats et l'égalité des scores. Le candidat `factoredinvariant` remplace le langage de comparaison entre dispositions. Le reste du décideur est conservé. Le contrôle `withoutink` emploie des leçons apprises sans indices de couleur. Le bilan d'action reste séparé du bilan perceptif. 890 tests, continuité et types réussis.

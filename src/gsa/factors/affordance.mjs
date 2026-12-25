@@ -1,13 +1,15 @@
 // Use a relation only within the scope of the experiment that
 // estimated it. A probable response is not evidence of the goal.
-import {analogues,compare,links,validateAnalogy} from './similarity.mjs';
+import {analogues,compare,links,align,dimensions,validateAnalogy} from './similarity.mjs';
 import {locus} from './scene.mjs';
 import {predict,checkTree} from './induction.mjs';
 
 export class Analogy{
   constructor(pair,layout,options={}){
     if(pair)this.models=validateAnalogy(pair);
-    if(layout)this.layout=checkTree(layout,links);
+    this.terms=options.invariant?dimensions:links;
+    this.compare=options.invariant?align:compare;
+    if(layout)this.layout=checkTree(layout,this.terms);
     this.options=options;
     this.boundary();
   }
@@ -32,9 +34,9 @@ export class Analogy{
     if(!this.earlier.length)return;
     let best;
     for(const h of this.earlier){
-      const mask=compare(h.source,t,false);
+      const mask=this.compare(h.source,t,false);
       const score=this.options.exactAnalogy?Number(h.source.kind===t.kind):
-        predict(this.layout,mask,undefined,links);
+        predict(this.layout,mask,undefined,this.terms);
       if(score>.5&&(!best||score>best.score))best={ref:h.ref,score,mask};
     }
     if(!best)return;

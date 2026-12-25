@@ -4,11 +4,10 @@
 import {by,key,contains,taxicab,midpoint} from './scene.mjs';
 
 function gcd(a,b){return b?gcd(b,a%b):a}
-export function reduce(parts){
+export function lattice(parts){
   const x=Math.min(...parts.map(t=>t.x)),y=Math.min(...parts.map(t=>t.y));
   const r=Math.max(...parts.map(t=>t.r)),s=Math.max(...parts.map(t=>t.s));
   const w=r+1-x,h=s+1-y;
-  if(Math.min(w,h)<2)return;
   const pixels=new Int32Array(w*h).fill(-1);
   for(const t of parts)for(const [a,b] of t.mask)pixels[(t.y+b-y)*w+t.x+a-x]=t.color;
   let scale=gcd(w,h);
@@ -16,13 +15,17 @@ export function reduce(parts){
     if(i%w&&pixels[i]!==pixels[i-1])scale=gcd(scale,i%w);
     if(i>=w&&pixels[i]!==pixels[i-w])scale=gcd(scale,Math.floor(i/w));
   }
-  const a=w/scale,b=h/scale;
+  return {a:w/scale,b:h/scale,w,h,pixels,scale,bbox:[x,y,r,s]};
+}
+export function reduce(parts){
+  const {a,b,w,h,pixels,scale,bbox}=lattice(parts);
+  if(Math.min(w,h)<2)return;
   if(a*b<=2||a*b>400)return;
   const tokens=[];
   for(let v=0;v<h;v+=scale)for(let u=0;u<w;u+=scale)tokens.push(pixels[v*w+u]);
   const palette=[...new Set(tokens.filter(t=>t>=0))].sort((x,y)=>x-y);
   if(palette.length<2&&tokens.every(t=>t>=0))return;
-  const bbox=[x,y,r,s],p=midpoint(bbox);
+  const p=midpoint(bbox);
   return {a,b,bbox,p,scale,tokens,palette:palette.join(','),
     mass:tokens.filter(v=>v!==-1).length,identity:a+'x'+b+'/'+tokens.join(','),
     members:parts.map(t=>t.i)};
