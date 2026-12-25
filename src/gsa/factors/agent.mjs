@@ -6,6 +6,7 @@ import {checkPrior,readings,predict,checkTree} from './induction.mjs';
 import {recordAgreement,bindMatch,correspondences} from './figures.mjs';
 import {assessDisruption,decompose} from './supports.mjs';
 import {bindRegistration,retained} from './alignment.mjs';
+import {Analogy} from './affordance.mjs';
 import {Transactions} from './transactions.mjs';
 import {Revision} from './revision.mjs';
 import {Delivery} from './delivery.mjs';
@@ -24,12 +25,12 @@ import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
   const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?(order)?(contrast)?(recall)?(witness)?(experiments)?(locality)?(selection)?(practice)?(delivery)?(receiver)?(recipient)?(allocation)?(constraints)?(binding)?(reference)?(substitution)?(timing)?(preview)?(confirmation)?(cycle)?(rivals)?(rewrite)?(chronology)?(necessity)?(pairing)?(vote)?(guard)?(experience)?(stability)?(initiative)?(opportunity)?(origin)?(reception)?(revisionrole)?(transactions)?(retrace)?(neighbour)?(recode)?(consistent)?(projection)?(recurrence)?(streak)?(passive)?(reaction)?(momentum)?(tendency)?(registration)?(protection)?(counterpart)?(conditioning)?$/.test(cut))throw Error('Unknown ablation');
+  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?(order)?(contrast)?(recall)?(witness)?(experiments)?(locality)?(selection)?(practice)?(delivery)?(receiver)?(recipient)?(allocation)?(constraints)?(binding)?(reference)?(substitution)?(timing)?(preview)?(confirmation)?(cycle)?(rivals)?(rewrite)?(chronology)?(necessity)?(pairing)?(vote)?(guard)?(experience)?(stability)?(initiative)?(opportunity)?(origin)?(reception)?(revisionrole)?(transactions)?(retrace)?(neighbour)?(recode)?(consistent)?(projection)?(recurrence)?(streak)?(passive)?(reaction)?(momentum)?(tendency)?(registration)?(protection)?(counterpart)?(conditioning)?(pairedprobe)?(layout)?(precise)?(learnt)?$/.test(cut))throw Error('Unknown ablation');
   const checkpoint=edition(name);
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {registration:checkpoint.registration&&!cut.includes('registration'),
+  return {diffuse:cut.includes('precise'),exactAnalogy:cut.includes('learnt'),registration:checkpoint.registration&&!cut.includes('registration'),
     fixedExpectations:cut.includes('conditioning'),bound:checkpoint.registration,unprotect:cut.includes('protection'),noCounterpart:cut.includes('counterpart'),
     exclude:['reaction','momentum','tendency'].flatMap((name,i)=>cut.includes(name)?[['response','preserved','preferred'][i]]:[]),
     noProjection:cut.includes('projection'),noFrame:cut.includes('consistent'),noRecode:cut.includes('recode'),noContext:cut.includes('neighbour'),transactions:checkpoint.transactions&&!cut.includes('transactions'),noReturn:cut.includes('retrace'),initiative:checkpoint.initiative&&!cut.includes('initiative'),plainVote:cut.includes('opportunity'),
@@ -48,8 +49,8 @@ export function configuration(policy){
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
   const packet=examples[0]??{};
-  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence'].includes(k)))throw Error('Unexpected lesson');
-  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence);
+  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout'].includes(k)))throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout);
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -63,7 +64,7 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout){
     if(options.transactions&&!options.noProjection)this.transactions=new Transactions(options);
     if(rewrite)this.revision=new Revision(rewrite,options);
     if(delivery)this.delivery=new Delivery(delivery,options);
@@ -73,6 +74,7 @@ export class Reasoner{
     if(purposes)checkPurposes(purposes);
     if(options.spatial)this.space=new Spatial(prior,purposes,options);
     this.predictor=new Forecaster(conditions,recurrence,options);
+    if(pair||layout)this.predictor.analogy=new Analogy(pair,layout,options);
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
@@ -151,6 +153,8 @@ export class Reasoner{
     this.revision?.bind(plan,ask);
     this.transactions?.bind(plan,ask);
     bindRegistration(plan,s,graph,ask);
+    if(plan.reuse)ask('transferredResponse',plan.terms[0],true,
+      'the role has changed or is inactive in this disposition',()=>e.previous?.public.facts.region);
     const previous=plan.practice&&this.sequence.previous.old;
     if(plan.practice)ask('activationAfterContact',null,true,
       'the operation is inert or only erases the first mark',n=>response(previous,s,n)?.novel>0);
@@ -179,7 +183,7 @@ export class Reasoner{
     const prior=plan.forecast;
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
-    const question={registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -205,7 +209,7 @@ export class Reasoner{
       this.recover=undefined;this.cached=undefined;e.previous=undefined;
       this.transactions?.restore(exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(','),p.host);this.revision?.restore();this.space?.restore(p.host);this.sequence?.restore();this.delivery?.boundary();
       this.last={method:p.host,exact,prospects:this.prospects.observe(null,ref,false)};
-      this.predictor.boundary();
+      this.predictor.boundary(true);
       this.stats.restored+=Number(exact);
       return exact?'restored':'changed';
     }
@@ -237,6 +241,7 @@ export class Reasoner{
       this.stats[matched==null?'unknown':matched?'yes':'no']++;
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
+    this.predictor.analogy?.remember(p,credit,observed);
     if(p.plan.agreement&&p.plan.route.length===1){
       const trials=this.stats.acceptance??={tested:0,credit:0};
       trials.tested++;trials.credit+=+credit;

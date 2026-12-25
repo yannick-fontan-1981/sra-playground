@@ -3230,3 +3230,12 @@ Pour le premier croisement, les huit niveaux accessibles à la seule combinaison
 Aucune des 208 ouvertures à histoire commune ne donne une réussite réservée à la paire de jugements. La combinaison apporte 18 passages et en perd 6 contre leur absence. Le +1 mesure des interactions de signes différents, incluant des corrections et des redondances. Le +8 depuis le début des jeux intègre la dépendance aux niveaux précédents. Les résultats conditionnels ne sont pas un nouveau score sur 931. L'expérience ne couvre pas les ouvertures inaccessibles à la référence.
 
 Relecture par `cooperation-audit.mjs docs/unified/evidence/U80-crosses.json.gz --show` et `conditional-results.mjs --show`. Les préfixes expérimentaux proviennent des exécutions U80d conservées avant la refonte de l'observation.
+
+### U83c · Essayer un rôle, puis le retrouver dans une autre disposition
+
+La première version qui faisait voter toute analogie modifiait de nombreux choix déjà utiles. Le candidat `factoredanalogy` restreint l'emploi de ces leçons à deux questions.
+
+1. Plusieurs tentatives distinctes ont échoué et aucune commande efficace n'est identifiée. Une paire congruente est isolée par la couleur et la forme. Que peut apprendre l'essai d'un de ses membres sur l'autre ? Les deux estimations de réponse doivent être de part et d'autre du vote neutre selon le résultat de cet essai. L'intérêt du test dépend de leur écart, du nombre de refus et du budget restant. Le choix du professeur ne sert que d'indice de succession possible.
+2. Après un passage réussi, la nouvelle disposition offre-t-elle un moyen de reproduire un geste dont la progression vers un repère a été vérifiée, ou qui a permis de franchir le niveau ? Le rôle rappelé rend un essai plus plausible. L'hypothèse de réponse se juge sur l'observation suivante. Un échec local prime sur la ressemblance. Une annulation ou une reprise ne valide pas une nouvelle disposition.
+
+Les deux questions se retirent séparément. Les témoins peuvent aussi relâcher l'unicité de la paire ou employer l'identité stricte de forme et de couleur entre scènes. Le paquet contient uniquement des arbres validés après exclusion du groupe testé. Toutes les commandes passent par la même proposition et le même arbitrage. Le candidat attend sa comparaison autonome. 887 tests, continuité et types réussis.

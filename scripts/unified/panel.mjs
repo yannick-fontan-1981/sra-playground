@@ -16,6 +16,8 @@ export function environment() {
   for (const k of Object.keys(process.env)) if (/^(HID_|GSA_|.*_CONTROL$)/.test(k)) delete process.env[k];
 }
 const student=policy=>policy.replace(/^counted-/,'').split('without')[0];
+const paired=policy=>edition(student(policy)).analogy&&!policy.split('without')[1]?.includes('pairedprobe');
+const layouts=policy=>edition(student(policy)).analogy&&!policy.split('without')[1]?.includes('layout');
 const recurs=policy=>edition(student(policy)).recurrence&&!policy.split('without')[1]?.includes('recurrence');
 const repetitionSource=policy=>policy.includes('passive')?'passive':policy.includes('streak')?'control':'models';
 const rewrite=policy=>edition(student(policy)).rewrite&&!policy.split('without')[1]?.includes('rewrite');
@@ -93,6 +95,14 @@ export function checkPacket(r){
       const checksum={passive:f.observedHash,control:f.comparison,models:f.hash};
       assert.equal(digest(recurrence),checksum[key]);
     }
+    const relation=(file,within)=>{
+      const candidates=folds(evidence+file+'.json.gz').filter(t=>t.test.includes(r.code));
+      assert.equal(candidates.length,1);
+      const [f]=candidates;
+      assert(!f.donors.includes(r.code));
+      assert.equal(digest(f.models),f.hash);
+      return within?f.models:f.models.live;
+    };
     const memory=base.endsWith('raw')?[]:[{
       ...!base.endsWith('verbs')&&{roles:fold.models},
       ...!base.endsWith('roles')&&{methods:method.methods},
@@ -102,6 +112,8 @@ export function checkPacket(r){
       ...transport&&{delivery:transport},
       ...rewritten&&{rewrite:rewritten},
       ...recurrence&&{recurrence},
+      ...paired(r.policy)&&{pair:relation('U83-analogy',true)},
+      ...layouts(r.policy)&&{layout:relation('U83-transfer',false)},
       ...rulesFor(r.policy,rules.rules,rules.controls.broad)}];
     assert.equal(r.memoryDigest,digest(neutral(memory,term)));
   }
@@ -122,6 +134,7 @@ export function inputs() {
     'scripts/unified/teach-forecasts.mjs','scripts/unified/teach-conditions.mjs','scripts/unified/teach-sites.mjs','scripts/unified/teach-purposes.mjs',
     'scripts/unified/teach-precedence.mjs','scripts/unified/precedence-probes.mjs','scripts/unified/interventions.mjs',
     'scripts/unified/relation-experiment.mjs','scripts/unified/teach-delivery.mjs','scripts/unified/teach-rewrite.mjs','scripts/unified/teach-recurrence.mjs',
+    'scripts/unified/teach-analogy.mjs','scripts/unified/analogy-transfer.mjs',
     'scripts/unified/distill-records.mjs','scripts/unified/harness.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
@@ -129,7 +142,8 @@ export function inputs() {
     hashes.push([p,digest(read(p))]);
   for(const p of [evidence+'U61-role-priors.json.gz',evidence+'U62-operations.json.gz',
                   evidence+'U63-grounding.json.gz',evidence+'U64-conditions.json.gz',evidence+'U68-sites.json.gz',evidence+'U72-purposes.json.gz',
-                  evidence+'U73-precedence.json.gz',evidence+'U75-delivery.json.gz',evidence+'U77-rewrite.json.gz',evidence+'U81-recurrence.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
+                  evidence+'U73-precedence.json.gz',evidence+'U75-delivery.json.gz',evidence+'U77-rewrite.json.gz',evidence+'U81-recurrence.json.gz',
+                  evidence+'U83-analogy.json.gz',evidence+'U83-transfer.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
                   evidence+'U59e-register.json',evidence+'U59e-public.json.gz',evidence+'U59h-register.json'])
     if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
@@ -188,6 +202,8 @@ export async function trainingPacket(policy,code) {
     const {transferFor}=await import('./teach-delivery.mjs');
     const {rewriteFor}=await import('./teach-rewrite.mjs');
     const {recurrenceFor}=await import('./teach-recurrence.mjs');
+    const {analogyFor}=await import('./teach-analogy.mjs');
+    const {layoutFor}=await import('./analogy-transfer.mjs');
     const source=repetitionSource(name);
     const {conditionsFor}=await import('./teach-conditions.mjs');
     return [{...base!=='factoredverbs'&&{roles:priorFor(code)},
@@ -198,6 +214,8 @@ export async function trainingPacket(policy,code) {
              ...delivery(name)&&{delivery:transferFor(code,name.includes('receiver'))},
              ...rewrite(name)&&{rewrite:rewriteFor(code,name.includes('chronology'))},
              ...recurs(name)&&{recurrence:recurrenceFor(code,source==='passive'?source:source==='control')},
+             ...paired(name)&&{pair:analogyFor(code)},
+             ...layouts(name)&&{layout:layoutFor(code)},
              ...rulesFor(name,conditionsFor(code),conditionsFor(code,'broad'))}];
   }
   if(treatment(policy))return [];

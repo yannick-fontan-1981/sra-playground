@@ -20,7 +20,11 @@ export class Forecaster{
     this.weights=new Map();
     this.totals=zero();this.detail={};
   }
-  boundary(){clearHistory(this.memory);this.repetition?.boundary()}
+  boundary(restoring=false){
+    clearHistory(this.memory);this.repetition?.boundary();
+    if(restoring)this.analogy?.restore();
+    else this.analogy?.boundary();
+  }
   question(b,name,explain=false){
     const vector=votes(this.memory,b,name);
     const weight=this.weights.get(name)??this.rules.map(()=>1);
