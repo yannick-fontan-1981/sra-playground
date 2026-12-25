@@ -3778,3 +3778,19 @@ Dans `factoredcases`, le [prévisionniste](../../src/gsa/factors/forecaster.mjs)
 Un premier essai sans pondération fait tomber GLOB de six niveaux à deux. Au geste 27, une faible majorité proche de 0,521 remplace une probabilité proche de 0,197. Le moteur interpole donc entre la prévision antérieure et la prévision corrigée selon la marge du jugement le plus prudent sur l'indifférence. Ce réglage est informé par cet échec. Les suppressions `prudence` et `decision` permettent de mesurer les deux extrêmes.
 
 Sur un premier contrôle de 28 univers, 2 412 gestes rejoués, 8 jeux et 62 niveaux conservés face à U98. Seuls deux parcours changent, LF52 à coût constant et TICT qui passe de 133 à 118 gestes. Sur 2 095 questions de même geste évaluables, les 176 révisions apportent 126 corrections et 50 erreurs. Le succès passe de 1 400 à 1 476. La règle locale isolée atteint 1 662, ce qui invite à contrôler le transfert des jugements au pilote autonome. L'erreur quadratique cumulée passe de 442,20 à 418,55. Les soldes négatifs concernent AS66 (−5), LF52 (−4), LKEY et SK48 (−1 chacun). Les 50 questions dont l'issue est masquée par un changement de niveau restent sans verdict. La sélection de ces 28 univers est diagnostique. Le contrôle large doit partir de la même version et de l'ouverture de chaque univers.
+
+### U94c · Quels mécanismes se complètent dans un trajet à conditions ?
+
+[Quatorze configurations](evidence/U94-results.json.gz) du même code `354859ddf`, 126 146 gestes rejoués. Le retrait de la transmission des lois d'un épisode au suivant ou du suivi de quantité ramène les 86 niveaux à 82. Le retrait du déplacement supplémentaire en laisse 85, celui de la composition des propriétés 84, celui des variantes de perception 85 et celui de la marge 84. Les six jeux terminés sont conservés dans chaque cas. Le retrait de la comparaison apprise change trois parcours sans changement du score.
+
+| A et B retirés puis réintroduits | Sans les deux | A seul | B seul | Ensemble | Interaction en niveaux |
+|---|---:|---:|---:|---:|---:|
+| Quantité et loi mémorisée | 82 | 82 | 82 | 86 | +4 |
+| Composition des propriétés et loi mémorisée | 82 | 82 | 84 | 86 | +2 |
+| Quantité et déplacement supplémentaire | 82 | 85 | 82 | 86 | +1 |
+| Loi mémorisée et déplacement supplémentaire | 82 | 85 | 82 | 86 | +1 |
+| Composition des propriétés et déplacement supplémentaire | 84 | 85 | 84 | 86 | +1 |
+
+Les quatre niveaux dépendant conjointement de la loi et de la quantité se répartissent sur LS19 et LS20. Les interactions de +1 se concentrent sur le même niveau de LS20. Les cinq lignes se recouvrent. Chaque ligne conserve tous les autres acquis. Aucune de ces différences n'établit une coopération décisive dans une autre famille.
+
+[Prévisions](evidence/U94-all-forecasts.json.gz), [simulations et suites reçues](evidence/U94-all-plans.json.gz) et [reconstruction des essais de restauration](evidence/U94-trials.json.gz). Dans le bras complet, 20 restaurations sont vérifiées sur 23 essais. Trois des huit nouveaux essais constituent des paires contrôlées et tous trois obtiennent une réponse. Une seule progression est observée au cours des huit reprises.
