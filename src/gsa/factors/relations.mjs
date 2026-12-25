@@ -4,6 +4,7 @@
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
 import {propose as assign} from './topology.mjs';
 import {offer} from './insets.mjs';
+import {proposeValues} from './missing.mjs';
 import {suggest} from './examples.mjs';
 import {register} from './alignment.mjs';
 import {carriers} from './carrier.mjs';
@@ -180,6 +181,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   }
   suggest(s,menu,options,e,plans);
   offer(s,menu,options,e,plans);
+  if(options.completion)proposeValues(e,s,menu,options,plans);
   assign(s,menu,options,e,plans);
   if(space)space.offer(e,s,menu,left,plans,options);
   const field=e.surface?.offer(e,s,menu,left,bodies,plans,options);

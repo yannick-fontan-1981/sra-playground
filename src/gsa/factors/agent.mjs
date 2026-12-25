@@ -1,5 +1,8 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
+import {anticipate,bindTime} from './progression.mjs';
+import {validateSequence} from './credence.mjs';
+import {bindValue,report} from './missing.mjs';
 import {bind as bindOptions,observe as observeOptions} from './topology.mjs';
 import {validateLocality,inspect as inspectField,observe as observeField} from './autonomy.mjs';
 import {bindIntervention,reflect,remaining} from './insets.mjs';
@@ -40,7 +43,12 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {regular:checkpoint.regular&&!cut.includes('regularity'),
+  return {completion:checkpoint.completion&&!cut.includes('completion'),noEquations:cut.includes('equations'),
+    noGap:cut.includes('gaps'),noTime:cut.includes('quantities'),noRate:cut.includes('rate'),noRing:cut.includes('perimeter'),
+    noSharing:cut.includes('sharing'),literalOnly:cut.includes('orbit'),noSynthesis:cut.includes('synthesis'),noCompose:cut.includes('composition'),
+    noInverse:cut.includes('inverse'),noReciprocity:cut.includes('reciprocity'),noTurns:cut.includes('turns'),
+    noMapping:cut.includes('mapping'),noFactor:cut.includes('factor'),noCarrySymbols:cut.includes('operators'),
+    regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
     noClosureOfGroup:cut.includes('subgroup'),noMask:cut.includes('outliers'),noCarry:cut.includes('carry'),
     discrimination:checkpoint.discrimination&&!cut.includes('discrimination'),
@@ -101,8 +109,8 @@ export function configuration(policy){
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
   const packet=examples[0]??{};
-  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy'].includes(k)))throw Error('Unexpected lesson');
-  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship,packet.judges,packet.contacts,packet.discrimination,packet.autonomy);
+  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy','credence'].includes(k)))throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship,packet.judges,packet.contacts,packet.discrimination,packet.autonomy,packet.credence);
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -116,7 +124,8 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence){
+    if(credence)this.credence=validateSequence(credence);
     if(autonomy)this.autonomy=validateLocality(autonomy);
     if(options.contacts)this.contacts=new Contacts(contacts,options);
     if(options.motion)this.response=new Response(effects,options);
@@ -142,6 +151,11 @@ export class Reasoner{
     this.world=episode();
     if(this.contacts)this.world.contacts=this.contacts;
     if(this.autonomy)this.world.autonomy=this.autonomy;
+    if(this.options.completion){
+      this.world.credence=this.credence;
+      this.world.trend=[];
+      if(!this.options.noCarrySymbols)this.world.alphabet=this.alphabet??={operators:new Map()};
+    }
     if(this.options.interpret||this.options.regular)this.world.transmitted=this.transmitted??={};
     if(this.accord){this.accord.boundary();this.world.accord=this.accord}
     if(this.dependencies)this.world.dependencies=this.dependencies;
@@ -225,6 +239,9 @@ export class Reasoner{
     this.delivery?.bind(graph,plan,ask);
     this.revision?.bind(plan,ask);
     this.transactions?.bind(plan,ask);
+    bindValue(plan,ask);
+    const projected=e.trend&&!this.options.noTime?anticipate(e.trend,s.rows,c,e.credence,this.options):[];
+    bindTime(ask,projected);
     bindClassification(plan,ask);
     bindIntervention(plan,ask);
     bindOptions(plan,ask);
@@ -305,6 +322,7 @@ export class Reasoner{
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
       this.accord?.restore();
       e.surface=undefined;
+      if(e.trend){e.trend=[];e.attention=undefined}
       if(p.experimental)this.study.restored(next);
       else this.study?.abandon();
       this.recover=undefined;this.cached=undefined;e.previous=undefined;
@@ -383,7 +401,8 @@ export class Reasoner{
     const interpretation=reflect(e,p,n,credit,ref);
     const assignment=observeOptions(e,p,n,credit,ref);
     const scopeReadings=observeField(e,p.field?.requests,n,remaining);
-    this.last={...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    const completed=report(e,p.plan.completion,n,credit,ref,p.c);
+    this.last={...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }
