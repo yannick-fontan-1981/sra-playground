@@ -3,6 +3,7 @@
 import {experience,clearHistory,binding,votes,remember,continuation,localRules,
   readings,estimate,checkRules,measurable} from './conditions.mjs';
 import {move,displacements,key} from './scene.mjs';
+import {Recurrence} from './recurrence.mjs';
 import {measurements} from './changes.mjs';
 
 export function models(lessons){
@@ -12,13 +13,14 @@ export function models(lessons){
 }
 const zero=()=>({n:0,loss:0,issued:0,correct:0,positive:0});
 export class Forecaster{
-  constructor(lessons){
+  constructor(lessons,trees,options){
+    if(trees||options?.registration)this.repetition=new Recurrence(trees,options);
     this.rules=models(lessons);
     this.memory=experience();
     this.weights=new Map();
     this.totals=zero();this.detail={};
   }
-  boundary(){clearHistory(this.memory)}
+  boundary(){clearHistory(this.memory);this.repetition?.boundary()}
   question(b,name,explain=false){
     const vector=votes(this.memory,b,name);
     const weight=this.weights.get(name)??this.rules.map(()=>1);
@@ -49,11 +51,13 @@ export class Forecaster{
     const experience=Math.min(1,this.memory.count/3);
     const credibility=this.detail[best.name];
     const quality=credibility?.n?Math.max(0,1-credibility.loss/credibility.n*3):1;
-    return {b,focus:best.name,score:.6*(best.probability-.5)*experience*quality};
+    const repeat=this.repetition&&(plan.registration||!this.repetition.options.bound)?this.repetition.contribution(c):0;
+    return {b,focus:best.name,score:.6*(best.probability-.5)*experience*quality+repeat,repeat};
   }
-  observe(s,c,n,b,forecasts){
+  observe(s,c,n,b,forecasts,menu){
     const delta=displacements(s,n);
     const facts=measurements(s,n,c,delta);
+    this.repetition?.observe(s,c,n,menu,delta,facts);
     for(const {name,probability,parts} of forecasts){
       const truth=facts[name];
       if(typeof truth!=='boolean')throw Error('Unlicensed response measurement');

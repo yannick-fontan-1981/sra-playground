@@ -85,3 +85,51 @@ test('a newly drawn mark is not stationary evidence for the next displacement',(
   assert(!fixed.altered.has(current.label([9,12]).i));
   assert(fixed.mask&(1<<attributes.indexOf('crossing')));
 });
+test('the intervention, passive and chronology arms each keep the recipient group out',async()=>{
+  const {read,evidence,sum}=await import('../../scripts/unified/harness.mjs');
+  const {mentors}=await import('../../scripts/unified/distill-records.mjs');
+  const {trainingPacket}=await import('../../scripts/unified/panel.mjs');
+  const {recurrenceFor}=await import('../../scripts/unified/teach-recurrence.mjs');
+  const {build}=await import('../../scripts/unified/teach-alignment.mjs');
+  const bank=read(evidence+'U28-bank.json.gz'),r=read(evidence+'U81-recurrence.json.gz');
+  const a=read(evidence+'U82-alignment.json.gz');
+  assert.equal(r.mentors,digest(mentors));
+  assert.equal(r.partition,digest(bank.identities));
+  assert.equal(a.partition,r.partition);
+  assert.equal(sum(Object.values(r.records),v=>v.examples.length),8098);
+  for(const m of mentors){
+    const t=r.records[m.code];
+    assert.equal(t.hash,m.hash);
+    assert.equal(a.records[m.code].hash,m.hash);
+    assert.equal(a.records[m.code].count,t.examples.length);
+    for(const p of t.examples){
+      assert.equal(m.steps[p.index].level,m.steps[p.index-1].level);
+      if(p.equivalent)assert(!p.comparable);
+    }
+    for(const q of a.records[m.code].observations)for(const v of q.claims){
+      assert(v.k>0&&Number.isInteger(v.k));
+      if(['stopped','credit'].includes(v.status))assert.equal(v.k,q.n);
+    }
+  }
+  assert.deepEqual(build(a.records,bank.cohorts),{folds:a.folds,totals:a.totals});
+  for(const [i,{test,train}] of bank.cohorts.entries()){
+    const f=r.folds[i];
+    assert.deepEqual(f.test,test);
+    assert.deepEqual(f.donors,train.filter(c=>c in r.records));
+    assert.equal(digest(f.models),f.hash);
+    assert.equal(digest(f.control),f.comparison);
+    assert.equal(digest(f.passive),f.observedHash);
+    assert.deepEqual(f.models.preferred,f.passive.preferred);
+    for(const c of test){
+      assert(!f.donors.includes(c));
+      assert.deepEqual(recurrenceFor(c),f.models);
+      assert.deepEqual(recurrenceFor(c,true),f.control);
+      assert.deepEqual(recurrenceFor(c,'passive'),f.passive);
+    }
+    const packet=async suffix=>(await trainingPacket('factoredregistration'+suffix,test[0]))[0];
+    assert.deepEqual((await packet('')).recurrence,f.models);
+    assert.deepEqual((await packet('withoutstreak')).recurrence,f.control);
+    assert.deepEqual((await packet('withoutpassive')).recurrence,f.passive);
+    assert(!('recurrence' in await packet('withoutrecurrence')));
+  }
+});
