@@ -6,9 +6,11 @@ import {dispatcher} from '../hid/native.mjs';
 import {Knowledge} from '../../src/gsa/knowledge.mjs';
 import {act,numberOf} from '../../src/gsa/law-program.mjs';
 
-export async function armsFromStart(code,cases,make){
+export async function armsFromStart(code,cases,make,{seed,quiet=false}={}){
   const g=baseline.find(t=>t.code===code),limits=game.get(code).budgets;
-  const host=dispatcher(g.seed),arms=[];
+  seed??=g.seed;
+  assert(Number.isInteger(seed)&&seed>=0&&seed<=0xffffffff);
+  const host=dispatcher(seed),arms=[];
   async function run(config){
     const lab=make(new Knowledge(),config);
     let r=await host.send({type:'load',code,level:1}),ref=0;
@@ -62,7 +64,7 @@ export async function armsFromStart(code,cases,make){
   try{
     for(const c of cases){
       const v=await run(c);arms.push(v);
-      console.log(c,v.won,v.cost,v.levels.map(t=>t.path.length).join(),
+      if(!quiet)console.log(c,v.won,v.cost,v.levels.map(t=>t.path.length).join(),
         v.levels.flatMap(t=>t.path).filter(t=>t.action==='undo').length,
         v.levels.flatMap(t=>t.path).filter(t=>t.observed?.some(u=>u.matched===false)).length);
     }
