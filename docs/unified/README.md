@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49v.** 22 jeux du groupe prioritaire vérifiés activement sur les trois vues, soit 147 niveaux. Prochain cas BP35, gravité et terrain modifiable hors champ.
+**Reprise U49w.** 23 jeux du groupe prioritaire vérifiés activement sur trois vues, soit 156 niveaux. Prochain cas CD82, recomposition des peintures.
 
 ## Où s'arrête le programme initial
 
@@ -2366,3 +2366,11 @@ Le [raisonnement AR25](distillation/cases/AR25.json) distingue une source, ses i
 L’[essai autonome](evidence/U49v-reflections.json.gz) passe de 2/8 en 77 gestes en observation passive à 8/8 en 253 gestes par vue, soit 15, 11, 40, 22, 28, 53, 37 et 47 par niveau. Les 836 gestes des quatre passages sont rejoués. Le natif actif consomme 8,77 s de processeur et fournit 1 004 réponses conformes, avec 24 mesures masquées par le crédit. Les huit crédits ont été prédits avant la commande.
 
 L’[expérience hors score](evidence/U49v-points.json.gz) vérifie 2 371 autres gestes ordinaires dont 1 359 pointages, puis une commande 7 à chacun des 253 préfixes. L’hypothèse de remise à zéro de la géométrie se trompe 237 fois. Le dernier déplacement est rétracté en conservant la sélection, même après un transfert sans déplacement. La [contre-épreuve fraîche](evidence/U49v-retraction.json.gz) retrouve exactement les mêmes 253 couples de vues, prédit correctement les 253 géométries et les 251 sélections lisibles. Deux sélections restent masquées. Le Undo de l’hôte a rétabli les 2 877 points de départ. Pour répéter les deux expériences, utiliser `node scripts/unified/mirror-contrasts.mjs AR25 <sortie> reset-hypothesis` puis remplacer le dernier argument par `retraction`.
+
+## U49w · Conserver le terrain et construire ses propres points d’arrêt
+
+Le [raisonnement BP35](distillation/cases/BP35.json) fournit une distinction entre la colonne du mobile, la fenêtre qui défile et le monde persistant. L’œil et les grains du décor donnent un repère. Le fond antérieurement observé sous le mobile est conservé jusqu’à contradiction. Deux positions identiques peuvent avoir des continuations différentes après consommation d’un déclencheur ou changement d’appui. GSA simule toute la dérive après chaque ouverture, déplacement ou inversion, jusqu’au premier appui, contact ou bord inconnu. Les parties masquées de la carte sont acquises progressivement. Le détecteur accepte 9 ouvertures sur 330.
+
+Pour l’approche, la recherche associe une construction au lancement qu’elle doit freiner. Quand la matière se propage, une recherche bornée évalue aussi les interventions à distance qui transforment une voisine en prochain support. Une direction provisoire provient du chemin où les contraintes de dérive sont relâchées. Chaque geste choisi reste testé avec la physique complète connue. Le dernier détour doit conserver l’accès à une série d’inversions, y compris lorsque la destination sort du champ.
+
+L’[épreuve autonome](evidence/U49w-gravity.json.gz) passe de 0/9 en 21 gestes à 9/9 sur trois vues en 354 gestes chacune, répartis en 15, 43, 34, 23, 30, 41, 45, 52 et 71. Les quatre parcours totalisent 1 083 gestes rejoués. Le pilote actif natif consomme 13,89 s de processeur. Il a dirigé 352 commandes et deux reprises, avec 1 162 réponses conformes, une réfutation et une lecture indisponible. Au niveau 2 il teste le contact par deux ouvertures, rencontre l’échec prévu et vérifie le retour à l’état initial par Reset. Au niveau 7 une poursuite hors champ est réfutée par un échec. Undo restitue le dernier état sûr. Seule la dernière transition mortelle est écartée, ce qui préserve les usages valides du préfixe. Les effets de la commande interne 7 et des reprises de l’hôte sont distingués.

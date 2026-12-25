@@ -36,6 +36,16 @@ test('an explicit discovery licenses a return, an adverse estimate alone does no
   r.learn(d,move,board(2),'change',reason);
   assert.equal(await r.request(board(2)),undefined);
 });
+test('a fatal experiment can restore its starting point without banning its useful prefix',async()=>{
+  const r=new Recovery(new Knowledge());
+  const a=board(0),b=board(1),lost=board(2,stopped);
+  r.learn(a,move,b,'change');
+  r.learn(b,seven,lost,'change',{...reason,back:2});
+  assert.equal((await r.request(lost)).host,'reset');
+  assert.equal(r.verify(board(0)),'restored');
+  assert.equal(r.avoid(a,move),false);
+  assert.equal(r.avoid(b,seven),true);
+});
 test('a new attempt can start with Reset when backtracking costs more, within budget',async()=>{
   const r=new Recovery(new Knowledge());
   const [a,b,c,d]=[0,1,2,3].map(x=>board(x));

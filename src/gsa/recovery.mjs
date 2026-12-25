@@ -97,9 +97,13 @@ export class Recovery {
     this.branch=undefined;
     const terminal=next.o.state==='GAME_OVER';
     if(!terminal&&(!assessment?.learned||!assessment?.blocked))return;
-    const back=terminal?1:assessment.back??1;
+    // A reversible multi-step experiment can end in failure. Return
+    // to its start, but attribute the loss only to the observed last
+    // edge. A prefix can also belong to a successful strategy.
+    const span=assessment?.learned&&assessment.blocked?assessment.back:undefined;
+    const back=span??1;
     if(!Number.isInteger(back)||back<1||back>this.path.length)throw Error('Missing branch point');
-    const cut=this.path.at(-back);
+    const cut=this.path.at(terminal?-1:-back);
     const reason=terminal?'lost':assessment.reason;
     if(!reason)throw Error('Restoration requires a causal reason');
     const block=this.bad.get(cut.before)??new Set();
