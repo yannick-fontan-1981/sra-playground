@@ -4868,3 +4868,20 @@ Sur la version enseignée, 185 prévisions de position sont confirmées, deux r�
 Les [huit essais](evidence/U117x-results.json.gz) sur SKBN après rotation et changement de palette ont produit 1 017 gestes rejoués. La procédure enseignée précédente s'arrête à 4/6 en 124 gestes. Avec l'arbitrage, le jeu est terminé en 113 gestes, dont une annulation. Laisser les mesures actives en retirant leur poids rétablit exactement la suite de 124 gestes. Les [reconstructions](evidence/U117x-pursuit.json.gz) relèvent 82 continuations soutenues. Pour deux d'entre elles, la meilleure note antérieure désigne une autre commande. Les deux concernent le cinquième niveau, après 14 et 19 pas vérifiés. Le premier désaccord avec le témoin intervient au geste 88 du jeu.
 
 Sans les leçons, le gain de l'arbitrage est aussi de deux niveaux, de 4/6 en 165 gestes à 6/6 en 152. L'interaction sur le nombre de jeux et de niveaux est donc nulle sur cette vue. À score complet, les leçons économisent 39 gestes. Le gain de deux niveaux grâce à l'arbitrage s'accompagne de 11 gestes de moins dans la condition enseignée. Les trois retraits individuels de la condition de succès antérieur, du contrôle de l'observation et de la pondération de confiance ne changent pas les 113 gestes enseignés. Cette expérience montre l'effet du supplément de score, sans démontrer la nécessité de chacune de ses précautions. L'essai a guidé le développement. Il ne constitue pas une nouvelle victoire native.
+
+### U115h · Séparer l'effet de la simulation de celui des leçons
+
+Les [quatre conditions natives](evidence/U115-results.json.gz) à `a0f90f33c` couvrent chacune les mêmes 138 jeux. Les 37 008 commandes ont été rejouées.
+
+| Simulation des déplacements liés | Leçons | Jeux | Niveaux | Gestes | Temps processeur (s) |
+|---|---|---:|---:|---:|---:|
+| Sans | Sans | 11 | 104 | 8 640 | 1 119,758 |
+| Sans | Avec | 16 | 144 | 9 818 | 1 305,717 |
+| Avec | Sans | 11 | 106 | 8 669 | 1 082,597 |
+| Avec | Avec | 17 | 152 | 9 881 | 1 237,619 |
+
+L'interaction vaut +1 jeu, +6 niveaux et +34 gestes. Les six niveaux concernent SKBN, avec les résultats 0, 0, 0, 6. Seul le premier niveau a effectivement été ouvert par les quatre pilotes. Les cinq suivants bénéficient du premier succès. Ce résultat ne démontre donc pas six coopérations indépendantes.
+
+SS02 et SS03 fournissent chacun un niveau avec ou sans leçons dès que les déplacements liés sont simulés. SS15 et SS18 restent bloqués. La trajectoire diffère sur SS15 dans la comparaison sans leçons et sur SS18 dans les deux comparaisons, sans gain de niveau. Aucun recul de niveau avec le simulateur à paquet constant. Les cinq niveaux perdus en U115d concernent l'autre comparaison, celle du paquet de leçons.
+
+L'[audit spécifique](evidence/U115-all-coupling.json.gz) vérifie 159 positions annoncées dans le bras complet. Une autre est réfutée, huit sont masquées par le changement de niveau. Dix annonces d'aboutissement immédiat en donnent huit. Le bras sans leçons obtient 80 confirmations, deux réfutations et deux lectures impossibles. Sept annonces y donnent deux franchissements. Les [prévisions](evidence/U115-all-forecasts.json.gz), les [expériences](evidence/U115-trials.json.gz), les [plans](evidence/U115-all-plans.json.gz) et la [redistribution](evidence/U115-all-distribution.json.gz) sont conservés dans les quatre conditions.
