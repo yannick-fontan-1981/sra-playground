@@ -4951,3 +4951,28 @@ Les trois premiers parcours gardent exactement les mêmes commandes. Les trois a
 Sur SS02, le [contrôle des simulations](evidence/U118six-coupling.json.gz) retrouve sept plans proposés dès la première décision des niveaux 2 à 8, de longueurs 27, 41, 88, 78, 58, 44 et 88. Chaque niveau est franchi au terme annoncé. Sur les six derniers niveaux, 397 commandes dépendent des conditions de passage. Le moteur simule 18 conversions de terrain. Le contrôle du terrain donne 384 confirmations et une contradiction. Pour les douze autres commandes, six mesures sont empêchées par le changement de scène et six ne portent aucun verdict. La révision du rôle d'occupant intervient au septième niveau, avec encore treize gestes à jouer. Le plan a gardé sa longueur malgré la révision. Au total, les simulations conditionnelles examinent 2 168 312 transitions intermédiaires.
 
 Sur les six jeux ensemble, les positions annoncées sont confirmées 539 fois, sans réfutation et avec quatorze changements de scène qui empêchent de les lire. L'[arbitrage des continuations](evidence/U118six-pursuit.json.gz) soutient 472 propositions sur SKBN et SS02. Aucune ne concurrence un meilleur premier choix avant pondération. L'effet causal de cet arbitrage sur ces deux jeux en vue native reste donc à tester séparément. SKBN et SS02 ont guidé la conception. Les victoires hors démonstrations ne sont pas des essais en aveugle.
+
+### U118c · SS02, une leçon suffisante et plusieurs procédures nécessaires
+
+[Quinze conditions](evidence/U118x-results.json.gz), mêmes budgets par niveau, 3 261 gestes rejoués depuis la première image native. Les suppressions de procédure conservent toutes les leçons et les suppressions de leçon conservent toutes les procédures du moteur `d6f570712`.
+
+| Intervention | Niveaux | Gestes |
+|---|---:|---:|
+| Ensemble | 8 | 450 |
+| Procédure U117 ou retrait des préconditions | 2 | 100 |
+| Retrait de toutes les leçons | 1 | 59 |
+| Seule leçon de destination U116 | 8 | 450 |
+| Toutes les leçons sauf celle de destination | 1 | 59 |
+| Sans règle de couverture, sans conversion, ou sans les deux | 2 | 100 |
+| Sans révision du rôle d'occupant | 6 | 383 |
+| Sans regroupement des trajets intermédiaires | 2 | 100 |
+| Estimation des passages en tenant compte des occupants seulement | 4 | 334 |
+| Estimation ignorant les occupants seulement | 5 | 376 |
+| Sans les deux estimations supplémentaires | 2 | 100 |
+| Sans arbitrage de la continuité U117 | 8 | 450 |
+
+**Leçon.** La représentation apprise de la destination est nécessaire dans le paquet complet et suffisante en présence des procédures communes, de l'expérience locale et du budget accordé. Avec cette seule famille sur 23, le premier geste change et la suite rejoint le parcours complet dès la cinquième commande. Cela ne dit rien de l'utilité des autres leçons dans d'autres univers.
+
+**Coopération.** La couverture de marques et la conversion d'un terrain ont une interaction de +1 jeu et +6 niveaux. Les quatre conditions abordent le troisième niveau depuis la même image. C'est le seul franchissement conjoint directement comparable. Les deux estimations de coût ont une interaction de +1 jeu, +1 niveau et −160 gestes. Les deux utilisées ensemble atteignent trois niveaux de plus que la meilleure prise isolément. Les scores dépendent des limites de recherche. L'échec après retrait d'une estimation ne démontre aucune impossibilité du trajet.
+
+**Révision.** Sans révision, la première commande différente est la 350e, dans le septième niveau, après la [contradiction](evidence/U118x-coupling.json.gz) enregistrée au geste 348. Le moteur finit par épuiser son budget. Le retrait de l'[arbitrage](evidence/U118x-pursuit.json.gz) ne modifie aucune des 450 commandes. Le succès ne dépend donc pas de toutes les interventions actives.
