@@ -4658,3 +4658,18 @@ La [recherche](../../src/gsa/factors/arrangements.mjs) combine le contrôle, l'o
 Un déplacement qui ferme une possibilité précédemment simulée peut justifier une annulation ou, à défaut, un retour au départ si un autre trajet y est disponible. Une recherche arrivée à sa limite ne suffit pas à conclure. Le franchissement est prédit séparément des positions. Une modification distante au moment de la couverture peut ouvrir une nouvelle destination. Seuls les épisodes conclus sur la dernière commande anticipée autorisent la réutilisation des formes, des matériaux traversés et de la relation relative. Il faut retrouver les rôles à l'échelle présente. La réutilisation ne transporte ni trajet, ni coordonnées, ni nombre d'objets.
 
 **Qualification.** Les [tests](../../tests/unified/couplings.test.mjs) contrôlent notamment les deux sens de déplacement, la rotation, le changement de palette, les preuves insuffisantes et le budget de recherche. Le témoin U114, la simulation, le retrait des leçons et leur combinaison forment le carré principal. Comparer les cinq victoires de développement hors enseignants au résultat exhaustif sur 88 jeux. Vérifier séparément les 50 autres, les transferts sous transformation, les limites de l'objectif d'effectif égal et la contribution du nouvel arbre de fréquences.
+
+### U111f · Retraits individuels du raisonnement sur les placements
+
+Les [six comparaisons natives](evidence/U111-results.json.gz) à `a788fad12` réunissent 58 909 commandes vérifiées sur les 138 jeux. Leurs [prévisions](evidence/U111-all-forecasts.json.gz), [retours](evidence/U111-trials.json.gz), [plans](evidence/U111-all-plans.json.gz) et [distributions](evidence/U111-all-distribution.json.gz) permettent de vérifier les attributions suivantes.
+
+| Intervention | Jeux | Niveaux | Gestes | Propositions de placement retenues | Dont expériences |
+|---|---:|---:|---:|---:|---:|
+| Version antérieure | 16 | 144 | 9 818 | 95 | 24 |
+| Sans centres inférés | 16 | 144 | 9 822 | 94 | 23 |
+| Sans extension aux commandes | 16 | 144 | 9 822 | 94 | 23 |
+| Sans exigence de modification attestée | 15 | 142 | 9 838 | 171 | 100 |
+| Sans bilan des prévisions antérieures | 15 | 139 | 9 787 | 37 | 7 |
+| U111 complet | 16 | 144 | 9 822 | 94 | 23 |
+
+Les deux premiers retraits reproduisent intégralement les gestes de U111. Sans l'exigence de modification attestée, six parcours changent. La perte de deux niveaux sur SB26 coûte une résolution entière. La suppression du bilan ne change que LP85 et y coûte cinq niveaux. Les deux précautions protègent donc chacune une victoire par rapport à leur retrait isolé. Ces deux victoires existaient déjà avant la révision. Il n'y a aucun gain natif net sur cette comparaison.
