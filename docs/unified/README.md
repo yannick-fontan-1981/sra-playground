@@ -3919,3 +3919,20 @@ Sept jeux progressent sur le changement local et quatre reculent. Les gains incl
 Dans les [mesures absolues](evidence/U102-comparisons.json.gz), le quart de tour avec permutation des couleurs conserve chaque description. Avec un agrandissement supplémentaire par deux, 113 567 descriptions d'apparence et 88 423 de structure changent. Le [repère commun](../../src/gsa/factors/scene.mjs) calcule le plus grand pas compatible avec les dimensions de l'image et chaque frontière visible. Il est aussi employé pour les motifs et les régions intérieures. Dans les [mesures relatives](evidence/U102-units.json.gz), les deux transformations conservent exactement chaque paire de descriptions, chaque objet visé et chaque constat d'effet. L'archive conserve les permutations pour revérifier ces égalités. Le pas vaut un sur chacune des images natives de cet échantillon. Les deux [leçons](evidence/U102-contacts.json.gz) sur images natives coïncident.
 
 Pour reproduire, exécuter `node scripts/unified/teach-comparisons.mjs --show` pour réapprendre et vérifier les résultats des archives, ou fournir à la place de `--show` le répertoire des traces et des deux contrôles de précédence pour refaire l'extraction. Les variantes perceptives n'entrent jamais dans l'entraînement.
+
+### U101b · Distinguer le comptage, la restitution d'une forme et celle de son contenu
+
+Les [treize configurations](evidence/U101x-results.json.gz) de `f59841274` ont exécuté et rejoué 3 343 gestes sur HOLE, CATL, FT09 et HDDM. La [reconstruction des plans](evidence/U101x-assignments.json.gz) vérifie les transitions prévues pour les deux premiers retraits de la table. Les autres interventions sont aussi mesurées dans les [questions de classification](evidence/U101x-examples.json.gz), les [prévisions](evidence/U101x-forecasts.json.gz) et les [plans de déplacement](evidence/U101x-plans.json.gz).
+
+| Mécanismes retirés | HOLE | CATL | FT09 | HDDM | Gestes sur les quatre |
+|---|---:|---:|---:|---:|---:|
+| Aucun | 6 | 6 | 6 | 0 | 273 |
+| Déduction du contour invisible | 5 | 6 | 6 | 0 | 285 |
+| Report du contenu des exemples | 4 | 6 | 6 | 0 | 257 |
+| Les deux | 4 | 6 | 6 | 0 | 257 |
+| Comptage | 0 | 2 | 6 | 0 | 194 |
+| Propagation | 6 | 6 | 6 | 0 | 280 |
+| Détour reliant deux groupes | 6 | 6 | 6 | 0 | 276 |
+| Affectation déduite à partir des exemples structurés | 0 | 6 | 6 | 0 | 213 |
+
+Le contenu seul rend le cinquième niveau accessible. La restitution du contour n'apporte de niveau supplémentaire qu'avec celle du contenu. L'interaction vaut **+1 niveau**. La propagation évite sept gestes sur le parcours complet. Le détour en économise trois lorsque la propagation est disponible, sans gain supplémentaire de niveau. Le retrait du comptage a un effet sur deux jeux. Le retrait de l'affectation touche uniquement HOLE. Ces observations séparent le transfert d'une capacité élémentaire de celui du raisonnement composé. Les quatre jeux ont été choisis à partir des premières activations et ne permettent aucune extrapolation du taux de réussite au panel.
