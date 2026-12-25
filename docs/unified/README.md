@@ -3117,3 +3117,29 @@ Les 35 027 actions ont été contrôlées en rejeu natif. Le terme d'interaction
 Le code explique cette asymétrie. `Delivery.offer` établit une source à partir de la transition précédente que lui fournit `Sequence`. Le retrait de l'ordre coupe aussi ce flux d'observations. Le contraste mesure la dépendance du système actuel. Il n'établit ni l'irremplaçabilité du raisonnement d'ordre, ni l'apprentissage autonome du transfert. Il motive un historique commun indépendant de ses interprétations.
 
 Le [diagnostic conditionnel](../../scripts/unified/conditional-trials.mjs) va plus loin pour les rôles et repères spatiaux. À chacune des ouvertures ultérieures atteintes dans U80b, chacun des quatre élèves doit produire à nouveau, depuis le début et sans accès à la solution, le même préfixe, les mêmes observations et le même bilan d'apprentissage. Les deux familles de leçons ne changent qu'à cette frontière. Chaque parcours repasse dans le vérificateur natif indépendant. Ce diagnostic conditionnel reste hors score.
+
+### U83b · Apprendre ce qu'une intervention permet d'anticiper ailleurs
+
+[Résultats, actions et empreintes des observations](evidence/U83-analogy.json.gz) · [Extraction et contrôle](../../scripts/unified/teach-analogy.mjs) · [Relations communes](../../src/gsa/factors/similarity.mjs)
+
+Les 50 trajectoires sont restées reproductibles jusqu'à la dernière commande. Les professeurs donnent accès à 330 ouvertures. L'expérience a effectué 22 602 interventions distinctes au sein de leur ouverture, dont 21 609 clics. Les 22 535 réinitialisations exactes et les 67 reconstructions depuis le début (FOGW et SC25, 3 291 gestes rejoués) ont permis de retrouver l'état public de départ. Coût de formation total, 56 939 gestes, qui incluent les 8 444 gestes des démonstrations, les expériences et les tentatives de retour. Aucune de ces interventions isolées ne franchit le niveau.
+
+**Qu'est-ce qui est appris ?** La première question porte sur la capacité à distinguer un clic provoquant une modification dans la région intérieure de l'image. Sur les 243 ouvertures qui admettent le clic, 226 offrent un contraste. Parmi les 21 609 clics, 4 677 produisent ce type d'effet. Une animation, une erreur ou une conséquence spontanée peuvent aussi modifier l'image. Le contrôle écarte l'activité limitée au bord. Il ne prouve ni la causalité d'un déplacement, ni l'utilité de la réponse pour gagner.
+
+On choisit ensuite l'une des interventions comme exemple révélé. Parmi les autres, une comparaison n'est possible que s'il reste au moins une réponse et une absence de réponse. Le moteur apprend quelles relations entre deux entités font varier cette estimation. Les mesures de chaque paire sont faites depuis **la même ouverture restaurée**. Elles n'expliquent pas automatiquement le choix à effectuer après la transformation de la scène. Une deuxième expérience porte précisément sur la sélection dans la nouvelle image à partir des vraies successions de commandes des professeurs.
+
+| Question évaluée hors groupe U28 | Jeux | Exemples | Tête avec partage des ex æquo | Hasard | Aire sous la courbe |
+|---|---:|---:|---:|---:|---:|
+| Réponse, sans exemple dans la scène | 37 | 226 | 26,6 % | 28,4 % | 0,539 |
+| Autre réponse après exemple actif | 37 | 4 675 | 82,5 % | 27,6 % | 0,778 |
+| Même question avec la seule congruence des formes de même couleur | 37 | 4 675 | 67,1 % | 27,6 % | 0,654 |
+| Réponse après exemple inactif | 37 | 16 043 | 30,7 % | 29,4 % | 0,598 |
+| Même question avec la seule différence de multiplicité | 37 | 16 043 | 35,0 % | 29,4 % | 0,598 |
+| Prochain rôle distinct choisi par le professeur, objet seul | 25 | 1 336 | 3,6 % | 2,0 % | 0,570 |
+| Même choix, relation avec le rôle précédent | 25 | 1 336 | 9,4 % | 2,0 % | 0,640 |
+
+Les moyennes donnent le même poids aux jeux, puis aux ouvertures, puis aux exemples possibles. Les milliers de paires ne sont pas autant d'univers indépendants. Avec un exemple actif, le taux en tête dépasse le hasard dans les 37 jeux, mais RSWP passe sous 0,5 en classement par paires. Après un exemple inactif, l'arbre ne dépasse pas le témoin de multiplicité. Le classement des choix successifs s'améliore en moyenne mais le prochain rôle reste souvent ambigu. Les 13 jeux sans clic n'autorisent aucune conclusion sur cette analogie.
+
+L'usage hors ligne associe `opening-probes.mjs <dir>`, `teach-analogy.mjs <dir> 0 1` et `teach-analogy.mjs <dir> fit`. Le contrôle `teach-analogy.mjs --show` résume les mesures archivées. Les relations d'ordre, de similarité et de contrôle doivent coopérer. Un objet susceptible de répondre ne devient pas pour autant la destination à rejoindre. Aucun point de score n'est attribué à ces classements.
+
+**[Changement de disposition](evidence/U83-transfer.json.gz).** Dans 184 paires d'ouvertures consécutives, on connaît une réponse positive dans l'ancienne disposition. Les 3 812 classements dans la suivante atteignent 72,9 % en tête en apprenant la comparaison entre scènes, 65,6 % en gardant la comparaison interne à une scène, 67,8 % en demandant exactement la même forme de même couleur et 28,5 % au hasard. En partant d'une absence de réponse, le premier taux tombe à 22,5 % pour 28,7 % au hasard. Cette dernière règle est écartée des essais de commande. Les numéros locaux d'objets, la contiguïté et le fait d'avoir le même contenant ne traversent pas une frontière. Les mesures sont reproductibles par `analogy-transfer.mjs <dir>` puis `--show`. 871 tests, continuité et types validés. Le test supplémentaire du changement de disposition passe également.

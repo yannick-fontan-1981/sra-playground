@@ -6,7 +6,7 @@ import {alternatives} from './search.mjs';
 
 const same=(a,b)=>a.length===b.length&&a.every((t,i)=>b[i]===t);
 const count=(words,term)=>words.reduce((n,k)=>n+Number(k===term),0);
-function turns(){
+export function turns(){
   const list=[];
   for(const swap of [false,true])for(const i of [1,-1])for(const j of [1,-1])
     list.push(p=>[p[+swap]*i,p[+!swap]*j]);
