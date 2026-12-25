@@ -2,7 +2,11 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96, 93 pour U97, 95 pour U98 et U99, 107 pour U100, 113 pour U101, 125 pour U105, 137 pour U106 puis **144 sur 931 pour U109**. U109 termine seize jeux. Sur les 50 jeux démontrés, l'élève en termine douze et franchit 94 niveaux sur 330. Sur les 88 autres, il en termine quatre et franchit 50 niveaux sur 601. Le même moteur privé des paramètres appris termine onze jeux et franchit 106 niveaux, dont 39 sur les 88 autres jeux. L'échec sur les nouvelles situations de U110b limite l'interprétation de ces résultats. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
+**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Pour chaque destinataire, le moteur exclut sa démonstration et celles de sa parenté connue. Les résultats du programme historique et ceux des professeurs restent séparés de ceux de l'élève.
+
+**Dernière comparaison native complète.** À [U118d](#u118d--combien-de-jeux-terminés-hors-des-professeurs), l'élève termine **6 des 88 jeux hors démonstrations** et franchit 65 de leurs 601 niveaux. Sans les leçons, les mêmes procédures terminent 3 jeux et franchissent 41 niveaux. Les trois victoires supplémentaires sont SKBN, RLAI et SS02. Sur les 50 jeux qui fournissent les démonstrations, l'élève en termine 12 et franchit 94 niveaux. Ensemble, **18 jeux sur 138 et 159 niveaux sur 931**. Le [décompte](evidence/U118t-score.json) distingue les deux cohortes, les gains, les pertes et la contribution des leçons. Plusieurs de ces jeux ont guidé le développement. Leur exclusion des démonstrations ne suffit pas à établir une généralisation en aveugle.
+
+**Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117 puis 159 en U118. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
 
 ## Où s'arrête le programme initial
 
@@ -4996,3 +5000,19 @@ Le décompte sépare les victoires complètes des jeux ayant franchi au moins un
 La [comparaison complète](evidence/U117t-results.json.gz) à `a40eb1530` reproduit les quatre comptes de U116c, y compris les gestes. Dix-sept jeux et 153 niveaux avec les leçons, onze jeux et 106 niveaux sans elles. Les 18 591 gestes ont été rejoués.
 
 Les [reconstructions](evidence/U117t-pursuit.json.gz) relèvent 493 continuations soutenues dans sept jeux sans les leçons. Aucune n'oppose une autre commande au premier choix. Avec les leçons, 838 soutiens dans neuf jeux, dont un seul modifie ce premier choix. Il s'agit de la commande 128 de LS19 au quatrième niveau, après 32 pas conservés. Entre U116c et U117c, huit commandes diffèrent dans cette partie. Les 67 gestes de ce niveau et les 342 gestes du jeu sont retrouvés dans les deux parcours observés. Aucun autre jeu ne change de trajectoire. La réussite après changement du point de vue en U117b reste le seul avantage de cet arbitrage établi par ces comparaisons.
+
+### U118d · Combien de jeux terminés hors des professeurs
+
+**Six sur 88**, soit 6,8 %. Les [résultats par jeu](evidence/U118t-score.json) et les [deux parcours natifs](evidence/U118t-results.json.gz) partent du premier niveau sur les 138 jeux, moteur `d6f570712`. Rejeu indépendant de 18 941 gestes. Les douze parcours ciblés de U118b sont reproduits à l'identique. DNOI, SERI et SYME sont terminés dans les deux conditions. Les trois autres sont SKBN, RLAI et SS02.
+
+| Cohorte | Sans leçons, jeux / niveaux / gestes | Avec les leçons, jeux / niveaux / gestes | Jeux avec progrès, sans / avec |
+|---|---:|---:|---:|
+| 50 avec démonstrations, 330 niveaux | 8 / 65 / 2 573 | 12 / 94 / 3 447 | 15 / 21 |
+| 88 sans démonstration, 601 niveaux | 3 / 41 / 6 096 | 6 / 65 / 6 825 | 16 / 21 |
+| 138 jeux, 931 niveaux | 11 / 106 / 8 669 | 18 / 159 / 10 272 | 31 / 42 |
+
+Sur les 88, les leçons ajoutent 28 niveaux dans dix jeux et coûtent quatre niveaux, un sur GORI, un sur FITE et deux sur ONDE. Le gain net de 24 niveaux s'accompagne de 729 gestes supplémentaires. Quinze jeux sont partiellement franchis et 67 restent au départ. Sur les 50 autres, une perte d'un niveau sur CATR. Aucun jeu complètement gagné n'est perdu. Le temps processeur cumulé des 138 parcours passe de 1 143,280 à 1 379,183 secondes. Les annulations passent de 72 à 89, les retours au départ de zéro à six.
+
+En comparant cette fois les versions enseignées U117 et U118, seul le parcours de SS02 change, avec six niveaux supplémentaires et 350 gestes de plus. Les deux versions sans leçons gardent les mêmes commandes. Ces comparaisons entre versions sont distinctes du retrait des leçons à version identique. Les [simulations](evidence/U118t-coupling.json.gz) donnent 576 positions confirmées, deux réfutations, quinze observations impossibles et quinze franchissements sur dix-sept annoncés dans le bras complet. L'[arbitrage](evidence/U118t-pursuit.json.gz) fait l'objet d'un contrôle séparé.
+
+**Interprétation.** La contribution de l'enseignement à trois victoires extérieures est mesurable dans ces conditions. Le développement s'est appuyé sur plusieurs jeux du panel. Le décompte répond à la question des jeux hors professeurs. La capacité à acquérir une règle inconnue demande des essais prospectifs séparés.
