@@ -118,7 +118,7 @@ export function displacementField(rows) {
 }
 // Uniform-cost search over both selection and translation. Quotient out
 // permutations of equally shaped obstacles, retaining the selected role.
-export function displace(m, budget, limit = 210000, staticObstacles = false) {
+export function displace(m, budget, limit = 210000, staticObstacles = false, control = undefined) {
   const shapes = new Map();
   for (let i = 1; i < m.blocks.length; i++) {
     const b = m.blocks[i],
@@ -133,7 +133,9 @@ export function displace(m, budget, limit = 210000, staticObstacles = false) {
         u < 0 ? 65535 : p[u],
         ...groups.flatMap((g) => g.map((i) => p[i]).sort((a, b) => a - b)),
       );
-  const start = { p: m.blocks.map((b) => b.p), u: -1 };
+  // Re-entry after a peer, a refusal or an undo preserves the active
+  // identity. Continuing a movement saves a separate selection command.
+  const start = { p: control?.p ?? m.blocks.map((b) => b.p), u: control?.u ?? -1 };
   const dirs = m.dirs;
   function extract(s) {
     const result = [];
@@ -160,6 +162,7 @@ export function displace(m, budget, limit = 210000, staticObstacles = false) {
         if (cost > budget) continue;
         for (const x of b.profile) occupied.delete(s.p[i] + x);
         for (const [j, k] of dirs.entries()) {
+          if (control?.veto?.(s.p, i, j + 1)) continue;
           const x = s.p[i] + k;
           if (
             !b.profile.every((t) => (m.walk.has(x + t) || (!i && m.gate.has(x + t))) && !occupied.has(x + t))
