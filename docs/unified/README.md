@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96, 93 pour U97, 95 pour U98 et U99, 107 pour U100 puis **113 sur 931 pour U101**. U101 termine onze jeux. Sur les 50 jeux démontrés, l'élève en termine dix et franchit 81 niveaux sur 330. Sur les 88 autres, il en termine un et franchit 32 niveaux sur 601. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
+**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96, 93 pour U97, 95 pour U98 et U99, 107 pour U100, 113 pour U101 puis **125 sur 931 pour U105**. U105 termine treize jeux. Sur les 50 jeux démontrés, l'élève en termine dix et franchit 81 niveaux sur 330. Sur les 88 autres, il en termine trois et franchit 44 niveaux sur 601. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
 
 ## Où s'arrête le programme initial
 
@@ -4115,3 +4115,22 @@ Les [dix campagnes de 138 jeux](evidence/U100-results.json.gz) totalisent 96 084
 Sur CATL, retirer l'ordre fait perdre cinq niveaux, le comptage quatre, la conjonction un. Ces effets se recouvrent. Les retirer séparément ne démontre pas qu'il existe dix niveaux distincts concernés. Retirer l'emploi des expressions pour prévoir les effets d'un geste laisse les deux résolutions intactes. L'[examen des expressions](evidence/U100-all-examples.json.gz) retrouve bien les 75 interventions de voisinage et les 54 demandes de classement. HDDM en utilise aussi sans franchir de niveau.
 
 Les contrôles des [prévisions](evidence/U100-all-forecasts.json.gz), [retours](evidence/U100-trials.json.gz) et [plans spatiaux](evidence/U100-all-plans.json.gz) sont associés aux mêmes réalisations.
+
+### U105c · Une même hypothèse de correction apprise sur place
+
+Sur le [panel complet rejoué](evidence/U105-base-results.json.gz) au commit `cf46db9c8`, U101 et U105 produisent les mêmes empreintes sur 136 jeux. Les différences concernent uniquement DNOI et SYME, deux transferts hors démonstrations. Le total passe de 11 à **13 jeux**, de 113 à **125 niveaux**, de 9 709 à 9 686 gestes et de 923,120 à 952,821 secondes processeur pour le pilote. On compte 84 annulations et 6 remises à zéro dans chaque configuration. La première expérience conserve les [prévisions générales](evidence/U105-base-forecasts.json.gz).
+
+La [reconstruction avant geste](evidence/U105-base-restorations.json.gz) retrouve les douze plans produits dès l'ouverture, 125 changements de valeur vérifiables et vérifiés et douze crédits à la dernière action. Dans les 52 jeux où la portée d'une intervention est évaluée, l'erreur quadratique de la combinaison vaut 0,05563 sur 2 252 observations, contre 0,09008 avec le seul apprentissage local. Ce gain moyen ne vaut pas sur tous les jeux.
+
+Le [retrait sur trois jeux](evidence/U105x-results.json.gz), avec FT09 pour témoin, rejoue 3 872 gestes dans seize configurations. Le contrôle indépendant des [explications](evidence/U105x-all-restorations.json.gz) sépare les causes des deux acquisitions.
+
+| Mécanisme A | Mécanisme B | Univers observé | Sans les deux | A seul | B seul | Ensemble | Interaction |
+|---|---|---|---:|---:|---:|---:|---:|
+| Périodicité | Symétries | DNOI et SYME | 0 | 6 | 6 | 12 | 0 |
+| Périodicité | Mémoire de la clôture | DNOI | 0 | 3 | 0 | 6 | +3 |
+| Symétries | Mémoire de la clôture | SYME | 0 | 3 | 0 | 6 | +3 |
+| Composition des symétries | Mémoire de la clôture | SYME | 3 | 3 | 3 | 6 | +3 |
+
+Les deux dernières interactions portent sur les mêmes trois niveaux. La décision de traiter une valeur déjà rencontrée comme une erreur se justifie ici par une réussite antérieure. Le retrait de la leçon des professeurs sur la portée de l'action laisse les trois parcours identiques. L'apport démontré sur ces deux jeux vient de l'induction locale et de sa réutilisation entre niveaux. Les tests complets de retrait sur les autres jeux sont distincts.
+
+Ces trois jeux sont rejoués avec [rotation et palette](evidence/U105v-combined-results.json.gz), [transposition](evidence/U105v-transpose-results.json.gz), [seconde diagonale](evidence/U105v-anti-results.json.gz), [miroir](evidence/U105v-mirror-results.json.gz), [palette](evidence/U105v-palette-results.json.gz) et [décalage](evidence/U105v-shift-results.json.gz). Chaque fois le résultat passe de 6 sur 18 à 18 sur 18, avec 212 gestes pour U105. Les 125 valeurs et les douze transitions sont vérifiées pour chaque vue. Ce test mesure l'invariance sur des tâches connues.
