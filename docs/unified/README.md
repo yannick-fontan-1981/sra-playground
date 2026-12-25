@@ -4846,3 +4846,25 @@ Le [second essai](evidence/U115bq-results.json.gz) couvre les seize combinaisons
 L'ajout des intentions lorsque les rôles sont présents change le troisième clic du premier niveau, avec ou sans représentation apprise des sites. En l'absence de celle-ci, le résultat recule de trois à un niveau. En sa présence, le jeu reste terminé avec une économie de 86 gestes. Les trois familles ensemble retrouvent le coût du moteur complet sur ces deux jeux, avec une trajectoire différente sur RLAI.
 
 **SKBN.** Le premier geste change en présence des rôles. Les huit conditions qui les conservent reproduisent les 114 commandes de l'ensemble enseigné. L'effet défavorable du retrait des effets dans U115f n'apparaît qu'en présence d'autres familles. Ce constat justifie un essai indépendant des rôles et des sites sur le panel complet. Retirer les vingt autres groupes du moteur sur cette seule base serait prématuré.
+
+### U116c · Bilan natif hors des démonstrations
+
+Les [deux parcours sur les 138 jeux](evidence/U116t-results.json.gz) de `08dcdef6b` ont été contrôlés par rejeu des 18 591 commandes. Les [prévisions de déplacement conjoint](evidence/U116t-coupling.json.gz) font l'objet d'une vérification séparée.
+
+| Cohorte | Sans leçons, jeux / niveaux / gestes | Avec les leçons, jeux / niveaux / gestes |
+|---|---:|---:|
+| 50 avec démonstrations | 8 / 65 / 2 573 | 12 / 94 / 3 447 |
+| 88 sans démonstration | 3 / 41 / 6 096 | 5 / 59 / 6 475 |
+| Ensemble | 11 / 106 / 8 669 | 17 / 153 / 9 922 |
+
+Il s'agit des mêmes cinq jeux que dans U115d. Les deux victoires qui apparaissent avec les leçons sont RLAI et SKBN. DNOI, SERI et SYME sont déjà terminés en leur absence. Les cinq jeux terminés totalisent encore 505 gestes avec les leçons. Sur les 88, les leçons apportent 22 niveaux et en font perdre quatre sur GORI, FITE et ONDE. La progression nette atteint 18 niveaux et 21 jeux sur 88 franchissent au moins un niveau. Aucun jeu complet n'est perdu dans cette comparaison. Les 88 ont été exclus des démonstrations. L'étude de plusieurs d'entre eux pendant le développement empêche d'y voir un test en aveugle.
+
+Les temps processeur cumulés sans et avec les leçons atteignent 1 184,616 et 1 412,042 secondes. Le nombre d'annulations passe de 72 à 89 et celui des retours au départ de zéro à six. Le coût est mesuré sur une machine partagée. Le retrait ne supprime ni les procédures de raisonnement ni ce que le moteur apprend pendant une partie.
+
+Sur la version enseignée, 185 prévisions de position sont confirmées, deux réfutées et neuf masquées par le franchissement. Les réfutations concernent SS18 et FITE. Celle de FITE procède d'un transfert de destination et ne suffit pas à expliquer le recul avec les leçons. Le parcours de FITE était déjà identique dans U115d.
+
+### U117b · Un arbitrage qui évite deux interruptions
+
+Les [huit essais](evidence/U117x-results.json.gz) sur SKBN après rotation et changement de palette ont produit 1 017 gestes rejoués. La procédure enseignée précédente s'arrête à 4/6 en 124 gestes. Avec l'arbitrage, le jeu est terminé en 113 gestes, dont une annulation. Laisser les mesures actives en retirant leur poids rétablit exactement la suite de 124 gestes. Les [reconstructions](evidence/U117x-pursuit.json.gz) relèvent 82 continuations soutenues. Pour deux d'entre elles, la meilleure note antérieure désigne une autre commande. Les deux concernent le cinquième niveau, après 14 et 19 pas vérifiés. Le premier désaccord avec le témoin intervient au geste 88 du jeu.
+
+Sans les leçons, le gain de l'arbitrage est aussi de deux niveaux, de 4/6 en 165 gestes à 6/6 en 152. L'interaction sur le nombre de jeux et de niveaux est donc nulle sur cette vue. À score complet, les leçons économisent 39 gestes. Le gain de deux niveaux grâce à l'arbitrage s'accompagne de 11 gestes de moins dans la condition enseignée. Les trois retraits individuels de la condition de succès antérieur, du contrôle de l'observation et de la pondération de confiance ne changent pas les 113 gestes enseignés. Cette expérience montre l'effet du supplément de score, sans démontrer la nécessité de chacune de ses précautions. L'essai a guidé le développement. Il ne constitue pas une nouvelle victoire native.
