@@ -14,11 +14,11 @@ import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
   const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?$/.test(cut))throw Error('Unknown ablation');
+  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?$/.test(cut))throw Error('Unknown ablation');
   if(!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward','factoredspace'].includes(name))
     throw Error('Unknown experiment');
-  return {spatial:name==='factoredspace',noWalk:cut.includes('walk'),noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
+  return {spatial:name==='factoredspace',noBlend:cut.includes('blend'),noJoint:cut.includes('joint'),noWalk:cut.includes('walk'),noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
     silent:name==='factoredsilent',noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
 }
 export function agent(options,examples=[]){

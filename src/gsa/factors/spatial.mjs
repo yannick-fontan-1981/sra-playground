@@ -1,7 +1,7 @@
 // Consequences in a common reference frame. The evidence for directing a
 // question at a location is distinct from evidence of a useful answer.
 import {sites,evaluate} from './site-roles.mjs';
-import {travel,chart,possibilities,destinations,arrival,revise} from './transport.mjs';
+import {travel,chart,possibilities,destinations,arrival,revise,completionReading} from './transport.mjs';
 import {contains} from './scene.mjs';
 
 export function still(x,scene,next){
@@ -37,7 +37,7 @@ export class Spatial{
     if(!grouped.length)return;
     if(!options.noWalk&&!options.noPlan){
       for(const area of grouped)for(const h of possibilities(this.memory,area)){
-        for(const p of destinations(this.memory,this.page,h,left)){
+        for(const p of destinations(this.memory,this.page,h,left,options)){
           p.field.scene=scene;
           plans.push(p);
         }
@@ -55,8 +55,12 @@ export class Spatial{
         // effects and let repeated local trials take precedence.
         const weight=trust/(1+(feedback?.miss??0));
         const interest=(b.point-.5)+.5*(b.shift-.5);
-        plan.utility+=weight*interest;
-        plan.field={area,cell,scene,receipt:{site:cell.p,belief:b,weight}};
+        // A possible change is not a reason to override a more plausible
+        // recipient. Do not count weak spatial views as negative votes.
+        const gain=options.noBlend?weight*interest:
+          b.point>plan.terms[0].ranks.addressed?weight*Math.max(0,interest):0;
+        plan.utility+=gain;
+        plan.field={area,cell,scene,receipt:{site:cell.p,belief:b,weight,gain}};
       }
     }
   }
@@ -69,6 +73,15 @@ export class Spatial{
       const {x}=plan.field.offer;
       graph.echo(graph.link('o'+x.t.i,'translation','o'+cell.t.i),[{commonOffsets:receipt.shape}]);
       ask('arrival',x.t,cell.source,'another receiver or a different destination',n=>arrival(plan.field,n));
+      for(const [i,r] of plan.field.obligations.entries()){
+        const needed=r.sources.includes(cell);
+        const group=graph.node('related/'+i,'population',{count:r.sources.length});
+        for(const source of r.sources)graph.link('o'+source.t.i,'member',group);
+        const target=graph.node('dependent/'+i,'display',{bounds:r.landmark.t.bbox});
+        graph.echo(graph.link(group,'marginalQuota',target),[{jointHue:r.hue,priorHue:r.was}]);
+        if(needed)ask('completion',r.landmark.t,r.sources.length===1,
+          'one contact suffices, or matching marks are unrelated',n=>completionReading(r,n));
+      }
     }
     if(receipt.belief&&Math.abs(receipt.belief.shift-.5)>=.1){
       ask('site-change',cell.t,receipt.belief.shift>.5,link.alternative,

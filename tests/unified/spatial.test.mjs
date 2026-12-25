@@ -76,3 +76,55 @@ test('folded site lessons cannot include coordinates, roster or choices',async()
   assert.throws(()=>checkSites({point:{yes:3,no:1,belief:.3,at:[2,5]}}));
   assert.throws(()=>checkSites({policy:{yes:3,no:1,belief:.3}}));
 });
+import {requirements,completionReading} from '../../src/gsa/factors/transport.mjs';
+import {apply,assemble,complete,contract,fluents,permits} from '../../src/gsa/factors/completion.mjs';
+
+test('reachability depends on the joint state even at a previously visited position',()=>{
+  const names=fluents(),laws=new Map();
+  complete(names,laws,[1,3],4);
+  const gate=names.bit('access');
+  contract(laws,2).effects.push({flip:gate});
+  contract(laws,3).require=gate;
+  const options=[-1,1].map(d=>({command:d,edge:({at})=>{
+    const to=at+d;
+    if(to>=0&&to<5)return {to};
+  }}));
+  const run=remaining=>assemble({start:2,options,laws,remaining,
+    goals:[{at:4,worth:()=>1,charge:n=>n}]});
+  assert.equal(run(3).paths.length,0);
+  assert.deepEqual(run(4).paths[0].path.map(t=>t.command),[-1,1,1,1]);
+  assert(!permits(0n,{any:gate}));
+  assert(permits(apply(0n,{set:gate}),{any:gate}));
+  assert(!permits(gate,{exclude:gate}));
+});
+
+function dependents(p=[4,4],processed=0,ready=false){
+  const s=world([1,1],p),rows=s.rows.map(r=>r.slice());
+  for(const [u,v] of [[3,3],[5,5]].slice(processed)){
+    for(let k=2;k<=3;k++)rows[1+6*v+k].fill(10,3+6*u,5+6*u);
+  }
+  if(!ready)rows[51][51]=10;
+  return scan(rows);
+}
+test('the completion hypothesis can be refuted by early activation',()=>{
+  const memory=travel(),past=sites(world([1,1]))[0].get([8,8]);
+  revise(memory,chart(),{cell:past,terminal:true},undefined,true);
+  const area=sites(dependents())[0];
+  for(const x of area.cells)x.belief=evaluate(undefined,x);
+  const h=possibilities(memory,area).find(a=>key(a.x.p)==='4,4');
+  const page=chart(),[r]=requirements(memory,h,page);
+  assert.equal(r.sources.length,2);
+  const paths=destinations(memory,page,h,12);
+  const plan=paths.find(a=>a.route.at(-1).join()===r.landmark.source.join());
+  assert(plan&&r.sources.every(x=>plan.route.includes(x.source)));
+  const early=dependents([3,3],1,true),expected=dependents([3,3],1);
+  assert.equal(completionReading(r,expected),false);
+  assert.equal(completionReading(r,early),true);
+  const field={offer:h,area,cell:area.get([3,3]),obligations:[r]};
+  assert(revise(memory,page,field,expected,false).arrived);
+  assert.equal(page.contradictions.size,0);
+  assert(revise(memory,page,field,early,false).arrived);
+  assert.equal(page.contradictions.size,1);
+  assert(!requirements(memory,h,page).length);
+  assert.equal(requirements(memory,h,chart()).length,1);
+});
