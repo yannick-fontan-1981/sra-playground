@@ -34,7 +34,7 @@ function infer(probe,r){
   const mask=signal(r,t,choices),guards=[];
   const prior=estimate(probe.lesson,mask,guards);
   return {tag:probe.selected.tag,h,k,contact:t.tag,goal:goal.map(id),initial:r.m,
-    n:t.count,applies:fingerprint(r.m,t),ref:r.ref,comparison:{mask,guards,prior}};
+    n:t.count,applies:fingerprint(r.m,t),ref:r.ref,identity:probe.selected.identity,comparison:{mask,guards,prior}};
 }
 // Keep only local material samples until the distribution is known.
 // Full maps are never retained in the motion log.
@@ -81,13 +81,14 @@ function prove(a,path){
     ...a.requirement&&{conditions:changes(a,path)},
     ...a.contract.entry&&{entry:a.contract.entry,relays:path.map(t=>t.edge.partners)},
     witness:[a.contract.tag,a.contract.contact],trigger:a.contract.ref,pattern:a.contract.contact?[a.contract.h,a.contract.k]:null,
+    ...a.contract.identity&&{identity:a.contract.identity},
     stride:a.m.stride,phase:a.m.phase,recalled:!!a.contract.recalled,comparison:a.contract.comparison,
     future:path.map(({edge:{state}})=>positions(a,state.actor,state.items))};
 }
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 export class Companions extends MotionEvents{
-  constructor(options={},continuity={},lesson,entry){
-    super();
+  constructor(options={},continuity={},lesson,entry,identity){
+    super(identity);
     this.options=options;this.continuity=continuity;this.lesson=lesson;
     this.entry=options.entryEnabled?entry:undefined;
     this.vacant=new Set();this.free=new Set();this.samplesOfGround=[];

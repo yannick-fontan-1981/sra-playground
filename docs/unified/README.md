@@ -5124,3 +5124,27 @@ Les [33 expériences](evidence/U119d-donors.json.gz) de `197415f25` sur SS02 liv
 Les 25 parcours gagnants empruntent exactement la même suite de gestes que dans la condition à une seule leçon de U118c. L'indice de confiance initial de la destination varie entre 0,612 et 0,806. Les huit parcours en échec suivent eux aussi une même trajectoire. Il y a donc deux comportements distincts. Ces répétitions mesurent la robustesse au retrait de sources sur un seul univers.
 
 **Apport de LS20.** La démonstration comporte trois réapparitions suivies d'un franchissement et une sans franchissement. La retirer modifie l'arbre et fait passer l'indice de 0,735 à 0,806. La commande reste inchangée. Sa présence dans la formation est établie. Sa nécessité individuelle pour terminer SS02 est réfutée dans cette comparaison. Le changement de comportement entre un et deux donneurs s'interprète avec le seuil de réplication de U119c. Il ne prouve pas que deux démonstrations soient suffisantes en général.
+
+### U120b · Quelle partie d'un objet conserver comme repère ?
+
+**Deux représentations en concurrence.** Un déplacement peut transporter à la fois une silhouette et le dessin du sol autour d'elle. Quand le mobile passe sur une marque, le dessin du sol peut disparaître alors que le mobile est toujours là. La [comparaison](../../src/gsa/factors/tracking.mjs) porte sur les parties qui suivent le même mouvement et dont le motif n'apparaît qu'à un emplacement. Le premier candidat est la partie de plus grande surface. Le second maximise le produit de sa surface et de la fraction des pixels de sa couleur qui appartiennent à cette partie. La [mesure](../../src/gsa/factors/marks.mjs) était déjà employée pour proposer un acteur et identifier une destination. Elle est désormais commune aux trois usages.
+
+**Ce qui est appris.** Les deux représentations ont été proposées pendant le développement. Le [programme de formation](../../scripts/unified/teach-tracking.mjs) détermine à laquelle se fier au moyen des gestes suivants des professeurs. Après une première translation, le mouvement suivant peut laisser le repère en place ou le déplacer d'un pas. S'il apparaît à un seul des deux emplacements, son identité reste exploitable pour cette distinction. Les deux candidats sont soumis exactement à la même expérience. Un repère peut être retrouvé par accident. L'épreuve ne garantit pas l'identité physique du mobile.
+
+Le [relevé](evidence/U120-tracking.json.gz) trouve 712 désaccords dans vingt jeux. Les deux candidats ne peuvent être départagés par le retour suivant que dans 49 cas. Les [arbres](evidence/U120-identity.json.gz) donnent un poids égal aux donneurs disposant de contrastes, au nombre de 2, 5, 7, 7 et 7 après exclusion. Ils préfèrent tous la seconde méthode. La préférence est vérifiable et réversible. En inversant les résultats des confrontations on apprend la préférence opposée. En leur absence, le contrôle reprend la première méthode.
+
+| Jeu tenu à l'écart | Comparaisons | Repère précédent retrouvé | Repère choisi retrouvé |
+|---|---:|---:|---:|
+| BP35 | 52 | 40 | 50 |
+| CN04 | 1 | 1 | 0 |
+| FOGW | 31 | 18 | 26 |
+| RE86 | 334 | 292 | 309 |
+| SK48 | 15 | 12 | 13 |
+| FUIT | 19 | 14 | 19 |
+| VOIS | 14 | 11 | 14 |
+| Treize autres jeux | 246 | 219 | 219 |
+| Ensemble | 712 | 607 | 650 |
+
+Le gain net de 43 lectures comprend 46 gains et trois pertes. Les apparitions d'un même repère pendant une partie restent corrélées. La [leçon](../../tests/unified/tracking.test.mjs) remplace un choix de représentation à l'intérieur du raisonnement existant. Elle ne fournit ni commande, ni destination, ni solution.
+
+**Protocole de qualification.** Reprendre les vingt tirages de U119 comme développement, puis tirer vingt nouvelles graines après gel en excluant les précédentes et 0 à 2. Les quatre bras conservent le simulateur. On croise les 23 familles antérieures et la nouvelle préférence. Le gain principal est la différence entre l'ensemble et le même élève sans la nouvelle préférence. La comparaison de la leçon seule à l'ensemble permet de tester les interférences. Reprendre aussi les 138 jeux natifs en conservant les budgets antérieurs. Le découpage de U120a reste désactivé.

@@ -1,6 +1,7 @@
 // The same observation method runs on demonstrations and fresh streams.
 // Coordinate pairs refer to the direction of the command. The first is
 // the signed axial distance, the second the signed lateral distance.
+import {address} from './tracking.mjs';
 import {unit,move,at,vector} from './scene.mjs';
 import {identify,correspond,unique,id} from './marks.mjs';
 import {encode,predict,checkTree} from './induction.mjs';
@@ -10,15 +11,6 @@ export const offset=([x,y],[u,v])=>[u*x-v*y||0,u*y+v*x||0];
 const area=cell=>cell.lines.length**2;
 const covers=(t,p)=>t.p[0]===p[0]&&t.p[1]===p[1];
 
-function address(z){
-  // Favour the parts that move with their carrier and are not present
-  // on another carrier (e.g. a coverage marker or the ground).
-  const map=z.m;
-  const list=z.labels.map(k=>z.a.fragments.find(t=>t.tag===k))
-    .filter(t=>map.signs.get(t.tag).length===1)
-    .sort((a,b)=>b.n-a.n);
-  return list[0]?.tag;
-}
 function relations(j,r,c){
   const a=unique(r.m,j),b=unique(r.q,j);
   if(!a||!b||!covers(b,at(a.p,unit[c.d])))return [];
@@ -38,7 +30,8 @@ function relations(j,r,c){
 }
 
 export class MotionEvents{
-  constructor(){
+  constructor(identity){
+    this.identity=identity;
     this.samples=[];
     this.hypotheses=new Map();
     this.turn=0;
@@ -49,11 +42,13 @@ export class MotionEvents{
     let testimony=[];
     if(!this.selected){
       for(const a of identify(s,n,c)){
-        const tag=address(a);
-        if(!tag)continue;
+        const choice=address(a,this.identity);
+        if(!choice)continue;
+        const {tag,comparison}=choice;
         const code=a.d+'@'+a.m.phase+'@'+tag;
         const w=this.hypotheses.get(code)??{d:a.d,phase:a.m.phase,tag,code,support:0,score:0};
         if(w.turn===at)continue;
+        if(comparison&&!w.identity)w.identity={ref,...comparison};
         w.score+=a.confidence;w.support++;w.turn=at;
         this.hypotheses.set(code,w);
         testimony.push(w);

@@ -72,6 +72,9 @@ export function correspond(s,n,c,d,phase){
   }
   return {m,q,fields};
 }
+// Common evidence for a part occupying n of the total pixels of its
+// colour. Large parts are useful when their colour is also local.
+export const specificity=(n,total)=>n*n/total;
 export function identify(s,n,c){
   const voted=pitches(s,n,c);
   if(!voted.length)return [];
@@ -86,14 +89,14 @@ export function identify(s,n,c){
     for(const t of witnesses){
       const a=t.before[0],z=votes.get(a)??{score:0,a,b:t.after[0],labels:[]};
       const pigment=Number(t.tag.split('/')[0]);
-      z.score+=t.n*t.n/ink.get(pigment);
+      z.score+=specificity(t.n,ink.get(pigment));
       z.labels.push(t.tag);
       votes.set(a,z);
     }
     for(let t of votes.values()){
       const confidence=t.score*(1+Number(r.m.estimates.every(e=>e.margin>0)));
       if(t.score<=1)continue;
-      out.push({...t,confidence,d,v,...r});
+      out.push({...t,confidence,d,v,ink,...r});
     }
   }
   return out.sort((a,b)=>b.confidence-a.confidence||b.v-a.v||a.d-b.d);
@@ -109,7 +112,7 @@ export function signature(m,tiles){
  });
  const score=t=>{
    let area=0;for(let x of m.cells)for(let f of x.fragments)if(f.tone===t.tone)area+=f.n;
-   return t.n*t.n/area;
+   return specificity(t.n,area);
  };
  return candidates.sort((a,b)=>score(b)-score(a))[0]?.tag;
 }

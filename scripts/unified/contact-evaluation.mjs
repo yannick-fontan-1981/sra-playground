@@ -12,6 +12,18 @@ const expected={ahead:[[1,0],[2,0]],behind:[[-1,0],[0,0]],flank:[[0,-1],[1,-1]]}
 const dataset=()=>digest(['contact-scenes','contact-evaluation','novel-evaluation'].map(
   n=>readFileSync('scripts/unified/'+n+'.mjs','utf8').replaceAll('\r\n','\n')));
 export async function variants(edition='conditions'){
+  if(edition==='identity'){
+    // The controller always has the simulator. Intervene on the old
+    // packet and the new identity lesson independently.
+    const names=['neutralallat','neutralonlyidentityat','neutralexceptidentityat',''];
+    const result=await Promise.all(names.map(async(prefix,i)=>{
+      const pilot=await prepare('factored'+prefix+'tracking');
+      return {...pilot,joint:true,learned:!!(i%2),identity:i>=2};
+    }));
+    assert.equal(new Set(result.map(t=>t.memory)).size,4);
+    assert.equal(new Set(result.map(t=>t.settings)).size,1);
+    return result;
+  }
   const result=[];
   for(const joint of [false,true])for(const learned of [false,true]){
     const name=learned?'factored'+edition:'factoredneutralallat'+edition;
@@ -160,9 +172,16 @@ export function summarize(samples){
 
 export function verify(data){
   assert.equal(data.budget,budget);
-  assert.deepEqual(data.pilots.map(p=>[p.joint,p.learned]),[[false,false],[false,true],[true,false],[true,true]]);
-  for(const i of [0,1])assert.equal(data.pilots[i].memory,data.pilots[i+2].memory);
-  for(const i of [0,2])assert.equal(data.pilots[i].settings,data.pilots[i+1].settings);
+  const treatment=data.pilots[0].identity!=null?'identity':'joint';
+  assert.deepEqual(data.pilots.map(p=>[p[treatment],p.learned]),[[false,false],[false,true],[true,false],[true,true]]);
+  if(treatment==='identity'){
+    assert(data.pilots.every(p=>p.joint));
+    assert.equal(new Set(data.pilots.map(t=>t.settings)).size,1);
+    assert.equal(new Set(data.pilots.map(t=>t.memory)).size,4);
+  }else{
+    for(const i of [0,1])assert.equal(data.pilots[i].memory,data.pilots[i+2].memory);
+    for(const i of [0,2])assert.equal(data.pilots[i].settings,data.pilots[i+1].settings);
+  }
   for(const s of data.samples){
     const scene=compose(s.seed);
     assert.equal(s.design,digest(scene));
