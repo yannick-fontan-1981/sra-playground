@@ -4209,3 +4209,22 @@ Le [contrôle des équations](evidence/U106-base-series.json.gz) retrouve 175 in
 Sur les deux seuls jeux gagnés, [rotation et recoloration](evidence/U106v-combined-results.json.gz), [transposition](evidence/U106v-transpose-results.json.gz), [autre diagonale](evidence/U106v-anti-results.json.gz), [miroir](evidence/U106v-mirror-results.json.gz), [palette](evidence/U106v-palette-results.json.gz) et [décalage des couleurs](evidence/U106v-shift-results.json.gz) conservent les douze niveaux. Toutes les clôtures sont prévues. Deux effets intermédiaires sur 951 divergent, un avec la transformation combinée et un en miroir. Les fichiers frères `-series.json.gz` conservent le détail des contrôles. Ces vues dépendent des mêmes deux jeux.
 
 Pour les 28 608 affirmations de U106 assorties d'une probabilité et d'un verdict, la [révision chronologique](evidence/U106-base-calibration.json.gz) de U107, à parcours fixé, fait passer l'erreur quadratique de 0,23547 à 0,15726. Elle la réduit dans 109 jeux, l'augmente dans 29. Sur les 14 328 extrapolations, le bilan est favorable en moyenne (0,20744 à 0,15884), défavorable au décompte des jeux (60 contre 72). Le contrôle exécuté en direct doit retrouver ces estimations avant décision.
+
+### U104e et U105e · Épreuves supplémentaires sur les 50 professeurs
+
+L'[expérience](../../scripts/unified/independent-probes.mjs) choisit une action alternative dans la scène en cours avant de connaître la réponse. Le choix évite le geste démontré et le geste précédent et cherche une intervention de même famille. Parmi les objets pointables, il donne priorité à ceux qui partagent le plus de propriétés avec le destinataire du clic démontré. Cette expérience porte sur les mêmes ouvertures que les démonstrations. L'indépendance concerne le choix de la nouvelle action par rapport au futur et aux sondes de formation.
+
+Les [coûts par jeu](evidence/U104-costs.json.gz) comptent 8 444 gestes du parcours témoin, 7 766 interventions alternatives et 7 766 annulations réussies, soit 23 976 gestes. Pour chacune, l'empreinte de l'état public juste avant l'intervention est retrouvée. Chaque parcours atteint à nouveau sa dernière empreinte attendue. Aucune reconstruction et aucune réinitialisation supplémentaire. Le stock de leçons reste inchangé.
+
+Le [contrôle U104](evidence/U104-independent.json.gz) dispose de 7 689 paires différentes et lisibles. Sur les 36 898 propriétés qui changent de verdict entre les deux choix, le modèle corrigé désigne la bonne action dans 66,56 % des cas, contre 50,08 % auparavant. Une égalité vaut un demi-point. Le résultat reste à 64,97 % si l'on exige deux effets visibles, mais descend à 50,85 % pour les 2 181 différences issues des 894 paires actives de clics indiscernables par le vocabulaire de sélection. Identifier l'effet le plus probable ne permet pas de conclure à son utilité.
+
+Le [contrôle U105](evidence/U105-locality.json.gz) retrouve 1 003 essais exploitables de portée sur 21 jeux. L'erreur quadratique agrégée de la combinaison des indices passe de 0,15074 pour les observations locales seules à 0,11760. Avec un poids égal par jeu elle passe de 0,18086 à 0,15296. La portée reste une propriété d'effet. On ne lui attribue aucune progression autonome.
+
+Reproduction depuis le dossier des observations de U60, désigné ici par `<dossier>`. La sélection des leçons de [panel](../../scripts/unified/panel.mjs) évite désormais d'attendre le module de formation U104 pendant que ce dernier charge son propre précurseur.
+
+```text
+node scripts/unified/independent-probes.mjs <dossier>
+node scripts/unified/independent-probes.mjs <dossier> audit docs/unified/evidence/U104-costs.json.gz
+node scripts/unified/teach-discrimination.mjs <dossier> independent
+node scripts/unified/teach-locality.mjs <dossier> holdout
+```

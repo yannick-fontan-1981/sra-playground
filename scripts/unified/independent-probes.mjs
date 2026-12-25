@@ -112,9 +112,22 @@ export async function probe(folder,m,make=dispatcher){
     return result;
   }finally{host.close()}
 }
+export function audit(folder){
+  const out=mentors.map(m=>{
+    const {proof,rows,attempted,paid,reset,repeated,rebuild,undo}=independent(folder,m);
+    return {code:m.code,proof,n:rows.length,attempted,paid,reset,repeated,rebuild,undo};
+  });
+  const totals={};
+  for(const k of ['n','attempted','paid','reset','repeated','rebuild','undo'])totals[k]=out.reduce((n,t)=>n+t[k],0);
+  return {records:out,hash:digest(out),totals};
+}
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [folder,id=0,size=1]=process.argv.slice(2);
-  for(const [j,m]of mentors.entries())if(j%Number(size)===Number(id)){
+  if(id==='audit'){
+    const report=audit(folder);
+    if(process.argv[4])save(process.argv[4],report);
+    console.log(report.hash,report.totals);
+  }else for(const [j,m]of mentors.entries())if(j%Number(size)===Number(id)){
     try{
       const x=await probe(folder,m);
       console.log(m.code,x.rows.length,x.paid,x.rebuild);

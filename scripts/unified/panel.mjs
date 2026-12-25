@@ -240,7 +240,8 @@ export async function trainingPacket(policy,code) {
     const {contactFor}=await import('./teach-comparisons.mjs');
     const {scopeFor}=await import('./teach-locality.mjs');
     const {credenceFor}=await import('./teach-series.mjs');
-    const {discriminationFor}=await import('./teach-discrimination.mjs');
+    // A teacher may request its own precursor without awaiting its active module.
+    const {discriminationFor}=discriminates(name)?await import('./teach-discrimination.mjs'):{};
     const source=repetitionSource(name);
     const {conditionsFor}=await import('./teach-conditions.mjs');
     return [{...base!=='factoredverbs'&&{roles:priorFor(code)},
