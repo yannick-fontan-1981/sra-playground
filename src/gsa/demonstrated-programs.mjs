@@ -79,9 +79,11 @@ export class DemonstratedPrograms extends Investigation{
     r.forecast=forecast;
     claims.push({...principle(m),relation:'ordered-body-effects',expect:forecast.series.map(pose),onCredit:true,
       prior:this.experience.get('operators/'+m.bank[0].length),
-      read:v=>v?.z?.series.map(pose),rival:'the same words have different effects in the real arena'},
+      read:v=>v?.z?.unclear.length?undefined:v?.z?.series.map(pose),rival:'the same words have different effects in the real arena'},
       {...principle(m),relation:'typed-arrival',expect:forecast.won,onCredit:true,read:(_,n,w)=>w,
         rival:'the first contact or a matching position alone is enough'});
+    if(forecast.fragments.length)claims.push({...scale,relation:'clipped-moving-surface',expect:forecast.fragments,
+      read:v=>v?.z?.fragments,onCredit:true,rival:'a body stops entirely at the edge or disappears in one piece'});
     if(!forecast.won)claims.push({...principle(m),relation:'new-origin',expect:pose(forecast.next),
       read:v=>v?.s&&pose(v.s),rival:'any last pose persists or every run restores the very first origin'});
     if(m.beams.length){

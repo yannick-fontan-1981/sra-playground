@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49ai.** 35 jeux sur 50 et 237 niveaux sur 330 qualifiés individuellement. Poursuivre les 15 succès historiques par HANO, terminer les interventions sur TN36 puis comparer à version constante.
+**Reprise U49ah2.** 35 jeux sur 50 et 237 niveaux sur 330. Les contre-épreuves des programmes sont terminées. Intégrer HANO et continuer par FT09.
 
 ## Où s'arrête le programme initial
 
@@ -2486,3 +2486,9 @@ Le [raisonnement HOLE](distillation/cases/HOLE.json) demande de conserver l’id
 Le [premier contrôle](evidence/U49ai-alternatives.json.gz) compte six réfutations visibles du remplissage uniforme. En exploitant aussi le crédit officiel, le dernier geste de la quatrième scène en apporte une septième sans rendre son masque final lisible. La restriction du parcours à une seule classe est contredite quatre fois. Sur [270 interventions avec retour vérifié](evidence/U49ai-bridges.json.gz), ces deux explications échouent respectivement 153 et 94 fois. La propagation suivie du filtrage concorde dans les 270 cas. Les deux campagnes reprennent les mêmes branches.
 
 Les [pilotes](evidence/U49ai-pigments.json.gz) conservent 6/6. Le témoin historique actif termine en 76 gestes, dont 27 sur la dernière scène. Le nouveau pilote utilise 70 gestes sur chacune des trois vues, soit 5, 6, 10, 9, 19 et 21 gestes. Les 286 gestes ont été rejoués. Le natif actif prend 7,09 s de processeur contre 19,55 s et confirme 307 prévisions, avec 20 lectures censurées. Sans emprunt mais avec le nouvel ordonnancement, la campagne directe en exige 73. Les trois gestes supplémentaires économisés proviennent de deux coques provisoirement recolorées, dont le coût de réparation est inclus. Le calcul compare les ordres de lots et un nombre borné d’emprunts. Il ne certifie pas le minimum global.
+
+## U49ah2 · Que devient le programme après un choc ?
+
+Sur [255 substitutions](evidence/U49ah-alternatives.json.gz), la première physique se trompe sur 136 séries, une reprise et une victoire. Les essais utilisent 1 078 annulations et une reconstruction. L’erreur principale est de confondre une instruction bloquée avec une interruption du programme. Le refus d’un déplacement ou d’une transformation peut coûter du temps sans effacer les effets suivants. Un mot déjà en place et bloqué peut même économiser l’écriture d’une attente. Autre distinction, sortir du champ permet de revenir, tandis que le passage sur un faisceau actif, émetteurs compris, interrompt la trajectoire observable.
+
+La [nouvelle physique](evidence/U49ah-contact.json.gz) conserve le parcours. Le [contrôle élargi](evidence/U49ah-recheck.json.gz) comprend les mêmes 255 situations et 112 permutations inédites, dont 15 victoires nouvelles parmi les variantes. Les 367 issues et les 351 origines après échec concordent. Une pose reste partielle. Le [dernier contrôle](evidence/U49ah-fragments.json.gz) sur ces mêmes 367 lancements vérifie aussi les 28 pixels visibles du fragment. La pose complète correspondante reste censurée. Les 366 autres séries de projections concordent, avec 12 réapparitions après une absence. La reconstruction expérimentale vérifie l’image et la progression avant de poursuivre. Les [quatre parcours rejoués](evidence/U49ah-clipping.json.gz) gardent leurs empreintes et leurs résultats. Les programmes délibérément écartés ne sont jamais fournis au pilote.

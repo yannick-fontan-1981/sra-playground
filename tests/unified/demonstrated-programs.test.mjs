@@ -55,15 +55,17 @@ test('stage search accounts for retention of every editable stroke',()=>{
 });
 test('time passes even under an identity operator',()=>{
   const m=scene();
-  m.beams=[{x:4,y:0,w:4,h:4}];m.clock=[[false],[true]];
-  assert.equal(predict(m,m.s,['01','01']).next.x,8);
+  m.book.set('01',{effect:{kind:'translate',dx:0,dy:1}});
+  m.pads=[{x:4,y:8}];m.s.x=4;
+  m.beams=[{x:4,y:4,w:4,h:4}];m.clock=[[false],[true]];
+  assert.equal(predict(m,m.s,['01','01']).next.y,8);
   assert.equal(predict(m,m.s,['00','01']).series.at(-1),undefined);
   assert.equal(predict(m,m.s,['01','00']).series.at(-1),undefined);
 });
 test('a valid anchor alone cannot authorize enlargement or delivery',()=>{
   const m=scene();
   m.blocks=[{x:4,y:4}];
-  assert.equal(advance(m,m.s,{kind:'resize',dn:1},0),undefined);
+  assert.deepEqual(advance(m,m.s,{kind:'resize',dn:1},0),m.s);
   m.goal={...m.goal,x:8,ink:1};
   assert.equal(predict(m,m.s,['01','01']).won,false);
 });
@@ -75,4 +77,36 @@ test('image reassociation works without a proposed trajectory',()=>{
   for(let j=0;j<s.n;j++)for(let i=0;i<s.n;i++)if(shape(s.n,s.d,i,j))g[s.y+j][s.x+i]=s.ink;
   assert.deepEqual(readBody(m,g),s);
   assert.equal(readBody(m,m.under),undefined);
+});
+test('a blocked instruction consumes time without erasing subsequent effects',()=>{
+  const m=scene();
+  m.book.set('10',{effect:{kind:'translate',dx:0,dy:1}});
+  m.blocks.push({x:4,y:0});
+  const z=predict(m,m.s,['01','10','01']);
+  assert.deepEqual(z.series.map(t=>[t.x,t.y]),[[0,0],[0,4],[4,4]]);
+});
+test('a body that leaves the observation rectangle can return',()=>{
+  const m=scene();
+  m.book.set('11',{effect:{kind:'translate',dx:-1,dy:0}});
+  const z=predict(m,m.s,['11','01','01']);
+  assert.equal(z.series[0],undefined);
+  assert.deepEqual(z.series[1],m.s);
+  assert.equal(z.series[2].x,4);
+});
+test('a preexisting blocked instruction can be cheaper than inserting an idle operator',()=>{
+  const m=scene();
+  m.book.set('11',{effect:{kind:'translate',dx:0,dy:1}});
+  m.blocks.push({x:0,y:4});
+  m.words=['11','01'];m.goal.x=4;
+  assert.equal(compose(m,1).cost,1);
+});
+test('a clipped surface is testable even when its complete pose is not visible',()=>{
+  const m=scene();
+  m.s.n=8;m.s.d=2;
+  m.book.set('11',{effect:{kind:'translate',dx:-1,dy:0}});
+  const z=predict(m,m.s,['11','11','01','01']);
+  assert.deepEqual(z.fragments.map(([i,p])=>[i,p.length]),[[0,28],[2,28]]);
+  assert.ok(z.fragments[0][1].every(([x])=>x>=0&&x<4));
+  assert.equal(z.series[0],undefined);
+  assert.deepEqual(z.series[3],m.s);
 });

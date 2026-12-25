@@ -10,11 +10,12 @@ import {DemonstratedPrograms} from '../../src/gsa/demonstrated-programs.mjs';
 import {examine,readBody,pose} from '../../src/gsa/instruction-effects.mjs';
 import {words} from '../../src/gsa/instruction-panel.mjs';
 import {predict,edits} from '../../src/gsa/instruction-search.mjs';
-const [code,file]=process.argv.slice(2);
+const [code,file,mode]=process.argv.slice(2);
+const extended=mode==='extended';
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const g=baseline.find(t=>t.code===code),budgets=game.get(code).budgets;
 const h=dispatcher(g.seed),lab=new DemonstratedPrograms(new Knowledge());
-const load=()=>h.send({type:'load',code,level:1});
+const load=(level=1)=>h.send({type:'load',code,level});
 const go=c=>h.send({type:'action',actionId:6,data:c.data});
 const history=[],trials=[],path=[];
 let undo=0,rebuilt=0,ref=0;
@@ -27,16 +28,24 @@ function* alternatives(m){
     yield m.words.with(i,w);
   }
   for(const word of m.book.keys())if(!m.words.every(w=>w===word))yield m.words.map(()=>word);
+  if(extended){
+    // Change the temporal order without changing the available effects.
+    for(let i=0;i<m.words.length;i++)for(let j=i+1;j<m.words.length;j++){
+      if(m.words[i]!==m.words[j])yield m.words.with(i,m.words[j]).with(j,m.words[i]);
+    }
+    for(let k=1;k<m.words.length;k++)yield m.words.slice(k).concat(m.words.slice(0,k));
+  }
 }
 try{
   let r=await load();
   for(let l=1;l<=g.levels;l++){
     lab.boundary();
+    const offset=history.length;
     let b=board(r,budgets[l-1]),won=false;
     while(b.left>0){
       const chosen=lab.propose(b);
       assert(chosen);
-      const m=lab.world,action=chosen.command,seen=new Set();
+      const m=lab.world,action=chosen.command,seen=new Set([m.words.join()]);
       if(m.plan&&eq(action,click(m.point(m.launch))))for(const program of alternatives(m)){
         const key=program.join();
         if(seen.has(key))continue;
@@ -54,15 +63,24 @@ try{
         const z=examine(clone,r.frames);
         const returned=credit?null:pose(readBody(clone,r.frame));
         const actual=z?.series.map(pose),planned=expected.series.map(pose);
-        const matches=[credit===expected.won,z?eq(actual,planned):null,
-          credit||!returned?null:eq(returned,pose(expected.next)),credit?null:eq(words(m,r.frame),program)];
+        const matches=[credit===expected.won,z&&!z.unclear.length?eq(actual,planned):null,
+          credit||!returned?null:eq(returned,pose(expected.next)),credit?null:eq(words(m,r.frame),program),
+          z?eq(z.fragments,expected.fragments):null];
         trials.push({l,turn:history.length,from:b.o.frame_hash,changed:changes.length,program,start:pose(m.s),
-          planned,actual,returned,predicted:pose(expected.next),credit,win:expected.won,times:z?.times,matches});
+          planned,actual,returned,predicted:pose(expected.next),credit,win:expected.won,times:z?.times,unclear:z?.unclear,visible:z?.fragments,clipped:expected.fragments,matches});
         let back=0;
-        if(!credit)while(r.canUndo&&back<changes.length+1){r=await h.send({type:'undo'});back++}
-        if(r.levelsCompleted!==b.o.levels_completed||digest(r.frame)!==b.o.frame_hash){
-          r=await load();
-          for(const c of history)r=await go(c);
+        if(!extended&&!credit)while(r.canUndo&&back<changes.length+1){r=await h.send({type:'undo'});back++}
+        if(extended||r.levelsCompleted!==b.o.levels_completed||digest(r.frame)!==b.o.frame_hash){
+          // Reconstruct the experimental fork within its scene only if
+          // the public image and progress match the continuous prefix.
+          if(extended){
+            r=await load(l);
+            for(const c of history.slice(offset))r=await go(c);
+          }
+          if(!extended||r.levelsCompleted!==b.o.levels_completed||digest(r.frame)!==b.o.frame_hash){
+            r=await load();
+            for(const c of history)r=await go(c);
+          }
           assert.equal(r.levelsCompleted,b.o.levels_completed);
           assert.equal(digest(r.frame),b.o.frame_hash);
           rebuilt++;
@@ -85,4 +103,4 @@ try{
 save(file,{code,autonomous:false,undo,rebuilt,path,trials});
 console.log(path.length,trials.length,undo,rebuilt);
 for(const [l,v] of Object.entries(Object.groupBy(trials,t=>t.l)))
-  console.log(l,v.length,v.filter(t=>!t.actual).length,[0,1,2,3].map(i=>v.filter(t=>t.matches[i]===false).length));
+  console.log(l,v.length,v.filter(t=>!t.actual).length,[0,1,2,3,4].map(i=>v.filter(t=>t.matches[i]===false).length));

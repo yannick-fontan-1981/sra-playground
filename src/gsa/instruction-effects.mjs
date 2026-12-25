@@ -7,17 +7,21 @@ export const stamp=s=>pose(s)?.join();
 const contains=(s,i,j)=>i>=s.x&&i<s.x+s.n&&j>=s.y&&j<s.y+s.n;
 const test=(m,o)=>m.beams.map(t=>cut(o,t).flat().filter(c=>t.inks.includes(c)).length>=t.w);
 
-export function readBody(m,g){
+function additions(m,g){
   // Find the additions with respect to the exposed field, independently
   // of which instruction should have produced them. A pad can disappear
   // completely beneath the actor, including inside the cut-out.
-  const {field:f,pitch:p}=m;
+  const {field:f}=m;
   const inks=new Set([m.s.ink,m.goal.ink,...(m.pigments??[])]);
   const adds=[];
   for(let j=f.y;j<f.y+f.h;j++)for(let i=f.x;i<f.x+f.w;i++){
     const v=g[j][i];
     if(v!==m.under[j][i]&&inks.has(v))adds.push([i,j,v]);
   }
+  return adds;
+}
+export function readBody(m,g,adds=additions(m,g)){
+  const {field:f,pitch:p}=m;
   if(!adds.length)return;
   const [a,b,ink]=adds[0];
   if(adds.some(t=>t[2]!==ink))return;
@@ -77,16 +81,19 @@ export function examine(m,film,example=false){
   if(!frames.length)return;
   const code=words(m,frames[0],bank);
   if(!example)uncover(m,frames);
-  const series=[],times=[],columns=[];
+  const series=[],times=[],columns=[],unclear=[],fragments=[];
   const start=read(m,frames[0]);
   for(const g of frames.slice(1)){
     const col=focused(m,g,bank);
     if(col<0)break;
-    columns.push(col);series.push(read(m,g));times.push(test(m,g));
+    const adds=example?undefined:additions(m,g);
+    const body=read(m,g,adds);
+    if(!body&&adds?.length){unclear.push(col);fragments.push([col,adds])}
+    columns.push(col);series.push(body);times.push(test(m,g));
   }
   if(columns.length!==bank.length||columns.some((c,i)=>c!==i))return;
   const pairs=series.map((s,i)=>({word:code[i],effect:difference(i?series[i-1]:start,s,m.pitch)}));
-  return {start,series,code,pairs,columns,times};
+  return {start,series,code,pairs,columns,times,unclear,fragments};
 }
 export function induce(m,trace,source,real=false){
   if(!trace)return;

@@ -1,32 +1,49 @@
 import {samePlace,stamp} from './instruction-effects.mjs';
+import {shape} from './instruction-panel.mjs';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.y<b.y+b.h&&a.x+a.n>b.x&&a.y+a.n>b.y;
-const safe=(m,t)=>t.n>0&&t.x>=m.field.x&&t.y>=m.field.y&&
-  t.x+t.n<=m.field.x+m.field.w&&t.y+t.n<=m.field.y+m.field.h&&
-  !m.blocks.some(b=>overlaps(t,{...b,w:m.pitch,h:m.pitch}));
-export function advance(m,s,e,i){
+const inView=(m,t)=>t&&t.x>=m.field.x&&t.y>=m.field.y&&
+  t.x+t.n<=m.field.x+m.field.w&&t.y+t.n<=m.field.y+m.field.h;
+function effect(m,s,e,i,planning){
   if(!s||!e)return;
-  const t={...s};
+  let t={...s};
   if(e.kind==='translate'){t.x+=e.dx*m.pitch;t.y+=e.dy*m.pitch}
   if(e.kind==='resize')t.n+=e.dn*m.pitch;
   if(e.kind==='turn')t.d=(t.d+e.turn)%4;
   if(e.kind==='paint')t.ink=e.ink;
-  if(!safe(m,t))return;
-  if(m.beams.some((b,j)=>m.clock?.[i]?.[j]&&overlaps(t,b)))return;
+  // A blocked operation spends one time slot. It can be followed by
+  // another effective instruction. Leaving the visible board differs
+  // from contact with a beam: a later word may bring the body back.
+  if(t.n<=0||m.blocks.some(b=>!b.emitter&&overlaps(t,{...b,w:m.pitch,h:m.pitch}))){
+    t=s;
+  }
+  if(m.beams.some((b,j)=>m.clock?.[i]?.[j]&&overlaps(t,{...b,x:b.x-m.pitch,w:b.w+2*m.pitch})))return;
+  // A blocked word can be cheaper than rewriting its bits. Keep it as
+  // an option, but avoid unknown terrain and the far side of an emitter.
+  if(planning&&(!inView(m,t)||m.blocks.some(b=>b.emitter&&overlaps(t,{...b,w:m.pitch,h:m.pitch}))))return;
   return t;
 }
+export function advance(m,s,e,i){return effect(m,s,e,i,true)}
 export function predict(m,start,code){
   let t=start;
-  const series=[];
+  const series=[],fragments=[];
   for(const [i,w] of code.entries()){
     const e=m.book.get(w)?.effect;
     if(!e)return;
-    t=advance(m,t,e,i);
-    series.push(t);
+    t=effect(m,t,e,i,false);
+    series.push(inView(m,t)?t:undefined);
+    if(t&&!inView(m,t)&&overlaps(t,m.field)){
+      // Only the clipped, newly visible pixels are testable.
+      const f=m.field,part=[];
+      for(let y=Math.max(f.y,t.y);y<Math.min(f.y+f.h,t.y+t.n);y++)
+        for(let x=Math.max(f.x,t.x);x<Math.min(f.x+f.w,t.x+t.n);x++)
+          if(shape(t.n,t.d,x-t.x,y-t.y)&&m.under?.[y]?.[x]!==t.ink)part.push([x,y,t.ink]);
+      if(part.length)fragments.push([i,part]);
+    }
   }
   const won=stamp(t)===stamp(m.goal);
   const next=t&&(won||m.pads.some(a=>samePlace(t,a)))?t:start;
-  return {series,won,next};
+  return {series,won,next,fragments};
 }
 export function edits(from,to){
   const a=[];
