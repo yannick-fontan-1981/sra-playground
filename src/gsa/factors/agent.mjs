@@ -46,7 +46,12 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {enclosures:checkpoint.centres&&!cut.includes('centred'),
+  return {conditionalEffects:checkpoint.context&&!cut.includes('contingencies'),
+    informative:checkpoint.context&&!cut.includes('information'),
+    probeByRole:checkpoint.context&&!cut.includes('roleprobe'),
+    noContexts:cut.includes('contexts'),noTracking:cut.includes('tracking'),
+    noAliases:cut.includes('aliases'),noContextPlan:cut.includes('contextplan'),
+    enclosures:checkpoint.centres&&!cut.includes('centred'),
     generalChannels:checkpoint.centres&&!cut.includes('commands'),
     demonstratedChange:checkpoint.centres&&!cut.includes('tangible'),
     noFamiliarity:cut.includes('familiarity'),
@@ -129,7 +134,7 @@ export function agent(options,examples=[]){
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
-const tag=s=>s.objects.filter(t=>t.margin>0).map(t=>[t.color,t.area,t.x,t.y]).join('/');
+export const tag=s=>s.objects.filter(t=>t.margin>0).map(t=>[t.color,t.area,t.x,t.y]).join('/');
 function justification(models,t){
   const clauses=[];
   for(const [name,tree] of Object.entries(models)){
@@ -351,6 +356,7 @@ export class Reasoner{
       if(p.host==='reset'||!exact)this.history=[];else this.history.pop();
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
       this.accord?.restore();
+      e.permutations?.restore(p.host,exact);
       e.surface=undefined;
       if(e.trend){e.trend=[];e.attention=undefined}
       if(p.experimental)this.study.restored(next);

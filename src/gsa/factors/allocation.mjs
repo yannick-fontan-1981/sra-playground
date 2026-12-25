@@ -2,6 +2,7 @@
 // problem. Positions are variables. A goal is a relation to satisfy for
 // every resource. Search has no access to the screen, layout or gestures.
 import {alternatives} from './search.mjs';
+import {Alternatives,information,entailed} from './contexts.mjs';
 
 export function complete(spec,places){
   return places.every((items,j)=>items.every(i=>spec.items[i].where.includes(j)));
@@ -55,16 +56,24 @@ export function positions(values,roles){
 export function permutePlaces(places,p){
   return places.map(list=>list.map(i=>p[i]).sort((a,b)=>a-b));
 }
-export function arrange(initial,operators,target,remaining,avoid,limit=18000){
+// A phase is part of the simulated state. Identical placements at two
+// different phases need not have the same successors. A command may only
+// use evidence from the phase in which the projection invokes it.
+export function arrange(initial,operators,target,remaining,avoid,limit=18000,period=1){
   const goal=identity(target);
   if(identity(initial)===goal||!operators.length)return;
-  const moves=operators.map(op=>({command:op,project:s=>({
-    state:permutePlaces(s,op.p),risk:op.risk??0
-  })}));
-  const contract={holds:p=>identity(p)===goal,worth:()=>1,charge:(n,r)=>n+r};
-  const trial=alternatives(initial,moves,[contract],{identify:identity,remaining,limit,
-    avoid:t=>avoid?.(t.command),complete:s=>identity(s)===goal,estimate:()=>0});
+  const moves=operators.map(op=>({command:op,project:s=>{
+    if(op.when!=null&&op.when!==s.phase)return;
+    const places=permutePlaces(s.places,op.p);
+    return {state:{places,phase:(s.phase+1)%period},risk:op.risk??0};
+  }}));
+  const holds=s=>identity(s.places)===goal;
+  const contract={holds,worth:()=>1,charge:(n,r)=>n+r};
+  const trial=alternatives({places:initial,phase:0},moves,[contract],{
+    identify:s=>s.phase+'@'+identity(s.places),remaining,limit,
+    avoid:t=>avoid?.(t.command),complete:holds,estimate:()=>0});
   const path=trial.paths[0]?.path;
+  if(path)for(const t of path)t.edge.state=t.edge.state.places;
   return path&&{path,expanded:trial.expanded,cut:trial.cut};
 }
 // The role bindings are separable from both the evidence for a
@@ -152,6 +161,31 @@ function argumentsFor(register,options){
   }
   return known;
 }
+function conditional(register,before,options){
+  const clock=register.context,model=clock?.conditional;
+  if(!model||options.noContextPlan)return;
+  const {period}=model,candidates=[],tested=new Set();
+  const seen=new Set();
+  for(const t of register.controls){
+    const command=input(t),id=opKey(command);
+    if(seen.has(id))continue;
+    seen.add(id);
+    for(let step=0;step<period;step++){
+      const state=(clock.at+step)%period;
+      const samples=model.tables[state].get(id);
+      if(!samples?.length)continue;
+      if(!step)tested.add(id);
+      if(!samples.some(h=>!same(h.before,h.after)))continue;
+      const witnesses=propose(register.geo,samples);
+      const list=preferred(witnesses,register.prior,options.poolReasons);
+      if(list.length!==1)continue;
+      candidates.push({command,p:list[0].p,when:step,risk:.15/samples.length,
+        method:['conditioned',...list[0].because],support:samples.length,state,
+        determined:!step&&entailed(samples,before)});
+    }
+  }
+  return {period,candidates,tested};
+}
 export class Permutations{
   constructor(s,prior,options={},continuity={}){
     this.options=options;
@@ -160,8 +194,12 @@ export class Permutations{
       (continuity.support??0)>(continuity.against??0);
     this.fields=cells(s).map(g=>{
       const roles=objectives(s,g,options);
-      return {g,roles,prior,controls:tools(s,g,roles,options),table:new Map()};
+      return {g,roles,prior,controls:tools(s,g,roles,options),table:new Map(),
+        context:options.conditionalEffects?new Alternatives(options):undefined};
     });
+  }
+  restore(kind,exact){
+    for(const f of this.fields)f.context?.restore(kind,exact);
   }
   observe(c,s,n,plan){
     if(!n)return;
@@ -171,9 +209,14 @@ export class Permutations{
       predictions(this,s,c,plan):[];
     for(const f of this.fields){
       const before=readSites(f.g,s),after=readSites(f.g,n);
-      if(!before||!after)continue;
       if(this.options.noDistributionSharing&&plan?.movement?.f!==f)continue;
       const name=opKey(c);
+      if(f.context){
+        const active=!f.roles.length||!c.p||f.controls.some(t=>name===opKey(input(t)))||
+          (before&&after&&!same(before,after));
+        f.context.tick(name,before,after,active);
+      }
+      if(!before||!after)continue;
       if(this.options.noIntersection)f.table.delete(name);
       const result=study(f.table,name,f.geo??=geometry(f.g.points),before,after);
       if(result.change&&f.roles.length&&f.roles.some(t=>before.some((v,i)=>
@@ -200,15 +243,32 @@ export class Permutations{
       if(!before)continue;
       const current=positions(before,f.roles),target=f.roles.map(r=>r.target);
       if(current.some((v,i)=>v.length!==target[i].length)||identity(current)===identity(target))continue;
-      const candidates=argumentsFor(f,this.options);
+      const schedule=conditional(f,before,this.options);
+      const candidates=schedule?.candidates??argumentsFor(f,this.options);
       const ready=t=>t?.action?menu.includes(t.action.d):t&&menu.includes(6)&&s.label(t.point)?.signature===t.signature;
       const controls=this.options.generalChannels?f.controls.filter(ready).length:f.controls.length;
       const legal=candidates.filter(t=>ready(f.controls.find(a=>opKey(input(a))===opKey(t.command))));
       const tried=op=>e.tried.has(opKey(op.command));
-      const answer=arrange(current,legal,target,left,tried);
-      const idle=f.controls.filter(t=>!f.table.has(opKey(input(t)))&&!e.tried.has(opKey(input(t)))&&ready(t));
-      const fresh=idle.filter(t=>!t.otherControl||!f.table.has(opKey(input(t.otherControl))));
-      const uncovered=fresh.length?fresh:idle;
+      const answer=arrange(current,legal,target,left,tried,18000,schedule?.period);
+      const idle=f.controls.filter(t=>!(schedule?.tested??f.table).has(opKey(input(t)))&&!e.tried.has(opKey(input(t)))&&ready(t));
+      const fresh=idle.filter(t=>schedule||!t.otherControl||!f.table.has(opKey(input(t.otherControl))));
+      let uncovered=fresh.length?fresh:idle;
+      const estimates=new Map();
+      if(!answer&&!uncovered.length&&this.options.informative&&f.context){
+        const model=f.context.conditional,cap=information([],before);
+        const table=model?.tables[f.context.at%model.period];
+        for(const t of f.controls){
+          if(!ready(t)||e.tried.has(opKey(input(t))))continue;
+          const k=opKey(input(t));
+          const history=table?table.get(k):f.table.get(k)?.history;
+          if(!history?.length||!history.some(a=>!same(a.before,a.after)))continue;
+          const gain=information(history,before);
+          if(gain>0)estimates.set(t,gain/cap);
+        }
+        uncovered=[...estimates.keys()];
+      }
+      const prior=this.options.probeByRole&&!f.table.size&&uncovered.length&&
+        uncovered.every(t=>!t.action&&t.ranks?.addressed>.5);
       if(answer){
         const {path}=answer,op=path[0].command;
         const action=op.command;
@@ -216,15 +276,15 @@ export class Permutations{
         const joint=Math.min(1,target.flat().length/2);
         plans.push({command:action,terms:action.p?[locus(s,action.p)]:[],relation:'redistribution',utility:1+joint+evidence,
           route:path.map(t=>t.command.command.p??t.command.command.d),
-          movement:{f,path,op,controls,projected:displace(before,op.p),before,current,target,expanded:answer.expanded}});
-      }else if(!this.options.noDiscovery&&(!this.options.demonstratedChange||this.familiar||
+          movement:{f,path,op,controls,period:schedule?.period,projected:displace(before,op.p),before,current,target,expanded:answer.expanded}});
+      }else if(!this.options.noDiscovery&&(!this.options.demonstratedChange||prior||this.familiar||
         [...f.table.values()].some(record=>record.models.length)))for(const t of uncovered){
         const p=plans.find(a=>opKey(a.command)===opKey(input(t))&&
           (t.action?['response','activation'].includes(a.relation):a.relation==='responseTo'));
         if(!p)continue;
-        p.utility+=1.5;
-        p.movement={f,before,current,target,controls,testing:true,
-          ...this.options.demonstratedChange&&{evidence:this.familiar?'prior':'local'}};
+        p.utility+=estimates.has(t)?1.5*estimates.get(t):1.5;
+        p.movement={f,before,current,target,controls,testing:true,...estimates.has(t)&&{information:estimates.get(t)},
+          ...this.options.demonstratedChange&&{evidence:prior?'role':this.familiar?'prior':'local'}};
       }
     }
   }
@@ -238,14 +298,19 @@ export function predictions(memory,s,c,plan){
     if(memory.options.noDistributionSharing&&plan?.movement?.f!==f)continue;
     const chosen=plan?.movement?.f===f?plan.movement.op:undefined;
     const law=f.table.get(opKey(c));
-    if(!chosen&&!law?.models.length)continue;
+    if(!chosen&&!law?.models.length&&!f.context)continue;
     const before=readSites(f.g,s);
     if(!before)continue;
-    const programs=chosen?[chosen]:preferred(law.models,f.prior,memory.options.poolReasons);
+    const contextual=!chosen&&f.context&&f.geo&&f.context.transform(f.geo,opKey(c),before,f.prior);
+    const programs=chosen?[chosen]:contextual?.result?[contextual.result]:
+      preferred(law?.models??[],f.prior,memory.options.poolReasons);
     const images=programs.map(t=>displace(before,t.p));
     if(!images.length||!images.every(t=>same(t,images[0])))continue;
     const common={id,value:images[0],guessed:!!chosen?.guessed,
-      support:law?.history.length??0,refutations:law?.failures??0,
+      ...contextual?.period&&{period:contextual.period,phase:contextual.state},
+      ...contextual?.result?.role&&{relative:contextual.result.role},
+      ...chosen?.state!=null&&{period:plan.movement.period,phase:chosen.state,determined:chosen.determined},
+      support:chosen?.support??contextual?.support??law?.history.length??0,refutations:law?.failures??0,
       methods:programs.flatMap(t=>t.because??t.method),options:law?.models.length??0};
     readings.push({g:f.g,proof:common});
   }
@@ -256,8 +321,9 @@ export function distributionProof(z){
   const {f,path,testing,before,current,target,expanded}=z;
   const base={places:f.g.points,values:before,stock:current,target,
     marks:f.roles.map(r=>r.supports.map(m=>m.center)),controls:z.controls??f.controls.length};
-  if(testing)return {...base,trial:true,...z.evidence&&{evidence:z.evidence}};
-  return {...base,expanded,trial:false,arrivals:path.map(t=>t.edge.state),
+  if(testing)return {...base,trial:true,...z.evidence&&{evidence:z.evidence},
+    ...z.information&&{information:z.information}};
+  return {...base,expanded,trial:false,...z.period&&{period:z.period,phases:path.map(t=>t.command.state)},arrivals:path.map(t=>t.edge.state),
     inputs:path.map(t=>t.command.command),assumed:path.map(t=>!!t.command.guessed),
     final:path.length===1};
 }

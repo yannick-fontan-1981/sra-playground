@@ -44,6 +44,9 @@ export function solve(controller,sim){
     const command=instruction(choice);
     const q=choice.modeling?.question,proposal=q?.distribution;
     const forecast=q?.hypotheses?.map(h=>h.relation)??[];
+    const laws=(q?.hypotheses??[]).filter(h=>h.relation==='redistributed').map(({basis:p})=>({
+      methods:p.methods,support:p.support,refutations:p.refutations,
+      ...p.period&&{period:p.period,phase:p.phase,determined:p.determined}}));
     s=sim.send(command);
     const after=board(s,events.length+2);
     pilot.feedback(after);
@@ -51,7 +54,9 @@ export function solve(controller,sim){
     const judged=observations.filter((_,i)=>forecast[i]==='redistributed');
     events.push({command,after:after.o.frame_hash,reason:q?.relation,
       ...proposal&&{step:proposal.trial?'probe':'plan',horizon:proposal.inputs?.length,
-        expectsWin:proposal.final??false},
+        expectsWin:proposal.final??false,...proposal.period&&{period:proposal.period,phases:proposal.phases},
+        ...proposal.evidence&&{evidence:proposal.evidence},...proposal.information&&{information:proposal.information}},
+      ...laws.length>0&&{laws},
       ...judged.length>0&&{readings:judged.map(t=>t.matched??null)}});
     b=after;
   }
