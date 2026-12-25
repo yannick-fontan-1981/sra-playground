@@ -52,7 +52,8 @@ export function outlook(s,n,c,menu,last){
       different:ahead?.bounded&&ahead!==now&&!match,aim:!!c.p&&taxicab(next,c.p)<taxicab(now.p,c.p)});
   }
   let crossing=false,aligned=false,peer=false;
-  const stationary=n.objects.filter(t=>delta.fixed.has(t.signature)&&t.margin>0);
+  const altered=new Set(delta.gain.map(t=>t.i));
+  const stationary=n.objects.filter(t=>!altered.has(t.i)&&t.margin>0);
   for(const {t:{old,now,d},next} of tracks){
     const axis=Math.abs(d[0])>=Math.abs(d[1])?0:1;
     for(const t of stationary){
@@ -73,7 +74,7 @@ export function outlook(s,n,c,menu,last){
     uniform:any('sameField'),crossing,aligned,peer,aim:any('aim'),
     answered:facts.pointEffect,elsewhere:facts.remote,region:facts.region,missing:facts.lossInField,
     replacement:facts.replacement,novel:facts.unseen,repeatRegion:again&&facts.region&&last.facts.region};
-  return {c,pairs,facts,tracks,mask:encode(test,attributes)};
+  return {c,pairs,facts,tracks,altered,mask:encode(test,attributes)};
 }
 export function inspectEffect(h,s,n){
   const delta=displacements(s,n);

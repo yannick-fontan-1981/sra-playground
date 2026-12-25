@@ -75,3 +75,13 @@ test('a repeat requires exact reconstruction on the teacher path',()=>{
   assert.throws(()=>validate({...models,identity:tree}));
   assert.throws(()=>validate({...models,response:{...tree,test:'identity',then:tree,else:tree}}));
 });
+test('a newly drawn mark is not stationary evidence for the next displacement',()=>{
+  const extra=s=>{const rows=s.rows.map(r=>r.slice());rows[12][9]=3;return scan(rows)};
+  const current=extra(y);
+  const arrived=outlook(x,current,{d:4},[1,2,3,4]);
+  assert(arrived.altered.has(current.label([9,12]).i));
+  assert.equal(arrived.mask&(1<<attributes.indexOf('crossing')),0);
+  const fixed=outlook(extra(x),current,{d:4},[1,2,3,4]);
+  assert(!fixed.altered.has(current.label([9,12]).i));
+  assert(fixed.mask&(1<<attributes.indexOf('crossing')));
+});

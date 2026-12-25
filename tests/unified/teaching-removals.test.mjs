@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {families,arms,individual,keyOf,removed,studentPolicy,neutral} from '../../scripts/unified/teaching-removals.mjs';
+import {families,arms,combine,individual,keyOf,removed,studentPolicy,neutral} from '../../scripts/unified/teaching-removals.mjs';
 import {read,digest,evidence} from '../../scripts/unified/harness.mjs';
 import {trainingPacket,checkPacket} from '../../scripts/unified/panel.mjs';
 
@@ -51,5 +51,36 @@ test('each held-out group has a complete intervention inventory with no changes 
       assert.doesNotThrow(()=>agent(configuration('factoredtransaction'),changed));
       if(k==='all')assert.throws(()=>checkPacket({...ticket,memoryDigest:before}));
     }
+  }
+});
+test('combined removals and their complements intervene on disjoint sets of learned premises',async()=>{
+  const code=read(evidence+'U61-role-priors.json.gz').folds[0].test[0];
+  const packet=await trainingPacket(full,code);
+  const expected=neutral(neutral(packet,'sites'),'roles');
+  const name=combine(['roles','sites']);
+  assert.equal(name,combine(['sites','roles']));
+  assert.deepEqual(await trainingPacket(name,code),expected);
+  assert.equal(studentPolicy('counted-'+name),full);
+  const retained=await trainingPacket(combine(['roles','sites'],'keep'),code);
+  const flat=await trainingPacket(combine(['all'],'flat'),code);
+  for(const k of individual){
+    const [g,i]=k.split('.');
+    const value=p=>g==='methods'?p[0].methods:p[0][g][i];
+    const baseline=value(packet),prior=value(flat);
+    const target=['roles','sites'].includes(g);
+    assert.deepEqual(value(target?retained:expected),baseline);
+    assert.deepEqual(value(target?expected:retained),{belief:.5,yes:0,no:0});
+    const {yes,no,belief}=baseline;
+    assert.deepEqual(prior,{yes,no,belief});
+  }
+  assert.throws(()=>combine(['roles','roles.reached']));
+  assert.throws(()=>removed('factoredomitunknown'));
+  assert.throws(()=>removed('factoredkeeprolesplussitesplusall'));
+  assert.throws(()=>removed('factoredflatsitesplusroles'));
+  assert.throws(()=>combine([]));
+  for(const policy of [name,combine(['all'],'flat'),combine(['sites','roles'],'keep')]){
+    const values=await trainingPacket(policy,code);
+    checkPacket({policy,code,modules,factorModules,memoryDigest:digest(values)});
+    assert.throws(()=>checkPacket({policy,code,modules,factorModules,memoryDigest:digest(packet)}));
   }
 });

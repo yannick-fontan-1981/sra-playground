@@ -41,3 +41,16 @@ test('teacher support is held out by group and shape across all 27 learned trees
     assert(!external.some(c=>c in t.scores));
   }
 });
+test('procedure contrasts identify their matched reference and disallow unknown removals',async()=>{
+  const {procedures,contrastFor}=await import('../../scripts/unified/mechanism-audit.mjs');
+  const {configuration}=await import('../../src/gsa/factors/agent.mjs');
+  const keys=Object.values(procedures).flatMap(t=>t.split(' '));
+  assert.equal(new Set(keys).size,59);
+  for(const k of keys){
+    assert(configuration('factoredtransactionwithout'+k));
+    const ref=contrastFor(k);
+    assert(ref==='full'||keys.includes(ref));
+  }
+  assert.equal(contrastFor('revisionrole'),'revision');
+  assert.throws(()=>contrastFor('unused'));
+});

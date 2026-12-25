@@ -94,12 +94,12 @@ function signature(row){
 }
 // Each distinct public command sequence is archived once, with a
 // pointer for every check. Replay proofs are independent of the student.
-export function track(archive,arm,referenceArm){
+export function track(archive,arm,referenceArm,policy=referenceArm.manifest.policy){
   const {manifest,summary,proof,modules}=arm;
   matchSet(arm.rows,selected.all);
   assert.equal(manifest.view,'native');
   for(const key of ['fingerprint','source','node','view'])assert.equal(manifest[key],referenceArm.manifest[key]);
-  assert.equal(studentPolicy(manifest.policy),referenceArm.manifest.policy);
+  assert.equal(studentPolicy(manifest.policy),policy);
   assert.deepEqual(modules,referenceArm.modules);
   for(const row of arm.rows){
     const paired=referenceArm.rows.find(t=>t.code===row.code);
@@ -142,7 +142,19 @@ export function verifyAudit(result){
   assert.equal(full.manifest.policy,'counted-'+reference);
   const used=new Set(),keys=policies.slice(1).map(removed);
   assert.deepEqual(Object.keys(entries).sort(),keys.slice().sort());
-  const unpack=record=>{
+  const unpack=record=>unpackArm(record,archive,used);
+  const control=unpack(full);
+  const previous=data('U79r-results').arms.at(-1);
+  for(const t of control)assert.equal(t.hash,previous.rows.find(x=>x.code===t.code).hash);
+  for(const [term,r] of Object.entries(entries)){
+    assert.equal(r.manifest.policy,'counted-'+keyOf(term));
+    verifyComparison(full,control,r,unpack(r),syllabus);
+  }
+  assert.equal(used.size,Object.keys(archive).length);
+  return {arms:keys.length+1,games:control.length,unique:used.size,
+    gestures:full.summary.gestures+sum(Object.values(entries),r=>r.summary.gestures)};
+}
+export function unpackArm(record,archive,used){
     const rows=record.rows.map(t=>{
       used.add(t.hash);
       return check({...t,steps:archive[t.hash],policy:record.manifest.policy});
@@ -152,14 +164,9 @@ export function verifyAudit(result){
     assert.deepEqual([s.games,s.won,s.finished,s.gestures,s.cpuUs],[rows.length,sum(rows,r=>r.won),
       rows.filter(r=>r.finished).length,sum(rows,r=>r.steps.length),sum(rows,r=>r.cpuUs)]);
     return rows;
-  };
-  const control=unpack(full);
-  const previous=data('U79r-results').arms.at(-1);
-  for(const t of control)assert.equal(t.hash,previous.rows.find(x=>x.code===t.code).hash);
-  for(const [term,r] of Object.entries(entries)){
-    assert.equal(r.manifest.policy,'counted-'+keyOf(term));
+}
+export function verifyComparison(full,control,r,rows,syllabus){
     for(const k of ['fingerprint','source','node','view'])assert.equal(r.manifest[k],full.manifest[k]);
-    const rows=unpack(r);
     const changes=r.changes;
     for(const t of rows){
       const d=changes.find(m=>m.code===t.code),ref=control.find(s=>s.code===t.code);
@@ -175,10 +182,6 @@ export function verifyAudit(result){
     }
     for(const [k,c] of [['all',selected.all],['taught',syllabus.taught],['external',syllabus.external]])
       assert.deepEqual(r[k],accounting(changes,c));
-  }
-  assert.equal(used.size,Object.keys(archive).length);
-  return {arms:keys.length+1,games:control.length,unique:used.size,
-    gestures:full.summary.gestures+sum(Object.values(entries),r=>r.summary.gestures)};
 }
 export function display(result,filter){
   for(const [term,entry] of Object.entries(result.entries)){

@@ -2,7 +2,7 @@
 // transformations, nor game seeds are in the environment of transfer-run's child.
 import assert from 'node:assert/strict';
 import { spawn, execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { treatment } from './restrict.mjs';
@@ -26,6 +26,19 @@ function rulesFor(policy,teacher,images){
   if(edition(name).shared||['factoredraw','factoredlocal','factoredroles','factoredverbs'].includes(name))return {};
   return {conditions:name==='factoredteach'?[teacher]:name==='factoredbroad'?[images]:[teacher,images]};
 }
+// A panel inspects each game more than once. Cache only immutable
+// offline input, never a learner, a game state or a checked result.
+const checkedFiles=new Map();
+function folds(path){
+  const {mtimeNs,ctimeNs,size,ino}=statSync(path,{bigint:true});
+  const stamp=[mtimeNs,ctimeNs,size,ino].join('/');
+  let t=checkedFiles.get(path);
+  if(t?.stamp!==stamp){
+    t={stamp,folds:read(path).folds};
+    checkedFiles.set(path,t);
+  }
+  return t.folds;
+}
 export function checkPacket(r){
   const term=removed(r.policy);
   if(term)r={...r,policy:studentPolicy(r.policy)};
@@ -34,20 +47,20 @@ export function checkPacket(r){
     assert(r.factorModules?.includes('gsa/factors/agent.mjs'));
     assert.equal(r.modules,digest(r.factorModules));
     assert(!r.landingLoaded);
-    const fold=read(evidence+'U61-role-priors.json.gz').folds.find(t=>t.test.includes(r.code));
+    const fold=folds(evidence+'U61-role-priors.json.gz').find(t=>t.test.includes(r.code));
     assert(fold&&!fold.donors.includes(r.code));
-    const method=read(evidence+'U62-operations.json.gz').folds.find(t=>t.test.includes(r.code));
+    const method=folds(evidence+'U62-operations.json.gz').find(t=>t.test.includes(r.code));
     assert(method&&!method.donors.includes(r.code));
-    const rules=read(evidence+'U64-conditions.json.gz').folds.find(t=>t.test.includes(r.code));
+    const rules=folds(evidence+'U64-conditions.json.gz').find(t=>t.test.includes(r.code));
     assert(rules&&!rules.donors.includes(r.code)&&!rules.controls.exposure.includes(r.code));
     const base=student(r.policy);
-    const space=lesson(r.policy)&&read(evidence+'U68-sites.json.gz').folds.find(t=>t.test.includes(r.code));
+    const space=lesson(r.policy)&&folds(evidence+'U68-sites.json.gz').find(t=>t.test.includes(r.code));
     if(lesson(r.policy))assert(space&&!space.donors.includes(r.code)&&digest(space.models)===space.hash);
-    const roles=seek(r.policy)&&read(evidence+'U72-purposes.json.gz').folds.find(t=>t.test.includes(r.code));
+    const roles=seek(r.policy)&&folds(evidence+'U72-purposes.json.gz').find(t=>t.test.includes(r.code));
     if(seek(r.policy))assert(roles&&!roles.donors.includes(r.code)&&digest(roles.models)===roles.hash);
     let precedence;
     if(sequence(r.policy)){
-      const order=read(evidence+'U73-precedence.json.gz').folds.find(t=>t.test.includes(r.code));
+      const order=folds(evidence+'U73-precedence.json.gz').find(t=>t.test.includes(r.code));
       assert(order&&!order.donors.includes(r.code));
       const comparison=r.policy.includes('contrast');
       precedence=comparison?order.control:order.models;
@@ -55,7 +68,7 @@ export function checkPacket(r){
     }
     let transport;
     if(delivery(r.policy)){
-      const f=read(evidence+'U75-delivery.json.gz').folds.find(t=>t.test.includes(r.code));
+      const f=folds(evidence+'U75-delivery.json.gz').find(t=>t.test.includes(r.code));
       assert(f&&!f.donors.includes(r.code));
       const control=r.policy.includes('receiver');
       transport=control?f.control:f.models;
@@ -63,7 +76,7 @@ export function checkPacket(r){
     }
     let rewritten;
     if(rewrite(r.policy)){
-      const f=read(evidence+'U77-rewrite.json.gz').folds.find(t=>t.test.includes(r.code));
+      const f=folds(evidence+'U77-rewrite.json.gz').find(t=>t.test.includes(r.code));
       assert(f&&!f.donors.includes(r.code));
       const control=r.policy.includes('chronology');
       rewritten=control?f.control:f.models;
