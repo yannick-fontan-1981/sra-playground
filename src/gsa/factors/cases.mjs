@@ -1,0 +1,155 @@
+// Induce an executable relation from cases, never from their names.
+// Each field is a finite list of observations. A list can contain
+// components, attributes of neighbors or successive events. Missing
+// observations are different from a list observed to be empty.
+export function describe(xs){
+  const counts=new Map(),adjacent=new Set();
+  let groups=0;
+  for(const [i,x]of xs.entries()){
+    if(!i||x!==xs[i-1])groups++;
+    else adjacent.add(x);
+    counts.set(x,1+(counts.get(x)??0));
+  }
+  return {counts,adjacent,first:xs[0],last:xs.at(-1),size:xs.length,
+    groups,distinct:counts.size,reflection:xs.every((x,i)=>x===xs.at(-1-i))};
+}
+function measure(row,term){
+  const {field,op,token}=term;
+  if(!Object.hasOwn(row,field))return;
+  const a=row[field];
+  if(op==='count')return a.counts.get(token)??0;
+  if(op==='adjacent')return a.adjacent.has(token);
+  if(op==='includes')return a.counts.has(token);
+  return a[op];
+}
+function truth(row,atom){
+  const a=measure(row,atom.left);
+  const b=atom.right?measure(row,atom.right):atom.value;
+  if(a===undefined||b===undefined)return;
+  return atom.test==='equal'?a===b:a>=b;
+}
+const prepare=fields=>Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,describe(v)]));
+function evaluate(program,read){
+  const a=read(program.tests[0]);
+  const b=program.join?read(program.tests[1]):false;
+  if(a===undefined||b===undefined)return;
+  const index=program.join==='both'?a&&b:program.join==='either'?a||b:
+    program.join==='same'?a===b:program.join==='except'?a&&!b:a;
+  return program.labels[+index];
+}
+export function apply(program,fields){
+  const row=prepare(fields);
+  return evaluate(program,t=>truth(row,t));
+}
+// Generate candidate measurements from the training set alone. Costs
+// grow with the number of literals and with conjunctions. Keep separate
+// expressions even if the current cases fail to distinguish them.
+function grammar(rows,options){
+  const list=[];
+  function add(test,cost){
+    let bits=0n;
+    for(let i=0;i<rows.length;i++){
+      const v=truth(rows[i],test);
+      if(v==null)return;
+      if(v)bits|=1n<<BigInt(i);
+    }
+    if(bits&&bits!==all)list.push({bits,test,cost});
+  }
+  const all=(1n<<BigInt(rows.length))-1n;
+  const comparisons=(left,right,cost)=>add({left,right,test:'equal'},cost);
+  const numeric=(left,cost)=>{
+    const available=[...new Set(rows.map(r=>measure(r,left)))].sort((a,b)=>a-b);
+    const candidates=available.length<=16?available:available.filter((_,i)=>i%Math.ceil(available.length/16)===0);
+    for(const value of candidates){
+      add({left,value,test:'equal'},cost);
+      if(value>available[0])add({left,value,test:'atLeast'},cost+1);
+    }
+  };
+  const fields=Object.keys(rows[0]).filter(k=>rows.every(r=>Object.hasOwn(r,k)));
+  const nominal=[],quantities=[];
+  for(const field of fields){
+    const domain=[...new Set(rows.flatMap(r=>[...r[field].counts.keys()]))];
+    if(!domain.length)continue;
+    const term=(op,token)=>({field,op,...token!==undefined&&{token}});
+    const labels=['first','last'].map(k=>term(k));
+    const amounts=['size','distinct','groups'].map(k=>term(k));
+    const ordered=!options.noOrder&&!options.bags?.includes(field);
+    if(ordered){
+      add({left:term('reflection'),test:'equal',value:true},7);
+      comparisons(...labels,4);
+      for(const old of nominal)for(const t of labels)comparisons(old,t,5);
+      nominal.push(...labels);
+    }
+    if(!options.noAmount){
+      for(const x of amounts){
+        if(!ordered&&x.op==='groups')continue;
+        numeric(x,8);
+        for(const y of quantities)comparisons(x,y,6);
+        quantities.push(x);
+      }
+    }
+    if(options.noToken||domain.length>32)continue;
+    for(const token of domain){
+      add({left:term('includes',token),test:'equal',value:true},5);
+      if(ordered){
+        for(const t of labels)add({left:t,test:'equal',value:token},7);
+        add({left:term('adjacent',token),test:'equal',value:true},8);
+      }
+      if(!options.noAmount)numeric(term('count',token),9);
+    }
+  }
+  return list.sort((a,b)=>a.cost-b.cost);
+}
+export function induceCases(cases,options={}){
+  if(!cases.length||cases.length>1024)return;
+  const labels=[...new Set(cases.map(x=>x.label))];
+  if(labels.length!==2||labels.some(x=>x==null))return;
+  const rows=cases.map(x=>prepare(x.fields));
+  const all=(1n<<BigInt(rows.length))-1n;
+  const target=cases.reduce((n,x,i)=>x.label===labels[1]?n|1n<<BigInt(i):n,0n);
+  const complement=all^target;
+  const tests=grammar(rows,options),solutions=[];
+  function attempt(bits,cost,a,join,b){
+    if(bits!==target&&bits!==complement)return;
+    const ordered=bits===target?labels:labels.slice().reverse();
+    solutions.push({cost,labels:ordered,tests:b?[a.test,b.test]:[a.test],...join&&{join}});
+  }
+  for(const a of tests)attempt(a.bits,a.cost,a);
+  const pairs=options.noJoin||solutions.length&&!options.all?[]:tests.slice(0,options.limit??144);
+  for(let i=0;i<pairs.length;i++)for(let j=i+1;j<pairs.length;j++){
+    const a=pairs[i],b=pairs[j],x=a.bits,y=b.bits;
+    if(x===y||x===(all^y))continue;
+    const cost=a.cost+b.cost+4;
+    attempt(x&y,cost,a,'both',b);
+    attempt(x|y,cost,a,'either',b);
+    attempt(x&(all^y),cost+1,a,'except',b);
+    attempt(y&(all^x),cost+1,b,'except',a);
+    attempt(all^(x^y),cost+2,a,'same',b);
+  }
+  if(!solutions.length)return;
+  solutions.sort((a,b)=>a.cost-b.cost);
+  return {solutions,atoms:tests.length,paired:pairs.length,examples:cases.length};
+}
+export function infer(model,fields){
+  if(!model)return;
+  let best,rival,total=0,other=0,ties=0,dissent=0;
+  const row=prepare(fields),memo=new Map();
+  const value=t=>{
+    if(!memo.has(t))memo.set(t,truth(row,t));
+    return memo.get(t);
+  };
+  for(const program of model.solutions){
+    const label=evaluate(program,value);
+    if(label===undefined)continue;
+    best??={program,label};
+    total++;
+    const split=label!==best.label;
+    if(split){
+      rival??={program,label};
+      other++;
+    }
+    if(best.program.cost===program.cost){ties++;dissent+=Number(split)}
+  }
+  if(!best)return;
+  return {...best,...rival&&{rival},total,other,ties,dissent,examples:model.examples};
+}

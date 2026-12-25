@@ -3747,3 +3747,26 @@ Le rejeu complémentaire de 753 gestes retrouve les références de 521 points u
 La couverture possible s'active dans 23 jeux. Les 54 tentatives de nouvelle vue sur quatre jeux en confirment 30 et en réfutent 24. Le troisième univers utilisant une référence rappelée, GARE, fournit quatre révisions conditionnelles supplémentaires, sans modification de la décision. Le contrôle de 833 gestes retrouve chaque référence annoncée. Les 99 décisions et les 521 points rappelés restent tous sur la même famille LS. Parmi les 614 reprises de simulation, 285 divergent. Les 15 suites finales vérifiées ne valent donc pas 15 plans complets trouvés dès l'ouverture.
 
 Le bilan sur les 50 univers démontrés atteint 7 jeux et 63 niveaux sur 330. Sur les 88 autres, RLAI reste le seul jeu terminé et le total reste à 32 sur 601. Le gain n'a donc pas encore de contrepartie en dehors de l'ensemble étudié.
+
+### U99a · Une même induction pour des exemples visibles et des expériences successives
+
+Les explications des professeurs sur les collections étiquetées, les prescriptions locales et les regroupements par propriété ont une étape commune. Il faut trouver une relation qui sépare deux classes d'exemples. La [grammaire](../../src/gsa/factors/cases.mjs) mesure des suites et des ensembles, compare leurs extrémités, l'occurrence d'une valeur, leur taille, leur diversité ou le nombre de blocs contigus. Elle peut composer deux tests. Les variantes de coût égal et les propositions contradictoires sont conservées. Le vocabulaire est construit à partir des exemples seuls. Un champ absent, un champ vide et un classement impossible restent distincts.
+
+La première expérience applique cette grammaire aux [effets des gestes](../../src/gsa/factors/case-evidence.mjs) sur les 50 univers. Deux questions sont posées avant chaque intervention mesurable, par exemple un déplacement dans le sens demandé et un déplacement transverse. La commande, le contexte visible et les derniers événements servent à construire les faits. On peut faire l'hypothèse qu'un comportement est local à une période, en comparant les 8, 16 ou 32 cas les plus récents. Il faut au moins deux exemples distincts de chaque signe et une explication sans contradiction dans la période retenue. Une intervention de contrôle ne met jamais à jour l'historique. La sortie du niveau ne fournit aucune étiquette d'effet.
+
+| Sur les questions couvertes | Gestes des professeurs | Autres gestes exécutés |
+|---|---:|---:|
+| Questions formulées | 16 212 | 16 256 |
+| Propositions d'une règle | 4 448 | 5 236 |
+| Prévision antérieure correcte | 3 141 | 3 889 |
+| Règle induite seule correcte | 3 517 | 3 585 |
+| Prévision arbitrée correcte | 3 235 | 4 011 |
+| Corrections et dégradations | 162 et 68 | 213 et 91 |
+| Solde des compositions de deux tests | +50 | +62 |
+| Jeux en hausse et en baisse | 16 et 4 | 15 et 4 |
+
+La règle isolée profite de la distribution des parcours choisis. Elle échoue sur les autres gestes. Deux [jugements](../../src/gsa/factors/case-judgment.mjs) sont donc induits sur les désaccords, l'un pour chaque population. Leurs données viennent des seuls groupes donneurs de U83. Une révision requiert l'accord des deux jugements. Les pertes sur les gestes alternatifs concernent HOLE (−9), HANO (−4), TICT (−3) et BP35 (−2). Le solde sur les alternatives tombe à +110 sous rotation avec recoloration et à +115 avec agrandissement supplémentaire. Sur 32 468 questions appariées, respectivement 44 et 21 réponses arbitrées changent. Même la mesure de vérité change cinq et trois fois. Son extraction dépend de la segmentation.
+
+Le choix de la profondeur trois est exploratoire, après comparaison. Le solde sur les gestes concurrents est de +78 à profondeur deux, −17 à quatre et −9 à cinq. Les cinq partitions isolent le jeu testé et sa parenté répertoriée pendant l'apprentissage. L'examen de plusieurs paramètres sur le même corpus interdit de présenter cette comparaison comme une validation aveugle. Les deux questions par geste sont corrélées.
+
+[Archives des trois vues](evidence/U99-cases.json.gz) et [petit modèle transmis](evidence/U99-judges.json.gz). Le [calcul](../../scripts/unified/teach-cases.mjs) se reproduit avec `node scripts/unified/teach-cases.mjs <dossier des traces>`, une fois les deux séries de contrôles de U83 disponibles. L'option `--show` vérifie chaque prédicat sur tous les cas cités, leur antériorité, les règles, les calculs et le modèle transmis. L'influence sur une décision autonome reste une expérience distincte.
