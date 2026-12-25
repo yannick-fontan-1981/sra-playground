@@ -3594,3 +3594,21 @@ L'analyse hors ligne de la mémoire de transformations et de la recherche sur le
 Premier panel de 20 jeux, départ à la première observation. `factoredcomposition` passe de 28 à 33 niveaux sur ce sous-ensemble de 147. Deux jeux complets, 2 609 gestes rejoués. LS19 passe de 3 à 7 niveaux et LS20 de 3 à 4. Les 18 autres scores restent stables. Le moteur anticipe correctement dix répétitions, onze analogies sur de nouvelles apparences, douze applications de symétrie et neuf substitutions de couleur. Les 20 essais sans valeur certaine donnent 18 changements et deux constats impossibles. Les longueurs des suites entièrement suivies jusqu'au crédit sans changement symbolique inconnu sont 2, 6, 15, 21, 18, 7 et 9 sur LS19 et 2, 28, 22 et 15 sur LS20. Une entrée supplémentaire échoue à terminer le niveau. Les deux points de blocage sont une information masquée et une cause mobile.
 
 Contrôles de la même branche du moteur par retrait de `novel`, `transport`, `guide`, `course`, `retain`, `rim` ou de l'ensemble avec `structure`. Le retrait de `width` ramène la première file à 1 800 états. Celui de `estimate` conserve la seconde tentative et son plafond avec une file simple. Le retrait de `guide` supprime la seconde tentative. Le score autonome du panel général est rapporté après rejeu séparément du pouvoir prédictif sur les démonstrations.
+
+### U80m · Retrait individuel des procédures du moteur commun
+
+[Les résultats et les parcours dédupliqués](evidence/U80-mechanisms.json.gz) reprennent le même socle U79r que les retraits des leçons de U80b. Chaque configuration joue 138 jeux à partir de la première observation. Les 59 retraits représentent 512 676 gestes rejoués, auxquels s'ajoutent les 8 787 du témoin. Le [vérificateur](../../scripts/unified/mechanism-audit.mjs) rétablit chaque parcours et contrôle les populations de 50 et 88 univers, les ouvertures, les empreintes et le premier geste divergent. L'ancien contrôle `revisionrole` entraîne le retrait de `revision`. Il est donc comparé à `revision` seul.
+
+| Constat pour le mécanisme présent | Nombre de retraits |
+|---|---:|
+| Solde de niveaux positif | 37 |
+| Même solde, parcours modifié | 13 |
+| Tous les parcours identiques | 8 |
+| Solde de niveaux négatif | 1 |
+
+- 22 retraits font perdre des niveaux dans au moins deux jeux. 19 procédures ont un solde positif dans les 88 jeux extérieurs au corpus démontré, 13 ont un solde positif à la fois sur les 50 et sur les 88. L'exposition historique des développeurs au panel empêche de qualifier ces 88 jeux d'échantillon aveugle.
+- Les effets positifs de `consensus`, `guard` et `experience` s'accompagnent de pertes respectivement sur TICT et DAME, SYME et CATR, FITE. `reception` modifie 14 parcours pour une perte d'un niveau sur RSRV. Ces résultats portent sur ce socle, antérieur aux réparations et à l'apprentissage des transitions.
+- Les retraits de `delivery` et `allocation` ont exactement les mêmes conséquences observables, de même que ceux de `reference` et `substitution`. Les couples `binding` et `stability`, `rewrite` et `vote` aboutissent aux mêmes scores par des chemins différents. Une dépendance aux mêmes observations peut suffire à produire cette égalité. Leurs gains ne s'additionnent pas. Une suppression groupée ou un remplacement demanderait son propre essai.
+- Les huit retraits sans effet sur l'action concernent `recipient`, `timing`, `confirmation`, `pairing`, `retrace`, `recode`, `receiver` et `chronology`. Aucune preuve de valeur décisionnelle isolée sur ce panel. La mutation d'un mécanisme peut affecter plusieurs contributions en aval. Le nombre de retraits ne sert pas à dénombrer les capacités opérationnelles du catalogue.
+
+Vérification avec `node scripts/unified/mechanism-audit.mjs docs/unified/evidence/U80-mechanisms.json.gz --show`. Le rapport `reuse` sépare les univers et compare les vecteurs complets de résultats et de gestes.

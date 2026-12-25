@@ -47,6 +47,33 @@ export function aggregate(root,control,chosen=all){
   }
   return {full,entries,archive,modules:original.modules};
 }
+// Compare withdrawals on the whole vector of worlds. Identical scores do
+// not imply identical actions. Neither establishes interchangeability in
+// a different setting. Ignore aliases and withdrawals with no effect
+// when looking for indistinguishable contributions.
+export function reuse({entries}){
+  const rows=Object.entries(entries);
+  const choose=f=>rows.filter(([,v])=>f(v)).map(([k])=>k);
+  const report=scope=>{
+    const pick=f=>choose(r=>f(r[scope]));
+    return {positive:pick(x=>x.net>0),many:pick(x=>Object.keys(x.gains).length>1),
+      worse:pick(x=>x.net<0),mixed:pick(x=>x.net>0&&Object.keys(x.losses).length),
+      sameNet:pick(x=>x.altered&&x.net===0),same:pick(x=>!x.altered)};
+  };
+  const equivalent=field=>{
+    const groups=new Map();
+    for(const [k,v] of rows){
+      if(!v.all.altered||v.against!=='full'||!v.all.net)continue;
+      const key=v.rows.map(t=>t.code+'/'+t[field]).sort().join(',');
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(k);
+    }
+    return [...groups.values()].filter(x=>x.length>=2);
+  };
+  return {all:report('all'),external:report('external'),taught:report('taught'),
+    both:choose(v=>v.taught.net>0&&v.external.net>0),
+    equalScores:equivalent('won'),equalActions:equivalent('physical')};
+}
 export function verify({full,entries,archive},complete=true){
   const syllabus=instruction(),used=new Set();
   assert.equal(full.manifest.policy,'counted-'+base);
@@ -69,7 +96,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [file,root,reference,keys]=process.argv.slice(2);
   if(root==='--show'){
     const result=read(file);
-    console.log(verify(result));
+    console.log(verify(result),reuse(result));
     for(const [k,r] of Object.entries(result.entries)){
       const {altered,net,gains,losses,sameScoreExtra}=r.all;
       console.log(k,altered,net,r.taught.net,r.external.net,sameScoreExtra,gains,losses);

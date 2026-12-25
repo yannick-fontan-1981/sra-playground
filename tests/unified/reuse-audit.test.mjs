@@ -54,3 +54,17 @@ test('procedure contrasts identify their matched reference and disallow unknown 
   assert.equal(contrastFor('revisionrole'),'revision');
   assert.throws(()=>contrastFor('unused'));
 });
+test('matched procedure withdrawals distinguish reuse, regressions and observational aliases',async()=>{
+  const {reuse,verify}=await import('../../scripts/unified/mechanism-audit.mjs');
+  const {read,evidence}=await import('../../scripts/unified/harness.mjs');
+  const data=read(evidence+'U80-mechanisms.json.gz');
+  const study=reuse(data);
+  const {tests}=verify(data);
+  assert.equal(tests,59);
+  assert.equal(study.all.positive.length+study.all.sameNet.length+study.all.same.length+study.all.worse.length,tests);
+  assert(study.both.every(k=>study.all.many.includes(k)));
+  assert(study.all.worse.includes('reception'));
+  assert(study.equalScores.some(t=>t.includes('binding')&&t.includes('stability')));
+  assert(!study.equalActions.some(t=>t.includes('binding')&&t.includes('stability')));
+  assert(study.equalActions.some(t=>t.includes('reference')&&t.includes('substitution')));
+});
