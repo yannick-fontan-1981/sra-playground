@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96, 93 pour U97, 95 pour U98 et U99 puis **107 sur 931 pour U100**. U100 termine dix jeux. Sur les 50 jeux démontrés, l'élève en termine neuf et franchit 75 niveaux sur 330. Sur les 88 autres, il en termine un et franchit 32 niveaux sur 601. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
+**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96, 93 pour U97, 95 pour U98 et U99, 107 pour U100 puis **113 sur 931 pour U101**. U101 termine onze jeux. Sur les 50 jeux démontrés, l'élève en termine dix et franchit 81 niveaux sur 330. Sur les 88 autres, il en termine un et franchit 32 niveaux sur 601. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
 
 ## Où s'arrête le programme initial
 
@@ -3978,3 +3978,30 @@ Les [contrôles hors famille](../../scripts/unified/teach-orders.mjs) comparent 
 Les égalités donnent un demi-point. Les deux mémoires réunies donnent 4 016 paires bien classées, 2 064 inversées et 178 indécidables. Le résultat dépasse 50 % dans 44 jeux. Il tombe à 130 succès, 124 erreurs et 141 égalités sur les 395 paires de même ampleur. Les résultats sur les 4 642 paires de même type d'intervention sont de 67,40 %, dont 70,29 % pour les clics et 64,92 % pour les directions. La première observation d'un nouvel univers ne bénéficie pas nécessairement de la mémoire des réussites.
 
 **Limite de la mesure.** Le choix du professeur fournit une préférence observée, sans preuve d'optimalité. Les deux images futures sont déjà disponibles pour cette expérience. L'expérience montre surtout une sensibilité à l'ampleur du changement. Elle ne valide ni une intention particulière ni un avantage de décision avant le geste. Ce comparateur reste en évaluation. [Archive des différences, expériences, retraits et partitions](evidence/U103-preferences.json.gz). Pour contrôler les résultats, exécuter `node scripts/unified/teach-orders.mjs --show`.
+
+### U97d · Le contexte détermine l'effet d'une priorité
+
+Les [quatorze variantes](evidence/U97-results.json.gz) de `6cb83107f` totalisent 133 244 gestes rejoués. Sur LS20, le retrait de la mémoire de participation d'un acteur fait passer le score de 6 à 4 lorsque la recherche guidée d'un rendez-vous mobile est prioritaire. Le retrait de cette priorité seul conserve 6 niveaux. Le retrait des deux conserve également 6 niveaux.
+
+| Mémoire de participation | Recherche ordinaire puis guidée si nécessaire | Recherche guidée en priorité |
+|---|---:|---:|
+| Absente | 6 | 4 |
+| Présente | 6 | 6 |
+
+L'interaction arithmétique vaut +2 niveaux. La mémoire protège ici contre une interférence. Aucun de ces deux niveaux n'exige la présence simultanée des deux mécanismes. Le retrait de la vérification qu'une autre cible restera atteignable coûte dix gestes mais ne perd aucun niveau dans le bras complet. Quand la mémoire et la priorité sont toutes deux absentes, retirer aussi cette vérification fait passer LS20 de 6 à 5. L'effet d'un troisième mécanisme dépend donc du contexte des deux autres. Les six jeux terminés par cette édition restent identiques dans les quatorze variantes. [Prévisions](evidence/U97-all-forecasts.json.gz), [plans](evidence/U97-all-plans.json.gz) et [essais de restauration](evidence/U97-trials.json.gz).
+
+### U101c · Gain confirmé sur 138 jeux et limite du transfert
+
+Les [deux bras de même version](evidence/U101-base-results.json.gz) sur `f59841274` ont rejoué 19 358 gestes. HOLE passe de zéro à six niveaux. HDDM change de parcours et reste à zéro. Les 136 autres parcours sont identiques. Aucun niveau perdu. Sur les jeux de démonstration, les partitions excluent la famille destinataire des données ajustant les modèles. La conception du langage s'appuie toujours sur l'ensemble des travaux antérieurs.
+
+| Indicateur | U100 | U101 |
+|---|---:|---:|
+| Jeux terminés et niveaux sur le panel entier | 10 et 107 | 11 et 113 |
+| Sur les 50 démonstrations | 9 et 75 | 10 et 81 |
+| Sur les 88 autres jeux | 1 et 32 | 1 et 32 |
+| Gestes | 9 649 | 9 709 |
+| Secondes processeur du pilote | 1 017,041 | 1 036,984 |
+| Undo, reset, retours exacts | 84, 6 et 85 | 84, 6 et 85 |
+| Attentes confirmées, réfutées, indécidables | 35 567, 12 246, 3 827 | 35 839, 12 336, 3 876 |
+
+Les [affectations vérifiées](evidence/U101-base-assignments.json.gz) de cette passe concernent uniquement HOLE. La vérification croisée des [exemples](evidence/U101-base-examples.json.gz), des [plans de déplacement](evidence/U101-base-plans.json.gz) et des [prévisions](evidence/U101-base-forecasts.json.gz) complète la mesure. La totalité du gain provient des jeux de démonstration.
