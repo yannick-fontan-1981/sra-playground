@@ -3306,3 +3306,16 @@ La mémoire locale de cette expérience guidée contient uniquement des couples 
 Le classement en tête partage le crédit entre les ex æquo. Le modèle complet améliore 14 jeux et en dégrade huit sur le premier ensemble. Sur le sous-ensemble où le retrait de A empêche l'effet intérieur, 11 jeux progressent et deux reculent. L'aire sous la courbe globale recule de 0,789 à 0,767. Sur les refus elle progresse de 0,821 à 0,830. Les deux sous-ensembles se recouvrent. La rotation et le doublement de la seule image interrogée conservent exactement les prédicats dans les 1 215 comparaisons.
 
 [Mesures, partitions, règles et empreintes](evidence/U88-dyads.json.gz). Relecture par `node scripts/unified/teach-dyads.mjs --show`. Pour réapprendre, remplacer `--show` par le répertoire des démonstrations et contrôles de précédence. Un professeur a fourni les requêtes et les couples antérieurs lors de cette formation. Ce contrôle ne rapporte aucune victoire autonome.
+
+### U84 · Distinguer coopération et accès aux observations
+
+[Contrôle après mutualisation de la transition publique](evidence/U84-dependencies.json.gz) · [Avant mutualisation](evidence/U80-dependencies.json.gz). Quatre parcours complets du panel natif et 34 991 gestes contrôlés sur la révision `4130446fc`.
+
+| Ordre des actions | Transfert d'objet | Jeux sur 138 | Niveaux sur 931 | Gestes |
+|---|---|---:|---:|---:|
+| absent | absent | 4 | 62 | 8 718 |
+| présent | absent | 4 | 65 | 8 804 |
+| absent | présent | 6 | 73 | 8 682 |
+| présent | présent | 6 | 76 | 8 787 |
+
+L'ordre fournit un niveau de POLA et deux de THER. Le transfert fournit huit niveaux de SB26 et trois de HANO. Il les conserve désormais sans l'ordre. Le terme d'interaction sur les niveaux passe de +11 à **zéro**, y compris séparément dans chaque jeu. Il reste +19 sur le nombre de gestes. Le score complet est préservé. U80d mesurait une dépendance de l'accès à l'observation. On retire de la liste des coopérations nécessaires les victoires associées à cette dépendance. Vérification par `node scripts/unified/cooperation-audit.mjs docs/unified/evidence/U84-dependencies.json.gz --show`.
