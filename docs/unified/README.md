@@ -4931,3 +4931,23 @@ Les [quatre parcours complets](evidence/U116-results.json.gz) du même moteur `0
 Sans leçons, les deux parcours sont identiques geste par geste. Avec elles, seul SS02 change de trajectoire. L'interaction est de +1 niveau, +41 gestes et zéro jeu. Les quatre conditions ont abordé son deuxième niveau à partir de la même image et seule la dernière l'a franchi. Les 41 gestes supplémentaires incluent les essais infructueux du troisième niveau.
 
 L'[audit des simulations](evidence/U116-all-coupling.json.gz) illustre la différence entre emploi et bénéfice. Avec les leçons, le raisonnement sur les positions liées participe désormais à une décision dans FITE. La séquence de commandes reste identique et le score de ce jeu ne progresse pas. Sur le panel, les 196 prévisions de position du moteur complet donnent 185 confirmations, deux réfutations et neuf observations impossibles.
+
+### U118b · Six victoires hors des cinquante démonstrations
+
+Les [douze parcours ciblés](evidence/U118six-results.json.gz) partent du premier écran de chaque jeu à `d6f570712`. Les deux colonnes comparent le même élève, avec ses mécanismes de raisonnement et son apprentissage pendant la partie. Seuls les paramètres issus des démonstrations changent. Les 1 425 gestes ont été rejoués. Les six jeux ont été retenus après observation des réussites. Le dénominateur pour le bilan général reste 88.
+
+| Jeu | Sans leçons, niveaux / gestes | Avec les leçons, niveaux / gestes | Professeurs admissibles dans la partition |
+|---|---:|---:|---:|
+| DNOI | 6 / 59 | 6 / 59 | 22 |
+| SERI | 6 / 25 | 6 / 25 | 35 |
+| SYME | 6 / 78 | 6 / 78 | 22 |
+| SKBN | 0 / 80 | 6 / 114 | 22 |
+| RLAI | 2 / 169 | 6 / 229 | 50 |
+| SS02 | 1 / 59 | 8 / 450 | 50 |
+| Ensemble ciblé | 21 / 470 | 38 / 955 | |
+
+Les trois premiers parcours gardent exactement les mêmes commandes. Les trois autres nécessitent les leçons dans cette comparaison. Une leçon particulière peut provenir d'un sous-ensemble de professeurs admissibles. Celle qui classe les destinations pour SS02 repose sur 27 des 50. Ni le nombre de jeux terminés ni le nombre de donneurs admissibles n'établissent combien de professeurs ont une contribution causale individuelle.
+
+Sur SS02, le [contrôle des simulations](evidence/U118six-coupling.json.gz) retrouve sept plans proposés dès la première décision des niveaux 2 à 8, de longueurs 27, 41, 88, 78, 58, 44 et 88. Chaque niveau est franchi au terme annoncé. Sur les six derniers niveaux, 397 commandes dépendent des conditions de passage. Le moteur simule 18 conversions de terrain. Le contrôle du terrain donne 384 confirmations et une contradiction. Pour les douze autres commandes, six mesures sont empêchées par le changement de scène et six ne portent aucun verdict. La révision du rôle d'occupant intervient au septième niveau, avec encore treize gestes à jouer. Le plan a gardé sa longueur malgré la révision. Au total, les simulations conditionnelles examinent 2 168 312 transitions intermédiaires.
+
+Sur les six jeux ensemble, les positions annoncées sont confirmées 539 fois, sans réfutation et avec quatorze changements de scène qui empêchent de les lire. L'[arbitrage des continuations](evidence/U118six-pursuit.json.gz) soutient 472 propositions sur SKBN et SS02. Aucune ne concurrence un meilleur premier choix avant pondération. L'effet causal de cet arbitrage sur ces deux jeux en vue native reste donc à tester séparément. SKBN et SS02 ont guidé la conception. Les victoires hors démonstrations ne sont pas des essais en aveugle.
