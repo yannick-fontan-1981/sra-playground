@@ -4471,3 +4471,20 @@ Les six transformations ne changent ni la règle ni le budget de LP85. Elles cha
 | [Décalage des couleurs](evidence/U109v-shift-results.json.gz) · [prévisions](evidence/U109v-shift-distribution.json.gz) | 3 | 8 | 5 | 8 | 99 | -2 |
 
 La combinaison assure la réussite dans les six vues. Dans la vue tournée et recolorée, le déplacement ordinal suffit à conserver huit niveaux. Lors d'un échange des axes, c'est la préférence apprise qui suffit. Avec la réflexion selon l'autre diagonale, la combinaison ajoute trois niveaux au meilleur retrait et récupère aussi deux niveaux perdus par la préférence utilisée seule. L'interaction de cinq ne donne pas cinq coopérations indépendantes. Aucun des trois niveaux supplémentaires n'est ouvert dans les quatre conditions. Sur 41 fins de niveau annoncées par le calcul de placement dans ces six parties, 41 sont confirmées. Cela ne valide pas toutes les étapes intermédiaires du plan.
+
+### U111c · Transfert prospectif après la révision perceptive
+
+Sur les [cas déjà inspectés](evidence/U111dev-novel.json.gz) de U110, le moteur révisé réussit 56 fois sur 240. Il annonce 53 de ces réussites, avec 107 autres annonces erronées. Le résultat suivant porte sur [vingt nouveaux tirages](evidence/U111-novel.json.gz), réalisés après le gel de `a788fad12`. Le [contrôle](../../scripts/unified/novel-audit.mjs) confronte chaque geste à un simulateur réinitialisé, vérifie les identités des problèmes, leur distance, la référence uniforme, l'égalité des départs et du premier geste d'un pilote à travers les trois lois, et l'exclusion des tirages précédents. Il recompte les écarts par situation et par groupe de douze issu du même tirage. Les six expériences représentent 33 544 gestes.
+
+| Pilote | Ordre visible sur 80 | Ordre brouillé sur 80 | Fonction alternante sur 80 | Ensemble sur 240 | Fins prévues exactes / fausses | Gestes |
+|---|---:|---:|---:|---:|---:|---:|
+| U109 | 2 | 0 | 2 | 4 | 0 / 0 | 5 727 |
+| U111 sans leçons | 10 | 2 | 3 | 15 | 10 / 11 | 5 664 |
+| Sans nouveaux centres | 2 | 0 | 2 | 4 | 0 / 0 | 5 727 |
+| Sans extension aux commandes du menu | 18 | 8 | 2 | 28 | 23 / 25 | 5 631 |
+| Sans exigence de modification préalable | 52 | 20 | 1 | 73 | 67 / 67 | 5 353 |
+| U111 | 41 | 17 | 1 | 59 | 54 / 61 | 5 442 |
+
+Le tirage uniforme sur les quatre entrées utiles donnerait 3,351 victoires en espérance. La suppression des centres redonne exactement les 240 suites d'événements de U109. Par rapport à cette version, U111 ajoute 57 victoires et en perd deux. Par rapport à la même architecture privée des leçons, il en gagne 53 et en perd neuf. En comparant le solde par graine, les leçons sont favorables dans 17 groupes, défavorables dans deux et sans écart dans un. L'extension au menu apporte 33 succès et en retire deux. Les hausses ne se cumulent pas entre elles.
+
+**Diagnostic.** Exiger un changement préalable a protégé SB26 pendant le développement. Cette même précaution fait perdre quatorze situations à clic, réparties sur huit tirages. Les nouvelles expériences distingueront l'absence d'indice et le cas où une autre lecture possède déjà de bons arguments pour essayer une commande. Les 54 fins prévues correctement ne suffisent pas à valider la simulation. En particulier aucune des dix prédictions de victoire sous alternance n'est confirmée. Il faut comparer une règle fixe, une relation qui suit un objet mobile et un effet dépendant d'un état caché. Les vingt graines de cette expérience seront exclues de la prochaine confirmation.
