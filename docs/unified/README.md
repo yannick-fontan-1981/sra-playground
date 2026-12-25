@@ -4976,3 +4976,17 @@ Sur les six jeux ensemble, les positions annoncées sont confirmées 539 fois, s
 **Coopération.** La couverture de marques et la conversion d'un terrain ont une interaction de +1 jeu et +6 niveaux. Les quatre conditions abordent le troisième niveau depuis la même image. C'est le seul franchissement conjoint directement comparable. Les deux estimations de coût ont une interaction de +1 jeu, +1 niveau et −160 gestes. Les deux utilisées ensemble atteignent trois niveaux de plus que la meilleure prise isolément. Les scores dépendent des limites de recherche. L'échec après retrait d'une estimation ne démontre aucune impossibilité du trajet.
 
 **Révision.** Sans révision, la première commande différente est la 350e, dans le septième niveau, après la [contradiction](evidence/U118x-coupling.json.gz) enregistrée au geste 348. Le moteur finit par épuiser son budget. Le retrait de l'[arbitrage](evidence/U118x-pursuit.json.gz) ne modifie aucune des 450 commandes. Le succès ne dépend donc pas de toutes les interventions actives.
+
+### U119a · Décompter les victoires extérieures et isoler la contribution de l'enseignement
+
+Le [décompte](../../scripts/unified/transfer-score.mjs) traite deux conditions sur l'ensemble du panel natif. Le moteur, le code, le point de départ, les règles et les budgets sont communs. La première condition remplace les leçons par les valeurs neutres. La seconde les conserve. Le programme refuse les jeux manquants ou répétés et les transformations d'écran. Il reconstruit les empreintes des commandes physiques, les indices des franchissements, les totaux et l'empreinte du reçu de rejeu pour chaque condition. Ce contrôle documentaire suppose que le rejeu a été exécuté séparément, comme dans [la collecte](../../scripts/unified/factored-results.mjs).
+
+Les références sont les [50 démonstrations](evidence/U60-mentors.json.gz), la [partition](evidence/U28-bank.json.gz) et les [donneurs admissibles](evidence/U83-analogy.json.gz). Les cinq groupes de test ont respectivement 50, 25, 25, 25 et 13 destinataires. Le nombre de professeurs admissibles est de 22, 35, 43, 50 et 50. Chaque paquet de leçons est recalculé et comparé à l'empreinte fournie pendant l'expérience. Le contrôle exclut les identifiants et les parentés répertoriées dans la partition. Une similitude inconnue ou l'utilisation d'un jeu durant la conception restent possibles.
+
+Exemple reproductible sur les [résultats U116](evidence/U116t-results.json.gz) utilisés par les [tests](../../tests/unified/transfer-score.test.mjs).
+
+```powershell
+node scripts/unified/transfer-score.mjs docs/unified/evidence/U116t-results.json.gz
+```
+
+Le décompte sépare les victoires complètes des jeux ayant franchi au moins un niveau. Pour chaque cohorte il donne les gains et pertes par jeu, les commandes, les annulations, les retours au départ et le temps processeur cumulé. La différence entre les conditions chiffre la contribution des paramètres appris dans ce moteur. Elle ne mesure pas le bénéfice de sa conception à partir des démonstrations.
