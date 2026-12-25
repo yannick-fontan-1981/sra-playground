@@ -1,10 +1,11 @@
 // Consequences in a common reference frame. The evidence for directing a
 // question at a location is distinct from evidence of a useful answer.
+import {learnSpace,orient,pursuit,lit,expectedCount} from './passages.mjs';
 import {absent} from './availability.mjs';
 import {result} from './exchange.mjs';
 import {sites,evaluate} from './site-roles.mjs';
 import {travel,chart,possibilities,destinations,arrival,revise,completionReading} from './transport.mjs';
-import {contains} from './scene.mjs';
+import {contains,key} from './scene.mjs';
 
 export function still(x,scene,next){
   const t=x.t;
@@ -31,9 +32,16 @@ export class Spatial{
     this.good=0;this.bad=0;
     this.boundary();
   }
-  boundary(){this.tests=new Map();this.page=chart()}
-  restore(){this.page.standing=undefined}
+  boundary(){this.tests=new Map();this.page=chart();this.hint=undefined;this.triedSpaces=new Set()}
+  restore(){this.page.standing=undefined;this.hint=undefined;this.triedSpaces.clear()}
   offer(e,scene,menu,left,plans,options){
+    if(this.hint&&!options.noWalk&&!options.noPlan&&!options.noAxes){
+      const h=orient(this.hint,scene,menu,options);
+      if(h)for(const p of destinations(this.memory,this.page,h,left,options)){
+        p.field.scene=scene;
+        plans.push(p);
+      }
+    }
     if(!menu.includes(6))return;
     const {grouped,associations}=join(scene,this.prior);
     if(!grouped.length)return;
@@ -73,13 +81,18 @@ export class Spatial{
     const link=graph.echo(graph.link(trial,'responseTo',image));
     if(plan.field.offer){
       const {x}=plan.field.offer;
-      graph.echo(graph.link('o'+x.t.i,'translation','o'+cell.t.i),[{commonOffsets:receipt.shape}]);
+      graph.echo(graph.link('o'+x.t.i,'translation','o'+cell.t.i),[{commonOffsets:receipt.shape??plan.field.offer.actions.map(t=>t.offset)}]);
       if(plan.field.limits.selected.includes(x))
         ask('exhausted',x.t,true,'a support is reusable after the carrier leaves',n=>absent(plan.field.offer,n));
       const target=plan.field.redirect;
-      if(target)graph.echo(graph.link('o'+cell.t.i,'twin','o'+target.t.i));
+      if(target)graph.echo(graph.link('o'+cell.t.i,'twin','o'+(cell.counterpart??target).t.i));
       ask(target?'link':'arrival',x.t,target?.source??cell.source,'another receiver or a different destination',
         n=>arrival(plan.field,n));
+      const {reading}=plan.field.offer;
+      if(reading&&reading.trace.obligations.has(key(cell.source))){
+        ask('distinct-contacts',cell.t,expectedCount(plan.field.offer,cell,target),
+          'the display measures a different property, or only one site responds',n=>lit(reading.trace,n));
+      }
       for(const [i,r] of plan.field.exchangesHere.entries()){
         if(!r.control.includes(cell))continue;
         const group=graph.node('linked/'+i,'population',{size:r.on.length+r.off.length});
@@ -89,6 +102,13 @@ export class Spatial{
       }
       for(const [i,r] of plan.field.obligations.entries()){
         const needed=r.sources.includes(cell);
+        if(r.matching){
+          const {trace}=plan.field.offer.reading;
+          const a=graph.node('related/'+i,'population',{count:trace.obligations.size});
+          const b=graph.node('counterparts/'+i,'population',{count:trace.slices.length});
+          graph.echo(graph.link(a,'equalCount',b),[{source:'layout'}]);
+          continue;
+        }
         const group=graph.node('related/'+i,'population',{count:r.sources.length});
         for(const source of r.sources)graph.link('o'+source.t.i,'member',group);
         const target=graph.node('dependent/'+i,'display',{bounds:r.landmark.t.bbox});
@@ -104,10 +124,23 @@ export class Spatial{
   }
   learn(p,n,credit,ref){
     const field=p.plan.field;
+    if(this.hint&&!credit){
+      const reading=field?.offer?.reading??orient(this.hint,p.s,[p.c.d])?.reading;
+      const anchor=reading&&pursuit(reading,n);
+      if(anchor)this.hint.anchor=anchor;else this.hint=undefined;
+    }
+    if(!this.hint&&!credit&&this.triedSpaces.size<4){
+      const k=p.c.d;
+      if(!this.triedSpaces.has(k)&&k>=1&&k<=4){
+        this.triedSpaces.add(k);
+        this.hint=learnSpace(p.s,n,p.c);
+      }
+    }
     if(!field)return;
     const spatial=field.offer&&revise(this.memory,this.page,field,n,credit);
     if(credit)return spatial;
     const {cell,receipt}=field;
+    if(field.offer?.reading)return spatial;
     const changed=!still(cell,p.s,n);
     const trials=this.tests.get(cell.mask)??{hit:0,miss:0};
     trials[changed?'hit':'miss']++;this.tests.set(cell.mask,trials);

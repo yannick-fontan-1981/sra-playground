@@ -52,7 +52,7 @@ export function audit(row,decisions){
     if(opening.at===i)opening.first={...claim,path:q.steps};
     if(!opening.longest&&v?.status==='verified')opening.longest=claim;
     for(const [j,t] of q.hypotheses.entries()){
-      if(!['exchange','link','completion','exhausted'].includes(t.relation))continue;
+      if(!['exchange','link','completion','exhausted','distinct-contacts'].includes(t.relation))continue;
       const y=d.modelReceipt.observed[j];
       events.push({at:i,level:s.level,relation:t.relation,expected:t.expect,actual:y.actual,matched:y.matched});
     }

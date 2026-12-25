@@ -2,7 +2,7 @@
 // Store absence only when other sites still anchor the coordinate system.
 import {key} from './scene.mjs';
 import {sites} from './site-roles.mjs';
-import {contract} from './completion.mjs';
+import {contract,siteId} from './completion.mjs';
 
 export function continuation(area,next){
   if(!next)return;
@@ -28,8 +28,8 @@ export function restrict(memory,page,h,pool,laws,unexplained){
     const hidden=x===h.x&&key(x.source)===page.standing?.address;
     const form=hidden?page.standing.form:x.pattern;
     if(!limited(memory,form)&&!unexplained?.has(x))continue;
-    const bit=pool.bit('occupied/'+x.t.i);
-    const condition=contract(laws,x.t.i);
+    const bit=pool.bit('occupied/'+siteId(x));
+    const condition=contract(laws,siteId(x));
     condition.exclude|=bit;
     condition.effects.push({set:bit});
     if(hidden)flags|=bit;

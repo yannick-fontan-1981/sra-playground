@@ -2,13 +2,14 @@
 // The relation has no predefined length, slope or action sequence.
 // At first only the displayed offers can be acted upon. Only a subsequent
 // observation of loss and arrival can license reuse of the movement law.
+import {pursuit,recordVisits} from './passages.mjs';
 import {alignments,orbit,sites} from './site-roles.mjs';
 import {key,at} from './scene.mjs';
 import {departure,continuation,restrict} from './availability.mjs';
 import {learnLink,bindings} from './links.mjs';
 import {exchanges,install,result} from './exchange.mjs';
 import {deliberate} from './inquiry.mjs';
-import {assemble,fluents,complete,transition} from './completion.mjs';
+import {assemble,fluents,complete,transition,siteId} from './completion.mjs';
 
 export function mark(x){
   return x.parts.filter(p=>p.color!==x.base).sort((a,b)=>b.size-a.size)[0];
@@ -71,6 +72,9 @@ export function completionReading(r,n){
 }
 export function requirements(memory,h,page){
   const attachments=[];
+  if(h.reading&&h.reading.open.length)for(const landmark of h.reading.targets){
+    attachments.push({landmark,sources:h.reading.open,matching:true});
+  }
   for(const landmark of h.area.cells){
     const past=memory.landmarks.get(landmark.pattern);
     if(!past||landmark===h.x)continue;
@@ -90,25 +94,38 @@ function construct(memory,page,h,left,settings,unexplained){
   const entries=new Set(list),pool=fluents(),laws=new Map();
   const obligations=settings.noJoint?[]:requirements(memory,h,page);
   for(const {landmark,sources} of obligations)
-    complete(pool,laws,sources.map(t=>t.t.i),landmark.t.i);
+    complete(pool,laws,sources.map(t=>siteId(t)),siteId(landmark));
   const exchangesHere=settings.noExchange?[]:
     exchanges(area,new Set(h.list.map(t=>t.base)),page.contradictions);
   for(const change of exchangesHere)install(pool,laws,change);
   const relays=settings.noRedirect?new Map():bindings(memory.relays,page.occluded,h,laws);
+  const explained=new Set(laws.keys());
   const limits=settings.noDepletion?{flags:0n,selected:[]}:restrict(memory.limited,page,h,pool,laws,unexplained);
-  const candidates=area.cells.filter(t=>t!==x&&t.pattern&&!bears(t,h.origin));
-  const goals=candidates.map(t=>({t,at:t.t.i,worth:()=>merit(memory,page,t),charge:(n,r)=>n/(1+left)+r}));
-  const cells=new Map(area.cells.map(t=>[t.t.i,t]));
-  const options=orbit(shape).map(d=>({command:{d},edge:s=>{
+  const candidates=h.reading?.targets??area.cells.filter(t=>t!==x&&t.pattern&&!bears(t,h.origin));
+  const goals=candidates.map(t=>({t,at:siteId(t),worth:()=>merit(memory,page,t)+Number(obligations.some(r=>r.landmark===t))*.4,charge:(n,r)=>(n+r)/(1+left)}));
+  const cells=new Map(area.cells.map(t=>[siteId(t),t]));
+  const shifts=h.actions??orbit(shape).map(offset=>({offset}));
+  const unexplored=t=>t!==x&&t.pattern&&!memory.limited.has(t.pattern)&&!memory.landmarks.has(t.pattern)&&!explained.has(siteId(t));
+  const options=shifts.map(({d,offset})=>({command:{d},edge:s=>{
     const current=cells.get(s.at);
-    const t=area.get(at(current.p,d));
+    const t=area.get(at(current.p,offset));
     if(!t||s.initial&&!entries.has(t))return;
-    if(s.initial&&page.refuted.has(choice(x,t)))return;
-    return {to:t.t.i,t};
+    if(page.refuted.has(choice(current,t)))return;
+    const encounters=new Set([t,settings.noExposure?undefined:relays.get(t)].filter(Boolean));
+    let risk=0;
+    for(const contact of encounters)
+      if(unexplored(contact)&&!candidates.includes(contact))risk+=Math.log2(1+contact.peers.length)*2;
+    return {to:siteId(t),t,risk};
   }}));
-  const search=assemble({start:x.t.i,flags:limits.flags,options,laws,goals,remaining:left});
+  const preconditions=new Set(obligations.flatMap(r=>r.sources));
+  const subgoals=[...preconditions].map(t=>({t,at:siteId(relays.get(t)??t),require:pool.bit('visited/'+siteId(t)),
+    // With no projected solution, a new contact can reveal the missing
+    // condition. Do not penalise the experiment for being informative.
+    precursor:true,worth:()=>.8,charge:n=>n/(1+left)}));
+  const search=assemble({start:siteId(x),flags:limits.flags,options,laws,goals:goals.concat(subgoals),remaining:left});
+  if(search.paths.some(r=>!r.goal.precursor))search.paths=search.paths.filter(r=>!r.goal.precursor);
   const makeModel=t=>({
-    state:{at:x.t.i,flags:limits.flags,initial:true},
+    state:{at:siteId(x),flags:limits.flags,initial:true},
     advance:(s,to)=>{
       const v=cells.get(to);
       if(!v||s.initial&&!entries.has(v))return;
@@ -118,11 +135,11 @@ function construct(memory,page,h,left,settings,unexplained){
       return transition(s,{to},laws)?.state;
     },
     visible:s=>s.at,
-    complete:s=>s.at===t.t.i
+    complete:s=>s.at===siteId(preconditions.has(t)?(relays.get(t)??t):t)
   });
   const unknown=new Set(area.cells.filter(t=>{
     const form=t===x?(page.standing?.address===key(x.source)&&page.standing.form):t.pattern;
-    return form&&!memory.limited.has(form)&&!memory.landmarks.has(form)&&!laws.has(t.t.i);
+    return form&&!memory.limited.has(form)&&!memory.landmarks.has(form)&&!laws.has(siteId(t));
   }));
   return {search,obligations,exchangesHere,relays,limits,unknown,makeModel};
 }
@@ -138,8 +155,9 @@ function roadmap(memory,page,h,left,settings){
     const pick=deliberate(models.map(t=>t.makeModel(goal)),routes,{remaining:left})[0];
     if(!pick)continue;
     const best=candidates[routes.findIndex(r=>JSON.stringify(r)===pick.key)];
+    const commands=h.actions&&best.path.map(t=>t.command.d);
     const tested={models:models.length,agreement:pick.success,legal:pick.valid,distinction:pick.info};
-    paths.push({steps:best.path.map(c=>c.edge.edge.t),value:best.value-.25*(models.length-pick.success),goal,tested});
+    paths.push({commands,precursor:best.goal.precursor,steps:best.path.map(c=>c.edge.edge.t),value:best.value-.25*(models.length-pick.success),goal,tested});
   }
   return {...a,search,paths};
 }
@@ -148,23 +166,32 @@ export function destinations(memory,page,h,left,settings={}){
   const {paths:proposals,search,obligations,exchangesHere,relays,limits}=roadmap(memory,page,h,left,settings);
   // A discriminating click is still available when there is as yet no
   // plausible destination. Retain an alternative under each origin.
-  for(const t of list)if(!page.refuted.has(choice(x,t)))proposals.push({steps:[t],value:0});
+  const explore=!h.supported||!proposals.length;
+  for(const t of list)if(explore&&!page.refuted.has(choice(x,t))){
+    const input=h.actions?.find(o=>area.get(at(x.p,o.offset))===t);
+    proposals.push({commands:input&&[input.d],steps:[t],value:0});
+  }
   return proposals.map(p=>{
     const t=p.steps[0],visits=page.chosen.get(choice(x,t))??0;
     const score=h.strength+Number(h.supported)*.4+.25*t.belief.point+.15*x.belief.source+
       p.value-.28*Math.log2(1+visits);
-    const route=p.steps.map(a=>a.source),terminal=p.goal&&p.steps.length===1;
+    const route=p.commands??p.steps.map(a=>a.source),terminal=p.goal&&p.steps.length===1;
     const redirect=relays.get(t);
-    const receipt={fragile:limits.selected.map(v=>v.p),redirect:redirect?.source,linked:exchangesHere.map(v=>({active:v.on.length,inactive:v.off.length,controls:v.control.map(u=>u.p)})),
+    const receipt={precursor:p.precursor,via:h.actions?'direction':'point',fragile:limits.selected.map(v=>v.p),redirect:redirect?.source,linked:exchangesHere.map(v=>({active:v.on.length,inactive:v.off.length,controls:v.control.map(u=>u.p)})),
       obligations:obligations.map(g=>({target:g.landmark.p,before:g.was,now:g.hue,related:g.sources.map(s=>s.p)})),site:t.p,belief:t.belief,shape,coverage:h.coverage,alternatives:proposals.length,
       origin:x.source,confirmed:!!h.supported,possible:list.map(z=>z.source),target:p.goal?.source};
-    return {command:{d:6,p:t.source},tested:p.tested,utility:.35+score,terms:[x.t,(p.goal??t).t],
-      relation:p.goal?'contact':'responseTo',expanded:search.expanded,cut:search.cut,route,
+    return {command:p.commands?{d:p.commands[0]}:{d:6,p:t.source},tested:p.tested,utility:.35+score,terms:[x.t,(p.goal??t).t],
+      relation:p.precursor?'precondition':p.goal?'contact':'responseTo',expanded:search.expanded,cut:search.cut,route,
       field:{area,cell:t,receipt,offer:h,corroborated:!!(p.goal&&memory.landmarks.has(p.goal.pattern)),terminal,obligations,exchangesHere,redirect,limits}};
   });
 }
 export function arrival(field,next){
   const {area,offer:h}=field;
+  if(h.reading){
+    const t=pursuit(h.reading,next);
+    if(t)return h.reading.map.hit(t.p)?.source;
+    return;
+  }
   const match=continuation(area,next);
   if(!match)return;
   const matches=match.cells.filter(t=>bears(t,h.origin));
@@ -185,7 +212,7 @@ export function revise(memory,page,field,next,credit){
   const actual=arrival(field,next);
   const refused=[];
   for(const r of field.obligations??[]){
-    if(!r.sources.includes(cell))continue;
+    if(r.matching||!r.sources.includes(cell))continue;
     const seen=completionReading(r,next);
     if(seen!=null&&seen!==(r.sources.length===1)&&actual&&key(actual)===key(cell.source)){
       page.contradictions.add(r.rule);refused.push(r.landmark.p);
@@ -201,11 +228,12 @@ export function revise(memory,page,field,next,credit){
   const id=choice(h.x,cell);
   page.chosen.set(id,(page.chosen.get(id)??0)+1);
   if(actual){
-    if(didArrive||key(actual)===key(h.x.source))learn(memory,h,cell,didArrive);
+    if(h.reading)recordVisits(h,cell,field.redirect,actual);
+    else if(didArrive||key(actual)===key(h.x.source))learn(memory,h,cell,didArrive);
     if(didArrive)page.visits.set(key(actual),1+(page.visits.get(key(actual))??0));
     else if(key(actual)===key(h.x.source))page.refuted.add(id);
   }
-  const support=departure(memory.limited,page,field,next,actual);
+  const support=!h.reading&&departure(memory.limited,page,field,next,actual);
   const relay=learnLink(memory.relays,page.occluded,field,actual);
   return {arrived:didArrive??null,refused,relay,support};
 }

@@ -15,11 +15,11 @@ import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
   const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?$/.test(cut))throw Error('Unknown ablation');
+  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?$/.test(cut))throw Error('Unknown ablation');
   if(!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward','factoredspace'].includes(name))
     throw Error('Unknown experiment');
-  return {noCaution:cut.includes('caution'),noExchange:cut.includes('exchange'),noRedirect:cut.includes('redirect'),noDepletion:cut.includes('depletion'),
+  return {noExposure:cut.includes('exposure'),noReliability:cut.includes('reliability'),noAxes:cut.includes('axes'),noCaution:cut.includes('caution'),noExchange:cut.includes('exchange'),noRedirect:cut.includes('redirect'),noDepletion:cut.includes('depletion'),
     spatial:name==='factoredspace',noBlend:cut.includes('blend'),noJoint:cut.includes('joint'),noWalk:cut.includes('walk'),noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
     silent:name==='factoredsilent',noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
 }

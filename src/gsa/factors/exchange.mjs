@@ -3,7 +3,7 @@
 // attributes is a candidate control. The hypothesis makes two simultaneous
 // predictions; a local response on the control alone does not suffice.
 import {sites} from './site-roles.mjs';
-import {contract} from './completion.mjs';
+import {contract,siteId} from './completion.mjs';
 
 const includes=(cell,ink)=>cell.parts.some(p=>p.color===ink&&p.color!==cell.base);
 const shared=(area,a,b)=>area.cells.filter(t=>includes(t,a)&&includes(t,b));
@@ -37,9 +37,9 @@ export function exchanges(area,offered=new Set(),rejected=new Set()){
 }
 export function install(pool,laws,proposal){
   const bit=pool.bit('opposite/'+proposal.id);
-  for(const c of proposal.control)contract(laws,c.t.i).effects.push({flip:bit});
-  for(const c of proposal.off)contract(laws,c.t.i).require|=bit;
-  for(const c of proposal.on)contract(laws,c.t.i).exclude|=bit;
+  for(const c of proposal.control)contract(laws,siteId(c)).effects.push({flip:bit});
+  for(const c of proposal.off)contract(laws,siteId(c)).require|=bit;
+  for(const c of proposal.on)contract(laws,siteId(c)).exclude|=bit;
 }
 export function result(proposal,next){
   const points=sites(next);

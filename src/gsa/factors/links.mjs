@@ -2,12 +2,12 @@
 // duplicate mark accounts for a remote arrival, retain a testable
 // correspondence. Predict the inverse only as a hypothesis. No stable
 // position is transmitted across episodes.
-import {key} from './scene.mjs';
-import {contract} from './completion.mjs';
+import {key,at} from './scene.mjs';
+import {contract,siteId} from './completion.mjs';
 
 export function learnLink(memory,page,field,actual){
   const {offer:h,cell,redirect}=field;
-  if(!cell.pattern||!actual)return;
+  if(!cell.pattern||!actual||h.reading)return;
   const seen=key(actual),to=key(cell.source);
   const candidates=h.area.cells.filter(x=>x!==cell&&x.pattern===cell.pattern);
   if(candidates.length===1&&key(candidates[0].source)===seen&&seen!==key(h.x.source)){
@@ -25,13 +25,31 @@ export function learnLink(memory,page,field,actual){
 }
 export function bindings(memory,page,h,laws){
   const links=new Map();
+  // When a pair has independent support in a display, both contacts
+  // are candidates for credit. A directed outlet is a further prediction.
+  if(h.reading){
+    for(const x of h.reading.related){
+      const peers=h.reading.related.filter(t=>t!==x&&t.label===x.label);
+      if(peers.length!==1)continue;
+      const peer=peers[0];
+      const outlet=peer.core.vector;
+      const target=outlet?h.area.get(at(peer.p,outlet)):peer;
+      // A pairing is symmetric, an arrival need not be. An outlet
+      // projected beyond accessible support cannot be entered as floor.
+      if(!target){contract(laws,siteId(x)).blocked=true;continue}
+      const credit=contract(laws,siteId(peer)).effects.reduce((sum,t)=>sum|(t.set??0n),0n);
+      contract(laws,siteId(x)).effects.push({redirect:siteId(target),set:credit});
+      x.counterpart=peer;
+      links.set(x,target);
+    }
+  }
   for(const [form,counts] of memory){
     if(!counts.yes||counts.no>=counts.yes)continue;
     const candidates=h.area.cells.filter(x=>x.pattern===form||x===h.x&&page.get(key(x.source))===form);
     if(candidates.length!==2)continue;
     for(const x of candidates){
       const target=candidates.find(y=>y!==x);
-      contract(laws,x.t.i).effects.push({redirect:target.t.i});
+      contract(laws,siteId(x)).effects.push({redirect:siteId(target)});
       links.set(x,target);
     }
   }

@@ -2847,3 +2847,23 @@ Le moteur peut composer une relation de déplacement découverte, des précondit
 | 6 | 20 | 20 | Intégrale |
 
 Les dix transformations de `strategy-views.mjs` aboutissent également à six niveaux en 84 gestes chacune, avec cinq plans initiaux intégralement vérifiés. En natif, retirer les déplacements déduits, les préconditions collectives, l'échange, la redirection ou la consommation laisse respectivement 0, 1, 2, 3 et 5 niveaux. Retirer l'avis statistique sur les cases laisse 6 niveaux. La prudence avant une première disparition est redondante en natif mais nécessaire sous `combined` et `anti`, qui retombent à 4 niveaux sans elle. Ces retraits partent tous du premier niveau. Ils ne mesurent pas les effets isolés au sixième. Les 22 essais représentent 9 803 gestes vérifiés. Les deux variantes perceptives ayant guidé le correctif sont des données de développement.
+
+### U71 — Le même planificateur pour un clic ou une direction
+
+Le départ d'une forme mobile révèle une surface possible. [La reconstruction du repère](../../src/gsa/factors/tiling.mjs) compare les décalages, les répétitions et les découpes. Si d'autres dessins hors de la surface reprennent l'intérieur des marques selon le même effectif, [le modèle](../../src/gsa/factors/passages.mjs) propose une précondition de contacts distincts. La même recherche dans l'espace des positions et des conditions traite les deux modes d'action. Une transition peut affecter le point d'entrée et le point de sortie. Le choix entre explications tient compte des arrivées observées et des contradictions. La proposition de chemin reste une hypothèse.
+
+[Panel natif sans professeur](evidence/U71-results.json.gz). **2 jeux terminés, 51 niveaux sur 931, 8 393 gestes, 545,133 s de CPU pilote, 37 annulations restaurées, aucune réinitialisation**. Sept trajectoires changent par rapport à U70. PORT fournit les six niveaux supplémentaires, aucun niveau perdu. Les prévisions focales donnent 6 386 confirmations, 4 862 réfutations et 1 849 résultats indécidables. Le compteur supposé est correct 21 fois sur 21 dans PORT. Il se trompe deux fois sur ESCT et six fois sur COLM. La ressemblance externe et l'effectif peuvent donc induire en erreur.
+
+[Rejeux, prévisions et retraits](evidence/U71-plans.json.gz). Sur 187 niveaux commencés, neuf disposent d'un plan dès la première action et cinq l'exécutent intégralement. Les 2 621 prévisions conditionnelles imbriquées donnent 237 confirmations, 1 018 réfutations et 1 366 divergences. CAVA conserve ses 84 gestes. Dans PORT les six trajectoires durent 16, 19, 27, 17, 19 et 16 gestes. La plus longue fin annoncée et vérifiée de chacune comprend respectivement 15, 17, 25, 11, 18 et 12 gestes. Le repère exige une première observation de déplacement. Aucun des six parcours de PORT n'était prévu dès l'ouverture.
+
+| Retrait en natif | CAVA | PORT |
+| --- | ---: | ---: |
+| Aucun | 6 | 6 |
+| Repère directionnel | 6 | 0 |
+| Préconditions collectives | 1 | 0 |
+| Redirection | 3 | 0 |
+| Préconditions et redirection | 1 | 0 |
+| Risque au point de sortie | 6 | 5 |
+| Confiance sur les déplacements | 6 | 6 |
+
+L'interaction sur le nombre de niveaux consécutifs depuis le premier vaut +3 sur CAVA et +6 sur PORT. Elle inclut les portes d'accès aux niveaux suivants. Elle ne permet pas d'attribuer neuf victoires indépendantes à une synergie. Les dix transformations perceptives conservent les deux résolutions. Sans la confiance sur les déplacements, PORT s'arrête après deux niveaux sur `anti` et cinq sur `combined`. Ces variantes ont servi au développement. Les 11 395 gestes des 19 essais sont vérifiés en rejeu. Les deux jeux restent des cas étudiés. Le transfert à d'autres jeux et le remplacement du moteur historique restent ouverts.

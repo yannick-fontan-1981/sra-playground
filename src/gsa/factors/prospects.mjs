@@ -4,7 +4,7 @@
 import {opKey} from './effects.mjs';
 
 export function premise(plan){
-  if(!plan.route?.length)return;
+  if(!plan.route?.length||plan.relation==='precondition')return;
   if(plan.field?.receipt.target){
     return plan.field.corroborated?'credited landmark':'distinctive candidate';
   }

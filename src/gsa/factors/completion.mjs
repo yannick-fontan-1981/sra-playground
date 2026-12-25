@@ -10,8 +10,8 @@ export function fluents(){
     return names.get(name);
   },list(flags){return [...names].filter(([,bit])=>!!(flags&bit)).map(([k])=>k)}};
 }
-export function permits(flags,{require=0n,exclude=0n,any=0n}={}){
-  return (flags&require)===require&&!(flags&exclude)&&(!any||!!(flags&any));
+export function permits(flags,{require=0n,exclude=0n,any=0n,blocked=false}={}){
+  return !blocked&&(flags&require)===require&&!(flags&exclude)&&(!any||!!(flags&any));
 }
 export function apply(flags,{set=0n,clear=0n,flip=0n}={}){
   return ((flags&~clear)^flip)|set;
@@ -55,3 +55,4 @@ export function complete(pool,laws,group,target){
   contract(laws,target).require|=require;
   return require;
 }
+export const siteId=x=>x.id??x.t.i;
