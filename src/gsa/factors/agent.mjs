@@ -5,6 +5,8 @@ import {scan,representation,move,key,unit,at,displacements} from './scene.mjs';
 import {checkPrior,readings,predict,checkTree} from './induction.mjs';
 import {recordAgreement,bindMatch,correspondences} from './figures.mjs';
 import {assessDisruption,decompose} from './supports.mjs';
+import {checkSites} from './site-roles.mjs';
+import {Spatial} from './spatial.mjs';
 import {Forecaster} from './forecaster.mjs';
 import {family,vocabulary} from './interaction.mjs';
 import {add,assimilate,episode,opKey} from './effects.mjs';
@@ -12,18 +14,18 @@ import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
   const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?$/.test(cut))throw Error('Unknown ablation');
+  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?$/.test(cut))throw Error('Unknown ablation');
   if(!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
-       'factoredsilent','factoredreactive','factoredforward'].includes(name))
+       'factoredsilent','factoredreactive','factoredforward','factoredspace'].includes(name))
     throw Error('Unknown experiment');
-  return {noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
+  return {spatial:name==='factoredspace',noWalk:cut.includes('walk'),noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
     silent:name==='factoredsilent',noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
 }
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
   const packet=examples[0]??{};
-  if(Object.keys(packet).some(k=>!['roles','methods','conditions'].includes(k)))throw Error('Unexpected lesson');
-  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions);
+  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites'].includes(k)))throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites);
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -37,14 +39,16 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions){
+  constructor(models,options={},methods,conditions,prior){
+    if(prior)checkSites(prior);
+    if(options.spatial)this.space=new Spatial(prior);
     this.predictor=new Forecaster(conditions);
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
   }
   boundary(){
-    this.predictor.boundary();
+    this.predictor.boundary();this.space?.boundary();
     this.world=episode();this.world.credits=this.credits;this.world.activity.evidence=this.evidence;
     this.history=[];this.alternatives=new Map();this.pending=undefined;this.recover=undefined;
     this.initial=undefined;this.known=undefined;this.cached=undefined;this.stats.scenes++;
@@ -76,7 +80,7 @@ export class Reasoner{
     const graph=representation(s,ref,this.stats.made);
     const agreements=this.options.noForms?[]:correspondences(e,s);
     for(const [i,link] of agreements.entries())link.model=bindMatch(graph,link,i);
-    const plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements);
+    const plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements,this.space);
     if(!plan||plan.utility<-.8)return;
     const c=plan.command,a=action(c);
     if(!menu.includes(c.d))throw Error('Unlicensed initiative');
@@ -93,6 +97,7 @@ export class Reasoner{
       ask(hypothesis.expects,plan.terms.at(-1),true,hypothesis.alternative,()=>false);
       facts.at(-1).credit=true;
     }
+    if(plan.field)this.space.bind(plan,graph,ask);
     const term=pointRole(s,c);
     if(term)ask('addressed-change',term,true,'the addressed role is inert or affects only a remote site',
       n=>!n.objects.some(t=>t.signature===term.signature));
@@ -117,7 +122,7 @@ export class Reasoner{
     const prior=plan.forecast;
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
-    const question={counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
+    const question={spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
     this.pending={ref,c,s,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
@@ -138,6 +143,7 @@ export class Reasoner{
       if(p.host==='reset'||!exact)this.history=[];else this.history.pop();
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
       this.recover=undefined;this.cached=undefined;
+      this.space?.restore(p.host);
       this.last={method:p.host,exact};
       this.predictor.boundary();
       this.stats.restored+=Number(exact);
@@ -152,6 +158,7 @@ export class Reasoner{
         this.stats.separations=(this.stats.separations??0)+1;
       }
     }
+    const spatial=this.space?.learn(p,n,credit,ref);
     const observed=[];
     for(const q of p.facts){
       const actual=q.credit?credit:n?q.read(n):undefined;
@@ -185,7 +192,7 @@ export class Reasoner{
       }
       if(o.state==='GAME_OVER')this.recover='the tested branch ended in failure';
     }
-    this.last={observed,effects};
+    this.last={observed,effects,...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }

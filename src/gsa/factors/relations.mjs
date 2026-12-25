@@ -143,7 +143,7 @@ function pointProbes(e,s,menu){
   }
   return choices;
 }
-export function propose(e,s,menu,left,options,methods,forecaster,agreements=[]){
+export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],space){
   const {ranked,bodies}=ground(e,s);
   const plans=[...directProbes(e,s,menu,ranked),...pointProbes(e,s,menu)];
   const route=!options.noPlan&&translation(e,s,menu,left,bodies,agreements,options);
@@ -153,6 +153,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[]){
     plans.push({command:c,terms:[],relation:'activation',
       utility:.35+(evidence?.yes?.2:0)-use(e,c)});
   }
+  if(space)space.offer(e,s,menu,left,plans,options);
   const fit=suitability(e.activity,s,menu,methods);
   for(const plan of plans){
     const evidence=fit.get(family(plan.command.d));

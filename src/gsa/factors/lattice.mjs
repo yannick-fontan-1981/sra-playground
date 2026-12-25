@@ -1,0 +1,90 @@
+// A frame can offer several coordinate systems. Recover translations by
+// repeated neighbour gaps in each direction, retaining incomplete supports.
+// Every member must be observed. Holes are not automatically empty places.
+import {by,key,contains} from './scene.mjs';
+
+function periods(items,along,across,width){
+  const gaps=new Map();
+  for(const line of by(items,t=>t[across]).values()){
+    line.sort((a,b)=>a[along]-b[along]);
+    for(let i=1;i<line.length;i++){
+      const delta=line[i][along]-line[i-1][along];
+      if(delta>=width)gaps.set(delta,(gaps.get(delta)??0)+1);
+    }
+  }
+  return [...gaps].filter(([,n])=>n>1).sort(([a,n],[b,m])=>m-n||a-b).slice(0,3).map(([k])=>k);
+}
+function measure(members,dx,dy){
+  const start=[Math.min(...members.map(t=>t.x)),Math.min(...members.map(t=>t.y))];
+  const place=t=>[(t.x-start[0])/dx,(t.y-start[1])/dy];
+  const sites=new Set(members.map(t=>key(place(t))));
+  let right=0,down=0;
+  for(const t of members){
+    const [x,y]=place(t);
+    if(sites.has(key([x+1,y])))right++;
+    if(sites.has(key([x,y+1])))down++;
+  }
+  if(!right||!down)return;
+  const {a,b}=members[0];
+  const regularity=Math.sqrt(right*down)/members.length;
+  const weight=members.length*a*b*(.6+regularity);
+  return {members,start,step:[dx,dy],size:[a,b],place,weight,regularity};
+}
+export function frames(scene){
+  if(scene.frames)return scene.frames;
+  const found=[];
+  for(const population of scene.cells.values()){
+    const {a,b}=population[0];
+    if(population.length<4||Math.min(a,b)<2)continue;
+    const widths=periods(population,'x','y',a),heights=periods(population,'y','x',b);
+    for(const dx of widths)for(const dy of heights){
+      const groups=by(population,t=>key([t.x%dx,t.y%dy]));
+      for(const members of groups.values()){
+        if(members.length<4)continue;
+        const space=measure(members,dx,dy);
+        if(space)found.push(space);
+      }
+    }
+  }
+  found.sort((a,b)=>b.weight-a.weight||b.members.length-a.members.length);
+  const taken=new Set();
+  scene.frames=found.filter(x=>{
+    if(x.members.some(t=>taken.has(t.i)))return false;
+    for(const t of x.members)taken.add(t.i);
+    return true;
+  });
+  return scene.frames;
+}
+function figure(scene,t){
+  const ink=new Map(),tokens=[],shapes=new Map();
+  for(let y=t.y;y<=t.s;y++)for(let x=t.x;x<=t.r;x++){
+    const u=scene.label([x,y]);
+    if(!u||u===t)continue;
+    const k=key([x-t.x,y-t.y]);
+    if(!shapes.has(u.color))shapes.set(u.color,[]);
+    shapes.get(u.color).push(k);
+    if(!ink.has(u.color))ink.set(u.color,ink.size+1);
+    tokens.push(k+'='+ink.get(u.color));
+  }
+  const mask=t.a+'x'+t.b+'/';
+  return {pattern:tokens.length?mask+tokens.join(';'):'',inks:[...ink.keys()],
+    parts:[...shapes].map(([color,a])=>({color,form:mask+a.join(';'),size:a.length}))};
+}
+export function places(scene,space){
+  if(space.places)return space.places;
+  const cells=space.members.map(t=>({t,p:space.place(t),source:t.p,base:t.color,...figure(scene,t)}));
+  const byHue=by(cells,x=>x.base);
+  const byPattern=by(cells,x=>x.pattern);
+  const dominant=[...byHue].sort(([,a],[,b])=>b.length-a.length)[0];
+  const lookup=new Map(cells.map(x=>[key(x.p),x]));
+  for(const x of cells){
+    x.group=byHue.get(x.base);
+    x.peers=byPattern.get(x.pattern);
+    x.contrast=x.group.length<dominant[1].length;
+  }
+  return space.places={space,cells,byHue,byPattern,base:dominant[0],
+    hit:p=>cells.find(x=>contains(x.t.bbox,p)),get:p=>lookup.get(key(p))};
+}
+export function layouts(scene){
+  return frames(scene).map(t=>places(scene,t));
+}
