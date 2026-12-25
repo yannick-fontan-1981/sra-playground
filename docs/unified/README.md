@@ -4673,3 +4673,9 @@ Les [six comparaisons natives](evidence/U111-results.json.gz) à `a788fad12` ré
 | U111 complet | 16 | 144 | 9 822 | 94 | 23 |
 
 Les deux premiers retraits reproduisent intégralement les gestes de U111. Sans l'exigence de modification attestée, six parcours changent. La perte de deux niveaux sur SB26 coûte une résolution entière. La suppression du bilan ne change que LP85 et y coûte cinq niveaux. Les deux précautions protègent donc chacune une victoire par rapport à leur retrait isolé. Ces deux victoires existaient déjà avant la révision. Il n'y a aucun gain natif net sur cette comparaison.
+
+### U115b · Vérifier la prévision d'une action et celle d'une victoire
+
+Le [contrôle](../../scripts/unified/coupling-results.mjs) exige un rejeu physique complet de chaque condition. Pour toute proposition de déplacement relatif retenue, il relit une seconde fois les images concernées. Il retrouve le contact antérieur ou le franchissement dont provient le souvenir, vérifie les marques et le chemin de décision de l'arbre, reconstitue chaque position simulée par l'équation annoncée et confronte la première à la réponse publique suivante. Un changement de niveau peut masquer la dernière position. Dans ce cas, seul le franchissement est vérifié.
+
+Le contrôle compare également le trajet proposé aux actions réellement exécutées jusqu'au franchissement. Une décision interrompue, une restauration et dix prévisions successives de la même victoire ne font jamais dix victoires. Les [contre-exemples](../../tests/unified/couplings.test.mjs) incluent une position finale inventée, une commande incompatible et une justification située dans le futur. Cette procédure contrôle les équations, les signes visibles et les résultats annoncés. Elle ne démontre pas que tous les chemins contrefactuels auraient été acceptés par le monde.

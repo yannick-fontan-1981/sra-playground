@@ -135,3 +135,32 @@ test('lessons are checked against the training split and a complete neutral pack
   item.donors.push(code);
   assert.throws(()=>verify(study));
 });
+
+import {equations,reference,summarize} from '../../scripts/unified/coupling-results.mjs';
+
+test('replay independently reconstructs the announced equation and rejects an invented endpoint or trigger',()=>{
+  const {offers:[plan],rows}=trial();
+  const q=plan.dependent,map=tiles(rows[2],q.stride,q.phase);
+  assert.equal(equations(q,plan.route,map),2);
+  const bad=structuredClone(q);
+  bad.future[0][1][0]=bad.aim[0];
+  assert.throws(()=>equations(bad,plan.route,map));
+  assert.throws(()=>equations(q,[1,4],map));
+  const sources=new Map([['r1',1],['future',3]]);
+  const steps=[{level:1},{level:1},{level:1}];
+  assert.equal(reference(q,2,sources,steps,[]),1);
+  assert.throws(()=>reference({...q,trigger:'future'},2,sources,steps,[]));
+  assert.throws(()=>reference({...q,trigger:'unknown'},2,sources,steps,[]));
+  assert.throws(()=>reference({...q,recalled:true},2,sources,steps,[]));
+});
+test('a changed plan and a restoration are not additional victories',()=>{
+  const mock={level:1,length:8,correct:true,expanded:15,delivery:'changed'};
+  const rows=[{code:'anonymous',events:[mock,{...mock,restoration:'undo',exact:true},
+    {...mock,length:1,correct:null,delivery:'credited',credit:true}]}];
+  const r=summarize(rows);
+  assert.equal(r.decisions,2);
+  assert.equal(r.credited,1);
+  assert.equal(r.exact,1);
+  assert.equal(r.prepared,0);
+  assert.equal(r.unknown,1);
+});
