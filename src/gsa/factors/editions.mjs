@@ -6,3 +6,25 @@ export function edition(name){
   const at=checkpoints.indexOf(name);
   return {shared:at>=0,spatial:at>=0,purpose:at>=1,precedence:at>=2,probe:at>=3,delivery:at>=4,reference:at>=5,rewrite:at>=6,initiative:at>=7,transactions:at>=8,recurrence:at>=9,registration:at>=10,analogy:at>=11,invariant:at>=12,repair:at>=13,chains:at>=14};
 }
+
+// Use exact captures in the parent and in the student. A name and an
+// unrelated removal can both contain the spelling of another switch.
+export const switches=`
+  parts forms materials marks bare walk blend joint exchange
+  redirect depletion caution axes reliability exposure priors revision support
+  consensus order contrast recall witness experiments locality selection practice
+  delivery receiver recipient allocation constraints binding reference substitution timing
+  preview confirmation cycle rivals rewrite chronology necessity pairing vote
+  guard experience stability initiative opportunity origin reception revisionrole transactions
+  retrace neighbour recode consistent projection recurrence streak passive reaction
+  momentum tendency registration protection counterpart conditioning pairedprobe layout precise
+  learnt ink repair isolate renewal partners linkshape flatten chaincare
+  combine unweighted tiebreak
+`.trim().split(/\s+/);
+const pattern=new RegExp('^'+switches.map(k=>'('+k+')?').join('')+'$');
+export function withdrawals(policy){
+  const [,suffix='',extra]=policy.split('without');
+  const match=pattern.exec(suffix);
+  if(extra!=null||!match)throw Error('Unknown ablation');
+  return match.slice(1).filter(Boolean);
+}

@@ -10,7 +10,7 @@ import {Analogy} from './affordance.mjs';
 import {Transactions} from './transactions.mjs';
 import {Revision} from './revision.mjs';
 import {Delivery} from './delivery.mjs';
-import {edition} from './editions.mjs';
+import {edition,withdrawals} from './editions.mjs';
 import {Dependencies} from './dependencies.mjs';
 import {Omission,response} from './omission.mjs';
 import {validatePrecedence,Sequence} from './precedence.mjs';
@@ -26,8 +26,7 @@ import {add,assimilate,episode,opKey} from './effects.mjs';
 import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
-  const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?(order)?(contrast)?(recall)?(witness)?(experiments)?(locality)?(selection)?(practice)?(delivery)?(receiver)?(recipient)?(allocation)?(constraints)?(binding)?(reference)?(substitution)?(timing)?(preview)?(confirmation)?(cycle)?(rivals)?(rewrite)?(chronology)?(necessity)?(pairing)?(vote)?(guard)?(experience)?(stability)?(initiative)?(opportunity)?(origin)?(reception)?(revisionrole)?(transactions)?(retrace)?(neighbour)?(recode)?(consistent)?(projection)?(recurrence)?(streak)?(passive)?(reaction)?(momentum)?(tendency)?(registration)?(protection)?(counterpart)?(conditioning)?(pairedprobe)?(layout)?(precise)?(learnt)?(ink)?(repair)?(isolate)?(renewal)?(partners)?(linkshape)?(flatten)?(chaincare)?(combine)?(unweighted)?(tiebreak)?$/.test(cut))throw Error('Unknown ablation');
+  const [name]=policy.split('without'),cut=withdrawals(policy);
   const checkpoint=edition(name);
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))

@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { treatment } from './restrict.mjs';
 import {studentPolicy,removed,neutral} from './teaching-removals.mjs';
-import {edition} from '../../src/gsa/factors/editions.mjs';
+import {edition,withdrawals} from '../../src/gsa/factors/editions.mjs';
 import { verifyLibrary,forPilot } from './registry.mjs';
 import { lab, evidence, selected, game, digest, read, save, capture, matchSet, totals, sum } from './harness.mjs';
 
@@ -16,18 +16,18 @@ export function environment() {
   for (const k of Object.keys(process.env)) if (/^(HID_|GSA_|.*_CONTROL$)/.test(k)) delete process.env[k];
 }
 const student=policy=>policy.replace(/^counted-/,'').split('without')[0];
-const paired=policy=>edition(student(policy)).analogy&&!policy.split('without')[1]?.includes('pairedprobe');
+const paired=policy=>edition(student(policy)).analogy&&!withdrawals(policy).includes('pairedprobe');
 const invariant=policy=>edition(student(policy)).invariant;
-const partners=policy=>edition(student(policy)).chains&&!policy.split('without')[1]?.includes('partners');
-const partnerModel=policy=>policy.includes('linkshape')?'bare':'full';
-const layouts=policy=>edition(student(policy)).analogy&&!policy.split('without')[1]?.includes('layout');
-const recurs=policy=>edition(student(policy)).recurrence&&!policy.split('without')[1]?.includes('recurrence');
-const repetitionSource=policy=>policy.includes('passive')?'passive':policy.includes('streak')?'control':'models';
-const rewrite=policy=>edition(student(policy)).rewrite&&!policy.split('without')[1]?.includes('rewrite');
-const delivery=policy=>edition(student(policy)).delivery&&!policy.split('without')[1]?.includes('delivery');
-const sequence=policy=>edition(student(policy)).precedence&&!policy.split('without')[1]?.includes('order');
-const seek=policy=>edition(student(policy)).purpose&&!policy.includes('priors');
-const lesson=policy=>edition(student(policy)).spatial&&!policy.includes('bare');
+const partners=policy=>edition(student(policy)).chains&&!withdrawals(policy).includes('partners');
+const partnerModel=policy=>withdrawals(policy).includes('linkshape')?'bare':'full';
+const layouts=policy=>edition(student(policy)).analogy&&!withdrawals(policy).includes('layout');
+const recurs=policy=>edition(student(policy)).recurrence&&!withdrawals(policy).includes('recurrence');
+const repetitionSource=policy=>withdrawals(policy).includes('passive')?'passive':withdrawals(policy).includes('streak')?'control':'models';
+const rewrite=policy=>edition(student(policy)).rewrite&&!withdrawals(policy).includes('rewrite');
+const delivery=policy=>edition(student(policy)).delivery&&!withdrawals(policy).includes('delivery');
+const sequence=policy=>edition(student(policy)).precedence&&!withdrawals(policy).includes('order');
+const seek=policy=>edition(student(policy)).purpose&&!withdrawals(policy).includes('priors');
+const lesson=policy=>edition(student(policy)).spatial&&!withdrawals(policy).includes('bare');
 function rulesFor(policy,teacher,images){
   const name=student(policy);
   if(edition(name).shared||['factoredraw','factoredlocal','factoredroles','factoredverbs'].includes(name))return {};
@@ -69,7 +69,7 @@ export function checkPacket(r){
     if(sequence(r.policy)){
       const order=folds(evidence+'U73-precedence.json.gz').find(t=>t.test.includes(r.code));
       assert(order&&!order.donors.includes(r.code));
-      const comparison=r.policy.includes('contrast');
+      const comparison=withdrawals(r.policy).includes('contrast');
       precedence=comparison?order.control:order.models;
       assert.equal(digest(precedence),comparison?order.comparison:order.hash);
     }
@@ -77,7 +77,7 @@ export function checkPacket(r){
     if(delivery(r.policy)){
       const f=folds(evidence+'U75-delivery.json.gz').find(t=>t.test.includes(r.code));
       assert(f&&!f.donors.includes(r.code));
-      const control=r.policy.includes('receiver');
+      const control=withdrawals(r.policy).includes('receiver');
       transport=control?f.control:f.models;
       assert.equal(digest(transport),control?f.comparison:f.hash);
     }
@@ -85,7 +85,7 @@ export function checkPacket(r){
     if(rewrite(r.policy)){
       const f=folds(evidence+'U77-rewrite.json.gz').find(t=>t.test.includes(r.code));
       assert(f&&!f.donors.includes(r.code));
-      const control=r.policy.includes('chronology');
+      const control=withdrawals(r.policy).includes('chronology');
       rewritten=control?f.control:f.models;
       assert.equal(digest(rewritten),control?f.comparison:f.hash);
     }
@@ -118,7 +118,7 @@ export function checkPacket(r){
       ...paired(r.policy)&&{pair:relation('U83-analogy')},
       ...partners(r.policy)&&{partners:relation('U88-dyads',partnerModel(r.policy))},
       ...layouts(r.policy)&&{layout:invariant(r.policy)?
-        relation('U86-invariance',r.policy.includes('ink')?'withoutInk':'invariant'):relation('U83-transfer','live')},
+        relation('U86-invariance',withdrawals(r.policy).includes('ink')?'withoutInk':'invariant'):relation('U83-transfer','live')},
       ...rulesFor(r.policy,rules.rules,rules.controls.broad)}];
     assert.equal(r.memoryDigest,digest(neutral(memory,term)));
   }
@@ -217,13 +217,13 @@ export async function trainingPacket(policy,code) {
              ...base!=='factoredroles'&&{methods:operationsFor(code)},
              ...lesson(name)&&{sites:sitesFor(code)},
              ...seek(name)&&{purposes:purposesFor(code)},
-             ...sequence(name)&&{precedence:orderFor(code,name.includes('contrast'))},
-             ...delivery(name)&&{delivery:transferFor(code,name.includes('receiver'))},
-             ...rewrite(name)&&{rewrite:rewriteFor(code,name.includes('chronology'))},
+             ...sequence(name)&&{precedence:orderFor(code,withdrawals(name).includes('contrast'))},
+             ...delivery(name)&&{delivery:transferFor(code,withdrawals(name).includes('receiver'))},
+             ...rewrite(name)&&{rewrite:rewriteFor(code,withdrawals(name).includes('chronology'))},
              ...recurs(name)&&{recurrence:recurrenceFor(code,source==='passive'?source:source==='control')},
              ...paired(name)&&{pair:analogyFor(code)},
              ...partners(name)&&{partners:dyadsFor(code,partnerModel(name))},
-             ...layouts(name)&&{layout:invariant(name)?invariantFor(code,name.includes('ink')):layoutFor(code)},
+             ...layouts(name)&&{layout:invariant(name)?invariantFor(code,withdrawals(name).includes('ink')):layoutFor(code)},
              ...rulesFor(name,conditionsFor(code),conditionsFor(code,'broad'))}];
   }
   if(treatment(policy))return [];

@@ -112,3 +112,26 @@ test('the transfer gate controls learned relations independently of local compos
   assert.equal(configuration(name+'withoutflatten').flatNeed,true);
   assert.equal(configuration('factoredremedy').chains,false);
 });
+test('the comparison has exactly the requested withdrawals across names and combinations',async()=>{
+  const {switches,withdrawals}=await import('../../src/gsa/factors/editions.mjs');
+  assert.equal(switches.length,new Set(switches).size);
+  for(const prefix of ['factoredlinks','counted-factoredlinks']){
+    assert.deepEqual(withdrawals(prefix),[]);
+    for(const [i,k] of switches.entries()){
+      assert.deepEqual(withdrawals(prefix+'without'+k),[k]);
+      for(const h of switches.slice(i+1))
+        assert.deepEqual(withdrawals(prefix+'without'+k+h),[k,h]);
+    }
+    assert.throws(()=>withdrawals(prefix+'withoutinkink'));
+    assert.throws(()=>withdrawals(prefix+'withoutstreakwithoutink'));
+  }
+  assert.equal(configuration('factoredlinkswithoutrevisionrole').noRevision,false);
+  const [parent]=await trainingPacket('factoredremedy','VC33');
+  const [removed]=await trainingPacket('factoredlinkswithoutpartners','VC33');
+  assert.deepEqual(removed,parent);
+  const [plain]=await trainingPacket('counted-factoredlinkswithoutlinkshape','VC33');
+  assert.deepEqual(plain.layout,parent.layout);
+  const [negative]=await trainingPacket('counted-factoredlinkswithoutinklinkshape','VC33');
+  assert.notDeepEqual(plain.layout,negative.layout);
+  assert.deepEqual(plain.partners,negative.partners);
+});
