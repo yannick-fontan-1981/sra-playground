@@ -3817,3 +3817,18 @@ Le [calcul commun des interventions](../../src/gsa/factors/interventions.mjs) re
 Les trois vues donnent les mêmes chiffres. Ces observations sont dépendantes. Les alternatives ne participent à aucune mise à jour. L'évaluation porte sur le groupe qui change, sans supposer que l'ordre exact des actions du témoin soit indispensable. Reproduction avec `node scripts/unified/teach-examples.mjs <dossier des traces>` puis `--show` à la place du dossier pour contrôler les archives.
 
 **Contrôle de mise au point du pilote isolé.** Sur 36 jeux, 2 852 gestes rejoués, 10 jeux et 74 niveaux. Face aux parcours U99 des mêmes jeux, seuls deux parcours changent. CATL atteint six niveaux en 48 clics, dont huit classifications à deux tests. FT09 atteint six niveaux en 75 clics. Le [contrôle d'exécution](../../scripts/unified/example-results.mjs) retrouve les 69 groupes modifiés observables, les 67 valeurs complètes prédites et les six crédits annoncés. Deux gestes ont une prévision partielle. Pour les deux derniers niveaux, les ensembles de 21 et 13 actions calculés dès l'ouverture sont exécutés avec un ordre révisable. Les 34 plans vérifiés incluent leurs suffixes. Ils représentent deux solutions à effets composés. La suite de la qualification doit comparer les jeux de même version et isoler les retraits.
+
+### U96c · Gains communs, gains séparés et redondance
+
+[Les 14 bras](evidence/U96-results.json.gz) de `210924fab` représentent 129 587 gestes exécutés à nouveau. Les interactions suivantes sont mesurées en laissant en place les autres mécanismes de la composition.
+
+| A et B | Sans les deux | A seul | B seul | Ensemble | Interaction en niveaux |
+|---|---:|---:|---:|---:|---:|
+| Recrutement d'un objet inconnu et transport d'effet | 86 | 87 | 86 | 91 | +4 |
+| Transport d'effet et recherche guidée | 87 | 89 | 87 | 91 | +2 |
+| Conservation des attributs et mémoire de bordure | 88 | 90 | 89 | 91 | 0 |
+| Recherche guidée et largeur accrue de recherche | 86 | 91 | 89 | 91 | −3 |
+
+Pour LS19, le recrutement et le transport font passer le score de 3 à 7 uniquement ensemble. Le transport seul avec le recrutement mais sans le guidage atteint 5. La conservation des attributs fait gagner deux niveaux sur LS19 et la mémoire de bordure en fait gagner un sur LS20, de manière indépendante. Le guidage et l'élargissement de la recherche compensent en partie la même insuffisance. La valeur négative indique ici un recouvrement. Le bras complet conserve les gains de chaque mécanisme individuel. Retirer les deux fait régresser LS19 de 3 à 2 face à U94 tandis que LS20 passe de 3 à 4, malgré le total inchangé de 86. Les six jeux terminés restent les mêmes.
+
+La suppression `course` conserve toutes les actions. Avec `estimate` retiré, un parcours change et le coût total augmente de six gestes, à score identique. [Prévisions et erreurs](evidence/U96-all-forecasts.json.gz), [état des plans](evidence/U96-all-plans.json.gz), [essais de restauration](evidence/U96-trials.json.gz).
