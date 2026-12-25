@@ -4703,3 +4703,26 @@ Sur les deux présentations modifiées, B et C ont une interaction de +1 niveau 
 La [comparaison U112 et U113](evidence/U113-base-results.json.gz) et celle de [U113 et U114](evidence/U114-base-results.json.gz) comprennent chacune 19 636 commandes vérifiées. Les quatre exécutions donnent 16 jeux, 144 niveaux sur 931, 9 818 gestes, 85 annulations et six remises à zéro. Les temps processeur cumulés par condition sont respectivement de 1 302, 1 284, 1 281 et 1 293 secondes, arrondis à la seconde. Les machines exécutent d'autres essais en parallèle.
 
 Seul le parcours de LS20 change dans la première comparaison. Sur l'ensemble du panel, U113 réévalue 508 suites, avec 8 971 projections de plus et quatre suites [retenues](evidence/U113-full-continuation.json.gz). Aucune attribution conditionnelle de résultat ne contribue aux trajets natifs. Dans la deuxième comparaison, toutes les trajectoires se reproduisent. Le contrôle de la redistribution pour [U113](evidence/U113-base-distribution.json.gz) puis [U114](evidence/U114-base-distribution.json.gz) conserve 148 prévisions confirmées sur 267 observables. L'amélioration de U114b sur une famille générée ne se retrouve donc pas dans les victoires de ce panel.
+
+### U113d et U114e · Témoin sans leçons
+
+Les [deux configurations U113](evidence/U113t-results.json.gz) et leurs [homologues U114](evidence/U114t-results.json.gz) ont exactement les mêmes trajectoires à leçons constantes. Chaque comparaison vérifie 18 458 gestes. Sur 138 jeux, 11 jeux et 104 niveaux en 8 640 gestes sans les leçons passent à 16 jeux et 144 niveaux en 9 818 gestes. Sur les 88 jeux sans démonstration, trois jeux et 39 niveaux passent à quatre jeux et 50 niveaux. RLAI demeure la seule victoire supplémentaire. Les quatre reculs de U112f persistent.
+
+### U115c · Le rôle expérimental du retour et de la mémoire
+
+Les [huit conditions](evidence/U115x-results.json.gz) à `a0f90f33c` partent de la première image de deux jeux sans démonstration mais observés en développement. Les 1 513 gestes ont été vérifiés. La dernière colonne mesure les états développés par le calcul de placement dans les plans sélectionnés. Elle ne représente pas le coût complet du pilote.
+
+| Intervention | SKBN, niveaux / gestes | SS03, niveaux / gestes | Annulations | Franchissements prédits par placement ou prolongement | États |
+|---|---:|---:|---:|---:|---:|
+| U115 | 6 / 114 | 1 / 75 | 2 | 7 | 42 026 |
+| Sans réutilisation entre niveaux | 2 / 119 | 1 / 75 | 3 | 3 | 25 341 |
+| Sans adaptation d'échelle | 4 / 123 | 1 / 75 | 2 | 5 | 35 491 |
+| Sans mémoire des sols accessibles | 2 / 119 | 1 / 75 | 3 | 3 | 25 341 |
+| Sans retour motivé par une impasse de placement | 0 / 80 | 1 / 75 | 1 | 1 | 23 665 |
+| Sans prolonger le plan après un effet distant | 6 / 114 | 1 / 89 | 2 | 6 | 42 077 |
+| Sans le nouvel arbre de comparaison | 6 / 114 | 1 / 75 | 2 | 7 | 42 026 |
+| Avec une borne de distance par objet indépendant | 6 / 114 | 1 / 77 | 2 | 7 | 54 992 |
+
+Le [relevé des projections](evidence/U115x-coupling.json.gz) confirme 140 positions jointes sur 140 vérifiables pour la condition complète. Sept positions finales sont masquées par la transition de niveau. Huit annonces de franchissement donnent sept succès. Sur SKBN les six suites gagnantes annoncées puis intégralement suivies mesurent 22, 10, 19, 18, 21 et 19 gestes. Les cinq dernières couvrent le niveau dès son ouverture. Après le quatrième geste du premier niveau, l'annulation vérifiée retrouve la disposition qui permet le premier de ces trajets. Le retrait de ce seul type de retour conserve les autres possibilités d'annulation.
+
+Sur SS03, un placement initialement pris pour une victoire n'a pas suffi. L'agent anticipe ensuite les neuf gestes d'accès vers une nouvelle destination. Le premier niveau coûte 42 gestes et le deuxième épuise ses 33 gestes sans succès. Sans prolongement, le premier niveau est tout de même franchi en 56 gestes. Le retrait du nouvel arbre reproduit exactement les deux trajectoires. Son amélioration statistique hors jeu en U115a n'est donc pas une cause démontrée de ces deux résultats. Les effets des autres retraits ne sont pas additifs.
