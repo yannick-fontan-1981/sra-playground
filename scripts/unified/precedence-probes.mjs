@@ -9,15 +9,11 @@ import {dispatcher} from '../hid/native.mjs';
 import {digest,read,save} from './harness.mjs';
 import {mentors,recordAt,decode} from './distill-records.mjs';
 
-const publicPart=({frame,level,levelsCompleted,state,availableActionIds})=>
-  ({frame,level,levelsCompleted,state,availableActionIds});
-const encode=s=>s.frame.flat().map(t=>t.toString(16)).join('');
+import {bench,signature as id,pixels as encode} from './interventions.mjs';
 export const placebo=(a,b)=>a.d===b.d&&String(a.xy)===String(b.xy);
 export function eligible(a,b){
   return !!(a&&b&&!a.credit&&typeof a.d==='number'&&typeof b.d==='number'&&a.menu.includes(b.d));
 }
-const send=(h,k)=>h.send(typeof k.action==='string'?{type:k.action}:
-  {type:'action',actionId:k.action,...k.point&&{data:k.point}});
 // The reverse comparison asks what repeating the *last* command from
 // the current state would do, even where the teacher chose to change.
 export function candidate(events,i,mode='precedence'){
@@ -69,23 +65,11 @@ export async function probe(dir,m,make=dispatcher,mode='precedence'){
   if(existsSync(path))return readProbes(dir,m,mode);
   const source=recordAt(dir,m);
   const {events}=source,h=make(m.seed);
-  let paid=0,repeated=0,undo=0,reset=0,rebuild=0;
-  const call=k=>{paid++;return send(h,k)};
-  const id=s=>digest(publicPart(s));
-  async function prefix(n){
-    let s=await h.send({type:'load',code:m.code,level:1});
-    assert.equal(id(s),m.opening);
-    for(let i=0;i<n;i++){
-      s=await call(m.steps[i]);
-      assert.equal(id(s),m.steps[i].after);
-      repeated++;
-    }
-    return s;
-  }
+  const {call,costs,prefix,advance,restore}=bench(h,m);
   try{
     const rows=[];
     let s=await prefix(0),start=0;
-    for(const [index,k] of m.steps.entries()){
+    for(const index of m.steps.keys()){
       const a=events[index],substitute=candidate(events,index,mode);
       const from=index?m.steps[index-1].after:m.opening;
       assert.equal(id(s),from);
@@ -96,29 +80,18 @@ export async function probe(dir,m,make=dispatcher,mode='precedence'){
         const credit=effect?effect.levelsCompleted>s.levelsCompleted:a.credit;
         let restoration='shared';
         if(effect){
-          let restored;
-          if(!credit&&effect.canUndo){
-            const z=await call({action:'undo'});
-            if(id(z)===from){restored=z;undo++;restoration='undo'}
-          }
-          if(!restored&&!credit&&start===index){
-            const z=await call({action:'reset'});
-            if(id(z)===from){restored=z;reset++;restoration='reset'}
-          }
-          if(!restored){restored=await prefix(index);rebuild++;restoration='prefix'}
-          s=restored;
+          const returned=await restore(index,effect,credit,start===index);
+          s=returned.state;restoration=returned.restoration;
         }
         assert.equal(id(s),from);
         rows.push({index,from,reference:b.ref,same,credit,after:effect?id(effect):a.ref,
           ...!credit&&{frame:effect?encode(effect):events[index+1].frame},restoration,restored:id(s)});
       }
-      s=await call(k);
-      assert.equal(id(s),k.after,'reference no longer reproduced at '+m.code+' '+index);
-      if(k.film)assert.equal(digest(s.frames),k.film);
+      s=await advance(index);
       if(a.credit)start=index+1;
     }
     assert.equal(s.state,'WIN');
-    const result=verify(m,source,{rows,proof:digest(rows),hash:m.hash,end:id(s),paid,repeated,undo,reset,rebuild},mode);
+    const result=verify(m,source,{rows,proof:digest(rows),hash:m.hash,end:id(s),...costs},mode);
     save(path,result);
     return result;
   }finally{h.close()}

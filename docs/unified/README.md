@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U66.** Le candidat commun atteint 32 niveaux sur 138 jeux, avec une perte sur SNAR par rapport à U64 local. Étudier la part de matière inhabituelle sous une empreinte, puis les repères déduits de populations régulières. Conserver U64 local pour les comparaisons.
+**Reprise U80 à U83.** La référence du moteur commun est U79r, 6 jeux terminés, 76 niveaux sur 931, 8 787 commandes. La priorité est la distillation des 50 professeurs hors ligne. Comparer chaque leçon et chaque procédure à son retrait, mesurer la coopération, puis vérifier sur des interventions les situations que la démonstration n'a pas explorées. U80 distingue les contributions. U81 porte sur la répétition, U82 sur la projection d'un geste vers un repère et U83 sur les commandes disponibles à l'ouverture. Les registres en cours restent séparés des résultats confirmés. Les résultats historiques avec des spécialistes ci-dessous ne sont pas des scores de cet élève.
 
 ## Où s'arrête le programme initial
 
@@ -3092,3 +3092,11 @@ Les [retraits de leçons](../../scripts/unified/teaching-removals.mjs) acceptent
 Le premier contraste sur 138 jeux rend la distinction concrète. En neutralisant les quatre arbres de transfert d'objet, les 138 trajectoires restent identiques. Sans la procédure qui manipule ces hypothèses, HANO passe de 4 à 1 et SB26 de 8 à 0, soit 65 niveaux restants et 8 804 gestes rejoués. Ces deux fins dépendent de la procédure programmée. Ce test ne les attribue pas à l'apprentissage des quatre arbres. Les registres complets seront évalués séparément.
 
 Correction du vocabulaire U81a avant l'ajustement des modèles. L'ensemble des signatures de la nouvelle image inclut les apparitions. On les en retire pour mesurer uniquement les repères conservés. Les mesures d'intervention brutes restent identiques. 858 tests, continuité et types validés, puis contrôle complémentaire du registre des procédures.
+
+### U83a · Mesurer aussi ce que le professeur n'a pas choisi
+
+Le [banc d'intervention](../../scripts/unified/interventions.mjs) est commun aux comparaisons d'ordre, de répétition et [d'ouverture](../../scripts/unified/opening-probes.mjs). À partir de la première image du premier niveau, l'expérience suit la démonstration historique. À chaque nouvelle ouverture réellement atteinte, elle teste séparément les directions et l'activation proposées au joueur, ainsi qu'un point appartenant à chaque composante de taille bornée si le clic est disponible. Ni l'ordre des candidats, ni leurs positions ne dépendent du prochain geste du professeur. Ce répertoire ne couvre pas tous les pixels possibles.
+
+À l'ouverture, on essaie la réinitialisation après chaque intervention non terminale. Si elle ne redonne pas exactement l'image, le menu, l'état et la progression observés, ou si le geste gagne le niveau, on rejoue le préfixe depuis le tout début. À l'intérieur du niveau, les contrôles U73 et U81 privilégient l'annulation. L'intégralité de la démonstration doit rester reproductible jusqu'à la fin. Les essais de formation ont leur propre coût et n'apportent aucun niveau au score de l'élève. Le contrôle public ne prouve pas l'identité des variables invisibles.
+
+Reproduction après la reconstruction des démonstrations U60 par `node scripts/unified/opening-probes.mjs <répertoire>`. Ce lot fournit le protocole. Le bilan complet et l'apport à la décision doivent encore être établis. 863 tests, continuité et types validés.

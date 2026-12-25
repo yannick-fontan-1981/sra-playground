@@ -108,7 +108,7 @@ export function inputs() {
     'scripts/unified/registry.mjs','scripts/unified/teaching-removals.mjs','scripts/unified/refit.mjs','scripts/unified/reliability.mjs','scripts/unified/self-training.mjs',
     'scripts/unified/experience-bank.mjs','scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/unified/teach-relations.mjs','scripts/unified/teach-operations.mjs',
     'scripts/unified/teach-forecasts.mjs','scripts/unified/teach-conditions.mjs','scripts/unified/teach-sites.mjs','scripts/unified/teach-purposes.mjs',
-    'scripts/unified/teach-precedence.mjs','scripts/unified/precedence-probes.mjs',
+    'scripts/unified/teach-precedence.mjs','scripts/unified/precedence-probes.mjs','scripts/unified/interventions.mjs',
     'scripts/unified/relation-experiment.mjs','scripts/unified/teach-delivery.mjs','scripts/unified/teach-rewrite.mjs',
     'scripts/unified/distill-records.mjs','scripts/unified/harness.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
