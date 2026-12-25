@@ -175,7 +175,9 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   transactions?.offer(s,menu,left,plans,experiment);
   revision?.offer(s,plans);
   const fit=suitability(e.activity,s,menu,methods);
+  const predictions=e.response?.anticipate(e,s,bodies,menu);
   for(const plan of plans){
+    e.response?.consider(predictions,plan);
     const evidence=fit.get(family(plan.command.d));
     plan.operation=evidence;
     plan.utility+=evidence.score;

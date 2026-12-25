@@ -49,6 +49,58 @@ export function calibration(steps,decisions){
   }
   return {paired,by};
 }
+// Check the posterior for each footprint against strictly earlier
+// observations, including observations from before a paid restoration.
+// Two bodies sharing one support cannot teach each other in this frame.
+export function crossings(steps,decisions){
+  const history=new Map(),stats={...statistics(),geometryMiss:0,actions:0,votes:0};
+  for(const [i,d] of decisions.entries()){
+    if(!i||steps[i].level!==steps[i-1].level)history.clear();
+    const q=d.modeling?.question;
+    if(!q?.passage)continue;
+    const r=q.response;
+    const rivals=[r,...r.rivals];
+    assert.equal(r.direction,steps[i].action);
+    assert.equal(new Set(rivals.map(t=>t.direction)).size,rivals.length);
+    for(const x of rivals){
+      assert(x.score>=0&&x.score<=1);
+      const balance=rivals.reduce((n,t)=>n+Math.sign(x.score-t.score),0);
+      assert.equal(x.balance,balance);
+      assert(x.rank===balance/rivals.length||
+        x.rank===Math.sign(balance)*Math.max(0,Math.abs(balance)-1)/rivals.length);
+    }
+    assert(r.contribution===0||r.contribution===.16*r.rank);
+    stats.actions++;
+    if(r.contribution)stats.votes++;
+    const events=new Map();
+    const indices=new Set();
+    for(const t of q.passage){
+      assert(!indices.has(t.index));
+      indices.add(t.index);
+      const item=q.hypotheses[t.index],event=d.modelReceipt.observed[t.index];
+      assert.equal(item.relation,'passage');
+      assert.equal(item.id,t.id);
+      assert.equal(event.id,t.id);
+      const m=t.forecast,{key,yes,no,prior,value,ref}=m;
+      const previous=history.get(key)??{yes:0,no:0};
+      assert.deepEqual([yes,no,ref],[previous.yes,previous.no,previous.ref]);
+      assert(prior>=0&&prior<=1);
+      assert.equal(value,(prior+yes)/(1+yes+no));
+      assert.equal(item.expect,value===.5?t.permit:value>.5);
+      scored(stats,event.actual,{estimate:m,expect:item.expect});
+      if(typeof event.actual!=='boolean')continue;
+      if(prior===.5&&t.permit)stats.priorMiss+=event.actual?-1:1;
+      assert.equal(event.matched,event.actual===item.expect);
+      stats.geometryMiss+=Number(t.permit!==event.actual);
+      const next=events.get(key)??{yes,no,ref:d.after};
+      if(event.actual)next.yes=yes+1;else next.no=no+1;
+      events.set(key,next);
+    }
+    if(r.local)for(const [k,v]of events)history.set(k,v);
+  }
+  return stats;
+}
+
 export function coincident(p,q,d,credited){
   const seen=new Set();
   const primary=q.hypotheses.find(h=>h.relation==='registrationStep');
@@ -130,7 +182,9 @@ export function auditReasoning(row,decisions){
     projected.push(record);
   }
   const plans=audit(row,decisions);
+  const passage=crossings(steps,decisions);
   return {code:row.code,won:row.won,hash:row.hash,...calibration(steps,decisions),
+    ...passage.actions&&{passage},
     projected,reused,probes,repairs,plans:{counts:plans.counts,attestation:plans.attestation,
       openings:plans.opened.map(({level,won,longest})=>({level,won,...longest&&{longest}}))}};
 }
@@ -143,10 +197,12 @@ export function totals(rows){
     combine(paired,t.paired);
     for(const [k,r] of Object.entries(t.by))combine(by[k]??=statistics(),r);
   }
+  const passage=crossings([],[]);
+  for(const t of rows)if(t.passage)combine(passage,t.passage);
   const a=rows.flatMap(t=>t.projected);
   const reuse=rows.flatMap(t=>t.reused);
   const verified=rows.flatMap(t=>t.plans.openings).filter(t=>t.longest);
-  return {paired,by,attempts:a.length,matched:a.filter(t=>t.matched).length,
+  return {paired,by,...passage.actions&&{passage},attempts:a.length,matched:a.filter(t=>t.matched).length,
     refuted:a.filter(t=>t.matched===false).length,retained:a.filter(t=>t.retained).length,
     terminal:a.filter(t=>t.credited).length,openings:verified.length,
     several:verified.filter(t=>t.longest.length>1).length,probes:rows.flatMap(t=>t.probes).length,
