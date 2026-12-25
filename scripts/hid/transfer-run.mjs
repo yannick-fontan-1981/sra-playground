@@ -84,11 +84,18 @@ async function decide() {
   const profiling=process.env.GSA_UNIFIED?.startsWith('counted-');
   const operations=profiling && (await import('../unified/operations.mjs')).measureOperations();
   if (profiling) process.env.GSA_UNIFIED=process.env.GSA_UNIFIED.slice('counted-'.length);
+  const factored=/^factored[a-z]*$/.test(process.env.GSA_UNIFIED??'');
+  if(factored)assert(!priors&&!samples&&process.env.GSA_FOLD==='0');
   const telemetry=process.env.GSA_UNIFIED && (await import('../unified/meter.mjs')).meter();
   registerHooks({load(url,context,next) {
     if (/v6-native-runtime|[sg][is][ca]-action-loop|\/scripts\/hid|\/games\/|oracle|\/runtime\/|\/replay|an228c-native/i.test(url))
       throw Error('Unexpected dependency '+url);
-    if (url.includes('/src/')) modules.add(url.split('/src/').at(-1));
+    if (url.includes('/src/')) {
+      const path=url.split('/src/').at(-1);
+      if(factored&&!/^(?:gsa\/factors\/[a-z-]+\.mjs|gsa\/(?:knowledge|revisable-world|observable-properties|learn-motion|world-schema|ontology|skill-planning|protected-intervals|quantized-reserve)\.mjs|gsa\/world-ontology\.json|logos-engine\/(?:v6-native-observer|canonical|bounded-weak-cache|sharded-weak-set)\.ts)$/.test(path))
+        throw Error('Outside the common algebra: '+path);
+      modules.add(path);
+    }
     return next(url,context);
   }});
   // The ablation conveys only a mechanism switch, never a game identity.
@@ -225,6 +232,7 @@ async function decide() {
   process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,competitions,revisions,impact:audit?.(),...(simulations.length?{simulations}:{}),
     ...(telemetry?{unified:{...telemetry.close(),...(operations?operations():{})}}:{}),
     ...(auditTables?{separation:auditTables()}:{}),...(sensor?{observations}:{}),
+    ...(factored?{factorModules:[...modules].sort()}:{}),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   // A long level may exceed the IPC socket buffer. Wait until the parent
   // has received the whole record before closing the channel.
@@ -270,7 +278,7 @@ export async function play(game,fold,budgets,lens,examples,priors,engine,seed,sa
   assert.equal(current.levelCount,game.levels);
   const opening=hash(view(current)),steps=[];
   const mode=priors?(await import('../unified/restrict.mjs')).preset(process.env.GSA_UNIFIED):process.env.GSA_UNIFIED;
-  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,GSA_COMPOSE:process.env.GSA_COMPOSE,GSA_UNIFIED:mode,REVISION_CONTROL:process.env.REVISION_CONTROL,COMPETITION_CONTROL:process.env.COMPETITION_CONTROL,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:priors?'0':String(fold),
+  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,GSA_COMPOSE:process.env.GSA_COMPOSE,GSA_UNIFIED:mode,REVISION_CONTROL:process.env.REVISION_CONTROL,COMPETITION_CONTROL:process.env.COMPETITION_CONTROL,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:priors||/^(?:counted-)?factored/.test(mode??'')?'0':String(fold),
     GSA_A11:'1',GSA_A12:'1',GSA_AN:'1',GSA_NIGHT:'228c',GSA_I16:'1',GSA_I11:'1',GSA_GOAL:'1',
     GSA_ADMISSION:'1',GSA_ROUTING:'1',GSA_I3:'1'}});
   try {
@@ -283,7 +291,7 @@ export async function play(game,fold,budgets,lens,examples,priors,engine,seed,sa
       inbox.push(msg);
       notify?.();
     });
-    const recovery=/^(?:counted-)?(?:modeling|remedial)$/.test(mode??'');
+    const recovery=/^(?:counted-)?(?:modeling|remedial|factored[a-z]*)$/.test(mode??'');
     const publicView=()=>{
       const visible=view(current);
       const snapshot=lens.observe({...visible,...(recovery?{canUndo:!!current.canUndo,canReset:true}:{})});

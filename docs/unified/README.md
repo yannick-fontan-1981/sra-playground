@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U60.** Priorité à la distillation dans un moteur factorisé. 50 démonstrations vérifiées servent de corpus. Aucune de ces réussites ne constitue un résultat du moteur commun.
+**Reprise U61.** Les parcours des 50 professeurs sont reproductibles. Le premier moteur commun strict échoue à transférer leur réussite. Priorité aux tests qui distinguent le choix de l’opération du choix de sa cible, puis à l’induction des effets et des préconditions.
 
 ## Où s'arrête le programme initial
 
@@ -2620,3 +2620,28 @@ Les 50 démonstrations comportent **49 stratégies distinctes** avant les restau
 Le [corpus](evidence/U60-mentors.json.gz) regroupe 48 parcours issus des travaux U49 et deux parcours GSA antérieurs utilisant les affectations et les traductions. Chaque parcours a été [rejoué](../../scripts/unified/distill-records.mjs) à partir du premier écran. Les 8 444 gestes dont sept annulations et une réinitialisation, les observations suivantes et les 330 franchissements ont été vérifiés. Les images publiques sont reconstruites localement. Pour reproduire cet enregistrement, exécuter `node scripts/unified/distill-records.mjs ../u-lab/teaching` depuis le dépôt. Aucune commande de ce corpus ne doit entrer dans le décideur.
 
 Un opérateur général doit pouvoir se lier à de nouveaux objets, faire une prévision vérifiable avant d'agir et se réviser sur contradiction. Une mise en commun du code sans changement de décision ou de prévision reste une refactorisation. On distingue l'exécution, le transfert vers une autre tâche, le gain causal et la généralisation sur un jeu absent de la distillation. Les 194 propositions des fiches, leurs rivales, leurs tests et leurs restrictions restent des hypothèses de travail.
+
+## U61 · Premier élève commun et mesure du transfert négatif
+
+Le [décideur commun](../../src/gsa/factors/agent.mjs) lie les mêmes opérations à toutes les scènes. Il extrait des relations de population, d'inclusion, de contraste et de ressemblance, conserve des hypothèses de déplacement, simule contacts et coïncidences, et confronte ses prévisions au prochain écran. Les 17 modules chargés côté moteur sont enregistrés. L'entrée de décision refuse les pilotes historiques, le jeu, ses variantes, les démonstrations et les oracles. Ce chemin expérimental est séparé de celui du témoin historique. Il n'est pas promu par défaut.
+
+L'[induction](../../scripts/unified/teach-relations.mjs) compare des objets d'une même scène par 30 traits. Chaque scène puis chaque univers reçoit le même poids. Les règles de profondeur au plus quatre exigent des observations dans plusieurs sources. Le [dictionnaire](evidence/U61-role-priors.json.gz) contient des prédicats, des comptes et des estimations. Le parent réserve les groupes U28 par origine et équivalences détectées. Les 28, 15 et 7 jeux du corpus ainsi retirés apprennent respectivement de 22, 35 et 43 autres jeux. Les variantes non détectées restent une limite.
+
+| Rôle observé ou supposé | Jeux | Contrastes | Premier choix | Hasard | AUC moyenne |
+|---|---:|---:|---:|---:|---:|
+| Translation suivant la commande | 27 | 4 546 | 24,50 % | 6,42 % | 0,801 |
+| Objet désigné | 35 | 2 449 | 5,03 % | 2,32 % | 0,528 |
+| Emplacement rejoint | 26 | 2 993 | 9,22 % | 3,17 % | 0,641 |
+| Cible terminale présumée | 40 | 236 | 11,78 % | 3,34 % | 0,640 |
+| Composante altérée ou disparue | 50 | 7 982 | 36,55 % | 14,35 % | 0,631 |
+
+Moyennes par jeu, ex æquo partagés. La cible terminale est estimée à partir d'un clic ou du dernier pas. Sur 23 des 40 jeux éligibles, cette estimation se classe moins bien que le hasard. Un changement visuel peut aussi être spontané. Ces données justifient des hypothèses à éprouver, sans prouver la causalité du contrôle.
+
+| [Comparaison native](evidence/U61-results.json.gz) | Jeux terminés | Niveaux sur 330 | Gestes | CPU pilote | Confirmations | Réfutations | Indécidables |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Même moteur, rôles neutres | 0 | 7 | 1 677 | 58,733 s | 1 043 | 930 | 261 |
+| Rôles appris hors groupe | 0 | 5 | 1 558 | 55,103 s | 628 | 1 060 | 98 |
+
+Les 3 235 gestes sont vérifiés en rejeu natif. Les deux bras ont la même empreinte et divergent sur 49 jeux. Gain d'un niveau sur LP85 et pertes d'un niveau sur LS20, GRAV et CATR. Les nombres moindres de gestes et de secondes s'expliquent en partie par des arrêts plus précoces. Aucune restauration. Les victoires locales ne démontrent ni la validité de chaque principe ni la réutilisation du raisonnement des 50 professeurs. En particulier la prédiction du choix d'un objet sous condition d'un clic ne renseigne pas sur l'opportunité de cliquer. La priorité suivante est l'arbitrage expérimental des opérations et la révision des possibilités d'action.
+
+Reproduction depuis les observations U60 avec `node scripts/unified/teach-relations.mjs ../u-lab/teaching 0 1` puis le même script avec `fit` à la place de `0 1`. Lancer `panel.mjs` sur les codes U60 avec `counted-factoredraw` et `counted-factored` en vue `native`, puis `replay.mjs panel.json.gz checked.json.gz` pour chaque dossier. [L'agrégateur](../../scripts/unified/factored-results.mjs) reçoit le fichier de sortie et les dossiers vérifiés. Les archives conservent les commandes, les empreintes d'observation, les décisions résumées et les premiers écarts.

@@ -15,6 +15,15 @@ export function environment() {
 }
 export function checkPacket(r){
   verifyLibrary(r);
+  if(/^(?:counted-)?factored/.test(r.policy)){
+    assert(r.factorModules?.includes('gsa/factors/agent.mjs'));
+    assert.equal(r.modules,digest(r.factorModules));
+    assert(!r.landingLoaded);
+    const fold=read(evidence+'U61-role-priors.json.gz').folds.find(t=>t.test.includes(r.code));
+    assert(fold&&!fold.donors.includes(r.code));
+    const memory=r.policy.endsWith('raw')?[]:[fold.models];
+    assert.equal(r.memoryDigest,digest(memory));
+  }
   if(!r.separation)return;
   assert.equal(r.donors,0);
   assert.equal(r.memoryDigest,digest([]));
@@ -28,12 +37,13 @@ export function inputs() {
     lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
     'scripts/unified/sources.mjs','scripts/unified/panel.mjs','scripts/unified/restrict.mjs',
     'scripts/unified/registry.mjs','scripts/unified/refit.mjs','scripts/unified/reliability.mjs','scripts/unified/self-training.mjs',
-    'scripts/unified/experience-bank.mjs','scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/hid/distill.mjs')
+    'scripts/unified/experience-bank.mjs','scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/unified/teach-relations.mjs',
+    'scripts/unified/distill-records.mjs','scripts/unified/harness.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
   for(const p of [evidence+'U56-profiles.json.gz',evidence+'U56-separation.json',evidence+'U56-withdrawals.json',evidence+'U57-gates.json'])
     hashes.push([p,digest(read(p))]);
-  for(const p of [evidence+'U59a-experiences.json',evidence+'U59b-register.json',
+  for(const p of [evidence+'U61-role-priors.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
                   evidence+'U59e-register.json',evidence+'U59e-public.json.gz',evidence+'U59h-register.json'])
     if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
@@ -79,6 +89,11 @@ export function inspect(raw,manifest) {
 // No game, group label or choice of other partitions enters the child.
 export async function trainingPacket(policy,code) {
   const name=policy.replace(/^counted-/,'');
+  if(/^factored[a-z]*$/.test(name)){
+    if(name==='factoredraw')return [];
+    const {priorFor}=await import('./teach-relations.mjs');
+    return [priorFor(code)];
+  }
   if(treatment(policy))return [];
   if(['circulation','forwardflow','onehop','onewayhop','visibleload','literalflow','elementaryflow','elementaryhop'].includes(name))return [];
   if(['conserving','nojoin','nosplit','unchangedsize','oneproduct','unsharedsplit','immediate','immediatesingle','fixedcatalogue'].includes(name))return [];

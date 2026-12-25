@@ -2,8 +2,6 @@
 // game dispatcher and watchdog are shared. No SIC solver is asked for a plan.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { GsaPilot } from '../../../../../src/sic/gsa-pilot.ts';
-import { observedCommandKey } from '../../../../../src/sic/observed-command-frontier.ts';
 import {
   measureNativeObservation,
   ObservedInputDomain,
@@ -19,8 +17,9 @@ export async function solo(code, board, game, target, budgets, limit, examples) 
   const inquiry = meaning || /^144[a-z]?$/.test(process.env.GSA_NIGHT ?? '');
   const systematic = inquiry || ['120', '120b', '120c'].includes(process.env.GSA_NIGHT);
   const campaign = systematic || ['96', '96b', '96c'].includes(process.env.GSA_NIGHT);
+  const factored = /^factored[a-z]*$/.test(process.env.GSA_UNIFIED ?? '');
   const extension =
-    campaign && (systematic || process.env.I1_ARM !== 'base')
+    !factored && campaign && (systematic || process.env.I1_ARM !== 'base')
       ? (await import('../../../../../src/gsa/controller.mjs')).controller(
           systematic || process.env.I1_ARM === 'active' || ['96b', '96c'].includes(process.env.GSA_NIGHT),
           systematic || ['96b', '96c'].includes(process.env.GSA_NIGHT),
@@ -62,11 +61,11 @@ export async function solo(code, board, game, target, budgets, limit, examples) 
           Number(process.env.GSA_FOLD),
         )
       : undefined;
-  const unification = process.env.GSA_UNIFIED
-    ? await import('../../../../../src/gsa/unified.mjs')
-    : undefined;
+  const unification = factored
+    ? await import('../../../../../src/gsa/factors/agent.mjs')
+    : process.env.GSA_UNIFIED ? await import('../../../../../src/gsa/unified.mjs') : undefined;
   const options = unification?.configuration(process.env.GSA_UNIFIED);
-  let autonomous =
+  let autonomous = factored ? unification.agent(options, examples) :
     process.env.GSA_A11 === '1' && (process.env.I1_ARM === 'active' || process.env.GSA_A12 === '1')
       ? new (await import('../../../../../src/gsa/autonomous.ts')).Autonomous(
           Number(process.env.GSA_FOLD),
@@ -87,10 +86,10 @@ export async function solo(code, board, game, target, budgets, limit, examples) 
           options,
         )
       : undefined;
-  if (unification) {
+  if (!factored && unification) {
     if (!autonomous) throw Error('Unified experiments require the autonomous pilot');
     autonomous = unification.unified(autonomous, process.env.GSA_COMPOSE ?? 'all', { ...options, limit, examples });
-  } else if (autonomous && process.env.GSA_COMPOSE && process.env.GSA_COMPOSE !== 'off') {
+  } else if (!factored && autonomous && process.env.GSA_COMPOSE && process.env.GSA_COMPOSE !== 'off') {
     const { compose } = await import('../../../../../src/gsa/composition.mjs');
     autonomous = compose(autonomous, process.env.GSA_COMPOSE);
   }
@@ -117,7 +116,8 @@ export async function solo(code, board, game, target, budgets, limit, examples) 
     process.send({ kind: 'level-started', level, target, budget });
     globalThis.i1Level(level, board);
     autonomous?.boundary();
-    const pilot = new GsaPilot(Number(process.env.GSA_FOLD));
+    const pilot = autonomous ? undefined :
+      new (await import('../../../../../src/sic/gsa-pilot.ts')).GsaPilot(Number(process.env.GSA_FOLD));
     let { packet, o } = await read();
     while (actions - prior < budget.actions && board.levelsCompleted < level) {
       if (board.state === 'GAME_OVER' && !autonomous?.hostControls) {
@@ -152,7 +152,11 @@ export async function solo(code, board, game, target, budgets, limit, examples) 
         globalThis.i2Record('result',{ticket,outcome,after:o.observation_ref,modelReceipt:autonomous.modelReceipt?.()});
         continue;
       }
-      const c = vote.action ?? inputs.find((x) => observedCommandKey(x) === vote.command);
+      let c = vote.action;
+      if (!c && !factored) {
+        const { observedCommandKey } = await import('../../../../../src/sic/observed-command-frontier.ts');
+        c = inputs.find((x) => observedCommandKey(x) === vote.command);
+      }
       assert(c && vote.source === o.observation_ref);
       const step = { expected_before: o };
       assert(o.available_action_refs.includes(c.action_ref));
