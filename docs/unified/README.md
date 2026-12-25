@@ -3491,3 +3491,14 @@ Dans l'exploration, rendre la probabilité de passage contraignante a perdu sept
 **Le gain sur VC33 dépend de la préparation dans cette configuration.** Le pilote franchit son deuxième niveau. Il effectue en tout 26 annulations de plus que le socle. Les trois comparaisons isolées produisent une réponse. Le retrait de l'isolement conserve le gain et supprime ces trois comparaisons. On peut donc attribuer à cette forme d'annulation une meilleure vérification de l'hypothèse, sans lui attribuer un niveau supplémentaire.
 
 Le collecteur hors ligne peut aussi [revenir à la première image de l'épisode et rejouer son préfixe](../../scripts/unified/restoration-probes.mjs) avec `--restart` après la sélection des démonstrations. Chaque image intermédiaire est comparée à sa référence. Si la réinitialisation change la situation initiale, le protocole repart du début de la démonstration. Annulations, réinitialisations et répétitions sont facturées dans les dépenses d'apprentissage, séparément des gestes du pilote.
+
+### U85 × analogie × projection · Une seule étape commune à deux comparaisons
+
+[Retraits croisés de la même version](evidence/U85-cross-results.json.gz). Deux parcours complémentaires apportent 17 633 gestes rejoués. Le calcul réutilise quatre conditions de U85c.
+
+| Mécanisme A associé à la préparation B | Sans A ni B | A seul | B seul | A et B | Interaction en niveaux |
+|---|---:|---:|---:|---:|---:|
+| Analogie de disposition | 78 | 78 | 78 | 79 | +1 |
+| Projection vers le repère | 76 | 78 | 76 | 79 | +1 |
+
+Le niveau 2 de VC33 est l'unique contribution dans les deux calculs, donc **un seul niveau en coopération**. Les deux interactions représentent chacune 27 gestes. Pour l'analogie, les quatre conditions atteignent le niveau 2. Pour la projection, les deux conditions sans projection n'y accèdent pas. On ne peut donc pas conclure à une influence directe de la projection depuis l'ouverture de ce niveau avec cette seule expérience.
