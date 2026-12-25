@@ -1,0 +1,127 @@
+// Search over an observed relation, not over known configurations.
+// Current control and the unordered distribution of the other actors
+// jointly determine the next state. No component can be moved twice.
+import {unit,move,at,key} from './scene.mjs';
+import {offset} from './couplings.mjs';
+import {alternatives,reconsider} from './search.mjs';
+import {assign} from './permutation.mjs';
+
+export function sign(moves){return moves.join(',')}
+const asc=(x,y)=>x-y;
+export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassigned=false}={}){
+  const {actor,places,target,ids,floors,m,contract}=model;
+  const {h,k}=contract,count=places.length;
+  const atGoal=sign(target);
+  const squares=m.cells.length;
+  const add=(p,d)=>ids.get(key(at(m.cells[p].p,d)));
+  const reverse=Array.from({length:squares},()=>[]);
+  const source=Array.from({length:squares},()=>[]);
+  const operations=actions.filter(move).map(d=>{
+    const v=unit[d],from=offset(h,v),to=offset(k,v);
+    const route=floors.map((ok,i)=>{
+      if(!ok)return;
+      const next=add(i,v),old=add(i,from),last=add(i,to);
+      if(!floors[next])return;
+      if(floors[old]&&floors[last]){
+        reverse[last].push(old);source[old].push(i);
+      }
+      return {old,last,next};
+    });
+    return {command:d,project:x=>{
+      const r=route[x.actor];
+      if(!r)return;
+      const {old,last,next}=r;
+      let items=x.items;
+      if(items.includes(old)){
+        if(!floors[last]||items.includes(last)||next!==old&&items.includes(next))return;
+        items=items.map(t=>t===old?last:t).sort(asc);
+      }else if(items.includes(next))return;
+      return {state:{actor:next,items}};
+    }};
+  });
+  // Distances in the reverse relation relax collisions and control.
+  // The assignment price is a lower bound because a step changes at
+  // most one member and any successful matching covers every target.
+  const estimates=new Map();
+  const bounds=target.map(g=>{
+    const distance=new Map([[g,0]]),todo=[g];
+    for(const p of todo)for(const t of reverse[p]){
+      if(!distance.has(t)){distance.set(t,distance.get(p)+1);todo.push(t)}
+    }
+    return distance;
+  });
+  const travel=(p,q)=>{const a=m.cells[p].p,b=m.cells[q].p;return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])};
+  function remaining(items){
+    const key=sign(items);
+    if(estimates.has(key))return estimates.get(key);
+    const costs=items.map(i=>bounds.map(u=>u.get(i)??squares*count+1));
+    if(unassigned){
+      const relaxed=costs.reduce((sum,row)=>sum+Math.min(...row),0);
+      estimates.set(key,relaxed);return relaxed;
+    }
+    const allocation=assign(costs);
+    const dist=allocation.reduce((s,j,i)=>s+costs[i][j],0);
+    estimates.set(key,dist);return dist;
+  }
+  function estimate(s){
+    const d=remaining(s.items);
+    if(d===0)return 0;
+    let gap=Infinity;
+    for(const x of s.items)for(const y of source[x])gap=Math.min(gap,travel(s.actor,y));
+    return d+gap;
+  }
+  const initial={actor,items:places};
+  const holds=s=>sign(s.items)===atGoal;
+  if(holds(initial))return;
+  const lb=estimate(initial);
+  if(lb>budget)return {blocked:true,lb,cut:false,expanded:0};
+  const contractGoal={holds,worth:()=>1,charge:n=>n};
+  const avoid=op=>attempted?.has(String(op.command));
+  const result=alternatives(initial,operations,[contractGoal],{
+    limit,remaining:budget,complete:holds,estimate,identify:s=>s.actor+'@'+sign(s.items),avoid
+  });
+  const checked=reconsider(result,initial,operations,contractGoal,suffix,{remaining:budget,avoid});
+  const path=result.paths[0]?.path;
+  return {path,expanded:result.expanded,cut:result.cut,blocked:!path&&!result.cut,
+    checked,possible:estimates.size,lb};
+}
+
+export function access(m,menu,left,tried,change){
+  if(!change?.size)return;
+  const {floors,actor,places,ids,contract}=m;
+  const changed=[...change.keys()].filter(i=>m.m.cells[i].code===change.get(i).now||i===actor);
+  const live=changed.filter(i=>!floors[i]);
+  const past=change.extension;
+  if(past&&!past.gate.every(t=>changed.some(i=>key(m.m.cells[i].source)===key(t.p))))return;
+  if(!live.length&&!past)return;
+  const reach=allowed=>{
+    let taken=new Map([[actor,[]]]),todo=[actor];
+    const choices=menu.filter(move);
+    for(const i of todo){
+      const row=taken.get(i);
+      if(row.length>=left)continue;
+      for(const d of choices){
+        if(!row.length&&tried?.has(String(d)))continue;
+        const next=ids.get(key(at(m.m.cells[i].p,unit[d])));
+        if(next==null||taken.has(next)||places.includes(next)||!allowed.has(next))continue;
+        const touch=ids.get(key(at(m.m.cells[i].p,offset(contract.h,unit[d]))));
+        if(places.includes(touch))continue;
+        taken.set(next,[...row,{command:d,edge:{state:{actor:next,items:places}}}]);
+        todo.push(next);
+      }
+    }
+    return taken;
+  };
+  const candidates=[];
+  for(const [i,t]of contract.initial.cells.entries()){
+    if(change.extension&&key(change.extension.destination)!==key(t.source))continue;
+    if(t.copies!==1||t.fragments.length<2||t.code!==m.m.cells[i].code||floors[i]||change.has(i)||places.includes(i))continue;
+    const open=new Set(floors.flatMap((v,z)=>v?[z]:[]));
+    open.add(i);
+    if(!change.extension&&reach(open).has(i))continue;
+    for(const j of live)open.add(j);
+    const path=reach(open).get(i);
+    if(path)candidates.push({path,extension:change.extension??{gate:live.map(j=>({p:m.m.cells[j].source,ref:change.get(j).ref})),destination:t.source}})
+  }
+  if(candidates.length===1){change.extension=candidates[0].extension;return candidates[0]}
+}

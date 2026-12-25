@@ -1,0 +1,226 @@
+// A joint placement is a testable intention. It needs evidence of a
+// relative displacement, a compatible cohort and a complete distribution.
+// Goals and motion remain separate claims all the way to credit.
+import {move} from './scene.mjs';
+import {tiles} from './tiling.mjs';
+import {emblems,unique,id,signature,reuse,transferSubstrates} from './marks.mjs';
+import {MotionEvents,balanced,signal,estimate} from './couplings.mjs';
+import {sign,plan,access} from './arrangements.mjs';
+
+function fingerprint(m,t){
+  const f=t.x.fragments.find(x=>x.tag===t.tag);
+  const labels=m.signs.get(t.tag);
+  // Retain only common pigments of the previously identical carriers.
+  const stable=t.x.fragments.filter(q=>labels.every(z=>z.fragments.some(x=>x.tag===q.tag)));
+  return tile=>{
+    const full=tile.fragments.some(q=>q.tag===t.tag);
+    if(full)return true;
+    if(stable.length===1||!stable.some(q=>q!==f&&tile.fragments.some(x=>x.tag===q.tag)))return false;
+    const ink=tile.fragments.find(q=>q.tone===f.tone);
+    return !!ink&&ink.mask.filter(p=>f.mask.includes(p)).length*2>=f.n;
+  };
+}
+
+
+function infer(probe,r){
+  const t=r.hit[0];
+  if(!t||t.count**2>r.m.cells.length||t.n<2)return;
+  const choices=balanced(r,t);
+  if(choices.length!==1)return;
+  const {h,k}=t,goal=choices[0];
+  if(!goal.every(x=>x.fragments.length>1))return;
+  const mask=signal(r,t,choices),guards=[];
+  const prior=estimate(probe.lesson,mask,guards);
+  return {tag:probe.selected.tag,h,k,contact:t.tag,goal:goal.map(id),initial:r.m,
+    n:t.count,applies:fingerprint(r.m,t),ref:r.ref,comparison:{mask,guards,prior}};
+}
+// Keep only local material samples until the distribution is known.
+// Full maps are never retained in the motion log.
+function passages(r){
+  if(id(r.a)===id(r.b))return [];
+  const rows=[r.m.at(r.b.p),r.q.at(r.a.p)].map(cell=>({cell}));
+  for(const f of r.hit){
+    const cell=r.q.at(f.x.p);
+    if(cell!==r.b)rows.push({cell,contact:f.tag});
+  }
+  return rows;
+}
+function learn(terrain,samples,contract){
+  for(const {cell,contact}of samples){
+    if(contact&&contact!==contract.contact)continue;
+    terrain.free.add(id(cell));
+    if(!contract.applies(cell)&&cell.copies>contract.n)terrain.vacant.add(cell.code);
+  }
+}
+function snapshot(memory,m){
+  const {contract,free,vacant}=memory;
+  if(!contract)return;
+  const actor=unique(m,contract.tag),locations=m.cells.filter(contract.applies);
+  if(!actor||locations.length!==contract.n||locations.includes(actor))return;
+  const ids=new Map(m.cells.map((t,i)=>[id(t),i]));
+  const floors=m.cells.map(t=>vacant.has(t.code)||free.has(id(t))||t===actor||locations.includes(t));
+  const places=locations.map(t=>ids.get(id(t))),target=contract.goal.map(k=>ids.get(k));
+  if(target.some(i=>i==null))return;
+  return {actor:ids.get(id(actor)),places,target,ids,floors,contract,m,free,vacant};
+}
+function contextOf(engine,s){
+  const h=engine.selected;
+  if(!h||!engine.contract||!s)return;
+  const m=tiles(s,h.d,h.phase);
+  if(m)return snapshot(engine,emblems(m));
+}
+function positions(a,actor=a.actor,items=a.places){
+  return [a.m.cells[actor].source,items.map(p=>a.m.cells[p].source)];
+}
+function prove(a,path){
+  const [actor,objects]=positions(a);
+  return {actor,objects,aim:a.target.map(p=>a.m.cells[p].source),
+    witness:[a.contract.tag,a.contract.contact],trigger:a.contract.ref,pattern:[a.contract.h,a.contract.k],
+    stride:a.m.stride,phase:a.m.phase,recalled:!!a.contract.recalled,comparison:a.contract.comparison,
+    future:path.map(({edge:{state}})=>positions(a,state.actor,state.items))};
+}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+export class Companions extends MotionEvents{
+  constructor(options={},continuity={},lesson){
+    super();
+    this.options=options;this.continuity=continuity;this.lesson=lesson;
+    this.vacant=new Set();this.free=new Set();this.samplesOfGround=[];
+    this.success=0;
+  }
+  begin(s){
+    if(this.initiated)return;
+    this.initiated=true;
+    this.origin=s;
+    const memory=this.continuity;
+    if(!memory.episode||this.options.noRecallCompanion)return;
+    const match=reuse(s,memory,this.options.noResizeMotion);
+    if(!match)return;
+    const {tag,goal,contact,m}=match,{h,k,episode}=memory,d=m.stride;
+    const figure=unique(m,tag),stock=m.signs.get(contact),targets=m.signs.get(goal);
+    if(!figure||!stock||targets?.length!==stock.length||targets.includes(figure)||
+      stock.includes(figure)||stock.some(x=>targets.includes(x)))return;
+    this.selected={d,tag,phase:m.phase,support:0};
+    this.vacant=new Set(this.options.noSurfaceRecall?[]:transferSubstrates(memory.d,d,memory.floor));
+    this.free=new Set(targets.map(id));
+    this.contract={tag,h,k,contact,goal:targets.map(id),initial:m,
+      n:stock.length,applies:fingerprint(m,{x:stock[0],tag:contact}),ref:episode,recalled:true};
+  }
+  retain(step,ref){
+    const z=this.contract;
+    if(!z||this.strikes||step?.dependent?.future.length!==1)return;
+    const m=z.initial;
+    const goal=signature(m,z.goal.map(k=>m.cells.find(x=>id(x)===k)));
+    if(!goal)return;
+    // Coordinates, routes, map, old count and current action are discarded.
+    Object.assign(this.continuity,{d:m.stride,tag:z.tag,h:z.h,k:z.k,goal,contact:z.contact,
+      floor:[...this.vacant],episode:ref});
+  }
+  integrate(records){
+    for(const r of records){
+      const samples=passages(r);
+      if(!this.contract){
+        const contract=infer(this,r);
+        if(!contract){
+          this.samplesOfGround.push(...samples);
+          if(this.samplesOfGround.length>48)this.samplesOfGround.splice(0,this.samplesOfGround.length-48);
+          continue;
+        }
+        this.contract=contract;
+        this.free=new Set(contract.goal);
+        learn(this,this.samplesOfGround,contract);
+        this.samplesOfGround=[];
+      }
+      learn(this,samples,this.contract);
+    }
+  }
+  reject(){
+    this.strikes=true;
+    this.back=this.suffix=this.junctions=undefined;
+    if(!this.contract?.recalled)return;
+    // A failed transfer is not a local refutation of all possible dynamics.
+    delete this.continuity.episode;
+    this.selected=this.contract=undefined;
+    this.free.clear();this.vacant.clear();
+    this.strikes=false;this.success=0;
+  }
+  restore(exact){
+    this.back=this.suffix=this.junctions=undefined;
+    if(!exact)this.reject();
+  }
+  recordRemote(was,a,ref){
+    if(!was||this.options.noRemoteAccess)return;
+    if(!a.target.every(t=>a.places.includes(t)||t===a.actor))return;
+    for(const [i,t]of a.m.cells.entries())if(t.code!==was.m.cells[i].code&&
+        ![a.actor,was.actor,...a.places,...was.places].includes(i)){
+      this.junctions??=new Map();
+      this.junctions.set(i,{ref,old:was.m.cells[i].code,now:t.code});
+    }
+  }
+  after(s,n,c,ref,step,menu,left){
+    this.back=this.suffix=undefined;
+    if(!n){this.retain(step,ref);return}
+    this.observed=undefined;
+    if(!move(c.d)||this.strikes)return;
+    this.integrate(this.see(s,n,c,ref));
+    const prior=step?.dependent;
+    const a=contextOf(this,n);
+    this.observed=a?positions(a):undefined;
+    if(prior){
+      if(!same(prior.future[0],this.observed)){this.reject();return}
+      this.success++;
+      this.suffix=step.route.slice(1);
+    }
+    if(!a)return;
+    const was=contextOf(this,s);
+    this.recordRemote(was,a,ref);
+    if(this.options.noHazardReturn||!was||left<3||sign(a.places)===sign(a.target)||
+        sign(was.places)===sign(a.places))return;
+    const possible=plan(a,menu,left,undefined,{suffix:this.suffix});
+    // Never equate an exhausted search quota with evidence of a dead end.
+    if(!possible?.blocked)return;
+    const lost=plan(was,menu,left-1,new Set([String(c.d)]));
+    if(lost?.path)this.back={ref,...prove(was,lost.path),commands:lost.path.map(t=>t.command)};
+  }
+  recovery(b,initial,previous){
+    const trial=this.back;
+    this.back=undefined;
+    if(!trial||b.left<2||!previous||trial.ref!==previous.ref)return;
+    if(b.canUndo)return {host:'undo',before:previous,rationale:'a reachable distribution lost its route',question:trial};
+    if(!b.canReset||this.returned)return;
+    const before=contextOf(this,this.origin);
+    if(!before)return;
+    const menu=initial.menu.split(',').map(k=>Number(k.slice(6)));
+    const found=plan(before,menu,b.left-1);
+    if(!found?.path)return;
+    this.returned=true;
+    return {host:'reset',before:initial,rationale:'a different placement route remains from the initial state',
+      question:{ref:trial.ref,...prove(before,found.path),commands:found.path.map(t=>t.command)}};
+  }
+  offer(e,s,menu,left,plans){
+    if(this.strikes)return;
+    this.begin(s);
+    const a=contextOf(this,s);
+    if(!a)return;
+    const done=sign(a.places)===sign(a.target);
+    const answer=done?access(a,menu,left,e.tried,this.junctions):
+      plan(a,menu,left,e.tried,{suffix:this.suffix,unassigned:this.options.relaxAssignment});
+    if(!answer?.path)return;
+    const {path}=answer,proof=prove(a,path);
+    if(done)proof.extension=answer.extension;
+    else Object.assign(proof,{bound:answer.lb,checked:answer.checked});
+    const prior=a.contract.comparison?.prior??.5;
+    const support=(this.success+1)/(this.success+2);
+    plans.push({relation:'dependent',command:{d:path[0].command},terms:[],dependent:proof,
+      expanded:answer.expanded,cut:answer.cut,route:path.map(t=>t.command),
+      utility:1+Math.min(1,a.places.length/2)+support+1/path.length+(prior-.5)/(1+this.success)});
+  }
+  bind(plan,ask,facts){
+    const proof=plan.dependent;
+    if(!proof)return;
+    ask('jointPositions',null,proof.future[0],'the contact or the displacement is different',()=>this.observed);
+    if(proof.future.length===1){
+      ask('jointOutcome',null,true,'the placement only establishes an intermediate condition',()=>false);
+      facts.at(-1).credit=true;
+    }
+  }
+}
