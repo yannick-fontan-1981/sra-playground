@@ -35,7 +35,11 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {survey:checkpoint.survey&&!cut.includes('survey'),noRebuild:cut.includes('rebuild'),
+  return {cases:checkpoint.cases&&!cut.includes('cases'),localCases:cut.includes('judges'),
+    noExemplars:cut.includes('exemplars'),noCounterparts:cut.includes('counterparts'),
+    noJoin:cut.includes('conjunction'),noOrder:cut.includes('ordering'),noToken:cut.includes('literals'),noCardinality:cut.includes('cardinality'),
+    undamped:cut.includes('prudence'),observeCases:cut.includes('decision'),
+    survey:checkpoint.survey&&!cut.includes('survey'),noRebuild:cut.includes('rebuild'),
     noSeek:cut.includes('seek'),noAperture:cut.includes('aperture'),noInterval:cut.includes('interval'),
     noSupportFilter:cut.includes('supportshape'),noFunctionalTarget:cut.includes('functional'),
     noUnlocated:cut.includes('unlocated'),noPreferAction:cut.includes('preferaction'),
@@ -75,8 +79,8 @@ export function configuration(policy){
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
   const packet=examples[0]??{};
-  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship'].includes(k)))throw Error('Unexpected lesson');
-  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship);
+  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship','judges'].includes(k)))throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship,packet.judges);
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -90,7 +94,7 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges){
     if(options.motion)this.response=new Response(effects,options);
     if(options.motion)this.mobility=new PassageEvidence(mobility,options);
     if(options.conforms)this.accord=new Accord(options,relationship);
@@ -103,7 +107,7 @@ export class Reasoner{
     if(prior)checkSites(prior);
     if(purposes)checkPurposes(purposes);
     if(options.spatial)this.space=new Spatial(prior,purposes,options);
-    this.predictor=new Forecaster(conditions,recurrence,options);
+    this.predictor=new Forecaster(conditions,recurrence,options,judges);
     if(pair||layout)this.predictor.analogy=new Analogy(pair,layout,options);
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
@@ -246,7 +250,7 @@ export class Reasoner{
     const prior=plan.forecast;
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
-    const question={calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -326,12 +330,13 @@ export class Reasoner{
       if(last&&p.immediate)add(this.credits,last.facts);
       add(this.evidence,family(p.c.d));
     }else{
-      const readings=this.predictor.observe(p.s.raw??p.s,p.c,n.raw??n,p.prior.b,p.forecasts,o.available_action_refs.map(k=>Number(k.slice(6))),event.public);
+      const readings=this.predictor.observe(p.s.raw??p.s,p.c,n.raw??n,p.prior.b,p.forecasts,o.available_action_refs.map(k=>Number(k.slice(6))),event.public,ref);
       effects=assimilate(e,p.s,p.c,n,ref,event);
       effects.convergences=this.options.noForms?[]:recordAgreement(e,p.s.raw??p.s,n.raw??n,ref);
       this.stats.agreements=(this.stats.agreements??0)+effects.convergences.length;
       if(p.plan.agreement&&p.plan.route.length===1)p.plan.agreement.against++;
       effects.conditional={property:p.prior.focus,actual:readings[p.prior.focus]};
+      if(p.prior.b.tests?.length)effects.realized=p.prior.b.tests.map(x=>readings[x.name]);
       this.cached={ref,scene:n};
       const setback=assessDisruption(e,p.plan,p.s,n,o.state==='GAME_OVER',this.options);
       if(setback){

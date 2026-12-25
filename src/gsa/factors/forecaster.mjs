@@ -5,6 +5,9 @@ import {experience,clearHistory,binding,votes,remember,continuation,localRules,
 import {move,displacements,key} from './scene.mjs';
 import {Recurrence} from './recurrence.mjs';
 import {measurements} from './changes.mjs';
+import {Experiments} from './case-evidence.mjs';
+import {checkJudges,prefer} from './case-judgment.mjs';
+import {opKey} from './effects.mjs';
 
 export function models(lessons){
   if(lessons==null)return [localRules];
@@ -13,7 +16,13 @@ export function models(lessons){
 }
 const zero=()=>({n:0,loss:0,issued:0,correct:0,positive:0});
 export class Forecaster{
-  constructor(lessons,trees,options){
+  constructor(lessons,trees,options,judges){
+    this.normal=new Map();
+    if(options?.cases){
+      this.experiments=new Experiments({...options,noAmount:options.noCardinality});
+      this.judges=options.localCases?undefined:checkJudges(judges);
+      this.options=options;
+    }
     if(trees||options?.registration)this.repetition=new Recurrence(trees,options);
     this.rules=models(lessons);
     this.memory=experience();
@@ -21,6 +30,8 @@ export class Forecaster{
     this.totals=zero();this.detail={};
   }
   boundary(restoring=false){
+    this.experiments?.boundary();
+    this.recent=undefined;
     clearHistory(this.memory);this.repetition?.boundary();
     if(restoring)this.analogy?.restore();
     else this.analogy?.boundary();
@@ -35,7 +46,33 @@ export class Forecaster{
       value+=weight[i]*p;mass+=weight[i];
       parts.push({p,weight:weight[i],terms});
     }
-    return {name,probability:value/mass,parts};
+    const affirmed=b.tests?.find(t=>t.name===name&&t.used);
+    return {name,probability:affirmed?.probability??value/mass,parts,
+      ...affirmed&&{original:value/mass,decision:affirmed.decision}};
+  }
+  contrast(s,c,b){
+    if(this.recent?.s!==s)this.recent={s,by:new Map()};
+    const memo=this.recent.by,id=opKey(c);
+    if(memo.has(id))return memo.get(id);
+    const tests=this.experiments.ask(s.raw??s,c).flatMap(t=>{
+      if(!t.answer)return [];
+      const prior=this.question(b,t.name).probability;
+      const choice={...t,prior};
+      const challenged=(prior>.5)!==t.answer.label;
+      const verdict=this.judges&&prefer(this.judges,choice);
+      const support=verdict?.proof.filter((t,i)=>!(i?this.options.noCounterparts:this.options.noExemplars));
+      const strength=this.judges?support?.length?Math.min(...support.map(t=>t.p)):0:.75;
+      const used=challenged&&strength>.5;
+      const probability=used?(t.answer.label?strength:1-strength):prior;
+      // Estimating a physical effect and spending a move on it are
+      // different tasks. Interpolate in proportion to the margin that
+      // the weaker judge has over a tie.
+      const weight=this.options.observeCases?0:this.options.undamped?1:Math.abs(2*probability-1);
+      const decision=prior+weight*(probability-prior);
+      return [{...choice,verdict,used,probability,decision}];
+    });
+    memo.set(id,tests);
+    return tests;
   }
   slate(b,c){
     return readings.filter(t=>measurable(t,c)).map(name=>this.question(b,name));
@@ -44,6 +81,7 @@ export class Forecaster{
   // response can justify an intervention without a changed address.
   consider(s,c,plan){
     const b=binding(this.memory,s,c);
+    if(this.experiments)b.tests=this.contrast(s,c,b);
     let targets;
     if(c.p)targets=['pointEffect','remote','arrival','region'];
     else if(move(c.d)){
@@ -51,21 +89,30 @@ export class Forecaster{
       targets=shifts>1?['shifted','group']:['shifted','ahead'];
     }else targets=['region','replacement'];
     const proposals=targets.map(t=>this.question(b,t));
-    const best=proposals.reduce((a,r)=>a.probability>=r.probability?a:r);
+    const value=p=>p.decision??p.probability;
+    const best=proposals.reduce((a,r)=>value(a)>=value(r)?a:r);
     const experience=Math.min(1,this.memory.count/3);
-    const credibility=this.detail[best.name];
+    const credibility=this.normal.get(best.name)??this.detail[best.name];
     const quality=credibility?.n?Math.max(0,1-credibility.loss/credibility.n*3):1;
     const repeat=this.repetition&&(plan.registration||!this.repetition.options.bound)?this.repetition.contribution(c):0;
-    return {b,focus:best.name,score:.6*(best.probability-.5)*experience*quality+repeat,repeat};
+    return {b,focus:best.name,score:.6*(value(best)-.5)*experience*quality+repeat,repeat};
   }
-  observe(s,c,n,b,forecasts,menu,reading){
+  observe(s,c,n,b,forecasts,menu,reading,ref){
     const delta=reading?.delta??displacements(s,n);
     const facts=reading?.facts??measurements(s,n,c,delta);
+    this.recent=undefined;
+    this.experiments?.learn(s,c,n,delta,facts,ref);
     this.repetition?.observe(s,c,n,menu,delta,facts);
-    for(const {name,probability,parts} of forecasts){
+    for(const {name,probability,decision,parts} of forecasts){
       const truth=facts[name];
       if(typeof truth!=='boolean')throw Error('Unlicensed response measurement');
       const loss=(probability-Number(truth))**2;
+      if(this.experiments){
+        const record=this.normal.get(name)??{n:0,loss:0};
+        record.n++;
+        record.loss+=((decision??probability)-Number(truth))**2;
+        this.normal.set(name,record);
+      }
       const group=this.detail[name]??=zero();
       for(const t of [this.totals,group]){
         t.n++;t.loss+=loss;t.positive+=+truth;
