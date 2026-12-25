@@ -3845,3 +3845,21 @@ Sur 119 jeux une expression locale produit une hypothèse évaluable. Le pilote 
 | 88 autres | 6 088 | 3 767 | 4 014 | 3 938 | +171 |
 
 Le bénéfice prédictif s'étend aux jeux hors démonstration. La règle locale réussit plus de classifications sur les actions de l'élève que la règle arbitrée. La tendance s'inverse sur les interventions de contrôle des professeurs en U99a. Une règle apprise pour une population peut être mal adaptée à une autre. Le retrait de l'arbitrage pendant la décision reste à mesurer séparément.
+
+### U100b · Quelles contributions sont nécessaires aux deux nouveaux résultats ?
+
+[18 variantes](evidence/U100x-results.json.gz) sur les deux parcours de développement, 1 642 gestes rejoués au commit `75a4e079c`. [Contrôle des obligations avant et après chaque action](evidence/U100x-examples.json.gz). Aucun retour demandé sur ce sous-ensemble. Les mêmes budgets s'appliquent aux variantes.
+
+| Retrait | FT09 | CATL |
+|---|---:|---:|
+| Aucune suppression | 6 | 6 |
+| Départ U99 | 0 | 0 |
+| Présence initiale du contrôle | 6 | 1 |
+| Transmission de la relation | 1 | 6 |
+| Palette complémentaire | 3 | 6 |
+| Composition des effets | 4 | 6 |
+| Interprétation des marques de liaison | 4 | 6 |
+| Réunion des parties disjointes | 4 | 6 |
+| Généralisation de l'effet entre commandes de même forme | 6 | 6 |
+
+Sur FT09, la composition avec les marques de liaison et la composition avec la réunion des parties donnent chacune 4, 4, 4 et 6 niveaux dans les quatre conditions. Pour la palette et la composition, les scores sont 3 sans les deux, 4 avec la palette seule, 3 avec la composition seule et 6 ensemble. Les trois interactions sont de +2 et dépendent du même passage de niveau. Les coûts comprennent les essais au niveau bloqué et la suite éventuellement ouverte. Sur CATL, le retrait conjoint de l'ordre et des expressions composées laisse un seul niveau, celui du comptage et des expressions composées en laisse deux. La suppression des littéraux associée à celle du comptage ou de la composition des tests interrompt les deux parcours dès le premier niveau.
