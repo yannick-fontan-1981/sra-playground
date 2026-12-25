@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U80 à U83.** La référence du moteur commun est U79r, 6 jeux terminés, 76 niveaux sur 931, 8 787 commandes. La priorité est la distillation des 50 professeurs hors ligne. Comparer chaque leçon et chaque procédure à son retrait, mesurer la coopération, puis vérifier sur des interventions les situations que la démonstration n'a pas explorées. U80 distingue les contributions. U81 porte sur la répétition, U82 sur la projection d'un geste vers un repère et U83 sur les commandes disponibles à l'ouverture. Les registres en cours restent séparés des résultats confirmés. Les résultats historiques avec des spécialistes ci-dessous ne sont pas des scores de cet élève.
+**Reprise du moteur commun.** La distillation U60 utilise 50 professeurs hors ligne. U80 mesure séparément les leçons et les procédures. U81 à U86 traitent la répétition, l'alignement, la ressemblance, le témoignage partagé, les conditions de reprise et l'échelle. La référence U79r résout 6 jeux et 76 niveaux sur 931. Les 138 rejeux U83c confirment 6 jeux, 78 niveaux et 8 846 gestes, sans perte de niveau par rapport à U79r. Les contrôles supplémentaires restent indépendants. Les performances des programmes spécialisés ne sont jamais ajoutées à celles du moteur commun.
 
 ## Où s'arrête le programme initial
 
@@ -3265,3 +3265,18 @@ Le [protocole](../../scripts/unified/restoration-probes.mjs) énumère toutes le
 Séparer la reprise d'activité, la présence d'un effet net sans boucle et l'équivalence publique de la suite. Une autre victoire de A laisse la question de B ouverte. Les taux de réussite futurs doivent être comparés à la simple récence et à une inversion partielle d'effets passés. La commande à éprouver étant connue dans cet essai de formation, toute exploitation autonome devra également justifier ce qui rendait B désirable. Les essais indépendants des 138 jeux ne reçoivent aucune de ces situations de départ.
 
 Production par `restoration-probes.mjs <dir> <part> <total>` après les expériences U73. Les tests séparent notamment le changement du bord, l'interruption, le franchissement et la condition testée. Les résultats de l'étude complète restent à qualifier.
+
+### U82–U83 · Une prévision était-elle disponible avant le gain ?
+
+Le [contrôle des décisions](evidence/U82-forecasts.json.gz) reconstruit les plans à partir des gestes et des passages vérifiés. Il contrôle aussi la provenance des corrections locales. Une suite divergente, interrompue ou annoncée après le résultat ne compte pas. Les comptes ci-dessous sont des niveaux distincts avec au moins une prévision suivie jusqu'au gain au moment annoncé. Ils ne garantissent pas que le plan annoncé dès l'ouverture était le bon.
+
+| Condition native | Niveaux gagnés | Prévus | Prévus sur plusieurs gestes |
+|---|---:|---:|---:|
+| U79r reproduit sous U82 | 76 | 42 | 30 |
+| Projection sans leçons de répétition | 77 | 43 | 31 |
+| Projection avec leçons de répétition | 77 | 43 | 31 |
+| Analogie U83c | 78 | 44 | 32 |
+
+Le premier ajout est S5I5, 18 gestes, avec une dernière prévision correcte sur 7 gestes. Le retrait des seules leçons de répétition modifie 12 parcours sans gain ni perte de niveau. Dans U82, sur 254 propositions de déplacement vers un repère, 163 pas sont observés, 85 sont démentis et 6 restent indécidables. Un passage de niveau peut masquer l'empreinte finale. Dans U83c, six parcours changent par rapport à U82 et le premier niveau de VC33 est gagné en 8 gestes avec 4 gestes de prévision vérifiée. Le rappel inter-disposition a été suivi d'une modification intérieure dans 21 des 39 essais. Seuls S5I5 et VC33 fournissent ces rappels. La question de la généralité en décision reste ouverte.
+
+Sur 12 726 jugements binaires comparables en U82, 7 343 disposent d'un précédent pertinent. La comparaison porte exactement sur les mêmes gestes et observations. La correction par les précédents locaux réduit le nombre d'erreurs de 6 194 à 4 372 et la perte quadratique moyenne de 0,353 à 0,276. Les erreurs diminuent dans 95 jeux et augmentent dans 16. Cette comparaison conditionnelle ne donne pas l'effet d'une politique alternative sur les gestes. La référence, la projection seule, la projection avec leçons et l'analogie ont chacune leur propre preuve de rejeu. Le contrôle hors ligne s'exécute par `forecast-results.mjs docs/unified/evidence/U82-forecasts.json.gz --show`.
