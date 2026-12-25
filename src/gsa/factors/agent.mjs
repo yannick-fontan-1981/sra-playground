@@ -19,18 +19,20 @@ import {Prospects} from './prospects.mjs';
 import {Spatial} from './spatial.mjs';
 import {Forecaster} from './forecaster.mjs';
 import {transition} from './changes.mjs';
+import {bindRepair,reviewRepair,repairControl,afterReturn} from './restoration.mjs';
 import {family,vocabulary} from './interaction.mjs';
 import {add,assimilate,episode,opKey} from './effects.mjs';
 import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
   const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?(order)?(contrast)?(recall)?(witness)?(experiments)?(locality)?(selection)?(practice)?(delivery)?(receiver)?(recipient)?(allocation)?(constraints)?(binding)?(reference)?(substitution)?(timing)?(preview)?(confirmation)?(cycle)?(rivals)?(rewrite)?(chronology)?(necessity)?(pairing)?(vote)?(guard)?(experience)?(stability)?(initiative)?(opportunity)?(origin)?(reception)?(revisionrole)?(transactions)?(retrace)?(neighbour)?(recode)?(consistent)?(projection)?(recurrence)?(streak)?(passive)?(reaction)?(momentum)?(tendency)?(registration)?(protection)?(counterpart)?(conditioning)?(pairedprobe)?(layout)?(precise)?(learnt)?(ink)?$/.test(cut))throw Error('Unknown ablation');
+  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?(order)?(contrast)?(recall)?(witness)?(experiments)?(locality)?(selection)?(practice)?(delivery)?(receiver)?(recipient)?(allocation)?(constraints)?(binding)?(reference)?(substitution)?(timing)?(preview)?(confirmation)?(cycle)?(rivals)?(rewrite)?(chronology)?(necessity)?(pairing)?(vote)?(guard)?(experience)?(stability)?(initiative)?(opportunity)?(origin)?(reception)?(revisionrole)?(transactions)?(retrace)?(neighbour)?(recode)?(consistent)?(projection)?(recurrence)?(streak)?(passive)?(reaction)?(momentum)?(tendency)?(registration)?(protection)?(counterpart)?(conditioning)?(pairedprobe)?(layout)?(precise)?(learnt)?(ink)?(repair)?(isolate)?(renewal)?$/.test(cut))throw Error('Unknown ablation');
   const checkpoint=edition(name);
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {invariant:checkpoint.invariant,diffuse:cut.includes('precise'),exactAnalogy:cut.includes('learnt'),registration:checkpoint.registration&&!cut.includes('registration'),
+  return {repair:checkpoint.repair&&!cut.includes('repair'),noIsolate:cut.includes('isolate'),noRenewal:cut.includes('renewal'),
+    invariant:checkpoint.invariant,diffuse:cut.includes('precise'),exactAnalogy:cut.includes('learnt'),registration:checkpoint.registration&&!cut.includes('registration'),
     fixedExpectations:cut.includes('conditioning'),bound:checkpoint.registration,unprotect:cut.includes('protection'),noCounterpart:cut.includes('counterpart'),
     exclude:['reaction','momentum','tendency'].flatMap((name,i)=>cut.includes(name)?[['response','preserved','preferred'][i]]:[]),
     noProjection:cut.includes('projection'),noFrame:cut.includes('consistent'),noRecode:cut.includes('recode'),noContext:cut.includes('neighbour'),transactions:checkpoint.transactions&&!cut.includes('transactions'),noReturn:cut.includes('retrace'),initiative:checkpoint.initiative&&!cut.includes('initiative'),plainVote:cut.includes('opportunity'),
@@ -102,6 +104,8 @@ export class Reasoner{
     if(back)return returnTo(back);
     const control=this.study?.returnTo(b,this.history.length);
     if(control)return returnTo(control);
+    const isolate=this.options.repair&&repairControl(e,b);
+    if(isolate)return returnTo(isolate);
     if(this.recover&&!this.options.noRecovery&&left>1){
       const host=this.history.length&&b.canUndo?'undo':b.canReset?'reset':undefined;
       if(host){
@@ -153,6 +157,7 @@ export class Reasoner{
     this.revision?.bind(plan,ask);
     this.transactions?.bind(plan,ask);
     bindRegistration(plan,s,graph,ask);
+    const restoration=bindRepair(plan,graph,ask,e);
     if(plan.reuse)ask('transferredResponse',plan.terms[0],true,
       'the role has changed or is inactive in this disposition',()=>e.previous?.public.facts.region);
     const previous=plan.practice&&this.sequence.previous.old;
@@ -183,7 +188,7 @@ export class Reasoner{
     const prior=plan.forecast;
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
-    const question={analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -207,6 +212,7 @@ export class Reasoner{
       if(p.experimental)this.study.restored(next);
       else this.study?.abandon();
       this.recover=undefined;this.cached=undefined;e.previous=undefined;
+      if(this.options.repair)afterReturn(e,p,exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(','));
       this.transactions?.restore(exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(','),p.host);this.revision?.restore();this.space?.restore(p.host);this.sequence?.restore();this.delivery?.boundary();
       this.last={method:p.host,exact,prospects:this.prospects.observe(null,ref,false)};
       this.predictor.boundary(true);
@@ -241,6 +247,7 @@ export class Reasoner{
       this.stats[matched==null?'unknown':matched?'yes':'no']++;
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
+    const repair=this.options.repair?reviewRepair(e,p,event,credit,observed,this.options):undefined;
     this.predictor.analogy?.remember(p,credit,observed);
     if(p.plan.agreement&&p.plan.route.length===1){
       const trials=this.stats.acceptance??={tested:0,credit:0};
@@ -268,7 +275,7 @@ export class Reasoner{
       }
       if(o.state==='GAME_OVER')this.recover='the tested branch ended in failure';
     }
-    this.last={observed,effects,registration,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={observed,effects,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }

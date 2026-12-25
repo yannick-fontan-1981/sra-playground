@@ -3,6 +3,7 @@
 // interaction locus and landmark at the same time.
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
 import {register} from './alignment.mjs';
+import {offerRepair} from './restoration.mjs';
 import {aspects,frequent,believe,opKey,localKey,refusal} from './effects.mjs';
 import {weight} from './purposes.mjs';
 import {family,suitability} from './interaction.mjs';
@@ -162,6 +163,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   forecaster?.analogy?.offer(e,s,plans,left);
   const observed=forecaster?.repetition;
   if(options.registration&&observed?.scene===s)register(s,observed.current,plans,menu,left,e,options);
+  if(options.repair)offerRepair(e,s,menu,left,plans);
   if(experiment){
     const ready=plans.filter(p=>opKey(p.command)===opKey(experiment));
     const recipient=pointRole(s,experiment);

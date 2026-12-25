@@ -8,6 +8,7 @@ export function premise(plan){
   if(plan.field?.receipt.target){
     return plan.field.corroborated?'credited landmark':'distinctive candidate';
   }
+  if(plan.repair)return 'compensation and resumed plan';
   if(plan.registration)return 'predicted registration';
   if(plan.transaction)return 'projection from an observed rewrite';
   if(plan.allocation)return 'predicted distribution';
