@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b et **86 sur 931 pour U94**. Les six configurations terminent six jeux. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
+**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94 et **91 sur 931 pour U96**. Les sept configurations terminent six jeux. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
 
 ## Où s'arrête le programme initial
 
@@ -3612,3 +3612,21 @@ Contrôles de la même branche du moteur par retrait de `novel`, `transport`, `g
 - Les huit retraits sans effet sur l'action concernent `recipient`, `timing`, `confirmation`, `pairing`, `retrace`, `recode`, `receiver` et `chronology`. Aucune preuve de valeur décisionnelle isolée sur ce panel. La mutation d'un mécanisme peut affecter plusieurs contributions en aval. Le nombre de retraits ne sert pas à dénombrer les capacités opérationnelles du catalogue.
 
 Vérification avec `node scripts/unified/mechanism-audit.mjs docs/unified/evidence/U80-mechanisms.json.gz --show`. Le rapport `reuse` sépare les univers et compare les vecteurs complets de résultats et de gestes.
+
+### U96b · Comparaison du moteur commun sur les 138 jeux
+
+Les deux bras partagent le commit `210924fab`, les observations de départ, les budgets et les plis de distillation. Les 18 527 gestes des [parcours](evidence/U96-base-results.json.gz) ont été exécutés à nouveau, y compris les demandes de retour. Les gestes sont choisis sans programme spécialisé, sans consultation de l'oracle et sans trajectoire fournie par un humain ou un modèle de langage.
+
+| Mesure | Accord | Composition |
+|---|---:|---:|
+| Jeux terminés | 6 | 6 |
+| Niveaux franchis sur 931 | 86 | 91 |
+| Gestes | 9 143 | 9 384 |
+| Temps processeur du pilote en secondes | 723,769 | 795,309 |
+| Undo et reset demandés | 78 et 6 | 77 et 6 |
+| Retours constatés à l'état attendu | 79 | 78 |
+| Prévisions vérifiées, réfutées, indécidables | 31 423, 11 755, 3 639 | 33 499, 12 149, 3 739 |
+
+CAVA, GLOB, HANO, PORT, RLAI et SB26 sont terminés dans chaque bras. Les deux gains LS19 (+4) et LS20 (+1) correspondent à deux variantes apparentées. Dix autres trajectoires changent à score égal. Aucune perte de niveau. Aucun gain en dehors des cinquante univers traités. Les prédictions proviennent de trajectoires différentes. Les 71,54 secondes de calcul supplémentaires incluent les cinq niveaux ajoutés.
+
+[Prévisions](evidence/U96-base-forecasts.json.gz) et [plans datés](evidence/U96-base-plans.json.gz). Sur les 462 propositions de trajet jusqu'à un objectif, 230 divergent, 21 sont réfutées et 211 sont suivies jusqu'au crédit. Parmi les 462, 254 comportent une exploration. Les 145 suites vérifiées sans exploration comprennent de nombreux suffixes du même chemin. En retenant la plus longue par niveau on obtient onze anticipations distinctes, la plus longue de 28 gestes. Les 60 prévisions vérifiables d'un changement de valeur sont justes, deux restent indécidables. Trois attentes de stabilité sont réfutées. Douze arrivées après impulsion et 23 recharges sont confirmées. Une entrée annoncée échoue. Ces mesures séparent la justesse du changement local et la compréhension du but.
