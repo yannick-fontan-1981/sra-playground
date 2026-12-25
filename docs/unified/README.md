@@ -5036,3 +5036,26 @@ Parmi les 27 donneurs de cette famille, sept présentent au moins une réapparit
 Les [contrôles de la règle](../../tests/unified/entry-donors.test.mjs) retrouvent 128 combinaisons, dont 120 conduisent à retenir la destination. Les 21 paires sont toutes suffisantes pour ce classement, ainsi que tous les ensembles plus grands. Aucun retrait individuel des 27 donneurs ne suffit à faire perdre la proposition. Le minimum de deux sources positives distinctes vient du paramétrage de l'induction. Le fait que toutes les paires passent effectivement le seuil de décision dans ce contexte dépend aussi des observations recueillies.
 
 Le contrôle suivant doit vérifier les parties complètes pour chaque paire minimale, chacun des sept donneurs seul parmi les sept, les deux groupes de la séparation observée, le retrait du plus fréquent, l'ensemble et l'absence des sept. Les simulations portent sur la première vue native avec le pilote commun. Le programme conserve les prédictions avant chaque premier geste motivé par la règle, les empreintes des paquets, les franchissements et le rejeu. Une conclusion tirée de cette intervention ne vaudra que pour la leçon et le destinataire étudiés.
+
+### U117d · Résultat de l'arbitrage à code constant
+
+Les [quatre parcours de 138 jeux](evidence/U117-results.json.gz) à `a40eb1530` ont donné 37 182 gestes rejoués. Le changement de l'arbitrage conserve les résultats par jeu et le nombre de gestes dans les deux conditions, 11 jeux et 106 niveaux sans les leçons et 17 jeux et 153 niveaux avec elles. Son interaction avec l'enseignement est nulle pour les trois mesures. La seule trajectoire modifiée reste celle de LS19 avec les leçons. Les temps processeur cumulés sans arbitrage sont de 1 078,836 et 1 368,834 secondes, contre 1 190,559 et 1 396,848 avec lui sur machine partagée.
+
+### U119e · Les leçons réduisent le score de la simulation sur les premiers tirages
+
+La [série prospective](evidence/U119-contact.json.gz) a été produite avec `9834fd459`. Les 20 tirages retenus après le gel ont donné 120 situations et 480 parcours. Le rejeu vérifie les 14 231 gestes dans une instance neuve. Les temps processeur cumulés concernent les décisions, les retours et l'environnement de chaque essai, hors vérification.
+
+| Simulation liée | Leçons | Succès sur 120 | Devant / derrière / côté sur 40 | Gestes | Annulations | Temps processeur (s) |
+|---|---|---:|---|---:|---:|---:|
+| Sans | Sans | 0 | 0 / 0 / 0 | 3 755 | 8 | 115,832 |
+| Sans | Avec | 1 | 0 / 1 / 0 | 3 723 | 2 | 75,668 |
+| Avec | Sans | 34 | 20 / 2 / 12 | 3 315 | 27 | 127,319 |
+| Avec | Avec | 27 | 17 / 2 / 8 | 3 438 | 20 | 102,601 |
+
+Le repère uniforme vaut 0,574 succès attendu sur 120. Aucune remise à zéro. À leçons constantes, la simulation ajoute 26 victoires et n'en perd aucune dans le bras enseigné. À simulation constante, ajouter les leçons fait gagner six situations et en perdre treize, pour un bilan net de −7. L'interaction vaut 27 − 34 − 1 + 0 = −8. Six réussites demandent les deux interventions dans cette expérience. Sur les vingt groupes de six, les leçons avec simulation améliorent quatre groupes, en dégradent six et laissent le compte inchangé dans dix. Cette petite série n'établit pas que l'effet moyen sera négatif ailleurs.
+
+**Pourquoi chercher au-delà du nombre de contacts.** Les leçons font passer de 105 à 113 le nombre de situations où le moteur déplace au moins un objet. Les situations avec exécution d'un plan de déplacement lié passent en même temps de 72 à 63. Avec les leçons, 50 tentatives échouent après un déplacement d'objet sans qu'un tel plan soit exécuté. Pour 36 autres, le plan ne conduit pas à une victoire. La loi d'entraînement par l'arrière résiste particulièrement, deux réussites sur quarante dans les deux conditions avec simulation.
+
+**Lecture indépendante.** Le moteur enseigné prévoit le dernier geste des 27 réussites, sans fausse annonce de succès immédiat. Sur 402 prévisions de position, il en accepte 339 et suspend son jugement sur 63. La lecture externe des centres visibles après chaque geste en retrouve 400 et détecte deux erreurs dans une même partie perdue. Sans les leçons, 34 réussites annoncées, trois annonces sans succès et 21 désaccords de position sur 458. L'absence de réfutation interne n'est donc pas une garantie de validité.
+
+Les tirages de U119 sont désormais des cas de développement. Toute tentative de corriger la perception, la reconnaissance des rôles ou les décisions d'exploration sera comparée sur ces mêmes tirages puis sur une nouvelle série après gel. Les résultats restent séparés des 88 jeux extérieurs aux démonstrations.
