@@ -4990,3 +4990,9 @@ node scripts/unified/transfer-score.mjs docs/unified/evidence/U116t-results.json
 ```
 
 Le décompte sépare les victoires complètes des jeux ayant franchi au moins un niveau. Pour chaque cohorte il donne les gains et pertes par jeu, les commandes, les annulations, les retours au départ et le temps processeur cumulé. La différence entre les conditions chiffre la contribution des paramètres appris dans ce moteur. Elle ne mesure pas le bénéfice de sa conception à partir des démonstrations.
+
+### U117c · Beaucoup de soutiens, une seule trajectoire modifiée en vue native
+
+La [comparaison complète](evidence/U117t-results.json.gz) à `a40eb1530` reproduit les quatre comptes de U116c, y compris les gestes. Dix-sept jeux et 153 niveaux avec les leçons, onze jeux et 106 niveaux sans elles. Les 18 591 gestes ont été rejoués.
+
+Les [reconstructions](evidence/U117t-pursuit.json.gz) relèvent 493 continuations soutenues dans sept jeux sans les leçons. Aucune n'oppose une autre commande au premier choix. Avec les leçons, 838 soutiens dans neuf jeux, dont un seul modifie ce premier choix. Il s'agit de la commande 128 de LS19 au quatrième niveau, après 32 pas conservés. Entre U116c et U117c, huit commandes diffèrent dans cette partie. Les 67 gestes de ce niveau et les 342 gestes du jeu sont retrouvés dans les deux parcours observés. Aucun autre jeu ne change de trajectoire. La réussite après changement du point de vue en U117b reste le seul avantage de cet arbitrage établi par ces comparaisons.
