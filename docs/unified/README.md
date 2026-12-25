@@ -4802,3 +4802,47 @@ Les [tests](../../tests/unified/pursuit.test.mjs) contrôlent les deux modalité
 Le [bilan comparatif](evidence/U112-results.json.gz) des huit conditions à `f062cc305` totalise 78 552 gestes rejoués. Les huit conservent 16 jeux et 144 niveaux. La seule suite différente de la procédure initiale se trouve sur LP85, qui reste à 8/8 et passe de 103 à 99 gestes. Le retrait du choix de sonde selon le rôle rétablit la trajectoire initiale. Les retraits individuels du contexte, du suivi, des alias, de la projection conditionnelle et du critère d'information conservent les commandes de la procédure complète.
 
 L'[audit des redistributions](evidence/U112-all-distribution.json.gz) retrouve 94 décisions conjointes et sept franchissements annoncés puis obtenus dans chaque condition. Avec le choix de sonde par rôle, les expériences comptées passent de 23 à 24 malgré la réduction de quatre gestes. Le nombre de prévisions confirmées parmi 267 vérifiables passe de 147 à 148 et monte à 149 quand on retire les alias. Ni ces variations ni ce gain de coût local ne démontrent une nouvelle capacité de victoire. Les [prévisions](evidence/U112-all-forecasts.json.gz), les [expériences de retour](evidence/U112-trials.json.gz) et les [plans](evidence/U112-all-plans.json.gz) sont conservés pour comparaison. Le témoin sans leçons est compté séparément en U112f.
+
+### U115f · Quels enseignements ont changé ces deux victoires ?
+
+Les [49 conditions](evidence/U115l-results.json.gz) comparent les 22 familles à la version enseignée, à la version neutre, aux moyennes sans distinction, au retrait des sept premières familles et au retrait des quinze autres. Les 14 393 commandes des deux jeux sont vérifiées. Les retraits et les essais d'une famille isolée changent uniquement le paquet reçu par le même élève.
+
+| Leçons transmises | SKBN, niveaux / gestes | RLAI, niveaux / gestes |
+|---|---:|---:|
+| Aucune | 0 / 80 | 2 / 169 |
+| Moyennes seules | 0 / 80 | 2 / 169 |
+| Sept premières | 4 / 134 | 6 / 229 |
+| Quinze dernières | 0 / 80 | 3 / 218 |
+| Toutes | 6 / 114 | 6 / 229 |
+| Toutes sauf rôles | 0 / 80 | 2 / 88 |
+| Toutes sauf sites | 6 / 114 | 1 / 116 |
+| Toutes sauf intentions | 6 / 114 | 6 / 319 |
+| Toutes sauf effets | 4 / 134 | 6 / 229 |
+| Rôles seuls | 6 / 114 | 3 / 225 |
+| Sites seuls | 0 / 80 | 2 / 130 |
+| Intentions seules | 0 / 80 | 1 / 114 |
+
+Sur SKBN, vingt retraits individuels reproduisent la suite complète à l'identique. Les deux exceptions sont les rôles et les effets. Parmi les 22 familles isolées, les rôles sont les seuls à apporter une victoire. Sur RLAI, dix-huit retraits reproduisent la suite exacte. Celui des règles de réécriture change le parcours à coût et score égaux. Les trois autres exceptions sont les rôles, les sites et les intentions. Aucune famille isolée ne termine ce jeu. Les rôles et les jugements sur les exemples atteignent séparément trois niveaux.
+
+Une famille peut donc être nécessaire dans une combinaison précise alors qu'une autre combinaison réussit sans elle. En particulier, la détérioration de SKBN quand on retire les effets ne signifie pas que les effets soient indispensables à toute solution du moteur.
+
+### U115g · Interactions entre rôles, sites, effets et intentions
+
+Le [second essai](evidence/U115bq-results.json.gz) couvre les seize combinaisons des quatre familles choisies plus l'ensemble enseigné à `7ee6d61d4`. Les 4 667 gestes ont été rejoués. Dans ces seize conditions, ajouter les effets ne modifie aucun couple score et coût. Cela ne signifie pas que toutes les décisions sont identiques. La table donne les huit autres combinaisons.
+
+| Rôles | Sites | Intentions | SKBN, niveaux / gestes | RLAI, niveaux / gestes |
+|---|---|---|---:|---:|
+| | | | 0 / 80 | 2 / 169 |
+| oui | | | 6 / 114 | 3 / 225 |
+| | oui | | 0 / 80 | 2 / 130 |
+| oui | oui | | 6 / 114 | 6 / 315 |
+| | | oui | 0 / 80 | 1 / 114 |
+| oui | | oui | 6 / 114 | 1 / 116 |
+| | oui | oui | 0 / 80 | 2 / 88 |
+| oui | oui | oui | 6 / 114 | 6 / 229 |
+
+**RLAI.** Sans les intentions, l'interaction rôles × sites vaut 6 − 3 − 2 + 2 = +3 niveaux et +1 jeu. La première différence de commande entre rôles seuls et rôles avec sites arrive au geste 24 du premier niveau. Les trois niveaux supplémentaires ne sont pas trois comparaisons à ouverture identique dans les quatre bras. Les premiers résultats conditionnent l'accès aux suivants.
+
+L'ajout des intentions lorsque les rôles sont présents change le troisième clic du premier niveau, avec ou sans représentation apprise des sites. En l'absence de celle-ci, le résultat recule de trois à un niveau. En sa présence, le jeu reste terminé avec une économie de 86 gestes. Les trois familles ensemble retrouvent le coût du moteur complet sur ces deux jeux, avec une trajectoire différente sur RLAI.
+
+**SKBN.** Le premier geste change en présence des rôles. Les huit conditions qui les conservent reproduisent les 114 commandes de l'ensemble enseigné. L'effet défavorable du retrait des effets dans U115f n'apparaît qu'en présence d'autres familles. Ce constat justifie un essai indépendant des rôles et des sites sur le panel complet. Retirer les vingt autres groupes du moteur sur cette seule base serait prématuré.
