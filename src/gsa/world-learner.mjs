@@ -26,6 +26,7 @@ import {PortAssembly} from './port-assembly.mjs';
 import {CoupledSupports} from './coupled-supports.mjs';
 import {TransportRelay} from './transport-relay.mjs';
 import {JointCentres} from './joint-centres.mjs';
+import {ContourTransfer} from './contour-transfer.mjs';
 import {MobileRelay} from './mobile-relay.mjs';
 import {RemoteDisplay} from './remote-display.mjs';
 import {EffectField} from './effect-field.mjs';
@@ -36,7 +37,7 @@ export class WorldLearner {
     this.k=knowledge;
     this.options=options;
     this.field=new EffectField(knowledge);
-    this.labs=[new RemoteDisplay(knowledge),new CoupledVessels(knowledge),new ProgramOrigin(knowledge),new LabeledSequences(knowledge),new PairInfluence(knowledge),new DifferentialPads(knowledge),new NeighborhoodField(knowledge),new ReactiveInterception(knowledge),new RigidCargo(knowledge),new SharedWork(knowledge),new ArticulatedReach(knowledge),new StackedMosaic(knowledge),new ChartedPassage(knowledge),new CrossedSources(knowledge),new LinkedMotion(knowledge),new TimedReception(knowledge),new ProfileAllocation(knowledge),new IntervalEscape(knowledge),new CollectiveSlide(knowledge),new ReflectedAssembly(knowledge),new GravitatingPassage(knowledge),new LayeredPress(knowledge),new PortAssembly(knowledge),new CoupledSupports(knowledge),new TransportRelay(knowledge),new JointCentres(knowledge),new MobileRelay(knowledge)];
+    this.labs=[new RemoteDisplay(knowledge),new CoupledVessels(knowledge),new ProgramOrigin(knowledge),new LabeledSequences(knowledge),new PairInfluence(knowledge),new DifferentialPads(knowledge),new NeighborhoodField(knowledge),new ReactiveInterception(knowledge),new RigidCargo(knowledge),new SharedWork(knowledge),new ArticulatedReach(knowledge),new StackedMosaic(knowledge),new ChartedPassage(knowledge),new CrossedSources(knowledge),new LinkedMotion(knowledge),new TimedReception(knowledge),new ProfileAllocation(knowledge),new IntervalEscape(knowledge),new CollectiveSlide(knowledge),new ReflectedAssembly(knowledge),new GravitatingPassage(knowledge),new LayeredPress(knowledge),new PortAssembly(knowledge),new CoupledSupports(knowledge),new TransportRelay(knowledge),new JointCentres(knowledge),new ContourTransfer(knowledge),new MobileRelay(knowledge)];
     this.totals={issued:0,confirmed:0,refuted:0,unresolved:0,novel:0,
       interventions:0,actual:0,restorations:0,exact:0};
   }

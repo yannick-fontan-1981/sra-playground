@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49aa2.** 28 jeux sur 50 et 187 niveaux sur 330 qualifiés sur trois vues. Impulsions à deux contacts vérifiées au dernier pas. Continuer les déformations et la couverture globale des repères.
+**Reprise U49ac.** 29 jeux sur 50 et 195 niveaux sur 330 qualifiés sur trois vues. Poursuivre avec les interfaces qui transforment le monde par le dessin d’un motif, puis les quatre autres cas ouverts et la qualification des seize anciens succès.
 
 ## Où s'arrête le programme initial
 
@@ -2428,3 +2428,13 @@ Parmi 180 essais de bord, deux clics attendus libres sont refusés. Les sondes c
 Les [1 883 contre-épreuves](evidence/U49aa-impulses.json.gz) de KA59 portant une prédiction concordent, dont 107 commandes sans pas volontaire, 12 poussées automatiques utiles, 236 clics sur des charges et 346 sur des sources. Les clics sur ces deux catégories ne déplacent pas le contrôle dans cette série. Chaque retour par Undo est vérifié.
 
 Cinq commandes laissées en suspens ont donné lieu à une [mesure du film](evidence/U49aa2-intersections.json.gz) puis à un [nouvel essai avec prévision](evidence/U49aa2-residual.json.gz). Lors d’un contact au dernier pas d’une projection, le corps rencontré avance lui aussi d’un pas si l’arrivée est libre. Deux expériences déplacent un autre pilote au niveau 2, trois autres déplacent un mécanisme périodique au niveau 7. Les cinq prédictions concordent. Le modèle garde ouvertes les collisions antérieures, multiples ou bloquées. Les [quatre parcours complets](evidence/U49aa2-pilots.json.gz) conservent les 839 mêmes gestes et observations. Cette extension élargit le domaine de prédiction sans gain de niveau.
+
+## U49ac · Couvrir ensemble des repères par des silhouettes transformables
+
+Le [raisonnement RE86](distillation/cases/RE86.json) motive une affectation des repères aux tracés accessibles. Le programme distingue les traits, diagonales, losanges et cadres, même si les pigments coïncident. Il cherche les poses et les couleurs atteignables par chaque corps et compose leurs contributions sous le budget commun. Le point de contrôle suit l’enveloppe. Une branche peut rester arrêtée et l’autre avancer. Une butée peut convertir une partie de la largeur d’un cadre en hauteur, à périmètre conservé. Les deux côtés de croissance restent concurrents au premier demi-pas. Le changement de repère retenu est contrôlé par les traits exposés et le marqueur. Au niveau 5, deux repères occultés sont révélés avant l’affectation.
+
+Le [premier contrôle](evidence/U49ac-orientation.json.gz) n’atteint que 5/8 dans les deux vues transformées. Une marge de fond uniforme avait fait prendre la jauge pour une ligne pilotable. La distinction entre fond et jauge redonne [8/8 dans chaque vue](evidence/U49ac-cover.json.gz), avec 539, 539 et 541 gestes.
+
+Les [90 premiers essais](evidence/U49ac-alternatives.json.gz) réfutent six fois sur treize une priorité de couleur par ordre de lecture lors de contacts simultanés. La couleur déjà portée ne constitue pas une transformation concurrente. Cette hypothèse permet deux gestes de moins au niveau 4 et dix de moins au 8. La [nouvelle série](evidence/U49ac-pigments.json.gz) donne 88 prévisions déterminées correctes, dont sept contacts sur deux sources avec un seul changement possible. Quatre autres confrontations admettent deux écritures concurrentes. La couleur constatée fait partie des deux, sans preuve de la priorité. Le pilote écarte ces transitions ambiguës. Les 182 retours par Undo sont confirmés.
+
+L’[épreuve autonome finale](evidence/U49ac-transfer.json.gz) passe de 0/8 en 32 gestes à 8/8 en 527 gestes pour le natif et la vue combinée, 529 pour la réflexion. Le natif consomme 20, 36, 47, 42, 67, 46, 101 et 168 gestes. Au niveau 7 les formes sont réaffectées sans suivre les 213 actions du témoin hors ligne. Les 1 615 gestes sont rejoués. Le natif actif consomme 11,81 s de processeur, ses 1 846 prévisions lisibles concordent et 32 sont censurées ou masquées. Le détecteur accepte les huit ouvertures attendues sur 330.
