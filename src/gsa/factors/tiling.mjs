@@ -2,15 +2,26 @@
 // Prefer cuts that leave bounded silhouettes intact. A cut may still
 // be ambiguous; preserve the margin against the next best phase.
 import {by,key,contains,midpoint} from './scene.mjs';
-export function axis(s,d,stride){
+import {phaseSignals,separate} from './phase.mjs';
+export function cutCosts(s,d,stride){
   const fit=Array(stride).fill(0);
   for(const t of s.objects){
     if(t.scale>stride)continue;
     const begin=t.bbox[d],end=t.bbox[d+2];
     for(let i=begin+1;i<=end;i++)fit[i%stride]+=t.area;
   }
+  return fit;
+}
+export function axis(s,d,stride){
+  const fit=cutCosts(s,d,stride);
   const candidates=fit.map((penalty,offset)=>({penalty,offset})).sort((a,b)=>a.penalty-b.penalty);
-  return {...candidates[0],margin:candidates[1].penalty-candidates[0].penalty};
+  const regular={...candidates[0],margin:candidates[1].penalty-candidates[0].penalty};
+  if(!s.phaseModel||regular.margin)return regular;
+  const offsets=candidates.filter(t=>t.penalty===regular.penalty).map(t=>t.offset);
+  const masks=phaseSignals(s,d,stride);
+  const proof=separate(offsets,masks,s.phaseModel);
+  if(proof.selected==null)return regular;
+  return {...regular,offset:proof.selected,registration:proof};
 }
 const pattern=lines=>lines.map(a=>a.join('.')).join('/');
 export function extract(rows,x,y,stride){

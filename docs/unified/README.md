@@ -5059,3 +5059,27 @@ Le repère uniforme vaut 0,574 succès attendu sur 120. Aucune remise à zéro. 
 **Lecture indépendante.** Le moteur enseigné prévoit le dernier geste des 27 réussites, sans fausse annonce de succès immédiat. Sur 402 prévisions de position, il en accepte 339 et suspend son jugement sur 63. La lecture externe des centres visibles après chaque geste en retrouve 400 et détecte deux erreurs dans une même partie perdue. Sans les leçons, 34 réussites annoncées, trois annonces sans succès et 21 désaccords de position sur 458. L'absence de réfutation interne n'est donc pas une garantie de validité.
 
 Les tirages de U119 sont désormais des cas de développement. Toute tentative de corriger la perception, la reconnaissance des rôles ou les décisions d'exploration sera comparée sur ces mêmes tirages puis sur une nouvelle série après gel. Les résultats restent séparés des 88 jeux extérieurs aux démonstrations.
+
+### U117e · Rôles et emplacements sur les 138 jeux
+
+Le [rejeu des cinq conditions](evidence/U117s-results.json.gz) à `a40eb1530` couvre 45 805 gestes. Les deux familles retenues lors des essais sur RLAI et SKBN sont ici éprouvées sur l'ensemble du panel de U117.
+
+| Familles conservées | Jeux / niveaux sur 138 | Jeux / niveaux sur les 88 | Gestes sur 138 |
+|---|---:|---:|---:|
+| Aucune | 11 / 106 | 3 / 41 | 8 669 |
+| Rôles | 14 / 123 | 4 / 47 | 9 126 |
+| Emplacements | 11 / 111 | 3 / 43 | 8 705 |
+| Rôles et emplacements | 15 / 131 | 5 / 52 | 9 383 |
+| Ensemble | 17 / 153 | 5 / 59 | 9 922 |
+
+L'interaction des deux familles vaut +1 jeu, +3 niveaux et +221 gestes. RLAI apporte trois niveaux d'interaction et RECR en apporte un. Dans THER et AMZE, un niveau obtenu par une seule famille disparaît quand les deux sont actives. Sur POLA, un niveau obtenu sans les deux est perdu par chacune et leur combinaison. Cela produit un terme positif dans le calcul de l'interaction malgré la perte du niveau. Sur les quatre franchissements obtenus uniquement ensemble, un seul commence au même écran dans les quatre conditions. Réduire le nombre de familles aux deux qui préservent les cinq victoires extérieures de U117 ferait perdre LP85 et GLOB parmi les professeurs.
+
+### U120a · Origine de la grille quand les découpages sont à égalité
+
+**Problème.** Déduire un pas de déplacement ne fixe pas l'origine de la grille. Quand plusieurs découpages épargnent les petites composantes, retenir arbitrairement la première origine peut couper un élément en plusieurs parties. Sur une scène de contrôle à grandes cases, le mobile décomposé en fragments unitaires et les deux objets réunis par contact ne suffisaient pas à choisir l'origine.
+
+**Apprentissage et limite du témoin.** Le [relevé](evidence/U120-phase.json.gz) concerne les gestes des 50 professeurs. Deux images de retour au moins doivent fournir une origine unique pour le même pas de déplacement et le même axe. Toutes les images de retour qui déterminent une origine pour ce pas, jusqu'à la fin du niveau, doivent concorder. Cet accord reste une estimation de l'origine. Le [calcul](../../scripts/unified/teach-phase.mjs) retire les 13 lectures initiales uniques contredites plus tard et enseigne uniquement les 5 436 lectures initiales uniques concordantes. Les indices décrivent la forme des surfaces étendues, les discontinuités et la position relative des centres. Aucun pigment, aucune adresse ni dimension absolue n'entrent dans les [arbres](evidence/U120-selection.json.gz). Les cinq groupes ont respectivement 8, 19, 25, 26 et 26 donneurs.
+
+Sur 91 lectures initiales ambiguës de huit jeux, l'origine indiquée par les observations ultérieures fait partie des découpages à égalité 74 fois. Après exclusion de la famille testée, la [comparaison](../../src/gsa/factors/phase.mjs) en retrouve 44 au lieu de 26, avec 26 gains et huit pertes. FUIT apporte à lui seul vingt gains. Sans ce jeu, le total diminue de deux. Les [tests](../../tests/unified/phase.test.mjs) contrôlent les égalités et l'absence d'effet sur une lecture déjà déterminée.
+
+**Décision.** Garder cette possibilité en expérience, désactivée dans le pilote de référence. Le décompte concerne des axes de grille réévalués au fil d'une même partie. Il ne permet pas de conclure à un progrès sur des univers indépendants.
