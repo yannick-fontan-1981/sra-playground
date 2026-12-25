@@ -200,7 +200,7 @@ export function readEdges(rows,continuous=false){
         }else if(ink!==bg)walls.add(i);
         else if(holes.length)good=false;
       }
-      if(good&&new Set(pieces.map(m=>m.side)).size>=2)return {w,h,pitch,walls,pieces};
+      if(good&&new Set(pieces.map(m=>m.side)).size>=2)return {w,h,pitch,walls,pieces,x,y,bg,colors};
     }
   }
 }

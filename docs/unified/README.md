@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49am.** 39 jeux sur 50 et 259 niveaux sur 330 qualifiés individuellement. Poursuivre par GRAV, puis les 10 autres succès historiques avant la vérification d’ensemble.
+**Reprise U49an.** 40 jeux sur 50 et 265 niveaux sur 330 qualifiés individuellement. Poursuivre par TICT et les 9 derniers succès historiques avant la vérification d’ensemble.
 
 ## Où s'arrête le programme initial
 
@@ -2530,3 +2530,13 @@ Dans le [plan factoriel](evidence/U49am-interaction.json.gz), les quatre bras fi
 Les [1 095 clics alternatifs](evidence/U49am-contrasts.json.gz) comprennent 82 clics inertes et 35 reprises. Il y a 90 réactions dont la première vague comporte un transfert distant. Le modèle à une vague donne un état final différent dans 56 cas, celui à sens unique dans 61. Les 6 233 contrôles concordent. Un clic de la cinquième scène donne deux prévisions concurrentes pour un récepteur convoité. L’observation départage les deux traces. Cet accord ensembliste ne prouve aucune priorité universelle. Les 1 089 annulations et six reconstructions de la branche de référence servent uniquement aux essais hors score.
 
 Le [pilote complet](evidence/U49am-exchanges.json.gz) termine 6/6 en 41 clics dans chacune des trois vues, soit 4, 5, 2, 13, 13 et 4. Le témoin en utilise 57. Les 180 gestes ont été rejoués indépendamment. Les 239 prévisions en conduite et les 334 sur les commandes du témoin concordent. Processeur natif de 4,74 s contre 12,25 s. Le planificateur pondéré reste incomplet et ne revendique pas un minimum.
+
+## U49an · Distinguer la gravité mémorisée, le soutien et l’adhésion
+
+Le [raisonnement GRAV](distillation/cases/GRAV.json) conduit à conserver le champ choisi même quand rien ne se déplace. Le tassement géométrique de GSA sert à la recherche en largeur. Une seconde simulation résout les dépendances de vacance à chaque impulsion et publie les mouvements simultanément. Le contact direct avec le bord homologue fixe une occurrence si la colle est active. Une autre caisse peut fournir un soutien sans transmettre cette fixation. Le plan suit les occurrences libérées et l’obligation de retrouver leurs contacts. Deux bascules rétablissent le mode. Sans champ sélectionné elles laissent la géométrie inchangée. Après la première direction de la cinquième scène, elles la modifient.
+
+Les [graphes sans bascule](evidence/U49an-closure.json.gz) comptent respectivement 55, 453, 1 595, 6 370, 202 et 3 964 états physiques accessibles, positions gagnantes absorbantes comprises, en ignorant le débit. Les 47 856 transitions issues de positions non terminales concordent entre les deux calculs symboliques. Les deux dernières scènes n’ont aucune issue dans ce domaine. Les troisième et quatrième contiennent 49 et 104 impasses. Après intervention hors score vers une telle impasse dans chacune, le programme choisit la reprise et l’image d’ouverture revient exactement. Avec les commandes disponibles, les minima de 2, 4, 6, 8, 9 et 10 gestes sont atteints par 2, 15, 1, 1, 8 et 15 mots minimaux dans le modèle. Les six essais au dernier crédit gagnent et six épuisements sans victoire restaurent l’ouverture, vérifiés sur l’hôte.
+
+Les [888 commandes alternatives](evidence/U49an-contrasts.json.gz) comprennent 434 entrées inertes, 39 reprises et 42 bascules. Leurs 4 440 comparaisons concordent. Chaque geste directionnel ou de bascule du parcours a un clic de même effet. Les contrôles suivent la première image de réglage, chaque déplacement, les contacts marqués, la jauge, le repos et le résultat officiel. La qualification n’implique aucune lecture d’état privé.
+
+Le [premier essai](evidence/U49an-ambiguous.json.gz) échouait à 3/6 dans les deux vues transformées. L’épaisseur de la réserve se confondait avec sa longueur. La détection de l’axe long rétablit les 48 lectures d’ouverture sous symétrie. Le [pilote complet corrigé](evidence/U49an-falls.json.gz) et le témoin passent chacun 6/6 en 39 gestes, ainsi que les deux vues transformées. Les 156 gestes sont rejoués, avec 195 prévisions vérifiées sur le natif actif et 195 sur le témoin. Processeur de 6,58 s contre 9,99 s.
