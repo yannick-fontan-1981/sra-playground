@@ -3290,3 +3290,19 @@ S'il reste un geste en plus du plan et si l'annulation est permise, l'élève te
 Le [contrôle indépendant](../../scripts/unified/restoration-results.mjs) rejoue les parcours concernés depuis le départ. Il recalcule les différences, le retour après B, la contribution de A, la reprise de B et, sur les marques rectangulaires non ambiguës, la position. Les retraits `withoutrepair`, `withoutisolate` et `withoutrenewal` dissocient procédure, annulation et réemploi. Cette hypothèse issue de la comparaison des interventions reste manuellement formulée. Les essais de U85a ont pour rôle d'évaluer séparément la possibilité d'apprendre à choisir A. Aucun nom de jeu, trajet antérieur ou exemple du professeur n'est reçu par cette procédure.
 
 Contrôle de développement sur les 31 parcours sensibles, +1 niveau du deuxième épisode de VC33 par rapport à U86 sans perte sur ce sous-ensemble. Le scénario de refus, annulation, préparation puis reprise a été étudié sur ce cas. Il ne constitue donc pas à lui seul une preuve de généralisation. 899 tests, continuité et types validés, ainsi que le contrôle de falsification indépendant ajouté ensuite. Qualification intégrale séparée.
+
+### U88a · Transmettre une relation entre deux commandes
+
+Lorsqu'une commande B a été choisie comme question, quelle commande A pourrait la préparer ? Un [nouveau contrôle](../../scripts/unified/teach-dyads.mjs) relit 50 démonstrations et les retraits U73. Il donne le point interrogé B, puis cherche le point A choisi par le professeur dans l'image antérieure à A. Les candidats sont tous les objets sauf le point interrogé. Ne pas interpréter les choix non retenus comme des effets négatifs.
+
+La mémoire locale de cette expérience guidée contient uniquement des couples issus de niveaux antérieurs. Le rapprochement utilise la couleur, la forme et le contexte spatial des deux rôles. Aucune coordonnée antérieure ne sert de geste. Les règles ont été apprises en retirant le groupe U28 du destinataire. Le raisonneur autonome devra construire ses propres couples à partir des commandes qu'il a réellement essayées.
+
+| Choix à retrouver, moyenne par jeu | Jeux | Essais | Hasard | Objets séparés | Relation | Relation inversée |
+|---|---:|---:|---:|---:|---:|---:|
+| Toutes les questions mesurables | 25 | 1 215 | 2,07 % | 19,19 % | **21,77 %** | 11,77 % |
+| B reste sans effet intérieur quand on retire A | 19 | 438 | 1,93 % | 18,81 % | **24,75 %** | 10,03 % |
+| Les deux effets en inversent une partie l'un de l'autre | 18 | 451 | 2,01 % | 19,64 % | **22,24 %** | 12,91 % |
+
+Le classement en tête partage le crédit entre les ex æquo. Le modèle complet améliore 14 jeux et en dégrade huit sur le premier ensemble. Sur le sous-ensemble où le retrait de A empêche l'effet intérieur, 11 jeux progressent et deux reculent. L'aire sous la courbe globale recule de 0,789 à 0,767. Sur les refus elle progresse de 0,821 à 0,830. Les deux sous-ensembles se recouvrent. La rotation et le doublement de la seule image interrogée conservent exactement les prédicats dans les 1 215 comparaisons.
+
+[Mesures, partitions, règles et empreintes](evidence/U88-dyads.json.gz). Relecture par `node scripts/unified/teach-dyads.mjs --show`. Pour réapprendre, remplacer `--show` par le répertoire des démonstrations et contrôles de précédence. Un professeur a fourni les requêtes et les couples antérieurs lors de cette formation. Ce contrôle ne rapporte aucune victoire autonome.
