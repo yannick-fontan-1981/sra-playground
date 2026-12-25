@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {read,save,digest} from './harness.mjs';
 import {collect} from './factored-results.mjs';
+import {verifyRewrite} from './verify-rewrite.mjs';
 import {auditExpression} from './verify-expression.mjs';
 
 const matches=(t,d)=>Array.isArray(d)?t.action===6&&t.point?.x===d[0]&&t.point?.y===d[1]:t.action===d;
@@ -80,7 +81,7 @@ export function audit(row,decisions){
     assert(!verdict.has(v.id));
     verdict.set(v.id,{...v,index:i});
   }
-  const attempts=[],opened=[],events=[],revisions=[],distributions=[];
+  const attempts=[],opened=[],events=[],revisions=[],distributions=[],transactions=[];
   const opinions={read:0,used:0,immediateCredit:0,opposed:0};
   for(const [i,d] of decisions.entries()){
     const s=steps[i],q=d.modeling?.question,p=q?.prospect;
@@ -112,6 +113,13 @@ export function audit(row,decisions){
     }
     const claim={at:i,level:s.level,basis:p.basis,length:p.length,...check};
     attempts.push(claim);
+    if(q.transaction){
+      assert.equal(p.basis,'projection from an observed rewrite');
+      const simulation=verifyRewrite(q.transaction,q.steps);
+      const observation=d.modelReceipt.transaction;
+      if(claim.status==='verified'&&observation)assert(observation.check);
+      transactions.push({...claim,prediction:q.transaction,simulation,observation});
+    }
     if(q.allocation){
       const {from,to,phase,object,proposal,ledger}=q.allocation;
       assert.equal(p.basis,'predicted distribution');
@@ -144,7 +152,8 @@ export function audit(row,decisions){
   assert.equal(verdict.size,0);
   assert.deepEqual(counts,row.learning.prospects);
   if(row.learning.delivery)assert.equal(distributions.length,row.learning.delivery.decisions);
-  return {counts,opened,events,...distributions.length&&{distributions},...opinions.read&&{opinions},...revisions.length&&{revisions},attestation:digest(attempts)};
+  if(row.learning.transactions)assert.equal(transactions.length,row.learning.transactions.selected);
+  return {counts,opened,events,...transactions.length&&{transactions},...distributions.length&&{distributions},...opinions.read&&{opinions},...revisions.length&&{revisions},attestation:digest(attempts)};
 }
 export function inspectPlans(folder){
   const group=collect(folder);

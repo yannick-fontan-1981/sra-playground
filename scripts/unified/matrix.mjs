@@ -37,6 +37,9 @@ export async function matrix(prefix,policies,cohort,views,parallel=1){
   assert(Number.isSafeInteger(parallel)&&parallel>0&&parallel<=8);
   const {validate}=await import('./replay.mjs');
   const proofs=[];
+  // Native dispatchers in one process share the Python bridge and
+  // module loader. Parallel execution is confined to isolated workers.
+  let lastReplay=Promise.resolve();
   async function job(){
     while(queue.length){
       const view=queue.shift();
@@ -48,7 +51,8 @@ export async function matrix(prefix,policies,cohort,views,parallel=1){
         const {manifest,rows,summary}=read(join(folder,'panel.json.gz'));
         assert.deepEqual(manifest,{...base,view,policy:'counted-'+name});
         matchSet(rows,select(cohort));
-        const proof=await validate(rows);
+        lastReplay=lastReplay.then(()=>validate(rows));
+        const proof=await lastReplay;
         assert.equal(proof.executed,summary.gestures);
         assert.equal(proof.records,rows.length);
         save(join(folder,'checked.json.gz'),proof);

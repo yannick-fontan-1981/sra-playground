@@ -147,7 +147,7 @@ function pointProbes(e,s,menu){
   }
   return choices;
 }
-export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],space,sequence,experiment,study,delivery,revision){
+export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],space,sequence,experiment,study,delivery,revision,transactions){
   const {ranked,bodies}=ground(e,s);
   let plans=[...directProbes(e,s,menu,ranked),...pointProbes(e,s,menu)];
   const route=!options.noPlan&&translation(e,s,menu,left,bodies,agreements,options,space);
@@ -166,6 +166,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   sequence?.offer(plans);
   study?.offer(sequence?.previous,plans);
   delivery?.offer(sequence?.previous,plans,s,menu,left,experiment);
+  transactions?.offer(s,menu,left,plans,experiment);
   revision?.offer(s,plans);
   const fit=suitability(e.activity,s,menu,methods);
   for(const plan of plans){

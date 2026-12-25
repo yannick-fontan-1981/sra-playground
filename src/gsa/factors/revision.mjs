@@ -58,10 +58,25 @@ export class Revision{
       const delta=gain*rate;
       this.counts.read++;
       const b=plan.field?.cell?.belief;
-      const receptive=q.previous?.address!==q.site.id&&!q.carrier&&b&&!n;
+      // No reaction to an isolated object does not rule out a relation
+      // involving a neighbour. Change the contextual variable before
+      // abandoning the whole role. One test per alternative.
+      const context=Number(facts.sameNeighbour);
+      const split=this.options.transactions&&!this.options.noContext&&!past.yes&&n>0&&
+        !((past.tried??0)&(1<<context));
+      // An instantaneous segmentation can redraw a different collection
+      // under a persistent slot. Require one frame of reference for the
+      // prior about its members and the experiment it motivates.
+      const frame=plan.field?.area;
+      const consistent=this.options.transactions&&frame&&frame.cells.length===q.space.items.length&&
+        q.space.items.every(t=>{const x=frame.get(t.p);return x&&x.t.bbox.every((v,i)=>v===t.bbox[i])});
+      const compatible=!this.options.transactions||this.options.noFrame||consistent&&(!q.previous||local);
+      const receptive=compatible&&q.previous?.address!==q.site.id&&!q.carrier&&b&&(!n||split);
       const inspection=this.options.initiative&&receptive?initiative(b,this.options):0;
-      plan.utility+=delta+inspection;
-      plan.rewrite={q,kind,details:{...inspection&&{inspection},site:q.site.p,bits,forecast,past:{...past},delta,useful}};
+      const information=inspection&&this.options.transactions&&!this.options.noContext&&
+        facts.sameNeighbour&&facts.rare?inspection:0;
+      plan.utility+=delta+inspection+information;
+      plan.rewrite={q,kind,context,details:{...information&&{information},...split&&{split:true},...inspection&&{inspection},site:q.site.p,bits,forecast,past:{...past},delta,useful}};
     }
   }
   bind(plan,ask){
@@ -89,6 +104,7 @@ export class Revision{
     if(r){
       result=r.actual=outcome(r.q,n);
       const past=this.history.get(r.kind)??{yes:0,no:0};
+      if(this.options.transactions)past.tried=(past.tried??0)|(1<<r.context);
       past[result.effect?'yes':'no']++;this.history.set(r.kind,past);
     }
     update(this.book,p.s,p.c,n);
