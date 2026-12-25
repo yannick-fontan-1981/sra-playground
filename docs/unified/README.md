@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49z.** 26 jeux sur 50 et 174 niveaux sur 330 qualifiés sur trois vues. Poursuivre avec les transports par contact et les impulsions périodiques, puis contrôler ensemble les 50 modèles.
+**Reprise U49aa.** 27 jeux sur 50 et 181 niveaux sur 330 qualifiés sur trois vues. Poursuivre le contrôle des impulsions alternatives et la synthèse de commandes par inversion du centre de plusieurs contributeurs.
 
 ## Où s'arrête le programme initial
 
@@ -2404,3 +2404,11 @@ Le [raisonnement DC22](distillation/cases/DC22.json) suggère de séparer le por
 L’[essai autonome](evidence/U49z-controls.json.gz) passe de 0/6 en 27 gestes à 6/6 en 478 gestes pour chaque vue, soit 24, 48, 51, 76, 126 et 153 par niveau. Les 1 461 gestes sont rejoués. Les 2 245 prévisions natives lisibles concordent, 17 lectures sont censurées aux transitions. Les 58 gestes de découverte de configuration sont comptés. Les cinq acquisitions d’accès apparaissent aux niveaux 2, 3, 5 et deux fois au 6. Le natif actif consomme 11,11 s de processeur. Le détecteur accepte les six ouvertures attendues sur 330.
 
 Les [64 premiers essais alternatifs](evidence/U49z-variants.json.gz) réfutent deux fois le relâchement par seconde prise. La [nouvelle série](evidence/U49z-attachment.json.gz) confirme les 66 conséquences et les 66 retours par Undo. La répétition maintient l’attache au quai et après le déplacement aux niveaux 5 et 6. Sur les 17 pertes d’appui, 15 résultent du changement de configuration, une du bras et une du transfert. Le film public montre la disparition puis le retour du mobile en 15 images. Une image terminale identique hors jauge aurait masqué cette distinction.
+
+## U49aa · Transmettre une impulsion et transporter le moyen de transport
+
+Le [raisonnement KA59](distillation/cases/KA59.json) propose de traiter chaque contenant comme une exigence portant sur une empreinte. GSA distingue le marqueur de contrôle, le contour d’un corps pilotable, la charge dont les coins sont vides et la source automatique. Le pas se déduit du pas commun aux cavités. La première émission vers un autre compartiment mesure une portée de cinq pas, conservée pour les autres configurations. Une projection peut s’arrêter devant le solide ou dépasser la portée tant que la charge recouvre la séparation. Au niveau 5 le film du premier geste révèle une extension de trois pas. Les fronts observés donnent les axes, leur phase et leur période. Une flèche sans translation fait progresser les horloges et la sélection conserve la phase.
+
+Le planificateur part des régions de réception. Il cherche séparément la position à donner à la charge et l’accès du lanceur dans cette configuration future. Le modèle de temps compose le déplacement volontaire, l’impulsion et sa continuation. Le niveau 7 est terminé en 89 gestes contre 115 dans le témoin documentaire. La barre horizontale rejoint le compartiment central grâce au mécanisme inférieur. Le dispositif supérieur est lui-même transféré deux fois et propulse un troisième corps. Le pilote organise le retour d’une barre par l’autre avant le dernier dépôt. Une collision non établie avec un deuxième corps dans la trajectoire suspend la prévision.
+
+Le [contrôle du pilote et les rejeux](evidence/U49aa-relays.json.gz) passent de 0/7 en 20 gestes à 7/7 en 273 gestes sur chacune des trois vues, soit 12, 36, 33, 38, 20, 45 et 89 par niveau. Les 839 gestes sont rejoués. Les 1 306 prévisions natives lisibles concordent, 24 lectures sont censurées au crédit. Le natif actif utilise 7,95 s de processeur. Le détecteur accepte les sept ouvertures attendues sur 330. L’accord séparé avec les 22 projections manuelles hors ligne a servi à concevoir les règles de mouvement. Les séquences et les valeurs de calibration restent absentes du pilote.
