@@ -4768,3 +4768,21 @@ Les [tests](../../tests/unified/landings.test.mjs) vérifient le cas sans interm
 Le [contrôle des leçons](../../scripts/unified/teaching-removals.mjs) peut maintenant neutraliser une partie quelconque des groupes, ou son complément, sans transmettre le choix au moteur. Les [tests](../../tests/unified/teaching-removals.test.mjs) comparent chaque composante du paquet avec les deux extrêmes et rejettent les noms non canoniques ou ambigus.
 
 Étude exploratoire sur les deux victoires supplémentaires de U115d. Une première série retire ou conserve chaque groupe isolément. Ses résultats servent à choisir quatre familles pour une deuxième série exhaustive à seize conditions, plus un témoin enseigné avec toutes les leçons. Il s'agit des rôles, des sites, des effets et des intentions. Le retrait d'une leçon dans l'ensemble complet et sa suffisance quand elle est isolée répondent à deux questions différentes. Cette sélection a posteriori exige ensuite une vérification sur d'autres situations.
+
+### U116b · Une prévision de 27 gestes après un changement de situation
+
+Les [sept conditions](evidence/U116x-results.json.gz) partent de la première image native. Les 1 020 gestes ont été rejoués. SS02 passe de 1/8 à 2/8. Son deuxième niveau présente dix intermédiaires. Avant le premier geste de ce niveau, le moteur annonce une suite de 27 commandes, dont douze produisant un déplacement d'objets, six avec propagation. Les [reconstructions](evidence/U116x-coupling.json.gz) trouvent 26 transitions conformes puis le franchissement annoncé, qui fait disparaître la scène. Le troisième niveau résiste après 47 gestes. SS03 reste à 1/8.
+
+| Intervention sur SS02 | Niveaux | Gestes |
+|---|---:|---:|
+| Procédure précédente | 1 | 59 |
+| Toutes les leçons | 2 | 100 |
+| Uniquement la leçon de destination U116 | 2 | 100 |
+| Toutes sauf cette leçon | 1 | 59 |
+| Aucune leçon | 1 | 59 |
+| Sans reprise du déplacement relatif | 1 | 59 |
+| Sans propagation de proche en proche | 1 | 59 |
+
+La leçon seule suffit **avec** les procédures communes et l'expérience locale du premier niveau. Les deux retraits de procédure reproduisent exactement les commandes de la version précédente sur ces deux jeux. La reprise d'un déplacement et sa propagation sont des hypothèses de simulation écrites dans le moteur. L'estimation de la pertinence de la destination vient des démonstrations. Le gain concerne un niveau de développement hors des cinquante démonstrations. Il n'ajoute aucune victoire complète.
+
+Le [carré factoriel](evidence/U116pq-results.json.gz) ajoute une huitième condition et réutilise trois des précédentes. Avec la leçon, les résultats sur SS02 sont 1, 1, 1, 2 niveaux pour aucun des deux mécanismes, la propagation seule, la reprise seule et les deux. L'interaction vaut +1 niveau, zéro jeu complet et +41 gestes, en comptant la nouvelle tentative au troisième niveau. Sur SS03, les quatre conditions sont identiques.
