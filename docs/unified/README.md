@@ -4078,3 +4078,18 @@ La [vérification](../../scripts/unified/regularity-results.mjs) reconstitue le 
 Le pilote `factoredregularity` conserve les prévisions de U104 et le classement de U101. Le premier passage complet de la correction de classement U104 donne 109 niveaux contre 113 sur U101. En attendant la comparaison appariée, le retrait `reservation` permet de retrouver ce classement expérimental.
 
 **Essai de développement.** Sur sept jeux et 422 gestes rejoués, DNOI et SYME passent chacun de zéro à six niveaux, en 59 et 78 gestes. Ces deux jeux sont absents des démonstrations. Les premiers écrans et les blocages intermédiaires ont servi à développer la méthode. Les douze suites conditionnelles sont émises dès l'ouverture et suivies jusqu'à la transition, avec 125 valeurs intermédiaires vérifiées. La plus longue comporte 20 gestes. FT09 retrouve ses 75 gestes. Sur l'ensemble du contrôle, l'erreur des 235 prévisions de portée observables est de 0,0817 avec la leçon et de 0,0751 avec les seules observations locales sur les mêmes gestes. Il faut isoler le rôle de l'apprentissage de la contribution de l'hypothèse de régularité par des retraits complets.
+
+### U98d · Distinguer deux coopérations de perception et de décision
+
+Le [contrôle des quatorze configurations](evidence/U98-results.json.gz) a exécuté et rejoué 134 016 gestes. Il précise les deux gains de U98c. Chaque ligne compare les quatre états des mécanismes indiqués, le reste du moteur restant fixé. L'interaction porte sur le nombre de niveaux franchis parmi les 931.
+
+| Mécanisme A | Mécanisme B | Sans les deux | A seul | B seul | Ensemble | Interaction |
+|---|---|---:|---:|---:|---:|---:|
+| Restitution de la carte | Recherche d'une vue | 93 | 94 | 93 | 95 | +1 |
+| Lecture du support entier | Incertitude sur la distance | 93 | 94 | 93 | 95 | +1 |
+| Recherche d'une vue | Exécution guidée pas à pas | 93 | 93 | 94 | 95 | +1 |
+| Plausibilité du support | Préférence pour une fonction attestée | 93 | 94 | 94 | 95 | 0 |
+
+La première et la troisième ligne portent sur le dernier niveau de LS19. Elles qualifient la même victoire. La deuxième porte sur celui de LS20. Dans ce cas le cadre entier inclut les îlots détachés et la mesure du déplacement conserve plusieurs distances compatibles avec l'occultation. Dans la dernière ligne les gains portent sur des jeux différents et s'additionnent. Le retrait de la prise en compte d'une opération encore non localisée fait également perdre un niveau sur LS19.
+
+Les [origines des observations](evidence/U98-all-map.json.gz), les [prévisions](evidence/U98-all-forecasts.json.gz), les [retours](evidence/U98-trials.json.gz) et les [simulations](evidence/U98-all-plans.json.gz) accompagnent les résultats.
