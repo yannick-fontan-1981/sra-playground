@@ -4897,3 +4897,22 @@ L'[audit spécifique](evidence/U115-all-coupling.json.gz) vérifie 159 positions
 **Calcul.** La [recherche commune](../../src/gsa/factors/search.mjs) peut regrouper les déplacements intermédiaires ne changeant que la position du mobile. Le prix, les prévisions et la livraison du trajet restent exprimés en gestes unitaires. Deux ordres d'examen partagent leurs états. L'un considère les autres objets comme déplaçables, l'autre attribue un coût aux objets encore présents à un passage étroit. Les deux estiment ce que coûteraient les transformations et les affectations aux places nécessaires. Ces estimations ne peuvent déclarer une voie impossible. Le calcul est limité à 24 000 développements et deux millions d'états intermédiaires pour une recherche conditionnelle. Une limite atteinte reste une incertitude.
 
 **Contrôles.** Les [tests](../../tests/unified/conditions-access.test.mjs) utilisent des situations construites, y compris une rotation et des effets simulés délibérément faux. Le [contrôle indépendant](../../scripts/unified/coupling-results.mjs) retrouve les scènes citées, les activations, les consommations, les révisions et les trajectoires annoncées. Le jeu de développement SS02 est extérieur aux démonstrations et a guidé cette recherche. La version de travail précédente ne dépassait pas le deuxième niveau. La première estimation unique s'est arrêtée au sixième et les deux ordres réunis ont buté sur une interprétation trop restrictive du rôle de l'acteur au septième. Les retraits individuels et le passage sur les autres jeux doivent séparer l'apport de ces mécanismes de celui des leçons.
+
+### U115i · Les cinq jeux dont les décisions ont changé sous dix transformations
+
+Les quatre configurations de U115h ont été reprises sur les cinq jeux dont au moins une commande changeait lors de l'ajout de la simulation. Dix vues, 200 parcours et 14 966 gestes rejoués. Ce choix est conditionné par un résultat natif. Il ne donne pas le taux de réussite du panel transformé complet.
+
+| Vue | SKBN avec simulateur seul | SKBN avec simulateur et leçons | Interaction en niveaux |
+|---|---:|---:|---:|
+| [Rotation et palette](evidence/U115v-combined-results.json.gz) | 4 | 4 | 0 |
+| [Axes échangés](evidence/U115v-transpose-results.json.gz) | 0 | 6 | +6 |
+| [Décalage des couleurs](evidence/U115v-shift-results.json.gz) | 0 | 6 | +6 |
+| [Reflet gauche-droite](evidence/U115v-mirror-results.json.gz) | 6 | 6 | 0 |
+| [Permutation de palette](evidence/U115v-palette-results.json.gz) | 0 | 6 | +6 |
+| [Demi-tour](evidence/U115v-halfturn-results.json.gz) | 0 | 6 | +6 |
+| [Reflet haut-bas](evidence/U115v-vertical-results.json.gz) | 0 | 4 | +4 |
+| [Quart de tour](evidence/U115v-clockwise-results.json.gz) | 4 | 4 | 0 |
+| [Quart de tour opposé](evidence/U115v-counterclockwise-results.json.gz) | 0 | 6 | +6 |
+| [Diagonale inverse](evidence/U115v-anti-results.json.gz) | 0 | 6 | +6 |
+
+Sans le simulateur, les deux configurations obtiennent zéro sur les cinq jeux dans les dix vues. Avec le simulateur, SS02 et SS03 franchissent chacun un niveau dans les dix vues avec ou sans leçons, SS15 et SS18 restent bloqués. Sur les 50 couples jeu et vue, le simulateur seul obtient un jeu terminé et 34 niveaux en 3 935 gestes. Avec les leçons, il obtient sept jeux terminés et 74 niveaux en 4 131 gestes. Ces sept résultats portent tous sur SKBN. Ils comptent comme sept tests de robustesse du même jeu. L'[audit de la vue combinée](evidence/U115v-combined-coupling.json.gz) et ceux des neuf autres vues sont conservés avec leurs résultats.
