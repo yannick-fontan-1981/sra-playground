@@ -107,6 +107,8 @@ export function reviseLandings(world,candidates,click,frame) {
   });
 }
 
+export {motif as surfaceMotif,effect as surfaceRole,observe as observeLanding,fits as matchesLanding};
+
 export class LandingPolicy {
   effects=new Map();
   constructor() { this.boundary(); }
