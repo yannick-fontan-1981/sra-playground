@@ -26,6 +26,8 @@ function checkRoute(a,b){
 }
 function reconstruct(policy,s,c,x,proof,session,remainder){
   const plans=s.objects.map(t=>({command:{d:6,p:t.point},terms:[t],relation:'responseTo',utility:0}));
+  for(const d of x.availableActionIds)if(d!==6)plans.push({command:{d},terms:[],
+    relation:d===5?'activation':'response',utility:0});
   const first=opKey(c);
   // Restrict the *first* command to the one the receipt is about.
   // No later command or forecast is used to search for a solution.
@@ -47,11 +49,12 @@ async function check(row,list,policy,visit){
     return entry;
   }
   const [lesson]=await trainingPacket(policy,code);
+  const archive={};
   let session,level,previous,spent=0;
   const checked=await visit(row,(before,after,i,x)=>{
     const s=previous??scan(before.frame);
     if(level!==x.level){
-      level=x.level;session=new Permutations(s,lesson.transport,options);
+      level=x.level;session=new Permutations(s,lesson.transport,options,archive);
       spent=0;
     }
     const remaining=game.get(code).budgets[level-1]-spent++;
@@ -76,7 +79,7 @@ async function check(row,list,policy,visit){
       if(proof.final)confirmed(arrival[0],credit);
       events.push({i,level,credit,probe:proof.trial,steps:proof.inputs?.length,
         controls:proof.controls,concurrent:sum(proof.target,v=>v.length),expanded:proof.expanded,
-        last:!!proof.final,assumed:proof.assumed?.filter(Boolean).length});
+        last:!!proof.final,...proof.evidence&&{evidence:proof.evidence},assumed:proof.assumed?.filter(Boolean).length});
     }
     session.observe(c,s,n,plan);previous=n;
   });

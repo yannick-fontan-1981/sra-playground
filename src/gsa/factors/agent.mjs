@@ -46,7 +46,11 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {permutations:checkpoint.permutations&&!cut.includes('permutations'),
+  return {enclosures:checkpoint.centres&&!cut.includes('centred'),
+    generalChannels:checkpoint.centres&&!cut.includes('commands'),
+    demonstratedChange:checkpoint.centres&&!cut.includes('tangible'),
+    noFamiliarity:cut.includes('familiarity'),
+    permutations:checkpoint.permutations&&!cut.includes('permutations'),
     noArrange:cut.includes('arrange'),noOpposite:cut.includes('opposite'),
     noIntersection:cut.includes('intersection'),noDistributionSharing:cut.includes('distribution'),
     noDiscovery:cut.includes('discovercontrols'),noPooling:cut.includes('pooling'),noShift:cut.includes('ordinal'),
@@ -219,7 +223,7 @@ export class Reasoner{
     if(!this.alternatives.has(stamp))this.alternatives.set(stamp,new Map());
     e.tried=this.alternatives.get(stamp);
     const graph=representation(s,ref,this.stats.made);
-    if(this.options.permutations)e.permutations??=new Permutations(s,this.transport,this.options);
+    if(this.options.permutations)e.permutations??=new Permutations(s,this.transport,this.options,this.supports??={});
     const first=this.options.orientGoals&&!e.intentions;
     if(first){
       e.intentions=intentions(s,this.orientation,this.options);

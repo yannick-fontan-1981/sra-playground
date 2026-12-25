@@ -38,7 +38,7 @@ export function combine(terms,method='omit'){
 const newer=['recurrence','pair','mobility','relationship','judges','autonomy','credence',
   'orientation','discrimination','contacts','effects','partners','layout','transport'];
 function baseline(name){
-  const parsed=/^factoredneutral(all|early|recent|means)at(landmarks|permutation)$/.exec(name);
+  const parsed=/^factoredneutral(all|early|recent|means)at(landmarks|permutation|centres)$/.exec(name);
   if(!parsed)return;
   return {epoch:parsed[1],pilot:'factored'+parsed[2]};
 }
@@ -65,7 +65,7 @@ function empty(){return {belief:.5,yes:0,no:0}}
 function neutralized(packet,{epoch,pilot}){
   assert(['all','recent','early','means'].includes(epoch));
   const [given]=packet;
-  const keys=[...Object.keys(families),...newer.filter(k=>k!=='transport'||pilot==='factoredpermutation')];
+  const keys=[...Object.keys(families),...newer.filter(k=>k!=='transport'||pilot!=='factoredlandmarks')];
   assert.deepEqual(Object.keys(given).sort(),keys.sort());
   function flatten(x){
     if(Number.isFinite(x.belief))return epoch==='means'?{belief:x.belief,yes:x.yes,no:x.no}:empty();

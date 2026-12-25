@@ -8,11 +8,11 @@ import {scan} from '../../src/gsa/factors/scene.mjs';
 import {predict,induce,balanced} from '../../src/gsa/factors/induction.mjs';
 import {directions,references,preserves,remaining,checkReference,propensity} from '../../src/gsa/factors/alignment.mjs';
 
-export function examine(opening,images){
-  const hits=references(opening).filter(q=>!q.occupied);
+export function examine(opening,images,options={}){
+  const hits=references(opening,options).filter(q=>!q.occupied);
   const claims=hits.map(q=>{
     assert.equal(remaining(q,opening),q.nearest);
-    return {mask:q.mask,structured:q.structured,source:q.actor.i,site:q.center,parts:q.m.parts.map(t=>t.i),
+    return {mask:q.mask,structured:q.structured,...q.m.reflection&&{enclosed:true},source:q.actor.i,site:q.center,parts:q.m.parts.map(t=>t.i),
       start:q.nearest,least:q.nearest,final:q.nearest,kept:true,approach:0,depart:0,trials:0};
   });
   for(const n of images){
@@ -35,7 +35,7 @@ export function examine(opening,images){
   }
   return claims;
 }
-export function collect(folder,m){
+export function collect(folder,m,options={}){
   const {events}=recordAt(folder,m);
   const see=e=>scan(decode(e.frame,e.w));
   const levels=[];
@@ -44,7 +44,7 @@ export function collect(folder,m){
     function *images(){
       for(let j=first+1;j<=last;j++)yield see(events[j]);
     }
-    const claims=examine(see(events[first]),images());
+    const claims=examine(see(events[first]),images(),options);
     levels.push({first,last,claims});first=last+1;
   }
   assert.equal(first,events.length);

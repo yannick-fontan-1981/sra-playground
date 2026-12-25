@@ -299,13 +299,76 @@ export function orbits(s){
   centres.set(s,proposals);
   return proposals;
 }
-export function implied(s){
-  const all=orbits(s);
+// A centre can be specified by an enclosure or by separated marks.
+// Require symmetry of the actual visible material around a repeated
+// occupant. A rectangle enclosing the same bounding box is insufficient.
+const outlines=new WeakMap();
+export function enclosures(s){
+  if(outlines.has(s))return outlines.get(s);
+  const result=[];
+  const active=s.objects.filter(t=>t.margin>0&&t.repeats>1);
+  const axes=new Map();
+  const goods=s.objects.filter(t=>t.margin>0);
+  for(const a of goods)if(!a.rectangular||a.copies>1){
+    const p=point(a);
+    if(!axes.has(key(p)))axes.set(key(p),[]);
+    axes.get(key(p)).push(a);
+  }
+  for(const actor of active){
+    const center=point(actor);
+    const radius=Math.min(...s.shapes.get(actor.shape).filter(t=>t!==actor)
+      .map(t=>Math.max(...point(t).map((v,i)=>Math.abs(v-center[i])))));
+    // Nearest occurrences of the same shape define a local extent.
+    // A display packed with identical tiles leaves no space for a mark.
+    if(radius<=Math.min(actor.a,actor.b)+1)continue;
+    const reflected=([x,y])=>[center[0]-x,center[1]-y];
+    const local=t=>t!==actor&&center[0]-2*t.x<radius&&2*t.r-center[0]<radius&&
+      center[1]-2*t.y<radius&&2*t.s-center[1]<radius;
+    const candidates=new Map();
+    for(const t of goods){
+      if(!local(t)||t.rectangular&&t.copies<2)continue;
+      const target=point(t).map((x,i)=>2*center[i]-x);
+      const match=axes.get(key(target))?.some(u=>u.color===t.color&&u.a===t.a&&
+        u.b===t.b&&u.area===t.area&&local(u)&&
+        t.mask.every(([x,y])=>s.label(reflected([t.x+x,t.y+y]))===u));
+      if(!match)continue;
+      if(!candidates.has(t.color))candidates.set(t.color,[]);
+      candidates.get(t.color).push(t);
+    }
+    for(const [color,parts] of candidates){
+      const box=[Math.min(...parts.map(t=>t.x)),Math.min(...parts.map(t=>t.y)),
+        Math.max(...parts.map(t=>t.r)),Math.max(...parts.map(t=>t.s))];
+      const [a,b]=span(box);
+      if(a<=actor.a||b<=actor.b)continue;
+      if(!parts.every(t=>t.mask.every(([x,y])=>x+t.x<actor.x||x+t.x>actor.r||y+t.y<actor.y||y+t.y>actor.s)))continue;
+      // Keep a local explanation only if it accounts for the entire
+      // same-material neighbourhood outside the proposed occupant.
+      // Dropping a broken corner could otherwise fake a symmetry.
+      if(goods.some(t=>t!==actor&&t.color===color&&!parts.includes(t)&&
+        t.x<=box[2]&&t.r>=box[0]&&t.y<=box[3]&&t.s>=box[1]&&local(t)))continue;
+      const blocked=coversCenter(s,center,[color]);
+      result.push({parts,p:midpoint(box),box,a,b,center,materials:[color],
+        regular:[actor],isolated:!goods.some(t=>t!==actor&&t.color===color&&local(t)&&!parts.includes(t)),
+        blocked,hollow:!blocked,
+        surround:true,material:color,reflection:true});
+    }
+  }
+  outlines.set(s,result);
+  return result;
+}
+export function implied(s,options={}){
+  const original=orbits(s),all=original.slice();
+  if(options.enclosures)for(const mark of enclosures(s)){
+    const i=all.findIndex(t=>key(t.center)===key(mark.center)&&t.material===mark.material&&
+      t.parts.length===mark.parts.length&&mark.parts.every(p=>t.parts.includes(p)));
+    if(i<0)all.push(mark);
+    else all[i]={...all[i],reflection:true,regular:[...new Set([...all[i].regular,...mark.regular])]};
+  }
   const structural=new Set(all.flatMap(q=>q.parts));
   const result=[];
   for(const mark of all){
     const peers=s.objects.filter(t=>mark.materials.includes(t.color)&&!structural.has(t)&&
-      t.a<mark.a&&t.b<mark.b&&t.area>=mark.parts[0].area);
+      t.a<mark.a&&t.b<mark.b&&(t.area>=mark.parts[0].area||mark.reflection&&mark.regular.some(a=>a.shape===t.shape)));
     const atSite=peers.filter(t=>key(point(t))===key(mark.center));
     const outside=peers.filter(t=>outsideBox(t,mark.box));
     if(!outside.length&&!atSite.length)continue;
@@ -321,8 +384,8 @@ export const directions=['component','surround','hollow','rotation','composite',
   'simple','matchingSize','fits','interior','compact','alike','solo','many','unique','echo',
   'specific','distinct','station','balanced','centered','isolated','aligned','congruent','small',
   'movable','embedded','separate','common'];
-export function references(s){
-  const targets=implied(s),sets=assemblies(s,{},targets);
+export function references(s,options={}){
+  const targets=implied(s,options),sets=assemblies(s,options,targets);
   const repeated=new Set(targets.flatMap(t=>t.parts));
   const simple=anchors(s,new Set()).filter(r=>!r.parts.some(t=>repeated.has(t))).map(m=>around(s,m));
   const sites=[],all=[...targets,...simple];
@@ -363,7 +426,17 @@ export function references(s){
       sites.push(claim);
     }
   }
-  return sites;
+  if(!options.enclosures||!targets.some(m=>m.reflection))return sites;
+  // Interpreting a patch as a marker must not erase the alternative
+  // that it is an occupant. Avoid counting a duplicate as another vote.
+  const identity=q=>[q.actor.i,q.center.join(),q.m.parts.map(t=>t.i).sort((a,b)=>a-b).join(),
+    q.members.map(t=>t.i).join()].join('/');
+  const merged=new Map(references(s).map(q=>[identity(q),q]));
+  for(const q of sites){
+    const k=identity(q),old=merged.get(k);
+    if(!old||q.structured&&!old.structured||q.m.reflection&&!old.structured&&!old.m.center)merged.set(k,q);
+  }
+  return [...merged.values()];
 }
 export function preserves(m,n){
   return m.parts.every(t=>t.mask.every(([x,y])=>n.rows[t.y+y]?.[t.x+x]===t.color));
@@ -383,7 +456,7 @@ export function remaining(q,n){
 // Prefer an explanation which accounts for all occurrences of
 // an identified kind of object. The roles of target and supply must not share
 // an observation. Keep the looser hypotheses for ranking and revision.
-export function assemblies(s,options={},ordered=implied(s)){
+export function assemblies(s,options={},ordered=implied(s,options)){
   const groups=by(ordered.filter(m=>m.material!=null),m=>m.material);
   const result=[];
   for(const [color,marks] of groups){
@@ -402,6 +475,12 @@ export function assemblies(s,options={},ordered=implied(s)){
       result.push({marks:coherent,stock,color,measured,complete:stock.length===peers.length});
     }
   }
+  if(options.enclosures&&ordered.some(t=>t.reflection)){
+    const identity=g=>[g.color,g.stock.map(t=>t.i).join(),
+      g.marks.map(t=>key(t.center)).sort().join(';')].join('/');
+    const present=new Set(result.map(identity));
+    for(const g of assemblies(s,{partial:options.partial}))if(!present.has(identity(g)))result.push(g);
+  }
   return result;
 }
 export function checkReference(tree){return checkTree(tree,directions)}
@@ -418,7 +497,7 @@ export function propensity(q,tree,options={}){
 // explanations and their rivals. Re-evaluate the physical witness after
 // every change, including a restoration, without leaking a terminal frame.
 export function intentions(scene,tree,options={}){
-  const rows=references(scene).filter(q=>!q.occupied&&(!options.noRings||!q.m.center));
+  const rows=references(scene,options).filter(q=>!q.occupied&&(!options.noRings||!q.m.center));
   const hypotheses=rows.map(q=>({q,...propensity(q,tree,options)}));
   const grouped=by(hypotheses,t=>t.q.actor.kind);
   const top=hypotheses.reduce((x,t)=>Math.max(x,t.rank),-Infinity);

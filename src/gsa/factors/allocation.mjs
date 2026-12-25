@@ -77,7 +77,7 @@ import {opKey} from './effects.mjs';
 function objectives(s,g,options){
   if(!options.orientGoals||options.noConsilience||options.noRings)return [];
   const where=new Map(g.points.map((p,i)=>[key(p),i])),roles=[];
-  for(const group of assemblies(s)){
+  for(const group of assemblies(s,options)){
     if(!group.measured||group.stock[0].shape!==g.shape)continue;
     const goal=group.marks.map(m=>where.get(key(m.center)));
     if(goal.some(i=>i==null)||group.stock.length!==g.members.filter(t=>t.color===group.color).length)continue;
@@ -99,12 +99,14 @@ function pair(t,choices){
   const near=eligible.filter(z=>taxicab(z.p,t.p)===best);
   if(near.length===1)return near[0];
 }
-const input=t=>({d:6,p:t.point});
-function tools(s,g,roles){
+const input=t=>t.action??{d:6,p:t.point};
+function tools(s,g,roles,options){
   if(!roles.length)return [];
   const evidence=new Set(roles.flatMap(r=>r.supports.flatMap(t=>t.parts)));
   const foreign=s.objects.filter(t=>t.margin>0&&!evidence.has(t)&&t.shape!==g.shape&&
-    t.area>g.members[0].area&&s.label(t.point)===t).map(t=>({...t}));
+    t.area>g.members[0].area&&s.label(t.point)===t&&
+    (!options.enclosures||!roles.some(r=>r.supports.some(m=>m.reflection&&key(m.center)===key([t.x+t.r,t.y+t.s])))))
+    .map(t=>({...t}));
   for(const t of foreign){
     const other=pair(t,foreign);
     if(other&&pair(other,foreign)===t)t.otherControl=other;
@@ -151,35 +153,57 @@ function argumentsFor(register,options){
   return known;
 }
 export class Permutations{
-  constructor(s,prior,options={}){
+  constructor(s,prior,options={},continuity={}){
     this.options=options;
+    this.archive=continuity;
+    this.familiar=options.demonstratedChange&&!options.noFamiliarity&&
+      (continuity.support??0)>(continuity.against??0);
     this.fields=cells(s).map(g=>{
       const roles=objectives(s,g,options);
-      return {g,roles,prior,controls:tools(s,g,roles),table:new Map()};
+      return {g,roles,prior,controls:tools(s,g,roles,options),table:new Map()};
     });
   }
   observe(c,s,n,plan){
     if(!n)return;
+    // Evaluate only predictions that could actually have been announced
+    // before the new image. No post-hoc choice among compatible models.
+    const announced=this.options.demonstratedChange&&!this.options.noFamiliarity?
+      predictions(this,s,c,plan):[];
     for(const f of this.fields){
       const before=readSites(f.g,s),after=readSites(f.g,n);
       if(!before||!after)continue;
       if(this.options.noDistributionSharing&&plan?.movement?.f!==f)continue;
       const name=opKey(c);
       if(this.options.noIntersection)f.table.delete(name);
-      study(f.table,name,f.geo??=geometry(f.g.points),before,after);
+      const result=study(f.table,name,f.geo??=geometry(f.g.points),before,after);
+      if(result.change&&f.roles.length&&f.roles.some(t=>before.some((v,i)=>
+        v!==after[i]&&(v===t.value||after[i]===t.value)))){
+        const prior=announced.find(t=>t.g===f.g);
+        if(prior){
+          const field=same(prior.proof.value,after)?'support':'against';
+          this.archive[field]=(this.archive[field]??0)+1;
+        }
+      }
     }
   }
   offer(e,s,menu,left,plans){
-    if(!menu.includes(6)||this.options.noArrange)return;
+    if(!menu.includes(6)&&!this.options.generalChannels||this.options.noArrange)return;
     for(const f of this.fields){
+      if(this.options.generalChannels&&f.roles.length){
+        for(const d of menu)if(d!==6&&!f.controls.some(t=>t.action?.d===d)){
+          const k=opKey({d});
+          f.controls.push({action:{d},signature:k,kind:k});
+        }
+      }
       if(!f.roles.length||!f.controls.length||f.roles.some(r=>r.supports.some(m=>!preserves(m,s))))continue;
       const before=readSites(f.g,s);
       if(!before)continue;
       const current=positions(before,f.roles),target=f.roles.map(r=>r.target);
       if(current.some((v,i)=>v.length!==target[i].length)||identity(current)===identity(target))continue;
       const candidates=argumentsFor(f,this.options);
-      const ready=t=>t&&s.label(t.point)?.signature===t.signature;
-      const legal=candidates.filter(t=>ready(f.controls.find(a=>key(a.point)===key(t.command.p))));
+      const ready=t=>t?.action?menu.includes(t.action.d):t&&menu.includes(6)&&s.label(t.point)?.signature===t.signature;
+      const controls=this.options.generalChannels?f.controls.filter(ready).length:f.controls.length;
+      const legal=candidates.filter(t=>ready(f.controls.find(a=>opKey(input(a))===opKey(t.command))));
       const tried=op=>e.tried.has(opKey(op.command));
       const answer=arrange(current,legal,target,left,tried);
       const idle=f.controls.filter(t=>!f.table.has(opKey(input(t)))&&!e.tried.has(opKey(input(t)))&&ready(t));
@@ -190,14 +214,17 @@ export class Permutations{
         const action=op.command;
         const evidence=path.reduce((n,t)=>n+1-t.command.risk,0)/path.length;
         const joint=Math.min(1,target.flat().length/2);
-        plans.push({command:action,terms:[locus(s,action.p)],relation:'redistribution',utility:1+joint+evidence,
-          route:path.map(t=>t.command.command.p),
-          movement:{f,path,op,projected:displace(before,op.p),before,current,target,expanded:answer.expanded}});
-      }else if(!this.options.noDiscovery)for(const t of uncovered){
-        const p=plans.find(a=>a.relation==='responseTo'&&a.command.p&&key(a.command.p)===key(t.point));
+        plans.push({command:action,terms:action.p?[locus(s,action.p)]:[],relation:'redistribution',utility:1+joint+evidence,
+          route:path.map(t=>t.command.command.p??t.command.command.d),
+          movement:{f,path,op,controls,projected:displace(before,op.p),before,current,target,expanded:answer.expanded}});
+      }else if(!this.options.noDiscovery&&(!this.options.demonstratedChange||this.familiar||
+        [...f.table.values()].some(record=>record.models.length)))for(const t of uncovered){
+        const p=plans.find(a=>opKey(a.command)===opKey(input(t))&&
+          (t.action?['response','activation'].includes(a.relation):a.relation==='responseTo'));
         if(!p)continue;
         p.utility+=1.5;
-        p.movement={f,before,current,target,testing:true};
+        p.movement={f,before,current,target,controls,testing:true,
+          ...this.options.demonstratedChange&&{evidence:this.familiar?'prior':'local'}};
       }
     }
   }
@@ -228,8 +255,8 @@ export function distributionProof(z){
   if(!z)return;
   const {f,path,testing,before,current,target,expanded}=z;
   const base={places:f.g.points,values:before,stock:current,target,
-    marks:f.roles.map(r=>r.supports.map(m=>m.center)),controls:f.controls.length};
-  if(testing)return {...base,trial:true};
+    marks:f.roles.map(r=>r.supports.map(m=>m.center)),controls:z.controls??f.controls.length};
+  if(testing)return {...base,trial:true,...z.evidence&&{evidence:z.evidence}};
   return {...base,expanded,trial:false,arrivals:path.map(t=>t.edge.state),
     inputs:path.map(t=>t.command.command),assumed:path.map(t=>!!t.command.guessed),
     final:path.length===1};

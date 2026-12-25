@@ -4414,3 +4414,29 @@ Les [21 conditions](evidence/U109x-results.json.gz) du même moteur représenten
 | Sélection du coût le plus soutenu, remplacée par le vote pondéré | 8 | 128 |
 
 L'interaction de la préférence acquise et de l'intersection est de 8 − 5 − 5 + 4 = **+2 niveaux**. Les deux mécanismes ensemble rendent accessibles trois niveaux de plus que le meilleur des retraits simples. La cinquième clôture est redondante. Les trois suivantes ne disposent pas d'un départ commun dans les quatre conditions. On ne peut attribuer trois coopérations indépendantes à ces seules données. L'interaction entre la préférence et le déplacement d'un rang est de 8 − 8 − 5 + 3 = **−2 niveaux**. Ici, deux effets se recouvrent. Le retrait des observations issues des autres raisonnements conserve les 99 gestes. Aucune nécessité du partage pour cette victoire n'est démontrée.
+
+### U111a · Pouvoir reconnaître une même relation sous des dessins différents
+
+Une image entraîne des attentes distinctes. La même tache peut être un objet qu'on manipule, un repère ou l'élément matériel d'un dispositif. Les descriptions de R11L et S5I5 proposent de rechercher un centre implicite. LP85 suggère le placement simultané d'objets dans des sites. SB26 montre qu'un réceptacle apparent peut donner un exemple de sortie attendue, auquel cas il serait inutile de vouloir manipuler le réceptacle lui-même.
+
+La [perception](../../src/gsa/factors/alignment.mjs) teste la symétrie centrale des pixels d'une ou de plusieurs composantes autour d'un élément dont la forme se répète. Les distances aux voisins de même forme limitent l'étendue locale du test. Un ensemble de boîtes de même taille ne suffit pas. Une rupture de symétrie dans la même matière invalide l'interprétation. Les anciennes lectures d'éléments isolés restent candidates. La position et la désignation des participants servent à réunir les propositions portant sur la même relation.
+
+Le premier essai perdait 1 100 relations précédentes. Le [contrôle](../../scripts/unified/enclosure-study.mjs) retenu retrouve toutes les clés de l'ancien inventaire sur les 330 ouvertures d'apprentissage. Une clé identifie un acteur, un centre et les composants d'un repère. Elle ne fixe ni les raisons invoquées ni le rang du candidat. Parmi 1 914 relations supplémentaires sur 34 niveaux et 16 jeux, 1 432 conservent leur support, 34 sont suivies d'un rapprochement net et aucune ne se termine par une superposition exacte encore visible. Le dernier écran du niveau peut disparaître en cas de franchissement. L'augmentation du nombre d'hypothèses ne constitue pas une validation.
+
+Sur les [180 mêmes niveaux](evidence/U111-enclosures.json.gz) avec possibilités contrastées de U108, les taux de rapprochement du premier choix, ex æquo répartis, sont les suivants.
+
+| Lecture et apprentissage | Uniforme | Arbre seul | Arbre et structure |
+|---|---:|---:|---:|
+| Lecture U108 | 8,87 % | 18,35 % | 21,77 % |
+| Lecture enrichie, mêmes poids | 8,86 % | 17,76 % | 23,29 % |
+| Lecture enrichie et nouvel arbre | 8,86 % | 16,83 % | 22,27 % |
+
+Trois corrections sur SB26 portent l'essentiel du bénéfice. CAVA et SK48 ont des ouvertures où le classement se dégrade. Le calcul conserve les leçons gelées pour comparer les décisions, y compris lors des retraits. La [vérification](../../tests/unified/centres.test.mjs) contrôle aussi les matériaux disjoints, les symétries trompeuses, le même contenu transmis et une mémoire contredite.
+
+### U111b · À quel moment une conjecture mérite-t-elle du temps d'expérience ?
+
+Le [même calcul de placement](../../src/gsa/factors/allocation.mjs) peut maintenant porter sur les commandes du menu et sur les clics. Chacune des deux modalités transmet ses observations au même ensemble de contraintes. Les commandes doivent être disponibles pour entrer dans un plan.
+
+Une lecture est d'abord mise à l'épreuve en observant les actions des autres raisonnements. Pour obtenir une exploration prioritaire il faut une modification des valeurs qui admet une redistribution, ou un bilan favorable des prévisions vérifiables des scènes antérieures. Ce bilan ne compte que les prévisions émises avant une modification touchant les ressources concernées. La commande du dernier succès ne fait pas partie de la mémoire. Une prédiction incompatible compte à charge. Les actions sans effet sur ces ressources ne démontrent pas l'aptitude du modèle à prévoir un mouvement.
+
+Sur les deux parcours de développement, l'exploration immédiate coûte deux niveaux sur SB26. L'exigence stricte d'un nouvel exemple sur chaque scène permet à SB26 de terminer mais arrête LP85 après trois niveaux. Le report du bilan des prévisions restaure les deux résolutions en 124 et 103 gestes. Ces essais diagnostiques précèdent le contrôle comparatif complet. Les 240 cas de U110 sont désormais un ensemble de développement. Un nouveau tirage de vingt graines doit être comparé à la version figée. Les résultats restent séparés du panel natif.
