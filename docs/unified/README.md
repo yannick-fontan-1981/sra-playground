@@ -3100,3 +3100,20 @@ Le [banc d'intervention](../../scripts/unified/interventions.mjs) est commun aux
 À l'ouverture, on essaie la réinitialisation après chaque intervention non terminale. Si elle ne redonne pas exactement l'image, le menu, l'état et la progression observés, ou si le geste gagne le niveau, on rejoue le préfixe depuis le tout début. À l'intérieur du niveau, les contrôles U73 et U81 privilégient l'annulation. L'intégralité de la démonstration doit rester reproductible jusqu'à la fin. Les essais de formation ont leur propre coût et n'apportent aucun niveau au score de l'élève. Le contrôle public ne prouve pas l'identité des variables invisibles.
 
 Reproduction après la reconstruction des démonstrations U60 par `node scripts/unified/opening-probes.mjs <répertoire>`. Ce lot fournit le protocole. Le bilan complet et l'apport à la décision doivent encore être établis. 863 tests, continuité et types validés.
+
+### U80d · Dépendance de la procédure de transfert à l'historique
+
+[Interventions et trajectoires](evidence/U80-dependencies.json.gz) · [Calcul et vérificateur](../../scripts/unified/cooperation-audit.mjs)
+
+| Ordre des actions | Transfert d'objet | Jeux sur 138 | Niveaux sur 931 | Gestes |
+|---|---|---:|---:|---:|
+| absent | absent | 4 | 62 | 8 718 |
+| présent | absent | 4 | 65 | 8 804 |
+| absent | présent | 4 | 62 | 8 718 |
+| présent | présent | 6 | 76 | 8 787 |
+
+Les 35 027 actions ont été contrôlées en rejeu natif. Le terme d'interaction vaut 2 jeux et 11 niveaux, avec −17 gestes. L'ordre apporte aussi de manière indépendante un niveau de POLA et deux de THER. Les gains conjoints se répartissent sur SB26 (huit) et HANO (trois). Seuls le premier de SB26 et le deuxième de HANO sont directement observés sur une ouverture identique dans les quatre conditions. Les neuf autres sont des gains de parcours.
+
+Le code explique cette asymétrie. `Delivery.offer` établit une source à partir de la transition précédente que lui fournit `Sequence`. Le retrait de l'ordre coupe aussi ce flux d'observations. Le contraste mesure la dépendance du système actuel. Il n'établit ni l'irremplaçabilité du raisonnement d'ordre, ni l'apprentissage autonome du transfert. Il motive un historique commun indépendant de ses interprétations.
+
+Le [diagnostic conditionnel](../../scripts/unified/conditional-trials.mjs) va plus loin pour les rôles et repères spatiaux. À chacune des ouvertures ultérieures atteintes dans U80b, chacun des quatre élèves doit produire à nouveau, depuis le début et sans accès à la solution, le même préfixe, les mêmes observations et le même bilan d'apprentissage. Les deux familles de leçons ne changent qu'à cette frontière. Chaque parcours repasse dans le vérificateur natif indépendant. Ce diagnostic conditionnel reste hors score.
