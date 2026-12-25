@@ -3398,3 +3398,23 @@ Relecture par `node scripts/unified/teach-reactions.mjs --show`. Pour recalculer
 | Contrôle par les séries de répétition | 77 | 8 834 | 688,9 | 52 + 6 | 30 |
 
 La persistance non conditionnée gagne un niveau sur CONN et LOGI et en perd un sur REGN, THER et AMZE. U82 complet préserve chacun des niveaux du socle et en gagne un sur S5I5. Sur 12 726 questions tranchées, la révision réduit les erreurs de 6 194 à 4 372. La retirer modifie sept parcours du moteur complet sans perte de niveau. Retirer les règles apprises de répétition change douze parcours et conserve aussi le gain. Les deux retraits individuels portant sur les repères et la protection enlèvent en revanche le niveau supplémentaire. Ce gain ne peut donc pas être attribué à l'amélioration de la prévision des répétitions.
+
+### U91a · Laquelle des deux figures va changer ?
+
+Les descriptions de raisonnement opposent plusieurs usages d'une ressemblance. LS20 suggère d'accorder une propriété et une cible. LS19 impose de conserver aussi l'hypothèse d'un changement de forme. SK48 invite à distinguer une structure portée et sa référence. RSWP, CATR et R11L donnent des cas où l'accord d'apparence après intervention mérite d'être mesuré indépendamment de l'interprétation du but.
+
+[Algèbre des transformations](../../src/gsa/factors/orbits.mjs) · [Parties solidaires](../../src/gsa/factors/carrier.mjs) · [Relations et indices](../../src/gsa/factors/instruments.mjs) · [Distillation](../../scripts/unified/teach-correspondences.mjs). On conserve pour deux motifs tous les changements d'orientation et de palette bijectifs qui les rendent identiques. On examine aussi des différences de configuration à masse et palette conservées. Les deux directions de chaque rapport sont examinées. Le point d'intervention peut être donné par un clic ou par la projection d'un groupe dont les parties se sont déplacées ensemble. Un morceau réapparu seul peut proposer l'encombrement antérieur du groupe. L'observation de ce morceau ne confirme pas le déplacement des autres.
+
+[Leçons et mesures](evidence/U91-relations.json.gz). Sur les 50 démonstrations, 47 présentent des comparaisons candidates. 6 206 images avant intervention, 12 437 commandes distinctes au sein de leur image, 265 108 évaluations orientées. On demande si une figure est remplacée dans son emplacement pendant que son homologue reste stable, si une transformation de l'algèbre explique ce remplacement, et si le résultat rejoint exactement le motif de l'homologue. L'absence de preuve est codée comme absence d'événement visible. Une occultation reste une source d'erreur. La règle de classement ignore les coordonnées absolues et ne reçoit aucune information sur le choix de l'enseignant. Les groupes U28 sont retirés avant apprentissage.
+
+| Objet à classer, en présence d'un contraste | Jeux | Comparaisons | Contact direct | Induction hors groupe |
+|---|---:|---:|---:|---:|
+| Rapport modifié après le geste montré | 29 | 763 | 63,30 % | 65,03 % |
+| Rapport modifié après un geste concurrent | 26 | 498 | 60,34 % | 59,21 % |
+| Rapport transformé après le geste montré | 20 | 257 | 65,71 % | 66,31 % |
+| Rapport transformé après un geste concurrent | 14 | 170 | 64,09 % | 61,29 % |
+| Accord après le geste montré | 13 | 92 | 58,42 % | **79,60 %** |
+| Accord après un geste concurrent | 6 | 79 | 59,18 % | **76,04 %** |
+| Geste qui établit l'accord pour un rapport donné | 12 | 427 | 56,37 % | 52,81 % |
+
+Le score est l'aire de classement avec égalités partagées, moyenne par situation puis par jeu. Retrouver l'accord à partir du geste donné progresse sur douze jeux et recule sur un. La bonne paire arrive en tête dans 24,13 % des cas pour 9,40 % au hasard. La question inverse, choisir le geste, reste moins bien traitée que par le contact direct. Les accords constituent des hypothèses de relations à tester. Aucun crédit de victoire n'est déduit de leur apparition. Relecture par `node scripts/unified/teach-correspondences.mjs --show`, reconstruction depuis les images en remplaçant l'option par le chemin des démonstrations et contrôles.
