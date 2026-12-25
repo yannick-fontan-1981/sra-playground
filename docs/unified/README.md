@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94 et **91 sur 931 pour U96**. Les sept configurations terminent six jeux. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
+**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b, 86 pour U94, 91 pour U96 et **93 sur 931 pour U97**. Les huit configurations terminent six jeux. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
 
 ## Où s'arrête le programme initial
 
@@ -3684,3 +3684,34 @@ L'analyse des professeurs qui conservent une carte ou un état sous une occultat
 La mémoire par position l'emporte sur le voisinage dans 37 jeux, perd dans six (HOLE, S5I5, AR25, CN04, RE86 et SU15). Elle gagne sur 993 interventions et perd sur 320. L'arbitrage local améliore le total des alternatives de 102 pixels, avec une baisse dans sept jeux. Le sélecteur appris corrige 70 pixels et dégrade 326 autres au bilan des interventions. Il dégrade FUIT, GABA et GARE sans gain net par univers. Seules les réponses aux gestes du parcours d'entraînement entrent dans l'induction, avec un poids égal par donneur et retrait du groupe destinataire. Le sélecteur appris reste hors du chemin de décision.
 
 Le quart de tour avec recoloration préserve exactement les mesures des 50 univers. Sous doublement supplémentaire, les résultats de la mémoire par position sont multipliés par quatre. La concurrence entre les plus proches voisins peut changer et l'arbitrage local tombe à 352 787 sur 437 180, contre 352 992 pour le rappel direct. Il ne s'agit ni de nouveaux exemples indépendants ni de gains de niveaux. Reproduction avec `node scripts/unified/teach-surfaces.mjs <dossier des traces>`, puis vérification des empreintes, des trois vues et des apprentissages avec `--show`.
+
+### U90c · La qualité d'une prévision ne détermine pas son influence
+
+Les [onze conditions](evidence/U90-results.json.gz) du commit `143cb2847` représentent 97 863 gestes rejoués, avec [audit des attentes](evidence/U90-all-forecasts.json.gz) et [des essais de restauration](evidence/U90-trials.json.gz). Le retrait du vote comparatif entier ramène à 80 niveaux, comme le retrait de la leçon qui anticipe la réponse globale d'une commande.
+
+| Intervention sur les votes | AS66 | ETAG | REGN | Total |
+|---|---:|---:|---:|---:|
+| Sans la leçon de réponse ni atténuation des petits écarts | 2 | 0 | 4 | 79 |
+| Leçon de réponse seule | 4 | 1 | 3 | 81 |
+| Atténuation seule | 2 | 1 | 4 | 80 |
+| Ensemble | 4 | 1 | 4 | 82 |
+
+L'interaction totale est nulle. Sur ETAG, les deux mécanismes permettent séparément la même acquisition, ce qui donne une interaction de −1. Sur REGN, l'atténuation empêche une régression apportée par la leçon seule, ce qui donne +1. Sur AS66, le bénéfice de deux niveaux se maintient dans les deux conditions avec la leçon. En conservant l'atténuation et en changeant l'objet de l'apprentissage pour le simple changement d'image ou la commande montrée, le total tombe respectivement à 76 et 79.
+
+En parallèle, les prévisions individuelles de mouvement font 1 175 erreurs géométriques, 953 avec le transfert seul, 668 avec la révision seule et 598 avec les deux, sur les mêmes 6 770 observations vérifiables. Les quatre configurations donnent exactement les mêmes séquences de 8 943 gestes et 82 niveaux. Le vote de cette version utilise les indices des corps et la prédiction au niveau de toute la commande. Les prévisions individuelles restent disponibles sans effet démontré sur la décision dans ce protocole.
+
+### U97c · Deux acquisitions sur le panel entier
+
+[Parcours](evidence/U97-base-results.json.gz), [attentes](evidence/U97-base-forecasts.json.gz) et [simulations](evidence/U97-base-plans.json.gz) du commit `6cb83107f`. Les 18 970 gestes des deux bras ont été rejoués. Les deux comparaisons changées concernent LS20, de quatre à six niveaux, et LS19, toujours à sept. Les 136 autres suites sont identiques. Aucun niveau perdu. Les six mêmes jeux sont terminés. Aucun transfert supplémentaire démontré hors de la famille étudiée.
+
+| Mesure | Composition U96 | Rencontres U97 |
+|---|---:|---:|
+| Niveaux sur 931 | 91 | 93 |
+| Gestes | 9 384 | 9 586 |
+| Temps processeur du pilote en secondes | 668,396 | 826,975 |
+| Undo et reset | 77 et 6 | 83 et 6 |
+| Retours exacts | 78 | 84 |
+| Prévisions vérifiées, réfutées, indécidables | 33 499, 12 149, 3 739 | 35 055, 12 254, 3 757 |
+| Niveaux avec un suffixe de victoire prévu sans valeur symbolique manquante | 11 | 13 |
+
+Les quatorze interceptions testées dans le sous-ensemble restent les seules directement vérifiées. Les treize suffixes sont observés sur deux jeux. Six attentes de stabilité sont réfutées. Sur les 570 prévisions de trajet, 270 divergent. Les 158,579 secondes supplémentaires couvrent aussi les 202 gestes ajoutés. La visibilité limitée bloque le niveau suivant dans les deux univers.
