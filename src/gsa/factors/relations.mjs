@@ -4,6 +4,9 @@
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
 import {aspects,frequent,believe,opKey,localKey,refusal} from './effects.mjs';
 import {family,suitability} from './interaction.mjs';
+import {centerOf,discrepancies} from './figures.mjs';
+import {motionModels} from './supports.mjs';
+import {deliberate} from './inquiry.mjs';
 import {alternatives} from './search.mjs';
 
 export function ground(e,s){
@@ -30,29 +33,29 @@ function opening(s,r,p){
   if(k.bounded&&k.scale<=r.rate*2)return .85;
   return .5;
 }
-function translation(e,s,menu,left,bodies){
+function translation(e,s,menu,left,bodies,agreements,options){
   if(!bodies.length||!menu.some(move))return;
   const subjects=new Set(bodies.map(r=>r.t.i));
-  const operations=menu.filter(move).map(d=>({
-    command:{d},
-    project(places){
-      let risk=0;
-      const state=places.map((p,i)=>{
-        const r=bodies[i],x=at(p,unit[d],r.sign[+!!unit[d][1]]*r.rate);
-        const free=refusal(e,s,r,p,x)?0:opening(s,r,x);
-        if(!free)return p;
-        risk+=1-free;
-        return x;
-      });
-      return {state,risk};
-    }
-  }));
+  const differences=options.noForms?[]:discrepancies(s);
+  const models=motionModels(e,s,bodies);
+  const start=bodies.map(t=>t.t.p);
   const goals=[];
   for(const [i,a] of bodies.entries()){
     for(const [j,v] of bodies.entries()){
       if(j<=i||!v||v.t.shape!==a.t.shape)continue;
       goals.push({relation:'coincidence',actors:[a.t,v.t],holds:p=>key(p[i])===key(p[j]),
         worth:()=>2,charge:fee});
+    }
+    for(const link of agreements){
+      if(link.model?.expects!=='satisfaction')continue;
+      const t=locus(s,link.target.p);
+      if(!t||subjects.has(t.i))continue;
+      const center=centerOf(s,link.target);
+      const steps=[0,1].map(d=>Math.round((center[d]-a.t.p[d])/a.rate));
+      if(!steps.some(Boolean))continue;
+      const site=at(a.t.p,steps,a.rate);
+      goals.push({relation:'correspondence',actors:[a.t,t],site,link,
+        holds:p=>p[i][0]===site[0]&&p[i][1]===site[1],worth:()=>2.1,charge:fee});
     }
     const target=new Map();
     for(const t of s.objects){
@@ -63,7 +66,9 @@ function translation(e,s,menu,left,bodies){
       if(!contains(t.bbox,site)&&taxicab(site,t.p)>.55*a.rate)continue;
       const k=key(site);
       const visits=e.visited.get(k)??0;
-      const importance=believe(e,s,t)+Math.min(.15,.05*t.encloses.length)-
+      const unfinished=differences.some(({target:v,display:u})=>
+        [v,u].some(x=>x.members.includes(t.i)||contains(t.bbox,x.p)||taxicab(t.p,x.p)<.5*a.rate));
+      const importance=believe(e,s,t)-(unfinished?.75:0)+Math.min(.15,.05*t.encloses.length)-
         .18*Math.log2(1+t.copies)-.5*Math.min(2,visits);
       if(!target.has(k)||target.get(k).importance<importance)target.set(k,{t,site,importance});
     }
@@ -73,15 +78,37 @@ function translation(e,s,menu,left,bodies){
     }
   }
   if(!goals.length)return;
-  const result=alternatives(bodies.map(t=>t.t.p),operations,goals,
-    {identify:p=>p.join('/'),remaining:left,avoid:op=>use(e,op.command)>0,
-      limit:Math.min(1600,Math.max(64,Math.floor(180000/goals.length)))});
-  const goal=result.paths[0];
-  if(!goal)return;
-  return {command:goal.path[0].command,utility:.86+goal.value,
-    relation:goal.goal.relation,terms:goal.goal.actors,
-    projection:goal.path[0].edge.state,route:goal.path.map(x=>x.command.d),
-    alternatives:result.paths.length,expanded:result.expanded,cut:result.cut};
+  const searches=[];
+  for(const model of models){
+    const operations=menu.filter(move).map(d=>({command:{d},project:p=>model.project(p,d)}));
+    const run=alternatives(start,operations,goals,
+      {identify:p=>p.join('/'),remaining:left,avoid:op=>use(e,op.command)>0,
+       limit:Math.min(2700,Math.max(80,Math.floor(240000/goals.length)))});
+    searches.push(run);
+    if(!run.paths.length||!run.paths[0].path.some(t=>t.edge.uncertain))break;
+  }
+  if(!searches[0].paths.length)return;
+  const candidates=searches.flatMap(r=>r.paths.slice(0,6));
+  let preferred;
+  for(const goal of new Set(candidates.map(x=>x.goal))){
+    const relevant=candidates.filter(g=>g.goal===goal);
+    const predictors=models.map(m=>({
+      state:start,advance:(p,d)=>m.project(p,d)?.state,visible:p=>p,complete:p=>goal.holds(p),
+    }));
+    const pick=deliberate(predictors,relevant.map(r=>r.path.map(x=>x.command.d)),{remaining:left})[0];
+    if(!pick)continue;
+    const route=relevant.find(r=>r.path.length===pick.path.length&&r.path.every((t,i)=>t.command.d===pick.path[i]));
+    const value=route.value-(models.length-pick.success)*.36;
+    if(!preferred||value>preferred.value)preferred={pick,route,value};
+  }
+  if(!preferred)return;
+  const {pick,route,value}=preferred;
+  return {command:route.path[0].command,utility:.86+value,
+    agreement:route.goal.link,relation:route.goal.relation,terms:route.goal.actors,
+    projection:route.path[0].edge.state,route:pick.path,
+    tested:{models:models.length,agreement:pick.success,legal:pick.valid,distinction:pick.info},
+    alternatives:searches[0].paths.length,expanded:searches.reduce((n,r)=>n+r.expanded,0),
+    cut:searches.some(r=>r.cut)};
 }
 function directProbes(e,s,menu,ranked){
   const candidates=ranked.slice(0,8);
@@ -116,10 +143,10 @@ function pointProbes(e,s,menu){
   }
   return choices;
 }
-export function propose(e,s,menu,left,options,methods,forecaster){
+export function propose(e,s,menu,left,options,methods,forecaster,agreements=[]){
   const {ranked,bodies}=ground(e,s);
   const plans=[...directProbes(e,s,menu,ranked),...pointProbes(e,s,menu)];
-  const route=!options.noPlan&&translation(e,s,menu,left,bodies);
+  const route=!options.noPlan&&translation(e,s,menu,left,bodies,agreements,options);
   if(route)plans.push(route);
   if(menu.includes(5)){
     const c={d:5},evidence=e.emissions.get(localKey(s,c));

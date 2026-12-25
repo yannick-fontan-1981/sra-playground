@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U65.** L’analogie entre arguments de règles améliore les interventions dans les 50 mini-modèles. Aucune attribution à une victoire native. Employer maintenant le même arbitrage contrefactuel pour les objets et les surfaces du moteur autonome.
+**Reprise U66.** Le candidat commun atteint 32 niveaux sur 138 jeux, avec une perte sur SNAR par rapport à U64 local. Étudier la part de matière inhabituelle sous une empreinte, puis les repères déduits de populations régulières. Conserver U64 local pour les comparaisons.
 
 ## Où s'arrête le programme initial
 
@@ -2768,3 +2768,26 @@ L'[expérience](../../scripts/unified/probe-clauses.mjs) confie chaque cas à un
 Chaque permutation conserve le nombre d'hypothèses, leurs tailles, leurs recouvrements, les signes et le budget. Elle modifie leur liaison aux atomes. Sur les conditions, la liaison apprise fait mieux que la moyenne de ces contrôles dans 23 modèles, aussi bien dans 22 et moins bien dans cinq. Pour les effets, la répartition est 33, 13 et 4. Les essais appris coûtent 781 et 652 gestes, contre 768,17 et 541 en moyenne pour les contrôles. Les cinq réinitialisations permettent quatre réussites supplémentaires dans les modèles CAVA, DC22, EVAS et G50T. Aucune annulation n'a été préférée. Trois régressions face à l'omission seule subsistent pour les conditions, dans GABA, LF52 et SK48. Les interprétations peuvent toutes être réfutées.
 
 La [reconstruction](../../scripts/unified/transfer-clauses.mjs) et les interventions s'exécutent dans cet ordre avec Node. Le second calcul lit l'archive du premier. Les représentations écrites à la main et leurs vocabulaires restent hors du chemin des décisions natives.
+
+## U66 · Perception des objets en contact et rôles liés à une correspondance
+
+Le [comparateur](../../src/gsa/factors/inquiry.mjs) éprouvé sur les modèles abstraits départage maintenant des trajectoires de déplacement. Deux lectures des [surfaces](../../src/gsa/factors/supports.mjs) prennent en compte tous les pixels de l'empreinte, y compris lorsque le centre seul semble libre. Si des mobiles se rejoignent, une décomposition provisoire est permise seulement lorsque les positions prévues expliquent exactement une composante sans trou supplémentaire ni chevauchement. Les identités ambiguës restent indécidables dans les vérifications. Le calcul des prévisions U64 continue d'observer les formes brutes.
+
+La [comparaison de figures](../../src/gsa/factors/figures.mjs) réunit des fragments et réduit les réplications entières exactes. La différence entre deux configurations comparables peut inciter à chercher un troisième élément. Quand une figure distante change et devient identique à une autre restée fixe, le graphe du monde pose les relations de transformation et de destination. Le planificateur teste l'approche du second emplacement. L'acceptation prévue à la dernière intervention est vérifiée sur le résultat officiel.
+
+| [50 jeux U60](evidence/U66-results.json.gz) | Niveaux | Gestes | CPU pilote (s) |
+|---|---:|---:|---:|
+| Surfaces seules | 9 | 1 690 | 95,675 |
+| Avec séparation des objets | 10 | 1 751 | 98,449 |
+| Avec comparaison des figures | 11 | 1 768 | 104,468 |
+| Avec les deux | 12 | 1 829 | 107,015 |
+
+Le deuxième niveau de M0R0 est gagné en 25 gestes, avec un événement de décomposition. Les deux acceptations annoncées sur LS19 et LS20 au premier niveau concordent, en 7 et 16 actions respectivement. Ce sont deux situations proches. L'interaction des deux facteurs vaut zéro. La confrontation à U64 local donne un niveau de plus sur LS19 et M0R0. LS20 récupère le niveau perdu par le changement du calcul des surfaces.
+
+Sur les [88 autres jeux](evidence/U66-other-results.json.gz), les deux facteurs ensemble modifient six trajectoires sans changer le bilan de 20 niveaux. La perte d'un niveau sur SNAR est déjà présente avec le changement des surfaces. La première divergence face à U64 local survient au geste 11. Une petite marque ponctuelle sous un seul pixel sur vingt du support d'un mobile suffit à contester le parcours.
+
+Le candidat totalise **0 jeu complet, 32 niveaux sur 931, 7 958 gestes, 458,518 s de CPU pilote, 40 annulations et aucune réinitialisation**. Les questions focales donnent 5 571 confirmations, 4 056 réfutations et 1 680 observations indécidables. Un mécanisme appliqué à un seul cas ou deux situations voisines reste à qualifier. Les scores ne démontrent pas une réutilisation large.
+
+Sur [20 jeux sélectionnés](evidence/U66-views.json.gz) parmi les réussites et situations de correspondance, le candidat passe de 12 niveaux natifs à 15 après rotation et permutation des couleurs et à 14 après réflexion sur l'antidiagonale. AS66 gagne trois niveaux dans chaque transformation. HANO en perd un dans la seconde. Les premiers choix physiques différents d'AS66 apparaissent au geste 3, en visant des objets distincts. Une seule trajectoire par transformation reste identique sur toute sa durée.
+
+Les 21 634 gestes des expériences sont rejoués. Les bras U66 sont `factoredlocalwithoutpartsforms`, `factoredlocalwithoutforms`, `factoredlocalwithoutparts`, `factoredlocal`, dans cet ordre. Les deux extrêmes sont rejoués sur le complément. Les vues supplémentaires utilisent `combined` et `anti`. Les deux mécanismes complémentaires sont séparément désactivables et n'introduisent aucun pilote historique dans le moteur.

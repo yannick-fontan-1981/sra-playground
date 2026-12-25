@@ -15,7 +15,7 @@ export function frequent(counts){
   return best;
 }
 const fresh=()=>({moves:0,steps:new Map(),sign:[[0,0],[0,0]],floor:new Map(),causes:new Set(),last:undefined});
-export const episode=()=>({activity:context(),denied:new Map(),tracks:new Map(),visited:new Map(),tried:new Map(),surfaces:new Map(),
+export const episode=()=>({activity:context(),agreements:new Map(),denied:new Map(),impaired:new Set(),origins:new Map(),tracks:new Map(),visited:new Map(),tried:new Map(),surfaces:new Map(),
   failures:new Set(),tested:new Map(),credits:new Map(),contact:new Map(),emissions:new Map(),changes:new Map()});
 export function projection(s,c,actor,rate,sign){
   const d=unit[c.d];

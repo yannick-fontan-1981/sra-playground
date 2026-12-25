@@ -3,16 +3,21 @@
 import {Knowledge} from '../knowledge.mjs';
 import {scan,representation,move,key,unit,at,displacements} from './scene.mjs';
 import {checkPrior,readings,predict,checkTree} from './induction.mjs';
+import {recordAgreement,bindMatch,correspondences} from './figures.mjs';
+import {assessDisruption,decompose} from './supports.mjs';
 import {Forecaster} from './forecaster.mjs';
 import {family,vocabulary} from './interaction.mjs';
 import {add,assimilate,episode,opKey} from './effects.mjs';
 import {propose,pointRole} from './relations.mjs';
 
-export function configuration(name){
+export function configuration(policy){
+  const [name,cut='',extra]=policy.split('without');
+  if(extra!=null||!['','parts','forms','partsforms'].includes(cut))throw Error('Unknown ablation');
   if(!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {silent:name==='factoredsilent',noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
+  return {noForms:cut.includes('forms'),noParts:cut.includes('parts'),
+    silent:name==='factoredsilent',noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
 }
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
@@ -64,14 +69,17 @@ export class Reasoner{
     if(o.state==='GAME_OVER')return;
     this.recover=undefined;
     const s=this.cached?.ref===ref?this.cached.scene:this.view(rows);
+    if(!e.origins.size)for(const [kind,items] of s.kinds)e.origins.set(kind,items.map(t=>t.p));
     const stamp=tag(s);
     if(!this.alternatives.has(stamp))this.alternatives.set(stamp,new Map());
     e.tried=this.alternatives.get(stamp);
-    const plan=propose(e,s,menu,left,this.options,this.methods,this.predictor);
+    const graph=representation(s,ref,this.stats.made);
+    const agreements=this.options.noForms?[]:correspondences(e,s);
+    for(const [i,link] of agreements.entries())link.model=bindMatch(graph,link,i);
+    const plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements);
     if(!plan||plan.utility<-.8)return;
     const c=plan.command,a=action(c);
     if(!menu.includes(c.d))throw Error('Unlicensed initiative');
-    const graph=representation(s,ref,this.stats.made);
     const facts=[];
     const ask=(relation,t,expect,alternative,read)=>{
       const subject=t?'o'+t.i:'input';
@@ -80,6 +88,11 @@ export class Reasoner{
       this.memory.bind(graph,subject,id);
       facts.push({id,relation,subject,expect,alternative,read});
     };
+    if(plan.agreement&&plan.route?.length===1){
+      const hypothesis=plan.agreement.model;
+      ask(hypothesis.expects,plan.terms.at(-1),true,hypothesis.alternative,()=>false);
+      facts.at(-1).credit=true;
+    }
     const term=pointRole(s,c);
     if(term)ask('addressed-change',term,true,'the addressed role is inert or affects only a remote site',
       n=>!n.objects.some(t=>t.signature===term.signature));
@@ -88,6 +101,7 @@ export class Reasoner{
         const p=plan.projection?.[i]??at(r.t.p,unit[c.d],r.sign[+!!unit[c.d][1]]*r.rate);
         ask('placement',r.t,p,'a refusal or another direction changes the destination',n=>{
           const matches=n.kinds.get(r.t.kind)??[];
+          if(r.t.ambiguous||matches.some(t=>t.ambiguous))return;
           if(matches.length===1&&r.t.copies===1)return matches[0].p;
           const hit=matches.find(t=>key(t.p)===key(p));
           return hit?.p;
@@ -103,10 +117,10 @@ export class Reasoner{
     const prior=plan.forecast;
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
-    const question={condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
+    const question={counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
-    this.pending={ref,c,s,facts,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
+    this.pending={ref,c,s,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
       snapshot:{hash:o.frame_hash,tracks:new Map(e.tracks),ref}};
     this.stats.made++;
@@ -130,14 +144,25 @@ export class Reasoner{
       return exact?'restored':'changed';
     }
     const credit=o.levels_completed>p.completed;
-    const n=credit?undefined:this.view(next.rows);
+    let n=credit?undefined:this.view(next.rows);
+    if(n){
+      const separated=this.options.noParts?n:decompose(n,p.plan.bodies,p.c);
+      if(separated!==n){
+        n=readings(separated,this.models);
+        this.stats.separations=(this.stats.separations??0)+1;
+      }
+    }
     const observed=[];
     for(const q of p.facts){
-      const actual=n?q.read(n):undefined;
+      const actual=q.credit?credit:n?q.read(n):undefined;
       const matched=actual==null?null:JSON.stringify(actual)===JSON.stringify(q.expect);
       const proof=matched==null?null:this.memory.justify(q.id,matched,{ref,kind:'future-observation',actual});
       this.stats[matched==null?'unknown':matched?'yes':'no']++;
       observed.push({id:q.id,actual:actual??null,matched,proof});
+    }
+    if(p.plan.agreement&&p.plan.route.length===1){
+      const trials=this.stats.acceptance??={tested:0,credit:0};
+      trials.tested++;trials.credit+=+credit;
     }
     this.history.push(p.snapshot);
     let effects;
@@ -146,10 +171,18 @@ export class Reasoner{
       if(last&&p.immediate)add(this.credits,last.facts);
       add(this.evidence,family(p.c.d));
     }else{
-      const readings=this.predictor.observe(p.s,p.c,n,p.prior.b,p.forecasts);
+      const readings=this.predictor.observe(p.s.raw??p.s,p.c,n.raw??n,p.prior.b,p.forecasts);
       effects=assimilate(e,p.s,p.c,n,ref);
+      effects.convergences=this.options.noForms?[]:recordAgreement(e,p.s.raw??p.s,n.raw??n,ref);
+      this.stats.agreements=(this.stats.agreements??0)+effects.convergences.length;
+      if(p.plan.agreement&&p.plan.route.length===1)p.plan.agreement.against++;
       effects.conditional={property:p.prior.focus,actual:readings[p.prior.focus]};
       this.cached={ref,scene:n};
+      const setback=assessDisruption(e,p.plan,p.s,n,o.state==='GAME_OVER');
+      if(setback){
+        effects.disruption=setback;
+        if(setback.cause==='return'&&setback.isolated)this.recover='a novel contact restored a previous configuration';
+      }
       if(o.state==='GAME_OVER')this.recover='the tested branch ended in failure';
     }
     this.last={observed,effects};

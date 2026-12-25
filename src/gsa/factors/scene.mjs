@@ -18,9 +18,9 @@ export const by=(list,f)=>{
   for(const t of list){const k=f(t);if(!map.has(k))map.set(k,[]);map.get(k).push(t)}
   return map;
 };
-export function scan(rows){
+export function scan(rows,parts=geometricComponents(rows)){
   const h=rows.length,w=rows[0].length,labels=new Int32Array(h*w).fill(-1);
-  const all=geometricComponents(rows).map(({color,bbox,area,mask,rectangular},i)=>{
+  const all=parts.map(({color,bbox,area,mask,rectangular,ambiguous},i)=>{
     const [a,b]=span(bbox),[x,y,r,s]=bbox,p=midpoint(bbox);
     const margin=Math.min(x,y,w-1-r,h-1-s),scale=Math.max(a,b);
     for(const [u,v] of mask)labels[(y+v)*w+x+u]=i;
@@ -28,7 +28,7 @@ export function scan(rows){
     const shape=a+'x'+b+'/'+mark;
     const kind=color+'/'+shape;
     const bounded=a*2<=w&&b*2<=h;
-    return {i,color,bbox,area,mask,rectangular,a,b,x,y,r,s,p,margin,scale,shape,kind,bounded,
+    return {i,color,bbox,area,mask,rectangular,ambiguous,a,b,x,y,r,s,p,margin,scale,shape,kind,bounded,
       signature:kind+'@'+p,neighbors:new Set()};
   });
   const objects=all.filter(t=>t.bounded),label=([x,y])=>x>=0&&y>=0&&x<w&&y<h?all[labels[y*w+x]]:undefined;

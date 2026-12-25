@@ -13,8 +13,9 @@ const file = fileURLToPath(import.meta.url);
 export function environment() {
   for (const k of Object.keys(process.env)) if (/^(HID_|GSA_|.*_CONTROL$)/.test(k)) delete process.env[k];
 }
+const student=policy=>policy.replace(/^counted-/,'').split('without')[0];
 function rulesFor(policy,teacher,images){
-  const name=policy.replace(/^counted-/,'');
+  const name=student(policy);
   if(['factoredraw','factoredlocal','factoredroles','factoredverbs'].includes(name))return {};
   return {conditions:name==='factoredteach'?[teacher]:name==='factoredbroad'?[images]:[teacher,images]};
 }
@@ -30,9 +31,10 @@ export function checkPacket(r){
     assert(method&&!method.donors.includes(r.code));
     const rules=read(evidence+'U64-conditions.json.gz').folds.find(t=>t.test.includes(r.code));
     assert(rules&&!rules.donors.includes(r.code)&&!rules.controls.exposure.includes(r.code));
-    const memory=r.policy.endsWith('raw')?[]:[{
-      ...!r.policy.endsWith('verbs')&&{roles:fold.models},
-      ...!r.policy.endsWith('roles')&&{methods:method.methods},
+    const base=student(r.policy);
+    const memory=base.endsWith('raw')?[]:[{
+      ...!base.endsWith('verbs')&&{roles:fold.models},
+      ...!base.endsWith('roles')&&{methods:method.methods},
       ...rulesFor(r.policy,rules.rules,rules.controls.broad)}];
     assert.equal(r.memoryDigest,digest(memory));
   }
@@ -104,12 +106,13 @@ export function inspect(raw,manifest) {
 export async function trainingPacket(policy,code) {
   const name=policy.replace(/^counted-/,'');
   if(/^factored[a-z]*$/.test(name)){
-    if(name==='factoredraw')return [];
+    const base=student(name);
+    if(base==='factoredraw')return [];
     const {priorFor}=await import('./teach-relations.mjs');
     const {operationsFor}=await import('./teach-operations.mjs');
     const {conditionsFor}=await import('./teach-conditions.mjs');
-    return [{...name!=='factoredverbs'&&{roles:priorFor(code)},
-             ...name!=='factoredroles'&&{methods:operationsFor(code)},
+    return [{...base!=='factoredverbs'&&{roles:priorFor(code)},
+             ...base!=='factoredroles'&&{methods:operationsFor(code)},
              ...rulesFor(name,conditionsFor(code),conditionsFor(code,'broad'))}];
   }
   if(treatment(policy))return [];
