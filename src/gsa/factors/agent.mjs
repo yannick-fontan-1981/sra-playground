@@ -1,5 +1,6 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
+import {Appraisal} from './appraisal.mjs';
 import {anticipate,bindTime} from './progression.mjs';
 import {validateSequence} from './credence.mjs';
 import {bindValue,report} from './missing.mjs';
@@ -43,7 +44,8 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {completion:checkpoint.completion&&!cut.includes('completion'),noEquations:cut.includes('equations'),
+  return {appraisal:checkpoint.calibrated&&!cut.includes('appraisal'),
+    completion:checkpoint.completion&&!cut.includes('completion'),noEquations:cut.includes('equations'),
     noGap:cut.includes('gaps'),noTime:cut.includes('quantities'),noRate:cut.includes('rate'),noRing:cut.includes('perimeter'),
     noSharing:cut.includes('sharing'),literalOnly:cut.includes('orbit'),noSynthesis:cut.includes('synthesis'),noCompose:cut.includes('composition'),
     noInverse:cut.includes('inverse'),noReciprocity:cut.includes('reciprocity'),noTurns:cut.includes('turns'),
@@ -125,6 +127,7 @@ function justification(models,t){
 }
 export class Reasoner{
   constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence){
+    if(options.appraisal)this.appraisal=new Appraisal();
     if(credence)this.credence=validateSequence(credence);
     if(autonomy)this.autonomy=validateLocality(autonomy);
     if(options.contacts)this.contacts=new Contacts(contacts,options);
@@ -303,7 +306,12 @@ export class Reasoner{
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
-    this.pending={ref,c,s,test,field,previous,passage,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
+    const judgements=this.appraisal&&question.hypotheses.map(h=>{
+      const evaluation=this.appraisal.ask(h,c.d,plan.relation);
+      h.appraisal=evaluation.proof;
+      return evaluation;
+    });
+    this.pending={ref,c,s,test,field,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
       snapshot:{hash:o.frame_hash,status:o.state,menu:o.available_action_refs.join(','),tracks:new Map(e.tracks),ref}};
     this.stats.made++;
@@ -362,6 +370,7 @@ export class Reasoner{
       this.stats[matched==null?'unknown':matched?'yes':'no']++;
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
+    if(p.judgements)this.appraisal.resolveTogether(p.judgements.map((forecast,i)=>({forecast,truth:observed[i].matched})),ref);
     if(this.mobility&&!this.options.fixedMotion){
       const evidence=p.passage.map(({forecast,index})=>({forecast,truth:observed[index].actual}));
       this.mobility.resolveTogether(evidence,ref);
