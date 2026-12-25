@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { treatment } from './restrict.mjs';
+import {studentPolicy,removed,neutral} from './teaching-removals.mjs';
 import {edition} from '../../src/gsa/factors/editions.mjs';
 import { verifyLibrary,forPilot } from './registry.mjs';
 import { lab, evidence, selected, game, digest, read, save, capture, matchSet, totals, sum } from './harness.mjs';
@@ -26,6 +27,8 @@ function rulesFor(policy,teacher,images){
   return {conditions:name==='factoredteach'?[teacher]:name==='factoredbroad'?[images]:[teacher,images]};
 }
 export function checkPacket(r){
+  const term=removed(r.policy);
+  if(term)r={...r,policy:studentPolicy(r.policy)};
   verifyLibrary(r);
   if(/^(?:counted-)?factored/.test(r.policy)){
     assert(r.factorModules?.includes('gsa/factors/agent.mjs'));
@@ -75,7 +78,7 @@ export function checkPacket(r){
       ...transport&&{delivery:transport},
       ...rewritten&&{rewrite:rewritten},
       ...rulesFor(r.policy,rules.rules,rules.controls.broad)}];
-    assert.equal(r.memoryDigest,digest(memory));
+    assert.equal(r.memoryDigest,digest(neutral(memory,term)));
   }
   if(!r.separation)return;
   assert.equal(r.donors,0);
@@ -89,7 +92,7 @@ export function inputs() {
     'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs','scripts/unified/operations.mjs',
     lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
     'scripts/unified/sources.mjs','scripts/unified/panel.mjs','scripts/unified/restrict.mjs',
-    'scripts/unified/registry.mjs','scripts/unified/refit.mjs','scripts/unified/reliability.mjs','scripts/unified/self-training.mjs',
+    'scripts/unified/registry.mjs','scripts/unified/teaching-removals.mjs','scripts/unified/refit.mjs','scripts/unified/reliability.mjs','scripts/unified/self-training.mjs',
     'scripts/unified/experience-bank.mjs','scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/unified/teach-relations.mjs','scripts/unified/teach-operations.mjs',
     'scripts/unified/teach-forecasts.mjs','scripts/unified/teach-conditions.mjs','scripts/unified/teach-sites.mjs','scripts/unified/teach-purposes.mjs',
     'scripts/unified/teach-precedence.mjs','scripts/unified/precedence-probes.mjs',
@@ -146,6 +149,8 @@ export function inspect(raw,manifest) {
 }
 // No game, group label or choice of other partitions enters the child.
 export async function trainingPacket(policy,code) {
+  const term=removed(policy);
+  if(term)return neutral(await trainingPacket(studentPolicy(policy),code),term);
   const name=policy.replace(/^counted-/,'');
   if(/^factored[a-z]*$/.test(name)){
     const base=student(name);
@@ -184,7 +189,7 @@ export async function trainingPacket(policy,code) {
 export async function worker(folder,manifest,codes,replace) {
   environment();
   process.env.GSA_COMPOSE='all';
-  process.env.GSA_UNIFIED=manifest.policy;
+  process.env.GSA_UNIFIED=studentPolicy(manifest.policy);
   if(manifest.view!=='native')process.env.HID_VIEW=manifest.view;
   const {projections}=await import('../hid/strategy-views.mjs');
   assert(manifest.view==='native'||projections.includes(manifest.view));
@@ -194,7 +199,7 @@ export async function worker(folder,manifest,codes,replace) {
     if(!replace&&existsSync(path)){inspect(read(path),manifest);console.log('checked',code);continue}
     const {levels,group,fold,budgets}=game.get(code);
     const examples=await trainingPacket(manifest.policy,code);
-    const arm=treatment(manifest.policy);
+    const arm=treatment(studentPolicy(manifest.policy));
     const priors=await forPilot(arm,code);
     const result=await run({code,levels,group},fold,budgets,'native',examples,priors);
     if(priors)assert.equal(result.separation.digest,digest(priors));
