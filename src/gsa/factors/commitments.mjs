@@ -1,0 +1,122 @@
+// Hypotheses of completed distributions. One state transition and one
+// cost model apply whether the objective is grouping or assignment.
+import {compose,transfer,complete,identity} from './allocation.mjs';
+import {distributions} from './populations.mjs';
+import {locus,taxicab} from './scene.mjs';
+import {contours} from './carriage.mjs';
+
+function terms(s,p){
+  const t=locus(s,p);
+  if(t)return [t];
+  const choices=s.objects.slice().sort((a,b)=>taxicab(a.p,p)-taxicab(b.p,p));
+  return choices.slice(0,1);
+}
+function nominate(spec,places,focus,left,verify){
+  const trail=compose(spec,places,left,focus);
+  if(!trail)return;
+  const path=trail.moves.flatMap(move=>move.map(i=>spec.sites[i].p));
+  if(focus!=null)path.shift();
+  if(!path.length){
+    if(!verify)return;
+    path.push(5);
+  }
+  const phase=trail.moves.length?(focus==null?'select':'apply'):'confirm';
+  const [from,to]=trail.moves[0]??[];
+  return {phase,path,from,to,object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded,cut:trail.cut};
+}
+function proposition(q,spec){
+  const {facts}=spec;
+  return {origin:q.ref,coherences:Object.keys(facts).filter(k=>facts[k]===true),facts,
+    sites:spec.sites.map(t=>t.p),counts:spec.capacity,desired:spec.items.map(t=>t.where),
+    precedence:spec.precedence};
+}
+export class Commitments{
+  constructor(options,counts){
+    this.options=options;this.counts=counts;
+    Object.assign(counts,{formulated:0,decisions:0,supported:0,discarded:0,acquired:0,fulfilled:0});
+    this.boundary();
+  }
+  boundary(){this.current=undefined;this.rejected=new Set()}
+  abandon(){
+    const t=this.current;
+    if(t){this.counts.discarded++;this.rejected.add(t.identity);this.current=undefined}
+  }
+  offer(q,scene,menu,left,plans){
+    if(this.options.noAllocation||!menu.includes(6))return;
+    if(!this.current&&q?.mark){
+      const possible=[];
+      for(const raw of distributions(q)){
+        const spec=this.options.noConstraints?{...raw,precedence:undefined}:raw;
+        const claim=proposition(q,spec);
+        const id=JSON.stringify([claim.sites,claim.desired]);
+        if(this.rejected.has(id))continue;
+        const trial=nominate(spec,spec.places,spec.focus,left,menu.includes(5));
+        if(!trial)continue;
+        possible.push({identity:id,claim,spec,places:spec.places,focus:spec.focus,observed:0});
+      }
+      if(possible.length===1){
+        this.current=possible[0];
+        this.counts.formulated++;
+      }
+    }
+    const h=this.current;
+    if(!h)return;
+    const {spec,places,focus}=h;
+    const v=nominate(spec,places,focus,left,menu.includes(5));
+    if(!v){this.abandon();return}
+    const phase=v.phase;
+    if(phase==='apply'&&!q?.mark){this.abandon();return}
+    const target=v.path[0];
+    const command=Array.isArray(target)?{d:6,p:target}:{d:target};
+    const t=terms(scene,command.p??spec.sites.at(-1).p);
+    if(!t.length){this.abandon();return}
+    const predicted=h.observed/(h.observed+1);
+    const application={phase,from:v.from,to:v.to,object:v.object,proposal:h.claim,
+      ledger:identity(places),observed:h.observed};
+    plans.push({command,terms:t,relation:'distribute',route:v.path,allocation:application,
+      expanded:v.expanded,cut:v.cut,utility:1+predicted});
+  }
+  bind(graph,plan,ask){
+    const t=plan.allocation;
+    if(!t)return;
+    this.counts.decisions++;
+    if(t.phase==='confirm')return;
+    const group=graph.node('material','population',{size:this.current.spec.items.length});
+    const site=graph.node('requested','population',{destinations:t.proposal.desired});
+    const h=graph.echo(graph.link(group,'equalCount',site,'hypothesis'),[{ref:t.proposal.origin,goal:t.proposal.desired}]);
+    const select=t.phase==='select';
+    ask(select?'accessible':'assigned',plan.terms[0],true,h.alternative,
+      ()=>this.confirmed);
+  }
+  observe(p,next,credit,effect){
+    this.confirmed=undefined;
+    const h=this.current;
+    if(!h)return;
+    const t=p.plan.allocation;
+    if(!t){this.current=undefined;return}
+    if(credit){
+      this.counts.fulfilled++;
+      this.current=undefined;return {credit:true,phase:t.phase};
+    }
+    const {spec,places}=h;
+    if(t.phase==='select'){
+      const r=contours(p.s.rows,next.rows,p.c.p);
+      this.confirmed=!!r.length;
+      if(this.confirmed){this.counts.acquired++;h.focus=t.from}
+    }else if(t.phase==='apply'){
+      const item=spec.items[t.object];
+      const site=spec.sites[t.to],size=Math.max(...[0,1].map(j=>site.box[j+2]-site.box[j]+1));
+      const qualified=effect?.packets.some(a=>a.tone===item.tone&&
+        a.count===item.mass&&taxicab(a.to,site.p)<=size);
+      this.confirmed=!!qualified;
+      if(this.confirmed){
+        this.counts.supported++;h.observed++;
+        h.places=transfer(spec,places,t.from,t.to);
+        h.focus=undefined;
+      }
+    }else this.confirmed=false;
+    const result={phase:t.phase,confirmed:this.confirmed,complete:complete(h.spec,h.places)};
+    if(!this.confirmed)this.abandon();
+    return result;
+  }
+}

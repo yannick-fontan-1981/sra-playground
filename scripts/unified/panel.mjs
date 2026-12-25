@@ -15,6 +15,7 @@ export function environment() {
   for (const k of Object.keys(process.env)) if (/^(HID_|GSA_|.*_CONTROL$)/.test(k)) delete process.env[k];
 }
 const student=policy=>policy.replace(/^counted-/,'').split('without')[0];
+const delivery=policy=>edition(student(policy)).delivery&&!policy.split('without')[1]?.includes('delivery');
 const sequence=policy=>edition(student(policy)).precedence&&!policy.split('without')[1]?.includes('order');
 const seek=policy=>edition(student(policy)).purpose&&!policy.includes('priors');
 const lesson=policy=>edition(student(policy)).spatial&&!policy.includes('bare');
@@ -48,12 +49,21 @@ export function checkPacket(r){
       precedence=comparison?order.control:order.models;
       assert.equal(digest(precedence),comparison?order.comparison:order.hash);
     }
+    let transport;
+    if(delivery(r.policy)){
+      const f=read(evidence+'U75-delivery.json.gz').folds.find(t=>t.test.includes(r.code));
+      assert(f&&!f.donors.includes(r.code));
+      const control=r.policy.includes('receiver');
+      transport=control?f.control:f.models;
+      assert.equal(digest(transport),control?f.comparison:f.hash);
+    }
     const memory=base.endsWith('raw')?[]:[{
       ...!base.endsWith('verbs')&&{roles:fold.models},
       ...!base.endsWith('roles')&&{methods:method.methods},
       ...space&&{sites:space.models},
       ...roles&&{purposes:roles.models},
       ...precedence&&{precedence},
+      ...transport&&{delivery:transport},
       ...rulesFor(r.policy,rules.rules,rules.controls.broad)}];
     assert.equal(r.memoryDigest,digest(memory));
   }
@@ -73,6 +83,7 @@ export function inputs() {
     'scripts/unified/experience-bank.mjs','scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/unified/teach-relations.mjs','scripts/unified/teach-operations.mjs',
     'scripts/unified/teach-forecasts.mjs','scripts/unified/teach-conditions.mjs','scripts/unified/teach-sites.mjs','scripts/unified/teach-purposes.mjs',
     'scripts/unified/teach-precedence.mjs','scripts/unified/precedence-probes.mjs',
+    'scripts/unified/relation-experiment.mjs','scripts/unified/teach-delivery.mjs',
     'scripts/unified/distill-records.mjs','scripts/unified/harness.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
@@ -80,7 +91,7 @@ export function inputs() {
     hashes.push([p,digest(read(p))]);
   for(const p of [evidence+'U61-role-priors.json.gz',evidence+'U62-operations.json.gz',
                   evidence+'U63-grounding.json.gz',evidence+'U64-conditions.json.gz',evidence+'U68-sites.json.gz',evidence+'U72-purposes.json.gz',
-                  evidence+'U73-precedence.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
+                  evidence+'U73-precedence.json.gz',evidence+'U75-delivery.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
                   evidence+'U59e-register.json',evidence+'U59e-public.json.gz',evidence+'U59h-register.json'])
     if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
@@ -134,12 +145,14 @@ export async function trainingPacket(policy,code) {
     const {sitesFor}=await import('./teach-sites.mjs');
     const {purposesFor}=await import('./teach-purposes.mjs');
     const {orderFor}=await import('./teach-precedence.mjs');
+    const {transferFor}=await import('./teach-delivery.mjs');
     const {conditionsFor}=await import('./teach-conditions.mjs');
     return [{...base!=='factoredverbs'&&{roles:priorFor(code)},
              ...base!=='factoredroles'&&{methods:operationsFor(code)},
              ...lesson(name)&&{sites:sitesFor(code)},
              ...seek(name)&&{purposes:purposesFor(code)},
              ...sequence(name)&&{precedence:orderFor(code,name.includes('contrast'))},
+             ...delivery(name)&&{delivery:transferFor(code,name.includes('receiver'))},
              ...rulesFor(name,conditionsFor(code),conditionsFor(code,'broad'))}];
   }
   if(treatment(policy))return [];

@@ -17,6 +17,7 @@ export const parents = Object.freeze({
   marginalQuota: 'dependence',
   jointProgress: 'dependence',
   collectiveContact: 'dependence',
+  materialTransfer: 'dependence',
   enablesResponse: 'dependence',
   correspondence: 'relation',
   inclusion: 'relation',
@@ -72,6 +73,14 @@ export const schemas = Object.freeze({
     expects: 'satisfaction',
     alternative: 'a local mark affects only its own cell or the margins are unrelated',
     missing: 'footprint',
+  },
+  materialTransfer: {
+    from: 'site',
+    to: 'site',
+    roles: ['participant', 'destination'],
+    expects: 'transformation',
+    alternative: 'an independent change, a cancelled mark or a different recipient',
+    missing: 'redistribution after the selected operation',
   },
   enablesResponse: {
     from: 'intervention',

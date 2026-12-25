@@ -79,7 +79,7 @@ export function audit(row,decisions){
     assert(!verdict.has(v.id));
     verdict.set(v.id,{...v,index:i});
   }
-  const attempts=[],opened=[],events=[],revisions=[];
+  const attempts=[],opened=[],events=[],revisions=[],distributions=[];
   const opinions={read:0,used:0,immediateCredit:0,opposed:0};
   for(const [i,d] of decisions.entries()){
     const s=steps[i],q=d.modeling?.question,p=q?.prospect;
@@ -111,6 +111,25 @@ export function audit(row,decisions){
     }
     const claim={at:i,level:s.level,basis:p.basis,length:p.length,...check};
     attempts.push(claim);
+    if(q.allocation){
+      const {from,to,phase,object,proposal,ledger}=q.allocation;
+      assert.equal(p.basis,'predicted distribution');
+      const result=d.modelReceipt.delivery.allocation;
+      assert.equal(phase,result.phase);
+      assert.deepEqual(q.steps[0],phase==='confirm'?5:proposal.sites[phase==='apply'?to:from]);
+      if(phase!=='confirm'){
+        const source=ledger.split('/')[from];
+        assert(source);
+        assert.equal(+source.split(',').at(-1),object);
+      }
+      if(phase==='apply'&&result.confirmed)assert(d.modelReceipt.delivery.packets.length);
+      const detail={...claim,phase,from,to,object,ledger,result,material:d.modelReceipt.delivery.packets};
+      if(!distributions.length||distributions.at(-1).origin!==proposal.origin){
+        detail.proposal=proposal;
+        detail.path=q.steps;
+      }
+      distributions.push({...detail,origin:proposal.origin});
+    }
     const opening=opened.at(-1);
     if(opening.at===i)opening.first={...claim,path:q.steps};
     if(!opening.longest&&v?.status==='verified')opening.longest=claim;
@@ -122,7 +141,8 @@ export function audit(row,decisions){
   }
   assert.equal(verdict.size,0);
   assert.deepEqual(counts,row.learning.prospects);
-  return {counts,opened,events,...opinions.read&&{opinions},...revisions.length&&{revisions},attestation:digest(attempts)};
+  if(row.learning.delivery)assert.equal(distributions.length,row.learning.delivery.decisions);
+  return {counts,opened,events,...distributions.length&&{distributions},...opinions.read&&{opinions},...revisions.length&&{revisions},attestation:digest(attempts)};
 }
 export function inspectPlans(folder){
   const group=collect(folder);

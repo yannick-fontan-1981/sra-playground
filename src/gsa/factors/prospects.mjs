@@ -8,6 +8,7 @@ export function premise(plan){
   if(plan.field?.receipt.target){
     return plan.field.corroborated?'credited landmark':'distinctive candidate';
   }
+  if(plan.allocation)return 'predicted distribution';
   if(plan.instrumental)return 'previously accepted instrument';
   if(plan.agreement)return 'observed convergence';
   if(plan.relation==='coincidence')return 'coincident roles';
