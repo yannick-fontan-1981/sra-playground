@@ -3359,3 +3359,24 @@ Une rotation avec changement de palette et la même transformation avec doubleme
 Lors d'un essai exploratoire sur 24 jeux, substituer cette prédiction au critère d'accès du planificateur réduit le total de 30 à 23 niveaux. Un obstacle au déplacement peut avoir un effet sur un autre objet. Le modèle reste une source de prévisions à tester. Son emploi comme veto est écarté. Relecture par `node scripts/unified/teach-permission.mjs --show`, ou reconstruction avec le répertoire des démonstrations et actions alternatives comme argument.
 
 Validation du lot avec 914 tests, continuité et vérification de types.
+
+### U90a · Distinguer le déplacement d'un corps et les autres effets d'une commande
+
+La modélisation précédente posait une question par corps. On construit une seconde question au niveau de l'intervention entière en réutilisant exactement les mêmes prédicats. Les corps suivis peuvent rester en place alors qu'une commande modifie son environnement. Un contrôleur mal identifié est une explication concurrente. La distinction entre rôle contrôlé et simple témoin sera donc importante.
+
+[Cette mesure](evidence/U90-contrasts.json.gz) réunit 8 216 réponses directionnelles dont 4 742 données par le parcours du spécialiste, sur 27 jeux. Dans 482 de ces dernières, tous les corps suivis restent en place et, dans 481, l'intérieur de l'image change tout de même. Sur 339 de ces commandes disposant d'au moins une alternative au même état public, 326 conduisent à un changement intérieur qui n'est retrouvé à l'identique sous aucune autre commande essayée, dans 17 jeux. Le bord externe est retiré sur 1/16 de la petite dimension, arrondi au supérieur. Certains compteurs peuvent subsister dans l'intérieur.
+
+[Apprentissage par comparaisons dans une même scène](../../scripts/unified/teach-reactions.mjs). Le vocabulaire de la question ne contient ni la direction, ni le choix du professeur, ni l'effet. La formation ne conserve pour chaque question que les scènes dans lesquelles une réponse positive et une négative ont toutes deux été observées. L'indicateur est la probabilité de classer une positive plus haut qu'une négative, une égalité valant 1/2, avec moyenne par scène puis par univers hors groupe. Les effectifs des lignes se recouvrent.
+
+| Distinguer les directions qui… | Jeux | Scènes | Au moins un passage géométrique | Règle apprise | Jeux en hausse / baisse |
+|---|---:|---:|---:|---:|---:|
+| modifient l'intérieur | 24 | 1 047 | 69,91 % | 73,80 % | 14 / 9 |
+| déplacent un corps suivi | 26 | 1 252 | 68,80 % | 78,89 % | 19 / 5 |
+| produisent un changement distinctif | 26 | 1 147 | 67,80 % | 75,05 % | 19 / 5 |
+| produisent un changement distinctif avec au moins un corps immobile | 21 | 589 | 57,23 % | 64,68 % | 14 / 5 |
+| produisent un changement distinctif avec tous les corps immobiles | 14 | 339 | 41,04 % | 61,86 % | 10 / 2 |
+| correspondent au choix du professeur | 27 | 2 413 | 58,06 % | 59,01 % | 14 / 12 |
+
+Les 339 comparaisons discriminantes de la cinquième ligne et les 339 commandes du professeur décrites plus haut sont deux sélections différentes. La règle de déplacement obtient 75,58 % sur la distinction générale et 40,01 % dans la cinquième ligne. Les rôles ne sont donc pas interchangeables. L'observation d'un effet distinctif laisse son utilité pour le but à vérifier.
+
+Relecture par `node scripts/unified/teach-reactions.mjs --show`. Pour recalculer les différences à partir des images, fournir le chemin des démonstrations et des contrôles à la place de `--show`.
