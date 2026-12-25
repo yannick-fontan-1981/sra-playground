@@ -78,14 +78,14 @@ async function check(row,list,policy,visit){
       const v=n&&readSites(g,n);
       const actual=n?!!v&&same(v,p.value):null;
       const match=confirmed(tests[j],actual);
-      forecasts.push({i,level,match,hypothetical:p.guessed,shared:!proof,methods:p.methods,
+      forecasts.push({i,level,match,hypothetical:p.guessed,shared:!proof,methods:p.methods,...p.link&&{link:p.link},
         ...p.period&&{period:p.period,phase:p.phase,determined:p.determined},
         ...p.relative&&{relative:p.relative},independent:p.support,refutations:p.refutations,competition:p.options,visible:!!v});
     }
     if(proof){
       if(proof.final)confirmed(arrival[0],credit);
       events.push({i,level,credit,probe:proof.trial,steps:proof.inputs?.length,
-        controls:proof.controls,concurrent:sum(proof.target,v=>v.length),expanded:proof.expanded,
+        controls:proof.controls,concurrent:sum(proof.target,v=>v.length),expanded:proof.expanded,...proof.links&&{links:proof.links},
         ...proof.period&&{period:proof.period,phases:proof.phases},
         ...proof.information&&{information:proof.information},last:!!proof.final,...proof.evidence&&{evidence:proof.evidence},assumed:proof.assumed?.filter(Boolean).length});
     }

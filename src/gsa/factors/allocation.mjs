@@ -2,7 +2,7 @@
 // problem. Positions are variables. A goal is a relation to satisfy for
 // every resource. Search has no access to the screen, layout or gestures.
 import {alternatives,reconsider} from './search.mjs';
-import {Alternatives,information,entailed} from './contexts.mjs';
+import {Alternatives,information,entailed,jointLaw} from './contexts.mjs';
 
 export function complete(spec,places){
   return places.every((items,j)=>items.every(i=>spec.items[i].where.includes(j)));
@@ -141,11 +141,22 @@ function bestFor(t,r,board,options={}){
       models=propose(board.geo,history);
     }
   }
+  const id=opKey(input(t)),combined=board.links?.histories.get(id);
+  let link;
+  if(combined&&combined.length>history.length){
+    history=combined;
+    models=propose(board.geo,history);
+    link=board.links.records.get(id);
+  }
+  const explain=list=>link?list.map(m=>({...m,link})):list;
   if(!options.noShift&&models.length){
     const solutions=shifts(board.geo,history);
-    if(solutions.length===1)return solutions;
+    if(solutions.length===1)return explain(solutions);
   }
-  return preferred(models,board.prior,options.poolReasons);
+  // The preference was learned under a stationary hypothesis. A local
+  // contradiction removes its authority to break ties, not the examples.
+  if(options.suspendRanking&&board.context?.dispute)return explain(models);
+  return explain(preferred(models,board.prior,options.poolReasons));
 }
 function argumentsFor(register,options){
   const known=[];
@@ -153,12 +164,12 @@ function argumentsFor(register,options){
     const command=input(t),k=opKey(command),r=register.table.get(k);
     if(r){
       const list=bestFor(t,r,register,options);
-      if(list.length===1)known.push({command,p:list[0].p,risk:.15/r.history.length,method:list[0].because});
+      if(list.length===1)known.push({command,p:list[0].p,risk:.15/r.history.length,method:list[0].because,link:list[0].link});
     }else if(t.otherControl&&!options.noOpposite){
       const q=register.table.get(opKey(input(t.otherControl)));
       if(!q)continue;
       const list=bestFor(t.otherControl,q,register,options);
-      if(list.length===1)known.push({command,p:inverse(list[0].p),risk:.25,guessed:true,method:list[0].because});
+      if(list.length===1)known.push({command,p:inverse(list[0].p),risk:.25,guessed:true,method:list[0].because,link:list[0].link});
     }
   }
   return known;
@@ -179,7 +190,7 @@ function conditional(register,before,options){
       if(!step)tested.add(id);
       if(!samples.some(h=>!same(h.before,h.after)))continue;
       const witnesses=propose(register.geo,samples);
-      const list=preferred(witnesses,register.prior,options.poolReasons);
+      const list=options.suspendRanking?witnesses:preferred(witnesses,register.prior,options.poolReasons);
       if(list.length!==1)continue;
       candidates.push({command,p:list[0].p,when:step,risk:.15/samples.length,
         method:['conditioned',...list[0].because],support:samples.length,state,
@@ -251,6 +262,8 @@ export class Permutations{
       const current=positions(before,f.roles),target=f.roles.map(r=>r.target);
       if(current.some((v,i)=>v.length!==target[i].length)||identity(current)===identity(target))continue;
       const schedule=conditional(f,before,this.options);
+      f.links=!schedule&&this.options.referenceSharing?
+        jointLaw(f.table,f.controls.map(t=>opKey(input(t))),f.context,this.options):undefined;
       const candidates=schedule?.candidates??argumentsFor(f,this.options);
       const ready=t=>t?.action?menu.includes(t.action.d):t&&menu.includes(6)&&s.label(t.point)?.signature===t.signature;
       const controls=this.options.generalChannels?f.controls.filter(ready).length:f.controls.length;
@@ -267,7 +280,7 @@ export class Permutations{
         for(const t of f.controls){
           if(!ready(t)||e.tried.has(opKey(input(t))))continue;
           const k=opKey(input(t));
-          const history=table?table.get(k):f.table.get(k)?.history;
+          const history=table?table.get(k):f.links?.histories.get(k)??f.table.get(k)?.history;
           if(!history?.length||!history.some(a=>!same(a.before,a.after)))continue;
           const gain=information(history,before);
           if(gain>0)estimates.set(t,gain/cap);
@@ -317,7 +330,8 @@ export function predictions(memory,s,c,plan){
       ...contextual?.period&&{period:contextual.period,phase:contextual.state},
       ...contextual?.result?.role&&{relative:contextual.result.role},
       ...chosen?.state!=null&&{period:plan.movement.period,phase:chosen.state,determined:chosen.determined},
-      support:chosen?.support??contextual?.support??law?.history.length??0,refutations:law?.failures??0,
+      ...chosen?.link&&{link:chosen.link},
+      support:chosen?.link?.support??chosen?.support??contextual?.support??law?.history.length??0,refutations:law?.failures??0,
       methods:programs.flatMap(t=>t.because??t.method),options:law?.models.length??0};
     readings.push({g:f.g,proof:common});
   }
@@ -331,6 +345,7 @@ export function distributionProof(z){
   if(testing)return {...base,trial:true,...z.evidence&&{evidence:z.evidence},
     ...z.information&&{information:z.information}};
   return {...base,expanded,trial:false,...z.check&&{check:z.check},...z.period&&{period:z.period,phases:path.map(t=>t.command.state)},arrivals:path.map(t=>t.edge.state),
+    ...path.some(t=>t.command.link)&&{links:path.map(t=>t.command.link??null)},
     inputs:path.map(t=>t.command.command),assumed:path.map(t=>!!t.command.guessed),
     final:path.length===1};
 }

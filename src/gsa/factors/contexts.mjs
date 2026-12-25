@@ -122,17 +122,20 @@ export function entailed(rows,before){
 // the same direction or reversed. A shared operator must satisfy all
 // the previous observation pairs in either orientation.
 const reverse=rows=>rows.map(({before,after})=>({before:after,after:before}));
-export function identify(tables){
+export function identify(tables,{forbidForward=false,forbidReverse=false,record}={}){
   const groups=[];
   for(const [i,table]of tables.entries())for(const [name,history]of table){
     groups.push({history,members:[{i,name,flipped:false}],gain:evidence(history).gain});
   }
-  const prior=Math.log(Math.max(2,2*(groups.length-1)));
+  const population=groups.length;
+  const prior=Math.log(Math.max(2,2*(population-1)));
   while(groups.length>1){
     let best;
     for(const [a,x]of groups.entries())for(let b=0;b<a;b++){
       const y=groups[b];
       for(const flip of [false,true]){
+        if(flip?forbidReverse:forbidForward)continue;
+        if(forbidForward&&x.members.length+y.members.length>2)continue;
         const history=x.history.concat(flip?reverse(y.history):y.history);
         const proof=evidence(history);
         if(!proof)continue;
@@ -147,9 +150,32 @@ export function identify(tables){
     groups.splice(a,1);groups.splice(b,1,{history,gain,members});
   }
   const out=tables.map(()=>new Map());
-  for(const {history,members}of groups)for(const {i,name,flipped}of members)
+  for(const {history,members}of groups)for(const {i,name,flipped}of members){
     out[i].set(name,flipped?reverse(history):history);
+    if(record&&members.length>1){
+      const sources=members.map(v=>({name:v.name,phase:v.i,reverse:v.flipped!==flipped,
+        observations:tables[v.i].get(v.name).length}));
+      const separate=members.reduce((n,v)=>n+evidence(tables[v.i].get(v.name)).gain,0);
+      record(i,name,{input:name,sources,population,support:history.length,
+        surplus:evidence(history).gain-separate-(members.length-1)*prior});
+    }
+  }
   return out;
+}
+// Compatible observations from distinct inputs can refine one another
+// before any clock is discovered. An earlier counterexample to the
+// stationary law suspends this transfer, even if a short suffix fits.
+export function jointLaw(table,keys,context,options={}){
+  if(context?.dispute||table.size<2)return;
+  const samples=new Map(),records=new Map();
+  for(const id of keys){
+    const h=table.get(id);
+    if(h?.models.length)samples.set(id,h.history);
+  }
+  if(samples.size<2)return;
+  const [histories]=identify([samples],{forbidForward:options.noEqual,forbidReverse:options.noReciprocal,
+    record:(_,name,data)=>records.set(name,data)});
+  if(records.size)return {histories,records};
 }
 export class Alternatives{
   constructor(options={}){
