@@ -4632,13 +4632,13 @@ Les [20 tirages de contrôle](evidence/U114-novel.json.gz) à `3fdb7c86c` compor
 |---|---:|---:|---:|---:|---:|---:|---:|
 | U113 | 49 | 17 | 29 | 95 | 89 | 138 | 5 218 |
 | U114 sans leçons | 49 | 44 | 33 | 126 | 119 | 69 | 5 203 |
-| U114 avec le seul classement appris | 53 | 49 | 39 | 141 | 134 | 73 | 5 059 |
+| U114 privé du seul classement appris | 53 | 49 | 39 | 141 | 134 | 73 | 5 059 |
 | Association seule parmi les deux nouveautés | 66 | 52 | 30 | 148 | 138 | 130 | 4 807 |
 | Suspension seule parmi les deux nouveautés | 49 | 17 | 35 | 101 | 93 | 112 | 5 204 |
 | U114 sans rapprochement de même sens | 66 | 52 | 35 | 153 | 141 | 112 | 4 807 |
 | U114 sans rapprochement inverse | 46 | 18 | 33 | 97 | 85 | 129 | 5 245 |
 | U114 | 66 | 52 | 33 | 151 | 139 | 124 | 4 803 |
 
-Le gain de 56 réussites face à U113 provient de 68 gains et 12 pertes. Quinze tirages progressent, quatre sont à égalité et un recule. Les 52 gains sur les règles stables sont obtenus avec l'association seule et conservés avec les deux mécanismes. L'interaction entre association et suspension vaut −3, entièrement sous alternance. Aucune situation n'est gagnée uniquement par leur combinaison. Le retrait du sens inverse coûte 54 réussites nettes. Le retrait du même sens en ajoute deux. Sous alternance, le classement appris seul dépasse de six réussites le système complet. Les résultats de développement sur cette règle surestimaient l'effet.
+Le gain de 56 réussites face à U113 provient de 68 gains et 12 pertes. Quinze tirages progressent, quatre sont à égalité et un recule. Les 52 gains sur les règles stables sont obtenus avec l'association seule et conservés avec les deux mécanismes. L'interaction entre association et suspension vaut −3, entièrement sous alternance. Aucune situation n'est gagnée uniquement par leur combinaison. Le retrait du sens inverse coûte 54 réussites nettes. Le retrait du même sens en ajoute deux. Sous alternance, retirer uniquement le classement appris apporte six réussites supplémentaires. Les résultats de développement sur cette règle surestimaient l'effet.
 
 Dans la condition complète, sur les mouvements choisis qui utilisent une association, 360 et 365 sont vérifiés dans les deux régimes stables, contre 48 et 214 contredits. En alternance, quatre sont vérifiés et 31 contredits. Les observations finales sans image comparable restent à part. Le bilan global est favorable sur cette famille, avec 41 gains et 16 pertes par rapport à U114 sans leçons. La précision des annonces finales et l'abandon des analogies contredites restent à travailler. Ces réussites n'entrent dans aucun total de jeux ARC.
