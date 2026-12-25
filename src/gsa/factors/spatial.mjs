@@ -1,5 +1,7 @@
 // Consequences in a common reference frame. The evidence for directing a
 // question at a location is distinct from evidence of a useful answer.
+import {absent} from './availability.mjs';
+import {result} from './exchange.mjs';
 import {sites,evaluate} from './site-roles.mjs';
 import {travel,chart,possibilities,destinations,arrival,revise,completionReading} from './transport.mjs';
 import {contains} from './scene.mjs';
@@ -30,7 +32,7 @@ export class Spatial{
     this.boundary();
   }
   boundary(){this.tests=new Map();this.page=chart()}
-  restore(){}
+  restore(){this.page.standing=undefined}
   offer(e,scene,menu,left,plans,options){
     if(!menu.includes(6))return;
     const {grouped,associations}=join(scene,this.prior);
@@ -72,7 +74,19 @@ export class Spatial{
     if(plan.field.offer){
       const {x}=plan.field.offer;
       graph.echo(graph.link('o'+x.t.i,'translation','o'+cell.t.i),[{commonOffsets:receipt.shape}]);
-      ask('arrival',x.t,cell.source,'another receiver or a different destination',n=>arrival(plan.field,n));
+      if(plan.field.limits.selected.includes(x))
+        ask('exhausted',x.t,true,'a support is reusable after the carrier leaves',n=>absent(plan.field.offer,n));
+      const target=plan.field.redirect;
+      if(target)graph.echo(graph.link('o'+cell.t.i,'twin','o'+target.t.i));
+      ask(target?'link':'arrival',x.t,target?.source??cell.source,'another receiver or a different destination',
+        n=>arrival(plan.field,n));
+      for(const [i,r] of plan.field.exchangesHere.entries()){
+        if(!r.control.includes(cell))continue;
+        const group=graph.node('linked/'+i,'population',{size:r.on.length+r.off.length});
+        for(const site of [...r.on,...r.off])graph.link('o'+site.t.i,'member',group);
+        const relation=graph.echo(graph.link(trial,'jointProgress',group));
+        ask('exchange',cell.t,true,relation.alternative,n=>result(r,n));
+      }
       for(const [i,r] of plan.field.obligations.entries()){
         const needed=r.sources.includes(cell);
         const group=graph.node('related/'+i,'population',{count:r.sources.length});

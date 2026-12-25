@@ -4,23 +4,39 @@
 // observation of loss and arrival can license reuse of the movement law.
 import {alignments,orbit,sites} from './site-roles.mjs';
 import {key,at} from './scene.mjs';
-import {assemble,fluents,complete} from './completion.mjs';
+import {departure,continuation,restrict} from './availability.mjs';
+import {learnLink,bindings} from './links.mjs';
+import {exchanges,install,result} from './exchange.mjs';
+import {deliberate} from './inquiry.mjs';
+import {assemble,fluents,complete,transition} from './completion.mjs';
 
 export function mark(x){
   return x.parts.filter(p=>p.color!==x.base).sort((a,b)=>b.size-a.size)[0];
 }
-export const bears=(x,form)=>x?.parts.some(t=>t.form===form);
-export const travel=()=>({laws:new Map(),landmarks:new Map()});
-export const chart=()=>({refuted:new Set(),contradictions:new Set(),visits:new Map(),chosen:new Map()});
+// When the carrier covers another form its silhouette can acquire
+// extra pixels. A missing pixel is not invented from the prediction.
+export function bears(x,form){
+  if(!x)return false;
+  if(x.parts.some(t=>t.form===form))return true;
+  const [size,mask]=form.split('/');
+  if(!mask||size!==x.t.a+'x'+x.t.b)return false;
+  const pixels=mask.split(';');
+  return x.parts.some(q=>{
+    if(q.color===x.base||q.size<=pixels.length||q.size>=2*pixels.length)return false;
+    const full=new Set(q.form.split('/')[1].split(';'));
+    return pixels.every(k=>full.has(k));
+  });
+}
+export const travel=()=>({laws:new Map(),limited:new Map(),relays:new Map(),landmarks:new Map()});
+export const chart=()=>({refuted:new Set(),occluded:new Map(),contradictions:new Set(),visits:new Map(),chosen:new Map()});
 const tag=(form,shape)=>form+'/'+key(shape);
 const choice=(x,y)=>key(x.source)+'>'+key(y.source);
-const related=(a,b)=>a.space.step.join()===b.space.step.join()&&a.space.size.join()===b.space.size.join();
 export function possibilities(memory,area){
   const candidates=new Map();
-  function add(x,list,shape,coverage){
+  function add(x,list,shape,coverage,known){
     const token=mark(x);
     if(!token||!list.length)return;
-    const origin=token.form,code=tag(origin,shape);
+    const origin=known??token.form,code=tag(origin,shape);
     const prior=memory.laws.get(code);
     if((prior?.no??0)>(prior?.yes??0))return;
     const supported=prior?.yes>prior?.no;
@@ -37,7 +53,7 @@ export function possibilities(memory,area){
     const x=origins[0],moves=orbit(belief.shape).map(d=>area.get(at(x.p,d))).filter(Boolean);
     const highlighted=moves.filter(t=>belief.cues.has(t.base));
     const options=highlighted.length?highlighted:moves.filter(t=>t.contrast);
-    if(options.length)add(x,options,belief.shape,options.length/moves.length);
+    if(options.length)add(x,options,belief.shape,options.length/moves.length,belief.origin);
   }
   const all=[...candidates.values()];
   return all.some(t=>t.supported)?all.filter(t=>t.supported):all;
@@ -69,12 +85,17 @@ export function requirements(memory,h,page){
   }
   return attachments;
 }
-function roadmap(memory,page,h,left,settings){
+function construct(memory,page,h,left,settings,unexplained){
   const {area,x,list,shape}=h;
   const entries=new Set(list),pool=fluents(),laws=new Map();
   const obligations=settings.noJoint?[]:requirements(memory,h,page);
   for(const {landmark,sources} of obligations)
     complete(pool,laws,sources.map(t=>t.t.i),landmark.t.i);
+  const exchangesHere=settings.noExchange?[]:
+    exchanges(area,new Set(h.list.map(t=>t.base)),page.contradictions);
+  for(const change of exchangesHere)install(pool,laws,change);
+  const relays=settings.noRedirect?new Map():bindings(memory.relays,page.occluded,h,laws);
+  const limits=settings.noDepletion?{flags:0n,selected:[]}:restrict(memory.limited,page,h,pool,laws,unexplained);
   const candidates=area.cells.filter(t=>t!==x&&t.pattern&&!bears(t,h.origin));
   const goals=candidates.map(t=>({t,at:t.t.i,worth:()=>merit(memory,page,t),charge:(n,r)=>n/(1+left)+r}));
   const cells=new Map(area.cells.map(t=>[t.t.i,t]));
@@ -85,13 +106,46 @@ function roadmap(memory,page,h,left,settings){
     if(s.initial&&page.refuted.has(choice(x,t)))return;
     return {to:t.t.i,t};
   }}));
-  const search=assemble({start:x.t.i,options,laws,goals,remaining:left});
-  const paths=search.paths.map(path=>({steps:path.path.map(c=>c.edge.edge.t),value:path.value,goal:path.goal.t}));
-  return {paths,search,obligations};
+  const search=assemble({start:x.t.i,flags:limits.flags,options,laws,goals,remaining:left});
+  const makeModel=t=>({
+    state:{at:x.t.i,flags:limits.flags,initial:true},
+    advance:(s,to)=>{
+      const v=cells.get(to);
+      if(!v||s.initial&&!entries.has(v))return;
+      // A proposed path is a sequence of commands aimed at spatial
+      // supports. An unexpected arrival can invalidate the next command.
+      if(!options.some(op=>op.edge(s)?.to===to))return;
+      return transition(s,{to},laws)?.state;
+    },
+    visible:s=>s.at,
+    complete:s=>s.at===t.t.i
+  });
+  const unknown=new Set(area.cells.filter(t=>{
+    const form=t===x?(page.standing?.address===key(x.source)&&page.standing.form):t.pattern;
+    return form&&!memory.limited.has(form)&&!memory.landmarks.has(form)&&!laws.has(t.t.i);
+  }));
+  return {search,obligations,exchangesHere,relays,limits,unknown,makeModel};
+}
+function roadmap(memory,page,h,left,settings){
+  const a=construct(memory,page,h,left,settings),models=[a];
+  if(!settings.noDepletion&&!settings.noCaution&&a.unknown.size)
+    models.push(construct(memory,page,h,left,settings,a.unknown));
+  const paths=[],all=models.flatMap(t=>t.search.paths);
+  const search={expanded:models.reduce((n,t)=>n+t.search.expanded,0),cut:models.some(t=>t.search.cut)};
+  for(const goal of new Set(all.map(t=>t.goal.t))){
+    const candidates=all.filter(t=>t.goal.t===goal);
+    const routes=candidates.map(c=>c.path.map(s=>s.edge.edge.to));
+    const pick=deliberate(models.map(t=>t.makeModel(goal)),routes,{remaining:left})[0];
+    if(!pick)continue;
+    const best=candidates[routes.findIndex(r=>JSON.stringify(r)===pick.key)];
+    const tested={models:models.length,agreement:pick.success,legal:pick.valid,distinction:pick.info};
+    paths.push({steps:best.path.map(c=>c.edge.edge.t),value:best.value-.25*(models.length-pick.success),goal,tested});
+  }
+  return {...a,search,paths};
 }
 export function destinations(memory,page,h,left,settings={}){
   const {area,x,list,shape}=h;
-  const {paths:proposals,search,obligations}=roadmap(memory,page,h,left,settings);
+  const {paths:proposals,search,obligations,exchangesHere,relays,limits}=roadmap(memory,page,h,left,settings);
   // A discriminating click is still available when there is as yet no
   // plausible destination. Retain an alternative under each origin.
   for(const t of list)if(!page.refuted.has(choice(x,t)))proposals.push({steps:[t],value:0});
@@ -100,16 +154,18 @@ export function destinations(memory,page,h,left,settings={}){
     const score=h.strength+Number(h.supported)*.4+.25*t.belief.point+.15*x.belief.source+
       p.value-.28*Math.log2(1+visits);
     const route=p.steps.map(a=>a.source),terminal=p.goal&&p.steps.length===1;
-    const receipt={obligations:obligations.map(g=>({target:g.landmark.p,before:g.was,now:g.hue,related:g.sources.map(s=>s.p)})),site:t.p,belief:t.belief,shape,coverage:h.coverage,alternatives:proposals.length,
+    const redirect=relays.get(t);
+    const receipt={fragile:limits.selected.map(v=>v.p),redirect:redirect?.source,linked:exchangesHere.map(v=>({active:v.on.length,inactive:v.off.length,controls:v.control.map(u=>u.p)})),
+      obligations:obligations.map(g=>({target:g.landmark.p,before:g.was,now:g.hue,related:g.sources.map(s=>s.p)})),site:t.p,belief:t.belief,shape,coverage:h.coverage,alternatives:proposals.length,
       origin:x.source,confirmed:!!h.supported,possible:list.map(z=>z.source),target:p.goal?.source};
-    return {command:{d:6,p:t.source},utility:.35+score,terms:[x.t,(p.goal??t).t],
+    return {command:{d:6,p:t.source},tested:p.tested,utility:.35+score,terms:[x.t,(p.goal??t).t],
       relation:p.goal?'contact':'responseTo',expanded:search.expanded,cut:search.cut,route,
-      field:{area,cell:t,receipt,offer:h,terminal,obligations}};
+      field:{area,cell:t,receipt,offer:h,corroborated:!!(p.goal&&memory.landmarks.has(p.goal.pattern)),terminal,obligations,exchangesHere,redirect,limits}};
   });
 }
 export function arrival(field,next){
   const {area,offer:h}=field;
-  const match=sites(next).find(b=>related(area,b)&&b.hit(h.x.source));
+  const match=continuation(area,next);
   if(!match)return;
   const matches=match.cells.filter(t=>bears(t,h.origin));
   if(matches.length===1)return matches[0].source;
@@ -136,6 +192,12 @@ export function revise(memory,page,field,next,credit){
     }
   }
   const didArrive=actual&&key(actual)===key(cell.source);
+  for(const r of field.exchangesHere??[]){
+    if(!r.control.includes(cell))continue;
+    if(result(r,next)===false&&actual&&key(actual)===key(cell.source)){
+      page.contradictions.add(r.id);refused.push(cell.p);
+    }
+  }
   const id=choice(h.x,cell);
   page.chosen.set(id,(page.chosen.get(id)??0)+1);
   if(actual){
@@ -143,5 +205,7 @@ export function revise(memory,page,field,next,credit){
     if(didArrive)page.visits.set(key(actual),1+(page.visits.get(key(actual))??0));
     else if(key(actual)===key(h.x.source))page.refuted.add(id);
   }
-  return {arrived:didArrive??null,refused};
+  const support=departure(memory.limited,page,field,next,actual);
+  const relay=learnLink(memory.relays,page.occluded,field,actual);
+  return {arrived:didArrive??null,refused,relay,support};
 }

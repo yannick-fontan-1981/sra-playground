@@ -6,6 +6,7 @@ import {checkPrior,readings,predict,checkTree} from './induction.mjs';
 import {recordAgreement,bindMatch,correspondences} from './figures.mjs';
 import {assessDisruption,decompose} from './supports.mjs';
 import {checkSites} from './site-roles.mjs';
+import {Prospects} from './prospects.mjs';
 import {Spatial} from './spatial.mjs';
 import {Forecaster} from './forecaster.mjs';
 import {family,vocabulary} from './interaction.mjs';
@@ -14,11 +15,12 @@ import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
   const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?$/.test(cut))throw Error('Unknown ablation');
+  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?$/.test(cut))throw Error('Unknown ablation');
   if(!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward','factoredspace'].includes(name))
     throw Error('Unknown experiment');
-  return {spatial:name==='factoredspace',noBlend:cut.includes('blend'),noJoint:cut.includes('joint'),noWalk:cut.includes('walk'),noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
+  return {noCaution:cut.includes('caution'),noExchange:cut.includes('exchange'),noRedirect:cut.includes('redirect'),noDepletion:cut.includes('depletion'),
+    spatial:name==='factoredspace',noBlend:cut.includes('blend'),noJoint:cut.includes('joint'),noWalk:cut.includes('walk'),noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
     silent:name==='factoredsilent',noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
 }
 export function agent(options,examples=[]){
@@ -44,7 +46,7 @@ export class Reasoner{
     if(options.spatial)this.space=new Spatial(prior);
     this.predictor=new Forecaster(conditions);
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
-    this.memory=new Knowledge();this.credits=new Map();
+    this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
   }
   boundary(){
@@ -53,7 +55,7 @@ export class Reasoner{
     this.history=[];this.alternatives=new Map();this.pending=undefined;this.recover=undefined;
     this.initial=undefined;this.known=undefined;this.cached=undefined;this.stats.scenes++;
   }
-  report(){return {factored:{...this.stats,forecasts:this.predictor.totals,observations:this.predictor.detail}}}
+  report(){return {factored:{...this.stats,prospects:this.prospects.report(),forecasts:this.predictor.totals,observations:this.predictor.detail}}}
   modelReceipt(){return this.last}
   view(rows){return readings(scan(rows),this.models)}
   decide(b){
@@ -122,7 +124,7 @@ export class Reasoner{
     const prior=plan.forecast;
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
-    const question={spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
+    const question={prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
     this.pending={ref,c,s,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
@@ -144,7 +146,7 @@ export class Reasoner{
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
       this.recover=undefined;this.cached=undefined;
       this.space?.restore(p.host);
-      this.last={method:p.host,exact};
+      this.last={method:p.host,exact,prospects:this.prospects.observe(null,ref,false)};
       this.predictor.boundary();
       this.stats.restored+=Number(exact);
       return exact?'restored':'changed';
@@ -192,7 +194,7 @@ export class Reasoner{
       }
       if(o.state==='GAME_OVER')this.recover='the tested branch ended in failure';
     }
-    this.last={observed,effects,...spatial&&{spatial}};
+    this.last={observed,effects,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }
