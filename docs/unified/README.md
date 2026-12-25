@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49w.** 23 jeux du groupe prioritaire vérifiés activement sur trois vues, soit 156 niveaux. Prochain cas CD82, recomposition des peintures.
+**Reprise U49w2.** 23 jeux et 156 niveaux contrôlés sur trois vues. Contre-épreuves d’appuis effectuées, CD82 en qualification.
 
 ## Où s'arrête le programme initial
 
@@ -2374,3 +2374,7 @@ Le [raisonnement BP35](distillation/cases/BP35.json) fournit une distinction ent
 Pour l’approche, la recherche associe une construction au lancement qu’elle doit freiner. Quand la matière se propage, une recherche bornée évalue aussi les interventions à distance qui transforment une voisine en prochain support. Une direction provisoire provient du chemin où les contraintes de dérive sont relâchées. Chaque geste choisi reste testé avec la physique complète connue. Le dernier détour doit conserver l’accès à une série d’inversions, y compris lorsque la destination sort du champ.
 
 L’[épreuve autonome](evidence/U49w-gravity.json.gz) passe de 0/9 en 21 gestes à 9/9 sur trois vues en 354 gestes chacune, répartis en 15, 43, 34, 23, 30, 41, 45, 52 et 71. Les quatre parcours totalisent 1 083 gestes rejoués. Le pilote actif natif consomme 13,89 s de processeur. Il a dirigé 352 commandes et deux reprises, avec 1 162 réponses conformes, une réfutation et une lecture indisponible. Au niveau 2 il teste le contact par deux ouvertures, rencontre l’échec prévu et vérifie le retour à l’état initial par Reset. Au niveau 7 une poursuite hors champ est réfutée par un échec. Undo restitue le dernier état sûr. Seule la dernière transition mortelle est écartée, ce qui préserve les usages valides du préfixe. Les effets de la commande interne 7 et des reprises de l’hôte sont distingués.
+
+## U49w2 · Effet d’une préparation omise
+
+La [contre-épreuve de terrain](evidence/U49w-supports.json.gz) repart des préfixes de l’essai actif. Elle retire un clic puis conserve la commande suivante à l’identique. Les 59 couples de résultats diffèrent. Dans dix situations, l’omission provoque une mort évitée par la préparation. Cinq concernent la construction d’une butée, trois une inversion et deux une propagation. Un autre cas est inverse, lors de l’expérience volontaire du danger. Les 48 autres écarts de terrain ou de pose ne prouvent pas à eux seuls une nécessité pour la victoire. Les 32 commandes internes de rétraction restituent les signatures de départ. Les 150 Undo de l’hôte ramènent aux images, états et crédits attendus. Reproduction par `node scripts/unified/drift-contrasts.mjs docs/unified/evidence/U49w-gravity.json.gz` hors évaluation.
