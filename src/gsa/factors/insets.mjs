@@ -1,6 +1,8 @@
 // A recurring support can bear a smaller drawing. Read it using the
 // largest uniform sampling unit allowed by all its internal boundaries.
 // No colour is designated as foreground, background or marker.
+import {implied} from './regularities.mjs';
+import {inspect} from './autonomy.mjs';
 import {frames} from './lattice.mjs';
 import {by,key,midpoint,contains,period} from './scene.mjs';
 import {orient} from './orbits.mjs';
@@ -180,16 +182,24 @@ function mural(s,grid,story,options){
   });
   return {cells,sites,domain,values,signals,allowed};
 }
+// Explicit examples and inferred regularities end in the same question.
+// Which command changes the still unsatisfied variables, and only those?
+function realization(picture,e,options){
+  const {sites,values,signals,allowed}=picture;
+  const id=JSON.stringify(sites),history=e.records?.get(id)??evidence();
+  const anticipated=proposeInterventions(values,allowed,signals,history,options);
+  if(!anticipated)return;
+  return {id,history,anticipated};
+}
 function proposal(s,grid,e,options){
   const rule=e.transmitted?.association;
   const story=interpret(grid,options,rule);
   if(!story)return;
   const picture=mural(s,grid,story,options);
-  const {sites,values,domain,signals,allowed,cells}=picture;
-  const id=JSON.stringify(sites);
-  const history=e.records?.get(id)??evidence();
-  const anticipated=proposeInterventions(values,allowed,signals,history,options);
-  if(!anticipated)return;
+  const job=realization(picture,e,options);
+  if(!job)return;
+  const {sites,values,domain,allowed,cells}=picture;
+  const {id,history,anticipated}=job;
   const {index,op,scope,path,basis,other,prediction,masks,wrong,alternatives}=anticipated;
   const t=cells[index].t;
   const proof={model:story.model,transferred:!!story.transferred,rows:story.rows,
@@ -198,16 +208,59 @@ function proposal(s,grid,e,options){
     evidence:history.samples.map(t=>t.ref)};
   return {proof,history,id,t,op};
 }
+function inferred(s,menu,issue,e,options){
+  if(issue.stop)return;
+  const {model,sites,allowed}=issue;
+  const values=remaining(s,sites);
+  if(values.some(v=>v==null))return;
+  const signals=sites.map((_,origin)=>({variable:origin,origin,linked:[],sign:''}));
+  const job=realization({sites,values,signals,allowed},e,options);
+  if(!job)return;
+  const {id,history,anticipated}=job;
+  const {index,scope,op,wrong}=anticipated;
+  const t=s.label(midpoint(sites[index]));
+  if(!t?.bounded||scope.length!==1||scope[0]!==index)return;
+  const evidence=history.samples.map(x=>x.ref);
+  const estimate=inspect(e,s,menu,midpoint(sites[index]),remaining)?.requests.find(r=>r.id===id)?.forecast;
+  if(!estimate)return;
+  // A change in the addressed site does not prove that it will
+  // immediately adopt the requested value. Test that separately.
+  const confident=evidence.length>0||estimate.confidence>.5;
+  const prediction=values.slice();
+  prediction[index]=allowed[index][0];
+  const path=wrong;
+  const proof={model,sites,values,allowed,index,scope,prediction,path,wrong,estimate,evidence,
+    provisional:!confident};
+  return {proof,history,id,t,op,issue};
+}
 export function offer(s,menu,options,e,plans){
-  if(!options.interpret||options.noNeighborhood||!menu.includes(6))return;
-  for(const grid of granular(s,options)){
-    const item=proposal(s,grid,e,{...options,noAmount:options.noCardinality});
-    if(!item)continue;
+  if(!menu.includes(6))return;
+  function propose(item,importance){
     const {proof,t}=item;
     const command={d:6,p:midpoint(proof.sites[proof.index])};
     const trials=e.tried.get('6@'+key(command.p))??0;
-    const utility=Math.log2(1+proof.model.included)+.25*Math.log2(1+proof.rows.length)-trials;
+    const utility=importance-trials;
     plans.push({command,utility,terms:[t],relation:'reconciliation',reconcile:item});
+  }
+  if(options.interpret&&!options.noNeighborhood)for(const grid of granular(s,options)){
+    const item=proposal(s,grid,e,{...options,noAmount:options.noCardinality});
+    if(item)propose(item,Math.log2(1+item.proof.model.included)+.25*Math.log2(1+item.proof.rows.length));
+  }
+  if(!options.regular)return;
+  const restored=options.noCarry?undefined:e.transmitted?.regularity;
+  e.implicit??=implied(s,{...options,restored});
+  for(const issue of e.implicit){
+    const item=inferred(s,menu,issue,e,options);
+    if(!item)continue;
+    const {model,estimate,evidence}=item.proof;
+    // The very pixels supporting an explicit example can themselves
+    // fit a second model. A productive prediction made from them is
+    // evidence against treating them as a defect to correct.
+    const locus=midpoint(item.proof.sites[item.proof.index]);
+    const conflict=!options.noPreserve&&plans.some(p=>p.reconcile?.proof.rows?.some(r=>contains(r.reference,locus)));
+    if(conflict&&!evidence.length)continue;
+    const locality=estimate.confidence;
+    propose(item,Math.log2(1+model.chosen.bits)*locality);
   }
 }
 export function remaining(s,sites){
@@ -236,7 +289,12 @@ export function bindIntervention(plan,ask){
 export function reflect(e,p,n,credit,ref){
   const item=p.plan.reconcile;
   if(!item)return;
-  const {proof,op,history,id}=item;
+  const {proof,op,history,id,issue}=item;
+  if(issue&&credit){
+    const closed=proof.wrong.length===1;
+    if(closed)e.transmitted.regularity=ref;
+    return {credited:true,closed};
+  }
   if(credit){
     const {program,direction,domain,included}=proof.model;
     const source=proof.model.source??p.ref;
@@ -245,5 +303,11 @@ export function reflect(e,p,n,credit,ref){
   }
   e.records??=new Map();
   e.records.set(id,history);
-  return learnScope(history,op,proof.index,proof.values,remaining(n,proof.sites),ref);
+  const effect=learnScope(history,op,proof.index,proof.values,remaining(n,proof.sites),ref);
+  if(!issue)return effect;
+  const local=effect&&effect.changed.length===1&&effect.changed[0]===proof.index;
+  const restored=local&&effect.after[0]===proof.prediction[proof.index];
+  // A full restoration without credit refutes sufficiency too.
+  if(!restored||proof.wrong.length===1)issue.stop=ref;
+  return {effect,local:!!local,restored:!!restored,stop:issue.stop??null};
 }
