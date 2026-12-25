@@ -108,3 +108,22 @@ test('withdraw any one group of lessons or its complement without changing the d
   assert.throws(()=>neutral(original,removed('factoredneutralonlymissingatcontext')));
   assert.deepEqual(original,await trainingPacket(base,code));
 });
+
+test('combine distinct lesson groups without leaking their identities or changing the policy',async()=>{
+  const code=read(evidence+'U61-role-priors.json.gz').folds[0].test[0];
+  const original=await trainingPacket('factoredoutcome',code);
+  const empty=await trainingPacket('factoredneutralallatoutcome',code);
+  for(const mode of ['only','except']){
+    const policy='factoredneutral'+mode+'effectsplusrolesplussitesatoutcome';
+    assert.equal(studentPolicy(policy),'factoredoutcome');
+    const packet=await trainingPacket(policy,code);
+    for(const k of Object.keys(original[0])){
+      const inside=['effects','roles','sites'].includes(k);
+      assert.deepEqual(packet[0][k],(inside===(mode==='only')?empty:original)[0][k]);
+    }
+    checkPacket({policy,code,modules,factorModules,memoryDigest:digest(packet)});
+  }
+  for(const k of ['rolesplusroles','sitesplusroles','effectsplusmiss','plusroles'])
+    assert.throws(()=>neutral(original,removed('factoredneutralonly'+k+'atoutcome')));
+  assert.deepEqual(original,await trainingPacket('factoredoutcome',code));
+});

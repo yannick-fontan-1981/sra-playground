@@ -63,21 +63,23 @@ export function studentPolicy(policy){
 }
 function empty(){return {belief:.5,yes:0,no:0}}
 function neutralized(packet,{epoch,pilot}){
-  const single=/^(only|except)([a-z]+)$/.exec(epoch);
-  assert(single||['all','recent','early','means'].includes(epoch));
+  const subset=/^(only|except)([a-z]+)$/.exec(epoch);
+  assert(subset||['all','recent','early','means'].includes(epoch));
   const [given]=packet;
   const keys=[...Object.keys(families),...newer.filter(k=>k!=='transport'||pilot!=='factoredlandmarks')];
   if(['factoredcoupled','factoredoutcome'].includes(pilot))keys.push('coupling');
   if(pilot==='factoredoutcome')keys.push('entry');
   assert.deepEqual(Object.keys(given).sort(),keys.sort());
-  if(single)assert(keys.includes(single[2]),'Unknown lesson group');
+  const names=subset?.[2].split('plus')??[];
+  for(const k of names)assert(keys.includes(k),'Unknown lesson group');
+  assert.deepEqual(names,[...new Set(names)].sort(),'Use distinct groups in alphabetical order');
   function flatten(x){
     if(Number.isFinite(x.belief))return epoch==='means'?{belief:x.belief,yes:x.yes,no:x.no}:empty();
     assert(!Array.isArray(x));
     return Object.fromEntries(Object.entries(x).map(([k,t])=>[k,flatten(t)]));
   }
   const entries=Object.entries(given).map(([k,v])=>{
-    if(single&&((k===single[2])!==(single[1]==='only')))return [k,v];
+    if(subset&&(names.includes(k)!==(subset[1]==='only')))return [k,v];
     const early=Object.hasOwn(families,k);
     if(epoch==='early'&&!early||epoch==='recent'&&early)return [k,v];
     if(k==='discrimination')return [k,[]];
