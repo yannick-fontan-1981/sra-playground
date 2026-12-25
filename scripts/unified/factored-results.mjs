@@ -17,7 +17,7 @@ function summarize(rows){
     }
   }
   const actions=rows.flatMap(t=>t.steps);
-  return {...totals(rows),restored:sum(rows,t=>t.learning.restored),
+  return {...totals(rows),cpuUs:sum(rows,t=>t.cpuUs),restored:sum(rows,t=>t.learning.restored),
     undo:actions.filter(x=>x.action==='undo').length,reset:actions.filter(x=>x.action==='reset').length,
     still:actions.filter(x=>!x.changed).length,
     counters,claims,operations};
@@ -86,12 +86,40 @@ export function contrast(a,b){
     different:changes.filter(t=>t.divergence).length,changes};
 }
 
+
+// Rows are paired before addition. Positive aggregate interaction does not
+// imply either complementarity on a particular task or joint necessity.
+export function interaction(base,onlyA,onlyB,both){
+  const arms=[base,onlyA,onlyB,both];
+  const indices=arms.map(a=>new Map(a.rows.map(t=>[t.code,t])));
+  for(const a of arms){
+    assert.equal(a.manifest.fingerprint,base.manifest.fingerprint);
+    matchSet(a.rows,base.rows.map(t=>t.code));
+  }
+  const delta=values=>values[3]-values[2]-values[1]+values[0];
+  const perGame=base.rows.map(t=>{
+    const rows=indices.map(m=>m.get(t.code));
+    for(const row of rows)for(const key of ['opening','view','levels','seed'])assert.equal(row[key],t[key]);
+    const levels=rows.map(t=>t.won),games=rows.map(t=>Number(t.finished)),actions=rows.map(t=>t.steps.length);
+    const required=Math.max(0,levels[3]-Math.max(...levels.slice(0,3)));
+    const broken=Math.max(0,Math.min(...levels.slice(0,3))-levels[3]);
+    return {code:t.code,levels,games,actions,required,broken,
+      interaction:{levels:delta(levels),games:delta(games),actions:delta(actions)}};
+  });
+  return {order:arms.map(t=>t.manifest.policy),
+    levels:sum(perGame,t=>t.interaction.levels),games:sum(perGame,t=>t.interaction.games),
+    actions:sum(perGame,t=>t.interaction.actions),
+    jointWins:sum(perGame,t=>t.required),jointLosses:sum(perGame,t=>t.broken),perGame};
+}
+
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [out,...folders]=process.argv.slice(2);
   const arms=folders.map(collect);
   assert(arms.length);
   const contrasts=arms.slice(1).map(a=>contrast(arms[0],a));
-  save(out,{arms,contrasts});
+  const factorial=arms.length===4?interaction(...arms):undefined;
+  if(factorial)console.log('interaction',factorial.games,factorial.levels,factorial.actions,'joint',factorial.jointWins,factorial.jointLosses);
+  save(out,{arms,contrasts,factorial});
   for(const {manifest,summary} of arms)console.log(manifest.policy,summary);
   for(const {changes,...rest} of contrasts)console.log(rest);
 }

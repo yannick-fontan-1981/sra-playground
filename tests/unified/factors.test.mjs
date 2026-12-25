@@ -68,3 +68,60 @@ test('neither an instructor nor its related variants can train the recipient',()
   }
   assert.deepEqual(data.folds.flatMap(t=>t.test).sort(),partition.identities.map(t=>t.code).sort());
 });
+import {concepts,context,update,consequence,suitability,vocabulary} from '../../src/gsa/factors/interaction.mjs';
+import {refusal} from '../../src/gsa/factors/effects.mjs';
+import {operationsFor} from '../../scripts/unified/teach-operations.mjs';
+import {trainingPacket} from '../../scripts/unified/panel.mjs';
+
+test('an independent debit does not confirm control or reopen a refused move',()=>{
+  const make=(x,count,gap=false)=>{
+    const rows=picture([[x,6]]);
+    rows[0].fill(9,0,count);
+    if(!gap)rows[6][9]=4;
+    return scan(rows);
+  };
+  const a=make(5,14),b=make(7,13),c=make(7,12);
+  const e=episode();
+  const first=assimilate(e,a,{d:4},b,'r1');
+  assert(first.observation.directed);
+  const actor=b.objects.find(t=>t.color===7);
+  const refusalEvent=assimilate(e,b,{d:4},c,'r2');
+  assert(refusalEvent.observation.peripheral);
+  assert.equal(refusalEvent.signal,false);
+  assert.deepEqual(refusalEvent.refused,[actor.i]);
+  assert.equal(refusal(e,c,{t:actor},actor.p,[9,6]),1);
+  assert.equal(refusal(e,make(7,11,true),{t:actor},actor.p,[9,6]),0);
+  assert.equal(refusal(e,c,{t:actor},actor.p,[5,6]),0);
+});
+
+test('a change at another site and a response at the intended site are distinct',()=>{
+  const a=scan(picture([[4,7],[13,6]])),b=scan(picture([[4,7],[13,4]]));
+  const o=consequence(a,b,{d:6,p:[4,7]});
+  assert(!o.addressed&&o.clear&&!o.directed);
+  const h=context();
+  update(h,consequence(a,a,{d:6,p:[4,7]}));
+  const score=suitability(h,a,[1,2,6]);
+  assert(score.get('point').score<score.get('direction').score);
+  assert.equal(suitability(h,a,[6]).get('point').score,0);
+  const before=concepts(context(),a,[1,2,5,6]);
+  assert.deepEqual(before,concepts(context(),scan(picture([[4,7],[13,6]],[1,2]).reverse()),[3,4,5,6]));
+  assert(vocabulary.length<=30);
+});
+
+test('the two lessons can be subtracted independently without changing the learner',async()=>{
+  const data=read(evidence+'U62-operations.json.gz'),partition=read(evidence+'U28-bank.json.gz');
+  assert.equal(data.mentors,digest(mentors));
+  assert.equal(data.partition,digest(partition.identities));
+  for(const m of mentors){
+    const fold=data.folds.find(t=>t.test.includes(m.code));
+    const split=partition.cohorts.find(t=>t.test.includes(m.code));
+    assert(fold.donors.every(c=>split.train.includes(c)));
+    assert.equal(digest(operationsFor(m.code)),fold.hash);
+    const [both]=await trainingPacket('factored',m.code);
+    assert.deepEqual(both,{roles:priorFor(m.code),methods:fold.methods});
+    assert.deepEqual(await trainingPacket('factoredraw',m.code),[]);
+    assert.deepEqual(await trainingPacket('factoredroles',m.code),[{roles:both.roles}]);
+    assert.deepEqual(await trainingPacket('factoredverbs',m.code),[{methods:both.methods}]);
+    assert.throws(()=>agent(configuration('factored'),[{...both,actions:[]}]));
+  }
+});

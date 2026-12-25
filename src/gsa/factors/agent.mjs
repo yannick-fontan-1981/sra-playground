@@ -2,18 +2,21 @@
 // preset recognizer or fallback decision engine is loaded on this path.
 import {Knowledge} from '../knowledge.mjs';
 import {scan,representation,move,key,unit,at,displacements} from './scene.mjs';
-import {checkPrior,readings,predict} from './induction.mjs';
+import {checkPrior,readings,predict,checkTree} from './induction.mjs';
+import {family,vocabulary} from './interaction.mjs';
 import {add,assimilate,episode,opKey} from './effects.mjs';
 import {propose,pointRole} from './relations.mjs';
 
 export function configuration(name){
-  if(!['factored','factoredraw','factoredreactive','factoredforward'].includes(name))
+  if(!['factored','factoredraw','factoredroles','factoredverbs','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
   return {noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
 }
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
-  return new Reasoner(checkPrior(examples[0]??{}),options);
+  const packet=examples[0]??{};
+  if(Object.keys(packet).some(k=>!['roles','methods'].includes(k)))throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary));
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -27,13 +30,13 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses};
 }
 export class Reasoner{
-  constructor(models,options={}){
-    this.models=models;this.options=options;this.hostControls=true;
+  constructor(models,options={},methods){
+    this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
   }
   boundary(){
-    this.world=episode();this.world.credits=this.credits;
+    this.world=episode();this.world.credits=this.credits;this.world.activity.evidence=this.evidence;
     this.history=[];this.alternatives=new Map();this.pending=undefined;this.recover=undefined;
     this.initial=undefined;this.known=undefined;this.cached=undefined;this.stats.scenes++;
   }
@@ -60,7 +63,7 @@ export class Reasoner{
     const stamp=tag(s);
     if(!this.alternatives.has(stamp))this.alternatives.set(stamp,new Map());
     e.tried=this.alternatives.get(stamp);
-    const plan=propose(e,s,menu,left,this.options);
+    const plan=propose(e,s,menu,left,this.options,this.methods);
     if(!plan||plan.utility<-.8)return;
     const c=plan.command,a=action(c);
     if(!menu.includes(c.d))throw Error('Unlicensed initiative');
@@ -93,10 +96,11 @@ export class Reasoner{
       }
     }
     if(!facts.length)ask('effect',null,true,'no visual consequence',n=>tag(n)!==stamp);
-    const question={relation:plan.relation,alternatives:plan.options,margin:plan.margin,
+    const question={operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
     this.pending={ref,c,s,facts,completed:o.levels_completed,terms:plan.terms,
+      immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
       snapshot:{hash:o.frame_hash,tracks:new Map(e.tracks),ref}};
     this.stats.made++;
     this.stats.operations[plan.relation]=(this.stats.operations[plan.relation]??0)+1;
@@ -131,7 +135,8 @@ export class Reasoner{
     let effects;
     if(credit){
       const last=p.terms.at(-1);
-      if(last)add(this.credits,last.facts);
+      if(last&&p.immediate)add(this.credits,last.facts);
+      add(this.evidence,family(p.c.d));
     }else{
       effects=assimilate(e,p.s,p.c,n,ref);
       this.cached={ref,scene:n};

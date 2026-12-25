@@ -3,6 +3,8 @@
 // Competing covariance hypotheses lose support on disconfirming inputs.
 import {displacements,unit,taxicab,move,locus,at,key} from './scene.mjs';
 
+import {context,consequence,update} from './interaction.mjs';
+
 export const opKey=c=>String(c.d)+(c.p?'@'+key(c.p):'');
 export const localKey=(s,c)=>c.p?'point/'+(locus(s,c.p)?.facts??'absent'):'command/'+c.d;
 export const add=(map,k,by=1)=>map.set(k,by+(map.get(k)??0));
@@ -13,7 +15,7 @@ export function frequent(counts){
   return best;
 }
 const fresh=()=>({moves:0,steps:new Map(),sign:[[0,0],[0,0]],floor:new Map(),causes:new Set(),last:undefined});
-export const episode=()=>({tracks:new Map(),visited:new Map(),tried:new Map(),surfaces:new Map(),
+export const episode=()=>({activity:context(),denied:new Map(),tracks:new Map(),visited:new Map(),tried:new Map(),surfaces:new Map(),
   failures:new Set(),tested:new Map(),credits:new Map(),contact:new Map(),emissions:new Map(),changes:new Map()});
 export function projection(s,c,actor,rate,sign){
   const d=unit[c.d];
@@ -31,6 +33,35 @@ export function aspects(e,s,t){
   const confidence=record?Math.min(1,(record.moves+record.causes.size)/4):observation?.moves?.25:0;
   return {t,rate,sign,confidence,observation,
     score:2*confidence+t.ranks.translated+.25*t.ranks.responded+Math.min(.14,t.area/(s.w*s.h))};
+}
+// A refusal is tied to a local transition. If the addressed surface
+// changes, a prior refusal should not permanently close the route.
+function obstacle(s,t,p,q){
+  return [t.kind,key(p),key(q),s.label(q)?.color].join('/');
+}
+export function refusal(e,s,r,p,q){
+  return e.denied.get(obstacle(s,r.t,p,q))??0;
+}
+function revise(e,s,c,n,fixed,pairs){
+  if(!move(c.d))return [];
+  const refused=[];
+  for(const t of s.objects){
+    const track=e.tracks.get(t.signature);
+    if(!track)continue;
+    const axis=+!!unit[c.d][1],sign=track.sign[axis];
+    const delta=sign[1]>sign[0]?-1:1;
+    const step=frequent(track.steps);
+    const q=at(t.p,unit[c.d],delta*step);
+    const k=obstacle(s,t,t.p,q);
+    const moved=pairs.find(x=>x.old.i===t.i);
+    if(moved){
+      e.denied.delete(obstacle(s,t,t.p,moved.now.p));
+    }else if(fixed.has(t.signature)&&s.label(q)?.color===n.label(q)?.color){
+      add(e.denied,k);
+      refused.push(t.i);
+    }
+  }
+  return refused;
 }
 function motion(e,s,n,c,old,now,d,ref,previous,updated){
   const record=previous.get(old.signature)??(old.copies===1?e.surfaces.get(old.kind):undefined)??fresh();
@@ -55,12 +86,15 @@ function motion(e,s,n,c,old,now,d,ref,previous,updated){
 }
 export function assimilate(e,s,c,n,ref){
   const {pairs,lost,gain,fixed}=displacements(s,n);
+  const refused=revise(e,s,c,n,fixed,pairs);
   const updated=new Map();
   for(const [sig,t] of e.tracks)if(fixed.has(sig))updated.set(sig,t);
   for(const {old,now,d} of pairs)motion(e,s,n,c,old,now,d,ref,e.tracks,updated);
   e.tracks=updated;
   const cue=localKey(s,c);
-  const signal=!!lost.length||!!gain.length;
+  const observation=consequence(s,n,c,{pairs,lost,gain});
+  update(e.activity,observation);
+  const signal=observation.clear;
   const effects=e.emissions.get(cue)??{yes:0,no:0};
   effects[signal?'yes':'no']++;e.emissions.set(cue,effects);
   if(c.p){
@@ -70,7 +104,7 @@ export function assimilate(e,s,c,n,ref){
       if(!signal)e.failures.add(subject.signature);
     }
   }
-  return {shifted:pairs.length,lost:lost.length,appeared:gain.length,signal,
+  return {observation,refused,shifted:pairs.length,lost:lost.length,appeared:gain.length,signal,
     observed:pairs.slice(0,6).map(t=>[t.old.i,...t.d]),reference:ref};
 }
 export function believe(e,s,goal){

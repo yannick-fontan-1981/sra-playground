@@ -21,7 +21,11 @@ export function checkPacket(r){
     assert(!r.landingLoaded);
     const fold=read(evidence+'U61-role-priors.json.gz').folds.find(t=>t.test.includes(r.code));
     assert(fold&&!fold.donors.includes(r.code));
-    const memory=r.policy.endsWith('raw')?[]:[fold.models];
+    const method=read(evidence+'U62-operations.json.gz').folds.find(t=>t.test.includes(r.code));
+    assert(method&&!method.donors.includes(r.code));
+    const memory=r.policy.endsWith('raw')?[]:[{
+      ...!r.policy.endsWith('verbs')&&{roles:fold.models},
+      ...!r.policy.endsWith('roles')&&{methods:method.methods}}];
     assert.equal(r.memoryDigest,digest(memory));
   }
   if(!r.separation)return;
@@ -37,13 +41,13 @@ export function inputs() {
     lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
     'scripts/unified/sources.mjs','scripts/unified/panel.mjs','scripts/unified/restrict.mjs',
     'scripts/unified/registry.mjs','scripts/unified/refit.mjs','scripts/unified/reliability.mjs','scripts/unified/self-training.mjs',
-    'scripts/unified/experience-bank.mjs','scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/unified/teach-relations.mjs',
+    'scripts/unified/experience-bank.mjs','scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/unified/teach-relations.mjs','scripts/unified/teach-operations.mjs',
     'scripts/unified/distill-records.mjs','scripts/unified/harness.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
   for(const p of [evidence+'U56-profiles.json.gz',evidence+'U56-separation.json',evidence+'U56-withdrawals.json',evidence+'U57-gates.json'])
     hashes.push([p,digest(read(p))]);
-  for(const p of [evidence+'U61-role-priors.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
+  for(const p of [evidence+'U61-role-priors.json.gz',evidence+'U62-operations.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
                   evidence+'U59e-register.json',evidence+'U59e-public.json.gz',evidence+'U59h-register.json'])
     if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
@@ -92,7 +96,9 @@ export async function trainingPacket(policy,code) {
   if(/^factored[a-z]*$/.test(name)){
     if(name==='factoredraw')return [];
     const {priorFor}=await import('./teach-relations.mjs');
-    return [priorFor(code)];
+    const {operationsFor}=await import('./teach-operations.mjs');
+    return [{...name!=='factoredverbs'&&{roles:priorFor(code)},
+             ...name!=='factoredroles'&&{methods:operationsFor(code)}}];
   }
   if(treatment(policy))return [];
   if(['circulation','forwardflow','onehop','onewayhop','visibleload','literalflow','elementaryflow','elementaryhop'].includes(name))return [];

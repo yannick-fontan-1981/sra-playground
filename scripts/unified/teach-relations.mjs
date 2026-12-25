@@ -66,8 +66,8 @@ export function prepare(dir,m){
 }
 // Ties receive their expected performance under random permutation.
 // A teacher selecting an object is evidence of behaviour, not of causality.
-export function ranking(tree,{yes,no}){
-  const scores=xs=>xs.map(x=>predict(tree,x));
+export function ranking(tree,{yes,no},vocabulary){
+  const scores=xs=>xs.map(x=>predict(tree,x,undefined,vocabulary));
   const good=scores(yes),rest=scores(no);
   const top=Math.max(...good,...rest);
   const hits=good.filter(v=>v===top).length;

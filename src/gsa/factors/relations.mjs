@@ -2,7 +2,8 @@
 // are independent operations. A stationary site can be a destination,
 // interaction locus and landmark at the same time.
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
-import {aspects,frequent,believe,opKey,localKey} from './effects.mjs';
+import {aspects,frequent,believe,opKey,localKey,refusal} from './effects.mjs';
+import {family,suitability} from './interaction.mjs';
 import {alternatives} from './search.mjs';
 
 export function ground(e,s){
@@ -38,7 +39,7 @@ function translation(e,s,menu,left,bodies){
       let risk=0;
       const state=places.map((p,i)=>{
         const r=bodies[i],x=at(p,unit[d],r.sign[+!!unit[d][1]]*r.rate);
-        const free=opening(s,r,x);
+        const free=refusal(e,s,r,p,x)?0:opening(s,r,x);
         if(!free)return p;
         risk+=1-free;
         return x;
@@ -89,12 +90,17 @@ function directProbes(e,s,menu,ranked){
     let information=0;
     for(const r of candidates){
       const p=at(r.t.p,unit[d],r.sign[+!!unit[d][1]]*r.rate);
-      const potential=opening(s,r,p);
+      const potential=refusal(e,s,r,r.t.p,p)?0:opening(s,r,p);
       const before=e.visited.get(key(p))??0;
       information+=r.score*potential/((1+before)*(r.confidence?1:2));
     }
     const n=e.tested.get(d)??0;
-    return {command:c,utility:.37+.1/(n+1)+Math.min(.57,information/10)-use(e,c),
+    const controlled=candidates.filter(r=>r.confidence);
+    const allRefused=controlled.length&&controlled.every(r=>{
+      const q=at(r.t.p,unit[d],r.sign[+!!unit[d][1]]*r.rate);
+      return refusal(e,s,r,r.t.p,q)>0;
+    });
+    return {command:c,utility:.37+.1/(n+1)+Math.min(.57,information/10)-use(e,c)-(allRefused?.8:0),
       terms:candidates.map(x=>x.t).slice(0,2),relation:'response'};
   });
 }
@@ -103,14 +109,14 @@ function pointProbes(e,s,menu){
   const choices=[];
   for(const t of s.objects){
     const p=t.point,c={d:6,p},past=e.emissions.get(localKey(s,c));
-    const value=t.ranks.addressed+.25*t.ranks.responded+.08*t.ranks.reached;
+    const value=.60+.64*(t.ranks.addressed-.5)+.14*(t.ranks.responded-.5)+.08*(t.ranks.reached-.5);
     const utility=value+.25*(past?(past.yes-past.no)/(1+past.no+past.yes):0)-
       use(e,c)-(e.failures.has(t.signature)?.6:0);
     choices.push({command:c,terms:[t],relation:'responseTo',utility});
   }
   return choices;
 }
-export function propose(e,s,menu,left,options){
+export function propose(e,s,menu,left,options,methods){
   const {ranked,bodies}=ground(e,s);
   const plans=[...directProbes(e,s,menu,ranked),...pointProbes(e,s,menu)];
   const route=!options.noPlan&&translation(e,s,menu,left,bodies);
@@ -119,6 +125,12 @@ export function propose(e,s,menu,left,options){
     const c={d:5},evidence=e.emissions.get(localKey(s,c));
     plans.push({command:c,terms:[],relation:'activation',
       utility:.35+(evidence?.yes?.2:0)-use(e,c)});
+  }
+  const fit=suitability(e.activity,s,menu,methods);
+  for(const plan of plans){
+    const evidence=fit.get(family(plan.command.d));
+    plan.operation=evidence;
+    plan.utility+=evidence.score;
   }
   const sorted=plans.filter(x=>Number.isFinite(x.utility)).sort((a,b)=>b.utility-a.utility);
   if(!sorted.length)return;

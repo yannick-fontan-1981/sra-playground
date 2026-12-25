@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U61a.** L’essai du professeur sur des branches qu’il écarte donne des contre-exemples à la règle « l’image change donc l’objet est contrôlé ». Distinguer les réponses locales, les changements de la scène et les variations périphériques avant de favoriser une catégorie d’action.
+**Reprise U62.** La comparaison factorielle donne 10 niveaux sur 330 au mieux, sans avantage global des deux classements appris. Étudier les lois d’évolution prévues avant chaque action des professeurs et leur réfutation sur d’autres scènes.
 
 ## Où s'arrête le programme initial
 
@@ -2651,3 +2651,29 @@ Reproduction depuis les observations U60 avec `node scripts/unified/teach-relati
 Les [1 148 alternatives](evidence/U49at-branches.json.gz) lancées pendant U49at sont achevées. Le [protocole](../../scripts/unified/echo-contrasts.mjs) expérimente quatre autres actions à chacune des 287 étapes de G50T. Les 1 148 annulations restituent l'image d'origine et le même compteur de niveaux. L'identité de toutes les variables invisibles n'est pas garantie. Le pilote du parcours de référence n'a pas reçu les résultats. Les 1 934 prévisions de son propre parcours concordent. Sur les 7 640 prévisions alternatives, on compte 21 erreurs réparties sur 20 interventions. Les obstacles déplacés sont en cause 20 fois, les répétitions visibles une fois. Tous les écarts suivent une opération d'enregistrement ou d'effacement.
 
 Sur 555 refus de déplacement du mobile, l'image change tout de même 267 fois. Ce contre-exemple justifie de dissocier le changement de l'image, le changement de l'objet supposé contrôlé et la capacité d'anticiper sa position. Le mécanisme spécialisé n'est pas chargé dans le moteur commun. Le fichier des branches n'entre dans aucun des apprentissages U61.
+
+## U62 · Type d'action, destinataire et effet observable
+
+La [même induction](../../src/gsa/factors/induction.mjs) compare les familles de commandes et les objets avec deux vocabulaires. Le [modèle local](../../src/gsa/factors/interaction.mjs) distingue effet central, variation périphérique, déplacement directionnel, réponse à l'endroit visé et coïncidence de plusieurs vecteurs. Les refus sont attachés à une transition locale. Le modèle peut retenter une entrée lorsque son apparence change. Une singularité périphérique peut être un vrai contrôle. La bande marginale est seulement un indice. L'agent n'attribue plus la réussite au dernier objet mentionné lorsque le trajet prévu était plus long que l'action accomplie.
+
+Le [deuxième apprentissage](../../scripts/unified/teach-operations.mjs) utilise les mêmes exclusions U28. Il voit la scène et l'effet de l'action antérieure. Les essais sans choix entre familles sont exclus. [Moyennes par jeu](evidence/U62-operations.json.gz) avec partage des égalités.
+
+| Occasion | Jeux | Décisions | Premier choix | Hasard |
+|---|---:|---:|---:|---:|
+| Ensemble | 29 | 5 812 | 77,91 % | 42,82 % |
+| Début ou reprise | 29 | 199 | 62,47 % | 42,91 % |
+| Maintien | 28 | 4 393 | 93,46 % | 42,61 % |
+| Changement | 27 | 1 220 | 38,99 % | 43,21 % |
+
+Les changements de famille sont mal anticipés. La fréquence de maintien explique une part importante de la moyenne. Aucune connaissance du prochain choix n'est fournie au décideur.
+
+| [50 jeux natifs, même version](evidence/U62-results.json.gz) | Jeux finis | Niveaux | Gestes | CPU pilote | Prévisions confirmées / réfutées / ouvertes |
+|---|---:|---:|---:|---:|---:|
+| Apprentissage local | 0 | 10 | 1 711 | 86,061 s | 1 426 / 901 / 245 |
+| Local et rôles | 0 | 10 | 1 711 | 80,347 s | 1 110 / 952 / 128 |
+| Local et familles d'actions | 0 | 8 | 1 702 | 85,521 s | 1 438 / 901 / 238 |
+| Local et deux apprentissages | 0 | 10 | 1 736 | 81,193 s | 1 103 / 990 / 134 |
+
+Les 6 860 gestes ont été rejoués. Pas de restauration ici. Face à l'apprentissage local seul, le couplage gagne le premier niveau sur HANO et LP85, perd un niveau sur CATR et AS66. GRAV donne 2, 2, 0 et 2. L'interaction de +2 vient entièrement de la compensation d'une interférence. Aucun niveau n'exige encore les deux apprentissages. Les cinq niveaux supplémentaires par rapport au bras appris U61 ne sont donc pas attribuables aux connaissances transférées. La comparaison porte sur le moteur expérimental isolé. Les 330 franchissements des professeurs restent hors score.
+
+Pour reproduire les données, employer `teach-operations.mjs` comme `teach-relations.mjs` puis mesurer avec `panel.mjs` et rejouer les bras `counted-factoredraw`, `counted-factoredroles`, `counted-factoredverbs` et `counted-factored`. Dans cet ordre, `factored-results.mjs` calcule les interactions par jeu et les niveaux nécessitant les deux facteurs.
