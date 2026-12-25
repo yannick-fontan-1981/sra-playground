@@ -4228,3 +4228,27 @@ node scripts/unified/independent-probes.mjs <dossier> audit docs/unified/evidenc
 node scripts/unified/teach-discrimination.mjs <dossier> independent
 node scripts/unified/teach-locality.mjs <dossier> holdout
 ```
+
+### U106d · Distinguer la coopération de deux effets indépendants
+
+Sur les deux jeux ayant progressé, [33 configurations](evidence/U106x-results.json.gz) représentent 6 026 gestes exécutés et rejoués. Le [détail des prévisions](evidence/U106x-all-series.json.gz), les [autres prévisions](evidence/U106x-all-forecasts.json.gz), les [essais](evidence/U106x-trials.json.gz) et les [trajectoires projetées](evidence/U106x-all-plans.json.gz) sont conservés. Ces expériences décomposent un résultat déjà connu.
+
+| Retrait à partir du pilote complet | TR87 | SERI | Gestes cumulés |
+| --- | ---: | ---: | ---: |
+| Aucun | 6 | 6 | 179 |
+| Correspondances | 0 | 6 | 57 |
+| Valeurs absentes | 6 | 0 | 234 |
+| Les deux | 0 | 0 | 112 |
+| Synthèse de prémisses | 4 | 6 | 163 |
+| Composition des correspondances | 3 | 6 | 139 |
+| Inversion | 2 | 6 | 117 |
+| Rythme | 6 | 3 | 246 |
+| Contour | 6 | 3 | 246 |
+| Rythme et contour | 6 | 3 | 246 |
+| Factorisation des valeurs | 6 | 1 | 238 |
+| Mémoire des interventions | 6 | 6 | 201 |
+| Leçon de confiance | 6 | 6 | 179 |
+
+Le premier couple donne une interaction nulle. Les gains sur les deux jeux sont indépendants. Le rythme et le contour se renforcent sur SERI, avec une interaction de 6 − 3 − 3 + 3 = **3 niveaux**. Les couples rythme / factorisation et contour / factorisation redonnent une interaction de trois sur le même jeu. Ces résultats ne s'additionnent pas. Une erreur au premier niveau peut censurer tous les suivants.
+
+Réutiliser les interventions économise 22 gestes dans le modèle complet. Sans composition, ce bénéfice disparaît. L'interaction sur le coût est de −22 gestes. Le retrait de la confiance apprise, du partage des observations symboliques ou des prévisions temporelles laisse ces deux parcours intacts. La présence d'une leçon ou d'un échange dans une trace ne prouve donc pas sa nécessité pour ces victoires.
