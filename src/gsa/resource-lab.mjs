@@ -53,6 +53,8 @@ function slots(m, rows) {
     }
   return slots;
 }
+// Passive raster measurements also used by the general world learner.
+export { slots as inventorySlots, square as inventoryPatch };
 function inHand(m, rows) {
   return m.slots.filter((s) => square(rows, s, m.pitch).some((v) => v !== s.rim && v !== s.off));
 }
