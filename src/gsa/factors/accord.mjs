@@ -2,10 +2,12 @@
 // in another. Learn which local operations affect the variable. A repeated
 // change can refine the hypothesis or refute all its proposed symmetries.
 import {Drift} from './drift.mjs';
-import {readings,extend,traceChange,difference,projectChange,replace} from './variables.mjs';
+import {Transformations} from './substitution.mjs';
+export {Transformations};
+import {readings,extend,difference,projectChange,replace} from './variables.mjs';
 import {key,move,taxicab,contains,at,unit} from './scene.mjs';
 import {carriers,atSite,destination,motif} from './carrier.mjs';
-import {form,changes,shapeChange,sameSlot} from './orbits.mjs';
+import {form,sameSlot} from './orbits.mjs';
 import {centerOf} from './figures.mjs';
 import {candidates,inspect,cues,predicates} from './instruments.mjs';
 import {checkTree,predict} from './induction.mjs';
@@ -19,41 +21,6 @@ const site=(s,t)=>s.all[t.members[0]];
 const same=(x,y)=>x.identity===y.identity&&sameSlot(x,y);
 const identity=t=>form(t);
 const pulse=(v,k)=>v+'|'+k;
-function simplest(ops){
-  const keep=ops.filter(t=>!t.d||!t.palette.length);
-  return keep.length?keep:ops;
-}
-const id=op=>op.d+'/'+op.palette.map(t=>t.join('>')).sort().join(',');
-export class Transformations {
-  memory=new Map();
-  add(key,before,after,ref){
-    let rule=this.memory.get(key);
-    if(!rule){
-      rule={observed:new Map(),samples:0,acquired:0,rejected:0};
-      this.memory.set(key,rule);
-    }
-    traceChange(rule,before,after);
-    const trigger=identity(before),image=identity(after);
-    let choices=rule.observed.get(trigger);
-    if(!choices){choices=new Map();rule.observed.set(trigger,choices)}
-    choices.set(image,after);
-    const given=simplest(changes(before,after));
-    const revealed=new Map(given.map(t=>[id(t),t]));
-    if(!rule.possible)rule.possible=revealed;
-    else for(const op of rule.possible.keys())if(!revealed.has(op))rule.possible.delete(op);
-    rule.samples++;
-    rule.last=ref;
-    return rule;
-  }
-  predict(rule,t){
-    const known=rule.observed.get(identity(t));
-    if(known)return [...known.values()];
-    return [...new Map([...rule.possible.values()].map(op=>{
-      const x=shapeChange(t,op);
-      return [identity(x),x];
-    })).values()];
-  }
-}
 function remember(v,data){
   const current=data.find(x=>same(x,v.target));
   const display=data.find(x=>same(x,v.display));

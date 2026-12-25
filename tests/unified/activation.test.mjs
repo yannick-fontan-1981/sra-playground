@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {Transformations,derive} from '../../src/gsa/factors/substitution.mjs';
+import {single,Condition,Eligibility,predicates,match,uniqueChange,address} from '../../src/gsa/factors/activation.mjs';
+import {shapeChange,form} from '../../src/gsa/factors/orbits.mjs';
+import {encode} from '../../src/gsa/factors/induction.mjs';
+
+const make=tokens=>({tokens,a:3,b:3,mass:tokens.filter(x=>x>=0).length});
+const a=make([3,1,-1,-1,1,-1,1,1,-1]);
+const b=make([3,1,-1,1,-1,1,1,1,1]);
+const map={d:5,palette:[[1,6],[3,9]]};
+const trans=t=>shapeChange(t,map);
+const act=t=>({...t,identity:form(t),p:[4,2],scale:2});
+test('a witnessed edit transfers to a new position, orientation and assignment of colours',()=>{
+  const memory=new Transformations(),law=memory.add('trial',a,b,'first');
+  const prediction=derive(law,trans(a));
+  assert.deepEqual(prediction.values.map(form),[form(trans(b))]);
+  assert.equal(prediction.hypotheses[0].first,'first');
+  const trial=match(law,trans(a));
+  assert.equal(trial.known,undefined);
+  assert.deepEqual(single(trial,form(trans(a))),{mode:'both',result:form(trans(b))});
+  assert.deepEqual(single(match(law,a),form(a)),{mode:'known',result:form(b)});
+  assert.equal(law.samples,1);
+});
+test('a new colour is not guessed, a mirror needs a separate assumption and a stable strict result is not a change',()=>{
+  const memory=new Transformations();
+  const dye=make([3,7,-1,1,-1,1,1,1,1]);
+  assert.equal(derive(memory.add('paint',a,dye,'p'),trans(a)).values.length,0);
+  const mirror=x=>shapeChange(x,{d:2,palette:[]});
+  const rule=memory.add('shape',a,b,'s');
+  assert.equal(derive(rule,mirror(a)).values.length,0);
+  assert.deepEqual(derive(rule,mirror(a),{mirror:true}).values.map(form),[form(mirror(b))]);
+  assert.equal(single({strict:[form(a)]},form(a)),undefined);
+});
+test('a symmetric source cannot force the direction of an asymmetric change',()=>{
+  const ring=make([1,1,1,1,-1,1,1,1,1]);
+  const asym=make([1,1,-1,-1,1,-1,1,1,-1]);
+  const rule=new Transformations().add('response',ring,asym,'cause');
+  const ambiguous=derive(rule,trans(ring));
+  assert.equal(ambiguous.values.length,4);
+  assert.equal(single(match(rule,trans(ring)),form(trans(ring))),undefined);
+});
+test('only uniquely readable slots teach a response and a boundary clears local positions',()=>{
+  const input=act(a),value=act(b),displaced={...value,p:[1,1]};
+  const memory=new Condition(new Transformations());
+  const id=address(input),stable=new Map([[id,[input,value]]]);
+  assert.equal(uniqueChange(stable,input),input);
+  const trials=[{a:input,role:'remote'}];
+  assert.deepEqual(memory.observe(trials,new Map([[address(displaced),[displaced]]]),1),[]);
+  assert.deepEqual(memory.observe(trials,stable,2),[]);
+  assert.equal(memory.memory.memory.size,0);
+  assert.equal(memory.observe(trials,new Map([[id,[value]]]),3).length,1);
+  assert.equal(memory.positions.get(id).yes,1);
+  assert.equal(memory.positions.get(id).no,1);
+  memory.boundary();
+  assert.equal(memory.positions.size,0);
+  assert.equal(memory.memory.memory.get('remote').samples,1);
+});
+test('counterexamples are shared only across the aspects they refute',()=>{
+  const estimate=new Eligibility();
+  const m=encode({point:true,touch:true,dense:true},predicates);
+  const before=estimate.review(m,.72);
+  assert(before.agrees);
+  assert.equal(estimate.tally.size,0);
+  estimate.update(before,false);
+  const alternative=estimate.review(encode({point:true,touch:true},predicates),.72);
+  assert(!alternative.agrees);
+  assert(alternative.accounts.some(t=>!t.neg)&&alternative.accounts.some(t=>t.neg));
+  assert(estimate.review(encode({motion:true},predicates),.72).agrees);
+  estimate.update(estimate.review(m,.72),true);
+  assert(estimate.review(m,.72).agrees);
+});

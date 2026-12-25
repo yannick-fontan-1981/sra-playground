@@ -1,0 +1,76 @@
+// A single relation can have an exact successor, act on an independent
+// attribute, or extend by a change of coordinates. Do not manufacture a
+// palette value if an example has no corresponding source.
+import {form,changes,shapeChange} from './orbits.mjs';
+import {traceChange} from './variables.mjs';
+const minimal=t=>({a:t.a,b:t.b,mass:t.mass,tokens:t.tokens.slice()});
+const unique=a=>[...new Map(a.map(t=>[form(t),t])).values()];
+const rotates=d=>[0,3,5,6].includes(d);
+const uniqueHues=t=>[...new Set(t.tokens.filter(x=>x>=0))];
+export function register(rule,before,after,ref){
+  const sources=rule.examples??=new Map();
+  const k=form(before)+'>'+form(after);
+  if(!sources.has(k))sources.set(k,{before:minimal(before),after:minimal(after),first:ref});
+  sources.get(k).last=ref;
+}
+export function substitute(rule,t,{rotate=true,mirror=false,recolor=true}={}){
+  const hypotheses=[];
+  if(!rule.examples)return hypotheses;
+  const x=form(t);
+  for(const {before,after,first,last} of rule.examples.values()){
+    if(form(before)===x)continue;
+    const map=changes(before,t);
+    if(!map.length)continue;
+    const original=uniqueHues(before);
+    for(const op of map){
+      if(!recolor&&op.palette.length||!rotate&&op.d||!mirror&&!rotates(op.d))continue;
+      if(op.palette.length&&after.tokens.some(k=>k>=0&&!original.includes(k)))continue;
+      const image=shapeChange(after,op);
+      if(form(image)===x)continue;
+      hypotheses.push({image,first,last,op});
+    }
+  }
+  return hypotheses;
+}
+// Set-valued predictions preserve disagreements. Only singleton predictions
+// may be treated as determined in a continuation.
+export function derive(rule,t,options){
+  const hypotheses=substitute(rule,t,options);
+  return {values:unique(hypotheses.map(x=>x.image)),hypotheses};
+}
+function simplest(ops){
+  const keep=ops.filter(t=>!t.d||!t.palette.length);
+  return keep.length?keep:ops;
+}
+const id=op=>op.d+'/'+op.palette.map(t=>t.join('>')).sort().join(',');
+export class Transformations {
+  memory=new Map();
+  add(key,before,after,ref){
+    let rule=this.memory.get(key);
+    if(!rule){
+      rule={observed:new Map(),samples:0,acquired:0,rejected:0};
+      this.memory.set(key,rule);
+    }
+    traceChange(rule,before,after);
+    register(rule,before,after,ref);
+    const trigger=form(before),image=form(after);
+    let choices=rule.observed.get(trigger);
+    if(!choices){choices=new Map();rule.observed.set(trigger,choices)}
+    choices.set(image,after);
+    const given=simplest(changes(before,after));
+    const revealed=new Map(given.map(t=>[id(t),t]));
+    if(!rule.possible)rule.possible=revealed;
+    else for(const op of rule.possible.keys())if(!revealed.has(op))rule.possible.delete(op);
+    rule.samples++;
+    rule.last=ref;
+    return rule;
+  }
+  predict(rule,t){
+    const known=rule.observed.get(form(t));
+    if(known)return [...known.values()];
+    return [...new Map([...rule.possible.values()].map(op=>{
+      const x=shapeChange(t,op);
+      return [form(x),x];
+    })).values()];
+  }
+}
