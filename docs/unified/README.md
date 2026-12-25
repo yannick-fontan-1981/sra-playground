@@ -4005,3 +4005,30 @@ Les [deux bras de même version](evidence/U101-base-results.json.gz) sur `f59841
 | Attentes confirmées, réfutées, indécidables | 35 567, 12 246, 3 827 | 35 839, 12 336, 3 876 |
 
 Les [affectations vérifiées](evidence/U101-base-assignments.json.gz) de cette passe concernent uniquement HOLE. La vérification croisée des [exemples](evidence/U101-base-examples.json.gz), des [plans de déplacement](evidence/U101-base-plans.json.gz) et des [prévisions](evidence/U101-base-forecasts.json.gz) complète la mesure. La totalité du gain provient des jeux de démonstration.
+
+### U104a · Distinguer deux gestes avant de connaître leur effet
+
+La plupart des prévisions conditionnelles de U101 réunissent les gestes de même nature dans une seule statistique. Une inférence par exemples peut encore la corriger. Sur les 4 642 comparaisons actives de même type de U103, le prévisionniste donne toutefois deux distributions identiques 4 468 fois. Ce diagnostic concerne le calcul de ses 28 conséquences observables. Le planificateur et les autres modules gardent leurs propres distinctions.
+
+**Distillation.** Le [même apprentissage](../../scripts/unified/teach-discrimination.mjs) sert aux 28 conséquences. Quand deux interventions sur un même écran donnent des réponses opposées à une question, la réponse positive est comparée à la réponse négative. La sélection du professeur n'entre pas dans ce choix de signe. Les votes ne voient que l'expérience antérieure au geste. Les observations d'essai n'alimentent jamais cette expérience. Le calcul de U64 estime ensuite, sur les seuls donneurs, le poids de quelques questions communes.
+
+- Avec quelle commande cet effet s'est-il produit ?
+- Quel type d'objet était impliqué et avec quelle commande ?
+- L'effet se répète-t-il dans les mêmes circonstances, en particulier au même endroit ?
+
+La [leçon](evidence/U104-weights.json.gz) contient trois ou quatre coefficients entiers par partition. Elle [révise](../../src/gsa/factors/discrimination.mjs) une probabilité initiale en proportion de son incertitude. L'absence d'indice laisse la prévision intacte. La [comparaison hors ligne](../../scripts/unified/forecast-appraisal.mjs) conserve aussi des contrôles plus complexes pour tester l'utilité d'indices d'apparence et de contexte.
+
+| Paires aux deux effets visibles | Paires | Questions à réponses opposées | Classement initial | Après distillation |
+|---|---:|---:|---:|---:|
+| Même type de geste | 4 642 | 25 046 | 50,24 % | 76,19 % |
+| Clics | 2 139 | 11 889 | 50,16 % | 79,94 % |
+| Directions | 2 503 | 13 157 | 50,31 % | 72,81 % |
+| Nombre de pixels modifiés identique | 1 265 | 1 723 | 50,06 % | 68,02 % |
+| Geste suivant tenté trop tôt | 2 639 | 14 040 | 50,26 % | 76,35 % |
+| Geste précédent répété | 2 003 | 11 006 | 50,20 % | 75,98 % |
+
+Le nombre de paires dont au moins une prévision diffère passe de 174 à 3 913. La moyenne par jeu des classements atteint 67,45 %. L'erreur quadratique moyenne passe de 0,14147 à 0,12840 sur toutes les questions applicables, y compris celles dont la réponse est commune aux deux gestes.
+
+**Limite de la décision.** Un autre arbre cherche à retrouver le choix du professeur à partir des conséquences. Pour une conséquence incertaine, il approxime la probabilité de sa présence exclusive à partir des deux probabilités marginales. Avec les nouveaux poids il retrouve ce choix à 57,02 %, ou 54,47 % par jeu. Un contrôle faisant intervenir la situation du geste atteint 97,75 % contre une répétition mais 40,56 % face au geste suivant. Ce grand écart révèle la fragilité de ce contrôle. Seuls les poids de prévision physique sont candidats au pilote. Le [protocole supplémentaire](../../scripts/unified/independent-probes.mjs) tire une autre commande sans consulter la suite du professeur. Pour un clic, il privilégie les autres objets de même description.
+
+[Archive des mesures, contrôles et retraits](evidence/U104-discrimination.json.gz). `node scripts/unified/teach-discrimination.mjs --show` refait les apprentissages, recalcule les scores et contrôle le paquet transmis.
