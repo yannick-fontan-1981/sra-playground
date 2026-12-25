@@ -2867,3 +2867,23 @@ Le départ d'une forme mobile révèle une surface possible. [La reconstruction 
 | Confiance sur les déplacements | 6 | 6 |
 
 L'interaction sur le nombre de niveaux consécutifs depuis le premier vaut +3 sur CAVA et +6 sur PORT. Elle inclut les portes d'accès aux niveaux suivants. Elle ne permet pas d'attribuer neuf victoires indépendantes à une synergie. Les dix transformations perceptives conservent les deux résolutions. Sans la confiance sur les déplacements, PORT s'arrête après deux niveaux sur `anti` et cinq sur `combined`. Ces variantes ont servi au développement. Les 11 395 gestes des 19 essais sont vérifiés en rejeu. Les deux jeux restent des cas étudiés. Le transfert à d'autres jeux et le remplacement du moteur historique restent ouverts.
+
+### U72 — Quels lieux les démonstrations rendent-elles plausibles ?
+
+[L'extraction](../../scripts/unified/teach-purposes.mjs) examine les 330 niveaux de 50 professeurs. Une position peut provenir d'un réseau visible ou d'une surface dégagée par un mouvement. On distingue la visite intermédiaire, le contact final et l'activation sur place. Pour un mouvement terminal sans image d'arrivée dans le même niveau, on projette un seul pas si le porteur reste unique. La dernière position peut être fortuite. Les témoins révèlent 367 grilles adressables et 153 surfaces de déplacement. Cinq jeux n'offrent aucune de ces lectures. Les masques comparent 30 propriétés dans la scène antérieure. Les positions et les séquences restent hors du paquet transmis.
+
+[Estimation sur les groupes U28 retirés](evidence/U72-purposes.json.gz). Chaque jeu pèse le même poids dans les moyennes, avec partage des ex æquo. La visite est mesurable dans 40 jeux, avec 26,15 % de premiers choix corrects contre 24,25 % au hasard. Pour le contact final, 30 jeux, 10,52 % contre 5,76 %. Parmi les seules marques distinctives, 22 jeux, 18,44 % contre 12,27 %. L'activation sur place atteint 2,36 % contre 2,34 % sur six jeux. Cette dernière hypothèse reste à l'étude et ne vote pas.
+
+L'[avis](../../src/gsa/factors/purposes.mjs) exige deux estimations favorables, visite et fin, avec une influence maximale de 0,02 sur l'utilité. Ce plafond empirique sert à départager des choix proches. Un autre changement retire une obligation de complétude lorsqu'après déplacement le compteur ne donne pas la valeur prévue. Sur ESCT et COLM il reste une réfutation par jeu au lieu de huit au total. Les 21 observations positives de PORT et les correspondances spatiales sont conservées.
+
+[Comparaison native à code commun](evidence/U72-results.json.gz). Les deux bras gardent la révision du compteur. Sans l'avis, 2 jeux et 51 niveaux pour 8 393 gestes. Avec, **4 jeux et 60 niveaux sur 931, 8 617 gestes, 594,784 s de CPU pilote, 44 annulations restaurées, aucune réinitialisation**. Les 27 trajectoires modifiées apportent trois niveaux sur chacun de GLOB, RLAI et CONN, sans recul en niveaux. Les deux derniers sont hors des 50 démonstrateurs. Sur ces 50, l'élève termine trois jeux et passe de 28 à **31 niveaux sur 330**. Les prévisions focales du panel donnent 6 493 confirmations, 5 063 réfutations et 1 857 résultats indécidables.
+
+[Contrôles, prévisions et 29 023 gestes rejoués](evidence/U72-plans.json.gz). Les sept jeux de développement sont RLAI, GLOB, TICT, AMZE, ETAG, ESCT et COLM. L'avis brut sans consensus ni plafond donne 9 niveaux contre 10 sans avis et 16 avec le vote borné. Le retrait de la seule révision ne change pas ces 16 niveaux. Plusieurs variantes de pondération ont été essayées sur ces jeux. Sur le panel, 616 votes non nuls sont retenus dans 43 jeux. Les 2 637 plans donnent 237 confirmations, 1 031 réfutations et 1 369 divergences. Aucun plan de victoire n'est enregistré dans les trois jeux en progrès. GLOB coûte 259 gestes, contre 14 chez le professeur. Le dernier geste de ses six victoires est un clic, alors que le professeur emploie une activation. Il reste à vérifier le rôle causal des préparations et à prédire les succès avant l'exécution.
+
+| Dix vues par jeu | Niveaux sans avis | Avec avis | Résolutions sans avis | Avec avis |
+| --- | ---: | ---: | ---: | ---: |
+| GLOB | 23 | 29 | 1 | 3 |
+| RLAI | 37 | 48 | 3 | 7 |
+| CONN | 7 | 22 | 0 | 0 |
+
+Une régression sur les 30 essais transformés, CONN en réflexion verticale de 2 à 0. Les transformations de GLOB qui progressent préservent toutes deux l'orientation. Le développement se poursuit sur le chemin expérimental `factoredpurpose`. La robustesse et les résultats du moteur historique restent des critères de remplacement.

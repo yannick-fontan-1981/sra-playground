@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {scan,key} from '../../src/gsa/factors/scene.mjs';
 import {tiles,inner,frameByDeparture} from '../../src/gsa/factors/tiling.mjs';
 import {learnSpace,orient,pursuit,lit,expectedCount} from '../../src/gsa/factors/passages.mjs';
+import {Spatial} from '../../src/gsa/factors/spatial.mjs';
 import {bindings} from '../../src/gsa/factors/links.mjs';
 import {fluents,complete,transition,siteId} from '../../src/gsa/factors/completion.mjs';
 
@@ -78,4 +79,20 @@ test('a blocked outlet invalidates only the corresponding direction',()=>{
   assert.equal(transition({at:0,flags:0n},{to:u.id},laws).state.at,w.id);
   const grid=[[2,2,2],[2,8,2],[2,2,2]];
   assert.equal(inner(grid).vector,undefined);
+});
+test('a contradicted counter loses its constraint independently of the spatial correspondence',()=>{
+  const scene=pos=>scan(board(5,2,pos));
+  const previous=scene([1,2]),current=scene([2,2]);
+  const trace=learnSpace(previous,current,{d:4});
+  const menu=[1,2,3,4],offer=orient(trace,current,menu);
+  const cell=offer.reading.open[0];
+  const redirect=bindings(new Map(),new Map(),offer,new Map()).get(cell);
+  const memory=new Spatial();
+  const proposal={cell,offer,redirect};
+  assert.equal(memory.reconsider(proposal,current),undefined);
+  assert.deepEqual(memory.reconsider(proposal,scene(redirect.p)),{count:2,read:0});
+  const updated=orient(trace,current,menu);
+  assert.equal(updated.reading.open.length,0);
+  assert.equal(updated.reading.related.length,2);
+  assert.equal(updated.reading.targets.length,1);
 });

@@ -27,12 +27,23 @@ export function audit(row,decisions){
     assert(!verdict.has(v.id));
     verdict.set(v.id,{...v,index:i});
   }
-  const attempts=[],opened=[],events=[];
+  const attempts=[],opened=[],events=[],revisions=[];
+  const opinions={read:0,used:0,immediateCredit:0,opposed:0};
   for(const [i,d] of decisions.entries()){
     const s=steps[i],q=d.modeling?.question,p=q?.prospect;
     if(!i||s.level!==steps[i-1].level)
       opened.push({at:i,level:s.level,won:s.level<=won});
     opened.at(-1).length=i+1-opened.at(-1).at;
+    const correction=d.modelReceipt?.spatial?.revision;
+    if(correction)revisions.push({at:i,level:s.level,...correction});
+    if(q?.purpose){
+      opinions.read++;
+      if(q.purpose.gain){
+        opinions.used++;
+        if(q.purpose.gain<0)opinions.opposed++;
+        if(s.level<=won&&steps[i+1]?.level!==s.level)opinions.immediateCredit++;
+      }
+    }
     if(!p)continue;
     assert.equal(q.steps.length,p.length);
     const check=compare(steps,won,i,q.steps);
@@ -59,7 +70,7 @@ export function audit(row,decisions){
   }
   assert.equal(verdict.size,0);
   assert.deepEqual(counts,row.learning.prospects);
-  return {counts,opened,events,attestation:digest(attempts)};
+  return {counts,opened,events,...opinions.read&&{opinions},...revisions.length&&{revisions},attestation:digest(attempts)};
 }
 export function inspectPlans(folder){
   const group=collect(folder);

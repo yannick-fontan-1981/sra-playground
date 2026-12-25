@@ -5,6 +5,7 @@ import {scan,representation,move,key,unit,at,displacements} from './scene.mjs';
 import {checkPrior,readings,predict,checkTree} from './induction.mjs';
 import {recordAgreement,bindMatch,correspondences} from './figures.mjs';
 import {assessDisruption,decompose} from './supports.mjs';
+import {checkPurposes} from './purposes.mjs';
 import {checkSites} from './site-roles.mjs';
 import {Prospects} from './prospects.mjs';
 import {Spatial} from './spatial.mjs';
@@ -15,19 +16,21 @@ import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
   const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?$/.test(cut))throw Error('Unknown ablation');
+  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?$/.test(cut))throw Error('Unknown ablation');
   if(!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
-       'factoredsilent','factoredreactive','factoredforward','factoredspace'].includes(name))
+       'factoredsilent','factoredreactive','factoredforward','factoredspace','factoredpurpose'].includes(name))
     throw Error('Unknown experiment');
   return {noExposure:cut.includes('exposure'),noReliability:cut.includes('reliability'),noAxes:cut.includes('axes'),noCaution:cut.includes('caution'),noExchange:cut.includes('exchange'),noRedirect:cut.includes('redirect'),noDepletion:cut.includes('depletion'),
-    spatial:name==='factoredspace',noBlend:cut.includes('blend'),noJoint:cut.includes('joint'),noWalk:cut.includes('walk'),noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
+    spatial:['factoredspace','factoredpurpose'].includes(name),
+    purpose:name==='factoredpurpose',noConsensus:cut.includes('consensus'),noRevision:cut.includes('revision'),noSupport:cut.includes('support'),
+    noBlend:cut.includes('blend'),noJoint:cut.includes('joint'),noWalk:cut.includes('walk'),noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
     silent:name==='factoredsilent',noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
 }
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
   const packet=examples[0]??{};
-  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites'].includes(k)))throw Error('Unexpected lesson');
-  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites);
+  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes'].includes(k)))throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes);
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -41,9 +44,10 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior){
+  constructor(models,options={},methods,conditions,prior,purposes){
     if(prior)checkSites(prior);
-    if(options.spatial)this.space=new Spatial(prior);
+    if(purposes)checkPurposes(purposes);
+    if(options.spatial)this.space=new Spatial(prior,purposes,options);
     this.predictor=new Forecaster(conditions);
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
@@ -124,7 +128,7 @@ export class Reasoner{
     const prior=plan.forecast;
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
-    const question={prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
+    const question={purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
     this.pending={ref,c,s,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,

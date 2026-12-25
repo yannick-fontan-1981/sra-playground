@@ -3,6 +3,7 @@
 // interaction locus and landmark at the same time.
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
 import {aspects,frequent,believe,opKey,localKey,refusal} from './effects.mjs';
+import {weight} from './purposes.mjs';
 import {family,suitability} from './interaction.mjs';
 import {centerOf,discrepancies} from './figures.mjs';
 import {motionModels} from './supports.mjs';
@@ -33,7 +34,7 @@ function opening(s,r,p){
   if(k.bounded&&k.scale<=r.rate*2)return .85;
   return .5;
 }
-function translation(e,s,menu,left,bodies,agreements,options){
+function translation(e,s,menu,left,bodies,agreements,options,space){
   if(!bodies.length||!menu.some(move))return;
   const subjects=new Set(bodies.map(r=>r.t.i));
   const differences=options.noForms?[]:discrepancies(s);
@@ -68,12 +69,15 @@ function translation(e,s,menu,left,bodies,agreements,options){
       const visits=e.visited.get(k)??0;
       const unfinished=differences.some(({target:v,display:u})=>
         [v,u].some(x=>x.members.includes(t.i)||contains(t.bbox,x.p)||taxicab(t.p,x.p)<.5*a.rate));
-      const importance=believe(e,s,t)-(unfinished?.75:0)+Math.min(.15,.05*t.encloses.length)-
+      const advice=space?.probe;
+      const rank=advice?.step===a.rate&&advice.actor.kind===a.t.kind?advice.role?.(site):undefined;
+      const gain=weight(rank,visits,options.noConsensus);
+      const importance=gain+believe(e,s,t)-(unfinished?.75:0)+Math.min(.15,.05*t.encloses.length)-
         .18*Math.log2(1+t.copies)-.5*Math.min(2,visits);
-      if(!target.has(k)||target.get(k).importance<importance)target.set(k,{t,site,importance});
+      if(!target.has(k)||target.get(k).importance<importance)target.set(k,{t,site,importance,purpose:rank&&{...rank,gain}});
     }
-    for(const {t,site,importance} of target.values()){
-      goals.push({relation:'contact',body:i,actors:[a.t,t],site,
+    for(const {t,site,importance,purpose} of target.values()){
+      goals.push({relation:'contact',purpose,body:i,actors:[a.t,t],site,
         holds:p=>p[i][0]===site[0]&&p[i][1]===site[1],worth:()=>importance,charge:fee});
     }
   }
@@ -104,7 +108,7 @@ function translation(e,s,menu,left,bodies,agreements,options){
   if(!preferred)return;
   const {pick,route,value}=preferred;
   return {command:route.path[0].command,utility:.86+value,
-    agreement:route.goal.link,relation:route.goal.relation,terms:route.goal.actors,
+    purpose:route.goal.purpose,agreement:route.goal.link,relation:route.goal.relation,terms:route.goal.actors,
     projection:route.path[0].edge.state,route:pick.path,
     tested:{models:models.length,agreement:pick.success,legal:pick.valid,distinction:pick.info},
     alternatives:searches[0].paths.length,expanded:searches.reduce((n,r)=>n+r.expanded,0),
@@ -146,7 +150,7 @@ function pointProbes(e,s,menu){
 export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],space){
   const {ranked,bodies}=ground(e,s);
   const plans=[...directProbes(e,s,menu,ranked),...pointProbes(e,s,menu)];
-  const route=!options.noPlan&&translation(e,s,menu,left,bodies,agreements,options);
+  const route=!options.noPlan&&translation(e,s,menu,left,bodies,agreements,options,space);
   if(route)plans.push(route);
   if(menu.includes(5)){
     const c={d:5},evidence=e.emissions.get(localKey(s,c));

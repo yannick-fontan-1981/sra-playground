@@ -58,7 +58,7 @@ export function orient(trace,scene,menu,options={}){
   const prior=new Set(scene.kinds.get(actor.kind).map(t=>t.signature));
   const targets=area.cells.filter(t=>trace.targets.has(key(t.source))&&!t.occupied);
   const related=area.cells.filter(t=>trace.obligations.has(key(t.source))&&!t.occupied);
-  const open=related.filter(t=>!trace.visits.has(key(t.source)));
+  const open=trace.refuted?[]:related.filter(t=>!trace.visits.has(key(t.source)));
   const actions=menu.filter(move).map(d=>({d,offset:unit[d]}));
   const list=actions.map(a=>area.get(at(x.p,a.offset))).filter(Boolean);
   if(!targets.length||!list.length)return;

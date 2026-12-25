@@ -1,6 +1,7 @@
 // Consequences in a common reference frame. The evidence for directing a
 // question at a location is distinct from evidence of a useful answer.
 import {learnSpace,orient,pursuit,lit,expectedCount} from './passages.mjs';
+import {groundAfter,counsel,weight} from './purposes.mjs';
 import {absent} from './availability.mjs';
 import {result} from './exchange.mjs';
 import {sites,evaluate} from './site-roles.mjs';
@@ -27,13 +28,14 @@ function join(scene,prior){
   return {grouped,associations};
 }
 export class Spatial{
-  constructor(prior){
+  constructor(prior,purposes,options={}){
+    this.purposes=purposes;this.options=options;
     this.prior=prior;this.memory=travel();
     this.good=0;this.bad=0;
     this.boundary();
   }
-  boundary(){this.tests=new Map();this.page=chart();this.hint=undefined;this.triedSpaces=new Set()}
-  restore(){this.page.standing=undefined;this.hint=undefined;this.triedSpaces.clear()}
+  boundary(){this.tests=new Map();this.page=chart();this.hint=undefined;this.triedSpaces=new Set();this.probe=undefined;this.surveys=new Set()}
+  restore(){this.page.standing=undefined;this.hint=undefined;this.triedSpaces.clear();this.probe=undefined;this.surveys.clear()}
   offer(e,scene,menu,left,plans,options){
     if(this.hint&&!options.noWalk&&!options.noPlan&&!options.noAxes){
       const h=orient(this.hint,scene,menu,options);
@@ -53,12 +55,22 @@ export class Spatial{
         }
       }
     }
+    const opinions=new Map();
     const trust=(1+this.good)/(1+this.good+this.bad);
     for(const plan of plans){
       if(!plan.command.p||plan.field)continue;
       const found=associations.get(plan.terms[0].i);
       if(!found||!contains(found.cell.t.bbox,plan.command.p))continue;
       const {area,cell}=found,b=cell.belief;
+      if(this.purposes){
+        if(!opinions.has(area))opinions.set(area,counsel(area,scene,this.purposes));
+        const reading=opinions.get(area)(plan.command.p);
+        if(reading){
+          const gain=weight(reading,this.tests.get(cell.mask)?.miss,this.options.noConsensus);
+          plan.purpose={...reading,gain};
+          plan.utility+=gain;
+        }
+      }
       if(this.prior){
         const feedback=this.tests.get(cell.mask);
         // Use a prior on attention, discount it after seeing contrary
@@ -89,7 +101,7 @@ export class Spatial{
       ask(target?'link':'arrival',x.t,target?.source??cell.source,'another receiver or a different destination',
         n=>arrival(plan.field,n));
       const {reading}=plan.field.offer;
-      if(reading&&reading.trace.obligations.has(key(cell.source))){
+      if(reading&&!reading.trace.refuted&&reading.trace.obligations.has(key(cell.source))){
         ask('distinct-contacts',cell.t,expectedCount(plan.field.offer,cell,target),
           'the display measures a different property, or only one site responds',n=>lit(reading.trace,n));
       }
@@ -122,6 +134,17 @@ export class Spatial{
         n=>!still(cell,plan.field.scene,n));
     }
   }
+  reconsider(field,n){
+    const {offer,cell,redirect}=field;
+    const {trace}=offer.reading;
+    if(trace.refuted||!trace.obligations.has(key(cell.source)))return;
+    const measured=arrival(field,n);
+    if(!measured||key(measured)===key(offer.x.source))return;
+    const count=expectedCount(offer,cell,redirect);
+    if(count===lit(trace,n))return;
+    // A counter reading can be false while the movement law survives.
+    return trace.refuted={count,read:lit(trace,n)};
+  }
   learn(p,n,credit,ref){
     const field=p.plan.field;
     if(this.hint&&!credit){
@@ -136,11 +159,22 @@ export class Spatial{
         this.hint=learnSpace(p.s,n,p.c);
       }
     }
+    if(this.options.purpose&&!credit&&!this.options.noSupport){
+      if(!this.probe&&!this.surveys.has(p.c.d)&&p.c.d>=1&&p.c.d<=4){
+        this.surveys.add(p.c.d);
+        const seen=groundAfter(n,p.s,p.c.d);
+        if(seen)this.probe={actor:seen.actor,step:seen.step,area:seen.area,
+          role:this.purposes&&counsel(seen.area,n,this.purposes)};
+      }
+      if(this.probe&&!n.kinds.has(this.probe.actor.kind))this.probe=undefined;
+    }
+    const revision=field?.offer?.reading&&!credit&&this.options.purpose&&!this.options.noRevision?
+      this.reconsider(field,n):undefined;
     if(!field)return;
     const spatial=field.offer&&revise(this.memory,this.page,field,n,credit);
     if(credit)return spatial;
     const {cell,receipt}=field;
-    if(field.offer?.reading)return spatial;
+    if(field.offer?.reading)return revision?{...spatial,revision}:spatial;
     const changed=!still(cell,p.s,n);
     const trials=this.tests.get(cell.mask)??{hit:0,miss:0};
     trials[changed?'hit':'miss']++;this.tests.set(cell.mask,trials);

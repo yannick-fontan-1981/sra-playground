@@ -14,10 +14,11 @@ export function environment() {
   for (const k of Object.keys(process.env)) if (/^(HID_|GSA_|.*_CONTROL$)/.test(k)) delete process.env[k];
 }
 const student=policy=>policy.replace(/^counted-/,'').split('without')[0];
-const lesson=policy=>student(policy)==='factoredspace'&&!policy.includes('bare');
+const seek=policy=>student(policy)==='factoredpurpose'&&!policy.includes('priors');
+const lesson=policy=>['factoredspace','factoredpurpose'].includes(student(policy))&&!policy.includes('bare');
 function rulesFor(policy,teacher,images){
   const name=student(policy);
-  if(['factoredraw','factoredlocal','factoredspace','factoredroles','factoredverbs'].includes(name))return {};
+  if(['factoredraw','factoredlocal','factoredspace','factoredpurpose','factoredroles','factoredverbs'].includes(name))return {};
   return {conditions:name==='factoredteach'?[teacher]:name==='factoredbroad'?[images]:[teacher,images]};
 }
 export function checkPacket(r){
@@ -35,10 +36,13 @@ export function checkPacket(r){
     const base=student(r.policy);
     const space=lesson(r.policy)&&read(evidence+'U68-sites.json.gz').folds.find(t=>t.test.includes(r.code));
     if(lesson(r.policy))assert(space&&!space.donors.includes(r.code)&&digest(space.models)===space.hash);
+    const roles=seek(r.policy)&&read(evidence+'U72-purposes.json.gz').folds.find(t=>t.test.includes(r.code));
+    if(seek(r.policy))assert(roles&&!roles.donors.includes(r.code)&&digest(roles.models)===roles.hash);
     const memory=base.endsWith('raw')?[]:[{
       ...!base.endsWith('verbs')&&{roles:fold.models},
       ...!base.endsWith('roles')&&{methods:method.methods},
       ...space&&{sites:space.models},
+      ...roles&&{purposes:roles.models},
       ...rulesFor(r.policy,rules.rules,rules.controls.broad)}];
     assert.equal(r.memoryDigest,digest(memory));
   }
@@ -56,14 +60,14 @@ export function inputs() {
     'scripts/unified/sources.mjs','scripts/unified/panel.mjs','scripts/unified/restrict.mjs',
     'scripts/unified/registry.mjs','scripts/unified/refit.mjs','scripts/unified/reliability.mjs','scripts/unified/self-training.mjs',
     'scripts/unified/experience-bank.mjs','scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/unified/teach-relations.mjs','scripts/unified/teach-operations.mjs',
-    'scripts/unified/teach-forecasts.mjs','scripts/unified/teach-conditions.mjs','scripts/unified/teach-sites.mjs',
+    'scripts/unified/teach-forecasts.mjs','scripts/unified/teach-conditions.mjs','scripts/unified/teach-sites.mjs','scripts/unified/teach-purposes.mjs',
     'scripts/unified/distill-records.mjs','scripts/unified/harness.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
   for(const p of [evidence+'U56-profiles.json.gz',evidence+'U56-separation.json',evidence+'U56-withdrawals.json',evidence+'U57-gates.json'])
     hashes.push([p,digest(read(p))]);
   for(const p of [evidence+'U61-role-priors.json.gz',evidence+'U62-operations.json.gz',
-                  evidence+'U63-grounding.json.gz',evidence+'U64-conditions.json.gz',evidence+'U68-sites.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
+                  evidence+'U63-grounding.json.gz',evidence+'U64-conditions.json.gz',evidence+'U68-sites.json.gz',evidence+'U72-purposes.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
                   evidence+'U59e-register.json',evidence+'U59e-public.json.gz',evidence+'U59h-register.json'])
     if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
@@ -115,10 +119,12 @@ export async function trainingPacket(policy,code) {
     const {priorFor}=await import('./teach-relations.mjs');
     const {operationsFor}=await import('./teach-operations.mjs');
     const {sitesFor}=await import('./teach-sites.mjs');
+    const {purposesFor}=await import('./teach-purposes.mjs');
     const {conditionsFor}=await import('./teach-conditions.mjs');
     return [{...base!=='factoredverbs'&&{roles:priorFor(code)},
              ...base!=='factoredroles'&&{methods:operationsFor(code)},
              ...lesson(name)&&{sites:sitesFor(code)},
+             ...seek(name)&&{purposes:purposesFor(code)},
              ...rulesFor(name,conditionsFor(code),conditionsFor(code,'broad'))}];
   }
   if(treatment(policy))return [];
