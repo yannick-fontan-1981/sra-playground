@@ -4679,3 +4679,27 @@ Les deux premiers retraits reproduisent intégralement les gestes de U111. Sans 
 Le [contrôle](../../scripts/unified/coupling-results.mjs) exige un rejeu physique complet de chaque condition. Pour toute proposition de déplacement relatif retenue, il relit une seconde fois les images concernées. Il retrouve le contact antérieur ou le franchissement dont provient le souvenir, vérifie les marques et le chemin de décision de l'arbre, reconstitue chaque position simulée par l'équation annoncée et confronte la première à la réponse publique suivante. Un changement de niveau peut masquer la dernière position. Dans ce cas, seul le franchissement est vérifié.
 
 Le contrôle compare également le trajet proposé aux actions réellement exécutées jusqu'au franchissement. Une décision interrompue, une restauration et dix prévisions successives de la même victoire ne font jamais dix victoires. Les [contre-exemples](../../tests/unified/couplings.test.mjs) incluent une position finale inventée, une commande incompatible et une justification située dans le futur. Cette procédure contrôle les équations, les signes visibles et les résultats annoncés. Elle ne démontre pas que tous les chemins contrefactuels auraient été acceptés par le monde.
+
+### U113b · Reprendre un trajet, différer une dépense, constater un résultat
+
+Les 27 conditions à `d6c2ca340` réunissent 15 479 gestes vérifiés sur deux jeux de développement apparentés. Les cellules donnent les niveaux de LS19 puis de LS20. A désigne la nouvelle simulation de la suite du plan, B le report d'une dépense et C la reconnaissance du résultat attendu en cas d'échec de la prévision causale. La dernière ligne ajoute l'interdiction de consommer la dernière unité.
+
+| Modification | [Native](evidence/U113x-native-results.json.gz) | [Transposition](evidence/U113x-transpose-results.json.gz) | [Rotation et palette](evidence/U113x-combined-results.json.gz) |
+|---|---:|---:|---:|
+| Aucune | 8 + 7 | 3 + 1 | 3 + 1 |
+| A | 8 + 7 | 8 + 1 | 7 + 1 |
+| B | 8 + 7 | 3 + 6 | 3 + 6 |
+| C | 8 + 7 | 3 + 1 | 3 + 1 |
+| A et B | 8 + 7 | 8 + 6 | 7 + 6 |
+| A et C | 8 + 7 | 8 + 1 | 7 + 1 |
+| B et C | 8 + 7 | 3 + 7 | 3 + 7 |
+| A, B et C | 8 + 7 | 8 + 7 | 7 + 7 |
+| A, B et C avec interdiction | 8 + 1 | 8 + 1 | 7 + 7 |
+
+Sur les deux présentations modifiées, B et C ont une interaction de +1 niveau sur LS20, nécessaire à son achèvement. A apporte indépendamment cinq et quatre niveaux sur LS19. Les contrôles des [références transposées](evidence/U113x-transpose-continuation.json.gz) et [tournées](evidence/U113x-combined-continuation.json.gz) retrouvent dans chaque cas une observation conditionnelle et dix décisions ultérieures vérifiées, dont la dernière. Aucune preuve n'est attribuée à une loi de contact non observée. L'interdiction rigide perd six niveaux sur LS20 en vue [native](evidence/U113x-native-continuation.json.gz) et en transposition.
+
+### U113c et U114d · Ce qui change sur le panel natif
+
+La [comparaison U112 et U113](evidence/U113-base-results.json.gz) et celle de [U113 et U114](evidence/U114-base-results.json.gz) comprennent chacune 19 636 commandes vérifiées. Les quatre exécutions donnent 16 jeux, 144 niveaux sur 931, 9 818 gestes, 85 annulations et six remises à zéro. Les temps processeur cumulés par condition sont respectivement de 1 302, 1 284, 1 281 et 1 293 secondes, arrondis à la seconde. Les machines exécutent d'autres essais en parallèle.
+
+Seul le parcours de LS20 change dans la première comparaison. Sur l'ensemble du panel, U113 réévalue 508 suites, avec 8 971 projections de plus et quatre suites [retenues](evidence/U113-full-continuation.json.gz). Aucune attribution conditionnelle de résultat ne contribue aux trajets natifs. Dans la deuxième comparaison, toutes les trajectoires se reproduisent. Le contrôle de la redistribution pour [U113](evidence/U113-base-distribution.json.gz) puis [U114](evidence/U114-base-distribution.json.gz) conserve 148 prévisions confirmées sur 267 observables. L'amélioration de U114b sur une famille générée ne se retrouve donc pas dans les victoires de ce panel.
