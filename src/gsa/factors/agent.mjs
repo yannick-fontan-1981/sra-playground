@@ -34,7 +34,11 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {conforms:checkpoint.conforms&&!cut.includes('accord'),
+  return {recruit:checkpoint.composition&&!cut.includes('structure'),
+    noNovel:cut.includes('novel'),noSubstitute:cut.includes('transport'),noGuide:cut.includes('guide'),
+    noWidth:cut.includes('width'),noEstimate:cut.includes('estimate'),
+    noCourse:cut.includes('course'),noConserve:cut.includes('retain'),noRim:cut.includes('rim'),
+    conforms:checkpoint.conforms&&!cut.includes('accord'),
     noAmount:cut.includes('amount'),noMargin:cut.includes('margin'),
     noVariants:cut.includes('variants'),isolateProperties:cut.includes('property'),
     noCarryLaw:cut.includes('law'),noDrift:cut.includes('drift'),

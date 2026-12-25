@@ -29,6 +29,7 @@ export function verify(row,decisions){
   const paths=[],teaching=[],learned=new Set();
   const events={landing:tally(),recharge:tally(),change:tally(),steady:tally(),entry:tally(),expense:tally()};
   let inherited=0,renewed=0,votes=0;
+  const composition={guided:0,continuations:0,methods:{},unknown:0};
   for(const [i,d]of decisions.entries()){
     const {level}=steps[i],t=d.modelReceipt?.accord;
     const credit=level<=won&&steps[i+1]?.level!==level;
@@ -49,6 +50,44 @@ export function verify(row,decisions){
         for(const item of group){
           assert(Number.isInteger(item.after)&&item.after>previous&&item.after<=length);
           previous=item.after;
+        }
+      }
+      if(r.guided)composition.guided++;
+      if(r.continuation!=null){
+        assert.equal(seen.get(r.continuation),i-1);
+        const past=decisions[i-1].modeling.question;
+        assert.equal(past.calculation.id,r.id);
+        assert.equal(past.calculation.want,r.want);
+        assert.equal(past.steps[1],q.steps[0]);
+        composition.continuations++;
+      }
+      for(const step of contacts){
+        if(!step.method)continue;
+        assert(['seen','substitution','analogy','symmetry','test'].includes(step.method));
+        assert(['paint','orient','rewrite'].includes(step.role));
+        if(step.assumed){
+          assert.equal(step.method,'test');
+          assert.equal(step.ref,undefined);
+        }else{
+          assert(seen.get(step.ref)<i);
+          assert.equal(laws.get(step.law),step.ref);
+        }
+        if(step.method==='analogy'){
+          assert(step.related?.length);
+          for(const ref of step.related){
+            const j=seen.get(ref);
+            assert(j<i);
+            assert(decisions[j].modelReceipt?.accord?.learned?.some(u=>u.law===step.law));
+          }
+        }
+        if(step.method==='test'){
+          assert.equal(step.effect.length,0);
+          assert(r.unresolved);
+        }else assert.equal(step.effect.length,1);
+        if(step.after===1){
+          const h=composition.methods[step.method]??=tally();
+          record(h,fact(d,'transformation'));
+          if(step.assumed)composition.unknown++;
         }
       }
       for(const push of travel){
@@ -107,14 +146,19 @@ export function verify(row,decisions){
   const best=new Map();
   for(const p of paths)if(!p.exploratory&&p.status==='verified'&&!best.has(p.level))best.set(p.level,p);
   return {code:row.code,hash:row.hash,won,events,paths,teaching,laws:learned.size,
-    established:established.size,inherited,renewed,votes,best:[...best.values()]};
+    established:established.size,inherited,renewed,votes,composition,best:[...best.values()]};
 }
 export function totals(rows){
   const used=rows.filter(r=>Object.values(r.events.steady).some(Boolean)||Object.values(r.events.change).some(Boolean));
   const best=rows.flatMap(r=>r.best),paths=rows.flatMap(r=>r.paths);
   const outcomes=Object.fromEntries(Object.keys(rows[0].events).map(k=>[k,
     Object.fromEntries(Object.keys(tally()).map(v=>[v,sum(rows,r=>r.events[k][v])]))]));
-  return {learning:rows.filter(r=>r.laws).length,laws:sum(rows,r=>r.laws),credited:sum(rows,r=>r.established),
+  const counts=rows.map(r=>r.composition).filter(Boolean);
+  const methods=[...new Set(counts.flatMap(t=>Object.keys(t.methods)))];
+  const composition={guided:sum(counts,t=>t.guided),continuations:sum(counts,t=>t.continuations),
+    unknown:sum(counts,t=>t.unknown),methods:Object.fromEntries(methods.map(m=>[m,
+      Object.fromEntries(Object.keys(tally()).map(k=>[k,sum(counts,t=>t.methods[m]?.[k]??0)]))]))};
+  return {...counts.length&&{composition},learning:rows.filter(r=>r.laws).length,laws:sum(rows,r=>r.laws),credited:sum(rows,r=>r.established),
     used:used.map(r=>r.code),inherited:sum(rows,r=>r.inherited),renewed:sum(rows,r=>r.renewed),votes:sum(rows,r=>r.votes),
     outcomes,paths:paths.length,diverged:paths.filter(p=>p.status==='diverged').length,
     exploratory:paths.filter(p=>p.exploratory).length,verified:best.length,

@@ -62,7 +62,7 @@ export function motif(parts){
     tokens.push(palette.get(tone));
   }
   if(a*b===1||tokens.every(t=>t===tokens[0]))return;
-  return {structure:form({a,b,tokens}),a,b,tones:palette.size};
+  return {structure:form({a,b,tokens}),a,b,tones:palette.size,hollow:tokens.includes(-1)};
 }
 export function atSite(s,group,p){
   const {w,h,rate,floor,parts}=group;

@@ -51,13 +51,16 @@ export function cues(s,v,c,sites){
 }
 // Inspect the candidate by its own observable slot. If two figures
 // superpose, do not count an edit while the initial figure is still there.
-export function inspect(n,visible=figures(n)){
+export function inspect(n,visible=figures(n),conserve=false){
   const seen=by(visible,t=>key(t.p));
   return ({display:a,target:b})=>{
     const slot=seen.get(key(a.p))?.filter(t=>sameSlot(t,a));
     const stable=seen.get(key(b.p))?.some(t=>t.identity===b.identity&&sameSlot(t,b));
     if(!stable||!slot?.length||slot.some(t=>t.identity===a.identity))return;
-    const edited=slot.find(t=>t.identity===b.identity)??slot.find(t=>changes(a,t).length)??slot[0];
+    const count=t=>t.palette.split(',').length;
+    const retained=conserve?slot.filter(t=>count(a)===count(t)):[];
+    const subjects=retained.length?retained:slot;
+    const edited=slot.find(t=>t.identity===b.identity)??subjects.find(t=>changes(a,t).length)??subjects[0];
     return {after:edited,was:a,ops:changes(a,edited),acquired:edited.identity===b.identity};
   };
 }

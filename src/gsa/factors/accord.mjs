@@ -1,9 +1,9 @@
 // A variable is observed in one location and compared with a requirement
 // in another. Learn which local operations affect the variable. A repeated
 // change can refine the hypothesis or refute all its proposed symmetries.
-import {Drift} from './drift.mjs';
-import {Transformations} from './substitution.mjs';
+import {Transformations,deriveNext,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
+import {Drift} from './drift.mjs';
 import {readings,extend,difference,projectChange,replace} from './variables.mjs';
 import {key,move,taxicab,contains,at,unit} from './scene.mjs';
 import {carriers,atSite,destination,motif} from './carrier.mjs';
@@ -52,13 +52,23 @@ function tokenAt(catalog,s,g,p){
   if(token&&visible)catalog.set(name,{visible,token});
   return token;
 }
-function profile(v,s){
+function surround(s,t){
+  const [x,y,u,b]=t.bbox;
+  const rim=[[x-1,t.p[1]],[u+1,t.p[1]],[t.p[0],y-1],[t.p[0],b+1]];
+  const margin=rim.map(p=>s.label(p));
+  const bounded=margin.filter(z=>z?.bounded);
+  if(bounded.length<2)return;
+  const common=bounded.filter(x=>bounded.filter(t=>t.color===x.color).length>2);
+  return common[0]?.color;
+}
+function profile(v,s,retain){
   const scale=Math.sign(v.display.scale-v.target.scale);
   const edge=t=>Math.min(t.bbox[0],t.bbox[1],s.w-1-t.bbox[2],s.h-1-t.bbox[3]);
   const side=Math.sign(edge(v.display)-edge(v.target));
   const scope=t=>s.objects.some(u=>u.bounded&&!t.members.includes(u.i)&&
     contains(u.bbox,[t.bbox[0],t.bbox[1]])&&contains(u.bbox,[t.bbox[2],t.bbox[3]]));
-  return {scale,side,area:v.display.a*v.display.b,hues:v.display.palette.split(',').length,
+  const h=retain?surround(s,v.display):undefined,other=retain?surround(s,v.target):undefined;
+  return {shared:h!=null&&other===h,surround:other,scale,side,area:v.display.a*v.display.b,hues:v.display.palette.split(',').length,
     framed:scope(v.target),supported:scope(v.display),targetHues:v.target.palette.split(',').length};
 }
 function evidence(history,current){
@@ -66,7 +76,8 @@ function evidence(history,current){
   return history.reduce((v,h)=>v+compatibility(h,current),0)/history.length;
 }
 function compatibility(old,current){
-  return -3*Number(old.framed!==current.framed)-Number(old.supported!==current.supported)-
+  const continuity=old.surround==null?0:old.surround===current.surround?1:-1;
+  return 2*continuity-2*Number(old.shared!==current.shared)-3*Number(old.framed!==current.framed)-Number(old.supported!==current.supported)-
     Number(old.targetHues!==current.targetHues)-2*Number(old.area!==current.area)-2*Number(old.hues!==current.hues)+
     Number(old.side===current.side)+.1*Math.sign(current.area-old.area)+Number(current.scale===old.scale)-
     Number(old.side!==current.side)-Number(old.scale!==current.scale);
@@ -98,6 +109,7 @@ export class Accord{
   drift=new Drift();
   constructor(options={},ranker){
     this.options=options;
+    this.retain=options.recruit&&!options.noRim;
     this.ranker=ranker&&checkTree(ranker,predicates);
     this.boundary();
   }
@@ -110,17 +122,17 @@ export class Accord{
     if(!this.options.noAmount)this.quantity=new Quantity();
     this.rejected=new Set();this.depots=new Map();
     this.catalog=new Map();this.held=new Map();this.shapes=new Map();this.anchors=new Map();this.reached=new Map();
-    this.denied=new Set();this.offers=undefined;
+    this.previous=undefined;this.denied=new Set();this.offers=undefined;
   }
   restore(){
-    this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.offers=undefined;
+    this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;
   }
   prepare(s,bodies){
     const groups=carriers(bodies,this.shapes);
     let pairs=candidates(s);
     if(this.certified.size){
       if(!this.options.noVariants)pairs=extend(s,pairs,this.held);
-      const affinity=v=>Math.max(...[...this.certified.values()].map(h=>evidence(h,profile(v,s))))-
+      const affinity=v=>Math.max(...[...this.certified.values()].map(h=>evidence(h,profile(v,s,this.retain))))-
         (v.uncertain ? .25 : 0)+.5*Number(this.held.has(address(v)));
       const top=Math.max(...pairs.map(affinity));
       pairs=pairs.filter(v=>affinity(v)>=top||this.held.has(address(v)));
@@ -134,7 +146,7 @@ export class Accord{
     if(!list.length||!this.laws.memory.size||!groups.length||!menu.some(move))return;
     const satisfied=list.filter(v=>v.alike&&this.reached.has(address(v)));
     const objectives=satisfied.length?satisfied:list;
-    const proposals=[];
+    const proposals=[],projected=new Map();
     for(const [law,rule]of this.laws.memory){
       if(!law.startsWith('contact/')||rule.mode==='paint')continue;
       const prior=this.certified.has(law);
@@ -143,7 +155,7 @@ export class Accord{
         if(!prior&&!this.held.has(address(v)))continue;
         for(const group of groups){
           const cells=possibilities(s,group,law,v,this.anchors,this.catalog,this.laws,this.options);
-          if(![...cells.values()].some(x=>x.item===law))continue;
+          if(![...cells.values()].some(x=>x.item===law)&&!(prior&&this.options.recruit))continue;
           for(const [x,t] of cells)if(this.denied.has(t.item+'@'+x))cells.delete(x);
           if(!cells.size)continue;
           const reading=this.quantity?.current;
@@ -158,10 +170,17 @@ export class Accord{
               if(refills.size>=8)break;
             }
           }
-          const best=compose(this.laws,s,e,v,law,rule,cells,group,bodies,menu,left,this.options,
+          // Rival explanations can ask the identical question. Simulate
+          // it once, but keep the source and weight of each argument.
+          const shared=this.options.recruit&&!this.options.isolateProperties;
+          const claim=shared&&list.indexOf(v)+'/'+group.i;
+          const simulate=()=>compose(this.laws,s,e,v,law,rule,cells,group,bodies,menu,left,this.options,
             refills.size?reading:undefined,refills);
-          if(!best)continue;
-          if(prior)best.utility+=.45+evidence(this.certified.get(law),profile(v,s))*.2;
+          if(shared&&!projected.has(claim))projected.set(claim,simulate());
+          const raw=shared?projected.get(claim):simulate();
+          if(!raw)continue;
+          const best={...raw,calculation:{...raw.calculation,law,ref:rule.last}};
+          if(prior)best.utility+=.45+evidence(this.certified.get(law),profile(v,s,this.retain))*.2;
           if(v.uncertain)best.utility-=.07;
           if(satisfied.length)best.utility+=.6;
           best.calculation.beneficiary=prior;
@@ -187,6 +206,11 @@ export class Accord{
         const votes=proposals.reduce((n,t)=>n+Math.sign(m.score-t.calculation.comparison.score),0);
         m.contribution=.15*votes/proposals.length;
         plan.utility+=m.contribution;
+      }
+      const past=this.previous;
+      if(past?.id===plan.calculation.id&&past.target===plan.calculation.want&&past.next===plan.command.d){
+        plan.utility+=.2;
+        plan.calculation.continuation=past.ref;
       }
       plans.push(plan);
     }
@@ -216,7 +240,7 @@ export class Accord{
           taxicab(at(g.center,unit[c.d],g.rate*g.sign[+!!unit[c.d][1]]),q)<=g.rate/2);
         if(near){
           const saved=this.certified.get(evidence.law)??[];
-          saved.push(profile(v,s));
+          saved.push(profile(v,s,this.retain));
           this.certified.set(evidence.law,saved);
           granted.push(evidence.ref);
         }
@@ -226,7 +250,7 @@ export class Accord{
     }
     const push=this.options.noDrift?[]:this.drift.observe(s,groups,c,event,ref);
     const causes=localStimulus(s,c,groups,event,this.catalog);
-    const affected=inspect(n,readings(n)),learned=[];
+    const affected=inspect(n,readings(n),this.options.recruit&&!this.options.noConserve),learned=[];
     const carried=new Set();
     for(const v of list){
       const x=affected(v);
@@ -257,6 +281,13 @@ export class Accord{
       learned.push({id:k,law,ref,op:[...rule.possible.keys()],agrees:x.acquired,from:x.was.identity,to:x.after.identity});
     }
     const forecast=p.plan.calculation;
+    this.previous=undefined;
+    if(this.options.recruit&&!this.options.noCourse&&forecast&&p.plan.route?.length>1){
+      const p1=destination(p.plan.group,event.delta);
+      const ok=p1&&key(p1)===key(forecast.next);
+      if(ok&&figureAt(n,p.plan.slot).some(t=>forecast.expected.includes(identity(t))))
+        this.previous={ref,id:forecast.id,next:p.plan.route[1],target:forecast.want};
+    }
     if(forecast?.contact){
       const result=learned.find(x=>x.law===forecast.contact&&x.id===forecast.id);
       if(!result&&causes.length===0){
@@ -275,9 +306,25 @@ export class Accord{
 }
 
 
+function recruit(cells,v,choices){
+  const occupied=new Set([...cells.values()].map(t=>t.role));
+  const span=choices.filter(t=>t.itemToken&&Math.min(t.itemToken.a,t.itemToken.b)>1);
+  for(const t of span){
+    if(t.role)continue;
+    const token=t.itemToken;
+    if(!token.hollow)continue;
+    const wantsRewrite=!congruent(v.display,v.target);
+    if(wantsRewrite&&!occupied.has('rewrite'))t.role='rewrite';
+    else if(!occupied.has('orient')&&!sameGeometry(v.display,v.target))t.role='orient';
+    else continue;
+    cells.set(key(t.p),t);
+  }
+  for(const t of cells.values())t.complement=[...cells.values()].some(m=>m.role==='orient');
+}
+
 function possibilities(s,group,law,v,anchors,catalog,memory,options){
   const shift=difference(v.display,v.target);
-  const cells=new Map(),seen=new Set();
+  const cells=new Map(),seen=new Set(),novel=[];
   const add=(p,local)=>{
     if(seen.has(key(p)))return;
     seen.add(key(p));
@@ -285,6 +332,17 @@ function possibilities(s,group,law,v,anchors,catalog,memory,options){
     if(!token)return;
     const item=pulse('contact/'+kind(v,{p,scale:group.rate}),token.structure);
     const operator=memory.memory.get(item);
+    if(options.recruit){
+      if(options.isolateProperties&&item!==law)return;
+      if(kind(v,{p,scale:group.rate})!=='remote')return;
+      const colors=token.objects?.map(x=>x.color)??[];
+      const paint=shift&&shift.every(t=>colors.includes(t));
+      const role=inferRole(operator)??(paint?'paint':undefined);
+      const slot={item,p,local:!!local,operator,role,itemToken:token};
+      if(role)cells.set(key(p),slot);
+      else novel.push(slot);
+      return;
+    }
     if(item!==law){
       if(options.isolateProperties)return;
       if(!shift||operator&&operator.mode!=='paint')return;
@@ -301,7 +359,53 @@ function possibilities(s,group,law,v,anchors,catalog,memory,options){
     if(!delta.some(Boolean))continue;
     add(at(center,delta,rate));
   }
+  if(options.recruit)recruit(cells,v,options.noNovel?[]:novel);
   return cells;
+}
+// Solve a relaxed problem before spending the search budget on physical
+// details. Include every symbolic prerequisite and ignore walls, stores
+// and interruptions. Repetition of the same point may require a return.
+function guide(start,tools,step,wanted,goal,pose,rate){
+  const queue=[start],known=new Map([[identity(start),0]]),links=new Map(),limit=64;
+  for(const x of queue){
+    if(queue.length>=limit)break;
+    const id=identity(x);
+    if(id===wanted)continue;
+    const list=[];
+    for(const t of tools){
+      const z=step(t,x);
+      if(!z?.x)continue;
+      const next=identity(z.x);
+      if(!known.has(next)){known.set(next,queue.length);queue.push(z.x)}
+      list.push({p:t.p,to:next,later:Infinity});
+    }
+    links.set(id,list);
+  }
+  const dist=(u,v)=>taxicab(u,v)/rate;
+  function remaining(p,id){
+    if(id===wanted)return dist(p,goal);
+    const use=links.get(id);
+    if(!use?.length)return Infinity;
+    let n=Infinity;
+    for(const t of use){
+      if(t.later>=n)continue;
+      const route=dist(p,t.p)||2;
+      n=Math.min(n,t.later+route);
+    }
+    return n;
+  }
+  for(let iter=0;iter<queue.length;iter++){
+    let change=false;
+    for(const choices of links.values())for(const q of choices){
+      const n=remaining(q.p,q.to);
+      if(n<q.later){q.later=n;change=true}
+    }
+    if(!change)break;
+  }
+  return t=>{
+    const value=t.x?remaining(pose(t.p),identity(t.x)):0;
+    return Number.isFinite(value)?value:0;
+  };
 }
 function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budget,refills){
   const goal=centerOf(s,v.target),want=identity(v.target);
@@ -311,31 +415,56 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
   const keyOf=({p,x,used,rushed})=>Number(rushed)+'#'+key(pose(p))+'#'+(x?identity(x):'?')+'#'+used;
   const drift=e.accord.drift.projector(s,group);
   const model=motionModels(e,s,bodies,options)[0];
-  const advance=(state,d)=>{
-    if(!state.x&&!budget||state.amount===0)return;
-    const edge=model.project(state.p,d);
+  const transitions=new Map(),moves=new Map();
+  const step=(marker,x)=>{
+    const id=marker.item+';'+identity(x);
+    if(!transitions.has(id))transitions.set(id,deriveNext(memory,marker,x,v.target,options));
+    return transitions.get(id);
+  };
+  const project=(places,d)=>{
+    const id=places.map(key).join(";")+'/'+d;
+    if(moves.has(id))return moves.get(id);
+    const result=simulate(places,d);
+    moves.set(id,result);
+    return result;
+  };
+  const simulate=(places,d)=>{
+    const edge=model.project(places,d);
     if(!edge||!group.consistent(edge.state))return;
     let p=pose(edge.state);
-    if(key(p)===key(pose(state.p)))return;
+    if(key(p)===key(pose(places)))return;
     const push=drift(p);
     if(push){
       for(const i of group.members)edge.state[i]=at(edge.state[i],[push.to[0]-p[0],push.to[1]-p[1]]);
       p=push.to;
     }
+    return {edge,p,push};
+  };
+  const advance=(state,d)=>{
+    if(!state.x&&!budget||state.amount===0)return;
+    const motion=project(state.p,d);
+    if(!motion)return;
+    const {edge,p,push}=motion;
     const marker=cells.get(key(p));
-    let x=state.x,choices,unseen;
+    let x=state.x,choices,unseen,method,related;
     if(marker){
       if(!x||v.alike)return;
-      choices=marker.operator?projectChange(marker.operator,x,v.target,memory):[];
-      unseen=!choices.length;
-      if(unseen&&marker.item!==law){
-        const paint=difference(x,v.target);
-        if(!paint)return;
-        x=replace(x,paint);
-      }else if(unseen&&marker.operator?.mode==='rewrite'){
-        const paint=difference(x,v.target);
-        x=paint?replace(v.target,[paint[1],paint[0]]):v.target;
-      }else x=choices.length===1?choices[0]:undefined;
+      if(options.recruit){
+        const r=step(marker,x);
+        if(!r?.x)return;
+        ({x,choices,unseen,method,related}=r);
+      }else{
+        choices=marker.operator?projectChange(marker.operator,x,v.target,memory):[];
+        unseen=!choices.length;
+        if(unseen&&marker.item!==law){
+          const paint=difference(x,v.target);
+          if(!paint)return;
+          x=replace(x,paint);
+        }else if(unseen&&marker.operator?.mode==='rewrite'){
+          const paint=difference(x,v.target);
+          x=paint?replace(v.target,[paint[1],paint[0]]):v.target;
+        }else x=choices.length===1?choices[0]:undefined;
+      }
     }
     let used=state.used,amount,deposit;
     if(budget){
@@ -349,7 +478,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     }
     const hits=state.hits+Number(!!marker);
     const urgent=!options.noMargin&&!!deposit&&state.amount===1;
-    return {state:{p:edge.state,x,hits,used,amount,rushed:state.rushed||urgent},risk:edge.risk+(urgent ? 4 : deposit ? .3 : 0),p,marker,choices,unseen,deposit,push};
+    return {state:{p:edge.state,x,hits,used,amount,rushed:state.rushed||urgent},risk:edge.risk+(urgent ? 4 : deposit ? .3 : 0),p,marker,choices,unseen,method,related,deposit,push};
   };
   const goals=[
     {holds:t=>(t.x?identity(t.x)===want:!!t.hits)&&key(pose(t.p))===key(q),worth:()=>3.8},
@@ -358,8 +487,21 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     {holds:t=>t.used,worth:()=>2.4}
   ].map((g,i)=>({...g,i,charge:(cost,risk)=>.12*Math.log2(1+cost)+.12*risk}));
   const operations=menu.filter(move).map(d=>({command:{d},project:state=>advance(state,d)}));
-  const run=alternatives(start,operations,goals,{identify:keyOf,remaining:left,limit:1800,
-    avoid:op=>e.tried.get(String(op.command.d))>0});
+  const directed=options.recruit&&!options.noGuide;
+  const estimate=()=>guide(v.display,[...cells.values()],step,want,q,pose,rate);
+  const dominates=(a,b)=>a.cost<=b.cost&&a.risk<=b.risk&&
+    (a.state.used&b.state.used)===a.state.used&&(!budget||a.state.amount>=b.state.amount);
+  const identify=t=>t.p.map(key).join(';')+'#'+(t.x?identity(t.x):'?');
+  const cost={remaining:left,avoid:op=>e.tried.get(String(op.command.d))>0};
+  let run=alternatives(start,operations,goals,{identify:keyOf,limit:options.recruit&&!options.noWidth?6000:1800,...cost});
+  if(directed&&!run.paths.some(t=>t.goal.i===0)){
+    const more=alternatives(start,operations,goals,{identify,limit:10000,...cost,
+      estimate:options.noEstimate?undefined:estimate(),dominates,complete:goals[0].holds});
+    more.guided=!options.noEstimate;
+    more.expanded+=run.expanded;
+    if(more.paths.some(t=>t.goal.i===0))run=more;
+    else run.expanded=more.expanded;
+  }
   const take=i=>run.paths.find(x=>x.goal.i===i);
   const chosen=take(0)??(budget&&take(3))??take(1)??take(2);
   if(!chosen)return;
@@ -371,7 +513,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
   if(v.alike&&act)return;
   const projection=first.state.p;
   const subject=site(s,v.display),required=site(s,v.target);
-  const calculation={id:address(v),ref:rule.last,display:v.display.p,target:v.target.p,
+  const calculation={id:address(v),...run.guided&&{guided:true},ref:rule.last,display:v.display.p,target:v.target.p,
     before:identity(v.display),want,p:act?.p??stop?.deposit??q,law,length:path.length,
     next:first.p,station:act?.p,heading:pose(start.p),
     kind:['arrival','agreement','response','quantity'][purpose.i],
@@ -381,7 +523,8 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     shifts:trace.flatMap((t,j)=>t.push?[{after:j+1,...t.push}]:[]),
     rushed:trace.at(-1).state.rushed,budget,uptake:first.deposit,
     provisions:trace.flatMap((v,j)=>v.deposit?[{p:v.deposit,after:j+1}]:[]),
-    contacts:trace.flatMap((t,j)=>t.marker?[{after:j+1,effect:t.choices.map(identity),law:t.marker.item}]:[]),
+    contacts:trace.flatMap((t,j)=>t.marker?[{after:j+1,effect:t.choices.map(identity),law:t.marker.item,method:t.method,role:t.marker.role,
+      ...options.recruit&&{ref:t.marker.operator?.last,related:t.related,assumed:!t.marker.operator}}]:[]),
     ...first.marker?{contact:first.marker.item,expected:first.choices.map(identity)}:{expected:[identity(v.display)]}};
   return {command:path[0].command,utility:.86+chosen.value,projection,
     relation:'transformation',terms:[bodies[group.i].t,subject,required],route:path.map(t=>t.command.d),
@@ -398,7 +541,8 @@ export function bindTransformation(plan,graph,ask,e){
   let appearance;
   if(r.station){
     const station=graph.node('stimulus','station',{p:r.station});
-    appearance=graph.echo(graph.link(station,'stationDisplay',display),[{ref:r.ref,learned:true}]);
+    const first=r.contacts[0];
+    appearance=graph.echo(graph.link(station,'stationDisplay',display),[{ref:first.ref??r.ref,learned:!first.assumed}]);
     graph.echo(graph.link(station,'stationTarget',target),[{ref:r.ref}]);
   }
   const position=()=>{

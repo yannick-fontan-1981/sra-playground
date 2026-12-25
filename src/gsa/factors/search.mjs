@@ -1,11 +1,50 @@
 // Forward composition over effects. The planner sees state variables,
 // preconditions and estimators, never a display, a teacher or an interface.
-export function alternatives(initial,operators,goals,{identify,remaining,limit=1800,avoid,eligible}){
-  const start={state:initial,cost:0,risk:0},queue=[start],best=new Map(),reached=new Map();
-  best.set(identify(initial),0);
+// Lowest estimated remaining work first. Keep the standard queue for
+// callers without a projection. Break ties in insertion order.
+class Open{
+  nodes=[];
+  index=0;
+  constructor(estimate){this.estimate=estimate}
+  before(a,b){return a.rank===b.rank?a.index<b.index:a.rank<b.rank}
+  push(node){
+    node.rank=node.cost+node.risk+this.estimate(node.state);
+    node.index=this.index++;
+    const z=this.nodes;
+    let i=z.length;
+    while(i){
+      const j=(i-1)>>1;
+      if(!this.before(node,z[j]))break;
+      z[i]=z[j];i=j;
+    }
+    z[i]=node;
+  }
+  *[Symbol.iterator](){
+    const a=this.nodes;
+    while(a.length){
+      const top=a[0],last=a.pop();
+      if(a.length){
+        let i=0;
+        while(i*2+1<a.length){
+          let j=i*2+1;
+          if(j+1<a.length&&this.before(a[j+1],a[j]))j++;
+          if(!this.before(a[j],last))break;
+          a[i]=a[j];i=j;
+        }
+        a[i]=last;
+      }
+      yield top;
+    }
+  }
+}
+export function alternatives(initial,operators,goals,{identify,remaining,limit=1800,avoid,eligible,estimate,complete,dominates}){
+  const start={state:initial,cost:0,risk:0},queue=estimate?new Open(estimate):[start],best=new Map(),reached=new Map();
+  if(estimate)queue.push(start);
+  best.set(identify(initial),dominates?[start]:0);
   let evaluated=0,expanded=0;
   for(const node of queue){
-    if(++expanded>limit)break;
+    if(node.inferior)continue;
+    if(++expanded>limit||complete?.(node.state,node.edge))break;
     if(node.cost>=remaining)continue;
     for(const op of operators){
       if(node.cost===0&&avoid?.(op))continue;
@@ -15,9 +54,16 @@ export function alternatives(initial,operators,goals,{identify,remaining,limit=1
       if(cost>remaining)continue;
       const risk=node.risk+(edge.risk??0);
       const k=identify(edge.state);
-      if((best.get(k)??Infinity)<=cost+risk)continue;
-      best.set(k,cost+risk);
       const next={state:edge.state,parent:node,op,edge,cost,risk};
+      if(dominates){
+        const saved=best.get(k)??[];
+        if(saved.some(t=>dominates(t,next)))continue;
+        for(const t of saved)if(dominates(next,t))t.inferior=true;
+        best.set(k,saved.filter(t=>!t.inferior).concat(next));
+      }else{
+        if((best.get(k)??Infinity)<=cost+risk)continue;
+        best.set(k,cost+risk);
+      }
       queue.push(next);
       for(const goal of eligible?eligible(edge.state):goals){
         evaluated++;

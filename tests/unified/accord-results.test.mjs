@@ -36,3 +36,16 @@ test('a later result cannot serve as the basis for an earlier plan',()=>{
   other[2].modelReceipt.observed[1].matched=false;
   assert.throws(()=>verify(row,other));
 });
+test('a transported effect needs a preceding observation of the actual relation',()=>{
+  const [log,decisions]=episode();
+  const r=decisions[1].modeling.question.calculation;
+  const step={after:2,method:'analogy',ref:'first',law:'shared',effect:['b'],role:'rewrite',related:['first']};
+  r.contacts.push(step);
+  assert(verify(log,decisions));
+  step.related=['s1'];
+  assert.throws(()=>verify(log,decisions));
+  step.method='test';step.assumed=true;delete step.ref;delete step.related;
+  assert.throws(()=>verify(log,decisions));
+  step.effect=[];r.unresolved=true;r.speculative=true;
+  assert(verify(log,decisions));
+});
