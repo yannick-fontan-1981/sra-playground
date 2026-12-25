@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U62.** La comparaison factorielle donne 10 niveaux sur 330 au mieux, sans avantage global des deux classements appris. Étudier les lois d’évolution prévues avant chaque action des professeurs et leur réfutation sur d’autres scènes.
+**Reprise U63.** Les prévisions des spécialistes sont appariées à des effets observables. Les 25 correspondances retenues sont des pistes. Il reste à en apprendre les conditions communes, puis à les tester sur d’autres jeux.
 
 ## Où s'arrête le programme initial
 
@@ -2677,3 +2677,27 @@ Les changements de famille sont mal anticipés. La fréquence de maintien expliq
 Les 6 860 gestes ont été rejoués. Pas de restauration ici. Face à l'apprentissage local seul, le couplage gagne le premier niveau sur HANO et LP85, perd un niveau sur CATR et AS66. GRAV donne 2, 2, 0 et 2. L'interaction de +2 vient entièrement de la compensation d'une interférence. Aucun niveau n'exige encore les deux apprentissages. Les cinq niveaux supplémentaires par rapport au bras appris U61 ne sont donc pas attribuables aux connaissances transférées. La comparaison porte sur le moteur expérimental isolé. Les 330 franchissements des professeurs restent hors score.
 
 Pour reproduire les données, employer `teach-operations.mjs` comme `teach-relations.mjs` puis mesurer avec `panel.mjs` et rejouer les bras `counted-factoredraw`, `counted-factoredroles`, `counted-factoredverbs` et `counted-factored`. Dans cet ordre, `factored-results.mjs` calcule les interactions par jeu et les niveaux nécessitant les deux facteurs.
+
+## U63 · Confronter les prévisions des professeurs à des effets mesurables
+
+L'[extracteur hors ligne](../../scripts/unified/teach-forecasts.mjs) associe aux gestes U60 les questions effectivement posées par le professeur agissant et leur confrontation au retour public. Il en retrouve 35 422 dans 48 jeux, dont 34 599 confirmées, 143 réfutées et 680 indécidables selon l'évaluateur de chaque professeur. Pour SB26 et TR87, les deux parcours archivés ne contiennent pas ce journal. Les confirmations obtenues avec le lecteur particulier d'un professeur ne valent pas mesure indépendante.
+
+Le [registre des 50 modèles et des 194 propositions](evidence/U63-grounding.json.gz) conserve la portée de chaque proposition, les liens par loi et par niveau et les absences. Une question portant sur la même loi apparaît pour 186 propositions. Le rattachement est large, plusieurs propositions pouvant partager une loi. Les effets retenus ci-dessous concernent 32 propositions à ce sens faible. Aucun de ces compteurs ne signifie qu'une proposition entière est apprise.
+
+On compare une propriété annoncée ou sa variation depuis le dernier retour connu à des [mesures identiques pour tous les mondes](../../src/gsa/factors/changes.mjs). L'alignement choisit au plus une lecture et un signe par série sur les premiers niveaux, jusqu'à l'arrondi supérieur de 55 % des niveaux. Sur les niveaux suivants, les deux résultats doivent apparaître. On exige une corrélation de Matthews d'au moins 0,5, une exactitude équilibrée d'au moins 75 % et un écart de corrélation d'au moins 0,15 par rapport au décalage circulaire d'une intervention.
+
+| Étape | Séries de prévisions |
+|---|---:|
+| Recensées | 305 |
+| Sans liaison initiale assez contrastée | 229 |
+| Diversité insuffisante en vérification | 6 |
+| Infirmées en vérification | 21 |
+| Correspondances initiales | 49 |
+| Parmi elles, pas assez de résultats opposés à commande comparable | 11 |
+| Discrimination insuffisante à commande comparable | 8 |
+| Alternance aussi explicative | 5 |
+| Candidates restantes sur 17 univers | 25 |
+
+La comparaison conditionnelle oppose les effets d'une même commande au sein d'un même niveau. Les coordonnées de clic peuvent changer. Elle exige trois observations minoritaires cumulées et une concordance pondérée d'au moins 75 %. Une alternance de période deux aussi performante à 0,10 près suffit pour exclure le cas. Les cinq séries de HANO échouent à ce contrôle. Dans CAVA, une variation en marge covarie avec le changement de collecte. Cela ne permet de conclure ni à l'identité du compteur ni au déverrouillage de la sortie. Dans M0R0, la variation conjointe des deux positions annoncées concorde avec le déplacement de plusieurs composantes. Une même pièce multicolore pourrait encore expliquer cette mesure.
+
+Cette exploration sélectionne des hypothèses parmi de nombreux essais corrélés. Son test interne utilise des niveaux des mêmes jeux. Les données U63 n'entrent pas dans la décision U62 et le score autonome reste inchangé. Pour reproduire, après U60, exécuter `node scripts/unified/teach-forecasts.mjs ../u-lab/teaching 0 1`, puis la même commande avec `fit` à la place de `0 1`.
