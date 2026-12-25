@@ -10,24 +10,25 @@ import {agent,configuration} from '../../src/gsa/factors/agent.mjs';
 import {design,dynamics,displays,menus,world,chance,allowance} from './novel-scenes.mjs';
 
 export const reference=['factoredlandmarks','factoredneutralallatpermutation','factoredpermutation'];
-export async function prepare(policy){
+export async function prepare(policy,{withoutJointMotion=false}={}){
   // The last two cohorts have no donors in their evaluation sets.
   // Both teach exactly the same function. Bind the packet once.
   const groups=read(evidence+'U28-bank.json.gz').cohorts.slice(-2);
   const [a,b]=await Promise.all(groups.map(f=>trainingPacket(policy,f.test[0])));
   assert.deepEqual(a,b);
   const settings=configuration(studentPolicy(policy));
+  if(withoutJointMotion){assert(settings.dependent);settings.dependent=false}
   return {policy,memory:digest(a),settings:digest(settings),
     open:()=>agent(structuredClone(settings),structuredClone(a))};
 }
 
-function board(s,i){
+export function board(s,i){
   return {o:{observation_ref:'o'+i,revision:i,available_action_refs:s.ids.map(d=>'ACTION'+d),
     levels_completed:Number(s.won),frame_hash:digest(s.rows),state:s.won?'WIN':'NOT_FINISHED'},
     rows:s.rows,film:[s.rows],inputs:s.ids.filter(d=>d!==6).map(d=>({action_ref:'ACTION'+d,data:{}})),
     left:s.left,canUndo:s.canUndo,canReset:true};
 }
-function instruction(choice){
+export function instruction(choice){
   if(choice.host)return {d:choice.host};
   const {action_ref,data}=choice.action,d=Number(action_ref.slice(6));
   assert.equal(action_ref,'ACTION'+d);
@@ -138,7 +139,7 @@ export function report(samples){
 
 export async function evaluateSeeds(seeds,names=reference){
   assert(seeds.length>0);
-  const policies=await Promise.all(names.map(prepare));
+  const policies=await Promise.all(names.map(name=>prepare(name)));
   const results=seeds.map(seed=>evaluate(seed,policies));
   const summary=report(results);
   const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',windowsHide:true}).trim();
