@@ -3630,3 +3630,21 @@ Les deux bras partagent le commit `210924fab`, les observations de départ, les 
 CAVA, GLOB, HANO, PORT, RLAI et SB26 sont terminés dans chaque bras. Les deux gains LS19 (+4) et LS20 (+1) correspondent à deux variantes apparentées. Dix autres trajectoires changent à score égal. Aucune perte de niveau. Aucun gain en dehors des cinquante univers traités. Les prédictions proviennent de trajectoires différentes. Les 71,54 secondes de calcul supplémentaires incluent les cinq niveaux ajoutés.
 
 [Prévisions](evidence/U96-base-forecasts.json.gz) et [plans datés](evidence/U96-base-plans.json.gz). Sur les 462 propositions de trajet jusqu'à un objectif, 230 divergent, 21 sont réfutées et 211 sont suivies jusqu'au crédit. Parmi les 462, 254 comportent une exploration. Les 145 suites vérifiées sans exploration comprennent de nombreux suffixes du même chemin. En retenant la plus longue par niveau on obtient onze anticipations distinctes, la plus longue de 28 gestes. Les 60 prévisions vérifiables d'un changement de valeur sont justes, deux restent indécidables. Trois attentes de stabilité sont réfutées. Douze arrivées après impulsion et 23 recharges sont confirmées. Une entrée annoncée échoue. Ces mesures séparent la justesse du changement local et la compréhension du but.
+
+### U97a · Quel événement fait avancer un mouvement périodique ?
+
+Les démonstrations spécialisées traitent le rendez-vous comme une condition dans le temps. La [leçon commune](../../src/gsa/factors/rhythm.mjs) compare deux présupposés vérifiables. Un motif peut rester là où on l'a vu, ou repasser au même endroit à la même phase. La période la plus courte doit expliquer toutes les observations, inclure chaque phase et répliquer deux phases distinctes. Une disparition temporaire ne confirme rien. Une observation contraire invalide la prévision. Des commandes différentes conduisant à une même phase fournissent un indice d'indépendance, sans prouver la cause.
+
+[Essai chronologique](../../scripts/unified/teach-rhythm.mjs) et [résultats](evidence/U97-rhythms.json.gz). Les observations brutes ont été recomptées sur les 50 parcours et leurs deux transformations. Pour les gestes alternatifs du même état, la nouvelle image est strictement réservée à la vérification. La prédiction du déplacement d'un autre acteur réutilise U89, hors du pli du destinataire. La mise à jour locale n'utilise que les gestes réellement observés et ne compte qu'un soutien de chaque sens par instant. La confiance dans les cycles est partagée dans un même univers. Une différence d'au moins deux observations favorables par rapport à l'immobilité, ainsi que des commandes distinctes pour une phase, autorise l'usage sélectif du cycle. Le seuil a été exploré sur ce corpus.
+
+| Prévisions justes | Démonstration, sur 989 | Geste alternatif, sur 900 |
+|---|---:|---:|
+| Position inchangée | 279 | 563 |
+| Une phase à chaque geste | 819 | 473 |
+| Mouvement prédit par la leçon des autres jeux | 789 | 634 |
+| Même leçon avec correction de l'horloge d'après les réponses précédentes | 821 | 642 |
+| Même correction avec confiance sélective dans le cycle | 844 | 732 |
+
+Sur les 1 302 attentes à un geste, 313 sont impossibles à trancher. Parmi les 1 170 interventions alternatives, 270 sont indécidables. Le nombre d'univers offrant une comparaison exploitable est 19 dans chaque colonne. Les observations d'un même geste peuvent concerner plusieurs motifs. Sur les interventions vérifiables, le dernier critère gagne 144 réponses sur LS20 et 30 sur FOGW par rapport à l'immobilité, en perd cinq sur DC22 et reste à égalité ailleurs. Une rotation et une permutation de palette donnent 844 et 732. En doublant aussi l'échelle, on obtient 852 sur 1 003 et 741 sur 912. Ce sont des mesures de prévision sur les expériences des professeurs. Le test de décision autonome est distinct.
+
+Commande de production `node scripts/unified/teach-rhythm.mjs <dossier des démonstrations et interventions>`. Contrôle de l'archive avec `--show`.
