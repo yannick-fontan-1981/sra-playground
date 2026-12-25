@@ -71,3 +71,11 @@ test('compute a relay and retain both final obligations',()=>{
   assert.ok(complete(m,s));
   assert.equal(planServices(m,1),undefined);
 });
+test('the last unit can carry a second body only if it has a clear landing',()=>{
+  const m=field([['drivers',32,33],['loads',33,36],['drivers',36,37]]);
+  const z=evolve(m,m.s,4);
+  assert.equal(z.secondary,2);
+  assert.deepEqual(z.s.p,[32,36,37]);
+  m.parts[2].space[37]=0;
+  assert.equal(evolve(m,m.s,4),undefined);
+});

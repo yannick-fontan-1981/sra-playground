@@ -53,6 +53,24 @@ export function project(m,s,i,d,k=m.reach,except=-1){
   }
   if(a.space[q]===1)return q;
 }
+// A contact on the final unit of a flight can carry one further body
+// for that unit. Earlier, blocked or multiple impacts remain unresolved.
+function terminalImpact(m,s,j,d){
+  if(!m.reach)return;
+  const v=m.delta[d];
+  let q=s.p[j];
+  for(let n=1;n<m.reach;n++){
+    q+=v;
+    if(!m.parts[j].space[q]||hit(m,s,j,q)!==-1)return;
+  }
+  q+=v;
+  if(m.parts[j].space[q]!==1)return;
+  const r=hit(m,s,j,q);
+  if(r<0||r===s.focus)return;
+  const u=s.p[r]+v;
+  if(m.parts[r].space[u]!==1||hit(m,s,r,u,j)!==-1||overlaps(m,j,q,r,u))return;
+  return {to:q,r,u};
+}
 export function voluntary(m,s,d){
   const i=s.focus,a=m.parts[i],q=s.p[i]+m.delta[d];
   const j=hit(m,s,i,q);
@@ -63,7 +81,12 @@ export function voluntary(m,s,d){
     return {s:t,manual:t.p[i]===q?'stride':'wait',loaded:-1};
   }
   const to=project(m,s,j,d);
-  if(to==null)return;
+  if(to==null){
+    const a=terminalImpact(m,s,j,d);
+    if(!a)return;
+    t.p[j]=a.to;t.p[a.r]=a.u;
+    return {s:t,manual:'transmit',loaded:j,secondary:a.r};
+  }
   t.p[j]=to;
   return {s:t,manual:'transmit',loaded:j};
 }

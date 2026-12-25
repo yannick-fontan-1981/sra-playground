@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49ab.** 28 jeux sur 50 et 187 niveaux sur 330 qualifiés sur trois vues. Continuer les déformations et la couverture globale des repères. Terminer l’analyse des interventions sur les impulsions.
+**Reprise U49aa2.** 28 jeux sur 50 et 187 niveaux sur 330 qualifiés sur trois vues. Impulsions à deux contacts vérifiées au dernier pas. Continuer les déformations et la couverture globale des repères.
 
 ## Où s'arrête le programme initial
 
@@ -2422,3 +2422,9 @@ L’[essai autonome](evidence/U49ab-centroids.json.gz) passe de 0/6 en 8 gestes 
 Le [premier témoin](evidence/U49ab-centres.json.gz) mettait en défaut le traitement du bord dans les décisions d’un autre pilote. Une ancre partiellement visible peut contribuer au calcul. Les [contre-épreuves](evidence/U49ab-bounds.json.gz) vérifient séparément la légalité et la durée visuelle des interventions. Les 384 essais intérieurs concordent, dont 14 sélections prioritaires, 76 obstacles d’ancre, 48 obstacles de balise et 246 placements ordinaires. Six placements légaux franchissent une région dont l’intersection avec une trajectoire interpolée aurait fait refuser le mouvement. Les 169 décalages de destination et les 162 décalages de coloration donnent 97 et 69 contacts. Les domaines sont compatibles avec le recouvrement d’une zone de réception pleine et celui d’une réserve plus petite.
 
 Parmi 180 essais de bord, deux clics attendus libres sont refusés. Les sondes complémentaires situent les refus sur les silhouettes coupées. Le contour hors écran reste inconnu. GSA évite ces placements pour un plan qui exige un contrôle visible et conserve la possibilité d’un refus lors d’une observation d’un pair. L’exception est mémorisée si elle survient. Les 895 retours par Undo sont vérifiés.
+
+## U49aa2 · Effet résiduel sur une seconde charge
+
+Les [1 883 contre-épreuves](evidence/U49aa-impulses.json.gz) de KA59 portant une prédiction concordent, dont 107 commandes sans pas volontaire, 12 poussées automatiques utiles, 236 clics sur des charges et 346 sur des sources. Les clics sur ces deux catégories ne déplacent pas le contrôle dans cette série. Chaque retour par Undo est vérifié.
+
+Cinq commandes laissées en suspens ont donné lieu à une [mesure du film](evidence/U49aa2-intersections.json.gz) puis à un [nouvel essai avec prévision](evidence/U49aa2-residual.json.gz). Lors d’un contact au dernier pas d’une projection, le corps rencontré avance lui aussi d’un pas si l’arrivée est libre. Deux expériences déplacent un autre pilote au niveau 2, trois autres déplacent un mécanisme périodique au niveau 7. Les cinq prédictions concordent. Le modèle garde ouvertes les collisions antérieures, multiples ou bloquées. Les [quatre parcours complets](evidence/U49aa2-pilots.json.gz) conservent les 839 mêmes gestes et observations. Cette extension élargit le domaine de prédiction sans gain de niveau.

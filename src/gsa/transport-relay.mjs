@@ -49,7 +49,7 @@ export class TransportRelay extends Investigation{
       evidence:{why,op,from:m.s,reach:m.reach,stroke:m.stroke,links:trial.service,
         goals:m.goals.map(g=>g.p),search:m.plan?.examined,agenda:m.index===0?m.plan?.chain:undefined},
       forecast:t?{after:t,phase:pulses(m,t),mode:z.manual,payload:z.loaded,
-        pulses:z.automatic,credit:complete(m,t)}:{transmit:trial.j,hold:trial.i}};
+        secondary:z.secondary,pulses:z.automatic,credit:complete(m,t)}:{transmit:trial.j,hold:trial.i}};
   }
   foresee(m,b,c,own){
     m.trial=undefined;
