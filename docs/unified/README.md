@@ -3960,3 +3960,21 @@ Le [classement appris](../../scripts/unified/teach-restoration.mjs) écarte la f
 | Même résultat que le témoin | 673, 29 | 25,42 % | 45,74 % | 36,48 % | **47,47 %** | 37,76 % |
 
 Le [vocabulaire partagé](../../src/gsa/factors/preparations.mjs) réemploie les traces de restauration. Le classement de toutes les propriétés n'améliore aucun des trois taux de premier choix. Le mécanisme autonome d'inversion sélective est conservé. Une action revenue au point de départ, une action qui produit un effet et un enchaînement qui rapproche du but restent trois constats distincts. `node scripts/unified/teach-restoration.mjs --show` réapprend les modèles et contrôle les scores. Pour refaire les interventions, commencer par `node scripts/unified/restoration-probes.mjs DOSSIER 0 1 LF52 --restart` pour utiliser la réinitialisation dans cette série coûteuse. Fournir ensuite le même dossier de traces à `scripts/unified/restoration-probes.mjs`, puis à `scripts/unified/teach-restoration.mjs`.
+
+### U103 · L'effet qui distingue la suite choisie est-il aussi un indice du but ?
+
+Le [même opérateur de comparaison](../../src/gsa/factors/orders.mjs) mesure les variations de l'apparence, de l'organisation et des relations entre ensembles d'objets. Il peut comparer deux états sans fixer d'avance si un comptage, un rapprochement ou une symétrie doit augmenter ou diminuer. La préférence change de signe quand les images sont échangées. La mémoire distingue les essais du parcours actuel, ceux des parcours réussis et les effets annulés. Le passage de niveau ne fournit aucune différence d'image à apprendre. Les sept annulations et la réinitialisation sont reconnues comme des retours exacts et retirent les transitions concernées de la suite retenue.
+
+Les [contrôles hors famille](../../scripts/unified/teach-orders.mjs) comparent l'effet du geste du professeur et celui d'un autre geste tenté depuis la même situation. Une préparation peut rendre possible le geste suivant, et répéter le geste précédent peut aussi fonctionner. L'autre action n'entre jamais dans le passé de l'apprenant. On garde les paires dont les deux effets sont distincts, visibles, dans le même niveau et encore jouables. Sur cinquante jeux, 49 fournissent 6 258 comparaisons. CAVA n'en apporte aucune après cette sélection. Parmi 14 299 images distinctes au sein de chaque jeu, 864 sont aussi mesurées après agrandissement, rotation et permutation des couleurs, sans changement des descriptions retenues.
+
+| Information fournie au classement | Taux sur les paires | Moyenne par jeu | À nombre de propriétés modifiées égal |
+|---|---:|---:|---:|
+| Description des états finaux | 51,69 % | 49,99 % | — |
+| Ampleur des différences sans souvenir | 62,63 % | 58,72 % | 50,00 % |
+| Mémoire des réussites | 63,88 % | 59,75 % | 47,59 % |
+| Mémoire du parcours actuel | 65,40 % | 62,78 % | 53,67 % |
+| Mémoires réunies et essais annulés | 65,60 % | 62,57 % | 50,76 % |
+
+Les égalités donnent un demi-point. Les deux mémoires réunies donnent 4 016 paires bien classées, 2 064 inversées et 178 indécidables. Le résultat dépasse 50 % dans 44 jeux. Il tombe à 130 succès, 124 erreurs et 141 égalités sur les 395 paires de même ampleur. Les résultats sur les 4 642 paires de même type d'intervention sont de 67,40 %, dont 70,29 % pour les clics et 64,92 % pour les directions. La première observation d'un nouvel univers ne bénéficie pas nécessairement de la mémoire des réussites.
+
+**Limite de la mesure.** Le choix du professeur fournit une préférence observée, sans preuve d'optimalité. Les deux images futures sont déjà disponibles pour cette expérience. L'expérience montre surtout une sensibilité à l'ampleur du changement. Elle ne valide ni une intention particulière ni un avantage de décision avant le geste. Ce comparateur reste en évaluation. [Archive des différences, expériences, retraits et partitions](evidence/U103-preferences.json.gz). Pour contrôler les résultats, exécuter `node scripts/unified/teach-orders.mjs --show`.
