@@ -3337,3 +3337,25 @@ Validation de développement sur 31 cas sensibles. Par rapport à U85b, un nivea
 Le nom `factoredlinks` contient la chaîne de caractères `ink`. Dans le banc de la révision `518cd4ea0`, le nom du modèle suffisait à sélectionner par erreur la leçon d'analogie entraînée sans le prédicat de couleur. L'inspection du reçu faisait la même erreur. Le premier passage sur 138 jeux, 78 niveaux et 8 848 gestes, est invalidé pour la condition complète. Il ne sert à aucune qualification.
 
 Le parent et l'élève partagent maintenant un [lecteur de retraits explicites](../../src/gsa/factors/editions.mjs). Le test vérifie chaque retrait seul et chaque paire, le contenu du paquet par rapport au prédécesseur et l'indépendance des conditions portant sur la forme et la couleur. L'ancienne dépendance entre révision et révision du rôle reste documentée pour l'audit historique U80. Le contrôle ciblé sur VC33 depuis la première image reproduit 1 niveau avec retrait explicite du prédicat de couleur de l'analogie et 3 avec le modèle complet. S5I5 reste à 1 dans les deux conditions. Les statistiques d'ensemble exigent un nouveau parcours.
+
+### U89a · Un mobile peut-il passer ici ?
+
+[Leçon de mobilité](../../scripts/unified/teach-permission.mjs) · [Preuves et partitions](evidence/U89-passages.json.gz). À partir des 50 parcours U60, on isole les cas où un mouvement déjà vu définit une position attendue pour un corps. Pour une même image, on examine la direction choisie et, quand les contrôles U73 le permettent, une ou deux directions concurrentes effectivement exécutées. Aucune réponse concurrente n'entre dans l'historique local. Chaque prédiction précède l'observation. Les prévisions simultanées consultent le même état de connaissance et les objets identiques n'ajoutent qu'une voix par signe et par contexte. Le [même traitement des preuves](../../src/gsa/factors/evidence.mjs) sert aux répétitions et à la mobilité.
+
+27 jeux posent cette question. Sur 17 655 couples corps et commande, 849 aboutissent à un déplacement différent et 739 perdent la correspondance du corps. Le tableau porte sur les 16 067 autres, pour lesquels le corps reste ou aboutit exactement à la position prévue. Il s'agit de prévisions le long de trajectoires fournies par les spécialistes, avec apprentissage inter-jeux hors du groupe U28 du destinataire.
+
+| Hypothèse | Erreurs | Dont sur les 7 030 alternatives |
+|---|---:|---:|
+| Géométrie et refus constatés | 2 684 | 1 485 |
+| Induction inter-jeux seule | 2 731 | 1 017 |
+| Géométrie et révision locale | 1 973 | 1 196 |
+| Induction et révision sur le contexte complet | 2 070 | 877 |
+| Induction et révision sur le support matériel | **1 687** | **818** |
+
+La dernière combinaison corrige 1 717 prévisions et en dégrade 720. L'interaction, mesurée en erreurs évitées, est de +333. Sur 27 jeux, 22 progressent, un est inchangé, quatre régressent. Les erreurs passent de 10 à 24 sur DC22, de 27 à 50 sur LS19, de 86 à 100 sur RE86 et de 2 à 16 sur SP80. LS20 passe de 101 à 92. Réapprendre sans les alternatives laisse 1 828 erreurs, dont 1 028 sur les alternatives.
+
+Une rotation avec changement de palette et la même transformation avec doublement de taille conservent chacune 16 239 correspondances de corps. Les prédicats sont intégralement identiques dans 15 125 et 15 102 cas respectivement. Les deux variations donnent 14 512 décisions inchangées sur 14 725 couples comparables à réponse binaire. Les erreurs y passent de 1 586 à 1 623. Cette perception reste donc partiellement sensible au repère.
+
+Lors d'un essai exploratoire sur 24 jeux, substituer cette prédiction au critère d'accès du planificateur réduit le total de 30 à 23 niveaux. Un obstacle au déplacement peut avoir un effet sur un autre objet. Le modèle reste une source de prévisions à tester. Son emploi comme veto est écarté. Relecture par `node scripts/unified/teach-permission.mjs --show`, ou reconstruction avec le répertoire des démonstrations et actions alternatives comme argument.
+
+Validation du lot avec 914 tests, continuité et vérification de types.

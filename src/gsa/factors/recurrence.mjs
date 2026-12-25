@@ -4,6 +4,7 @@
 import {displacements,at,move,key,unit,taxicab,locus} from './scene.mjs';
 import {measurements} from './changes.mjs';
 import {checkTree,encode,predict} from './induction.mjs';
+import {Evidence} from './evidence.mjs';
 
 export const attributes=['point','direction','otherMode','again','motion','forward','primary',
   'carried','diverging','turn','againSame','inertia','atRim','pastEnd','clearance','opening',
@@ -83,22 +84,12 @@ export function inspectEffect(h,s,n,delta=displacements(s,n),facts=measurements(
 // A transferred belief gets the weight of one observation. The address
 // is a temporary within-scene index. No coordinates survive a boundary.
 // Retraction also depends on what was done immediately beforehand.
-export class LocalEvidence{
-  counts=new Map();
+export class LocalEvidence extends Evidence{
   forecast(relation,prior,s,c,h){
-    if(typeof prior!=='number'||!(prior>=0&&prior<=1))throw Error('Invalid prior');
     const stimulus=c.p?locus(s,c.p)?.kind:undefined;
     const context=relation==='retraction'&&h?[h.c.d,same(h.c,c)]:null;
     const key=JSON.stringify([relation,c.d,c.p,stimulus,context]);
-    const {yes,no,ref}=this.counts.get(key)??{yes:0,no:0};
-    return {key,prior,yes,no,ref,value:(prior+yes)/(1+yes+no)};
-  }
-  resolve(forecast,truth,ref){
-    if(typeof truth!=='boolean'||!forecast)return;
-    const {key,yes,no}=forecast;
-    const previous=this.counts.get(key);
-    if((previous?.yes??0)!==yes||(previous?.no??0)!==no)throw Error('Previous result already consumed');
-    this.counts.set(key,{yes:yes+Number(truth),no:no+Number(!truth),ref});
+    return this.estimate(key,prior);
   }
 }
 const physical=['response','preserved'];
