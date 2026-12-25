@@ -3944,3 +3944,19 @@ La passe de développement oppose deux usages des mêmes arbres. Sur quatorze je
 Le pilote expérimental émet désormais une attente avant chaque clic sur une région lisible et rattache le résultat à cette attente. La décision d'exploration conserve son classement initial. Pour changer le geste, les deux représentations doivent contredire l'attente d'effet sur la première cible et anticiper un effet sur la nouvelle. Le plus petit gain de confiance doit alors compenser la perte d'utilité du changement de cible. Les actions dont le but est déjà établi par un plan sortent de cette comparaison.
 
 Le [vérificateur de contact](../../scripts/unified/contact-results.mjs) refait le découpage, les deux parcours d'arbre et le constat d'effet pendant un rejeu. En cas de changement de niveau, l'attente locale reste indécidable. Il distingue les propositions d'exploration des décisions de révision. Les retraits `contactchoice` et `corroboration` isolent respectivement l'usage décisionnel et la protection contre un désaccord. Les deux témoins `contextterms` et `shapeterms` laissent subsister une seule description chacun.
+
+### U85d · Quel essai rétablit une possibilité perdue ?
+
+Les [contrôles](../../scripts/unified/restoration-probes.mjs) sont terminés. Pour chaque geste B qui ne provoquait aucun changement intérieur dans la situation initiale X, on essaie les préparations A distinctes qui ont déjà produit un effet dans le passé visible, puis B. Les cinquante jeux sont examinés. Il y a 824 questions avec candidats sur 35 jeux. Les 5 179 interventions coûtent 158 291 gestes hors évaluation, dont 6 576 annulations et 1 855 réinitialisations. LF52 requiert à lui seul 135 745 gestes, dont 129 492 pour répéter un préfixe. Le coût des retours doit être mesuré comme toute autre ressource.
+
+Le [corpus vérifié](evidence/U85-preparations.json.gz) contient 1 251 réponses réactivées, dont 1 000 où le résultat après A et B diffère aussi de X dans la zone observée. Il y a 688 reproductions exactes de la conséquence du témoin, 32 passages de niveau et huit interventions où le deuxième geste est indisponible. Les critères peuvent se recouvrir. Une réponse réactivée peut uniquement annuler sa préparation.
+
+Le [classement appris](../../scripts/unified/teach-restoration.mjs) écarte la famille testée. Chaque taux est une moyenne des premiers choix par jeu sur les questions discriminantes. Une égalité partage le crédit. Les questions sans rival ou sans réponse positive sont exclues du classement. La chronologie inclut le type de commande, les répétitions, les changements de direction et la succession des gestes.
+
+| Résultat recherché | Questions, jeux | Hasard | Dernier geste | Inversion partielle | Chronologie | Toutes les propriétés |
+|---|---:|---:|---:|---:|---:|---:|
+| Réponse réactivée | 654, 32 | 35,79 % | 49,64 % | 50,61 % | **61,57 %** | 57,90 % |
+| Effet net | 646, 31 | 32,43 % | 47,60 % | **48,74 %** | 46,85 % | 43,07 % |
+| Même résultat que le témoin | 673, 29 | 25,42 % | 45,74 % | 36,48 % | **47,47 %** | 37,76 % |
+
+Le [vocabulaire partagé](../../src/gsa/factors/preparations.mjs) réemploie les traces de restauration. Le classement de toutes les propriétés n'améliore aucun des trois taux de premier choix. Le mécanisme autonome d'inversion sélective est conservé. Une action revenue au point de départ, une action qui produit un effet et un enchaînement qui rapproche du but restent trois constats distincts. `node scripts/unified/teach-restoration.mjs --show` réapprend les modèles et contrôle les scores. Pour refaire les interventions, commencer par `node scripts/unified/restoration-probes.mjs DOSSIER 0 1 LF52 --restart` pour utiliser la réinitialisation dans cette série coûteuse. Fournir ensuite le même dossier de traces à `scripts/unified/restoration-probes.mjs`, puis à `scripts/unified/teach-restoration.mjs`.
