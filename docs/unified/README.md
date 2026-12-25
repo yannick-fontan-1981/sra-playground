@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise du moteur commun.** La distillation U60 utilise 50 professeurs hors ligne. U80 mesure séparément les leçons et les procédures. U81 à U86 traitent la répétition, l'alignement, la ressemblance, le témoignage partagé, les conditions de reprise et l'échelle. La référence U79r résout 6 jeux et 76 niveaux sur 931. Les 138 rejeux U83c confirment 6 jeux, 78 niveaux et 8 846 gestes, sans perte de niveau par rapport à U79r. Les contrôles supplémentaires restent indépendants. Les performances des programmes spécialisés ne sont jamais ajoutées à celles du moteur commun.
+**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c et **82 sur 931 pour U90b**. Les cinq configurations terminent six jeux. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
 
 ## Où s'arrête le programme initial
 
@@ -3502,3 +3502,14 @@ Le collecteur hors ligne peut aussi [revenir à la première image de l'épisode
 | Projection vers le repère | 76 | 78 | 76 | 79 | +1 |
 
 Le niveau 2 de VC33 est l'unique contribution dans les deux calculs, donc **un seul niveau en coopération**. Les deux interactions représentent chacune 27 gestes. Pour l'analogie, les quatre conditions atteignent le niveau 2. Pour la projection, les deux conditions sans projection n'y accèdent pas. On ne peut donc pas conclure à une influence directe de la projection depuis l'ouverture de ce niveau avec cette seule expérience.
+
+### U90b · Premier contrôle de la décision
+
+[Rejeux des 138 jeux](evidence/U90-base-results.json.gz) et [contrôle des deux familles de prévisions](evidence/U90-base-forecasts.json.gz) dans la version `143cb2847`. Les deux conditions réunissent 17 843 gestes vérifiés.
+
+| Condition | Jeux terminés | Niveaux | Gestes | CPU pilote en s | Annulations | Réinitialisations |
+|---|---:|---:|---:|---:|---:|---:|
+| Relations U88c | 6 | 80 | 8 900 | 602,1 | 80 | 6 |
+| Relations et comparaison U90b | 6 | 82 | 8 943 | 617,1 | 77 | 6 |
+
+Le parcours diffère dans 65 univers. **Les seuls niveaux supplémentaires sont le troisième et le quatrième d'AS66.** Aucune perte de niveau. Le cinquième reste bloqué. La comparaison rétrospective des positions porte sur les mêmes 6 770 réponses lisibles de U90b. La géométrie se trompe 1 175 fois, la règle des autres jeux 953 fois et sa révision locale 598 fois. On garde les 1 455 réponses indécidables à part. Sur 4 758 commandes accompagnées d'une comparaison, 2 108 reçoivent une contribution non nulle. Les prévisions de placement par support restent consultatives. Les retraits du vote et des données d'apprentissage doivent encore établir la contribution des différents mécanismes au gain.
