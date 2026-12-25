@@ -4623,3 +4623,22 @@ Le [calcul commun](../../src/gsa/factors/contexts.mjs) compare les explications 
 **Transfert conditionnel.** La comparaison de U112d suggère une expérience moins restrictive. Une préférence apprise pour expliquer un déplacement sous une loi fixe cesse de départager les modèles lorsque cette loi a été contredite dans la situation en cours. La simulation reste possible si les méthodes restantes s'accordent. La mesure de l'incertitude et la recherche d'une phase restent disponibles. Le retrait se limite au classement des opérateurs pour le plan de redistribution. Les autres avis et les observations demeurent. Sur les 80 situations alternantes de développement, cette suspension jointe à la mise en commun conduit à 43 réussites, 41 annoncées et douze fausses annonces, au lieu de 25 réussites, 24 annoncées et 41 fausses annonces. Ce contrôle n'utilise aucun indicateur du générateur dans l'agent.
 
 **Épreuve décidée avant tirage.** Vingt autres tirages, avec U113, U114 sans leçons, U114 privé du seul classement de transport, les deux retraits simples de la nouvelle intervention, les deux retraits de sens de lecture et U114 complet. Recompter les interactions et vérifier les rapprochements depuis les colonnes d'observations antérieures dans un [audit indépendant](../../scripts/unified/novel-associations.mjs). Les [tests](../../tests/unified/association.test.mjs) refusent entre autres une source manquante, une association incohérente et un gain explicatif inventé. Vérifier aussi les 138 jeux en vue native avec les deux versions et le retrait des leçons. Les résultats sur une seule famille générée ne suffisent pas à établir un gain de portée générale.
+
+### U114b · Effet de la réciprocité sur des tirages neufs
+
+Les [20 tirages de contrôle](evidence/U114-novel.json.gz) à `3fdb7c86c` comportent chacun douze variantes corrélées. Les tirages restent les unités de répétition. L'[audit](evidence/U114-associations.json.gz) couvre les 40 346 gestes des huit conditions, avec vérification de la séparation des tirages antérieurs et reconstruction des associations depuis le passé disponible au moment de la décision.
+
+| Condition | Ordre visible | Ordre brouillé | Alternance | Total sur 240 | Réussites prévues | Fausses annonces finales | Gestes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| U113 | 49 | 17 | 29 | 95 | 89 | 138 | 5 218 |
+| U114 sans leçons | 49 | 44 | 33 | 126 | 119 | 69 | 5 203 |
+| U114 avec le seul classement appris | 53 | 49 | 39 | 141 | 134 | 73 | 5 059 |
+| Association seule parmi les deux nouveautés | 66 | 52 | 30 | 148 | 138 | 130 | 4 807 |
+| Suspension seule parmi les deux nouveautés | 49 | 17 | 35 | 101 | 93 | 112 | 5 204 |
+| U114 sans rapprochement de même sens | 66 | 52 | 35 | 153 | 141 | 112 | 4 807 |
+| U114 sans rapprochement inverse | 46 | 18 | 33 | 97 | 85 | 129 | 5 245 |
+| U114 | 66 | 52 | 33 | 151 | 139 | 124 | 4 803 |
+
+Le gain de 56 réussites face à U113 provient de 68 gains et 12 pertes. Quinze tirages progressent, quatre sont à égalité et un recule. Les 52 gains sur les règles stables sont obtenus avec l'association seule et conservés avec les deux mécanismes. L'interaction entre association et suspension vaut −3, entièrement sous alternance. Aucune situation n'est gagnée uniquement par leur combinaison. Le retrait du sens inverse coûte 54 réussites nettes. Le retrait du même sens en ajoute deux. Sous alternance, le classement appris seul dépasse de six réussites le système complet. Les résultats de développement sur cette règle surestimaient l'effet.
+
+Dans la condition complète, sur les mouvements choisis qui utilisent une association, 360 et 365 sont vérifiés dans les deux régimes stables, contre 48 et 214 contredits. En alternance, quatre sont vérifiés et 31 contredits. Les observations finales sans image comparable restent à part. Le bilan global est favorable sur cette famille, avec 41 gains et 16 pertes par rapport à U114 sans leçons. La précision des annonces finales et l'abandon des analogies contredites restent à travailler. Ces réussites n'entrent dans aucun total de jeux ARC.
