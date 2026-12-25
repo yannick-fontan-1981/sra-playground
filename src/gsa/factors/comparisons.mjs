@@ -109,7 +109,74 @@ export function check(models){
   checkTree(models.structural,vocabulary);
   return models;
 }
-export function estimate(model,mask){
-  const proof=[],probability=predict(model,mask,proof,vocabulary);
+export function estimate(model,mask,terms=vocabulary){
+  const proof=[],probability=predict(model,mask,proof,terms);
   return {mask,proof,probability};
+}
+
+// The two descriptions answer the same, deliberately local question.
+// A remote action or spontaneous motion can change a region too.
+// A changed support is neither a proof of control nor a proxy for winning.
+export function changed(t,n){
+  if(!n||n.w<=t.r||n.h<=t.s)return;
+  return t.mask.some(([u,v])=>n.rows[t.y+v][t.x+u]!==t.color);
+}
+export class Contacts {
+  constructor(models,options={}){
+    this.models=check(models);
+    this.options=options;
+    this.tables=new WeakMap();
+    if(options.onlyShape&&options.onlyStructure)throw Error('No descriptor selected');
+  }
+  table(s){
+    if(this.tables.has(s))return this.tables.get(s);
+    const {u,parts}=measure(s,this.options.absoluteScale);
+    const entries=new Map();
+    for(const [i,t]of s.objects.entries()){
+      const [a,b]=parts[i];
+      const raw=this.options.onlyStructure?null:estimate(this.models.base,a,features);
+      const structural=this.options.onlyShape?null:estimate(this.models.structural,b);
+      const probability=raw&&structural?(raw.probability+structural.probability)/2:(raw??structural).probability;
+      entries.set(t,{u,raw,structural,probability});
+    }
+    this.tables.set(s,entries);
+    return entries;
+  }
+  probe(s,t){
+    if(this.options.observationOnly)return;
+    return this.table(s).get(t)?.probability;
+  }
+  compare(s,plans){
+    const incumbent=plans[0];
+    if(this.options.observationOnly||this.options.allowConflict||!incumbent?.evaluated)return;
+    const table=this.table(s);
+    const baseline=table.get(incumbent.terms[0]);
+    const keys=['raw','structural'].filter(k=>baseline[k]);
+    // A mixed verdict cannot dislodge the existing proposal. To spend
+    // budget on a different probe, all available accounts must agree
+    // both on the false premise and on its proposed correction.
+    if(!keys.every(k=>baseline[k].probability<.5))return;
+    const source=incumbent.terms[0].i;
+    let best,bonus=0;
+    for(const p of plans.slice(1)){
+      if(!p.evaluated)continue;
+      const belief=table.get(p.terms[0]);
+      if(!keys.every(k=>belief[k].probability>.5))continue;
+      const gain=Math.min(...keys.map(k=>belief[k].probability-baseline[k].probability));
+      const increase=.14*gain,loss=incumbent.utility-p.utility;
+      if(increase-loss>bonus){
+        bonus=increase-loss;
+        best={p,comparison:{source,baseline,loss,gain,increase}};
+      }
+    }
+    return best;
+  }
+  bind(s,t,ask,probe=false,comparison){
+    if(!t)return;
+    const receipt=this.table(s).get(t);
+    if(!receipt)return;
+    const id=ask('contactEffect',t,receipt.probability>.5,
+      'the original region gives the opposite response',n=>changed(t,n));
+    return {...receipt,id,probe:probe&&!this.options.observationOnly,...comparison&&{comparison}};
+  }
 }

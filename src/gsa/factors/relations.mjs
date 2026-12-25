@@ -160,10 +160,11 @@ function pointProbes(e,s,menu){
   const choices=[];
   for(const t of s.objects){
     const p=t.point,c={d:6,p},past=e.emissions.get(localKey(s,c));
-    const value=.60+.64*(t.ranks.addressed-.5)+.14*(t.ranks.responded-.5)+.08*(t.ranks.reached-.5);
+    const rating=e.contacts?.probe(s,t);
+    const value=.60+.64*(t.ranks.addressed-.5)+.14*((e.contacts?.options.allowConflict?rating??t.ranks.responded:t.ranks.responded)-.5)+.08*(t.ranks.reached-.5);
     const utility=value+.25*(past?(past.yes-past.no)/(1+past.no+past.yes):0)-
       use(e,c)-(e.failures.has(t.signature)?.6:0);
-    choices.push({command:c,terms:[t],relation:'responseTo',utility});
+    choices.push({command:c,terms:[t],relation:'responseTo',utility,...rating!=null&&{evaluated:true}});
   }
   return choices;
 }
@@ -212,6 +213,12 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   }
   const sorted=plans.filter(x=>Number.isFinite(x.utility)).sort((a,b)=>b.utility-a.utility);
   if(!sorted.length)return;
+  const choice=e.contacts?.compare(s,sorted);
+  if(choice){
+    const {p,comparison}=choice;
+    return {...p,bodies,options:sorted.length,comparison,utility:p.utility+comparison.increase,
+      margin:comparison.increase-comparison.loss};
+  }
   const best=sorted[0];
   return {...best,bodies,options:sorted.length,margin:best.utility-(sorted[1]?.utility??0)};
 }

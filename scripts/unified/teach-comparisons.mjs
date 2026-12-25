@@ -12,7 +12,7 @@ import {present} from './teach-permission.mjs';
 import {priorFor} from './teach-relations.mjs';
 import {locus,key} from '../../src/gsa/factors/scene.mjs';
 import {predict,balanced,induce,features} from '../../src/gsa/factors/induction.mjs';
-import {measure,vocabulary,check} from '../../src/gsa/factors/comparisons.mjs';
+import {measure,vocabulary,check,changed as regionChange} from '../../src/gsa/factors/comparisons.mjs';
 
 const location=(relative,small=false)=>evidence+'U102-'+(relative?(small?'normalized':'units'):(small?'contacts':'comparisons'))+'.json.gz';
 const name=(folder,c,n,relative)=>join(folder,relative?'consistency':'dimensions',c+'-'+n+'.json.gz');
@@ -36,7 +36,8 @@ export function observations(folder,m,scale=0,relative=true){
       const t=locus(frame,p);
       if(!t)return;
       const n=view.parse(raster,x.w);
-      const changed=t.mask.some(([u,v])=>n.rows[t.y+v][t.x+u]!==t.color);
+      const changed=regionChange(t,n);
+      assert.equal(typeof changed,'boolean');
       const remote=items.some(other=>other!==t&&other.mask.some(([u,v])=>n.rows[other.y+v][other.x+u]!==other.color));
       checks.push({j,subject:items.indexOf(t),changed,remote});
     }

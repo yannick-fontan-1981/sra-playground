@@ -3,6 +3,7 @@
 import {bind as bindOptions,observe as observeOptions} from './topology.mjs';
 import {bindIntervention,reflect} from './insets.mjs';
 import {bindClassification} from './examples.mjs';
+import {Contacts} from './comparisons.mjs';
 import {Atlas} from './atlas.mjs';
 import {Accord,bindTransformation} from './accord.mjs';
 import {Knowledge} from '../knowledge.mjs';
@@ -38,7 +39,10 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {nonTrivial:checkpoint.correspond&&!cut.includes('tautology'),
+  return {contacts:checkpoint.contacts&&!cut.includes('contacts'),
+    absoluteScale:cut.includes('relativeunit'),observationOnly:cut.includes('contactchoice'),
+    onlyShape:cut.includes('contextterms'),onlyStructure:cut.includes('shapeterms'),allowConflict:cut.includes('corroboration'),
+    nonTrivial:checkpoint.correspond&&!cut.includes('tautology'),
     correspond:checkpoint.correspond&&!cut.includes('assignment'),
     noClosure:cut.includes('closure'),noInterior:cut.includes('interior'),noBridge:cut.includes('bridges'),
     interpret:checkpoint.interpret&&!cut.includes('examples'),
@@ -90,8 +94,8 @@ export function configuration(policy){
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
   const packet=examples[0]??{};
-  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship','judges'].includes(k)))throw Error('Unexpected lesson');
-  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship,packet.judges);
+  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship','judges','contacts'].includes(k)))throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship,packet.judges,packet.contacts);
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -105,7 +109,8 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts){
+    if(options.contacts)this.contacts=new Contacts(contacts,options);
     if(options.motion)this.response=new Response(effects,options);
     if(options.motion)this.mobility=new PassageEvidence(mobility,options);
     if(options.conforms)this.accord=new Accord(options,relationship);
@@ -127,6 +132,7 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.contacts)this.world.contacts=this.contacts;
     if(this.options.interpret)this.world.transmitted=this.transmitted??={};
     if(this.accord){this.accord.boundary();this.world.accord=this.accord}
     if(this.dependencies)this.world.dependencies=this.dependencies;
@@ -262,10 +268,11 @@ export class Reasoner{
       }
     }
     if(!facts.length)ask('effect',null,true,'no visual consequence',n=>tag(n)!==stamp);
+    const contact=e.contacts?.bind(s,term,ask,plan.evaluated,plan.comparison);
     const prior=plan.forecast;
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
-    const question={...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&{projection:plan.reconcile.proof},...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&{projection:plan.reconcile.proof},...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
