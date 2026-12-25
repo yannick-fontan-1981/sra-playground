@@ -94,7 +94,28 @@ export function verify(m,ref,output){
   if(cases.length)assert.equal(output.end,m.steps.at(-1).after);
   return output;
 }
-export async function probe(dir,m,make=dispatcher){
+// Restoration for long command histories. A public reset must reproduce
+// the recorded opening of this episode. Re-execute and verify every
+// intermediate observation before admitting a new intervention.
+export async function restartAt(m,index,tools){
+  const {call,costs,expected,advance,prefix}=tools;
+  const start=m.steps.findIndex(t=>t.level===m.steps[index].level);
+  assert(start>=0&&start<=index);
+  costs.attempted++;
+  let state=await call({action:'reset'});
+  if(signature(state)!==expected(start)){
+    costs.rebuild++;
+    return {state:await prefix(index),restoration:'prefix'};
+  }
+  costs.reset++;
+  for(let j=start;j<index;j++){
+    state=await advance(j);
+    costs.repeated++;
+  }
+  assert.equal(signature(state),expected(index));
+  return {state,restoration:'reset'};
+}
+export async function probe(dir,m,make=dispatcher,{restart=false,progress}={}){
   const path=file(dir,m),ref=readProbes(dir,m);
   if(existsSync(path))return verify(m,ref,read(path));
   const questionsByIndex=new Map(questions(ref.source,ref.rows).map(c=>[c.index,c]));
@@ -113,11 +134,14 @@ export async function probe(dir,m,make=dispatcher){
             const a=m.steps[preparation],b=m.steps[question.target];
             assert(s.availableActionIds.includes(a.action));
             const u=await call(a),after=image(u);
+            let returned;
             let v,next,again=u,rebuild=u.levelsCompleted!==s.levelsCompleted;
             if(!rebuild&&allowed(after,b.action)){
               v=await call(b);
               next=image(v);
-              if(next.earned!==after.earned||!v.canUndo)rebuild=true;
+              if(restart&&next.earned===after.earned)
+                returned=await restartAt(m,i,{call,costs,expected,advance,prefix});
+              else if(next.earned!==after.earned||!v.canUndo)rebuild=true;
               else{
                 costs.attempted++;
                 again=await call({action:'undo'});
@@ -125,12 +149,13 @@ export async function probe(dir,m,make=dispatcher){
                 else costs.undo++;
               }
             }
-            const returned=await restore(i,again,rebuild,false);
+            returned??=await restore(i,again,rebuild,false);
             s=returned.state;
             assert.equal(signature(s),from);
             trials.push({from,preparation,after,next,restoration:returned.restoration,restored:signature(s)});
           }
           rows.push({question,trials});
+          progress?.(m.code,i,rows.length,questionsByIndex.size,costs.paid,costs.reset);
         }
         s=await advance(i);
         demo++;
@@ -144,11 +169,11 @@ export async function probe(dir,m,make=dispatcher){
   }finally{if(h)h.close()}
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  const [dir,offset='0',total='1',games]=process.argv.slice(2);
+  const [dir,offset='0',total='1',games,method]=process.argv.slice(2);
   for(const [i,m] of mentors.entries()){
     if(games?!games.split(',').includes(m.code):i%Number(total)!==Number(offset))continue;
     try{
-      const t=await probe(dir,m);
+      const t=await probe(dir,m,dispatcher,{restart:method==='--restart',progress:method?console.log:undefined});
       console.log(m.code,t.rows.length,t.rows.flatMap(r=>r.trials).length,t.paid,t.undo,t.repeated,t.rebuild);
     }catch(error){console.error(m.code,error);process.exitCode=1}
   }

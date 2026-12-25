@@ -3474,3 +3474,20 @@ Le pilote `factoredresponse` pose deux questions avant un déplacement. Chaque p
 3. Le [contrôle indépendant](../../scripts/unified/forecast-results.mjs) reconstitue les compteurs et l'origine de chaque correction en ordre chronologique. Les retraits `mobility`, `motionhistory`, `impact`, `trim` et `influence` testent la transmission des passages, l'expérience locale, le remplacement du jugement appris par la géométrie, le retrait d'une voix et la contribution à la décision. Les contrôles `changed` et `choice` substituent au critère d'effet immobile la différence à un témoin ou le choix du démonstrateur.
 
 Dans l'exploration, rendre la probabilité de passage contraignante a perdu sept niveaux sur un ensemble de 24 jeux. Le premier vote sans marge a perdu un niveau sur REGN. Le vote avec marge a gagné deux niveaux sur AS66, sans perte sur le sous-ensemble exploré. Ce sous-ensemble a servi au développement. Les 138 jeux fournissent une mesure de régression et de contribution, avec exclusion des donneurs, et ne constituent donc pas un test aveugle de la conception.
+
+### U85c · Quand faut-il annuler, essayer une préparation et reprendre ?
+
+[Mesures et retraits](evidence/U85-results.json.gz) · [Contrôle des prévisions](evidence/U85-all-forecasts.json.gz) · [Contrôle des reprises](evidence/U85-trials.json.gz). Les six parcours de 138 jeux ont donné 53 106 gestes vérifiés par rejeu. Six jeux terminés dans chaque condition, six réinitialisations dans chacune.
+
+| Variante | Niveaux | Gestes | Annulations | CPU pilote en s | Essais | Paires contrôlées | Reprises avec crédit |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Sans mécanisme de préparation U85 | 78 | 8 846 | 52 | 630,9 | 0 | 0 | 0 |
+| Sans isolement par annulation | 79 | 8 872 | 52 | 655,0 | 24 | 0 | 1 |
+| Sans nouvel essai d'une préparation reconnue | 79 | 8 876 | 79 | 665,9 | 17 | 3 | 1 |
+| Sans projection du repère | 76 | 8 789 | 62 | 614,8 | 1 | 0 | 0 |
+| Sans analogie de disposition | 78 | 8 848 | 76 | 596,0 | 13 | 1 | 0 |
+| Préparation U85 | 79 | 8 875 | 78 | 654,7 | 17 | 3 | 1 |
+
+**Le gain sur VC33 dépend de la préparation dans cette configuration.** Le pilote franchit son deuxième niveau. Il effectue en tout 26 annulations de plus que le socle. Les trois comparaisons isolées produisent une réponse. Le retrait de l'isolement conserve le gain et supprime ces trois comparaisons. On peut donc attribuer à cette forme d'annulation une meilleure vérification de l'hypothèse, sans lui attribuer un niveau supplémentaire.
+
+Le collecteur hors ligne peut aussi [revenir à la première image de l'épisode et rejouer son préfixe](../../scripts/unified/restoration-probes.mjs) avec `--restart` après la sélection des démonstrations. Chaque image intermédiaire est comparée à sa référence. Si la réinitialisation change la situation initiale, le protocole repart du début de la démonstration. Annulations, réinitialisations et répétitions sont facturées dans les dépenses d'apprentissage, séparément des gestes du pilote.
