@@ -89,6 +89,26 @@ export function contrast(a,b){
 
 // Rows are paired before addition. Positive aggregate interaction does not
 // imply either complementarity on a particular task or joint necessity.
+// A downstream level may never have opened in the other arms. Count
+// those gains separately from four observations of the same opening.
+export function crossings(rows){
+  assert.equal(rows.length,4);
+  const tests=[];
+  for(let level=1;level<=rows[0].levels;level++){
+    const wins=rows.map(r=>Number(r.won>=level));
+    if(new Set(wins).size===1)continue;
+    const openings=rows.map(r=>{
+      if(level===1)return r.opening;
+      const i=r.steps.findIndex(t=>t.level===level);
+      if(i>0)return r.steps[i-1].after;
+    });
+    const common=openings[0]!=null&&new Set(openings).size===1;
+    const [s,a,b,ab]=wins;
+    const status=s?(ab?'recovery':'lost'):ab?(a&&b?'redundant':a?'A':b?'B':'joint'):'interference';
+    tests.push({level,wins,common,status,interaction:ab-a-b+s});
+  }
+  return tests;
+}
 export function interaction(base,onlyA,onlyB,both){
   const arms=[base,onlyA,onlyB,both];
   const indices=arms.map(a=>new Map(a.rows.map(t=>[t.code,t])));
@@ -103,12 +123,13 @@ export function interaction(base,onlyA,onlyB,both){
     const levels=rows.map(t=>t.won),games=rows.map(t=>Number(t.finished)),actions=rows.map(t=>t.steps.length);
     const required=Math.max(0,levels[3]-Math.max(...levels.slice(0,3)));
     const broken=Math.max(0,Math.min(...levels.slice(0,3))-levels[3]);
-    return {code:t.code,levels,games,actions,required,broken,
+    return {code:t.code,levels,games,actions,required,broken,crossings:crossings(rows),
       interaction:{levels:delta(levels),games:delta(games),actions:delta(actions)}};
   });
   return {order:arms.map(t=>t.manifest.policy),
     levels:sum(perGame,t=>t.interaction.levels),games:sum(perGame,t=>t.interaction.games),
     actions:sum(perGame,t=>t.interaction.actions),
+    commonWins:sum(perGame,t=>t.crossings.filter(r=>r.common&&r.status==='joint').length),
     jointWins:sum(perGame,t=>t.required),jointLosses:sum(perGame,t=>t.broken),perGame};
 }
 

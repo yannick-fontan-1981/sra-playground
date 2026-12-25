@@ -12,11 +12,25 @@ export function opinions(models,bits){
   }
   return answer;
 }
+// The proposals for being a source, changing at a site and receiving
+// material were learned as different roles in the same corpus. Agreement
+// warrants one probe of an untried token even if a point has little prior
+// evidence. They are not conditionally independent probabilities.
+export function initiative(b,options={}){
+  if(!b)return 0;
+  if(options.plainVote)return Math.max(0,b.point-.5);
+  const votes=[];
+  if(!options.noOrigin)votes.push(b.source);
+  if(!options.noReception)votes.push(b.destination);
+  if(!options.noChangeRole)votes.push(b.shift);
+  return votes.length&&votes.every(Number.isFinite)?Math.max(0,Math.min(...votes)-.5):0;
+}
 const measured=['effect','insert','copy','remote'];
 export class Revision{
   constructor(packet,options={}){
     this.models=validateRewrite(packet);this.options=options;
     this.counts={read:0,chosen:0,prepared:0,predicted:0,correct:0,wrong:0};
+    if(options.initiative)this.counts.investigations=0;
     this.boundary();
   }
   boundary(){this.book=undefined;this.history=new Map()}
@@ -43,14 +57,18 @@ export class Revision{
       const rate=this.options.observing?0:.8;
       const delta=gain*rate;
       this.counts.read++;
-      plan.utility+=delta;
-      plan.rewrite={q,kind,details:{site:q.site.p,bits,forecast,past:{...past},delta,useful}};
+      const b=plan.field?.cell?.belief;
+      const receptive=q.previous?.address!==q.site.id&&!q.carrier&&b&&!n;
+      const inspection=this.options.initiative&&receptive?initiative(b,this.options):0;
+      plan.utility+=delta+inspection;
+      plan.rewrite={q,kind,details:{...inspection&&{inspection},site:q.site.p,bits,forecast,past:{...past},delta,useful}};
     }
   }
   bind(plan,ask){
     const r=plan.rewrite;
     if(!r)return;
     const {q,details}=r;
+    if(details.inspection)this.counts.investigations++;
     this.counts.chosen++;if(details.useful)this.counts.prepared++;
     for(const k of measured){
       const {value}=details.forecast[k];

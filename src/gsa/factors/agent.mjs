@@ -21,12 +21,14 @@ import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
   const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?(order)?(contrast)?(recall)?(witness)?(experiments)?(locality)?(selection)?(practice)?(delivery)?(receiver)?(recipient)?(allocation)?(constraints)?(binding)?(reference)?(substitution)?(timing)?(preview)?(confirmation)?(cycle)?(rivals)?(rewrite)?(chronology)?(necessity)?(pairing)?(vote)?(guard)?(experience)?(stability)?$/.test(cut))throw Error('Unknown ablation');
+  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?(order)?(contrast)?(recall)?(witness)?(experiments)?(locality)?(selection)?(practice)?(delivery)?(receiver)?(recipient)?(allocation)?(constraints)?(binding)?(reference)?(substitution)?(timing)?(preview)?(confirmation)?(cycle)?(rivals)?(rewrite)?(chronology)?(necessity)?(pairing)?(vote)?(guard)?(experience)?(stability)?(initiative)?(opportunity)?(origin)?(reception)?(revisionrole)?$/.test(cut))throw Error('Unknown ablation');
   const checkpoint=edition(name);
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {global:cut.includes('stability')||cut.includes('guard'),free:cut.includes('guard'),noExperience:cut.includes('experience'),noNecessity:cut.includes('necessity'),noPairing:cut.includes('pairing'),observing:cut.includes('vote'),noExposure:cut.includes('exposure'),noReliability:cut.includes('reliability'),noAxes:cut.includes('axes'),noCaution:cut.includes('caution'),noExchange:cut.includes('exchange'),noRedirect:cut.includes('redirect'),noDepletion:cut.includes('depletion'),
+  return {initiative:checkpoint.initiative&&!cut.includes('initiative'),plainVote:cut.includes('opportunity'),
+    noOrigin:cut.includes('origin'),noReception:cut.includes('reception'),noChangeRole:cut.includes('revisionrole'),
+    global:cut.includes('stability')||cut.includes('guard'),free:cut.includes('guard'),noExperience:cut.includes('experience'),noNecessity:cut.includes('necessity'),noPairing:cut.includes('pairing'),observing:cut.includes('vote'),noExposure:cut.includes('exposure'),noReliability:cut.includes('reliability'),noAxes:cut.includes('axes'),noCaution:cut.includes('caution'),noExchange:cut.includes('exchange'),noRedirect:cut.includes('redirect'),noDepletion:cut.includes('depletion'),
     spatial:checkpoint.spatial,purpose:checkpoint.purpose,
     probe:checkpoint.probe&&!cut.includes('experiments')&&!cut.includes('order'),
     reference:checkpoint.reference&&!cut.includes('reference'),noSubstitution:cut.includes('substitution'),

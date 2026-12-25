@@ -3002,3 +3002,22 @@ Sur les 18 jeux de diagnostic, le socle donne 41/118, la version retenue 42. Vot
 **Régression sous transformation.** Sur dix vues de AS66, 27 puis 28 niveaux sur 90. Trois gains d'un niveau en recoloration, décalage et réflexion verticale. Perte de deux niveaux en rotation antihoraire. RLAI conserve 48/60 et sept résolutions dans les mêmes vues. Un gain agrégé ne suffit pas à conclure à l'invariance.
 
 Reproduire avec `teach-rewrite.mjs` après U73 puis `factoredrewrite` et les retraits `withoutrewrite`, `withoutguard`, `withoutstability`, `withoutexperience` et `withoutnecessity`. Empreinte identique après réapprentissage, contrôle de l'empreinte des modèles transmis dans chaque reçu, 28 859 gestes rejoués, 837 tests, continuité et types validés. Étape suivante, mesurer l'interaction entre les rôles appris en U68 et les changements conditionnels.
+
+### U78 · Faire coopérer les rôles appris et l'ouverture d'une possibilité
+
+**Expérience conservée, sans remplacement de U77.** U68 avait déjà appris à estimer si une place est source, réception ou lieu de changement. Pour ouvrir une expérience sur une apparence encore inconnue, A laisse ces trois rôles contribuer ensemble, à hauteur du plus faible soutien. B donne ensuite du poids aux changements conditionnels de U77. Les quatre bras reçoivent les mêmes modèles hors groupe, et les témoins reproduisent exactement U76 et U77. Changer uniquement l'influence sur la décision laisse les prévisions auditables. L’empreinte générale inclut désormais le fichier des leçons U77 en plus du contrôle du paquet individuel.
+
+| [138 jeux et 931 niveaux](evidence/U78-results.json.gz) | Jeux | Niveaux | Gestes | CPU instrumenté |
+| --- | ---: | ---: | ---: | ---: |
+| Ni A ni B | 6 | 72 | 8 581 | 671 s |
+| A seul | 5 | 68 | 8 388 | 666 s |
+| B seul | 6 | 73 | 8 659 | 669 s |
+| A et B | 5 | 73 | 8 683 | 676 s |
+
+Interaction de +4 niveaux, 0 jeu et +217 gestes. **Deux ouvertures communes** ne réussissent qu'avec A et B, le premier niveau de LF52 et celui de THER. Le deuxième niveau gagné sur THER dépend du premier et n'était pas accessible aux trois autres bras. La contribution restante provient de CONN, où B compense une perte provoquée par A. La perte de RLAI, de 6 à 3 niveaux, arrive dès A seul. Le comparateur distingue désormais les quatre situations de départ observées d'une progression en aval.
+
+Les exemples LF52 étaient exclus des deux apprentissages, mais utilisés pour concevoir cette expérience. THER n'appartient pas aux 50 donneurs. Ses deux premiers niveaux apportent un indice de transfert hors de ce groupe. Aucun de ces deux jeux n'est terminé, et l'expérience n'est pas un test en aveugle de l'architecture. Sur les 50, A et B donnent 5 jeux et 44/330 en 2 352 gestes.
+
+[Retraits et transformations](evidence/U78-plans.json.gz). Sur LF52 remplacer les trois rôles par le seul vote « cliquer » empêche le gain. Garder n'importe lequel des trois suffit localement. Une prime uniforme après changement distant suffit aussi pour ce niveau, mais coûte quatre niveaux de GLOB. Le transfert causal établi concerne l'usage combiné du rôle et du signal, sans démontrer la nécessité de chaque estimateur. Seules trois des dix vues de LF52 franchissent ce premier niveau, contre zéro pour chacun des trois autres bras.
+
+Reproduire en ordre factoriel avec `factoredinitiative` et les suffixes `withoutvoteinitiative`, `withoutvote`, `withoutinitiative` puis aucun retrait. `matrix.mjs` groupe les petites comparaisons par vue, avec un processus élève neuf à chaque essai et un rejeu séparé. Les quatre panels utilisent toujours `panel.mjs`. 38 880 gestes rejoués, 841 tests, continuité et types validés. Priorités suivantes, vérifier que le signal et l'essai portent sur le même ensemble de places, maintenir un contexte stable et réemployer une règle même après une reprise.

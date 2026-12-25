@@ -101,7 +101,7 @@ export function inputs() {
     hashes.push([p,digest(read(p))]);
   for(const p of [evidence+'U61-role-priors.json.gz',evidence+'U62-operations.json.gz',
                   evidence+'U63-grounding.json.gz',evidence+'U64-conditions.json.gz',evidence+'U68-sites.json.gz',evidence+'U72-purposes.json.gz',
-                  evidence+'U73-precedence.json.gz',evidence+'U75-delivery.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
+                  evidence+'U73-precedence.json.gz',evidence+'U75-delivery.json.gz',evidence+'U77-rewrite.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
                   evidence+'U59e-register.json',evidence+'U59e-public.json.gz',evidence+'U59h-register.json'])
     if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
