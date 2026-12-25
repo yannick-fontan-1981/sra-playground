@@ -166,9 +166,9 @@ export class Delivery{
       ask('conservesMaterial',null,d.trees.transport.value>.5,
         'the recipient changes but the donor keeps the material',n=>this.result?.packets?.length>0);
   }
-  observe(p,next,credit){
+  observe(p,next,credit,film){
     const effect=this.read(p,next);
-    const allocation=this.inquiry.observe(p,next,credit,effect);
+    const allocation=this.inquiry.observe(p,next,credit,effect,film);
     return allocation?{...effect,allocation}:effect;
   }
   read(p,next){

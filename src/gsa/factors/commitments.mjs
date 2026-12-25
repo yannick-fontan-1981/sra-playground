@@ -1,6 +1,8 @@
 // Hypotheses of completed distributions. One state transition and one
 // cost model apply whether the objective is grouping or assignment.
 import {compose,transfer,complete,identity} from './allocation.mjs';
+import {chronology} from './timing.mjs';
+import {imprint,inferReferences,previews} from './references.mjs';
 import {distributions} from './populations.mjs';
 import {locus,taxicab} from './scene.mjs';
 import {contours} from './carriage.mjs';
@@ -20,6 +22,8 @@ function nominate(spec,places,focus,left,verify){
     if(!verify)return;
     path.push(5);
   }
+  else if(verify&&spec.approval)path.push(5);
+  if(path.length>left)return;
   const phase=trail.moves.length?(focus==null?'select':'apply'):'confirm';
   const [from,to]=trail.moves[0]??[];
   return {phase,path,from,to,object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded,cut:trail.cut};
@@ -28,34 +32,44 @@ function proposition(q,spec){
   const {facts}=spec;
   return {origin:q.ref,coherences:Object.keys(facts).filter(k=>facts[k]===true),facts,
     sites:spec.sites.map(t=>t.p),counts:spec.capacity,desired:spec.items.map(t=>t.where),
-    precedence:spec.precedence};
+    precedence:spec.precedence,explanation:spec.explanation};
 }
 export class Commitments{
   constructor(options,counts){
     this.options=options;this.counts=counts;
-    Object.assign(counts,{formulated:0,decisions:0,supported:0,discarded:0,acquired:0,fulfilled:0});
+    Object.assign(counts,{formulated:0,decisions:0,supported:0,discarded:0,acquired:0,fulfilled:0,encoded:0,substitutions:0,cycles:0,ambiguous:0});
     this.boundary();
   }
-  boundary(){this.current=undefined;this.rejected=new Set()}
+  boundary(){this.current=undefined;this.rejected=new Set();this.initial=true}
   abandon(){
     const t=this.current;
     if(t){this.counts.discarded++;this.rejected.add(t.identity);this.current=undefined}
   }
   offer(q,scene,menu,left,plans){
     if(this.options.noAllocation||!menu.includes(6))return;
-    if(!this.current&&q?.mark){
+    const preview=this.initial&&this.template&&!this.options.noPreview&&!this.options.noSubstitution;
+    this.initial=false;
+    if(!this.current&&(q?.mark||preview)){
       const possible=[];
-      for(const raw of distributions(q)){
+      const context=q??{old:scene,ref:scene.observation};
+      const extensions=preview?previews(scene,this.template,this.options):
+        this.template&&!this.options.noSubstitution?inferReferences(q,this.template,this.options):[];
+      for(const raw of extensions.length?extensions:q?.mark?distributions(q):[]){
         const spec=this.options.noConstraints?{...raw,precedence:undefined}:raw;
-        const claim=proposition(q,spec);
+        const claim=proposition(context,spec);
         const id=JSON.stringify([claim.sites,claim.desired]);
         if(this.rejected.has(id))continue;
         const trial=nominate(spec,spec.places,spec.focus,left,menu.includes(5));
         if(!trial)continue;
-        possible.push({identity:id,claim,spec,places:spec.places,focus:spec.focus,observed:0});
+        possible.push({identity:id,claim,spec,memorize:this.options.reference&&imprint(context.old,spec),places:spec.places,focus:spec.focus,observed:0});
       }
       if(possible.length===1){
         this.current=possible[0];
+        if(this.current.spec.explanation){
+          const x=this.current.spec.explanation;
+          this.counts.substitutions++;this.counts.cycles+=+x.cycle;
+          this.counts.ambiguous+=+(x.rivals>0);
+        }
         this.counts.formulated++;
       }
     }
@@ -70,7 +84,8 @@ export class Commitments{
     const command=Array.isArray(target)?{d:6,p:target}:{d:target};
     const t=terms(scene,command.p??spec.sites.at(-1).p);
     if(!t.length){this.abandon();return}
-    const predicted=h.observed/(h.observed+1);
+    const prior=h.observed+Number(!!h.spec.explanation);
+    const predicted=prior/(prior+1);
     const application={phase,from:v.from,to:v.to,object:v.object,proposal:h.claim,
       ledger:identity(places),observed:h.observed};
     plans.push({command,terms:t,relation:'distribute',route:v.path,allocation:application,
@@ -88,15 +103,20 @@ export class Commitments{
     ask(select?'accessible':'assigned',plan.terms[0],true,h.alternative,
       ()=>this.confirmed);
   }
-  observe(p,next,credit,effect){
+  observe(p,next,credit,effect,film){
     this.confirmed=undefined;
     const h=this.current;
     if(!h)return;
     const t=p.plan.allocation;
     if(!t){this.current=undefined;return}
     if(credit){
+      if(h.memorize&&h.observed){
+        const timing=!this.options.noTiming&&chronology(p.s.rows,film,h.spec.reference,h.memorize.axis);
+        this.template={...h.memorize,timing,approval:t.phase==='confirm'};
+        this.counts.encoded++;
+      }
       this.counts.fulfilled++;
-      this.current=undefined;return {credit:true,phase:t.phase};
+      this.current=undefined;return {credit:true,phase:t.phase,...h.memorize&&{timing:this.template?.timing}};
     }
     const {spec,places}=h;
     if(t.phase==='select'){

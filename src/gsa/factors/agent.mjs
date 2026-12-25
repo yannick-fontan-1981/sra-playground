@@ -20,7 +20,7 @@ import {propose,pointRole} from './relations.mjs';
 
 export function configuration(policy){
   const [name,cut='',extra]=policy.split('without');
-  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?(order)?(contrast)?(recall)?(witness)?(experiments)?(locality)?(selection)?(practice)?(delivery)?(receiver)?(recipient)?(allocation)?(constraints)?(binding)?$/.test(cut))throw Error('Unknown ablation');
+  if(extra!=null||!/^(parts)?(forms)?(materials)?(marks)?(bare)?(walk)?(blend)?(joint)?(exchange)?(redirect)?(depletion)?(caution)?(axes)?(reliability)?(exposure)?(priors)?(revision)?(support)?(consensus)?(order)?(contrast)?(recall)?(witness)?(experiments)?(locality)?(selection)?(practice)?(delivery)?(receiver)?(recipient)?(allocation)?(constraints)?(binding)?(reference)?(substitution)?(timing)?(preview)?(confirmation)?(cycle)?(rivals)?$/.test(cut))throw Error('Unknown ablation');
   const checkpoint=edition(name);
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
@@ -28,6 +28,9 @@ export function configuration(policy){
   return {noExposure:cut.includes('exposure'),noReliability:cut.includes('reliability'),noAxes:cut.includes('axes'),noCaution:cut.includes('caution'),noExchange:cut.includes('exchange'),noRedirect:cut.includes('redirect'),noDepletion:cut.includes('depletion'),
     spatial:checkpoint.spatial,purpose:checkpoint.purpose,
     probe:checkpoint.probe&&!cut.includes('experiments')&&!cut.includes('order'),
+    reference:checkpoint.reference&&!cut.includes('reference'),noSubstitution:cut.includes('substitution'),
+    noTiming:cut.includes('timing'),noPreview:cut.includes('preview'),noConfirmation:cut.includes('confirmation'),
+    noCycle:cut.includes('cycle'),noRivals:cut.includes('rivals'),
     noAllocation:cut.includes('allocation'),noConstraints:cut.includes('constraints'),unbound:cut.includes('binding'),
     noLocal:cut.includes('locality'),noRecipient:cut.includes('recipient'),noSelect:cut.includes('selection'),noPractice:cut.includes('practice'),noRecall:cut.includes('recall'),noWitness:cut.includes('witness'),noConsensus:cut.includes('consensus'),noRevision:cut.includes('revision'),noSupport:cut.includes('support'),
     noBlend:cut.includes('blend'),noJoint:cut.includes('joint'),noWalk:cut.includes('walk'),noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
@@ -95,6 +98,7 @@ export class Reasoner{
     if(o.state==='GAME_OVER')return;
     this.recover=undefined;
     const s=this.cached?.ref===ref?this.cached.scene:this.view(rows);
+    s.observation=ref;
     if(!e.origins.size)for(const [kind,items] of s.kinds)e.origins.set(kind,items.map(t=>t.p));
     const stamp=tag(s);
     if(!this.alternatives.has(stamp))this.alternatives.set(stamp,new Map());
@@ -190,7 +194,7 @@ export class Reasoner{
         this.stats.separations=(this.stats.separations??0)+1;
       }
     }
-    const delivery=this.delivery?.observe(p,n,credit);
+    const delivery=this.delivery?.observe(p,n,credit,next.film);
     const sequence=this.sequence?.observe(p,n,credit,o);
     const experiment=this.study?.receive(p.test?.stage,p,next,credit,n);
     const spatial=this.space?.learn(p,n,credit,ref);

@@ -2960,3 +2960,22 @@ HANO passe de 1/4 à 4/4 en 60 gestes et SB26 de 0/8 à 1/8. Les 136 autres traj
 **Retraits sur huit jeux.** Le calcul d'affectation retiré donne un niveau, son retrait combiné à un vote statistique non lié à une hypothèse donne zéro. Retirer uniquement l'ordre supposé donne un niveau. Retirer le vote des arbres en conservant le calcul donne les mêmes cinq niveaux que l'ensemble. Le gain appartient donc aux contraintes et à leur composition. La contribution causale du vote appris n'est pas établie. Sur les dix transformations de chaque jeu, HANO passe de 6 à 40 niveaux et de 0 à 10 résolutions, SB26 de 0 à 10 niveaux sans résolution complète. Pas de régression dans ces vues.
 
 Reproduire les données par `teach-delivery.mjs` après U73. La même interface de comparaison est réutilisable pour les prochaines relations. Reprendre avec `factoreddelivery`, `withoutdelivery`, `withoutallocation`, `withoutallocationbinding`, `withoutconstraints` et `withoutrecipient`. 21 592 gestes rejoués sur les bras documentés, 825 tests, continuité et types validés. Prochaine question, une représentation apprise peut-elle être révisée quand le nombre de postes ne correspond plus directement à la référence ?
+
+### U76 · Quand un signe désigne une opération ou une collection
+
+Un même geste peut distribuer des objets ou composer les éléments d'une expression. Après une distribution suivie de succès, le moteur conserve les rôles des signes, le sens de lecture observé pendant l'animation et la nécessité éventuelle d'une validation distincte. L'image du niveau suivant est écartée de cette lecture. Si le nouveau but contient davantage d'éléments que de places à remplir, les hypothèses de substitution permettent d'employer à nouveau une variable, un littéral ou une expression imbriquée. Les appels cycliques restent bornés et doivent progresser. Plusieurs décompositions donnant le même résultat sont conservées. Les contraintes alimentent le calcul d'affectation de U75.
+
+Les données transmises par les autres univers sont celles de U75. L'hypothèse de substitution a été conçue au développement à partir des explications et des traces du professeur. La liaison des variables et les prévisions sont calculées par l'élève. Une machine à pile indépendante contrôle le résultat annoncé de chaque expression dans [la preuve des plans](evidence/U76-plans.json.gz). L'évaluation temporelle confronte ensuite la suite annoncée avant le geste aux gestes joués et à la progression officielle.
+
+| [Comparaison native](evidence/U76-results.json.gz) | Jeux terminés | Niveaux | Gestes | CPU instrumenté |
+| --- | ---: | ---: | ---: | ---: |
+| Référence retirée, trajectoires de U75 reproduites | 5/138 | 65/931 | 8 546 | 562 s |
+| Avec mémoire et substitution | 6/138 | 72/931 | 8 581 | 560 s |
+
+Les 137 trajectoires hors SB26 sont identiques. Les 50 premiers donnent 5/50 et 42/330 en 2 217 gestes. Sur tout le panel, 415 prévisions de victoire vérifiées, 1 062 réfutées et 1 389 dont le chemin diverge. Sur HANO, les 56 restent vérifiées. Sur SB26, 8/8 en 124 gestes. Sept prévisions au premier niveau oublient la validation finale. Les 116 autres sont vérifiées, dont les plans de 15, 15, 15, 17, 19, 17 et 17 gestes dès la première observation des sept niveaux suivants.
+
+* Sans substitution, SB26 reste à 1/8. Sans hypothèses concurrentes, 6/8. Sans appels cycliques, 7/8.
+* Sans mémoire de la validation, toujours 8/8, mais 8 prévisions vérifiées sur 123. Sans anticipation dès l'ouverture, 8/8 en 126 gestes. Prévoir correctement et finir sont deux propriétés mesurées séparément.
+* L'ordre d'apparition des changements apporte une information absente du seul état final. Sur les dix vues de SB26, son retrait laisse 6 résolutions et 76 niveaux, sa présence 10 résolutions et 80 niveaux. Sur la vue native, aucun gain de score pour ce seul facteur.
+
+Le transfert des substitutions à d'autres mécanismes reste à établir. On ne connaît ici qu'un monde bénéficiaire et ses transformations. 20 691 gestes rejoués sur ces bras. 831 tests, continuité et types validés. Pour reproduire, appliquer à `factoredreference` les retraits `withoutreference`, `withoutsubstitution`, `withoutconfirmation`, `withoutpreview`, `withouttiming`, `withoutcycle` et `withoutrivals`. Suite prioritaire, extraire une relation effectivement partagée par les démonstrations de plusieurs mondes et en tester le transfert hors groupe.

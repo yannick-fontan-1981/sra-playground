@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {read,save,digest} from './harness.mjs';
 import {collect} from './factored-results.mjs';
+import {auditExpression} from './verify-expression.mjs';
 
 const matches=(t,d)=>Array.isArray(d)?t.action===6&&t.point?.x===d[0]&&t.point?.y===d[1]:t.action===d;
 export function compare(steps,won,i,path){
@@ -125,6 +126,7 @@ export function audit(row,decisions){
       if(phase==='apply'&&result.confirmed)assert(d.modelReceipt.delivery.packets.length);
       const detail={...claim,phase,from,to,object,ledger,result,material:d.modelReceipt.delivery.packets};
       if(!distributions.length||distributions.at(-1).origin!==proposal.origin){
+        auditExpression(proposal);
         detail.proposal=proposal;
         detail.path=q.steps;
       }
