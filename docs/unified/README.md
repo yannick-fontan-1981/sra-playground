@@ -4513,3 +4513,16 @@ Le [relevé complet](evidence/U112-contexts.json.gz) dénombre les résultats pa
 Les [contrôles](../../tests/unified/contexts.test.mjs) énumèrent notamment toutes les permutations de quatre positions pour vérifier les quantités d'information, opposent des commandes directes et inverses, rétablissent et invalident la phase, et vérifient que l'exposition à une réponse alternative n'enseigne rien à l'élève. Le contrôle de décision reconstruit désormais les essais précédents de chaque apparence. Les paquets enseignés restent identiques à U111.
 
 **Protocole de confirmation.** Après gel, comparer sur vingt tirages disjoints U111, U112 sans leçons et avec leçons, et retirer séparément la phase, les associations de commandes, le calcul de trajet conditionnel, la préférence d'essai apprise et le choix par quantité d'information. Comparer les trajectoires autonomes sur les 138 jeux avec les mêmes budgets. Le résultat de développement le plus récent sur les anciens tirages de U110 est de 31 succès sur 80 sous alternance. Une victoire sous cette loi ne démontre pas à elle seule que la règle a été inférée.
+
+### U111d · Refaire la comparaison sur les trajectoires natives
+
+Les [deux bras](evidence/U111-base-results.json.gz) sont rejoués depuis la première image au commit `a788fad12`. Le premier reproduit les résultats et les gestes de U109. Le [contrôle des prévisions](evidence/U111-base-distribution.json.gz) rétablit les essais déjà tentés avant chaque geste.
+
+| Pilote | Jeux sur 138 | Niveaux sur 931 | Gestes | Secondes processeur | Annulations | Réinitialisations |
+|---|---:|---:|---:|---:|---:|---:|
+| U109 | 16 | 144 | 9 818 | 1 273,105 | 85 | 6 |
+| U111 | 16 | 144 | 9 822 | 1 285,692 | 85 | 6 |
+
+Sur les 19 640 gestes vérifiés, seul LP85 change de parcours, de 99 à 103 gestes. Les treize jeux avec annonces de redistribution conservent le même total de 147 prévisions confirmées sur 267 vérifiables. Les sept annonces de clôture sont justes. Dans LP85, les propositions de redistribution sélectionnées à titre exploratoire passent de 24 à 23, les 23 se justifiant par la confirmation d'une hypothèse précédente. Les autres motifs d'intervention ont donc pris plus de place.
+
+Les contrôles sur LP85 et SB26 totalisent 2 718 gestes supplémentaires en [rotation et recoloration](evidence/U111v-combined-results.json.gz), [transposition](evidence/U111v-transpose-results.json.gz), [réflexion selon l'autre diagonale](evidence/U111v-anti-results.json.gz), [réflexion horizontale](evidence/U111v-mirror-results.json.gz), [permutation](evidence/U111v-palette-results.json.gz) et [décalage des couleurs](evidence/U111v-shift-results.json.gz). Les six vérifications des prévisions sont conservées dans les archives de même préfixe avec le suffixe `-distribution.json.gz`. SB26 garde ses 124 gestes et LP85 en consomme quatre de plus dans chacune des six vues. Les deux pilotes conservent les seize niveaux et confirment chacun 41 annonces de clôture sur 41. Le progrès de U111c répond donc à une lacune perceptive sur les problèmes générés. Aucun niveau natif supplémentaire et aucune régression native de score ne sont observés.
