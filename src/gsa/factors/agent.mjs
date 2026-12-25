@@ -17,6 +17,7 @@ import {checkSites} from './site-roles.mjs';
 import {Prospects} from './prospects.mjs';
 import {Spatial} from './spatial.mjs';
 import {Forecaster} from './forecaster.mjs';
+import {transition} from './changes.mjs';
 import {family,vocabulary} from './interaction.mjs';
 import {add,assimilate,episode,opKey} from './effects.mjs';
 import {propose,pointRole} from './relations.mjs';
@@ -201,7 +202,7 @@ export class Reasoner{
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
       if(p.experimental)this.study.restored(next);
       else this.study?.abandon();
-      this.recover=undefined;this.cached=undefined;
+      this.recover=undefined;this.cached=undefined;e.previous=undefined;
       this.transactions?.restore(exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(','),p.host);this.revision?.restore();this.space?.restore(p.host);this.sequence?.restore();this.delivery?.boundary();
       this.last={method:p.host,exact,prospects:this.prospects.observe(null,ref,false)};
       this.predictor.boundary();
@@ -217,11 +218,13 @@ export class Reasoner{
         this.stats.separations=(this.stats.separations??0)+1;
       }
     }
+    const event=transition(p.s,p.c,n,p.ref);
+    e.previous=event;
     const registration=retained(e,p.plan,p.s,n);
     const transaction=this.transactions?.observe(p,n,credit,next);
     const rewrite=this.revision?.observe(p,n);
     const delivery=this.delivery?.observe(p,n,credit,next.film);
-    const sequence=this.sequence?.observe(p,n,credit,o);
+    const sequence=this.sequence?.observe(p,n,credit,o,event);
     const experiment=this.study?.receive(p.test?.stage,p,next,credit,n);
     const spatial=this.space?.learn(p,n,credit,ref);
     const observed=[];
@@ -246,8 +249,8 @@ export class Reasoner{
       if(last&&p.immediate)add(this.credits,last.facts);
       add(this.evidence,family(p.c.d));
     }else{
-      const readings=this.predictor.observe(p.s.raw??p.s,p.c,n.raw??n,p.prior.b,p.forecasts,o.available_action_refs.map(k=>Number(k.slice(6))));
-      effects=assimilate(e,p.s,p.c,n,ref);
+      const readings=this.predictor.observe(p.s.raw??p.s,p.c,n.raw??n,p.prior.b,p.forecasts,o.available_action_refs.map(k=>Number(k.slice(6))),event.public);
+      effects=assimilate(e,p.s,p.c,n,ref,event);
       effects.convergences=this.options.noForms?[]:recordAgreement(e,p.s.raw??p.s,n.raw??n,ref);
       this.stats.agreements=(this.stats.agreements??0)+effects.convergences.length;
       if(p.plan.agreement&&p.plan.route.length===1)p.plan.agreement.against++;

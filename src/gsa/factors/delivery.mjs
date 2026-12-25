@@ -5,7 +5,7 @@ import {Commitments} from './commitments.mjs';
 import {encode,predict,checkTree} from './induction.mjs';
 import {move,locus,contains,unit,key} from './scene.mjs';
 import {contours,near,released,traceFlow,jointlySupplied} from './carriage.mjs';
-import {editWitness} from './precedence.mjs';
+import {editWitness} from './changes.mjs';
 
 export const variables=[
   'marked','changedNearby','stationary','targetable','address','shift','act','same',
@@ -19,7 +19,7 @@ export function validateDelivery(packet){
   for(const k of skills)checkTree(packet[k],variables);
   return packet;
 }
-export function frame(old,p,mid){
+export function frame(old,p,mid,witness){
   if(!p||old.h!==mid.h||old.w!==mid.w)return;
   const source=locus(old,p);
   const mark=contours(old.rows,mid.rows,p)[0];
@@ -27,7 +27,7 @@ export function frame(old,p,mid){
   const region=mark??{bbox:source.bbox,p:source.p,w:source.a,h:source.b,area:source.area};
   const tones=new Set(mark?.center??[source.color]);
   // An exact interior overlap is stricter than proximity to a click.
-  const edits=editWitness(old,mid);
+  const edits=witness??editWitness(old,mid);
   const nearby=edits.indices.filter(q=>near(region,q)).length;
   const unchanged=source&&mid.kinds.get(source.kind)?.some(u=>u.signature===source.signature);
   return {old,p,mid,region,source,mark,tones,nearby,unchanged};
@@ -115,7 +115,7 @@ export class Delivery{
   boundary(){this.context=undefined;this.inquiry.boundary()}
   offer(last,plans,scene,menu,left,experiment){
     this.context=undefined;
-    const q=last?.command.p&&last.edits.indices.length?frame(last.old,last.command.p,last.next):undefined;
+    const q=last?.command.p&&last.edits?.indices.length?frame(last.old,last.command.p,last.next,last.edits):undefined;
     if(q)q.ref=last.ref;
     if(!experiment)this.inquiry.offer(q,scene,menu,left,plans);
     if(!q||!q.nearby)return;

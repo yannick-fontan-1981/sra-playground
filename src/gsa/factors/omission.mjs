@@ -2,7 +2,8 @@
 // X, try B, restore X, repeat A, then submit B only if Y was recovered.
 // Any disagreement aborts the pending continuation. No rollback is silent.
 import {move} from './scene.mjs';
-import {editWitness,opinions,situation} from './precedence.mjs';
+import {opinions,situation} from './precedence.mjs';
+import {editWitness} from './changes.mjs';
 import {family} from './interaction.mjs';
 const menu=b=>b.o.available_action_refs.join(',');
 const match=(b,state)=>b.o.frame_hash===state.hash&&menu(b)===state.menu&&b.o.state===state.status;

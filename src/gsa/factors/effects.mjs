@@ -96,8 +96,8 @@ function motion(e,s,n,c,old,now,d,ref,previous,updated,arrivals){
   if(old.copies===1)e.surfaces.set(old.kind,record);
   add(e.visited,key(now.p));
 }
-export function assimilate(e,s,c,n,ref){
-  const {pairs,lost,gain,fixed}=displacements(s,n);
+export function assimilate(e,s,c,n,ref,event){
+  const {pairs,lost,gain,fixed}=event?.delta??displacements(s,n);
   const refused=revise(e,s,c,n,fixed,pairs);
   const updated=new Map();
   for(const [sig,t] of e.tracks)if(fixed.has(sig))updated.set(sig,t);
@@ -105,7 +105,7 @@ export function assimilate(e,s,c,n,ref){
   for(const {old,now,d} of pairs)motion(e,s,n,c,old,now,d,ref,e.tracks,updated,arrivals);
   e.tracks=updated;
   const cue=localKey(s,c);
-  const observation=consequence(s,n,c,{pairs,lost,gain});
+  const observation=event?.effect??consequence(s,n,c,{pairs,lost,gain});
   update(e.activity,observation);
   const signal=observation.clear;
   const effects=e.emissions.get(cue)??{yes:0,no:0};

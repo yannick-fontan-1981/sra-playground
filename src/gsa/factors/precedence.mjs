@@ -3,6 +3,7 @@
 // No contrast, prefix or alternative scene is supplied during play.
 import {move,unit,at,key,contains,locus,displacements,taxicab} from './scene.mjs';
 import {family} from './interaction.mjs';
+import {editWitness} from './changes.mjs';
 import {encode,predict,checkTree} from './induction.mjs';
 
 export const predicates=[
@@ -19,18 +20,7 @@ export function validatePrecedence(models){
   for(const k of judgements)checkTree(models[k],predicates);
   return models;
 }
-export function editWitness(a,b){
-  const indices=[],tones=new Set();
-  let core=0;
-  const rim=Math.min(a.w,a.h)/16;
-  if(a.w!==b.w||a.h!==b.h)return;
-  for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++)if(a.rows[y][x]!==b.rows[y][x]){
-    indices.push([x,y]);tones.add(b.rows[y][x]);
-    core+=+(Math.min(x,y,a.w-x-1,a.h-y-1)>=rim);
-  }
-  const novel=[...tones].some(v=>!a.inks.has(v));
-  return {indices,core,novel};
-}
+export {editWitness};
 // A step can reveal or cover a special material. Compare the two
 // footprints before attempting to assign a role to an object.
 export function traces(pairs,old,next){
@@ -56,10 +46,10 @@ export function traces(pairs,old,next){
   }
   return {contact:exposed>0&&contrast>0,unusual:different,close};
 }
-export function preparation(old,command,next,menu){
-  const edits=editWitness(old,next);
+export function preparation(old,command,next,menu,event){
+  const edits=event?event.edits:editWitness(old,next);
   if(!edits||!family(command.d))return;
-  const {pairs}=displacements(old,next);
+  const {pairs}=event?.delta??displacements(old,next);
   const aligned=move(command.d)?pairs.filter(p=>{
     const [x,y]=p.d,[a,b]=unit[command.d];
     return x*a+y*b>0&&x*b===y*a;
@@ -198,10 +188,10 @@ export class Sequence{
         n=>!!editWitness(old.next,n)?.indices.length);
     }
   }
-  observe(p,next,credit,after){
+  observe(p,next,credit,after,event){
     const q=p.plan.sequence;
     const current=stamp(p.observation);
-    const active=credit||!!editWitness(p.s,next)?.indices.length;
+    const active=credit||!!(event?event.edits:editWitness(p.s,next))?.indices.length;
     if(!this.trials.has(current))this.trials.set(current,new Map());
     const map=this.trials.get(current),k=commandKey(p.c),past=map.get(k)??record();
     past[active?'live':'still']++;
@@ -226,7 +216,7 @@ export class Sequence{
         this.diagnostics.contradicted+=+(yes!==(q.tree.enabled.value>.5));
       }
     }
-    this.previous=credit?undefined:preparation(p.s,p.c,next,after.available_action_refs.map(k=>Number(k.slice(6))));
+    this.previous=credit?undefined:preparation(p.s,p.c,next,after.available_action_refs.map(k=>Number(k.slice(6))),event);
     if(this.previous){
       this.previous.base=current;this.previous.post=stamp(after);
       this.previous.ref=p.ref;

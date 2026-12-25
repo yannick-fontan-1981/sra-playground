@@ -168,7 +168,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   }
   sequence?.offer(plans);
   study?.offer(sequence?.previous,plans);
-  delivery?.offer(sequence?.previous,plans,s,menu,left,experiment);
+  delivery?.offer(e.previous,plans,s,menu,left,experiment);
   transactions?.offer(s,menu,left,plans,experiment);
   revision?.offer(s,plans);
   const fit=suitability(e.activity,s,menu,methods);

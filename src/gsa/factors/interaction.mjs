@@ -8,7 +8,7 @@ export const offers=menu=>[...new Set(menu.map(family).filter(Boolean))];
 const initial=()=>({trials:0,clear:0,directed:0,misses:0,stalled:0});
 export const context=()=>({last:undefined,before:undefined,repeat:0,kinds:new Map(),evidence:new Map()});
 const stats=(h,f)=>h.kinds.get(f)??initial();
-export function consequence(s,n,c,delta=displacements(s,n)){
+export function consequence(s,n,c,delta=displacements(s,n),edits){
   const {pairs,lost,gain}=delta;
   const f=family(c.d),hit=c.p&&locus(s,c.p);
   const motions=pairs.filter(({old,now,d})=>{
@@ -19,11 +19,13 @@ export function consequence(s,n,c,delta=displacements(s,n)){
   const addressed=!!hit&&lost.some(t=>t.i===hit.i);
   // Marginal activity is recorded separately. A recurring debit or an
   // animation can persist even if the subject did not move at all.
-  let central=0,border=0;
-  const rim=Math.min(s.w,s.h)/16;
-  for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++){
-    if(s.rows[y][x]===n.rows[y]?.[x])continue;
-    if(Math.min(x,y,s.w-x-1,s.h-y-1)<rim)border++;else central++;
+  let central=edits?.core??0,border=edits?edits.indices.length-central:0;
+  if(!edits){
+    const rim=Math.min(s.w,s.h)/16;
+    for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++){
+      if(s.rows[y][x]===n.rows[y]?.[x])continue;
+      if(Math.min(x,y,s.w-x-1,s.h-y-1)<rim)border++;else central++;
+    }
   }
   const changed=central+border>0;
   const clear=!!central||directed&&motions.some(t=>t.old.margin>0);

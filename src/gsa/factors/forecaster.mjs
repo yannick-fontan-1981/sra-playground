@@ -54,9 +54,9 @@ export class Forecaster{
     const repeat=this.repetition&&(plan.registration||!this.repetition.options.bound)?this.repetition.contribution(c):0;
     return {b,focus:best.name,score:.6*(best.probability-.5)*experience*quality+repeat,repeat};
   }
-  observe(s,c,n,b,forecasts,menu){
-    const delta=displacements(s,n);
-    const facts=measurements(s,n,c,delta);
+  observe(s,c,n,b,forecasts,menu,reading){
+    const delta=reading?.delta??displacements(s,n);
+    const facts=reading?.facts??measurements(s,n,c,delta);
     this.repetition?.observe(s,c,n,menu,delta,facts);
     for(const {name,probability,parts} of forecasts){
       const truth=facts[name];

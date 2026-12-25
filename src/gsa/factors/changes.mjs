@@ -3,6 +3,37 @@
 import {move,displacements,unit,by,key,taxicab} from './scene.mjs';
 import {consequence} from './interaction.mjs';
 
+export function editWitness(a,b){
+  const indices=[],tones=new Set();
+  let core=0;
+  const rim=Math.min(a.w,a.h)/16;
+  if(a.w!==b.w||a.h!==b.h)return;
+  for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++)if(a.rows[y][x]!==b.rows[y][x]){
+    indices.push([x,y]);tones.add(b.rows[y][x]);
+    core+=+(Math.min(x,y,a.w-x-1,a.h-y-1)>=rim);
+  }
+  const novel=[...tones].some(v=>!a.inks.has(v));
+  return {indices,core,novel};
+}
+
+// The actual intervention belongs to the episode. No reasoning
+// procedure owns it. A decomposition can change matches between objects
+// but never the visible pixel difference or the input.
+export function transition(old,command,next,ref){
+  if(!next)return;
+  const edits=editWitness(old,next);
+  function compare(a,b){
+    const delta=displacements(a,b);
+    const effect=consequence(a,b,command,delta,edits);
+    return {delta,effect};
+  }
+  const {delta,effect}=compare(old,next);
+  const first=old.raw??old,last=next.raw??next;
+  const view=first===old&&last===next?{delta,effect}:compare(first,last);
+  const facts=measurements(first,last,command,view.delta,view.effect);
+  return {old,command,next,ref,edits,delta,effect,public:{...view,facts}};
+}
+
 function changes(a,b){
   let more=false,less=false;
   for(const [k,v] of a)if((b.get(k)?.length??0)<v.length)less=true;
