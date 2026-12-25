@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49u2.** Les 21 premiers dossiers qualifiés couvrent 139 niveaux. Contrôle du graphe AS66 terminé, exploitation du repère de réflexion en cours pour AR25.
+**Reprise U49v.** 22 jeux du groupe prioritaire vérifiés activement sur les trois vues, soit 147 niveaux. Prochain cas BP35, gravité et terrain modifiable hors champ.
 
 ## Où s'arrête le programme initial
 
@@ -2358,3 +2358,11 @@ Le [contrôle du graphe](evidence/U49u-graph.json.gz) de glissement suit un arbr
 Dans les neuf scènes natives, les quatre flèches ont été éprouvées à chacun des **4 645 états symboliques accessibles avant crédit**, soit 18 580 transitions et 130 049 images d’étapes physiques. Aucune divergence sur les signatures de cellules mobiles, les états retenus, la longueur des séquences et les crédits. On observe 18 503 Undo vérifiés et 77 reconstructions après passage de niveau. Les 1 395 collisions comprennent 160 contacts avant la moindre fuite. 757 situations d’arrivée sur un siège de type incompatible sont distinguées. Cette vérification porte sur le graphe proposé après étalonnage et sur les rôles visibles, sans prétention d’identifier tous les états internes donnant la même image.
 
 Le graphe donne une prédiction réfutable sur la nécessité des moyens. Si une flèche doit toujours déplacer au moins un porteur, le minimum total passe de 66 à 67 gestes, avec un geste de plus au niveau 8. Si chaque occupation compatible doit être maintenue une fois obtenue, le niveau 9 n’a plus de chemin dans le graphe. Cette seconde restriction est donc incompatible avec la résolution.
+
+## U49v · Prévoir la fermeture des réflexions et la sélection sous occultation
+
+Le [raisonnement AR25](distillation/cases/AR25.json) distingue une source, ses images, la partie encore visible des obligations et les axes éventuellement mobiles. GSA reconstruit les couches dans l’ordre d’occultation. Pour chaque placement des axes, il regroupe les demandes par distances absolues à ces axes et cherche des représentants dans les pièces translatées. Un seul représentant peut remplir quatre obligations. Une couverture peut aussi laisser du matériau en excès. L’ordre des changements de contrôle est appris depuis les marques observées. Le coin commun des deux marges a levé une ambiguïté qui bloquait le niveau 2 sous transformation.
+
+L’[essai autonome](evidence/U49v-reflections.json.gz) passe de 2/8 en 77 gestes en observation passive à 8/8 en 253 gestes par vue, soit 15, 11, 40, 22, 28, 53, 37 et 47 par niveau. Les 836 gestes des quatre passages sont rejoués. Le natif actif consomme 8,77 s de processeur et fournit 1 004 réponses conformes, avec 24 mesures masquées par le crédit. Les huit crédits ont été prédits avant la commande.
+
+L’[expérience hors score](evidence/U49v-points.json.gz) vérifie 2 371 autres gestes ordinaires dont 1 359 pointages, puis une commande 7 à chacun des 253 préfixes. L’hypothèse de remise à zéro de la géométrie se trompe 237 fois. Le dernier déplacement est rétracté en conservant la sélection, même après un transfert sans déplacement. La [contre-épreuve fraîche](evidence/U49v-retraction.json.gz) retrouve exactement les mêmes 253 couples de vues, prédit correctement les 253 géométries et les 251 sélections lisibles. Deux sélections restent masquées. Le Undo de l’hôte a rétabli les 2 877 points de départ. Pour répéter les deux expériences, utiliser `node scripts/unified/mirror-contrasts.mjs AR25 <sortie> reset-hypothesis` puis remplacer le dernier argument par `retraction`.
