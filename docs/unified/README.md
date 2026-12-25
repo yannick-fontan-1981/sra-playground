@@ -4916,3 +4916,18 @@ Les quatre configurations de U115h ont été reprises sur les cinq jeux dont au 
 | [Diagonale inverse](evidence/U115v-anti-results.json.gz) | 0 | 6 | +6 |
 
 Sans le simulateur, les deux configurations obtiennent zéro sur les cinq jeux dans les dix vues. Avec le simulateur, SS02 et SS03 franchissent chacun un niveau dans les dix vues avec ou sans leçons, SS15 et SS18 restent bloqués. Sur les 50 couples jeu et vue, le simulateur seul obtient un jeu terminé et 34 niveaux en 3 935 gestes. Avec les leçons, il obtient sept jeux terminés et 74 niveaux en 4 131 gestes. Ces sept résultats portent tous sur SKBN. Ils comptent comme sept tests de robustesse du même jeu. L'[audit de la vue combinée](evidence/U115v-combined-coupling.json.gz) et ceux des neuf autres vues sont conservés avec leurs résultats.
+
+### U116d · Ce qui a changé en distinguant la destination de l'acteur
+
+Les [quatre parcours complets](evidence/U116-results.json.gz) du même moteur `08dcdef6b` permettent d'isoler le nouveau raisonnement. Les 37 141 gestes ont été rejoués.
+
+| Recherche d'une destination pour l'acteur | Leçons | Jeux | Niveaux | Gestes | Temps processeur (s) |
+|---|---|---:|---:|---:|---:|
+| Sans | Sans | 11 | 106 | 8 669 | 1 157,082 |
+| Sans | Avec | 17 | 152 | 9 881 | 1 360,088 |
+| Avec | Sans | 11 | 106 | 8 669 | 1 184,616 |
+| Avec | Avec | 17 | 153 | 9 922 | 1 412,042 |
+
+Sans leçons, les deux parcours sont identiques geste par geste. Avec elles, seul SS02 change de trajectoire. L'interaction est de +1 niveau, +41 gestes et zéro jeu. Les quatre conditions ont abordé son deuxième niveau à partir de la même image et seule la dernière l'a franchi. Les 41 gestes supplémentaires incluent les essais infructueux du troisième niveau.
+
+L'[audit des simulations](evidence/U116-all-coupling.json.gz) illustre la différence entre emploi et bénéfice. Avec les leçons, le raisonnement sur les positions liées participe désormais à une décision dans FITE. La séquence de commandes reste identique et le score de ce jeu ne progresse pas. Sur le panel, les 196 prévisions de position du moteur complet donnent 185 confirmations, deux réfutations et neuf observations impossibles.
