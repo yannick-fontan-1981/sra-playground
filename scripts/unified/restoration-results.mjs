@@ -57,6 +57,20 @@ function responseClaim(d,actual){
   if(event.actual!=null)assert.equal(event.actual,actual);
   assert.equal(event.matched,actual);
 }
+// The history boundary is established at the undo, even if another
+// proposal wins the very next vote. A visually similar state alone
+// cannot establish that a controlled experiment was restored.
+export function preservesHistory(row,ds,j){
+  const {steps}=row,action=steps[j],control=ds[j];
+  if(!j||action.action!=='undo'||steps[j-1].level!==action.level)return false;
+  const refusal=ds[j-1],hypothesis=refusal.modelReceipt?.repair;
+  const reason=control.restoration?.question;
+  if(!reason?.failed||!hypothesis?.best||!control.modelReceipt?.exact)return false;
+  if(reason.failed!==refusal.source||reason.failed!==hypothesis.denied||
+     reason.prior!==hypothesis.best.ref||reason.effect!==hypothesis.best.effect)return false;
+  const before=j>1?steps[j-2].after:row.opening;
+  return before!=null&&action.after===before;
+}
 function confirmLinks(row,ds,events,i){
   const t=ds[i].modeling.question.restoration;
   const {steps}=row,level=steps[i].level;
@@ -102,7 +116,7 @@ function confirmLinks(row,ds,events,i){
   let returned=[],start=begin;
   while(start>0&&steps[start-1].level===level){
     const k=start-1;
-    if(typeof steps[k].action==='string'&&!(steps[k].action==='undo'&&ds[k+1].modeling?.question.restoration?.controlled))break;
+    if(typeof steps[k].action==='string'&&!preservesHistory(row,ds,k))break;
     start=k;
   }
   for(let j=0;j<=cursor;j++){
@@ -236,7 +250,7 @@ export function confirmTrial(row,ds,events,i){
   let start=s;
   while(start>0&&steps[start-1].level===level){
     const j=start-1;
-    if(typeof steps[j].action==='string'&&!(steps[j].action==='undo'&&ds[j+1].modeling?.question.restoration?.controlled))break;
+    if(typeof steps[j].action==='string'&&!preservesHistory(row,ds,j))break;
     start=j;
   }
   assert(a>=start&&b>=start);
