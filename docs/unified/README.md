@@ -3418,3 +3418,20 @@ Les descriptions de raisonnement opposent plusieurs usages d'une ressemblance. L
 | Geste qui établit l'accord pour un rapport donné | 12 | 427 | 56,37 % | 52,81 % |
 
 Le score est l'aire de classement avec égalités partagées, moyenne par situation puis par jeu. Retrouver l'accord à partir du geste donné progresse sur douze jeux et recule sur un. La bonne paire arrive en tête dans 24,13 % des cas pour 9,40 % au hasard. La question inverse, choisir le geste, reste moins bien traitée que par le contact direct. Les accords constituent des hypothèses de relations à tester. Aucun crédit de victoire n'est déduit de leur apparition. Relecture par `node scripts/unified/teach-correspondences.mjs --show`, reconstruction depuis les images en remplaçant l'option par le chemin des démonstrations et contrôles.
+
+### U83 · L'essai d'une relation et le souvenir d'une réponse
+
+[Huit configurations, 70 655 gestes vérifiés](evidence/U83-results.json.gz) · [Contrôle des propositions et des réponses](evidence/U83-all-forecasts.json.gz). Chaque configuration termine six jeux et emploie 52 annulations et six réinitialisations. Les deux premières colonnes indiquent si la procédure peut choisir un essai par paire et si elle peut transférer le rôle d'un niveau au suivant.
+
+| Paires | Mémoire de rôle | Niveaux | Gestes | Secondes CPU pilote | Essais par paire | Rappels suivis d'une réponse / rappels |
+|---|---|---:|---:|---:|---:|---:|
+| absentes | absente | 77 | 8 834 | 661,2 | 0 | 0 / 0 |
+| précises | absente | 78 | 8 846 | 659,5 | 8 | 0 / 0 |
+| absentes | apprise | 77 | 8 834 | 693,8 | 0 | 14 / 30 |
+| précises | apprise | **78** | 8 846 | 669,0 | 8 | 21 / 39 |
+| élargies | apprise | 77 | 8 816 | 707,8 | 83 | 21 / 39 |
+| précises | identité stricte | 78 | 8 846 | 694,8 | 8 | 32 / 37 |
+| précises, sans projection vers les repères | apprise | 76 | 8 787 | 656,7 | 8 | 0 / 0 |
+| précises, sans règles de répétition | apprise | 78 | 8 846 | 644,2 | 8 | 21 / 39 |
+
+Le terme d'interaction des quatre premières configurations vaut zéro en jeux, en niveaux et en gestes. Aucune hausse ou baisse par jeu ne masque une interaction. Le niveau gagné sur VC33 provient du test de la paire. Le rappel change deux trajectoires à partir du bras avec paires seules, sans modifier les niveaux. Le rappel strict obtient plus de réponses parmi ses propres choix. Les gestes diffèrent, les deux proportions ne mesurent donc pas une même population. La contrainte sur la paire préserve le niveau d'AMZE que perd l'élargissement. Sans projection vers les repères, S5I5 et VC33 perdent chacun un niveau par rapport au moteur complet.
