@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c et **82 sur 931 pour U90b**. Les cinq configurations terminent six jeux. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
+**Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Les parcours autonomes répartissent les donneurs en excluant le destinataire et sa parenté connue. U80 mesure séparément le rôle des leçons et des procédures. La progression vérifiée sur les 138 jeux va de 76 niveaux pour U79r à 78 pour U83c, 79 pour U85, 80 pour U88c, 82 pour U90b et **86 sur 931 pour U94**. Les six configurations terminent six jeux. Le score des professeurs reste séparé de celui de l'élève. Une démonstration couverte ne suffit pas à établir que sa modélisation a été apprise.
 
 ## Où s'arrête le programme initial
 
@@ -3566,3 +3566,18 @@ Sur les 5 336 cas où le transport par rotation ou changement de palette suggèr
 Après rotation et inversion de la palette, l'activation est la même sur 28 840 des 28 927 questions lisibles et appariables. Avec agrandissement supplémentaire par deux, elle est identique sur 28 841 des 28 924 questions communes. Les décompositions observées ne sont donc pas parfaitement invariantes. La mesure porte sur les décisions de prédiction dans les démonstrations. L'usage de ces leçons pour choisir des gestes et le gain en jeu doivent être mesurés séparément.
 
 Reproduction après U60 et les deux séries de commandes contrastées par `node scripts/unified/teach-activation.mjs ../u-lab/teaching`. L'option `--show` vérifie les empreintes chronologiques, reconstitue les arbres et rejoue les calculs sur l'archive.
+
+### U94 · Comparaison autonome des deux politiques sur le même commit
+
+Sur [les mêmes 138 jeux](evidence/U94-base-results.json.gz), départ à la première observation, moteur commun et aucun conseil des professeurs pendant l'exécution. Les deux branches de l'expérience proviennent de `354859ddf`. Les 18 086 gestes ont été exécutés à nouveau et l'état observable vérifié.
+
+| Politique | Jeux terminés | Niveaux | Gestes | Annulations | Réinitialisations | CPU pilote |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `factoredresponse` | 6 | 82 | 8 943 | 77 | 6 | 674,819 s |
+| `factoredaccord` | 6 | 86 | 9 143 | 78 | 6 | 674,214 s |
+
+Les trajectoires diffèrent sur 14 jeux. LS19 et LS20 passent chacun de 1 à 3 niveaux. Aucune perte de niveau, aucun jeu terminé en plus. Les 200 gestes supplémentaires permettent aussi de rencontrer des difficultés absentes du premier parcours. Les durées ont été relevées sous charge variable.
+
+[Apprentissage et trajets](evidence/U94-base-plans.json.gz). On recense 129 relations candidates dans 31 jeux. L'agent mobilise le mécanisme dans 15 jeux et associe une relation à une réussite dans deux. Parmi 195 projets d'arrivée, 119 requièrent encore un changement symbolique indéterminé et 99 divergent de la suite réellement empruntée. Ces catégories se recouvrent. Six arrivées distinctes suivent entièrement une suite prévue avec des états symboliques déterminés. Leur longueur maximale est de 28 gestes. Les dépenses lisibles sont vérifiées 148 fois, les recharges 11 fois. Pour les changements de silhouette, couleur ou orientation, 51 annonces sont correctes, 22 réfutées et 17 indécidables. L'utilité d'une route et la justesse de toutes ses hypothèses restent deux critères distincts.
+
+[Contrôle des autres prévisions](evidence/U94-base-forecasts.json.gz). Les 7 070 questions de passage décidables de la seconde condition donnent 1 159 erreurs pour la géométrie, 973 avec la leçon externe et 604 après révision. Le nombre de questions dépend du parcours. Le contraste entre politiques ne suffit pas à départager les contributions des mécanismes de U94.
