@@ -5575,3 +5575,7 @@ Les [produits de variables](../../src/gsa/factors/products.mjs) couvrent mainten
 La couverture et le passage par une configuration particulière utilisent la même recherche. Une victoire pendant l'exploration ne constitue pas une annonce de victoire. Le moteur ne connaît pas la fonction booléenne du réseau. Il distingue les prochaines conséquences locales d'un résultat terminal.
 
 Les [tests de contraste](../../tests/unified/controls.test.mjs) changent les quantités, les orientations, les effets et les tailles de rangées. Un premier essai de retrait a révélé qu'une propriété plus ancienne masquait l'option interne de mémoire. L'essai est écarté. Les tests vérifient désormais le changement effectif de chaque option introduite depuis U124. Essayer séparément l'enseignement antérieur et le transfert après une expérience locale.
+
+### U126b — Une surface commune peut entourer des commandes sans les relier
+
+Le premier passage intégré sur `a6ed3a8e2` fait progresser LOGI de 2 à 6 niveaux, mais ajoute un geste inutile à RLAI (29 → 30). La surface englobante, passée sous la moitié des pixels, avait été prise pour une liaison. La séparation repose à présent sur le rapport d'enveloppement et accepte aussi une liaison très courte. Le test utilise un fond connecté réduit par des bandes de peinture. Ne conserver comme référence que la version qui aura été rejouée sans le surcoût observé.

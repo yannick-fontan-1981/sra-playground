@@ -74,7 +74,9 @@ export function banks(s){
       if(!group.every(q=>q.t.p[axis]===group[0].t.p[axis]))continue;
       const centers=group.map(q=>q.t);
       const contacts=group.map(({t,frame:f})=>[...f.neighbors].map(i=>s.all[i])
-        .filter(o=>o!==t&&o.area*2<s.w*s.h&&(group.length>1?o.scale>=f.scale:o.scale>1)));
+        // A support surrounding the entire frame is not a wire even
+        // when other paint has reduced its area below half the image.
+        .filter(o=>o!==t&&!inside(f.bbox,o.bbox)));
       if(contacts.some(a=>!a.length))continue;
       const belief=group.reduce((w,{t,frame})=>w+(t.ranks?.addressed??.5)+(frame.ranks?.responded??.5),0)/group.length-1;
       groups.push({axis,centers,contacts,belief});

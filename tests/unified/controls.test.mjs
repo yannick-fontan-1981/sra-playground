@@ -71,3 +71,15 @@ test('counterfactuals for new operations change the intended option only',()=>{
     assert.deepEqual({...base,[field]:!base[field]},other,cut);
   }
 });
+test('common surround is still not a connection when it covers less than half the scene',()=>{
+  const {rows}=scene(4);
+  // Remove the conductors and print alternating short stripes off the
+  // registers. The background remains connected around each enclosure.
+  for(let y=0;y<rows.length;y++)for(let x=0;x<rows[0].length;x++){
+    if(rows[y][x]===5||rows[y][x]===6)rows[y][x]=3;
+    if(x%5&&y>0&&y<rows.length-1&&Math.abs(y-6)>3&&Math.abs(y-39)>3)rows[y][x]=4;
+  }
+  const s=scan(rows);
+  assert(s.label([0,0]).area<s.h*s.w/2);
+  assert.deepEqual([...coupled(s,100)],[]);
+});
