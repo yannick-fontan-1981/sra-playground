@@ -6223,3 +6223,24 @@ Le [registre des deux propositions humaines](distillation/observations.json) con
 L'[archive des bifurcations](evidence/U148a-branches.json.gz) couvre 178 niveaux et 4 581 décisions. Chaque geste et son image publique sont associés au témoin GSA. Les actions alternatives sont construites avec le préfixe visible. Sur 10 014 comparaisons, 1 770 produisent le même état public immédiat et 33 se terminent en défaite. Le seul geste sans alternative ordinaire est un reset sur défaite. Les 8 976 annulations exactes, 192 réinitialisations exactes et 846 reconstructions par le préfixe sont imputées au banc, hors du score du pilote. Coût complet de l'expérience, 141 225 commandes dont 116 847 de reconstitution. L'accord des images n'établit pas l'identité des états cachés. Une issue gagnante ne prouve ni l'optimalité d'un coup ni la théorie avancée pour l'expliquer.
 
 Reproduire avec `scripts/unified/graduate-bench.mjs <bifurcations> <codes> <observations>`, puis `scripts/unified/graduate-archive.mjs <bifurcations> <observations>`. Sans arguments, ce dernier contrôle les images, les engagements et les restaurations de l'archive. Les épreuves sont rétrospectives. Aucune donnée issue de ces bifurcations ne rentre directement dans le pilote.
+
+### U147s · Bilan natif avant la reprise des 27 succès
+
+Les [deux témoins](evidence/U147sreplica-results.json.gz) et les [quatre traitements](evidence/U147s-results.json.gz) ont chacun parcouru les 138 univers, avec rejeu natif indépendant. Source `45d627048d`. Les temps sont les secondes processeur cumulées et arrondies.
+
+| Traitement | Jeux / 138 | Niveaux / 931 | Hors professeurs / 88 | Niveaux / 601 | Gestes | CPU (s) | Undo / reset |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| U134 sans leçons | 24 | 169 | 16 | 104 | 8557 | 668 | 21 / 2 |
+| U134 avec leçons | 30 | 216 | 18 | 122 | 9946 | 744 | 58 / 7 |
+| Élève sans leçons | 27 | 216 | 19 | 151 | 10783 | 1846 | 16 / 3 |
+| Élève avec les anciennes leçons | 33 | 264 | 21 | 170 | 12131 | 2489 | 50 / 8 |
+| Élève avec les nouvelles leçons | 32 | 269 | 24 | 204 | 12888 | 2540 | 17 / 2 |
+| Élève avec toutes les leçons | 39 | 317 | 27 | 223 | 14031 | 2138 | 44 / 7 |
+
+[Inventaire par jeu](evidence/U147s-inventory.csv) et [attribution](evidence/U147s-transfer.json). Sur les 9 nouvelles résolutions externes depuis U134, **6/10** satisfont le critère de transfert (MIND, CONN, SS05, SS06, SS07, SS08, 3 groupes). SS03, SS04, DIM6 réussissent aussi dans au moins un contrôle. Aucun jeu ne perd de niveau par rapport à U134 avec leçons. Écarts négatifs par rapport au même élève sans leçons sur GORI (-1), ONDE (-2), CATR (-1).
+
+Par rapport à U146s, le bilan gagne 11 niveaux répartis entre SS11, SS13, SS14 et SS15. Les 39 réussites et leurs 6 425 gestes restent identiques. L’interaction entre les anciens enseignements et les nouvelles inférences vaut +1 jeu et 0 niveau (39 − 33 − 32 + 27 et 317 − 264 − 269 + 216). Les 27 succès externes se répartissent en 19 déjà accessibles sans banque et 8 où elle compte, dont SKBN et SS02 déjà acquis avant U137.
+
+### U147r · Résultat de la restitution sur les 50 professeurs
+
+[Les 50 épreuves avec la même banque d’origine](evidence/U147r-retention.json.gz) terminent 9 jeux et franchissent 73 niveaux sur 330 en 2 875 gestes contre 12 jeux, 94 niveaux et 3 447 gestes avec exclusion du groupe testé, et 8 jeux, 65 niveaux et 2 626 gestes sans banque. Avec la banque intégrale, CATR récupère un niveau, VC33 en perd un, LS20, GLOB et SB26 en perdent 7, 6 et 8. Les trois procédures gardent le même pilote et les mêmes ouvertures publiques. Le rétablissement simultané de 28, 15 ou 7 sources selon le groupe interdit d'attribuer ces écarts au seul exemple du destinataire.
