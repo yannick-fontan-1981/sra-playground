@@ -1,0 +1,37 @@
+[
+  {
+    "speaker": "Yannick",
+    "code": "DIM6",
+    "text": "sur DIM6 il y a une notion de vue de profil dans la legende alors que la grille est vue de dessus. le fais que le sol clignote est une indication que les couleurs en dessous de la couleur du curseur serait en fait des couleur sols pour ce curseur, même choise pour la caisse À droite et le mur à gauche, cette compréhension avec des simulations pour résoudre le level est le principal enseignement : une capacité à comprendre une légende spécifique à chaque curseur",
+    "hypothesis": "Un schéma de profil représente des rôles dans un autre référentiel. Les indices spatiaux et le clignotement d’un échantillon relient ces deux vues pour le seul acteur sélectionné.",
+    "rival": "La légende est une palette universelle ou une carte miniature à la même orientation que le plateau.",
+    "investigate": "Changer de curseur. Prédire séparément le matériau rencontré, l’échantillon qui réagit, la position du curseur et celle de la charge. Retirer le signal temporel et confronter des rôles inversés.",
+    "coherences": [
+      "C01",
+      "C05",
+      "C11",
+      "C13",
+      "C19",
+      "C22",
+      "C24",
+      "C26"
+    ]
+  },
+  {
+    "speaker": "Yannick",
+    "code": "SS05",
+    "text": "Pour SS05 le fais qu'il y ai une zone pointillé (pourrait être des tiret ou une ligne) autour du curseur est une forte indication d'une aura avec un effet particulier de cette aura !",
+    "hypothesis": "Un contour centré sur un mobile peut délimiter son domaine d’action. Sa continuité graphique importe moins que la conservation de son centre et de sa portée.",
+    "rival": "Le cadre est décoratif ou marque seulement la zone accessible au curseur.",
+    "investigate": "Comparer les effets sur des objets internes, au bord et hors contour. Déplacer le centre, changer le style de trait, vérifier les collisions et chercher une situation dans laquelle la zone est passive.",
+    "coherences": [
+      "C01",
+      "C05",
+      "C07",
+      "C13",
+      "C16",
+      "C20",
+      "C23"
+    ]
+  }
+]
