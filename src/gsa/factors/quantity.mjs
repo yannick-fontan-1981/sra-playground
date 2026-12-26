@@ -1,7 +1,7 @@
 // Infer a finite sequence from repeated adjacent replacements. No edge,
 // direction, colour or pixel scale is prescribed. A finite counter is a
 // hypothesis about the image, not yet evidence that it limits activity.
-import {at,key} from './scene.mjs';
+import {at,key,contains} from './scene.mjs';
 function increments(s,n,edits){
   const groups=new Map();
   for(const [x,y] of edits.indices){
@@ -117,4 +117,19 @@ export class Quantity{
     if(this.best&&signature)this.inputs.add(signature);
     return judgement;
   }
+}
+
+// One observable can be proposed as an allowance, a residual count or
+// a supply. Require an independent mark and freeze the reading before
+// the intervention. Its semantic interpretation belongs to the caller.
+export function externalScale(counter,s,boxes){
+  const meter=counter?.current,rule=counter?.best;
+  if(!meter||!rule||meter.alternatives!==1||meter.seen<3||meter.remaining<1||
+     counter.read(s)!==meter.remaining)return;
+  for(let j=0;j<meter.capacity;j++){
+    const p=at(meter.first,meter.d,j);
+    for(const shift of rule.last.mask)if(boxes.some(box=>contains(box,at(p,shift))))return;
+  }
+  const {remaining,capacity,seen}=meter;
+  return {remaining,capacity,seen,read:next=>read(next,rule)};
 }

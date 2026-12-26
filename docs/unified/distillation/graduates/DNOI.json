@@ -1,0 +1,117 @@
+{
+  "code": "DNOI",
+  "source": "ae106891e5fd3bac23333cb7ab4ba5f59c21eb8d29e9ce7275089b4ba71f921c",
+  "review": "retrospective",
+  "opening": "Un champ de carrés présente des répétitions sur plusieurs lignes. Des occurrences rares les interrompent. Un petit trait extérieur et une suite de cases de progression coexistent.",
+  "proposal": "Les autres répétitions peuvent servir de référence interne. Essayer plusieurs périodes et mettre provisoirement à part les symboles qui ne disposent d’aucun témoin récurrent. Si plusieurs motifs prévoient la même correction, choisir un tel accord pour tester la mutabilité d’une case.",
+  "rival": "Le but pourrait consister à supprimer toute couleur minoritaire, uniformiser chaque rangée, ou reproduire un petit modèle qui serait dessiné dans la marge. La barre pourrait compter les gestes disponibles.",
+  "world": "Conserver les coordonnées logiques, les phases d’une répétition, la valeur attendue et ses témoins. Une étiquette peut être absente du motif, juste ici et fausse ailleurs, ou rare mais indispensable. La jauge externe et l’avancement de niveau sont deux observations distinctes.",
+  "simulation": "Classer les périodes selon l’économie de description après coût des exceptions. Construire la grille attendue et le résidu point par point. Simuler la correction de la case choisie, le maintien des autres et le résidu futur. Conserver cette référence pendant les interventions pour éviter qu’une erreur introduite ne devienne une nouvelle norme.",
+  "test": "Comparer un clic sur l’écart prévu à un clic sur une occurrence conforme, si possible de même apparence. Tester un second clic et permuter l’ordre des deux interventions. Opposer le nombre d’écarts au nombre de gestes lorsque l’indicateur grandit.",
+  "revision": "Les phases du motif expliquent les valeurs observées après les corrections publiques. Les clics sur des témoins conformes créent un écart réversible et font grandir le trait. Dès que les couleurs sont réutilisées, une exclusion globale ne localise plus tous les défauts.",
+  "principle": "Factoriser les générateurs qui produisent les mêmes conséquences observables. Préserver une exception quand elle réapparaît à la phase attendue. Un témoin de conformité doit aussi être soumis à une intervention contraire.",
+  "transfer": "Une horloge, une alternance de rôles, une série temporelle ou un pavage peuvent imposer des correspondances de phase sans référence dessinée. Tester si une petite rotation, un miroir ou une permutation de valeurs ferait aussi bien que la translation.",
+  "limit": "Un désaccord à égalité, un motif trop peu répété ou une opposition entre corrections plausibles impose un test supplémentaire. La saturation d’un indicateur ou un changement de niveau ne mesure pas la couleur finale d’une cellule.",
+  "recovery": "Si une case initialement conforme est dégradée, restaurer sa valeur par le même geste seulement après avoir vérifié la réversibilité locale. Sinon employer l’annulation ou une reprise contrôlée en conservant la grille de référence.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C09",
+    "C11",
+    "C12",
+    "C13",
+    "C15",
+    "C16",
+    "C17",
+    "C20",
+    "C21",
+    "C27"
+  ],
+  "operators": [
+    "regularities",
+    "insets",
+    "quantity",
+    "interventions"
+  ],
+  "oracle": {
+    "file": "DNOI/DNOI_description_raisonnement.md",
+    "sha256": "c663f00919fb0fe4403faf7ffbe289e44f9a060a4a5d1d66ed27a81ab8ed0814",
+    "lines": [
+      [
+        20,
+        27
+      ],
+      [
+        43,
+        46
+      ],
+      [
+        68,
+        82
+      ],
+      [
+        117,
+        128
+      ],
+      [
+        291,
+        295
+      ],
+      [
+        345,
+        349
+      ],
+      [
+        390,
+        395
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description propose de séparer l’omission temporaire d’une valeur du jugement porté sur chaque occurrence. Elle suggère que des périodes distinctes produisent une même réparation. Notre comparaison retient les corrections communes et emploie des essais de dégradation pour interpréter la jauge."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Plusieurs rangées portent la même trame et trois endroits y dérogent.",
+      "experiment": "Cliquer sur le premier écart prévu, comparer sa nouvelle valeur à celle des rangées homologues, puis vérifier le trait séparé.",
+      "implication": "La phase verticale de trois rangées suffit. Plusieurs descriptions prédisent la même correction. Un clic conforme a l’effet contraire sur le compteur."
+    },
+    {
+      "level": 2,
+      "step": 1,
+      "situation": "Une rangée peut désormais contenir plusieurs valeurs légitimes.",
+      "experiment": "Comparer les homologues qui ont la même position dans un motif de trois sur trois avec la majorité de toute la ligne.",
+      "implication": "La valeur prévue revient dans la cellule. La référence peut dépendre des deux coordonnées sans changer le type de geste."
+    },
+    {
+      "level": 3,
+      "step": 3,
+      "situation": "Le champ comporte des cellules plus petites et deux teintes étrangères au motif dominant.",
+      "experiment": "Après deux réparations portant sur la première teinte, corriger une occurrence de la seconde à sa propre phase.",
+      "implication": "La même règle relie deux apparences différentes à une valeur attendue. La maille visible doit être remesurée."
+    },
+    {
+      "level": 4,
+      "step": 1,
+      "situation": "Douze défauts emploient des couleurs légitimes à d’autres places.",
+      "experiment": "Comparer le premier défaut à une case conforme de même couleur dans une branche séparée. Tester une période de quatre colonnes et trois lignes.",
+      "implication": "Les deux clics font évoluer le résidu en sens opposés. La couleur seule ne porte pas le statut de défaut."
+    },
+    {
+      "level": 5,
+      "step": 6,
+      "situation": "La densité des anomalies augmente. Une valeur rare a encore des témoins aux emplacements correspondants.",
+      "experiment": "Réparer une occurrence qui doit retrouver le vert et vérifier la modification isolée au lieu de supprimer toutes les cellules de cette couleur.",
+      "implication": "La restauration de la variation rare confirme le rôle des homologues. La période de quatre sur quatre protège un détail minoritaire."
+    },
+    {
+      "level": 6,
+      "step": 12,
+      "situation": "Une nouvelle trame laisse douze corrections à effectuer. Une seule reste prévue à ce point.",
+      "experiment": "Exécuter le dernier clic puis lire le crédit et le statut final distinctement des images transitoires.",
+      "implication": "La victoire survient lorsque la liste est épuisée. Le crédit valide le complément de corrections, sans observation isolée de la dernière valeur après la transition."
+    }
+  ]
+}

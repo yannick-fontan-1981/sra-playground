@@ -1,6 +1,7 @@
 // A recurring support can bear a smaller drawing. Read it using the
 // largest uniform sampling unit allowed by all its internal boundaries.
 // No colour is designated as foreground, background or marker.
+import {externalScale} from './quantity.mjs';
 import {combine} from './inventory.mjs';
 import {implied} from './regularities.mjs';
 import {inspect} from './autonomy.mjs';
@@ -232,7 +233,11 @@ function inferred(s,menu,issue,e,options){
   const path=wrong;
   const proof={model,sites,values,allowed,index,scope,prediction,path,wrong,estimate,evidence,
     provisional:!confident};
-  return {proof,history,id,t,op,issue};
+  // A shrinking gauge might track the number of unresolved sites.
+  // Its progress alone cannot distinguish this from a gesture budget.
+  const scale=!options.noCounterLimit&&externalScale(e.accord?.quantity,s,sites);
+  const residual=scale&&scale.remaining===wrong.length?scale:undefined;
+  return {proof,history,id,t,op,issue,residual};
 }
 export function offer(s,menu,options,e,plans){
   if(!menu.includes(6))return;
@@ -262,7 +267,8 @@ export function offer(s,menu,options,e,plans){
     const conflict=!options.noPreserve&&plans.some(p=>p.reconcile?.proof.rows?.some(r=>contains(r.reference,locus)));
     if(conflict&&!evidence.length)continue;
     const locality=estimate.confidence;
-    propose(item,Math.log2(1+model.chosen.bits)*locality);
+    const agreement=item.residual?Math.log2(1+item.residual.seen):0;
+    propose(item,Math.log2(1+model.chosen.bits)*locality+agreement);
   }
 }
 export function remaining(s,sites){
@@ -285,6 +291,9 @@ export function bindIntervention(plan,ask){
   if(study.prediction.every(k=>k!=null)){
     ask('nextValues',t,study.prediction,'the affected variables have different values',read);
     const done=study.allowed.every((a,i)=>!a||a.includes(study.prediction[i]));
+    const scale=plan.reconcile.residual;
+    if(scale&&!done)ask('outstandingRepairs',t,scale.remaining-1,
+      'the external scale does not follow the outstanding edits',scale.read);
     if(done)ask('allObligations',t,true,'another constraint is unsatisfied',()=>false);
   }
 }

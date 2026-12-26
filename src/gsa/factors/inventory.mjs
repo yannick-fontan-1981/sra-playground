@@ -2,6 +2,7 @@
 // The sign names a local variable. Neither its hue, location, multiplicity
 // nor any particular number of parallel channels is prescribed.
 import {by,contains,midpoint} from './scene.mjs';
+import {externalScale} from './quantity.mjs';
 import {opportunity} from './opportunity.mjs';
 import {consistentMaps,displace} from './permutation.mjs';
 import {fillPlan,increment,different} from './interventions.mjs';
@@ -128,16 +129,12 @@ function opening(q,state,plans){
 // receivers can estimate the remaining attempts. Recheck the shared
 // counter on this image and compare it with actual control depletion.
 function allowance(q,s,state,counter){
-  const meter=counter?.current;
-  if(!meter||meter.alternatives!==1||meter.seen<3||meter.remaining<1||
-     q.first.active.length-state.active.length!==meter.seen||
-     meter.capacity>q.first.active.length||counter.read(s)!==meter.remaining)return;
   const boxes=q.slots.flat().concat(q.controls.map(t=>t.box));
-  for(let j=0;j<meter.capacity;j++){
-    const p=meter.first.map((x,i)=>x+j*meter.d[i]);
-    if(boxes.some(box=>contains(box,p)))return;
-  }
-  return {remaining:meter.remaining,capacity:meter.capacity,seen:meter.seen};
+  const meter=externalScale(counter,s,boxes);
+  if(!meter||q.first.active.length-state.active.length!==meter.seen||
+     meter.capacity>q.first.active.length)return;
+  const {remaining,capacity,seen}=meter;
+  return {remaining,capacity,seen};
 }
 function suggest(s,q,unseen,counter){
   const {capacity,controls,refs}=q,state=q.state(s);

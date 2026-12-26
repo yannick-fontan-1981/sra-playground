@@ -1,0 +1,131 @@
+{
+  "code": "SYME",
+  "source": "857990a7a27a1af00783d2759b1d1412f38f3ffc87c24016905d1b584d0d1f21",
+  "review": "retrospective",
+  "opening": "Un grand motif carré contient des régions de couleurs appariées et quelques cellules isolées. Aucune ligne ne désigne explicitement un axe. Une petite barre est visible en dehors du champ.",
+  "proposal": "Rechercher une relation qui transforme une position en ses homologues. Tester séparément les réflexions, le demi-tour et leurs compositions. Une paire en désaccord localise le problème mais ne désigne la valeur à corriger que si un indice indépendant départage ses deux membres.",
+  "rival": "Les cellules d’une certaine couleur seraient toutes des anomalies. Il faudrait copier une moitié arbitrairement choisie sur l’autre ou obtenir n’importe quelle symétrie pour réussir.",
+  "world": "Une relation engendre une classe de positions. Une paire peut disposer d’un témoin privilégié si le symbole opposé n’est jamais confirmé ailleurs. Avec deux réflexions, fermer la classe sous les deux opérations. Conserver simultanément la référence, les discordances actuelles, les cases conformes et la lecture extérieure éventuelle.",
+  "simulation": "Comparer les partitions qui réduisent les exceptions. Dans un groupe de quatre, exiger des témoins concordants pour isoler une minorité. Pour chaque clic, prédire la valeur rendue, les autres membres inchangés et la variation du nombre d’écarts. Maintenir la cible initiale quand la nouvelle observation est une erreur provoquée.",
+  "test": "Choisir un écart pour lequel les axes concurrents diffèrent. Mettre en regard une cellule conforme de teinte identique. Inverser l’ordre des clics sur des branches restaurées, tester deux clics au même endroit et vérifier ce que la barre peut encore indiquer quand elle paraît pleine.",
+  "revision": "Une réflexion suffit dans les deux premiers champs. Le troisième exige ici un demi-tour. Les trois derniers sont mieux expliqués par les groupes de quatre. Créer une erreur puis la restaurer conserve la cible. La jauge peut rester pleine malgré une erreur nouvelle.",
+  "principle": "Composer des relations jusqu’à obtenir assez de témoignages indépendants pour lever une ambiguïté locale. Distinguer une forme régulière, l’accord avec une référence particulière et l’acceptation du résultat par l’environnement.",
+  "transfer": "Une paire de vues, une répétition temporelle ou des contraintes réciproques peuvent être ambiguës séparément. Rechercher une troisième observation produite par composition. Compter les positions distinctes, car une position fixe d’un axe ne constitue pas deux témoins.",
+  "limit": "Deux votes contre deux ne désignent aucune correction. Les témoins sont liés par la structure supposée et ne sont pas des essais statistiques indépendants. Une autre relation ou un indicateur saturé peut produire le même affichage.",
+  "recovery": "Après une erreur de ciblage, revérifier la valeur de référence. Deux clics rétablissent l’image sur les cas testés. Un changement de niveau ou un effet non local exige une autre stratégie de retour.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C07",
+    "C09",
+    "C11",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C20",
+    "C21",
+    "C27"
+  ],
+  "operators": [
+    "regularities",
+    "orbits",
+    "insets",
+    "quantity"
+  ],
+  "oracle": {
+    "file": "SYME/SYME_description_raisonnement.md",
+    "sha256": "b2f8b4d251633a794f861a9eefb5b8e64acec36e429fccacd5abac8af6af549a",
+    "lines": [
+      [
+        31,
+        39
+      ],
+      [
+        72,
+        84
+      ],
+      [
+        104,
+        116
+      ],
+      [
+        128,
+        140
+      ],
+      [
+        154,
+        158
+      ],
+      [
+        170,
+        173
+      ],
+      [
+        187,
+        190
+      ],
+      [
+        204,
+        208
+      ],
+      [
+        220,
+        226
+      ],
+      [
+        247,
+        250
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description insiste sur l’orbite de quatre points et la différence entre symétrie et cible exacte. L’erreur volontaire de son cinquième niveau est reprise comme témoin séparé. Le pilote conserve ses quatorze gestes utiles sur ce niveau."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "La première image autorise une réflexion gauche–droite autour d’une colonne centrale fixe. Neuf occurrences ont un signe distinctif.",
+      "experiment": "Restaurer la première cellule proposée et comparer sa valeur à celle de la cellule réfléchie. Garder la colonne centrale hors de ce vote.",
+      "implication": "L’exception devient conforme à son partenaire. Une exclusion provisoire de la teinte non corroborée permet de choisir le côté à tester."
+    },
+    {
+      "level": 2,
+      "step": 1,
+      "situation": "Le nombre de cases change, le centre se trouve entre des cellules et deux teintes perturbent les paires.",
+      "experiment": "Essayer la correspondance haut–bas sur le premier écart puis tester une autre classe d’exceptions.",
+      "implication": "La relation gagnante change d’axe. Le mécanisme de réparation reste local. Transférer l’opérateur d’examen et reconstruire l’axe."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Les deux réflexions simples laissent chacune des désaccords nombreux.",
+      "experiment": "Comparer la cellule choisie à celle qui lui est opposée sur les deux coordonnées avant d’agir.",
+      "implication": "La valeur obtenue correspond au demi-tour. L’absence d’un axe de réflexion suffisant ne réfute pas une symétrie centrale."
+    },
+    {
+      "level": 4,
+      "step": 1,
+      "situation": "Chaque couleur peut être correcte ou fautive. Huit groupes de quatre ont un membre minoritaire.",
+      "experiment": "Comparer les trois homologues du premier coin à la valeur du coin, puis tester dans une branche une cellule conforme de même teinte.",
+      "implication": "Le coin rejoint les trois autres et la jauge baisse. Déplacer l’erreur sur un témoin conforme aurait l’effet opposé."
+    },
+    {
+      "level": 5,
+      "step": 1,
+      "situation": "Une quatrième couleur intervient et quatorze groupes présentent une exception.",
+      "experiment": "Réparer le premier défaut. Dans une branche indépendante, cliquer deux fois sur une case conforme et contrôler la référence initiale.",
+      "implication": "Le double clic restaure l’état. Une erreur volontaire est un test de réversibilité et ne fait pas partie de la suite de quatorze réparations."
+    },
+    {
+      "level": 6,
+      "step": 1,
+      "situation": "Vingt groupes sont altérés. L’indicateur extérieur est plein.",
+      "experiment": "Comparer la première réparation au clic sur un témoin conforme de même couleur et examiner les deux nombres d’écarts.",
+      "implication": "Une correction réduit le trait. L’erreur supplémentaire fait passer le résidu de vingt à vingt et un sans allonger le trait. Un compteur saturé ne distingue plus ces deux états."
+    }
+  ]
+}
