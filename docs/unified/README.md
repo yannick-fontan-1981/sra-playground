@@ -5603,6 +5603,22 @@ Dans les deux cas le plan est repris après chaque effet. Les [tests](../../test
 
 Sur `0055db216`, le test complet a révélé une baisse sur FITE (4 → 1) et un détour sur POLA (1 → 1). Dans les deux cas l'alignement et un entourage singulier existaient, mais le contour déplacé au centre de l'autre objet ne pouvait pas le contenir. Une présomption de lecture doit maintenant pouvoir transporter le même curseur à chaque rang, en restant dans son support et en isolant le terme. Un contre-exemple synthétique à deux positions conserve l'alignement et ne varie que l'encombrement du contenu. Le premier résultat est rejeté.
 
+### U127c — Ce qui passe réellement au niveau suivant
+
+Sur [les 138 jeux](evidence/U127b-results.json.gz), version `021d02eb6`, 27 terminés et 205 niveaux franchis en 9 799 gestes rejoués. Coût CPU des pilotes 955 s. Les trajectoires de FITE et POLA sont restaurées à l'identique. Seuls MEMO et SEQN changent par rapport à U126b. Le groupe extérieur atteint **15/88 et 111/601**, sans perte depuis U123t. Huit gains complets.
+
+| [Retrait contrôlé](evidence/U127bx-results.json.gz) | MEMO | SEQN |
+|---|---:|---:|
+| Avant U127 ou sans formes | 0 en 15 | 1 en 86 |
+| Sans les leçons des professeurs | 6 en 60 | 6 en 47 |
+| Sans réutiliser la relation de rappel entre niveaux | 1 en 25 | 6 en 47 |
+| Sans tolérance de couleur et orientation du rappel | 3 en 45 | 6 en 47 |
+| Sans transmettre les associations signe-commande | 6 en 60 | 5 en 129 |
+| En supposant la conservation des préfixes interrompus | 6 en 60 | 1 en 85 |
+| Complet | 6 en 60 | 6 en 47 |
+
+L'expérience montre un **apprentissage local**. Les exemples et leurs confirmations viennent ici des interactions au début du même univers. Le mécanisme d'affectation et les hypothèses sur les interruptions étaient disponibles dès le départ. Aucune causalité des démonstrations des 50 professeurs sur ces deux victoires. Les [douze fins](evidence/U127b-terminal.json.gz) sont anticipées. Sur les [quatre présentations](evidence/U127bv-views.json.gz), MEMO conserve 60 gestes et SEQN en demande entre 47 et 53, avec les douze niveaux dans chaque cas.
+
 ### U128a — Retrouver un exemple dans le temps
 
 **Proposition.** Un petit contenu encadré et un affichage plus grand peuvent entretenir une relation d'exemple à occurrence. Une concordance partielle de la forme et du fond peut justifier d'observer les changements. Un repère singulier dans une série ne prouve pas à lui seul qu'il est possible de rappeler une observation. Un autre repère peut rester fixe et signaler tout autre chose.
