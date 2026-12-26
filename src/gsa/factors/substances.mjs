@@ -42,8 +42,8 @@ export function conversion(records,z){
 }
 // A distant switch is only an access hypothesis if the actor later
 // stepped onto the changed surface en route to an announced success.
-export function episodeAfter(z,junctions,ref){
-  const used=junctions?.extension?[...junctions.values()].filter(t=>t.crossed):[];
+export function episodeAfter(z,junctions,ref,confirmed=false){
+  const used=junctions?.extension||confirmed?[...junctions.values()].filter(t=>t.crossed):[];
   if(used.length!==1)return z.conversions?.length?{episode:ref,conversions:z.conversions}:undefined;
   const {ref:change,old,now,crossed,acceptsActor}=used[0];
   return {episode:ref,change,old,now,crossed,acceptsActor,conversions:z.conversions??[]};

@@ -2,7 +2,7 @@
 // relative displacement, a compatible cohort and a complete distribution.
 // Goals and motion remain separate claims all the way to credit.
 import {conversion,episodeAfter,impose,groundConditions,changes,actual,reviseParticipant} from './substances.mjs';
-import {move} from './scene.mjs';
+import {move,unit} from './scene.mjs';
 import {faced,proposeEntry} from './landings.mjs';
 import {tiles} from './tiling.mjs';
 import {emblems,unique,id,signature,reuse,transferSubstrates} from './marks.mjs';
@@ -144,15 +144,15 @@ export class Companions extends MotionEvents{
     const floor=this.contract?[...this.vacant]:[...new Set(this.samplesOfGround.filter(t=>!t.contact&&t.cell.copies>1).map(t=>t.cell.code))];
     this.continuity.entry={...option.lesson,ref,floor,phase:this.selected.phase};
   }
-  retain(step,ref){
+  retain(step,ref,joint=false){
     const z=this.contract;
-    if(!z||this.strikes||step?.dependent?.future.length!==1||z.entry)return;
+    if(!z||this.strikes||!joint&&step?.dependent?.future.length!==1||z.entry)return;
     const m=z.initial;
     const goal=signature(m,z.goal.map(k=>m.cells.find(x=>id(x)===k)));
     if(!goal)return;
     // Coordinates, routes, map, old count and current action are discarded.
     Object.assign(this.continuity,{d:m.stride,tag:z.tag,h:z.h,k:z.k,goal,contact:z.contact,
-      floor:[...this.vacant],episode:ref,restriction:this.recent&&episodeAfter(z,this.junctions,ref)});
+      floor:[...this.vacant],episode:ref,restriction:this.recent&&episodeAfter(z,this.junctions,ref,joint)});
   }
   integrate(records){
     for(const r of records){
@@ -209,7 +209,29 @@ export class Companions extends MotionEvents{
   }
   after(s,n,c,ref,step,menu,left){
     this.back=this.suffix=undefined;
-    if(!n){this.remember(s,c,ref,step);this.retain(step,ref);return}
+    if(!n){
+      // Another projection may have earned the credit. Require independent
+      // evidence in this representation before retaining any of its links.
+      let joint=false;
+      if(step?.inference?.terminal&&this.contract&&!this.strikes){
+        const a=contextOf(this,s);
+        if(a){
+          if(this.contract.entry){
+            const next=a.m.cells[a.target[0]];
+            const cur=a.m.cells[a.actor];
+            if(move(c.d)&&cur.p.every((u,i)=>u+unit[c.d][i]===next.p[i])){
+              this.continuity.entry={...this.continuity.entry,ref,floor:[...this.vacant]};
+              return;
+            }
+          }else if(sign(a.places)===sign(a.target)&&this.junctions){
+            joint=[...this.junctions.values()].some(t=>t.crossed!=null);
+          }
+        }
+      }
+      this.remember(s,c,ref,step);
+      this.retain(step,ref,joint);
+      return;
+    }
     this.observed=this.surfaces=undefined;
     if(!move(c.d)||this.strikes)return;
     this.integrate(this.see(s,n,c,ref));
