@@ -5218,3 +5218,21 @@ Le [décompte par jeu](evidence/U120t-score.json) rapproche l'[élève complet e
 Le [calcul d'intervention](../../src/gsa/factors/interventions.mjs) utilise l'élimination des bascules existante pour les capacités unitaires cycliques. Pour les autres, il conserve un plus court préfixe par état et par ensemble de colonnes restant à examiner. Chaque colonne est proposée une seule fois dans un plan. La programmation dynamique s'arrête après 4 096 expansions. Une commande commune à plusieurs plans est privilégiée. Seuls les effets commutatifs justifient ce changement d'ordre. Le [contrôle des effets et de la complétude](../../src/gsa/factors/insets.mjs) est partagé avec les autres interventions. Une expérience peut justifier une annulation ou un retour au départ quand la révision rend un meilleur plan accessible depuis l'état précédent ou initial. La requête de retour est mémorisée pour ne pas la répéter indéfiniment.
 
 **Falsification.** Les [tests](../../tests/unified/inventory.test.mjs) comparent 810 petits problèmes à l'énumération des sous-ensembles, vérifient des commandes à une ou trois colonnes, les contradictions, les retours et l'identité de l'enseignement. Le pilote `factoredcapacity` permet les retraits `tally`, `rollover`, `multiplicity` et `returns`. Contrôler sur le panel natif complet le croisement enseignement × lecture des quantités. Rejouer les deux jeux de développement dans dix vues et tester sur des dispositions distinctes. Garder séparés le progrès de la procédure et celui qu'explique la distillation.
+
+### U121c · Des prévisions vérifiées jusqu'au franchissement
+
+Les [cinq conditions](evidence/U121c-results.json.gz) à `608d091de` gardent les mêmes 24 familles de leçons et le même budget. Le retrait des retours concerne exclusivement les demandes suscitées par les quantités. Les autres raisonnements conservent leurs propres possibilités de demander une annulation ou une réinitialisation. Les 768 gestes ont été rejoués.
+
+| Calcul | RSRV, niveaux / gestes | RLAI, niveaux / gestes | Annulations / remises à zéro | Processeur (s) |
+|---|---:|---:|---:|---:|
+| Sans la lecture des quantités | 1 / 104 | 6 / 229 | 37 / 0 | 51,656 |
+| Sans retour à zéro par débordement | 1 / 90 | 6 / 29 | 33 / 0 | 19,641 |
+| Un seul exemplaire de chaque signe | 1 / 92 | 6 / 29 | 34 / 0 | 17,344 |
+| Sans demande de retour après un essai | 1 / 90 | 6 / 32 | 30 / 0 | 20,563 |
+| Ensemble | 6 / 44 | 6 / 29 | 6 / 1 | 17,610 |
+
+**Le rôle des autres raisonnements.** Douze premiers essais viennent d'autres raisonnements. Le [contrôle](../../scripts/unified/inventory-audit.mjs) retrouve ensuite 32 commandes planifiées, dont 19 prévisions de quantités exactes et une erronée. Les douze autres passent directement au niveau suivant ou à la victoire. La satisfaction de toutes les obligations est alors annoncée et effectivement suivie du franchissement. Il n'y a plus d'image permettant de certifier séparément les valeurs prévues au dernier instant. Aucun faux positif de complétude pour ces deux jeux dans la condition complète. Les six annulations et la remise à zéro ont restauré exactement la configuration attendue.
+
+**Quelle anticipation ?** Les [décisions antérieures et les images du rejeu](evidence/U121c-inventory.json.gz) vérifient l'intégralité des commandes restantes, dans l'ordre, sur 1, 2, 2, 3, 4 et 3 gestes pour RSRV et 2, 2, 2, 3, 3 et 2 gestes pour RLAI. Les [tests](../../tests/unified/inventory-audit.test.mjs) rejettent une permutation de même longueur et une annonce qui ne va pas jusqu'au franchissement. Le premier plan de quantités mène directement au succès onze fois sur douze. Au cinquième niveau de RSRV, un compteur revient à zéro alors que la loi retenue prévoyait sa saturation. Le moteur conserve l'effet de cette objection, revient au départ après échec, puis suit les quatre gestes de son nouveau plan.
+
+**Portée causale.** Chacun des trois retraits ciblés suffit à empêcher la victoire sur RSRV dans cette configuration. RLAI était déjà gagné et passe de 229 à 29 gestes. Les deux univers partagent des conventions de dessin et ont été examinés pendant le développement. Leurs succès ne démontrent pas deux découvertes indépendantes. Le contrôle sur les 138 jeux et l'essai sur des dispositions inédites restent nécessaires pour juger le transfert.
