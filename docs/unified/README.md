@@ -6280,3 +6280,18 @@ Reproduction avec Node 24, `scripts/unified/graduate-field.mjs`, puis `scripts/u
 [RLAI](distillation/graduates/RLAI.json) et [RSRV](distillation/graduates/RSRV.json) fournissent deux lectures d’une même structure. Un voyant est une cuve de capacité un si les apports sont cycliques. Le [banc](../../scripts/unified/graduate-controls.mjs) simule tous les sous-ensembles de commandes dans chacune des lois encore compatibles, puis exécute des essais publics séparés. Dans les [résultats](evidence/U148g-controls.json.gz), les 96 paires de clics sur les volets gauche et droit produisent des états identiques. Les 96 répétitions immédiates d’une commande consommée sont sans effet et les 336 paires de commandes distinctes donnent la même réponse publique dans les deux ordres. Sur les 672 séquences ordonnées de deux gestes, 104 rétablissent l’ouverture, 18 donnent le crédit. Les deux cas où le débordement reste ambigu sont départagés par un troisième geste. Le premier récepteur de capacité trois à l’épreuve 4 de RSRV tombe à zéro, puis le troisième de capacité deux à l’épreuve 5, comme prévu par la loi cyclique.
 
 L’[arbitrage commun](../../src/gsa/factors/opportunity.mjs) compare les effets prévus et chiffre la perte de solutions et le détour induit par le geste d’enquête. Le [planificateur de commandes](../../src/gsa/factors/inventory.mjs) peut poser un premier test sans attendre qu’une autre compétence ait déjà consommé une commande. Il réutilise aussi la [mesure de quantité](../../src/gsa/factors/quantity.mjs) lorsque la jauge est extérieure aux commandes et aux récepteurs, qu’elle suit au moins trois dépenses et qu’un plan compatible subsiste. Les retraits indépendants `probevalue` et `counterlimit` permettent de vérifier les deux contributions. Les deux univers sont dans le même groupe de parenté. Leurs comparaisons n’établissent pas à elles seules un transfert entre familles.
+
+### U148c et U148g · Résultats des retraits
+
+Les [quatre conditions de U148c](evidence/U148c-results.json.gz) à la révision `bb3a20327` portent sur les mêmes 138 jeux et 931 niveaux. Les 552 parcours sont contrôlés en rejeu natif, chaque pilote repartant de la première image publique.
+
+| Banque | Jeux | Niveaux | Gestes | Changement par rapport à U147s |
+|---|---:|---:|---:|---|
+| Vide | 27 | 221 | 11 024 | SS05 gagne 5 niveaux et consomme 241 gestes supplémentaires |
+| Inférences initiales seules | 33 | 269 | 12 372 | Même changement sur SS05 |
+| Autres acquis seuls | 32 | 269 | 12 888 | Traces inchangées |
+| Complète | 39 | 317 | 14 031 | Traces inchangées |
+
+L’amélioration locale sur SS05 réduit de cinq niveaux l’écart attribuable au transfert sur ce jeu. Le gain de trois niveaux par rapport à la mémoire vide suffit encore à le terminer. Les déficits antérieurs de la banque complète face à la banque vide sur GORI, ONDE et CATR subsistent. Aucune des quatre comparaisons avec la version précédente n’introduit de régression.
+
+Sur les deux jeux de [U148g](evidence/U148g-results.json.gz) à la révision `b7d3c0363`, le socle dépense 73 gestes. L’expérience utile seule en dépense 39, la lecture du compteur seule 73 et leur association 34, dont 16 sur RLAI et 18 sur RSRV. Les quatre bras franchissent 12/12 niveaux. Sur le critère des gestes économisés, l’interaction vaut +5. Le coût CPU cumulé passe de 17,09 s à 10,91 s dans ces exécutions, sous charge variable. La combinaison n’a plus besoin des six annulations et de la réinitialisation du parcours initial. Elle atteint la longueur minimale parmi les sous-ensembles de commandes sous les lois retenues. La banque vide y parvient également. Ce résultat démontre une coopération entre deux opérations locales et ne constitue pas une nouvelle victoire par transfert.
