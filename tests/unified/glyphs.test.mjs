@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {scan} from '../../src/gsa/factors/scene.mjs';
 import {componentWords,figuresOn} from '../../src/gsa/factors/glyphs.mjs';
-import {advance,finish,assignments,completed} from '../../src/gsa/factors/prefixes.mjs';
+import {advance,finish,assignments,completed,phrases} from '../../src/gsa/factors/prefixes.mjs';
 import {Symbols,progress,recall} from '../../src/gsa/factors/symbols-in-use.mjs';
 import {configuration} from '../../src/gsa/factors/agent.mjs';
 
@@ -35,6 +35,17 @@ test('occlusion of a progress mark need not erase an overlapping subject',()=>{
   assert.equal(progress(n,{order}),1);
   const {items}=figuresOn(n,order.map(t=>t.bbox));
   assert.equal(items.length,1);assert.equal(items[0].mass,6);
+});
+test('two positions may share a cursor only when the same outline can travel to both',()=>{
+  const rows=screen();
+  for(let x=2;x<=38;x++)rows[6][x]=rows[24][x]=9;
+  for(let y=6;y<=24;y++)rows[y][2]=rows[y][38]=9;
+  print(rows,['#######','#.....#','#.....#','#.....#','#.....#','#.....#','#######'],8,12,1,13);
+  print(rows,['.#.','###','.#.'],10,14,1,6);
+  print(rows,['###','#..','###'],25,14,1,7);
+  assert.equal(phrases(scan(rows)).length,1);
+  print(rows,['###','#..','#..','#..','#..','#..','#..','#..','###'],25,11,1,7);
+  assert.equal(phrases(scan(rows)).length,0);
 });
 test('a control inferred by elimination is still an experiment',()=>{
   const a=['p','q','r'],m=[3,6,8];

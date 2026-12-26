@@ -21,6 +21,14 @@ export function phrases(s){
     if(items[0]!==cue)continue;
     const spaces=items.slice(1).map((a,i)=>Math.abs(a.p[d]-items[i].p[d]));
     if(Math.max(...spaces)-Math.min(...spaces)>cue.scale)continue;
+    // A putative cursor must be transportable to each member of
+    // the series. Alignment alone cannot establish a common role.
+    const reachable=items.every(u=>{
+      const shifted=outline.bbox.map((x,k)=>x+u.p[k%2]-cue.p[k%2]);
+      return inside(shifted,t.bbox)&&inside(u.bbox,shifted)&&
+        items.every(v=>u===v||!inside(v.bbox,shifted));
+    });
+    if(!reachable)continue;
     const marker=outline.members.flatMap(i=>{const o=s.all[i];return o.mask.map(([x,y])=>[x+o.x-cue.p[0],y+o.y-cue.p[1]])});
     out.push({items,marker,ink:outline.ink,box:t.bbox,word:items.map(t=>t.orbit)});
   }
