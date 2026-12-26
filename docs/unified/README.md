@@ -6010,3 +6010,20 @@ La méthode qui observait le placement avait vu des objets couvrir les appuis, u
 Le [rejeu U143a](evidence/U143a-results.json.gz) sur trois univers donne 24/24 niveaux avec les leçons et 19/24 sans elles. Les 94 premiers gestes de SS02 restent identiques à ceux de l'essai en échec. La relation conservée à la première victoire est remobilisée au quatrième niveau. Le pilote termine les huit niveaux en 446 gestes. SS03 et SS04 gardent exactement leurs trajectoires avec leçons. Le contrôle sans leçons les termine aussi. Les deux illustrent la généralisation du raisonnement local sur une famille déjà étudiée. Ils ne satisfont pas le critère supplémentaire de nécessité du transfert U137. SS02 appartient aux victoires de référence.
 
 Reprise avec `node --test tests/unified/joint-credit.test.mjs`. Rejouer l'ensemble du panel avant qualification. Distinguer dans les bilans les victoires supplémentaires du moteur commun, les gains imputables aux leçons et les améliorations de coût.
+
+### U143c · Recensement préalable aux essais de transfert
+
+Le [tableau des 138 jeux](evidence/U139f-inventory.csv) et sa [version vérifiable](evidence/U139f-inventory.json) séparent l'origine historique, les deux références de l'élève et les quatre traitements U139f. Chaque nombre de la matrice est un nombre de niveaux franchis. Une victoire exige tous les niveaux et l'état final de victoire. Le [recensement](../../scripts/unified/solved-inventory.mjs) est réservé à l'évaluateur. Il ne transmet au pilote ni titres ni résultats.
+
+| Hors des 50 professeurs avant U137 | Nombre | Jeux |
+| --- | ---: | --- |
+| Élève U134 sans leçons | 16 | AMZE, COMB, DNOI, FITE, LOGI, MEMO, PIPE, REGN, REWI, RLAI, RSRV, SEQN, SERI, SYME, THER, ZIPP |
+| Élève U134 avec apport nécessaire des leçons | 2 | SKBN, SS02 |
+| Déjà terminés dans GSA historique, encore incomplets dans U134 | 19 | CONN, CRAF, CWSE, DAME, HDL2, HDLE, ISOS, MIND, ONDE, SELE, SS03, SS04, SS05, SS06, SS07, SS08, SWCH, TRCP, UPST |
+| Incomplets dans les deux références | 51 | CASC, CGWL, CLRS, COLM, DICO, DIM2, DIM3, DIM4, DIM5, DIM6, DIMS, ESCT, GIGO, GORI, GRIL, HDDM, HDL3, HPDL, KATA, LIFE, MOTO, POLA, PRSM, RECR, SIGN, SMLP, SNAR, SPOR, SS01, SS09 à SS25, STCK, TEQU, TU93, VALV, WA30 |
+
+Les douze autres victoires de U134 portent sur CATL, CAVA, FT09, GLOB, HANO, HOLE, LP85, LS19, LS20, PORT, SB26 et TR87, dans le groupe des professeurs. Leurs démonstrations propres restent exclues au moment de les tester. Le [contrôle des archives](evidence/U136-inventory.json) balaie 180 fichiers de résultats de U60 à U136, avec 653 bras natifs dont 352 sur le panel complet, essais ciblés et retraits compris. Leur union ne donne aucune victoire complète supplémentaire par rapport à U134. La vérification exhaustive des empreintes de rejeu porte sur les bras qualifiés. Le balayage des autres essais contrôle les journaux des parties déclarées gagnantes.
+
+Le [pilote historique U59x](evidence/U59x-native.json) terminait 53 jeux, dont 37 extérieurs. Cette autre architecture fournit un repère indépendant. La colonne d'origine situe les gains déjà présents dans HID-12, dans un des apports de la comparaison AN753 ou dans le bilan ultérieur U59x. Elle ne date pas la première résolution exacte. Le point U139f rétablit CONN et MIND dans l'élève grâce au transfert. Il n'ajoute encore aucun jeu inédit par rapport aux deux références.
+
+Avant de choisir la prochaine vague, vérifier les dossiers par `node scripts/unified/solved-inventory.mjs --archive` et `node scripts/unified/solved-inventory.mjs U139f`. Remplacer le dernier argument par le dernier panel complet qui possède ses six traitements et son rapport U137. Un second argument désigne le préfixe des sorties CSV et JSON. Comparer séparément les acquis de l'élève, les récupérations, les premières résolutions et les coûts. Le seuil de dix concerne les gains hors professeurs imputables au transfert par rapport à U134. Conserver le contrôle des pertes de niveaux sur les 138 jeux.
