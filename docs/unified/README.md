@@ -6165,3 +6165,20 @@ Dans une recherche à plusieurs mobiles, atteindre une nouvelle région, affecte
 Le moteur privilégie, à information égale, un essai qui pourrait aussi actionner une commande. Lorsqu'un réflecteur disparaît, son voisin conserve son orientation. Les supports déjà en place dans l'image initiale peuvent se déplacer. Une translation qui priverait un autre participant de support est remise en cause. Quatre tests synthétiques couvrent ces changements de représentation et les limites de recherche avec `node --test tests/unified/transfer-frontiers.test.mjs`.
 
 En développement, U147h a rejoué depuis l'ouverture les 17 univers MIND, CONN et SS01 à SS15. Avec les leçons, les neuf réussites de U145s sont conservées, les niveaux passent de 82 à 93 sur 132, les gestes de 4 623 à 5 259. Les progrès sont SS11 (+2), SS13 (+4), SS14 (+3) et SS15 (+2). Sans leçons, deux jeux restent terminés, 29 niveaux au lieu de 26 et 2 826 gestes au lieu de 2 632. SS14 progresse aussi en autonomie locale. Aucun gain supplémentaire de jeu entier. Les 1 258 tests, la continuité et le typage passent. Les comparaisons complètes et les dix transformations sont à refaire sur la version figée.
+
+### U146s · Ce qui se généralise avec et sans leçons
+
+Les [deux témoins](evidence/U146sreplica-results.json.gz) et les [quatre traitements](evidence/U146s-results.json.gz) ont chacun parcouru les 138 univers, avec rejeu natif indépendant. Source `25221c968b`. Les temps sont les secondes processeur cumulées et arrondies.
+
+| Traitement | Jeux / 138 | Niveaux / 931 | Hors professeurs / 88 | Niveaux / 601 | Gestes | CPU (s) | Undo / reset |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| U134 sans leçons | 24 | 169 | 16 | 104 | 8557 | 1123 | 21 / 2 |
+| U134 avec leçons | 30 | 216 | 18 | 122 | 9946 | 1260 | 58 / 7 |
+| Élève sans leçons | 27 | 213 | 19 | 148 | 10589 | 2074 | 16 / 3 |
+| Élève avec les anciennes leçons | 33 | 257 | 21 | 163 | 11692 | 2216 | 49 / 8 |
+| Élève avec les nouvelles leçons | 32 | 258 | 24 | 193 | 12252 | 2130 | 25 / 2 |
+| Élève avec toutes les leçons | 39 | 306 | 27 | 212 | 13395 | 2343 | 43 / 7 |
+
+[Inventaire par jeu](evidence/U146s-inventory.csv) et [attribution](evidence/U146s-transfer.json). Sur les 9 nouvelles résolutions externes depuis U134, **6/10** satisfont le critère de transfert (MIND, CONN, SS05, SS06, SS07, SS08, 3 groupes). SS03, SS04, DIM6 réussissent aussi dans au moins un contrôle. Aucun jeu ne perd de niveau par rapport à U134 avec leçons. Écarts négatifs par rapport au même élève sans leçons sur GORI (-1), ONDE (-2), CATR (-1).
+
+Ce recensement reste la référence avant chaque nouveau test. DIM6 est le premier des 51 jeux que ni U134 ni U59x ne terminaient à être résolu par cet élève. Il figure désormais dans les quatre colonnes de victoire de l’élève, dont la colonne sans leçons. Il reste 50 univers externes dans lesquels ni le socle commun U134, ni U59x, ni U146s ne possèdent de réussite complète. Les six gains de transfert du moteur commun reprennent des jeux déjà terminés par l’autre architecture U59x. L’écart avec U145s est de +1 jeu et +19 niveaux, sans perte de niveau. L’interaction des anciennes et des nouvelles leçons vaut +1 jeu et +4 niveaux. Elle combine MIND (+6), CONN (−3), SS09 (+2) et SS15 (−1). Le prochain contrôle reprend la même liste et les mêmes budgets sur U147.
