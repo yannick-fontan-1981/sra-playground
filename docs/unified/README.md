@@ -5773,3 +5773,21 @@ Les onze nouvelles victoires et les sept antérieures hors enseignement résiste
 ```sh
 node scripts/unified/transfer-views.mjs docs/unified/evidence/U129r-results.json.gz docs/unified/evidence/U129t-results.json.gz docs/unified/evidence/U132-views.json.gz U132-check.json - combined
 ```
+
+### U133 — Jusqu'où les mécanismes sont-ils partagés ?
+
+On compare sur les mêmes départs les sept victoires externes conservées, les onze nouvelles et le gain partiel. Chacune des quatre interventions retire une famille de propositions en laissant les autres travailler. Les [95 parties](evidence/U133-results.json.gz) ont été rejouées. Les dix-neuf trajectoires complètes sont identiques à U129d. Chacune des comparaisons vérifie également l'identité du paquet de leçons.
+
+| Retrait dans U129 | Jeux sur 19 | Niveaux sur 116 | Gestes | Pertes de niveaux |
+|---|---:|---:|---:|---|
+| Aucun | 18 | 111 | 1 738 | Aucune |
+| Parcours dirigés et couverture, `visitallray` | 14 | 91 | 1 798 | AMZE 5, ZIPP 6, COMB 5, LOGI 4 |
+| Propositions de raccord et de marges, `balance` | 16 | 101 | 1 897 | PIPE 6, THER 4 |
+| Suivi des symboles et des exemples, `glyphsexemplar` | 15 | 94 | 1 794 | MEMO 6, SEQN 5, REWI 6 |
+| Accès aux expériences, `access` | 16 | 106 | 1 529 | FITE 2, REGN 2, SELE 1 |
+
+Les autres trajectoires sont identiques dans chaque intervention. Ces pertes disjointes rendent compte des 52 niveaux gagnés. Les [parcours](../../src/gsa/factors/visits.mjs) lient au même calcul de chemin un champ orienté, des obligations de couverture ou des combinaisons d'états. Le [solveur de contraintes](../../src/gsa/factors/balance.mjs) sert aux raccords, aux quantités marginales et aux affectations dans les [préfixes](../../src/gsa/factors/prefixes.mjs). Le retrait `balance` coupe les deux premières utilisations. Les affectations restent disponibles. Le troisième retrait porte sur plusieurs hypothèses temporelles. Ce n'est pas une preuve de nécessité d'un algorithme unique pour les trois jeux.
+
+**Limite de la factorisation.** Les 564 choix de parcours se répartissent entre neuf formes d'interprétation. Chacune n'est retenue que dans un seul jeu natif. Les calculs et les représentations intermédiaires se partagent davantage que les interprétations finales. La réutilisation d'une même hypothèse complète entre plusieurs univers natifs reste à démontrer. La liaison entre états pour trouver des essais est plus largement attestée, avec trois titres modifiés.
+
+Sur les 138 titres, le processus anonyme [restreint les importations](../../scripts/hid/transfer-run.mjs) et le parent [vérifie les sources des données](../../scripts/unified/panel.mjs). Le même ensemble de 123 fichiers est chargé par l'élève. Les sources de ces fichiers ne contiennent aucun des 138 identifiants comme mot en capitales ou chaîne littérale exacte. Ce contrôle documentaire complète les tests de comportement. L'importation ne prouve pas l'usage causal.
