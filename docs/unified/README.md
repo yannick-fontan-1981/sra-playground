@@ -5337,3 +5337,43 @@ La comparaison totalise 13 275 gestes. Les annulations passent de 40 à 61, les 
 Les [situations appariées](../../scripts/unified/rebinding-scenes.mjs) ont les mêmes dispositions de départ dans trois conditions. Les signes gardent leur sens apparent, changent de sens selon une bijection stable, ou changent selon des affectations différentes entre commandes. Les décalages circulaires, dont l'identité, sont exclus des réaffectations. Le dernier cas impose qu'un signe présent change effectivement de destinataire. Il peut toutefois laisser un trajet gagnant qui n'exige pas de connaître le sens de tous les signes. Les configurations de deux à cinq gestes selon l'énumération indépendante sont retenues. Réserver 0, 1, 2 et les tirages de U122 au développement. Après gel, tirer 30 graines distinctes sur 32 bits, publier aussi celles éventuellement écartées faute de configuration admissible.
 
 La [mesure](../../scripts/unified/rebinding-evaluation.mjs) principale est l'écart en victoires sur les réaffectations stables entre le moteur complet et le même moteur privé de la réaffectation. Relever également l'exactitude de la première et de la dernière affectation utilisées, les faux positifs de complétude, les commandes, les coûts, les pertes et les changements par graine. Les cartes à une et trois colonnes d'une même graine sont corrélées. Une victoire peut être acquise sans identifier la bijection complète. Les deux indicateurs restent séparés.
+
+### U123b · Une correspondance stable peut-elle être redécouverte ?
+
+Les [30 tirages](evidence/U123-correspondences.json.gz) postérieurs au gel `caf3706df` sont distincts de ceux de U122 et des trois essais de développement. Tous ont fourni un ensemble admissible. Deux vues d'un même tirage partagent la situation. L'unité indépendante est le tirage. Les quatre pilotes ont le même enseignement. Les 720 parcours totalisent 8 192 commandes, rejouées dans la situation correspondante. Les réussites sur ces situations générées ne s'ajoutent pas aux jeux ARC gagnés.
+
+| Intervention | Sens apparent / 60 | Sens réaffecté stable / 60 | Sens variable / 60 | Total / 180 | Gestes | Annulations / remises au départ | Processeur (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| U121 | 60 | 12 | 12 | 84 | 2 322 | 49 / 14 | 91,867 |
+| Réaffectation seule | 60 | 59 | 15 | 134 | 1 770 | 102 / 27 | 65,884 |
+| Comparaison de plans seule | 60 | 12 | 11 | 83 | 2 329 | 44 / 14 | 93,236 |
+| Les deux | 60 | 59 | 15 | 134 | 1 771 | 95 / 26 | 65,407 |
+
+**Critère annoncé.** À comparaison de plans constante, la réaffectation ajoute 47 victoires sans perte dans la condition stable. Sur 30 tirages, 26 progressent et quatre restent inchangés. Les vues à une et trois colonnes passent respectivement de 6 à 29 et de 6 à 30. Le seul échec consomme les 18 gestes sans tester une correspondance. L'interaction avec la comparaison des plans vaut zéro sur le sens stable et +1 sur le sens variable.
+
+**Ce que les victoires permettent d'inférer.** Dans les 60 situations stables, le pilote complet utilise une nouvelle affectation dans 52 parties. Le premier dictionnaire utilisé est entièrement exact dans 33 cas. Le dernier l'est dans 43 cas, dont dix corrections. Parmi les 47 gains, 39 ont une dernière correspondance exacte et huit une correspondance encore partiellement fausse. Sur les 136 usages du nouveau dictionnaire, 98 ont la bijection exacte. Le contrôle de la bijection se fait après le parcours et ne vérifie pas à lui seul la colonne causale. Toutes lectures confondues, 109 prévisions de quantités sont exactes et 49 fausses. Sur 59 annonces d'achèvement, 48 se réalisent.
+
+**Limite de l'arbitrage.** Sur les 180 situations, comparer les plans en présence de la réaffectation change deux issues, une dans chaque sens. Le nombre de fausses annonces passe de 77 à 41, celui des annonces confirmées de 122 à 111. Cette prudence a donc un coût. La réaffectation explique le gain principal. La comparaison des plans reste une option expérimentale.
+
+**Contrôle du budget de reprises.** Le [calcul complémentaire](../../scripts/unified/rebinding-restarts.mjs) a été ajouté après les essais. Un témoin tire uniformément parmi les commandes restantes. Il connaît leurs emplacements. À épuisement, il peut repartir avec le solde des 18 gestes en payant une remise au départ. Le calcul énumère les sous-ensembles de commandes, conserve leur affectation et tient compte des succès avant la fin de chaque tentative. Un autre témoin, avantagé, connaît même les probabilités de succès par profondeur et choisit à l'avance quand recommencer.
+
+| Réussites attendues sur 60 | Une tentative | Reprises à épuisement | Calendrier optimisé | Élève complet |
+|---|---:|---:|---:|---:|
+| Sens apparent | 9,30 | 17,75 | 23,06 | 60 |
+| Réaffectation stable | 9,90 | 19,01 | 23,71 | 59 |
+| Sens variable | 10,83 | 19,92 | 25,87 | 15 |
+
+Les [espérances par condition](evidence/U123-restarts.json.gz) ne sont pas des résultats de parties supplémentaires. Sur les situations à sens variable, le moteur complet n'améliore que six tirages et en dégrade quatre face à U121. Il reste en dessous du témoin aléatoire avec reprises. Ici, 25 des 32 annonces de complétude sont fausses. La piste prioritaire est d'éprouver la constance d'un lien sur une seconde commande et de suspendre la prédiction quand deux usages du signe sont incompatibles.
+
+### U123c · Les leçons aident-elles à déclencher la révision ?
+
+Retour sur les [120 situations de développement](evidence/U123y-collections.json.gz) de U122 à `caf3706df`. Les deux témoins reproduisent exactement les commandes et les observations des 240 parties homologues de U122. Les quatre conditions comportent 4 710 gestes vérifiés. Ici on retire conjointement les deux changements de U123a.
+
+| Changements U123 | Leçons | Cycles / saturation / réaffectation sur 40 | Total / 120 | Gestes | Annulations / remises au départ | Processeur (s) |
+|---|---|---:|---:|---:|---:|---:|
+| Sans | Sans | 21 / 36 / 13 | 70 | 1 468 | 17 / 2 | 53,433 |
+| Sans | Avec | 40 / 40 / 12 | 92 | 1 111 | 35 / 10 | 42,199 |
+| Avec | Sans | 21 / 36 / 26 | 83 | 1 359 | 33 / 6 | 49,499 |
+| Avec | Avec | 40 / 40 / 40 | 120 | 772 | 61 / 16 | 26,044 |
+
+L'interaction sur les victoires vaut +15 et se concentre sur les réaffectations à une colonne. Dans quatorze situations, seule la combinaison réussit. Avec les procédures nouvelles, les leçons font passer de 60 à 118 le nombre de situations où une hypothèse sur les quantités peut être éprouvée. Les leçons améliorent l'accès à une expérience. La règle de réaffectation a été écrite dans le moteur. Cette mesure ne montre pas une invention autonome de cette procédure par l'élève. La distinction compte d'autant plus que ces 120 situations ont servi à choisir les changements.
