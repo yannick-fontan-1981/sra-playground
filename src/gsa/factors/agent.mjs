@@ -55,6 +55,8 @@ export function configuration(policy){
     throw Error('Unknown experiment');
   return {controls:checkpoint.controls&&!cut.includes('controls'),
     noControlMemory:cut.includes('controlmemory'),noRolesAtControls:cut.includes('controlrank'),
+    glyphs:checkpoint.glyphs&&!cut.includes('glyphs'),
+    noPrefixes:cut.includes('prefixes'),noRecallTask:cut.includes('antecedents'),noLetterTransfer:cut.includes('lettertransfer'),noFormTransfer:cut.includes('formtransfer'),strictRecall:cut.includes('glyphorbit'),holdPrefixes:cut.includes('interruption'),
     balance:checkpoint.balance&&!cut.includes('balance'),
     noPortAgreement:cut.includes('portagreement'),noMargins:cut.includes('marginals'),
     itinerary:checkpoint.itinerary&&!cut.includes('itinerary'),

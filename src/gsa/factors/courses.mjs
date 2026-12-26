@@ -5,6 +5,7 @@ import {proposals,changed} from './visits.mjs';
 import {proposals as junctions,measured} from './junctions.mjs';
 import {locus} from './scene.mjs';
 import {token} from './pursuit.mjs';
+import {Symbols} from './symbols-in-use.mjs';
 
 const theory=p=>p.proof.role??(p.proof.sense?p.proof.law+'/'+p.proof.sense:p.proof.law);
 const matches=(a,b)=>a.d===b.d&&String(a.p)===String(b.p);
@@ -28,13 +29,14 @@ export class Courses{
   constructor(options){
     this.options=options;
     this.experience=new Map();
+    if(options.glyphs)this.symbols=new Symbols(options);
     this.boundary();
   }
-  boundary(){this.pool=undefined;this.offers=[]}
+  boundary(){this.pool=undefined;this.offers=[];this.symbols?.boundary()}
   progressing(left){
-    return this.pool?.some(p=>p.confirmed>0&&p.steps.length>0&&p.steps.length<=left);
+    return this.symbols?.streak>0||this.pool?.some(p=>p.confirmed>0&&p.steps.length>0&&p.steps.length<=left);
   }
-  revoke(){this.pool=[];this.offers=[]}
+  revoke(){this.pool=[];this.offers=[];this.symbols?.boundary()}
   offer(s,menu,left,plans){
     if(this.options.noPlan)return;
     if(!this.pool){
@@ -43,13 +45,21 @@ export class Courses{
       this.pool=batch.map(p=>({...p,confirmed:0,source:s.observation}));
     }
     this.offers=[];
-    for(const p of this.pool){
+    const candidates=this.pool.slice();
+    // Open-loop routes have a stored suffix. An interactive course
+    // carries only its next binding and replans from new evidence.
+    const live=this.symbols?.propose(s,menu,left);
+    if(live)candidates.push({live,steps:[{command:live.command,to:live.proof.to,box:live.box}],
+      source:s.observation,from:live.proof.from,previous:live.proof.previous,
+      confirmed:this.symbols.streak,support:live.support,
+      proof:{...live.proof,remaining:live.remaining}});
+    for(const p of candidates){
       if(!p.steps.length||p.steps.length>left)continue;
       const step=p.steps[0],{command}=step;
       if(!menu.includes(command.d))continue;
       const t=command.p&&locus(s,command.p);
       const route=p.steps.map(a=>token(a.command));
-      const prior=p.trial&&this.options.noControlMemory?undefined:this.experience.get(theory(p));
+      const prior=p.live||p.trial&&this.options.noControlMemory?undefined:this.experience.get(theory(p));
       // A singleton on the response side has no alignment evidence
       // of its own. Require an earlier success with this input relation.
       if(p.trial){
@@ -71,14 +81,16 @@ export class Courses{
     const p=plan.course;
     if(!p)return;
     const step=p.steps[0];
-    if(p.steps.length===1&&!p.trial){
+    if(p.live?p.live.terminal:p.steps.length===1&&!p.trial){
       ask('allObligations',plan.terms[0],true,'a different condition is still necessary',()=>false);
       facts.at(-1).credit=true;
-    }else project('localEffect',plan.terms[0],true,
+    }else if(p.live)project('symbolProgress',plan.terms[0],true,
+      'another symbol is requested or the position fails to advance',p.live.test);
+    else project('localEffect',plan.terms[0],true,
       'the selected site stays put or another coordinate is changed',n=>effect(s,n,step));
   }
   observe(s,n,c,credit,ref,plan){
-    if(!this.pool?.length)return;
+    if(!this.offers.length&&!this.pool?.length)return;
     const readings=[];
     const keep=[];
     for(const offer of this.offers){
@@ -91,6 +103,11 @@ export class Courses{
         continue;
       }
       const law=theory(p);
+      if(p.live){
+        const confirmed=this.symbols.observe(p.live,n,credit,ref);
+        readings.push({law,selected,done:p.live.terminal,confirmed,ref});
+        continue;
+      }
       const done=p.steps.length===1;
       const confirmed=credit?(done||!!p.trial):(!done||!!p.trial)&&effect(s,n,step);
       readings.push({law,selected,done,confirmed,ref});
