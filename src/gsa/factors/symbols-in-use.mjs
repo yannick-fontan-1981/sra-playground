@@ -4,6 +4,7 @@
 import {meters,figuresOn} from './glyphs.mjs';
 import {phrases,advance,completed,assignments,finish} from './prefixes.mjs';
 import {move} from './scene.mjs';
+import {examples,Exemplar} from './exemplars.mjs';
 
 const same=(x,y)=>String(x)===String(y);
 const views=['identity','form','orbit'];
@@ -58,6 +59,13 @@ export class Symbols{
     if(this.options.noFormTransfer){this.beliefs.clear();this.recognized=undefined}
   }
   open(s,menu){
+    if(this.options.exemplar&&menu.includes(6)&&menu.includes(5)){
+      const [m,...others]=examples(s);
+      // Abstain when competing exemplars have at least as much
+      // combined visual support as the leading correspondence.
+      if(m&&m.support>others.reduce((n,u)=>n+u.support,0))return new Exemplar(m,this.options);
+    }
+    if(this.options.glyphs===false)return;
     const moves=menu.filter(move);
     if(moves.length>=2&&!this.options.noPrefixes){
       const lines=phrases(s);
@@ -75,7 +83,8 @@ export class Symbols{
   propose(s,menu,left){
     if(this.active===undefined)this.active=this.open(s,menu)??null;
     if(!this.active)return;
-    const q=this.active.lines?this.ordered(s,menu,left):this.recognize(s,menu);
+    const q=this.active instanceof Exemplar?this.active.propose(s,menu):
+      this.active.lines?this.ordered(s,menu,left):this.recognize(s,menu);
     if(!q||q.remaining>left)return;
     q.proof.previous=this.last;
     return q;
@@ -144,9 +153,9 @@ export class Symbols{
         }
       }};
   }
-  observe(q,n,credit,ref){
+  observe(q,n,credit,ref,film){
     const ok=credit?q.terminal:!!n&&!q.terminal&&q.test(n);
-    q.learn(n,credit,ref,ok);
+    q.learn(n,credit,ref,ok,film);
     this.last=ref;this.streak=ok?this.streak+1:0;
     return ok;
   }

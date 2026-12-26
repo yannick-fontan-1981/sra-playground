@@ -57,6 +57,8 @@ export function configuration(policy){
     noControlMemory:cut.includes('controlmemory'),noRolesAtControls:cut.includes('controlrank'),
     glyphs:checkpoint.glyphs&&!cut.includes('glyphs'),
     noPrefixes:cut.includes('prefixes'),noRecallTask:cut.includes('antecedents'),noLetterTransfer:cut.includes('lettertransfer'),noFormTransfer:cut.includes('formtransfer'),strictRecall:cut.includes('glyphorbit'),holdPrefixes:cut.includes('interruption'),
+    exemplar:checkpoint.exemplar&&!cut.includes('exemplar'),
+    noFilmEvidence:cut.includes('filmevidence'),
     balance:checkpoint.balance&&!cut.includes('balance'),
     noPortAgreement:cut.includes('portagreement'),noMargins:cut.includes('marginals'),
     itinerary:checkpoint.itinerary&&!cut.includes('itinerary'),
@@ -515,7 +517,7 @@ export class Reasoner{
     const accord=this.accord?.observe(e,p,n,event,credit,ref);
     const surface=n&&e.surface?.revise(n,ref,p.s,e.surface.groups,event);
     const interpretation=reflect(e,p,n,credit,ref);
-    const itinerary=this.courses?.observe(p.s,n,p.c,credit,ref,p.plan);
+    const itinerary=this.courses?.observe(p.s,n,p.c,credit,ref,p.plan,next.film);
     const inventory=reviseInventory(p,n,credit,ref,o.state==='GAME_OVER');
     if(inventory&&!this.options.noInventoryReturn){
       if(inventory.restart)e.inventoryReturn=inventory.restart;

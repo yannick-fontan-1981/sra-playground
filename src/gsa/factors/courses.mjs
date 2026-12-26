@@ -29,7 +29,7 @@ export class Courses{
   constructor(options){
     this.options=options;
     this.experience=new Map();
-    if(options.glyphs)this.symbols=new Symbols(options);
+    if(options.glyphs||options.exemplar)this.symbols=new Symbols(options);
     this.boundary();
   }
   boundary(){this.pool=undefined;this.offers=[];this.symbols?.boundary()}
@@ -84,12 +84,12 @@ export class Courses{
     if(p.live?p.live.terminal:p.steps.length===1&&!p.trial){
       ask('allObligations',plan.terms[0],true,'a different condition is still necessary',()=>false);
       facts.at(-1).credit=true;
-    }else if(p.live)project('symbolProgress',plan.terms[0],true,
-      'another symbol is requested or the position fails to advance',p.live.test);
+    }else if(p.live)project(p.live.predicate??'symbolProgress',plan.terms[0],true,
+      p.live.rival??'another symbol is requested or the position fails to advance',p.live.test);
     else project('localEffect',plan.terms[0],true,
       'the selected site stays put or another coordinate is changed',n=>effect(s,n,step));
   }
-  observe(s,n,c,credit,ref,plan){
+  observe(s,n,c,credit,ref,plan,film){
     if(!this.offers.length&&!this.pool?.length)return;
     const readings=[];
     const keep=[];
@@ -104,7 +104,7 @@ export class Courses{
       }
       const law=theory(p);
       if(p.live){
-        const confirmed=this.symbols.observe(p.live,n,credit,ref);
+        const confirmed=this.symbols.observe(p.live,n,credit,ref,film);
         readings.push({law,selected,done:p.live.terminal,confirmed,ref});
         continue;
       }

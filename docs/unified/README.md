@@ -5602,3 +5602,11 @@ Dans les deux cas le plan est repris après chaque effet. Les [tests](../../test
 ### U127b — Réfuter un faux curseur par son transport
 
 Sur `0055db216`, le test complet a révélé une baisse sur FITE (4 → 1) et un détour sur POLA (1 → 1). Dans les deux cas l'alignement et un entourage singulier existaient, mais le contour déplacé au centre de l'autre objet ne pouvait pas le contenir. Une présomption de lecture doit maintenant pouvoir transporter le même curseur à chaque rang, en restant dans son support et en isolant le terme. Un contre-exemple synthétique à deux positions conserve l'alignement et ne varie que l'encombrement du contenu. Le premier résultat est rejeté.
+
+### U128a — Retrouver un exemple dans le temps
+
+**Proposition.** Un petit contenu encadré et un affichage plus grand peuvent entretenir une relation d'exemple à occurrence. Une concordance partielle de la forme et du fond peut justifier d'observer les changements. Un repère singulier dans une série ne prouve pas à lui seul qu'il est possible de rappeler une observation. Un autre repère peut rester fixe et signaler tout autre chose.
+
+Le [modèle](../../src/gsa/factors/exemplars.mjs) conserve temporairement les associations entre les positions changeantes et les images effectivement vues. Une même adresse désignant deux images est contradictoire. Une adresse candidate donne lieu à une intervention, puis à une vérification de ce qui réapparaît. L'action sur l'occurrence exige une égalité intégrale et unique dans le présent. L'appariement utilise les images publiques déjà rendues par l'action. Il n'appelle aucun simulateur de jeu.
+
+Les [tests](../../tests/unified/exemplars.test.mjs) confrontent deux séries concurrentes, une adresse équivoque, deux occurrences simultanées et un écart d'un pixel. Sur REWI le premier essai donne six succès en 18 gestes. Sans les observations intermédiaires les positions peuvent aussi être essayées une à une. Mesurer la différence de coût séparément du résultat terminal.

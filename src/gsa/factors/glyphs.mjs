@@ -52,11 +52,11 @@ export function componentWords(s,area=[0,0,s.w-1,s.h-1],ignore=[]){
   return out;
 }
 
-export function meters(s){
+export function meters(s,peripheral=true){
   const groups=[];
   for(const axis of [0,1]){
     const d=axis^1;
-    const rects=s.objects.filter(t=>t.rectangular&&t.margin<t.scale&&t.scale>1);
+    const rects=s.objects.filter(t=>t.rectangular&&(!peripheral||t.margin<t.scale)&&t.scale>1);
     for(const line of by(rects,u=>u.a+'x'+u.b+'@'+u.p[d]).values()){
       if(line.length<3)continue;
       const order=line.sort((a,b)=>a.p[axis]-b.p[axis]);
