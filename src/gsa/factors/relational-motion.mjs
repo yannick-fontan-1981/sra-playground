@@ -1,5 +1,6 @@
 // Pose tests, discriminate relative changes, compose the surviving
 // mechanisms and compare each intermediate state before continuing.
+import {anticipate,Comparisons} from './contact-evidence.mjs';
 import {separation} from './opportunity.mjs';
 import {unit,move} from './scene.mjs';
 import {scopeTest,discriminate} from './scope.mjs';
@@ -127,8 +128,8 @@ export class Relative{
     this.foreign=this.contacts.filter(t=>t.axial);
     this.roles=content?.roles;
     this.connections=new Connections(memory);
-    this.confirmed=new Map();
-    this.single=new Set();this.areas=new Map();
+    this.confirmed=new Map();this.laws=new Comparisons();
+    this.single=new Set();this.areas=new Map();this.outlines=new Map();
     this.boundary();
   }
   boundary(){
@@ -145,6 +146,8 @@ export class Relative{
     configure(g,g.base,this.connections.relation());
     this.menu=menu;
     this.scene=g;g.areas=this.areas;g.simultaneous=this.simultaneous;
+    g.outlines=this.outlines;
+    if(g.frame.outline)this.outlines.set(g.tones[0],g.frame.outline);
     this.state=g.base;
   }
   propose(s,menu,left){
@@ -166,12 +169,12 @@ export class Relative{
     }
     const origin=g.frame.view;
     const choices=g.tones.map(c=>this.foreign.filter(t=>!this.excluded.get(c)?.has(t)));
-    const held=g.tones[state.turn],ring=g.frame.outline;
-    const scope=ring&&g.tones[0]===held?ring.radius:0;
+    const held=g.tones[state.turn],ring=this.outlines.get(held);
+    const scope=ring?.radius??0;
     // Even a previously unseen mark can motivate a low-cost probe.
     // The range hypothesis alone does not establish a translation.
     if(scope&&!rules[state.turn]&&(this.beliefs.get(held)??0)>=0)
-      choices[state.turn]=[...choices[state.turn],{area:scope}];
+      choices[state.turn]=[...choices[state.turn],{area:scope,from:[1,0],to:[2,0]}];
     const assigned=rules.map((x,i)=>{
       if(x||!rules.some(Boolean))return x;
       // Reuse an observed operator for a similar body, subject to
@@ -215,7 +218,7 @@ export class Relative{
     }
     const future=phase==='projection'?this.path[0].edge.state:(d<0||rules[state.turn])&&transition(g,state,d,model);
     const proof={law:'relative',phase,prior:phase==='contrast'&&!!this.foreign.length||!!g.relation.sources||!!lift,weight,
-      ...g.range&&{area:g.range,lift:!!lift},
+      ...scope&&{area:scope,lift:!!lift},
       ...scope&&{perimeter:{radius:scope,sides:ring.covered,balance:this.beliefs.get(held)??0}},
       ...g.simultaneous&&{simultaneous:true},
       activation:g.relation,
@@ -227,7 +230,8 @@ export class Relative{
     const terminal=!!future&&wins(g,future);
     const command=d<0?{d:6,p:g.cells[state.agents[-1-d]].source}:{d};
     const forecasts=scopeTest(g,state,d,scope);
-    return {command,proof,terminal,future,forecasts,utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
+    const trials=!scope&&anticipate(g,state,d);
+    return {command,proof,terminal,future,forecasts,trials,utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
   }
   effect(n,test){
     const r=readOccupants(this.scene,n);
@@ -245,7 +249,9 @@ export class Relative{
       this.memory=remember(g);
       return {ok:!!test?.terminal,credit};
     }
-    let r=readOccupants(g,n);
+    const baseline=g;
+    const trials=test?.trials??(!this.outlines.has(g.tones[old.turn])&&anticipate(g,old,c.d));
+    let r=readOccupants(g,n,c.d===6?s.rows:undefined);
     // A plus-shaped control surface can look like an inactive mover.
     // Rebind it when the foreground crosses it without displacing it.
     if(!r&&g.tones.length>1&&move(c.d)&&!this.memory){
@@ -255,7 +261,7 @@ export class Relative{
         if(h&&h.tones.length===g.tones.length){
           const v=readOccupants(h,n);
           if(v){
-            this.scene=g=h;g.areas=this.areas;old=h.base;r=v;
+            this.scene=g=h;g.areas=this.areas;g.outlines=this.outlines;old=h.base;r=v;
             configure(g,old,this.connections.relation());
             this.path=undefined;
           }
@@ -277,10 +283,20 @@ export class Relative{
       g.simultaneous=this.simultaneous=true;
       this.path=undefined;
     }
-    if(r.radius)this.areas.set(g.tones[next.turn],r.radius);
+    const active=g.tones[old.turn],ring=this.outlines.get(active);
+    const owner=g.tones[next.turn];
+    if(r.radius)this.areas.set(owner,r.radius);
+    if(r.outline){
+      this.outlines.set(owner,r.outline);
+      // A newly selected body can reveal a field absent at the
+      // opening. Reconsider the plan under that actor's own contour.
+      if(r.outline.radius!==this.confirmed.get(owner)?.area&&!this.beliefs.has(owner)){
+        this.confirmed.delete(owner);
+        this.path=undefined;
+      }
+    }
     for(const t of next.agents.concat(mechanics(next)))this.probed.add(t);
-    const active=g.tones[old.turn],ring=g.frame.outline;
-    const forecasts=test?.forecasts??(ring&&active===g.tones[0]?
+    const forecasts=test?.forecasts??(ring?
       scopeTest(g,old,c.d,ring.radius):undefined);
     const contest=discriminate(forecasts,next);
     if(contest){
@@ -328,6 +344,17 @@ export class Relative{
       this.confirmed.set(g.tones[old.turn],mechanisms([rule])[0]);
       induced=[rule.from,rule.to];
     }
+    let comparison,repair;
+    if(trials&&g===baseline&&next.turn===old.turn&&!r.outline){
+      comparison=this.laws.check(active,trials,next,identify(old));
+      const nextRule=this.laws.revision(active,this.confirmed.get(active));
+      if(nextRule){
+        this.confirmed.set(active,nextRule);
+        if(nextRule.chain!==false)this.single.delete(active);
+        this.path=undefined;
+        repair=this.laws.best(active)[0];
+      }
+    }
     compare(g,old,r,this.connections);
     const added=uncover(g,r);
     const hypothesis=forecasts?{area:ring.radius}:this.confirmed.get(g.tones[old.turn]);
@@ -342,6 +369,6 @@ export class Relative{
     this.state=next;
     if(!ok||added.length||changed||test?.proof.phase!=='projection')this.path=undefined;
     else this.path?.shift();
-    return {ok,induced,...reconstruction!=null&&{reconstruction},...contest&&{contest},...contradicted&&{contradicted},revealed:added,observed:next.agents};
+    return {ok,induced,...comparison&&{comparison},...repair&&{repair},...reconstruction!=null&&{reconstruction},...contest&&{contest},...contradicted&&{contradicted},revealed:added,observed:next.agents};
   }
 }

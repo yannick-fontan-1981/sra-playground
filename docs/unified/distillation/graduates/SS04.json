@@ -1,0 +1,94 @@
+{
+  "code": "SS04",
+  "source": "03d6af4d612b8be001793b628daf4e94b437387ca629559077606c6ce649485b",
+  "review": "retrospective",
+  "opening": "Le curseur et une charge appartiennent à la même petite salle. D’autres charges et la sortie se trouvent au-delà d’une interruption. Des diagonales interrompent des lignes de visée.",
+  "proposal": "La commande pourrait désigner le premier objet visible sur une ligne et permuter le curseur avec lui. Une diagonale peut modifier l’orientation de cette ligne. Un tel échange permettrait à la fois d’atteindre un îlot et de laisser une charge sur un appui.",
+  "rival": "La commande ne permuterait que les voisins, ne viserait que les caisses ou déplacerait directement le curseur d’une distance fixe.",
+  "world": "Conserver l’origine, la direction, les déflecteurs, le premier occupant admissible et l’état des surfaces aux deux extrémités. Le chemin du regard et le chemin que le corps pourrait parcourir pas à pas sont deux relations distinctes.",
+  "simulation": "Depuis un appui nécessaire ou un îlot à atteindre, remonter les lignes qui mènent à un occupant. Chercher une position de départ qui recevra cet occupant sans bloquer l’étape suivante. Projeter simultanément les deux extrémités, puis les effets de pression, de danger et de fermeture.",
+  "test": "Comparer un pas sans occupant, un échange avec un voisin et une cible à plusieurs cases. Choisir une commande dont le rayon traverse une diagonale ou rencontre deux objets alignés. Vérifier les deux positions finales.",
+  "revision": "Les échanges distants et déviés expliquent les déplacements non locaux. Une menace peut aussi être échangée. Le premier modèle rate une transition qui dévoile une fermeture masquée au dernier niveau.",
+  "principle": "Séparer la portée de l’action, son opérateur et la nature de la cible. Pour une permutation, choisir la destination de l’acteur et celle de l’objet comme un seul problème d’affectation.",
+  "transfer": "Un outil à distance, un graphe de téléporteurs et un dispositif de renvoi peuvent partager un calcul de visibilité en conservant des effets différents. Comparer ces effets en ramenant une ressource au point de départ.",
+  "limit": "Une ligne de visée coupée, une cible inerte ou une perméabilité différente du corps invalident l’extrapolation. Une commande d’échange ne prouve pas qu’un autre acteur la partage.",
+  "recovery": "Annuler l’échange si l’objet déposé coupe la seule ligne de retour. Vérifier que les deux extrémités sont revenues et conserver le test de visibilité.",
+  "coherences": [
+    "C03",
+    "C05",
+    "C06",
+    "C07",
+    "C13",
+    "C16",
+    "C17",
+    "C20",
+    "C21",
+    "C22",
+    "C26"
+  ],
+  "operators": [
+    "processes",
+    "relational-motion",
+    "disclosures",
+    "routes"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 12,
+      "situation": "Deux ensembles de sol sont isolés. Le premier contient une commande, le second une charge et l’arrivée.",
+      "experiment": "Viser à gauche le bloc distant de trois cases et vérifier l’ancien emplacement du curseur.",
+      "implication": "L’acteur et la charge échangent leurs places. Une permutation limitée au voisin immédiat est exclue."
+    },
+    {
+      "level": 2,
+      "step": 9,
+      "situation": "Un seul bloc occupe un labyrinthe de couloirs étroits. Les lignes disponibles changent à chaque détour.",
+      "experiment": "Utiliser une ligne de quatre cases vers la gauche puis repérer la position du bloc après le geste.",
+      "implication": "La longueur de l’échange s’adapte à la cible. Il faut conserver une ligne de tir depuis le futur accès à la commande."
+    },
+    {
+      "level": 3,
+      "step": 2,
+      "situation": "Plusieurs rangées de carrés semblables remplissent une salle. Un autre carré se situe derrière le passage latéral.",
+      "experiment": "Viser vers le bas en comparant l’occupant le plus proche à ceux qui le suivent.",
+      "implication": "Le premier échange à deux cases réorganise les alignements. Le plus proche masque les objets au-delà jusqu’au déplacement suivant."
+    },
+    {
+      "level": 4,
+      "step": 3,
+      "situation": "Des groupes de charges et de menaces occupent le même dédale.",
+      "experiment": "Viser à droite depuis le couloir supérieur. Vérifier les deux extrémités puis les voisins des menaces avant de continuer.",
+      "implication": "La permutation avec une charge éloignée permet un déplacement de trois cases. L’état final doit aussi respecter les contraintes de proximité."
+    },
+    {
+      "level": 5,
+      "step": 10,
+      "situation": "Des îlots distants entourent un accès à plusieurs fermetures. Une seule ressource mobile est visible.",
+      "experiment": "Échanger avec la charge à droite et tester quelle position de départ la laisserait sur une commande.",
+      "implication": "On peut déposer une pièce sur l’origine sans avoir à la pousser par toute la voie. La bonne position de tir est une précondition de l’échange."
+    },
+    {
+      "level": 6,
+      "step": 10,
+      "situation": "Les îlots sont séparés par une étendue vide où se trouvent deux plans obliques.",
+      "experiment": "Viser vers le bas. Une ligne directe conserverait la colonne. Mesurer le décalage horizontal et le retour de la charge.",
+      "implication": "Le changement de cinq colonnes et quatre rangées se reconstitue par une visée déviée. Le départ et la destination sont conservés dans l’échange."
+    },
+    {
+      "level": 7,
+      "step": 3,
+      "situation": "Une menace côtoie les charges dans la partie basse et un passage relie les deux régions.",
+      "experiment": "Viser à gauche un élément éloigné de cinq cases qui n’a pas la forme d’une charge. Examiner ensuite l’ancienne case.",
+      "implication": "La menace échange sa position avec le curseur. Prévoir sa nouvelle proximité évite de traiter le déplacement comme un simple raccourci."
+    },
+    {
+      "level": 8,
+      "step": 4,
+      "situation": "Deux plans obliques et une grande lacune séparent les occupants. Une charge recouvre un mécanisme.",
+      "experiment": "Après le dévoilement initial, viser à droite et vérifier l’arrivée dix colonnes plus loin et huit rangées au-dessus.",
+      "implication": "Ce changement exige une ligne déviée. La reconstruction du dispositif révélé plus tôt doit rester séparée de la prévision correcte de cet échange."
+    }
+  ]
+}

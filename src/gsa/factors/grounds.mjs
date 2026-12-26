@@ -79,7 +79,7 @@ function rimmed(cells,floor,tone){
   }).sort((a,b)=>a.other-b.other);
 }
 export function skeleton(view,knowledge,menu,known={}){
-  const {active,floor,m}=view,{range,cells,outline}=layers({...view,outline:known.outline});
+  const {active,floor,m}=view,{range,cells,outline}=layers({...view,outline:known.tones?.[0]===active.center?known.outline:undefined});
   const first=cells.find(t=>t.code===active.code);
   const goals=rimmed(cells,floor,first.center);
   if(known.goal!=null){

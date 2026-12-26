@@ -1,0 +1,93 @@
+{
+  "code": "SS03",
+  "source": "cdabeb218ec2b66e0f3825502d26521f59883c7fd4a1acf0587fd6f6ad3e8394",
+  "review": "retrospective",
+  "opening": "Un carré jouxte le mobile du côté opposé aux premiers déplacements possibles. Les surfaces de commande sont disséminées autour de passages étroits et de l’arrivée.",
+  "proposal": "L’attache est locale et orientée. Si le mobile s’éloigne d’un bloc situé juste derrière lui, le bloc entre dans la case quittée. Pour le déposer sur une commande, il faut donc pouvoir quitter cette commande dans le bon sens.",
+  "rival": "Le bloc pourrait suivre le mobile partout, même après un virage, ou être poussé par contact frontal. Un champ de déplacement pourrait aussi faire suivre tous les voisins.",
+  "world": "L’état d’attache est une relation temporaire entre une silhouette, l’origine et la direction choisie. Il est recalculé avant chaque pas. Un passage dépend de l’occupation courante d’un ensemble de surfaces et peut déplacer une charge lors de sa fermeture.",
+  "simulation": "À rebours depuis un appui, trouver une case de départ adjacente occupée par une charge, la position du mobile sur l’appui et une case de sortie libre dans le prolongement. Simuler aussi le changement d’axe qui doit laisser la charge en place. Vérifier que le mobile pourra ensuite rejoindre la cible.",
+  "test": "S’éloigner de la charge, tourner à angle droit et reproduire le pas inverse depuis la même configuration. Suivre la case quittée et un voisin hors axe. Chercher un contre-exemple quand un dispositif jusqu’ici masqué se referme.",
+  "revision": "Les translations arrière dominent. Le déplacement inaugural du septième niveau dévoile un actionneur sous l’occupant et échappe à la prévision simple. Conserver la traction et tester séparément l’éjection de l’occupant.",
+  "principle": "Pour déplacer indirectement une ressource, raisonner sur la place que l’acteur doit pouvoir quitter et celle où il peut se dégager. Une dépendance de contact cesse dès que sa géométrie disparaît.",
+  "transfer": "Le même raisonnement vaut pour une remorque, une pièce aimantée ou le dépôt d’un objet à sa position précédente. Une légende latérale peut suggérer le côté de la relation avant le premier test.",
+  "limit": "Une file de plusieurs charges ne suit pas nécessairement la première. Un effet hors axe exige de tester une zone ou un déplacement provoqué par un autre support.",
+  "recovery": "Après une traction vers un cul-de-sac, préférer le retour vérifié à la dernière configuration offrant encore une case de dégagement, tout en conservant le sens d’attache.",
+  "coherences": [
+    "C05",
+    "C06",
+    "C08",
+    "C13",
+    "C16",
+    "C17",
+    "C21",
+    "C22",
+    "C25",
+    "C26"
+  ],
+  "operators": [
+    "relational-motion",
+    "processes",
+    "routes",
+    "disclosures"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 2,
+      "situation": "Le premier bloc est au-dessus du mobile et une commande est plus bas. Deux autres commandes occupent la seconde salle.",
+      "experiment": "Descendre avec le bloc derrière soi puis changer d’axe. Vérifier que le bloc rejoint l’ancienne case et que les autres restent immobiles.",
+      "implication": "Le pas à l’opposé du bloc réalise le transport. Un déplacement transversal devient un geste de dépose possible."
+    },
+    {
+      "level": 2,
+      "step": 2,
+      "situation": "Une charge voisine de la bordure inférieure doit quitter un recoin. La sortie est gardée par plusieurs dispositifs.",
+      "experiment": "Aller à droite alors que la charge est à gauche. Comparer l’ancienne et la nouvelle occupation du couloir inférieur.",
+      "implication": "Une ressource coincée contre un bord peut être extraite sans espace derrière elle. Il faut ménager une issue du côté de l’acteur."
+    },
+    {
+      "level": 3,
+      "step": 3,
+      "situation": "Le trajet traverse des corridors encombrés et la cible se situe dans une poche dont l’accès doit rester libre.",
+      "experiment": "Partir vers la gauche depuis une charge située à droite. Simuler la case libérée avant d’attirer une deuxième charge dans le même corridor.",
+      "implication": "Le dégagement du couloir et le maintien de la commande constituent deux tâches différentes. L’ordre des extractions compte."
+    },
+    {
+      "level": 4,
+      "step": 2,
+      "situation": "Deux commandes et deux dispositifs visibles partagent des couleurs. La cible est dans la partie supérieure droite.",
+      "experiment": "Traîner le premier bloc vers la gauche puis tester séparément l’occupation et la libération du passage qui donne accès à l’autre bloc.",
+      "implication": "Une commande peut servir de condition intermédiaire. Son occupant ne peut être déplacé qu’après vérification de la route de l’autre ressource."
+    },
+    {
+      "level": 5,
+      "step": 7,
+      "situation": "L’acteur démarre au voisinage immédiat du passage final, mais les charges sont au bout de deux branches.",
+      "experiment": "S’éloigner de la sortie, aller chercher la charge inférieure et la tirer vers la gauche. Comparer la route vers l’autre branche avant la dépose.",
+      "implication": "Le détour rend possible la condition commune. La distance directe à la cible ne mesure pas la progression vers les préconditions."
+    },
+    {
+      "level": 6,
+      "step": 1,
+      "situation": "Trois blocs forment un petit groupe près du mobile. Trois surfaces sont alignées plus bas.",
+      "experiment": "Monter en laissant un bloc derrière le mobile et les autres à côté. Opposer la traction, le déplacement de zone et la poussée.",
+      "implication": "Seule la traction reproduit cette première transition. La proximité de plusieurs blocs fournit un meilleur test qu’une charge isolée."
+    },
+    {
+      "level": 7,
+      "step": 1,
+      "situation": "La position initiale recouvre un mécanisme. Le premier bloc est juste au-dessus et une autre charge se trouve déjà plus loin.",
+      "experiment": "Descendre. La traction simple prévoit le bloc dans la case quittée. Mesurer le décalage latéral et examiner la marque apparue sur le support.",
+      "implication": "Le bloc aboutit une case plus à gauche que prévu. Le dispositif révélé fournit une cause secondaire que l’on peut combiner à la traction."
+    },
+    {
+      "level": 8,
+      "step": 1,
+      "situation": "Deux ensembles de passages relient les extrémités d’un couloir où se trouvent plusieurs charges.",
+      "experiment": "Aller à droite avec un bloc derrière soi. Projeter le moment où une ancienne commande se libère et où le passage suivant est atteint.",
+      "implication": "Le trajet complet impose une succession de déposes et de dégagements. Les conditions des passages doivent être réévaluées après chaque déplacement."
+    }
+  ]
+}

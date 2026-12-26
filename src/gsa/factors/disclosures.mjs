@@ -11,7 +11,7 @@ const all=(a,c)=>a.every(v=>v===c);
 const most=a=>a.slice().sort((x,y)=>a.filter(t=>t===y).length-a.filter(t=>t===x).length)[0];
 const present=(s,p)=>s.agents.includes(p)||s.crates.includes(p)||s.mirrors.includes(p)||s.threats.includes(p);
 
-export function readOccupants(g,s){
+export function readOccupants(g,s,prior){
   const map=tiles(s,g.m.stride,g.m.phase);
   if(!map||map.cells.length!==g.count)return;
   const agents=g.tones.map(()=>-1),crates=[],bridges=[],threats=[],mirrors=[];
@@ -25,13 +25,15 @@ export function readOccupants(g,s){
       return t.tip&&t.axial===t.ends.length-1;
     });
     if(a){
-      if(g.frame?.outline)outline=perimeter(map,a,g.frame.outline);
+      const known=g.outlines?.get(a.center)??(g.tones[0]===a.center?g.frame?.outline:undefined);
+      if(known||prior)outline=perimeter(map,a,known,prior);
       radius=outline?.radius??g.areas?.get(a.center)??(g.tones.length===1?g.range:0);
       if(!radius){
         for(const t of map.cells)parts(t);
-        radius=layers({active:a,m:map}).range;
+        const layer=layers({active:a,m:map});
+        radius=layer.range;outline=layer.outline;
       }
-      if(radius)glow=outline?.tone??g.frame?.outline?.tone??a.center;
+      if(radius)glow=outline?.tone??known?.tone??a.center;
     }
   }
   const reflections=new Set();

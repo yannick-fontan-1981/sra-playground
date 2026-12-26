@@ -1,0 +1,97 @@
+{
+  "code": "SS08",
+  "source": "1b37324bd9577066c75a1ab508665fc0790a965b7258c116996417f96f067a47",
+  "review": "retrospective",
+  "opening": "Deux mobiles, une charge isolée et un renvoi oblique occupent des zones que les déplacements ordinaires ne relient pas toutes. Deux arrivées sont visibles de l’autre côté.",
+  "proposal": "Un acteur réorganise les positions à distance et l’autre pousse ce qui a été déposé près de lui. Une permutation peut échanger les deux acteurs sans changer l’ensemble des cases occupées. Leurs compétences doivent accompagner leurs identités.",
+  "rival": "L’effet pourrait être une téléportation libre ou un échange de contrôle entre deux corps fixes. Le premier acteur pourrait aussi avoir le pouvoir d’échanger des positions.",
+  "world": "Attribuer à chaque corps une position, un signe distinctif et une famille de transitions révisables. Un rayon visite les cases dans un ordre qui peut être dévié. Son premier occupant est la cible possible. Conserver l’identité des deux extrémités et les surfaces sous-jacentes.",
+  "simulation": "Partir du besoin de chaque arrivée. Relier une poussée manquante à une position de tir permettant d’y déposer une charge ou le partenaire. Vérifier le premier obstacle sur le rayon, puis simuler la réflexion éventuelle des autres occupants et la sécurité des positions finales.",
+  "test": "Aligner deux mobiles, échanger leurs places et sélectionner à nouveau celui qui sait pousser. Chercher ensuite une ligne déviée et une cible autre qu’un partenaire. Contrôler la permutation des identités autant que la variation d’occupation.",
+  "revision": "Les échanges avec le partenaire, une charge et une menace sont observables. La poussée frontale du premier acteur subsiste après permutation. Les renvois commandés séparément gardent des cas inexpliqués, même quand la trajectoire géométrique du mobile est correcte.",
+  "principle": "Suivre une identité par sa signature et ses effets quand une permutation rend l’occupation globale inchangée. Composer la mise en position d’un acteur avec la compétence qu’il transporte.",
+  "transfer": "Tester un relais de rôles sur des robots, des pièces interchangeables ou un passage à sens unique. Comparer le comportement après échange au modèle où le pouvoir resterait lié au lieu.",
+  "limit": "Une arrivée simultanée ne permet pas d’attribuer le succès à la seule permutation. Une menace déplacée peut agir au point de départ et un obstacle masqué peut modifier le trajet.",
+  "recovery": "Si le partenaire déposé n’a plus de ligne de reprise, annuler avant la permutation et vérifier le retour des identités et des supports. Conserver les limites de portée observées.",
+  "coherences": [
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C13",
+    "C16",
+    "C17",
+    "C19",
+    "C21",
+    "C22",
+    "C26",
+    "C27"
+  ],
+  "operators": [
+    "relational-motion",
+    "processes",
+    "disclosures",
+    "routes"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 7,
+      "situation": "Les deux acteurs se trouvent dans la même colonne à quatre cases de distance.",
+      "experiment": "Viser vers le bas et suivre le signe de chaque mobile, y compris si les mêmes cases restent occupées.",
+      "implication": "Les places sont permutées. Une simple variation du curseur actif n’explique pas l’échange des signes."
+    },
+    {
+      "level": 2,
+      "step": 2,
+      "situation": "Des îlots isolés portent plusieurs charges. Le partenaire est juste derrière le mobile actif.",
+      "experiment": "Viser vers le haut une charge à six cases et observer le départ. Sélectionner le partenaire puis essayer sa poussée.",
+      "implication": "La charge déposée peut être poussée dans la lacune par l’autre acteur. Le rayonnement à distance et le contact proche préparent ensemble un passage."
+    },
+    {
+      "level": 3,
+      "step": 9,
+      "situation": "Une diagonale sépare les lignes des deux mobiles, décalés d’une colonne et de quatre rangées.",
+      "experiment": "Viser à droite et comparer les positions finales avec une visée horizontalement rectiligne.",
+      "implication": "La permutation traverse deux axes. Une identité portée par le corps permet de reconnaître cet échange malgré l’absence de case libérée."
+    },
+    {
+      "level": 4,
+      "step": 2,
+      "situation": "La ressource se trouve trois cases plus haut. Une commande et un passage sont visibles au-delà du départ.",
+      "experiment": "Échanger vers le haut, puis examiner la possibilité pour l’autre mobile de pousser le bloc depuis sa nouvelle position.",
+      "implication": "La charge revient sur la case de tir. Elle sert ensuite à établir une voie latérale. Prévoir le lieu de dépose est aussi important que la destination."
+    },
+    {
+      "level": 5,
+      "step": 8,
+      "situation": "Une diagonale vient d’être déplacée et plusieurs lignes possibles se recoupent.",
+      "experiment": "Viser vers le bas et vérifier que le bloc situé quatre cases plus loin revient à l’origine.",
+      "implication": "L’échange suit la ligne directe disponible. La présence d’un plan oblique ailleurs ne suffit pas à justifier une déviation."
+    },
+    {
+      "level": 6,
+      "step": 12,
+      "situation": "Les mobiles sont séparés et une charge occupe une longue ligne latérale.",
+      "experiment": "Faire l’échange à gauche sur cinq cases, puis comparer les effets du renvoi suivant avec ceux du rayon.",
+      "implication": "La permutation est correctement prédite. Le renvoi suivant modifie aussi une charge et le sol. La projection du seul acteur reste insuffisante."
+    },
+    {
+      "level": 7,
+      "step": 5,
+      "situation": "Une menace occupe l’autre extrémité d’une ligne déviée et des appuis sont dispersés de part et d’autre.",
+      "experiment": "Viser vers le bas et surveiller l’ancienne case du tireur, à cinq colonnes et quatre rangées de la menace.",
+      "implication": "La menace et le mobile permutent. Le trajet futur du partenaire doit être évalué avec cette nouvelle position de la menace."
+    },
+    {
+      "level": 8,
+      "step": 12,
+      "situation": "Deux mobiles évoluent sur les bords d’une boucle bordée de plusieurs diagonales. Un mécanisme a déjà été dévoilé.",
+      "experiment": "Viser vers le haut, puis identifier les deux signes à leurs positions finales décalées de neuf colonnes et deux rangées.",
+      "implication": "La ligne déviée permet un échange entre acteurs. Une autre transformation reste mal prévue plus tard. Il faut tester séparément le calcul du renvoi et ses conséquences."
+    }
+  ]
+}

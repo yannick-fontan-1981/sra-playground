@@ -1,0 +1,96 @@
+{
+  "code": "SS07",
+  "source": "b30cc8ecdf9d3ee1b9d2cba84a2b97edb828b7756f8ea2f2a3ac2096199405f8",
+  "review": "retrospective",
+  "opening": "Deux mobiles occupent un même départ. L’un jouxte un carré, l’autre peut se présenter de l’autre côté. Seuls certains accès conduisent aux deux arrivées.",
+  "proposal": "Dissocier le rôle qui tire une ressource vers la place qu’il libère et celui qui la pousse vers un nouvel emplacement. Pour livrer un bloc au-delà du sol, le premier peut le sortir d’un angle puis céder la place au second.",
+  "rival": "Le bloc serait attaché au dernier mobile choisi ou déplacerait tous ses voisins. Un renvoi pourrait reproduire la transformation collective rencontrée ailleurs.",
+  "world": "Représenter le sens du contact dans le repère de l’action de chaque acteur. Un relais possède une position de dépôt, une case de dégagement et une position de reprise. Les surfaces de renvoi sélectionnent leurs candidats indépendamment.",
+  "simulation": "Pour chaque case d’appui manquante, chercher un alignement de poussée et, à rebours, la traction nécessaire à cet alignement. Prévoir le pas latéral qui rompt l’attache sans condamner le retour. Recalculer les candidats au renvoi après chaque changement d’orientation.",
+  "test": "Comparer l’éloignement du mobile placé devant la charge avec l’avance de celui qui la suit. Vérifier le voisin hors axe et le comportement d’un plan oblique. Tenter une réflexion avec plusieurs objets à distances différentes.",
+  "revision": "Le contact arrière et le contact avant dépendent du mobile. Une diagonale peut être tirée comme une charge. La sélection par proximité explique ici les renvois testables, y compris des mouvements simultanés provenant de deux diagonales différentes.",
+  "principle": "Décomposer la coopération en conditions de remise d’une ressource. Un geste de préparation peut être indispensable même s’il ne rapproche aucun acteur de son arrivée. Tester la portée de chaque déclencheur séparément.",
+  "transfer": "Dans une manutention, un atelier ou un échange de positions, comparer les préconditions de réception avec les effets disponibles du donneur. Un objet peut aussi servir d’outil de transformation.",
+  "limit": "Une traction isolée ne valide ni l’entraînement de toute une file ni la traction en virage. Un support caché par la charge peut être perdu lors de la lecture de l’image.",
+  "recovery": "Si la remise échoue, revenir avant le dernier changement d’axe, conserver le résultat du test d’attache et chercher un autre dégagement.",
+  "coherences": [
+    "C03",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C13",
+    "C16",
+    "C17",
+    "C19",
+    "C21",
+    "C22",
+    "C26",
+    "C27"
+  ],
+  "operators": [
+    "relational-motion",
+    "processes",
+    "disclosures",
+    "routes"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 5,
+      "situation": "Le mobile actif a une charge immédiatement derrière lui et du sol libre devant.",
+      "experiment": "Partir à droite et surveiller la case quittée. Comparer ensuite avec la poussée du premier mobile vers la lacune.",
+      "implication": "La charge suit le second mobile. Le premier peut ensuite la pousser. Le geste initial reste aussi compatible avec un effet de proximité."
+    },
+    {
+      "level": 2,
+      "step": 7,
+      "situation": "Une diagonale est accessible par le dessus dans un espace étroit.",
+      "experiment": "Monter d’un pas avec la diagonale juste en dessous. Tester si seul le mobile se déplace.",
+      "implication": "La diagonale prend sa place. L’opérateur de traction s’applique à un instrument qui redéfinit les projections futures."
+    },
+    {
+      "level": 3,
+      "step": 12,
+      "situation": "Une première diagonale a été poussée. La seconde se trouve dans la zone basse.",
+      "experiment": "Tirer la diagonale associée au second mobile vers le haut. Vérifier l’axe et les autres voisins.",
+      "implication": "La traction explique ce geste. Deux mouvements ultérieurs restent inexpliqués. Ne pas valider les effets secondaires sur cette seule réussite."
+    },
+    {
+      "level": 4,
+      "step": 33,
+      "situation": "Un mobile et une charge sont situés à des distances un et trois du même plan.",
+      "experiment": "Déclencher la transformation en comparant les deux futures positions de la charge.",
+      "implication": "Seul le mobile est réfléchi. La sélection du plus proche résiste au test qui contredit le transport de tous les candidats."
+    },
+    {
+      "level": 5,
+      "step": 21,
+      "situation": "Le passage entre les régions a été préparé par une livraison dans le vide. Un plan oblique occupe la seconde région.",
+      "experiment": "S’éloigner du plan vers le haut, puis actualiser les lignes de projection disponibles.",
+      "implication": "Le plan suit le mobile. Les transformations de terrain et d’orientation peuvent être préparées par des acteurs distincts."
+    },
+    {
+      "level": 6,
+      "step": 19,
+      "situation": "Après la traction latérale d’un plan, plusieurs corps sont candidats à une transformation.",
+      "experiment": "Déclencher le renvoi et comparer les positions du mobile et des charges au calcul collectif.",
+      "implication": "Seul le déplacement du mobile est observé. Le choix de la surface et le choix de sa cible sont deux décisions distinctes."
+    },
+    {
+      "level": 7,
+      "step": 52,
+      "situation": "Deux surfaces de renvoi coexistent. Une charge et un acteur sont en correspondance sur l’une, l’autre acteur sur la seconde.",
+      "experiment": "Déclencher le renvoi et contrôler les deux mobiles ainsi que la ressource échangée.",
+      "implication": "Plusieurs déplacements ont lieu ensemble. Ils restent compatibles avec la sélection locale des plus proches par surface, y compris les ex æquo."
+    },
+    {
+      "level": 8,
+      "step": 71,
+      "situation": "Des détours ont rendu possible une livraison horizontale au terme d’une suite de tractions et de reprises.",
+      "experiment": "Pousser la charge à droite dans le vide. Suivre le support ensuite, y compris quand une autre charge le recouvre.",
+      "implication": "Un appui apparaît. Sa disparition apparente sous un autre occupant plus tard ne suffit pas à montrer qu’il a été détruit."
+    }
+  ]
+}

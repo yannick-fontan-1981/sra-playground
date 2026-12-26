@@ -1,0 +1,94 @@
+{
+  "code": "SS02",
+  "source": "fc2b46127f4427ff096c02ff0e30542498e19f58b3ef29a7d8a33839dd21de90",
+  "review": "retrospective",
+  "opening": "Un seul mobile fait face à plusieurs carrés répétés. Des zones sans sol séparent le départ du repère d’arrivée. Une ouverture barrée partage sa couleur avec des surfaces marquées.",
+  "proposal": "Utiliser les blocs comme ressources. Le déplacement d’un bloc peut tenir une commande, dégager une allée ou créer un appui à son point de chute. Dans une file de silhouettes identiques, seule la différence entre les deux extrémités est directement observable.",
+  "rival": "Le mobile ne pousserait qu’un bloc isolé, ferait sauter le premier par-dessus le groupe ou déplacerait tous les objets voisins, comme dans une aura.",
+  "world": "Conserver l’ensemble des positions occupées sans attribuer d’identité arbitraire aux éléments identiques. L’effort se propage dans l’axe jusqu’au premier site libre. La transition dépend du contenu de ce site. Une chute retire une charge de l’ensemble mobile et peut créer un support franchissable.",
+  "simulation": "Remonter depuis chaque passage nécessaire jusqu’à une commande ou une suite de manques à combler. Pour chaque livraison, chercher la case d’approche derrière la file et préserver l’accès aux charges restantes. Vérifier ensuite le trajet du mobile jusqu’à l’arrivée.",
+  "test": "Opposer une poussée dans l’axe de plusieurs blocs, un pas latéral à côté d’eux et une poussée vers un trou. Repasser sur l’ancienne lacune et vérifier les deux extrémités de la file au lieu de suivre seulement le motif qui disparaît.",
+  "revision": "La transmission axiale explique les changements visibles des huit niveaux sur le parcours. Quand les membres sont indiscernables, le déplacement interne exact reste une explication économique. Les passages effectivement traversés après livraison testent le rôle du support.",
+  "principle": "Raisonner sur les changements d’occupation observables avant d’inventer un déplacement de grande amplitude. Représenter explicitement la transformation de rôle d’une ressource quand elle cesse d’être mobile.",
+  "transfer": "Une file d’objets, un flux de matière ou une rangée de sièges peuvent ne laisser que deux différences visibles. Rechercher un cas à matériaux distincts pour identifier les membres.",
+  "limit": "Un obstacle qui interdit le second déplacement peut distinguer une poussée simple d’une poussée transmise. Un bord mobile ou un déplacement transversal oblige à réouvrir l’hypothèse de voisinage.",
+  "recovery": "Si la simulation ne conserve plus assez de charges pour fermer les lacunes ou si l’accès arrière est perdu, comparer undo et reset. Garder la propriété du support déjà testée.",
+  "coherences": [
+    "C04",
+    "C05",
+    "C06",
+    "C08",
+    "C13",
+    "C16",
+    "C17",
+    "C21",
+    "C22",
+    "C26",
+    "C27"
+  ],
+  "operators": [
+    "couplings",
+    "relational-motion",
+    "processes",
+    "routes"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 2,
+      "situation": "Deux blocs contigus précèdent une bande sans sol. Un troisième se trouve de l’autre côté.",
+      "experiment": "Pousser vers la droite puis répéter. Comparer le bord libéré, l’extrémité qui apparaît et la persistance du dernier carré après la chute.",
+      "implication": "La première poussée exige plus qu’un déplacement de charge isolée. La suivante crée un appui. Reste à utiliser le bloc distant pour les commandes."
+    },
+    {
+      "level": 2,
+      "step": 3,
+      "situation": "Le couloir est encombré de files séparées par des vides. La cible se trouve derrière une autre rangée.",
+      "experiment": "Avancer à droite dans la première rangée. Contrôler quel vide a été consommé puis chercher un accès à l’arrière des rangées suivantes.",
+      "implication": "Un vide terminal est une ressource de manœuvre. Mieux vaut déplacer la file vers lui que pousser la charge la plus proche de l’arrivée."
+    },
+    {
+      "level": 3,
+      "step": 11,
+      "situation": "Deux blocs libres précèdent une bande horizontale avec une seule ouverture et un autre bloc sur sa limite.",
+      "experiment": "Aligner deux charges verticalement puis monter. Examiner la poussée suivante et la création d’un appui.",
+      "implication": "La même loi fonctionne après rotation du problème. Le pont et l’occupation de la commande sont deux préconditions distinctes."
+    },
+    {
+      "level": 4,
+      "step": 11,
+      "situation": "Le plateau est partagé en deux îlots. Une voie étroite mène à un franchissement et des charges sont dispersées autour d’un puits intérieur.",
+      "experiment": "Livrer vers la droite une charge au bord de la séparation. Vérifier que le vide devient praticable avant de réserver les autres aux commandes.",
+      "implication": "Le passage consomme un bloc. Il faut planifier les livraisons de l’autre côté en tenant compte de cette perte."
+    },
+    {
+      "level": 5,
+      "step": 4,
+      "situation": "Une bande verticale entoure une zone de sortie et plusieurs charges peuvent se trouver alignées sur une colonne.",
+      "experiment": "Descendre sur la colonne puis comparer la voie de retour avec celle obtenue après création d’un appui horizontal.",
+      "implication": "La propagation du mouvement peut servir d’étape de rangement avant la construction du pont. Le premier chargement ne doit pas condamner l’accès au second."
+    },
+    {
+      "level": 6,
+      "step": 8,
+      "situation": "Des plateformes étroites isolent un petit nombre de ressources. Le risque de dépenser deux charges pour la mauvaise traversée augmente.",
+      "experiment": "Descendre depuis l’arrière d’une file avec des objets voisins. Comparer à un déplacement régional de tous les objets proches.",
+      "implication": "Les objets latéraux restent indépendants. Seule la chaîne axiale reproduit cette transition parmi les projections testées."
+    },
+    {
+      "level": 7,
+      "step": 1,
+      "situation": "Deux blocs proches et trois commandes occupent une salle compacte sans trou.",
+      "experiment": "Descendre sur une charge et vérifier la commande couverte. Tester si la dernière obligation peut être tenue par le mobile pendant le passage.",
+      "implication": "La règle de poussée demeure utile sans consommation de charge. L’occupation fonctionnelle d’une surface compte davantage que la seule présence d’une caisse."
+    },
+    {
+      "level": 8,
+      "step": 8,
+      "situation": "Plusieurs impasses entourent la cible centrale. Les réserves et les commandes sont réparties sur des branches différentes.",
+      "experiment": "Pousser à droite pour poser un appui puis simuler les retours sur chaque branche avant de choisir l’ordre des autres livraisons.",
+      "implication": "Chaque branche doit conserver une issue tant que ses ressources restent nécessaires. La rétrospection distingue les blocs devenus ponts de ceux tenant une commande."
+    }
+  ]
+}

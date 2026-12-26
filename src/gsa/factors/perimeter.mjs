@@ -2,7 +2,7 @@
 // Compare each pixel with the adjacent parallel lines. No need to segment
 // disconnected strokes into a single component or match the actor's hue.
 const sides=[[1,0],[-1,0],[0,1],[0,-1]];
-export function perimeter(m,a,prior){
+export function perimeter(m,a,prior,before){
   const d=m.stride;
   if(!a||d<3||!m.hit||!m.cells.length)return;
   const pixel=(x,y)=>{
@@ -14,7 +14,7 @@ export function perimeter(m,a,prior){
   const limit=Math.floor((Math.max(width,height)-1)/2);
   for(let radius=1;radius<=limit;radius++){
     const start=-radius*d,end=radius*d+d-1;
-    const seen=[0,0,0,0],colors=new Map();
+    const seen=[0,0,0,0],colors=new Map(),appeared=new Map();
     for(const [i,[u,v]] of sides.entries()){
       const bound=u+v<0?start:end;
       for(let j=start+1;j<end;j++){
@@ -25,6 +25,10 @@ export function perimeter(m,a,prior){
         if(c===pixel(x-u,y-v)||c===pixel(x+u,y+v))continue;
         if(!colors.has(c))colors.set(c,[0,0,0,0]);
         colors.get(c)[i]++;
+        if(before?.[y]?.[x]!=null&&before[y][x]!==c){
+          if(!appeared.has(c))appeared.set(c,[0,0,0,0]);
+          appeared.get(c)[i]++;
+        }
       }
     }
     for(const [tone,counts] of colors){
@@ -35,10 +39,16 @@ export function perimeter(m,a,prior){
       // Two parallel remnants also fit an off-centre stationary frame.
       if(!counts[0]&&!counts[1]||!counts[2]&&!counts[3])continue;
       const total=seen.reduce((s,k)=>s+k,0);
-      if(covered<(familiar?2:3)||n*(familiar?4:3)<total||n<span)continue;
-      if(!familiar&&covered<sides.length&&seen.every(n=>n>=span/2))continue;
+      // Selection without motion is an intervention on the display.
+      // New marks on all sides strengthen a partly occluded perimeter
+      // even when the foreground and the outline have different hues.
+      const rises=appeared.get(tone);
+      const onset=rises?.every(k=>k>0)&&4*rises.reduce((s,v)=>s+v,0)>=3*n;
+      const supported=familiar||onset;
+      if(covered<(supported?2:3)||n*(supported?4:3)<total||n<span)continue;
+      if(!supported&&covered<sides.length&&seen.every(n=>n>=span/2))continue;
       const score=covered+n/total+Number(familiar)+Number(a.center===tone)/2;
-      if(!best||score>best.score)best={radius,tone,covered,samples:n,total,score,
+      if(!best||score>best.score)best={radius,tone,covered,samples:n,total,score,...onset&&{onset:true},
         bounds:[a.x+start,a.y+start,a.x+end,a.y+end]};
     }
   }

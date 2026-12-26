@@ -1,0 +1,96 @@
+{
+  "code": "SS06",
+  "source": "4b312cd8bc7fd6a5c235b43818a5fab970933e71c4aca0c20b189a18d430e9ac",
+  "review": "retrospective",
+  "opening": "Deux mobiles peuvent se retrouver autour d’une même file de charges. Des îlots sans chemin direct, des interrupteurs, une diagonale et plusieurs arrivées imposent des contraintes communes.",
+  "proposal": "La même commande peut transmettre l’effort sur des longueurs différentes selon le mobile. L’un peut servir de charge à l’autre. Un changement de repère déclenché par une commande distincte pourrait déplacer en même temps plusieurs corps du même côté d’une diagonale.",
+  "rival": "Les mobiles seraient interchangeables. Une seule charge pourrait changer de place par intervention, y compris pendant une réflexion. Une différence apparente de force pourrait simplement dépendre du matériau.",
+  "world": "Indexer le type de contact par acteur, puis par conditions d’application. Conserver les ressources en distinguant leur disponibilité, leur conversion en sol et leur rôle d’appui. Pour chaque surface de renvoi, grouper les candidats visibles et leurs destinations avant d’effectuer le moindre déplacement.",
+  "simulation": "Travailler à rebours depuis la paire de sorties. Sous chaque attribution des rôles, simuler les contacts dans l’ordre de la file, puis une réflexion du plus proche ou de l’ensemble. Éliminer tout futur qui prive un des acteurs de son dernier passage ou consomme une ressource nécessaire ailleurs.",
+  "test": "Essayer les deux mobiles devant plusieurs occupants, dont un mobile passif. Comparer les places libérées et occupées. Devant la même diagonale, choisir deux candidats à distances différentes et vérifier si le second est lui aussi transporté.",
+  "revision": "Les deux mobiles déplacent un objet isolé. Les différences apparaissent sur les files. Un même renvoi transporte deux acteurs à distances différentes. Cet effet conjoint ne se généralise pas automatiquement à une autre scène contenant des diagonales.",
+  "principle": "Identifier séparément qui peut exercer un effet, sur combien de participants il porte et à quel moment les effets sont résolus. La coïncidence sur un objet isolé ne permet pas de fusionner deux compétences.",
+  "transfer": "Tester la multiplicité sur un convoi, un basculement de plateau ou un transport collectif. Une situation à un seul candidat valide la géométrie sans déterminer la règle de sélection.",
+  "limit": "Plusieurs événements dévoilent un mécanisme jusque-là masqué. Le dernier niveau ne permet d’identifier qu’un acteur à l’ouverture. Le nombre de rôles de la scène précédente reste révisable.",
+  "recovery": "Si une transformation simultanée échoue, rétablir le groupe entier, vérifier les appuis et conserver la contradiction sur la sélection des participants.",
+  "coherences": [
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C13",
+    "C16",
+    "C17",
+    "C21",
+    "C22",
+    "C26",
+    "C27"
+  ],
+  "operators": [
+    "processes",
+    "relational-motion",
+    "disclosures",
+    "routes"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 22,
+      "situation": "Deux mobiles sont à des distances différentes de la même diagonale. Le plus éloigné sert de témoin.",
+      "experiment": "Activer le renvoi et comparer les deux positions à la projection qui ne retient que le plus proche.",
+      "implication": "Les deux positions changent conformément aux projections de distances trois et quatre. Une seule cible par diagonale est insuffisante."
+    },
+    {
+      "level": 2,
+      "step": 23,
+      "situation": "Un plan oblique et une charge sont alignés entre le mobile et le bord de l’îlot.",
+      "experiment": "Pousser vers la gauche en suivant la diagonale et la charge séparément.",
+      "implication": "La diagonale remplace la charge qui occupe la case suivante. L’effort traverse des objets de nature différente."
+    },
+    {
+      "level": 3,
+      "step": 8,
+      "situation": "Deux ressources alignées précèdent une interruption du sol sur la voie horizontale.",
+      "experiment": "Poursuivre vers la droite. Compter les charges restantes et examiner la première cellule de la lacune.",
+      "implication": "La file perd un élément, un support apparaît à son extrémité. Le plan doit réévaluer à la fois la voie et le stock."
+    },
+    {
+      "level": 4,
+      "step": 3,
+      "situation": "Une file compacte longe un couloir étroit en direction d’une diagonale.",
+      "experiment": "Avancer d’une case à droite, puis comparer les deux extrémités de la file.",
+      "implication": "Quatre positions séparent la disparition et l’apparition d’une charge. Une avance unitaire de la file suffit à l’expliquer."
+    },
+    {
+      "level": 5,
+      "step": 16,
+      "situation": "Chaque groupe dispose de ressources locales. Un mécanisme démasqué plus tôt a déjà changé les menaces.",
+      "experiment": "Prolonger la poussée horizontale du second acteur en surveillant l’extrémité au-dessus du vide.",
+      "implication": "La dernière ressource de la file crée un support. L’effet de contact doit être simulé dans la scène révisée après la disparition des menaces."
+    },
+    {
+      "level": 6,
+      "step": 9,
+      "situation": "Une menace et un mobile sont candidats à la même réflexion, à deux distances.",
+      "experiment": "Activer le renvoi et vérifier le couple de menaces autant que le mobile.",
+      "implication": "Le transfert du mobile seul ne prévoit pas la disparition des deux menaces. Leur rapprochement après la projection conjointe l’explique."
+    },
+    {
+      "level": 7,
+      "step": 8,
+      "situation": "Le premier mobile a poussé l’autre. À présent un acteur et une charge se trouvent devant le mobile sélectionné.",
+      "experiment": "Pousser l’ensemble vers la droite et suivre le mobile entraîné et le bord du sol.",
+      "implication": "Une partie du groupe sert de relais et la dernière charge produit un appui. Un acteur inactif peut participer à une chaîne."
+    },
+    {
+      "level": 8,
+      "step": 1,
+      "situation": "Un seul mobile est reconnu, deux diagonales et plusieurs obstacles structurent la scène.",
+      "experiment": "Pousser la diagonale vers le haut et recalculer les positions qui pourraient l’utiliser.",
+      "implication": "Le plan optique est aussi un objet mobile. Ce contact isolé ne départage pas les deux forces de poussée. Un autre contact reste mal prédit plus tard."
+    }
+  ]
+}
