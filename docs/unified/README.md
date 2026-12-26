@@ -6125,3 +6125,14 @@ Les huit jeux précédemment absents du palmarès du moteur commun étaient tous
 Par rapport au même élève avec les leçons antérieures, les nouvelles leçons ajoutent 6 jeux et 49 niveaux. Elles suffisent seules pour CONN et SS05 à SS08. Pour MIND, les deux ensembles sont nécessaires. L'interaction des ensembles est de +1 jeu et +4 niveaux. Elle comprend MIND (+6), CONN (−3 par recouvrement), SS09 (+2 par récupération d'une perte) et SS15 (−1 par recouvrement). Les écarts défavorables à l'élève local existent déjà dans U134. Les mesurer face à ce contrôle reste nécessaire.
 
 Les quatre récupérations SS dépendent d'univers donneurs extérieurs à leur famille, mais elles ne constituent qu'une famille de réception. Les 51 jeux externes absents des deux palmarès U134 et U59x restent donc prioritaires. Reprise par `node scripts/unified/solved-inventory.mjs U145s <préfixe>` et par les contrôles d'invariance U145t.
+
+### U145t · Résistance au changement de repère avant élargissement
+
+Les [180 exécutions et leurs contrôles de rejeu](evidence/U145t-views.json.gz) repartent des ouvertures transformées de SS02 à SS08, MIND et CONN, avec le logiciel `a1e0bd0e93`. Les dix présentations d'un jeu ne valent qu'une famille d'essais. Cette sélection de jeux déjà réussis en natif mesure la conservation de ces réussites.
+
+| Traitement | Parties / 90 | Niveaux / 680 | Gestes |
+| --- | ---: | ---: | ---: |
+| Sans leçons | 20 | 237 | 15 991 |
+| Avec leçons | 80 | 639 | 29 871 |
+
+SS05 garde ses huit niveaux sur les dix vues, y compris les deux pertes d'U144d. Pour SS06, la réflexion verticale, le quart de tour horaire et la projection combinée perdent le premier niveau. SS08 finit trois présentations sur dix, perd le dernier niveau sur deux autres et s'arrête à cinq sur les cinq restantes. Les gestes supplémentaires reflètent aussi l'accès à des niveaux supplémentaires. Le taux de réussite conditionnel par transformation reste à surveiller.
