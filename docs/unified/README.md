@@ -5471,3 +5471,20 @@ La commande suivante recalcule les écarts depuis la racine du dépôt avec Node
 ```sh
 node scripts/unified/transfer-pair.mjs docs/unified/evidence/U123t-results.json.gz docs/unified/evidence/U123x-results.json.gz docs/unified/evidence/U123r-results.json.gz roles entry
 ```
+
+### U123h · Bon clic, mauvais horizon
+
+Les [140 parties sous dix transformations](evidence/U123v-views.json.gz) portent sur les sept jeux gagnés en vue native. Les 13 297 gestes ont été rejoués. Avec les leçons, les 70 parties aboutissent. Le contrôle sans leçons en gagne 52. La sélection préalable des jeux fait de cette mesure un contrôle de robustesse.
+
+| Leçons | Victoires / 70 | Niveaux / 440 | Gestes | Annulations / remises au départ | Processeur (s) | Franchissements annoncés / effectifs | Fausses annonces |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Sans | 52 | 326 | 5 308 | 41 / 8 | 768,640 | 323 / 326 | 34 |
+| Avec | 70 | 440 | 7 989 | 61 / 10 | 1 123,042 | 434 / 440 | 10 |
+
+Face à U121f, aucune différence de score dans aucune vue. Le témoin consomme 22 gestes de plus. Avec les leçons, le nombre de gestes reste identique et quatre suites de commandes changent sur RSRV. Les six transitions sans prévision de l'élève enseigné concernent toutes le premier niveau de RSRV. Les dix fausses annonces concernent SS02.
+
+**Diagnostic.** Les [quatre retraits croisés](evidence/U123o-results.json.gz) sur LIFE, RLAI et RSRV couvrent les trois jeux où la lecture des quantités a effectivement proposé des essais natifs. Les 12 parties rejouent 612 gestes. Les quatre conditions reproduisent les mêmes suites de gestes et les mêmes douze franchissements au total par condition. Sans la comparaison des plans, les douze sont annoncés, avec ou sans réaffectation. Avec la comparaison, onze le sont, avec ou sans réaffectation.
+
+Le [détail avant le dixième geste de RSRV](evidence/U123o-terminal.json.gz) explique cet écart. Huit hypothèses restent possibles. Quatre comptent chaque occurrence du signe et prévoient que le second réservoir passera de zéro à deux. Quatre ne le comptent qu'une fois et prévoient un état intermédiaire à un. Le plan court et le plan long commencent tous deux par la commande 2. Le premier anticipe la fin immédiate. Le second reçoit six soutiens sur huit sur son état final et ajoute une commande 6 qui ne sera jamais nécessaire. Ces numéros sont des indices internes au groupe de commandes visibles. Le niveau se termine dès le premier clic du plan.
+
+**Décision de reprise.** U121 reste le témoin pour la prévision. Conserver la possibilité de réaffecter les signes indépendamment du classement des plans. Lors d'un essai ultérieur, distinguer le soutien au prochain geste du soutien à son effet et à l'horizon de victoire. Évaluer chaque hypothèse jusqu'au premier état terminal et ne pas lui imputer des gestes ultérieurs. Mesurer les annonces manquées et les fausses alertes conjointement. L'existence d'une hypothèse gagnante minoritaire ne vaut pas à elle seule une prévision de victoire.
