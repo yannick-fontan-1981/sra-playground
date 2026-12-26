@@ -6534,3 +6534,20 @@ Les [quatre bras U151d](evidence/U151d-results.json.gz) partent du commit `a7fe2
 [Attribution](evidence/U151d-transfer.json) et [inventaire](evidence/U151d-inventory.csv). Les 50 professeurs sont toujours exclus des gains externes. Leur élève en termine 12 avec les exclusions de parenté. Les six gains nouveaux attribuables à la banque sont MIND, CONN, SS05, SS06, SS07 et SS08 dans trois groupes de parenté. MIND exige les deux apports. Interaction de +1 jeu, 0 niveau et −202 gestes. Aucun niveau perdu face à U134t avec banque ou à U149a avec banque. Face au bras sans banque de la même version, les pertes héritées restent GORI (1), ONDE (2) et CATR (1). Face à U149a, les économies sont de 124 gestes sur FITE, 46 sur REGN, 3 sur HDL2 et 1 sur SERI. Le coût CPU cumulé du bras complet est de 2 167 s, en excluant les reprises de l'étude.
 
 Les [dix variantes de HDL2 et HDLE](evidence/U151d-transforms.json.gz) conservent leurs 160 niveaux et la totalité des suites physiques après retour au même repère. Les [dix variantes de LOGI](evidence/U152c-transforms.json.gz), sur le commit `73eacc4a7`, terminent chacune en 16 gestes, avec la même suite physique dans six vues. Ce sont des changements de présentation des mêmes tâches.
+
+### U153. Une commande locale peut réorganiser un ensemble
+
+Les dossiers [THER](distillation/graduates/THER.json) et [PIPE](distillation/graduates/PIPE.json) portent la revue à 26 des 29 réussites externes. Leur point commun est la distinction entre support, état modifiable, sélection, contraintes, domaine affecté et résultat. Le [calcul de propagation](../../src/gsa/factors/propagation.mjs) reprend les obligations du solveur, reconstruit les effets et propose une correction depuis l'état relu. La loi d'un préfixe et celle de raccords réciproques restent distinctes. Les sommes par axe et les contraintes entre voisins servent aussi à éliminer des interprétations rivales.
+
+En autonome, [trois conditions](evidence/U153a-results.json.gz) terminent chacune les 12 niveaux en 105 gestes. Le retrait du nouveau mécanisme conserve donc la réussite. Avec lui, les [105 prévisions sélectionnées](evidence/U153b-confirmed.json.gz) ont une observation compatible, dont 12 contrôlées jusque dans les images précédant la transition de niveau. Même constat sans banque externe.
+
+Le [contrôle des effets](evidence/U153a-flow.json.gz) rejoue les centres, les directions, la validation du foyer, un point extérieur et des répétitions à l'ouverture. Le modèle testé hors ligne fixe le sens de rotation natif. En ligne le pilote envisage les deux sens. On vérifie l'état symbolique, la sélection, l'étendue des changements et le crédit.
+
+| Épreuve | Essais | Effets à distance | Crédits immédiats | Reprises gagnantes | Dont intervention différente | Gestes de correction |
+|---|---:|---:|---:|---:|---:|---:|
+| [THER](evidence/U153a-THER-surface.json.gz) | 707 | 300 | 6 | [701/701](evidence/U153b-THER-repairs.json.gz) | 682 | 2 346 |
+| [PIPE](evidence/U153a-PIPE-surface.json.gz) | 2 163 | 554 | 10 | [2 153/2 153](evidence/U153b-PIPE-repairs.json.gz) | 2 079 | 23 718 |
+
+Sur THER, 72 des 100 répétitions de clic à l'ouverture ne rétablissent pas le contenu initial. Les 5 877 comparaisons dont la convention avait été observée concordent. Sur PIPE, 881 éditions conservent l'ensemble alimenté et 715 le réduisent. La lecture de la jointure, confrontée aux rotations permises, lève une ambiguïté due au cadre de sélection. Ces 2 854 reprises ont exigé 133 227 commandes avec les remises en situation. Elles prouvent la correction sur des écarts de trajectoire, sans couvrir tous les états possibles, ni établir une nouvelle victoire par transfert.
+
+Reprise avec [les interventions](../../scripts/unified/graduate-surfaces.mjs), [la confrontation](../../scripts/unified/graduate-flow.mjs), [les corrections](../../scripts/unified/graduate-repairs.mjs) et [le contrôle des reçus](../../scripts/unified/graduate-flow-paths.mjs) sur les répertoires de préfixe U153a. Les 1 333 tests, le typage et la continuité passent.

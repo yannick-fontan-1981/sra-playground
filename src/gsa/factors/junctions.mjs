@@ -5,6 +5,8 @@
 import {meshes} from './mesh.mjs';
 import {by} from './scene.mjs';
 import {solve} from './balance.mjs';
+import {closure,spin,conduit,operate,delta,reading,feedback} from './propagation.mjs';
+export {spin};
 
 const cross=[[0,-1],[1,0],[0,1],[-1,0]];
 const full=a=>a.reduce((p,v)=>p+v,0);
@@ -51,21 +53,6 @@ export function network(g,exact=false){
   return {bg,ports,sides,mass,leaks,exact};
 }
 
-function regions(sides,ports){
-  const free=new Set(sides.keys()),groups=[];
-  while(free.size){
-    const a=[free.values().next().value];
-    free.delete(a[0]);
-    for(const i of a)for(let d=0;d<4;d++){
-      const j=sides[i][d];
-      if(ports[i][d]&&free.delete(j))a.push(j);
-    }
-    groups.push(a);
-  }
-  return groups;
-}
-
-export const spin=(a,k)=>a.map((_,i)=>a[(i+4-k%4)%4]);
 export function rotations(g,{sides,ports,leaks,bg,exact},left,sense=1){
   const n=ports.length,links=full(ports.map(full));
   if(!leaks||links%2||links<2*(n-1)||!ports.some(a=>full(a)===1))return;
@@ -87,7 +74,7 @@ export function rotations(g,{sides,ports,leaks,bg,exact},left,sense=1){
     }
     return orbit;
   });
-  const result=solve(domains,rows,{accept:a=>regions(sides,a.map(t=>t.edges)).length===1});
+  const result=solve(domains,rows,{accept:a=>closure(sides,a.map(t=>t.edges)).groups.length===1});
   if(!result)return;
   const {choice,nodes,reductions,balances}=result;
   const steps=choice.flatMap(({turns},i)=>{
@@ -117,17 +104,18 @@ function margins(s,g,axis){
     for(const marks of by(candidates.filter(t=>t.rectangular),t=>t.kind).values()){
       const a=Array(size).fill(0);
       for(const t of marks)a[Math.floor((t.p[axis]-start)/g.step)]++;
-      if(a.every((v,i)=>v||candidates.some(t=>t.encloses.length&&
-        Math.floor((t.p[axis]-start)/g.step)===i)))bands.push(a);
+      const points=a.map((v,i)=>(v?marks:candidates.filter(t=>t.encloses.length)).filter(t=>
+        Math.floor((t.p[axis]-start)/g.step)===i).map(t=>t.mask?.length?[t.x+t.mask[0][0],t.y+t.mask[0][1]]:t.p));
+      if(points.every(p=>p.length))bands.push({quota:a,points});
     }
   }
   return bands;
 }
 
-export function branches(s,g,{sides,ports,leaks,mass},left){
+export function branches(s,g,{sides,ports,leaks,mass},left,observe=false){
   if(leaks||ports.some(a=>full(a)>2))return;
   const domains=[];
-  for(const path of regions(sides,ports)){
+  for(const path of closure(sides,ports).groups){
     const ends=path.filter(i=>full(ports[i])===1).sort((i,j)=>mass[j]-mass[i]);
     if(ends.length!==2||mass[ends[0]]===mass[ends[1]])return;
     const seq=[ends[0]];
@@ -141,7 +129,8 @@ export function branches(s,g,{sides,ports,leaks,mass},left){
     }
     domains.push(a);
   }
-  for(const x of margins(s,g,0))for(const y of margins(s,g,1)){
+  for(const horizontal of margins(s,g,0))for(const vertical of margins(s,g,1)){
+    const x=horizontal.quota,y=vertical.quota;
     if(full(x)!==full(y))continue;
     const result=solve(domains,[...x.concat(y).map(k=>[k]),[0,left]]);
     if(!result)continue;
@@ -151,23 +140,45 @@ export function branches(s,g,{sides,ports,leaks,mass},left){
       const i=prefix.at(-1),{p,bbox}=g.cells[i];
       return [{command:{d:6,p},to:i,box:bbox,sites:prefix.map(j=>g.cells[j].p)}];
     });
-    if(steps.length)return {steps,support:full(x)+domains.length,proof:{
+    if(steps.length)return {steps,support:full(x)+domains.length,
+      ...observe&&{structure:{x,y,paths:domains.map(a=>a.at(-1).prefix),
+        marks:horizontal.points.concat(vertical.points)}},proof:{
       law:'marginals',box:g.box,step:g.step,x,y,chains:domains.length,nodes,reductions,balances}};
   }
 }
 
+export function project(s,g,net,p){
+  const cfg=conduit(s,g,net,p.structure??{sense:p.proof.sense});
+  if(!cfg||!p.structure&&p.proof.sense==null)return;
+  const route=[];
+  let prior=cfg.initial;
+  cfg.calibration=new Map();
+  if(cfg.paths)feedback(prior.show.compare,reading(cfg,s,measured)?.inks,cfg.calibration,true);
+  for(const step of p.steps){
+    const next=operate(cfg,prior,step.command);
+    if(!next||next.show.complete!==(step===p.steps.at(-1)))return;
+    route.push({before:prior,after:next,effect:delta(prior,next)});
+    prior=next;
+  }
+  return {cfg,route,goal:prior};
+}
 export function proposals(s,menu,left,options={}){
   if(!menu.includes(6))return [];
   const out=[];
+  const enabled=options.relative!==false&&!options.noFlow;
   for(const g of meshes(s)){
     const net=network(g,options.exactSides);if(!net)continue;
+    const add=p=>{
+      if(!p)return;
+      if(enabled)p.process=project(s,g,net,p);
+      out.push(p);
+    };
     if(!options.noMargins){
-      const a=branches(s,g,net,left);if(a)out.push(a);
+      add(branches(s,g,net,left,enabled));
     }
     if(!options.noPortAgreement){
       for(const sense of [1,-1]){
-        const a=rotations(g,net,left,sense);
-        if(a)out.push(a);
+        add(rotations(g,net,left,sense));
       }
     }
   }

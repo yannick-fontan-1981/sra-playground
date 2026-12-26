@@ -4,6 +4,7 @@ import {forecastVisit,checkVisit} from './itinerary-feedback.mjs';
 // the unapplied suffix as soon as its local prediction fails.
 import {proposals,changed} from './visits.mjs';
 import {proposals as junctions,measured} from './junctions.mjs';
+import {observeProcess,resume} from './propagation.mjs';
 import {locus} from './scene.mjs';
 import {token} from './pursuit.mjs';
 import {Symbols} from './symbols-in-use.mjs';
@@ -56,6 +57,7 @@ export class Courses{
       }
     }
     this.offers=[];
+    this.residual=left-1;
     const candidates=this.pool.slice();
     // Open-loop routes have a stored suffix. An interactive course
     // carries only its next binding and replans from new evidence.
@@ -83,7 +85,8 @@ export class Courses{
       const strength=Math.log2(1+p.support)+Math.log2(1+p.confirmed)+repetition+(p.proof.belief??0);
       const visit=p.steps.length>1?forecastVisit(s,p.expected,step):undefined;
       const course={visit,relation:'itinerary',command,terms:t?[t]:[],route,
-        utility:1+strength,course:p,receipt:{...p.proof,source:p.source,previous:p.previous,
+        utility:1+strength,course:p,receipt:{...p.proof,
+          ...p.process&&{flow:p.process.route[0].effect,correction:p.process.correction},source:p.source,previous:p.previous,
           from:p.from??p.proof.start,to:step.to,scope:step.box,...visit&&{visit},fixed:step.stable,into:step.into,ports:step.ports,sites:step.sites,
           confirmed:p.confirmed,prior:prior&&{...prior},support:p.support}};
       this.offers.push(course);plans.push(course);
@@ -112,6 +115,15 @@ export class Courses{
         // interpretation open if its proposed inputs are unchanged.
         if(p.trial&&n&&!credit&&plan.course?.trial&&
            p.trial.addresses.every(b=>!changed(s.rows,n.rows,b)))keep.push(p);
+        if(p.process&&!credit&&n){
+          const path=resume(p,c,n,this.residual,measured);
+          if(path){
+            p.steps=path.steps;
+            p.process={...p.process,route:path.route,correction:{ref,steps:path.steps.length,effect:path.effect}};
+            p.previous=ref;
+            keep.push(p);
+          }
+        }
         continue;
       }
       const law=theory(p);
@@ -122,9 +134,10 @@ export class Courses{
       }
       const done=p.steps.length===1&&!p.net;
       const visit=!credit&&offer.visit?checkVisit(n,p.expected,offer.visit,step,true):undefined;
-      const confirmed=credit?(done||!!p.trial):(!done||!!p.trial)&&effect(s,n,step)&&visit?.compatible!==false;
+      const flow=p.process&&observeProcess(p.process,n,credit,this.options.noFilmEvidence?undefined:film,measured);
+      const confirmed=flow?.compatible===false?false:credit?(done||!!p.trial):(!done||!!p.trial)&&effect(s,n,step)&&visit?.compatible!==false;
       const networkCheck=checkNetwork(p.net,p.proof.network?.next,n,credit,confirmed,this.options.noFilmEvidence?undefined:film);
-      readings.push({law,selected,done,confirmed,ref,...visit&&{visit},...networkCheck&&{network:networkCheck}});
+      readings.push({law,selected,done,confirmed,ref,...visit&&{visit},...networkCheck&&{network:networkCheck},...flow&&{flow}});
       if(!this.options.noCourseLearning&&(credit||!confirmed)){
         const h=this.experience.get(law)??{yes:0,no:0};
         if(credit&&confirmed)h.yes++;else h.no++;
@@ -138,6 +151,7 @@ export class Courses{
         }
         p.confirmed++;p.previous=ref;p.from=step.to;
         p.steps.shift();
+        if(p.process)p.process.route.shift();
         if(p.net){
           if(networkCheck?.lost||!reroute(p,p.net.budget-p.confirmed))continue;
         }

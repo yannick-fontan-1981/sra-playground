@@ -1,0 +1,146 @@
+{
+  "code": "THER",
+  "source": "2f7c3761922bdbdf1c1fe80ee0b0f4fb9d84afcc33d4d6cf2eb09d3eebd6f1af",
+  "review": "retrospective",
+  "opening": "Un quadrillage contient des traits contigus. Une extrémité de chaque ensemble est plus large. Des groupes de petites marques s’alignent sur les rangées et les colonnes. Un contour creux occupe la place d’un groupe de marques.",
+  "proposal": "Supposer qu’une activation se propage depuis l’extrémité large jusqu’au point visé, même après un virage, et que les deux bords décrivent des comptes à atteindre ensemble. Essayer plusieurs profondeurs, puis une seconde fois la même case. Observer séparément la sélection et les marques extérieures.",
+  "rival": "Un clic pourrait agir uniquement sur la case, remplir tout le conduit, se limiter à la ligne, ou inverser un ensemble fixe. Les marques pourraient compter les actions ou mesurer une surface. Une marque creuse pourrait valoir un. Les flèches pourraient déplacer le liquide.",
+  "world": "Représenter une partition en chemins orientés depuis leur renflement, le rang de chaque emplacement et une longueur active par chemin. Un emplacement occupé contribue une fois à sa ligne et une fois à sa colonne. Le foyer des commandes est indépendant des longueurs. La quantité demandée reste fixe et sa présentation dépend de l’écart au compte courant.",
+  "simulation": "Propager les bornes des sommes croisées sur tous les préfixes, longueur nulle comprise. Un clic sur un rang vide active jusqu’à ce rang inclus. Sur un rang occupé, retirer ce rang et toute sa suite. Prévoir la position du foyer, les comptes et les comparaisons. Après une déviation, conserver les longueurs déjà exactes et corriger les seules longueurs différentes dans le sens nécessaire.",
+  "test": "À chaque état du trajet, essayer les centres, les commandes de direction, l’édition de la sélection et un point extérieur. Répéter chaque clic depuis les ouvertures. Lire les effets de chaque canal, les marques dont la convention est déjà observée et le crédit. Repartir des résultats non gagnants et exécuter aussi les corrections calculées.",
+  "revision": "Les clics profonds peuvent modifier plusieurs lignes. Sur 100 répétitions à l’ouverture, 72 ne restaurent pas le contenu initial. Les directions ne modifient pas les longueurs. Les 707 essais retrouvent à la fois le foyer, l’occupation et le crédit. Les 701 branches non gagnantes permettent ici une correction effectivement rejouée jusqu’au succès.",
+  "principle": "Une occupation peut imposer la présence de tous ses prédécesseurs. Raisonner sur l’étendue admissible d’un processus et ses contributions à plusieurs comptes. Autoriser qu’un support reste inutilisé. Pour annuler une action, retrouver l’état demandé par son effet, sans supposer que répéter la commande soit l’inverse.",
+  "transfer": "Considérer une chaîne de fabrication, une consommation de ressource par étapes ou une collection d’obligations ordonnées. Le même calcul de sommes peut porter sur plusieurs catégories simultanées. Distinguer une branche à activation progressive d’un réseau où la propagation traverse toutes les jonctions ouvertes.",
+  "limit": "Les comptes entiers supposent des unités de même valeur. Un cycle, une bifurcation, un remplissage simultané par deux extrémités ou des conduits qui se déplacent demandent un autre état. Les réparations portent sur les déviations mesurées. Elles n’établissent pas la sémantique de chaque pixel ni celle de toutes les interfaces possibles.",
+  "recovery": "Relire le rang et la longueur. Pour raccourcir, sélectionner le premier emplacement à retirer. Pour allonger, choisir le dernier à conserver. Comparer ensuite les autres longueurs et les marges. Si le support a changé, abandonner le suffixe, annuler ou reconstruire depuis une configuration reconnue.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C05",
+    "C07",
+    "C09",
+    "C10",
+    "C11",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "mesh",
+    "junctions",
+    "balance",
+    "propagation",
+    "courses",
+    "witness"
+  ],
+  "oracle": {
+    "file": "THER/THER_description_raisonnement.md",
+    "sha256": "771a2b6fa7c27523d0aee3d46395d7d12296e6ecae86e5f745df5734945f1be3",
+    "lines": [
+      [
+        58,
+        76
+      ],
+      [
+        83,
+        92
+      ],
+      [
+        120,
+        144
+      ],
+      [
+        155,
+        177
+      ],
+      [
+        193,
+        202
+      ],
+      [
+        215,
+        221
+      ],
+      [
+        239,
+        244
+      ],
+      [
+        265,
+        272
+      ],
+      [
+        294,
+        301
+      ],
+      [
+        326,
+        338
+      ],
+      [
+        573,
+        578
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "Le texte suggère la continuité depuis une racine, la valeur nulle, les quotas croisés et la différence entre extension, retrait et sélection. Les chemins, les comptes, les longueurs et les résultats sont reconstruits depuis les images et les commandes publiques."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Trois chemins droits partent du même côté. Le contour creux se situe dans la rangée opposée.",
+      "experiment": "Comparer un clic sur la racine et un clic au bout d’un chemin. Répéter le second, puis confronter l’occupation au bord creux.",
+      "implication": "La rangée à zéro doit rester vide. Une activation profonde n’est pas un interrupteur involutif."
+    },
+    {
+      "level": 2,
+      "step": 1,
+      "situation": "Un chemin change de direction et les renflements ne sont plus tous du même côté.",
+      "experiment": "Cliquer après le virage et examiner la contribution des quatre emplacements activés aux deux marges.",
+      "implication": "La distance le long du support remplace la distance verticale. La racine donne un sens local."
+    },
+    {
+      "level": 3,
+      "step": 3,
+      "situation": "Les chemins ont la même capacité mais leurs contributions aux deux axes diffèrent.",
+      "experiment": "Comparer la longueur trois du chemin qui repart à gauche à ses voisines. Vérifier ensuite que les autres longueurs restent réalisables.",
+      "implication": "L’égalité de capacité ne suffit pas à déterminer l’usage. La solution mobilise les longueurs un, deux, trois et quatre."
+    },
+    {
+      "level": 4,
+      "step": 2,
+      "situation": "Cinq chemins sont proposés pour quatre activations nécessaires.",
+      "experiment": "Forcer l’activation du chemin laissé vide, puis recalculer les comptes après sa suppression.",
+      "implication": "L’absence de certaines actions est une condition positive du but. Une chaîne inutilisée reste possible même si les marges sont toutes non nulles."
+    },
+    {
+      "level": 5,
+      "step": 1,
+      "situation": "Un conduit se replie sur lui-même et une racine voisine appartient à une autre chaîne.",
+      "experiment": "Viser l’extrémité du premier et contrôler quelles colonnes reçoivent deux contributions. Conserver les possibilités de longueur nulle sur les autres.",
+      "implication": "La proximité ne fusionne pas les chaînes. La dernière case en distance de parcours peut être proche du départ en distance directe."
+    },
+    {
+      "level": 6,
+      "step": 3,
+      "situation": "Sept chaînes doivent expliquer cinq comptes par axe. La marge inférieure laisse très peu de liberté.",
+      "experiment": "Placer le préfixe de quatre dans la chaîne à deux virages, comparer un dépassement à un déficit et vérifier le trajet corrigé.",
+      "implication": "Une seule longueur peut déterminer plusieurs bornes ailleurs. Une autre chaîne reste vide et deux se limitent à leur racine."
+    }
+  ]
+}

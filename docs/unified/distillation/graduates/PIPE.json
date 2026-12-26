@@ -1,0 +1,149 @@
+{
+  "code": "PIPE",
+  "source": "011e40366f5e7b0a71179c7bb003e6084dfffb61915890187f0a4f17e4997e93",
+  "review": "retrospective",
+  "opening": "Des pièces immobiles présentent des branches de plusieurs formes. Un signe central singulier apparaît dans une zone colorée qui s’étend sur plusieurs pièces. Ailleurs des traits de même épaisseur s’arrêtent aux frontières. Certaines branches pointent vers l’extérieur.",
+  "proposal": "Tester une rotation locale. Un changement de teinte loin du clic pourrait traduire une connexion à la marque centrale. Chercher une disposition où chaque ouverture rencontre une ouverture opposée, où rien ne fuit vers le bord et où toute la grille est alimentée par une même source.",
+  "rival": "Une orientation favorable pourrait suffire sans réciprocité. Chaque ensemble fermé pourrait être accepté séparément. Une pièce sombre pourrait être mal réglée ou au contraire déjà prête mais isolée. La source pourrait être fixe et le cadre blanc pourrait être un second acteur.",
+  "world": "Séparer les sites, les branches conservées par rotation, les raccords effectivement appariés, le foyer de commande, la source et la région atteinte. Un segment et un coude ont le même nombre de branches et des possibilités d’orientation différentes. Un changement de couleur à distance n’implique pas une rotation de la pièce distante.",
+  "simulation": "Écarter les orientations ouvertes vers l’extérieur puis réconcilier les paires voisines. Vérifier aussi la composante globale. Après chaque rotation, recalculer les couples de ports compatibles et propager l’activité depuis la source. Compter les fuites et les cycles. Les demi-arêtes disponibles imposent ici un arbre lorsque tous les raccords sont faits et que l’ensemble est connexe.",
+  "test": "Depuis les positions du trajet, essayer chaque centre et chaque canal de sélection ou d’activation. Comparer la propagation prévue, y compris les pertes temporaires, aux centres visibles. Examiner l’orientation de la source jusque sur la frontière masquée par le cadre. Confronter le passage de niveau aux dernières images de l’ancienne disposition.",
+  "revision": "La source peut tourner. Sur les grands supports, son repère central masque les ports sous la sélection. Le tracé à la jointure les départage. Les 2 163 comparaisons confirment les orientations, la sélection, le territoire activé et le crédit. Parmi les éditions, 881 ne modifient pas l’ensemble activé et 715 en réduisent la taille.",
+  "principle": "Rendre distincts l’état local, la compatibilité à deux et la fermeture globale d’un réseau. Préparer une branche encore inactive si elle est indispensable à une propagation future. Recalculer le domaine des effets après chaque changement, en conservant ce qui n’a pas bougé.",
+  "transfer": "Un réseau de distribution, des dépendances réciproques ou une chaîne de relais peuvent exiger un accès depuis une source commune. Confronter la fermeture par paires à la portée globale. Un lien orienté à sens unique ou un système à répartition quantitative demanderait une autre loi de propagation.",
+  "limit": "Ces six configurations n’isolent pas l’obligation d’absence de cycles de la conservation des degrés et de la connexité. Un réseau fermé plus dense pourrait autoriser une boucle. Une pièce manquante, une translation, une seconde source ou des ports multiples par côté invalideraient ces hypothèses.",
+  "recovery": "Si une pièce a tourné de trop, déterminer la différence dans son cycle d’orientations au lieu de reprendre tout le trajet. Conserver les réglages qui conviennent, relire la zone alimentée et vérifier le nouveau suffixe. Si la géométrie n’est plus reconnaissable, annuler puis vérifier le retour ou reconstruire depuis l’ouverture.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "mesh",
+    "junctions",
+    "balance",
+    "propagation",
+    "courses",
+    "witness"
+  ],
+  "oracle": {
+    "file": "PIPE/PIPE_description_raisonnement.md",
+    "sha256": "76a0dd1aa7d5f45724596216457f4d70d43d18cebf46030776a9463919c7ec6d",
+    "lines": [
+      [
+        40,
+        55
+      ],
+      [
+        71,
+        86
+      ],
+      [
+        112,
+        136
+      ],
+      [
+        158,
+        169
+      ],
+      [
+        196,
+        201
+      ],
+      [
+        256,
+        260
+      ],
+      [
+        332,
+        336
+      ],
+      [
+        428,
+        431
+      ],
+      [
+        540,
+        543
+      ],
+      [
+        678,
+        681
+      ],
+      [
+        837,
+        854
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description propose d’opposer les orientations à la région alimentée, d’exiger la réciprocité, de préparer des pièces déconnectées et d’étudier la source. L’agent recalcule les masques, les degrés, les rotations, la portée et les commandes sur chaque image."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Une seule extrémité est marquée et trois pièces semblent alimentées.",
+      "experiment": "Tourner une pièce déconnectée puis celle qui la raccorde à l’ensemble. Comparer le masque tourné et les centres qui changent d’état.",
+      "implication": "Le premier geste laisse l’activité inchangée. Le suivant alimente quatre emplacements supplémentaires en modifiant une seule pièce."
+    },
+    {
+      "level": 2,
+      "step": 1,
+      "situation": "Une pièce à trois branches est au milieu de la zone activée.",
+      "experiment": "Tourner la pièce de bord à deux reprises. Comparer aussi une action de rotation sur la source et l’édition clavier à position identique.",
+      "implication": "Le nombre de voisins possibles s’accroît sans changer le canal d’activation. Une pièce peut nécessiter plusieurs rotations du même sens."
+    },
+    {
+      "level": 3,
+      "step": 11,
+      "situation": "Des raccords installés sur la bordure ne sont pas encore tous alimentés.",
+      "experiment": "Comparer avant la dernière rotation la branche prête à être raccordée et celle atteinte par la source. Vérifier la variation conjointe et le crédit.",
+      "implication": "Cinq emplacements rejoignent le réseau en une seule rotation. Leur changement commun est prévisible à partir des raccords déjà présents."
+    },
+    {
+      "level": 4,
+      "step": 8,
+      "situation": "La marque singulière est décalée par rapport au centre géométrique. Des réglages utiles ont un effet différé.",
+      "experiment": "Comparer les deux rotations d’un même site et la composante atteinte en prenant alternativement la marque ou le centre comme origine.",
+      "implication": "La source se reconnaît par son signe et son effet. Un raccord temporaire peut devoir céder la place à un autre."
+    },
+    {
+      "level": 5,
+      "step": 17,
+      "situation": "Tout un ensemble de pièces déjà orientées reste inactif.",
+      "experiment": "Comparer les deux rotations du même site. Mesurer le nombre de centres modifiés à la seconde et vérifier l’absence de rotation locale ailleurs.",
+      "implication": "Treize emplacements supplémentaires deviennent actifs ensemble. La valeur des gestes préparatoires ne se lisait pas dans leur effet immédiat."
+    },
+    {
+      "level": 6,
+      "step": 9,
+      "situation": "Plusieurs bifurcations et des extrémités lointaines sont encore séparées.",
+      "experiment": "Prédire la première extension de sept emplacements, puis chercher si une seconde extension comparable est possible depuis une autre pièce.",
+      "implication": "Deux raccords distincts ajoutent chacun sept positions. Une branche active isolée ne garantit pas que les autres pourront toutes être raccordées."
+    }
+  ]
+}
