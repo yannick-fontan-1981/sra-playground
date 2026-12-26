@@ -5176,3 +5176,20 @@ Le [rejeu des cinq conditions](evidence/U118s-results.json.gz) réunit 47 158 ge
 | Les 23 familles | 6 / 65 | 18 / 159 | 10 272 |
 
 La destination ajoute SS02 et sept niveaux dans les deux comparaisons. L'interaction avec le groupe rôles et lieux vaut zéro, jusque dans le détail de chaque jeu. Trois familles conservent les six jeux extérieurs gagnés, avec 315 gestes sur RLAI au lieu de 229. Le reste de l'enseignement ajoute sept niveaux sur CONN, POLA, THER et AMZE et en coûte un sur SELE. Parmi les professeurs, il fait aussi terminer LP85 et GLOB. La réduction préserve donc le décompte des victoires extérieures, avec un coût en niveaux et en efficacité sur certains jeux. Elle ne démontre pas la minimalité des trois familles ni l'inutilité des autres.
+
+### U120c · Transfert de la préférence d'identité après gel
+
+Les [vingt groupes de développement](evidence/U120a-contact.json.gz) reproduisent, geste par geste, les deux conditions avec simulateur de U119e. Les [vingt nouveaux groupes](evidence/U120b-contact.json.gz) ont été tirés après le gel de `4f7dc79d1`. Les graines sont disjointes. Les six situations de chaque groupe partagent un terrain, trois lois et deux présentations. Les deux séries ont été relues et rejouées, soit respectivement 12 776 et 11 847 gestes. Le modèle de grille de U120a reste inactif.
+
+| Leçons avec simulateur | Développement sur 120 | Nouvelle série sur 120 | Devant / derrière / côté sur 40 | Petite / grande échelle sur 60 | Gestes | Annulations | Processeur (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Aucune | 34 | 38 | 23 / 6 / 9 | 23 / 15 | 3 155 | 20 | 144,148 |
+| Les 23 précédentes | 27 | 33 | 17 / 6 / 10 | 17 / 16 | 3 352 | 19 | 115,872 |
+| Identité seule | 72 | 84 | 28 / 25 / 31 | 48 / 36 | 2 559 | 17 | 129,607 |
+| Les 24 | 65 | 78 | 22 / 29 / 27 | 37 / 41 | 2 781 | 13 | 103,879 |
+
+Les cinq dernières colonnes concernent la nouvelle série. Aucune remise à zéro. À enseignement antérieur constant, la nouvelle leçon ajoute 38 puis 45 réussites, sans en perdre. Dans chacune des deux séries, 18 groupes s'améliorent et deux restent stables. Les gains sont observés même sans les 23 familles précédentes, avec 38 puis 46 réussites supplémentaires. L'interaction entre les deux ensembles vaut zéro puis −1.
+
+Sur les nouveaux tirages, le moteur complet atteint un premier contact dans 100 cas sur 120, comme avant. Les plans conjoints exécutés passent de 75 à 78. Chacun des 78 succès a une annonce préalable, sans fausse annonce. Les 774 prévisions de position concordent avec la lecture externe. Le moteur lui-même en confirme 696 et en laisse 78 sans réponse. Dans la série de développement, deux des 675 prévisions de position du moteur complet sont encore en désaccord avec la lecture externe.
+
+**Limite de la composition.** Sur la nouvelle série, ajouter les anciennes leçons à l'identité seule fait gagner 16 situations et en perdre 22. Neuf succès nécessitent les deux groupes de leçons dans cette expérience. Le total masque des contributions opposées. L'avantage de l'identité se transfère à des terrains inconnus dans les lois étudiées. Ces tirages ne sont pas des jeux supplémentaires dans le décompte des 88 et ne testent pas la découverte d'une famille de lois entièrement nouvelle.
