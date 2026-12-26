@@ -6064,3 +6064,22 @@ Les [deux témoins](evidence/U143breplica-results.json.gz) et les [quatre traite
 [Inventaire par jeu](evidence/U143b-inventory.csv) et [attribution](evidence/U143b-transfer.json). Sur les 4 nouvelles résolutions externes depuis U134, **2/10** satisfont le critère de transfert (MIND, CONN, 2 groupes). SS03, SS04 réussissent aussi dans au moins un contrôle. Aucun jeu ne perd de niveau par rapport à U134 avec leçons. Écarts négatifs par rapport au même élève sans leçons sur GORI (-1), ONDE (-2), CATR (-1).
 
 U59x terminait déjà les quatre jeux avec une autre architecture. La comparaison avec le moteur commun mesure la récupération de ces compétences. Sur les 88 destinataires, les 24 niveaux supplémentaires coûtent 601 gestes de plus. La présence de deux résolutions supplémentaires dans le témoin local est un résultat de généralisation à part entière.
+
+### U144c · Troisième gain causal sur les 88 destinataires
+
+Les [deux témoins](evidence/U144creplica-results.json.gz) et les [quatre traitements](evidence/U144c-results.json.gz) ont chacun parcouru les 138 univers, avec rejeu natif indépendant. Source `c87477c27c`. Les temps sont les secondes processeur cumulées et arrondies.
+
+| Traitement | Jeux / 138 | Niveaux / 931 | Hors professeurs / 88 | Niveaux / 601 | Gestes | CPU (s) | Undo / reset |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| U134 sans leçons | 24 | 169 | 16 | 104 | 8557 | 887 | 21 / 2 |
+| U134 avec leçons | 30 | 216 | 18 | 122 | 9946 | 1026 | 58 / 7 |
+| Élève sans leçons | 26 | 186 | 18 | 121 | 9446 | 1187 | 20 / 2 |
+| Élève avec les anciennes leçons | 32 | 231 | 20 | 137 | 10702 | 1397 | 59 / 7 |
+| Élève avec les nouvelles leçons | 28 | 200 | 20 | 135 | 9735 | 1013 | 20 / 2 |
+| Élève avec toutes les leçons | 35 | 248 | 23 | 154 | 10882 | 1393 | 57 / 7 |
+
+[Inventaire par jeu](evidence/U144c-inventory.csv) et [attribution](evidence/U144c-transfer.json). Sur les 5 nouvelles résolutions externes depuis U134, **3/10** satisfont le critère de transfert (MIND, CONN, SS05, 3 groupes). SS03, SS04 réussissent aussi dans au moins un contrôle. Aucun jeu ne perd de niveau par rapport à U134 avec leçons. Écarts négatifs par rapport au même élève sans leçons sur GORI (-1), ONDE (-2), CATR (-1).
+
+SS05 reste à zéro niveau dans les deux témoins et dans les deux contrôles sans les nouvelles leçons. Il termine les huit niveaux en 379 gestes avec les nouvelles leçons seules comme dans la combinaison. Ce titre était déjà gagné par U59x. Les cinq jeux récupérés depuis U134 apportent 32 niveaux sur les 88 destinataires pour 936 gestes supplémentaires. L'interaction entre anciennes et nouvelles leçons vaut +1 jeu et +3 niveaux sur le panel. Ce contraste et celui d'U144b, interne aux nouvelles leçons, ne s'additionnent pas.
+
+La reconnaissance de ce type de mobile se déclenche dès la première image de 24 univers sur les 138 étudiés. Ils appartiennent tous à la même famille visuelle. Les observations de contact utilisées pour agir proviennent bien de familles extérieures au groupe testé. La capacité à reconnaître le même phénomène avec d'autres graphismes reste à démontrer.
