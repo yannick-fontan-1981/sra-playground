@@ -5631,6 +5631,12 @@ Les [tests](../../tests/unified/exemplars.test.mjs) confrontent deux séries con
 
 Un motif très court dans TRIA a suscité une fausse hypothèse de rappel sur `d73a20b3c`. Les 31 gestes et le niveau franchi restaient identiques en nombre, la trajectoire changeait. Le nouveau contrôle compare la quantité d'information du petit échantillon, estimée par la répartition de ses pixels, au coût de désignation d'une position dans le grand champ. Pour un motif binaire équilibré de six pixels, on dispose d'au plus six bits selon cette approximation. Une position parmi plus de deux mille en demande plus de dix. Cette lecture doit s'abstenir. C'est une estimation optimiste puisque les pixels ne sont généralement pas indépendants. Un test fait varier seulement la surface de recherche.
 
+### U128c — Neuvième résolution hors enseignement ajoutée depuis U123t
+
+Sur la version `44f228bab`, le [panel avec rejeu](evidence/U128b-results.json.gz) atteint 28/138 et 211/931 en 9 737 gestes (978,273 s de calcul CPU). Le sous-ensemble externe atteint 16/88 et 117/601. Une seule trajectoire change depuis U127b, REWI passe de 0 à 6 niveaux en 18 gestes au lieu de 80. Aucun recul depuis U123t ou U127b. Les [six derniers gestes de niveau](evidence/U128b-terminal.json.gz) ont fait l'objet d'une prévision avant le résultat.
+
+Les [retraits](evidence/U128bx-results.json.gz) confirment le rôle de l'appariement, avec 0/6 sans lui. Le retrait des observations intermédiaires conserve 6/6 et demande 47 gestes. Le gain de 29 gestes est distinct du gain de niveaux. Le retrait des leçons conserve la trajectoire. Il s'agit d'un gain du moteur commun. Les [quatre projections](evidence/U128bv-views.json.gz) conservent chacune 6/6 en 18 gestes.
+
 ### U129a — Réutiliser une transition quand les choix locaux semblent épuisés
 
 **Question.** Le pilote peut-il trouver quelque chose à essayer ailleurs lorsqu'il n'accorde plus d'utilité aux commandes disponibles ici ? Sur le témoin, cinq titres s'arrêtent par épuisement des propositions avant épuisement de leur budget. Le dispositif de mesure sélectionne les cinq pour l'analyse ciblée. Le pilote ignore ce choix.
