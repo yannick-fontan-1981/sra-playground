@@ -4,11 +4,11 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Pour chaque destinataire, le moteur exclut sa démonstration et celles de sa parenté connue. Les résultats du programme historique et ceux des professeurs restent séparés de ceux de l'élève.
 
-**Référence native.** À [U129d](#u129d--onze-nouvelles-victoires-hors-enseignement), l'élève termine **18 des 88 jeux hors professeurs** et franchit **122 de leurs 601 niveaux**. Le gain face à U123 est de **11 jeux et 52 niveaux**, sans recul sur aucun des 138 titres. Le [bilan par titre](evidence/U129-progress.json) compare les deux versions avec et sans les leçons. Sur les 50 professeurs, l'élève conserve 12 jeux et 94 niveaux. Le panel complet atteint **30/138 et 216/931** en 9 946 gestes rejoués. La politique de référence est `counted-factoredfrontier`. Aucun appel à un décideur spécialisé pendant les parties.
+**Référence native.** L'élève [qualifié en U134](#u134c--qualification-native-du-contrôle-des-contacts) termine **18 des 88 jeux hors professeurs** et franchit **122 de leurs 601 niveaux**. Le gain face à U123 est de **11 jeux et 52 niveaux**, sans recul sur aucun des 138 titres. Le [bilan par titre](evidence/U134-progress.json) compare les deux versions avec et sans les leçons. Sur les 50 professeurs, l'élève conserve 12 jeux et 94 niveaux. Le panel complet atteint **30/138 et 216/931** en 9 946 gestes rejoués. La politique de référence est `counted-factoredseams`. Les [résultats détaillés](#u129d--onze-nouvelles-victoires-hors-enseignement) restent identiques à U129. Aucun appel à un décideur spécialisé pendant les parties.
 
-**Ce qui se transfère.** Les onze gains sont reproduits avec les leçons neutralisées. Les [leçons reçues](evidence/U129t-score.json) restent nécessaires à SKBN et SS02. Elles ajoutent dix-huit niveaux nets hors enseignement à moteur constant. Le développement a utilisé des observations du panel. Les 38 jeux sans description restent à trois victoires. Les [contrôles U123](evidence/U123-pair.json) et les [épreuves sur des symboles réaffectés](evidence/U123-correspondences.json.gz) restent les références antérieures.
+**Ce qui se transfère.** Les onze gains sont reproduits avec les leçons neutralisées. Les [leçons reçues](evidence/U134t-score.json) restent nécessaires à SKBN et SS02. Elles ajoutent dix-huit niveaux nets hors enseignement à moteur constant. Le développement a utilisé des observations du panel. Les 38 jeux sans description restent à trois victoires. Les [contrôles U123](evidence/U123-pair.json) et les [épreuves sur des symboles réaffectés](evidence/U123-correspondences.json.gz) restent les références antérieures.
 
-**Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117, 159 en U118 et U120, 164 en U121 et U123, 180 en U124, 190 en U125, 194 en U126, 205 en U127, 211 en U128 et 216 en U129. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
+**Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117, 159 en U118 et U120, 164 en U121 et U123, 180 en U124, 190 en U125, 194 en U126, 205 en U127, 211 en U128 et 216 en U129 et U134. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
 
 ## Où s'arrête le programme initial
 
@@ -5854,3 +5854,38 @@ Sur chacun des quatre cas réservés, les **deux** sens de rotation injustifiés
 ```sh
 node scripts/unified/transfer-layouts.mjs
 ```
+
+### U134c — Qualification native du contrôle des contacts
+
+La politique retenue est `counted-factoredseams` sur [abc2d710d](https://github.com/yannick-fontan-1981/sra-playground/commit/abc2d710dd5c0a1bb48e997af6de322f6104a02c). Elle écarte les raccordements contradictoires observés sur les dispositions réservées. **Elle n'ajoute aucun jeu natif aux onze gains précédents.**
+
+Les quatre conditions de U129b sont recalculées puis rejouées sur cette version. Les [témoins](evidence/U134r-results.json.gz) reproduisent les deux configurations de U123t. L'[élève](evidence/U134t-results.json.gz) reproduit les deux configurations de U129t. Les [résultats contre la référence](evidence/U134-progress.json), le [contrôle des leçons](evidence/U134t-score.json), les [fins de niveau](evidence/U134t-terminal.json.gz) et l'[accès aux expériences](evidence/U134-access.json) conservent leurs conclusions.
+
+| Version sur le même code | Victoires hors professeurs | Niveaux hors professeurs | Victoires au total | Niveaux au total | Gestes | CPU pilote (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| U123 neutralisé | 5 | 50 | 13 | 115 | 8 563 | 1 082,536 |
+| U123 enseigné | 7 | 70 | 19 | 164 | 10 012 | 1 286,977 |
+| U134 neutralisé | 16 | 104 | 24 | 169 | 8 557 | 1 107,992 |
+| U134 enseigné | **18** | **122** | **30** | **216** | **9 946** | **1 300,265** |
+
+Les 552 parcours sont identiques au premier croisement. Entre les deux élèves enseignés, le journal de décision de PIPE est le seul dont l'empreinte change. Le contrôle des bords est indiqué dans les 80 prévisions de raccordement. Une fois cette indication retirée, les 80 décisions sont identiques. Les coûts CPU sont cumulatifs. La différence entre les deux lignes enseignées correspond à environ 1 % sur cette exécution et ne constitue pas une estimation stable du surcoût.
+
+Dans la nouvelle copie de test, le premier lancement d'un des deux processus de chaque condition a échoué avant sa première partie Python. Le lien vers la même installation de Pyodide a été rétabli. Chaque groupe manquant de 69 parties a été calculé avec la même empreinte du code. Les sorties individuelles des deux groupes ont été vérifiées ensemble avant un rejeu indépendant complet des 138 parties de chaque condition. Les quatre conditions natives représentent 37 078 gestes validés.
+
+Pour relancer l'élève depuis la première image du premier niveau avec les dépendances installées et Node 24, utiliser une sortie neuve. Le premier appel prépare les ressources locales de l'environnement sans publier de site.
+
+```sh
+node scripts/prepare-python.mjs
+node scripts/unified/panel.mjs ../reprise-u134 counted-factoredseams native all 2
+node scripts/unified/replay.mjs ../reprise-u134/native/counted-factoredseams/panel.json.gz ../reprise-u134/native/counted-factoredseams/checked.json.gz
+```
+
+Pour contrôler les chiffres archivés sans relancer les jeux, la commande suivante vérifie les trajectoires, les reçus, les cohortes, les empreintes des leçons et l'objectif de dix gains.
+
+```sh
+node scripts/unified/transfer-progress.mjs docs/unified/evidence/U123t-results.json.gz docs/unified/evidence/U134r-results.json.gz docs/unified/evidence/U134t-results.json.gz 10
+```
+
+### U135 — Nouvelle mesure du panel tourné et recoloré
+
+Le [rejeu des deux conditions](evidence/U135-views.json.gz) valide 19 084 gestes supplémentaires. Le [bilan](evidence/U135-score.json) garde les onze gains sur cette vue, aucune régression entre les deux versions projetées, 18/88 et 120/601 hors professeurs, 28/138 et 202/931 au total. Les 276 parcours projetés sont identiques à U132. Le [contrôle de stabilité](evidence/U135-retention.json) apparie les deux configurations natives de l'élève et sa vue projetée, soit 414 parcours. Les deux lignes natives du témoin et sa vue projetée ont été contrôlées séparément. En tout 828 trajectoires, 56 162 gestes rejoués sur le code final. Ces répétitions contrôlent la conservation des résultats. Elles n'augmentent ni le nombre de jeux ni le nombre d'univers indépendants.
