@@ -35,9 +35,17 @@ export function roster(teachers,bank,folds){
 
 // One complete native replay per arm. The compact archive retains enough
 // data to reproduce the digest of its independent replay receipt.
-export function verifyArm({manifest,rows,summary,proof}){
+export function verifyArm(arm){
+  return verifyBatches(arm,[selected.all]);
+}
+
+// A targeted run may be extended by an explicitly disjoint set. Verify
+// each native receipt in its original order, then the combined totals.
+// The complete reference above still requires a single 138-game receipt.
+export function verifyBatches({manifest,rows,summary,proof},batches){
   assert.equal(manifest.view,'native');
-  matchSet(rows,selected.all);
+  assert(batches.length&&batches.every(list=>list.length));
+  matchSet(rows,batches.flat());
   const runs=rows.map(row=>{
     const r=check(row);
     for(const k of ['view','policy','source','fingerprint'])assert.equal(r[k],manifest[k]);
@@ -49,8 +57,15 @@ export function verifyArm({manifest,rows,summary,proof}){
   });
   const stats=totals(rows);
   for(const [k,v]of Object.entries(stats))assert.equal(summary[k],v);
-  const {games:records,gestures:steps}=stats;
-  assert.deepEqual(proof,[digest({runs,records,distinct:records,steps,executed:steps})]);
+  let offset=0;
+  const receipts=batches.map(list=>{
+    const part=runs.slice(offset,offset+list.length);
+    matchSet(part,list);
+    offset+=list.length;
+    const records=part.length,steps=sum(part,t=>t.count);
+    return digest({runs:part,records,distinct:records,steps,executed:steps});
+  });
+  assert.deepEqual(proof,receipts);
   return new Map(rows.map(t=>[t.code,t]));
 }
 
@@ -60,7 +75,7 @@ function tally(rows){
     undo:actions.filter(t=>t.action==='undo').length,reset:actions.filter(t=>t.action==='reset').length,
     cpuUs:sum(rows,t=>t.cpuUs),completed:rows.filter(t=>t.finished).map(t=>t.code)};
 }
-function compare(before,after,games){
+export function compare(before,after,games){
   const a=tally(games.map(c=>before.get(c))),b=tally(games.map(c=>after.get(c)));
   const gained={},lost={};
   for(const c of games){

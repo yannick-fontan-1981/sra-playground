@@ -1,0 +1,3609 @@
+{
+  "manifest": {
+    "source": "caf3706df35fba18438b3fd6b5722b3caedba05a",
+    "fingerprint": "2442db3d0d58c1f4a6df38e8ed59ac06913839396bbe15a3e81b27beadd5c4e9",
+    "node": "v24.22.3",
+    "policy": "counted-factoredremap",
+    "view": "native"
+  },
+  "control": "counted-factoredneutralallatremap",
+  "replay": [
+    "ac02788c11f8bc860208eca32600195c4c2aebe1af0aa3cad9fbb540aac486bc",
+    "e42c98d0acd9a82a72128680d14042ed96a5fe077055862f704e6d617c7e259c"
+  ],
+  "mentors": "3ee265c2e09ed5e06f6281b929b967d19050d7ac1b1cf811bbcb199eefd4ad6d",
+  "partition": "2697363c5453a6112510003c8b4040bdfeb3b4d3bee4cbddf72dea2ca23f6888",
+  "demonstrated": {
+    "without": {
+      "games": 50,
+      "finished": 8,
+      "won": 65,
+      "levels": 330,
+      "gestures": 2573,
+      "cumulativeMs": 953285,
+      "progressed": 15,
+      "undo": 2,
+      "reset": 0,
+      "cpuUs": 456645000,
+      "completed": [
+        "FT09",
+        "SB26",
+        "TR87",
+        "HANO",
+        "PORT",
+        "HOLE",
+        "CATL",
+        "CAVA"
+      ]
+    },
+    "with": {
+      "games": 50,
+      "finished": 12,
+      "won": 94,
+      "levels": 330,
+      "gestures": 3447,
+      "cumulativeMs": 1157031,
+      "progressed": 21,
+      "undo": 14,
+      "reset": 2,
+      "cpuUs": 573328000,
+      "completed": [
+        "FT09",
+        "LP85",
+        "LS20",
+        "SB26",
+        "TR87",
+        "HANO",
+        "PORT",
+        "LS19",
+        "GLOB",
+        "HOLE",
+        "CATL",
+        "CAVA"
+      ]
+    },
+    "delta": {
+      "games": 4,
+      "levels": 29,
+      "gestures": 874,
+      "gained": {
+        "LF52": 1,
+        "LP85": 8,
+        "LS20": 7,
+        "S5I5": 1,
+        "VC33": 1,
+        "LS19": 1,
+        "AS66": 2,
+        "ETAG": 1,
+        "GLOB": 6,
+        "GRAV": 2
+      },
+      "lost": {
+        "CATR": -1
+      },
+      "completed": [
+        "LP85",
+        "LS20",
+        "LS19",
+        "GLOB"
+      ],
+      "broken": []
+    }
+  },
+  "outside": {
+    "without": {
+      "games": 88,
+      "finished": 5,
+      "won": 50,
+      "levels": 601,
+      "gestures": 5990,
+      "cumulativeMs": 1779942,
+      "progressed": 16,
+      "undo": 14,
+      "reset": 1,
+      "cpuUs": 809214000,
+      "completed": [
+        "DNOI",
+        "SYME",
+        "SERI",
+        "RLAI",
+        "RSRV"
+      ]
+    },
+    "with": {
+      "games": 88,
+      "finished": 7,
+      "won": 70,
+      "levels": 601,
+      "gestures": 6565,
+      "cumulativeMs": 1944209,
+      "progressed": 21,
+      "undo": 44,
+      "reset": 5,
+      "cpuUs": 940328000,
+      "completed": [
+        "SKBN",
+        "DNOI",
+        "SYME",
+        "SERI",
+        "SS02",
+        "RLAI",
+        "RSRV"
+      ]
+    },
+    "delta": {
+      "games": 2,
+      "levels": 20,
+      "gestures": 575,
+      "gained": {
+        "SKBN": 6,
+        "REGN": 1,
+        "CONN": 3,
+        "DICO": 2,
+        "THER": 2,
+        "AMZE": 1,
+        "SNAR": 1,
+        "RECR": 1,
+        "SS02": 7
+      },
+      "lost": {
+        "GORI": -1,
+        "FITE": -1,
+        "ONDE": -2
+      },
+      "completed": [
+        "SKBN",
+        "SS02"
+      ],
+      "broken": []
+    }
+  },
+  "total": {
+    "without": {
+      "games": 138,
+      "finished": 13,
+      "won": 115,
+      "levels": 931,
+      "gestures": 8563,
+      "cumulativeMs": 2733227,
+      "progressed": 31,
+      "undo": 16,
+      "reset": 1,
+      "cpuUs": 1265859000,
+      "completed": [
+        "FT09",
+        "SB26",
+        "TR87",
+        "HANO",
+        "DNOI",
+        "SYME",
+        "PORT",
+        "HOLE",
+        "SERI",
+        "CATL",
+        "CAVA",
+        "RLAI",
+        "RSRV"
+      ]
+    },
+    "with": {
+      "games": 138,
+      "finished": 19,
+      "won": 164,
+      "levels": 931,
+      "gestures": 10012,
+      "cumulativeMs": 3101240,
+      "progressed": 42,
+      "undo": 58,
+      "reset": 7,
+      "cpuUs": 1513656000,
+      "completed": [
+        "FT09",
+        "LP85",
+        "LS20",
+        "SB26",
+        "TR87",
+        "SKBN",
+        "HANO",
+        "DNOI",
+        "SYME",
+        "PORT",
+        "LS19",
+        "GLOB",
+        "HOLE",
+        "SERI",
+        "CATL",
+        "CAVA",
+        "SS02",
+        "RLAI",
+        "RSRV"
+      ]
+    },
+    "delta": {
+      "games": 6,
+      "levels": 49,
+      "gestures": 1449,
+      "gained": {
+        "LF52": 1,
+        "LP85": 8,
+        "LS20": 7,
+        "S5I5": 1,
+        "VC33": 1,
+        "SKBN": 6,
+        "REGN": 1,
+        "CONN": 3,
+        "LS19": 1,
+        "AS66": 2,
+        "ETAG": 1,
+        "GLOB": 6,
+        "GRAV": 2,
+        "DICO": 2,
+        "THER": 2,
+        "AMZE": 1,
+        "SNAR": 1,
+        "RECR": 1,
+        "SS02": 7
+      },
+      "lost": {
+        "GORI": -1,
+        "FITE": -1,
+        "ONDE": -2,
+        "CATR": -1
+      },
+      "completed": [
+        "LP85",
+        "LS20",
+        "SKBN",
+        "LS19",
+        "GLOB",
+        "SS02"
+      ],
+      "broken": []
+    }
+  },
+  "rows": [
+    {
+      "code": "AR25",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 22,
+        "completed": false,
+        "hash": "f5395bfb188c373eb7eab2bf7c09a483a606cee31236aa3e0ec729394024e657"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 22,
+        "completed": false,
+        "hash": "85b9558df16dd0e60791eb705a37eb56ff42315f517826be57cda31f174a3a5c"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "BP35",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 9,
+      "without": {
+        "won": 0,
+        "gestures": 21,
+        "completed": false,
+        "hash": "1052e1ee8e495d3c5744a88e54f0bebbee062f6750fe05de048bd5df3e8e9be0"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 21,
+        "completed": false,
+        "hash": "fd25a53c8eb8a6c1fe69051e57587d0941585616954459a33cd30ff25fcb1ee4"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "CD82",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 44,
+        "completed": false,
+        "hash": "a4fc7b6e1e946d83edbb9fbf0df30927bec8c2455a1e6e098cd97add881e071b"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "654a8952474279b85278b2e657f7448b99da70718f3229932871b80519462e7f"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "CN04",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 23,
+        "completed": false,
+        "hash": "c47f29ae451fbae947acb3be5381c4aba9cef474a49b3f3f24f3ab2118142a4a"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 23,
+        "completed": false,
+        "hash": "6c29feae3466d3d32e5264473f34bacec1292c4c0369dc467049af7d623ef840"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "DC22",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 27,
+        "completed": false,
+        "hash": "d06ad9584f8d75aa60b9f0fb40125596a45f3ed3ce819b106cffed9b9f0dc7e8"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 27,
+        "completed": false,
+        "hash": "137bcce886bdb7e39f7e6005dcb19999d7775c5c4e32093bb0906b3caff5339d"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "FT09",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 6,
+        "gestures": 75,
+        "completed": true,
+        "hash": "c2f512e1bf1153422a79377378f588dab10369d9d822a66773b036fe8435b9bd"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 75,
+        "completed": true,
+        "hash": "c2f512e1bf1153422a79377378f588dab10369d9d822a66773b036fe8435b9bd"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "G50T",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 7,
+      "without": {
+        "won": 0,
+        "gestures": 33,
+        "completed": false,
+        "hash": "f93686e260c10dd50e9dbb669c41020d9cb5d1981bd39c74c587cc8a15e466bf"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 33,
+        "completed": false,
+        "hash": "b6c4477fd63bc313c48ff167750ea2814d5514e107b06868ccf523017b77d7f2"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "KA59",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 7,
+      "without": {
+        "won": 0,
+        "gestures": 20,
+        "completed": false,
+        "hash": "da0ef0bc9347e049b08cc186018e73c41220dafcac86272895cb860188ea02fa"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 20,
+        "completed": false,
+        "hash": "34cb9ad36694066093375006181b812ed51626ac463b3f1f9cc07169cc47c65a"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "LF52",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 10,
+      "without": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "a346378abfbd099cca1fde6577bb67d341d6f7403ad790f35332061d2768c574"
+      },
+      "with": {
+        "won": 1,
+        "gestures": 56,
+        "completed": false,
+        "hash": "0f54a1b9497a1e5e0d9c42f84d36bfe8aad94d0e9eff0bad9a337a3a8b29b5cc"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "LP85",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 10,
+        "completed": false,
+        "hash": "72c510ad2341887f309834cb3a2bcfc92cb95a7fcc51e9c8d8c0a2dad2e0904f"
+      },
+      "with": {
+        "won": 8,
+        "gestures": 99,
+        "completed": true,
+        "hash": "b2abaacf9144944c29a6e3a7468d97d7c3b5f33f83d5f7b2b278ce166233f0d8"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "LS20",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 7,
+      "without": {
+        "won": 0,
+        "gestures": 20,
+        "completed": false,
+        "hash": "cc7e834060a5e9392e3b7ff0729524d06f2402bd947f8a92bb88c4dcfcf734d4"
+      },
+      "with": {
+        "won": 7,
+        "gestures": 411,
+        "completed": true,
+        "hash": "bdb7bc6033a4eced8fa265fc1e6c3456fd3a588842d7a261a272c04593e1bc5c"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "M0R0",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 2,
+        "gestures": 114,
+        "completed": false,
+        "hash": "a5cd27089f03c916fb28fbc084f78d11ca3b65bc6ff673e9fff0a878ea75953e"
+      },
+      "with": {
+        "won": 2,
+        "gestures": 114,
+        "completed": false,
+        "hash": "2b99c84e645b86c2193d16c2da064473a7704c57841d42336efa3921d41d60ef"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "R11L",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 8,
+        "completed": false,
+        "hash": "e053682ece4bce6c711c2cb1f2f4194c2b588dcf4ed9344a410f3597ead9fc40"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 8,
+        "completed": false,
+        "hash": "a06ac8b197269a52e850546ccae45bfdffc1d5b60e711cf12679bb62be2ccf3c"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "RE86",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 32,
+        "completed": false,
+        "hash": "f7da40dc6303b0808afc50a1ab1cefa782cabad44dcda68662430ca675ce155b"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 32,
+        "completed": false,
+        "hash": "41e0155f8829ab8705c221c06e6bd9f0cc5aad1837cb27930c88c4b2751366df"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "S5I5",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 18,
+        "completed": false,
+        "hash": "a2fe959383ade1e122a0e1948373b6feabcc187e900b5b6dc4e1a2ee792765a8"
+      },
+      "with": {
+        "won": 1,
+        "gestures": 64,
+        "completed": false,
+        "hash": "8add3d580f050e2a98d04667002a1cb3f0b833bdd36d2b60c745a3d56fd90118"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "SB26",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 8,
+      "without": {
+        "won": 8,
+        "gestures": 133,
+        "completed": true,
+        "hash": "7a8e722c14f7ab8dc358b5034b2db2f78884e27568222be5cacacdf210070319"
+      },
+      "with": {
+        "won": 8,
+        "gestures": 124,
+        "completed": true,
+        "hash": "199f08cf03ebadf9cb052b0098ed6b6728b3ffd8399108e9bb8b5c7259e6d14e"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "SC25",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 22,
+        "completed": false,
+        "hash": "4efdc152fccd884a823b8b4c3cff64633a13ace34f96ac7b74c646e22a887e0c"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 22,
+        "completed": false,
+        "hash": "f2e2a4d673a6509f84b98f2db923b7b04c588416d37c362efeaa7a1f7d315c9f"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "SK48",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 24,
+        "completed": false,
+        "hash": "12b923fe71d28860dad1358dc2da05a22dd908cefcabbf012c756066fbcbe0ab"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 24,
+        "completed": false,
+        "hash": "de49dd6b87bafd5120ee8405f2abfc7cfd604c01241a82c68fb31ad7fc93a6ba"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "SP80",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "55240cedd0166598bb79e9a897259f35e76358c6f8fec990717cfb78568fb5ce"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "55240cedd0166598bb79e9a897259f35e76358c6f8fec990717cfb78568fb5ce"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "SU15",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 9,
+      "without": {
+        "won": 0,
+        "gestures": 12,
+        "completed": false,
+        "hash": "62116c69e85ced603c18e37b6db15a4a8197535c4a50e63f5a0c834015e55859"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 12,
+        "completed": false,
+        "hash": "020d53e2c56afcb228244af6250a38c1055607c3172278cf16316833d0e4cc7c"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "TN36",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 7,
+      "without": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "dca44738f485bdea8e5b29575dc65cde4f5f6e5991c6e775e11390ef4c80ff28"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "a9afbcd1e61933de3817c9df923950593effb8ed1fb282bfca6227d7ab91726f"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "TR87",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 6,
+        "gestures": 156,
+        "completed": true,
+        "hash": "8d84deb67ce2283faeb0f03563dd8e8881e07bbde2ea0a21728e20f8dd0d998c"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 154,
+        "completed": true,
+        "hash": "250cf6844b843502451ba52d76c22fc133af89fbd37272a64742465ad6dfb2fe"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "TU93",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 9,
+      "without": {
+        "won": 0,
+        "gestures": 36,
+        "completed": false,
+        "hash": "8146c1a547b6e57b3d894428b2c041a5fb33760f56eea66adb558d4dda0c6a54"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 36,
+        "completed": false,
+        "hash": "dadba97464f7c255ff4581b05bc44311a2b1b7355e57a3bf3978337ea0c42359"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official",
+      "mentorKin": true
+    },
+    {
+      "code": "VC33",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 7,
+      "without": {
+        "won": 2,
+        "gestures": 49,
+        "completed": false,
+        "hash": "700eabd3f44995a6f07f9242e7f123cccd5b76a129eaa499b0b9a2eeaab82fc9"
+      },
+      "with": {
+        "won": 3,
+        "gestures": 74,
+        "completed": false,
+        "hash": "70c63d898de83dcf68732e67a1a3a56a4ec5f282d26066d6cf700d368018c979"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official"
+    },
+    {
+      "code": "WA30",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 9,
+      "without": {
+        "won": 0,
+        "gestures": 32,
+        "completed": false,
+        "hash": "50e1db4dbfca067711d58467be2736b8cfa4b70afd880e9071aaa6ac543f740b"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 32,
+        "completed": false,
+        "hash": "2a776fa5511352c856b4d5384b6fae4ccf5c69147fefae4b3a98c66a02cb38c7"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "official",
+      "mentorKin": true
+    },
+    {
+      "code": "SKBN",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "31b6950e16971b86204dd1ab85566a794dce2b8f48986d6851cbd08b97dfb422"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 114,
+        "completed": true,
+        "hash": "d3529146e54a2aee44c4e32724e6dc279ea4fe1ddae22d8c9d0e8205519d664d"
+      },
+      "described": true,
+      "kinship": 5,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "CLRS",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "78f8bf12ce0acbaaf3605ce2df0232aea63ae394ce753b568db7b98cb17d5683"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "22b55873ad42c55ef59f64b3eb17743a9e3e72057b7294302371576c437eb018"
+      },
+      "described": true,
+      "kinship": 30,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "SWCH",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 30,
+        "completed": false,
+        "hash": "845c4a1654e4005f8e42084b32ecee12085b09e94bb51a602e32308344564704"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 30,
+        "completed": false,
+        "hash": "b8d2d6197cff2a2e6b44ed1779bbf10536b6d02283a1983a7562a37727fd5113"
+      },
+      "described": true,
+      "kinship": 72,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "STCK",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 8,
+        "completed": false,
+        "hash": "ab4ac6c5d37225b3953ca1830f921b9c85f96e3634319f531b872b77782ae523"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 8,
+        "completed": false,
+        "hash": "ab38f9ae3d7ea81a6a3b0317a8fcb62f099ca7fbce959320241b49778aed5560"
+      },
+      "described": true,
+      "kinship": 27,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "HANO",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 4,
+      "without": {
+        "won": 4,
+        "gestures": 60,
+        "completed": true,
+        "hash": "19cd0bdd88ce13a428f918facfac1703f406766466ea6a55b38476fda4039f43"
+      },
+      "with": {
+        "won": 4,
+        "gestures": 60,
+        "completed": true,
+        "hash": "46184f0b111b0cdf9dbb866e67eeabb45cdd5fdf52e52df4447ca366d84da40c"
+      },
+      "described": true,
+      "kinship": 3,
+      "group": "custom"
+    },
+    {
+      "code": "SEQN",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 1,
+        "gestures": 86,
+        "completed": false,
+        "hash": "c3dda8e78f2af6bcf66e652874d4fe8520d96c6aa151c2e418884cab6080c009"
+      },
+      "with": {
+        "won": 1,
+        "gestures": 86,
+        "completed": false,
+        "hash": "c5e7eb1272521e4017ad20c511c37b9082d75b6754bc8a6029bd935db60d4707"
+      },
+      "described": true,
+      "kinship": 38,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "MIND",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "3d20c9840d23f101a20a320f2682d3c732ddb6a36989665e1d51dc12caf7f163"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "52efaa6fc7568787207931efd9e53419386f0ac09c746583d7cf29d4645bbca8"
+      },
+      "described": true,
+      "kinship": 62,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "MEMO",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 15,
+        "completed": false,
+        "hash": "24d9122c1ca9dffeb3bbb1c6d1aa4ac81cdc25d2fb11f94ff1fe74fec334cdcf"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 15,
+        "completed": false,
+        "hash": "27803c216e9436e7a051d8a1abbc1ba29f72fbca7c6377882f3aa588de4d8c04"
+      },
+      "described": true,
+      "kinship": 77,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "REGN",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 3,
+        "gestures": 29,
+        "completed": false,
+        "hash": "742495b9950b11a228f0f844da84203cd0eef7321f5c8198a6e07a239741e195"
+      },
+      "with": {
+        "won": 4,
+        "gestures": 39,
+        "completed": false,
+        "hash": "630aa37f3b21edd37a0939d7cbdc2ccb4b2eb1d1d3bfd40b0862d4e75cd512a0"
+      },
+      "described": true,
+      "kinship": 28,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "CONN",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "4e364a07538b3d620c24464893e59c7cbf1c998c70941a285d7792d6de08c572"
+      },
+      "with": {
+        "won": 3,
+        "gestures": 254,
+        "completed": false,
+        "hash": "420943a2e490f6ed4d9c487e3030983362e3b20f644eaab29164b4e14c92fe99"
+      },
+      "described": true,
+      "kinship": 61,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "DNOI",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 6,
+        "gestures": 59,
+        "completed": true,
+        "hash": "ae106891e5fd3bac23333cb7ab4ba5f59c21eb8d29e9ce7275089b4ba71f921c"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 59,
+        "completed": true,
+        "hash": "ae106891e5fd3bac23333cb7ab4ba5f59c21eb8d29e9ce7275089b4ba71f921c"
+      },
+      "described": true,
+      "kinship": 58,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "SYME",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 6,
+        "gestures": 78,
+        "completed": true,
+        "hash": "857990a7a27a1af00783d2759b1d1412f38f3ffc87c24016905d1b584d0d1f21"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 78,
+        "completed": true,
+        "hash": "857990a7a27a1af00783d2759b1d1412f38f3ffc87c24016905d1b584d0d1f21"
+      },
+      "described": true,
+      "kinship": 59,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "GORI",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 1,
+        "gestures": 13,
+        "completed": false,
+        "hash": "9b9c321730aafa202485f14afb2f5a94738089a182a20abc98eccbd0761f48c5"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 7,
+        "completed": false,
+        "hash": "a21408f9ce4fa245dbb35d8d13879162585faa041d1f469fed6f82745980f414"
+      },
+      "described": true,
+      "kinship": 32,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "KEYD",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 41,
+        "completed": false,
+        "hash": "638a4b30262ad9f5e8446514c731e7c83522f16ca2fcab2b3b2052383b408df7"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 41,
+        "completed": false,
+        "hash": "e0ee957a9b9381f6c5ba7b59283f486e17f84491f9ece2f56405a9bb82533a2a"
+      },
+      "described": true,
+      "kinship": 69,
+      "group": "custom"
+    },
+    {
+      "code": "LOGI",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 2,
+        "gestures": 169,
+        "completed": false,
+        "hash": "8cce74fb6a36e2a7234f47b9d54ed0c832de51838c4589322069bd6d466fe39c"
+      },
+      "with": {
+        "won": 2,
+        "gestures": 162,
+        "completed": false,
+        "hash": "41d2b519e83a16cd9e597afa425ce282bfe0608bdf930f7a2f91f71971f772a0"
+      },
+      "described": true,
+      "kinship": 70,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "PORT",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 6,
+        "gestures": 117,
+        "completed": true,
+        "hash": "5afe4d1c8618c8601d4f5d2941ec282d57aeb551e932e02b0384734feebc885d"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 114,
+        "completed": true,
+        "hash": "5e06d9315b2be0dc902c6ab6139b467b14610895444598f9828a046c73560209"
+      },
+      "described": true,
+      "kinship": 13,
+      "group": "custom"
+    },
+    {
+      "code": "FOGW",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 23,
+        "completed": false,
+        "hash": "ef55fef5cbfdb9966b998f26d64d02f7af3d2c1e8bd0de7d5aab9bc2617e45f6"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 23,
+        "completed": false,
+        "hash": "583afbabaffab0fa7c088c67dccfad5664e09084556d661c2e472208ae9b3f9f"
+      },
+      "described": true,
+      "kinship": 74,
+      "group": "custom"
+    },
+    {
+      "code": "LIFE",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "0cfb637739110109916a8360a1d80ad3ff5aac223fcc84f9165f615ac3c67e3b"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "1b73ee973abd691a77b31aa8a642ea805c31bf97a121ad0f61f9253b0467dad7"
+      },
+      "described": true,
+      "kinship": 9,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "VALV",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 15,
+        "completed": false,
+        "hash": "35e53887b077b48b268a2bf68e59937b3602cf7ee45bd6f17a060ed5ed4b306d"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 15,
+        "completed": false,
+        "hash": "2a50a4fb22c2f3a2271af62680afebea1a17716f371b76550f846a3d833b36c4"
+      },
+      "described": true,
+      "kinship": 67,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "SIGN",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 20,
+        "completed": false,
+        "hash": "52afd1e4ed521bab394a89984e56cddd450ab39a925a522f779aea06e16334a0"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 20,
+        "completed": false,
+        "hash": "dea4c93eaf7ea5a412c0ca53d40d8ce42994bee9d62c2221a57e0dc5248b4771"
+      },
+      "described": true,
+      "kinship": 31,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "CASC",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 11,
+        "completed": false,
+        "hash": "9f57268cb4a96ca78187fe89fbbcb2814ac83e3145f60de70d19f51f255acf8d"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 11,
+        "completed": false,
+        "hash": "517e984c35d32980b8b694bfceb3e85c63708b84896e2c1f21665d9bd15caad7"
+      },
+      "described": true,
+      "kinship": 4,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "CRAF",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "ecab207807fb9cb2feed9047b9396be88b53d5deb87445b6bba1a4533d406dd8"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "2ec01b5ea63c721b2905a9ba1d0c372afb7a0ae20b88edccafd4fbd85ba0b086"
+      },
+      "described": true,
+      "kinship": 40,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "ESCT",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 21,
+        "completed": false,
+        "hash": "d8965c1dc8666db1fff68b95b99186efeb41fc52705fd5967e049e60184e5297"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 21,
+        "completed": false,
+        "hash": "fc31491b694ad56baf5d633cbc4586febb77804ed962b098678cde51a89ea626"
+      },
+      "described": true,
+      "kinship": 79,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "LS19",
+      "demonstrated": true,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 8,
+      "without": {
+        "won": 7,
+        "gestures": 349,
+        "completed": false,
+        "hash": "74ec4d23a99397a9f110ee4a0093efb906ed6df08c7aff3866edf88cd9482581"
+      },
+      "with": {
+        "won": 8,
+        "gestures": 342,
+        "completed": true,
+        "hash": "fc094fa52da8727a4f87b643d29b15a556c72f5962a729cbd01444687dbd4e45"
+      },
+      "described": true,
+      "kinship": 66,
+      "group": "custom"
+    },
+    {
+      "code": "FITE",
+      "demonstrated": false,
+      "fold": 0,
+      "eligible": 22,
+      "levels": 6,
+      "without": {
+        "won": 5,
+        "gestures": 93,
+        "completed": false,
+        "hash": "7b47a27fc9241a7bfdc3fba86e654b4f94c2ef7350631c269984e50c33d1b3ef"
+      },
+      "with": {
+        "won": 4,
+        "gestures": 97,
+        "completed": false,
+        "hash": "6b55b394127532097cb2d372eda89a03a5601bf07e318bee64a4ad8dd936f261"
+      },
+      "described": true,
+      "kinship": 14,
+      "group": "custom",
+      "mentorKin": false
+    },
+    {
+      "code": "AS66",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 9,
+      "without": {
+        "won": 2,
+        "gestures": 133,
+        "completed": false,
+        "hash": "84c67603b64e4248d8edd88fba5f54f91748671e3b89f2cfe27c619e3d803e83"
+      },
+      "with": {
+        "won": 4,
+        "gestures": 142,
+        "completed": false,
+        "hash": "d5681679b89970323d4b9cf8fbf1cf4ce2404d145439b75e2d3a9a9ceb40f425"
+      },
+      "described": true,
+      "kinship": 15,
+      "group": "custom_2"
+    },
+    {
+      "code": "GARE",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "fe37da4bf56f36e7d9e4c5a1469fbb8e088a826a6219ac40acf490dbe4831d79"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "25a2b8a59ef92f47bfc836c88e4a4e7f5fa414da334e3c07621eefbeaf45c9fb"
+      },
+      "described": true,
+      "kinship": 18,
+      "group": "custom_2"
+    },
+    {
+      "code": "COLM",
+      "demonstrated": false,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 22,
+        "completed": false,
+        "hash": "5895c7a9b490a2fd4c02713c587ddaa7732380e0a33542f9d36bd4a2e868b8d5"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 22,
+        "completed": false,
+        "hash": "179bd3b5574c9cb668cc8ac3e358ae8ca02b51b194584cf2d2d4447fdaf51f46"
+      },
+      "described": true,
+      "kinship": 8,
+      "group": "custom_2",
+      "mentorKin": false
+    },
+    {
+      "code": "GABA",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 40,
+        "completed": false,
+        "hash": "baacf922b86ee669e68eb721165da38fe37d5baa69386d5a76ac87e8eaa05cc7"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 57,
+        "completed": false,
+        "hash": "584676088f9244885264f3eb02b1c66c88bd0e73699ebe97129a5a6c5190fed5"
+      },
+      "described": true,
+      "kinship": 12,
+      "group": "custom_2"
+    },
+    {
+      "code": "FUIT",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 58,
+        "completed": false,
+        "hash": "197e585e5b7187ebe3f83fd9507142982fbfaa667454ae22e6c9a89d912c58fb"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 58,
+        "completed": false,
+        "hash": "104f56dfa1d06223f44d67b5a319d61aefbc79bdb13d7710e5ffe83aa3ed6e0f"
+      },
+      "described": true,
+      "kinship": 11,
+      "group": "custom_2"
+    },
+    {
+      "code": "ETAG",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "ad1525eb2af24ca62f72994261ebaa6b468d274d54aeaa79bc22240e9034c9d5"
+      },
+      "with": {
+        "won": 1,
+        "gestures": 140,
+        "completed": false,
+        "hash": "883a06ff02b1fe94445c27195fb5498951a6a2dfc81f9edb91f002eedc51a6f6"
+      },
+      "described": true,
+      "kinship": 21,
+      "group": "custom_2"
+    },
+    {
+      "code": "TICT",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 2,
+        "gestures": 94,
+        "completed": false,
+        "hash": "158498ced85f5d4bbccf7a47437d504af6301cb804396bc87c5aea00941dcb7f"
+      },
+      "with": {
+        "won": 2,
+        "gestures": 118,
+        "completed": false,
+        "hash": "5680b9b9012cb3e7f37cd9c645e9ac99cbc20e23c3674417be568cfc4da955fa"
+      },
+      "described": true,
+      "kinship": 73,
+      "group": "custom_2"
+    },
+    {
+      "code": "GLOB",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "b32ab39d81bfc2d91e98a0877556ba1a8c5edd583ace32cc0a55d56d45ff7172"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 263,
+        "completed": true,
+        "hash": "c6a95a6ac455ce2c18d56e6a066ab06e17b5185692bd8816876a1cc9d07c4a4f"
+      },
+      "described": true,
+      "kinship": 37,
+      "group": "custom_2"
+    },
+    {
+      "code": "KATA",
+      "demonstrated": false,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "09267d828c4d33f559c157e9bbd3e1deee66be04496e15fd61217a8af6b955df"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "41a4e3b8696781b63d0cf215d1d28153ba38d795242ea286b6e8e27d1b8e51c3"
+      },
+      "described": true,
+      "kinship": 1,
+      "group": "custom_2",
+      "mentorKin": false
+    },
+    {
+      "code": "HOLE",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 6,
+        "gestures": 70,
+        "completed": true,
+        "hash": "fb1a390e88158dec05595e3da2e834c2fc8f3cfa89d39c1792b3e12442d91cc3"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 70,
+        "completed": true,
+        "hash": "fb1a390e88158dec05595e3da2e834c2fc8f3cfa89d39c1792b3e12442d91cc3"
+      },
+      "described": true,
+      "kinship": 34,
+      "group": "custom_2"
+    },
+    {
+      "code": "GRAV",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 16,
+        "completed": false,
+        "hash": "bdb9393aea25f4757ada4d1a575eae2876a6bbf37fa581157d77228fdcff4626"
+      },
+      "with": {
+        "won": 2,
+        "gestures": 30,
+        "completed": false,
+        "hash": "bf6f43e2ed22c427aae0c99a093a0234bb1694067eda8bd9fb756f849338fa0f"
+      },
+      "described": true,
+      "kinship": 56,
+      "group": "custom_2"
+    },
+    {
+      "code": "VOIS",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 19,
+        "completed": false,
+        "hash": "e527cf7dd778b91b5058116672f078369a7de5037b5c62f9a71030f5f6c60764"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 19,
+        "completed": false,
+        "hash": "6e78f2a375836d2236291982fbdbff1a9477c76d50545baaf98f94443fb0c674"
+      },
+      "described": true,
+      "kinship": 20,
+      "group": "custom_2"
+    },
+    {
+      "code": "POLA",
+      "demonstrated": false,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 1,
+        "gestures": 15,
+        "completed": false,
+        "hash": "7e8f93b7c34397a98e80dae930220bdc092aacb095c3f8253e5e69fae4f3cd4b"
+      },
+      "with": {
+        "won": 1,
+        "gestures": 13,
+        "completed": false,
+        "hash": "c7586cc78bf15877886ab2592655d784a63d83e9227b5295f9d23f205b4c51db"
+      },
+      "described": true,
+      "kinship": 43,
+      "group": "custom_2",
+      "mentorKin": false
+    },
+    {
+      "code": "ELAS",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 7,
+        "completed": false,
+        "hash": "4dbe5b5baf373d7d4d31d1d2937266ac5cef07b2875e658e79bc1b441d335940"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 7,
+        "completed": false,
+        "hash": "14282b17adfd94be93a94701a536b50b752e4f09e241b003300459e419d484dc"
+      },
+      "described": true,
+      "kinship": 76,
+      "group": "custom_2"
+    },
+    {
+      "code": "TRIA",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 1,
+        "gestures": 30,
+        "completed": false,
+        "hash": "fd1b24a7fa43d73d8f6d586be7f28313a6a91afaaad7784a00575f7da1b7233e"
+      },
+      "with": {
+        "won": 1,
+        "gestures": 31,
+        "completed": false,
+        "hash": "1ec641f14079d7f1528728bebce2b6ae8db6a611163a2a744c4a6270b4b4a9e0"
+      },
+      "described": true,
+      "kinship": 65,
+      "group": "custom_2"
+    },
+    {
+      "code": "SERI",
+      "demonstrated": false,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 6,
+        "gestures": 25,
+        "completed": true,
+        "hash": "16ed65f3a4707bacdf88fd9970460fc6f37b0eb3934d9ca6bae1629d3cacb4ca"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 25,
+        "completed": true,
+        "hash": "16ed65f3a4707bacdf88fd9970460fc6f37b0eb3934d9ca6bae1629d3cacb4ca"
+      },
+      "described": true,
+      "kinship": 44,
+      "group": "custom_2",
+      "mentorKin": false
+    },
+    {
+      "code": "COMB",
+      "demonstrated": false,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 1,
+        "gestures": 21,
+        "completed": false,
+        "hash": "3da83217805371a5d018c606bf6d5536548028765536cc0f29e1d93513ca8d58"
+      },
+      "with": {
+        "won": 1,
+        "gestures": 22,
+        "completed": false,
+        "hash": "ea65658a6620ec5e884dba9920c18a0531c39792ecdf86352849e6a41a7b36de"
+      },
+      "described": true,
+      "kinship": 64,
+      "group": "custom_2",
+      "mentorKin": false
+    },
+    {
+      "code": "ISOS",
+      "demonstrated": false,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 8,
+        "completed": false,
+        "hash": "3b631b552aa218e7ce8ccb85161c85492f3218ec8fac485f96d84bb97000fa2e"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 8,
+        "completed": false,
+        "hash": "333724348e72d577ddaa40344985491c6fe81b121b10ed16c353e1530b24c023"
+      },
+      "described": true,
+      "kinship": 41,
+      "group": "custom_2",
+      "mentorKin": false
+    },
+    {
+      "code": "SELE",
+      "demonstrated": false,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "ee00e899f33b4f38ea8f52514a53f8105f80b72417109e1e17c0613b065dc775"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 30,
+        "completed": false,
+        "hash": "20379596d3ed4f938603dde386c207ef16bd5a1984d3b2cb58043d313fdd8825"
+      },
+      "described": true,
+      "kinship": 78,
+      "group": "custom_2",
+      "mentorKin": false
+    },
+    {
+      "code": "REWI",
+      "demonstrated": false,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "2971bbbf43553192b98c8cbe8e7c640a26023b1df1391a956c15bb773a3beb75"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "5d50451188711a0bbb345d8043e0c18ec471559c7cc5f1a091c0ce6c82cfbfec"
+      },
+      "described": true,
+      "kinship": 17,
+      "group": "custom_2",
+      "mentorKin": false
+    },
+    {
+      "code": "LKEY",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "7fe6bfd16e47a68f9b07747f34352434530f979b507e32ba1e83eda7e5988463"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 13,
+        "completed": false,
+        "hash": "766ee281ee963f33e9212b08bcdb9b93d36a71b3dc32aa21becc608038842136"
+      },
+      "described": true,
+      "kinship": 52,
+      "group": "custom_2"
+    },
+    {
+      "code": "TEQU",
+      "demonstrated": false,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "83725adaa5a050784a0daa3cb2730929a29466f22a0210938ef2a912e6374338"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "6c39c45b9cfa317e4f543628f562863359cd321fc81fc5bda8a7c647d247da2b"
+      },
+      "described": true,
+      "kinship": 60,
+      "group": "custom_2",
+      "mentorKin": false
+    },
+    {
+      "code": "GMAP",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 10,
+        "completed": false,
+        "hash": "7574f76908db18512b3005ce64ddfa33d426ce713c31227f47718722de2e6670"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 10,
+        "completed": false,
+        "hash": "dedf8055bf8f650ed124cb879ec5e2f06f3c388ed3a9559b892b646a8b228729"
+      },
+      "described": true,
+      "kinship": 54,
+      "group": "custom_2"
+    },
+    {
+      "code": "CGWL",
+      "demonstrated": false,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 20,
+        "completed": false,
+        "hash": "38f8a794465843469f6f8d83f455e7ee1346eb985e7c7e175b080eeb453b94f1"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 20,
+        "completed": false,
+        "hash": "fb06b39bb199f2d13518025a8d717b729ac612cdc8a445b2b94d79139c5c387a"
+      },
+      "described": true,
+      "kinship": 49,
+      "group": "custom_2",
+      "mentorKin": false
+    },
+    {
+      "code": "WEAV",
+      "demonstrated": true,
+      "fold": 1,
+      "eligible": 35,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 33,
+        "completed": false,
+        "hash": "31fc129371410d197c5feee3fa3302170219cef164d7422109f35fdb23d9d4ce"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 33,
+        "completed": false,
+        "hash": "a26ed1664ab6697a0ec88d860fa77993e5bc1a70c09d1959de74da3e23ca91cb"
+      },
+      "described": true,
+      "kinship": 71,
+      "group": "custom_2"
+    },
+    {
+      "code": "GRIL",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 10,
+        "completed": false,
+        "hash": "c64e1a0a41c1a0c09db17608f40078290c0d56f31b6b89c41eba30c7bcb01920"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 10,
+        "completed": false,
+        "hash": "df0e32a6456e16f0c10c9b673a9b53814b522f232f82f75cac9478a3afdf1beb"
+      },
+      "described": true,
+      "kinship": 57,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "DICO",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "3bb2c9cf476b50584b20d898258d73e172288520c2ef6f82b0da3b58c409197d"
+      },
+      "with": {
+        "won": 2,
+        "gestures": 93,
+        "completed": false,
+        "hash": "6c87462cc9441cf8229472d8fea6e837c345744da8d7f002926d6b6fc7f1252b"
+      },
+      "described": true,
+      "kinship": 23,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "EVAS",
+      "demonstrated": true,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 33,
+        "completed": false,
+        "hash": "96ce75c89b50f99ee41d20313148cbf08c7643a55e1ced95f3e79ee823554b5d"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 25,
+        "completed": false,
+        "hash": "d2cc96ccb23415f717b31f2cecbb57e60652c152718614b05f9bb0e9a1d0b1fa"
+      },
+      "described": true,
+      "kinship": 16,
+      "group": "custom_3"
+    },
+    {
+      "code": "KLOT",
+      "demonstrated": true,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 19,
+        "completed": false,
+        "hash": "d46233876513d4fb4e64bf79508d70b6abf6fa2c01fc7b9e91d42cd0c53bab18"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 19,
+        "completed": false,
+        "hash": "f532fca8a34eacdc8d602d58eeb90e106423dfc96faca1a6486b04274238224b"
+      },
+      "described": true,
+      "kinship": 46,
+      "group": "custom_3"
+    },
+    {
+      "code": "UPST",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 36,
+        "completed": false,
+        "hash": "9930e2f74138fe55b2d425d0a8f6b9b75f4f18b7b0bc8d992e39703304110f28"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 36,
+        "completed": false,
+        "hash": "cfe76b1ee1331dffce5b951f002d14d10509c30b6ecef3984e99ce7da063ffce"
+      },
+      "described": true,
+      "kinship": 47,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "THER",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "838c0ea980a73c681f36eb5fe46e8e580a9c7c7585d21859f8f8b803e1848b65"
+      },
+      "with": {
+        "won": 2,
+        "gestures": 184,
+        "completed": false,
+        "hash": "666d41a41ea5f699a80a180ad0205cc535d8ace8e0576193ad7082f8390fb8be"
+      },
+      "described": true,
+      "kinship": 35,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "ZIPP",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 73,
+        "completed": false,
+        "hash": "685b37d1196293a865837212e9188d09cfd9c334aab579d12e72163a98ca276c"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "8e5315296f63ae5c9d2d7b32f4c9a099b1325270a27086f215ecb74cb132b07c"
+      },
+      "described": true,
+      "kinship": 25,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "AMZE",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "492b827ea52fb51e40ad66153276aea380f35a810335eea3e81def9a48660565"
+      },
+      "with": {
+        "won": 1,
+        "gestures": 130,
+        "completed": false,
+        "hash": "9464020eaa13ec790a9a5327972b8d6d67f2d20e5c9a099dff70e2bfc5f3c216"
+      },
+      "described": true,
+      "kinship": 75,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "PIPE",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "bdfd8731834e90239ffcbfa741ee4ffc81adc646714885d1bc9acbf65229bdb0"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "1b691b58c063b9be5d8dfe3d227b11d1dc24ab05527ab5161a69eaa888a83d28"
+      },
+      "described": true,
+      "kinship": 45,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "GIGO",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 11,
+        "completed": false,
+        "hash": "93b49e4fc38ac112f3c40bc748394b9f86285d9c5a72676bb94a91fbe432b5b2"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 11,
+        "completed": false,
+        "hash": "3ea5fa68556435b121b2b30ebe8d16e174fa0bce07989a6484b612f2ad8d9a00"
+      },
+      "described": true,
+      "kinship": 50,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "CATL",
+      "demonstrated": true,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 6,
+        "gestures": 48,
+        "completed": true,
+        "hash": "4c37a595081a4e23d1faf8d29d7be8fff58129b5fd2010b136af662f60b688fe"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 48,
+        "completed": true,
+        "hash": "4c37a595081a4e23d1faf8d29d7be8fff58129b5fd2010b136af662f60b688fe"
+      },
+      "described": true,
+      "kinship": 19,
+      "group": "custom_3"
+    },
+    {
+      "code": "PRTL",
+      "demonstrated": true,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 11,
+        "completed": false,
+        "hash": "c83f8588545806e641c3e478255178ceef2b667b70091900b22dcfc047568f81"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 11,
+        "completed": false,
+        "hash": "a7db84ad01b2c5c1b5fba4f973e9a3d184847b5992fb817a05185606613b4d5d"
+      },
+      "described": true,
+      "kinship": 51,
+      "group": "custom_3"
+    },
+    {
+      "code": "MOTO",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "d09b5956e04884e88ff8d34e4ebaea7ae5ad058753e164d30dacff33a498ca34"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "27b779b3c5d9a321d1f3966fb13a95d452756c191017b6e4531b93dc034838ab"
+      },
+      "described": true,
+      "kinship": 0,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "ONDE",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 3,
+        "gestures": 190,
+        "completed": false,
+        "hash": "cafa4a1ac77a6710ba16654b53804af2c974b31fd51f0f0e358d8b8fdef38634"
+      },
+      "with": {
+        "won": 1,
+        "gestures": 87,
+        "completed": false,
+        "hash": "b60139b4a704a8617fb223a73e3a687c9cbc09f17da9f6b4a5d09a11e93c71ce"
+      },
+      "described": true,
+      "kinship": 26,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "SNAR",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 21,
+        "completed": false,
+        "hash": "c222b03fd7cd87c235ff759f4b01291375a9476f35e7a422a634578997104c69"
+      },
+      "with": {
+        "won": 1,
+        "gestures": 45,
+        "completed": false,
+        "hash": "8d52e8506e1f22aa937762b9c3c37c83ca2fb3a97f7ef4416107692bb505828d"
+      },
+      "described": true,
+      "kinship": 63,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "TRCP",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "90cbac612c0092d94bc25aac6917934d2b2c1e88e6d61bf6b4b0b655de4bffea"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "70ac9d28a6f455c760cfa2a7e6188a6050c05839ea7b5d1e6515ae6cf3925caf"
+      },
+      "described": true,
+      "kinship": 29,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "SPOR",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 23,
+        "completed": false,
+        "hash": "5acd18de5e6c7947cd317b6aaafdb4dee5a036fde1f8491242b17ecb8eb4e4b3"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 23,
+        "completed": false,
+        "hash": "748dbd9111701ee95ff32705bbd0f31c97cff505575f49c20d809eecd2958603"
+      },
+      "described": true,
+      "kinship": 33,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "CWSE",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "694f5199afcec06bad981e872800efa8d1d398d211036d002dd983489029b965"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "e086efc3d1944d4781189b0c9c091281da6369bedd0ba4fb424da82e0a3c099e"
+      },
+      "described": true,
+      "kinship": 53,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "CAVA",
+      "demonstrated": true,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 6,
+        "gestures": 84,
+        "completed": true,
+        "hash": "347ba4afa7f76b3782ad14af5aaccdc3c763812e260695a420b3a26b1ebe9a87"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 84,
+        "completed": true,
+        "hash": "347ba4afa7f76b3782ad14af5aaccdc3c763812e260695a420b3a26b1ebe9a87"
+      },
+      "described": true,
+      "kinship": 39,
+      "group": "custom_3"
+    },
+    {
+      "code": "SMLP",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 8,
+        "completed": false,
+        "hash": "c9fbf236a7cb93ceb0262fafa80c40e926d662b85b3f484ba9d28bb83924abdc"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 8,
+        "completed": false,
+        "hash": "531ad10a0ff45846bc11172f3073d3133d488d5d6cf7dec4e5e6e38a8fcd52da"
+      },
+      "described": true,
+      "kinship": 2,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "DAME",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 12,
+        "completed": false,
+        "hash": "51ea66f19359ffd3adab6c36069bcce5ed41c4b616136f6e0c79756c786a0909"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 12,
+        "completed": false,
+        "hash": "ee5f82bfe4d0b44d02b422eb09467d599cd0daf0c1cb5f7f2f2f76d4e27a063d"
+      },
+      "described": true,
+      "kinship": 55,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "HPDL",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "65b6eb01e080907ca1e6ef396b7907ae7a6199224f3ec578c0868d968433429c"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "772efae97d4f8731c504b07833e29004b2ccda27f2cb6969b9157b0e240f9803"
+      },
+      "described": true,
+      "kinship": 36,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "CATR",
+      "demonstrated": true,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 1,
+        "gestures": 115,
+        "completed": false,
+        "hash": "41ae8155f6433b07cb5acb19c8d016c3b370afcdf33a4087abcacb0ce09cfd61"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "d9d8223d1bd75653f9064aaaca94f5afbec9f3a1e439c6098728c5a8f12b1063"
+      },
+      "described": true,
+      "kinship": 24,
+      "group": "custom_3"
+    },
+    {
+      "code": "RECR",
+      "demonstrated": false,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 1,
+        "gestures": 136,
+        "completed": false,
+        "hash": "dd6af97438f1a3aca8e63cb702c56f320c11d2811d98d6552ea421bad73ba7e7"
+      },
+      "with": {
+        "won": 2,
+        "gestures": 207,
+        "completed": false,
+        "hash": "0a9b937a9e1a23c1b4201612f63a4ce87efdbdc6b61a7dd35f4681cb376911a0"
+      },
+      "described": true,
+      "kinship": 48,
+      "group": "custom_3",
+      "mentorKin": false
+    },
+    {
+      "code": "RSWP",
+      "demonstrated": true,
+      "fold": 2,
+      "eligible": 43,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 8,
+        "completed": false,
+        "hash": "039420de5f4f9eac9d4ea89ea8afb3c7f24004edde943b59775c99cbe2b5ed80"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 8,
+        "completed": false,
+        "hash": "c4b1dfbf23336b63c547168d4a2a5060b33b6d8eea6d3bbfbd0b07a6b5d37cd7"
+      },
+      "described": true,
+      "kinship": 6,
+      "group": "custom_3"
+    },
+    {
+      "code": "SS01",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 44,
+        "completed": false,
+        "hash": "160281174d36847d66ccde4304df8fd6bda71f2e0bb22890f33a04ea1034c35d"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 44,
+        "completed": false,
+        "hash": "2f034ab2c2ad7833c11b58f8e997f8052d821ba1a4385f306f590587d2ca4ded"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS02",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 1,
+        "gestures": 59,
+        "completed": false,
+        "hash": "3857eac2802e2e85e24d7c87f30da40af08344687ff9393ebaf521e0cc2ba247"
+      },
+      "with": {
+        "won": 8,
+        "gestures": 450,
+        "completed": true,
+        "hash": "c5ab0e79fec640f57783ef22e6b12bf81ade0df645f724948dfb3bda2a4100c3"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS03",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 1,
+        "gestures": 75,
+        "completed": false,
+        "hash": "aa4e4228ae304cec38b7aca9e0ad6572851d6e6ed948d21d1df875e73854243a"
+      },
+      "with": {
+        "won": 1,
+        "gestures": 75,
+        "completed": false,
+        "hash": "5647d2388658981aa6d273c70c3911c2550caa1418d7f2308a41a61e609907c7"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS04",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 62,
+        "completed": false,
+        "hash": "297e6c5f04272b641bb76dc3e52bf847da1f84e4e4d62762d691ffc96d0d944c"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 62,
+        "completed": false,
+        "hash": "db848dfc091bca9704be88d324ae7b63f1ff9dea7f4f96d4f253027fdb11ce81"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS05",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 44,
+        "completed": false,
+        "hash": "d77f5e0cbc72ee1028610faa7994141aabf20296406f8d532ff27413a9ec3a2f"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 44,
+        "completed": false,
+        "hash": "fee3e9e58d23ed74b44504c3daa00c4866c42536917cee5eb0177becc3357e9a"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS06",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 42,
+        "completed": false,
+        "hash": "cf269e5316e583a676fbc2aacfea5fc2ed99fbb461d24072734bff108a85de82"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 42,
+        "completed": false,
+        "hash": "97b069339fa9b455af04c02f32f6f34e4e46431c8209f3495c1d12cc63522f28"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS07",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 71,
+        "completed": false,
+        "hash": "73acc16c055f1f51624363fd8ce246d4c20dcff6a548502f8b066d1fb7bd4533"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 71,
+        "completed": false,
+        "hash": "e44ff19fe4ecd4bf34c6f09234835e1a599ace42d5c1a36edd5a2f7b01d3b6fe"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS08",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 51,
+        "completed": false,
+        "hash": "245680d062e62dda41ce0db2a02cea56f3cd2c04b989eb1c24b4e34d02dc0b9e"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 51,
+        "completed": false,
+        "hash": "6643285e21d53a3fa42c79622368972ae4709b91c2ccbae14c523e42f873d892"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS09",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 184,
+        "completed": false,
+        "hash": "60c1fdfe06f1c23d79c80811e14b864126bee9c17a2f7b0c8c73191a71f19691"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 184,
+        "completed": false,
+        "hash": "6e7de33a9a050b616b38f50cc9c88b62b50f3c51b64b23c08583e383c4ed0b79"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS10",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 160,
+        "completed": false,
+        "hash": "61dab68cd00d82aa0c3648ca26b8a7867c1ab862dc233c0bb3e5887163096b96"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 160,
+        "completed": false,
+        "hash": "0ef2ad1c25e7bedfe59b1eb875e4bd176a0024a30b65e8a08af669e15d18ca02"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS11",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 240,
+        "completed": false,
+        "hash": "dadb3236199673812ff5ab8be6164733cb2085fb15b7f6070add6dc26c4c8310"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 240,
+        "completed": false,
+        "hash": "77d089f797c6d3909ad46a326bae45696daf16df565c8d0798fd589a95eede08"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS12",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "e8e208b727241383cdf7152f34f2e8dc4a806cfedcd53bd6612b316cb66d50dc"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "d019c2c7ecfe8e7ea23c6b05f0e510ab678807d5576260a30b5f6f593db3ff3c"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS13",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "60381639f4ccf19f3b893948725bffac5858983f57fd8df66a60957061d5da3b"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "2702ff5465950b8900e130ed460b01ba53cf77311efd96fe98658c25d4ae5a7f"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS14",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "87287a21604f50603faa6664b36aee083898e1e8f1d0448d9d25f1ec0c0fcb92"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "0cdf4bfe82d7935a9c915a1e8ea5c3c23a2ec7690bf0de9d0b3f0e41a832a8b5"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS15",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "9c53d871fc5f105a9795ce1f0a788b810c501bf8baa70dfdcaff198c65527abf"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "f01c1e9d30efb3d949e4c72fe3dfcaad71b7ad1d3b1ebda0aa862b891bef706a"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS16",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "10ab89e45a148a8d912757519132f0c4aab1023e6dd7db25a868f9b705b4f450"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "b7d5215a342f1b134f435c59896e2a079e33c7c17a919f7292b82433827f6f37"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS17",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "d2930a569ea586b9a2e163021b7ca1f8f6e9e83f23d246c7e205a5337ac4560b"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "e19953a5fd5c35870ff8700868340661b898045fd47f04a7ba9e5dfcf303a036"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS18",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "fd698e6476b46c249119d6d703776a8209ed9df7593c49ff283a200224c7607d"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "baff292c8958b359a86c6648cf8594d1f8fecfc7cf1b8a3d341a1155f8fd58cd"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS19",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "9671e9627e2fe296b44693a7be03d3907ec8d1be6d29f0dc0d666c7baf5cc4d4"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "58def7b148764e67e3c0ff2fc112f0c060cc05cfc10944d351780b7f3d657602"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS20",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "56b9bcfe8c5e36d887aff6732aee2356da21e6e47d4c6512b285a373c036ac00"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "a5d5e62a0ddd80cdfbd883b1e682b7efe5f980a3044c6b4051fdd93c42af6b67"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS21",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "acbda770f7e4d28c53e5d46794fd01ec1b3fd218c8af56266d74854e899779e0"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "f45fca0c22778739fe97cf8bca02fe273979133012b4cd8b556fda78be2703c3"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS22",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "005949bbc3a6c16cb5e485dadf986b4edcab313eba891ae5816e081b5e8a46c9"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "371d96d1efbb7a17d07121190bbe81856ca2a81adaa79c2a14e29a1f68399ba0"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS23",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "66b26c94b3da88d2161c1b874cedd8cd1261442878bd6f842730b7e6aa913fed"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "39419f1eacf676bf466940be996fd97c999c18966a638d4f7a1939f991616ad3"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS24",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "9bcb050b982808d4280c27516ecc1192f4c4b3463c3c5195707c9e5285a8689f"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "66d39c2aa09f6f2ec76980f815bf2ae668420c462760296186854b604b49faf0"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "SS25",
+      "demonstrated": false,
+      "fold": 3,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "b549c0f046871d16dcea7ce8e24a9ede26a0b4e8e69820e9e32107b5b2456f9c"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "de7834da779a6ce39ff51bcfd023a8325ac6e35400aae408aa98b9b291f59ef7"
+      },
+      "described": false,
+      "kinship": 42,
+      "group": "custom_4",
+      "mentorKin": false
+    },
+    {
+      "code": "HDDM",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "79cecf3ff1a73f48e205be4e1c4bec63e4843184587631213227ae6c8e7e3419"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "b3eab1d4afdda485292460b7ef9ae56037d678763645ed596bb098d94d753a15"
+      },
+      "described": false,
+      "kinship": 68,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "DIM6",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "cec41fe96d3f1298c00039af607a05061f05b72f948dd5b48b0027b21e4decfa"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "001fceab221274ead96317ffc4f0856b2f67c0425d928b0cc9ae99afb4d596c5"
+      },
+      "described": false,
+      "kinship": 68,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "DIM5",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "1eb72217388e3930622055c653ec771f698413d64ad1f18feb52565e81bdd663"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "7a2639240c028c671c6bd111bc4764efc957cd5a95e3cdab88e96d7685080e39"
+      },
+      "described": false,
+      "kinship": 68,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "DIM4",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "a116e760c26000647be347f72b9a7787f0f9d914af925cbab35ec33641a3c17a"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "2cc25c51701de6d376bbcbde17714da66cbc02c41063eec204307abbd78c2315"
+      },
+      "described": false,
+      "kinship": 68,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "DIM3",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "bb63bb1cf9d344e89fa7526dd7c1cc1f3921b1fe070108313fe42ee2148a6f44"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "ba4a93c9cbadf71dccbd991f11a2633412ed5166af57755439cb57214b757825"
+      },
+      "described": false,
+      "kinship": 68,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "DIM2",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "79be0f3f50c902fc9ccfbe9f4287d918bd6438575a9f80e1a67a163e3f1d120c"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "4aa1019c732978c2742eb78aae0ee00bc3ca0d564ae97162cf7a3fbe1519f548"
+      },
+      "described": false,
+      "kinship": 68,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "DIMS",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 9,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "8f00259c79258a1ab3e00c9e84912743b802f9671d7dac1caac553732a01cedc"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "cf6bf93eddea3fa10c034d8e9ce3a40c7ac2bb837e925ee0f07860b4a32328a3"
+      },
+      "described": false,
+      "kinship": 68,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "HDL3",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "195d2b6372bf0135454e4b64fb58b21612388131ca6c21cad1711a9f09760c3c"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "1789093421dde38b1df043ee2c8d42245d73eac7bcaa6637217421ee8453ac3f"
+      },
+      "described": false,
+      "kinship": 10,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "HDL2",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "53613aa3bb40cc39dea4053173d973c00475d8d64ac87b743eef1f21c1a7295d"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "2f1e39a567293f291d0033317941ca1bc47002cff545794f9814fc7e2ca44ec5"
+      },
+      "described": false,
+      "kinship": 10,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "HDLE",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 8,
+      "without": {
+        "won": 0,
+        "gestures": 240,
+        "completed": false,
+        "hash": "3195cc973186c0b8556ad155a664b4b83cef999a99714ad81dcc8abb03c8ec12"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 240,
+        "completed": false,
+        "hash": "15fd9225b51a1adde198e062f210c6b32444f51e301017e7ad0d89ab66882888"
+      },
+      "described": false,
+      "kinship": 10,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "RLAI",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 6,
+      "without": {
+        "won": 6,
+        "gestures": 180,
+        "completed": true,
+        "hash": "a2ccd4d3a73a5cbffc3c65f213027717e15e19ef46255c8659862b17cd179cc0"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 29,
+        "completed": true,
+        "hash": "b65abfb5893c4004879f00a09735fa6c01873b88783e0a0ed95ea453f04c390a"
+      },
+      "described": false,
+      "kinship": 22,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "RSRV",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 6,
+      "without": {
+        "won": 6,
+        "gestures": 33,
+        "completed": true,
+        "hash": "0dd6b3b54440f0f36521c528ecbe8cdc535f4d57993ba5a2907fe022484cb8d3"
+      },
+      "with": {
+        "won": 6,
+        "gestures": 44,
+        "completed": true,
+        "hash": "5f1702fd42860a171641045aaaa2064291c0f8052f832d54119f9ac7642910d0"
+      },
+      "described": false,
+      "kinship": 22,
+      "group": "experimental",
+      "mentorKin": false
+    },
+    {
+      "code": "PRSM",
+      "demonstrated": false,
+      "fold": 4,
+      "eligible": 50,
+      "levels": 6,
+      "without": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "9de85782e24487b7a85fb639f32e5ee4db4e6197732cd58d27e94343bb3fe467"
+      },
+      "with": {
+        "won": 0,
+        "gestures": 80,
+        "completed": false,
+        "hash": "301cdc93a45d2788d282490463eadcba19a70732e07ef1a9cf4eaa1d83cd00b1"
+      },
+      "described": false,
+      "kinship": 7,
+      "group": "experimental",
+      "mentorKin": false
+    }
+  ],
+  "exposure": {
+    "index": "af0831d8db979e88e5ec60869519f5db068a131b74133e99990af777d6da23e8",
+    "teachers": {
+      "games": 50,
+      "levels": 330,
+      "groups": 27,
+      "without": {
+        "completed": [
+          "FT09",
+          "SB26",
+          "TR87",
+          "HANO",
+          "PORT",
+          "HOLE",
+          "CATL",
+          "CAVA"
+        ],
+        "games": 8,
+        "levels": 65,
+        "gestures": 2573,
+        "partial": 7,
+        "atStart": 35,
+        "groupsWithCompletion": 6,
+        "groupsFullyCompleted": 5
+      },
+      "with": {
+        "completed": [
+          "FT09",
+          "LP85",
+          "LS20",
+          "SB26",
+          "TR87",
+          "HANO",
+          "PORT",
+          "LS19",
+          "GLOB",
+          "HOLE",
+          "CATL",
+          "CAVA"
+        ],
+        "games": 12,
+        "levels": 94,
+        "gestures": 3447,
+        "partial": 9,
+        "atStart": 29,
+        "groupsWithCompletion": 7,
+        "groupsFullyCompleted": 6
+      }
+    },
+    "untrained": {
+      "games": 88,
+      "levels": 601,
+      "groups": 54,
+      "without": {
+        "completed": [
+          "DNOI",
+          "SYME",
+          "SERI",
+          "RLAI",
+          "RSRV"
+        ],
+        "games": 5,
+        "levels": 50,
+        "gestures": 5990,
+        "partial": 11,
+        "atStart": 72,
+        "groupsWithCompletion": 4,
+        "groupsFullyCompleted": 4
+      },
+      "with": {
+        "completed": [
+          "SKBN",
+          "DNOI",
+          "SYME",
+          "SERI",
+          "SS02",
+          "RLAI",
+          "RSRV"
+        ],
+        "games": 7,
+        "levels": 70,
+        "gestures": 6565,
+        "partial": 14,
+        "atStart": 67,
+        "groupsWithCompletion": 6,
+        "groupsFullyCompleted": 5
+      }
+    },
+    "noMentorKin": {
+      "games": 86,
+      "levels": 583,
+      "groups": 53,
+      "without": {
+        "completed": [
+          "DNOI",
+          "SYME",
+          "SERI",
+          "RLAI",
+          "RSRV"
+        ],
+        "games": 5,
+        "levels": 50,
+        "gestures": 5922,
+        "partial": 11,
+        "atStart": 70,
+        "groupsWithCompletion": 4,
+        "groupsFullyCompleted": 4
+      },
+      "with": {
+        "completed": [
+          "SKBN",
+          "DNOI",
+          "SYME",
+          "SERI",
+          "SS02",
+          "RLAI",
+          "RSRV"
+        ],
+        "games": 7,
+        "levels": 70,
+        "gestures": 6497,
+        "partial": 14,
+        "atStart": 65,
+        "groupsWithCompletion": 6,
+        "groupsFullyCompleted": 5
+      }
+    },
+    "hasMentorKin": {
+      "games": 2,
+      "levels": 18,
+      "groups": 1,
+      "without": {
+        "completed": [],
+        "games": 0,
+        "levels": 0,
+        "gestures": 68,
+        "partial": 0,
+        "atStart": 2,
+        "groupsWithCompletion": 0,
+        "groupsFullyCompleted": 0
+      },
+      "with": {
+        "completed": [],
+        "games": 0,
+        "levels": 0,
+        "gestures": 68,
+        "partial": 0,
+        "atStart": 2,
+        "groupsWithCompletion": 0,
+        "groupsFullyCompleted": 0
+      }
+    },
+    "describedOutside": {
+      "games": 50,
+      "levels": 306,
+      "groups": 49,
+      "without": {
+        "completed": [
+          "DNOI",
+          "SYME",
+          "SERI"
+        ],
+        "games": 3,
+        "levels": 36,
+        "gestures": 2585,
+        "partial": 9,
+        "atStart": 38,
+        "groupsWithCompletion": 3,
+        "groupsFullyCompleted": 3
+      },
+      "with": {
+        "completed": [
+          "SKBN",
+          "DNOI",
+          "SYME",
+          "SERI"
+        ],
+        "games": 4,
+        "levels": 49,
+        "gestures": 2909,
+        "partial": 13,
+        "atStart": 33,
+        "groupsWithCompletion": 4,
+        "groupsFullyCompleted": 4
+      }
+    },
+    "notDescribed": {
+      "games": 38,
+      "levels": 295,
+      "groups": 5,
+      "without": {
+        "completed": [
+          "RLAI",
+          "RSRV"
+        ],
+        "games": 2,
+        "levels": 14,
+        "gestures": 3405,
+        "partial": 2,
+        "atStart": 34,
+        "groupsWithCompletion": 1,
+        "groupsFullyCompleted": 1
+      },
+      "with": {
+        "completed": [
+          "SS02",
+          "RLAI",
+          "RSRV"
+        ],
+        "games": 3,
+        "levels": 21,
+        "gestures": 3656,
+        "partial": 1,
+        "atStart": 34,
+        "groupsWithCompletion": 2,
+        "groupsFullyCompleted": 1
+      }
+    }
+  }
+}

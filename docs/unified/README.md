@@ -4,9 +4,11 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Pour chaque destinataire, le moteur exclut sa démonstration et celles de sa parenté connue. Les résultats du programme historique et ceux des professeurs restent séparés de ceux de l'élève.
 
-**Dernière comparaison native complète.** À [U121e](#u121e--sept-victoires-hors-des-professeurs), l'élève termine **7 des 88 jeux hors démonstrations** et franchit **70 de leurs 601 niveaux**. Les mêmes procédures sans les leçons terminent cinq jeux et franchissent 50 niveaux. SKBN et SS02 sont les deux victoires supplémentaires. Les sept victoires couvrent six groupes de parenté. Trois viennent des 38 jeux qui n'ont pas de description de raisonnement. Sur les 50 jeux qui fournissent les démonstrations, l'élève en termine douze et franchit 94 niveaux. Ensemble, **19 jeux sur 138 et 164 niveaux sur 931**. Le [décompte par jeu](evidence/U121t-score.json) sépare les cohortes, les gains et les pertes. Des images de plusieurs jeux ont servi au développement. L'évaluation hors démonstrations n'est donc pas aveugle.
+**Dernière comparaison native complète.** À [U123f](#u123f--contrôle-natif-des-138-jeux), l'élève termine **7 des 88 jeux hors démonstrations** et franchit **70 de leurs 601 niveaux**. Les mêmes procédures sans les leçons terminent cinq jeux et franchissent 50 niveaux. SKBN et SS02 sont les deux victoires supplémentaires. Les sept victoires couvrent six groupes de parenté. Trois viennent des 38 jeux qui n'ont pas de description de raisonnement. Sur les 50 jeux qui fournissent les démonstrations, l'élève en termine douze et franchit 94 niveaux. Ensemble, **19 jeux sur 138 et 164 niveaux sur 931**. Le [décompte par jeu](evidence/U123t-score.json) sépare les cohortes, les gains et les pertes. Des images de plusieurs jeux ont servi au développement. L'évaluation hors démonstrations n'est donc pas aveugle.
 
-**Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117 puis 159 en U118 et U120 et 164 en U121. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
+**Part de l’enseignement.** Le [contrôle par retrait](evidence/U123-pair.json) montre que les rôles et les destinations, comme seules leçons dans le même moteur, conservent les sept victoires et 62 niveaux. Les 22 autres familles apportent huit niveaux nets supplémentaires sur les 88. Les nouvelles règles d’affectation n’ajoutent aucun jeu natif. Les [épreuves sur des symboles réaffectés](evidence/U123-correspondences.json.gz) forment une expérience séparée.
+
+**Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117 puis 159 en U118 et U120 et 164 en U121 et U123. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
 
 ## Où s'arrête le programme initial
 
@@ -5432,3 +5434,40 @@ for (const mentor of mentors) {
 **Attribution des deux victoires.** Sur SKBN, les quatre conditions avec les rôles reproduisent la même trajectoire de 114 gestes. Les quatre autres restent au premier niveau. Sur SS02, conserver l'estimation de destination fait passer de un à huit niveaux, avec ou sans les deux autres facteurs. L'interaction rôles × destinations sur les victoires et les niveaux est nulle. Les deux contributions sont indépendantes dans ce plan d'expérience. La première ouverture commune constitue le point de comparaison. Les treize niveaux d'écart n'offrent pas treize départs indépendants.
 
 **Victoires conservées.** DNOI, SERI et SYME reproduisent les mêmes trajectoires dans les huit conditions. RLAI et RSRV aboutissent toujours avec des coûts variables. Les 22 autres leçons ajoutées à la paire font passer RLAI de 52 à 29 gestes et RSRV de 84 à 44. Les 63 gestes économisés se concentrent sur ces deux parties. Garder seulement les deux familles ne démontre ni leur minimalité parmi toutes les combinaisons ni l'inutilité des autres leçons en dehors de ces sept jeux.
+
+### U123f · Contrôle natif des 138 jeux
+
+La [comparaison à quatre conditions](evidence/U123-results.json.gz) a rejoué 37 145 gestes de `caf3706df`. Les deux versions disposent du même apprentissage pendant la partie et des mêmes budgets. Les leçons sont fournies ou neutralisées avant que l'élève ne reçoive sa première image. Le [détail par jeu](evidence/U123t-score.json) permet de retrouver les groupes de parenté, la présence d'une description de raisonnement, la taille du groupe de donneurs admissibles et les résultats avec ou sans enseignement.
+
+| Procédures | Leçons | Jeux / niveaux sur 138 | Gestes | Processeur (s) | Jeux / niveaux sur les 88 | Gestes sur les 88 |
+|---|---|---:|---:|---:|---:|---:|
+| U121 | Sans | 13 / 115 | 8 558 | 1 259,390 | 5 / 50 | 5 985 |
+| U121 | Avec | 19 / 164 | 10 012 | 1 511,902 | 7 / 70 | 6 565 |
+| U123 | Sans | 13 / 115 | 8 563 | 1 265,859 | 5 / 50 | 5 990 |
+| U123 | Avec | 19 / 164 | 10 012 | 1 513,656 | 7 / 70 | 6 565 |
+
+**Entre procédures.** À enseignement inchangé, aucun gain ni perte de jeu ou de niveau. L'interaction sur ces deux mesures vaut zéro. Avec les leçons, les 138 trajectoires sont inchangées. Sans les leçons, seul RSRV change, de 28 à 33 gestes avec une remise au départ supplémentaire. Le résultat sur situations générées de U123b n'établit donc aucun gain natif. Les temps indiquent le coût cumulé du calcul sur cette machine. Les quatre lots ont tourné en parallèle.
+
+**Entre jeux enseignés et jeux extérieurs.** Sur les 50 sources, douze jeux terminés et 94 niveaux sur 330, contre huit jeux et 65 niveaux sans les leçons. En dehors de ces sources, [les deux passages natifs](evidence/U123t-results.json.gz) confirment les sept titres de U121e. Quatorze autres jeux sont partiellement franchis et 67 restent au départ. Les leçons ajoutent SKBN et SS02, améliorent neuf jeux de 24 niveaux cumulés et en dégradent trois de quatre niveaux cumulés. GORI et FITE perdent chacun un niveau, ONDE en perd deux. Aucun jeu terminé n'est perdu. Sur ces 88 jeux, les annulations passent de 14 à 44 et les remises au départ d'une à cinq. Le temps processeur passe de 809,214 à 940,328 secondes.
+
+**Prévision des franchissements.** Les sept victoires totalisent 799 gestes et 44 niveaux. Les [annonces avant action](evidence/U123t-terminal.json.gz) couvrent 43 de ces 44 passages avec une fausse alerte. La prévision manquante sur RSRV constitue une régression par rapport à U121e. Sur les 70 franchissements extérieurs, 44 sont annoncés, 26 sont obtenus sans cette prévision et neuf annonces sont fausses. Les [simulations de déplacement](evidence/U123t-coupling.json.gz) et les [prévisions de quantités](evidence/U123t-inventory.json.gz) ont leurs propres contrôles. Une annonce sur le geste qui conclut le niveau ne prouve pas que l'ensemble du trajet avait été anticipé dès le départ.
+
+### U123g · Réduire l'enseignement sur les 88 jeux
+
+Le [contrôle de la paire](../../scripts/unified/transfer-pair.mjs) utilise les [sept parties de U123e et l'extension aux 81 autres](evidence/U123r-results.json.gz). Il vérifie les deux reçus de rejeu séparément et impose l'absence de doublons. La sélection des sept gagnants se fait à partir du passage complet. Pour chaque destinataire, chacune des 24 familles est comparée à sa version enseignée ou à sa version neutre. Le [rapport d'attribution](evidence/U123-pair.json) conserve les huit conditions sur les sept gagnants et les trois conditions sur les 88 jeux.
+
+| Enseignement | Terminés / 88 | Partiels | Au départ | Niveaux / 601 | Gestes | Annulations / retours au départ | Processeur (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Aucun | 5 | 11 | 72 | 50 | 5 990 | 14 / 1 | 809,214 |
+| Rôles et destinations | 7 | 11 | 70 | 62 | 6 315 | 28 / 1 | 862,470 |
+| Les 24 familles | 7 | 14 | 67 | 70 | 6 565 | 44 / 5 | 940,328 |
+
+L'ajout de la paire seule donne 17 niveaux supplémentaires et en coûte cinq. Sur les sept gagnants, l'écart est de +13 niveaux. Sur les 81 autres jeux, le total passe de 19 à 18. Réintroduire les 22 autres familles ajoute ensuite trois niveaux sur CONN, deux chacun sur DICO et THER, un sur POLA et un sur RECR, avec une perte sur SELE. On retrouve ainsi 26 niveaux sur les 81. Le gain net de huit niveaux est conditionnel à la présence de la paire.
+
+**Conséquence.** Le nombre de jeux terminés aurait suffi pour conclure à tort que les 22 autres familles pouvaient être retirées sans coût. Conserver l'ensemble pour le moment. Chercher en priorité ce qui conduit à transférer une hypothèse défavorable sur GORI, FITE et ONDE. La paire entraîne déjà les trois pertes. Le contrôle complémentaire porte sur les cinq jeux qui reculent en ajoutant soit la paire, soit les autres leçons.
+
+La commande suivante recalcule les écarts depuis la racine du dépôt avec Node 24. Un dernier argument facultatif indique où écrire le rapport complet.
+
+```sh
+node scripts/unified/transfer-pair.mjs docs/unified/evidence/U123t-results.json.gz docs/unified/evidence/U123x-results.json.gz docs/unified/evidence/U123r-results.json.gz roles entry
+```

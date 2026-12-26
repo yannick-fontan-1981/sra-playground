@@ -1,0 +1,664 @@
+{
+  "manifest": {
+    "source": "caf3706df35fba18438b3fd6b5722b3caedba05a",
+    "fingerprint": "2442db3d0d58c1f4a6df38e8ed59ac06913839396bbe15a3e81b27beadd5c4e9",
+    "node": "v24.22.3",
+    "policy": "counted-factoredremap",
+    "view": "native"
+  },
+  "dimensions": [
+    "roles",
+    "entry",
+    "other"
+  ],
+  "families": 24,
+  "selected": {
+    "totals": [
+      {
+        "i": 0,
+        "policy": "counted-factoredneutralallatremap",
+        "finished": 5,
+        "won": 31,
+        "gestures": 514,
+        "cpuUs": 84001000,
+        "undo": 5,
+        "reset": 1,
+        "proof": [
+          "16e5846ad6cebe0126dc8f089ba2f632a50e9a5613ed9b08bdb0b4e4e29e4f71"
+        ]
+      },
+      {
+        "i": 1,
+        "policy": "counted-factoredneutralexceptrolesatremap",
+        "finished": 6,
+        "won": 37,
+        "gestures": 471,
+        "cpuUs": 89607000,
+        "undo": 7,
+        "reset": 1,
+        "proof": [
+          "d6582ba9cd1460f2561b45c932b6a689fdc1838e4c4fcfd4a3d25bd3a5ae03a2"
+        ]
+      },
+      {
+        "i": 2,
+        "policy": "counted-factoredneutralexceptentryatremap",
+        "finished": 6,
+        "won": 38,
+        "gestures": 905,
+        "cpuUs": 137546000,
+        "undo": 5,
+        "reset": 1,
+        "proof": [
+          "f89ab42b85a88375a741392b4d70c0166c844967dfda98aee60e334244fe4289"
+        ]
+      },
+      {
+        "i": 3,
+        "policy": "counted-factoredneutralexceptentryplusrolesatremap",
+        "finished": 7,
+        "won": 44,
+        "gestures": 862,
+        "cpuUs": 140951000,
+        "undo": 7,
+        "reset": 1,
+        "proof": [
+          "ab4e3d696f06eb5b7dc368c58cdcbb52ef3f02d1524094632c64b13adddb15e3"
+        ]
+      },
+      {
+        "i": 4,
+        "policy": "counted-factoredneutralonlyentryplusrolesatremap",
+        "finished": 5,
+        "won": 31,
+        "gestures": 355,
+        "cpuUs": 67404000,
+        "undo": 4,
+        "reset": 1,
+        "proof": [
+          "0b959a01e291a2364028b5d915f147300486f9390589076a4e0bedcc841d5682"
+        ]
+      },
+      {
+        "i": 5,
+        "policy": "counted-factoredneutralonlyentryatremap",
+        "finished": 6,
+        "won": 37,
+        "gestures": 408,
+        "cpuUs": 75358000,
+        "undo": 7,
+        "reset": 1,
+        "proof": [
+          "a2fbcf4154c0bf0d0c3f59745fa6b2dde198a4ce3fd7cfdac2589d03d0546d30"
+        ]
+      },
+      {
+        "i": 6,
+        "policy": "counted-factoredneutralonlyrolesatremap",
+        "finished": 6,
+        "won": 38,
+        "gestures": 746,
+        "cpuUs": 132064000,
+        "undo": 4,
+        "reset": 1,
+        "proof": [
+          "b2d6ecc405efbf03461a8367363060032e5f88b29f2e702d7315594026951c8b"
+        ]
+      },
+      {
+        "i": 7,
+        "policy": "counted-factoredremap",
+        "finished": 7,
+        "won": 44,
+        "gestures": 799,
+        "cpuUs": 142893000,
+        "undo": 7,
+        "reset": 1,
+        "proof": [
+          "bbe4c43b96082fbfe2232ee5a39262258f78a1493e1f4ea9aef5dedd53644560"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "games": 0,
+        "levels": 0,
+        "actions": 0,
+        "jointWins": 0,
+        "jointLosses": 0
+      },
+      {
+        "indices": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "games": 0,
+        "levels": 0,
+        "actions": 0,
+        "jointWins": 0,
+        "jointLosses": 0
+      },
+      {
+        "indices": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "games": 0,
+        "levels": 0,
+        "actions": 96,
+        "jointWins": 0,
+        "jointLosses": 0
+      },
+      {
+        "indices": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "games": 0,
+        "levels": 0,
+        "actions": 96,
+        "jointWins": 0,
+        "jointLosses": 0
+      },
+      {
+        "indices": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "games": 0,
+        "levels": 0,
+        "actions": 0,
+        "jointWins": 0,
+        "jointLosses": 0
+      },
+      {
+        "indices": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "games": 0,
+        "levels": 0,
+        "actions": 0,
+        "jointWins": 0,
+        "jointLosses": 0
+      }
+    ],
+    "rows": [
+      {
+        "code": "SKBN",
+        "levels": 6,
+        "results": [
+          {
+            "won": 0,
+            "gestures": 80,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 114,
+            "trajectory": 1
+          },
+          {
+            "won": 0,
+            "gestures": 80,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 114,
+            "trajectory": 1
+          },
+          {
+            "won": 0,
+            "gestures": 80,
+            "trajectory": 4
+          },
+          {
+            "won": 6,
+            "gestures": 114,
+            "trajectory": 1
+          },
+          {
+            "won": 0,
+            "gestures": 80,
+            "trajectory": 4
+          },
+          {
+            "won": 6,
+            "gestures": 114,
+            "trajectory": 1
+          }
+        ]
+      },
+      {
+        "code": "DNOI",
+        "levels": 6,
+        "results": [
+          {
+            "won": 6,
+            "gestures": 59,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 59,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 59,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 59,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 59,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 59,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 59,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 59,
+            "trajectory": 0
+          }
+        ]
+      },
+      {
+        "code": "SYME",
+        "levels": 6,
+        "results": [
+          {
+            "won": 6,
+            "gestures": 78,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 78,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 78,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 78,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 78,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 78,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 78,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 78,
+            "trajectory": 0
+          }
+        ]
+      },
+      {
+        "code": "SERI",
+        "levels": 6,
+        "results": [
+          {
+            "won": 6,
+            "gestures": 25,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 25,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 25,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 25,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 25,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 25,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 25,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 25,
+            "trajectory": 0
+          }
+        ]
+      },
+      {
+        "code": "SS02",
+        "levels": 8,
+        "results": [
+          {
+            "won": 1,
+            "gestures": 59,
+            "trajectory": 0
+          },
+          {
+            "won": 1,
+            "gestures": 59,
+            "trajectory": 1
+          },
+          {
+            "won": 8,
+            "gestures": 450,
+            "trajectory": 2
+          },
+          {
+            "won": 8,
+            "gestures": 450,
+            "trajectory": 3
+          },
+          {
+            "won": 1,
+            "gestures": 63,
+            "trajectory": 4
+          },
+          {
+            "won": 1,
+            "gestures": 59,
+            "trajectory": 5
+          },
+          {
+            "won": 8,
+            "gestures": 454,
+            "trajectory": 6
+          },
+          {
+            "won": 8,
+            "gestures": 450,
+            "trajectory": 3
+          }
+        ]
+      },
+      {
+        "code": "RLAI",
+        "levels": 6,
+        "results": [
+          {
+            "won": 6,
+            "gestures": 180,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 52,
+            "trajectory": 1
+          },
+          {
+            "won": 6,
+            "gestures": 180,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 52,
+            "trajectory": 1
+          },
+          {
+            "won": 6,
+            "gestures": 20,
+            "trajectory": 4
+          },
+          {
+            "won": 6,
+            "gestures": 29,
+            "trajectory": 5
+          },
+          {
+            "won": 6,
+            "gestures": 20,
+            "trajectory": 4
+          },
+          {
+            "won": 6,
+            "gestures": 29,
+            "trajectory": 5
+          }
+        ]
+      },
+      {
+        "code": "RSRV",
+        "levels": 6,
+        "results": [
+          {
+            "won": 6,
+            "gestures": 33,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 84,
+            "trajectory": 1
+          },
+          {
+            "won": 6,
+            "gestures": 33,
+            "trajectory": 0
+          },
+          {
+            "won": 6,
+            "gestures": 84,
+            "trajectory": 1
+          },
+          {
+            "won": 6,
+            "gestures": 30,
+            "trajectory": 4
+          },
+          {
+            "won": 6,
+            "gestures": 44,
+            "trajectory": 5
+          },
+          {
+            "won": 6,
+            "gestures": 30,
+            "trajectory": 4
+          },
+          {
+            "won": 6,
+            "gestures": 44,
+            "trajectory": 5
+          }
+        ]
+      }
+    ]
+  },
+  "outside": {
+    "proof": [
+      "ab4e3d696f06eb5b7dc368c58cdcbb52ef3f02d1524094632c64b13adddb15e3",
+      "889d93081eb9e44bf392fcd249095b64ddde345a4a67fef91818d28f7a89c8ad"
+    ],
+    "reference": [
+      "ac02788c11f8bc860208eca32600195c4c2aebe1af0aa3cad9fbb540aac486bc",
+      "e42c98d0acd9a82a72128680d14042ed96a5fe077055862f704e6d617c7e259c"
+    ],
+    "addingPair": {
+      "without": {
+        "games": 88,
+        "finished": 5,
+        "won": 50,
+        "levels": 601,
+        "gestures": 5990,
+        "cumulativeMs": 1779942,
+        "progressed": 16,
+        "undo": 14,
+        "reset": 1,
+        "cpuUs": 809214000,
+        "completed": [
+          "DNOI",
+          "SYME",
+          "SERI",
+          "RLAI",
+          "RSRV"
+        ]
+      },
+      "with": {
+        "games": 88,
+        "finished": 7,
+        "won": 62,
+        "levels": 601,
+        "gestures": 6315,
+        "cumulativeMs": 1542146,
+        "progressed": 18,
+        "undo": 28,
+        "reset": 1,
+        "cpuUs": 862470000,
+        "completed": [
+          "SKBN",
+          "DNOI",
+          "SYME",
+          "SERI",
+          "SS02",
+          "RLAI",
+          "RSRV"
+        ]
+      },
+      "delta": {
+        "games": 2,
+        "levels": 12,
+        "gestures": 325,
+        "gained": {
+          "SKBN": 6,
+          "REGN": 1,
+          "SELE": 1,
+          "AMZE": 1,
+          "SNAR": 1,
+          "SS02": 7
+        },
+        "lost": {
+          "GORI": -1,
+          "FITE": -1,
+          "POLA": -1,
+          "ONDE": -2
+        },
+        "completed": [
+          "SKBN",
+          "SS02"
+        ],
+        "broken": []
+      }
+    },
+    "addingOther": {
+      "without": {
+        "games": 88,
+        "finished": 7,
+        "won": 62,
+        "levels": 601,
+        "gestures": 6315,
+        "cumulativeMs": 1542146,
+        "progressed": 18,
+        "undo": 28,
+        "reset": 1,
+        "cpuUs": 862470000,
+        "completed": [
+          "SKBN",
+          "DNOI",
+          "SYME",
+          "SERI",
+          "SS02",
+          "RLAI",
+          "RSRV"
+        ]
+      },
+      "with": {
+        "games": 88,
+        "finished": 7,
+        "won": 70,
+        "levels": 601,
+        "gestures": 6565,
+        "cumulativeMs": 1944209,
+        "progressed": 21,
+        "undo": 44,
+        "reset": 5,
+        "cpuUs": 940328000,
+        "completed": [
+          "SKBN",
+          "DNOI",
+          "SYME",
+          "SERI",
+          "SS02",
+          "RLAI",
+          "RSRV"
+        ]
+      },
+      "delta": {
+        "games": 0,
+        "levels": 8,
+        "gestures": 250,
+        "gained": {
+          "CONN": 3,
+          "POLA": 1,
+          "DICO": 2,
+          "THER": 2,
+          "RECR": 1
+        },
+        "lost": {
+          "SELE": -1
+        },
+        "completed": [],
+        "broken": []
+      }
+    }
+  }
+}
