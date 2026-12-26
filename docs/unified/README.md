@@ -6047,3 +6047,20 @@ L'interaction vaut **+3 niveaux** et **+1 jeu**. La première intervention avec 
 Le prototype exploratoire U144a active aussi plusieurs acteurs. Il obtient le premier niveau de SS11 mais perd sur SS09 le niveau atteint par son propre témoin sans leçons. Les quatre politiques et les 20 rejeux de cet essai restent disponibles en local dans `../u-lab/U144a-results.json.gz`. La version U144b limite l'initiative aux scènes où un seul acteur est identifié. Prochain contrôle sur la composition de pouvoirs concurrents et les corrections après une commande refusée.
 
 Reprise par `node --test tests/unified/transfer-scopes.test.mjs`. Le parent reconnaît les retraits `factoredneutralomitcohortplusrelativeatrelative`, `factoredneutralomitrelativeatrelative`, `factoredneutralomitcohortatrelative` et `factoredneutralomittransverseatrelative`. Le destinataire reste le même pilote `factoredrelative`.
+
+### U143b · Deux acquisitions locales et deux transferts
+
+Les [deux témoins](evidence/U143breplica-results.json.gz) et les [quatre traitements](evidence/U143b-results.json.gz) ont chacun parcouru les 138 univers, avec rejeu natif indépendant. Source `24ef21354b`. Les temps sont les secondes processeur cumulées et arrondies.
+
+| Traitement | Jeux / 138 | Niveaux / 931 | Hors professeurs / 88 | Niveaux / 601 | Gestes | CPU (s) | Undo / reset |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| U134 sans leçons | 24 | 169 | 16 | 104 | 8557 | 899 | 21 / 2 |
+| U134 avec leçons | 30 | 216 | 18 | 122 | 9946 | 1175 | 58 / 7 |
+| Élève sans leçons | 26 | 186 | 18 | 121 | 9457 | 1066 | 20 / 2 |
+| Élève avec les anciennes leçons | 31 | 223 | 19 | 129 | 10354 | 1230 | 58 / 7 |
+| Élève avec les nouvelles leçons | 27 | 192 | 19 | 127 | 9400 | 1056 | 20 / 2 |
+| Élève avec toutes les leçons | 34 | 240 | 22 | 146 | 10547 | 989 | 61 / 7 |
+
+[Inventaire par jeu](evidence/U143b-inventory.csv) et [attribution](evidence/U143b-transfer.json). Sur les 4 nouvelles résolutions externes depuis U134, **2/10** satisfont le critère de transfert (MIND, CONN, 2 groupes). SS03, SS04 réussissent aussi dans au moins un contrôle. Aucun jeu ne perd de niveau par rapport à U134 avec leçons. Écarts négatifs par rapport au même élève sans leçons sur GORI (-1), ONDE (-2), CATR (-1).
+
+U59x terminait déjà les quatre jeux avec une autre architecture. La comparaison avec le moteur commun mesure la récupération de ces compétences. Sur les 88 destinataires, les 24 niveaux supplémentaires coûtent 601 gestes de plus. La présence de deux résolutions supplémentaires dans le témoin local est un résultat de généralisation à part entière.
