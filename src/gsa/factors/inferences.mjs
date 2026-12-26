@@ -3,6 +3,8 @@
 import {locus} from './scene.mjs';
 import {token} from './pursuit.mjs';
 import {Attendance,arrangements,orbit} from './constellations.mjs';
+import {Sequences} from './sequences.mjs';
+import {syntaxRule} from './syntax.mjs';
 import {Occupation} from './occupation.mjs';
 
 const array=(a,n)=>Array.isArray(a)&&a.length>0&&a.length<=n;
@@ -13,6 +15,7 @@ function shape(form){
     JSON.stringify(form)===JSON.stringify(orbit(form)[0]);
 }
 function valid(v){
+  if(v?.op==='syntax')return syntaxRule(v);
   if(v?.op==='occupy')return Object.keys(v).length===4&&bounded(v.n,1000)&&v.n>=2&&
     bounded(v.reply,1)&&array(v.forms,6)&&v.forms.every(shape);
   return false;
@@ -28,16 +31,26 @@ export class Inferences{
     this.options=options;
     this.attendance=new Attendance();
     this.occupation=new Occupation();
+    if(options.syntax)this.sequences=new Sequences(this.lessons);
     this.boundary();
   }
   boundary(){
     this.attendance.pending=undefined;
     this.occupation.boundary();
+    this.sequences?.boundary();
     this.count=0;
   }
   restore(){this.boundary()}
   offer(s,menu,left,plans){
     if(left<1||this.options.noPlan)return;
+    const entry=this.sequences?.propose(s,menu,left);
+    if(entry){
+      const {command,proof}=entry,t=command.p&&locus(s,command.p);
+      const utility=2+Math.log2(1+proof.k)+Math.log2(1+proof.guess.length)+
+        (proof.prior?proof.verb.advantage:0)+(proof.accepted?1:0);
+      plans.push({command,terms:t?[t]:[],relation:'binding',route:[token(command)],utility,
+        inference:{...proof,terminal:entry.terminal},trialInference:entry});
+    }
     if(menu.includes(6)){
       for(const [i,rule] of [...this.lessons,...(this.local??[])].entries()){
         if(rule.op!=='occupy')continue;
@@ -57,6 +70,9 @@ export class Inferences{
     if(trial.terminal){
       ask('allObligations',plan.terms[0],true,'another arrangement is required',()=>false);
       facts.at(-1).credit=true;
+    }else if(trial.proof.law==='binding'){
+      project('argumentAccepted',plan.terms[0],true,'the edit is refused or the collection remains unchanged',
+        n=>this.sequences.effect(n,trial));
     }else{
       project('retainedPlacement',plan.terms[0],true,'the site rejects or redirects the material',
         n=>this.occupation.effect(trial,n)?.placed);
@@ -69,6 +85,9 @@ export class Inferences{
     this.attendance.see(p.s,p.c.p,n,credit,p.ref);
     if(credit)this.local=arrangements(this.attendance.samples);
     const trial=p.plan.trialInference;
+    const binding=trial?.proof.law==='binding';
+    const edited=this.sequences?.observe(p.s,n,p.c,credit,binding,p.ref);
+    if(binding)return edited;
     if(!trial)return;
     const feedback=this.occupation.observe(trial,n,credit);
     if(feedback.ok)this.count++;
