@@ -257,3 +257,19 @@ export function compareProposals(sorted,options={}){
   return choice;
 }
 export function pointRole(s,c){return c.p?locus(s,c.p):undefined}
+// A previously uneconomic action may have acquired a new purpose.
+// Preserve its original evaluation and the directional predictions.
+export function accessPlan(e,s,menu,methods,forecaster,request){
+  const {ranked,bodies}=ground(e,s);
+  const plan=directProbes(e,s,menu,ranked).find(t=>t.command.d===request.d)??
+    {command:{d:request.d},terms:[],utility:0};
+  plan.relation='access';
+  plan.bodies=bodies;
+  plan.operation=suitability(e.activity,s,menu,methods).get(family(request.d));
+  plan.options=request.proof.alternatives.length;
+  plan.route=request.proof.actions.length?request.proof.actions:[request.d];
+  plan.access=request.proof;
+  e.response?.consider(e.response.anticipate(e,s,bodies,menu),plan);
+  plan.forecast=forecaster.consider(s,plan.command,plan);
+  return plan;
+}

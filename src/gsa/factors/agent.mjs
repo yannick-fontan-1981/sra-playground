@@ -45,7 +45,8 @@ import {transition} from './changes.mjs';
 import {bindRepair,reviewRepair,repairControl,afterReturn} from './restoration.mjs';
 import {family,vocabulary} from './interaction.mjs';
 import {add,assimilate,episode,opKey} from './effects.mjs';
-import {propose,pointRole} from './relations.mjs';
+import {propose,pointRole,accessPlan} from './relations.mjs';
+import {Access} from './access.mjs';
 
 export function configuration(policy){
   const [name]=policy.split('without'),cut=withdrawals(policy);
@@ -59,6 +60,9 @@ export function configuration(policy){
     noPrefixes:cut.includes('prefixes'),noRecallTask:cut.includes('antecedents'),noLetterTransfer:cut.includes('lettertransfer'),noFormTransfer:cut.includes('formtransfer'),strictRecall:cut.includes('glyphorbit'),holdPrefixes:cut.includes('interruption'),
     exemplar:checkpoint.exemplar&&!cut.includes('exemplar'),
     noFilmEvidence:cut.includes('filmevidence'),
+    access:checkpoint.access&&!cut.includes('access'),
+    noLinkedAccess:cut.includes('linkedaccess'),noAccessControl:cut.includes('accesscontrol'),
+    noAccessBudget:cut.includes('accessbudget'),
     balance:checkpoint.balance&&!cut.includes('balance'),
     noPortAgreement:cut.includes('portagreement'),noMargins:cut.includes('marginals'),
     itinerary:checkpoint.itinerary&&!cut.includes('itinerary'),
@@ -217,6 +221,7 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.access)this.access=new Access(this.options);
     if(this.options.itinerary){
       this.world.courses=this.courses??=new Courses(this.options);
       this.courses.boundary();
@@ -303,10 +308,17 @@ export class Reasoner{
     const agreements=this.options.noForms?[]:correspondences(e,s);
     for(const [i,link] of agreements.entries())link.model=bindMatch(graph,link,i);
     const test=this.study?.next(b);
-    const plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements,this.space,this.sequence,test?.act,this.study,this.delivery,this.revision,this.transactions);
+    let plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements,this.space,this.sequence,test?.act,this.study,this.delivery,this.revision,this.transactions);
     const experiment=this.study?.initiate(this.sequence,b,plan,this.history.at(-1),this.initial,this.history.length);
     if(experiment)return returnTo(experiment);
-    if(!plan||!test&&plan.utility<-.8)return;
+    let access;
+    if(!plan||!test&&plan.utility<-.8){
+      access=this.access?.request(b,this.initial,this.history.at(-1));
+      if(!access)return;
+      if(access.host)return returnTo({...access,ref,
+        rationale:'a verified earlier branch still offers a new experiment',question:access.proof});
+      plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
+    }
     const c=plan.command,a=action(c);
     if(!menu.includes(c.d))throw Error('Unlicensed initiative');
     const facts=[];
@@ -336,6 +348,9 @@ export class Reasoner{
       ask(hypothesis.expects,plan.terms.at(-1),true,hypothesis.alternative,()=>false);
       facts.at(-1).credit=true;
     }
+    if(access?.expected)projection('accessToExperiment',null,true,
+      'the route is context dependent and no longer leads to the earlier situation',
+      n=>n.seenAs===access.expected,undefined,{reference:access.proof.via[0]});
     this.courses?.bind(plan,projection,ask,facts,s);
     this.sequence?.bind(graph,plan,ask);
     this.delivery?.bind(graph,plan,ask,projection);
@@ -404,7 +419,7 @@ export class Reasoner{
     const weighted=this.predictor.question(prior.b,prior.focus,true);
     const field=this.options.regular&&c.d===6?inspectField(e,s,menu,c.p,remaining):undefined;
     const inventory=forecastInventory(e,s,c);
-    const question={...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={...plan.access&&{access:plan.access},...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -430,11 +445,13 @@ export class Reasoner{
       const exact=o.frame_hash===p.before.hash;
       if(p.host==='reset'||!exact)this.history=[];else this.history.pop();
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
+      const restored=exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(',');
+      if(p.proof?.relation==='access'&&!restored)this.access?.unreliable.add(p.host);
       this.courses?.revoke();
       this.pursuit?.reset();
       this.accord?.restore();
       e.permutations?.restore(p.host,exact);
-      e.companion?.restore(exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(','));
+      e.companion?.restore(restored);
       e.surface=undefined;
       if(e.trend){e.trend=[];e.attention=undefined}
       if(p.experimental)this.study.restored(next);
@@ -449,6 +466,7 @@ export class Reasoner{
     }
     const credit=o.levels_completed>p.completed;
     let n=credit?undefined:this.view(next.rows);
+    if(n&&this.access)this.access.learn(p.snapshot,p.c,o);
     if(n){
       const separated=this.options.noParts?n:decompose(n,p.plan.bodies,p.c);
       if(separated!==n){
@@ -468,6 +486,7 @@ export class Reasoner{
     const sequence=this.sequence?.observe(p,n,credit,o,event);
     const experiment=this.study?.receive(p.test?.stage,p,next,credit,n);
     const spatial=this.space?.learn(p,n,credit,ref);
+    if(n&&p.plan.access)n.seenAs=o.frame_hash;
     const observed=[];
     for(const q of p.facts){
       const actual=q.credit?credit:n?q.read(n):
