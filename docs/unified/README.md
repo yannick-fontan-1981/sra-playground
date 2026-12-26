@@ -6146,3 +6146,14 @@ Les supports sont conservés sous ce qui les recouvre. Une surface qui s'ouvre p
 Une expérience peut à la fois enseigner une relation et condamner la situation. Une fois l'observation obtenue, l'élève examine d'abord une continuation depuis la situation actuelle. Il compare ensuite les possibilités après undo puis reset si ces actions sont offertes et si le budget couvre le retour et le trajet proposé. La suite prévue n'est reprise que si le retour est exact. L'apprentissage local survit à cette restauration. Les mêmes possibilités sont offertes à tous les traitements.
 
 Les séries de développement U146x puis U146y portent sur sept univers jamais terminés par U134 ni par U59x. Le contrôle sans leçons et la combinaison atteignent chacun 19 niveaux et terminent DIM6 en 327 et 318 gestes respectivement. En désactivant expérimentalement la reprise dans le prototype local isolé, l'élève sans leçons s'arrêtait dès le premier niveau après un contact informatif. La reprise enlève à cette victoire le statut de transfert nécessaire. Les ablations du pilote complet restent à qualifier sur le commit figé. Ces observations portent sur cette famille visuelle. Les huit tests synthétiques se lancent avec `node --test tests/unified/transfer-platforms.test.mjs` et les 1 254 tests de la suite ciblée, le contrôle de continuité et la vérification des types passent.
+
+### U146t · Transport des supports sous dix transformations
+
+Le [contrôle apparié de 100 parties](evidence/U146t-views.json.gz) sur `25221c968b` inclut les prédictions terminales et les rejeux. Les cinq univers sont issus du groupe initialement absent des palmarès U134 et U59x. Chaque vue donne les mêmes niveaux aux deux traitements. DIM6 est terminé dix fois sur dix, DIM3 atteint six niveaux, DIM2 et DIM5 deux, DIMS un.
+
+| Traitement | Parties / 50 | Niveaux / 390 | Gestes | Gestes par victoire sur DIM6 |
+| --- | ---: | ---: | ---: | ---: |
+| Sans leçons | 10 | 190 | 11 975 | 325 à 327 |
+| Avec leçons | 10 | 190 | 11 810 | 318 |
+
+Sur ce sous-ensemble les leçons économisent 165 gestes à réussite égale, dont 80 sur DIM6. L'économie de gestes, la résistance aux dix changements de présentation et le transfert nécessaire à une nouvelle victoire sont suivis séparément. Ces dix victoires de DIM6 comptent comme la conservation d'un unique jeu acquis aussi localement.
