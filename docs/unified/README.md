@@ -5957,3 +5957,29 @@ Le receveur constate la copie d'un élément dans une place avant de simuler la 
 L'essai initial a montré une sensibilité à l'échange des axes. Le premier choix dans une réserve réorganisée pouvait laisser trop d'hypothèses à départager au cinquième niveau. Le pilote réapplique désormais le sens observé du remplissage et teste en priorité une proposition qui dépasse l'étendue des places visibles lorsque cette asymétrie est présente. Il interrompt cet essai en cas d'absence de copie. Les [tests](../../tests/unified/transfer-syntax.test.mjs) comprennent le renversement du verbe final, une réserve transposée, une copie refusée et des hypothèses incompatibles.
 
 Reproduction hors ligne avec `node scripts/unified/teach-syntax.mjs ../teaching`, puis `node scripts/unified/teach-syntax.mjs --show`. Le pilote à évaluer est `counted-factoredwords`.
+
+### U139f–g · Deux gains externes attribuables
+
+La [version b93d2ed79](https://github.com/yannick-fontan-1981/sra-playground/commit/b93d2ed79aa7fb600a54ca3860bb6868ee2eebf7) a exécuté les [deux références](evidence/U139replica-results.json.gz) et les [quatre combinaisons](evidence/U139f-results.json.gz) à empreinte constante. L'[attribution par jeu](evidence/U139f-transfer.json) permet de vérifier les premières divergences et les contre-exemples.
+
+| Ressources du nouveau moteur | Terminés sur 138 | Niveaux sur 931 | Externes sur 88 | Niveaux sur 601 | Gestes | CPU pilote (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Apprentissage local seul | 24 | 169 | 16 | 104 | 8 557 | 690 |
+| Leçons antérieures | 30 | 216 | 18 | 122 | 9 946 | 806 |
+| Nouvelles inférences | 25 | 175 | 17 | 110 | 8 518 | 777 |
+| Ensemble | 32 | 225 | **20** | **131** | 9 800 | 889 |
+
+Les 136 parcours autres que CONN et MIND gardent leur empreinte de U134t enseigné. Zéro perte de niveau sur 138. L'ensemble emploie 58 annulations et sept remises au départ. Face à la banque entièrement vide, trois pertes anciennes persistent sur GORI (−1), ONDE (−2) et CATR (−1). Le bénéfice de la mémoire ne vaut donc pas pour toutes les situations.
+
+| MIND | Local | Anciennes | Nouvelles | Ensemble |
+| --- | ---: | ---: | ---: | ---: |
+| Niveaux | 0 | 0 | 0 | 6 |
+| Gestes | 13 | 13 | 13 | 80 |
+
+L'association sur MIND apporte six niveaux et une victoire d'interaction. La combinaison change la décision au quatrième geste face aux leçons antérieures. Sur l'ensemble des jeux, l'interaction représente un jeu et trois niveaux après prise en compte du recouvrement sur CONN. Les [dix vues supplémentaires de chaque gain](evidence/U139g-views.json.gz) franchissent les 120 niveaux correspondants avec 1 214 gestes vérifiés. Les deux univers font partie du panel de développement.
+
+### U140 · Contre-exemple sur le choix d'une figure
+
+Dans une expérience locale, un arbre de décision compare les sites d'une trame périodique visés par les professeurs aux autres sites de la même image. Un inventaire extérieur peut aussi révéler les éléments mobiles par égalité de multiplicité. Après observation d'un retrait, un simulateur induit le déplacement de la figure et la disparition d'objets intermédiaires. Sur DAME les quatre conditions franchissent les six niveaux en 59 gestes chacune. Sur PRSM elles restent à zéro en 80 gestes. Le raisonnement local suffit sur le premier cas. L'essai et ses quatre rejeux restent archivés localement dans `../u-lab/experiment140` et `../u-lab/U140b-results.json.gz`. Aucune incorporation au pilote qualifié, aucun transfert comptabilisé.
+
+Piste suivante. Induire les rôles du mobile, des objets entraînés et des destinations à partir des changements observés. Tester leur contribution en neutralisant les enseignements, en conservant la capacité d'apprendre dans l'univers courant.
