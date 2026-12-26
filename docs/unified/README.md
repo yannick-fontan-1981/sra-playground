@@ -5799,3 +5799,19 @@ Une nouvelle épreuve fournit **seulement les pixels, un menu et un budget** au 
 Sur l'une des 512 présentations initiales, un pavage grossier a conduit à deux propositions de raccordement parasites. Le trajet correct avait la meilleure note. Les deux propositions subsistaient quand on retirait la possibilité de faire le trajet. Un modèle de contact binaire par côté ne peut expliquer qu'une plage de contact continue contenant le milieu du côté. Le [contrôle](../../src/gsa/factors/junctions.mjs) impose cette cohérence à la lecture et à la vérification des effets. Une autre représentation pourrait autoriser plusieurs contacts. Le [test](../../tests/unified/transfer-layouts.test.mjs) modifie notamment un seul pixel sans changer celui du milieu. Le pilote antérieur reste reproductible sous `factoredfrontier`. La variante à qualifier s'appelle `factoredseams`.
 
 Une première extension de 512 dispositions aléatoires contenait six reprises exactes de la première série, malgré des graines différentes. Pour la mesure réservée, on fixe le générateur avant d'en examiner les résultats. On exclut les dispositions vues pendant la mise au point et les répétitions dans la série réservée. Une égalité de l'un ou l'autre des deux graphes, départ et destination compris, suffit à rejeter la paire. Ce filtre ignore les couleurs, l'échelle, la position, les rotations et les symétries. Il ne mesure pas l'équivalence par permutation arbitraire des sommets.
+
+### U134b — Quatre ambiguïtés évitées sur les dispositions réservées
+
+Le protocole et la variante ont été figés à [abc2d710d](https://github.com/yannick-fontan-1981/sra-playground/commit/abc2d710dd5c0a1bb48e997af6de322f6104a02c) avant l'examen des dispositions réservées. Parmi 1 023 candidates successives, le filtre structurel en retient 512. Chaque disposition se présente sous deux formes. Un résultat « unique » exige que l'unique proposition respecte tous les déplacements, le but et la longueur attendue. Pour une présentation dirigée, on compare avec une recherche indépendante du plus court chemin. Pour une couverture, on vérifie qu'aucun mur n'est traversé, l'absence de répétition et la visite de chaque place. Les contre-épreuves réduisent le budget d'une unité ou introduisent une destination concurrente.
+
+| [Mesure](evidence/U134-layouts.json) | Présentations positives | Trajet valide unique U129 | Trajet valide unique U134 | Cas avec offre malgré le budget insuffisant, U129 → U134 | Cas avec offre malgré le but ambigu, U129 → U134 |
+|---|---:|---:|---:|---:|---:|
+| Mise au point | 512 | 511 | 512 | 1 → 0 | 1 → 0 |
+| Extension avec doublons | 1 024 | 1 023 | 1 024 | 1 → 0 | 1 → 0 |
+| Série réservée | 1 024 | 1 020 | 1 024 | 4 → 0 | 4 → 0 |
+
+Sur chacun des quatre cas réservés, les **deux** sens de rotation injustifiés accompagnaient déjà un trajet valide. Le gain porte sur l'élimination de ces propositions concurrentes et sur l'abstention. Cette mesure n'attribue aucune victoire de jeu supplémentaire. Les 1 024 présentations de la série réservée utilisent la grammaire du générateur. Elles ne constituent ni 1 024 univers ni un ensemble de jeux aveugles.
+
+```sh
+node scripts/unified/transfer-layouts.mjs
+```
