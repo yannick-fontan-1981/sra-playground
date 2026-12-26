@@ -36,3 +36,23 @@ test('A loss on one view is visible even with perfect native retention and a net
   assert.equal(r.before.finished,2);
   assert.throws(()=>compareViews(sample,bases,['mirror']));
 });
+test('Secondary campaigns can add controls but cannot drop a case or change its training',async()=>{
+  const {paired}=await import('../../scripts/unified/transfer-retention.mjs');
+  function arm(values){
+    return {manifest:{view:'mirror',policy:'control'},rows:values.map((won,i)=>({
+      code:String(i),won,levels:2,view:'mirror',seed:1,opening:'initial',memoryDigest:'frozen',
+      hash:'trace'+won,physical:'commands'+won,state:won===2?'WIN':'NOT_FINISHED',
+      finished:won===2,steps:Array.from({length:won},()=>({action:1})),intents:[],
+    }))};
+  }
+  const old=arm([1,0,1]),next=arm([1,2,0,1]);
+  const r=paired(old,next);
+  assert.equal(r.before.games,3);
+  assert.equal(r.after.games,3);
+  assert.equal(r.same,1);
+  assert.deepEqual(r.lost,{'2':-1});
+  assert.deepEqual(r.completed,{'1':1});
+  assert.throws(()=>paired(old,arm([1,2])));
+  next.rows[1].memoryDigest='other';
+  assert.throws(()=>paired(old,next));
+});
