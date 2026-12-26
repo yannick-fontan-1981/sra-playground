@@ -5551,3 +5551,19 @@ Les [prévisions](evidence/U124-terminal.json.gz) précèdent les 18 franchissem
 Les [relations perçues](../../src/gsa/factors/junctions.mjs) partagent leur réseau de contacts avec ces deux lectures. La première demande la réciprocité et la connexité, en concurrence sur les deux sens de rotation. La seconde fait l'hypothèse qu'une extrémité renflée marque une origine et qu'une activation s'étend en préfixe. Les projections portent sur les bords attendus ou sur les centres du préfixe. Le simple déplacement d'un cadre de sélection ne suffit pas pour valider une rotation.
 
 Les [contrôles](../../tests/unified/balance.test.mjs) comparent le calcul à l'énumération sur 765 jeux de bornes, inversent le sens des transformations, changent les dimensions et opposent les contraintes. Les deux lectures sont conçues à la main. Aucune commande n'est lue dans un professeur. Les essais préparatoires complets sur PIPE et THER donnent 12/12 en 105 gestes avec et sans les leçons. Vérifier l'effet sur le panel, l'absence de perte titre par titre et les variantes transformées avant de les retenir.
+
+### U125c — Deux gains indépendants sur le même calcul
+
+Le contrôle de l'unicité des retraits a révélé en U125a une collision avec l'ancienne réciprocité. En U125b, `portagreement` et son option interne distinguent les deux hypothèses. Le [panel](evidence/U125b-results.json.gz), ses [retraits](evidence/U125bx-results.json.gz) et ses [transformations](evidence/U125bv-views.json.gz) ont été réexécutés sur `a0b0f64ee` avec les nouvelles commandes. Ce sont ces résultats qui font foi.
+
+| Politique | PIPE | THER | Niveaux cumulés |
+|---|---:|---:|---:|
+| U124 | 0 | 2 | 2 |
+| Sans accords de voisinage | 0 | 6 | 6 |
+| Sans sommes marginales | 6 | 2 | 8 |
+| Deux lectures sans les leçons | 6 | 6 | 12 |
+| U125b | 6 | 6 | 12 |
+
+Interaction sur les niveaux 12 − 8 − 6 + 2 = 0. Pas de synergie démontrée entre ces lectures. Les 105 gestes sont inchangés quand on retire les leçons. Chacune des quatre variantes transformées donne 12/12, en 105 gestes vérifiés. Les [annonces](evidence/U125b-terminal.json.gz) des douze franchissements sont toutes confirmées.
+
+Sur les 138 titres, 24 sont terminés et 190 niveaux sont franchis en 9 841 gestes rejoués, pour 996 s CPU de pilote. Seuls PIPE et THER divergent d'U124. Le sous-ensemble extérieur aux 50 professeurs est à **12/88 et 96/601**, soit **+5 jeux, +26 niveaux** et zéro régression depuis U123t. Les 1 181 tests, la continuité SIC et le typage passent. La prochaine question porte sur les commandes dont les résultats ne deviennent utiles qu'en combinaison avec d'autres.
