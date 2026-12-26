@@ -5488,3 +5488,22 @@ Face à U121f, aucune différence de score dans aucune vue. Le témoin consomme 
 Le [détail avant le dixième geste de RSRV](evidence/U123o-terminal.json.gz) explique cet écart. Huit hypothèses restent possibles. Quatre comptent chaque occurrence du signe et prévoient que le second réservoir passera de zéro à deux. Quatre ne le comptent qu'une fois et prévoient un état intermédiaire à un. Le plan court et le plan long commencent tous deux par la commande 2. Le premier anticipe la fin immédiate. Le second reçoit six soutiens sur huit sur son état final et ajoute une commande 6 qui ne sera jamais nécessaire. Ces numéros sont des indices internes au groupe de commandes visibles. Le niveau se termine dès le premier clic du plan.
 
 **Décision de reprise.** U121 reste le témoin pour la prévision. Conserver la possibilité de réaffecter les signes indépendamment du classement des plans. Lors d'un essai ultérieur, distinguer le soutien au prochain geste du soutien à son effet et à l'horizon de victoire. Évaluer chaque hypothèse jusqu'au premier état terminal et ne pas lui imputer des gestes ultérieurs. Mesurer les annonces manquées et les fausses alertes conjointement. L'existence d'une hypothèse gagnante minoritaire ne vaut pas à elle seule une prévision de victoire.
+
+### U123i · Les leçons sur les rôles aident SKBN et pénalisent d'autres jeux
+
+Le [contrôle ciblé](evidence/U123l-results.json.gz) porte sur tous les jeux en recul lors d'une des deux additions de U123g. Les huit conditions sont celles de U123e. On a vérifié les 40 parties, leurs paquets d'enseignement et 2 622 gestes en rejeu. Les résultats avec et sans les destinations sont appariés dans le tableau. Dans chaque paire, les cinq trajectoires sont identiques, jusque dans le détail des gestes. Cette observation est locale aux cinq jeux examinés.
+
+| Rôles | 22 autres familles | GORI | FITE | POLA | SELE | ONDE | Gestes par condition | Processeur (s) sans / avec destinations |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Sans | Sans | 1 | 5 | 1 | 0 | 3 | 391 | 37,939 / 37,686 |
+| Avec | Sans | 0 | 4 | 0 | 1 | 1 | 312 | 32,752 / 31,593 |
+| Sans | Avec | 1 | 5 | 1 | 1 | 2 | 374 | 34,530 / 32,235 |
+| Avec | Avec | 0 | 4 | 1 | 0 | 1 | 234 | 29,875 / 28,609 |
+
+Un passage avec les rôles coûte deux annulations. Les autres n'en ont aucune. Aucune remise au départ. Dans l'ensemble enseigné, retirer les rôles rétablit un niveau sur GORI et FITE, un des deux niveaux perdus sur ONDE et un niveau sur SELE. Ce même retrait fait perdre les six niveaux de SKBN dans U123e. Les trajectoires divergent dès le premier geste sur chacun de ces jeux. L'effet sur les niveaux suivants inclut donc l'histoire de la partie.
+
+**Interférences.** L'interaction des rôles et des 22 autres familles vaut zéro en cumul sur les cinq jeux. Elle vaut +1 sur POLA, +1 sur ONDE et −2 sur SELE. Sur ce dernier, chacun des deux apports séparément fait franchir un niveau et leur combinaison échoue. Sur ONDE, l'interaction positive découle de deux dégradations qui se recouvrent. Elle n'indique aucun gain sur le témoin.
+
+**Reprise.** Préserver le bénéfice des rôles sur SKBN et des destinations sur SS02. Étudier si l'agent peut anticiper des effets différents à partir d'une lecture locale et d'un rôle transmis, puis tester ce qui les départage. La suite devra mesurer les écarts aux sept victoires et aux 70 niveaux, les pertes individuelles, le coût des essais, les annonces manquées et les fausses alertes. Les jeux sélectionnés ici sont connus du développement. Un essai prospectif devra être tenu à part.
+
+Les contrôles sur cette révision incluent 1 170 tests, la continuité historique et la vérification des types. La branche de recherche est `feat/gsa-world-models`. Le moteur évalué est `caf3706df35fba18438b3fd6b5722b3caedba05a`. Les révisions suivantes ajoutent les contrôles hors ligne et leurs preuves. Aucun changement de moteur livré sur le site.
