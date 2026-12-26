@@ -1,0 +1,155 @@
+{
+  "code": "FITE",
+  "source": "51380e504921bfa6fa7d8c469e19c8f59b6fad89d91647b4ea6cc21d2d69a0d8",
+  "review": "retrospective",
+  "opening": "Une silhouette entourée d’un liseré contraste avec des masses homogènes et des corps de taille comparable. Une bande à part juxtapose des groupes de symboles répétés et une miniature de la silhouette. Un passage bifurque alors qu’un autre corps s’en approche. Aucune case ne ressemble nettement à une sortie.",
+  "proposal": "Tester le lien entre une commande et la silhouette distinctive. Chercher séparément ce qui compte les rondes, ce qui peut s’épuiser et ce qui indique à qui revient l’initiative. Si le temps continue lors des réactions des autres, viser une succession d’occasions de rester vivant. Réserver des sorties avant que les traces ne ferment un passage.",
+  "rival": "Poursuivre le seul adversaire, survivre immobile, interpréter toute direction comme un tour ou toute prise de couleur comme une perte de vie. Une image finale inchangée pourrait signifier un refus immédiat. Une position éloignée des ennemis pourrait suffire à elle seule.",
+  "world": "L’identité tient à la bordure et à la continuité du déplacement. L’intérieur code un mode qui peut être remplacé plusieurs fois. Les capacités des corps sont partiellement inconnues. Une commande produit un déplacement volontaire éventuellement long, une action, des réponses autonomes et de possibles sauts d’activité. Conserver séparément la trace, les obstacles, les modes, la réserve et le nombre de rondes encore nécessaires.",
+  "simulation": "Projeter plusieurs chemins à partir de la portée observée dans le mode courant. Écarter les passages utilisés, compter les issues encore disponibles et estimer l’exposition à des corps qui ont aussi d’autres voisins. Raccourcir le besoin de continuation quand le compteur approche de sa fin. Après l’animation, repartir de la position et du mode effectivement retrouvés.",
+  "test": "Distinguer les quatre directions depuis une même observation, suivre les poses alignées jusqu’au déplacement du témoin d’activité et relever les variations des deux réserves. Comparer notamment une case de trace, un autre corps, une collision qui tue dès le premier geste et une séquence où plusieurs rondes passent ensemble.",
+  "revision": "Des atteintes modifient le mode sans consommer de vie. D’autres éliminent la réserve avant de redessiner la scène de départ. Un geste qui ne déplace pas volontairement le corps peut faire passer une ronde et même la dernière. Une immobilité sans réaction reste improductive. La fin de la barre ne vaut succès que si le jeu accorde le niveau.",
+  "principle": "Mesurer le temps de l’univers avec son propre témoin. Séparer initiative, position, compétence et réserve. Maintenir assez de possibilités d’action jusqu’à l’échéance, en révisant la prévision lorsqu’une activité autonome change l’un de ces éléments.",
+  "transfer": "Dans un déplacement en environnement actif, une course d’endurance ou un ordonnancement, distinguer les occasions de décider des événements qui continuent sans décision. Un changement de support ou de pouvoir impose de recalculer la portée et le coût de la suite. La trace d’un départ peut réduire la capacité de revenir.",
+  "limit": "La proximité et la concurrence entre voisins donnent une estimation de danger. Elles ne reconstituent pas la politique des autres acteurs. La plus longue translation observée donne une hypothèse de portée. Elle peut être tronquée par un obstacle. Une superposition peut cacher une trace ou modifier momentanément l’apparence du corps.",
+  "recovery": "Annuler un essai qui dépense tôt une fraction excessive de la réserve quand une autre voie reste à explorer. Si les quatre directions sont épuisées, revenir à un préfixe productif ou réinitialiser. Détecter la restauration automatique pour éviter de dépenser une seconde commande sans information nouvelle. Vérifier l’observation avant de reprendre.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "readouts",
+    "arena",
+    "metered",
+    "survival",
+    "tiling",
+    "basis"
+  ],
+  "oracle": {
+    "file": "FITE/FITE_description_raisonnement.md",
+    "sha256": "f4755cdab1c0a78c6c87fdaf42605e5485bb2a81888d1f5dc4161ea925db076b",
+    "lines": [
+      [
+        7,
+        21
+      ],
+      [
+        23,
+        36
+      ],
+      [
+        44,
+        60
+      ],
+      [
+        66,
+        68
+      ],
+      [
+        70,
+        83
+      ],
+      [
+        85,
+        95
+      ],
+      [
+        139,
+        146
+      ],
+      [
+        152,
+        159
+      ],
+      [
+        166,
+        187
+      ],
+      [
+        189,
+        205
+      ],
+      [
+        207,
+        224
+      ],
+      [
+        228,
+        245
+      ],
+      [
+        251,
+        269
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "Le raisonnement propose la survie jusqu’à une échéance, le suivi de l’identité malgré la copie d’un pouvoir, le risque de la trace et la distinction entre temps et commandes. Il recommande de séparer les chocs subis des contributions utiles et de tester la possibilité de ressortir des refuges."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 8,
+      "situation": "À la bifurcation, une autre silhouette approche dans l’axe. La direction choisie pourrait donner une collision, une avancée ou les deux.",
+      "experiment": "Examiner séparément la phase de déplacement du curseur et la réponse de l’autre silhouette. Relever les deux compteurs.",
+      "implication": "Le pas volontaire est suivi d’un retour forcé. Deux unités de réserve disparaissent et une ronde passe. La distance entre positions finales masquerait l’exposition."
+    },
+    {
+      "level": 2,
+      "step": 3,
+      "situation": "Après une intervention adverse, la même bordure entoure un remplissage nouveau. La position finale précédente était très éloignée du premier pas.",
+      "experiment": "Redemander une direction dans un passage libre et compter les positions successives avant le changement d’initiative.",
+      "implication": "Le nouveau mode donne ici trois pas volontaires en une seule ronde. La translation imposée au tour précédent n’établissait pas une portée de commande."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Depuis l’ouverture, la commande vers le haut semble laisser exactement la même image.",
+      "experiment": "Comparer l’animation aux refus contre les murs et examiner l’évolution des marques de réserve avant la réapparition.",
+      "implication": "Un pas est exécuté, les trois unités disparaissent, puis la scène revient à l’origine. La branche est dangereuse même si l’empreinte publique avant et après est identique."
+    },
+    {
+      "level": 4,
+      "step": 1,
+      "situation": "Après le premier pas, le remplissage de l’acteur change alors que les marques de réserve semblent intactes.",
+      "experiment": "Comparer la réserve à chaque phase et mesurer le prochain déplacement volontaire avant toute réaction autonome.",
+      "implication": "L’intérieur change sans perte de réserve. La direction suivante permet deux pas. Le changement de capacité et le coût vital sont des observations indépendantes."
+    },
+    {
+      "level": 5,
+      "step": 34,
+      "situation": "Quatre marques restent à obtenir et une seule unité de réserve subsiste. L’acteur porte un mode récemment acquis.",
+      "experiment": "Compter les incréments visibles dans l’animation et vérifier si une nouvelle décision a été possible entre eux. Essayer les directions qui restent ensuite.",
+      "implication": "Trois rondes passent pour un pas et une commande. Il reste encore une obligation. Les directions suivantes n’avancent plus et une réinitialisation intervient."
+    },
+    {
+      "level": 6,
+      "step": 1,
+      "situation": "La première réponse collective change plusieurs fois l’apparence du mobile commandé avant de rendre la main.",
+      "experiment": "Conserver les changements de mode dans leur ordre, puis suivre les translations forcées et la dépense de réserve jusqu’au dernier état stable.",
+      "implication": "Trois remplacements successifs et quatre translations imposées laissent une seule unité de réserve. La première couleur rencontrée ne définit pas le mode au retour du contrôle."
+    }
+  ]
+}

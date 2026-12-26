@@ -2,11 +2,10 @@
 // alternatives. Filled area can be occluded by the very graduations
 // that constrain it. The unit and the axes belong to the observation.
 import {by,grain,scan,unit,move} from './scene.mjs';
+import {hollow} from './readouts.mjs';
 import {basis} from './basis.mjs';
 
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>i+a);
-const hollow=t=>t.a>2&&t.b>2&&t.area===2*(t.a+t.b)-4&&
-  t.mask.every(([x,y])=>x===0||y===0||x===t.a-1||y===t.b-1);
 const row=(g,y,x,r)=>g[y].slice(x,r+1);
 export function extent(rows,m){
  const {x,r,y,b,ink}=m;

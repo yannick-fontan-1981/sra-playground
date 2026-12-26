@@ -6423,3 +6423,36 @@ Le [banc des préfixes](../../scripts/unified/graduate-horizons.mjs) gèle ensui
 | Ignorer les effets à plusieurs arguments | 5 | 0 |
 
 Le pilote complet en développement conclut en 27 gestes, avec comme sans leçons. Trois expériences et 24 prévisions numériques vérifiées remplacent un parcours de 73 gestes avec leçons. Ces lectures restent conditionnées par la segmentation, la visibilité des alternatives et l’additivité. Les [tests](../../tests/unified/graduate-horizons.test.mjs) confrontent le solveur à 96 problèmes synthétiques et à une disposition inédite de deux ressources. Prochaine question pour FITE, déterminer quand l’horizon avance de zéro, une ou plusieurs unités et quand une action compromet la dernière possibilité de continuer.
+
+### U149d · L’échéance et les occasions d’agir
+
+#### Qualification U149a
+
+Les [quatre campagnes natives](evidence/U149a-results.json.gz) sur `b3ece2365` donnent 54 836 gestes contrôlés par rejeu. Chaque variante a son propre apprentissage local. Les temps CPU cumulés ne sont pas les durées murales.
+
+| Mémoire | Jeux / 138 | Niveaux / 931 | Jeux externes / 88 | Niveaux externes | Gestes | Secondes CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Aucune leçon | 29 | 242 | 21 | 177 | 12 096 | 1 929 |
+| Leçons antérieures | 35 | 290 | 23 | 196 | 13 581 | 2 297 |
+| Inférences récentes | 34 | 290 | 26 | 225 | 13 938 | 2 027 |
+| Ensemble | 41 | 338 | 29 | 244 | 15 221 | 2 120 |
+
+Face à U148i, la politique complète change les trajectoires de trois jeux. HDL2 et HDLE gagnent chacun huit niveaux, HDL3 en gagne cinq. Aucun recul par niveau. Les 30 trajectoires transformées correspondent chacune à la trajectoire physique native. Les inférences économisent 22 gestes sur ces trois jeux. Le gain de deux jeux reste accessible par apprentissage local. La politique avec les seules leçons antérieures change aussi l’ordre des essais de MIND sans variation de score ou de coût.
+
+L’interaction des deux banques vaut +1 jeu, 0 niveau et −202 gestes. Seul MIND exige les deux pour être terminé. Les six niveaux de complémentarité de MIND, deux de récupération sur SS09 et les recouvrements de CONN, SS13 et SS15 se compensent. Le niveau initial de MIND seul est directement commun aux quatre parcours avant leur divergence. Le contrôle sans leçons conserve trois avantages locaux hérités sur GORI (+1), ONDE (+2) et CATR (+1). Les six nouveaux succès externes attribués au transfert par U147s conservent leur contraste. HDL2 et HDLE ne changent pas ce décompte. Vérifier en plus la reproduction de l’ancien élève sur le même exécutable avant une nouvelle attestation U137.
+
+#### Qualification U149c
+
+Le [contrôle à deux banques](evidence/U149c-results.json.gz) de `5bf6df7d5` reproduit les 27 gestes de REGN avec et sans mémoire, contre 73 et 75 respectivement. FITE reste au parcours antérieur. Les [dix transformations de REGN](evidence/U149c-transforms.json.gz) donnent 60 niveaux sur 60 en 270 gestes pour 60 s CPU. Six reproduisent les mêmes commandes physiques, quatre utilisent une autre solution de même longueur.
+
+#### Temps, réserve et déplacements
+
+[FITE](distillation/graduates/FITE.json) est le dix-huitième des 27 cas. La [lecture de séries](../../src/gsa/factors/readouts.mjs) sépare les repères de temps et de réserve. Les [correspondances entre silhouette, miniature et autres acteurs](../../src/gsa/factors/arena.mjs) orientent le repère de décision. Le [suivi des phases](../../src/gsa/factors/metered.mjs) distingue départ volontaire, effet subi et changement de mode. Il conserve un motif de départ même si un acteur le recouvre ensuite. Une disparition globale du panneau ne vide pas toutes les réserves.
+
+Le [banc](../../scripts/unified/graduate-endurance.mjs) retrouve les 167 décisions directionnelles de la trajectoire initiale, plus six gestes de retour. Quatre des 24 épuisements redessinent l’image antérieure après une réaction visible. Les 56 refus et les 87 avancées sont distincts. Cinq gestes productifs donnent plusieurs rondes. Six changements de mode sont observés sans perte de vie. Sur 73 préfixes publics distincts, les [292 réponses](evidence/U149d-endurance.json.gz) coûtent 1 784 gestes, dont 1 038 répétitions et 281 annulations vérifiées. Il en ressort 117 refus, 46 épuisements, 118 progressions intermédiaires et 11 crédits. Les deux cas où un corps recouvre une trace expliquent les deux refus parmi 37 contacts. Les 35 autres ne sont pas exclus.
+
+La [planification](../../src/gsa/factors/survival.mjs) teste des chemins qui préservent des sorties. Le danger reste une estimation. Sur les 73 offres sans exclusion des gestes déjà testés, la prévision de portée selon le mode coïncide avec 65 déplacements volontaires contre 53 à portée uniforme. Tenir compte de l’exposition réduit les pertes de réserve immédiates de 25 à 17, mais donne seulement 56 actions productives contre 61 sans ce critère, avec 11 épuisements contre 10. L’effet sur un parcours entier doit donc être mesuré séparément.
+
+Les [retraits de fonctions](../../scripts/unified/endurance-controls.mjs) concernent l’étude isolée. Quand elle ne formule plus de proposition, le contrôle s’arrête. Le pilote complet peut s’appuyer sur d’autres compétences. Les [cinq parcours](evidence/U149d-endurance-controls.json.gz) donnent deux niveaux sans anticipation ni danger, quatre avec l’anticipation seule, deux avec le danger seul, six avec les deux. L’interaction est de deux niveaux. Supprimer le réexamen précoce d’une dépense laisse six niveaux, avec cinq épuisements en 71 gestes contre zéro en 49. Les deux annulations du parcours court sont facturées et vérifiées. La perception des jauges et celle des arènes restent exigeantes. Sur un relevé exploratoire de 324 ouvertures de niveaux, chacune ne s’applique qu’à un univers. Les [tests synthétiques](../../tests/unified/graduate-endurance.test.mjs) vérifient d’autres dispositions. Le transfert entre univers de ces lectures reste ouvert.
+
+Poursuivre les neuf cas liés au raisonnement sur un itinéraire en cherchant ce que prédisent réellement les relations communes de parcours, d’affectation et de changement de commande. Utiliser le décompte de départ des 27 pour ne pas changer de cible en cours de revue.
