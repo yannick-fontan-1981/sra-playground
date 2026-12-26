@@ -1,0 +1,150 @@
+{
+  "code": "SERI",
+  "source": "16ed65f3a4707bacdf88fd9970460fc6f37b0eb3934d9ca6bae1629d3cacb4ca",
+  "review": "retrospective",
+  "opening": "Des suites de cartes encadrées présentent chacune une place vide. Un cadre différent désigne un manque et une autre rangée offre des objets complets. Plusieurs choix ont la bonne silhouette, la bonne couleur ou le bon nombre.",
+  "proposal": "Conserver le rang de chaque carte même au milieu d’une ligne. Mesurer les propriétés séparément et rechercher l’horloge qui explique chacune. Ne choisir qu’une carte dont les propriétés satisfont ensemble les contraintes les mieux étayées. Vérifier que sa copie apparaît dans le manque actif avant de réutiliser le geste sur une autre ligne.",
+  "rival": "Copier le dernier terme, choisir un voisin ressemblant ou apprendre une seule période pour la carte entière. Une absence intermédiaire pourrait être retirée de la liste. Un clic dans une suite pourrait déposer directement la réponse.",
+  "world": "Représenter la position inconnue comme une variable dans une suite indexée, les choix comme des affectations complètes, et la cible active comme une autre variable. La couleur, l’occupation, la quantité, l’orientation et la trajectoire d’un composant peuvent avoir des périodes différentes. Deux pistes peuvent temporairement produire une seule marque.",
+  "simulation": "Rejouer les règles candidates sur les rangs visibles des deux côtés du manque. Chercher également si chaque paire de masques détermine le suivant par une relation locale stable. Exiger les quatre combinaisons d’entrée, le rôle effectif des deux arguments et plusieurs transitions concordantes. Écarter les cartes dont les propriétés se contredisent.",
+  "test": "Essayer séparément chaque choix sur les états témoins, retirer une famille de propriétés, compacter la suite à tort et tester des masques nouveaux. Comparer une répétition de période trois à une superposition où les présences communes disparaissent.",
+  "revision": "La prédiction composée est acceptée sur les vingt-quatre lignes. Les deux trous intérieurs donnent de mauvaises réponses si on supprime le rang absent. Un clic dans une autre série change seulement la question. Sur une ligne, répétition et composition expliquent exactement les mêmes observations. Leur accord ne les départage pas.",
+  "principle": "Séparer l’identification de la question, la représentation des différentes horloges et le geste qui réalise la valeur inférée. Une loi de composition peut être indiscernable d’une période sur une trajectoire. Tester la loi sur des entrées différentes avant de conclure au mécanisme causal.",
+  "transfer": "Appliquer les mêmes contraintes à des séquences d’états, des gestes périodiques, des objets qui se croisent ou des ressources dont plusieurs composantes changent séparément. Vérifier la continuité des identités au-delà d’un recouvrement et la conservation du rang au-delà d’une lacune.",
+  "limit": "Les choix visibles peuvent départager des règles que la suite seule ne suffit pas à identifier. Les tests sur de nouveaux masques vérifient l’opérateur calculé. Ils ne prouvent pas comment le jeu génère ses cartes. L’équivalence avec la périodicité doit rester explicite.",
+  "recovery": "Si une commande déplace le cadre actif sans remplir de manque, conserver la prédiction précédente pour sa ligne. Recalculer la correspondance avec les propositions affichées. Une réponse refusée sur la bonne ligne doit faire réexaminer les règles concurrentes et le rang.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C06",
+    "C10",
+    "C12",
+    "C13",
+    "C15",
+    "C19",
+    "C20",
+    "C21",
+    "C24",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "ribbons",
+    "phrases",
+    "missing",
+    "credence"
+  ],
+  "oracle": {
+    "file": "SERI/SERI_description_raisonnement.md",
+    "sha256": "21c4a5df0fa9f2f88ebe7b24622f96d74a798c7c64260d6af7e01f2feafe3f8c",
+    "lines": [
+      [
+        51,
+        60
+      ],
+      [
+        150,
+        163
+      ],
+      [
+        227,
+        245
+      ],
+      [
+        269,
+        276
+      ],
+      [
+        284,
+        299
+      ],
+      [
+        370,
+        383
+      ],
+      [
+        431,
+        444
+      ],
+      [
+        465,
+        477
+      ],
+      [
+        508,
+        519
+      ],
+      [
+        528,
+        550
+      ],
+      [
+        553,
+        573
+      ],
+      [
+        628,
+        643
+      ],
+      [
+        645,
+        657
+      ],
+      [
+        659,
+        673
+      ],
+      [
+        1100,
+        1106
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description attire l’attention sur les horloges distinctes, les pistes qui se croisent et le rang à conserver. Elle signale explicitement l’ambiguïté entre superposition exclusive et répétition et distingue la sélection de la question de la soumission d’une proposition."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Cinq carrés de même taille alternent deux couleurs. Une case vide encadrée se trouve à l’extrémité.",
+      "experiment": "Comparer les trois propositions. Vérifier le maintien de la silhouette, la phase de la couleur et le changement du cadre actif après le clic.",
+      "implication": "Le contenu est copié dans la case attendue. Le geste de désignation peut être réutilisé sur la ligne suivante, dont la variation est une silhouette."
+    },
+    {
+      "level": 2,
+      "step": 4,
+      "situation": "Un petit marqueur change de position autour d’une structure conservée. Les propositions ne se distinguent pas par le seul nombre de points.",
+      "experiment": "Suivre l’ordre circulaire et interroger le rang suivant plutôt que la seule distance au dernier marqueur.",
+      "implication": "La suite est compatible avec un mouvement angulaire orienté. L’action nécessaire reste la désignation de la carte complète."
+    },
+    {
+      "level": 3,
+      "step": 3,
+      "situation": "Les formes reviennent après trois rangs et le remplissage alterne. Le terme complet n’a encore jamais été montré.",
+      "experiment": "Croiser les candidats dont le centre est évidé avec ceux dont l’enveloppe est un losange.",
+      "implication": "Chacune des deux contraintes laisse plusieurs choix. Leur intersection isole le losange creux et le clic en vérifie le contenu."
+    },
+    {
+      "level": 4,
+      "step": 4,
+      "situation": "Le marqueur parcourt un anneau. Les écarts entre positions successives augmentent.",
+      "experiment": "Mesurer les pas plutôt que chercher une période directe. Tester l’incrément suivant en conservant la fermeture de l’anneau.",
+      "implication": "Le déplacement prévu continue l’accélération après le changement de bord. Retirer la lecture circulaire fait perdre la conclusion."
+    },
+    {
+      "level": 5,
+      "step": 4,
+      "situation": "Deux silhouettes A et B sont suivies d’une troisième, puis A et B reviennent. La première ligne a été laissée en attente par un changement de sélection.",
+      "experiment": "Tester la copie périodique et apprendre le résultat d’une double présence à partir des pixels alignés. Vérifier sur les trois transitions connues et sur les six propositions.",
+      "implication": "Le sixième choix convient aux deux hypothèses. Une superposition exclusive de deux termes reconstitue également une période trois. Le parcours ne permet pas de préférer une genèse."
+    },
+    {
+      "level": 6,
+      "step": 2,
+      "situation": "Deux marqueurs se dirigent en sens opposés. Au troisième rang, une seule marque d’une autre couleur est visible à leur rencontre.",
+      "experiment": "Extrapoler chaque mouvement de part et d’autre, traiter le recouvrement comme une prédiction commune et confronter les positions suivantes à toutes les propositions.",
+      "implication": "La réapparition dans l’ordre inversé rend le croisement plausible. Le seul comptage des marques perd cette information."
+    }
+  ]
+}

@@ -60,7 +60,12 @@ export function possibilities(e,s,menu,options){
 export function proposeValues(e,s,menu,options,plans){
   for(const proposal of possibilities(e,s,menu,options)){
     const {command,t,checks}=proposal;
-    const utility=Math.log2(1+checks);
+    // A demonstrated copy to the active gap gives evidence about
+    // the pointing contract, independent of a new sequence's law.
+    const binding=proposal.direct&&e.alphabet?.filling;
+    const earned=binding?Math.max(0,(binding.yes-binding.no)/(2+binding.yes+binding.no)):0;
+    if(binding)proposal.proof.binding={...binding,earned};
+    const utility=Math.log2(1+checks)+earned;
     plans.push({command,utility,terms:[t],relation:'completeValue',completion:proposal});
   }
 }
@@ -94,8 +99,12 @@ export function report(e,proposal,n,credit,ref,command){
     return;
   }
   if(proposal.item)return resolve(e.alphabet,e.attention,proposal.item,n,credit,ref);
+  const matched=credit?proposal.proof.done:checkEffect(n,proposal);
+  if(e.alphabet&&proposal.direct){
+    const evidence=e.alphabet.filling??={yes:0,no:0};
+    evidence[matched?'yes':'no']++;
+  }
   if(credit)return {credited:true,anticipated:proposal.proof.done};
-  const matched=checkEffect(n,proposal);
   if(!matched)(e.blockedValues??=new Set()).add(JSON.stringify([proposal.proof.box,proposal.expected]));
   return {matched};
 }

@@ -107,6 +107,58 @@ function justifyOverlap(t,all,xs){
   const mixture=paint(xs[i])[order[k]];
   return mixture!==-1&&xs.filter(x=>x&&x!==xs[i]).every(x=>!x.colors.includes(mixture));
 }
+// Infer a single relation on aligned binary fields. Need witnesses
+// for every pair of inputs and dependence on both arguments. No
+// answer tile is used for fitting the table.
+export function combineFields(a,b,table){
+  if(!a||!b||!table||a.length!==b.length||table.length!==4)return;
+  return a.map((v,i)=>table[2*Number(!!v)+Number(!!b[i])]);
+}
+export function compositionRule(samples){
+  const table=Array(4).fill(null),support=Array(4).fill(0);
+  let checked=0;
+  for(let i=2;i<samples.length;i++){
+    const a=samples[i-2],b=samples[i-1],c=samples[i];
+    if(!a||!b||!c)continue;
+    if(!a.length||a.length!==b.length||a.length!==c.length)return;
+    checked++;
+    for(let j=0;j<a.length;j++){
+      const pair=2*Number(!!a[j])+Number(!!b[j]);
+      const observed=Number(!!c[j]);
+      if(table[pair]!=null&&table[pair]!==observed)return;
+      table[pair]=observed;support[pair]++;
+    }
+  }
+  if(checked<2||support.includes(0))return;
+  if(table[0]===table[2]&&table[1]===table[3])return;
+  if(table[0]===table[1]&&table[2]===table[3])return;
+  return {table,support,checked};
+}
+export function superposition(xs,choices){
+  const all=xs.filter(Boolean).concat(choices);
+  if(!all.length)return;
+  const {a,b}=all[0].patch;
+  if(!all.every(t=>t.patch.a===a&&t.patch.b===b))return;
+  const fields=xs.map(t=>t?.patch.tokens);
+  if(fields.filter(t=>!t).length!==1)return;
+  const rule=compositionRule(fields);
+  if(!rule)return;
+  const k=fields.indexOf(undefined);
+  if(k<0)return;
+  const allowed=[];
+  for(const [j,c]of choices.entries()){
+    fields[k]=c.patch.tokens;
+    let ok=true;
+    for(let i=Math.max(2,k);i<fields.length&&i<=k+2;i++){
+      const inferred=combineFields(fields[i-2],fields[i-1],rule.table);
+      if(!inferred||inferred.some((v,u)=>v!==Number(!!fields[i][u]))){ok=false;break}
+    }
+    if(ok)allowed.push(j);
+  }
+  const checks=rule.checked-1;
+  return {field:'occupancy',rule:'composition',meta:rule,checks,cost:1,confidence:.5,
+    strength:checks-1/xs.length,allowed};
+}
 export function continuations(data,choices,options={}){
   const answers=[];
   const xs=data.includes(undefined)?data:[...data,undefined],gap=xs.indexOf(undefined);
@@ -132,6 +184,8 @@ export function continuations(data,choices,options={}){
     const strength=q.checks-q.cost/xs.length+(q.confidence-.5);
     answers.push({...q,meta,strength,allowed});
   }
+  const relation=options.noFactor?undefined:superposition(xs,choices);
+  if(relation?.allowed.length&&relation.allowed.length<choices.length)answers.push(relation);
   return answers.sort((a,b)=>b.strength-a.strength);
 }
 export function conclusion(xs,choices,options={}){
