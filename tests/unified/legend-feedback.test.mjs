@@ -58,3 +58,21 @@ test('a remote profile changes axes and colours without changing the role bindin
    assert.deepEqual(card.pair.slice().sort((a,b)=>a-b),[8,10]);
  }
 });
+
+test('a refused push projects the obstruction beyond its load while a rear coupling stays local',()=>{
+  const {g,s,a}=fixture();
+  const sample=v=>{
+    const state={...s,v};
+    return encounter(g,state,4,displace(g,state,4));
+  };
+  const wall=sample([8,4,7,7]);
+  assert.equal(wall.expected,'load');
+  assert.equal(wall.response,'barrier');
+  assert.equal(wall.beyond,7);
+  const train=sample([8,4,4,7]);
+  assert.equal(train.response??train.expected,'load');
+  assert.equal(train.beyond,4);
+  a.push=false;
+  const reverse=sample([8,4,7,7]);
+  assert.equal(reverse.response??reverse.expected,'load');
+});

@@ -1,0 +1,95 @@
+{
+  "code": "DIM6",
+  "source": "e92b9a99e0a527cdd3a38d2326a3ad8ab35a2f206d6ec2853d523c9b3597e2e5",
+  "review": "retrospective",
+  "opening": "Deux vues cohabitent. La grille représente des positions vues du dessus. Dans la marge, une vignette répétée juxtapose des silhouettes à des bandes de couleur, dont une sous les silhouettes. Un repère désigne la sélection.",
+  "human": "observations.json#DIM6",
+  "proposal": "Lire chaque vignette comme une scène miniature de profil. Le bas fournit des appuis, le côté compact une opposition, le voisin latéral une charge dont la position suggère le sens d’entraînement. Changer de sélection doit changer de dictionnaire tout en conservant le même monde.",
+  "rival": "Une seule légende serait valable pour tous. La position des cases de la vignette pourrait aussi décrire des directions absolues sur le plateau.",
+  "world": "Un acteur indexe une relation entre matériau et rôle. Une même teinte peut être un appui, une charge ou un obstacle selon ce point de vue. Une cible peut masquer un substrat. Lors d’une superposition, conserver séparément la surface, l’occupant, le contenu porté et l’acteur qui a le droit de partir.",
+  "simulation": "Pour chaque sélection, simuler un pas, une poussée éventuelle devant ou une traction derrière, le dégagement du sol quitté et les conséquences sur les appuis. Composer les trajets jusqu’à satisfaction simultanée des logements et des destinations réellement figurées. Comparer l’état prévu au centre du curseur, puis à la vignette qui a brièvement clignoté.",
+  "test": "Sur le même geste, permuter les vignettes, intervertir les axes fonctionnels et inverser le côté de la charge. Tester des directions refusées en plus du chemin gagnant. Une couleur qui revient après une animation discrimine un signal d’une modification permanente.",
+  "revision": "Le clignotement peut désigner l’issue de la tentative. Une poussée refusée peut signaler le mur derrière la charge, une traction tentée du mauvais côté peut désigner la charge. Quand une seconde charge bloque la première, le clignotement désigne une charge. Sous une cible, conserver l’interdiction pour le couple acteur et matériau testé sans imposer le pigment du mur à tous.",
+  "principle": "Traduire une légende dans son propre référentiel, puis lier chaque symbole à son porteur et à l’effet prédit. Les points de vue différents sur le même support permettent de planifier une coopération.",
+  "transfer": "Un outil peut lire un fond comme un chemin et un autre comme une ressource à déplacer. La même opération de liaison peut départager les légendes de deux instruments d’un tableau de commande.",
+  "limit": "Un clignotement simultané de plusieurs vignettes, une couleur permanente ou une disparition lors d’une victoire ne fournissent pas cette liaison. Un support refusé peut être inaccessible temporairement.",
+  "recovery": "Si une expérience de contact immobilise une ressource, comparer le coût du trajet restant avec celui d’un undo ou reset suivi d’un plan simulé. Après restauration vérifiée, conserver la règle de contact et oublier les positions annulées.",
+  "coherences": [
+    "C01",
+    "C05",
+    "C11",
+    "C13",
+    "C16",
+    "C17",
+    "C19",
+    "C21",
+    "C24",
+    "C26"
+  ],
+  "operators": [
+    "relative-keys",
+    "legend-feedback",
+    "layers",
+    "cooperation",
+    "keyed-motion"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 3,
+      "situation": "Deux curseurs, deux charges et quatre logements de charges. Chaque fiche désigne aussi la couleur de l’autre curseur comme support possible.",
+      "experiment": "Après avoir sélectionné le second, descendre en présence de sa charge et regarder quelle fiche clignote. Inverser virtuellement le sens de poussée.",
+      "implication": "La charge accompagne l’avancée et sa fiche réagit. Garder les deux trajectoires de livraison et leurs positions d’arrivée distinctes."
+    },
+    {
+      "level": 2,
+      "step": 8,
+      "situation": "Le deuxième curseur a changé de côté sur sa fiche. Ses charges doivent rejoindre deux logements proches alors que les deux premières sont dans une autre pièce.",
+      "experiment": "Quittant une charge, descendre et vérifier si elle rejoint la case libérée. Une simple lecture de la position du curseur donnerait le même résultat avec et sans traction.",
+      "implication": "La lecture de profil suggère une traction. Le signal de charge et le changement derrière le curseur départagent les projections."
+    },
+    {
+      "level": 3,
+      "step": 4,
+      "situation": "La couleur d’opposition change et la seconde fiche présente de nouveau l’autre orientation. Les logements ne sont plus en nombres égaux.",
+      "experiment": "Simuler le mouvement vers le haut du premier acteur puis le service de la plaque par le second. Comparer l’avancée à celle d’un acteur qui abandonnerait sa charge.",
+      "implication": "Recalculer la règle à partir de la fiche courante et compter les récepteurs visibles par rôle. L’orientation précédente ne suffit plus."
+    },
+    {
+      "level": 4,
+      "step": 2,
+      "situation": "Un troisième acteur apparaît avec son propre support. Le deuxième peut utiliser sa couleur et les deux premiers doivent distribuer plusieurs charges.",
+      "experiment": "Tester la charge du deuxième vers la gauche. Conserver dans la recherche la possibilité d’utiliser un autre acteur comme appui et vérifier qu’il peut ensuite atteindre sa propre destination.",
+      "implication": "Le graphe des appuis est orienté. Une autorisation de monter sur un autre acteur n’implique pas la réciproque."
+    },
+    {
+      "level": 5,
+      "step": 4,
+      "situation": "Les deux salles sont séparées. Les bandes de terrain ont rétréci et la deuxième vignette indique une traction. Deux commandes au sol sont associées à des séries de traits.",
+      "experiment": "Monter avec le second curseur. Comparer le mouvement de la charge laissée derrière et l’état des groupes de passages sous les deux combinaisons d’appuis.",
+      "implication": "Séparer les dépendances entre commandes et passages de la règle de transport. Un pas libérant une commande peut supprimer une autre route."
+    },
+    {
+      "level": 6,
+      "step": 14,
+      "situation": "Trois acteurs ont chacun deux charges à placer. Chacun peut utiliser une autre couleur d’acteur comme terrain.",
+      "experiment": "Déplacer la charge du premier vers la gauche et simuler la libération de l’ancien support. Comparer aussi le signal de l’essai alternatif deux gestes plus tôt.",
+      "implication": "Les superpositions autorisent des relais. Le premier modèle attribuait au mur l’échec de l’essai alternatif. Une seconde charge derrière la première rend compte du clignotement et motive la révision."
+    },
+    {
+      "level": 7,
+      "step": 1,
+      "situation": "Quatre fiches réassignent les couleurs. Huit logements de charges sont visibles mais seules deux destinations concernent des curseurs.",
+      "experiment": "Pousser vers le haut dès le premier geste. Rechercher une fin satisfaisant les deux destinations et les huit logements sans inventer deux destinations supplémentaires.",
+      "implication": "Les auxiliaires peuvent rester en service ailleurs. La condition finale dépend des obligations figurées, même si le nombre d’acteurs est supérieur."
+    },
+    {
+      "level": 8,
+      "step": 24,
+      "situation": "Cinq points de vue coexistent. L’un possède quatre couleurs d’appui. Un logement recouvre une matière incertaine.",
+      "experiment": "Le déplacement vers le bas devrait atteindre la case masquée. Confronter le centre du curseur et la fiche qui réagit, puis réessayer avec un porteur compatible dans la simulation.",
+      "implication": "Le curseur reste en place. La fiche indique une opposition. Garder le refus local et un substrat possible pour un autre acteur permet d’achever les livraisons. Un autre refus de ce type survient treize gestes plus tard."
+    }
+  ]
+}

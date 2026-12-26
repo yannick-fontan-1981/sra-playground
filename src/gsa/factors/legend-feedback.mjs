@@ -30,6 +30,18 @@ export function meaning(card,hue){
   if(hue===card.b)return 'load';
   if(hue===card.a)return 'actor';
 }
+// A key can signal the outcome of an interaction rather than the
+// material directly in front of the actor. A resisted push may name
+// the obstruction beyond its load. A pull engages the opposite side.
+export function responseRole(r,seen,advanced,beyond){
+  if(advanced)return seen;
+  if(seen==='load'){
+    if(r.push===false)return seen;
+    if(r.push&&meaning(r,beyond)==='load')return 'load';
+  }
+  if(r.walls.length)return 'barrier';
+  return seen;
+}
 // Project the role of a surface for the actor about to make contact.
 // The same visible material may be a wall for someone else.
 export function encounter(g,s,d,next){
@@ -39,7 +51,14 @@ export function encounter(g,s,d,next){
   const other=s.p.indexOf(at);
   const visible=next&&next.v!==s.v?r.b:
     s.layer?.[at]??(other>=0?g.roles[other].a:substance(g,s,at));
-  return {actor,at,visible,expected:meaning(r,visible)};
+  const expected=meaning(r,visible);
+  // A stopped push can transfer the contact one place farther.
+  // A second load there should light the load swatch, not the wall.
+  const advanced=!!next&&next.p[actor]!==from;
+  const j=g.step[d][at];
+  const beyond=!advanced&&j>=0?s.layer?.[j]??substance(g,s,j):undefined;
+  const response=responseRole(r,expected,advanced,beyond);
+  return {actor,at,visible,expected,...beyond!=null&&expected==='load'&&{beyond},...response!==expected&&{response}};
 }
 
 export function indication(g,s,forecast,before,after,film){
@@ -54,7 +73,7 @@ export function indication(g,s,forecast,before,after,film){
   const role=meaning(r,sample.color);
   if(!role)return;
   return {actor,at,expected,visible,role,signal:sample.color,agrees:sample.color===visible,
-    compatible:expected===role,first:sample.first};
+    compatible:expected===role,...forecast.response&&{explained:forecast.response===role},first:sample.first};
 }
 
 // A rejected approach to an opaque destination only teaches that

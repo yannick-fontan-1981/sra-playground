@@ -1,0 +1,96 @@
+{
+  "code": "SS05",
+  "source": "321a4367803e0014c886d389ff5a7ddbcea8a77fc5e430e99c15c107b179ca20",
+  "review": "retrospective",
+  "opening": "Un repère orienté est entouré de petits traits qui s’alignent jusque sur des fonds différents. Leur centre coïncide avec le repère. Un bloc est posé sur le bord et une marque de sol est plus proche.",
+  "human": "observations.json#SS05",
+  "proposal": "L’aura peut sélectionner des objets dans le repère local du curseur avant chaque déplacement. Distinguer la géométrie annoncée de sa fonction. Les objets sélectionnés pourraient se déplacer, être protégés, être activés ou seulement être surlignés.",
+  "rival": "Un simple cadre de sélection suivrait aussi le curseur. Une poussée, une traction ou un échange agiraient seulement dans certaines directions. Une portée en losange exclurait les angles.",
+  "world": "Une relation d’appartenance relie un centre mobile, une limite et les positions au début du geste. Un mécanisme candidat transmet une translation unitaire aux occupants mobiles de cette région, dans la limite des obstacles et appuis. Le décor, les actionneurs, les menaces et les réflecteurs conservent des lois distinctes.",
+  "simulation": "Recalculer le domaine depuis le centre courant. Résoudre d’abord les objets les plus en avant pour libérer les emplacements suivants. Simuler les collisions, la conversion éventuelle d’une charge en appui et les portes actionnées par le nouvel ensemble de contacts. Comparer les positions finales, même loin du curseur.",
+  "test": "Faire un pas transversal à un bloc non contigu. Observer ensuite les angles, puis un mouvement qui laisse juste en dehors un objet qui aurait pu suivre. Comparer les modèles à terrain égal. Ne retenir une portée exacte que si des essais séparent une zone plus petite, une plus grande et une autre forme.",
+  "revision": "Le premier bloc de bord suit le geste sans contact. Une diagonale éloignée et un objet au-delà de la limite écartent ensuite des portées concurrentes. Quatre actionneurs cachés expliquent rétrospectivement trois erreurs impliquant des déplacements lointains. Elles restent comptées comme erreurs.",
+  "principle": "Une frontière qui suit un acteur propose un domaine d’effet. Chercher séparément ce qui est inclus, ce qui est sensible à l’effet et ce qui se produit. Attribuer les changements hors zone aux médiations possibles avant de dilater le domaine.",
+  "transfer": "Le même test distingue le rayon d’un capteur, la surface de prise d’un outil et un cadre de sélection. Sur un autre plateau, faire suivre le contour sans modifier la mécanique puis comparer les objets internes et externes.",
+  "limit": "Une région vide, décorative, protégée par un obstacle ou entièrement couverte par les effets de contact ne tranche pas. Le détecteur actuel teste des périmètres carrés alignés sur une grille. Les tests de style ne prouvent pas un transfert entre jeux.",
+  "recovery": "Après une translation qui égare une charge, garder la portée falsifiée ou soutenue puis chiffrer le retour par undo ou reset. Vérifier le retour des objets et des appuis avant de reprendre le plan.",
+  "coherences": [
+    "C01",
+    "C05",
+    "C07",
+    "C08",
+    "C13",
+    "C16",
+    "C17",
+    "C20",
+    "C23",
+    "C26"
+  ],
+  "operators": [
+    "perimeter",
+    "grounds",
+    "scope",
+    "disclosures",
+    "processes",
+    "relational-motion"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Un bloc à deux cases sur la gauche et une marque sous le curseur se trouvent dans la zone.",
+      "experiment": "Monter. Une poussée devant le curseur laisserait le bloc de gauche à sa place. Contrôler la marque de sol séparément.",
+      "implication": "Le bloc monte dans le même geste. Le bord est actif, mais le carré, le losange et une zone plus vaste restent compatibles."
+    },
+    {
+      "level": 2,
+      "step": 5,
+      "situation": "Plusieurs blocs occupent un couloir à retours. Il faut déplacer certains éléments sans emporter les autres.",
+      "experiment": "Avancer vers la droite avec un bloc à deux cases sur cet axe. Comparer le résultat à celui du pas précédent et rechercher ensuite une diagonale discriminante.",
+      "implication": "Le bloc du bord se déplace. La possibilité d’approcher ou de laisser hors zone un autre bloc devient un moyen de dissocier leurs trajectoires."
+    },
+    {
+      "level": 3,
+      "step": 6,
+      "situation": "Les blocs habituels ont disparu. Deux éléments de même apparence se trouvent dans des passages différents.",
+      "experiment": "Aller à droite lorsque le premier est décalé de deux cases vers le haut et deux à gauche. Simuler aussi son rapprochement du deuxième.",
+      "implication": "Le déplacement dans l’angle élimine le losange de même rayon. La transmission dépasse la catégorie initiale des charges."
+    },
+    {
+      "level": 4,
+      "step": 17,
+      "situation": "Le centre commence sur une marque de commande. Une cible voisine d’un élément dangereux devient difficile à atteindre par approche directe.",
+      "experiment": "Remonter quand la menace est à une case à droite et deux en dessous. Vérifier séparément sa translation et la fermeture d’un passage lors d’un dégagement.",
+      "implication": "Le changement à distance permet un détour de sécurité. Le contact au sol reste un mécanisme distinct même quand les deux effets se produisent ensemble."
+    },
+    {
+      "level": 5,
+      "step": 1,
+      "situation": "Une charge occupe une commande au-dessus du curseur et un plan diagonal apparaît sur le bord opposé.",
+      "experiment": "Aller à droite et suivre la charge décalée vers le haut. Comparer plus tard le geste spécial avec une translation du centre.",
+      "implication": "Un objet à l’intérieur peut se déplacer latéralement. Le geste spécial requiert une projection par le plan diagonal, indépendante de la portée du pas."
+    },
+    {
+      "level": 6,
+      "step": 1,
+      "situation": "Le curseur et la destination sont séparés par un espace sans appui. Plusieurs marques intermédiaires suggèrent une chaîne de projections.",
+      "experiment": "Descendre avec une charge en bas à droite et conserver les deux possibilités de transfert par l’orientation des plans. Vérifier quels supports deviennent accessibles.",
+      "implication": "L’aura prépare la position d’entrée. Les changements de position suivants exigent la composition avec l’opérateur de réflexion et la condition d’activation."
+    },
+    {
+      "level": 7,
+      "step": 28,
+      "situation": "Plusieurs actionneurs sont masqués au départ et quatre charges entourent des îlots distincts.",
+      "experiment": "Aller à droite alors qu’une charge est décalée d’une case à gauche et deux vers le haut. Tester les trois rayons et le losange, puis examiner les déplacements éloignés aux gestes 3 et 36.",
+      "implication": "Seul le carré annoncé reproduit ce pas parmi les huit projections. Deux erreurs à d’autres instants se reconstruisent après révélation des actionneurs."
+    },
+    {
+      "level": 8,
+      "step": 26,
+      "situation": "Plusieurs charges jouxtent deux menaces et deux plans diagonaux. Un changement de pression peut se propager loin du centre.",
+      "experiment": "Monter avec deux charges sur le bord supérieur dont une dans l’angle gauche. Comparer au déplacement vers la droite six gestes auparavant qui dévoile deux actionneurs.",
+      "implication": "Seule la bonne portée reproduit ce geste. Le changement éloigné du geste antérieur passe par deux fermetures successives, sans augmenter le rayon de l’aura."
+    }
+  ]
+}
