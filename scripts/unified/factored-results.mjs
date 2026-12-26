@@ -157,10 +157,15 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [out,...folders]=process.argv.slice(2);
   const crossed=folders[0]!=='--independent';
   if(!crossed)folders.shift();
-  const result=joint(folders.map(collect),{crossed});
+  const parts=folders.map(collect);
+  const result=joint(parts,{crossed});
   const {arms,contrasts,factorial}=result;
   if(factorial)console.log('interaction',factorial.games,factorial.levels,factorial.actions,'joint',factorial.jointWins,factorial.jointLosses);
   save(out,result);
+  const {register}=await import('./graduate-register.mjs');
+  const batches=parts.filter(t=>t.manifest.policy==='counted-factoredrelative'&&t.manifest.view==='native');
+  const updated=register(out,result,batches.map(t=>t.rows.map(r=>r.code)));
+  if(updated)console.log('HID',updated);
   for(const {manifest,summary} of arms)console.log(manifest.policy,summary);
   for(const {changes,...rest} of contrasts)console.log(rest);
 }

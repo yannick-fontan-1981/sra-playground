@@ -1,0 +1,110 @@
+// A win creates a review obligation, never a reward, a new teacher or
+// an input to the decision procedure. Keep the original witnessed path
+// even if a later policy replaces it or fails on that universe.
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {resolve,basename,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {digest,evidence,read,save,selected,matchSet} from './harness.mjs';
+import {verifyBatches} from './transfer-score.mjs';
+
+export const rosterFile='docs/unified/distillation/graduate-register.json';
+const prefix='docs/unified/distillation/graduates/';
+const policy='counted-factoredrelative';
+
+export function partition(){
+ const {rows}=read(evidence+'U146s-inventory.json');
+ matchSet(rows,selected.all);
+ const initial=read(evidence+'U60-mentors.json.gz');
+ matchSet(initial,rows.filter(r=>r.teacher).map(r=>r.code));
+ return {teachers:digest(initial),roles:new Map(rows.map(r=>[r.code,r]))};
+}
+export function enroll(old,records,wave,roles){
+ const entries=new Map(old.map(e=>[e.code,e]));
+ assert.equal(entries.size,old.length);
+ const added=[];
+ for(const record of records){
+   const {code,levels,won,finished,hash,steps,opening}=record;
+   const role=roles.get(code);
+   assert(role);assert.equal(levels,role.levels);
+   assert.equal(finished,won===levels);
+   if(role.teacher||!finished)continue;
+   const existing=entries.get(code);
+   if(existing){
+     assert.equal(existing.levels,levels);
+     assert.equal(existing.opening,opening);
+     if(existing.tag===wave.tag){
+       assert.equal(existing.hash,hash);
+       assert.equal(existing.source,wave.source);
+     }
+     continue;
+   }
+   const entry={code,kinship:role.kinship,levels,steps:steps.length,hash,opening,...wave};
+   entries.set(code,entry);
+   added.push(code);
+ }
+ return {added,entries:[...entries.values()].sort((a,b)=>a.code.localeCompare(b.code,'en'))};
+}
+export function loadRegister(){
+ const {entries,teachers,proof}=read(rosterFile);
+ assert.equal(proof,digest([teachers,entries]));
+ const fixed=partition();
+ assert.equal(teachers,fixed.teachers);
+ for(const e of entries){
+   const r=fixed.roles.get(e.code);
+   assert(r&&!r.teacher&&r.levels===e.levels&&r.kinship===e.kinship);
+ }
+ matchSet(entries,entries.map(e=>e.code));
+ return entries;
+}
+export function pending(entries){
+ return entries.filter(t=>!existsSync(prefix+t.code+'.json')).map(t=>t.code);
+}
+export function register(out,panel,batches,at=new Date().toISOString()){
+ const code=/^(U[0-9]+[a-zA-Z0-9-]*)-results\.json\.gz$/.exec(basename(out));
+ if(!code||resolve(dirname(out))!==resolve(evidence))return;
+ const arm=panel.arms.find(a=>a.manifest.view==='native'&&a.manifest.policy===policy);
+ if(!arm)return;
+ const {roles,teachers}=partition();
+ const grouped=batches??[arm.rows.map(r=>r.code)];
+ verifyBatches(arm,grouped);
+ const old=existsSync(rosterFile)?loadRegister():[];
+ const next=enroll(old,arm.rows,{tag:code[1],recordedAt:new Date(at).toISOString(),
+   source:arm.manifest.source,policy,receipt:digest(arm.proof),batchSizes:grouped.map(t=>t.length)},roles);
+ if(next.added.length){
+   const {entries}=next;
+   save(rosterFile,{teachers,entries,proof:digest([teachers,entries])});
+ }
+ return {added:next.added,registered:next.entries.length,awaitingReview:pending(next.entries)};
+}
+export function verifiedSources(entries=loadRegister()){
+ const records=new Map();
+ for(const [tag,group]of Object.entries(Object.groupBy(entries,r=>r.tag))){
+   const panel=read(evidence+tag+'-results.json.gz');
+   const arm=panel.arms.find(a=>a.manifest.policy===group[0].policy&&a.manifest.view==='native');
+   let i=0;
+   const batches=group[0].batchSizes.map(n=>arm.rows.slice(i,i+=n).map(r=>r.code));
+   const lookup=verifyBatches(arm,batches);
+   for(const e of group){
+     const r=lookup.get(e.code);
+     assert(r.finished&&r.state==='WIN');
+     assert.equal(e.receipt,digest(arm.proof));
+     assert.equal(r.intents.length,r.steps.length);
+     assert.equal(r.steps.length,e.steps);
+     for(const key of ['policy','levels','hash','opening','source'])assert.equal(e[key],r[key]);
+     records.set(r.code,r);
+   }
+ }
+ return entries.map(t=>records.get(t.code));
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+ const [file,at]=process.argv.slice(2);
+ if(file){
+   const result=register(file,read(file),undefined,at);
+   assert(result,'Expected a checked native common-pilot archive under evidence/');
+   console.log(result);
+ }else{
+   const entries=loadRegister(),records=verifiedSources(entries);
+   console.log({registered:records.length,awaitingReview:pending(entries)});
+ }
+}

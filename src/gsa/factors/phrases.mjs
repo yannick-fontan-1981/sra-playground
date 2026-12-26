@@ -184,7 +184,7 @@ export function continuations(data,choices,options={}){
     const strength=q.checks-q.cost/xs.length+(q.confidence-.5);
     answers.push({...q,meta,strength,allowed});
   }
-  const relation=options.noFactor?undefined:superposition(xs,choices);
+  const relation=options.relative===false||options.noFactor?undefined:superposition(xs,choices);
   if(relation?.allowed.length&&relation.allowed.length<choices.length)answers.push(relation);
   return answers.sort((a,b)=>b.strength-a.strength);
 }

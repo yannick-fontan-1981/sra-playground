@@ -62,7 +62,7 @@ export function proposeValues(e,s,menu,options,plans){
     const {command,t,checks}=proposal;
     // A demonstrated copy to the active gap gives evidence about
     // the pointing contract, independent of a new sequence's law.
-    const binding=proposal.direct&&e.alphabet?.filling;
+    const binding=options.relative!==false&&proposal.direct&&e.alphabet?.filling;
     const earned=binding?Math.max(0,(binding.yes-binding.no)/(2+binding.yes+binding.no)):0;
     if(binding)proposal.proof.binding={...binding,earned};
     const utility=Math.log2(1+checks)+earned;
