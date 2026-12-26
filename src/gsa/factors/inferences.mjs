@@ -7,6 +7,7 @@ import {Sequences} from './sequences.mjs';
 import {syntaxRule} from './syntax.mjs';
 import {validCohort} from './cohorts.mjs';
 import {KeyedMotion} from './keyed-motion.mjs';
+import {Reserves} from './rates.mjs';
 import {Formation} from './joining.mjs';
 import {Relative} from './relational-motion.mjs';
 import {validRelations} from './relativity.mjs';
@@ -40,7 +41,7 @@ export class Inferences{
     this.occupation=new Occupation();
     if(options.syntax)this.sequences=new Sequences(this.lessons);
     this.probes=[];
-    if(options.relative)this.probes.push(new Relative(this.lessons),new KeyedMotion(this.lessons),new Formation(this.lessons));
+    if(options.relative)this.probes.push(new Relative(this.lessons),new KeyedMotion(this.lessons),new Formation(this.lessons),new Reserves());
     this.boundary();
   }
   boundary(){

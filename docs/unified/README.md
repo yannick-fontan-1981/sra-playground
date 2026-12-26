@@ -6401,3 +6401,25 @@ Les [réponses natives](evidence/U149b-series.json.gz) aux [essais indépendants
 Au cinquième niveau, un geste de la trajectoire initiale change la ligne active. Les six autres essais sur le même préfixe vérifient que la première question pouvait déjà recevoir sa réponse. La loi locale apprise donne 0, 1, 1, 0 pour les quatre paires, sur 147 comparaisons. Elle prédit ici la même carte qu’une période trois. Les [essais sur des masques nouveaux](../../tests/unified/graduate-series.test.mjs) vérifient quatre lois indépendamment sur 256 couples chacune. Ils ne lèvent pas cette ambiguïté sur la causalité dans le jeu.
 
 Le premier essai du pilote entier termine les six niveaux en 24 gestes contre 25, avec et sans leçons. Ce gain est local. Le contrôle sur version figée inclut aussi TR87, CONN, MIND et SEQN. Poursuivre sur les effets cumulatifs et les conséquences différées en conservant les images intermédiaires publiques.
+
+### U149c · Une réserve et une dérive
+
+Contrôles précédents. Les [dix transformations du transport collectif](evidence/U149a-transforms.json.gz) sur `b3ece2365` reproduisent les mêmes commandes physiques entre vues, 20 réussites sur 30, 210 niveaux sur 240, 16 290 gestes et 2 010 s CPU. Ce sont trois univers apparentés transformés dix fois. Les [cinq parcours de séries et de contraintes](evidence/U149b-results.json.gz) sur `de9a2ef41` sont rejoués avec les deux banques. Seul SERI change par rapport à U148i, un geste en moins dans chaque cas. Les leçons conservent CONN et MIND. Bilan sur ces cinq univers, 3 jeux et 18 niveaux en 320 gestes sans leçons, 5 jeux et 30 niveaux en 346 gestes avec leçons.
+
+[REGN](distillation/graduates/REGN.json) porte le réexamen à 17 sur 27. Un mécanisme peut être installé sans variation instantanée et plusieurs effets peuvent se compenser. Le [relevé des jauges](../../src/gsa/factors/meters.mjs) propose des quantités bornées et des alternatives empilées. Les [événements intermédiaires](../../src/gsa/factors/tides.mjs) servent à apprendre le rôle d’une forme, la polarité de chaque argument et la durée possible d’un effet. Le [modèle](../../src/gsa/factors/rates.mjs) distingue une persistance visuelle d’une réactivation sans nouvelle sélection. La [projection des contraintes](../../src/gsa/factors/horizon.mjs) donne à chaque variation de débit autant de poids qu’il lui reste d’occasions d’agir. Les mêmes bilans signés s’appliquent aux stocks, vitesses et impulsions. Aucun code couleur ni signe de glyphe requis au départ.
+
+Sur les [films publics](evidence/U149c-public-films.json.gz) de la trajectoire de départ, 69 choix et quatre annulations. Les 581 effets comprennent 327 réactivations sans sélection identique. L’apprentissage dans l’ordre des observations donne 66 estimations numériques exactes et trois recherches d’effet. Parmi les 48 décisions qui font avancer, 35 connaissent au moins une excursion temporaire au-delà des limites. Les 21 retours forcés sont expliqués par les quantités à la fin du tour.
+
+Le [banc des préfixes](../../scripts/unified/graduate-horizons.mjs) gèle ensuite les relations obtenues. Il s’agit d’une vérification rétrospective distincte du pilote. Les [76 branches](evidence/U149c-horizons.json.gz) couvrent les 252 suites initialement envisageables, en arrêtant une branche dès que la tentative est annulée. Elles demandent 537 gestes dont 400 répétitions et 61 annulations vérifiées. Les 76 bilans de fin de tour concordent, avec 32 continuations, 29 restaurations et 15 crédits. Sur la dernière branche refusée, une jauge disparaît. Les quatre effets qui sollicitent cette jauge alors illisible sont laissés sans estimation directe, en plus de 710 variations mesurées.
+
+| Hypothèse de calcul | Suites gagnantes retrouvées sur 15 | Fausses acceptations |
+| --- | ---: | ---: |
+| Tout contrôler aux frontières de tour | 15 | 0 |
+| Exiger une marge stricte | 13 | 0 |
+| Exiger les limites dès chaque micro-effet | 2 | 0 |
+| Contrôler uniquement la fin | 15 | 3 |
+| Ignorer le stock initial | 2 | 4 |
+| Rendre les nouveaux effets ponctuels | 3 | 4 |
+| Ignorer les effets à plusieurs arguments | 5 | 0 |
+
+Le pilote complet en développement conclut en 27 gestes, avec comme sans leçons. Trois expériences et 24 prévisions numériques vérifiées remplacent un parcours de 73 gestes avec leçons. Ces lectures restent conditionnées par la segmentation, la visibilité des alternatives et l’additivité. Les [tests](../../tests/unified/graduate-horizons.test.mjs) confrontent le solveur à 96 problèmes synthétiques et à une disposition inédite de deux ressources. Prochaine question pour FITE, déterminer quand l’horizon avance de zéro, une ou plusieurs unités et quand une action compromet la dernière possibilité de continuer.

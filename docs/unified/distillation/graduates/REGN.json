@@ -1,0 +1,144 @@
+{
+  "code": "REGN",
+  "source": "9b47b7ad9929ef002dac084fbf7775e13131db27ec7dd61187cbf85a57633035",
+  "review": "retrospective",
+  "opening": "Des surfaces de couleurs distinctes partagent une base. Chaque puits porte deux traits discontinus. Deux cadres opposés contiennent des marques de ces couleurs. D’autres rangées les surmontent. De petits signes restent parfois près des puits entre deux décisions.",
+  "proposal": "Traiter chaque hauteur comme une quantité et chaque paire de marques comme un intervalle à respecter. Le cadre sélectionné engage tout un groupe. Un signe qui reste en place pourrait entretenir une variation à chaque tour. Distinguer l’installation, l’effet et sa répétition.",
+  "rival": "Maximiser les hauteurs, compter les pixels pleins, ne prendre en compte que les signes choisis ou supposer que chaque flash consomme un tour. Une quantité qui passe brièvement hors de la bande pourrait déjà invalider le choix. Deux états de même hauteur pourraient offrir les mêmes suites.",
+  "world": "Séparer quantités, contraintes, effets ponctuels, processus installés et offres à venir. Les couleurs nomment ici les arguments des opérations. Une même opération peut relier plusieurs quantités. Les effets opposés et les occurrences identiques restent distincts. L’état prévisionnel comprend les hauteurs et leur dérive, même quand le changement net disparaît.",
+  "simulation": "Pour chaque choix, ajouter les nouveaux effets récurrents à la dérive, puis additionner à la valeur courante cette dérive et les impulsions du tour. Reporter chaque effet durable dans toutes les contraintes restantes. N’accepter une suite qu’avec une continuation admissible à chaque frontière de tour et comparer aux crédits observés.",
+  "test": "Mesurer les variations entre deux mises en évidence successives. Distinguer les signes retirés et ceux restant visibles. Chercher une réactivation sans nouvelle sélection. Comparer les deux débuts qui produisent les mêmes hauteurs, les chemins dont la fin seule convient et ceux qui repassent à temps dans les bornes. Rejouer les deux commandes depuis chaque préfixe resté admissible.",
+  "revision": "Les micro-effets peuvent se compenser avant le contrôle. Une double marque multicolore agit comme un transfert, dont la somme est nulle. Cette propriété ne concerne pas les ajouts indépendants. Une jauge peut atteindre sa borne et rester admissible. Le dernier tour exige la validation officielle, même si la dérive rendrait un tour supplémentaire impossible.",
+  "principle": "Distinguer ce qui est présent, ce qui agit encore et le moment auquel une obligation doit être satisfaite. Une marge se dépense dans plusieurs futurs. La meilleure préparation peut ne rien changer à la quantité visible ou sacrifier une marge pour éviter un dépassement futur.",
+  "transfer": "Planifier sur des ressources limitées, une réserve d’énergie, une consommation progressive ou des obligations à échéance. Pour un autre repère, réapprendre la relation entre opération, déclencheur et unité. Une étape commune à plusieurs processus ne vaut pas nécessairement une commande.",
+  "limit": "La lecture des piles suppose des cadres et des quantités repérables. Une dérive additive ne suffit plus si un effet dépend du stock, si une borne interrompt immédiatement l’action ou si deux opérations ne commutent pas. Une présentation persistante seule laisse la récurrence en attente de confirmation.",
+  "recovery": "Si l’environnement a rétabli les quantités, vérifier aussi les signes installés et les options restantes. Une annulation peut rétablir un préfixe plus avancé. Conserver la relation mesurée et préférer une autre branche qui admet encore un suffixe satisfaisant.",
+  "coherences": [
+    "C01",
+    "C04",
+    "C07",
+    "C09",
+    "C10",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C23",
+    "C24",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "meters",
+    "tides",
+    "rates",
+    "horizon",
+    "balance"
+  ],
+  "oracle": {
+    "file": "REGN/REGN_description_raisonnement.md",
+    "sha256": "1778de08c7dd410d349096ec1c695c429a8ca5d9ed382c512bf0e20d70a900c3",
+    "lines": [
+      [
+        26,
+        38
+      ],
+      [
+        43,
+        64
+      ],
+      [
+        70,
+        78
+      ],
+      [
+        90,
+        100
+      ],
+      [
+        106,
+        118
+      ],
+      [
+        122,
+        145
+      ],
+      [
+        151,
+        166
+      ],
+      [
+        193,
+        205
+      ],
+      [
+        237,
+        245
+      ],
+      [
+        257,
+        266
+      ],
+      [
+        279,
+        291
+      ],
+      [
+        331,
+        348
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description distingue les quantités de la dérive et donne une manière de compiler les effets sur les préfixes successifs. Elle suggère des expériences qui départagent les hypothèses sur l’ordre des contrôles, la multiplicité, les états de même hauteur et le dernier tour. Les lois des formes et les commandes restent à retrouver par observation."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Les trois surfaces sont à même hauteur. La rangée active de droite expose trois formes différentes.",
+      "experiment": "Séparer les trois changements dans l’animation, puis surveiller la forme qui reste installée au choix suivant.",
+      "implication": "Les variations sont de signe et de durée distincts. La première commande modifie les hauteurs en 22, 34 et 34. L’effet positif réapparaît au tour suivant."
+    },
+    {
+      "level": 2,
+      "step": 5,
+      "situation": "Les deux premiers choix possibles conduisent chacun à 22, 28 et 34. Les signes installés diffèrent.",
+      "experiment": "Tenter la même seconde commande vers la droite depuis chacun des deux préfixes et comparer les réserves.",
+      "implication": "Après le choix initial de gauche, une jauge descend à 16 avant la restauration. Après celui de droite, la suite reste possible. L’égalité des hauteurs ne suffit pas."
+    },
+    {
+      "level": 3,
+      "step": 3,
+      "situation": "Les hauteurs sont 27, 33 et 21. Plusieurs signes composés restent présents.",
+      "experiment": "Comparer les variations élémentaires au résultat net après la commande. Suivre les opérations de couleurs opposées et la disparition d’une rangée.",
+      "implication": "Les mêmes hauteurs persistent malgré neuf effets mesurables et un tour écoulé. Il faut conserver la dérive et la nouvelle file."
+    },
+    {
+      "level": 4,
+      "step": 3,
+      "situation": "Un second choix vers la gauche préserve les trois hauteurs et semble donc acceptable.",
+      "experiment": "Essayer les deux issues au tour suivant et comparer à l’autre deuxième choix depuis la même préparation.",
+      "implication": "Le préfixe conserve les hauteurs dans la bande mais aucune suite ne mène à la fin. Vérifier l’existence d’un suffixe est discriminant."
+    },
+    {
+      "level": 5,
+      "step": 16,
+      "situation": "Plusieurs marques d’une même forme visent le même canal. Une annulation antérieure a permis de revenir à un préfixe utile.",
+      "experiment": "Compter séparément les trois contributions identiques puis ajouter les réactivations. Vérifier ce qui se perd en dédupliquant.",
+      "implication": "Les trois retraits ponctuels appartiennent au même tour. Les réactivations expliquent le changement plus petit observé au bilan, qui conduit à 21, 27 et 21."
+    },
+    {
+      "level": 6,
+      "step": 24,
+      "situation": "Il reste un seul choix. Une quantité est déjà sur sa borne basse et la dérive n’est pas nulle.",
+      "experiment": "Confronter les deux suites terminales, tester les bornes inclusives puis vérifier le crédit même si un tour de plus serait dangereux.",
+      "implication": "La fin 22, 34 et 22 est acceptée. Les trois quantités touchent une limite et la dérive résiduelle ne doit plus engager de contrainte."
+    }
+  ]
+}

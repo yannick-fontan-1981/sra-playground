@@ -1,0 +1,130 @@
+// A mark that persists is a hypothesis about future change. Count
+// reactivation independently, even when another study selected the move.
+import {decant} from './meters.mjs';
+import {pulses,admissible} from './tides.mjs';
+import {horizon} from './horizon.mjs';
+const identity=t=>[t.form,...t.roles].join(':');
+const stamp=a=>a.map(identity).sort().join('|');
+const same=(a,b)=>a.length===b?.length&&a.every((v,i)=>v===b[i]);
+
+export class Rates{
+ constructor(){this.observations=new Map()}
+ law(t){
+   const records=this.observations.get(t.form);
+   if(records?.size===1)return records.values().next().value;
+ }
+ see(g,selected,film){
+   const {evidence,other,final,peak}=pulses(g,film);
+   const incoming=g.choices[0][selected],expected=incoming.concat(g.stock);
+   const complete=!other.length&&!!final&&stamp(expected)===stamp(evidence);
+   let learned=0,opposed=0,repeated=0;
+   if(complete){
+     for(const t of evidence){
+       const key=[t.kept,...t.effect].join();
+       if(!this.observations.has(t.form))this.observations.set(t.form,new Map());
+       const records=this.observations.get(t.form);
+       const fact=records.get(key)??{effect:t.effect,kept:t.kept,n:0,replays:0};
+       if(!fact.n){if(records.size)opposed++;else learned++}
+       fact.n++;
+       if(!incoming.some(e=>identity(e)===identity(t))){fact.replays++;repeated++}
+       records.set(key,fact);
+     }
+   }
+   return {complete,learned,opposed,repeated,changes:evidence.length,final,peak};
+ }
+ combined(g,marks,{once=false,onlyDirect=false}={}){
+   const impulse=g.values.map(()=>0),rate=g.values.map(()=>0);
+   for(const t of marks){
+     const fact=this.law(t);
+     if(!fact||t.roles.length!==fact.effect.length)return;
+     const target=fact.kept&&!once?rate:impulse;
+     if(onlyDirect&&fact.effect.length>1)continue;
+     t.roles.forEach((j,i)=>target[j]+=fact.effect[i]);
+   }
+   return {impulse,rate};
+ }
+}
+export function quantityModel(g,book,flags={}){
+ const active=book.combined(g,flags.ignoreStock?[]:g.stock,{onlyDirect:flags.onlyDirect});
+ if(!active||active.impulse.some(Boolean))return;
+ const state={values:g.values,limits:g.limits,rate:active.rate};
+ const sequence=g.choices.map(groups=>groups.flatMap((group,i)=>{
+   const result=book.combined(g,group,flags);
+   return result?[{i,...result}]:[];
+ }));
+ return {state,sequence};
+}
+
+function select(g,book,left,avoid){
+ const problem=quantityModel(g,book);
+ const plans=[];
+ const count=g.choices.length;
+ if(count<=left&&count<=32&&problem){
+   const {state,sequence}=problem;
+   for(const candidate of sequence[0]){
+     if(avoid.has(candidate.i))continue;
+     const path=horizon(state,[[candidate],...sequence.slice(1)]);
+     if(path)plans.push(path);
+   }
+ }
+ const novelty=g.choices[0].map(group=>new Set(group.filter(t=>!book.law(t)).map(t=>t.form)).size);
+ const ideas=g.directions.map((d,i)=>({d,i,novelty:novelty[i]}))
+   .filter(t=>!avoid.has(t.i)&&t.novelty).sort((a,b)=>b.novelty-a.novelty);
+ const plan=plans[0];
+ if(!plan&&!ideas.length)return;
+ const i=plan?plan.choice[0].i:ideas[0].i;
+ const command={d:g.directions[i]};
+ const projection=plan?.predictions[0].values;
+ const used=g.stock.concat(g.choices[0][i]).map(t=>{
+   const law=book.law(t);
+   return {roles:t.roles,form:t.form,...law&&{effect:law.effect,retained:law.kept,
+     observations:law.n,reactivations:law.replays}};
+ });
+ const proof={used,law:'viability',phase:plan?'projection':'contrast',values:g.values,limits:g.limits,
+   recurring:problem?.state.rate,remaining:count,novelty:novelty[i],viable:plans.map(p=>g.directions[p.choice[0].i]),
+   projection,winning:!!plan,forecast:plan?.predictions.map(t=>t.values),nodes:plan?.nodes,reductions:plan?.reductions};
+ return {command,proof,projection,terminal:!!plan&&count===1,
+   utility:2+Math.log2(1+(plan?count:novelty[i]))+Number(!!plan)};
+}
+export class Reserves{
+ constructor(){this.book=new Rates();this.boundary()}
+ boundary(){this.active=undefined;this.visited=new Map();this.retry=undefined}
+ propose(s,menu,left){
+   const g=decant(s,menu);this.active=g;
+   if(!g)return;
+   const id=JSON.stringify([g.values,stamp(g.stock),g.choices.map(t=>t.map(stamp))]);
+   if(!this.visited.has(id))this.visited.set(id,new Set());
+   g.avoid=this.visited.get(id);
+   return select(g,this.book,left,g.avoid);
+ }
+ effect(n,test){
+   if(!this.active||!n)return;
+   const next=decant(n,this.active.directions);
+   return !!next&&next.choices.length===this.active.choices.length-1&&
+     (!test.projection||same(test.projection,next.values));
+ }
+ observe(s,n,c,credit,test,film){
+   const g=this.active;this.active=undefined;
+   if(!g)return;
+   const i=g.directions.indexOf(c.d);
+   if(i<0)return;
+   g.avoid.add(i);
+   const result=this.book.see(g,i,film);
+   const matched=test?.projection&&result.final?same(test.projection,result.final):undefined;
+   if(!credit&&n&&result.complete){
+     const next=decant(n,g.directions);
+     const advanced=next?.choices.length===g.choices.length-1;
+     result.continues=advanced;
+     if((!advanced||!select(next,this.book,Infinity,new Set()))&&result.learned){
+       const alternate=select(g,this.book,Infinity,g.avoid);
+       if(alternate?.projection)this.retry=alternate.proof.remaining;
+     }
+   }
+   return {...result,matched,within:result.final&&admissible(result.final,g.limits)};
+ }
+ recovery(b,initial,previous){
+   const length=this.retry;this.retry=undefined;
+   if(!length||!previous||!b.canUndo||length>=b.left||b.o.frame_hash===previous.hash)return;
+   return {host:'undo',before:previous,rationale:'test an admissible continuation after measuring a new effect'};
+ }
+}
