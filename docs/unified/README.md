@@ -5665,3 +5665,21 @@ Le témoin est recalculé avec la même révision du code que l'élève. Les deu
 La condition d'arrêt compare 3 à 1. Il faut dix nouvelles victoires entières hors enseignement et aucune perte de niveau sur aucun des 138 jeux, y compris sur un jeu partiel ou professeur. Les hausses de coût sont signalées séparément. La contribution des leçons se mesure par 3 contre 2. Une victoire nécessitant les deux facteurs exige que seul 3 termine. L'interaction est 3 − 2 − 1 + 0. Pour les niveaux, on isole ceux dont les quatre ouvertures ont pu être comparées. Les [tests](../../tests/unified/transfer-progress.test.mjs) incluent une perte de niveau cachée par les gains des autres titres, une victoire de professeur et un témoin dont le score reste identique malgré un changement de parcours.
 
 Les transformations perceptives sont mesurées séparément avec départ à la première image, exécution complète et rejeu physique indépendant. Une variante d'un jeu ne compte jamais comme nouveau titre. Le groupe de diagnostic de 23 jeux a été choisi après les essais préparatoires. Il contient les sept victoires externes de référence, les onze gains candidats et cinq témoins de dérive possibles. Cette sélection ne constitue pas un échantillon aléatoire.
+
+### U129c — Une occasion d'essayer retrouvée par plusieurs moyens
+
+Les [sept variantes](evidence/U129x-results.json.gz) utilisent les mêmes cinq départs sur `a86e75e42`, avec rejeu de chacun des 35 parcours. Les cellules indiquent les niveaux franchis et le coût total en gestes.
+
+| Condition | REGN | FITE | SELE | AS66 | EVAS |
+|---|---:|---:|---:|---:|---:|
+| U128 | 4 en 39 | 4 en 97 | 0 en 30 | 4 en 142 | 0 en 25 |
+| U129, accès retiré | 4 en 39 | 4 en 97 | 0 en 30 | 4 en 142 | 0 en 25 |
+| Sans liaison des transitions | 4 en 39 | 4 en 97 | 0 en 30 | 4 en 142 | 0 en 25 |
+| Sans retour par annulation ou remise à zéro dans cette recherche | 6 en 91 | 4 en 113 | 1 en 129 | 4 en 142 | 0 en 25 |
+| Sans condition de budget initial | 6 en 73 | 6 en 173 | 1 en 129 | 4 en 178 | 0 en 25 |
+| Leçons neutralisées | 6 en 75 | 6 en 107 | 0 en 80 | 2 en 133 | 0 en 33 |
+| U129 complet | 6 en 73 | 6 en 173 | 1 en 129 | 4 en 142 | 0 en 25 |
+
+Les trois premières configurations reproduisent exactement les mêmes trajectoires. La liaison des états observés est nécessaire aux cinq gains de niveaux dans ces essais. L'usage des commandes de retour dans la recherche est nécessaire à la victoire sur FITE et économise 18 gestes sur REGN. Le retrait laisse en place les autres usages historiques de ces commandes. La borne de budget évite 36 gestes inutiles sur AS66. Les leçons économisent deux gestes sur REGN et en coûtent 66 sur FITE. Les nombres de gestes incluent les échecs et les retours.
+
+Le [contrôle des trajets](../../scripts/unified/transfer-access.mjs) part d'une prévision enregistrée avant le geste. Pour un mouvement, il exige une transition antérieure justifiée par la même situation publique, l'action et le résultat. Pour une restauration il exige une observation antérieure de la destination. L'option proposée à cet endroit doit encore être inédite. On examine ensuite si le premier retour a été reproduit et si cette option a été essayée. Les [tests](../../tests/unified/transfer-access.test.mjs) rejettent notamment l'emploi d'une observation future pour justifier une décision antérieure.
