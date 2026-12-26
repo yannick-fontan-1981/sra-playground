@@ -1,0 +1,271 @@
+// Relative translation may be transmitted by a visible connection.
+// The direction of the contact is measured in the acting body's frame.
+import {slot,put,sides,spin,reverse,turnPorts} from './joints.mjs';
+import {unit} from './scene.mjs';
+import {mechanisms} from './relativity.mjs';
+import {applies,Connections} from './cohorts.mjs';
+
+const count=(a,f)=>a.reduce((v,x)=>v+Number(f(x)),0);
+export function actuator(stencil,horizontal=true){
+ const pixels=[];
+ for(let i=0;i<9;i++)if(stencil&(1<<i))pixels.push([i%3-1,(i/3|0)-1]);
+ const centered=!!(stencil&(1<<4));
+ let h=0,v=0;
+ for(let [x,y] of pixels){h+=x;v+=y}
+ if(!pixels.length)return;
+ if(pixels.length===4&&!centered&&h&&v)return {rotate:true};
+ if(pixels.length===3&&!centered&&h&&v){
+   const side=horizontal?h<0?3:4:v<0?1:2;
+   const [x,y]=unit[side];
+   return {side,shape:x*v-y*h>0?5:4,elbow:true};
+ }
+ const along=pixels.reduce((a,[x,y])=>a+x*x-y*y,0);
+ const axis=along>0?3:2;
+ let side=h?h<0?3:4:v?v<0?1:2:0;
+ if(centered&&pixels.length===4)return {side,shape:3};
+ if(!centered&&pixels.length>=4)return {side:side||(along<0?3:2),shape:2,ambiguous:!side};
+ if(centered)return {side:side||axis,shape:1,ambiguous:!side};
+}
+export function connect(g,prior=[],evidence=new Connections(prior),polarity=new Map()){
+ const contacts=prior.find(t=>t.op==='relative')?.contacts??[];
+ const paired=g.start.hands.some(Boolean)||g.start.grip.some(b=>sides.some(d=>slot(b,d)>8));
+ const techniques=mechanisms(contacts).filter(t=>t.translation);
+ const commands=new Map();
+ const signatures=g.start.grip.concat(g.start.hands);
+ const weight=d=>count(signatures,t=>!!slot(t,d));
+ const horizontal=weight(3)+weight(4)>=weight(1)+weight(2);
+ for(let [i,t] of g.stations){
+   let x=actuator(t.stencil,horizontal);
+   if(x)commands.set(i,{...x,ink:t.color});
+ }
+ // A surface shared by complementary marks may distinguish a
+ // protrusion from its negative. Prefer earlier observed effects.
+ for(let op of commands.values()){
+   if(op.rotate||!paired)continue;
+   const side=reverse[op.side];
+   const available=signatures.map(h=>slot(h,side)).filter(k=>(k&7)===op.shape);
+   op.hollow=polarity.get(op.ink)??(available.length>0&&available.every(k=>k<8));
+ }
+ // An axial mark without an arrowhead admits both signs. Opposing
+ // positions are initially treated as complementary, subject to observation.
+ for(let [i,v]of commands){
+   if(!v.ambiguous)continue;
+   const axis=unit[v.side];
+   let facing=0;
+   for(let [q,t]of commands)if(t.ambiguous&&t.shape===v.shape){
+     const [a,b]=g.m.cells[i].p,[x,y]=g.m.cells[q].p;
+     facing+=(x-a)*axis[0]+(y-b)*axis[1];
+   }
+   if(facing<0)v.side=reverse[v.side];
+ }
+ const leads=new Map();
+ for(let [i,c]of g.plates){
+   if(!leads.has(c))leads.set(c,[]);
+   leads.get(c).push(i);
+ }
+ g.ports=commands;g.paired=paired;g.leads=leads;g.techniques=techniques;g.relation=evidence.relation();g.op=g.relation.op;
+ g.need=g.hues.map(()=>1);g.checked=new Set();
+ g.turned=false;
+ for(let [p,gate]of g.locks){
+   const controls=g.leads.get(gate.key)??[];
+   const held=controls.filter(t=>g.start.a.includes(t)||g.start.b.includes(t)).length;
+   gate.inverse=applies(g.op,held,controls.length)!==gate.open;
+ }
+ const destinations=Array.from({length:g.n},()=>-1);
+ if(g.swaps.length===2){
+   const [u,v]=g.swaps;destinations[u]=v;destinations[v]=u;
+ }
+ g.exits=destinations;
+ g.coords=g.m.cells.map(t=>t.p);
+ return g;
+}
+export function blocked(g,s,i){
+ if(i<0||g.wall[i])return true;
+ const gate=g.locks.get(i);
+ if(!gate)return false;
+ const controls=g.leads.get(gate.key)??[];
+ if(!controls.length)return !gate.open;
+ const on=sum=>count(controls,p=>sum.a.includes(p)||sum.b.includes(p));
+ return applies(g.op,on(s),controls.length)===gate.inverse;
+}
+export function contact(g,s,j,d,hand){
+ const one=slot(s.grip[j],d);
+ if(!one)return 0;
+ if(!g.paired)return one;
+ const two=slot(hand,reverse[d]);
+ return (one^two)===8?one:0;
+}
+export function attachments(g,s,j){
+ const p=s.b[j],out=[];
+ for(let d of sides){
+   const k=s.a.indexOf(g.steps[d][p]);
+   if(k<0)continue;
+   const form=contact(g,s,j,d,s.hands[k]);
+   if(form)out.push({j,k,d,form});
+ }
+ return out;
+}
+// Competing physical expectations from contact geometry. Opposite
+// recesses interlock. Without a matching slot, try sliding across a
+// bar, compressing a fork and pulling an undercut. Admission alone
+// never supplies the displacement rule (see project and trials).
+export function permits(g,form,d,u){
+ const shape=form&7;
+ const toward=reverse[d];
+ if(g.paired){
+   if(shape===4||shape===5)return u!==(shape===4?reverse[spin[toward]]:spin[toward]);
+   return u!==d;
+ }
+ if(shape===1)return u!==d&&u!==toward;
+ if(shape===2)return u===toward;
+ if(shape===3)return u===d;
+ return false;
+}
+export function project(g,form,d,u){
+ if(!permits(g,form,d,u))return;
+ const [x,y]=unit[reverse[d]],[a,b]=unit[u];
+ return g.techniques.find(r=>r.from[0]===x*a+y*b&&r.from[1]===a*y-b*x);
+}
+export function change(g,p,h,agent){
+ const op=g.ports.get(p);
+ if(!op||agent&&!g.paired)return h;
+ if(op.rotate)return turnPorts(h,!g.turned);
+ return put(h,op.side,op.hollow?8+op.shape:op.shape);
+}
+function toggle(g,s){
+ const hands=s.hands.map((h,j)=>change(g,s.a[j],h,true));
+ const grip=s.grip.map((h,j)=>{
+   const p=s.b[j],q=change(g,p,h,false);
+   if(q===h)return h;
+   const clash=sides.some(d=>slot(q,d)&&slot(q,d)<8&&s.b.includes(g.steps[d][p]));
+   return clash?null:q;
+ });
+ if(grip.includes(null))return;
+ let changed=hands.some((x,i)=>x!==s.hands[i])||grip.some((x,i)=>x!==s.grip[i]);
+ const r={...s,hands,grip};
+ if(g.swaps.length){
+   const a=s.a.slice(),b=s.b.slice();
+   for(let [j,p]of s.b.entries()){
+      const q=g.exits[p];if(q<0)continue;
+      b[j]=q;
+      for(let {k,d}of attachments(g,s,j))a[k]=g.steps[d][q];
+   }
+   for(let [k,p]of s.a.entries())if(g.exits[p]>=0)a[k]=g.exits[p];
+   const all=a.concat(b);
+   if(new Set(all).size===all.length&&!all.some(i=>blocked(g,s,i))){
+     r.a=a;r.b=b;
+     if(a.some((v,k)=>v!==s.a[k])||b.some((v,k)=>v!==s.b[k]))changed=true;
+   }
+ }
+ if(changed)return compatible(g,r);
+}
+export function intent(g,s,u){
+ const k=s.turn,p=s.a[k];
+ for(let d of sides){
+    const j=s.b.indexOf(g.steps[reverse[d]][p]);
+    if(j<0)continue;
+    const form=contact(g,s,j,d,s.hands[k]);
+    if(!form||!project(g,form,d,u))continue;
+    const links=attachments(g,s,j).filter(t=>permits(g,t.form,t.d,u));
+    if(links.length<g.need[j]){
+      if(g.paired||form===3)return {resisted:true};
+      continue;
+    }
+    for(let h=0;h<s.b.length;h++){
+      if(j===h)continue;
+      if(attachments(g,s,h).some(t=>t.k===k&&permits(g,t.form,t.d,u)))return {resisted:true};
+    }
+    return {j,links};
+ }
+}
+
+function compatible(g,s,previous,u){
+ for(let [j,p]of s.b.entries())for(let d of sides){
+   const joint=slot(s.grip[j],d);
+   if(joint&&joint<8&&s.b.includes(g.steps[d][p]))return;
+ }
+ if(!g.paired)return s;
+ for(let k=0;k<s.a.length;k++)for(let d of sides){
+   const pin=slot(s.hands[k],d);
+   if(pin&&pin<8&&s.a.includes(g.steps[d][s.a[k]]))return;
+ }
+ for(let j=0;j<s.b.length;j++)for(let d=1;d<=4;d++){
+   const p=g.steps[d][s.b[j]],k=s.a.indexOf(p);if(k<0)continue;
+   const a=slot(s.grip[j],d),b=slot(s.hands[k],reverse[d]);
+   if((a&&a<8||b&&b<8)&&(a^b)!==8)return;
+   if(previous&&(a^b)===8&&g.steps[d][previous.b[j]]!==previous.a[k]){
+     const release=s.a[k]===previous.a[k]?u:reverse[u];
+     if(permits(g,a,d,release))return;
+   }
+ }
+ return s;
+}
+export function moveGroup(g,s,u){
+ if(u===5)return toggle(g,s);
+ if(u<0){
+   const k=-u-1;
+   if(k!==s.turn&&k<s.a.length)return {...s,turn:k};
+   return;
+ }
+ const k=s.turn,p=s.a[k],to=g.steps[u][p];
+ if(blocked(g,s,to))return;
+ const active=intent(g,s,u);
+ if(active?.resisted)return;
+ if(!active){
+    if(s.a.includes(to)||s.b.includes(to))return;
+    const a=s.a.slice();a[k]=to;
+    return compatible(g,{...s,a},s,u);
+ }
+ return carry(g,s,u,active);
+}
+export function carry(g,s,u,{j,links}){
+ // Two loads can share more than one contact. The same people
+ // then form a closed loop. Avoid assuming that it can separate.
+ if(links.length>1)for(let q=0;q<s.b.length;q++){
+   if(q===j)continue;
+   const shared=attachments(g,s,q).filter(v=>links.some(t=>t.k===v.k));
+   if(shared.length>1)return;
+ }
+ const a=s.a.slice(),b=s.b.slice();
+ b[j]=g.steps[u][b[j]];
+ if(blocked(g,s,b[j]))return;
+ for(let {k:l}of links){
+   a[l]=g.steps[u][a[l]];
+   if(blocked(g,s,a[l]))return;
+ }
+ if(new Set(a.concat(b)).size!==a.length+b.length)return;
+ return compatible(g,{...s,a,b},s,u);
+}
+export const name=s=>String.fromCharCode(s.turn,...s.a,...s.b,...s.grip,...s.hands);
+export const utility=(g,s)=>g.sockets.reduce((total,t)=>total+Number(g.hues[s.b.indexOf(t.i)]===t.color),0);
+export const goal=(g,s)=>g.sockets.length===s.b.length&&utility(g,s)===g.sockets.length;
+// Relative orientation alone can expose a need for cooperation.
+// Estimate the largest simultaneously useful set on each repeated
+// body, then use the weakest complete instance of the class. An
+// intervention may displace a body under a smaller coalition.
+export function capacity(g,j){
+ const s=g.start,k=s.grip[j],after=change(g,s.b[j],k,false);
+ let best=0;
+ for(let q of k===after?[k]:[k,after]){
+   for(let u of sides){
+     const able=sides.filter(d=>slot(q,d)&&permits(g,slot(q,d),d,u)).length;
+     best=Math.max(best,able);
+   }
+ }
+ return Math.min(s.a.length,best);
+}
+export function calibrate(g,measures=new Map()){
+ g.measures=measures;
+ const ranks=g.hues.map((h,j)=>capacity(g,j));
+ g.available=ranks.map((v,j)=>Math.min(...ranks.filter((c,k)=>c&&g.hues[k]===g.hues[j])));
+ g.need=g.hues.map((h,j)=>{
+   const prior=measures.get(h);
+   const least=g.available[j];
+   const op=g.effort?.op??g.op;
+   let likely=1;
+   if(least<=g.start.a.length&&op!=='constant'){
+     while(likely<least&&!applies(op,likely,least))likely++;
+   }
+   return Math.max(prior?.lower??1,Math.min(prior?.upper??Infinity,likely));
+ });
+}
