@@ -4,9 +4,9 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Pour chaque destinataire, le moteur exclut sa démonstration et celles de sa parenté connue. Les résultats du programme historique et ceux des professeurs restent séparés de ceux de l'élève.
 
-**Dernière comparaison native complète.** À [U118d](#u118d--combien-de-jeux-terminés-hors-des-professeurs), l'élève termine **6 des 88 jeux hors démonstrations** et franchit 65 de leurs 601 niveaux. Sans les leçons, les mêmes procédures terminent 3 jeux et franchissent 41 niveaux. Les trois victoires supplémentaires sont SKBN, RLAI et SS02. Sur les 50 jeux qui fournissent les démonstrations, l'élève en termine 12 et franchit 94 niveaux. Ensemble, **18 jeux sur 138 et 159 niveaux sur 931**. Le [décompte](evidence/U118t-score.json) distingue les deux cohortes, les gains, les pertes et la contribution des leçons. Plusieurs de ces jeux ont guidé le développement. Leur exclusion des démonstrations ne suffit pas à établir une généralisation en aveugle.
+**Dernière comparaison native complète.** À [U120d](#u120d--contrôle-natif-du-repère-appris), l'élève termine **6 des 88 jeux hors démonstrations** et franchit 65 de leurs 601 niveaux. Sans les leçons, les mêmes procédures terminent 3 jeux et franchissent 41 niveaux. Les trois victoires supplémentaires sont SKBN, RLAI et SS02. Sur les 50 jeux qui fournissent les démonstrations, l'élève en termine 12 et franchit 94 niveaux. Ensemble, **18 jeux sur 138 et 159 niveaux sur 931**. Le [décompte](evidence/U120t-score.json) distingue les deux cohortes, les gains, les pertes et la contribution des leçons. Plusieurs de ces jeux ont guidé le développement. Leur exclusion des démonstrations ne suffit pas à établir une généralisation en aveugle.
 
-**Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117 puis 159 en U118. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
+**Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117 puis 159 en U118 et U120. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
 
 ## Où s'arrête le programme initial
 
@@ -5193,3 +5193,16 @@ Les cinq dernières colonnes concernent la nouvelle série. Aucune remise à zé
 Sur les nouveaux tirages, le moteur complet atteint un premier contact dans 100 cas sur 120, comme avant. Les plans conjoints exécutés passent de 75 à 78. Chacun des 78 succès a une annonce préalable, sans fausse annonce. Les 774 prévisions de position concordent avec la lecture externe. Le moteur lui-même en confirme 696 et en laisse 78 sans réponse. Dans la série de développement, deux des 675 prévisions de position du moteur complet sont encore en désaccord avec la lecture externe.
 
 **Limite de la composition.** Sur la nouvelle série, ajouter les anciennes leçons à l'identité seule fait gagner 16 situations et en perdre 22. Neuf succès nécessitent les deux groupes de leçons dans cette expérience. Le total masque des contributions opposées. L'avantage de l'identité se transfère à des terrains inconnus dans les lois étudiées. Ces tirages ne sont pas des jeux supplémentaires dans le décompte des 88 et ne testent pas la découverte d'une famille de lois entièrement nouvelle.
+
+### U120d · Contrôle natif du repère appris
+
+Les [quatre bras](evidence/U120-results.json.gz) de `4f7dc79d1` cumulent 37 882 gestes rejoués. Ils reprennent exactement les deux suites de commandes et d'observations de U118d sur chaque jeu. L'introduction de la préférence d'identité ne modifie ici aucun trajet. L'interaction mesurée sur les niveaux, les victoires et les gestes vaut zéro. Le progrès sur les scènes de U120c reste distinct de ce résultat natif.
+
+| Leçons | Jeux / niveaux sur les 88 | Jeux / niveaux sur les 138 | Gestes | Annulations / remises à zéro | Processeur (s) |
+|---|---:|---:|---:|---:|---:|
+| Aucune | 3 / 41 | 11 / 106 | 8 669 | 72 / 0 | 1 135,446 |
+| Les 23 précédentes | 6 / 65 | 18 / 159 | 10 272 | 89 / 6 | 1 335,870 |
+| Identité seule | 3 / 41 | 11 / 106 | 8 669 | 72 / 0 | 1 140,765 |
+| Les 24 | 6 / 65 | 18 / 159 | 10 272 | 89 / 6 | 1 334,517 |
+
+Le [décompte par jeu](evidence/U120t-score.json) rapproche l'[élève complet et le témoin](evidence/U120t-results.json.gz). Hors professeurs les six victoires sont DNOI, SERI, SYME, RLAI, SKBN et SS02. Le gain de 24 niveaux avec les leçons comprend 28 gains et quatre pertes. Les [annonces de fin](evidence/U120t-terminal.json.gz) et les [prévisions du simulateur](evidence/U120t-coupling.json.gz) conservent les comptes de U121a et U118d. L'identité reste disponible dans la suite des expériences. Une comparaison prospective a montré sa contribution dans les scènes de contact, sans régression de trajectoire ici.
