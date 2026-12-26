@@ -110,7 +110,7 @@ export class Inferences{
         'the number of concurrent replies differs',n=>this.occupation.effect(trial,n)?.others);
     }
   }
-  observe(p,n,credit){
+  observe(p,n,credit,film){
     // Use the same inducer locally, including in an empty-bank trial.
     this.attendance.see(p.s,p.c.p,n,credit,p.ref);
     if(credit)this.local=arrangements(this.attendance.samples);
@@ -120,7 +120,7 @@ export class Inferences{
     let result;
     for(const study of this.probes){
       const chosen=p.plan.study===study;
-      const change=study.observe(p.s.raw??p.s,n?.raw??n,p.c,credit,chosen?trial:undefined);
+      const change=study.observe(p.s.raw??p.s,n?.raw??n,p.c,credit,chosen?trial:undefined,film);
       if(chosen)result=change;
     }
     if(p.plan.study)return result;

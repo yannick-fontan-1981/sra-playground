@@ -4,7 +4,7 @@
 import {alternatives} from './search.mjs';
 import {layerSearch} from './diverse-search.mjs';
 import {guide} from './approaches.mjs';
-import {displace,pressure,winning} from './layers.mjs';
+import {displace,pressure,winning,supports} from './layers.mjs';
 
 export function select(g,s,j){
  const step=(j+g.roles.length-s.turn)%g.roles.length,r=g.roles[j];
@@ -12,7 +12,7 @@ export function select(g,s,j){
 }
 function standAt(g,s,j,target){
  const r=g.roles[j],start=select(g,s,j);
- if(!r.walk.includes(s.v[target])||s.p.includes(target))return;
+ if(!supports(r,s,target)||s.p.includes(target))return;
  let open=[{s:{...s,turn:j},seq:start}];
  let seen=new Set([s.p[j]]);
  for(let {s:t,seq}of open)for(let d=1;d<=4;d++){
@@ -32,7 +32,7 @@ function assisted(g,s,d){
  if(s.over?.[i]!=null&&s.over[i]!==turn||s.layer?.[i]!=null)return;
  const next=g.step[d][i];if(next<0)return;
  const target=(s.v[next]===r.b&&!p.includes(next)||s.layer?.[next]===r.b)?g.step[d][next]:next;
- if(target<0||p.includes(target)||r.walk.includes(s.v[target])||s.v[target]===r.b)return;
+ if(target<0||p.includes(target)||supports(r,s,target)||s.v[target]===r.b)return;
  let best;
  for(let j=0;j<g.roles.length;j++){
    const other=g.roles[j];if(j===turn||!r.walk.includes(other.a))continue;

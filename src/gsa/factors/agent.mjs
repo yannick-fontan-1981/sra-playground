@@ -544,7 +544,7 @@ export class Reasoner{
     const accord=this.accord?.observe(e,p,n,event,credit,ref);
     const surface=n&&e.surface?.revise(n,ref,p.s,e.surface.groups,event);
     const interpretation=reflect(e,p,n,credit,ref);
-    const inference=this.inferences?.observe(p,n,credit);
+    const inference=this.inferences?.observe(p,n,credit,this.options.noFilmEvidence?undefined:next.film);
     const itinerary=this.courses?.observe(p.s,n,p.c,credit,ref,p.plan,next.film);
     const inventory=reviseInventory(p,n,credit,ref,o.state==='GAME_OVER');
     if(inventory&&!this.options.noInventoryReturn){

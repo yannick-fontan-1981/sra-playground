@@ -3,6 +3,10 @@
 // an object and the ordering of temporarily overlapping participants.
 import {applies} from './cohorts.mjs';
 export const winning=(g,s)=>g.docks.every(t=>s.p[g.roles.findIndex(r=>r.a===t.dock)]===t.i)&&g.bays.every(t=>s.v[t.i]===t.bay);
+export function supports(r,s,k){
+ const refusal=r.obstructions?.get(k);
+ return r.walk.includes(s.v[k])&&(!refusal||refusal.material!==s.v[k]);
+}
 export function displace(g,s,d){
  const {roles,step}=g,{turn,p,v}=s;
  if(d.d===6&&roles[d.j])return {...s,turn:d.j};
@@ -16,10 +20,10 @@ export function displace(g,s,d){
   if(k<0)return false;
   if(mobile(k))return false;
   const n=p.indexOf(k),who=roles[n];
-  if(who&&n!==turn)return r.walk.includes(who.a)&&!r.walk.includes(v[k])&&s.layer?.[k]==null;
+  if(who&&n!==turn)return r.walk.includes(who.a)&&!supports(r,s,k)&&s.layer?.[k]==null;
   if(s.layer?.[k]!=null)return false;
   if(g.conditions[k]&&v[k]===g.conditions[k].gate)return released(g,s,k)&&r.walk.includes(g.conditions[k].pass);
-  return r.walk.includes(v[k]);
+  return supports(r,s,k);
  };
  const nxt={...s,p:p.slice()};
  const transport=(source,target)=>{

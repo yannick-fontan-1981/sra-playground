@@ -6,6 +6,7 @@ import {mechanisms} from './relativity.mjs';
 import {Connections} from './cohorts.mjs';
 import {ground,register} from './relative-keys.mjs';
 import {displace,pressure,substrate,winning} from './layers.mjs';
+import {encounter,indication,learnObstruction}from './legend-feedback.mjs';
 import {compose,select} from './cooperation.mjs';
 
 function changed(m,s,n,i){
@@ -164,7 +165,9 @@ export class KeyedMotion{
    const command=typeof d==='object'?{d:d.d,p:d.p}:{d};
    if(!menu.includes(command.d))return;
    const activation=this.connections.relation();
+   const symbol=encounter(g,state,d,future);
    const proof={law:'relative',phase:this.kind,scope:'key',activation,expanded,
+     ...symbol&&{symbol},
      prior:g.roles.some(x=>x.rule?.sources>0)||!!(g.plates.length&&activation.sources),
      roles:g.roles.length,targets:g.bays.length+g.docks.length,
      rules:g.roles.map(r=>r.rule?[r.rule.from,r.rule.to]:null),
@@ -173,7 +176,7 @@ export class KeyedMotion{
    return {command,proof,future,terminal:winning(g,future),utility:3+Math.log2(1+this.path.length)};
  }
  effect(n,test){return !!n&&!!this.input&&visible(this.g,this.input,n,test.future)}
- observe(s,n,c,credit,test){
+ observe(s,n,c,credit,test,film){
    const {g,state}=this;
    if(!g||this.halted)return;
    if(credit)return {ok:!!test?.terminal,credit};
@@ -191,6 +194,8 @@ export class KeyedMotion{
      this.bind(g);
      next=displace(g,state,j>=0?{d:6,j}:c.d);
    }
+   const predicted=test?.proof.symbol??encounter(g,state,c.d,next);
+   const signal=indication(g,state,predicted,s.rows,n.rows,film);
    if(next&&visible(g,s,n,next)){
       observedLinks(g,s,n,state,next,this.connections);
       const changedRule=g.op!==this.connections.relation().op;
@@ -200,11 +205,15 @@ export class KeyedMotion{
       if(test)this.path.shift();
       if(test?.terminal||changedRule||law&&r.rule&&r.rule.from[0]!==law.from[0])
         this.path=undefined;
-      return {ok:!test?.terminal,observed:next.p,induced};
+      return {ok:!test?.terminal,observed:next.p,induced,signal};
    }
    this.path=undefined;
    if(move(c.d)&&!changed(g.m,s,n,i)){
      this.rejected.add([state.turn,i,c.d].join());
+     const obstacle=learnObstruction(g,state,signal);
+     // The flash names a role, not necessarily the physical pigment.
+     // Keep an independent hypothesis for the other actors' viewpoint.
+     const detail=obstacle?{signal,obstruction:[state.turn,signal.at]}:{};
      let j=g.step[c.d][i],k=g.step[c.d][j];
      if(g.homes[j]==null&&g.homes[k]!=null)j=k;
      if(g.homes[j]!=null){
@@ -212,9 +221,10 @@ export class KeyedMotion{
        if(v!=null&&v!==state.v[j]){
          const values=state.v.slice();values[j]=v;this.state={...state,v:values};
          this.revisions++;
-         return {ok:false,contradicted:1,revealed:[j],substrate:v};
+         return {ok:false,contradicted:1,revealed:[j],substrate:v,...detail};
        }
      }
+     if(obstacle){this.revisions++;return {ok:false,contradicted:1,...detail}}
      if(!test||test.proof.phase==='contact')return {ok:false,contradicted:1};
    }
    this.halted=true;return {ok:false,registration:false};
