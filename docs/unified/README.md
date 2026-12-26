@@ -6083,3 +6083,14 @@ Les [deux témoins](evidence/U144creplica-results.json.gz) et les [quatre traite
 SS05 reste à zéro niveau dans les deux témoins et dans les deux contrôles sans les nouvelles leçons. Il termine les huit niveaux en 379 gestes avec les nouvelles leçons seules comme dans la combinaison. Ce titre était déjà gagné par U59x. Les cinq jeux récupérés depuis U134 apportent 32 niveaux sur les 88 destinataires pour 936 gestes supplémentaires. L'interaction entre anciennes et nouvelles leçons vaut +1 jeu et +3 niveaux sur le panel. Ce contraste et celui d'U144b, interne aux nouvelles leçons, ne s'additionnent pas.
 
 La reconnaissance de ce type de mobile se déclenche dès la première image de 24 univers sur les 138 étudiés. Ils appartiennent tous à la même famille visuelle. Les observations de contact utilisées pour agir proviennent bien de familles extérieures au groupe testé. La capacité à reconnaître le même phénomène avec d'autres graphismes reste à démontrer.
+
+### U144d · Contrôle des orientations avant élargissement de la perception
+
+Les [120 rejeux](evidence/U144d-views.json.gz) comparent le même élève avec et sans leçons sur six jeux connus, dix projections par jeu. La sélection inclut les deux acquis locaux SS03 et SS04, SS02 déjà terminé par U134 et les trois transferts récemment établis. Ce test mesure la robustesse à une nouvelle présentation de la même situation. Il n'augmente pas le nombre d'univers indépendants.
+
+| Traitement | Résolutions / 60 | Niveaux / 440 | Gestes |
+| --- | ---: | ---: | ---: |
+| U144c sans leçons | 20 | 237 | 14 351 |
+| U144c avec toutes les leçons | 58 | 438 | 18 396 |
+
+Les deux pertes concernent le dernier niveau de SS05, sous demi-tour et sous réflexion dans la seconde diagonale. On conserve le résultat des deux échecs avant de retester la correction. Dans la variante `shift`, les six jeux sont terminés.
