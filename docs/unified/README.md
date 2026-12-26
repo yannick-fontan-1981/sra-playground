@@ -5648,3 +5648,20 @@ Les retours par une action normale, une annulation ou une remise à zéro sont c
 **Expériences préparatoires.** Continuer d'imposer l'accès à une branche nouvelle après le retour de propositions locales réduit le coût de REGN de 73 à 66 gestes mais porte celui de FITE de 173 à 204. Sur les cinq titres le total passe de 578 à 596 gestes sans gain de niveau. Cette variante est écartée. Le diagnostic a également montré que le surcroît d'exploration pouvait être inutile. Sur AS66 il restait 76 possibilités dans la composante connue pour 36 gestes. En l'absence d'une hypothèse qui en privilégie certaines, on essaie de réserver l'exploration systématique aux cas où une tentative par possibilité tiendrait au moins dans le budget initial de cette exploration. C'est une borne inférieure. Elle ne garantit ni l'accès à tous les états ni le coût d'un tour complet. Une proposition déjà motivée garde sa liberté d'agir. Mesurer explicitement l'effet du retrait de cette borne, choisie après inspection.
 
 Les [tests](../../tests/unified/access.test.mjs) couvrent les contradictions, les coûts de retour, la variation du menu et une frontière à deux effets de distance. La qualification doit vérifier le gain et le coût de chaque titre, les quatre conditions croisant l'enseignement et l'extension du moteur, ainsi que les transformations perceptives.
+
+### U129b — Attribution et condition d'arrêt
+
+Le [contrôle de progression](../../scripts/unified/transfer-progress.mjs) compare deux versions du moteur croisées avec deux états des mêmes leçons, neutralisées ou transmises. L'ordre des quatre mesures est le suivant.
+
+| Position | Moteur commun | Leçons des 50 professeurs |
+|---|---|---|
+| 0 | U123, `factoredremap` | neutralisées |
+| 1 | U123 | transmises |
+| 2 | U129, `factoredfrontier` | neutralisées |
+| 3 | U129 | transmises |
+
+Le témoin est recalculé avec la même révision du code que l'élève. Les deux conditions U123 doivent reproduire chacune les 138 trajectoires historiques, leurs actions physiques et les empreintes des leçons. Le contrôle vérifie aussi l'identité du paquet reçu entre les positions 0 et 2, puis 1 et 3. Les quatre exécutions doivent utiliser les mêmes ouvertures, graines et budgets. Les attestations de rejeu et l'absence de parenté entre source et destinataire des leçons sont vérifiées dans [transfer-score](../../scripts/unified/transfer-score.mjs).
+
+La condition d'arrêt compare 3 à 1. Il faut dix nouvelles victoires entières hors enseignement et aucune perte de niveau sur aucun des 138 jeux, y compris sur un jeu partiel ou professeur. Les hausses de coût sont signalées séparément. La contribution des leçons se mesure par 3 contre 2. Une victoire nécessitant les deux facteurs exige que seul 3 termine. L'interaction est 3 − 2 − 1 + 0. Pour les niveaux, on isole ceux dont les quatre ouvertures ont pu être comparées. Les [tests](../../tests/unified/transfer-progress.test.mjs) incluent une perte de niveau cachée par les gains des autres titres, une victoire de professeur et un témoin dont le score reste identique malgré un changement de parcours.
+
+Les transformations perceptives sont mesurées séparément avec départ à la première image, exécution complète et rejeu physique indépendant. Une variante d'un jeu ne compte jamais comme nouveau titre. Le groupe de diagnostic de 23 jeux a été choisi après les essais préparatoires. Il contient les sept victoires externes de référence, les onze gains candidats et cinq témoins de dérive possibles. Cette sélection ne constitue pas un échantillon aléatoire.
