@@ -5261,3 +5261,20 @@ Le [détail des dix vues](evidence/U121v-views.json.gz) regroupe les quarante pa
 Le moteur annonce les 120 franchissements sans fausse annonce de complétude de ces quantités. Sur 313 gestes planifiés on trouve 182 lectures de quantité confirmées, onze réfutées et 120 inobservables du fait du franchissement. Un trajet prévu de plusieurs commandes conduit au succès pour 105 niveaux. Le premier plan émis aboutit littéralement 104 fois. Les vingt variantes partagent deux sources et un même groupe de parenté historique.
 
 **Comptage indépendant des sources.** Le [détail des expositions](../../scripts/unified/transfer-exposure.mjs) rapproche les démonstrations, l'[index des descriptions](../distillation/sources.json) et les groupes fixés dans U28. Les [tests](../../tests/unified/transfer-exposure.test.mjs) empêchent de confondre fourniture d'une démonstration et existence d'une description. Hors des 50 professeurs, 50 jeux disposent d'une description, soit 306 niveaux. Les 38 autres, soit 295 niveaux, se répartissent en cinq groupes de 1, 2, 3, 7 et 25 titres. Une victoire sur un membre ne signifie pas que son groupe entier est résolu. Un groupe de parenté historique n'est pas une unité statistique prouvée indépendante.
+
+### U122b · Généralisation et échec du lien par couleur
+
+Les [vingt tirages](evidence/U122-collections.json.gz) de `ac7cb2e25` ont produit les 120 situations et 480 parcours annoncés. Les 5 907 gestes ont été rejoués. Au sein d'un même affichage, les trois lois partagent l'image de départ et le premier geste. Les quatre conditions gardent le même budget par tentative.
+
+| Procédure de quantités | Leçons | Succès / 120 | Cycle / saturation / réaffectation sur 40 | Gestes | Annulations / remises à zéro | Processeur (s) |
+|---|---|---:|---:|---:|---:|---:|
+| Absente | Sans | 51 | 5 / 35 / 11 | 1 682 | 0 / 0 | 58,547 |
+| Absente | Avec | 59 | 8 / 40 / 11 | 1 646 | 0 / 0 | 58,281 |
+| Présente | Sans | 70 | 21 / 36 / 13 | 1 468 | 17 / 2 | 46,983 |
+| Présente | Avec | 92 | 40 / 40 / 12 | 1 111 | 35 / 10 | 36,763 |
+
+Avec enseignement, la procédure ajoute 34 succès et en perd un. Sur les vingt groupes de six, 19 progressent et un reste stable. Dans la procédure nouvelle, les leçons ajoutent 26 réussites et en perdent quatre. L'interaction vaut 92 − 59 − 70 + 51 = +14. Sur le cycle, elle atteint +16, dont quinze succès observés uniquement avec les deux interventions. La saturation et la réaffectation donnent chacune −1. La référence qui connaît les commandes et les choisit uniformément donne respectivement 7,07, 40 et 12,61 victoires attendues sur quarante.
+
+**Partage et limites.** Les leçons rendent un test de quantité possible dans 118 situations au lieu de 60. L'élève complet fait un plan dans 81 situations. Les quantités prédites sont confirmées 148 fois et contredites 30 fois. Le moteur annonce la complétude 96 fois pour 75 franchissements corrects. Parmi les 92 succès, 17 n'ont donc pas cette annonce. La saturation seule est peu informative puisque le choix uniforme y gagne déjà systématiquement.
+
+**Prochaine épreuve.** Quand la correspondance est trompeuse, 38 des 40 situations donnent lieu à une réfutation. Le lien entre le signe de la commande et la collection concernée n'est pas reconstruit. Les douze succès dans ces conditions n'indiquent aucun avantage sur le choix uniforme. Tester l'invention d'une nouvelle affectation après réfutation, avec conservation de plusieurs lectures et vérification sur un autre effet. Les vingt tirages sont désormais des données de développement. Une nouvelle qualification devra inclure des associations arbitraires.
