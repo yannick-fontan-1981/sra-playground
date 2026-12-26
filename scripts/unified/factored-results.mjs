@@ -134,9 +134,9 @@ export function interaction(base,onlyA,onlyB,both){
 }
 
 // Multiple folders per arm must have disjoint recipients and the same
-// code, schedule, policy and projection. Five arms means one independent
-// reference followed by a complete factorial in the supplied order.
-export function joint(parts){
+// code, schedule, policy and projection. Four crossed arms may follow
+// one independent reference. Unrelated removals have no such contrast.
+export function joint(parts,{crossed=true}={}){
   assert(parts.length);
   const groups=Object.groupBy(parts,t=>t.manifest.policy);
   const arms=Object.values(groups).map(bins=>{
@@ -149,13 +149,15 @@ export function joint(parts){
     return {manifest,summary:summarize(rows),modules,proof:bins.map(t=>t.proof),rows};
   });
   const contrasts=arms.slice(1).map(a=>contrast(arms[0],a));
-  const factorial=[4,5].includes(arms.length)?interaction(...arms.slice(-4)):undefined;
+  const factorial=crossed&&[4,5].includes(arms.length)?interaction(...arms.slice(-4)):undefined;
   return {arms,contrasts,factorial};
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [out,...folders]=process.argv.slice(2);
-  const result=joint(folders.map(collect));
+  const crossed=folders[0]!=='--independent';
+  if(!crossed)folders.shift();
+  const result=joint(folders.map(collect),{crossed});
   const {arms,contrasts,factorial}=result;
   if(factorial)console.log('interaction',factorial.games,factorial.levels,factorial.actions,'joint',factorial.jointWins,factorial.jointLosses);
   save(out,result);
