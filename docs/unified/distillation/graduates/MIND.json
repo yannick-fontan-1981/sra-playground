@@ -1,0 +1,127 @@
+{
+  "code": "MIND",
+  "source": "01c9b3d143ce89346de3794ac6906aeb482a29990340f08e527be1fdf377e8d6",
+  "review": "retrospective",
+  "opening": "Une rangée de symboles distincts jouxte une suite de places identiques. Plusieurs lignes parallèles pourraient être une cible, une mémoire ou un simple décor. Une commande sans adresse coexiste avec le pointage.",
+  "proposal": "Essayer un signe à une extrémité puis un second. Si leurs copies occupent deux places successives, comparer le contenu restant de la source et le nombre de places. Une fois la suite pleine, tester la commande de validation transmise par analogie. Chercher la copie différée de la proposition et les indices attachés à chaque position.",
+  "rival": "Le but pourrait être de vider la réserve, de reproduire une permutation sans répétition ou de trouver uniquement quels signes sont présents. Un indice d’absence pourrait interdire toute occurrence de ce symbole. Un clic dans la suite pourrait permuter deux places.",
+  "world": "Distinguer un alphabet disponible, une requête modifiable, une cible stable inconnue et un registre des réponses. La réutilisation dépend du maintien du signe dans la source après sa copie. Une occurrence à la bonne adresse réserve un témoin. Seules les occurrences restantes peuvent justifier une correspondance ailleurs. Un retour négatif sur un exemplaire surnuméraire ne condamne pas le symbole.",
+  "simulation": "Énumérer les affectations autorisées par la taille mesurée et la disponibilité. Pour chacune prédire la réponse à une proposition, respecter les témoins déjà consommés et les positions verrouillées. Intersecter les résultats avec les retours précédents. Parmi les questions admissibles, minimiser la plus grande classe encore indiscernable. Préférer ensuite une répartition équilibrée et une meilleure couverture des signes.",
+  "test": "Soumettre une suite incomplète, réviser une place remplie, répéter un signe au-delà de sa multiplicité et essayer deux propositions ayant des retours identiques en apparence. Opposer la consommation de témoins à une simple appartenance. Comparer l’arbre des réponses possibles à la stratégie du premier candidat restant.",
+  "revision": "Les six premières réponses valident le rôle du registre. La source change de régime au quatrième niveau. L’historique resserre la solution au-delà du dernier retour dans quatre niveaux. Au dernier niveau la proposition acceptée est une possibilité parmi seize. La réussite ne prouve pas l’identification préalable du code.",
+  "principle": "Une expérience utile partitionne les hypothèses encore possibles. Conserver son résultat comme contrainte sur le monde, indépendamment du brouillon de l’expérience suivante. Une preuve consommée pour une occurrence exacte n’est plus disponible pour une seconde attribution.",
+  "transfer": "Pour affecter des ressources rares, comparer des inventaires ou faire correspondre des éléments de deux figures, distinguer les occurrences interchangeables et les attributions exclusives. Vérifier la persistance de la source à chaque changement de régime. Une commande de clôture peut être suggérée par un autre univers, puis contrôlée par l’apparition du registre.",
+  "limit": "Le décompte suppose une cible stable et une consommation déterministe en ordre de lecture. Une réponse agrégée, un alphabet changeant ou plusieurs exemplaires indistinguables exigent d’autres partitions. Les arbres simulés ne mesurent ni le budget natif ni une distribution réelle des codes.",
+  "recovery": "Distinguer la correction du brouillon de la révocation d’une réponse. Essayer de retirer le suffixe à partir du premier désaccord. Si le préfixe, la source et le registre sont restaurés, reprendre à cette position en conservant le domaine de solutions. Sinon suspendre cette hypothèse d’édition avant d’envisager une annulation.",
+  "coherences": [
+    "C01",
+    "C04",
+    "C06",
+    "C10",
+    "C13",
+    "C14",
+    "C15",
+    "C17",
+    "C21",
+    "C24",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "syntax",
+    "sequences",
+    "bindings"
+  ],
+  "oracle": {
+    "file": "MIND/MIND_description_raisonnement.md",
+    "sha256": "fc794b508e276831e05750147285775c52ab8d84ae3fac88e1c7ed7d4378a221",
+    "lines": [
+      [
+        24,
+        37
+      ],
+      [
+        97,
+        110
+      ],
+      [
+        140,
+        164
+      ],
+      [
+        189,
+        193
+      ],
+      [
+        206,
+        211
+      ],
+      [
+        225,
+        228
+      ],
+      [
+        244,
+        248
+      ],
+      [
+        263,
+        266
+      ],
+      [
+        286,
+        290
+      ],
+      [
+        306,
+        310
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description invite à séparer rang, disponibilité et historique. Elle précise la priorité des correspondances exactes sur les déplacements et propose l’effacement d’un suffixe. Les séquences interrogées sont celles du pilote. La dernière première réponse conserve seize possibilités pour lui, avec une autre requête que dans la description."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 4,
+      "situation": "La première proposition remplit les trois places. Les trois signes ont quitté la réserve.",
+      "experiment": "Appliquer le verbe de clôture suggéré par une autre tâche et examiner où la copie se réinscrit.",
+      "implication": "Le premier signe est verrouillé. Les deux autres sont déplacés. Une seule permutation explique les traces, puis sa soumission fait franchir le niveau."
+    },
+    {
+      "level": 2,
+      "step": 4,
+      "situation": "Un symbole dépasse l’alignement des trois places. La réserve contient encore un signe alors que la requête est pleine.",
+      "experiment": "Soumettre maintenant, puis changer l’ordre des trois signes et relier les retours aux propositions correspondantes.",
+      "implication": "La clôture dépend du remplissage. Deux réponses composées de trois déplacements conduisent à un seul code par intersection de deux paires distinctes."
+    },
+    {
+      "level": 3,
+      "step": 10,
+      "situation": "Après quatre déplacements, neuf permutations restent possibles. La seconde requête déplace aussi les signes.",
+      "experiment": "Repérer le verrou nouvellement apparu et recombiner les contraintes plutôt que de relire la seule dernière rangée.",
+      "implication": "La dernière réponse accepte deux permutations. Une seule respecte aussi la première expérience."
+    },
+    {
+      "level": 4,
+      "step": 5,
+      "situation": "Un signe choisi reste disponible dans la source et le nombre de places est inférieur à la taille de l’alphabet.",
+      "experiment": "Autoriser les répétitions, interroger quatre signes distincts puis tester, sur des branches séparées, des excès du même signe.",
+      "implication": "Une occurrence exacte et une autre sans témoin peuvent coexister. Sur le parcours crédité, deux codes restent plausibles avant le dernier envoi."
+    },
+    {
+      "level": 5,
+      "step": 12,
+      "situation": "Une position centrale est déjà fixée. Les autres signes de la première réponse étaient déplacés.",
+      "experiment": "Maintenir le centre et changer les quatre autres attributions. Compter les alternatives après la nouvelle réponse seule et après leur intersection.",
+      "implication": "Les deux contraintes réduisent les neuf candidats à un. Le statut de chaque position dépend de la requête qui a produit son indice."
+    },
+    {
+      "level": 6,
+      "step": 12,
+      "situation": "Trois positions sont fixées et deux signes sont non appariés. Seize affectations sont compatibles avec l’expérience.",
+      "experiment": "Essayer une requête avec répétition qui sépare ces candidats. Prévoir aussi les branches de refus et le pire nombre de questions restant.",
+      "implication": "La victoire arrive dès cette requête. Les partitions simulées quantifient le risque évité en comparaison d’un choix arbitraire, sans transformer une réussite précoce en preuve de certitude."
+    }
+  ]
+}

@@ -6342,3 +6342,28 @@ Les [périodes de DNOI](distillation/graduates/DNOI.json) et les [symétries de 
 Sur les [douze champs](evidence/U148k-relations.json.gz), les 125 gestes avant transition de niveau modifient uniquement la cellule prédite dans le sens prévu. Les douze crédits arrivent avec un seul écart résiduel. Les 399 bifurcations présentes dans l’archive comportent des clics de bord. Une position dans l’interstice peut être acceptée par le moteur. On ne l’assimile pas à un clic centré. Quatre séquences de contrôle distinctes par ouverture coûtent 1 188 gestes avec les préfixes vérifiés. Sur chaque ouverture, deux clics sur l’erreur et deux sur une case conforme restaurent chacun l’image initiale. Les deux ordres sur ces cases distinctes donnent la même observation. Six paires partagent leur teinte initiale. Dans onze des douze témoins l’erreur créée augmente la mesure externe, ce qui contredit le simple budget de clics décroissant. Au dernier niveau de SYME, la mesure reste identique pour vingt et vingt et un écarts.
 
 La [lecture de quantité](../../src/gsa/factors/quantity.mjs) vérifie maintenant que toutes les marques de l’échelle sont extérieures aux objets concernés. La même lecture sert aux commandes consommables et à l’[évaluation des réparations](../../src/gsa/factors/insets.mjs). Avant un clic, le moteur peut tester si la mesure accompagne la baisse du nombre de sites non conformes. La convergence sur les parcours gagnants ne prouve pas à elle seule cette interprétation. Les essais inverses la mettent à l’épreuve. Les [tests](../../tests/unified/graduate-correspondence.test.mjs) conservent l’observation de saturation et interdisent d’utiliser comme corroboration une marque qui recouvre l’objet.
+
+### U148i et U148k · Vérifications du pilote commun
+
+Les [552 parcours et leurs rejeux natifs](evidence/U148i-results.json.gz) utilisent la même tête `cd5d8b1d2` avec quatre banques. Chaque évaluation comprend 138 jeux et 931 niveaux. Les coûts de calcul sont ceux du pilote, cumulés et arrondis.
+
+| Leçons | Jeux | Niveaux | Gestes | CPU (s) | Undo / reset |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Aucune | 27 | 221 | 10 845 | 1 778 | 11 / 2 |
+| Anciennes | 33 | 269 | 12 330 | 2 093 | 43 / 7 |
+| Nouvelles | 32 | 269 | 12 709 | 2 140 | 12 / 1 |
+| Ensemble | 39 | 317 | 13 992 | 2 194 | 38 / 6 |
+
+La combinaison conserve le nombre de niveaux de chaque jeu de U148gt. Seul SS22 change de parcours, avec toujours 0 niveau en 80 gestes. Par rapport à la banque vide, les mêmes écarts défavorables persistent sur GORI (−1), ONDE (−2) et CATR (−1). L’interaction des deux banques vaut +1 jeu, entièrement porté par MIND, et zéro niveau en somme. Les interactions locales sont +6 sur MIND, +2 sur SS09, −3 sur CONN, −4 sur SS13 et −1 sur SS15. Une interaction négative peut correspondre à deux contributions substituables, comme sur CONN. L’objectif de dix résolutions externes supplémentaires reste à six. Les 828 propositions retenues qui citent un contour dans le traitement complet comptent des consultations, pas des victoires.
+
+Le [contrôle de U148k](evidence/U148k-results.json.gz), révision `74eaa790e`, retrouve les sept trajectoires de U148gt, soit 42 niveaux sur 44 en 759 gestes. Les prévisions vérifiables du nombre de corrections restantes concordent 36 fois sur 36 dans DNOI et 54 sur 54 dans SYME. Coût cumulé de 105 s de CPU.
+
+### U148l · Séparer la question du savoir acquis
+
+La fiche [MIND](distillation/graduates/MIND.json) relie le registre de chaque niveau aux questions du pilote. Le [banc](../../scripts/unified/graduate-bindings.mjs) examine les six parcours, puis injecte d’autres requêtes dans des parties indépendantes. Le code crédité n’intervient que dans la vérification rétrospective des réponses. Les [mesures](evidence/U148l-bindings.json.gz) coûtent 2 410 gestes dont 2 092 de reconstruction de préfixe.
+
+* Chacune des 24 places testées efface exactement son suffixe. La validation intermédiaire laisse l’observation intacte. Six substitutions après une réponse, une par niveau, sont corrigées par le module commun. Le préfixe, la réserve et le registre retrouvent la même signature. Les contraintes sur la cible et le choix de la prochaine question sont conservés. Le module suspend la proposition si une édition ne produit pas la correction annoncée.
+* Sur 32 requêtes à répétitions supplémentaires, réserver d’abord les occurrences exactes puis apparier une seule fois les témoins restants prédit 150 indices sur 150. La simple appartenance en prédit 76. Les signaux sont étalonnés sur les requêtes créditées et leurs antécédents. L’expérience vérifie une loi de correspondance, sans importer de code solution dans le pilote.
+* Au dernier niveau, la requête gagnante est une possibilité parmi seize. Sur les 7 776 affectations possibles sous le modèle de réponse, le partage des possibilités demande 27 170 soumissions cumulées, au pire six. Le premier candidat compatible en demande 31 051, au pire neuf. Les deux politiques partagent la première question. Ce dénombrement conditionnel ne garantit ni une solution en budget ni la fréquence des situations natives.
+
+Quatorze fiches rétrospectives sur vingt-sept disposent maintenant d’expériences reliées au modèle commun. Les nouvelles réparations de saisie n’expliquent pas le succès historique de MIND. C’est la transmission de la possibilité de soumettre une expression complète qui change ce résultat dans les contrôles de mémoire.

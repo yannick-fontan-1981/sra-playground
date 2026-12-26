@@ -101,6 +101,31 @@ function resolve(draft,feedback){
   return {...draft,history:[...history,feedback],domain:refined,guess:selected.query,k:0,choices:selected};
 }
 
+// A click can revise the expression itself. Keep the constraints on
+// the unknown target separate from the editable, unfinished query.
+function entered(s,t){
+  const row=t.reverse?t.target.row.toReversed():t.target.row;
+  const code=row.map(v=>ink(s,v.p));
+  let count=0;
+  while(count<code.length&&t.stock.includes(code[count]))count++;
+  if(!code.slice(count).every((v,i)=>v===row[i+count].color))return;
+  return code.slice(0,count);
+}
+function edit(s,n,c,t){
+  if(c.d!==6||!c.p||!n)return;
+  const before=entered(s,t),after=entered(n,t);
+  if(!before||!after||before.length!==t.k)return;
+  const row=t.reverse?t.target.row.toReversed():t.target.row;
+  const at=row.findIndex(v=>contains(v.bbox,c.p));
+  if(at>=0&&at<before.length&&after.length===at&&after.every((v,i)=>v===before[i]))
+    return {kind:'erase',retained:at};
+  if(at>=0||after.length!==before.length+1||!before.every((v,i)=>after[i]===v))return;
+  const place=letter(s,c.p,t.source);
+  if(!place||ink(s,place.p)!==after.at(-1))return;
+  const mismatch=after.findIndex((v,i)=>v!==t.guess[i]);
+  if(mismatch>=0)return {kind:'substitution',retained:mismatch};
+}
+
 export class Sequences{
   constructor(lessons){this.lessons=lessons;this.boundary()}
   boundary(){this.draft=undefined;this.rejected=false}
@@ -123,6 +148,13 @@ export class Sequences{
           overhang:extra?extent(extra):0,previous:this.first.ref}};
     }
     const {guess,k,source,choices}=t;
+    if(t.correct!=null){
+      const at=t.correct;
+      if(guess.length-at+2>left||!menu.includes(6))return;
+      const p=t.target.row.at(t.reverse?-at-1:at).p;
+      return {command:{d:6,p},terminal:false,erase:at,
+        proof:{law:'binding',guess,k,possible:t.domain?.length,erase:at,verified:!!t.erasure,prior:false}};
+    }
     if(guess.length-k+1>left)return;
     const full=k===guess.length;
     const verb=predictVerb(this.lessons,menu,6,full);
@@ -150,6 +182,10 @@ export class Sequences{
       return target.row.some(t=>ink(n,t.p)!==t.color);
     }
     const t=this.draft,{k,target,guess,reverse}=t;
+    if(trial?.erase!=null){
+      const a=entered(n,t);
+      return a?.length===trial.erase&&a.every((v,i)=>v===guess[i]);
+    }
     const a=colors(n,target);
     if(k===guess.length)return a.every((v,i)=>v===target.row[i].color);
     if(reverse)a.reverse();
@@ -169,6 +205,22 @@ export class Sequences{
         this.first={reverse:t.reverse,ref};
       }
       return {ok:true,credit};
+    }
+    if(!applied||t.correct!=null){
+      const correction=edit(s,n,c,t);
+      if(correction){
+        const {kind,retained}=correction;
+        if(kind==='erase'){
+          t.k=retained;
+          t.erasure=true;
+          if(retained<=t.correct)t.correct=undefined;
+        }else{
+          t.correct=retained;
+          t.k++;
+        }
+        return {ok:true,correction,possible:t.domain?.length};
+      }
+      if(t.correct!=null){this.rejected=true;return {ok:false}}
     }
     if(t.k<t.guess.length){
       if(!this.effect(n)){this.rejected=true;return {ok:false}}
