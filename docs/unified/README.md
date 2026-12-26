@@ -4,9 +4,9 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Pour chaque destinataire, le moteur exclut sa démonstration et celles de sa parenté connue. Les résultats du programme historique et ceux des professeurs restent séparés de ceux de l'élève.
 
-**Dernière comparaison native complète.** À [U120d](#u120d--contrôle-natif-du-repère-appris), l'élève termine **6 des 88 jeux hors démonstrations** et franchit 65 de leurs 601 niveaux. Sans les leçons, les mêmes procédures terminent 3 jeux et franchissent 41 niveaux. Les trois victoires supplémentaires sont SKBN, RLAI et SS02. Sur les 50 jeux qui fournissent les démonstrations, l'élève en termine 12 et franchit 94 niveaux. Ensemble, **18 jeux sur 138 et 159 niveaux sur 931**. Le [décompte](evidence/U120t-score.json) distingue les deux cohortes, les gains, les pertes et la contribution des leçons. Plusieurs de ces jeux ont guidé le développement. Leur exclusion des démonstrations ne suffit pas à établir une généralisation en aveugle.
+**Dernière comparaison native complète.** À [U121e](#u121e--sept-victoires-hors-des-professeurs), l'élève termine **7 des 88 jeux hors démonstrations** et franchit **70 de leurs 601 niveaux**. Les mêmes procédures sans les leçons terminent cinq jeux et franchissent 50 niveaux. SKBN et SS02 sont les deux victoires supplémentaires. Les sept victoires couvrent six groupes de parenté. Trois viennent des 38 jeux qui n'ont pas de description de raisonnement. Sur les 50 jeux qui fournissent les démonstrations, l'élève en termine douze et franchit 94 niveaux. Ensemble, **19 jeux sur 138 et 164 niveaux sur 931**. Le [décompte par jeu](evidence/U121t-score.json) sépare les cohortes, les gains et les pertes. Des images de plusieurs jeux ont servi au développement. L'évaluation hors démonstrations n'est donc pas aveugle.
 
-**Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117 puis 159 en U118 et U120. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
+**Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117 puis 159 en U118 et U120 et 164 en U121. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
 
 ## Où s'arrête le programme initial
 
@@ -5278,3 +5278,33 @@ Avec enseignement, la procédure ajoute 34 succès et en perd un. Sur les vingt 
 **Partage et limites.** Les leçons rendent un test de quantité possible dans 118 situations au lieu de 60. L'élève complet fait un plan dans 81 situations. Les quantités prédites sont confirmées 148 fois et contredites 30 fois. Le moteur annonce la complétude 96 fois pour 75 franchissements corrects. Parmi les 92 succès, 17 n'ont donc pas cette annonce. La saturation seule est peu informative puisque le choix uniforme y gagne déjà systématiquement.
 
 **Prochaine épreuve.** Quand la correspondance est trompeuse, 38 des 40 situations donnent lieu à une réfutation. Le lien entre le signe de la commande et la collection concernée n'est pas reconstruit. Les douze succès dans ces conditions n'indiquent aucun avantage sur le choix uniforme. Tester l'invention d'une nouvelle affectation après réfutation, avec conservation de plusieurs lectures et vérification sur un autre effet. Les vingt tirages sont désormais des données de développement. Une nouvelle qualification devra inclure des associations arbitraires.
+
+### U121e · Sept victoires hors des professeurs
+
+**Sept jeux sur 88 (7,95 %), couvrant six des 54 groupes de parenté extérieurs.** Les sept parties gagnantes totalisent 44 niveaux et 799 gestes. Quatorze autres jeux sont partiellement franchis, 67 restent au niveau initial. Les [détails par jeu](evidence/U121t-score.json) et les [deux parcours](evidence/U121t-results.json.gz) sont calculés à `608d091de`. La comparaison change uniquement les 24 familles d'enseignement, avec les mêmes procédures et les mêmes plafonds. Les professeurs, SIC, les descriptions, les identifiants et un opérateur humain ne participent pas au choix des gestes.
+
+| Jeu | Description disponible | Niveaux sans leçons | Avec les leçons | Gestes avec les leçons |
+|---|---|---:|---:|---:|
+| DNOI | Oui | 6 | 6 / 6 | 59 |
+| SERI | Oui | 6 | 6 / 6 | 25 |
+| SYME | Oui | 6 | 6 / 6 | 78 |
+| SKBN | Oui | 0 | 6 / 6 | 114 |
+| SS02 | Non | 1 | 8 / 8 | 450 |
+| RLAI | Non | 6 | 6 / 6 | 29 |
+| RSRV | Non | 6 | 6 / 6 | 44 |
+
+**Origine de l'écart.** SKBN et SS02 dépendent encore des leçons pour être terminés. Le raisonnement nouveau suffit désormais à faire aboutir RLAI même sans leçons, en 180 gestes dans le témoin. Sur RSRV, le témoin termine en 28 gestes. L'enseignement peut donc être bénéfique pour l'un et coûteux pour l'autre. Parmi les 38 jeux sans description, RLAI et RSRV forment un groupe, SS02 appartient à un autre groupe de 25 titres. Avoir tenu le jeu à l'écart des démonstrations n'interdit pas que le développement ait bénéficié de l'étude de ses difficultés.
+
+| Cohorte | Sans leçons, jeux / niveaux / gestes | Avec les leçons, jeux / niveaux / gestes |
+|---|---:|---:|
+| 50 professeurs, 330 niveaux | 8 / 65 / 2 573 | 12 / 94 / 3 447 |
+| 50 autres avec description, 306 niveaux | 3 / 36 / 2 585 | 4 / 49 / 2 909 |
+| 38 sans description, 295 niveaux | 2 / 14 / 3 400 | 3 / 21 / 3 656 |
+| Ensemble des 88 hors professeurs | 5 / 50 / 5 985 | 7 / 70 / 6 565 |
+| Tous les 138 | 13 / 115 / 8 558 | 19 / 164 / 10 012 |
+
+**Effet de l'enseignement.** Sur les 88 jeux, neuf progressent de 24 niveaux cumulés et trois reculent de quatre, soit +20 nets. GORI et FITE perdent chacun un niveau, ONDE en perd deux. Sur les professeurs, CATR en perd un. Aucun jeu gagné n'est perdu. Le coût pour les 88 passe de 724,810 à 839,169 secondes de processeur, de 14 à 44 annulations et de zéro à cinq remises au départ.
+
+**Effet de la nouvelle procédure.** La [comparaison croisée](evidence/U121-results.json.gz) livre 37 511 gestes rejoués. Sans procédure ni leçons, 11 jeux, 106 niveaux, 8 669 gestes et 1 148,683 secondes de processeur. Avec les leçons seules, 18 jeux, 159 niveaux, 10 272 gestes et 1 386,175 secondes. Avec la procédure seule, 13 jeux, 115 niveaux, 8 558 gestes et 1 145,356 secondes. Avec les deux, 19 jeux, 164 niveaux, 10 012 gestes et 1 362,843 secondes. Les deux premiers bras reproduisent les commandes et images de U120d. À leçons constantes, seuls RLAI et RSRV changent et aucun jeu ne recule. L'interaction vaut −1 jeu, −4 niveaux et −149 gestes. Sur RLAI, chacun des deux mécanismes suffit pour les quatre derniers niveaux. La redondance explique ce terme négatif.
+
+**Prévisions.** Les [44 franchissements des sept jeux gagnés](evidence/U121t-terminal.json.gz) sont précédés d'une annonce de changement de niveau ou de satisfaction des contraintes. Une autre annonce échoue plus tôt sur SS02. Sur l'ensemble des 88, 45 des 70 franchissements sont annoncés, contre neuf annonces sans franchissement. Les [prévisions de quantités](evidence/U121t-inventory.json.gz) concernent trois jeux. LIFE réfute le rapprochement et conserve son trajet antérieur. RLAI et RSRV reproduisent les résultats de U121c. Les [simulations de déplacements](evidence/U121t-coupling.json.gz) sont comptées séparément. Ces constats portent sur la capacité de prévoir localement un changement, sans supposer que la totalité de la partie était déjà planifiée à l'ouverture.
