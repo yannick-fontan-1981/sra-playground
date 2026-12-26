@@ -6211,3 +6211,7 @@ Les [six essais appariés](evidence/U147x-teachers.json.gz) utilisent le pilote 
 | Banque intégrale avec les quatre canaux enrichis | 0 | 6 | 1 855 | 256 |
 
 Les deux séries obtiennent chacune six niveaux, répartis différemment (GORI, ONDE, POLA, RECR contre DICO, ONDE, SELE, SNAR). Le premier témoin est la banque identique pour tous les destinataires, ce qui diffère du retrait par groupe U146s. Les quatre statistiques transférées changent sans produire de progrès comportemental. Cette expérience ne couvre pas la distillation sémantique HID. La reprise suivante doit formuler les hypothèses, leurs rivales, leurs prédictions et leurs limites à partir des descriptions disponibles et d'expériences indépendantes, puis en vérifier la mise en commun.
+
+### U147t · Robustesse des succès avant nouvelle distillation
+
+Les [dix transformations](evidence/U147t-views.json.gz) de SS02 à SS08, MIND et CONN conservent chacune les neuf réussites et les 68 niveaux sur [45d627048](https://github.com/yannick-fontan-1981/sra-playground/commit/45d627048d597db1fdf740415c009e99196d2210). Au total, 680 franchissements vérifiés sur 31 125 gestes. Sans leçons externes, SS03 et SS04 terminent sous chaque transformation, 237 franchissements et 15 991 gestes au total. Ces vues constituent un contrôle perceptif de neuf jeux déjà connus. Elles ne s'ajoutent pas au décompte des jeux indépendants.
