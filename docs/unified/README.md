@@ -8,6 +8,8 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Ce qui se transfère.** Les onze gains sont reproduits avec les leçons neutralisées. Les [leçons reçues](evidence/U134t-score.json) restent nécessaires à SKBN et SS02. Elles ajoutent dix-huit niveaux nets hors enseignement à moteur constant. Le développement a utilisé des observations du panel. Les 38 jeux sans description restent à trois victoires. Les [contrôles U123](evidence/U123-pair.json) et les [épreuves sur des symboles réaffectés](evidence/U123-correspondences.json.gz) restent les références antérieures.
 
+**Portée des gains.** AMZE, COMB, ZIPP, PIPE, THER, LOGI, MEMO, SEQN, REWI, REGN et FITE sont les onze nouveaux jeux terminés. Les [retraits de mémoire](#u131--réemploi-local-et-accès-aux-expériences) isolent cinq victoires nécessitant les réemplois locaux testés. Dix des onze résistent aux dix transformations. Le [point de reprise U136](#u136--requalification-et-point-de-reprise) regroupe les contrôles et la suite proposée.
+
 **Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117, 159 en U118 et U120, 164 en U121 et U123, 180 en U124, 190 en U125, 194 en U126, 205 en U127, 211 en U128 et 216 en U129 et U134. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
 
 ## Où s'arrête le programme initial
@@ -5889,3 +5891,19 @@ node scripts/unified/transfer-progress.mjs docs/unified/evidence/U123t-results.j
 ### U135 — Nouvelle mesure du panel tourné et recoloré
 
 Le [rejeu des deux conditions](evidence/U135-views.json.gz) valide 19 084 gestes supplémentaires. Le [bilan](evidence/U135-score.json) garde les onze gains sur cette vue, aucune régression entre les deux versions projetées, 18/88 et 120/601 hors professeurs, 28/138 et 202/931 au total. Les 276 parcours projetés sont identiques à U132. Le [contrôle de stabilité](evidence/U135-retention.json) apparie les deux configurations natives de l'élève et sa vue projetée, soit 414 parcours. Les deux lignes natives du témoin et sa vue projetée ont été contrôlées séparément. En tout 828 trajectoires, 56 162 gestes rejoués sur le code final. Ces répétitions contrôlent la conservation des résultats. Elles n'augmentent ni le nombre de jeux ni le nombre d'univers indépendants.
+
+### U136 — Requalification et point de reprise
+
+**Version de référence.** Le pilote commun est `counted-factoredseams` à [abc2d710d](https://github.com/yannick-fontan-1981/sra-playground/commit/abc2d710dd5c0a1bb48e997af6de322f6104a02c) sur `feat/gsa-world-models`. La commande de lancement est dans U134c. La liste des 50 professeurs reste inchangée. Le point de départ d'une prochaine mesure est [U134t](evidence/U134t-results.json.gz), soit **18/88 jeux et 122/601 niveaux hors professeurs, 30/138 et 216/931 au total**. Chaque titre doit conserver son meilleur niveau entre les deux versions comparées.
+
+Sur les [neuf autres vues](evidence/U136-views.json.gz) des 23 titres de U130, le nouveau pilote rejoue 207 parties. La vue combinée du panel intégral U135 fournit la dixième condition. Après appariement avec U129 sur ces mêmes titres, [le contrôle](evidence/U136-check.json) confirme les 276 trajectoires natives de l'élève avec et sans leçons et les 230 trajectoires enseignées sous transformation. Aucune différence d'action ou d'observation. Dix des onze nouveaux jeux aboutissent dans les dix vues. FITE aboutit dans huit. Sur le code qualifié, les 828 parties de U134 et U135 et les 207 de U136 représentent 73 410 gestes vérifiés, sans compter deux fois les 23 reprises de la vue combinée.
+
+```sh
+node scripts/unified/transfer-retention.mjs docs/unified/evidence/U129t-results.json.gz docs/unified/evidence/U134t-results.json.gz docs/unified/evidence/U130-views.json.gz docs/unified/evidence/U136-views.json.gz,docs/unified/evidence/U135-views.json.gz
+```
+
+Le contrôle complet a validé 1 215 tests, la continuité SIC et le typage TypeScript. La branche de recherche a été poussée. Aucun changement sur main ni publication du site.
+
+**Ce que l'essai établit.** Les onze gains externes sont reproductibles en neutralisant les paquets de leçons. Les cinq victoires dépendant des réemplois locaux testés sont LOGI, MEMO, SEQN, REGN et FITE. Les professeurs conservent une contribution nette de deux victoires externes et dix-huit niveaux à version fixée. Seul le premier niveau de SELE exige la combinaison des deux facteurs comparés. La diversité des graphes traités et le partage des calculs progressent. L'invention autonome d'une méthode et son transfert vers un univers jamais examiné restent à établir.
+
+**Prochaine comparaison proposée.** Avant d'ajouter des professeurs, chercher quelles propriétés d'une interaction apprise permettent de prédire sa pertinence dans un autre monde. Comparer le choix actuel, la même règle avec leçon neutralisée et une sélection fondée sur les conséquences prédites. Garder les contre-exemples GORI, ONDE et CATR, vérifier les bénéficiaires SKBN et SS02, puis mesurer les 138 titres avec la même séparation des parentés. Enregistrer à part les 38 titres dépourvus de description, toujours à 3/38. Pour une preuve à l'aveugle, réserver de nouveaux univers avant de lire leurs observations. Ne pas ajouter au décompte un jeu qui deviendrait professeur.
