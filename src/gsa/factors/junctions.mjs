@@ -8,31 +8,47 @@ import {solve} from './balance.mjs';
 
 const cross=[[0,-1],[1,0],[0,1],[-1,0]];
 const full=a=>a.reduce((p,v)=>p+v,0);
-const profile=(lines,v)=>{
+// A Boolean port at the midpoint can account for at most one
+// contiguous contact there. A coarse tiling across a finer lattice
+// can otherwise convert unrelated separators into proposed links.
+function representable(side,bg,c){
+  const first=side.findIndex(v=>v!==bg);
+  if(first<0)return true;
+  if(side[c]===bg)return false;
+  const last=side.findLastIndex(v=>v!==bg);
+  for(let i=first+1;i<last;i++)if(side[i]===bg)return false;
+  return true;
+}
+const profile=(lines,v,exact)=>{
   const b=lines.length-1,c=Math.floor(b/2);
+  if(exact){
+    const sides=[lines[0],lines[b],lines.map(r=>r[0]),lines.map(r=>r[b])];
+    if(!sides.every(side=>representable(side,v,c)))return;
+  }
   return [lines[0][c],lines[c][b],lines[b][c],lines[c][0]].map(x=>+(x!==v));
 };
 // A uniform frame can be a cursor drawn over an edge. Strip that
 // layer only when it obscures the whole perimeter of the square.
-export function measured(s,[x,y,r,b],bg){
+export function measured(s,[x,y,r,b],bg,exact=false){
   let a=s.rows.slice(y,b+1).map(row=>row.slice(x,r+1));
   while(a.length>3&&a[0][0]!==bg){
     const rim=a[0][0];
     if(!a.every((row,i)=>i>0&&i<a.length-1?row[0]===rim&&row.at(-1)===rim:row.every(v=>v===rim)))break;
     a=a.slice(1,-1).map(row=>row.slice(1,-1));
   }
-  return profile(a,bg);
+  return profile(a,bg,exact);
 }
-export function network(g){
+export function network(g,exact=false){
   const corners=g.cells.flatMap(({lines:a})=>[a[0][0],a[0].at(-1),a.at(-1)[0],a.at(-1).at(-1)]);
   const [bg,ground]=[...by(corners,t=>t)].sort((a,b)=>b[1].length-a[1].length)[0];
   if(ground.length*4<corners.length*3)return;
-  const ports=g.cells.map(({lines})=>profile(lines,bg));
+  const ports=g.cells.map(({lines})=>profile(lines,bg,exact));
+  if(ports.some(p=>!p))return;
   const sides=g.indices.map(i=>cross.map(v=>g.neighbor(i,v)));
   if(ports.some(a=>!full(a))||!ports.some(a=>full(a)<3))return;
   const mass=g.cells.map(({lines})=>lines.flat().filter(x=>x!==bg).length);
   const leaks=ports.reduce((sum,a,i)=>sum+full(a.map((n,d)=>n&&ports[sides[i][d]]?.[d^2]!==1?1:0)),0);
-  return {bg,ports,sides,mass,leaks};
+  return {bg,ports,sides,mass,leaks,exact};
 }
 
 function regions(sides,ports){
@@ -50,7 +66,7 @@ function regions(sides,ports){
 }
 
 export const spin=(a,k)=>a.map((_,i)=>a[(i+4-k%4)%4]);
-export function rotations(g,{sides,ports,leaks,bg},left,sense=1){
+export function rotations(g,{sides,ports,leaks,bg,exact},left,sense=1){
   const n=ports.length,links=full(ports.map(full));
   if(!leaks||links%2||links<2*(n-1)||!ports.some(a=>full(a)===1))return;
   const rows=[[0,left]];
@@ -78,7 +94,7 @@ export function rotations(g,{sides,ports,leaks,bg},left,sense=1){
     const {p,bbox}=g.cells[i];
     return Array.from({length:turns},(_,j)=>({
       command:{d:6,p},to:i,box:bbox,
-      ports:{bg,before:spin(ports[i],sense*j),after:spin(ports[i],sense*(j+1))}
+      ports:{bg,...exact&&{exact},before:spin(ports[i],sense*j),after:spin(ports[i],sense*(j+1))}
     }));
   });
   return {steps,support:links/2,proof:{law:'reciprocity',box:g.box,step:g.step,
@@ -144,7 +160,7 @@ export function proposals(s,menu,left,options={}){
   if(!menu.includes(6))return [];
   const out=[];
   for(const g of meshes(s)){
-    const net=network(g);if(!net)continue;
+    const net=network(g,options.exactSides);if(!net)continue;
     if(!options.noMargins){
       const a=branches(s,g,net,left);if(a)out.push(a);
     }

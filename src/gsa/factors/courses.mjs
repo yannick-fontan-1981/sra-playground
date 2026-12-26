@@ -14,8 +14,8 @@ export function effect(s,n,step){
   if(!changed(s.rows,n.rows,step.box))return false;
   if(step.stable?.some(b=>changed(s.rows,n.rows,b)))return false;
   if(step.ports){
-    const {bg,after}=step.ports;
-    return measured(n,step.box,bg).every((v,i)=>v===after[i]);
+    const {bg,after,exact}=step.ports;
+    return measured(n,step.box,bg,exact)?.every((v,i)=>v===after[i])??false;
   }
   if(step.sites)return step.sites.every(([x,y])=>s.rows[y][x]!==n.rows[y][x]);
   if(step.into!=null){
