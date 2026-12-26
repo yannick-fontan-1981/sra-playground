@@ -2,10 +2,11 @@
 // The sign names a local variable. Neither its hue, location, multiplicity
 // nor any particular number of parallel channels is prescribed.
 import {by,contains,midpoint} from './scene.mjs';
+import {consistentMaps,displace} from './permutation.mjs';
 import {fillPlan,increment,different} from './interventions.mjs';
 
 const same=(a,b)=>a.join()===b.join();
-const form=h=>[h.channel,h.law,h.single?'once':'count'];
+const form=h=>[h.channel,h.law,h.single?'once':'count',...h.binding?[h.binding]:[]];
 const cost=plans=>Math.min(...plans.map(t=>t.path.length));
 // Compare like-sized enclosures. A collection can have one place per
 // symbol or several. Exclude readings in which a control is also one of
@@ -69,8 +70,9 @@ function inventory(s,{keys,groups,controls:parts,bins},options){
     const live=q=>q.channels.every(g=>g.every(m=>volume(n.rows,m.box,m.color)>0));
     return {values:read(n),active:controls.flatMap((q,i)=>live(q)?[i]:[])};
   }
+  const hypotheses=candidates(controls,keys,options);
   return {controls,read,slots,capacity,state,first:state(s),refs:[],returns:new Set(),
-    hypotheses:candidates(controls,keys,options)};
+    hypotheses,consensus:options.consensus,...options.reinterpret&&{original:hypotheses,samples:[]}};
 }
 function solve(q,{values,active}){
   if(!values||!active.length)return [];
@@ -80,22 +82,44 @@ function solve(q,{values,active}){
     return [{h,path:answer.path.map(i=>active[i]),answer}];
   });
 }
+// Evaluate a candidate sequence in the other live models. This
+// comparison uses no information from the action's result.
+function sharedCourse(q,plans,state){
+  let best;
+  const seen=new Set();
+  for(const plan of plans){
+    const {path}=plan,k=path.slice().sort((a,b)=>a-b).join();
+    if(seen.has(k))continue;
+    seen.add(k);
+    const supported=q.hypotheses.filter(h=>same(q.capacity,path.reduce((v,i)=>
+      increment(v,h.amounts[i],q.capacity,h.law),state.values))).length;
+    if(!best||supported>best.supported||supported===best.supported&&path.length<best.path.length)
+      best={...plan,supported};
+  }
+  return best;
+}
 function suggest(s,q){
   const {capacity,controls,refs}=q,state=q.state(s);
-  const plans=solve(q,state);
+  let plans=solve(q,state);
+  if(q.bound!=null){
+    const remaining=q.bound-q.first.active.length+state.active.length;
+    plans=plans.filter(t=>t.path.length<=remaining);
+  }
   if(!plans.length)return;
   // Seek a first step shared by as many still viable plans as possible.
   // Moving it to the front is legitimate only for commuting actions.
   const votes=new Map();
   for(const {path} of plans)for(const i of path)votes.set(i,(votes.get(i)??0)+1);
-  const [index]=[...votes].sort((a,b)=>b[1]-a[1])[0];
-  const [{h,path,answer}]=plans.filter(p=>p.path.includes(index)).sort((a,b)=>a.path.length-b.path.length);
+  const common=q.consensus?sharedCourse(q,plans,state):null;
+  const options=common?common.path:[...votes.keys()];
+  const [index]=options.slice().sort((a,b)=>votes.get(b)-votes.get(a));
+  const {h,path,answer}=common??plans.filter(p=>p.path.includes(index)).sort((a,b)=>a.path.length-b.path.length)[0];
   const {values,active}=state;
   const prediction=increment(values,h.amounts[index],capacity,h.law);
   const scope=different(values,prediction);
   const point=midpoint(controls[index].box),t=s.label(point);
   const proof={slots:q.slots,controls:controls.map(t=>t.box),values,allowed:capacity.map(u=>[u]),
-    index,scope,prediction,model:{alternatives:q.hypotheses.map(form),selected:form(h),amounts:h.amounts,capacity},
+    index,scope,prediction,...common&&{supported:common.supported,limit:q.bound},model:{alternatives:q.hypotheses.map(form),selected:form(h),amounts:h.amounts,capacity},
     active,wrong:different(values,capacity),path:[index,...path.filter(j=>j!==index)],
     rank:answer.rank,states:answer.states,exhaustive:answer.exhaustive,
     solutions:plans.map(({h,path})=>[form(h),path]),evidence:refs.slice()};
@@ -130,6 +154,24 @@ export function forecastInventory(e,s,c){
     tests:tests.map(t=>[form(t.h),t.prediction])
   }))};
 }
+// All tested commands must admit one consistent assignment. Each pair
+// links a source symbol to a receiving coordinate, with that coordinate's
+// own capacity and its own value immediately before the test. A new map
+// can only be evaluated prospectively from the next decision onward.
+function alternative(q){
+  const output=[];
+  for(const h of q.original){
+    const allowed=q.capacity.map((_,k)=>q.capacity.map((cap,j)=>q.samples.every(({i,a,b})=>
+      increment([a[j]],[h.amounts[i][k]],[cap],h.law)[0]===b[j])));
+    const mappings=consistentMaps(allowed);
+    if(!mappings||output.length+mappings.length>128)return [];
+    for(const binding of mappings){
+      const amounts=h.amounts.map(row=>displace(row,binding));
+      output.push({...h,amounts,binding});
+    }
+  }
+  return output;
+}
 function compare(trial,p,n,credit,ref,over){
   const {q,state,i,tests}=trial,chosen=p.plan.reconcile?.inventory===q;
   if(credit)return {credited:true,chosen};
@@ -137,16 +179,29 @@ function compare(trial,p,n,credit,ref,over){
   if(!after.values){q.stop=true;return {unreadable:true,chosen}}
   if(after.active.length>state.active.length)return {restored:true,chosen};
   const kept=tests.filter(t=>same(t.prediction,after.values)).map(t=>t.h);
-  if(!kept.length||same(after.values,q.capacity)){
+  let revised;
+  if(q.original){
+    if(!same(after.active,state.active.filter(j=>j!==i)))q.original=undefined;
+    else q.samples.push({i,a:state.values,b:after.values});
+    if(q.original&&!kept.length&&different(state.values,after.values).length){
+      revised=alternative(q);
+      q.original=undefined;
+    }
+  }
+  if((!kept.length&&!revised?.length)||same(after.values,q.capacity)){
     q.stop=true;
     return {refuted:true,chosen,now:after.values};
   }
-  q.hypotheses=kept;
+  q.hypotheses=revised??kept;
   const changed=!same(state.values,after.values);
   if(changed)q.refs.push(ref);
-  const observation={before:state.values,now:after.values,kept:kept.map(form),chosen,changed};
+  const observation={before:state.values,now:after.values,kept:kept.map(form),chosen,changed,...revised?.length&&{revised:revised.map(form)}};
   if(!q.refs.length)return observation;
   const opening=cost(solve(q,q.first)),previous=cost(solve(q,state)),remaining=cost(solve(q,after));
+  // A failure after spending a number of distinct controls gives a
+  // provisional upper bound, independent of cost in actual gestures.
+  if(q.consensus&&over&&state.active.length>after.active.length)
+    q.bound=Math.min(q.bound??Infinity,q.first.active.length-after.active.length);
   const key=state.active.join()+':'+i;
   if((over||opening<=remaining&&opening<previous)&&Number.isFinite(opening)&&!q.returns.has(key)){
     q.returns.add(key);

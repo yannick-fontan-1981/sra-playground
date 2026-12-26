@@ -134,3 +134,50 @@ test('the new checkpoint keeps the same teaching, with independent removals',asy
     assert.deepEqual(a,b);
   }
 });
+import {consistentMaps} from '../../src/gsa/factors/permutation.mjs';
+
+test('an ambiguous observation preserves every compatible assignment or abstains',()=>{
+  const domains=[[true,true,false],[true,true,false],[false,false,true]];
+  assert.deepEqual(consistentMaps(domains),[[0,1,2],[1,0,2]]);
+  assert.equal(consistentMaps(domains,1),undefined);
+  assert.deepEqual(consistentMaps([[true,false],[true,false]]),[]);
+  assert.throws(()=>consistentMaps([[true],[true]]));
+});
+test('a revised correspondence cannot claim a hit on its own training observation',()=>{
+  const s=drawing(undefined,[],true),e={},plans=[];
+  combine(e,s,plans,{reinterpret:true,consensus:true});
+  const inventory=forecastInventory(e,s,{d:6,p:[43,7]});
+  const next=drawing([1,0,0],[0],true);
+  assert(inventory.receipt.every(r=>r.tests.every(([,forecast])=>forecast.join()!=='1,0,0')));
+  const r=reviseInventory({plan:{},inventory},next,false,'x',false).results[0];
+  assert.deepEqual(r.kept,[]);
+  assert(r.revised.length>1);
+  assert(r.revised.every(([, , ,map])=>map[2]===0));
+  const later=forecastInventory(e,next,{d:6,p:[43,19]});
+  assert(later.receipt.every(r=>r.tests.every(([z])=>z[3][2]===0)));
+  const third=drawing([1,2,0],[0,1],true);
+  const v=reviseInventory({plan:{},inventory:later},third,false,'y',false).results[0];
+  assert(!v.revised&&v.kept.length>0);
+  assert(v.kept.every(([, , ,map])=>map.join()==='2,1,0'));
+  combine(e,third,plans,{});
+  const final=plans[0].reconcile.proof;
+  assert.deepEqual(final.path,[2]);
+  assert.equal(final.supported,final.model.alternatives.length);
+  assert.deepEqual(final.prediction,[1,2,1]);
+});
+test('changes outside the chosen control cannot justify renaming the vocabulary',()=>{
+  const s=drawing(undefined,[],true),e={};
+  combine(e,s,[],{reinterpret:true});
+  const inventory=forecastInventory(e,s,{d:6,p:[43,7]});
+  const t=drawing([1,0,0],[0,1],true);
+  const outcome=reviseInventory({plan:{},inventory},t,false,'x',false).results;
+  assert(outcome.every(t=>t.refuted&&!t.revised));
+});
+test('withdrawing agreement across plans changes no other kind of agreement',()=>{
+  const base=configuration('factoredcapacity'),both=configuration('factoredremap');
+  assert.deepEqual(both,{...base,consensus:true,reinterpret:true});
+  assert.deepEqual(configuration('factoredremapwithoutplanvote'),{...base,reinterpret:true});
+  assert.deepEqual(configuration('factoredremapwithoutrebind'),{...base,consensus:true});
+  assert.deepEqual(configuration('factoredremapwithoutrebindplanvote'),base);
+  assert.equal(configuration('factoredremapwithoutconsensus').consensus,true);
+});

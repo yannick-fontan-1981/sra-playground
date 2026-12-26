@@ -226,3 +226,34 @@ export function shifts(g,samples){
   }
   return [...answer.values()];
 }
+// Infer a stable assignment of the input components to output
+// components. Each trial supplies a matrix of still permitted matches.
+// A complete matching is a possible explanation, not proof. Refuse a
+// truncated list: its enumeration order must not decide a majority.
+export function consistentMaps(allowed,limit=128){
+  const n=allowed.length;
+  if(!n||allowed.some(row=>row.length!==n))throw Error('A square correspondence is required');
+  const impossible=n+1;
+  const fit=assign(allowed.map((row,i)=>row.map((ok,j)=>!ok?impossible:+(i!==j))));
+  if(fit.some((j,i)=>!allowed[i][j]))return [];
+  const order=allowed.map((row,i)=>({i,options:row.flatMap((ok,j)=>ok?[j]:[])}))
+    .sort((a,b)=>a.options.length-b.options.length);
+  const maps=[],next=Array(n),used=new Set();
+  let budget=limit*(n+1),cut=false;
+  function visit(k){
+    if(--budget<0||maps.length>=limit){cut=true;return}
+    if(k===n){maps.push(next.slice());return}
+    const {i,options}=order[k];
+    for(const j of options){
+      if(used.has(j))continue;
+      next[i]=j;
+      used.add(j);
+      visit(k+1);
+      used.delete(j);
+      if(cut)return;
+    }
+  }
+  visit(0);
+  if(cut)return;
+  return maps;
+}

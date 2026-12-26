@@ -52,7 +52,9 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {tally:checkpoint.capacity&&!cut.includes('tally'),noRollover:cut.includes('rollover'),
+  return {reinterpret:checkpoint.remap&&!cut.includes('rebind'),
+    consensus:checkpoint.remap&&!cut.includes('planvote'),
+    tally:checkpoint.capacity&&!cut.includes('tally'),noRollover:cut.includes('rollover'),
     noMultiplicity:cut.includes('multiplicity'),noInventoryReturn:cut.includes('returns'),
     combineConditions:checkpoint.conditions&&!cut.includes('preconditions'),
     noRequirement:cut.includes('coverrule'),noConversion:cut.includes('conversion'),

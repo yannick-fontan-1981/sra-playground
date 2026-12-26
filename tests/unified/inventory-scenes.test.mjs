@@ -45,3 +45,28 @@ test('the replay notices a fabricated observation or a victory label contradicte
   r.steps[0].after='wrong';
   assert.throws(()=>check(world(),r));
 });
+import {designs} from '../../scripts/unified/rebinding-scenes.mjs';
+import {review} from '../../scripts/unified/rebinding-evaluation.mjs';
+
+test('renaming the meaning of a sign does not change any initial pixel',()=>{
+  for(const seed of [0,1,2]){
+    const tasks=designs(seed);
+    assert(tasks);
+    for(const view of views){
+      const a=tasks.map(({t})=>board(materialize(t,view,'cyclic').observe(),1));
+      assert.equal(new Set(a.map(digest)).size,1);
+    }
+    const p=tasks[1].t.assignment[0];
+    assert(new Set(p.map((v,i)=>(v+p.length-i)%p.length)).size>1);
+    assert(tasks[1].t.assignment.every(m=>m.join()===p.join()));
+    assert(tasks[2].t.assignment.some(m=>m.join()!==tasks[2].t.assignment[0].join()));
+  }
+});
+test('a reassignment is usable only after the contradictory observation',()=>{
+  const task=designs(0)[1];
+  const world=materialize(task.t,'one','cyclic');
+  const opening=world.observe(),command={d:6,point:[0,0]},after=world.send(command);
+  const fake={start:digest(opening.rows),won:false,steps:[{command,after:digest(after.rows),
+    binding:[1,0,2],revised:[[1,0,2]]}]};
+  assert.throws(()=>review(task,'one',fake),/no credit/);
+});

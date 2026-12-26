@@ -27,7 +27,7 @@ function move(t,law,s,i){
   if(i<0||s.used&(1<<i))return s;
   const values=s.values.slice();
   for(const sign of t.controls[i][t.channel]){
-    const j=law==='reassigned'?(sign+1)%values.length:sign;
+    const j=t.assignment?.[i]?.[sign]??(law==='reassigned'?(sign+1)%values.length:sign);
     if(values[j]<t.capacity[j])values[j]++;
     else if(law!=='saturating')values[j]=0;
   }

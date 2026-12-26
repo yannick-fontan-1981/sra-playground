@@ -40,9 +40,12 @@ export function run(c,world){
     b=board(current,steps.length+2);
     pilot.feedback(b);
     const observations=pilot.last?.inventory;
+    const revision=observations?.results?.find(t=>t.revised)?.revised;
     const rejected=observations?.results?.some(t=>t.refuted);
     steps.push({command,after:b.o.frame_hash,tests:q?.inventory?.length??0,
-      ...prediction&&{prediction},...rejected&&{rejected:true}});
+      ...prediction&&{prediction,...z.model.selected[3]&&{binding:z.model.selected[3]},
+        ...z.supported!=null&&{support:[z.supported,z.model.alternatives.length]}},
+      ...revision&&{revised:revision},...rejected&&{rejected:true}});
   }
   return {start,won:current.won,steps};
 }
@@ -82,7 +85,7 @@ export function trial(seed,pilots){
   }
   return {seed,design:digest(t),cells};
 }
-function tally(cells){
+export function tally(cells){
   const metrics=[0,1,2,3].map(j=>{
     const a=cells.map(c=>c.plays[j]),steps=a.flatMap(t=>t.steps);
     const sumOf=key=>sum(a,r=>r.review[key]);
