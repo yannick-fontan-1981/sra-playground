@@ -5,6 +5,9 @@ import {token} from './pursuit.mjs';
 import {Attendance,arrangements,orbit} from './constellations.mjs';
 import {Sequences} from './sequences.mjs';
 import {syntaxRule} from './syntax.mjs';
+import {validCohort} from './cohorts.mjs';
+import {Relative} from './relational-motion.mjs';
+import {validRelations} from './relativity.mjs';
 import {Occupation} from './occupation.mjs';
 
 const array=(a,n)=>Array.isArray(a)&&a.length>0&&a.length<=n;
@@ -15,6 +18,8 @@ function shape(form){
     JSON.stringify(form)===JSON.stringify(orbit(form)[0]);
 }
 function valid(v){
+  if(v?.op==='cohort')return validCohort(v);
+  if(v?.op==='relative')return validRelations(v);
   if(v?.op==='syntax')return syntaxRule(v);
   if(v?.op==='occupy')return Object.keys(v).length===4&&bounded(v.n,1000)&&v.n>=2&&
     bounded(v.reply,1)&&array(v.forms,6)&&v.forms.every(shape);
@@ -32,17 +37,27 @@ export class Inferences{
     this.attendance=new Attendance();
     this.occupation=new Occupation();
     if(options.syntax)this.sequences=new Sequences(this.lessons);
+    this.probes=[];
+    if(options.relative)this.probes.push(new Relative(this.lessons));
     this.boundary();
   }
   boundary(){
     this.attendance.pending=undefined;
     this.occupation.boundary();
     this.sequences?.boundary();
+    for(const study of this.probes)study.boundary();
     this.count=0;
   }
   restore(){this.boundary()}
   offer(s,menu,left,plans){
     if(left<1||this.options.noPlan)return;
+    for(const study of this.probes){
+      const test=study.propose(s.raw??s,menu,left);
+      if(!test)continue;
+      const {command,proof,utility,terminal}=test,t=command.p&&locus(s,command.p);
+      plans.push({command,terms:t?[t]:[],relation:proof.law,route:[token(command)],utility,
+        inference:{...proof,terminal},trialInference:test,study});
+    }
     const entry=this.sequences?.propose(s,menu,left);
     if(entry){
       const {command,proof}=entry,t=command.p&&locus(s,command.p);
@@ -70,6 +85,9 @@ export class Inferences{
     if(trial.terminal){
       ask('allObligations',plan.terms[0],true,'another arrangement is required',()=>false);
       facts.at(-1).credit=true;
+    }else if(plan.study){
+      project('predictedChange',plan.terms[0],true,'the hypothesized relation fails on a new observation',
+        n=>plan.study.effect(n.raw??n,trial));
     }else if(trial.proof.law==='binding'){
       project('argumentAccepted',plan.terms[0],true,'the edit is refused or the collection remains unchanged',
         n=>this.sequences.effect(n,trial));
@@ -87,6 +105,13 @@ export class Inferences{
     const trial=p.plan.trialInference;
     const binding=trial?.proof.law==='binding';
     const edited=this.sequences?.observe(p.s,n,p.c,credit,binding,p.ref);
+    let result;
+    for(const study of this.probes){
+      const chosen=p.plan.study===study;
+      const change=study.observe(p.s.raw??p.s,n?.raw??n,p.c,credit,chosen?trial:undefined);
+      if(chosen)result=change;
+    }
+    if(p.plan.study)return result;
     if(binding)return edited;
     if(!trial)return;
     const feedback=this.occupation.observe(trial,n,credit);

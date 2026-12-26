@@ -22,6 +22,7 @@ const derives=policy=>edition(student(policy)).inferences;
 function learned(policy,code){
   if(!derives(policy))return {};
   const files=['U138-inferences'];
+  if(edition(student(policy)).relative)files.push('U141-inferences','U142-inferences');
   if(edition(student(policy)).syntax)files.push('U139-inferences');
   return {inferences:files.flatMap(file=>{
     const held=folds(evidence+file+'.json.gz').filter(f=>f.test.includes(code));
@@ -185,7 +186,7 @@ export function inputs() {
     'scripts/unified/teach-precedence.mjs','scripts/unified/precedence-probes.mjs','scripts/unified/interventions.mjs',
     'scripts/unified/relation-experiment.mjs','scripts/unified/teach-delivery.mjs','scripts/unified/teach-rewrite.mjs','scripts/unified/teach-recurrence.mjs',
     'scripts/unified/teach-analogy.mjs','scripts/unified/analogy-transfer.mjs','scripts/unified/teach-invariance.mjs','scripts/unified/teach-dyads.mjs',
-    'scripts/unified/teach-permission.mjs','scripts/unified/teach-reactions.mjs','scripts/unified/teach-correspondences.mjs','scripts/unified/teach-cases.mjs','scripts/unified/teach-comparisons.mjs','scripts/unified/teach-discrimination.mjs','scripts/unified/teach-locality.mjs','scripts/unified/teach-series.mjs','scripts/unified/teach-reference.mjs','scripts/unified/teach-transport.mjs','scripts/unified/teach-couplings.mjs','scripts/unified/teach-landings.mjs','scripts/unified/teach-tracking.mjs','scripts/unified/teach-arrangements.mjs','scripts/unified/teach-syntax.mjs','scripts/unified/forecast-appraisal.mjs',
+    'scripts/unified/teach-permission.mjs','scripts/unified/teach-reactions.mjs','scripts/unified/teach-correspondences.mjs','scripts/unified/teach-cases.mjs','scripts/unified/teach-comparisons.mjs','scripts/unified/teach-discrimination.mjs','scripts/unified/teach-locality.mjs','scripts/unified/teach-series.mjs','scripts/unified/teach-reference.mjs','scripts/unified/teach-transport.mjs','scripts/unified/teach-couplings.mjs','scripts/unified/teach-landings.mjs','scripts/unified/teach-tracking.mjs','scripts/unified/teach-arrangements.mjs','scripts/unified/teach-syntax.mjs','scripts/unified/teach-relative.mjs','scripts/unified/teach-cohorts.mjs','scripts/unified/forecast-appraisal.mjs',
     'scripts/unified/distill-records.mjs','scripts/unified/harness.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
@@ -195,7 +196,7 @@ export function inputs() {
                   evidence+'U63-grounding.json.gz',evidence+'U64-conditions.json.gz',evidence+'U68-sites.json.gz',evidence+'U72-purposes.json.gz',
                   evidence+'U73-precedence.json.gz',evidence+'U75-delivery.json.gz',evidence+'U77-rewrite.json.gz',evidence+'U81-recurrence.json.gz',
                   evidence+'U83-analogy.json.gz',evidence+'U83-transfer.json.gz',evidence+'U86-invariance.json.gz',evidence+'U88-dyads.json.gz',
-                  evidence+'U89-passages.json.gz',evidence+'U90-contrasts.json.gz',evidence+'U91-relations.json.gz',evidence+'U99-judges.json.gz',evidence+'U102-normalized.json.gz',evidence+'U104-weights.json.gz',evidence+'U105-scopes.json.gz',evidence+'U106-credence.json.gz',evidence+'U108-orientation.json.gz',evidence+'U109-selection.json.gz',evidence+'U115-selection.json.gz',evidence+'U116-selection.json.gz',evidence+'U120-identity.json.gz',evidence+'U138-inferences.json.gz',evidence+'U139-inferences.json.gz',evidence+'U102-contacts.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
+                  evidence+'U89-passages.json.gz',evidence+'U90-contrasts.json.gz',evidence+'U91-relations.json.gz',evidence+'U99-judges.json.gz',evidence+'U102-normalized.json.gz',evidence+'U104-weights.json.gz',evidence+'U105-scopes.json.gz',evidence+'U106-credence.json.gz',evidence+'U108-orientation.json.gz',evidence+'U109-selection.json.gz',evidence+'U115-selection.json.gz',evidence+'U116-selection.json.gz',evidence+'U120-identity.json.gz',evidence+'U138-inferences.json.gz',evidence+'U139-inferences.json.gz',evidence+'U141-inferences.json.gz',evidence+'U142-inferences.json.gz',evidence+'U102-contacts.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
                   evidence+'U59e-register.json',evidence+'U59e-public.json.gz',evidence+'U59h-register.json'])
     if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
