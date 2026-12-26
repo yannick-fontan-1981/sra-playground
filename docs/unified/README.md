@@ -6517,3 +6517,20 @@ Sur le trajet final, les 74 valeurs intermédiaires ou finales explicitement pr�
 Le [contrôle synthétique](evidence/U152b-compounds.json.gz) passe les graphes directement aux opérateurs et cache les fonctions. Il ne teste ni la perception ni les scores de campagne. Sur trois groupes de 360 exercices, tous résolus dans les quatre conditions, le rappel réduit les gestes de 679 à 625 avec conventions stables, de 797 à 666 avec relations sensibles à l'ordre et de 682 à 658 avec changement de convention. Le gain moyen ne garantit pas une amélioration de chaque cas. Les 1 328 tests, le contrôle de continuité et le typage passent.
 
 Reprise avec Node 24. Le [contrôle des trajectoires](../../scripts/unified/graduate-signal-paths.mjs) reçoit le préfixe des répertoires U152c. Le [générateur](../../scripts/unified/graduate-compounds.mjs) reconstruit les exercices. Le [recensement des bascules](../../scripts/unified/graduate-toggles.mjs) est en cours pour distinguer les effets vérifiés sur le trajet de ceux des configurations non visitées.
+
+### U151d et U152c. Rejeux comparatifs
+
+Les [quatre bras U151d](evidence/U151d-results.json.gz) partent du commit `a7fe2b468` antérieur au travail de U152 sur les réseaux. Les deux témoins U134t ont aussi été rejoués sur cette version. Les 276 empreintes de trajectoires des témoins correspondent à celles du [panel de référence](evidence/U134t-results.json.gz). Les six conditions totalisent 72 771 commandes revérifiées.
+
+| Condition | Jeux / 138 | Niveaux / 931 | Jeux externes / 88 | Niveaux externes | Gestes |
+|---|---:|---:|---:|---:|---:|
+| Référence sans banque | 24 | 169 | 16 | 104 | 8 557 |
+| Référence avec banque | 30 | 216 | 18 | 122 | 9 946 |
+| Version U151d sans banque | 29 | 242 | 21 | 177 | 11 986 |
+| Savoirs antérieurs seuls | 35 | 290 | 23 | 196 | 13 407 |
+| Nouvelles inférences seules | 34 | 290 | 26 | 225 | 13 828 |
+| Ensemble | 41 | 338 | 29 | 244 | 15 047 |
+
+[Attribution](evidence/U151d-transfer.json) et [inventaire](evidence/U151d-inventory.csv). Les 50 professeurs sont toujours exclus des gains externes. Leur élève en termine 12 avec les exclusions de parenté. Les six gains nouveaux attribuables à la banque sont MIND, CONN, SS05, SS06, SS07 et SS08 dans trois groupes de parenté. MIND exige les deux apports. Interaction de +1 jeu, 0 niveau et −202 gestes. Aucun niveau perdu face à U134t avec banque ou à U149a avec banque. Face au bras sans banque de la même version, les pertes héritées restent GORI (1), ONDE (2) et CATR (1). Face à U149a, les économies sont de 124 gestes sur FITE, 46 sur REGN, 3 sur HDL2 et 1 sur SERI. Le coût CPU cumulé du bras complet est de 2 167 s, en excluant les reprises de l'étude.
+
+Les [dix variantes de HDL2 et HDLE](evidence/U151d-transforms.json.gz) conservent leurs 160 niveaux et la totalité des suites physiques après retour au même repère. Les [dix variantes de LOGI](evidence/U152c-transforms.json.gz), sur le commit `73eacc4a7`, terminent chacune en 16 gestes, avec la même suite physique dans six vues. Ce sont des changements de présentation des mêmes tâches.
