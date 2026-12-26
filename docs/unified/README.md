@@ -5934,3 +5934,16 @@ node --test tests/unified/transfer-attribution.test.mjs tests/unified/transfer-a
 ```
 
 Prochain contrôle sur le pilote `counted-factoredpatterns`. Vérifier les gestes modifiés, leur prévision et la sensibilité au retrait de l'expérience étrangère avant le bilan sur les 138 titres.
+
+### U138b–d · Un premier transfert externe observé
+
+Sur [6555235eb](https://github.com/yannick-fontan-1981/sra-playground/commit/6555235eb35fc6916a7fa8ea1547392a0c71f078), le [rejeu intégral U138d](evidence/U138d-results.json.gz) vérifie **31/138 et 219/931** en 9 733 gestes, dont 58 annulations et 7 reprises. Temps processeur cumulé des pilotes de 642 s. Le seul parcours modifié par rapport à U134t enseigné est CONN. Aucun titre ne perd de niveau. Le bilan hors enseignement atteint **19/88 et 125/601**. Le gain remplace 254 gestes par 41 et conserve les 137 autres trajets. Le contrôle complet au développement passe 1 223 tests, la continuité SIC et le typage.
+
+| CONN, première image native | Aucun apport | Leçons précédentes | Nouvelles inférences | Ensemble |
+| --- | ---: | ---: | ---: | ---: |
+| Niveaux | 0 | 3 | 6 | 6 |
+| Gestes | 80 | 254 | 41 | 41 |
+
+Les [quatre conditions U138b](evidence/U138b-results.json.gz) sur CONN, TICT, SC25 et CASC totalisent 972 gestes vérifiés. Retirer les nouvelles inférences conserve exactement les trois autres parcours à leçons précédentes constantes. L'interaction sur CONN vaut −3 niveaux et zéro jeu. Les deux apports se recouvrent partiellement. La première intervention change dès le premier geste. Les 35 poses non finales et les 35 nombres de réponses qui leur sont associés sont confirmés, tout comme les six fins annoncées. D'autres prévisions indépendantes, notamment sur les retraits, se trompent encore.
+
+La nouvelle compétence réemploie la relation apprise sur TICT avant tout essai local. Une ligne de trois déjà visible sur un support non terminé contredit la transposition littérale. Le calcul prolonge la différence, puis considère les emplacements accessibles depuis le bord inféré. Les six niveaux coûtent 4, 6, 9, 4, 9 et 9 gestes. Les [dix transformations U138c](evidence/U138c-views.json.gz) conservent les six niveaux dans chaque cas, en 414 gestes vérifiés. Ce sont dix vues du même univers. Le compte provisoire est un jeu supplémentaire dépendant du transfert. Il faudra conserver cette contribution dans le contrôle final de U137.
