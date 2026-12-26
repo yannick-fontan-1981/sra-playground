@@ -2,7 +2,8 @@
 // revealed support can revise a condition even on a successful motion.
 import {tiles} from './tiling.mjs';
 import {parts} from './facets.mjs';
-import {identify} from './processes.mjs';
+import {identify,images} from './processes.mjs';
+import {layers} from './grounds.mjs';
 import {panel} from './terrain.mjs';
 
 const all=(a,c)=>a.every(v=>v===c);
@@ -14,6 +15,22 @@ export function readOccupants(g,s){
   if(!map||map.cells.length!==g.count)return;
   const agents=g.tones.map(()=>-1),crates=[],bridges=[],threats=[],mirrors=[];
   const unclaimed=[];
+  let glow=g.range?g.tones[0]:undefined,radius=g.range;
+  if(g.tones.length>1){
+    const a=map.cells.find(t=>{
+      if(!g.tones.includes(t.lines[t.lines.length>>1][t.lines[0].length>>1]))return false;
+      parts(t);
+      return t.tip&&t.axial===t.ends.length-1;
+    });
+    if(a){
+      radius=g.areas?.get(a.center)??0;
+      if(!radius){
+        for(const t of map.cells)parts(t);
+        radius=layers({active:a,m:map}).range;
+      }
+      if(radius)glow=a.center;
+    }
+  }
   const reflections=new Set();
   const hazard=g.base.threats.map(i=>g.cells[i].center);
   let turn;
@@ -28,21 +45,33 @@ export function readOccupants(g,s){
       if(t.tip)turn=a;
       continue;
     }
-    if(g.range&&t.ink.includes(g.tones[0])&&t.dominant!==g.tones[0]){
-      t.lines=t.lines.map(r=>r.map(x=>x===g.tones[0]?t.dominant:x));
+    if(radius&&t.ink.includes(glow)&&t.dominant!==glow){
+      // A moving outline can obscure a corner of a previously
+      // identified object. Complete it only when every visible part agrees.
+      const candidates=g.reflectors.map(v=>g.cells[v.i]);
+      if(g.conditions.some(c=>c.plates.includes(i)))candidates.push(g.cells[i]);
+      const face=candidates.find(v=>v.center===t.center&&
+        t.lines.every((row,y)=>row.every((c,x)=>c===glow||c===v.lines[y][x])));
+      t.lines=face?.lines??t.lines.map(r=>r.map(x=>x===glow?t.dominant:x));
       parts(t);
     }
     if(t.flat)continue;
     t.corner=most(t.vertices);
     if(hazard.includes(t.center)&&all(t.ends,t.ends[0])&&t.center!==t.ends[0])threats.push(i);
     else if(t.center===t.corner&&all(t.ends,g.ink)){
-      if(g.water[i])bridges.push(i);
+      if(g.water[i]||g.barrier[i]?.submerged)bridges.push(i);
     }else if(all(t.ends,g.ink))crates.push(i);
     else if(t.center===t.corner&&all(t.ends,t.ends[0])&&t.ends[0]!==t.corner&&t.corner!==g.signal)threats.push(i);
     else if(g.reflectors.length){
-      const reflection=g.reflectors.findIndex((v,k)=>!reflections.has(k)&&g.cells[v.i].center===t.center&&
-        (v.incline===panel(t)||t.corner===g.signal&&t.vertices.includes(t.center)&&
-        v.directions?.every(d=>t.ends[d-1]===g.signal)));
+      // Distinguish the two faces of the same diagonal even when
+      // their order in the scan reverses. Contact colours can cover a face.
+      const visible=d=>t.ends[d-1]===g.signal||t.ends[d-1]===g.floor;
+      const matches=(v,k)=>!reflections.has(k)&&g.cells[v.i].center===t.center&&
+        (v.incline===panel(t)||t.corner===g.signal&&
+        (t.vertices.includes(t.center)||!all(t.ends,g.signal)&&g.conditions.some(c=>c.plates.includes(i)))&&
+        v.directions?.every(d=>t.ends[d-1]===g.signal));
+      let reflection=g.reflectors.findIndex((v,k)=>matches(v,k)&&v.directions?.every(visible));
+      if(reflection<0)reflection=g.reflectors.findIndex(matches);
       if(reflection>=0){
         reflections.add(reflection);
         mirrors[reflection]=i;
@@ -59,13 +88,17 @@ export function readOccupants(g,s){
   }
   if(agents.includes(-1))return;
   if(mirrors.includes(undefined))mirrors.splice(0,mirrors.length,...mirrors.filter(x=>x!=null));
-  for(const p of agents.concat(crates,threats,mirrors))if(g.water[p]&&!bridges.includes(p))bridges.push(p);
+  for(const p of agents.concat(crates,threats,mirrors)){
+    const under=most(map.cells[p].vertices);
+    const material=g.barrier[p]?.submerged&&![g.floor,g.signal,g.ink].includes(under);
+    if((g.water[p]||material)&&!bridges.includes(p))bridges.push(p);
+  }
   bridges.sort((a,b)=>a-b);
   if(agents.length===1)turn=0;
   if(turn==null)return;
   const covered=g.gates.filter(t=>t.layered&&unclaimed.some(v=>v.i===t.i&&
     v.center!==g.floor&&v.center!==t.key)).map(t=>t.i);
-  return {state:{agents,turn,crates,bridges,threats,mirrors,...covered.length&&{covered}},map,unclaimed};
+  return {state:{agents,turn,crates,bridges,threats,mirrors,...covered.length&&{covered}},map,unclaimed,radius};
 }
 
 export function uncover(g,reading){
@@ -91,3 +124,18 @@ export function uncover(g,reading){
   return added;
 }
 export const equal=(s,t)=>s&&t&&identify(s)===identify(t);
+
+// A visible outline at a predicted destination lets us test an
+// occlusion hypothesis without spending a command. The compared
+// feature is the shape, independently of the ink of the preview.
+export function simultaneous(g,{state:s,map}){
+  if(s.agents.length<2||!s.mirrors.length)return false;
+  const pairs=images(g,s,true);
+  const visible=({from,to})=>{
+    const t=map.cells[to];
+    if(!t?.ends||t.flat||present(s,to)||t.ends[0]===g.floor||t.ends[0]===g.signal)return false;
+    return s.agents.includes(from)?t.center===t.ends[0]&&all(t.ends,t.center)&&t.corner!==t.center:
+      s.crates.includes(from)&&t.enclosed&&t.rim!==g.ink&&t.rim!==g.goal;
+  };
+  return pairs.some(p=>visible(p)&&pairs.some(q=>q.i===p.i&&q.radius<p.radius&&visible(q)));
+}

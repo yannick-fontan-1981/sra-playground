@@ -5,8 +5,8 @@ import {Connections} from './cohorts.mjs';
 import {survey,skeleton} from './grounds.mjs';
 import {terrain} from './terrain.mjs';
 import {mechanisms} from './relativity.mjs';
-import {transition,identify,wins,indexWorld,configure,compare} from './processes.mjs';
-import {readOccupants,uncover,equal} from './disclosures.mjs';
+import {challenge,transition,identify,wins,indexWorld,configure,compare} from './processes.mjs';
+import {readOccupants,uncover,equal,simultaneous} from './disclosures.mjs';
 import {distances,route} from './routes.mjs';
 
 export function interpret(s,menu,roles,memory={}){
@@ -32,12 +32,13 @@ function explained(g,s,d,n){
   const before=passengers(s,s.turn),after=passengers(n,n.turn);
   const absent=p=>before.includes(p)&&!after.includes(p);
   const gained=p=>!before.includes(p)&&after.includes(p);
-  if(g.range){
+  const range=g.areas?.get(g.tones[s.turn])??(!s.turn&&g.range);
+  if(range){
     const [x,y]=g.cells[old].p;
     for(const p of before){
       const [a,b]=g.cells[p].p,t=g.step[d][p];
-      if(Math.max(Math.abs(a-x),Math.abs(b-y))<=g.range&&absent(p)&&gained(t))
-        return {from:[1,0],to:[2,0],area:g.range};
+      if(Math.max(Math.abs(a-x),Math.abs(b-y))<=range&&absent(p)&&gained(t))
+        return {from:[1,0],to:[2,0],area:range};
     }
   }
   if(old===now)return;
@@ -51,14 +52,17 @@ function explained(g,s,d,n){
   }
 }
 
+const sameMode=(x,y)=>x.from[0]===y.from[0]&&x.to[0]===y.to[0];
 function trial(g,s,choices,seen){
   const variants=[{},...choices];
+  const rules=s.agents.map(()=>({}));
   let best;
   for(let d=1;d<=4;d++){
     if(seen.has(d))continue;
     const outcomes=new Map();
     for(const op of variants){
-      const z=transition(g,s,d,[op]);
+      rules[s.turn]=op;
+      const z=transition(g,s,d,rules);
       const k=identify(z??s);
       outcomes.set(k,(outcomes.get(k)??0)+1);
     }
@@ -68,15 +72,22 @@ function trial(g,s,choices,seen){
   }
   return best;
 }
-function experiment(g,start,choices,seen){
-  if(!choices.length)return;
+function experiment(g,start,choices,seen,rules){
+  if(!choices.some(a=>a.length))return;
   const queue=[{state:start}],visited=new Set([identify(start)]);
+  const neutral=rules.map(o=>o??{});
+  const commands=[1,2,3,4,...rules.flatMap((r,i)=>r?[]:[-1-i])];
   for(const {state,first} of queue){
-    const test=trial(g,state,choices,first?new Set():seen);
-    if(test)return {...test,d:first??test.d};
-    for(let d=1;d<=4;d++){
+    if(visited.size>g.count*commands.length)break;
+    if(!rules[state.turn]){
+      const bank=choices[state.turn];
+      const test=trial(g,state,bank,first?new Set():seen);
+      if(test)return {...test,d:first??test.d};
+    }
+    for(const d of commands){
       if(!first&&seen.has(d))continue;
-      const next=transition(g,state,d,[{}]);
+      if(d>0&&rules[state.turn])continue;
+      const next=transition(g,state,d,neutral);
       if(!next||visited.has(identify(next)))continue;
       visited.add(identify(next));queue.push({state:next,first:first??d});
     }
@@ -113,11 +124,12 @@ export class Relative{
     this.roles=content?.roles;
     this.connections=new Connections(memory);
     this.confirmed=new Map();
+    this.single=new Set();this.areas=new Map();
     this.boundary();
   }
   boundary(){
     this.scene=this.path=undefined;this.started=false;this.seen=new Map();this.solutions=0;
-    this.revised=0;this.budget=0;this.episodes=0;
+    this.probed=new Set();this.excluded=new Map();this.revised=0;this.budget=0;this.episodes=0;
   }
   setup(s,menu){
     if(this.started)return;
@@ -126,38 +138,62 @@ export class Relative{
     const g=interpret(s,menu,this.roles,this.memory);
     if(!g)return;
     configure(g,g.base,this.connections.relation());
-    this.scene=g;
+    this.menu=menu;
+    this.scene=g;g.areas=this.areas;g.simultaneous=this.simultaneous;
     this.state=g.base;
   }
   propose(s,menu,left){
     this.setup(s,menu);
     const g=this.scene;
-    if(!g||g.tones.length>1)return;
+    if(!g)return;
     const state=this.state,stamp=identify(state);
     if(!this.seen.has(stamp))this.seen.set(stamp,new Set());
     const seen=this.seen.get(stamp);
     const rules=g.tones.map(c=>this.confirmed.get(c));
-    const lift=g.range&&!rules[0]&&extend(this.contacts,g.range);
-    if(lift)rules[0]=lift;
+    let lift;
+    for(const [j,c]of g.tones.entries()){
+      const radius=this.areas.get(c)??(!j&&g.range);
+      if(radius&&!rules[j]){
+        const t=extend(this.contacts,radius);
+        if(t){lift=t;rules[j]=t}
+      }
+    }
     const origin=g.frame.view;
+    const choices=g.tones.map(c=>this.foreign.filter(t=>!this.excluded.get(c)?.has(t)));
+    const assigned=rules.map((x,i)=>{
+      if(x||!rules.some(Boolean))return x;
+      // Reuse an observed operator for a similar body, subject to
+      // local contradiction. Keep the transferred alternatives.
+      const inherited=rules.find(t=>t&&!t.area&&
+        ![...(this.excluded.get(g.tones[i])??[])].some(p=>sameMode(t,p)));
+      return choices[i].filter(t=>t.translation).sort((a,b)=>b.events-a.events)[0]??inherited??choices[i][0];
+    });
     let d,weight=0,expanded=0,phase;
-    if(!rules[0]){
-      const test=experiment(g,state,this.foreign,seen);
-      if(!test)return;
-      d=test.d;weight=test.weight;phase='contrast';
-    }else{
+    if(assigned.includes(undefined)){
+      const test=experiment(g,state,choices,seen,rules);
+      if(test){d=test.d;weight=test.weight;phase='contrast'}
+      else if(!rules.some(Boolean))return;
+    }
+    const model=assigned.map((t,i)=>this.single.has(g.tones[i])&&t?.translation?{...t,chain:false}:t??{});
+    if(d==null){
       if(!this.path?.length){
         if(this.budget>700000)return;
-        const guess=!g.range&&expose(g,state);
+        const guess=g.range||g.tones.length>1?undefined:expose(g,state);
         if(guess&&!seen.has(guess)&&this.episodes<4&&!this.revised){
           d=guess;phase='unexplained';
         }else{
-          const result=route(g,state,rules,left,{limit:450000,avoid:seen,investigate:!!g.range,menu});
+          const many=state.agents.length>1;
+          const danger=state.threats.length>1&&g.conditions.length>1;
+          const unknown=many?g.conditions.filter(c=>!c.linked.length||danger).flatMap(c=>c.plates)
+            .filter(t=>!this.probed.has(t)&&!state.agents.includes(t)&&!mechanics(state).includes(t)):[];
+          const limit=many?340000:450000;
+          const result=route(g,state,model,left,{limit:unknown.length?52000:limit,avoid:seen,investigate:!!g.range,menu,unverified:unknown});
           this.budget+=result.expanded;expanded=result.expanded;
           this.path=result.path;
           if(this.path?.length)this.solutions++;
           else{
-            const hint=expose(g,state);
+            const probe=rules.includes(undefined)&&experiment(g,state,choices,seen,rules);
+            const hint=probe?.d??expose(g,state);
             if(!hint||seen.has(hint))return;
             d=hint;phase='unexplained';
           }
@@ -165,17 +201,19 @@ export class Relative{
       }
       if(this.path?.length){d=this.path[0].command;phase='projection'}
     }
-    const future=phase==='projection'?this.path[0].edge.state:rules[0]&&transition(g,state,d,rules);
+    const future=phase==='projection'?this.path[0].edge.state:(d<0||rules[state.turn])&&transition(g,state,d,model);
     const proof={law:'relative',phase,prior:phase==='contrast'||!!g.relation.sources||!!lift,weight,
       ...g.range&&{area:g.range,lift:!!lift},
+      ...g.simultaneous&&{simultaneous:true},
       activation:g.relation,
       actor:origin.score,guards:origin.guards,
       roles:g.tones.length,targets:g.sites.length,carriers:state.crates.length,
-      rules:rules.map(x=>x?[x.from,x.to]:null),visible:g.conditions.length,
+      rules:assigned.map(x=>x?[x.from,x.to]:null),local:rules.map(Boolean),visible:g.conditions.length,
       revised:this.revised,remaining:this.path?.length,expanded,
       before:state.agents,projection:future?.agents};
     const terminal=!!future&&wins(g,future);
-    return {command:{d},proof,terminal,future,utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
+    const command=d<0?{d:6,p:g.cells[state.agents[-1-d]].source}:{d};
+    return {command,proof,terminal,future,utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
   }
   effect(n,test){
     const r=readOccupants(this.scene,n);
@@ -183,21 +221,78 @@ export class Relative{
     return test.future?equal(test.future,r.state):!equal(this.state,r.state);
   }
   observe(s,n,c,credit,test){
-    const g=this.scene;
+    let g=this.scene;
     if(!g)return;
-    const old=this.state;
-    this.seen.get(identify(old))?.add(c.d);
+    let old=this.state;
+    const action=c.d===6&&c.p?-1-old.agents.indexOf(g.m.cells.indexOf(g.m.hit(c.p))):c.d;
+    this.seen.get(identify(old))?.add(action);
     this.episodes++;
     if(credit){
       this.memory=remember(g);
       return {ok:!!test?.terminal,credit};
     }
-    const r=readOccupants(g,n);
+    let r=readOccupants(g,n);
+    // A plus-shaped control surface can look like an inactive mover.
+    // Rebind it when the foreground crosses it without displacing it.
+    if(!r&&g.tones.length>1&&move(c.d)&&!this.memory){
+      const i=old.agents.indexOf(g.step[c.d][old.agents[old.turn]]);
+      if(i>=0){
+        const h=interpret(s,this.menu,this.roles,{link:g.tones[i]});
+        if(h&&h.tones.length===g.tones.length){
+          const v=readOccupants(h,n);
+          if(v){
+            this.scene=g=h;g.areas=this.areas;old=h.base;r=v;
+            configure(g,old,this.connections.relation());
+            this.path=undefined;
+          }
+        }
+      }
+    }
     if(!r){this.scene=undefined;return {ok:false,registration:false}}
     const next=r.state;
+    // A carried block can mask a previously established support.
+    for(const p of old.bridges){
+      if(!g.barrier[p]?.submerged||!next.crates.includes(p)||next.bridges.includes(p))continue;
+      next.bridges.push(p);next.bridges.sort((a,b)=>a-b);
+    }
+    if(!this.simultaneous&&simultaneous(g,r)){
+      g.simultaneous=this.simultaneous=true;
+      this.path=undefined;
+    }
+    if(r.radius)this.areas.set(g.tones[next.turn],r.radius);
+    for(const t of next.agents.concat(mechanics(next)))this.probed.add(t);
     const rule=explained(g,old,c.d,next);
     let induced;
-    if(rule&&!this.confirmed.has(g.tones[old.turn])){
+    let contradicted=0;
+    if(move(c.d)&&g.tones.length>1){
+      const id=g.tones[old.turn];
+      if(!this.excluded.has(id))this.excluded.set(id,new Set());
+      const excluded=this.excluded.get(id);
+      const j=g.step[c.d][old.agents[old.turn]],k=g.step[c.d][j];
+      const resisted=mechanics(old).includes(j)&&passengers(old,old.turn).includes(k)&&equal(old,next);
+      for(const t of this.foreign){
+        if(excluded.has(t))continue;
+        const hypothetical=g.tones.map(()=>t);
+        const forecast=transition(g,old,c.d,hypothetical)??old;
+        if(forecast.agents[old.turn]===next.agents[old.turn])continue;
+        const common=transition(g,old,c.d,g.tones.map(()=>({})))??old;
+        if(common.agents[old.turn]!==next.agents[old.turn])continue;
+        if(resisted&&t.translation&&t.from[0]>0){
+          this.single.add(id);
+          continue;
+        }
+        excluded.add(t);contradicted++;
+      }
+      const previous=this.confirmed.get(id);
+      if(previous?.translation&&previous.from[0]>0&&previous.chain==null&&equal(old,next)){
+        if(resisted&&
+          transition(g,old,c.d,g.tones.map(()=>previous))){
+          this.confirmed.set(id,{...previous,chain:false});
+        }
+      }
+    }
+    if(rule&&(!this.confirmed.has(g.tones[old.turn])||rule.chain||rule.area)){
+      if(rule.chain)this.single.delete(g.tones[old.turn]);
       this.confirmed.set(g.tones[old.turn],mechanisms([rule])[0]);
       induced=[rule.from,rule.to];
     }
@@ -209,9 +304,10 @@ export class Relative{
     this.revised+=added.length;
     const expected=test?.future;
     const ok=expected?equal(expected,next):!equal(old,next);
+    if(!ok&&expected&&c.d===5)challenge(g,old,next);
     this.state=next;
     if(!ok||added.length||changed||test?.proof.phase!=='projection')this.path=undefined;
-    else this.path.shift();
-    return {ok,induced,revealed:added,observed:next.agents};
+    else this.path?.shift();
+    return {ok,induced,...contradicted&&{contradicted},revealed:added,observed:next.agents};
   }
 }

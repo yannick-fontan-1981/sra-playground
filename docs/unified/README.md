@@ -6094,3 +6094,13 @@ Les [120 rejeux](evidence/U144d-views.json.gz) comparent le même élève avec e
 | U144c avec toutes les leçons | 58 | 438 | 18 396 |
 
 Les deux pertes concernent le dernier niveau de SS05, sous demi-tour et sous réflexion dans la seconde diagonale. On conserve le résultat des deux échecs avant de retester la correction. Dans la variante `shift`, les six jeux sont terminés.
+
+### U145 · Coordonner des mobiles dont les effets diffèrent
+
+Le premier essai ne peut pas présupposer qu'une action sur un objet produit la même transformation avec tous les acteurs. Le moteur classe les essais selon le désaccord entre les relations U141. Il distingue l'acteur sélectionné, les autres occupants et les objets transportés. Il conserve une hypothèse par rôle, retire une projection contredite et teste la possibilité d'une chaîne. La sélection et l'intervention consomment le même budget public que les autres gestes.
+
+Un objet qui passe devant un signal peut cacher une commande ou un support. Le moteur réexamine les fragments visibles, mémorise les supports déjà établis et peut exploiter des silhouettes qui annoncent plusieurs effets simultanés. Une projection empêchée peut ainsi invalider une action collective. La recherche conserve la possibilité de pousser, de tirer, d'échanger et de déplacer plusieurs objets à la fois. Elle raisonne à rebours depuis les supports manquants pour estimer quelle ressource peut arriver, par quel côté et sous le contrôle de qui. Elle peut approcher un signal inconnu en minimisant le risque d'immobiliser une ressource nécessaire.
+
+Ces estimations, les règles géométriques de réflexion, la possibilité de remplir une fosse et la génération des essais restent programmées. Les relations candidates U141, les poids U142 et les corrections que les images imposent au modèle sont distincts. Les tests synthétiques vérifient séparément l'attribution des rôles, les refus, l'occultation, le maintien d'un passage et la nécessité de réunir les destinations. Les étapes intermédiaires ne valent aucun niveau.
+
+Les séries de développement U145g, U145l et U145p sont conservées dans `../u-lab`. Dans la première, la combinaison perdait trois niveaux sur SS09 par rapport à l'élève local. En rétablissant la distinction entre une surface visible et un contour superposé, les essais ultérieurs ont retrouvé ces trois niveaux. U145p échouait encore sur SS05 quand le contour masquait le coin d'une commande. La lecture révisée compare tous les pixels restants à la surface antérieure. Les contrôles de qualification doivent être refaits sur une révision figée. Reprise par `node --test tests/unified/transfer-scopes.test.mjs`, puis les six traitements du protocole U137 et l'inventaire.

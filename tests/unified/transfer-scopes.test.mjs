@@ -4,7 +4,9 @@ import {neutral,removed,studentPolicy} from '../../scripts/unified/teaching-remo
 import {read,evidence,digest} from '../../scripts/unified/harness.mjs';
 import {verifyBatches} from '../../scripts/unified/transfer-score.mjs';
 import {trainingPacket} from '../../scripts/unified/panel.mjs';
-import {indexWorld,configure,closed,transition} from '../../src/gsa/factors/processes.mjs';
+import {indexWorld,configure,closed,transition,challenge,wins} from '../../src/gsa/factors/processes.mjs';
+
+import {route} from '../../src/gsa/factors/routes.mjs';
 
 function world(start={},size=7){
   const count=size*size;
@@ -91,4 +93,80 @@ test('removing either relation breaks the joint completion in the replayed contr
   assert(together.intents[0].inference.lift);
   assert(together.intents[0].response.induced);
   assert(!axial.intents[0].inference.lift);
+});
+
+test('each selected body keeps its own interaction and the other role stays available',()=>{
+  const g=world({agents:[15,29],crates:[16,30]});
+  const rules=[{translation:true,from:[1,0]},{translation:true,from:[-1,0]}];
+  const east=transition(g,g.base,4,rules);
+  assert.deepEqual(east.agents,[16,29]);
+  assert.deepEqual(east.crates,[17,30]);
+  const switched=transition(g,east,-2,rules);
+  assert.equal(switched.turn,1);
+  const west=transition(g,switched,3,rules);
+  assert.deepEqual(west.agents,[16,28]);
+  assert.deepEqual(west.crates,[17,29]);
+  assert.deepEqual(g.base.crates,[16,30]);
+  assert.equal(transition(g,west,-2,rules),undefined);
+});
+
+test('a retractable surface can become a lasting crossing when a carrier rests on it',()=>{
+  const g=world({agents:[8,23],crates:[24]});
+  const gate={i:24,submerged:true,open:true};
+  const c={plates:[8],linked:[gate]};
+  g.conditions.push(c);g.barrier[24]=gate;gate.condition=c;
+  configure(g,g.base,{op:'all'});
+  const rules=[{},{}];
+  const retracted=transition(g,g.base,4,rules);
+  assert.deepEqual(retracted.bridges,[24]);
+  assert.deepEqual(retracted.crates,[]);
+  const second=transition(g,retracted,-2,rules);
+  const across=transition(g,second,4,rules);
+  assert.deepEqual(across.agents,[9,24]);
+  assert.deepEqual(g.base.bridges,[]);
+  const exposed={...g.base,crates:[],agents:[8,24]};
+  assert.equal(transition(g,exposed,4,rules),undefined);
+});
+
+test('occlusion is revisable and an obstructed coupled projection is atomic',()=>{
+  const g=world({mirrors:[24],agents:[10,35],crates:[25]});
+  g.reflectors=[{directions:[1,4],incline:1}];
+  const rules=[{},{}];
+  const first=transition(g,g.base,5,rules);
+  assert.deepEqual(first.agents,[10,35]);
+  assert.deepEqual(first.crates,[17]);
+  challenge(g,g.base,{...first,agents:[26,35]});
+  assert.equal(g.simultaneous,true);
+  const next=transition(g,g.base,5,rules);
+  assert.deepEqual(next.agents,[26,35]);
+  assert.deepEqual(next.crates,[17]);
+  g.wall[26]=1;
+  assert.equal(transition(g,g.base,5,rules),undefined);
+  assert.deepEqual(g.base.crates,[25]);
+});
+
+test('a failed projection rules out that configuration while a new intercept remains testable',()=>{
+  const g=world({mirrors:[24],agents:[10,35],crates:[25]});
+  g.reflectors=[{directions:[1,4],incline:1}];
+  const rules=[{},{}];
+  challenge(g,g.base,g.base);
+  assert.equal(transition(g,g.base,5,rules),undefined);
+  const changed={...g.base,crates:[]};
+  assert.deepEqual(transition(g,changed,5,rules).agents,[26,35]);
+});
+
+test('a joint route replays with selection in the budget and requires both destinations',()=>{
+  const g=world({agents:[16,30]});
+  g.sites=[18,32];
+  const rules=[{},{}];
+  assert.equal(route(g,g.base,rules,4,{menu:[1,2,3,4,6]}).path,undefined);
+  const result=route(g,g.base,rules,5,{menu:[1,2,3,4,6]});
+  let s=g.base;
+  assert.equal(result.path.length,5);
+  for(const v of result.path){
+    assert.equal(wins(g,s),false);
+    s=transition(g,s,v.command,rules);
+    assert.deepEqual(s,v.edge.state);
+  }
+  assert.equal(wins(g,s),true);
 });

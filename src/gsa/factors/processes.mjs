@@ -21,10 +21,18 @@ export function compare(g,before,{map,state},connections){
     const a=held(before,c),b=held(state,c);
     if(a===b)continue;
     for(const t of c.linked){
-      if(occupied(state,t.i))continue;
+      if(occupied(state,t.i)||t.submerged&&state.bridges.includes(t.i)){
+        if(t.submerged)t.open=!closed(state,t);
+        continue;
+      }
       const v=map.cells[t.i];
       if(!v||v.flat||v.center==null)continue;
-      const open=v.center===g.floor||!!t.layered&&v.center===t.key;
+      const open=t.submerged?v.ends.every(b=>b===g.signal):v.center===g.floor||!!t.layered&&v.center===t.key;
+      if(!t.dir&&open&&!t.submerged){
+        const gap=v.ends.findIndex(b=>b!==t.key);
+        if(gap>=0&&v.ends.filter(b=>b===t.key).length===v.ends.length-1)
+          t.dir=gap%2?gap:gap+2;
+      }
       connections.see(c.plates.length,a,b,open!==t.open);
       t.open=open;
     }
@@ -53,8 +61,8 @@ export function indexWorld(g){
   order(g.base);
   return g;
 }
-const pit=(g,s,t)=>g.water[t]&&!s.bridges.includes(t);
-const blocked=(g,s,t)=>t<0||g.wall[t]||g.barrier[t]&&closed(s,g.barrier[t]);
+const pit=(g,s,t)=>(g.water[t]||g.barrier[t]?.submerged&&closed(s,g.barrier[t]))&&!s.bridges.includes(t);
+const blocked=(g,s,t)=>t<0||g.wall[t]||g.barrier[t]&&!g.barrier[t].submerged&&closed(s,g.barrier[t]);
 const actor=(g,s,t)=>!blocked(g,s,t)&&!pit(g,s,t);
 function place(g,s,k,j,t){
   if(t<0||g.wall[t]||s[k][j]===t)return false;
@@ -88,6 +96,14 @@ function settle(g,before,s){
         continue;
       }
       if(!occupied(s,gate.i))continue;
+      if(gate.submerged){
+        if(s.bridges.includes(gate.i))continue;
+        const k=groups.find(x=>s[x].includes(gate.i));
+        if(k==='agents'||k==='mirrors')return;
+        s[k].splice(s[k].indexOf(gate.i),1);
+        if(k==='crates')s.bridges.push(gate.i);
+        continue;
+      }
       // A shutter over an input can maintain its own contact after
       // displacing the body that originally closed the circuit.
       if(gate.layered)(s.covered??=[]).push(gate.i);
@@ -121,7 +137,7 @@ export function ray(g,s,p,d,limit=Infinity){
     if(s.crates.includes(p)||s.threats.includes(p))return p;
     const reflection=turn(g,s,p,d);
     if(reflection)d=reflection;
-    else if(blocked(g,s,p))return;
+    else if(!g.barrier[p]?.submerged&&blocked(g,s,p))return;
   }
 }
 
@@ -166,7 +182,7 @@ function spread(g,s,d,radius){
   for(const k of ['agents','crates','threats','bridges']){
     for(const [j,i] of s[k].entries()){
       const h=i%g.w-x,v=((i/g.w)|0)-y;
-      if(k==='agents'&&j!==s.turn||Math.max(Math.abs(h),Math.abs(v))>radius)continue;
+      if(Math.max(Math.abs(h),Math.abs(v))>radius)continue;
       queue.push({k,i,r:h*a+v*b});
     }
   }
@@ -188,39 +204,71 @@ function spread(g,s,d,radius){
 
 // A visible diagonal splits space into two oriented half planes.
 // Generate an image by equal distance along the two open axes.
-export function images(g,s){
+export function images(g,s,observe=false){
   const pairs=[];
   for(const [j,i] of s.mirrors.entries()){
     const {directions}=g.reflectors[j];
     if(!directions)continue;
+    const coupled=g.simultaneous&&!observe;
     for(const [j,d] of directions.entries()){
       const e=directions[1-j];
-      let p=i,q=i;
+      let p=i,q=i,clipped=false;
       for(let n=1;n<=Math.max(g.w,g.h);n++){
-        p=g.step[d][p];q=g.step[e][q];
-        if(blocked(g,s,p)||blocked(g,s,q))break;
+        p=g.step[d][p];q=q<0?-1:g.step[e][q];
+        if(!g.barrier[p]?.submerged&&blocked(g,s,p))break;
+        if(!g.barrier[q]?.submerged&&blocked(g,s,q)||coupled&&s.mirrors.includes(q)){
+          if(!coupled)break;
+          clipped=true;
+        }
         if(!occupied(s,p))continue;
-        if(!s.mirrors.includes(p))pairs.push({i,from:p,to:q});
+        // When the images are coupled a single obstructed landing
+        // contradicts the joint proposal, including other reflectors.
+        if(coupled&&!s.mirrors.includes(p)&&(clipped||occupied(s,q)))return [];
+        if(!blocked(g,s,q)&&!s.mirrors.includes(p))pairs.push({i,from:p,to:q,radius:n});
         break;
       }
     }
   }
+  if(s.agents.length>1&&!observe&&!g.simultaneous){
+    // Project the closest intercept first. Until the contrary has
+    // been observed, a nearer object may occlude the more distant one.
+    return pairs.filter(pair=>!pairs.some(q=>q.i===pair.i&&q.radius<pair.radius));
+  }
   return pairs;
+}
+// A failed symmetry proposal is evidence against projecting the same
+// configuration again. A change in the participating objects reopens
+// the question, even if the support has remained fixed.
+function signature(s,pairs){
+  return pairs.map(({from,to,i})=>[i,from,to,groups.findIndex(k=>s[k].includes(from))].join('/')).join('|');
+}
+export function challenge(g,s,n){
+  const pairs=images(g,s);
+  if(pairs.length&&identify(s)===identify(n))(g.disproved??=new Set()).add(signature(s,pairs));
+  if(s.agents.length<2)return;
+  const moved=images(g,s,true).filter(t=>!occupied(n,t.from)&&
+    (occupied(n,t.to)||n.bridges.includes(t.to)&&!s.bridges.includes(t.to)));
+  if(moved.some(p=>moved.some(q=>p.i===q.i&&p.radius<q.radius)))g.simultaneous=true;
 }
 function exchange(g,s){
   let changed=false;
   const z=copy(s);
   const proposals=images(g,s);
+  if(g.disproved?.has(signature(s,proposals)))return;
   const assigned=new Set();
   for(const {from,to} of proposals){
     if(assigned.has(from)||assigned.has(to))continue;
     const k=groups.find(k=>s[k].includes(from)),j=z[k].indexOf(from);
     if(j<0)continue;
     if(occupied(z,to)){
-      if(!proposals.some(t=>t.from===to&&t.to===from))continue;
+      if(!proposals.some(t=>t.from===to&&t.to===from)){
+        if(g.simultaneous)return;
+        continue;
+      }
       const b=groups.find(k=>s[k].includes(to));
       z[b][z[b].indexOf(to)]=from;
     }
+    if(k==='agents'&&s.agents.length>1&&pit(g,s,to))return;
     if(place(g,z,k,j,to)){
       assigned.add(from);assigned.add(to);changed=true;
     }

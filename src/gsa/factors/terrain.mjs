@@ -49,7 +49,12 @@ export function terrain(frame){
     if(taken.has(t)||inputs.includes(t))continue;
     const incline=panel(t);
     if(incline){
-      const directions=t.ends.flatMap((v,j)=>v===floor||v===signal?[j+1]:[]);
+      let directions=t.ends.flatMap((v,j)=>v===floor||v===signal?[j+1]:[]);
+      if(directions.length===1){
+        const closed=common(t.ends);
+        const complement=t.ends.flatMap((v,j)=>v===closed?[]:[j+1]);
+        if(complement.length===2&&complement.includes(directions[0]))directions=complement;
+      }
       reflectors.push({i,incline,directions:directions.length===2?directions:undefined});
       continue;
     }
@@ -68,7 +73,7 @@ export function terrain(frame){
       const open=t.center===floor||layered;
       if(layered)engage(t,key);
       const submerged=consistent(t.ends)&&t.center!==floor&&!t.enclosed&&
-        cells.some(q=>q.flat&&q.center===votes&&water[q.i]);
+        cells.some(q=>q.flat&&q.center===votes&&q.center!==floor&&q.center!==border);
       const moving=signatures.has(t.center)&&consistent(t.ends)&&(!t.enclosed||!t.corners);
       if(moving&&signatures.has(top(t)))engage(t,top(t));
       const danger=top(t)!=null&&consistent(t.ends)&&t.center!==floor&&!moving;
@@ -89,12 +94,29 @@ export function terrain(frame){
     if(under!==floor&&under!==border&&cells.some(q=>q.flat&&q.center===under))water[i]=1;
     alternatives.push(t);
   }
+  // The same actuator can cover both a hole and a filled tile.
+  // An uninterrupted common border with the same control mark is
+  // evidence that this member of the group starts extended.
+  for(const t of gates){
+    const cell=cells[t.i];
+    if(t.dir||!cell.enclosed||cell.rim!==signal||cell.center!==t.key)continue;
+    if(gates.some(u=>u.submerged&&u.key===t.key)){
+      t.submerged=true;t.open=true;
+    }
+  }
   const agents=bodies.map(t=>t.i);
   const crates=pieces.map(t=>t.i);
   const conditions=[];
   for(const [hue,plates] of switches){
     const linked=gates.filter(g=>g.key===hue);
     conditions.push({hue,plates,linked});
+  }
+  // If several independent marks are connected to local effects,
+  // an otherwise unexplained barrier may require the cohort.
+  const loose=gates.filter(t=>!conditions.some(c=>c.linked.includes(t))&&t.key===signal);
+  if(loose.length&&conditions.length>1&&conditions.every(c=>c.linked.length)){
+    const plates=[...new Set(conditions.flatMap(c=>c.plates))];
+    conditions.push({hue:signal,plates,linked:loose,collective:true});
   }
   const base={agents,turn:0,crates,mirrors:reflectors.map(t=>t.i),threats:obstacles.map(t=>t.i),bridges:[]};
   return {m,cells,border,floor,ink,signal,goal:dock.hue,sites,tones,plain,wall,water,openings,
