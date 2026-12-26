@@ -5527,3 +5527,19 @@ Le [repère](../../src/gsa/factors/mesh.mjs) rassemble des coins et des régions
 Les [propositions](../../src/gsa/factors/courses.mjs) rejoignent les autres intentions. Un geste conforme choisi par un autre raisonnement peut les instruire. Leur maintien exige une observation locale conforme. Sur AMZE, après deux effets bien prédits au quatrième niveau, une opération de réduction avait tout de même demandé de repartir du début pour essayer sa règle. Le premier essai intégré a alors échoué. Une demande de cette nature peut désormais être différée tant qu'un trajet validé reste réalisable. Le retour sur échec reste disponible.
 
 Les [tests](../../tests/unified/itinerary.test.mjs) comparent le calcul à l'énumération indépendante de tous les graphes dirigés sur quatre places. Ils traitent aussi l'ambiguïté des extrémités, une contradiction, un changement d'échelle, de palette et d'orientation, ainsi que des cycles de tailles différentes. Les essais préparatoires avec et sans enseignement donnent les mêmes trois succès. La qualification gelée mesurera l'effet sur les autres titres.
+
+### U124c — Trois gains au départ commun
+
+Version `67216d948`, politique `counted-factoredjourney`. Le [panel](evidence/U124-results.json.gz) repart de l'ouverture de chaque jeu. Les 10 000 gestes ont été vérifiés par rejeu indépendant, contre 10 012 au départ. Sur 138 jeux, 22 sont terminés et 180 niveaux sont franchis. En retirant les 50 professeurs, on passe de **7 à 10 sur 88**, de **70 à 86 sur 601**. Les 135 autres trajectoires ont la même empreinte qu'en U123t. Aucune perte de niveau. Le cumul CPU des pilotes sur cette exécution vaut 1 014 s environ.
+
+| Hors professeurs | U123t | U124c | Gestes | Sans les leçons |
+|---|---:|---:|---:|---:|
+| AMZE | 1 | 6 | 34 | 6 |
+| COMB | 1 | 6 | 85 | 6 |
+| ZIPP | 0 | 6 | 101 | 6 |
+
+Les [retraits](evidence/U124x-results.json.gz) sur ces trois titres isolent des effets différents. Retirer la couverture ramène ZIPP à zéro et COMB à un. Retirer la description en produit ramène seulement COMB à un. Retirer la direction imposée ramène seulement AMZE à un. La neutralisation des leçons conserve les trois trajectoires. Le gain est attribuable aux opérations communes ajoutées ici. Une dépendance nouvelle à l'enseignement des 50 jeux reste à démontrer.
+
+Les [prévisions](evidence/U124-terminal.json.gz) précèdent les 18 franchissements des trois titres. Les [quatre transformations](evidence/U124v-views.json.gz) donnent chacune 18/18 en 220 gestes rejoués. Ces répétitions testent l'invariance perceptive. Elles ne rajoutent aucun titre à l'effectif. Les ouvertures ont servi à la conception. Les 88 jeux constituent un ensemble extérieur aux démonstrations, déjà connu des développeurs.
+
+**Suite.** Confronter les raccords locaux et les quantités marginales à un seul calcul de compatibilité. Reste à obtenir sept gains complets supplémentaires.
