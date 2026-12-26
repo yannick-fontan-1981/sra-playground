@@ -33,6 +33,18 @@ export function outlier(rows,marks){
   const groups=by(marks,([x,y])=>rows[y][x]);
   if(groups.size===2)return [...groups.values()].find(t=>t.length===1)?.[0];
 }
+// Optimistic description-length check. A sample with very little
+// variation may be cheaper to describe literally than to locate in
+// the field. Its marginal entropy overestimates information if the
+// pixels are correlated. This filter by itself never proves a match.
+export function potential(box,sample){
+  const [x,y,r,b]=box,h=sample.length,w=sample[0].length;
+  const locations=(r-x+2-w)*(b-y+2-h);
+  const bins=by(sample.flat(),v=>v);
+  let bits=0;
+  for(const a of bins.values())bits+=a.length*Math.log2(h*w/a.length);
+  return {bits,address:Math.log2(locations)};
+}
 export function examples(s){
   const fields=[];
   for(const t of s.all){
@@ -51,10 +63,12 @@ export function examples(s){
     if(![...b.inks].every(k=>a.inks.has(k)))continue;
     const axes=marks.filter(g=>g.every(p=>!contains(a.box,p)&&!contains(b.box,p)));
     if(!axes.length)continue;
+    const {bits,address}=potential(a.box,b.sample);
+    if(bits<=address)continue;
     const {related,hits}=occurrences(s.rows,a.box,b.sample,true);
     if(!related||hits.length>1)continue;
     candidates.push({box:a.box,exemplar:b.box,sample:b.sample,axes,
-      support:b.inks.size*b.sample.length*b.sample[0].length});
+      support:bits-address});
   }
   return candidates.sort((a,b)=>b.support-a.support);
 }

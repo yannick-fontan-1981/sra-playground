@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {occurrences,correspondences,Exemplar} from '../../src/gsa/factors/exemplars.mjs';
+import {occurrences,correspondences,Exemplar,potential} from '../../src/gsa/factors/exemplars.mjs';
 import {configuration} from '../../src/gsa/factors/agent.mjs';
 
 const sample=[[1,3,1],[2,1,3]],box=[0,0,8,3],exemplar=[10,2,12,3];
@@ -46,4 +46,11 @@ test('the observation ablation keeps the student and all earlier lessons',()=>{
   const a=configuration('factoredsample');
   assert.deepEqual(configuration('factoredsamplewithoutfilmevidence'),{...a,noFilmEvidence:true});
   assert.deepEqual(configuration('factoredsamplewithoutexemplar'),{...a,exemplar:false});
+});
+test('the same small sample can identify a patch in a narrow field but offer weak evidence in a large one',()=>{
+  const piece=[[1,8,1],[8,1,8]];
+  const near=potential([0,0,4,3],piece),far=potential([0,0,44,30],piece);
+  assert.equal(near.bits,far.bits);
+  assert(near.bits>near.address);
+  assert(far.bits>0&&far.bits<far.address);
 });
