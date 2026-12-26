@@ -5162,3 +5162,17 @@ Dans les [deux séries de U118d](evidence/U118t-terminal.json.gz), le moteur ens
 | RLAI | 6 | 0 | 0 | 6 |
 
 Cinq jeux sur les six ont donc une annonce à chaque dernier geste. Sur SS02, une annonce antérieure a échoué au premier niveau. Sur RLAI, le moteur gagne par des essais de clics guidés, sans établir quand il aura fini. La victoire est réelle. L'explication est insuffisante. Prévoir le dernier geste n'établit pas non plus que l'ensemble du trajet était connu dès l'ouverture. Sur les 138 jeux, dix des dix-huit victoires remplissent ce critère de prévision à chaque niveau.
+
+### U118g · Peut-on conserver les six victoires avec moins de leçons ?
+
+Le [rejeu des cinq conditions](evidence/U118s-results.json.gz) réunit 47 158 gestes à `d6f570712`. Les procédures disponibles et les budgets restent identiques. Seuls les paramètres issus de l'enseignement changent. Le dernier groupe de trois familles est choisi après les expériences sur ce panel. Il ne s'agit pas d'une sélection indépendante.
+
+| Leçons conservées | Sur les 88, jeux / niveaux | Sur les 138, jeux / niveaux | Gestes sur les 138 |
+|---|---:|---:|---:|
+| Aucune | 3 / 41 | 11 / 106 | 8 669 |
+| Destination | 4 / 48 | 12 / 113 | 9 060 |
+| Rôles et lieux | 5 / 52 | 15 / 131 | 9 383 |
+| Rôles, lieux et destination | 6 / 59 | 16 / 138 | 9 774 |
+| Les 23 familles | 6 / 65 | 18 / 159 | 10 272 |
+
+La destination ajoute SS02 et sept niveaux dans les deux comparaisons. L'interaction avec le groupe rôles et lieux vaut zéro, jusque dans le détail de chaque jeu. Trois familles conservent les six jeux extérieurs gagnés, avec 315 gestes sur RLAI au lieu de 229. Le reste de l'enseignement ajoute sept niveaux sur CONN, POLA, THER et AMZE et en coûte un sur SELE. Parmi les professeurs, il fait aussi terminer LP85 et GLOB. La réduction préserve donc le décompte des victoires extérieures, avec un coût en niveaux et en efficacité sur certains jeux. Elle ne démontre pas la minimalité des trois familles ni l'inutilité des autres.
