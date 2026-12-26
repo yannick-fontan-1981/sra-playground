@@ -66,7 +66,7 @@ function snapshot(memory,m){
   const requirement=groundConditions(m,ids,contract.clauses);
   return {actor:ids.get(id(actor)),places,target,ids,floors,contract,m,free,vacant,requirement};
 }
-function contextOf(engine,s){
+export function contextOf(engine,s){
   const h=engine.selected;
   if(!h||!engine.contract||!s)return;
   const m=tiles(s,h.d,h.phase);

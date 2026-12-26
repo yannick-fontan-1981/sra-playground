@@ -6,11 +6,12 @@ import {unit,move,at,key} from './scene.mjs';
 import {offset} from './couplings.mjs';
 import {alternatives,reconsider,untilChange} from './search.mjs';
 import {priorities} from './substances.mjs';
+import {immobile,accessFrom} from './viability.mjs';
 import {assign} from './permutation.mjs';
 
 export function sign(moves){return moves.join(',')}
 const asc=(x,y)=>x-y;
-export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassigned=false}={}){
+export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassigned=false,release=true}={}){
   const {actor,places,target,ids,floors,m,contract}=model;
   const {h,k}=contract,count=places.length;
   const reaching=!!contract.entry;
@@ -25,6 +26,10 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
   const add=(p,d)=>ids.get(key(at(m.cells[p].p,d)));
   const reverse=Array.from({length:squares},()=>[]);
   const source=Array.from({length:squares},()=>[]);
+  // Relay and changing terrain can release an otherwise trapped group.
+  const fixed=release&&!reaching&&!need&&!contract.relay&&!unassigned&&count>1;
+  const departures=fixed&&Array.from({length:squares},()=>[]);
+  const adjacent=fixed&&Array.from({length:squares},()=>[]);
   const entries=reaching&&Array.from({length:squares},()=>[]);
   const operations=actions.filter(move).map(d=>{
     const v=unit[d],from=offset(h,v),to=offset(k,v);
@@ -34,8 +39,10 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
       const next=add(i,v),old=add(i,from),last=add(i,to);
       if(!stocked(next))return;
       if(reaching)entries[next].push(i);
+      if(fixed)adjacent[i].push(next);
       if(stocked(old)&&stocked(last)){
         reverse[last].push(old);source[old].push(i);
+        if(fixed&&last!==next&&last!==old)departures[old].push([i,next,last]);
       }
       return {old,last,next};
     });
@@ -57,6 +64,7 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
           changed=[...changed,last].sort(asc);
         }else return;
       }else if(items.includes(next))return;
+      if(fixed&&items!==x.items&&trapped(next,items))return;
       return {state:need?{actor:next,items,changed}:{actor:next,items},partners};
     }};
   });
@@ -71,6 +79,18 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
     }
     return distance;
   });
+  if(fixed)for(const [p,options] of departures.entries()){
+    departures[p]=options.filter(([, ,last])=>bounds.some(table=>table.has(last)));
+  }
+  const traps=new Map();
+  function trapped(at,items){
+    const config=at+'@'+sign(items);
+    if(!traps.has(config)){
+      const stuck=immobile(items,departures,blocked=>accessFrom(at,adjacent,blocked));
+      traps.set(config,stuck.some(i=>!target.includes(i)));
+    }
+    return traps.get(config);
+  }
   const travel=(p,q)=>{const a=m.cells[p].p,b=m.cells[q].p;return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])};
   function remaining(items){
     const key=sign(items);
@@ -95,7 +115,7 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
   const initial=need?{actor,items:places,changed:[]}:{actor,items:places};
   const holds=s=>reaching?s.actor===target[0]:sign(s.items)===atGoal;
   if(holds(initial))return;
-  const lb=estimate(initial);
+  const lb=fixed&&trapped(actor,places)?Infinity:estimate(initial);
   if(lb>budget)return {blocked:true,lb,cut:false,expanded:0};
   const contractGoal={holds,worth:()=>1,charge:n=>n};
   const avoid=op=>attempted?.has(String(op.command));

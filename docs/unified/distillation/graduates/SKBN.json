@@ -1,0 +1,124 @@
+{
+  "code": "SKBN",
+  "source": "d3529146e54a2aee44c4e32724e6dc279ea4fe1ddae22d8c9d0e8205519d664d",
+  "review": "retrospective",
+  "opening": "Un personnage et des caisses pleines occupent des dalles en damier. Le nombre de cases évidées correspond à celui des caisses. Les petites briques du pourtour ont une autre périodicité.",
+  "proposal": "Viser la présence simultanée des caisses sur les repères. Pour chaque déplacement désiré, réserver l’appui opposé du personnage et l’accès à cet appui. Si aucune caisse d’un groupe ne peut partir la première sans rendre l’affectation impossible, renoncer au geste qui créerait ce groupe.",
+  "rival": "Chaque caisse pourrait être traitée séparément. Rapprocher une caisse de la cible la plus proche serait toujours utile. Une file permettrait de transmettre l’effort ou une charge pourrait être tirée en reculant.",
+  "world": "Modéliser séparément le sol accessible au mobile, les positions depuis lesquelles une ressource peut revenir vers une destination et les ressources qui se réservent mutuellement un appui. Une livraison est révocable tant que la couverture est incomplète. Deux positions du personnage dans la même région accessible sans transport sont équivalentes pour l’existence d’une suite de poussées, rarement pour son coût.",
+  "simulation": "Remonter chaque transport en exigeant un appui. Pour ne pas exclure les détours possibles, imaginer qu’une caisse pouvant partir libère entièrement sa place. Recalculer les appuis atteignables, puis recommencer. Si une caisse mal placée reste prisonnière dans ce monde plus facile, sa livraison est impossible dans le monde courant sous la loi testée. Sinon simuler aussi les occupations et les marches réelles.",
+  "test": "Tester la poussée axiale, la marche à côté d’un bloc et une file bloquée. Rejouer des cas où le nombre de livraisons augmente alors que la dernière reprise devient impossible. Comparer le filtre au graphe complet des distributions et aux branches publiques.",
+  "revision": "La poussée simple explique tous les mouvements vérifiés après apprentissage. La loi de file, pourtant pertinente ailleurs, échoue sur trois alternatives. Tenir compte de l’accès aux appuis écarte une partie supplémentaire des impasses. Même le filtre renforcé ne suffit pas à prouver qu’il existe une solution.",
+  "principle": "Évaluer une action dans le futur conjoint qu’elle laisse accessible. Un groupe de préconditions circulaires peut interdire tout premier geste alors que chaque but pris isolément conserve une voie.",
+  "transfer": "Pour installer des composants, déplacer du matériel ou affecter des ressources, construire le graphe des emplacements à dégager. Avant de conclure à l’impasse, vérifier si une permutation, une traction ou le déplacement conjoint de plusieurs éléments peut briser le cycle.",
+  "limit": "La preuve de blocage suppose des supports stables et un transport individuel. Une file poussable, un sol qui se crée, un changement de rôle ou une téléportation ajoutent des transitions à réexaminer. Le coût calculé en poussées ne couvre pas les marches.",
+  "recovery": "Une première poussée qui détruit l’accès à la cible justifie une annulation. Comparer l’état restauré au témoin puis recalculer le trajet. Si l’annulation est indisponible et qu’un meilleur préfixe existe, réinitialiser sans oublier la relation de contact apprise.",
+  "coherences": [
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C10",
+    "C13",
+    "C16",
+    "C17",
+    "C21",
+    "C22",
+    "C26",
+    "C27"
+  ],
+  "operators": [
+    "companion",
+    "couplings",
+    "arrangements",
+    "viability"
+  ],
+  "oracle": {
+    "file": "SKBN/SKBN_description_raisonnement.md",
+    "sha256": "04b7daf6ce827f8c0a8a38384e6efbe532d36bde75a52c3a9dd7a18476d92ca7",
+    "lines": [
+      [
+        28,
+        37
+      ],
+      [
+        67,
+        86
+      ],
+      [
+        115,
+        119
+      ],
+      [
+        142,
+        146
+      ],
+      [
+        167,
+        171
+      ],
+      [
+        195,
+        199
+      ],
+      [
+        222,
+        226
+      ],
+      [
+        247,
+        251
+      ],
+      [
+        316,
+        330
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description distingue les positions viables de la caisse des appuis utiles au personnage et propose le contre-exemple d’une livraison trop précoce. Elle rapporte 588 états à affectation possible mais sans solution. Nous reconstruisons le graphe depuis les observations et confrontons à ce total un test de libération des appuis."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 5,
+      "situation": "La montée de la caisse a collé la ressource au plafond. Le but à droite reste vide.",
+      "experiment": "Annuler la poussée, comparer l’image à la position déjà vue et vérifier si une descente offre de nouveaux appuis.",
+      "implication": "L’annulation préserve l’enseignement du contact. Le premier transport utile éloigne la charge de sa destination apparente."
+    },
+    {
+      "level": 2,
+      "step": 5,
+      "situation": "Deux caisses voisines se disputent les appuis proches de la rangée de réception.",
+      "experiment": "Pousser la première à droite. Comparer avec une remontée prématurée de la seconde sous le même plafond.",
+      "implication": "La première livraison laisse à la seconde une voie latérale. Une autre disposition aligne les deux sous le plafond et interdit tout premier déplacement utile."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Trois charges sont proches du personnage. La rangée supérieure est étroite.",
+      "experiment": "Commencer par écarter la charge de droite, observer l’ouverture du passage et suivre sa reprise vers le bas.",
+      "implication": "Un parking change les positions d’approche accessibles pour les autres livraisons. La place intermédiaire ne doit pas être considérée comme une arrivée."
+    },
+    {
+      "level": 4,
+      "step": 1,
+      "situation": "Quatre charges ferment une croix autour du personnage. La taille de la maille change.",
+      "experiment": "Pousser à gauche et opposer ce geste à une poussée verticale. Reconstituer les franchissements avant de viser les coins.",
+      "implication": "Un premier transport ouvre la circulation sans marche préalable. La direction de contact reste réutilisable avec une autre échelle."
+    },
+    {
+      "level": 5,
+      "step": 4,
+      "situation": "Trois blocs forment une file serrée. L’essai latéral à l’ouverture n’entraîne pas le groupe.",
+      "experiment": "Contourner la file par le haut puis pousser le bloc central vers le bas. Surveiller les deux voisins.",
+      "implication": "La sortie perpendiculaire dégage les deux autres ressources. Le déplacement de l’élément central crée l’appui utile à la reprise."
+    },
+    {
+      "level": 6,
+      "step": 6,
+      "situation": "Une première livraison à gauche vient de libérer une zone de manœuvre. Certaines destinations peuvent déjà recevoir une charge.",
+      "experiment": "Décaler la caisse centrale à droite avant la reprise. Comparer à la branche qui livre immédiatement une caisse du bas en deux gestes.",
+      "implication": "La branche courte laisse une affectation théorique de coût huit mais aucune suite gagnante. Le déplacement préparatoire préserve la circulation commune."
+    }
+  ]
+}
