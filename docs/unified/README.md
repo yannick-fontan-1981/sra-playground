@@ -4,11 +4,11 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Reprise du moteur commun.** Les 50 programmes spécialisés servent de professeurs hors ligne. Les 330 niveaux de leurs démonstrations et les 8 444 gestes de U60 constituent le matériau d'entraînement. Pour chaque destinataire, le moteur exclut sa démonstration et celles de sa parenté connue. Les résultats du programme historique et ceux des professeurs restent séparés de ceux de l'élève.
 
-**Dernière comparaison native complète.** À [U123f](#u123f--contrôle-natif-des-138-jeux), l'élève termine **7 des 88 jeux hors démonstrations** et franchit **70 de leurs 601 niveaux**. Les mêmes procédures sans les leçons terminent cinq jeux et franchissent 50 niveaux. SKBN et SS02 sont les deux victoires supplémentaires. Les sept victoires couvrent six groupes de parenté. Trois viennent des 38 jeux qui n'ont pas de description de raisonnement. Sur les 50 jeux qui fournissent les démonstrations, l'élève en termine douze et franchit 94 niveaux. Ensemble, **19 jeux sur 138 et 164 niveaux sur 931**. Le [décompte par jeu](evidence/U123t-score.json) sépare les cohortes, les gains et les pertes. Des images de plusieurs jeux ont servi au développement. L'évaluation hors démonstrations n'est donc pas aveugle.
+**Référence native.** À [U129d](#u129d--onze-nouvelles-victoires-hors-enseignement), l'élève termine **18 des 88 jeux hors professeurs** et franchit **122 de leurs 601 niveaux**. Le gain face à U123 est de **11 jeux et 52 niveaux**, sans recul sur aucun des 138 titres. Le [bilan par titre](evidence/U129-progress.json) compare les deux versions avec et sans les leçons. Sur les 50 professeurs, l'élève conserve 12 jeux et 94 niveaux. Le panel complet atteint **30/138 et 216/931** en 9 946 gestes rejoués. La politique de référence est `counted-factoredfrontier`. Aucun appel à un décideur spécialisé pendant les parties.
 
-**Part de l’enseignement.** Le [contrôle par retrait](evidence/U123-pair.json) montre que les rôles et les destinations, comme seules leçons dans le même moteur, conservent les sept victoires et 62 niveaux. Les 22 autres familles apportent huit niveaux nets supplémentaires sur les 88. Les nouvelles règles d’affectation n’ajoutent aucun jeu natif. Les [épreuves sur des symboles réaffectés](evidence/U123-correspondences.json.gz) forment une expérience séparée.
+**Ce qui se transfère.** Les onze gains sont reproduits avec les leçons neutralisées. Les [leçons reçues](evidence/U129t-score.json) restent nécessaires à SKBN et SS02. Elles ajoutent dix-huit niveaux nets hors enseignement à moteur constant. Le développement a utilisé des observations du panel. Les 38 jeux sans description restent à trois victoires. Les [contrôles U123](evidence/U123-pair.json) et les [épreuves sur des symboles réaffectés](evidence/U123-correspondences.json.gz) restent les références antérieures.
 
-**Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117 puis 159 en U118 et U120 et 164 en U121 et U123. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
+**Jalons des 138 jeux.** L'élève franchit 76 niveaux en U79r, 78 en U83c, 79 en U85, 80 en U88c, 82 en U90b, 86 en U94, 91 en U96, 93 en U97, 95 en U98 et U99, 107 en U100, 113 en U101, 125 en U105, 137 en U106, 144 en U109, 152 en U115, 153 en U116 et U117, 159 en U118 et U120, 164 en U121 et U123, 180 en U124, 190 en U125, 194 en U126, 205 en U127, 211 en U128 et 216 en U129. La couverture des démonstrations et le nombre de procédures actives ne mesurent pas à eux seuls ce qui a été appris.
 
 ## Où s'arrête le programme initial
 
@@ -5683,3 +5683,59 @@ Les [sept variantes](evidence/U129x-results.json.gz) utilisent les mêmes cinq d
 Les trois premières configurations reproduisent exactement les mêmes trajectoires. La liaison des états observés est nécessaire aux cinq gains de niveaux dans ces essais. L'usage des commandes de retour dans la recherche est nécessaire à la victoire sur FITE et économise 18 gestes sur REGN. Le retrait laisse en place les autres usages historiques de ces commandes. La borne de budget évite 36 gestes inutiles sur AS66. Les leçons économisent deux gestes sur REGN et en coûtent 66 sur FITE. Les nombres de gestes incluent les échecs et les retours.
 
 Le [contrôle des trajets](../../scripts/unified/transfer-access.mjs) part d'une prévision enregistrée avant le geste. Pour un mouvement, il exige une transition antérieure justifiée par la même situation publique, l'action et le résultat. Pour une restauration il exige une observation antérieure de la destination. L'option proposée à cet endroit doit encore être inédite. On examine ensuite si le premier retour a été reproduit et si cette option a été essayée. Les [tests](../../tests/unified/transfer-access.test.mjs) rejettent notamment l'emploi d'une observation future pour justifier une décision antérieure.
+
+### U129d — Onze nouvelles victoires hors enseignement
+
+**Résultat natif.** L'objectif fixé en U124a est atteint avec les 50 professeurs d'origine. Sur les 88 autres jeux, l'élève passe de **7 à 18 jeux terminés**, de **70 à 122 niveaux**. Les 11 gains viennent de 11 groupes de parenté supplémentaires. Les sept anciennes victoires sont conservées. Sur les 138 titres, douze trajectoires changent, chacune avec un gain de niveau. Les 126 autres ont exactement la même empreinte. Le [contrôle par titre](evidence/U129-progress.json) vérifie également les deux réplications du témoin, 276 sur 276 identiques à U123t.
+
+| Version enseignée | Hors professeurs, sur 88 | Niveaux, sur 601 | Panel, sur 138 | Niveaux, sur 931 | Gestes sur le panel |
+|---|---:|---:|---:|---:|---:|
+| U123 | 7 | 70 | 19 | 164 | 10 012 |
+| U124 | 10 | 86 | 22 | 180 | 10 000 |
+| U125 | 12 | 96 | 24 | 190 | 9 841 |
+| U126 | 13 | 100 | 25 | 194 | 9 793 |
+| U127 | 15 | 111 | 27 | 205 | 9 799 |
+| U128 | 16 | 117 | 28 | 211 | 9 737 |
+| U129 | **18** | **122** | **30** | **216** | **9 946** |
+
+Toutes les versions retenues ci-dessus ont été rejouées sans perte de niveau d'une ligne à la suivante. Le coût de U129 augmente de 209 gestes depuis U128, pour deux jeux et cinq niveaux supplémentaires. Il reste inférieur de 66 gestes à U123. Six titres demandent plus de gestes, tous avec davantage de niveaux franchis. Rien ne permet de conclure à un gain de vitesse CPU.
+
+| Titre | Niveaux U123 → U129 | Gestes U123 → U129 | Opération réutilisable |
+|---|---:|---:|---|
+| AMZE | 1 → 6 | 130 → 34 | Atteindre un terme dans un graphe orienté |
+| ZIPP | 0 → 6 | 80 → 101 | Satisfaire des obligations de visite |
+| COMB | 1 → 6 | 22 → 85 | Couvrir un produit de valeurs |
+| PIPE | 0 → 6 | 80 → 80 | Accorder les extrémités de deux connexions |
+| THER | 2 → 6 | 184 → 25 | Respecter ensemble les capacités de plusieurs marges |
+| LOGI | 2 → 6 | 162 → 114 | Reporter un rôle de commande et explorer des combinaisons |
+| MEMO | 0 → 6 | 15 → 60 | Réidentifier des formes après transformation |
+| SEQN | 1 → 6 | 86 → 47 | Réaffecter des symboles et prédire des interruptions |
+| REWI | 0 → 6 | 80 → 18 | Retrouver un exemple dans une série observée |
+| FITE | 4 → 6 | 97 → 173 | Repartir d'une observation pour ouvrir un autre essai |
+| REGN | 4 → 6 | 39 → 73 | Revenir à un choix non essayé |
+| SELE | 0 → 1 | 30 → 129 | Même opération, gain partiel uniquement |
+
+**Provenance et limites du transfert.** Les [deux témoins](evidence/U129r-results.json.gz) et les [deux élèves](evidence/U129t-results.json.gz) ont été exécutés sur le même code `a86e75e4272dca1c9333cf65df153eb00d2f65c5`, avec Node 24.22.3. Le rejeu physique indépendant a exécuté les 37 078 gestes des 552 parties. Le coût CPU est le cumul mesuré des pilotes pour cette campagne parallèle.
+
+| Conditions | Hors professeurs, jeux et niveaux | Panel, jeux et niveaux | Gestes | Annulations | Remises à zéro | CPU (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| U123 neutralisé | 5 et 50 | 13 et 115 | 8 563 | 16 | 1 | 1 005,846 |
+| U123 enseigné | 7 et 70 | 19 et 164 | 10 012 | 58 | 7 | 1 190,617 |
+| U129 neutralisé | 16 et 104 | 24 et 169 | 8 557 | 21 | 2 | 1 006,860 |
+| U129 enseigné | 18 et 122 | 30 et 216 | 9 946 | 58 | 7 | 1 195,079 |
+
+Les onze nouveaux titres sont gagnés même quand on neutralise les leçons. Leur attribution va aux opérateurs généralisés pendant le développement et aux expériences du pilote. Les exemples des professeurs ont pu inspirer les opérateurs. Cette mesure ne peut pas en chiffrer l'influence sur la conception. Les [effets des paquets de leçons](evidence/U129t-score.json) sont mesurables à moteur constant. Les leçons restent nécessaires à SKBN et SS02, avec un bilan externe de +2 titres, +18 niveaux nets et +568 gestes. Sur le panel, elles apportent +6 titres et +47 niveaux nets. Elles coûtent encore un niveau à GORI, deux à ONDE et un à CATR face au pilote neutralisé. Ces effets étaient présents en U123. Aucun n'empire et la perte antérieure sur FITE disparaît.
+
+L'interaction externe entre l'enseignement et les nouvelles opérations vaut **0 jeu, −2 niveaux, −7 gestes**. Sur SELE, seul le couple franchit le premier niveau au départ commun. Sur FITE, il récupère un niveau auparavant perdu avec les leçons. Sur REGN, THER et AMZE, quatre niveaux déjà facilités par les leçons deviennent accessibles au moteur seul. Ce recouvrement explique le bilan négatif d'interaction en niveaux. Aucun jeu entier n'exige pour la première fois la combinaison des deux facteurs.
+
+Les 18 jeux terminés appartiennent à 17 des 54 groupes externes. Les 86 jeux sans parenté connue avec un professeur portent tous les gains. Les onze nouveaux jeux disposent d'une description dans le corpus. Les 38 sans description restent à 3 jeux et 21/295 niveaux, parcours identiques. Les diagnostics de développement ont utilisé des observations publiques de jeux du panel. Une qualification sur des univers inconnus reste à faire.
+
+**Pouvoir explicatif.** Les [prévisions avant le dernier geste](evidence/U129t-terminal.json.gz) justifient 92 des 122 passages externes, dont 15 annonces explicites et 77 prévisions de satisfaction des obligations, avec deux fausses alertes. En U123 on mesurait 44 sur 70, avec neuf fausses alertes. Pour huit nouvelles victoires, les six fins de niveau sont prévues par la satisfaction des obligations. LOGI, REGN et FITE sont terminés sans une telle preuve. Le pilote a trouvé la solution en explorant. Il reste à apprendre une condition de victoire qui permette de l'anticiper.
+
+Sur l'ensemble du panel, les propositions élémentaires vérifiées passent de 50 346 confirmations, 17 910 réfutations et 5 311 cas indéterminés à 50 853, 17 894 et 5 711. Plusieurs propositions peuvent porter sur le même geste. Le [suivi des expériences](evidence/U129-access.json) l'illustre. Les 19 décisions de retour, dont 13 gestes de jeu, quatre annulations et deux remises à zéro, reproduisent la situation publique prévue au premier pas. Neuf ont aussi une appréciation globale négative. Toutes conduisent à l'un des essais prévus, quatre dépassent le coût anticipé. Après dédoublonnage cela donne 15 essais, six sur REGN, sept sur FITE et deux sur SELE.
+
+Pour vérifier les archives depuis la racine du dépôt avec Node 24, le contrôle ci-dessous quitte en erreur si le seuil ou la conservation d'un seul titre échoue.
+
+```sh
+node scripts/unified/transfer-progress.mjs docs/unified/evidence/U123t-results.json.gz docs/unified/evidence/U129r-results.json.gz docs/unified/evidence/U129t-results.json.gz 10
+```
