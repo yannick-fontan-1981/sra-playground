@@ -6104,3 +6104,24 @@ Un objet qui passe devant un signal peut cacher une commande ou un support. Le m
 Ces estimations, les règles géométriques de réflexion, la possibilité de remplir une fosse et la génération des essais restent programmées. Les relations candidates U141, les poids U142 et les corrections que les images imposent au modèle sont distincts. Les tests synthétiques vérifient séparément l'attribution des rôles, les refus, l'occultation, le maintien d'un passage et la nécessité de réunir les destinations. Les étapes intermédiaires ne valent aucun niveau.
 
 Les séries de développement U145g, U145l et U145p sont conservées dans `../u-lab`. Dans la première, la combinaison perdait trois niveaux sur SS09 par rapport à l'élève local. En rétablissant la distinction entre une surface visible et un contour superposé, les essais ultérieurs ont retrouvé ces trois niveaux. U145p échouait encore sur SS05 quand le contour masquait le coin d'une commande. La lecture révisée compare tous les pixels restants à la surface antérieure. Les contrôles de qualification doivent être refaits sur une révision figée. Reprise par `node --test tests/unified/transfer-scopes.test.mjs`, puis les six traitements du protocole U137 et l'inventaire.
+
+### U145s · Recensement complet avant la lecture des légendes
+
+Les [deux témoins](evidence/U145sreplica-results.json.gz) et les [quatre traitements](evidence/U145s-results.json.gz) ont chacun parcouru les 138 univers, avec rejeu natif indépendant. Source `a1e0bd0e93`. Les temps sont les secondes processeur cumulées et arrondies.
+
+| Traitement | Jeux / 138 | Niveaux / 931 | Hors professeurs / 88 | Niveaux / 601 | Gestes | CPU (s) | Undo / reset |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| U134 sans leçons | 24 | 169 | 16 | 104 | 8557 | 1064 | 21 / 2 |
+| U134 avec leçons | 30 | 216 | 18 | 122 | 9946 | 1285 | 58 / 7 |
+| Élève sans leçons | 26 | 194 | 18 | 129 | 9798 | 1906 | 18 / 2 |
+| Élève avec les anciennes leçons | 32 | 238 | 20 | 144 | 10901 | 2012 | 52 / 7 |
+| Élève avec les nouvelles leçons | 31 | 239 | 23 | 174 | 11471 | 2084 | 26 / 2 |
+| Élève avec toutes les leçons | 38 | 287 | 26 | 193 | 12614 | 2149 | 47 / 7 |
+
+[Inventaire par jeu](evidence/U145s-inventory.csv) et [attribution](evidence/U145s-transfer.json). Sur les 8 nouvelles résolutions externes depuis U134, **6/10** satisfont le critère de transfert (MIND, CONN, SS05, SS06, SS07, SS08, 3 groupes). SS03, SS04 réussissent aussi dans au moins un contrôle. Aucun jeu ne perd de niveau par rapport à U134 avec leçons. Écarts négatifs par rapport au même élève sans leçons sur GORI (-1), ONDE (-2), CATR (-1).
+
+Les huit jeux précédemment absents du palmarès du moteur commun étaient tous gagnés par l'ancienne architecture U59x. Le [recensement](evidence/U145s-inventory.json) sépare cette antériorité de la causalité dans le moteur commun. Les 71 niveaux de plus par rapport à U134 avec leçons sont tous extérieurs aux 50 professeurs. Ils incluent des avancées partielles sur SS09, SS11, SS13, SS14, SS15 et SS18. Les 12 614 gestes de la combinaison ont tous été reproduits. Aucun des 138 jeux n'a nécessité d'intervention humaine pendant l'exécution.
+
+Par rapport au même élève avec les leçons antérieures, les nouvelles leçons ajoutent 6 jeux et 49 niveaux. Elles suffisent seules pour CONN et SS05 à SS08. Pour MIND, les deux ensembles sont nécessaires. L'interaction des ensembles est de +1 jeu et +4 niveaux. Elle comprend MIND (+6), CONN (−3 par recouvrement), SS09 (+2 par récupération d'une perte) et SS15 (−1 par recouvrement). Les écarts défavorables à l'élève local existent déjà dans U134. Les mesurer face à ce contrôle reste nécessaire.
+
+Les quatre récupérations SS dépendent d'univers donneurs extérieurs à leur famille, mais elles ne constituent qu'une famille de réception. Les 51 jeux externes absents des deux palmarès U134 et U59x restent donc prioritaires. Reprise par `node scripts/unified/solved-inventory.mjs U145s <préfixe>` et par les contrôles d'invariance U145t.
