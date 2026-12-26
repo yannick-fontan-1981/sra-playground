@@ -4,6 +4,8 @@
 import {products,coupled} from './products.mjs';
 import {meshes} from './mesh.mjs';
 import {unit,by} from './scene.mjs';
+import {descent,slices} from './continuations.mjs';
+import {expectations} from './itinerary-feedback.mjs';
 import {tour,bearing} from './itinerary.mjs';
 
 export function changed(rows,other,b){
@@ -75,33 +77,40 @@ export function describeField(s,g){
     }
     return out;
   });
-  return {edges,start,goal,required:directed?[]:g.indices,box:g.box,step:g.step,
+  return {edges,start,goal,sites:cells.map(t=>t.p),required:directed?[]:g.indices,box:g.box,step:g.step,
     support:directed?arrows:cells.length,law:directed?'directed':'coverage'};
 }
-export function route(model,left){
-  const result=tour({...model,limit:left});
+export function route(model,left,derive=true){
+  const result=(derive&&(model.law==='directed'?
+    descent(model,left):slices(model,left)))||tour({...model,limit:left,propagate:derive});
   if(!result?.path.length)return;
   const {edges,start,goal,required,box,step,support,law}=model;
   return {steps:result.path,support,proof:{law,box,step,places:edges.length,
     edges:edges.reduce((n,t)=>n+t.length,0),start,goal,obligations:required.length,
-    ...model.domains&&{domains:model.domains,samples:model.samples},expanded:result.expanded,cuts:result.cuts}};
+    ...model.domains&&{domains:model.domains,samples:model.samples},expanded:result.expanded,cuts:result.cuts,
+    backward:result.backward,forced:result.forced,eliminations:result.eliminations,construction:result.construction}};
 }
 export function proposals(s,menu,left,options={}){
   if(!menu.includes(6))return [];
   const out=[];
+  const derive=options.relative!==false;
+  const propose=m=>{
+    const p=route(m,left,derive);
+    if(!p)return;
+    if(derive)p.expected=expectations(s,m,p.steps.length);
+    out.push(p);
+  };
   for(const g of meshes(s)){
     const m=describeField(s,g);
     if(m&&!(m.required.length?options.noCover:options.noRays)){
-      const plan=route(m,left);
-      if(plan)out.push(plan);
+      propose(m);
     }
   }
   if(!options.noProduct&&!options.noCover)for(const m of products(s)){
-    const p=route(m,left);
-    if(p)out.push(p);
+    propose(m);
   }
   if(options.controls&&!options.noProduct&&!options.noCover)for(const m of coupled(s,left)){
-    const p=route(m,left);if(!p)continue;
+    const p=route(m,left,false);if(!p)continue;
     p.trial={requiresExample:m.single,addresses:m.inputs,values:m.inputs.map(([x,y])=>[s.rows[y][x]])};
     Object.assign(p.proof,{role:m.role,feedback:m.feedback,belief:options.noRolesAtControls?0:m.belief});
     out.push(p);

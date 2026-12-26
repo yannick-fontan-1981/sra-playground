@@ -1,0 +1,125 @@
+{
+  "code": "COMB",
+  "source": "c3981a282be5a4373a1bf32bd27848dec9497159a4c2dcc2995af821ccd995c4",
+  "review": "retrospective",
+  "opening": "Des grands cadres portent chacun une valeur et une petite série d’échantillons. Des miniatures comportent plusieurs emplacements colorés. Leur nombre pourrait représenter toutes les façons de choisir une valeur de chaque série. Un seul pourtour se distingue des autres. Une réserve séparée pourrait limiter les essais.",
+  "proposal": "Associer chaque grand cadre à la colonne des miniatures qui varie sur le même domaine. Vérifier que toutes les combinaisons sont présentes une fois et que le pourtour particulier correspond aux valeurs actuelles. Chercher si la miniature quittée garde une marque. Tester plusieurs retours avant de choisir entre réaliser une consigne et acquérir une couverture.",
+  "rival": "Le but pourrait être de reproduire une seule carte, de rendre tous les boutons identiques ou de visiter chaque valeur isolément. Le nombre déjà acquis pourrait suffire avec la position courante. Deux pressions sur un même contrôle pourraient toujours l’annuler.",
+  "world": "L’état courant est un tuple de valeurs liées à des porteurs distincts. Une commande avance un porteur dans son cycle et laisse les autres fixes. Les miniatures enregistrent la présence actuelle et les visites durables. L’acquis est un ensemble de tuples distincts, séparé de la réserve de pressions et de l’ordre des commandes.",
+  "simulation": "Construire récursivement un balayage des facteurs précédents, avancer une seule fois le facteur suivant, puis répéter le balayage depuis son arrivée. Vérifier à l’avance que chaque transition projetée existe et n’entre pas en collision. Pour chaque cycle encore ambigu, conserver les deux orientations. Après le geste confronter la valeur, le nouveau pourtour et toutes les visites antérieures.",
+  "test": "Varier chaque contrôle et comparer les autres valeurs, la miniature active, les anciennes marques, les commandes de remplacement et la dépense. Composer deux ordres distincts qui finissent avec les mêmes valeurs, le même nombre de visites et le même budget. Calculer une suite qui complète le premier et l’appliquer aux deux.",
+  "revision": "Une pression peut retrouver un état ancien en dépensant une unité sans couvrir de nouvelle carte. Une commande inactive conserve le budget. Des suites identiques après des préfixes de même cardinalité n’aboutissent pas toujours ensemble. Les entrées binaires et ternaires obéissent à une même construction lorsque les cycles sont indépendants.",
+  "principle": "Distinguer ce qui est actif de ce qui est acquis. Utiliser l’indépendance éprouvée des changements pour composer une couverture sans réinitialiser les autres facteurs. Une répétition reste permise mais demander ce qu’elle achète encore dans la réserve disponible.",
+  "transfer": "Peut servir à visiter les configurations d’un dispositif, à provoquer des combinaisons d’interrupteurs ou à couvrir des cas d’expérience. Si les commandes sont indépendantes mais les réponses couplées, l’énumération devient un moyen de tester des lois de réponse concurrentes. Le but de couverture lui-même doit être réexaminé.",
+  "limit": "La construction garantit une visite sans doublon depuis un produit complet neuf. Un catalogue incomplet, un effet qui change plusieurs entrées ou un état déjà partiellement exploré demande de reconstruire la relation et de chiffrer les retours. Plusieurs colonnes de domaines identiques peuvent empêcher une attribution par palette.",
+  "recovery": "Une rotation inverse peut rétablir une valeur sans effacer les visites ni rembourser l’essai. Vérifier l’ensemble et la réserve après une annulation. Si le reste ne tient plus dans le budget, revenir à un préfixe viable ou réinitialiser en conservant la connaissance des cycles.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C06",
+    "C07",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "products",
+    "continuations",
+    "visits",
+    "itinerary-feedback",
+    "courses"
+  ],
+  "oracle": {
+    "file": "COMB/COMB_description_raisonnement.md",
+    "sha256": "1364f979ada91d0ac91df254875796d99a7ce6392a651821d3d09ea3002cafe6",
+    "lines": [
+      [
+        13,
+        26
+      ],
+      [
+        31,
+        42
+      ],
+      [
+        56,
+        74
+      ],
+      [
+        97,
+        116
+      ],
+      [
+        260,
+        268
+      ],
+      [
+        294,
+        300
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "L’oracle invite à représenter l’ensemble acquis en plus des valeurs, à comparer les préfixes opposés et à réemployer le parcours d’une tranche depuis sa dernière configuration. Les associations de colonnes, les ordres d’accès et les suites de discrimination sont recalculés sur les images."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Deux commandes et deux échantillons par commande donnent quatre situations possibles.",
+      "experiment": "Tester les deux pressions et le renversement de la première après changement de la seconde.",
+      "implication": "Le premier tuple compte déjà. Trois gestes suffisent pour en découvrir trois autres sans annuler la première visite."
+    },
+    {
+      "level": 2,
+      "step": 1,
+      "situation": "Les trois facteurs binaires autorisent deux préfixes inverses, terminés avec quatre visites.",
+      "experiment": "Appliquer les quatre mêmes pressions restantes aux deux histoires en comparant la miniature quittée et les anciennes marques.",
+      "implication": "Une seule obtient le crédit. L’identité des tuples manquants prédit le gain que leur nombre laisse indéterminé."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Un troisième échantillon apparaît pour un des facteurs.",
+      "experiment": "Contraster deux pressions successives sur ce facteur avec deux sur un facteur binaire, puis contrôler l’ancien pourtour.",
+      "implication": "La double pression ne rétablit plus nécessairement la valeur de départ. Douze configurations imposent onze nouveautés."
+    },
+    {
+      "level": 4,
+      "step": 1,
+      "situation": "Quatre porteurs à deux positions rendent seize états accessibles.",
+      "experiment": "Comparer deux histoires de cinq visites finissant sur le même tuple, puis jouer la même suite de onze gestes.",
+      "implication": "Un seul des deux parcours complète la couverture. La différence constatée avec trois facteurs subsiste à quatre."
+    },
+    {
+      "level": 5,
+      "step": 1,
+      "situation": "Un cycle de trois se combine à trois cycles de deux et la réserve est sur plusieurs lignes.",
+      "experiment": "Compléter une tranche, modifier le cycle plus long et suivre la conservation des cartes du bloc précédent.",
+      "implication": "Vingt-quatre configurations sont acquises en vingt-trois actions. La réserve détachée décroît au-delà du changement de ligne."
+    },
+    {
+      "level": 6,
+      "step": 1,
+      "situation": "Trois cycles ternaires rendent possible un retour prématuré malgré un grand nombre d’états.",
+      "experiment": "Comparer la recherche de chemin à la répétition de blocs à partir de leur point d’arrivée et vérifier les miniatures après chaque changement.",
+      "implication": "La construction fournit un autre ordre de vingt-six pressions, sans doublon sur les vingt-sept états. Le crédit confirme la dernière acquisition."
+    }
+  ]
+}

@@ -56,7 +56,8 @@ export function* products(s){
           });
           if(!population)continue;
           const m=product(palettes,controls);
-          if(m)yield {...m,domains:palettes.map(q=>q.length),samples:population.length};
+          if(m)yield {...m,domains:palettes.map(q=>q.length),samples:population.length,
+            palettes,controls,population};
         }
       }
     }

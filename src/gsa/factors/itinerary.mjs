@@ -1,7 +1,8 @@
+import {obligations} from './continuations.mjs';
 // Path relations use local vertex indices. An edge may be a movement,
 // a click, or a change of one coordinate of a product. The only actions
 // returned are projections of edges, not their internal indices.
-export function tour({edges,start,goal,required=[],limit=edges.length,budget=80000}){
+export function tour({edges,start,goal,required=[],limit=edges.length,budget=80000,propagate=false}){
   if(!edges[start]||goal!=null&&!edges[goal]||limit<0)return;
   const all=new Set(required);
   all.delete(start);
@@ -27,7 +28,8 @@ export function tour({edges,start,goal,required=[],limit=edges.length,budget=800
   const path=[],n=edges.length,seen=new Set([start]);
   const inward=Array.from({length:n},()=>[]);
   for(let i=0;i<n;i++)for(const e of edges[i])inward[e.to].push(i);
-  let cuts=0;
+  let cuts=0,eliminations=0,forced=0;
+  const coverage=propagate&&goal!=null&&all.size===edges.length-1;
   function remaining(i){
     const reachable=new Set([i]);
     for(const j of reachable){
@@ -49,7 +51,13 @@ export function tour({edges,start,goal,required=[],limit=edges.length,budget=800
     if(!remaining(i)){cuts++;return false}
     const need=[...all].filter(v=>inward[v].every(t=>seen.has(t)));
     if(need.length>1)return false;
-    const options=edges[i].filter(e=>!seen.has(e.to)&&(!need.length||e.to===need[0]));
+    let inferred;
+    if(coverage){
+      inferred=obligations(edges,i,goal,all);
+      if(inferred?.impossible){eliminations++;return false}
+      if(inferred?.successor!=null)forced++;
+    }
+    const options=edges[i].filter(e=>!seen.has(e.to)&&(!need.length||e.to===need[0])&&(!inferred||inferred.options.includes(e.to)));
     const score=e=>edges[e.to].filter(t=>!seen.has(t.to)).length;
     options.sort((a,b)=>score(a)-score(b));
     for(const e of options){
@@ -62,7 +70,7 @@ export function tour({edges,start,goal,required=[],limit=edges.length,budget=800
     }
     return false;
   }
-  if(solve(start))return {path,expanded,cuts};
+  if(solve(start))return {path,expanded,cuts,...coverage&&{eliminations,forced}};
 }
 
 // Direction is read from the imbalance of ink on the two sides of a

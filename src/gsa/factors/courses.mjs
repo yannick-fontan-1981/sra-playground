@@ -1,3 +1,4 @@
+import {forecastVisit,checkVisit} from './itinerary-feedback.mjs';
 // A candidate course is conditional. A simultaneous hypothesis can
 // borrow an observation without taking control of the gesture. Revoke
 // the unapplied suffix as soon as its local prediction fails.
@@ -70,9 +71,10 @@ export class Courses{
       // Pay for an unexplained degree of freedom. Prior successes can
       // only reinforce a fresh binding that satisfies this observation.
       const strength=Math.log2(1+p.support)+Math.log2(1+p.confirmed)+repetition+(p.proof.belief??0);
-      const course={relation:'itinerary',command,terms:t?[t]:[],route,
+      const visit=p.steps.length>1?forecastVisit(s,p.expected,step):undefined;
+      const course={visit,relation:'itinerary',command,terms:t?[t]:[],route,
         utility:1+strength,course:p,receipt:{...p.proof,source:p.source,previous:p.previous,
-          from:p.from??p.proof.start,to:step.to,scope:step.box,fixed:step.stable,into:step.into,ports:step.ports,sites:step.sites,
+          from:p.from??p.proof.start,to:step.to,scope:step.box,...visit&&{visit},fixed:step.stable,into:step.into,ports:step.ports,sites:step.sites,
           confirmed:p.confirmed,prior:prior&&{...prior},support:p.support}};
       this.offers.push(course);plans.push(course);
     }
@@ -87,7 +89,7 @@ export class Courses{
     }else if(p.live)project(p.live.predicate??'symbolProgress',plan.terms[0],true,
       p.live.rival??'another symbol is requested or the position fails to advance',p.live.test);
     else project('localEffect',plan.terms[0],true,
-      'the selected site stays put or another coordinate is changed',n=>effect(s,n,step));
+      'the selected site stays put or another coordinate is changed',n=>effect(s,n,step)&&checkVisit(n,p.expected,plan.visit,step)?.compatible!==false);
   }
   observe(s,n,c,credit,ref,plan,film){
     if(!this.offers.length&&!this.pool?.length)return;
@@ -109,8 +111,9 @@ export class Courses{
         continue;
       }
       const done=p.steps.length===1;
-      const confirmed=credit?(done||!!p.trial):(!done||!!p.trial)&&effect(s,n,step);
-      readings.push({law,selected,done,confirmed,ref});
+      const visit=!credit&&offer.visit?checkVisit(n,p.expected,offer.visit,step,true):undefined;
+      const confirmed=credit?(done||!!p.trial):(!done||!!p.trial)&&effect(s,n,step)&&visit?.compatible!==false;
+      readings.push({law,selected,done,confirmed,ref,...visit&&{visit}});
       if(!this.options.noCourseLearning&&(credit||!confirmed)){
         const h=this.experience.get(law)??{yes:0,no:0};
         if(credit&&confirmed)h.yes++;else h.no++;

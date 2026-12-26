@@ -1,0 +1,117 @@
+{
+  "code": "ZIPP",
+  "source": "b0383a5f677bb09a5315428d5ba4736cd341e526041dffaf8302dfd3cb049cda",
+  "review": "retrospective",
+  "opening": "Sur un pavage presque vide, un cadre fin entoure une marque pleine et une seconde enceinte semble attendre quelque chose. Des frontières sont plus épaisses à certains endroits. Une jauge à part pourrait témoigner de la longueur d’une construction ou d’une dépense.",
+  "proposal": "Faire de la marque pleine une origine et du cadre mobile une extrémité. Si le premier pas laisse une marque reliée à la précédente, comparer une simple traversée et une couverture. Tester une arrivée anticipée, une case neuve, le précédent et une case ancienne non voisine.",
+  "rival": "La sortie pourrait accepter tout trajet continu. Une trace peut être un obstacle irréversible ou un acquis permanent. Un ensemble des cases occupées et une position courante pourraient suffire. Un clic sur une case et la direction qui la vise pourraient partager toutes leurs conditions d’accès.",
+  "world": "Le chemin courant possède un ordre, une origine, une tête et des liens. Un mur retire une relation entre deux cases. Le but termine la construction et les sites nouveaux imposent des obligations. Le retour à un site antérieur peut éditer la construction existante. Il faut distinguer une direction, une désignation directe et un retrait du dernier pas.",
+  "simulation": "Dans le graphe résiduel, chaque lieu à visiter reçoit un prédécesseur et chaque départ conserve un successeur, sauf la fin. Propager les liens uniques. Écarter les cycles isolés, les poches inaccessibles et les chaînes qui consomment la sortie trop tôt. Explorer les bifurcations restantes. Prédire la nouvelle tête et attendre le crédit du passage final.",
+  "test": "Essayer depuis chaque préfixe tous les centres, les directions, le retrait et un témoin extérieur. Construire aussi deux traces de même longueur ayant même origine, tête et ensemble de cases. Cliquer un ancien site occupant des rangs différents et comparer chacune des observations aux préfixes réellement observés.",
+  "revision": "Les entrées prématurées sont refusées. Un clic sur une case ancienne restaure tout le préfixe jusqu’à cette case. La direction doit d’abord atteindre sa voisine. Sur quatre paires, la même désignation après deux parcours de même ensemble conserve des longueurs différentes. L’admission du prochain pas ne garantit pas une continuation complète.",
+  "principle": "Avant de comprimer une histoire en ensemble, chercher deux histoires qui auraient la même représentation et des réactions différentes. Pour prolonger une construction, protéger les liaisons dont dépendent les obligations encore sans solution.",
+  "transfer": "Applicable à un dessin continu, à l’édition d’une pile ou à l’ordonnancement de tâches à passage unique. Le raisonnement sur prédécesseurs et successeurs exige un seul passage. Si les retours laissent des acquis stables, séparer la position de ces acquis et renoncer à cette contrainte.",
+  "limit": "Les liens forcés sont nécessaires sous l’hypothèse de couverture simple. Ils ne prouvent pas à eux seuls la faisabilité. Une animation de refus peut différer malgré un même état public après stabilisation. Une répétition imposée ou un embranchement autorisé changeraient les équations.",
+  "recovery": "Tronquer au dernier choix encore compatible avec une continuation, si ce retour a déjà été éprouvé. Sinon tester le retrait d’un pas ou une annulation vérifiée. Réserver la reconstruction au cas où la structure restaurée diffère du préfixe attendu.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C09",
+    "C10",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "mesh",
+    "itinerary",
+    "visits",
+    "continuations",
+    "itinerary-feedback",
+    "courses"
+  ],
+  "oracle": {
+    "file": "ZIPP/ZIPP_description_raisonnement.md",
+    "sha256": "68364ce059f3cc21fcc48a1dd17467430c197c2ce5ca4707ae28a3fa33bb07c8",
+    "lines": [
+      [
+        58,
+        79
+      ],
+      [
+        94,
+        109
+      ],
+      [
+        131,
+        159
+      ],
+      [
+        386,
+        404
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description distingue la légalité d’une prolongation de la possibilité de finir, et détaille les gardes différentes des canaux de retour. Elle motive la recherche d’histoires équivalentes en apparence. Les continuations et les paires sont construites directement sur le graphe détecté."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Deux premières directions sont offertes, la sortie n’est pas la seule obligation.",
+      "experiment": "Comparer le mouvement du cadre sur les deux branches et le degré des cases restant à desservir.",
+      "implication": "Le premier pas vers le bas est admis. La suite manque de successeur. Le pas vers la droite laisse un chemin complet en huit ajouts."
+    },
+    {
+      "level": 2,
+      "step": 1,
+      "situation": "Le départ n’est plus du même côté et la cible change de coin.",
+      "experiment": "Mettre en concurrence la sortie par le haut et le détour vers la droite.",
+      "implication": "Le second départ impose une arrivée trop tôt. La géométrie du premier tracé n’est pas une recette."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Deux visites des mêmes onze cases se terminent sur la même tête.",
+      "experiment": "Rejouer ces chemins dans des ordres différents puis désigner le site qui est deuxième dans le premier et dixième dans le second.",
+      "implication": "Le même clic laisse deux ou dix cases. Le pilote doit préserver le rang des visites pour prévoir une correction."
+    },
+    {
+      "level": 4,
+      "step": 1,
+      "situation": "Le départ intérieur admet plusieurs prolongations et une ancienne case peut être loin de la tête.",
+      "experiment": "Provoquer une rétraction commune après deux chemins sur douze sites et comparer le résultat aux préfixes propres à chacun.",
+      "implication": "Les longueurs trois et onze sont restaurées exactement. La relation pertinente est l’antériorité dans le chemin."
+    },
+    {
+      "level": 5,
+      "step": 1,
+      "situation": "Trois premiers pas ne provoquent aucune contradiction immédiate dans les équations de voisinage.",
+      "experiment": "Prolonger chaque branche en vérifiant les raccords et la disponibilité d’une sortie finale.",
+      "implication": "La continuation complète trouvée part à droite. La propagation réduit la recherche de 199 à 50 développements, elle ne suffit pas seule."
+    },
+    {
+      "level": 6,
+      "step": 1,
+      "situation": "Une tête intérieure peut partir vers le bas ou la gauche.",
+      "experiment": "Confirmer les deux déplacements, puis rechercher l’effet des liens imposés sur le moment où l’arrivée sera consommée.",
+      "implication": "La branche du bas termine une chaîne trop tôt. Le parcours qui commence à gauche conserve la sortie pour le vingt-quatrième ajout."
+    }
+  ]
+}

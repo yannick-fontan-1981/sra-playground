@@ -1,0 +1,117 @@
+{
+  "code": "AMZE",
+  "source": "ecc533ce48b68bd2716050e45ac6b7449e8df445d69e62c85d36650e950ca679",
+  "review": "retrospective",
+  "opening": "Un seul cadre épais contient un signe directionnel qui se distingue des autres. Des glyphes d’une autre encre s’alignent à partir de lui. Une enceinte vide coupe la régularité du pavage. Deux suites séparées de marques pourraient décompter des horizons différents.",
+  "proposal": "Lire le cadre comme position, le glyphe comme direction de départ et l’encre commune comme ensemble d’arrivées offertes. Une exception de forme suggère un but. Comparer plusieurs distances sur le même rayon, puis rechercher quels départs donnent accès au but.",
+  "rival": "Un signe pourrait indiquer la direction depuis laquelle entrer, une direction globale, un pas de taille fixe ou un glissement à la dernière case. L’alignement coloré pourrait être permanent. Un refus sans déplacement pourrait être gratuit.",
+  "world": "Distinguer le support fixe, l’orientation portée par chaque support, le foyer actuel et les accès qui changent avec lui. Coûter un geste par commande si le compteur le confirme. Conserver la relation orientée même quand sa mise en évidence disparaît. La distance en pixels du but ne mesure pas cet effort.",
+  "simulation": "Inverser les arcs déduits des directions. À partir de l’arrivée, assigner un coût minimal à chaque prédécesseur et compter les suites de ce coût. Pour chaque choix depuis le foyer, comparer un geste plus le coût du nouveau foyer. Prévoir le déplacement du cadre, le nouvel ensemble des possibilités et la consommation distincte de la barre.",
+  "test": "Depuis chaque état retenu, cliquer chaque centre et un point extérieur. Comparer le déplacement à des distances différentes, les offres suivant le saut et les marques dépensées même si le cadre ne se déplace pas. Contrôler que l’entrée reconnue dans l’enceinte crédite réellement le niveau.",
+  "revision": "Des clics consomment la réserve sans déplacer le foyer. Les sauts longs ne coûtent pas davantage que les courts. Dans ces six cartes, il existe une seule suite minimale de cases par niveau. La limite de coût devient décisive sur la dernière. Les suites non minimales ne sont pas toutes perdantes.",
+  "principle": "Remonter des effets voulus aux états qui les rendent possibles. Payer les actions dans l’unité de la ressource observée, y compris les refus. Préserver le choix de la distance tant que les observations n’imposent ni l’arrêt immédiat ni l’arrêt maximal.",
+  "transfer": "S’applique aussi à un passage de relais, un réseau de transport ou des changements d’état commandés par le support de départ. Distinguer une permission locale sur une ligne d’un obstacle qui couperait cette ligne et un accès direct d’une obligation de couverture.",
+  "limit": "Le calcul exige des arcs stables pendant le trajet et des coûts unitaires. Si une action transforme les supports, change les permissions ailleurs ou consomme une quantité variable, il faut intégrer cet état avant de réutiliser les distances. Le point extérieur et les centres ne recouvrent pas tous les pixels possibles.",
+  "recovery": "Comparer les deux effets après un refus. Annuler si le budget a changé, puis vérifier aussi sa restauration. Quand le coût minimal dépasse la réserve restante, reconstruire depuis le dernier état viable ou réinitialiser en gardant les relations de saut confirmées.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C05",
+    "C09",
+    "C11",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C24",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "mesh",
+    "itinerary",
+    "visits",
+    "continuations",
+    "itinerary-feedback",
+    "courses"
+  ],
+  "oracle": {
+    "file": "AMZE/AMZE_description_raisonnement.md",
+    "sha256": "ebc69ab285b1c2f519781e42fdd6b08c54e53c6630c9d91ef25e0214f4d907b7",
+    "lines": [
+      [
+        41,
+        52
+      ],
+      [
+        68,
+        80
+      ],
+      [
+        110,
+        124
+      ],
+      [
+        135,
+        148
+      ],
+      [
+        397,
+        416
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "L’oracle propose de chercher les prédécesseurs de l’arrivée, d’autoriser plusieurs portées, de mesurer le coût des refus et de séparer le minimum de sa marge. La lecture des repères, les arcs, les longueurs et les comparaisons sont recalculés sur les observations publiques."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Deux sauts apparaissent dans la direction du foyer.",
+      "experiment": "Essayer chacun depuis l’origine et vérifier où se redessine l’alignement.",
+      "implication": "Le premier met le but à trois gestes du départ. Le saut plus long en demande quatre."
+    },
+    {
+      "level": 2,
+      "step": 1,
+      "situation": "Le premier rayon offre trois cases.",
+      "experiment": "Comparer pour chaque distance le premier déplacement et le coût du suffixe.",
+      "implication": "La distance intermédiaire donne quatre gestes. Les deux extrêmes en demandent cinq."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Le départ change de côté. Le but se trouve dans une autre direction que la plupart des offres.",
+      "experiment": "Comparer les trois accès vers le haut avec les prédécesseurs de la cible.",
+      "implication": "Le voisin impose sept gestes, le deuxième choix cinq, le plus loin six. L’encre de permission suit le foyer."
+    },
+    {
+      "level": 4,
+      "step": 1,
+      "situation": "Quatre destinations partagent une même direction.",
+      "experiment": "Essayer un centre hors du rayon et les quatre centres du rayon depuis la même image.",
+      "implication": "Le refus coûte sans traduire le cadre. Le troisième centre permet six commandes, contre huit, huit et sept pour les autres."
+    },
+    {
+      "level": 5,
+      "step": 1,
+      "situation": "La position initiale donne un accès long sans viser directement l’arrivée.",
+      "experiment": "Contraster l’avance maximale et celle qui rend possible la suite en sept gestes.",
+      "implication": "La troisième portée conserve une économie d’un geste sur le saut maximal et de deux sur les sauts courts."
+    },
+    {
+      "level": 6,
+      "step": 1,
+      "situation": "La carte impose neuf gestes au minimum pour dix marques de réserve.",
+      "experiment": "Tester les cinq accès depuis la même origine et comparer les réserves aux coûts restants.",
+      "implication": "Les coûts totaux sont dix, neuf, dix, onze et dix. Le quatrième est admis localement et déjà trop cher pour atteindre le but."
+    }
+  ]
+}
