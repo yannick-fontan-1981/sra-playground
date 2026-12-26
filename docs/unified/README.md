@@ -6196,3 +6196,18 @@ Contraste décidé à partir de U146s avant nouvelle évaluation. Les 39 parcour
 `scripts/unified/self-teaching.mjs <banque.gz> --learn <dossier-public>` reconstruit les observations publiques des victoires et réapprend quatre types de principes (occupation, relations de contact, conditions collectives, syntaxe des actions). Il doit d'abord reproduire à l'identique les quatre leçons de référence. Comparaison à canaux égaux avec les 50 démonstrations, 12 démonstrations et 27 réussites, les 39 réussites seules, puis les 50 et 27 réunies. Deux essais supplémentaires conservent tous les autres paramètres appris des 50 et modifient uniquement ces quatre canaux. L'élève reste identique dans les six bras. La sélection des succès peut hériter de biais du moteur initial. Elle ne prouve pas à elle seule l'acquisition d'une loi nouvelle.
 
 Exécution par bras avec `<racine>/<bras> <codes> <banque.gz> <bras>`, puis `<racine> --report <banque.gz> <résultats.gz>`. Vérification indépendante par `<résultats.gz> --check <dossier-public>`. Ces témoins séparés ne modifient ni les 50 professeurs historiques ni le compte des gains confirmés hors professeurs.
+
+### U147x · Reprendre les 27 succès comme enseignants, témoin avant HID
+
+Les [six essais appariés](evidence/U147x-teachers.json.gz) utilisent le pilote de [7ce438b32](https://github.com/yannick-fontan-1981/sra-playground/commit/7ce438b32315f94abec6032421efb501fe8c6ec5). Les 6 425 gestes des 39 sources autonomes puis les 210 parties de test ont été vérifiés en rejeu natif. Pour ces 35 jeux sans parenté recensée avec les sources, les 27 nouveaux parcours ne changent **aucun geste** relativement au témoin correspondant.
+
+| Enseignement | Jeux / 35 | Niveaux / 216 | Gestes | CPU pilote (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Quatre canaux, 50 démonstrations | 0 | 6 | 1 856 | 252 |
+| Quatre canaux, 12 démonstrations et 27 succès | 0 | 6 | 1 856 | 249 |
+| Quatre canaux, 39 succès autonomes | 0 | 6 | 1 856 | 245 |
+| Quatre canaux, 50 démonstrations et 27 succès | 0 | 6 | 1 856 | 246 |
+| Banque intégrale des 50 | 0 | 6 | 1 855 | 260 |
+| Banque intégrale avec les quatre canaux enrichis | 0 | 6 | 1 855 | 256 |
+
+Les deux séries obtiennent chacune six niveaux, répartis différemment (GORI, ONDE, POLA, RECR contre DICO, ONDE, SELE, SNAR). Le premier témoin est la banque identique pour tous les destinataires, ce qui diffère du retrait par groupe U146s. Les quatre statistiques transférées changent sans produire de progrès comportemental. Cette expérience ne couvre pas la distillation sémantique HID. La reprise suivante doit formuler les hypothèses, leurs rivales, leurs prédictions et leurs limites à partir des descriptions disponibles et d'expériences indépendantes, puis en vérifier la mise en commun.
