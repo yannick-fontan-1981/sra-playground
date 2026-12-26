@@ -107,3 +107,44 @@ export function contest(board,paths,stacks,reply=1,{depth=7,budget=125000}={}){
   return {site,score:final.score,depth:final.depth,expanded,
     ready:at[site].some(v=>us[v]===rank[v]-1),prevents:at[site].some(v=>them[v]===rank[v]-1)};
 }
+
+// Distinguish a continuation that happened to be available from one
+// that survives every admissible reply. A reply can close a line and
+// simultaneously provide the support for another position.
+export function continuations(board,paths,stacks,site,reply=1){
+  const cells=board.slice();
+  const free=()=>stacks.map(t=>t.find(i=>!cells[i])).filter(v=>v!=null);
+  if(!free().includes(site)||reply!==1)return;
+  const closes=(p,who)=>paths.some(t=>t.includes(p)&&t.every(v=>v===p||cells[v]===who));
+  cells[site]=1;
+  if(closes(site,1))return {site,immediate:true,forced:true,replies:[]};
+  const options=free();
+  const before=options.filter(i=>closes(i,1));
+  const replies=options.map(i=>{
+    cells[i]=-1;
+    const defeated=closes(i,-1);
+    const next=defeated?[]:free().filter(q=>closes(q,1));
+    cells[i]=0;
+    return {i,defeated,next,enabled:next.filter(q=>!before.includes(q))};
+  });
+  const forced=replies.length>0&&replies.every(r=>r.next.length>0);
+  return {site,immediate:false,before,forced,replies};
+}
+
+// Under a search cutoff, a fully checked short continuation is
+// preferable to the heuristic nominal score. Never promote a line
+// that requires a cooperative response.
+export function defend(choice,board,paths,stacks,reply){
+  const follow=continuations(board,paths,stacks,choice.site,reply);
+  if(!follow||follow.forced||choice.depth>=2)return {...choice,follow};
+  for(const stack of stacks){
+    const site=stack.find(i=>!board[i]);
+    if(site==null||site===choice.site)continue;
+    const proof=continuations(board,paths,stacks,site,reply);
+    if(!proof.forced)continue;
+    const prevents=paths.some(t=>t.includes(site)&&t.every(v=>v===site||board[v]===-1));
+    return {...choice,site,prevents,ready:proof.immediate,follow:proof,
+      score:1e8+Number(proof.immediate),depth:proof.immediate?1:2,displaced:choice.site};
+  }
+  return {...choice,follow};
+}

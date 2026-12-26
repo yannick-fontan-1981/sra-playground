@@ -3,7 +3,7 @@
 // prolonging its observed differences while keeping the same orbit.
 import {unit,by} from './scene.mjs';
 import {trellises} from './trellis.mjs';
-import {ground,opportunities,contest} from './contests.mjs';
+import {ground,opportunities,contest,defend} from './contests.mjs';
 
 const common=values=>[...by(values,v=>v)].sort(([,a],[,b])=>b.length-a.length)[0];
 function letter(word,base){
@@ -64,8 +64,9 @@ export class Occupation{
     const alternatives=[];
     for(const [j,t] of terms.entries()){
       if(this.satisfied.has(t.id)||complete(boards[j],paths))continue;
-      const q=contest(boards[j],paths,stacks,rule.reply,this.options);
-      if(!q)continue;
+      const trial=contest(boards[j],paths,stacks,rule.reply,this.options);
+      if(!trial)continue;
+      const q=defend(trial,boards[j],paths,stacks,rule.reply);
       alternatives.push({q,g:t,board:boards[j],base:sets[j].base,self});
       if(q.ready)break;
     }
@@ -85,13 +86,17 @@ export class Occupation{
     const board=items.map(v=>!v?0:v===self?1:-1);
     const changes=board.flatMap((v,i)=>i!==p.cell.i&&v!==p.board[i]?[i]:[]);
     const response=changes.every(i=>!p.board[i]&&board[i]===-1);
-    return {placed:board[p.cell.i]===1,response,others:changes.length};
+    const reply=response&&changes.length===1?changes[0]:undefined;
+    const witness=p.proof.follow?.replies.find(t=>t.i===reply);
+    return {placed:board[p.cell.i]===1,response,others:changes.length,reply,
+      enabled:witness?.enabled,continuation:witness?.next};
   }
   observe(p,n,credit){
     const observed=this.effect(p,n);
     const {ready}=p.proof;
     const local=observed?.placed&&observed.response&&observed.others===(ready?0:p.rule.reply);
-    const ok=p.terminal?credit:!credit&&local;
+    const matches=!p.proof.follow||ready||!!observed?.continuation;
+    const ok=p.terminal?credit:!credit&&local&&matches;
     if(ok)this.known=p.proposal;
     if(ready&&ok)this.satisfied.add(p.g.id);
     if(!ok)this.failed=true;

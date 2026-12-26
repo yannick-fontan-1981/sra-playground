@@ -1,0 +1,137 @@
+{
+  "code": "CONN",
+  "source": "29f8a460af4b217a76d52aa4182daafbfacbd8f0f0134e5864923864b2794c0e",
+  "review": "retrospective",
+  "opening": "Quatre supports répétitifs contiennent chacun trois marques du même acteur alignées selon des orientations différentes. Les marques des deux camps reposent sur un bord ou sur une autre marque.",
+  "proposal": "Le placement prolonge une relation apprise ailleurs. Puisqu’une série de trois existe dès l’ouverture sans clôture, tester son prolongement à quatre et contrôler chaque acquisition locale. Sur le plateau vide suivant, construire un état où chaque riposte légale laisse une pose gagnante, en incluant les appuis créés par la riposte elle-même.",
+  "rival": "Il suffirait de toucher une case vide d’une ligne utile. La réponse automatique pourrait être du bruit. Une menace unique serait toujours défendable et deux lignes inachevées suffiraient toujours à assurer la victoire.",
+  "world": "Un emplacement possède une position, un propriétaire éventuel, une accessibilité actuelle et un effet d’appui sur une autre position. Le clic désigne une pile. La pose et la réponse peuvent se succéder dans le même geste. Distinguer la validation de chaque exemple de la victoire globale et reconstruire une cible future quand plus aucun exemple n’est visible.",
+  "simulation": "Projeter la première place accessible de chaque pile. Arrêter sur une victoire immédiate. Sinon examiner chaque réponse légale, éliminer toute branche qui donne d’abord la victoire au rival et rechercher une suite gagnante après chaque autre réponse. Un même support peut retirer une option et en faire apparaître une au-dessus.",
+  "test": "Comparer deux hauteurs du même axe pour chaque commande possible. Vérifier la persistance sur les petits exemples et l’alternance sur le grand support. Soumettre aussi les alternatives que le pilote n’a pas choisies, notamment celle où une seule menace visible résiste à la défense.",
+  "revision": "Sur le deuxième plateau la réussite dépend d’une omission du rival. Les quatre plateaux suivants admettent, sur le parcours effectivement choisi, une décision dont chacune des sept réponses laisse gagner. Cinq autres situations expérimentées ont une seule menace immédiatement visible et restent pourtant forcées. Le témoin du professeur et la stratégie du pilote peuvent donc différer.",
+  "principle": "Pour garantir une intention, demander si chaque réponse adverse encore possible conserve au moins une suite réalisable, éventuellement différente selon cette réponse. Réévaluer les préconditions après la riposte. Le rival peut assurer lui-même une précondition nécessaire au succès.",
+  "transfer": "Une réaction automatique peut fermer une voie et ouvrir un autre passage, servir d’appui, épuiser une ressource ou rendre possible une permutation. Construire les réponses compatibles avec la situation et distinguer une occasion observée d’un résultat robuste à toutes ces réponses.",
+  "limit": "Le certificat porte sur une réponse puis une reprise sous les hypothèses d’empilement et d’alternance. Les essais natifs vérifient les réponses effectivement reçues. Les autres réponses sont des simulations. Un rival qui joue deux fois ou enlève une pièce oblige à changer le modèle.",
+  "recovery": "En cas d’échec, examiner l’état précédant l’éventuel effacement. Une tentative refusée localement, une manche perdue et un retour volontaire sont distincts. L’annulation d’une branche d’étude reste conditionnée au retour de l’image, du menu et du crédit attendus.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C06",
+    "C07",
+    "C09",
+    "C10",
+    "C13",
+    "C14",
+    "C15",
+    "C17",
+    "C18",
+    "C20",
+    "C21",
+    "C22",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "constellations",
+    "occupation",
+    "contests",
+    "trellis"
+  ],
+  "oracle": {
+    "file": "CONN/CONN_description_raisonnement.md",
+    "sha256": "2b265f1a73d0ab6dd8be4ffd1e31b2076d0e2462d0f6041551306f4fa727d20b",
+    "lines": [
+      [
+        21,
+        35
+      ],
+      [
+        51,
+        65
+      ],
+      [
+        86,
+        90
+      ],
+      [
+        105,
+        109
+      ],
+      [
+        124,
+        128
+      ],
+      [
+        148,
+        152
+      ],
+      [
+        172,
+        176
+      ],
+      [
+        196,
+        207
+      ],
+      [
+        220,
+        236
+      ],
+      [
+        252,
+        263
+      ],
+      [
+        274,
+        280
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "Le professeur distingue l’adresse cliquée de l’arrivée sous gravité et montre comment une défense peut fournir l’étage du gain. Il relève une opportunité au quatrième niveau. Le pilote suit un autre parcours et y établit une fourchette garantie. La comparaison doit porter sur les états atteints."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Une verticale de trois jetons existe déjà. Les trois autres exemples répètent cette structure sous d’autres orientations.",
+      "experiment": "Choisir l’axe de la quatrième place. Opposer deux hauteurs sur cet axe et les six autres axes de la même grille.",
+      "implication": "La pose persiste et son effet reste local. Trois autres prolongements sont nécessaires. Les vingt-quatre autres essais sur les quatre grilles ne laissent aucun changement stable."
+    },
+    {
+      "level": 2,
+      "step": 5,
+      "situation": "Trois jetons du pilote occupent maintenant la troisième colonne. Le sommet suivant est accessible au rival.",
+      "experiment": "Énumérer les sept ripostes. La pose du rival sur ce sommet interdirait la victoire immédiate. Regarder où il pose réellement.",
+      "implication": "Le rival choisit le deuxième étage de la deuxième colonne. La verticale gagne. Six ripostes sur sept laissaient cette possibilité."
+    },
+    {
+      "level": 3,
+      "step": 8,
+      "situation": "Après le blocage de deux verticales, les supports du troisième étage permettent un alignement transversal.",
+      "experiment": "Comparer la sixième colonne retenue à la septième. Dans la branche alternative, le rival bloque à la sixième colonne et permet de rejouer sur le jeton qu’il vient de poser.",
+      "implication": "Les deux préparations résistent à toutes les ripostes. L’une montre deux menaces immédiates. L’autre ne montre qu’une menace et la défense crée l’appui pour gagner en diagonale."
+    },
+    {
+      "level": 4,
+      "step": 3,
+      "situation": "Deux jetons centraux du pilote occupent la rangée basse et ses extrémités sont libres.",
+      "experiment": "Poser au sol dans la troisième colonne. Énumérer les réponses avant de tenir la victoire pour certaine.",
+      "implication": "La deuxième et la sixième colonnes donnent deux terminaisons distinctes. Le rival bloque la deuxième. Le gain à droite est garanti par la construction sur ce parcours."
+    },
+    {
+      "level": 5,
+      "step": 8,
+      "situation": "Les réponses précédentes ont fourni des appuis pour trois positions contiguës du troisième étage.",
+      "experiment": "Jouer dans la cinquième colonne et chercher une riposte qui ferme simultanément les deuxième et sixième colonnes ou gagne avant la reprise.",
+      "implication": "Aucune des sept réponses ne le peut. Le rival ferme à droite et la reprise à gauche fait franchir le niveau."
+    },
+    {
+      "level": 6,
+      "step": 8,
+      "situation": "Le premier retour adverse a changé de côté. Le pilote n’a pas reproduit les premiers gestes du niveau précédent.",
+      "experiment": "Recalculer les appuis et jouer la troisième colonne. Contrôler de nouveau chaque défense et le côté encore disponible après la réponse réelle.",
+      "implication": "La même garantie vaut dans ce nouvel état. Le rival ferme cette fois à gauche et le pilote termine à droite. La décision finale dépend du plateau observé."
+    }
+  ]
+}
