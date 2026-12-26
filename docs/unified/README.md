@@ -5413,3 +5413,22 @@ for (const mentor of mentors) {
   console.log(mentor.code,events.length,menus,openings,clicks,matches,first,trials);
 }
 ```
+
+### U123e · Deux familles de leçons suffisent-elles pour les sept victoires ?
+
+[Huit conditions sur les sept gagnants de U121e](evidence/U123x-results.json.gz). Les 56 parties et leurs 5 060 commandes ont été rejouées à `caf3706df`. La liste des gagnants et le choix des deux familles sont issus des essais précédents. L'estimation des rôles (U61) et celle des destinations associées à un franchissement (U116) sont conservées ou neutralisées séparément. Le troisième facteur est l'ensemble des 22 autres familles. La perception, les simulateurs, les apprentissages en cours de partie et les budgets restent en place dans toutes les conditions.
+
+| Leçons conservées | Jeux / niveaux | SKBN sur 6 | SS02 sur 8 | Gestes | Annulations / retours au départ | Processeur (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| Aucune | 5 / 31 | 0 | 1 | 514 | 5 / 1 | 84,001 |
+| Rôles | 6 / 37 | 6 | 1 | 471 | 7 / 1 | 89,607 |
+| Destinations | 6 / 38 | 0 | 8 | 905 | 5 / 1 | 137,546 |
+| Rôles et destinations | 7 / 44 | 6 | 8 | 862 | 7 / 1 | 140,951 |
+| Les 22 autres | 5 / 31 | 0 | 1 | 355 | 4 / 1 | 67,404 |
+| Toutes sauf destinations | 6 / 37 | 6 | 1 | 408 | 7 / 1 | 75,358 |
+| Toutes sauf rôles | 6 / 38 | 0 | 8 | 746 | 4 / 1 | 132,064 |
+| Toutes les 24 | 7 / 44 | 6 | 8 | 799 | 7 / 1 | 142,893 |
+
+**Attribution des deux victoires.** Sur SKBN, les quatre conditions avec les rôles reproduisent la même trajectoire de 114 gestes. Les quatre autres restent au premier niveau. Sur SS02, conserver l'estimation de destination fait passer de un à huit niveaux, avec ou sans les deux autres facteurs. L'interaction rôles × destinations sur les victoires et les niveaux est nulle. Les deux contributions sont indépendantes dans ce plan d'expérience. La première ouverture commune constitue le point de comparaison. Les treize niveaux d'écart n'offrent pas treize départs indépendants.
+
+**Victoires conservées.** DNOI, SERI et SYME reproduisent les mêmes trajectoires dans les huit conditions. RLAI et RSRV aboutissent toujours avec des coûts variables. Les 22 autres leçons ajoutées à la paire font passer RLAI de 52 à 29 gestes et RSRV de 84 à 44. Les 63 gestes économisés se concentrent sur ces deux parties. Garder seulement les deux familles ne démontre ni leur minimalité parmi toutes les combinaisons ni l'inutilité des autres leçons en dehors de ces sept jeux.
