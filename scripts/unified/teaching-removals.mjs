@@ -44,7 +44,7 @@ function baseline(name){
   const choices=[];
   for(let i=name.indexOf('at');i>=0;i=name.indexOf('at',i+1)){
     const epoch=name.slice('factoredneutral'.length,i),pilot='factored'+name.slice(i+2);
-    if(/^(all|early|recent|means|only[a-z]+|except[a-z]+)$/.test(epoch)&&edition(pilot).orientGoals)
+    if(/^(all|early|recent|means|only[a-z]+|except[a-z]+|omit[a-z]+)$/.test(epoch)&&edition(pilot).orientGoals)
       choices.push({epoch,pilot});
   }
   assert(choices.length<=1,'Ambiguous removal');
@@ -70,7 +70,22 @@ export function studentPolicy(policy){
   return q?policy.replace(clean(policy),q.pilot??'factoredtransaction'):policy;
 }
 function empty(){return {belief:.5,yes:0,no:0}}
+// Block a learned operator in the packet, keeping the same runtime,
+// all model-building facilities and every other family's evidence.
+function exclude(given,names){
+  const allowed=['relative','cohort','transverse','occupy','syntax'];
+  assert(Array.isArray(given.inferences));
+  assert.deepEqual(names,[...new Set(names)].sort(),'Use distinct operations in alphabetical order');
+  assert(names.every(x=>allowed.includes(x)),'Unknown learned operation');
+  assert(!names.includes('relative')||!names.includes('transverse'),'Overlapping interventions');
+  const inferences=given.inferences.filter(t=>!names.includes(t.op)).map(t=>{
+    if(t.op!=='relative'||!names.includes('transverse'))return t;
+    return {...t,contacts:t.contacts.filter(x=>!x.from[1])};
+  });
+  return [{...given,inferences}];
+}
 function neutralized(packet,{epoch,pilot}){
+  if(epoch.startsWith('omit'))return exclude(packet[0],epoch.slice(4).split('plus'));
   const subset=/^(only|except)([a-z]+)$/.exec(epoch);
   assert(subset||['all','recent','early','means'].includes(epoch));
   const [given]=packet;

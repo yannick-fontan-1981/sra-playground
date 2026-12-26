@@ -101,7 +101,7 @@ export function rankRoutes(g,start,options={}){
   const cover=remote.flatMap(t=>t.plates);
   const orient=s=>{
     const objects=s.crates.concat(s.threats,s.mirrors);
-    const open=cover.filter(t=>!objects.includes(t));
+    const open=cover.filter(t=>!objects.includes(t)&&!s.covered?.includes(t));
     const targets=open.length?open:g.sites;
     let score=open.length*(g.w+g.h)+min(targets,t=>min(s.agents,j=>measure(span(t),j)))*2;
     for(const t of open)score+=min(objects,i=>cover.includes(i)?Infinity:measure(span(t),i),g.w+g.h)*.6;
@@ -124,7 +124,7 @@ export function rankRoutes(g,start,options={}){
   };
   return {toward,ranked,cut,formation,chains,orient,remote};
 }
-export function route(g,s,rules,left,{limit=50000,avoid,order,factor=1.5,menu=[1,2,3,4]}={}){
+export function route(g,s,rules,left,{limit=50000,avoid,order,factor=1.5,investigate=false,menu=[1,2,3,4]}={}){
   const weights=rankRoutes(g,s);
   const controls=menu.filter(k=>k>=1&&k<=5);
   if(menu.includes(6))for(const [i] of s.agents.entries())controls.push(-1-i);
@@ -133,8 +133,11 @@ export function route(g,s,rules,left,{limit=50000,avoid,order,factor=1.5,menu=[1
     if(result)return {state:result};
   }}));
   let done=false;
-  const goal={holds:t=>wins(g,t)&&(done=true),worth:()=>0,charge:v=>v};
-  const estimate=order?order(weights):weights.chains.length?weights.formation:rules.some(t=>t.permute)?weights.orient:t=>weights.ranked(t)*factor;
+  const latent=investigate?weights.remote.filter(c=>c.plates.length&&c.linked.some(t=>!t.reversed&&closed(s,t))):[];
+  const engages=t=>latent.length&&latent.every(c=>c.plates.every(i=>t.crates.includes(i)||
+    t.mirrors.includes(i)||t.threats.includes(i)||t.covered?.includes(i)));
+  const goal={holds:t=>(wins(g,t)||engages(t))&&(done=true),worth:()=>0,charge:v=>v};
+  const estimate=order?order(weights):weights.chains.length?weights.formation:(latent.length||rules.some(t=>t.permute||t.area&&weights.remote.length))?weights.orient:t=>weights.ranked(t)*factor;
   const result=alternatives(s,ops,[goal],{identify,remaining:left,limit,estimate,
     complete:()=>done,avoid:op=>avoid?.has(op.command)});
   return {expanded:result.expanded,cut:result.cut,path:result.paths[0]?.path};

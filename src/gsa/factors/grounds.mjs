@@ -104,5 +104,5 @@ export function skeleton(view,knowledge,menu,known={}){
     const pieces=unclaimed.filter(t=>t.rim===known.cargo&&t.enclosed||t.ends.every(c=>c===known.cargo)&&t.corner===signal);
     options.unshift({ink:known.cargo,pieces,score:1,proof:[]});
   }
-  return {m,range,cells,bodies,tones,tips,dock,unclaimed,inputs,signal,pressure,options,floor,view};
+  return {m,range,border:known.border,cells,bodies,tones,tips,dock,unclaimed,inputs,signal,pressure,options,floor,view};
 }

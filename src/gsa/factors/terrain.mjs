@@ -16,7 +16,7 @@ export function terrain(frame){
   const {cells,m,options,floor,dock,tones,bodies,inputs,signal,pressure,range}=frame;
   const count=cells.length,w=cells.filter(t=>!t.p[1]).length,h=count/w;
   const edges=cells.filter(t=>t.flat&&(!t.p[0]||!t.p[1]||t.p[0]===w-1||t.p[1]===h-1));
-  const border=common(edges.map(t=>t.center));
+  const border=cells.some(t=>t.flat&&t.center===frame.border)?frame.border:common(edges.map(t=>t.center));
   const floorMarks=options[0],ink=floorMarks?.ink,pieces=floorMarks?.pieces??[];
   const sites=dock.sites.map(t=>t.i);
   const switches=new Map(),gates=[],obstacles=[],reflectors=[],alternatives=[];
@@ -28,6 +28,8 @@ export function terrain(frame){
   const taken=new Set([...pieces,...bodies]);
   for(const t of taken)if(t.corner===signal)engage(t,t.vertices.find(c=>c!==signal)??signal);
   const signatures=new Set(switches.keys());
+  for(const t of pressure)if(consistent(t.ends)&&t.vertices.some(v=>v!==signal))
+    signatures.add(t.vertices.find(v=>v!==signal));
   const openings=new Set();
   const top=t=>t.vertices.find(c=>c!==t.corner);
   const plain=new Uint8Array(count),wall=new Uint8Array(count),water=new Uint8Array(count);
@@ -47,7 +49,8 @@ export function terrain(frame){
     if(taken.has(t)||inputs.includes(t))continue;
     const incline=panel(t);
     if(incline){
-      reflectors.push({i,incline});
+      const directions=t.ends.flatMap((v,j)=>v===floor||v===signal?[j+1]:[]);
+      reflectors.push({i,incline,directions:directions.length===2?directions:undefined});
       continue;
     }
     const barrier=pressure.includes(t)||t.corner===dock.hue&&t.center!==floor;
@@ -61,14 +64,16 @@ export function terrain(frame){
       const missing=band.indexOf(false);
       const dir=missing>=0&&band.filter(Boolean).length===band.length-1?
         (missing%2?missing:missing+2):0;
-      const open=t.center===floor;
+      const layered=!!dir&&t.center===key&&key!==signal;
+      const open=t.center===floor||layered;
+      if(layered)engage(t,key);
       const submerged=consistent(t.ends)&&t.center!==floor&&!t.enclosed&&
         cells.some(q=>q.flat&&q.center===votes&&water[q.i]);
       const moving=signatures.has(t.center)&&consistent(t.ends)&&(!t.enclosed||!t.corners);
       if(moving&&signatures.has(top(t)))engage(t,top(t));
       const danger=top(t)!=null&&consistent(t.ends)&&t.center!==floor&&!moving;
       if(danger){engage(t,top(t));obstacles.push(t);continue}
-      gates.push({i,key,dir,open,submerged});
+      gates.push({i,key,dir,open,submerged,layered});
       if(open)openings.add(i);
       continue;
     }
@@ -78,6 +83,10 @@ export function terrain(frame){
       else obstacles.push(t);
       continue;
     }
+    // A thin projection can leave one sample of the underlying
+    // material visible in the centre or in the corners.
+    const under=t.enclosed?t.center:t.corners&&t.axial===t.ends.length?t.rim:undefined;
+    if(under!==floor&&under!==border&&cells.some(q=>q.flat&&q.center===under))water[i]=1;
     alternatives.push(t);
   }
   const agents=bodies.map(t=>t.i);
@@ -88,6 +97,6 @@ export function terrain(frame){
     conditions.push({hue,plates,linked});
   }
   const base={agents,turn:0,crates,mirrors:reflectors.map(t=>t.i),threats:obstacles.map(t=>t.i),bridges:[]};
-  return {m,cells,floor,ink,signal,goal:dock.hue,sites,tones,plain,wall,water,openings,
+  return {m,cells,border,floor,ink,signal,goal:dock.hue,sites,tones,plain,wall,water,openings,
     w,h,step,count,conditions,reflectors,gates,alternatives,base,range,frame};
 }

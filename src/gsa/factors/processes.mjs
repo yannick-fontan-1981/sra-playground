@@ -7,7 +7,7 @@ import {applies} from './cohorts.mjs';
 const groups=['agents','crates','mirrors','threats'];
 const reverse=[0,2,1,4,3];
 const occupied=(s,i)=>s.crates.includes(i)||s.agents.includes(i)||s.threats.includes(i)||s.mirrors.includes(i);
-const held=(s,cond)=>cond.plates.reduce((n,p)=>n+Number(occupied(s,p)),0);
+const held=(s,cond)=>cond.plates.reduce((n,p)=>n+Number(occupied(s,p)||s.covered?.includes(p)||false),0);
 const holds=(s,cond)=>applies(cond.op,held(s,cond),cond.plates.length);
 export function configure(g,s,relation){
   for(const c of g.conditions){
@@ -24,7 +24,7 @@ export function compare(g,before,{map,state},connections){
       if(occupied(state,t.i))continue;
       const v=map.cells[t.i];
       if(!v||v.flat||v.center==null)continue;
-      const open=v.center===g.floor;
+      const open=v.center===g.floor||!!t.layered&&v.center===t.key;
       connections.see(c.plates.length,a,b,open!==t.open);
       t.open=open;
     }
@@ -33,9 +33,9 @@ export function compare(g,before,{map,state},connections){
 export const closed=(s,gate)=>gate.condition?holds(s,gate.condition)===gate.reversed:!gate.open;
 export const wins=(g,s)=>s.agents.every(i=>g.sites.includes(i));
 export const identify=s=>String.fromCharCode(s.turn,...s.agents,-1,...s.crates,-1,
-  ...s.mirrors,-1,...s.threats,-1,...s.bridges);
+  ...s.mirrors,-1,...s.threats,-1,...s.bridges,-1,...(s.covered??[]));
 export const copy=s=>({turn:s.turn,agents:s.agents.slice(),crates:s.crates.slice(),mirrors:s.mirrors.slice(),
-  threats:s.threats.slice(),bridges:s.bridges.slice()});
+  threats:s.threats.slice(),bridges:s.bridges.slice(),...s.covered&&{covered:s.covered.slice()}});
 function order(s){
   if(s.crates.length>1)s.crates.sort((a,b)=>a-b);
   if(s.bridges.length>1)s.bridges.sort((a,b)=>a-b);
@@ -70,7 +70,7 @@ function push(g,before,s,p,d,force=false,depth=0){
   if(depth>g.count)return false;
   const k=groups.find(k=>s[k].includes(p));
   if(!k)return true;
-  if(!force&&k==='agents')return false;
+  if(!force&&depth)return false;
   const t=g.step[d][p];
   if(blocked(g,before,t))return false;
   if(occupied(s,t)&&!push(g,before,s,t,d,force,depth+1))return false;
@@ -83,12 +83,23 @@ function settle(g,before,s){
   const seen=new Set(events);
   for(const c of events){
     for(const gate of c.linked){
-      if(!closed(s,gate)||!occupied(s,gate.i))continue;
+      if(!closed(s,gate)){
+        if(s.covered?.includes(gate.i))s.covered=s.covered.filter(i=>i!==gate.i);
+        continue;
+      }
+      if(!occupied(s,gate.i))continue;
+      // A shutter over an input can maintain its own contact after
+      // displacing the body that originally closed the circuit.
+      if(gate.layered)(s.covered??=[]).push(gate.i);
       if(!gate.dir||!push(g,before,s,gate.i,gate.dir,true))return;
       for(const v of g.conditions)if(!seen.has(v)&&v.linked.length&&holds(before,v)!==holds(s,v)){
         events.push(v);seen.add(v);
       }
     }
+  }
+  if(s.threats.length>=2){
+    const contacts=s.threats.filter(p=>g.step.slice(1).some(v=>s.threats.includes(v[p])));
+    if(contacts.length)s.threats=s.threats.filter(i=>!contacts.includes(i));
   }
   // Preserve one unit of clearance around unclassified obstacles.
   if(s.threats.length&&s.agents.some(p=>g.step.some(a=>s.threats.includes(a[p]))))return;
@@ -105,7 +116,8 @@ function turn(g,s,t,d){
 export function ray(g,s,p,d,limit=Infinity){
   for(let r=1;r<=Math.min(limit,g.count);r++){
     p=g.step[d][p];
-    if(p<0||g.wall[p]||s.agents.includes(p))return;
+    if(p<0||g.wall[p])return;
+    if(s.agents.includes(p))return p===s.agents[s.turn]?undefined:p;
     if(s.crates.includes(p)||s.threats.includes(p))return p;
     const reflection=turn(g,s,p,d);
     if(reflection)d=reflection;
@@ -118,20 +130,20 @@ function shift(g,s,d,op){
   if(op.permute){
     const t=ray(g,s,i,d,op.range);
     if(t!=null){
-      const k=s.crates.includes(t)?'crates':'threats';
+      const k=s.agents.includes(t)?'agents':s.crates.includes(t)?'crates':'threats';
       const z=copy(s);
       z[k][z[k].indexOf(t)]=i;
       z.agents[index]=t;
       return z;
     }
   }
-  if(!actor(g,s,j)||s.agents.includes(j))return;
+  if(!actor(g,s,j))return;
   const z=copy(s);
   if(op.translation){
     const other=g.step[op.from[0]>0?d:reverse[d]][i];
     if(other===j){
-      if(occupied(s,j)&&!push(g,s,z,j,d))return;
-    }else if(other>=0&&!s.agents.includes(other)&&occupied(s,other)){
+      if(occupied(s,j)&&!push(g,s,z,j,d,op.chain!==false))return;
+    }else if(other>=0&&occupied(s,other)){
       if(occupied(s,j))return;
       z.agents[index]=j;
       if(!push(g,s,z,other,d))return;
@@ -143,6 +155,79 @@ function shift(g,s,d,op){
   return z;
 }
 
+
+// A pole can advertise its reach by a moving contour. Lift the
+// observed unit translation to each position in the indicated area.
+// The leading objects resolve first so an occupied site may clear.
+function spread(g,s,d,radius){
+  const u=s.agents[s.turn],x=u%g.w,y=(u/g.w)|0;
+  if(g.wall[g.step[d][u]])return;
+  const [a,b]=g.axis[d],queue=[];
+  for(const k of ['agents','crates','threats','bridges']){
+    for(const [j,i] of s[k].entries()){
+      const h=i%g.w-x,v=((i/g.w)|0)-y;
+      if(k==='agents'&&j!==s.turn||Math.max(Math.abs(h),Math.abs(v))>radius)continue;
+      queue.push({k,i,r:h*a+v*b});
+    }
+  }
+  const next=copy(s);
+  let moved=false;
+  for(const {k,i} of queue.sort((a,b)=>b.r-a.r)){
+    const t=g.step[d][i];
+    if(blocked(g,s,t)||occupied(next,t))continue;
+    if(k==='bridges'){
+      if(!pit(g,next,t)||occupied(next,i))continue;
+      next.bridges[next.bridges.indexOf(i)]=t;
+      moved=true;
+      continue;
+    }
+    if(place(g,next,k,next[k].indexOf(i),t))moved=true;
+  }
+  if(moved&&next.agents[s.turn]!==u)return next;
+}
+
+// A visible diagonal splits space into two oriented half planes.
+// Generate an image by equal distance along the two open axes.
+export function images(g,s){
+  const pairs=[];
+  for(const [j,i] of s.mirrors.entries()){
+    const {directions}=g.reflectors[j];
+    if(!directions)continue;
+    for(const [j,d] of directions.entries()){
+      const e=directions[1-j];
+      let p=i,q=i;
+      for(let n=1;n<=Math.max(g.w,g.h);n++){
+        p=g.step[d][p];q=g.step[e][q];
+        if(blocked(g,s,p)||blocked(g,s,q))break;
+        if(!occupied(s,p))continue;
+        if(!s.mirrors.includes(p))pairs.push({i,from:p,to:q});
+        break;
+      }
+    }
+  }
+  return pairs;
+}
+function exchange(g,s){
+  let changed=false;
+  const z=copy(s);
+  const proposals=images(g,s);
+  const assigned=new Set();
+  for(const {from,to} of proposals){
+    if(assigned.has(from)||assigned.has(to))continue;
+    const k=groups.find(k=>s[k].includes(from)),j=z[k].indexOf(from);
+    if(j<0)continue;
+    if(occupied(z,to)){
+      if(!proposals.some(t=>t.from===to&&t.to===from))continue;
+      const b=groups.find(k=>s[k].includes(to));
+      z[b][z[b].indexOf(to)]=from;
+    }
+    if(place(g,z,k,j,to)){
+      assigned.add(from);assigned.add(to);changed=true;
+    }
+  }
+  if(changed)return z;
+}
+
 export function transition(g,s,d,rules){
   if(d<0){
     const k=-d-1;
@@ -150,8 +235,8 @@ export function transition(g,s,d,rules){
     return {...s,turn:k};
   }
   const op=rules[s.turn];
-  if(!op||d>4)return;
-  const next=shift(g,s,d,op);
+  if(!op||d>5)return;
+  const next=d===5?exchange(g,s):op.area?spread(g,s,d,op.area):shift(g,s,d,op);
   if(!next)return;
   return settle(g,s,next);
 }

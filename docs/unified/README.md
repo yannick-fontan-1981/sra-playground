@@ -6027,3 +6027,23 @@ Les douze autres victoires de U134 portent sur CATL, CAVA, FT09, GLOB, HANO, HOL
 Le [pilote historique U59x](evidence/U59x-native.json) terminait 53 jeux, dont 37 extérieurs. Cette autre architecture fournit un repère indépendant. La colonne d'origine situe les gains déjà présents dans HID-12, dans un des apports de la comparaison AN753 ou dans le bilan ultérieur U59x. Elle ne date pas la première résolution exacte. Le point U139f rétablit CONN et MIND dans l'élève grâce au transfert. Il n'ajoute encore aucun jeu inédit par rapport aux deux références.
 
 Avant de choisir la prochaine vague, vérifier les dossiers par `node scripts/unified/solved-inventory.mjs --archive` et `node scripts/unified/solved-inventory.mjs U139f`. Remplacer le dernier argument par le dernier panel complet qui possède ses six traitements et son rapport U137. Un second argument désigne le préfixe des sorties CSV et JSON. Comparer séparément les acquis de l'élève, les récupérations, les premières résolutions et les coûts. Le seuil de dix concerne les gains hors professeurs imputables au transfert par rapport à U134. Conserver le contrôle des pertes de niveaux sur les 138 jeux.
+
+### U144 · Étendre un effet de contact à une région visible
+
+Le recensement place SS05 dans les récupérations possibles. U134 échoue au premier niveau. U59x terminait déjà ce titre. La question est de savoir si des relations apprises ailleurs permettent à l'élève commun de construire le bon premier essai.
+
+L'hypothèse vient de la conjonction de deux indices. Un contour délimite une région autour du mobile. Les observations d'autres univers ont fourni des translations relatives devant le mobile et sur un autre axe. Le pilote peut alors appliquer le déplacement aux occupants de cette région et comparer le résultat à la prochaine image. Un changement local peut également établir cette relation sans leçons. La géométrie de l'extension, les projections symétriques, l'effet d'une fermeture et les coûts de recherche restent programmés. Le pilote apprend les contacts, la condition collective et les associations découvertes en agissant. Il conserve les rôles des surfaces entre salles et remet en cause les liens cachés. Un plan vers des appuis peut être proposé comme expérience intermédiaire. Son dernier geste ne vaut jamais crédit par lui-même.
+
+| [Retraits de leçons U144b](evidence/U144b-results.json.gz) sur SS05, même moteur | Niveaux | Gestes |
+| --- | ---: | ---: |
+| Sans les relations U141 et U142 | 0 | 44 |
+| U142 seule parmi les deux | 0 | 44 |
+| U141 seule parmi les deux | 5 | 285 |
+| Les deux | 8 | 379 |
+| Les deux en retirant les témoignages latéraux de U141 | 0 | 44 |
+
+L'interaction vaut **+3 niveaux** et **+1 jeu**. La première intervention avec les deux connaissances est prévue avant le moindre retour et confirmée localement. Le contrôle qui retire seulement les témoignages latéraux retrouve les 44 gestes du témoin sans les deux familles. Sans U142, le moteur apprend qu'un premier appui suffit dans les cas simples et échoue au changement de multiplicité. Les [tests](../../tests/unified/transfer-scopes.test.mjs) reconstruisent les cinq empreintes des leçons et les reçus du rejeu physique. Les donneurs apparentés restent exclus. Ce résultat de développement ne remplace pas le contrôle des 138 titres.
+
+Le prototype exploratoire U144a active aussi plusieurs acteurs. Il obtient le premier niveau de SS11 mais perd sur SS09 le niveau atteint par son propre témoin sans leçons. Les quatre politiques et les 20 rejeux de cet essai restent disponibles en local dans `../u-lab/U144a-results.json.gz`. La version U144b limite l'initiative aux scènes où un seul acteur est identifié. Prochain contrôle sur la composition de pouvoirs concurrents et les corrections après une commande refusée.
+
+Reprise par `node --test tests/unified/transfer-scopes.test.mjs`. Le parent reconnaît les retraits `factoredneutralomitcohortplusrelativeatrelative`, `factoredneutralomitrelativeatrelative`, `factoredneutralomitcohortatrelative` et `factoredneutralomittransverseatrelative`. Le destinataire reste le même pilote `factoredrelative`.

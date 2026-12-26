@@ -19,23 +19,36 @@ export function interpret(s,menu,roles,memory={}){
 
 const mechanics=s=>s.crates.concat(s.threats,s.mirrors);
 function remember(g){
-  const {m:{stride,phase},floor,tones,goal,ink,signal}=g;
-  return {d:stride,phase,floor,tones,goal,cargo:ink,signal};
+  const {m:{stride,phase},floor,tones,goal,ink,signal,border}=g;
+  return {d:stride,phase,floor,tones,goal,cargo:ink,signal,border};
 }
+// Work in the local frame of the currently selected body. Another
+// actor can itself be a passenger of this intervention.
+const passengers=(s,j)=>mechanics(s).concat(s.agents.filter((_,i)=>i!==j),s.bridges);
 function explained(g,s,d,n){
   if(!move(d)||s.turn!==n.turn)return;
   const old=s.agents[s.turn],now=n.agents[n.turn];
-  if(old===now)return;
   const j=g.step[d][old],k=g.step[d][j],i=g.step[d%2?d+1:d-1][old];
-  const before=mechanics(s),after=mechanics(n);
+  const before=passengers(s,s.turn),after=passengers(n,n.turn);
   const absent=p=>before.includes(p)&&!after.includes(p);
   const gained=p=>!before.includes(p)&&after.includes(p);
-  // Use an observed exchange even when an intermediate point on
-  // the ray was skipped. Both endpoints must correspond.
+  if(g.range){
+    const [x,y]=g.cells[old].p;
+    for(const p of before){
+      const [a,b]=g.cells[p].p,t=g.step[d][p];
+      if(Math.max(Math.abs(a-x),Math.abs(b-y))<=g.range&&absent(p)&&gained(t))
+        return {from:[1,0],to:[2,0],area:g.range};
+    }
+  }
+  if(old===now)return;
   if(absent(now)&&gained(old))return {from:[1,0],to:[0,0]};
   if(now!==j)return;
   if(absent(i)&&gained(old))return {from:[-1,0],to:[0,0]};
-  if(absent(j)&&gained(k))return {from:[1,0],to:[2,0]};
+  if(absent(j)){
+    let v=k;
+    while(v>=0&&before.includes(v))v=g.step[d][v];
+    if(gained(v))return {from:[1,0],to:[2,0],...v!==k&&{chain:true}};
+  }
 }
 
 function trial(g,s,choices,seen){
@@ -69,6 +82,13 @@ function experiment(g,start,choices,seen){
     }
   }
 }
+function extend(contacts,radius){
+  const forward=contacts.find(t=>t.translation&&t.axial&&t.from[0]>0);
+  // Require evidence on both axes before extending an observed
+  // translation from one contact to a visibly delineated region.
+  if(!forward||!contacts.some(t=>t.translation&&!t.axial))return;
+  return {...forward,area:radius};
+}
 function expose(g,s){
   const unknown=g.conditions.filter(c=>c.plates.length&&(!c.linked.length||c.op==='constant'));
   if(!unknown.length||!mechanics(s).length)return;
@@ -88,7 +108,8 @@ function expose(g,s){
 export class Relative{
   constructor(memory){
     const content=memory.find(t=>t.op==='relative');
-    this.foreign=mechanisms(content?.contacts??[]).filter(t=>t.axial);
+    this.contacts=mechanisms(content?.contacts??[]);
+    this.foreign=this.contacts.filter(t=>t.axial);
     this.roles=content?.roles;
     this.connections=new Connections(memory);
     this.confirmed=new Map();
@@ -111,11 +132,13 @@ export class Relative{
   propose(s,menu,left){
     this.setup(s,menu);
     const g=this.scene;
-    if(!g||g.tones.length>1||g.range)return;
+    if(!g||g.tones.length>1)return;
     const state=this.state,stamp=identify(state);
     if(!this.seen.has(stamp))this.seen.set(stamp,new Set());
     const seen=this.seen.get(stamp);
     const rules=g.tones.map(c=>this.confirmed.get(c));
+    const lift=g.range&&!rules[0]&&extend(this.contacts,g.range);
+    if(lift)rules[0]=lift;
     const origin=g.frame.view;
     let d,weight=0,expanded=0,phase;
     if(!rules[0]){
@@ -125,21 +148,26 @@ export class Relative{
     }else{
       if(!this.path?.length){
         if(this.budget>700000)return;
-        const guess=expose(g,state);
+        const guess=!g.range&&expose(g,state);
         if(guess&&!seen.has(guess)&&this.episodes<4&&!this.revised){
           d=guess;phase='unexplained';
         }else{
-          const result=route(g,state,rules,left,{limit:450000,avoid:seen,menu});
+          const result=route(g,state,rules,left,{limit:450000,avoid:seen,investigate:!!g.range,menu});
           this.budget+=result.expanded;expanded=result.expanded;
           this.path=result.path;
           if(this.path?.length)this.solutions++;
-          else return;
+          else{
+            const hint=expose(g,state);
+            if(!hint||seen.has(hint))return;
+            d=hint;phase='unexplained';
+          }
         }
       }
       if(this.path?.length){d=this.path[0].command;phase='projection'}
     }
     const future=phase==='projection'?this.path[0].edge.state:rules[0]&&transition(g,state,d,rules);
-    const proof={law:'relative',phase,prior:phase==='contrast'||!!g.relation.sources,weight,
+    const proof={law:'relative',phase,prior:phase==='contrast'||!!g.relation.sources||!!lift,weight,
+      ...g.range&&{area:g.range,lift:!!lift},
       activation:g.relation,
       actor:origin.score,guards:origin.guards,
       roles:g.tones.length,targets:g.sites.length,carriers:state.crates.length,

@@ -14,6 +14,7 @@ export function readOccupants(g,s){
   if(!map||map.cells.length!==g.count)return;
   const agents=g.tones.map(()=>-1),crates=[],bridges=[],threats=[],mirrors=[];
   const unclaimed=[];
+  const reflections=new Set();
   const hazard=g.base.threats.map(i=>g.cells[i].center);
   let turn;
   for(const [i,t] of map.cells.entries()){
@@ -38,15 +39,33 @@ export function readOccupants(g,s){
       if(g.water[i])bridges.push(i);
     }else if(all(t.ends,g.ink))crates.push(i);
     else if(t.center===t.corner&&all(t.ends,t.ends[0])&&t.ends[0]!==t.corner&&t.corner!==g.signal)threats.push(i);
-    else if(panel(t))mirrors.push(i);
+    else if(g.reflectors.length){
+      const reflection=g.reflectors.findIndex((v,k)=>!reflections.has(k)&&g.cells[v.i].center===t.center&&
+        (v.incline===panel(t)||t.corner===g.signal&&t.vertices.includes(t.center)&&
+        v.directions?.every(d=>t.ends[d-1]===g.signal)));
+      if(reflection>=0){
+        reflections.add(reflection);
+        mirrors[reflection]=i;
+      }else{
+        if(g.water[i]&&(
+          t.enclosed&&t.center!==g.cells[i].center&&t.center!==g.floor&&
+          !g.cells.some(v=>v.flat&&v.center===t.center)||
+          t.corners&&t.axial===t.ends.length&&t.center!==t.rim&&
+          !g.cells.some(v=>v.flat&&v.center===t.rim)))bridges.push(i);
+        unclaimed.push(t);
+      }
+    }
     else unclaimed.push(t);
   }
   if(agents.includes(-1))return;
+  if(mirrors.includes(undefined))mirrors.splice(0,mirrors.length,...mirrors.filter(x=>x!=null));
   for(const p of agents.concat(crates,threats,mirrors))if(g.water[p]&&!bridges.includes(p))bridges.push(p);
   bridges.sort((a,b)=>a-b);
   if(agents.length===1)turn=0;
   if(turn==null)return;
-  return {state:{agents,turn,crates,bridges,threats,mirrors},map,unclaimed};
+  const covered=g.gates.filter(t=>t.layered&&unclaimed.some(v=>v.i===t.i&&
+    v.center!==g.floor&&v.center!==t.key)).map(t=>t.i);
+  return {state:{agents,turn,crates,bridges,threats,mirrors,...covered.length&&{covered}},map,unclaimed};
 }
 
 export function uncover(g,reading){
@@ -55,6 +74,9 @@ export function uncover(g,reading){
   for(const t of unclaimed){
     const {i,corner,center,ends}=t;
     if(corner!==g.signal||g.barrier[i]||present(s,i))continue;
+    // A partial outline over an already visible input is not an
+    // additional barrier. Only a previously occupied site qualifies.
+    if(!present(g.base,i)||g.conditions.some(t=>t.plates.includes(i))&&all(ends,g.signal))continue;
     const key=most(ends);
     const condition=g.conditions.find(c=>c.hue===key);
     if(!condition)continue;
