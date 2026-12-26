@@ -1,3 +1,4 @@
+import {contribution,contactSignal} from './coupling.mjs';
 import {basis,localAxes}from'./basis.mjs';
 import {staged}from'./agenda.mjs';
 // Cooperating movers, transported bodies and marks share an inferred
@@ -21,9 +22,14 @@ function read(g,n){
 }
 const measure=(c,h)=>c.lines.reduce((v,r)=>v+r.reduce((s,x)=>s+Number(x===h),0),0);
 const strength=(g,c,h)=>measure(c,h)/g.m.stride**2;
-function agrees(g,u,cells){
+function agrees(g,u,cells,previous){
  if(!u||!cells)return false;
  if(cells[u.a[u.turn]]?.center!==g.mark)return false;
+ // A frame at the destination may already have the right outline.
+ // A solid load still at the supposed departure contradicts a transfer.
+ if(previous)for(const [j,p]of previous.b.entries()){
+   if(!u.b.includes(p)&&!u.a.includes(p)&&cells[p]?.lines.every(r=>r.every(x=>x===g.hues[j])))return false;
+ }
  return u.a.every(p=>strength(g,cells[p],g.actor)>=.16)&&
    u.b.every((p,j)=>strength(g,cells[p],g.hues[j])>=.24&&cells[p].center!==g.floor);
 }
@@ -112,7 +118,7 @@ export function inferHidden(g){
  if(candidates.length!==1)return false;
  g.sockets.push(candidates[0]);return true;
 }
-function plan(g,s,left,avoid,budget){
+function search(g,s,left,avoid,budget){
  const data=prepare(g,s);
  let expanded=0,path,best=[],schedule;
  const keep=t=>{
@@ -133,6 +139,17 @@ function plan(g,s,left,avoid,budget){
    if(r.path)best=r.path;
  }
  return {expanded,path:path??best,complete:!!path,schedule};
+}
+// First try without deliberate release. If the current attachments
+// preclude completion, let the search separate and renew them.
+function plan(g,s,left,avoid,budget){
+ if(!g.selectContact||s.free)return search(g,s,left,avoid,budget);
+ const base=search({...g,selectContact:false},s,left,avoid,budget);
+ if(base.complete||base.expanded>=budget)return base;
+ const alternate=search(g,s,left,avoid,budget-base.expanded);
+ const better=alternate.complete||!base.path?.length||
+   alternate.path?.length&&utility(g,alternate.path.at(-1).edge.state)>utility(g,base.path.at(-1).edge.state);
+ return {...(better?alternate:base),expanded:base.expanded+alternate.expanded};
 }
 // Do not require a new point of contact to have been observed in
 // this orientation. Once a joint translation has been established,
@@ -270,7 +287,8 @@ export class Formation{
    const command=u<0?{d:6,p:g.m.cells[v.a[-u-1]].source}:{d:u};
    const terminal=goal(g,future);
    const projection=this.path.at(-1).edge.state;
-   const proof={law:'formation',phase:experiment?'contrast':'projection',
+   const link=contribution(g,v,u,future);
+   const proof={law:'formation',...link&&{contact:link.proof},phase:experiment?'contrast':'projection',
      prior:g.techniques.some(t=>t.sources>0)||!!(g.relation.sources||g.effort.sources),
      activation:g.relation,effort:g.effort,operators:g.techniques.length,units:g.need,
      before:v.a,projection:future.a,loads:v.b,displaced:future.b,
@@ -278,11 +296,14 @@ export class Formation{
      delivered:utility(g,projection),speculative:this.speculative,winning:this.complete,schedule:expanded?this.schedule:undefined,expanded,remaining:this.path.length};
    const score=2+Math.log2(1+this.path.length)+utility(g,projection)+Number(this.complete);
    if(this.basis)proof.frame=this.basis.axes;
-   return {command:this.basis?.command(command)??command,proof,terminal,future,utility:score};
+   return {command:this.basis?.command(command)??command,proof,terminal,future,link,baseline:link?.proof.selection?(this.basis?.view(s)??s):undefined,utility:score};
  }
  effect(n,test){
    const g=this.g;
-   return !!g&&agrees(g,test.future,read(g,this.basis?.view(n)??n));
+   if(!g)return false;
+   const projected=this.basis?.view(n)??n;
+   if(test.link?.proof.selection&&!contactSignal(g,this.state,test.baseline,projected))return false;
+   return agrees(g,test.future,read(g,projected),this.state);
  }
  observe(s,n,c,credit,test){
    const g=this.g,old=this.state;
@@ -294,7 +315,8 @@ export class Formation{
    }
    if(credit){
      this.known=style(g);
-     return {ok:!!test?.terminal,credit};
+     return {ok:!!test?.terminal,credit,
+       ...test?.link?.other&&{contradicted:!goal(g,test.link.other)}};
    }
    const u=c.d===6&&c.p?-1-old.a.indexOf(g.m.cells.indexOf(g.m.hit(c.p))):c.d;
    this.seen.get(name(old))?.add(u);
@@ -304,7 +326,15 @@ export class Formation{
    const tools=u===5&&n&&observeTool(g,old,n,this.polarity);
    const turn=u===5&&cells&&handedness(g,old,n,cells);
    const inverted=turn&&turn.oppose>0&&!turn.support;
-   const matched=agrees(g,v,cells)&&!inverted;
+   const selecting=u===-old.turn-1;
+   const signal=selecting?contactSignal(g,old,this.basis?.view(s)??s,n):undefined;
+   const rival=test?.link?.other;
+   const matched=agrees(g,v,cells,old)&&!inverted&&(!selecting||!!signal);
+   const contradicted=rival&&!agrees(g,rival,cells,old);
+   if(selecting&&!matched){
+     g.selectContact=false;
+     v=old;
+   }
    if(inverted){
      this.turned=g.turned=!g.turned;
      v=turn.flip;
@@ -312,7 +342,7 @@ export class Formation{
    let learned=false,negated=false;
    if(move(u)){
      const contrasts=trials(g,old,u);
-     const t=contrasts.find(t=>agrees(g,t.future,cells));
+     const t=contrasts.find(t=>agrees(g,t.future,cells,old));
      if(t){
        v=t.future;
        const hue=g.hues[t.j],observed=t.links.length;
@@ -336,12 +366,12 @@ export class Formation{
          // Insufficient participation can leave the contacted load
          // behind while the active mover continues independently.
          const solo=moveGroup({...g,techniques:[]},old,u);
-         if(agrees(g,solo,cells))v=solo;
+         if(agrees(g,solo,cells,old))v=solo;
          negated=true;
        }
      }
    }
-   if(!v||!agrees(g,v,cells)){
+   if(!v||!agrees(g,v,cells,old)){
      if(agrees(g,old,cells))v=old;
      else{this.g=undefined;return {ok:false,unexplained:true}}
    }
@@ -355,6 +385,6 @@ export class Formation{
    }else this.path.shift();
    this.previous=old;this.newInformation=learned||negated||revised;
    this.state=v;
-   return {ok:matched,learned,negated,revised,...tools?.length&&{tools},...turn&&{rotation:{support:turn.support,oppose:turn.oppose,inverted}},completed:utility(g,v)};
+   return {ok:matched,learned,negated,revised,...selecting&&{signal},...rival&&{contradicted},...tools?.length&&{tools},...turn&&{rotation:{support:turn.support,oppose:turn.oppose,inverted}},completed:utility(g,v)};
  }
 }

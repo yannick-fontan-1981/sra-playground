@@ -1,0 +1,114 @@
+{
+  "code": "HDLE",
+  "source": "232502a5c951776cc46b87d5d58c3707f4ef41826f4872cf0ce0690a05b01579",
+  "review": "retrospective",
+  "opening": "Plusieurs individus semblables peuvent approcher des blocs dont les bords diffèrent. À teinte égale on retrouve plusieurs contours libres. Les prises sont parfois sur des côtés opposés. Des signes supplémentaires apparaissent sur certains sols.",
+  "proposal": "Dissocier ce que signifie la teinte et ce qu’autorise le relief. La teinte peut indexer à la fois une famille de destinations et une exigence d’effort. Les signes au sol pourraient transformer les points de liaison. Porter le même bloc dans plusieurs directions et changer une seule attache avant de reproduire l’ordre.",
+  "rival": "Chaque charge pourrait être affectée à un individu précis. Une seule présence pourrait suffire si le bon côté est choisi. Les stations pourraient commander la charge du pilote, toutes les charges ou seulement les objets posés dessus. Un contour manquant pourrait indiquer un objectif partiel.",
+  "world": "Représenter indépendamment chaque charge persistante, ses prises locales orientées et révisables, le seuil d’effort supposé de sa famille et les couples engagés. Autoriser qu’un réceptacle soit masqué. Une commande partagée peut modifier plusieurs relations de contact sans aucun déplacement des centres.",
+  "simulation": "Comparer les commandes qui modifient les prises, les formations joignables, les directions admises et les trajectoires de transport. Réévaluer les autres charges après une opération commune. Projeter plusieurs affectations compatibles en tenant compte des accès après chaque livraison. Tester les destinations manquantes par les contraintes d’effectif et de faisabilité puis vérifier quand elles deviennent visibles.",
+  "test": "Rejouer les sélections, directions et opérations disponibles à partir de chaque état de la trajectoire. Comparer une force toujours suffisante aux seuils estimés, une liaison permanente à sa libération et une transformation locale à une opération sur les stations occupées. Contrôler le mouvement, le changement public et le crédit séparément.",
+  "revision": "Un acteur peut rompre puis rétablir une liaison sans translation. La libération peut survivre à une autre sélection. L’effort d’un seul membre ne suffit pas dans 175 contrastes. Plusieurs prises peuvent changer ensemble à distance. Deux départs comportent un réceptacle hypothétique occupé initialement par une autre charge. Les dispositions finales et le crédit sont compatibles avec ces hypothèses.",
+  "principle": "Une transformation commune peut changer les interactions futures sans changer les positions. Conserver la relation entre capacité, orientation et participation effective. Lorsqu’une tâche manque d’emplacements visibles, tester une superposition plausible et prévoir ce qui doit se dévoiler avant de tenir le nombre attendu pour certain.",
+  "transfer": "Appliquer à une équipe qui modifie ses outils, à un circuit qui reconfigure plusieurs contacts ou à un poste occupé dont l’étiquette reste masquée. Un accord sur l’effet des stations ne prouve pas un seuil d’effort. Tester séparément ce qui se transporte, se transforme et se détache.",
+  "limit": "Les contacts, les centres et le crédit sont vérifiés sur la trajectoire et ses branches. L’orientation de chaque motif après toute combinaison de stations, l’unicité de la destination cachée et toutes les impasses possibles ne le sont pas. L’effet d’un lien sur des formes complémentaires des deux côtés demande des preuves distinctes.",
+  "recovery": "Si la prise utile a disparu, simuler une autre activation en tenant compte de toutes les stations occupées. Comparer les signes, pas seulement les centres. Défaire une transformation qui compromet une autre livraison. Si l’annulation échoue, réinitialiser puis reconstruire les prises et l’occupation précédemment vérifiées.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "basis",
+    "joints",
+    "formation",
+    "coupling",
+    "seating",
+    "joining",
+    "tension",
+    "agenda"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 37,
+      "situation": "Deux participants sont de part et d’autre d’une même charge. Les sorties du groupe sont contraintes.",
+      "experiment": "Comparer une sortie latérale, une séparation vers l’extérieur et la translation rigide.",
+      "implication": "La position de l’individu et celle de la charge doivent être prévues séparément. Un échec collectif permet parfois une sortie individuelle."
+    },
+    {
+      "level": 2,
+      "step": 5,
+      "situation": "Une des charges est arrivée sur une marque. Une autre demeure au contact d’un autre individu.",
+      "experiment": "Commander la transformation et examiner la prise modifiée, puis la poussée qu’elle autorise.",
+      "implication": "Une commande peut réorienter une prise sans déplacer la charge. L’effet doit être conservé après la sortie de la station."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Trois personnes entourent un même bloc. Les prises ne présentent pas le même profil.",
+      "experiment": "Agir sur la station avant la translation et observer le déplacement des trois participants. Refaire les déplacements après rupture d’un lien.",
+      "implication": "Des prises différentes peuvent coopérer sur une même direction. L’effectif voisin surestime l’effort disponible si un contact est rompu."
+    },
+    {
+      "level": 4,
+      "step": 12,
+      "situation": "Une des charges vient d’atteindre son cadre et un participant borde encore sa prise.",
+      "experiment": "Observer le départ d’un individu puis comparer le mouvement latéral contradictoire avec le modèle rigide.",
+      "implication": "Un transport peut finir par une séparation locale. Le prochain emploi du participant n’exige pas le retrait de la charge livrée."
+    },
+    {
+      "level": 5,
+      "step": 18,
+      "situation": "Une charge vient d’être placée et une autre demeure sur une station distante.",
+      "experiment": "Effectuer deux commandes de suite en gardant le pilote et les centres fixes. Examiner quelle prise change à chaque fois.",
+      "implication": "La station modifie la charge distante. Deux opérations successives peuvent produire deux orientations distinctes sans restaurer la première."
+    },
+    {
+      "level": 6,
+      "step": 15,
+      "situation": "Plusieurs charges occupent simultanément des supports sur une carte comportant six charges.",
+      "experiment": "Déclencher une seule transformation. Relever les prises des six positions et comparer celles qui peuvent entraîner les acteurs.",
+      "implication": "Trois signatures changent au cours du même geste. Une simulation limitée au voisinage du pilote perd des préconditions des livraisons suivantes."
+    },
+    {
+      "level": 7,
+      "step": 1,
+      "situation": "Six charges ne correspondent qu’à cinq cadres explicites. Une charge pourrait déjà recouvrir un cadre d’une autre famille.",
+      "experiment": "Avant de choisir un ordre de livraison, proposer le support masqué, le libérer puis y conduire une charge compatible et vérifier le crédit final.",
+      "implication": "L’hypothèse de superposition rend l’affectation possible. Conserver une distinction entre position supposée, support révélé et succès de l’ensemble."
+    },
+    {
+      "level": 8,
+      "step": 152,
+      "situation": "Plusieurs stations agissent ensemble et deux livraisons restent sensibles à l’orientation. Un des six cadres était masqué au départ.",
+      "experiment": "Comparer trois commandes consécutives sans déplacement. Recalculer qui tient la charge et vérifier après transport l’occupation du support initialement masqué.",
+      "implication": "La liaison du pilote disparaît puis redevient possible au fil des transformations. Il faut simuler les états intermédiaires de chaque prise même quand l’image des centres reste identique."
+    }
+  ]
+}

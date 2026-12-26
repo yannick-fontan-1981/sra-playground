@@ -1,0 +1,112 @@
+{
+  "code": "HDL2",
+  "source": "d7da4f7b96cc78790f44257bf3a835e48aee09a72ed52e7cd16a1651a41a879c",
+  "review": "retrospective",
+  "opening": "Des individus de même apparence se distinguent par un signe central mobile. Des blocs saillants ressemblent aux contours vides par leur surface et leur teinte. Deux marques jumelles éloignées et une barrière séparent des espaces dont les accès ordinaires ne suffisent pas.",
+  "proposal": "Essayer le même mouvement le long et en travers d’une prise. Vérifier si l’ensemble transporté comprend les voisins et si les marques jumelles déplacent son centre, le groupe entier ou seulement le personnage sélectionné. Tester aussi un nouveau clic sur le personnage actif avant de partir.",
+  "rival": "La position relative pourrait suffire à déterminer le lien. La sélection pourrait seulement distribuer les ordres. Une téléportation pourrait ne viser que l’acteur, laisser la charge ou exiger une sortie vide. La première poussée réussie ne garantit pas que toutes les charges soient aussi légères.",
+  "world": "Distinguer les rôles de pilote, membre entraîné, charge, réceptacle, actionneur et passage. Représenter un lien orienté par couple, sa forme et son engagement courant, le nombre de contacts utiles, l’occupation simultanée des commandes et la possibilité de superposer une charge à un repère. Un signe local peut changer en laissant les centres immobiles.",
+  "simulation": "Calculer les contacts admis dans la direction envisagée, puis les déplacements solidaires et les collisions. Tester à part le dégagement latéral d’un individu. Sur une interface double, projeter simultanément les contenus et leurs membres engagés de part et d’autre, puis recalculer les accès. Poursuivre jusqu’à l’affectation de toutes les charges et comparer au crédit public.",
+  "test": "Aux états de la trajectoire, essayer directions, commande commune si disponible et chaque sélection. Si la resélection modifie le contact, refaire les autres gestes. Vérifier le départ, l’arrivée, le changement global et le crédit. Comparer une double activation, un changement de pilote et une rupture physique suivie d’un retour.",
+  "revision": "Un bloc qui reste à l’origine invalide un transport même si la destination porte déjà sa couleur. La resélection peut couper l’entraînement sans bouger. Le changement de pilote conserve cet état dans les cas départagés. Après séparation et retour, la marque revient. Une équipe immobilisée laisse parfois un membre glisser seul. Deux groupes peuvent permuter en un geste.",
+  "principle": "Distinguer accès géométrique, adhérence et transmission de l’effort. Dans une transformation collective, appliquer les effets aux groupes constitués avant le geste, puis contrôler ensemble les conflits et les nouvelles permissions. Conserver la possibilité qu’un participant quitte le groupe sans défaire le travail déjà accompli.",
+  "transfer": "Comparer transport de groupes, traction de remorque, postes de travail solidaires et traversées couplées. Exiger un essai qui sépare mouvement propre, entraînement et libération. La preuve de désengagement porte ici sur des prises simples, également testées dans une autre série de la même famille.",
+  "limit": "Les branches partent des états visités. Elles ne couvrent ni toutes les dispositions ni tous les pixels. L’accord des positions et du crédit ne démontre pas que le seuil individuel de chaque type, le sens de chaque vanne et la totalité des conflits soient identifiables. Une prise qui exige un emboîtement réciproque reste une autre hypothèse.",
+  "recovery": "Recliquer pour restaurer une attache testée avant de déplacer le groupe. Si une permutation emprisonne un participant ou désactive un passage nécessaire, annuler et comparer l’état complet, y compris les marques. Sans restauration fiable, réinitialiser et reconstruire jusqu’à la dernière disposition encore viable.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "basis",
+    "joints",
+    "formation",
+    "coupling",
+    "seating",
+    "joining",
+    "tension",
+    "agenda"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 13,
+      "situation": "Le pilote masque un contour de même teinte que la charge voisine.",
+      "experiment": "Comparer la traction à gauche avant et après resélection du pilote. Examiner la case que la charge est censée quitter.",
+      "implication": "La destination seule confond le cadre et le bloc. La présence persistante du bloc à la source départage les deux explications."
+    },
+    {
+      "level": 2,
+      "step": 17,
+      "situation": "Deux appuis éloignés bordent un accès commun. Un acteur peut maintenir l’un pendant que la charge occupe l’autre.",
+      "experiment": "Activer l’échange avec une charge accompagnée et observer le maintien du deuxième individu.",
+      "implication": "La composition d’un groupe local et d’une permission distante dispense de réunir tous les individus près de l’échange."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Les deux interfaces sont déjà occupées et les deux formations n’ont pas le même effectif.",
+      "experiment": "Activer immédiatement l’échange. Refaire après désengagement du pilote. Comparer séparément les positions des trois individus et des deux charges.",
+      "implication": "Les deux contenus peuvent permuter sans sortie vide. La liaison décide quels individus les suivent."
+    },
+    {
+      "level": 4,
+      "step": 40,
+      "situation": "Un premier transfert avec charge a permis une livraison. L’acteur revient seul sur l’interface.",
+      "experiment": "Activer le retour et vérifier si le contenu livré le suit encore ou reste sur place.",
+      "implication": "La portée du lien est locale. Le dernier objet conduit ne devient pas une propriété permanente du pilote."
+    },
+    {
+      "level": 5,
+      "step": 22,
+      "situation": "Une charge conduite à deux vient d’être placée. Un membre touche encore sa prise.",
+      "experiment": "Comparer la direction latérale à la sélection d’un autre acteur et à la prévision d’un groupe rigide.",
+      "implication": "Le membre peut s’éloigner seul lorsque la translation commune échoue. L’impossibilité de transporter ne signifie pas un refus de l’ordre individuel."
+    },
+    {
+      "level": 6,
+      "step": 4,
+      "situation": "Un groupe est en contact au voisinage de plusieurs passages et de trois appuis de même signe.",
+      "experiment": "Comparer deux directions et l’effet d’une libération avant le déplacement. Recalculer la disponibilité des appuis après chaque pas.",
+      "implication": "La direction de la prise et la présence d’un partenaire compatible importent pour conserver la formation. Les appuis gardent leur propre état."
+    },
+    {
+      "level": 7,
+      "step": 21,
+      "situation": "Une charge à plusieurs prises a atteint son contour avec trois participants. Une autre mission exige de les réaffecter.",
+      "experiment": "Comparer la sortie latérale d’un participant depuis la disposition livrée et la projection qui déplacerait la formation entière.",
+      "implication": "Un plan peut libérer de la main-d’œuvre sans défaire une livraison. Le calcul doit préserver les autres possibilités de passage."
+    },
+    {
+      "level": 8,
+      "step": 19,
+      "situation": "Plusieurs équipes, quatre charges et deux familles de commandes se partagent les accès.",
+      "experiment": "Confronter une translation de groupe à une sortie individuelle, puis tester les gestes où une force unique et une force collective divergent.",
+      "implication": "Les seuils peuvent coexister. Quatorze essais de ce niveau écartent la projection donnant la même force suffisante à tous les contacts."
+    }
+  ]
+}

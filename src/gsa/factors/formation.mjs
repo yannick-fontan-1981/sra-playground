@@ -65,6 +65,7 @@ export function connect(g,prior=[],evidence=new Connections(prior),polarity=new 
  }
  g.ports=commands;g.paired=paired;g.leads=leads;g.techniques=techniques;g.relation=evidence.relation();g.op=g.relation.op;
  g.need=g.hues.map(()=>1);g.checked=new Set();
+ g.selectContact=!paired;
  g.turned=false;
  for(let [p,gate]of g.locks){
    const controls=g.leads.get(gate.key)??[];
@@ -95,15 +96,46 @@ export function contact(g,s,j,d,hand){
  const two=slot(hand,reverse[d]);
  return (one^two)===8?one:0;
 }
-export function attachments(g,s,j){
+// A contact and an engaged contact can have the same geometry.
+// Suppression is attached to a pair and ceases when they separate.
+export const pair=(s,k,j)=>j*s.a.length+k;
+export function attachments(g,s,j,includeReleased=false){
  const p=s.b[j],out=[];
  for(let d of sides){
    const k=s.a.indexOf(g.steps[d][p]);
    if(k<0)continue;
    const form=contact(g,s,j,d,s.hands[k]);
-   if(form)out.push({j,k,d,form});
+   if(form&&(includeReleased||!s.free?.includes(pair(s,k,j))))out.push({j,k,d,form});
  }
  return out;
+}
+export function connected(g,s,k=s.turn){
+ return s.b.flatMap((_,j)=>attachments(g,s,j,true).filter(t=>t.k===k));
+}
+export function uncouple(g,s){
+ const affected=connected(g,s);
+ if(!affected.length||g.paired)return;
+ const freed=new Set(s.free);
+ for(const {j,k}of affected){
+   const key=pair(s,k,j);
+   if(freed.has(key))freed.delete(key);
+   else freed.add(key);
+ }
+ const next={...s};
+ if(freed.size)next.free=[...freed].sort((a,b)=>a-b);
+ else delete next.free;
+ return next;
+}
+function retention(g,v){
+ if(!v?.free)return v;
+ const free=v.free.filter(t=>{
+   const j=Math.floor(t/v.a.length),k=t%v.a.length;
+   return attachments(g,v,j,true).some(q=>q.k===k);
+ });
+ if(free.length===v.free.length)return v;
+ const next={...v,free};
+ if(!free.length)delete next.free;
+ return next;
 }
 // Competing physical expectations from contact geometry. Opposite
 // recesses interlock. Without a matching slot, try sliding across a
@@ -163,7 +195,7 @@ export function intent(g,s,u){
  const k=s.turn,p=s.a[k];
  for(let d of sides){
     const j=s.b.indexOf(g.steps[reverse[d]][p]);
-    if(j<0)continue;
+    if(j<0||s.free?.includes(pair(s,k,j)))continue;
     const form=contact(g,s,j,d,s.hands[k]);
     if(!form||!project(g,form,d,u))continue;
     const links=attachments(g,s,j).filter(t=>permits(g,t.form,t.d,u));
@@ -201,22 +233,28 @@ function compatible(g,s,previous,u){
  return s;
 }
 export function moveGroup(g,s,u){
- if(u===5)return toggle(g,s);
+ if(u===5)return retention(g,toggle(g,s));
  if(u<0){
    const k=-u-1;
    if(k!==s.turn&&k<s.a.length)return {...s,turn:k};
+   if(k===s.turn&&g.selectContact)return uncouple(g,s);
    return;
  }
  const k=s.turn,p=s.a[k],to=g.steps[u][p];
  if(blocked(g,s,to))return;
  const active=intent(g,s,u);
  if(active?.resisted)return;
- if(!active){
-    if(s.a.includes(to)||s.b.includes(to))return;
-    const a=s.a.slice();a[k]=to;
-    return compatible(g,{...s,a},s,u);
+ if(active){
+   const moved=carry(g,s,u,active);
+   if(moved)return moved;
+   // A refused collective motion can still let a tangential contact
+   // slide off. A direct push or pull does not have this alternative.
+   const link=active.links.find(t=>t.k===k);
+   if(g.slide===false||g.paired||active.links.length<2||!link||link.d===u||reverse[link.d]===u)return;
  }
- return carry(g,s,u,active);
+ if(s.a.includes(to)||s.b.includes(to))return;
+ const a=s.a.slice();a[k]=to;
+ return retention(g,compatible(g,{...s,a},s,u));
 }
 export function carry(g,s,u,{j,links}){
  // Two loads can share more than one contact. The same people
@@ -234,9 +272,9 @@ export function carry(g,s,u,{j,links}){
    if(blocked(g,s,a[l]))return;
  }
  if(new Set(a.concat(b)).size!==a.length+b.length)return;
- return compatible(g,{...s,a,b},s,u);
+ return retention(g,compatible(g,{...s,a,b},s,u));
 }
-export const name=s=>String.fromCharCode(s.turn,...s.a,...s.b,...s.grip,...s.hands);
+export const name=s=>String.fromCharCode(s.turn,...s.a,...s.b,...s.grip,...s.hands,...(s.free??[]));
 export const utility=(g,s)=>g.sockets.reduce((total,t)=>total+Number(g.hues[s.b.indexOf(t.i)]===t.color),0);
 export const goal=(g,s)=>g.sockets.length===s.b.length&&utility(g,s)===g.sockets.length;
 // Relative orientation alone can expose a need for cooperation.

@@ -5,7 +5,8 @@ import {unit,scan} from '../../src/gsa/factors/scene.mjs';
 import {sides,put,slot,turnPorts} from '../../src/gsa/factors/joints.mjs';
 import {actuator,connect,attachments,calibrate,moveGroup,goal} from '../../src/gsa/factors/formation.mjs';
 import {trials} from '../../src/gsa/factors/tension.mjs';
-import {prepare} from '../../src/gsa/factors/seating.mjs';
+import {contribution,contactSignal} from '../../src/gsa/factors/coupling.mjs';
+import {prepare,arrange} from '../../src/gsa/factors/seating.mjs';
 import {price,staged} from '../../src/gsa/factors/agenda.mjs';
 import {Formation} from '../../src/gsa/factors/joining.mjs';
 
@@ -100,4 +101,62 @@ test('a stored plan cannot survive a boundary without an exact public restoratio
   x.boundary();
   assert.equal(x.resume,undefined);assert.equal(x.path,undefined);
   assert.equal(x.propose({},[6],5),undefined);
+});
+
+test('clicking a currently engaged agent releases its contact, not the neighboring agent',()=>{
+  const g=sample(6,3,[2,14],[8],[put(put(0,1,1),2,1)],[9]);
+  connect(g,[lateral]);g.effort={op:'all'};calibrate(g);
+  const s=g.start;
+  const released=moveGroup(g,s,-1);
+  assert(released);
+  assert.deepEqual(released.a,s.a);
+  assert.deepEqual(released.b,s.b);
+  assert.deepEqual(attachments(g,released,0).map(t=>t.k),[1]);
+  assert.deepEqual(moveGroup(g,released,-1),s);
+  const next=moveGroup(g,released,-2);
+  assert.equal(next.turn,1);
+  assert.deepEqual(moveGroup(g,next,4).b,s.b);
+  assert(goal(g,moveGroup(g,moveGroup(g,s,-2),4)));
+  const away=moveGroup(g,released,4);
+  assert.deepEqual(away.b,s.b);
+  assert.deepEqual(moveGroup(g,away,3),s);
+  assert.equal(moveGroup(g,away,-1),undefined);
+  assert.equal(moveGroup({...g,paired:true},s,-1),undefined);
+});
+test('a failed lateral transport with several engaged participants can leave only one moving',()=>{
+  const g=sample(6,3,[2,14],[8],[put(put(0,1,1),2,1)],[9]);
+  connect(g,[lateral]);g.effort={op:'all'};calibrate(g);
+  const s=g.start;
+  for(const wall of [9,15]){
+    g.wall[wall]=1;
+    assert.deepEqual(moveGroup(g,s,4),{...s,a:[3,14]});
+    assert.equal(moveGroup({...g,slide:false},s,4),undefined);
+    g.wall[wall]=0;
+  }
+  g.wall[3]=1;
+  assert.equal(moveGroup(g,s,4),undefined);
+});
+test('engagement is included in search identity and can be deliberately interrupted by a plan',()=>{
+  const g=sample(5,4,[1,11],[6],[put(put(0,1,1),2,1)],[7]);
+  connect(g,[lateral]);g.effort={op:'all'};calibrate(g);
+  const s=g.start;
+  const hold=t=>t.a[0]===2&&t.b[0]===6&&t.a[1]===11&&t.turn===0;
+  const path=arrange(g,s,2,{hold,limit:300,order:()=>0}).path;
+  assert.deepEqual(path.map(z=>z.command),[-1,4]);
+  assert(!arrange({...g,selectContact:false},s,2,{hold,limit:300,order:()=>0}).path);
+  const supporting=contribution(g,s,4,moveGroup(g,s,4));
+  assert(supporting.proof.changesOutcome);
+  assert.deepEqual(supporting.other.b,s.b);
+});
+test('a changed gauge outside an interface does not certify a release',()=>{
+  const g=sample(6,3,[2,14],[8],[put(put(0,1,1),2,1)],[9]);
+  connect(g,[lateral]);
+  g.m.stride=5;
+  for(const t of g.m.cells)t.source=t.p.map(x=>5*x+2);
+  const rows=Array.from({length:15},()=>Array(30).fill(0));
+  const changed=structuredClone(rows);
+  changed[0][0]=7;
+  assert.equal(contactSignal(g,g.start,{rows},{rows:changed}),0);
+  changed[4][12]=7;
+  assert.equal(contactSignal(g,g.start,{rows},{rows:changed}),1);
 });
