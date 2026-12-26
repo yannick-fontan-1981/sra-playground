@@ -30,7 +30,7 @@ export function terrain(frame){
   const signatures=new Set(switches.keys());
   for(const t of pressure)if(consistent(t.ends)&&t.vertices.some(v=>v!==signal))
     signatures.add(t.vertices.find(v=>v!==signal));
-  const openings=new Set();
+  const openings=new Set(),bridges=[];
   const top=t=>t.vertices.find(c=>c!==t.corner);
   const plain=new Uint8Array(count),wall=new Uint8Array(count),water=new Uint8Array(count);
   const step=unit.map(([u,v])=>Int16Array.from(cells,t=>{
@@ -84,7 +84,15 @@ export function terrain(frame){
     }
     if(sites.includes(i))continue;
     if(t.corners&&t.corner===t.center&&consistent(t.ends)){
-      if(t.ink.includes(ink))openings.add(i);
+      if(t.ink.includes(ink)){
+        openings.add(i);
+        if(t.ends[0]===ink&&t.center!==floor&&t.center!==border&&step.slice(1).some(v=>{
+          const u=cells[v[i]];
+          return u?.flat&&u.center!==floor&&u.center!==border;
+        })){
+          bridges.push(i);water[i]=1;plain[i]=0;
+        }
+      }
       else obstacles.push(t);
       continue;
     }
@@ -100,7 +108,8 @@ export function terrain(frame){
   for(const t of gates){
     const cell=cells[t.i];
     if(t.dir||!cell.enclosed||cell.rim!==signal||cell.center!==t.key)continue;
-    if(gates.some(u=>u.submerged&&u.key===t.key)){
+    const loaded=(switches.get(t.key)??[]).some(i=>[...taken].some(x=>x.i===i));
+    if(loaded||gates.some(u=>u.submerged&&u.key===t.key)){
       t.submerged=true;t.open=true;
     }
   }
@@ -118,7 +127,7 @@ export function terrain(frame){
     const plates=[...new Set(conditions.flatMap(c=>c.plates))];
     conditions.push({hue:signal,plates,linked:loose,collective:true});
   }
-  const base={agents,turn:0,crates,mirrors:reflectors.map(t=>t.i),threats:obstacles.map(t=>t.i),bridges:[]};
+  const base={agents,turn:0,crates,mirrors:reflectors.map(t=>t.i),threats:obstacles.map(t=>t.i),bridges};
   return {m,cells,border,floor,ink,signal,goal:dock.hue,sites,tones,plain,wall,water,openings,
     w,h,step,count,conditions,reflectors,gates,alternatives,base,range,frame};
 }

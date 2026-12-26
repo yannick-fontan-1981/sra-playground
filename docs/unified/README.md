@@ -6157,3 +6157,11 @@ Le [contrôle apparié de 100 parties](evidence/U146t-views.json.gz) sur `25221c
 | Avec leçons | 10 | 190 | 11 810 | 318 |
 
 Sur ce sous-ensemble les leçons économisent 165 gestes à réussite égale, dont 80 sur DIM6. L'économie de gestes, la résistance aux dix changements de présentation et le transfert nécessaire à une nouvelle victoire sont suivis séparément. Ces dix victoires de DIM6 comptent comme la conservation d'un unique jeu acquis aussi localement.
+
+### U147 · Conserver des objectifs partiels concurrents
+
+Dans une recherche à plusieurs mobiles, atteindre une nouvelle région, affecter un porteur à une commande et installer un support constituent trois progrès différents. Quand le premier classement s'épuise, le moteur réemploie la recherche par couches de U146. Il réserve des places à plusieurs combinaisons de ces progrès. Les alternatives n'ont de valeur que si la même simulation de bout en bout produit un trajet dans le budget. Plusieurs ordres des axes lèvent des égalités restantes. Ces recherches consomment du calcul supplémentaire. Elles ne garantissent ni le trajet optimal ni l'impossibilité d'une solution.
+
+Le moteur privilégie, à information égale, un essai qui pourrait aussi actionner une commande. Lorsqu'un réflecteur disparaît, son voisin conserve son orientation. Les supports déjà en place dans l'image initiale peuvent se déplacer. Une translation qui priverait un autre participant de support est remise en cause. Quatre tests synthétiques couvrent ces changements de représentation et les limites de recherche avec `node --test tests/unified/transfer-frontiers.test.mjs`.
+
+En développement, U147h a rejoué depuis l'ouverture les 17 univers MIND, CONN et SS01 à SS15. Avec les leçons, les neuf réussites de U145s sont conservées, les niveaux passent de 82 à 93 sur 132, les gestes de 4 623 à 5 259. Les progrès sont SS11 (+2), SS13 (+4), SS14 (+3) et SS15 (+2). Sans leçons, deux jeux restent terminés, 29 niveaux au lieu de 26 et 2 826 gestes au lieu de 2 632. SS14 progresse aussi en autonomie locale. Aucun gain supplémentaire de jeu entier. Les 1 258 tests, la continuité et le typage passent. Les comparaisons complètes et les dix transformations sont à refaire sur la version figée.

@@ -30,7 +30,7 @@ export function* surveys(s,knowledge,known){
     .sort(([,a],[,b])=>b.length-a.length).slice(0,3).map(([d])=>({d}));
   for(const {d,phase} of grids){
     const m=annotate(tiles(s,d,phase));
-    for(const t of m.cells.filter(outline)){
+    for(const t of m.cells.filter(t=>outline(t)||known?.tones?.includes(t.center)&&t.tip&&t.axial===t.ends.length-1)){
       const guards=[],score=rate(knowledge?.actor,t,guards);
       const floor=support(m,t,known);
       if(floor==null||floor===t.center)continue;

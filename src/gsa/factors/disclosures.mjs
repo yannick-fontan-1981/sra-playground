@@ -32,6 +32,7 @@ export function readOccupants(g,s){
     }
   }
   const reflections=new Set();
+  const catalog=g.catalog??g.reflectors;
   const hazard=g.base.threats.map(i=>g.cells[i].center);
   let turn;
   for(const [i,t] of map.cells.entries()){
@@ -48,7 +49,7 @@ export function readOccupants(g,s){
     if(radius&&t.ink.includes(glow)&&t.dominant!==glow){
       // A moving outline can obscure a corner of a previously
       // identified object. Complete it only when every visible part agrees.
-      const candidates=g.reflectors.map(v=>g.cells[v.i]);
+      const candidates=catalog.map(v=>g.cells[v.i]);
       if(g.conditions.some(c=>c.plates.includes(i)))candidates.push(g.cells[i]);
       const face=candidates.find(v=>v.center===t.center&&
         t.lines.every((row,y)=>row.every((c,x)=>c===glow||c===v.lines[y][x])));
@@ -62,7 +63,7 @@ export function readOccupants(g,s){
       if(g.water[i]||g.barrier[i]?.submerged)bridges.push(i);
     }else if(all(t.ends,g.ink))crates.push(i);
     else if(t.center===t.corner&&all(t.ends,t.ends[0])&&t.ends[0]!==t.corner&&t.corner!==g.signal)threats.push(i);
-    else if(g.reflectors.length){
+    else if(catalog.length){
       // Distinguish the two faces of the same diagonal even when
       // their order in the scan reverses. Contact colours can cover a face.
       const visible=d=>t.ends[d-1]===g.signal||t.ends[d-1]===g.floor;
@@ -70,8 +71,8 @@ export function readOccupants(g,s){
         (v.incline===panel(t)||t.corner===g.signal&&
         (t.vertices.includes(t.center)||!all(t.ends,g.signal)&&g.conditions.some(c=>c.plates.includes(i)))&&
         v.directions?.every(d=>t.ends[d-1]===g.signal));
-      let reflection=g.reflectors.findIndex((v,k)=>matches(v,k)&&v.directions?.every(visible));
-      if(reflection<0)reflection=g.reflectors.findIndex(matches);
+      let reflection=catalog.findIndex((v,k)=>matches(v,k)&&v.directions?.every(visible));
+      if(reflection<0)reflection=catalog.findIndex(matches);
       if(reflection>=0){
         reflections.add(reflection);
         mirrors[reflection]=i;
@@ -87,6 +88,7 @@ export function readOccupants(g,s){
     else unclaimed.push(t);
   }
   if(agents.includes(-1))return;
+  const faces=catalog.filter((t,i)=>mirrors[i]!=null);
   if(mirrors.includes(undefined))mirrors.splice(0,mirrors.length,...mirrors.filter(x=>x!=null));
   for(const p of agents.concat(crates,threats,mirrors)){
     const under=most(map.cells[p].vertices);
@@ -98,7 +100,7 @@ export function readOccupants(g,s){
   if(turn==null)return;
   const covered=g.gates.filter(t=>t.layered&&unclaimed.some(v=>v.i===t.i&&
     v.center!==g.floor&&v.center!==t.key)).map(t=>t.i);
-  return {state:{agents,turn,crates,bridges,threats,mirrors,...covered.length&&{covered}},map,unclaimed,radius};
+  return {faces,state:{agents,turn,crates,bridges,threats,mirrors,...covered.length&&{covered}},map,unclaimed,radius};
 }
 
 export function uncover(g,reading){

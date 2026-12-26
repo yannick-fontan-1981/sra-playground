@@ -59,16 +59,17 @@ function trial(g,s,choices,seen){
   let best;
   for(let d=1;d<=4;d++){
     if(seen.has(d))continue;
-    const outcomes=new Map();
+    const outcomes=new Map();let progress=0;
     for(const op of variants){
       rules[s.turn]=op;
       const z=transition(g,s,d,rules);
+      if(z&&g.conditions.some(c=>c.linked.length&&c.plates.some(i=>!s.crates.includes(i)&&z.crates.includes(i))))progress++;
       const k=identify(z??s);
       outcomes.set(k,(outcomes.get(k)??0)+1);
     }
     if(outcomes.size<=1)continue;
     const weight=1-[...outcomes.values()].reduce((a,b)=>a+(b/variants.length)**2,0);
-    if(!best||weight>best.weight)best={d,weight};
+    if(!best||weight>best.weight||weight===best.weight&&progress>best.progress)best={d,weight,progress};
   }
   return best;
 }
@@ -250,6 +251,10 @@ export class Relative{
     }
     if(!r){this.scene=undefined;return {ok:false,registration:false}}
     const next=r.state;
+    if(r.faces){
+      if(r.faces.length<g.reflectors.length)g.catalog??=g.reflectors;
+      g.reflectors=r.faces;
+    }
     // A carried block can mask a previously established support.
     for(const p of old.bridges){
       if(!g.barrier[p]?.submerged||!next.crates.includes(p)||next.bridges.includes(p))continue;

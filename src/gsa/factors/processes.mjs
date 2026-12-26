@@ -191,6 +191,7 @@ function spread(g,s,d,radius){
   for(const {k,i} of queue.sort((a,b)=>b.r-a.r)){
     const t=g.step[d][i];
     if(blocked(g,s,t)||occupied(next,t))continue;
+    if(k==='agents'&&pit(g,next,t))return;
     if(k==='bridges'){
       if(!pit(g,next,t)||occupied(next,i))continue;
       next.bridges[next.bridges.indexOf(i)]=t;

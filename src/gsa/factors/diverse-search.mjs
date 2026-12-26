@@ -9,9 +9,12 @@ export function layerSearch(start,actions,done,identify,milestone,rank,remaining
   const out=[];
   for(const {s,path,cost}of wave){
    if(cost>=remaining)continue;
-   if(expanded++>=limit)return {expanded};
+   if(expanded>=limit)return {expanded};
+   expanded++;
    for(let op of actions(s,remaining-cost)){
-    let e=op.project(s),u=e.state,c=cost+(e.cost??1);if(c>remaining)continue;
+    const e=op.project(s);
+    if(!e)continue;
+    const u=e.state,c=cost+(e.cost??1);if(c>remaining)continue;
     const k=identify(u);
     if(c>=(open.get(k)??Infinity))continue;
     open.set(k,c);

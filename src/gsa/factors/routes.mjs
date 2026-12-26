@@ -1,3 +1,4 @@
+import {layerSearch} from './diverse-search.mjs';
 // A goal can be blocked by a set of equivalent sites. Compute the
 // cuts on the optimistic surface. The estimates only order search.
 // Feasibility is established by the projected transitions themselves.
@@ -228,6 +229,67 @@ function missingSupports(g,s,rules){
   }
 }
 
+// Distinguish places separated by uncertain crossings. These
+// components only help retain different intermediate achievements.
+function topology(g){
+  const zone=new Int16Array(g.count).fill(-1);
+  let region=0;
+  for(let i=0;i<g.count;i++){
+    if(zone[i]>=0||g.wall[i]||g.water[i]||g.barrier[i])continue;
+    const q=[i];zone[i]=++region;
+    for(const j of q)for(let k=1;k<=4;k++){
+      let p=g.step[k][j];
+      if(p>=0&&zone[p]<0&&!g.wall[p]&&!g.water[p]&&!g.barrier[p]){zone[p]=region;q.push(p)}
+    }
+  }
+  return zone;
+}
+function coverage(g){
+  const zone=topology(g);
+  const goals=g.sites,regions=goals.map(i=>zone[i]);
+  const N=g.w+g.h;
+  const groups=g.conditions.filter(c=>c.linked.length);
+  const inputs=groups.flatMap(c=>c.plates);
+  const dist=new Map();
+  const metric=(i,j)=>{
+    if(!dist.has(i))dist.set(i,distances(g,i,[],true));
+    const d=dist.get(i)[j];return d>=0?d:N;
+  };
+  const vector=t=>{
+    const z=t.agents.map(i=>zone[i]);
+    let score=0;
+    for(let i of t.agents){
+      if(goals.includes(i))score-=N;
+      if(regions.includes(zone[i]))score-=N;
+      score+=min(goals,k=>metric(i,k));
+    }
+    const loose=t.crates.concat(t.mirrors,t.threats);
+    let remain=false;
+    for(let c of groups){
+      // The need for a cause can cease after all actors have crossed.
+      const need=c.linked.some(t=>!t.reversed)&&z.some(k=>!regions.includes(k));
+      for(let i of c.plates){
+        if(loose.includes(i)||t.covered?.includes(i)){if(need)score-=N;continue}
+        if(!need)continue;
+        remain=true;score+=min(loose,u=>metric(u,i),N/2);
+      }
+    }
+    if(remain&&loose.length){
+      const use=loose.filter(i=>!inputs.includes(i));
+      const near=min(use,i=>min(t.agents,u=>metric(i,u)));
+      score+=Math.min(near,N/2)*1.5;
+    }
+    return score;
+  };
+  const key=t=>{
+    const z=t.agents.map(p=>goals.includes(p)?-p-2:zone[p]);
+    const loose=t.crates.concat(t.mirrors,t.threats);
+    return z.join()+'/'+inputs.map(i=>loose.includes(i)?2:t.agents.includes(i)?1:0).join('')+
+     '/'+t.bridges.join()+'/'+t.turn;
+  };
+  return {vector,key};
+}
+
 // A distance to the nearest destination alone can penalise a useful
 // detour. Estimate the cost of the unsatisfied prerequisites first.
 // This affects expansion order only. Every proposed route still has
@@ -285,7 +347,29 @@ export function route(g,s,rules,left,{limit=50000,avoid,order,factor=1.5,investi
   const goal={holds:t=>(wins(g,t)||engages(t)||target(t))&&(done=true),worth:()=>0,charge:v=>v};
   const estimate=order?order(weights):explore.length?approach:
     estimateTravel(g,s,rules,weights,factor,latent.length>0);
-  const result=alternatives(s,ops,[goal],{identify,remaining:left,limit,estimate,
+  const run=(operators,n)=>alternatives(s,operators,[goal],{identify,remaining:left,limit:n,estimate,
     complete:()=>done,avoid:op=>avoid?.has(op.command)});
-  return {expanded:result.expanded,cut:result.cut,path:result.paths[0]?.path};
+  let result=run(ops,limit),expanded=result.expanded;
+  if(result.cut&&!result.paths.length&&s.agents.length>1&&g.conditions.length&&(s.mirrors.length||rules.some(t=>t.permute))){
+    const {vector,key}=coverage(g);
+    // Preserve the primitive action budget and the failed probes at the root.
+    const active=ops.filter(t=>!avoid?.has(t.command));
+    for(const width of [240,144,560]){
+      const second=layerSearch(s,t=>t===s?active:ops,goal.holds,identify,key,vector,left,Math.min(limit,58000),width);
+      expanded+=second.expanded;
+      if(second.path)return {expanded,path:second.path};
+    }
+  }
+  if(result.cut&&!result.paths.length&&s.mirrors.length&&controls.slice(0,4).join()==='1,2,3,4'){
+    // A tied front can be exhausted by equivalent turns. Try the other
+    // readings of the two axes before declaring the search unsuccessful.
+    for(const [a,b]of [[4,2],[2,4],[3,1],[4,1],[1,4],[2,3],[3,2]]){
+      const rev=x=>x%2?x+1:x-1;
+      const rotated=[a,rev(a),b,rev(b)].map(d=>ops[d-1]).concat(ops.slice(4));
+      result=run(rotated,Math.min(15500,Math.floor(limit/12)));
+      expanded+=result.expanded;
+      if(result.paths.length)break;
+    }
+  }
+  return {expanded,cut:result.cut,path:result.paths[0]?.path};
 }
