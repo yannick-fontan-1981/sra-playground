@@ -7,6 +7,7 @@ import {proposals as junctions,measured} from './junctions.mjs';
 import {locus} from './scene.mjs';
 import {token} from './pursuit.mjs';
 import {Symbols} from './symbols-in-use.mjs';
+import {network,reroute,checkNetwork} from './network.mjs';
 
 const theory=p=>p.proof.role??(p.proof.sense?p.proof.law+'/'+p.proof.sense:p.proof.law);
 const matches=(a,b)=>a.d===b.d&&String(a.p)===String(b.p);
@@ -30,6 +31,7 @@ export class Courses{
   constructor(options){
     this.options=options;
     this.experience=new Map();
+    this.cases=new Map();
     if(options.glyphs||options.exemplar)this.symbols=new Symbols(options);
     this.boundary();
   }
@@ -44,6 +46,14 @@ export class Courses{
       const batch=proposals(s,menu,left,this.options);
       if(this.options.balance)batch.push(...junctions(s,menu,left,this.options));
       this.pool=batch.map(p=>({...p,confirmed:0,source:s.observation}));
+      if(this.options.relative!==false&&!this.options.noNetwork){
+        for(const p of this.pool.filter(t=>t.trial)){
+          const cache=this.options.noCourseLearning||this.options.noControlMemory||this.options.noSignalRecall?
+            new Map():this.cases;
+          const net=network(s,{inputs:p.trial.addresses,feedback:p.proof.feedback},cache,this.options);
+          if(net){p.net=net;net.budget=left;if(!reroute(p,left))delete p.net}
+        }
+      }
     }
     this.offers=[];
     const candidates=this.pool.slice();
@@ -110,10 +120,11 @@ export class Courses{
         readings.push({law,selected,done:p.live.terminal,confirmed,ref});
         continue;
       }
-      const done=p.steps.length===1;
+      const done=p.steps.length===1&&!p.net;
       const visit=!credit&&offer.visit?checkVisit(n,p.expected,offer.visit,step,true):undefined;
       const confirmed=credit?(done||!!p.trial):(!done||!!p.trial)&&effect(s,n,step)&&visit?.compatible!==false;
-      readings.push({law,selected,done,confirmed,ref,...visit&&{visit}});
+      const networkCheck=checkNetwork(p.net,p.proof.network?.next,n,credit,confirmed,this.options.noFilmEvidence?undefined:film);
+      readings.push({law,selected,done,confirmed,ref,...visit&&{visit},...networkCheck&&{network:networkCheck}});
       if(!this.options.noCourseLearning&&(credit||!confirmed)){
         const h=this.experience.get(law)??{yes:0,no:0};
         if(credit&&confirmed)h.yes++;else h.no++;
@@ -127,6 +138,9 @@ export class Courses{
         }
         p.confirmed++;p.previous=ref;p.from=step.to;
         p.steps.shift();
+        if(p.net){
+          if(networkCheck?.lost||!reroute(p,p.net.budget-p.confirmed))continue;
+        }
         keep.push(p);
       }
     }

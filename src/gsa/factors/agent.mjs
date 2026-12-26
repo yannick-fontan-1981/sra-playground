@@ -56,6 +56,7 @@ export function configuration(policy){
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
   return {controls:checkpoint.controls&&!cut.includes('controls'),
+    noNetwork:cut.includes('network'),noSignalRecall:cut.includes('signalrecall'),noSignalAgreement:cut.includes('signalagreement'),
     noControlMemory:cut.includes('controlmemory'),noRolesAtControls:cut.includes('controlrank'),
     glyphs:checkpoint.glyphs&&!cut.includes('glyphs'),
     noPrefixes:cut.includes('prefixes'),noRecallTask:cut.includes('antecedents'),noLetterTransfer:cut.includes('lettertransfer'),noFormTransfer:cut.includes('formtransfer'),strictRecall:cut.includes('glyphorbit'),holdPrefixes:cut.includes('interruption'),

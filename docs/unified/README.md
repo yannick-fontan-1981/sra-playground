@@ -6494,3 +6494,26 @@ Les enquêtes [HDL2](distillation/graduates/HDL2.json) et [HDLE](distillation/gr
 * Le [contrôle](../../scripts/unified/graduate-engagement.mjs) vérifie les [13 740 effets directs et consécutifs](evidence/U151c-coupling.json.gz), dont 13 724 configurations non terminales et 16 crédits. Les positions sont comparées par segmentation, avec contrôle du changement d'image et du crédit. 193 contrastes excluent un effort unitaire toujours suffisant et 11 excluent une équipe toujours rigide. Ces comparaisons partagent des états et peuvent se recouvrir. Les trois collectes ont demandé 1 329 504 commandes, reprises comprises. Elles réutilisent les états déjà étudiés. Elles ne sont ni des observations indépendantes ni des coûts du pilote.
 
 Pour reproduire, exécuter les trois premiers scripts dans l'ordre avec le code de chaque série, puis le contrôle sans argument. Le test autonome ciblé avec mémoire conserve les deux résolutions et 5/8 sur une troisième série à prises complémentaires. HDL2 passe de 329 à 326 gestes. Sans mémoire, 338 au lieu de 341. Aucun gain de jeu attribué au transfert. Les 1 323 tests, la continuité et le typage passent.
+
+### U152a–c. Apprendre un réseau de relations et choisir une expérience commune
+
+La [rétrospective de LOGI](distillation/graduates/LOGI.json) porte la revue à 24 jeux sur les 29 inscrits. La première sélection d'une commande reste issue des rangées de commandes et de réponses du pilote. Le [câblage](../../src/gsa/factors/signals.mjs) compare les continuités puis exclut les connexions incompatibles avec les observations. Un appariement global fournit une hypothèse. Les cycles alternés conservent les affectations rivales. Une même source peut apparaître plusieurs fois. Le [modèle](../../src/gsa/factors/network.mjs) ne mémorise une ligne d'entrées que si ses valeurs sont lisibles malgré les ambiguïtés. Il distingue les [cas observés des prédictions par cardinalité](../../src/gsa/factors/cardinality.mjs). Un désaccord de convention suspend le rappel local.
+
+Le [premier essai](evidence/U152a-results.json.gz) coûtait 26 gestes avec rappel et 24 sans. Choisir une affectation prometteuse trop tôt pouvait retarder les autres. [Comparer les gestes communs à plusieurs affectations](../../src/gsa/factors/consensus.mjs) ramène ces coûts à [16 et 20](evidence/U152b-results.json.gz). Les mobilisations ultérieures des [images de clôture](../../src/gsa/factors/witness.mjs) ne créent aucune ligne à partir du seul crédit. Le repère de l'action doit changer et les mesures doivent être concordantes malgré le clignotement.
+
+Au [contrôle final](evidence/U152c-results.json.gz), les six conditions terminent les six niveaux en rejeu natif. Les [mesures avant chaque action](evidence/U152c-signals.json.gz) distinguent positionnement d'un test et prévision explicite.
+
+| Condition | Gestes | Niveaux dont le succès est prévu avant le dernier clic |
+|---|---:|---|
+| Sans raisonnement sur le réseau | 114 | aucun par ce mécanisme |
+| Sans rappel des relations entre niveaux | 20 | aucun |
+| Sans le film | 16 | aucun |
+| Sans comparaison des affectations | 20 | 3, 4, 6 |
+| Sans connaissances externes | 17 | 3, 4, 6 |
+| Ensemble | 16 | 3, 4, 6 |
+
+Sur le trajet final, les 74 valeurs intermédiaires ou finales explicitement prévues concordent avec les relevés. Le résultat des autres valeurs reste une estimation. Le crédit ou son absence est anticipé explicitement 7 fois sur 16. Pour le dernier geste du niveau 3 les sorties prévues sont indépendantes des extrémités encore ambiguës. Aux niveaux 4 et 6 il subsiste des hypothèses de câblage. Les neuf images concordantes par niveau sont des mesures répétées d'un même événement. L'amélioration de la prédiction n'a pas économisé de geste supplémentaire. Ce jeu était déjà réussi sans banque.
+
+Le [contrôle synthétique](evidence/U152b-compounds.json.gz) passe les graphes directement aux opérateurs et cache les fonctions. Il ne teste ni la perception ni les scores de campagne. Sur trois groupes de 360 exercices, tous résolus dans les quatre conditions, le rappel réduit les gestes de 679 à 625 avec conventions stables, de 797 à 666 avec relations sensibles à l'ordre et de 682 à 658 avec changement de convention. Le gain moyen ne garantit pas une amélioration de chaque cas. Les 1 328 tests, le contrôle de continuité et le typage passent.
+
+Reprise avec Node 24. Le [contrôle des trajectoires](../../scripts/unified/graduate-signal-paths.mjs) reçoit le préfixe des répertoires U152c. Le [générateur](../../scripts/unified/graduate-compounds.mjs) reconstruit les exercices. Le [recensement des bascules](../../scripts/unified/graduate-toggles.mjs) est en cours pour distinguer les effets vérifiés sur le trajet de ceux des configurations non visitées.

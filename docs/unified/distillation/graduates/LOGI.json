@@ -1,0 +1,144 @@
+{
+  "code": "LOGI",
+  "source": "82cfffa0855d0e16e439af8d47437263aa116580e649cf63ddbdcbc6e1be39fb",
+  "review": "retrospective",
+  "opening": "Deux rangées de cadres sont reliées par des traits qui se croisent et traversent des composants. L’une porte des intérieurs uniformes. L’autre présente déjà deux apparences. Plusieurs traits partent d’une seule case et plusieurs peuvent entrer dans un même composant.",
+  "proposal": "Essayer de changer un seul intérieur, repérer les extrémités qui varient ensemble et comparer la marque centrale de chaque composant à l’état de ses consommateurs. Chercher si une affectation unique des commandes satisfait tous les voyants simultanément, quitte à en éteindre un pendant la préparation.",
+  "rival": "Chaque fil pourrait porter sa propre variable, deux traits de même teinte pourraient être un seul fil, un croisement pourrait être une jonction, un voyant allumé pourrait le rester, et une entrée sans effet final immédiat pourrait être inutile. Une règle symétrique sur le nombre de signaux actifs peut aussi masquer une relation sensible à leur ordre.",
+  "world": "Séparer commande, valeur émise, extrémité de connexion, opérateur local, ligne d’entrée ordonnée et voyant observé. Une même cause peut alimenter plusieurs arguments. Le dessin fixe hors témoin et le nombre de ports proposent une identité dans cet épisode. À chaque changement, retirer les câblages incompatibles et conserver les alternatives possibles.",
+  "simulation": "Pour chaque affectation, propager les valeurs sur les entrées communes et composer les relations jusqu’aux voyants. Séparer les lignes déjà observées, les votes de règles compatibles et les effets invariants malgré les connexions ambiguës. Comparer les prochaines bascules selon la part de solutions qu’elles préparent, leur coût et les relations qu’elles permettraient de départager. Réviser après chaque geste.",
+  "test": "Rejouer les préfixes de la trajectoire puis retirer séparément représentation du circuit, mémoire entre niveaux, comparaison des buts et observation des images intermédiaires. Dans les interventions supplémentaires, basculer les entrées à partir de dispositions différentes, observer les opérateurs même si les sorties ne changent pas et essayer les autres types de repères.",
+  "revision": "Sur le premier circuit, une bascule éteint un voyant en en allumant un autre. Sur le deuxième, un opérateur change sans manifestation en sortie. Le dernier circuit réemploie des opérateurs connus dans une composition nouvelle. Les images de clôture montrent la configuration gagnante avant le passage au tableau suivant. La mémoriser donne des prévisions supplémentaires sur des gestes que l’agent savait déjà choisir.",
+  "principle": "Raisonner à rebours sur les contraintes communes. Une absence d’activation peut être une précondition, un état intermédiaire utile peut ne rien changer au résultat final immédiat et la même cause doit rester identique chez tous ses consommateurs. Resserrer une hypothèse avec les effets mesurés sans confondre une ligne observée et une extrapolation.",
+  "transfer": "Un relais actionné par plusieurs commandes, une autorisation conditionnelle et des comptes partagés peuvent obéir à ces relations. Réidentifier les signes sur place. Contrôler les arguments répétés, la dépendance à l’ordre et les conventions qui changent. Un désaccord avec une observation locale suspend le rappel sur cette scène.",
+  "limit": "Le modèle suppose ici un graphe dirigé sans boucle, deux valeurs par commande et des extrémités lisibles. Le classement des futurs incertains ignore certaines dépendances entre opérateurs distincts. Des causes indiscernables, des arguments toujours égaux et des combinaisons inaccessibles empêchent d’identifier la fonction générale. Une victoire sous le câblage préféré n’est pas forcément robuste à tous les autres.",
+  "recovery": "Si une bascule détruit un accord, comparer le reste du plan avant de l’annuler. Si elle servait de sonde, répéter et vérifier le rétablissement des signes. Quand la même entrée produit des résultats incompatibles, rouvrir le câblage ou un état caché. Conserver seulement les mesures compatibles et reconstruire un préfixe sûr si le retour échoue.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "products",
+    "permutation",
+    "cohorts",
+    "signals",
+    "cardinality",
+    "consensus",
+    "network",
+    "witness",
+    "courses"
+  ],
+  "oracle": {
+    "file": "LOGI/LOGI_description_raisonnement.md",
+    "sha256": "20094eb36b548490c7da1274ac7a4b0b78d178e68f802ff265cafdf826adc1c9",
+    "lines": [
+      [
+        25,
+        38
+      ],
+      [
+        61,
+        72
+      ],
+      [
+        91,
+        109
+      ],
+      [
+        132,
+        140
+      ],
+      [
+        164,
+        170
+      ],
+      [
+        191,
+        195
+      ],
+      [
+        218,
+        221
+      ],
+      [
+        248,
+        252
+      ],
+      [
+        279,
+        282
+      ],
+      [
+        563,
+        568
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "L’oracle invite à séparer fil, activation et variable commune, à étudier les entrées nulles nécessaires, à garder des tables locales partielles et à relire la dernière disposition. Les lois créateur et les affectations données dans le document sont exclues du pilote. Les liens, les cas mémorisés et les essais proviennent des images publiques."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Deux voyants sur trois ont déjà la même apparence active et les traits d’une commande se divisent.",
+      "experiment": "Modifier une seule entrée puis relever ce qui s’éteint et s’allume. Essayer ensuite de rétablir l’accord sur les deux branches couplées.",
+      "implication": "Le nombre de voyants déjà actifs ne progresse pas nécessairement. Une entrée partagée doit satisfaire deux consommateurs à la fois."
+    },
+    {
+      "level": 2,
+      "step": 1,
+      "situation": "Deux étages séparent les sources des sorties. Un même signal pourrait parvenir aux deux entrées du même opérateur.",
+      "experiment": "Suivre le premier clic jusqu’au témoin intermédiaire, puis comparer les deux sorties avec l’image initiale.",
+      "implication": "L’effet local existe avant d’être suffisant. Deux ports ne garantissent pas deux degrés de liberté."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Un voyant est déjà actif et certains opérateurs ressemblent à des témoins des niveaux précédents.",
+      "experiment": "Comparer le premier changement interne et les deux voyants. Recalculer les cas nécessaires avec puis sans les états observés à la fin des circuits précédents.",
+      "implication": "Le témoin final de la campagne précédente peut renseigner une ligne qui manquait. Une formule supposée ne remplace pas cette observation."
+    },
+    {
+      "level": 4,
+      "step": 1,
+      "situation": "Un seul voyant résume plusieurs étages qui partagent des entrées.",
+      "experiment": "Faire varier la source reliée à plusieurs opérateurs et suivre leurs changements opposés malgré l’inertie de la sortie. Comparer les autres affectations possibles.",
+      "implication": "Satisfaire une conjonction indirecte peut exiger de garder une commande au repos. Chercher les contributions utiles aux chemins concurrents."
+    },
+    {
+      "level": 5,
+      "step": 1,
+      "situation": "Deux opérateurs à plusieurs entrées portent des motifs distincts. Une autre sortie dépend d’une paire partiellement commune.",
+      "experiment": "Comparer un essai isolé puis des combinaisons de sources. Chercher les observations qui séparent une occurrence exacte de la parité et celles où elles restent compatibles.",
+      "implication": "Une réponse positive à une seule cause ne détermine pas l’effet d’un ensemble. Un prochain geste partagé par plusieurs buts provisoires peut être préférable au test d’un seul."
+    },
+    {
+      "level": 6,
+      "step": 4,
+      "situation": "Un des chemins alimente un opérateur par deux ports tandis que d’autres entrées alimentent des consommateurs différents.",
+      "experiment": "Vérifier si un changement interne est masqué à l’arrivée et comparer, lors du geste terminal, les prévisions avec et sans les images de clôture des niveaux précédents.",
+      "implication": "Le dernier niveau peut être réussi par plusieurs démarches. La prévision de toutes les sorties avant la dernière bascule dépend de l’information réutilisée et du choix des connexions."
+    }
+  ]
+}
