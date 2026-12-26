@@ -5740,6 +5740,20 @@ Pour vérifier les archives depuis la racine du dépôt avec Node 24, le contrô
 node scripts/unified/transfer-progress.mjs docs/unified/evidence/U123t-results.json.gz docs/unified/evidence/U129r-results.json.gz docs/unified/evidence/U129t-results.json.gz 10
 ```
 
+### U129e — Où l'information est acquise et réutilisée
+
+Les [939 décisions complètes](evidence/U129-decisions.json.gz) des douze trajectoires modifiées sont reliées au rejeu natif par l'empreinte de chaque journal. Le [contrôle](../../tests/unified/transfer-evidence.test.mjs) retrouve l'observation antérieure nommée par chaque ouverture, recalcule les prévisions, vérifie les effets des retours et les retraits U131 et U133. Les numéros de geste ci-dessous commencent à 1 au premier niveau de chaque partie et continuent au niveau suivant.
+
+| Jeu | Acquisition observée | Réemploi et limite |
+|---|---|---|
+| LOGI | Un rôle de commande a réussi au geste 6 du premier niveau. Nouvelles réussites aux gestes 18 et 43. | Au geste 44, niveau 4, un seul indicateur rend la seconde rangée ambiguë. Le rôle avec trois succès autorise un nouvel essai. Les coordonnées des commandes ont été reliées à l'image actuelle. Le retrait des précédents bloque à 3/6. |
+| MEMO | Le geste 10 valide la reconnaissance au premier niveau. | Le geste 11 reprend cette observation. L'association est de nouveau vérifiée à chaque changement de forme et de disposition. Le retrait du transfert des formes laisse 1/6. |
+| SEQN | Au premier geste, quatre commandes sont possibles. La première association reçoit un retour. Une interruption est ensuite distinguée au niveau 4, geste 23. | Le geste 6, au niveau 2, cite le geste 1 et ne retient qu'une commande. Les ouvertures des niveaux 5 et 6 citent les interruptions observées aux gestes 23 et 31. Le retrait conjoint des liaisons et de la mémoire des interruptions laisse 5/6. |
+| REWI | L'image intermédiaire est observée au premier geste de chaque niveau. | Le rappel du deuxième geste est suivi de la vérification de l'exemple au troisième. Le retrait des images intermédiaires augmente le coût. Il ne retire pas la victoire. |
+| FITE et REGN | Au niveau 5, l'absence de proposition locale arrête le témoin après respectivement 97 et 39 gestes cumulés. | Les gestes 98 et 40 rouvrent un essai via une transition déjà observée dans le même niveau. Les premiers tests visés ont effectivement lieu aux gestes 99 et 44. Le mécanisme est aussi mobilisé au premier niveau de SELE. |
+
+Les ouvertures d'AMZE, ZIPP, COMB, PIPE et THER citent également des succès antérieurs. Les retraits groupés de U131 ne modifient pas leurs résultats. Conserver une preuve et en avoir besoin pour gagner sont deux propriétés distinctes.
+
 ### U131 — Réemploi local et accès aux expériences
 
 On garde les leçons des mêmes 50 professeurs et on reprend les douze titres dont la trajectoire a changé. Les deux interventions dans le moteur commun portent sur des informations différentes.
