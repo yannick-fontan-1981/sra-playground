@@ -1,6 +1,7 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
 import {checkIdentity} from './tracking.mjs';
+import {Courses} from './courses.mjs';
 import {Pursuit} from './pursuit.mjs';
 import {checkEntry} from './landings.mjs';
 import {checkCoupling} from './couplings.mjs';
@@ -52,7 +53,10 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {reinterpret:checkpoint.remap&&!cut.includes('rebind'),
+  return {itinerary:checkpoint.itinerary&&!cut.includes('itinerary'),
+    noCourseLearning:cut.includes('confidencepath'),noProduct:cut.includes('product'),
+    noCover:cut.includes('visitall'),noRays:cut.includes('ray'),
+    reinterpret:checkpoint.remap&&!cut.includes('rebind'),
     consensus:checkpoint.remap&&!cut.includes('planvote'),
     tally:checkpoint.capacity&&!cut.includes('tally'),noRollover:cut.includes('rollover'),
     noMultiplicity:cut.includes('multiplicity'),noInventoryReturn:cut.includes('returns'),
@@ -205,6 +209,10 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.itinerary){
+      this.world.courses=this.courses??=new Courses(this.options);
+      this.courses.boundary();
+    }
     if(this.options.pursue){
       this.world.pursuit=this.pursuit??=new Pursuit(this.options);
       this.pursuit.reset();
@@ -242,7 +250,10 @@ export class Reasoner{
       return {host:p.host,source:ref,strategy:'reconsider',restoration:{reason:p.experimental??p.rationale,question:p.question,expected:p.before.hash}};
     };
     const back=this.transactions?.returnTo(b,this.initial,o);
-    if(back)return returnTo(back);
+    // A newly inferred local rule may apply only after a reset. Keep
+    // testing a still affordable trajectory with verified effects before
+    // sacrificing that progress for an untested counterfactual.
+    if(back&&!(o.state!=='GAME_OVER'&&this.courses?.progressing(left)))return returnTo(back);
     const restart=e.inventoryReturn;
     e.inventoryReturn=undefined;
     if(restart&&restart<left&&b.canReset&&!this.options.noRecovery&&this.initial.hash!==o.frame_hash)
@@ -317,6 +328,7 @@ export class Reasoner{
       ask(hypothesis.expects,plan.terms.at(-1),true,hypothesis.alternative,()=>false);
       facts.at(-1).credit=true;
     }
+    this.courses?.bind(plan,projection,ask,facts,s);
     this.sequence?.bind(graph,plan,ask);
     this.delivery?.bind(graph,plan,ask,projection);
     this.revision?.bind(plan,ask);
@@ -384,7 +396,7 @@ export class Reasoner{
     const weighted=this.predictor.question(prior.b,prior.focus,true);
     const field=this.options.regular&&c.d===6?inspectField(e,s,menu,c.p,remaining):undefined;
     const inventory=forecastInventory(e,s,c);
-    const question={...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -410,6 +422,7 @@ export class Reasoner{
       const exact=o.frame_hash===p.before.hash;
       if(p.host==='reset'||!exact)this.history=[];else this.history.pop();
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
+      this.courses?.revoke();
       this.pursuit?.reset();
       this.accord?.restore();
       e.permutations?.restore(p.host,exact);
@@ -496,6 +509,7 @@ export class Reasoner{
     const accord=this.accord?.observe(e,p,n,event,credit,ref);
     const surface=n&&e.surface?.revise(n,ref,p.s,e.surface.groups,event);
     const interpretation=reflect(e,p,n,credit,ref);
+    const itinerary=this.courses?.observe(p.s,n,p.c,credit,ref,p.plan);
     const inventory=reviseInventory(p,n,credit,ref,o.state==='GAME_OVER');
     if(inventory&&!this.options.noInventoryReturn){
       if(inventory.restart)e.inventoryReturn=inventory.restart;
@@ -504,7 +518,7 @@ export class Reasoner{
     const assignment=observeOptions(e,p,n,credit,ref);
     const scopeReadings=observeField(e,p.field?.requests,n,remaining);
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
-    this.last={...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }

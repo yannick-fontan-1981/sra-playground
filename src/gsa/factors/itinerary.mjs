@@ -1,0 +1,89 @@
+// Path relations use local vertex indices. An edge may be a movement,
+// a click, or a change of one coordinate of a product. The only actions
+// returned are projections of edges, not their internal indices.
+export function tour({edges,start,goal,required=[],limit=edges.length,budget=80000}){
+  if(!edges[start]||goal!=null&&!edges[goal]||limit<0)return;
+  const all=new Set(required);
+  all.delete(start);
+  const end=i=>goal==null||goal===i;
+  let expanded=0;
+  // An ordinary directed route does not pay for a coverage search.
+  if(!all.size){
+    if(end(start))return {path:[],expanded};
+    const open=[{i:start,path:[]}],seen=new Set([start]);
+    for(const {i,path} of open){
+      if(path.length>=limit||expanded++>=budget)break;
+      for(const e of edges[i])if(!seen.has(e.to)){
+        const next=path.concat(e);
+        if(end(e.to))return {path:next,expanded};
+        seen.add(e.to);open.push({i:e.to,path:next});
+      }
+    }
+    return;
+  }
+  // Full coverage prefers a simple path. In a directed graph, several
+  // vertices with no successor cannot all be last. A stranded region
+  // remains stranded after additional choices.
+  const path=[],n=edges.length,seen=new Set([start]);
+  const inward=Array.from({length:n},()=>[]);
+  for(let i=0;i<n;i++)for(const e of edges[i])inward[e.to].push(i);
+  let cuts=0;
+  function remaining(i){
+    const reachable=new Set([i]);
+    for(const j of reachable){
+      if(j===goal)continue;
+      for(const t of edges[j])if(!seen.has(t.to))reachable.add(t.to);
+    }
+    let leaves=0;
+    for(const v of all){
+      if(!reachable.has(v))return false;
+      if(v===goal||!edges[v].some(t=>!seen.has(t.to))){
+        if(++leaves>1||goal!=null&&v!==goal)return false;
+      }
+    }
+    return true;
+  }
+  function solve(i){
+    if(!all.size&&end(i))return true;
+    if(i===goal||path.length+all.size>limit||path.length>=limit||expanded++>=budget)return false;
+    if(!remaining(i)){cuts++;return false}
+    const need=[...all].filter(v=>inward[v].every(t=>seen.has(t)));
+    if(need.length>1)return false;
+    const options=edges[i].filter(e=>!seen.has(e.to)&&(!need.length||e.to===need[0]));
+    const score=e=>edges[e.to].filter(t=>!seen.has(t.to)).length;
+    options.sort((a,b)=>score(a)-score(b));
+    for(const e of options){
+      const wanted=all.delete(e.to);
+      seen.add(e.to);path.push(e);
+      if(solve(e.to))return true;
+      path.pop();seen.delete(e.to);
+      if(wanted)all.add(e.to);
+      if(expanded>=budget)return false;
+    }
+    return false;
+  }
+  if(solve(start))return {path,expanded,cuts};
+}
+
+// Direction is read from the imbalance of ink on the two sides of a
+// shaft. A ring, a symmetric cross, and contradictory branches abstain.
+export function bearing(lines){
+  const bg=lines[0][0],a=[];
+  for(let y=0;y<lines.length;y++)for(let x=0;x<lines[y].length;x++){
+    if(lines[y][x]!==bg)a.push([x,y]);
+  }
+  if(a.length<3)return;
+  const sums=[];
+  for(let d=0;d<2;d++){
+    const positions=a.map(p=>p[d]);
+    const lo=Math.min(...positions),hi=Math.max(...positions);
+    if(lo===hi||lo===0||hi===lines.length-1)return;
+    sums.push(positions.reduce((n,k)=>n+2*k-lo-hi,0));
+  }
+  if(sums.filter(x=>x).length!==1)return;
+  const d=sums[0]?0:1;
+  const shaft=a.map(p=>p[1-d]);
+  const mid=(Math.max(...shaft)+Math.min(...shaft))/2;
+  if(a.filter(p=>p[1-d]===mid).length<Math.max(...a.map(p=>p[d]))-Math.min(...a.map(p=>p[d]))+1)return;
+  return sums.map(Math.sign);
+}

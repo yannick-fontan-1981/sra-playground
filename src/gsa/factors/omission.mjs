@@ -65,7 +65,7 @@ export class Omission{
   initiate(sequence,b,top,previous,first,history){
     const a=sequence?.previous;
     if(!a||this.branch||!previous||!a.facts.responded||this.options.noRecovery)return;
-    if(top?.field?.offer||top?.agreement||top?.allocation)return;
+    if(top?.course||top?.field?.offer||top?.agreement||top?.allocation)return;
     const charge=5+(top?.route?.length??0);
     if(b.left<=charge||b.o.state==='GAME_OVER')return;
     const canReturn=b.canUndo||b.canReset&&previous.hash===first.hash&&history===1;
