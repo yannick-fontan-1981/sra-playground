@@ -5308,3 +5308,18 @@ Avec enseignement, la procédure ajoute 34 succès et en perd un. Sur les vingt 
 **Effet de la nouvelle procédure.** La [comparaison croisée](evidence/U121-results.json.gz) livre 37 511 gestes rejoués. Sans procédure ni leçons, 11 jeux, 106 niveaux, 8 669 gestes et 1 148,683 secondes de processeur. Avec les leçons seules, 18 jeux, 159 niveaux, 10 272 gestes et 1 386,175 secondes. Avec la procédure seule, 13 jeux, 115 niveaux, 8 558 gestes et 1 145,356 secondes. Avec les deux, 19 jeux, 164 niveaux, 10 012 gestes et 1 362,843 secondes. Les deux premiers bras reproduisent les commandes et images de U120d. À leçons constantes, seuls RLAI et RSRV changent et aucun jeu ne recule. L'interaction vaut −1 jeu, −4 niveaux et −149 gestes. Sur RLAI, chacun des deux mécanismes suffit pour les quatre derniers niveaux. La redondance explique ce terme négatif.
 
 **Prévisions.** Les [44 franchissements des sept jeux gagnés](evidence/U121t-terminal.json.gz) sont précédés d'une annonce de changement de niveau ou de satisfaction des contraintes. Une autre annonce échoue plus tôt sur SS02. Sur l'ensemble des 88, 45 des 70 franchissements sont annoncés, contre neuf annonces sans franchissement. Les [prévisions de quantités](evidence/U121t-inventory.json.gz) concernent trois jeux. LIFE réfute le rapprochement et conserve son trajet antérieur. RLAI et RSRV reproduisent les résultats de U121c. Les [simulations de déplacements](evidence/U121t-coupling.json.gz) sont comptées séparément. Ces constats portent sur la capacité de prévoir localement un changement, sans supposer que la totalité de la partie était déjà planifiée à l'ouverture.
+
+### U121f · Les sept réussites résistent-elles aux dix changements de vue ?
+
+Les [140 parties](evidence/U121z-views.json.gz) à `608d091de` ont été vérifiées dans les deux conditions. Les vingt parties enseignées de U121d sont réutilisées avec leurs preuves. Chaque vue comporte les sept jeux choisis à partir des victoires natives. La comparaison porte sur la robustesse conditionnelle à cette sélection.
+
+| Jeux | Sans leçons, victoires / niveaux / gestes | Avec leçons, victoires / niveaux / gestes |
+|---|---:|---:|
+| DNOI, SERI, SYME | 30 / 180 / 1 620 | 30 / 180 / 1 620 |
+| RSRV | 10 / 60 / 1 193 | 10 / 60 / 450 |
+| RLAI | 9 / 58 / 911 | 10 / 60 / 265 |
+| SKBN | 3 / 18 / 980 | 10 / 60 / 1 154 |
+| SS02 | 0 / 10 / 582 | 10 / 80 / 4 500 |
+| Ensemble | 52 / 326 / 5 286 | 70 / 440 / 7 989 |
+
+La comparaison totalise 13 275 gestes. Les annulations passent de 40 à 61, les remises au départ de quatre à dix et le temps processeur de 612,435 à 959,622 secondes. Tous les franchissements sont annoncés en amont du geste final. Il y a également 34 annonces positives sans franchissement dans le témoin et dix dans le moteur complet. SS02 est le seul des sept pour lequel aucune des dix transformations n'aboutit sans les leçons.
