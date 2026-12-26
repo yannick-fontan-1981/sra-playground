@@ -53,7 +53,9 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {balance:checkpoint.balance&&!cut.includes('balance'),
+  return {controls:checkpoint.controls&&!cut.includes('controls'),
+    noControlMemory:cut.includes('controlmemory'),noRolesAtControls:cut.includes('controlrank'),
+    balance:checkpoint.balance&&!cut.includes('balance'),
     noPortAgreement:cut.includes('portagreement'),noMargins:cut.includes('marginals'),
     itinerary:checkpoint.itinerary&&!cut.includes('itinerary'),
     noCourseLearning:cut.includes('confidencepath'),noProduct:cut.includes('product'),

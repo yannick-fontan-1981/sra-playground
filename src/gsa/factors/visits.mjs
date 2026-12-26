@@ -1,7 +1,7 @@
 // Bind a request to reach a distinct enclosure to paths on any
 // supported grid. In the absence of direction marks, a fresh field
 // between complementary endpoints suggests an obligation to cover it.
-import {products} from './products.mjs';
+import {products,coupled} from './products.mjs';
 import {meshes} from './mesh.mjs';
 import {unit,by} from './scene.mjs';
 import {tour,bearing} from './itinerary.mjs';
@@ -99,6 +99,12 @@ export function proposals(s,menu,left,options={}){
   if(!options.noProduct&&!options.noCover)for(const m of products(s)){
     const p=route(m,left);
     if(p)out.push(p);
+  }
+  if(options.controls&&!options.noProduct&&!options.noCover)for(const m of coupled(s,left)){
+    const p=route(m,left);if(!p)continue;
+    p.trial={requiresExample:m.single,addresses:m.inputs,values:m.inputs.map(([x,y])=>[s.rows[y][x]])};
+    Object.assign(p.proof,{role:m.role,feedback:m.feedback,belief:options.noRolesAtControls?0:m.belief});
+    out.push(p);
   }
   return out;
 }

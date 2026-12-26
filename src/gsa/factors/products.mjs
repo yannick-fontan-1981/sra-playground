@@ -62,3 +62,46 @@ export function* products(s){
     }
   }
 }
+
+// In a coupled display, one row may supply independent inputs to
+// another family of readouts. Each side must have a plausible path
+// toward the other. Do not require a monotonically improving output.
+export function banks(s){
+  const groups=[];
+  const framed=readouts(s).filter(({t,frame:f})=>f.encloses.length===1&&t.a*t.b+f.area===f.a*f.b);
+  for(const group of by(framed,q=>q.t.shape).values()){
+    for(const axis of [0,1]){
+      if(!group.every(q=>q.t.p[axis]===group[0].t.p[axis]))continue;
+      const centers=group.map(q=>q.t);
+      const contacts=group.map(({t,frame:f})=>[...f.neighbors].map(i=>s.all[i])
+        .filter(o=>o!==t&&o.area*2<s.w*s.h&&(group.length>1?o.scale>=f.scale:o.scale>1)));
+      if(contacts.some(a=>!a.length))continue;
+      const belief=group.reduce((w,{t,frame})=>w+(t.ranks?.addressed??.5)+(frame.ranks?.responded??.5),0)/group.length-1;
+      groups.push({axis,centers,contacts,belief});
+    }
+  }
+  return groups;
+}
+
+export function* coupled(s,left){
+  const rows=banks(s);
+  for(const a of rows)for(const b of rows){
+    if(a.centers.length<2||a===b||a.axis!==b.axis)continue;
+    const d=a.axis;
+    const gap=b.centers[0].p[d]-a.centers[0].p[d];
+    if(!gap)continue;
+    const enters=(g,sign)=>g.contacts.every((neighbors,i)=>neighbors.some(t=>
+      sign*(t.p[d]-g.centers[i].p[d])>0));
+    if(!enters(a,gap)||!enters(b,-gap))continue;
+    if(2**a.centers.length-1>left)continue;
+    const model=product(a.centers.map(()=>[0,1]),a.centers);
+    if(!model)continue;
+    // The two states are provisional. A repeat must restore the first
+    // readout. The other inputs must not move.
+    const t=a.centers[0];
+    const aspect=Math.sign((d?t.a:t.b)-(d?t.b:t.a));
+    yield {...model,law:'combination',support:a.centers.length+b.centers.length,
+      trial:true,single:b.centers.length===1,belief:a.belief,
+      role:'combination/'+aspect,inputs:a.centers.map(t=>t.bbox),feedback:b.centers.map(t=>t.bbox)};
+  }
+}

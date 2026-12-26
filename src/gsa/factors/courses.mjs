@@ -6,7 +6,7 @@ import {proposals as junctions,measured} from './junctions.mjs';
 import {locus} from './scene.mjs';
 import {token} from './pursuit.mjs';
 
-const theory=p=>p.proof.sense?p.proof.law+'/'+p.proof.sense:p.proof.law;
+const theory=p=>p.proof.role??(p.proof.sense?p.proof.law+'/'+p.proof.sense:p.proof.law);
 const matches=(a,b)=>a.d===b.d&&String(a.p)===String(b.p);
 export function effect(s,n,step){
   if(!n||s.w!==n.w||s.h!==n.h)return;
@@ -49,11 +49,17 @@ export class Courses{
       if(!menu.includes(command.d))continue;
       const t=command.p&&locus(s,command.p);
       const route=p.steps.map(a=>token(a.command));
-      const prior=this.experience.get(theory(p));
+      const prior=p.trial&&this.options.noControlMemory?undefined:this.experience.get(theory(p));
+      // A singleton on the response side has no alignment evidence
+      // of its own. Require an earlier success with this input relation.
+      if(p.trial){
+        if(p.trial.requiresExample&&!prior?.yes)continue;
+        step.into=p.trial.values[step.factor][step.ordinal];
+      }
       const repetition=prior?Math.log2((1+prior.yes)/(1+prior.no)):0;
       // Pay for an unexplained degree of freedom. Prior successes can
       // only reinforce a fresh binding that satisfies this observation.
-      const strength=Math.log2(1+p.support)+Math.log2(1+p.confirmed)+repetition;
+      const strength=Math.log2(1+p.support)+Math.log2(1+p.confirmed)+repetition+(p.proof.belief??0);
       const course={relation:'itinerary',command,terms:t?[t]:[],route,
         utility:1+strength,course:p,receipt:{...p.proof,source:p.source,previous:p.previous,
           from:p.from??p.proof.start,to:step.to,scope:step.box,fixed:step.stable,into:step.into,ports:step.ports,sites:step.sites,
@@ -65,7 +71,7 @@ export class Courses{
     const p=plan.course;
     if(!p)return;
     const step=p.steps[0];
-    if(p.steps.length===1){
+    if(p.steps.length===1&&!p.trial){
       ask('allObligations',plan.terms[0],true,'a different condition is still necessary',()=>false);
       facts.at(-1).credit=true;
     }else project('localEffect',plan.terms[0],true,
@@ -77,18 +83,28 @@ export class Courses{
     const keep=[];
     for(const offer of this.offers){
       const p=offer.course,step=p.steps[0],selected=p===plan.course;
-      if(!matches(step.command,c))continue;
+      if(!matches(step.command,c)){
+        // A failed probe on the wrong row leaves the competing
+        // interpretation open if its proposed inputs are unchanged.
+        if(p.trial&&n&&!credit&&plan.course?.trial&&
+           p.trial.addresses.every(b=>!changed(s.rows,n.rows,b)))keep.push(p);
+        continue;
+      }
       const law=theory(p);
       const done=p.steps.length===1;
-      const confirmed=credit?done:!done&&effect(s,n,step);
+      const confirmed=credit?(done||!!p.trial):(!done||!!p.trial)&&effect(s,n,step);
       readings.push({law,selected,done,confirmed,ref});
       if(!this.options.noCourseLearning&&(credit||!confirmed)){
         const h=this.experience.get(law)??{yes:0,no:0};
-        if(credit&&done)h.yes++;else h.no++;
+        if(credit&&confirmed)h.yes++;else h.no++;
         h.ref=ref;
         this.experience.set(law,h);
       }
-      if(confirmed&&!credit){
+      if(confirmed&&!credit&&n&&!done){
+        if(p.trial){
+          const [x,y]=step.command.p;
+          p.trial.values[step.factor][step.ordinal]=n.rows[y][x];
+        }
         p.confirmed++;p.previous=ref;p.from=step.to;
         p.steps.shift();
         keep.push(p);
