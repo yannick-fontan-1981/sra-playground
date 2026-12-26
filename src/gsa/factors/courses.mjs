@@ -40,8 +40,12 @@ export class Courses{
   progressing(left){
     return this.symbols?.streak>0||this.pool?.some(p=>p.confirmed>0&&p.steps.length>0&&p.steps.length<=left);
   }
-  revoke(){this.pool=[];this.offers=[];this.symbols?.boundary()}
-  offer(s,menu,left,plans){
+  revoke(preserve=false){
+    const active=preserve&&this.symbols?.active;
+    this.pool=[];this.offers=[];this.symbols?.boundary();
+    if(active?.lines)this.symbols.active=active;
+  }
+  offer(s,menu,left,plans,counter){
     if(this.options.noPlan)return;
     if(!this.pool){
       const batch=proposals(s,menu,left,this.options);
@@ -61,7 +65,7 @@ export class Courses{
     const candidates=this.pool.slice();
     // Open-loop routes have a stored suffix. An interactive course
     // carries only its next binding and replans from new evidence.
-    const live=this.symbols?.propose(s,menu,left);
+    const live=this.symbols?.propose(s,menu,left,counter);
     if(live)candidates.push({live,steps:[{command:live.command,to:live.proof.to,box:live.box}],
       source:s.observation,from:live.proof.from,previous:live.proof.previous,
       confirmed:this.symbols.streak,support:live.support,
@@ -129,7 +133,7 @@ export class Courses{
       const law=theory(p);
       if(p.live){
         const confirmed=this.symbols.observe(p.live,n,credit,ref,film);
-        readings.push({law,selected,done:p.live.terminal,confirmed,ref});
+        readings.push({law,selected,done:p.live.terminal,confirmed,ref,...p.live.result&&{joint:p.live.result}});
         continue;
       }
       const done=p.steps.length===1&&!p.net;

@@ -6551,3 +6551,26 @@ Le [contrôle des effets](evidence/U153a-flow.json.gz) rejoue les centres, les d
 Sur THER, 72 des 100 répétitions de clic à l'ouverture ne rétablissent pas le contenu initial. Les 5 877 comparaisons dont la convention avait été observée concordent. Sur PIPE, 881 éditions conservent l'ensemble alimenté et 715 le réduisent. La lecture de la jointure, confrontée aux rotations permises, lève une ambiguïté due au cadre de sélection. Ces 2 854 reprises ont exigé 133 227 commandes avec les remises en situation. Elles prouvent la correction sur des écarts de trajectoire, sans couvrir tous les états possibles, ni établir une nouvelle victoire par transfert.
 
 Reprise avec [les interventions](../../scripts/unified/graduate-surfaces.mjs), [la confrontation](../../scripts/unified/graduate-flow.mjs), [les corrections](../../scripts/unified/graduate-repairs.mjs) et [le contrôle des reçus](../../scripts/unified/graduate-flow-paths.mjs) sur les répertoires de préfixe U153a. Les 1 333 tests, le typage et la continuité passent.
+
+### U154. Conserver un acquis, sacrifier une avancée ou revenir en arrière
+
+Le dossier [SEQN](distillation/graduates/SEQN.json) porte la revue à 27/29. Le [calcul commun](../../src/gsa/factors/joint-tasks.mjs) reprend les obligations ordonnées. Il compare les distances au but avec et sans perte de progrès, montre les effets de chaque action susceptible de faire avancer une obligation et infère le destinataire réel d'une commande même quand l'intention échoue. Une marque externe identifiée par Quantity peut motiver un retour après expérimentation. Si la recherche est tronquée, elle ne prouve aucune impossibilité.
+
+La [campagne d'interventions](evidence/U154a-words.json.gz) part du premier écran. Elle regroupe les observations par image, menu, état et crédit. À chaque niveau les quatre directions sont essayées depuis chaque observation non terminale atteinte. Le [contrôle](evidence/U154b-joint.json.gz) calibre la correspondance sur le trajet du premier niveau et le coût sur les trois premières dépenses de chaque disposition.
+
+| Niveau | Observations | Minimum | Minimum sans sacrifice | Si le progrès était conservé | Réserve |
+|---|---:|---:|---:|---:|---:|
+| 1 | 22 | 4 | 4 | 4 | 7 |
+| 2 | 91 | 7 | 7 | 7 | 10 |
+| 3 | 63 | 7 | 7 | 7 | 8 |
+| 4 | 186 | 9 | impossible | 8 | 10 |
+| 5 | 254 | 10 | impossible | 8 | 12 |
+| 6 | 188 | 9 | 9 | 8 | 10 |
+
+Le modèle calibré concorde sur 3 216 transitions dont 3 113 hors du premier niveau et des essais d'étalonnage. Le regroupement des passés visuellement identiques reste une hypothèse. On observe 1 392 dépenses sans progrès, 552 pertes partielles, 239 avancées partagées, 598 retours automatiques et 24 crédits dont 10 sur la dernière unité. Les catégories peuvent se recouvrir. Les images de fin sont reconnues par la géométrie des signes avant comparaison du résultat. La conservation systématique contredit 552 transitions.
+
+Les [804 suffixes](evidence/U154b-schedules.json.gz) calculés avec ce modèle sont vérifiés dans l'environnement d'origine. 192 peuvent continuer, 19 remontent d'une commande et 593 repartent de l'ouverture. Les 31 283 commandes de contrôle comprennent 24 311 remises en situation, 612 retours payants et 6 360 actions après cette décision. Le protocole fournit ici les associations apprises et autorise la reprise dès que la branche ne peut plus aboutir. En autonomie, le pilote attend des indices de coût et des correspondances établies.
+
+En [partie autonome](evidence/U154c-results.json.gz), 6 niveaux en 47 gestes, avec ou sans banque et sans retour. [46 prévisions vérifiées](evidence/U154c-progress.json.gz), dont les 6 clôtures, et un essai réfuté dès le deuxième geste. Retirer les calculs complémentaires ou le compteur conserve la trajectoire normale. Oublier les liaisons entre niveaux coûte 3 gestes. Supposer que tout préfixe est conservé arrête la progression après le premier niveau. Dans ce dernier bras, [avant](evidence/U154b-results.json.gz) et après l'ajout de la comparaison des reprises, un raisonnement de base faux n'est pas réparé par le seul retour. Le compteur et la récupération ne sont donc pas crédités d'un nouveau succès.
+
+Reprise avec [l'exploration](../../scripts/unified/graduate-words.mjs), [l'analyse](../../scripts/unified/graduate-prefixes.mjs), [les reprises](../../scripts/unified/graduate-schedules.mjs) puis [le contrôle de trajectoire](../../scripts/unified/graduate-task-paths.mjs) sur le préfixe U154c et la référence U154c. Les 1 338 tests passent ainsi que le contrôle de continuité et le typage.

@@ -1,0 +1,136 @@
+{
+  "code": "SEQN",
+  "source": "cf98d8d408daad5ec7bdf7c4230571f4cc2d58bc0d0819fe1523faec310c81c4",
+  "review": "retrospective",
+  "opening": "Des suites de signes espacés régulièrement sont regroupées dans des cadres. Un contour singularise la première occurrence de chaque suite. Un trait isolé est séparé du support. Les commandes proposées sont des directions mais aucun acteur ne se distingue sur un terrain.",
+  "proposal": "Tester si une touche émet un signe commun à plusieurs suites. Lire les attentes de chacune avant de jouer, repérer les avancées simultanées et traiter le coût de l’essai séparément. Chercher à finir toutes les suites avant de manquer de ressources.",
+  "rival": "Il pourrait s’agir d’un déplacement de curseur, de lignes indépendantes, d’une perte à chaque erreur, d’une reprise sur le premier signe compatible ou d’une progression définitivement acquise. Le trait pourrait mesurer l’avancement ou une simple décoration.",
+  "world": "Une obligation ordonnée a une position courante et une condition de clôture. Une commande a une signification révisable. Plusieurs obligations peuvent partager la même commande sans partager leur progression. Distinguer attente, préfixe provisoire, groupe acquis, réserve restante et coût futur. L’ordre des occurrences fait partie de l’état.",
+  "simulation": "Construire les états joints atteignables. Pour une émission, calculer simultanément quels groupes ouverts l’attendent. Si aucun ne répond, ne modifier que la réserve. Sinon avancer tous ceux qui répondent et retirer la progression des autres groupes encore ouverts. Conserver les groupes clos. Vérifier la réussite avant le retour à l’ouverture quand la réserve s’épuise. Calculer à rebours la distance au but, avec puis sans l’autorisation de sacrifier un progrès.",
+  "test": "Apprendre la correspondance sur la première trajectoire. Calibrer la réserve avec trois paiements par disposition. Essayer toutes les directions depuis chaque état public atteint, y compris les états trop tardifs. Contrôler les crédits sur la dernière unité, les remises en état, la disparition et le retour des signes dans les images de clôture. Comparer la stratégie à celle qui suppose une conservation systématique.",
+  "revision": "Sur 804 observations publiques distinctes, le vecteur des positions et la réserve distinguent les cas dans leur disposition. Les 3 216 essais sont expliqués après calibration. Le rival qui protège tout contredit 552 effets. Sur le trajet autonome, une commande du premier niveau échoue et élimine une correspondance. Les cinq niveaux suivants sont terminés au coût minimal mesuré. Deux exigent de perdre du progrès.",
+  "principle": "Partager une action entre plusieurs obligations. Distinguer les acquis stables des avancées révocables. Mesurer la valeur d’un geste par les continuations qu’il rend possibles, y compris lorsqu’il défait un travail antérieur. Distinguer un échec sans destinataire d’un conflit avéré. Apprendre autant de l’objectif qui a réagi que de celui qu’on visait.",
+  "transfer": "Essayer ce calcul pour des procédures concurrentes soumises à une même commande, des ressources à activer dans l’ordre ou des chaînes qui partagent une phase. Comparer expérimentalement les hypothèses de perte, de rétention et de reprise. Une dépense indépendante ne devient une limite d’activité qu’après confirmation.",
+  "limit": "La recherche suppose des obligations finies, un état perceptible, une émission par tour et un coût unitaire. Une progression invisible, une touche changeante, une perte graduelle ou un délai autonome peuvent produire d’autres effets. L’exploration exhaustive distingue les états publics par disposition. Elle ne réfute pas toute dépendance à un passé invisible.",
+  "recovery": "Lorsqu’une branche ne peut plus aboutir dans le budget mesuré, comparer l’annulation du dernier essai et un retour à l’ouverture. Garder les correspondances justifiées. Vérifier le retour effectif et recalculer depuis les observations. Un épuisement suivi d’une remise en état ne prouve rien sur la signification de la dernière commande.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C07",
+    "C09",
+    "C10",
+    "C11",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "prefixes",
+    "symbols-in-use",
+    "joint-tasks",
+    "quantity",
+    "courses",
+    "witness"
+  ],
+  "oracle": {
+    "file": "SEQN/SEQN_description_raisonnement.md",
+    "sha256": "2148e8d80c48023583e98e7235ef81a6930e549bcfa9f4bffe8013cb14895378",
+    "lines": [
+      [
+        24,
+        38
+      ],
+      [
+        75,
+        97
+      ],
+      [
+        132,
+        140
+      ],
+      [
+        152,
+        159
+      ],
+      [
+        169,
+        177
+      ],
+      [
+        190,
+        196
+      ],
+      [
+        209,
+        216
+      ],
+      [
+        230,
+        237
+      ],
+      [
+        301,
+        310
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "Le texte suggère des commandes symboliques partagées, la distinction entre absence de réponse et conflit, les groupes clos, la perte nécessaire et la comparaison des coûts. Les signes, l’ordre, les touches, les relations et les budgets sont reconstruits depuis les observations publiques."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 2,
+      "situation": "La première touche fait avancer le contour. La suivante raccourcit la réserve et laisse le contour en place.",
+      "experiment": "Comparer cette seconde touche à celles qui font avancer la suite. Vérifier si elle a effacé le premier progrès et si le compteur répond aussi à un refus.",
+      "implication": "Un essai infructueux peut être payé. La touche refusée pour un signe peut être utile pour un autre. Le premier essai autonome coûte un geste de plus que le trajet connu."
+    },
+    {
+      "level": 2,
+      "step": 4,
+      "situation": "Les deux suites attendent momentanément la même forme.",
+      "experiment": "Essayer le signe commun et une touche sans destinataire en conservant le même état initial. Vérifier ensuite que la suite achevée ne recule plus.",
+      "implication": "Un geste achève une obligation et amorce la suivante. Le coût minimal est de sept unités pour huit occurrences."
+    },
+    {
+      "level": 3,
+      "step": 4,
+      "situation": "Les fins et les débuts de deux suites coïncident sur plusieurs positions.",
+      "experiment": "Comparer les deux ordres de traitement. Relever la progression commune au quatrième puis au cinquième geste.",
+      "implication": "Deux émissions servent chacune deux fois. Commencer dans l’autre sens demande au moins une action supplémentaire."
+    },
+    {
+      "level": 4,
+      "step": 4,
+      "situation": "Une suite qui vient de commencer concurrence les deux autres.",
+      "experiment": "Interdire toute perte puis lever cette interdiction. Vérifier au quatrième geste quelles suites avancent et laquelle perd son amorce.",
+      "implication": "Aucune suite d’actions entièrement conservatrice ne termine. L’effacement transitoire de la troisième amorce permet une fin en neuf gestes."
+    },
+    {
+      "level": 5,
+      "step": 3,
+      "situation": "Une suite contient trois occurrences initiales identiques. Une autre est déjà engagée et peut amorcer la suite centrale.",
+      "experiment": "Laisser retomber le premier progrès temporaire et comparer la distance au but à celle du maintien. Compter chaque occurrence de la répétition.",
+      "implication": "La répétition doit être exécutée. La meilleure stratégie finit la troisième suite, la deuxième puis la première en dix gestes. Le modèle de conservation en annoncerait huit."
+    },
+    {
+      "level": 6,
+      "step": 5,
+      "situation": "Trois positions demandent le même signe au cinquième geste.",
+      "experiment": "Prédire les trois effets avant le geste. Vérifier les deux relais suivants, la préservation de la suite achevée et le crédit sur la fin de la dernière.",
+      "implication": "Une seule émission commence une suite, en achève une et prolonge la troisième. Ici une trajectoire de neuf gestes préserve tous les progrès."
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 // are never a substitute for perceiving the current occurrence.
 import {meters,figuresOn} from './glyphs.mjs';
 import {phrases,advance,completed,assignments,finish} from './prefixes.mjs';
+import {compare,predict,checkProgress,inverse} from './joint-tasks.mjs';
 import {move} from './scene.mjs';
 import {examples,Exemplar} from './exemplars.mjs';
 
@@ -80,11 +81,11 @@ export class Symbols{
       if(gaze.items.length===1&&(gaze.emphasis.length===1||this.recognized))return {scale};
     }
   }
-  propose(s,menu,left){
+  propose(s,menu,left,counter){
     if(this.active===undefined)this.active=this.open(s,menu)??null;
     if(!this.active)return;
     const q=this.active instanceof Exemplar?this.active.propose(s,menu):
-      this.active.lines?this.ordered(s,menu,left):this.recognize(s,menu);
+      this.active.lines?this.ordered(s,menu,left,counter):this.recognize(s,menu);
     if(!q||q.remaining>left)return;
     q.proof.previous=this.last;
     return q;
@@ -122,28 +123,61 @@ export class Symbols{
         if(credit)this.recognized=ref;
       }};
   }
-  ordered(s,menu,left){
+  ordered(s,menu,left,counter){
     const {lines,words,alphabet}=this.active;
     const positions=n=>lines.map(g=>completed(n,g));
     const at=positions(s),moves=menu.filter(move);
     if(at.some(i=>i==null))return;
     const interrupt=!this.options.holdPrefixes&&(this.interference?.interrupt??true);
-    const path=finish(words,at,interrupt,left);
-    if(!path?.length)return;
+    const joint=this.options.relative!==false&&!this.options.noJointTasks?
+      compare(this.active,s,at,interrupt,this.options.noCounterLimit?undefined:counter):undefined;
+    const path=joint?.path??finish(words,at,interrupt,left);
+    if(!path?.length||path.length>left)return;
     const letter=path[0];
     const choices=assignments(alphabet,moves,letter,this.bindings,this.failed);
     if(!choices.length)return;
-    const d=choices[0],expected=advance(words,at,letter,interrupt);
+    const d=choices[0],intended=advance(words,at,letter,interrupt);
     const rival=advance(words,at,letter,!interrupt);
+    const effect=joint&&predict(words,at,letter,interrupt,joint.meter);
+    const expected=effect?.next??intended;
     const proof={law:'sharedPrefix',start:at,to:expected,places:words.map(w=>w.length),
       joint:path.map(k=>alphabet.indexOf(k)),choices,binding:this.bindings.get(letter)?.ref,
-      interference:this.interference,alternative:!same(rival,expected)?rival:undefined};
-    const test=n=>same(positions(n),expected);
-    return {command:{d},remaining:path.length,terminal:path.length===1,
-      support:words.flat().length,proof,test,learn:(n,credit,ref,ok)=>{
+      interference:this.interference,alternative:!same(rival,intended)?rival:undefined,
+      ...joint&&{competition:joint.report,effect}};
+    const test=n=>same(positions(n),expected)&&
+      (effect?.remaining==null||joint.meter.read(n)===effect.remaining);
+    // A recommendation to discard progress needs a measured payment,
+    // known bindings and at least one discriminating observation.
+    const retry=joint?.report.allowance?.shortfall>0&&alphabet.every(x=>this.bindings.has(x))&&
+      (words.length===1||this.interference!=null)&&this.last!=null;
+    const task={command:{d},remaining:path.length,terminal:path.length===1,retry,
+      support:words.flat().length,proof,test,learn:(n,credit,ref,ok,film)=>{
+        if(joint){
+          const result=task.result=checkProgress(lines,effect,joint.meter,n,credit,
+            this.options.noFilmEvidence?undefined:film);
+          if(credit&&!ok||!credit&&(!n||effect.renewal||result.allowance===false))return;
+          const observed=credit&&ok?intended:result.observed;
+          const cause=inverse(words,at,observed);
+          if(!cause)return;
+          if(cause.excluded){
+            for(const x of cause.excluded){
+              if(this.bindings.get(x)?.d===d)this.bindings.delete(x);
+              if(!this.failed.has(x))this.failed.set(x,new Set());
+              this.failed.get(x).add(d);
+            }
+            result.excluded=cause.excluded.map(x=>alphabet.indexOf(x));
+            return;
+          }
+          for(const [x,v]of this.bindings)if(x!==cause.letter&&v.d===d)this.bindings.delete(x);
+          this.failed.get(cause.letter)?.delete(d);
+          this.bindings.set(cause.letter,{d,ref});
+          result.bound=alphabet.indexOf(cause.letter);
+          if(cause.interrupt!=null)this.interference={interrupt:cause.interrupt,ref};
+          return;
+        }
         const y=n&&positions(n);
-        if(!same(rival,expected)&&y&&(same(expected,y)||same(rival,y)))
-          this.interference={interrupt:same(expected,y)?interrupt:!interrupt,ref};
+        if(!same(rival,intended)&&y&&(same(intended,y)||same(rival,y)))
+          this.interference={interrupt:same(intended,y)?interrupt:!interrupt,ref};
         if(ok||y&&same(rival,y)){
           this.bindings.set(letter,{d,ref});
         }else if(y&&same(at,y)){
@@ -152,6 +186,7 @@ export class Symbols{
           this.failed.get(letter).add(d);
         }
       }};
+    return task;
   }
   observe(q,n,credit,ref,film){
     const ok=credit?q.terminal:!!n&&!q.terminal&&q.test(n);

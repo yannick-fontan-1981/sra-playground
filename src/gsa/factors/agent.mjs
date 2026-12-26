@@ -3,6 +3,7 @@
 import {checkIdentity} from './tracking.mjs';
 import {Inferences} from './inferences.mjs';
 import {Courses} from './courses.mjs';
+import {reconsider} from './joint-tasks.mjs';
 import {Pursuit} from './pursuit.mjs';
 import {checkEntry} from './landings.mjs';
 import {checkCoupling} from './couplings.mjs';
@@ -56,7 +57,7 @@ export function configuration(policy){
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
   return {controls:checkpoint.controls&&!cut.includes('controls'),
-    noFlow:cut.includes('flow'),noNetwork:cut.includes('network'),noSignalRecall:cut.includes('signalrecall'),noSignalAgreement:cut.includes('signalagreement'),
+    noJointTasks:cut.includes('jointtasks'),noFlow:cut.includes('flow'),noNetwork:cut.includes('network'),noSignalRecall:cut.includes('signalrecall'),noSignalAgreement:cut.includes('signalagreement'),
     noControlMemory:cut.includes('controlmemory'),noRolesAtControls:cut.includes('controlrank'),
     glyphs:checkpoint.glyphs&&!cut.includes('glyphs'),
     noPrefixes:cut.includes('prefixes'),noRecallTask:cut.includes('antecedents'),noLetterTransfer:cut.includes('lettertransfer'),noFormTransfer:cut.includes('formtransfer'),strictRecall:cut.includes('glyphorbit'),holdPrefixes:cut.includes('interruption'),
@@ -317,6 +318,16 @@ export class Reasoner{
     for(const [i,link] of agreements.entries())link.model=bindMatch(graph,link,i);
     const test=this.study?.next(b);
     let plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements,this.space,this.sequence,test?.act,this.study,this.delivery,this.revision,this.transactions);
+    if(plan?.course?.live?.retry&&!this.options.noRecovery&&this.initial.hash!==o.frame_hash){
+      const prior=this.history.at(-1),tried=e.restarts??=new Set();
+      const next=reconsider(plan.receipt.competition,b.canUndo?prior?.competition:undefined);
+      if(next&&next.cost<left&&(next.host==='undo'||b.canReset)&&!tried.has(o.frame_hash)){
+        tried.add(o.frame_hash);
+        return returnTo({host:next.host,ref,before:next.host==='undo'?prior:this.initial,
+          question:plan.receipt,reuseWords:next.host==='undo',
+          rationale:'the allowance cannot cover this suffix and an earlier attempt is viable'});
+      }
+    }
     const experiment=this.study?.initiate(this.sequence,b,plan,this.history.at(-1),this.initial,this.history.length);
     if(experiment)return returnTo(experiment);
     let access;
@@ -439,7 +450,7 @@ export class Reasoner{
     });
     this.pending={ref,c,s,test,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
-      snapshot:{hash:o.frame_hash,status:o.state,menu:o.available_action_refs.join(','),tracks:new Map(e.tracks),ref}};
+      snapshot:{competition:plan.receipt?.competition,hash:o.frame_hash,status:o.state,menu:o.available_action_refs.join(','),tracks:new Map(e.tracks),ref}};
     this.stats.made++;
     this.stats.operations[plan.relation]=(this.stats.operations[plan.relation]??0)+1;
     add(e.tried,opKey(c));add(e.tested,c.d);
@@ -456,7 +467,7 @@ export class Reasoner{
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
       const restored=exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(',');
       if(p.proof?.relation==='access'&&!restored)this.access?.unreliable.add(p.host);
-      this.courses?.revoke();
+      this.courses?.revoke(restored&&p.reuseWords);
       this.inferences?.restore(restored);
       this.pursuit?.reset();
       this.accord?.restore();
