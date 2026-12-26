@@ -5148,3 +5148,17 @@ Le [relevé](evidence/U120-tracking.json.gz) trouve 712 désaccords dans vingt j
 Le gain net de 43 lectures comprend 46 gains et trois pertes. Les apparitions d'un même repère pendant une partie restent corrélées. La [leçon](../../tests/unified/tracking.test.mjs) remplace un choix de représentation à l'intérieur du raisonnement existant. Elle ne fournit ni commande, ni destination, ni solution.
 
 **Protocole de qualification.** Reprendre les vingt tirages de U119 comme développement, puis tirer vingt nouvelles graines après gel en excluant les précédentes et 0 à 2. Les quatre bras conservent le simulateur. On croise les 23 familles antérieures et la nouvelle préférence. Le gain principal est la différence entre l'ensemble et le même élève sans la nouvelle préférence. La comparaison de la leçon seule à l'ensemble permet de tester les interférences. Reprendre aussi les 138 jeux natifs en conservant les budgets antérieurs. Le découpage de U120a reste désactivé.
+
+### U121a · Franchissements réellement prévus hors des démonstrations
+
+Le [contrôle des prévisions](../../scripts/unified/terminal-receipts.mjs) relit les décisions contemporaines et les rapproche du geste du franchissement dans la partie rejouée. Deux annonces positives sont distinguées. Une hypothèse peut désigner explicitement un changement de niveau, ou le moteur peut prévoir que toutes les contraintes de son modèle seront satisfaites. Dans ce second cas, la disparition de la scène au profit du niveau suivant tient lieu de confirmation. Une décision peut être utile sans porter l'une de ces deux annonces. Le [test](../../tests/unified/terminal-receipts.test.mjs) écarte le simple drapeau de prévision, le résultat après coup et le fait qu'une autre hypothèse ait été confirmée.
+
+Dans les [deux séries de U118d](evidence/U118t-terminal.json.gz), le moteur enseigné franchit 65 niveaux hors des professeurs. Il en a explicitement annoncé 15 et a prévu la complétude de son modèle pour 18 autres. Il y a également neuf annonces sans franchissement, dont quatre sur THER, trois sur PIPE et une sur chacun des jeux SS02 et SS03. Sans les leçons, 41 franchissements dont 20 annoncés, avec onze annonces sans franchissement.
+
+| Jeux extérieurs entièrement gagnés | Niveaux franchis | Changement prévu | Complétude prévue | Aucune des deux annonces |
+|---|---:|---:|---:|---:|
+| SKBN et SS02 | 14 | 14 | 0 | 0 |
+| DNOI, SERI et SYME | 18 | 0 | 18 | 0 |
+| RLAI | 6 | 0 | 0 | 6 |
+
+Cinq jeux sur les six ont donc une annonce à chaque dernier geste. Sur SS02, une annonce antérieure a échoué au premier niveau. Sur RLAI, le moteur gagne par des essais de clics guidés, sans établir quand il aura fini. La victoire est réelle. L'explication est insuffisante. Prévoir le dernier geste n'établit pas non plus que l'ensemble du trajet était connu dès l'ouverture. Sur les 138 jeux, dix des dix-huit victoires remplissent ce critère de prévision à chaque niveau.
