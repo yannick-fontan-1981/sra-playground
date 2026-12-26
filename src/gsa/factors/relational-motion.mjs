@@ -1,5 +1,6 @@
 // Pose tests, discriminate relative changes, compose the surviving
 // mechanisms and compare each intermediate state before continuing.
+import {separation} from './opportunity.mjs';
 import {unit,move} from './scene.mjs';
 import {scopeTest,discriminate} from './scope.mjs';
 import {Connections} from './cohorts.mjs';
@@ -62,16 +63,15 @@ function trial(g,s,choices,seen){
   let best;
   for(let d=1;d<=4;d++){
     if(seen.has(d))continue;
-    const outcomes=new Map();let progress=0;
+    const outcomes=[];let progress=0;
     for(const op of variants){
       rules[s.turn]=op;
       const z=transition(g,s,d,rules);
       if(z&&g.conditions.some(c=>c.linked.length&&c.plates.some(i=>!s.crates.includes(i)&&z.crates.includes(i))))progress++;
-      const k=identify(z??s);
-      outcomes.set(k,(outcomes.get(k)??0)+1);
+      outcomes.push(identify(z??s));
     }
-    if(outcomes.size<=1)continue;
-    const weight=1-[...outcomes.values()].reduce((a,b)=>a+(b/variants.length)**2,0);
+    const weight=separation(outcomes);
+    if(!weight)continue;
     if(!best||weight>best.weight||weight===best.weight&&progress>best.progress)best={d,weight,progress};
   }
   return best;

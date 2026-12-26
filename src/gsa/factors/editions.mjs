@@ -41,6 +41,7 @@ export const switches=`
   entries propagation transfermotion
   pursuit trackcredit trackestimate trackproof trackweight
   preconditions coverrule conversion reassign bypass clearing segments identity tally rollover multiplicity returns rebind planvote itinerary confidencepath visitall ray product balance portagreement marginals controls controlmemory controlrank glyphs prefixes antecedents lettertransfer formtransfer glyphorbit interruption exemplar filmevidence access linkedaccess accesscontrol accessbudget
+  probevalue counterlimit
 `.trim().split(/\s+/);
 const pattern=new RegExp('^'+switches.map(k=>'('+k+')?').join('')+'$');
 export function withdrawals(policy){

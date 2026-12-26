@@ -1,0 +1,79 @@
+{
+  "code": "RLAI",
+  "source": "b65abfb5893c4004879f00a09735fa6c01873b88783e0a0ed95ea453f04c390a",
+  "review": "retrospective",
+  "opening": "Un petit nombre de voyants cerclés et éteints portent les mêmes couleurs que les signes groupés dans des commandes à deux volets. Certains signes se répètent dans un même volet.",
+  "proposal": "Lire chaque commande comme un ensemble d’instructions à usage unique. Le volet informatif peut être le même pour tous les boutons de cette scène. Chaque occurrence du signe correspondant à un voyant pourrait inverser son état. Les volets redondants de la première scène ne permettent pas encore de trancher.",
+  "rival": "La moitié cliquée ferait foi, n’importe quelle occurrence allumerait définitivement le voyant ou les signes en double ne compteraient qu’une fois.",
+  "world": "Associer à chaque récepteur une variable de capacité un. Une commande active propose deux vecteurs d’effets, un par volet. Conserver les commandes encore disponibles et le nombre d’utilisations avant un retour automatique au départ comme une hypothèse distincte.",
+  "simulation": "Comparer présence et multiplicité puis écrêtage et retour cyclique. Simuler des sous-ensembles de commandes disponibles qui atteignent tous les états hauts. Privilégier un premier test commun aux trajets les moins coûteux qui distingue également les volets.",
+  "test": "Depuis la même ouverture, pointer chacun des deux volets puis comparer la totalité de l’état rendu. Répéter la commande et varier la suivante. Un signe double et deux commandes différentes visant le même voyant permettent de séparer le comptage de la simple présence.",
+  "revision": "Sur les essais, les deux moitiés donnent la même transition. Le volet opérant peut changer d’une scène à l’autre. Le retour de toutes les commandes et de tous les voyants à l’ouverture constitue une fin d’essai et ne doit pas faire croire que le second bouton éteint tout.",
+  "principle": "Séparer la surface de sélection, la partie informative du signe et l’algèbre des effets. Chercher une expérience utile sous plusieurs modèles avant de consommer une commande.",
+  "transfer": "Les cuves de capacité supérieure remplacent la parité par un compteur modulaire. Les deux lectures se réduisent à la même simulation d’une collection de récepteurs et de commandes consommables.",
+  "limit": "Une paire de volets identiques ne révèle pas le volet opérant. Des commutateurs réutilisables et une réponse dépendant de l’ordre obligeraient à changer de modèle.",
+  "recovery": "Si un bouton informatif prive d’une solution courte, annuler ce geste, vérifier que le bouton est de nouveau disponible et conserver le savoir sur le volet. Une restauration automatique compte comme un nouvel essai.",
+  "coherences": [
+    "C01",
+    "C06",
+    "C07",
+    "C11",
+    "C13",
+    "C17",
+    "C20",
+    "C21",
+    "C24",
+    "C27"
+  ],
+  "operators": [
+    "inventory",
+    "opportunity",
+    "interventions",
+    "insets"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 3,
+      "situation": "Quatre voyants sont vides et les deux moitiés de chaque commande sont identiques.",
+      "experiment": "Tester une commande simple, l’annuler puis comparer une commande à deux couleurs à celle portant deux fois la même.",
+      "implication": "Un signe simple allume un voyant, deux occurrences identiques se compensent. Deux commandes complémentaires suffisent. Le choix du volet reste indéterminé."
+    },
+    {
+      "level": 2,
+      "step": 1,
+      "situation": "Les deux moitiés divergent, mais chaque bouton garde un même cadre.",
+      "experiment": "Pointer la moitié gauche du premier bouton. Elle évoque deux couleurs alors que la droite n’en indique qu’une.",
+      "implication": "Un seul voyant s’allume. L’annulation rend la commande disponible, puis deux boutons couvrent les quatre voyants selon la lecture droite."
+    },
+    {
+      "level": 3,
+      "step": 3,
+      "situation": "Un cinquième voyant apparaît, sans cinquième geste disponible pour le traiter séparément.",
+      "experiment": "Comparer les deux paires de couleurs de la quatrième commande et vérifier le résidu après son activation.",
+      "implication": "Deux voyants s’allument selon le volet droit. Le trajet continue avec un apport simple et une paire complémentaire."
+    },
+    {
+      "level": 4,
+      "step": 2,
+      "situation": "Une commande associe un signe isolé à gauche et deux signaux à droite. Des recouvrements sont possibles entre boutons.",
+      "experiment": "Activer cette commande, mesurer les deux récepteurs modifiés, puis annuler et comparer deux touches successives à un simple remplissage.",
+      "implication": "Le volet droit explique les deux changements. Les essais avec recouvrement font apparaître l’extinction qu’un remplissage monotone excluait."
+    },
+    {
+      "level": 5,
+      "step": 1,
+      "situation": "La structure des commandes demeure et la lecture droite vient de réussir plusieurs fois.",
+      "experiment": "Tester un bouton dont les côtés désignent deux récepteurs différents en visant sa moitié droite.",
+      "implication": "L’effet suit cette fois la moitié gauche. L’annulation permet de repartir avec la nouvelle liaison, sans confondre le côté visé et la règle de lecture."
+    },
+    {
+      "level": 6,
+      "step": 1,
+      "situation": "Le premier bouton suggère un seul récepteur à gauche et une paire à droite.",
+      "experiment": "Comparer les voyants après ce clic, puis rechercher les deux compléments qui préservent les récepteurs déjà satisfaits.",
+      "implication": "La paire s’allume. Le retour au volet droit confirme que la liaison doit être révisable, même lorsque le dispositif est familier."
+    }
+  ]
+}

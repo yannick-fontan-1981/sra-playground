@@ -2,6 +2,7 @@
 // The sign names a local variable. Neither its hue, location, multiplicity
 // nor any particular number of parallel channels is prescribed.
 import {by,contains,midpoint} from './scene.mjs';
+import {opportunity} from './opportunity.mjs';
 import {consistentMaps,displace} from './permutation.mjs';
 import {fillPlan,increment,different} from './interventions.mjs';
 
@@ -98,7 +99,47 @@ function sharedCourse(q,plans,state){
   }
   return best;
 }
-function suggest(s,q){
+// A control may display several rival instructions. Prefer a test
+// which is itself useful under the surviving ways to read the panel.
+function opening(q,state,plans){
+  if(!q.consensus||q.refs.length||q.attempted||!plans.length)return;
+  if(!q.controls.every(t=>t.channels.length>1))return;
+  const {values,active}=state;
+  if(!values||!same(active,q.first.active)||!same(values,q.first.values))return;
+  // Do not classify a truncated branch as an impossible continuation.
+  // For a subset search this bounds the maximum number of expansions.
+  const limit=2**(active.length-1)-1;
+  if(limit>4096||active.length<2||plans.some(t=>!t.answer.exhaustive))return;
+  const experiment=opportunity(active,plans,({h},i)=>{
+    const after=increment(values,h.amounts[i],q.capacity,h.law);
+    const rest=active.filter(j=>j!==i);
+    const result=fillPlan(after,q.capacity,rest.map(k=>h.amounts[k]),h.law,limit);
+    if(!result?.path||result.exhaustive===false)return {key:after.join()};
+    return {key:after.join(),answer:{...result,path:[i,...result.path.map(k=>rest[k])]},cost:1+result.path.length};
+  });
+  if(!experiment)return;
+  const {choice,answers,split,lost,extra}=experiment;
+  const sample=answers.sort((a,b)=>a.answer.path.length-b.answer.path.length)[0];
+  const {h}=sample.world,answer=sample.answer;
+  if(lost&&split===0)return;
+  return {h,path:answer.path,answer,choice,experiment:{split,lost,extra,worlds:plans.length}};
+}
+// A sequence of consumed marks outside both the controls and the
+// receivers can estimate the remaining attempts. Recheck the shared
+// counter on this image and compare it with actual control depletion.
+function allowance(q,s,state,counter){
+  const meter=counter?.current;
+  if(!meter||meter.alternatives!==1||meter.seen<3||meter.remaining<1||
+     q.first.active.length-state.active.length!==meter.seen||
+     meter.capacity>q.first.active.length||counter.read(s)!==meter.remaining)return;
+  const boxes=q.slots.flat().concat(q.controls.map(t=>t.box));
+  for(let j=0;j<meter.capacity;j++){
+    const p=meter.first.map((x,i)=>x+j*meter.d[i]);
+    if(boxes.some(box=>contains(box,p)))return;
+  }
+  return {remaining:meter.remaining,capacity:meter.capacity,seen:meter.seen};
+}
+function suggest(s,q,unseen,counter){
   const {capacity,controls,refs}=q,state=q.state(s);
   let plans=solve(q,state);
   if(q.bound!=null){
@@ -106,20 +147,25 @@ function suggest(s,q){
     plans=plans.filter(t=>t.path.length<=remaining);
   }
   if(!plans.length)return;
+  const observed=allowance(q,s,state,counter);
+  const fitting=observed&&plans.filter(t=>t.path.length<=observed.remaining);
+  if(fitting?.length)plans=fitting;
   // Seek a first step shared by as many still viable plans as possible.
   // Moving it to the front is legitimate only for commuting actions.
   const votes=new Map();
   for(const {path} of plans)for(const i of path)votes.set(i,(votes.get(i)??0)+1);
-  const common=q.consensus?sharedCourse(q,plans,state):null;
+  const probe=unseen?opening(q,state,plans):undefined;
+  if(unseen&&!probe)return;
+  const common=probe??(q.consensus?sharedCourse(q,plans,state):null);
   const options=common?common.path:[...votes.keys()];
-  const [index]=options.slice().sort((a,b)=>votes.get(b)-votes.get(a));
+  const index=probe?.choice??options.slice().sort((a,b)=>votes.get(b)-votes.get(a))[0];
   const {h,path,answer}=common??plans.filter(p=>p.path.includes(index)).sort((a,b)=>a.path.length-b.path.length)[0];
   const {values,active}=state;
   const prediction=increment(values,h.amounts[index],capacity,h.law);
   const scope=different(values,prediction);
   const point=midpoint(controls[index].box),t=s.label(point);
   const proof={slots:q.slots,controls:controls.map(t=>t.box),values,allowed:capacity.map(u=>[u]),
-    index,scope,prediction,...common&&{supported:common.supported,limit:q.bound},model:{alternatives:q.hypotheses.map(form),selected:form(h),amounts:h.amounts,capacity},
+    index,scope,prediction,...observed&&{allowance:{...observed,compatible:fitting.length}},...probe&&{experiment:probe.experiment},...common&&{supported:common.supported,limit:q.bound},model:{alternatives:q.hypotheses.map(form),selected:form(h),amounts:h.amounts,capacity},
     active,wrong:different(values,capacity),path:[index,...path.filter(j=>j!==index)],
     rank:answer.rank,states:answer.states,exhaustive:answer.exhaustive,
     solutions:plans.map(({h,path})=>[form(h),path]),evidence:refs.slice()};
@@ -128,8 +174,9 @@ function suggest(s,q){
 export function combine(e,s,plans,options){
   if(!e.inventories)e.inventories=Array.from(readings(s),f=>inventory(s,f,options));
   for(const q of e.inventories){
-    if(!q.refs.length||q.stop)continue;
-    const item=suggest(s,q);
+    const unseen=!q.refs.length;
+    if(q.stop||unseen&&(!options.relative||options.noProbeValue))continue;
+    const item=suggest(s,q,unseen,options.relative&&!options.noCounterLimit?e.accord?.quantity:undefined);
     if(!item)continue;
     const utility=Math.log2(1+q.slots.length+q.refs.length)+1;
     plans.push({command:{d:6,p:item.point},utility,terms:[item.t],relation:'reconciliation',reconcile:item});
@@ -174,6 +221,7 @@ function alternative(q){
 }
 function compare(trial,p,n,credit,ref,over){
   const {q,state,i,tests}=trial,chosen=p.plan.reconcile?.inventory===q;
+  if(chosen&&p.plan.reconcile.proof?.experiment)q.attempted=true;
   if(credit)return {credited:true,chosen};
   const after=q.state(n);
   if(!after.values){q.stop=true;return {unreadable:true,chosen}}

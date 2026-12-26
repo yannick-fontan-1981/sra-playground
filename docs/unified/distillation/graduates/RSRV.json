@@ -1,0 +1,82 @@
+{
+  "code": "RSRV",
+  "source": "5f1702fd42860a171641045aaaa2064291c0f8052f832d54119f9ac7642910d0",
+  "review": "retrospective",
+  "opening": "Des cuves colorées de hauteurs différentes présentent des compartiments vides et pleins. Les commandes juxtaposent deux colonnes de marques. Certains motifs comportent deux marques identiques.",
+  "proposal": "Utiliser la même lecture que pour les voyants en remplaçant le bit par le nombre de compartiments occupés. Le plein est une hypothèse d’objectif. L’ajout au-delà du dernier compartiment peut écrêter, revenir au début ou rendre l’état perdant.",
+  "rival": "Chaque marque désigne une simple autorisation. Le côté cliqué ferait foi. Toutes les cuves auraient la même capacité et ne pourraient que se remplir.",
+  "world": "Trois quantités visibles ont ici des capacités propres. Une commande disparaît après emploi. Un compteur distinct des cuves semble limiter les activations. Les correspondances couleur, multiplicité et choix du volet sont des hypothèses séparées.",
+  "simulation": "Chercher le sous-ensemble de commandes menant aux capacités, à partir des niveaux actuels. Comparer l’effet de chaque expérience sur la possibilité de finir. Retirer les chemins trop longs si le compteur indépendant décroît en même temps que les commandes disponibles et qu’un trajet compatible subsiste.",
+  "test": "Comparer les deux côtés, répéter un bouton consommé, inverser l’ordre de deux boutons distincts et tester un débordement. Si plusieurs lois restent à égalité, rechercher la plus courte suite dont les valeurs finales divergent.",
+  "revision": "Les deux premiers niveaux montrent qu’une cuve partiellement remplie peut retomber à zéro. Les commandes agissent selon un volet commun à la scène. Il faut compter les occurrences et reconsidérer le volet quand la disposition change.",
+  "principle": "Factoriser les effets par récepteur. Apprendre séparément le nom des variables, leurs capacités, la loi de succession et le coût d’une intervention. Un trajet approuvé par plus d’hypothèses peut arriver trop tard.",
+  "transfer": "À capacité un, la même opération cyclique produit les inversions de voyants. Une jauge extérieure peut aussi borner un trajet physique ou une suite d’outils si sa consommation suit réellement ces actions.",
+  "limit": "L’égalité après deux gestes ne démontre pas la commutation pour toutes les longueurs. Un retour automatique, une perte ou une transition de niveau doivent être distingués d’un simple changement de volume.",
+  "recovery": "Annuler une consommation informative lorsqu’elle oblige à rallonger le trajet. Après une défaite, restaurer l’ouverture par reset, vérifier les quantités et la disponibilité des commandes puis réutiliser la borne observée.",
+  "coherences": [
+    "C01",
+    "C04",
+    "C06",
+    "C07",
+    "C11",
+    "C13",
+    "C14",
+    "C17",
+    "C20",
+    "C21",
+    "C24",
+    "C27"
+  ],
+  "operators": [
+    "inventory",
+    "opportunity",
+    "quantity",
+    "interventions",
+    "insets"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 9,
+      "situation": "Les deux volets sont identiques. Deux cuves sont entamées, la dernière exige deux apports.",
+      "experiment": "Activer une commande mixte puis celle qui porte deux signes identiques. Vérifier les valeurs avant le dernier geste et le crédit ensuite.",
+      "implication": "Le double apport est utile. L’égalité des volets empêche de reconnaître le côté opérant."
+    },
+    {
+      "level": 2,
+      "step": 10,
+      "situation": "Même quantité initiale mais des volets discordants. Un niveau de remplissage est déjà proche du maximum.",
+      "experiment": "Cliquer la moitié gauche du premier bouton. Le second volet prévoit un double apport sur une cuve qui n’a plus qu’une place.",
+      "implication": "La quantité passe de un à zéro. L’écrêtage est réfuté. Annuler puis distribuer la quantité manquante sur deux commandes."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Les couleurs changent et un seul compartiment est occupé. Une commande peut affecter plusieurs cuves.",
+      "experiment": "Choisir un bouton dont les deux volets prédisent des cuves distinctes, puis comparer les deux ordres possibles d’une paire.",
+      "implication": "La colonne de droite prédit les destinataires et les paires testées se combinent sans effet d’ordre. La recherche peut traiter ces commandes comme un ensemble."
+    },
+    {
+      "level": 4,
+      "step": 1,
+      "situation": "Même répartition initiale mais les deux colonnes se contredisent à nouveau.",
+      "experiment": "Tester la moitié droite puis comparer la valeur de la deuxième cuve à celle prévue de chaque côté. Annuler avant de recomposer.",
+      "implication": "Le volet gauche commande désormais. Deux actions seules ne départagent pas le retour cyclique de l’écrêtage. Chercher un débordement plus tardif."
+    },
+    {
+      "level": 5,
+      "step": 4,
+      "situation": "Une séquence laisse une cuve vide après un débordement. Un indicateur distinct des cuves n’a plus qu’une unité.",
+      "experiment": "Sur le trajet historique, le quatrième geste consomme la dernière unité et la partie échoue. Réinitialiser et tester un autre sous-ensemble de quatre commandes.",
+      "implication": "Le nouvel essai donne le crédit. La jauge doit borner la comparaison des plans dès que son épuisement est prévisible, avant de perdre la partie."
+    },
+    {
+      "level": 6,
+      "step": 1,
+      "situation": "Les trois cuves sont vides et deux signes identiques occupent le même volet de la première commande.",
+      "experiment": "Vérifier que ce geste ajoute deux unités au même récepteur. Simuler ensuite le plus court complément compatible avec les volumes observés.",
+      "implication": "La répétition encode une multiplicité. Deux départs de capacité différente doivent utiliser leurs propres modules de retour."
+    }
+  ]
+}
