@@ -5377,3 +5377,39 @@ Retour sur les [120 situations de développement](evidence/U123y-collections.jso
 | Avec | Avec | 40 / 40 / 40 | 120 | 772 | 61 / 16 | 26,044 |
 
 L'interaction sur les victoires vaut +15 et se concentre sur les réaffectations à une colonne. Dans quatorze situations, seule la combinaison réussit. Avec les procédures nouvelles, les leçons font passer de 60 à 118 le nombre de situations où une hypothèse sur les quantités peut être éprouvée. Les leçons améliorent l'accès à une expérience. La règle de réaffectation a été écrite dans le moteur. Cette mesure ne montre pas une invention autonome de cette procédure par l'élève. La distinction compte d'autant plus que ces 120 situations ont servi à choisir les changements.
+
+### U123d · Quel est le périmètre des sept victoires ?
+
+Le [décompte par exposition](../../scripts/unified/transfer-exposure.mjs) distingue désormais deux questions. Chaque jeu doit être privé des démonstrations de sa famille pour le calcul des leçons. En complément, on peut retirer de la population de test tout jeu apparenté à **l'un quelconque** des 50 professeurs, même si sa leçon avait déjà été exclue. Ce second filtre compare la famille et la forme enregistrées dans U28 avant le découpage de l'enseignement. La famille et le découpage d'évaluation ne sont pas interchangeables.
+
+En repartant de U121e, TU93 et WA30 font partie du premier ensemble et sortent du second. Aucun des deux n'avait franchi de niveau. Au sens strict de ce registre, le décompte est donc **sept jeux sur 86** et 70 niveaux sur 583, dans six familles réussies sur 53. Le dénominateur de la question « hors des 50 » reste **88**. Le registre n'exclut pas des proximités mécaniques encore inconnues. Ces deux filtrages n'effacent pas les observations du développeur.
+
+**Exposition directe à une expérience de quantités.** Diagnostic complémentaire sur les démonstrations U60 avec la lecture de `caf3706df`. Sur les 8 444 états avant geste, 5 385 proposent le clic et 2 564 commandes en font usage. Réinitialisée à chaque image, la lecture propose des collections sur 21 images intermédiaires, 14 de LKEY et sept de SB26. Aucune des 243 ouvertures avec clic ne déclenche cette lecture. Aucun des clics effectivement démontrés ne produit un essai de quantité avec ce détecteur. Ceci porte uniquement sur l'exposition directe dans le repère observé. Une leçon de rôle ou de site peut encore faciliter un premier essai.
+
+Pour le reproduire depuis le dossier des traces locales de U60, utiliser les fonctions du dépôt après contrôle de chaque trace par `recordAt`. Le répertoire `folder` contient les traces publiques de démonstration reconstruites par `distill-records.mjs`.
+
+```js
+import {mentors,recordAt,decode} from './scripts/unified/distill-records.mjs';
+import {scan} from './src/gsa/factors/scene.mjs';
+import {combine,forecastInventory} from './src/gsa/factors/inventory.mjs';
+import {configuration} from './src/gsa/factors/agent.mjs';
+const folder=process.argv[2], options=configuration('factoredremap');
+for (const mentor of mentors) {
+  const {events}=recordAt(folder,mentor);
+  let menus=0, openings=0, clicks=0, matches=0, first=0, trials=0;
+  for (const [i,t] of events.entries()) {
+    if (!t.menu.includes(6)) continue;
+    const open=i===0 || events[i-1].credit;
+    menus++;
+    if (open) openings++;
+    if (t.d===6) clicks++;
+    const s=scan(decode(t.frame,t.w)), e={};
+    combine(e,s,[],options);
+    if (!e.inventories?.length) continue;
+    matches++;
+    if (open) first++;
+    if (t.d===6 && forecastInventory(e,s,{d:t.d,p:t.xy})) trials++;
+  }
+  console.log(mentor.code,events.length,menus,openings,clicks,matches,first,trials);
+}
+```

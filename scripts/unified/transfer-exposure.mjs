@@ -25,13 +25,21 @@ export function partition(score,index,bank){
   assert.equal(digest(bank.identities),score.partition);
   matchSet(score.rows,selected.all);
   const names=new Map(bank.identities.map(t=>[t.code,t]));
+  // A recipient can share a family with a mentor even though the latter
+  // has been excluded when training the recipient's own packet. Compare
+  // against the full mentor roster here, before any such exclusions.
+  const mentors=score.rows.filter(t=>t.demonstrated).map(t=>names.get(t.code));
+  const related=code=>{
+    const identity=names.get(code);
+    return mentors.some(t=>t.fold===identity.fold||t.shape===identity.shape);
+  };
   const rows=score.rows.map(t=>{
     const described=keys.has(t.code);
     if(described)assert.equal(index.games[t.code].main.file,t.code+'_description_raisonnement.md');
     if(t.demonstrated)assert(described);
     const {fold,group}=names.get(t.code);
     assert(Number.isInteger(fold));
-    return {...t,described,kinship:fold,group};
+    return {...t,described,kinship:fold,group,...!t.demonstrated&&{mentorKin:related(t.code)}};
   });
   assert.equal(rows.filter(t=>t.described).length,keys.size);
   const outside=rows.filter(t=>!t.demonstrated);
@@ -41,6 +49,8 @@ export function partition(score,index,bank){
   assert.equal(untrained.with.levels,score.outside.with.won);
   assert.deepEqual(untrained.with.completed,score.outside.with.completed);
   return {...score,exposure:{index:digest(index),teachers,untrained,
+    noMentorKin:cohort(outside.filter(t=>!t.mentorKin)),
+    hasMentorKin:cohort(outside.filter(t=>t.mentorKin)),
     describedOutside:cohort(outside.filter(t=>t.described)),
     notDescribed:cohort(outside.filter(t=>!t.described))},rows};
 }
