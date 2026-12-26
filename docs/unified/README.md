@@ -5579,3 +5579,14 @@ Les [tests de contraste](../../tests/unified/controls.test.mjs) changent les qua
 ### U126b — Une surface commune peut entourer des commandes sans les relier
 
 Le premier passage intégré sur `a6ed3a8e2` fait progresser LOGI de 2 à 6 niveaux, mais ajoute un geste inutile à RLAI (29 → 30). La surface englobante, passée sous la moitié des pixels, avait été prise pour une liaison. La séparation repose à présent sur le rapport d'enveloppement et accepte aussi une liaison très courte. Le test utilise un fond connecté réduit par des bandes de peinture. Ne conserver comme référence que la version qui aura été rejouée sans le surcoût observé.
+
+### U126c — Apport d'un classement appris et d'une expérience locale
+
+[Résultats](evidence/U126b-results.json.gz) sur `3532bfa13`. Le pilote `counted-factoredjunction` termine 25/138 titres et franchit 194/931 niveaux, en 9 793 gestes rejoués et 974 s CPU de pilote. Hors professeurs **13/88 et 100/601**, gain cumulé de 6 titres et 30 niveaux depuis U123t. LOGI passe de 2 à 6 niveaux et de 162 à 114 gestes. Les 137 autres trajectoires sont identiques à U125b, RLAI compris. Les [quatre transformations](evidence/U126bv-views.json.gz) gardent les 6 succès en 108 à 114 gestes.
+
+| LOGI, [retraits](evidence/U126bx-results.json.gz) | Classement absent | Classement appris |
+|---|---:|---:|
+| Sans précédent local | 3/6 en 126 | 3/6 en 124 |
+| Avec précédents locaux | 6/6 en 115 | 6/6 en 114 |
+
+La mémoire des rôles est nécessaire au quatrième niveau où le voyant unique ne permet plus de former une seconde rangée. Le classement apprend à essayer la bonne rangée en premier. Son retrait coûte un geste avec mémoire, tout comme la neutralisation des 50 professeurs. L'interaction sur les gains de niveaux est nulle. Le statut gagnant est observé pendant l'exploration. Les [prévisions](evidence/U126b-terminal.json.gz) ne contiennent **aucune anticipation des six fins** sur ce titre. Améliorer cette limite nécessitera une induction des dépendances entre entrées, témoins et crédit.
