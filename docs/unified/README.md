@@ -5543,3 +5543,11 @@ Les [retraits](evidence/U124x-results.json.gz) sur ces trois titres isolent des 
 Les [prévisions](evidence/U124-terminal.json.gz) précèdent les 18 franchissements des trois titres. Les [quatre transformations](evidence/U124v-views.json.gz) donnent chacune 18/18 en 220 gestes rejoués. Ces répétitions testent l'invariance perceptive. Elles ne rajoutent aucun titre à l'effectif. Les ouvertures ont servi à la conception. Les 88 jeux constituent un ensemble extérieur aux démonstrations, déjà connu des développeurs.
 
 **Suite.** Confronter les raccords locaux et les quantités marginales à un seul calcul de compatibilité. Reste à obtenir sept gains complets supplémentaires.
+
+### U125a — Un seul calcul pour les compatibilités et les quantités
+
+**Proposition.** Un élément peut contribuer à plusieurs relations. Localement une sortie appelle une entrée réciproque. À une autre échelle deux décomptes alignés peuvent imposer ensemble l'extension de plusieurs processus. Le [calcul commun](../../src/gsa/factors/balance.mjs) représente chaque choix par des contributions signées et propage les bornes de tous les autres choix. Il accepte également un coût maximal et une relation globale qui peut récuser la solution. Une impasse ou un dépassement du budget de recherche n'établit pas l'impossibilité physique.
+
+Les [relations perçues](../../src/gsa/factors/junctions.mjs) partagent leur réseau de contacts avec ces deux lectures. La première demande la réciprocité et la connexité, en concurrence sur les deux sens de rotation. La seconde fait l'hypothèse qu'une extrémité renflée marque une origine et qu'une activation s'étend en préfixe. Les projections portent sur les bords attendus ou sur les centres du préfixe. Le simple déplacement d'un cadre de sélection ne suffit pas pour valider une rotation.
+
+Les [contrôles](../../tests/unified/balance.test.mjs) comparent le calcul à l'énumération sur 765 jeux de bornes, inversent le sens des transformations, changent les dimensions et opposent les contraintes. Les deux lectures sont conçues à la main. Aucune commande n'est lue dans un professeur. Les essais préparatoires complets sur PIPE et THER donnent 12/12 en 105 gestes avec et sans les leçons. Vérifier l'effet sur le panel, l'absence de perte titre par titre et les variantes transformées avant de les retenir.

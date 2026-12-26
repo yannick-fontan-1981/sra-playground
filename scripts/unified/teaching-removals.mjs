@@ -2,6 +2,7 @@
 // runs only in the parent. Neither the name nor the position of the
 // removed lesson is an argument supplied to the student.
 import assert from 'node:assert/strict';
+import {edition} from '../../src/gsa/factors/editions.mjs';
 
 export const families={
   roles:['translated','addressed','approached','reached','responded'],
@@ -38,8 +39,8 @@ export function combine(terms,method='omit'){
 const newer=['recurrence','pair','mobility','relationship','judges','autonomy','credence',
   'orientation','discrimination','contacts','effects','partners','layout','transport'];
 function baseline(name){
-  const parsed=/^factoredneutral(all|early|recent|means|only[a-z]+|except[a-z]+)at(landmarks|permutation|centres|context|revision|association|coupled|outcome|pursuit|conditions|tracking|capacity|remap|journey)$/.exec(name);
-  if(!parsed)return;
+  const parsed=/^factoredneutral(all|early|recent|means|only[a-z]+|except[a-z]+)at([a-z]+)$/.exec(name);
+  if(!parsed||!edition('factored'+parsed[2]).orientGoals)return;
   return {epoch:parsed[1],pilot:'factored'+parsed[2]};
 }
 export function removed(policy){
@@ -67,9 +68,9 @@ function neutralized(packet,{epoch,pilot}){
   assert(subset||['all','recent','early','means'].includes(epoch));
   const [given]=packet;
   const keys=[...Object.keys(families),...newer.filter(k=>k!=='transport'||pilot!=='factoredlandmarks')];
-  const destination=['factoredoutcome','factoredpursuit','factoredconditions','factoredtracking','factoredcapacity','factoredremap','factoredjourney'].includes(pilot);
-  if(['factoredtracking','factoredcapacity','factoredremap','factoredjourney'].includes(pilot))keys.push('identity');
-  if(destination||pilot==='factoredcoupled')keys.push('coupling');
+  const {tracking,coupled,entries:destination}=edition(pilot);
+  if(tracking)keys.push('identity');
+  if(coupled)keys.push('coupling');
   if(destination)keys.push('entry');
   assert.deepEqual(Object.keys(given).sort(),keys.sort());
   const names=subset?.[2].split('plus')??[];

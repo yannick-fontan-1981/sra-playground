@@ -1,0 +1,159 @@
+// Local ports support two kinds of inverse inference. If contacts already
+// agree, read ordered branches and ask how far a process should extend.
+// If a seam is broken, recover an arrangement with mutual contacts.
+// Both are assignments to the same signed conservation constraints.
+import {meshes} from './mesh.mjs';
+import {by} from './scene.mjs';
+import {solve} from './balance.mjs';
+
+const cross=[[0,-1],[1,0],[0,1],[-1,0]];
+const full=a=>a.reduce((p,v)=>p+v,0);
+const profile=(lines,v)=>{
+  const b=lines.length-1,c=Math.floor(b/2);
+  return [lines[0][c],lines[c][b],lines[b][c],lines[c][0]].map(x=>+(x!==v));
+};
+// A uniform frame can be a cursor drawn over an edge. Strip that
+// layer only when it obscures the whole perimeter of the square.
+export function measured(s,[x,y,r,b],bg){
+  let a=s.rows.slice(y,b+1).map(row=>row.slice(x,r+1));
+  while(a.length>3&&a[0][0]!==bg){
+    const rim=a[0][0];
+    if(!a.every((row,i)=>i>0&&i<a.length-1?row[0]===rim&&row.at(-1)===rim:row.every(v=>v===rim)))break;
+    a=a.slice(1,-1).map(row=>row.slice(1,-1));
+  }
+  return profile(a,bg);
+}
+export function network(g){
+  const corners=g.cells.flatMap(({lines:a})=>[a[0][0],a[0].at(-1),a.at(-1)[0],a.at(-1).at(-1)]);
+  const [bg,ground]=[...by(corners,t=>t)].sort((a,b)=>b[1].length-a[1].length)[0];
+  if(ground.length*4<corners.length*3)return;
+  const ports=g.cells.map(({lines})=>profile(lines,bg));
+  const sides=g.indices.map(i=>cross.map(v=>g.neighbor(i,v)));
+  if(ports.some(a=>!full(a))||!ports.some(a=>full(a)<3))return;
+  const mass=g.cells.map(({lines})=>lines.flat().filter(x=>x!==bg).length);
+  const leaks=ports.reduce((sum,a,i)=>sum+full(a.map((n,d)=>n&&ports[sides[i][d]]?.[d^2]!==1?1:0)),0);
+  return {bg,ports,sides,mass,leaks};
+}
+
+function regions(sides,ports){
+  const free=new Set(sides.keys()),groups=[];
+  while(free.size){
+    const a=[free.values().next().value];
+    free.delete(a[0]);
+    for(const i of a)for(let d=0;d<4;d++){
+      const j=sides[i][d];
+      if(ports[i][d]&&free.delete(j))a.push(j);
+    }
+    groups.push(a);
+  }
+  return groups;
+}
+
+export const spin=(a,k)=>a.map((_,i)=>a[(i+4-k%4)%4]);
+export function rotations(g,{sides,ports,leaks,bg},left,sense=1){
+  const n=ports.length,links=full(ports.map(full));
+  if(!leaks||links%2||links<2*(n-1)||!ports.some(a=>full(a)===1))return;
+  const rows=[[0,left]];
+  const pairs=sides.map((side,i)=>side.map(j=>j>i?rows.push([0])-1:undefined));
+  const domains=ports.map((a,i)=>{
+    const orbit=[],seen=new Set();
+    for(let k=0;k<4;k++){
+      const b=spin(a,k*sense),key=b.join('');
+      if(seen.has(key))break;
+      seen.add(key);
+      if(b.some((v,d)=>v&&sides[i][d]==null))continue;
+      const terms=[[0,k]];
+      for(let d=0;d<4;d++)if(b[d]){
+        const j=sides[i][d];
+        terms.push(j>i?[pairs[i][d],1]:[pairs[j][d^2],-1]);
+      }
+      orbit.push({turns:k,edges:b,terms});
+    }
+    return orbit;
+  });
+  const result=solve(domains,rows,{accept:a=>regions(sides,a.map(t=>t.edges)).length===1});
+  if(!result)return;
+  const {choice,nodes,reductions,balances}=result;
+  const steps=choice.flatMap(({turns},i)=>{
+    const {p,bbox}=g.cells[i];
+    return Array.from({length:turns},(_,j)=>({
+      command:{d:6,p},to:i,box:bbox,
+      ports:{bg,before:spin(ports[i],sense*j),after:spin(ports[i],sense*(j+1))}
+    }));
+  });
+  return {steps,support:links/2,proof:{law:'reciprocity',box:g.box,step:g.step,
+    places:n,links:links/2,leaks,nodes,reductions,balances,sense}};
+}
+
+// Read a unary scale at either margin. An explicit hollow token can
+// denote zero. Require the perpendicular margins to agree on quantity.
+function margins(s,g,axis){
+  const size=axis?g.m:g.n,start=g.box[axis],o=axis^1;
+  const bands=[];
+  for(const d of [-1,1]){
+    const border=g.box[o+(d>0?2:0)];
+    const candidates=s.objects.filter(t=>{
+      const offset=d*(t.p[o]-border);
+      const along=t.p[axis]-start;
+      return t.scale<g.step&&offset>0&&along>0&&along<size*g.step&&
+        Math.abs(along%g.step-g.step/2)<=1&&!t.container?.bounded;
+    });
+    for(const marks of by(candidates.filter(t=>t.rectangular),t=>t.kind).values()){
+      const a=Array(size).fill(0);
+      for(const t of marks)a[Math.floor((t.p[axis]-start)/g.step)]++;
+      if(a.every((v,i)=>v||candidates.some(t=>t.encloses.length&&
+        Math.floor((t.p[axis]-start)/g.step)===i)))bands.push(a);
+    }
+  }
+  return bands;
+}
+
+export function branches(s,g,{sides,ports,leaks,mass},left){
+  if(leaks||ports.some(a=>full(a)>2))return;
+  const domains=[];
+  for(const path of regions(sides,ports)){
+    const ends=path.filter(i=>full(ports[i])===1).sort((i,j)=>mass[j]-mass[i]);
+    if(ends.length!==2||mass[ends[0]]===mass[ends[1]])return;
+    const seq=[ends[0]];
+    for(const i of seq)for(let d=0;d<4;d++)if(ports[i][d]&&!seq.includes(sides[i][d]))seq.push(sides[i][d]);
+    const a=[{terms:[],prefix:[]}];
+    const terms=[[g.n+g.m,1]],prefix=[];
+    for(const i of seq){
+      const [x,y]=g.coord(i);
+      terms.push([x,1],[g.n+y,1]);prefix.push(i);
+      a.push({terms:[...terms],prefix:[...prefix]});
+    }
+    domains.push(a);
+  }
+  for(const x of margins(s,g,0))for(const y of margins(s,g,1)){
+    if(full(x)!==full(y))continue;
+    const result=solve(domains,[...x.concat(y).map(k=>[k]),[0,left]]);
+    if(!result)continue;
+    const {choice,nodes,reductions,balances}=result;
+    const steps=choice.flatMap(({prefix})=>{
+      if(!prefix.length)return [];
+      const i=prefix.at(-1),{p,bbox}=g.cells[i];
+      return [{command:{d:6,p},to:i,box:bbox,sites:prefix.map(j=>g.cells[j].p)}];
+    });
+    if(steps.length)return {steps,support:full(x)+domains.length,proof:{
+      law:'marginals',box:g.box,step:g.step,x,y,chains:domains.length,nodes,reductions,balances}};
+  }
+}
+
+export function proposals(s,menu,left,options={}){
+  if(!menu.includes(6))return [];
+  const out=[];
+  for(const g of meshes(s)){
+    const net=network(g);if(!net)continue;
+    if(!options.noMargins){
+      const a=branches(s,g,net,left);if(a)out.push(a);
+    }
+    if(!options.noReciprocity){
+      for(const sense of [1,-1]){
+        const a=rotations(g,net,left,sense);
+        if(a)out.push(a);
+      }
+    }
+  }
+  return out;
+}
