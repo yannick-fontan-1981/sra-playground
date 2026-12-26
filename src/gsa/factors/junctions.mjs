@@ -148,7 +148,7 @@ export function proposals(s,menu,left,options={}){
     if(!options.noMargins){
       const a=branches(s,g,net,left);if(a)out.push(a);
     }
-    if(!options.noReciprocity){
+    if(!options.noPortAgreement){
       for(const sense of [1,-1]){
         const a=rotations(g,net,left,sense);
         if(a)out.push(a);

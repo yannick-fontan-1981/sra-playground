@@ -54,7 +54,7 @@ export function configuration(policy){
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
   return {balance:checkpoint.balance&&!cut.includes('balance'),
-    noReciprocity:cut.includes('reciprocity'),noMargins:cut.includes('marginals'),
+    noPortAgreement:cut.includes('portagreement'),noMargins:cut.includes('marginals'),
     itinerary:checkpoint.itinerary&&!cut.includes('itinerary'),
     noCourseLearning:cut.includes('confidencepath'),noProduct:cut.includes('product'),
     noCover:cut.includes('visitall'),noRays:cut.includes('ray'),

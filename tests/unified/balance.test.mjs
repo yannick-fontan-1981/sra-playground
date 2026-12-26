@@ -88,3 +88,9 @@ test('a moving selection frame is insufficient evidence of rotation',()=>{
   assert.equal(configuration('factoredbalance').balance,true);
   assert.equal(configuration('factoredjourney').balance,false);
 });
+test('the local port hypothesis and the earlier reciprocity relation remain independently testable',()=>{
+  const a=configuration('factoredbalancewithoutportagreement');
+  const b=configuration('factoredbalancewithoutreciprocity');
+  assert(a.noPortAgreement&&!a.noReciprocity);
+  assert(b.noReciprocity&&!b.noPortAgreement);
+});

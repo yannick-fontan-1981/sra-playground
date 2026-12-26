@@ -40,7 +40,7 @@ export const switches=`
   dependent motionprior carrymotion resizemotion groundmotion remoteaccess deadends motionbound
   entries propagation transfermotion
   pursuit trackcredit trackestimate trackproof trackweight
-  preconditions coverrule conversion reassign bypass clearing segments identity tally rollover multiplicity returns rebind planvote itinerary confidencepath visitall ray product balance reciprocity marginals
+  preconditions coverrule conversion reassign bypass clearing segments identity tally rollover multiplicity returns rebind planvote itinerary confidencepath visitall ray product balance portagreement marginals
 `.trim().split(/\s+/);
 const pattern=new RegExp('^'+switches.map(k=>'('+k+')?').join('')+'$');
 export function withdrawals(policy){
