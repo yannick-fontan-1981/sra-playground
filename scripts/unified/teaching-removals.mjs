@@ -39,9 +39,16 @@ export function combine(terms,method='omit'){
 const newer=['recurrence','pair','mobility','relationship','judges','autonomy','credence',
   'orientation','discrimination','contacts','effects','partners','layout','transport'];
 function baseline(name){
-  const parsed=/^factoredneutral(all|early|recent|means|only[a-z]+|except[a-z]+)at([a-z]+)$/.exec(name);
-  if(!parsed||!edition('factored'+parsed[2]).orientGoals)return;
-  return {epoch:parsed[1],pilot:'factored'+parsed[2]};
+  if(!name.startsWith('factoredneutral'))return;
+  // Both a group and a checkpoint may themselves contain "at".
+  const choices=[];
+  for(let i=name.indexOf('at');i>=0;i=name.indexOf('at',i+1)){
+    const epoch=name.slice('factoredneutral'.length,i),pilot='factored'+name.slice(i+2);
+    if(/^(all|early|recent|means|only[a-z]+|except[a-z]+)$/.test(epoch)&&edition(pilot).orientGoals)
+      choices.push({epoch,pilot});
+  }
+  assert(choices.length<=1,'Ambiguous removal');
+  return choices[0];
 }
 export function removed(policy){
   const name=clean(policy);
@@ -69,6 +76,7 @@ function neutralized(packet,{epoch,pilot}){
   const [given]=packet;
   const keys=[...Object.keys(families),...newer.filter(k=>k!=='transport'||pilot!=='factoredlandmarks')];
   const {tracking,coupled,entries:destination}=edition(pilot);
+  if(edition(pilot).inferences)keys.push('inferences');
   if(tracking)keys.push('identity');
   if(coupled)keys.push('coupling');
   if(destination)keys.push('entry');
@@ -85,7 +93,7 @@ function neutralized(packet,{epoch,pilot}){
     if(subset&&(names.includes(k)!==(subset[1]==='only')))return [k,v];
     const early=Object.hasOwn(families,k);
     if(epoch==='early'&&!early||epoch==='recent'&&early)return [k,v];
-    if(k==='discrimination')return [k,[]];
+    if(k==='discrimination'||k==='inferences')return [k,[]];
     if(k==='transport')return [k,v.map(()=>500)];
     return [k,flatten(v)];
   });

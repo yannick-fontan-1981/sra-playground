@@ -5917,3 +5917,20 @@ Départ à [c652eba14](https://github.com/yannick-fontan-1981/sra-playground/com
 Une victoire externe nouvelle doit manquer aux deux parcours de référence, au nouveau moteur sans connaissances étrangères et au même moteur avec les seules leçons historiques. L'essai avec les seules nouvelles inférences sépare leur effet propre du besoin de combiner les deux banques. On conserve les rétrogradations individuelles, le nombre de parentés touchées, les cas hors descriptions et les coûts. La cible demande dix jeux répondant à ce critère et aucune perte de niveau face à U134t enseigné sur les 138 jeux, professeurs compris. Une victoire déjà acquise qui devient dépendante de la mémoire ne compte jamais. La mesure des effets à code fixé reste distincte de la comparaison de versions.
 
 Les [trois tests initiaux](../../tests/unified/transfer-attribution.test.mjs) retrouvent les deux gains externes antérieurs, SKBN et SS02, et zéro nouveau gain en comparant U134t à lui-même. Les premières hypothèses à tester concernent la transmission d'un effet de contact et celle d'une condition de fin déduite des réponses à un placement. L'agent devra construire ses prévisions à partir de la relation apprise, les contredire localement si nécessaire et rendre visible le premier geste modifié.
+
+### U138 · Inférer une condition de fin dans un autre univers
+
+[Extraction sur U60](../../scripts/unified/teach-arrangements.mjs) et [preuves publiques](evidence/U138-arrangements.json.gz). Le programme observe une inscription créée au site pointé et l'apparition éventuelle d'une autre inscription à distance. Il exige au moins deux transitions compatibles avant de reconstituer la dernière inscription, celle que masque le passage au niveau suivant. Il conserve séparément l'effet de la réponse. L'induction couvre les fins par les plus petits ensembles de positions connexes compatibles. Un motif rencontré dans un état intermédiaire invalide l'hypothèse de fin. L'agent dispose de la même induction en partie, y compris en retirant toutes les leçons.
+
+Sur 50 démonstrateurs, TICT fournit cinq fins utilisables, aux gestes 3, 7, 14, 18 et 22, soit les niveaux 1 à 5. Les autres épisodes ne donnent pas ce faisceau de preuves. Le [paquet transmis](evidence/U138-inferences.json.gz) contient les deux formes relatives retenues, l'effectif et le nombre de réponses, sans palette, taille du plateau, identifiant ni trajet. Le groupe comprenant le fournisseur reçoit une liste vide. La géométrie du support, le rôle local des inscriptions, le sens d'accumulation et les gestes restent à découvrir. Si une disposition tenue pour terminale est déjà présente sur un plateau initial actif, le receveur peut en prolonger les différences régulières. Le calcul contradictoire teste les continuations des deux rôles.
+
+La vérification préalable a corrigé l'ordre des retraits dans le contrôle de U137. Dans le protocole historique, `neutralonlyinferences` retire uniquement les nouvelles inférences et `neutralexceptinferences` les conserve seules. Le sélecteur doit reconnaître une version dont le nom contient lui-même `at`. Le [test de séparation](../../tests/unified/transfer-arrangements.test.mjs) compare le reste de chaque paquet à celui de la référence et vérifie les exclusions. Il éprouve aussi une réponse ambiguë, une observation contraire, la transposition avec palette et taille modifiées et un objectif non linéaire.
+
+```sh
+node scripts/unified/distill-records.mjs ../teaching
+node scripts/unified/teach-arrangements.mjs ../teaching
+node scripts/unified/teach-arrangements.mjs --show
+node --test tests/unified/transfer-attribution.test.mjs tests/unified/transfer-arrangements.test.mjs
+```
+
+Prochain contrôle sur le pilote `counted-factoredpatterns`. Vérifier les gestes modifiés, leur prévision et la sensibilité au retrait de l'expérience étrangère avant le bilan sur les 138 titres.

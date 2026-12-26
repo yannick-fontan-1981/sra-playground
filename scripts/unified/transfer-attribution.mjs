@@ -66,7 +66,7 @@ export async function account(historical,replica,receiver){
     for(const k of ['source','fingerprint','node'])assert.equal(arm.manifest[k],score.manifest[k]);
   }
   for(const [i,arm] of [oldOnly,newOnly].entries()){
-    assert.equal(removed(arm.manifest.policy)?.epoch,['exceptinferences','onlyinferences'][i]);
+    assert.equal(removed(arm.manifest.policy)?.epoch,['onlyinferences','exceptinferences'][i]);
     assert.equal(studentPolicy(arm.manifest.policy),policy);
     verifyArm(arm);
   }

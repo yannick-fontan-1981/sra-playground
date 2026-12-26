@@ -191,6 +191,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   if(options.registration&&observed?.scene===s)register(s,observed.current,plans,menu,left,e,options);
   e.permutations?.offer(e,s,menu,left,plans);
   e.courses?.offer(s,menu,left,plans);
+  e.inferences?.offer(s,menu,left,plans);
   e.companion?.offer(e,s.raw??s,menu,left,plans);
   if(options.repair)offerRepair(e,s,menu,left,plans);
   if(experiment){
