@@ -5754,6 +5754,31 @@ Les [939 décisions complètes](evidence/U129-decisions.json.gz) des douze traje
 
 Les ouvertures d'AMZE, ZIPP, COMB, PIPE et THER citent également des succès antérieurs. Les retraits groupés de U131 ne modifient pas leurs résultats. Conserver une preuve et en avoir besoin pour gagner sont deux propriétés distinctes.
 
+### U130 — Dix transformations des mêmes départs
+
+Les 23 titres choisis en U129b sont soumis à dix changements de présentation. Les [460 parties](evidence/U130-views.json.gz) du pilote U129 et du témoin U123 ont été exécutées et rejouées sur le même code. Il s'agit de **230 comparaisons appariées**. Les [résultats par titre et par vue](evidence/U130-score.json) conservent l'identité des dix variantes. Elles ne sont pas comptées comme des jeux supplémentaires.
+
+| Vue | U123, jeux et niveaux | U129, jeux et niveaux | Parcours physiques U129 identiques au natif sur 23 |
+|---|---:|---:|---:|
+| Permutation de palette | 7 et 65 | 18 et 117 | 23 |
+| Miroir gauche-droite | 7 et 60 | 17 et 113 | 4 |
+| Transposition | 7 et 60 | 18 et 117 | 7 |
+| Miroir haut-bas | 7 et 61 | 18 et 116 | 6 |
+| Demi-tour | 7 et 62 | 17 et 114 | 3 |
+| Quart de tour horaire | 7 et 59 | 18 et 115 | 5 |
+| Quart de tour antihoraire | 7 et 61 | 18 et 114 | 2 |
+| Seconde diagonale | 7 et 62 | 18 et 116 | 2 |
+| Quart de tour et recoloration | 7 et 59 | 18 et 115 | 5 |
+| Décalage de palette | 7 et 65 | 18 et 117 | 23 |
+
+Sur ces vues, les victoires passent de 70 à 178, les passages de niveau de 614 à 1 154 et les gestes de 18 859 à 19 187. Aucun niveau perdu à vue égale. Dix nouveaux titres réussissent les dix variantes. FITE atteint 6/6 dans huit vues et 4/6 en miroir gauche-droite et en demi-tour. Le changement d'orientation affecte aussi AS66 et POLA parmi les témoins. Les trajectoires ne sont identiques au départ natif que dans 80 cas sur 230. Les deux simples changements de palette en représentent 46. Les 46 trajectoires de la vue combinée sont reproduites à l'identique dans la campagne U132, où les mêmes titres font partie du panel complet.
+
+La commande suivante vérifie les archives, la correspondance des leçons, le retour aux coordonnées physiques et chaque empreinte de rejeu.
+
+```sh
+node scripts/unified/transfer-views.mjs docs/unified/evidence/U129r-results.json.gz docs/unified/evidence/U129t-results.json.gz docs/unified/evidence/U130-views.json.gz
+```
+
 ### U131 — Réemploi local et accès aux expériences
 
 On garde les leçons des mêmes 50 professeurs et on reprend les douze titres dont la trajectoire a changé. Les deux interventions dans le moteur commun portent sur des informations différentes.
