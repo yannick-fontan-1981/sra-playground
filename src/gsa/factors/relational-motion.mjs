@@ -1,11 +1,12 @@
 // Pose tests, discriminate relative changes, compose the surviving
 // mechanisms and compare each intermediate state before continuing.
 import {unit,move} from './scene.mjs';
+import {scopeTest,discriminate} from './scope.mjs';
 import {Connections} from './cohorts.mjs';
 import {survey,skeleton} from './grounds.mjs';
 import {terrain} from './terrain.mjs';
 import {mechanisms} from './relativity.mjs';
-import {challenge,transition,identify,wins,indexWorld,configure,compare} from './processes.mjs';
+import {retrospective,challenge,transition,identify,wins,indexWorld,configure,compare} from './processes.mjs';
 import {readOccupants,uncover,equal,simultaneous} from './disclosures.mjs';
 import {distances,route} from './routes.mjs';
 
@@ -20,12 +21,14 @@ export function interpret(s,menu,roles,memory={}){
 const mechanics=s=>s.crates.concat(s.threats,s.mirrors);
 function remember(g){
   const {m:{stride,phase},floor,tones,goal,ink,signal,border}=g;
-  return {d:stride,phase,floor,tones,goal,cargo:ink,signal,border};
+  const q=g.frame.outline;
+  return {d:stride,phase,floor,tones,goal,cargo:ink,signal,border,
+    ...q&&{outline:{tone:q.tone,radius:q.radius}}};
 }
 // Work in the local frame of the currently selected body. Another
 // actor can itself be a passenger of this intervention.
 const passengers=(s,j)=>mechanics(s).concat(s.agents.filter((_,i)=>i!==j),s.bridges);
-function explained(g,s,d,n){
+function explained(g,s,d,n,contest){
   if(!move(d)||s.turn!==n.turn)return;
   const old=s.agents[s.turn],now=n.agents[n.turn];
   const j=g.step[d][old],k=g.step[d][j],i=g.step[d%2?d+1:d-1][old];
@@ -33,7 +36,7 @@ function explained(g,s,d,n){
   const absent=p=>before.includes(p)&&!after.includes(p);
   const gained=p=>!before.includes(p)&&after.includes(p);
   const range=g.areas?.get(g.tones[s.turn])??(!s.turn&&g.range);
-  if(range){
+  if(range&&(!contest||contest.evidence>0)){
     const [x,y]=g.cells[old].p;
     for(const p of before){
       const [a,b]=g.cells[p].p,t=g.step[d][p];
@@ -41,7 +44,7 @@ function explained(g,s,d,n){
         return {from:[1,0],to:[2,0],area:range};
     }
   }
-  if(old===now)return;
+  if(old===now||contest?.matches.includes('enclosed'))return;
   if(absent(now)&&gained(old))return {from:[1,0],to:[0,0]};
   if(now!==j)return;
   if(absent(i)&&gained(old))return {from:[-1,0],to:[0,0]};
@@ -130,6 +133,7 @@ export class Relative{
   }
   boundary(){
     this.scene=this.path=undefined;this.started=false;this.seen=new Map();this.solutions=0;
+    this.beliefs=new Map();
     this.probed=new Set();this.excluded=new Map();this.revised=0;this.budget=0;this.episodes=0;
   }
   setup(s,menu){
@@ -153,14 +157,21 @@ export class Relative{
     const rules=g.tones.map(c=>this.confirmed.get(c));
     let lift;
     for(const [j,c]of g.tones.entries()){
-      const radius=this.areas.get(c)??(!j&&g.range);
-      if(radius&&!rules[j]){
+      const radius=!j&&g.frame.outline?.radius||this.areas.get(c)||(!j&&g.range);
+      if(rules[j]?.area&&radius&&rules[j].area!==radius)rules[j]={...rules[j],area:radius};
+      if(radius&&!rules[j]&&(this.beliefs.get(c)??0)>=0){
         const t=extend(this.contacts,radius);
         if(t){lift=t;rules[j]=t}
       }
     }
     const origin=g.frame.view;
     const choices=g.tones.map(c=>this.foreign.filter(t=>!this.excluded.get(c)?.has(t)));
+    const held=g.tones[state.turn],ring=g.frame.outline;
+    const scope=ring&&g.tones[0]===held?ring.radius:0;
+    // Even a previously unseen mark can motivate a low-cost probe.
+    // The range hypothesis alone does not establish a translation.
+    if(scope&&!rules[state.turn]&&(this.beliefs.get(held)??0)>=0)
+      choices[state.turn]=[...choices[state.turn],{area:scope}];
     const assigned=rules.map((x,i)=>{
       if(x||!rules.some(Boolean))return x;
       // Reuse an observed operator for a similar body, subject to
@@ -203,8 +214,9 @@ export class Relative{
       if(this.path?.length){d=this.path[0].command;phase='projection'}
     }
     const future=phase==='projection'?this.path[0].edge.state:(d<0||rules[state.turn])&&transition(g,state,d,model);
-    const proof={law:'relative',phase,prior:phase==='contrast'||!!g.relation.sources||!!lift,weight,
+    const proof={law:'relative',phase,prior:phase==='contrast'&&!!this.foreign.length||!!g.relation.sources||!!lift,weight,
       ...g.range&&{area:g.range,lift:!!lift},
+      ...scope&&{perimeter:{radius:scope,sides:ring.covered,balance:this.beliefs.get(held)??0}},
       ...g.simultaneous&&{simultaneous:true},
       activation:g.relation,
       actor:origin.score,guards:origin.guards,
@@ -214,7 +226,8 @@ export class Relative{
       before:state.agents,projection:future?.agents};
     const terminal=!!future&&wins(g,future);
     const command=d<0?{d:6,p:g.cells[state.agents[-1-d]].source}:{d};
-    return {command,proof,terminal,future,utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
+    const forecasts=scopeTest(g,state,d,scope);
+    return {command,proof,terminal,future,forecasts,utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
   }
   effect(n,test){
     const r=readOccupants(this.scene,n);
@@ -266,7 +279,21 @@ export class Relative{
     }
     if(r.radius)this.areas.set(g.tones[next.turn],r.radius);
     for(const t of next.agents.concat(mechanics(next)))this.probed.add(t);
-    const rule=explained(g,old,c.d,next);
+    const active=g.tones[old.turn],ring=g.frame.outline;
+    const forecasts=test?.forecasts??(ring&&active===g.tones[0]?
+      scopeTest(g,old,c.d,ring.radius):undefined);
+    const contest=discriminate(forecasts,next);
+    if(contest){
+      const shifted=old.agents[old.turn]!==next.agents[old.turn];
+      contest.follows=shifted?!!r.outline&&r.outline.radius===ring.radius&&r.outline.tone===ring.tone:undefined;
+      const score=(this.beliefs.get(active)??0)+contest.evidence;
+      this.beliefs.set(active,score);
+      if(score<0&&this.confirmed.get(active)?.area){
+        this.confirmed.delete(active);
+        this.path=undefined;
+      }
+    }
+    const rule=explained(g,old,c.d,next,contest);
     let induced;
     let contradicted=0;
     if(move(c.d)&&g.tones.length>1){
@@ -303,6 +330,8 @@ export class Relative{
     }
     compare(g,old,r,this.connections);
     const added=uncover(g,r);
+    const hypothesis=forecasts?{area:ring.radius}:this.confirmed.get(g.tones[old.turn]);
+    const reconstruction=retrospective(g,old,c.d,hypothesis,next,added);
     const relation=this.connections.relation();
     const changed=relation.op!==g.relation.op;
     configure(g,next,relation);
@@ -313,6 +342,6 @@ export class Relative{
     this.state=next;
     if(!ok||added.length||changed||test?.proof.phase!=='projection')this.path=undefined;
     else this.path?.shift();
-    return {ok,induced,...contradicted&&{contradicted},revealed:added,observed:next.agents};
+    return {ok,induced,...reconstruction!=null&&{reconstruction},...contest&&{contest},...contradicted&&{contradicted},revealed:added,observed:next.agents};
   }
 }

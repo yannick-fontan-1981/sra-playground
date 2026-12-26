@@ -1,6 +1,7 @@
 // Group marks on a metric supplied by the visible objects. A repeated
 // ground, the centre of an enclosure and a moving outline are independent
 // pieces of evidence. The descriptions are relative to their own frame.
+import {perimeter,underStroke} from './perimeter.mjs';
 import {tiles} from './tiling.mjs';
 import {unit,at,by} from './scene.mjs';
 import {annotate,rate,parts} from './facets.mjs';
@@ -46,6 +47,15 @@ export function survey(s,knowledge,known){
 export function layers(view){
   const {m,active}=view;
   const cells=m.cells.map((t,i)=>({...t,i}));
+  const outline=perimeter(m,active,view.outline);
+  if(outline){
+    for(const t of cells){
+      const restored=underStroke(t,outline);
+      if(restored){t.lines=restored;parts(t)}
+      t.corner=mode(t.vertices);
+    }
+    return {cells,range:outline.radius,outline};
+  }
   const halo=cells.filter(t=>t.code!==active.code&&t.ink.length===2&&
     t.ink.includes(active.center)&&t.dominant!==active.center&&t.width*2>m.stride**2);
   const radius=Math.max(0,...halo.map(t=>Math.max(...t.p.map((x,i)=>Math.abs(x-active.p[i])))));
@@ -69,7 +79,7 @@ function rimmed(cells,floor,tone){
   }).sort((a,b)=>a.other-b.other);
 }
 export function skeleton(view,knowledge,menu,known={}){
-  const {active,floor,m}=view,{range,cells}=layers(view);
+  const {active,floor,m}=view,{range,cells,outline}=layers({...view,outline:known.outline});
   const first=cells.find(t=>t.code===active.code);
   const goals=rimmed(cells,floor,first.center);
   if(known.goal!=null){
@@ -104,5 +114,5 @@ export function skeleton(view,knowledge,menu,known={}){
     const pieces=unclaimed.filter(t=>t.rim===known.cargo&&t.enclosed||t.ends.every(c=>c===known.cargo)&&t.corner===signal);
     options.unshift({ink:known.cargo,pieces,score:1,proof:[]});
   }
-  return {m,range,border:known.border,cells,bodies,tones,tips,dock,unclaimed,inputs,signal,pressure,options,floor,view};
+  return {m,range,outline,border:known.border,cells,bodies,tones,tips,dock,unclaimed,inputs,signal,pressure,options,floor,view};
 }

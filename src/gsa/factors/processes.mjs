@@ -9,6 +9,21 @@ const reverse=[0,2,1,4,3];
 const occupied=(s,i)=>s.crates.includes(i)||s.agents.includes(i)||s.threats.includes(i)||s.mirrors.includes(i);
 const held=(s,cond)=>cond.plates.reduce((n,p)=>n+Number(occupied(s,p)||s.covered?.includes(p)||false),0);
 const holds=(s,cond)=>applies(cond.op,held(s,cond),cond.plates.length);
+// Only the newly uncovered barriers are calibrated on the later image.
+// Keep earlier conditions intact when reconstructing the failed prediction.
+export function retrospective(g,before,d,rule,after,added){
+  if(!added.length||!rule||!(d>0&&d<=4))return;
+  const calibrated=new Set(added);
+  const conditions=g.conditions.map(c=>({...c,linked:c.linked.map(t=>
+    calibrated.has(t.i)?{...t,reversed:t.open!==holds(after,c)}:t)}));
+  const barrier=g.barrier.slice();
+  for(const c of conditions)for(const t of c.linked)if(calibrated.has(t.i)){
+    t.condition=c;barrier[t.i]=t;
+  }
+  const rules=[];rules[before.turn]=rule;
+  const revised=transition({...g,conditions,barrier},before,d,rules)??before;
+  return identify(revised)===identify(after);
+}
 export function configure(g,s,relation){
   for(const c of g.conditions){
     c.op=relation.op;
@@ -175,14 +190,15 @@ function shift(g,s,d,op){
 // A pole can advertise its reach by a moving contour. Lift the
 // observed unit translation to each position in the indicated area.
 // The leading objects resolve first so an occupied site may clear.
-function spread(g,s,d,radius){
+function spread(g,s,d,radius,diamond){
   const u=s.agents[s.turn],x=u%g.w,y=(u/g.w)|0;
   if(g.wall[g.step[d][u]])return;
   const [a,b]=g.axis[d],queue=[];
   for(const k of ['agents','crates','threats','bridges']){
     for(const [j,i] of s[k].entries()){
       const h=i%g.w-x,v=((i/g.w)|0)-y;
-      if(Math.max(Math.abs(h),Math.abs(v))>radius)continue;
+      const distance=diamond?Math.abs(h)+Math.abs(v):Math.max(Math.abs(h),Math.abs(v));
+      if(distance>radius)continue;
       queue.push({k,i,r:h*a+v*b});
     }
   }
@@ -285,7 +301,7 @@ export function transition(g,s,d,rules){
   }
   const op=rules[s.turn];
   if(!op||d>5)return;
-  const next=d===5?exchange(g,s):op.area?spread(g,s,d,op.area):shift(g,s,d,op);
+  const next=d===5?exchange(g,s):op.area?spread(g,s,d,op.area,op.diamond):shift(g,s,d,op);
   if(!next)return;
   return settle(g,s,next);
 }

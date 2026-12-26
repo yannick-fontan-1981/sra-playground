@@ -1,5 +1,6 @@
 // Reconstruct occupants independently after the intervention. A newly
 // revealed support can revise a condition even on a successful motion.
+import {perimeter,underStroke} from './perimeter.mjs';
 import {tiles} from './tiling.mjs';
 import {parts} from './facets.mjs';
 import {identify,images} from './processes.mjs';
@@ -16,19 +17,21 @@ export function readOccupants(g,s){
   const agents=g.tones.map(()=>-1),crates=[],bridges=[],threats=[],mirrors=[];
   const unclaimed=[];
   let glow=g.range?g.tones[0]:undefined,radius=g.range;
-  if(g.tones.length>1){
+  let outline;
+  if(g.tones.length>1||g.frame?.outline){
     const a=map.cells.find(t=>{
       if(!g.tones.includes(t.lines[t.lines.length>>1][t.lines[0].length>>1]))return false;
       parts(t);
       return t.tip&&t.axial===t.ends.length-1;
     });
     if(a){
-      radius=g.areas?.get(a.center)??0;
+      if(g.frame?.outline)outline=perimeter(map,a,g.frame.outline);
+      radius=outline?.radius??g.areas?.get(a.center)??(g.tones.length===1?g.range:0);
       if(!radius){
         for(const t of map.cells)parts(t);
         radius=layers({active:a,m:map}).range;
       }
-      if(radius)glow=a.center;
+      if(radius)glow=outline?.tone??g.frame?.outline?.tone??a.center;
     }
   }
   const reflections=new Set();
@@ -46,14 +49,14 @@ export function readOccupants(g,s){
       if(t.tip)turn=a;
       continue;
     }
-    if(radius&&t.ink.includes(glow)&&t.dominant!==glow){
+    if(radius&&t.ink.includes(glow)&&(outline||t.dominant!==glow)){
       // A moving outline can obscure a corner of a previously
       // identified object. Complete it only when every visible part agrees.
       const candidates=catalog.map(v=>g.cells[v.i]);
       if(g.conditions.some(c=>c.plates.includes(i)))candidates.push(g.cells[i]);
-      const face=candidates.find(v=>v.center===t.center&&
+      const face=outline?undefined:candidates.find(v=>v.center===t.center&&
         t.lines.every((row,y)=>row.every((c,x)=>c===glow||c===v.lines[y][x])));
-      t.lines=face?.lines??t.lines.map(r=>r.map(x=>x===glow?t.dominant:x));
+      t.lines=outline?underStroke(t,outline,candidates)??t.lines:face?.lines??t.lines.map(r=>r.map(x=>x===glow?t.dominant:x));
       parts(t);
     }
     if(t.flat)continue;
@@ -100,7 +103,7 @@ export function readOccupants(g,s){
   if(turn==null)return;
   const covered=g.gates.filter(t=>t.layered&&unclaimed.some(v=>v.i===t.i&&
     v.center!==g.floor&&v.center!==t.key)).map(t=>t.i);
-  return {faces,state:{agents,turn,crates,bridges,threats,mirrors,...covered.length&&{covered}},map,unclaimed,radius};
+  return {faces,state:{agents,turn,crates,bridges,threats,mirrors,...covered.length&&{covered}},map,unclaimed,radius,outline};
 }
 
 export function uncover(g,reading){
