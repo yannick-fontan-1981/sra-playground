@@ -13,6 +13,7 @@ import {validateSequence} from './credence.mjs';
 import {bindValue,report} from './missing.mjs';
 import {bind as bindOptions,observe as observeOptions} from './topology.mjs';
 import {validateLocality,inspect as inspectField,observe as observeField} from './autonomy.mjs';
+import {forecastInventory,reviseInventory} from './inventory.mjs';
 import {bindIntervention,reflect,remaining} from './insets.mjs';
 import {bindClassification} from './examples.mjs';
 import {Contacts} from './comparisons.mjs';
@@ -51,7 +52,9 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {combineConditions:checkpoint.conditions&&!cut.includes('preconditions'),
+  return {tally:checkpoint.capacity&&!cut.includes('tally'),noRollover:cut.includes('rollover'),
+    noMultiplicity:cut.includes('multiplicity'),noInventoryReturn:cut.includes('returns'),
+    combineConditions:checkpoint.conditions&&!cut.includes('preconditions'),
     noRequirement:cut.includes('coverrule'),noConversion:cut.includes('conversion'),
     noReassign:cut.includes('reassign'),noBypass:cut.includes('bypass'),
     noClearing:cut.includes('clearing'),noSegments:cut.includes('segments'),
@@ -238,6 +241,11 @@ export class Reasoner{
     };
     const back=this.transactions?.returnTo(b,this.initial,o);
     if(back)return returnTo(back);
+    const restart=e.inventoryReturn;
+    e.inventoryReturn=undefined;
+    if(restart&&restart<left&&b.canReset&&!this.options.noRecovery&&this.initial.hash!==o.frame_hash)
+      return returnTo({host:'reset',ref,before:this.initial,
+        rationale:'retry a shorter viable plan from the opening after testing the alternatives'});
     const control=this.study?.returnTo(b,this.history.length);
     if(control)return returnTo(control);
     const isolate=this.options.repair&&repairControl(e,b);
@@ -373,7 +381,8 @@ export class Reasoner{
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
     const field=this.options.regular&&c.d===6?inspectField(e,s,menu,c.p,remaining):undefined;
-    const question={...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const inventory=forecastInventory(e,s,c);
+    const question={...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -382,7 +391,7 @@ export class Reasoner{
       h.appraisal=evaluation.proof;
       return evaluation;
     });
-    this.pending={ref,c,s,test,field,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
+    this.pending={ref,c,s,test,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
       snapshot:{hash:o.frame_hash,status:o.state,menu:o.available_action_refs.join(','),tracks:new Map(e.tracks),ref}};
     this.stats.made++;
@@ -485,10 +494,15 @@ export class Reasoner{
     const accord=this.accord?.observe(e,p,n,event,credit,ref);
     const surface=n&&e.surface?.revise(n,ref,p.s,e.surface.groups,event);
     const interpretation=reflect(e,p,n,credit,ref);
+    const inventory=reviseInventory(p,n,credit,ref,o.state==='GAME_OVER');
+    if(inventory&&!this.options.noInventoryReturn){
+      if(inventory.restart)e.inventoryReturn=inventory.restart;
+      else if(inventory.recover)this.recover='replan after testing competing effects';
+    }
     const assignment=observeOptions(e,p,n,credit,ref);
     const scopeReadings=observeField(e,p.field?.requests,n,remaining);
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
-    this.last={...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }

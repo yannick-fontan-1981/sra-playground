@@ -233,3 +233,44 @@ export function assign(spec,state,history,options={}){
   const op=first.select==null?influences(neighbors,state.values,needs,first.variable):undefined;
   return {...best,next,op,forms,stats,done:success(needs,next.values)};
 }
+// An intervention can supply several units of each attribute. Two
+// hypotheses survive until an overflow distinguishes them. Carrying a
+// value beyond capacity may wrap or stop at capacity.
+export function increment(before,amount,capacity,law){
+  if(law!=='cycle'&&law!=='clip')throw Error('Unknown successor');
+  return before.map((v,i)=>{
+    const n=v+amount[i];
+    return law==='cycle'?n%(capacity[i]+1):Math.min(capacity[i],n);
+  });
+}
+// Use a binary elimination whenever possible. With other capacities,
+// retain only the shortest prefix for a given state and available suffix.
+// Both operations commute and every column is available once. Only plan
+// with the controls which are currently visible.
+export function fillPlan(before,capacity,columns,law,limit=4096){
+  const valid=v=>Number.isSafeInteger(v)&&v>=0;
+  if(!before.length||before.length!==capacity.length||
+      before.some((x,i)=>!valid(x)||!valid(capacity[i])||x>capacity[i])||
+      columns.some(t=>t.length!==before.length||!t.every(valid)))return;
+  const goal=capacity.join();
+  if(before.join()===goal)return {path:[],states:1,exhaustive:true};
+  if(law==='cycle'&&capacity.every(k=>k===1)&&columns.length<=64){
+    const masks=columns.map(v=>v.flatMap((n,i)=>n%2?[i]:[]));
+    const system=togglePlan(masks,before.map(k=>1-k));
+    if(system)return {path:system.path,rank:system.rank,exhaustive:system.exhaustive};
+    return;
+  }
+  let active=new Map([[before.join(),{values:before,path:[]}]]),states=0;
+  for(const [i,column] of columns.entries()){
+    const next=new Map(active);
+    for(const {values,path} of active.values()){
+      if(++states>limit)return;
+      const after=increment(values,column,capacity,law),k=after.join();
+      if(!next.has(k)||next.get(k).path.length>path.length+1)
+        next.set(k,{values:after,path:path.concat(i)});
+    }
+    active=next;
+  }
+  const q=active.get(goal);
+  if(q)return {path:q.path,states,exhaustive:true};
+}

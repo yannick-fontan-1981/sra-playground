@@ -1,6 +1,7 @@
 // A recurring support can bear a smaller drawing. Read it using the
 // largest uniform sampling unit allowed by all its internal boundaries.
 // No colour is designated as foreground, background or marker.
+import {combine} from './inventory.mjs';
 import {implied} from './regularities.mjs';
 import {inspect} from './autonomy.mjs';
 import {frames} from './lattice.mjs';
@@ -235,6 +236,7 @@ function inferred(s,menu,issue,e,options){
 }
 export function offer(s,menu,options,e,plans){
   if(!menu.includes(6))return;
+  if(options.tally&&!options.noPlan&&!options.noCoupling)combine(e,s,plans,options);
   function propose(item,importance){
     const {proof,t}=item;
     const command={d:6,p:midpoint(proof.sites[proof.index])};
@@ -274,11 +276,11 @@ export function remaining(s,sites){
 export function bindIntervention(plan,ask){
   const study=plan.reconcile?.proof;
   if(!study)return;
-  const read=n=>remaining(n,study.sites);
+  const read=plan.reconcile.inventory?.read??(n=>remaining(n,study.sites));
   const t=plan.terms[0];
   ask('sitesAffected',t,study.scope,'a different group responds to this operation',n=>{
     const values=read(n);
-    return values.every(k=>k!=null)?different(study.values,values):undefined;
+    return values?.every(k=>k!=null)?different(study.values,values):undefined;
   });
   if(study.prediction.every(k=>k!=null)){
     ask('nextValues',t,study.prediction,'the affected variables have different values',read);
@@ -288,7 +290,7 @@ export function bindIntervention(plan,ask){
 }
 export function reflect(e,p,n,credit,ref){
   const item=p.plan.reconcile;
-  if(!item)return;
+  if(!item||item.inventory)return;
   const {proof,op,history,id,issue}=item;
   if(issue&&credit){
     const closed=proof.wrong.length===1;

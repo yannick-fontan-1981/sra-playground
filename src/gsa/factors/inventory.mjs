@@ -1,0 +1,169 @@
+// A recurrent sign on a control may refer to a remote collection.
+// The sign names a local variable. Neither its hue, location, multiplicity
+// nor any particular number of parallel channels is prescribed.
+import {by,contains,midpoint} from './scene.mjs';
+import {fillPlan,increment,different} from './interventions.mjs';
+
+const same=(a,b)=>a.join()===b.join();
+const form=h=>[h.channel,h.law,h.single?'once':'count'];
+const cost=plans=>Math.min(...plans.map(t=>t.path.length));
+// Compare like-sized enclosures. A collection can have one place per
+// symbol or several. Exclude readings in which a control is also one of
+// the variables. A visual match alone is never enough to direct a click.
+function* readings(s){
+  for(const cells of s.cells.values()){
+    const bins=cells.filter(t=>t.encloses.length);
+    const groups=by(bins,t=>t.color);
+    if(groups.size<2)continue;
+    const keys=[...groups.keys()];
+    for(const batch of s.cells.values()){
+      if(cells===batch||batch.length<2)continue;
+      const family=batch.filter(t=>t.encloses.length&&t.encloses.every(u=>groups.has(u.color)));
+      if(family.length<2)continue;
+      const controls=[...by(family,t=>t.container?.i??t.i).values()];
+      const grouped=controls.length>1&&controls.every(g=>g.length===controls[0].length);
+      if(family.some(t=>bins.some(u=>contains(t.bbox,u.p)||contains(u.bbox,t.p))))continue;
+      const marks=new Set(family.flatMap(t=>t.encloses.map(u=>u.color)));
+      if(marks.size===keys.length)yield {bins,keys,groups,controls:grouped?controls:family.map(t=>[t])};
+    }
+  }
+}
+function volume(rows,[x,y,r,b],color){
+  let n=0;
+  for(let i=y;i<=b;i++)for(let j=x;j<=r;j++)n+=Number(rows[i][j]===color);
+  return n;
+}
+function names(group){
+  // Ordering only gives the alternative readings local names. The
+  // observed effect chooses among channels, including after reflection.
+  const channels=group.slice().sort((a,b)=>a.x-b.x||a.y-b.y)
+    .map(t=>t.encloses.map(u=>({color:u.color,box:u.bbox})));
+  const box=group.length===1?group[0].bbox:group[0].container.bbox;
+  return {box,channels};
+}
+function candidates(controls,keys,options){
+  const out=[];
+  for(let channel=0;channel<controls[0].channels.length;channel++){
+    const amounts=controls.map(x=>keys.map(k=>x.channels[channel].filter(m=>m.color===k).length));
+    const multiple=amounts.some(t=>t.some(x=>x>1));
+    for(const law of options.noRollover?['clip']:['cycle','clip']){
+      if(!options.noMultiplicity||!multiple)out.push({channel,law,amounts});
+      if(multiple)out.push({channel,law,single:true,amounts:amounts.map(t=>t.map(x=>+!!x))});
+    }
+  }
+  return out;
+}
+function inventory(s,{keys,groups,controls:parts,bins},options){
+  const controls=parts.map(names);
+  const capacity=keys.map(k=>groups.get(k).length);
+  const base=Math.min(...bins.map(t=>volume(s.rows,t.bbox,t.color)));
+  const slots=keys.map(k=>groups.get(k).map(t=>t.bbox));
+  // A minimum-ink surround is only an initial reference. Refuse to
+  // classify a lost surround as a known empty cell.
+  function read(n){
+    const now=slots.map((g,i)=>g.map(box=>volume(n.rows,box,keys[i])));
+    if(now.some(g=>g.some(x=>x<base)))return;
+    return now.map(g=>g.filter(x=>x>base).length);
+  }
+  function state(n){
+    const live=q=>q.channels.every(g=>g.every(m=>volume(n.rows,m.box,m.color)>0));
+    return {values:read(n),active:controls.flatMap((q,i)=>live(q)?[i]:[])};
+  }
+  return {controls,read,slots,capacity,state,first:state(s),refs:[],returns:new Set(),
+    hypotheses:candidates(controls,keys,options)};
+}
+function solve(q,{values,active}){
+  if(!values||!active.length)return [];
+  return q.hypotheses.flatMap(h=>{
+    const answer=fillPlan(values,q.capacity,active.map(i=>h.amounts[i]),h.law);
+    if(!answer?.path.length)return [];
+    return [{h,path:answer.path.map(i=>active[i]),answer}];
+  });
+}
+function suggest(s,q){
+  const {capacity,controls,refs}=q,state=q.state(s);
+  const plans=solve(q,state);
+  if(!plans.length)return;
+  // Seek a first step shared by as many still viable plans as possible.
+  // Moving it to the front is legitimate only for commuting actions.
+  const votes=new Map();
+  for(const {path} of plans)for(const i of path)votes.set(i,(votes.get(i)??0)+1);
+  const [index]=[...votes].sort((a,b)=>b[1]-a[1])[0];
+  const [{h,path,answer}]=plans.filter(p=>p.path.includes(index)).sort((a,b)=>a.path.length-b.path.length);
+  const {values,active}=state;
+  const prediction=increment(values,h.amounts[index],capacity,h.law);
+  const scope=different(values,prediction);
+  const point=midpoint(controls[index].box),t=s.label(point);
+  const proof={slots:q.slots,controls:controls.map(t=>t.box),values,allowed:capacity.map(u=>[u]),
+    index,scope,prediction,model:{alternatives:q.hypotheses.map(form),selected:form(h),amounts:h.amounts,capacity},
+    active,wrong:different(values,capacity),path:[index,...path.filter(j=>j!==index)],
+    rank:answer.rank,states:answer.states,exhaustive:answer.exhaustive,
+    solutions:plans.map(({h,path})=>[form(h),path]),evidence:refs.slice()};
+  return {proof,t,point,inventory:q};
+}
+export function combine(e,s,plans,options){
+  if(!e.inventories)e.inventories=Array.from(readings(s),f=>inventory(s,f,options));
+  for(const q of e.inventories){
+    if(!q.refs.length||q.stop)continue;
+    const item=suggest(s,q);
+    if(!item)continue;
+    const utility=Math.log2(1+q.slots.length+q.refs.length)+1;
+    plans.push({command:{d:6,p:item.point},utility,terms:[item.t],relation:'reconciliation',reconcile:item});
+  }
+}
+// Freeze the alternatives even if some other line of reasoning supplied
+// the experiment. Compare only predictions made before seeing its result.
+export function forecastInventory(e,s,c){
+  if(!c.p||!e.inventories?.length)return;
+  const trials=[];
+  for(const q of e.inventories){
+    if(q.stop)continue;
+    const state=q.state(s);
+    if(!state.values)continue;
+    const i=state.active.find(j=>contains(q.controls[j].box,c.p));
+    if(i==null)continue;
+    const tests=q.hypotheses.map(h=>({h,prediction:increment(state.values,h.amounts[i],q.capacity,h.law)}));
+    trials.push({q,state,i,tests});
+  }
+  if(trials.length)return {trials,receipt:trials.map(({q,state,i,tests})=>({
+    slots:q.slots,control:q.controls[i].box,values:state.values,
+    tests:tests.map(t=>[form(t.h),t.prediction])
+  }))};
+}
+function compare(trial,p,n,credit,ref,over){
+  const {q,state,i,tests}=trial,chosen=p.plan.reconcile?.inventory===q;
+  if(credit)return {credited:true,chosen};
+  const after=q.state(n);
+  if(!after.values){q.stop=true;return {unreadable:true,chosen}}
+  if(after.active.length>state.active.length)return {restored:true,chosen};
+  const kept=tests.filter(t=>same(t.prediction,after.values)).map(t=>t.h);
+  if(!kept.length||same(after.values,q.capacity)){
+    q.stop=true;
+    return {refuted:true,chosen,now:after.values};
+  }
+  q.hypotheses=kept;
+  const changed=!same(state.values,after.values);
+  if(changed)q.refs.push(ref);
+  const observation={before:state.values,now:after.values,kept:kept.map(form),chosen,changed};
+  if(!q.refs.length)return observation;
+  const opening=cost(solve(q,q.first)),previous=cost(solve(q,state)),remaining=cost(solve(q,after));
+  const key=state.active.join()+':'+i;
+  if((over||opening<=remaining&&opening<previous)&&Number.isFinite(opening)&&!q.returns.has(key)){
+    q.returns.add(key);
+    observation.restart=opening;
+  }else if(over){
+    // Never repeat the same fatal command after an exact host return.
+    q.stop=true;
+  }else if(previous<=remaining&&Number.isFinite(previous)&&!q.returns.has(i)){
+    q.returns.add(i);
+    observation.recover=true;
+  }
+  return observation;
+}
+export function reviseInventory(p,n,credit,ref,over){
+  const trials=p.inventory?.trials;
+  if(!trials)return;
+  const results=trials.map(t=>compare(t,p,n,credit,ref,over));
+  const leading=results.find(t=>t.chosen)??results.find(t=>t.changed)??results[0];
+  return {results,restart:leading.restart,recover:leading.recover};
+}
