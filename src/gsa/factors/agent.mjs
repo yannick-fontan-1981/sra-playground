@@ -282,7 +282,8 @@ export class Reasoner{
     const isolate=this.options.repair&&repairControl(e,b);
     if(isolate)return returnTo(isolate);
     if(!this.options.noRecovery){
-      const retry=e.companion?.recovery(b,this.initial,this.history.at(-1));
+      const retry=this.inferences?.recovery(b,this.initial,this.history.at(-1))??
+        e.companion?.recovery(b,this.initial,this.history.at(-1));
       if(retry)return returnTo({...retry,ref});
     }
     if(this.recover&&!this.options.noRecovery&&left>1){
@@ -454,7 +455,7 @@ export class Reasoner{
       const restored=exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(',');
       if(p.proof?.relation==='access'&&!restored)this.access?.unreliable.add(p.host);
       this.courses?.revoke();
-      this.inferences?.restore();
+      this.inferences?.restore(restored);
       this.pursuit?.reset();
       this.accord?.restore();
       e.permutations?.restore(p.host,exact);

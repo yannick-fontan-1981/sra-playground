@@ -1,0 +1,222 @@
+// The key can predict the *orientation* of an interaction. Transfer
+// supplies candidate displacements. When none fits, approach a contact
+// and test it locally. Both routes use the same observation and revision.
+import {move} from './scene.mjs';
+import {mechanisms} from './relativity.mjs';
+import {Connections} from './cohorts.mjs';
+import {ground,register} from './relative-keys.mjs';
+import {displace,pressure,substrate,winning} from './layers.mjs';
+import {compose,select} from './cooperation.mjs';
+
+function changed(m,s,n,i){
+ const t=m.cells[i];
+ if(!t)return false;
+ for(let y=t.y;y<t.y+m.stride;y++)for(let x=t.x;x<t.x+m.stride;x++)
+   if(s.rows[y][x]!==n.rows[y][x])return true;
+ return false;
+}
+function sample(g,n,i){
+ const t=g.m.cells[i],d=g.m.stride>>1;
+ return n.rows[t.y+d][t.x+d];
+}
+function visible(g,s,n,next){
+ const i=next.p[next.turn];
+ return sample(g,n,i)===g.k.mark&&changed(g.m,s,n,i);
+}
+// A support can change the visible colour of a moving object. Require
+// both the loss and the gain of a public trace at the proposed offsets.
+// An itinerary or a mere selection never supplies a contact example.
+function pigment(g,s,i,b){
+ const t=g.m.cells[i];
+ if(!t)return 0;
+ let size=0;
+ for(let y=t.y;y<t.y+g.m.stride;y++)for(let x=t.x;x<t.x+g.m.stride;x++)
+   size+=Number(s.rows[y][x]===b);
+ return size;
+}
+export function contact(g,before,s,n,d){
+ if(!move(d))return;
+ const r=g.roles[before.turn],i=before.p[before.turn];
+ const j=g.step[d][i],k=g.step[d][j],back=g.step[d%2?d+1:d-1][i];
+ if(j<0||sample(g,n,j)!==g.k.mark||!changed(g.m,s,n,j))return;
+ for(let [p,q,side]of [[j,k,1],[back,i,-1]]){
+   if(!(p>=0&&q>=0))continue;
+   if(!changed(g.m,s,n,p)||!changed(g.m,s,n,q))continue;
+   if(pigment(g,s,p,r.b)>pigment(g,n,p,r.b)&&pigment(g,s,q,r.b)<pigment(g,n,q,r.b))
+     return mechanisms([{from:[side,0],to:[side+1,0]}])[0];
+ }
+}
+function trial(g,s,left,avoid,pads){
+ let best;
+ for(let [j,r]of g.roles.entries()){
+   if(!pads&&r.rule)continue;
+   const model={...g,roles:g.roles.map((role,h)=>h===j&&!r.rule?{...r,push:r.cue>0}:role)};
+   let first=select(g,s,j);
+   const queue=[{state:{...s,turn:j},path:first}],seen=new Set([s.p[j]]);
+   for(let {state,path} of queue){
+     if(path.length>=left||best&&path.length+1>=best.length)continue;
+     for(let d=1;d<=4;d++){
+       if(avoid.has([j,state.p[j],d].join()))continue;
+       const next=displace(model,state,d);if(!next)continue;
+       if(pads?pressure(g,next,g.plates)>pressure(g,s,g.plates):next.v!==state.v){
+         best=path.concat(d);break;
+       }
+       if(next.v!==state.v||seen.has(next.p[j]))continue;
+       seen.add(next.p[j]);queue.push({state:next,path:path.concat(d)});
+     }
+   }
+ }
+ return best;
+}
+function observedLinks(g,s,n,old,next,connections){
+ for(let t of g.conditions){
+   if(!t||t.group.gates[0]!==t.i)continue;
+   const {pads,gates}=t.group;
+   if(gates.some(i=>old.p.includes(i)||next.p.includes(i)||old.v[i]!==next.v[i]))continue;
+   const shift=gates.some(i=>changed(g.m,s,n,i));
+   connections.see(pads.length,pressure(g,old,pads),pressure(g,next,pads),shift);
+ }
+}
+export class KeyedMotion{
+ constructor(memory){
+   this.foreign=mechanisms(memory.find(x=>x.op==='relative')?.contacts??[])
+     .filter(t=>t.axial&&t.translation);
+   this.connections=new Connections(memory);
+   this.local=new Map();
+   this.boundary();
+ }
+ boundary(){
+   this.g=this.input=this.previous=this.resume=undefined;this.newInformation=false;this.carried=0;this.path=undefined;this.started=false;
+   this.expanded=0;this.cycles=0;this.revisions=0;
+   this.rejected=new Set();this.halted=false;
+ }
+ init(s,menu){
+   if(this.started)return;
+   this.started=true;
+   if(![1,2,3,4,5].every(d=>menu.includes(d)))return;
+   const g=ground(register(s));
+   if(!g||!g.bays.length&&!g.docks.length)return;
+   g.direct=menu.includes(6);
+   this.g=g;this.state=g.start;
+ }
+ bind(g){
+   for(const r of g.roles){
+     r.rule=this.local.get(r.cue)??this.foreign.find(t=>t.from[0]===r.cue);
+     r.push=r.rule?r.rule.from[0]>0:undefined;
+   }
+   g.op=this.connections.relation().op;
+ }
+ // A contact may teach a rule while stranding its resource. Decide
+ // whether to rewind by projecting from the actual previous states,
+ // charging the recovery action and preferring a viable continuation.
+ recovery(b,initial,previous){
+   if(!this.newInformation||this.path?.length||!this.g||this.halted)return;
+   this.newInformation=false;
+   const g=this.g;
+   this.bind(g);
+   if(g.roles.some(r=>!r.rule)||g.plates.length&&g.op==='constant'||b.left<2)return;
+   const now=compose(g,this.state,b.left);
+   if(now.steps){
+     this.path=now.steps;this.kind=now.kind;this.carried=now.expanded;
+     return;
+   }
+   const options=[
+     b.canUndo&&previous&&{host:'undo',before:previous,state:this.previous},
+     b.canReset&&{host:'reset',before:initial,state:g.start}
+   ].filter(t=>t&&t.state&&t.before.hash!==b.o.frame_hash);
+   for(let {host,before,state} of options){
+     const plan=compose(g,state,b.left-1);if(!plan.steps)continue;
+     this.resume={g,state,plan};
+     return {host,before,rationale:'a measured interaction enables an affordable trajectory after restoration'};
+   }
+ }
+ restored(saved){
+   if(!saved)return;
+   this.started=true;this.g=saved.g;this.state=saved.state;
+   this.path=saved.plan.steps;this.kind=saved.plan.kind;this.carried=saved.plan.expanded;
+ }
+ propose(s,menu,left){
+   this.init(s,menu);this.input=s;
+   const {g,state}=this;
+   if(!g||this.halted||left<1)return;
+   this.bind(g);
+   let expanded=this.carried;this.carried=0;
+   if(!this.path?.length){
+     if(++this.cycles>g.roles.length*3+g.homes.filter(x=>x!=null).length)return;
+     if(g.roles.some(r=>!r.rule)){
+       this.path=trial(g,state,left,this.rejected,false);
+       this.kind='contact';
+     }
+     if(!this.path?.length){
+       const search=compose(g,state,left);
+       this.path=search.steps;this.kind=search.kind;
+       expanded=search.expanded;this.expanded+=expanded;
+     }
+     if(!this.path?.length&&g.plates.length&&g.op==='constant'){
+       this.path=trial(g,state,left,this.rejected,true);this.kind='pressure';
+     }
+     if(!this.path?.length){this.halted=true;return}
+   }
+   const d=this.path[0],r=g.roles[state.turn];
+   const model=!r.rule&&this.kind==='contact'
+     ?{...g,roles:g.roles.map(t=>t===r?{...t,push:t.cue>0}:t)}:g;
+   const future=displace(model,state,d);if(!future)return;
+   const command=typeof d==='object'?{d:d.d,p:d.p}:{d};
+   if(!menu.includes(command.d))return;
+   const activation=this.connections.relation();
+   const proof={law:'relative',phase:this.kind,scope:'key',activation,expanded,
+     prior:g.roles.some(x=>x.rule?.sources>0)||!!(g.plates.length&&activation.sources),
+     roles:g.roles.length,targets:g.bays.length+g.docks.length,
+     rules:g.roles.map(r=>r.rule?[r.rule.from,r.rule.to]:null),
+     local:g.roles.map(r=>this.local.has(r.cue)),visible:g.plates.length,
+     revised:this.revisions,remaining:this.path.length,before:state.p,projection:future.p};
+   return {command,proof,future,terminal:winning(g,future),utility:3+Math.log2(1+this.path.length)};
+ }
+ effect(n,test){return !!n&&!!this.input&&visible(this.g,this.input,n,test.future)}
+ observe(s,n,c,credit,test){
+   const {g,state}=this;
+   if(!g||this.halted)return;
+   if(credit)return {ok:!!test?.terminal,credit};
+   if(!n){this.halted=true;return {ok:false}}
+   const r=g.roles[state.turn],i=state.p[state.turn];
+   const law=contact(g,state,s,n,c.d);
+   let induced;
+   if(law&&this.local.get(r.cue)?.from[0]!==law.from[0]){
+     this.local.set(r.cue,law);induced=[law.from,law.to];
+   }
+   let next=test?.future;
+   if(!test){
+     this.path=undefined;
+     const j=c.p?g.roles.findIndex(t=>t.selectors.some(p=>p.join()===c.p.join())):-1;
+     this.bind(g);
+     next=displace(g,state,j>=0?{d:6,j}:c.d);
+   }
+   if(next&&visible(g,s,n,next)){
+      observedLinks(g,s,n,state,next,this.connections);
+      const changedRule=g.op!==this.connections.relation().op;
+      if(induced||changedRule)this.newInformation=true;
+      this.previous=state;
+      this.state=next;
+      if(test)this.path.shift();
+      if(test?.terminal||changedRule||law&&r.rule&&r.rule.from[0]!==law.from[0])
+        this.path=undefined;
+      return {ok:!test?.terminal,observed:next.p,induced};
+   }
+   this.path=undefined;
+   if(move(c.d)&&!changed(g.m,s,n,i)){
+     this.rejected.add([state.turn,i,c.d].join());
+     let j=g.step[c.d][i],k=g.step[c.d][j];
+     if(g.homes[j]==null&&g.homes[k]!=null)j=k;
+     if(g.homes[j]!=null){
+       const v=substrate(g,state,j,state.turn);
+       if(v!=null&&v!==state.v[j]){
+         const values=state.v.slice();values[j]=v;this.state={...state,v:values};
+         this.revisions++;
+         return {ok:false,contradicted:1,revealed:[j],substrate:v};
+       }
+     }
+     if(!test||test.proof.phase==='contact')return {ok:false,contradicted:1};
+   }
+   this.halted=true;return {ok:false,registration:false};
+ }
+}

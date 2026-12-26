@@ -6,6 +6,7 @@ import {Attendance,arrangements,orbit} from './constellations.mjs';
 import {Sequences} from './sequences.mjs';
 import {syntaxRule} from './syntax.mjs';
 import {validCohort} from './cohorts.mjs';
+import {KeyedMotion} from './keyed-motion.mjs';
 import {Relative} from './relational-motion.mjs';
 import {validRelations} from './relativity.mjs';
 import {Occupation} from './occupation.mjs';
@@ -38,7 +39,7 @@ export class Inferences{
     this.occupation=new Occupation();
     if(options.syntax)this.sequences=new Sequences(this.lessons);
     this.probes=[];
-    if(options.relative)this.probes.push(new Relative(this.lessons));
+    if(options.relative)this.probes.push(new Relative(this.lessons),new KeyedMotion(this.lessons));
     this.boundary();
   }
   boundary(){
@@ -48,7 +49,18 @@ export class Inferences{
     for(const study of this.probes)study.boundary();
     this.count=0;
   }
-  restore(){this.boundary()}
+  recovery(b,initial,previous){
+    for(const study of this.probes){
+      const action=study.recovery?.(b,initial,previous);
+      if(action)return action;
+    }
+  }
+  restore(exact=false){
+    const saved=exact&&this.probes.find(study=>study.resume);
+    const context=saved?.resume;
+    this.boundary();
+    if(context)saved.restored(context);
+  }
   offer(s,menu,left,plans){
     if(left<1||this.options.noPlan)return;
     for(const study of this.probes){
