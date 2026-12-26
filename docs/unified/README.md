@@ -5739,3 +5739,37 @@ Pour vérifier les archives depuis la racine du dépôt avec Node 24, le contrô
 ```sh
 node scripts/unified/transfer-progress.mjs docs/unified/evidence/U123t-results.json.gz docs/unified/evidence/U129r-results.json.gz docs/unified/evidence/U129t-results.json.gz 10
 ```
+
+### U131 — Réemploi local et accès aux expériences
+
+On garde les leçons des mêmes 50 professeurs et on reprend les douze titres dont la trajectoire a changé. Les deux interventions dans le moteur commun portent sur des informations différentes.
+
+* **A** autorise la capitalisation des succès et contradictions des parcours, le maintien des liaisons entre symboles et actions ainsi que la conservation des croyances sur l'identité des formes. Les retraits correspondants sont `confidencepath`, `lettertransfer` et `formtransfer`.
+* **B** autorise l'emploi des observations intermédiaires d'un geste pour retrouver un exemple et la liaison des transitions déjà vues pour rejoindre un autre essai. Les retraits sont `filmevidence` et `linkedaccess`.
+
+Ce croisement ne désactive pas toutes les mémoires du pilote. Les [48 épisodes rejoués](evidence/U131-results.json.gz) retiennent les mêmes ouvertures et paquets d'enseignement. Les douze parcours du moteur complet reproduisent ceux de U129d.
+
+| Conditions | Titres sur 12 | Niveaux sur 72 | Gestes |
+|---|---:|---:|---:|
+| Sans A ni B | 6 | 53 | 816 |
+| A seul | 9 | 62 | 759 |
+| B seul | 8 | 58 | 996 |
+| A et B | 11 | 67 | 939 |
+
+Le premier groupe rend possibles les victoires sur LOGI (3 → 6), MEMO (1 → 6) et SEQN (5 → 6). Le second rend possibles les victoires sur REGN et FITE (4 → 6 chacun) et le premier niveau de SELE. Sur REWI il ramène le coût de 47 à 18 gestes. L'interaction en titres, niveaux et gestes est nulle sur chaque jeu. Les effets sont indépendants sur ce sous-ensemble. Cette conclusion concerne **deux familles de mécanismes locaux**. Le transfert depuis les démonstrations a son propre témoin en U129d.
+
+### U132 — Épreuve perceptive sur tout le panel
+
+Pour éviter de limiter la vérification aux succès, on mesure aussi les 138 titres après le même quart de tour et la même permutation de palette. Le menu et tous les états intermédiaires sont transformés. Les actions sont reconverties pour le rejeu indépendant. Les [276 parties](evidence/U132-views.json.gz) et le [bilan apparié](evidence/U132-score.json) utilisent le même code et les mêmes paquets qu'en U129d.
+
+| Départ tourné et recoloré | U123 | U129 |
+|---|---:|---:|
+| Hors enseignement | 7/88 et 64/601 | **18/88 et 120/601** |
+| Panel entier | 17/138 et 146/931 | **28/138 et 202/931** |
+| Gestes sur le panel | 9 490 | 9 594 |
+
+Les onze nouvelles victoires et les sept antérieures hors enseignement résistent à cette combinaison. Douze titres progressent, aucun ne perd de niveau face au témoin également transformé. Le coût total augmente de 104 gestes. La comparaison avec le départ natif répond à une autre question. Dans le nouveau moteur, seize passages natifs manquent, deux sont gagnés ailleurs et seules sept trajectoires physiques sur 138 sont identiques. LS19 et GLOB, deux professeurs, cessent d'être terminés. L'invariance perceptive est donc incomplète.
+
+```sh
+node scripts/unified/transfer-views.mjs docs/unified/evidence/U129r-results.json.gz docs/unified/evidence/U129t-results.json.gz docs/unified/evidence/U132-views.json.gz U132-check.json - combined
+```
