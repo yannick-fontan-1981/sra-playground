@@ -8343,3 +8343,24 @@ Les dix transformations donnent six crédits en 59 gestes chacune. La permutatio
 Le [bilan](evidence/U202g-controls.json) repose sur [20 exécutions](evidence/U202g-runs.json.gz) et 964 gestes rejoués. Le [contrôle indépendant des conséquences](../../scripts/unified/spatial-effects.mjs) confronte les prévisions à la population, aux invitations et aux crédits publics avec `node scripts/unified/spatial-effects.mjs --replay U202`. Les 786 observations et 90 crédits confirmés concernent les décisions du modèle testé. Trois prévisions échouent dans les retraits. Les gestes des autres compétences restent comptés.
 
 DAME rejoint le [registre](distillation/graduate-register.json) au titre de 42ᵉ réussite hors des professeurs. La [distillation des six niveaux](distillation/graduates/DAME.json) distingue l’hypothèse, les contre-exemples, les conditions de réemploi et la limite sur le but du dernier niveau. Les [171 variantes locales](evidence/U202g-graduates.json.gz) coûtent 741 gestes hors score. Les 118 changements de point dans ou près de la silhouette préservent le résultat et aucune des 53 répétitions n’y suffit. Cette tolérance locale diffère de celle observée sur les faces de construction.
+
+## U198p · Retrait du repère rectangulaire sur 138 jeux
+
+La [révision commune](https://github.com/yannick-fontan-1981/sra-playground/commit/c1161d263e57018da763c0a98de52be448dfbaa5) précède les nouvelles constructions sur trames obliques. Une condition calcule les cadres habituels puis les masque à leurs consommateurs. L’autre les rend disponibles. Les deux conditions utilisent les mêmes budgets, le même départ au premier niveau et les mêmes connaissances autorisées pour chaque destinataire. Les **31 605 gestes** sont contrôlés par rejeu. Le retrait mesure le rôle des cadres fournis par `frames()`. Il laisse les autres moyens de mesurer des régularités accessibles au pilote. Il ne mesure donc ni la nécessité mathématique d’un quadrillage ni le coût d’une suppression de toute détection.
+
+| Repère rectangulaire | Terminés | Niveaux | Gestes | Annulations | Reprises | Calcul du pilote |
+|---|---:|---:|---:|---:|---:|---:|
+| Résultats masqués | 49 | 376 | 15 580 | 34 | 7 | 3 537,655 s |
+| Résultats transmis | 57 | 424 | 16 025 | 32 | 7 | 3 671,037 s |
+
+Parmi les 138 jeux, le recensement des ouvertures donne 69 ajustements au premier niveau et 115 sur au moins un niveau. En jeu, le pilote interroge le module dans 138 univers, obtient au moins une réponse positive dans **94**, change sa trajectoire dans **33** et franchit davantage de niveaux dans **9**, sans perte de niveau. Les mesures sur toutes les ouvertures et sur les situations réellement rencontrées ont des périmètres différents.
+
+| Changements de score | Sans | Avec | Première divergence |
+|---|---:|---:|---|
+| CAVA, DNOI, FT09, GLOB, SC25, SERI, SYME | 0 chacun | 6 chacun | Premier geste |
+| LP85 | 3 | 8 | Sixième geste, niveau 2 |
+| LF52 | 0 | 1 | Premier geste |
+
+À score égal, TICT coûte 118 gestes au lieu de 107 et TRIA 31 au lieu de 29. Les autres trajectoires modifiées à score égal sont CASC, DAME, DIM3, DIM4, GARE, HDDM, ISOS, KATA, LKEY, MOTO, POLA, PRSM, SPOR, SS13, SS21, SS22, SS24, SS25, TN36, TRCP, VOIS et WEAV. Dans STCK aucune trame rectangulaire n’est renvoyée. Dans REGN et RSWP, cinq et 110 ajustements sont renvoyés mais les actions restent identiques. Aucune contribution de ce repère à leur résultat n’est ici démontrée.
+
+Le [tableau détaillé](evidence/U198p-impact.csv) indique notamment le premier changement de geste et les deux raisonnements correspondants. Le [bilan](evidence/U198p-impact.json) est recalculable avec `node scripts/unified/lattice-impact.mjs --check` à partir des [deux séries de parcours](evidence/U198p-results.json.gz) et du [recensement de 931 ouvertures](evidence/U198b-survey.json.gz).
