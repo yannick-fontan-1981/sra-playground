@@ -66,7 +66,7 @@ export function configuration(policy){
       noOccluded:cut.includes('occluded'),noExposed:cut.includes('exposed'),noParallelSource:cut.includes('parallelsource'),
       noInterlock:cut.includes('interlock'),noOpposition:cut.includes('opposition'),noMarkedSites:cut.includes('markedsites'),
       noJointRefusal:cut.includes('jointrefusal'),noApproach:cut.includes('approach'),
-      noTransportCut:cut.includes('transportcut'),
+      noTransportCut:cut.includes('transportcut'),noRelayExchange:cut.includes('relayexchange'),
     noDiscriminants:cut.includes('discriminants'),noJointTasks:cut.includes('jointtasks'),noFlow:cut.includes('flow'),noNetwork:cut.includes('network'),noSignalRecall:cut.includes('signalrecall'),noSignalAgreement:cut.includes('signalagreement'),
     noControlMemory:cut.includes('controlmemory'),noRolesAtControls:cut.includes('controlrank'),
     glyphs:checkpoint.glyphs&&!cut.includes('glyphs'),

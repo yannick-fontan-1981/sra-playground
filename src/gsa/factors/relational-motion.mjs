@@ -1,3 +1,4 @@
+import {deliveryExchange} from './delivery-exchange.mjs';
 import {transport} from './transport-cut.mjs';
 import {fragments,evaluateFragments,overlay,coveredSources} from './occluded-links.mjs';
 import {conjunctions,throughOpenGate,buildApproach,recompose,cycleBarrier} from './obligations.mjs';
@@ -257,9 +258,11 @@ export class Relative{
             buildApproach(g,state,model,left,menu,seen,cost);
           const distribution=!this.options.noTransportCut&&many&&!retaining&&!approach&&!cycling&&
             rules.every(Boolean)&&transport(g,state,model,left,menu,seen,cost);
-          const chain=retaining||approach||cycling||distribution||!this.options.noChains&&many&&this.episodes===0&&assigned.every(Boolean)&&
+          const assignments=!this.options.noRelayExchange&&many&&!retaining&&!approach&&!cycling&&!distribution&&
+            rules.every(Boolean)&&deliveryExchange(g,state,model,left,menu,seen,cost);
+          const chain=retaining||approach||cycling||distribution||assignments||!this.options.noChains&&many&&this.episodes===0&&assigned.every(Boolean)&&
             recompose(conjunctions,candidate?.other??g,state,model,left,menu,seen,cost,!this.options.noRecompose);
-          this.planTrace=chain?{...chain.chain,...!retaining&&!approach&&!cycling&&!distribution&&candidate&&{hypotheses:candidate.inferred,
+          this.planTrace=chain?{...chain.chain,...!retaining&&!approach&&!cycling&&!distribution&&!assignments&&candidate&&{hypotheses:candidate.inferred,
             support:candidate.support,contradictions:candidate.contradictions}}:
             covered.length&&unknown.length?{investigate:covered}:undefined;
           const together=!chain&&!noConjunction&&!unknown.length&&many&&
