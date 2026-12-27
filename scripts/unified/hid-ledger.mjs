@@ -2,9 +2,9 @@
 // verifies an ordered delegated session separately from content review,
 // independent native replay and transfer experiments.
 import assert from 'node:assert/strict';
-import { existsSync,readFileSync,writeFileSync } from 'node:fs';
+import { existsSync,readFileSync,readdirSync,writeFileSync } from 'node:fs';
 import { digest,read,sum } from './harness.mjs';
-import { loadRegister,verifiedSources } from './graduate-register.mjs';
+import { loadRegister,partition,verifiedSources } from './graduate-register.mjs';
 import { readJournal,journal } from './hid-review.mjs';
 import { traceAt } from '../hid/guided.mjs';
 
@@ -86,6 +86,63 @@ export function inspectSession(r,log,paper) {
     partial,refuted,open,undo,reset,credits,rules:[...rules.keys()],proof};
 }
 
+// The oracle corpus overlaps the teacher group and the successful
+// non-teacher cohort. Count distinct games in the original panel.
+// Only inspectSession, or a separately verified reader for another
+// source, may supply completed sessions here.
+export function coverage(panel,descriptions,graduates,completed) {
+  const roles=new Map(panel.map(t=>[t.code,t]));
+  assert.equal(roles.size,panel.length);
+  const ids=xs=>{
+    const set=new Set(xs);
+    assert.equal(set.size,xs.length);
+    for(const code of set) assert(roles.has(code),'Outside the frozen panel: '+code);
+    return set;
+  };
+  const papers=ids(descriptions),outside=ids(graduates);
+  for(const code of outside) assert(!roles.get(code).teacher,'A teacher cannot also be a graduate');
+  ids(completed.map(t=>t.code));
+  const reviewed=new Map(completed.map(t=>{
+    assert(t.session?.proof);
+    assert.equal(t.session.credits.length,roles.get(t.code).levels);
+    assert.equal(t.session.credits.at(-1),t.session.decisions);
+    assert.equal(t.session.consultations,papers.has(t.code)?t.session.decisions:0);
+    return [t.code,t.session];
+  }));
+  function count(group) {
+    const members=panel.filter(group);
+    const done=members.filter(t=>reviewed.has(t.code));
+    return {games:members.length,levels:sum(members,t=>t.levels),
+      covered:done.length,coveredLevels:sum(done,t=>t.levels),
+      decisions:sum(done,t=>reviewed.get(t.code).decisions),
+      codes:done.map(t=>t.code).sort()};
+  }
+  return {unit:'one complete reviewed winning trajectory per title',
+    panel:count(()=>true),teachers:count(t=>t.teacher),
+    graduates:count(t=>outside.has(t.code)),
+    remaining:count(t=>!t.teacher&&!outside.has(t.code)),
+    withDescription:count(t=>papers.has(t.code)),withoutDescription:count(t=>!papers.has(t.code))};
+}
+
+export function panelCoverage(rows) {
+  const {roles}=partition();
+  const {games}=read(base+'sources.json');
+  const completed=rows.filter(t=>t.session);
+  // Fail on a journal from an unhandled population rather than silently
+  // subtracting it from the total or trusting its name.
+  const files=existsSync(base+'hid')?readdirSync(base+'hid').filter(t=>t.endsWith('.jsonl')):[];
+  assert.deepEqual(files.sort(),completed.map(t=>t.code+'.jsonl').sort());
+  for(const row of rows) {
+    const paper=games[row.code]?.main;
+    if(row.session&&paper) {
+      const d=read(base+'graduates/'+row.code+'.json');
+      assert.equal(d.oracle.sha256,paper.sha256);
+    }
+  }
+  const descriptions=Object.keys(games).filter(code=>games[code].main?.sha256);
+  return coverage([...roles.values()],descriptions,rows.map(t=>t.code),completed);
+}
+
 export function audit(entries=loadRegister()) {
   const reviewed=entries.filter(r=>existsSync(journal(r.code)));
   const sources=reviewed.length?verifiedSources(reviewed):[];
@@ -106,6 +163,7 @@ export function audit(entries=loadRegister()) {
 if(import.meta.main) {
   const [mode]=process.argv.slice(2);
   const {rows,...summary}=audit();
+  summary.coverage=panelCoverage(rows);
   if(mode){
     assert(['--write','--check'].includes(mode));
     const file=base+'hid-progress.json';

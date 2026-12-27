@@ -2,9 +2,9 @@
   "registered": 43,
   "levels": 290,
   "decisions": 9000,
-  "reviewed": 6,
-  "reviewedLevels": 36,
-  "reviewedDecisions": 249,
+  "reviewed": 7,
+  "reviewedLevels": 42,
+  "reviewedDecisions": 274,
   "pending": [
     "AMZE",
     "COMB",
@@ -41,10 +41,84 @@
     "SS15",
     "SS18",
     "SYME",
-    "THER",
     "ZIPP"
   ],
-  "proof": "fcf65fe31a08eb2775d0ddb866d23bd0cbcbcdc61c27ba6f745b3ae9cacad0ba",
+  "proof": "8f2bd0e7970b05ccb23211ff5f18184a0abc04db50555541226b0e3487078f7f",
+  "coverage": {
+    "unit": "one complete reviewed winning trajectory per title",
+    "panel": {
+      "games": 138,
+      "levels": 931,
+      "covered": 7,
+      "coveredLevels": 42,
+      "decisions": 274,
+      "codes": [
+        "DAME",
+        "ISOS",
+        "REGN",
+        "REWI",
+        "SERI",
+        "STCK",
+        "THER"
+      ]
+    },
+    "teachers": {
+      "games": 50,
+      "levels": 330,
+      "covered": 0,
+      "coveredLevels": 0,
+      "decisions": 0,
+      "codes": []
+    },
+    "graduates": {
+      "games": 43,
+      "levels": 290,
+      "covered": 7,
+      "coveredLevels": 42,
+      "decisions": 274,
+      "codes": [
+        "DAME",
+        "ISOS",
+        "REGN",
+        "REWI",
+        "SERI",
+        "STCK",
+        "THER"
+      ]
+    },
+    "remaining": {
+      "games": 45,
+      "levels": 311,
+      "covered": 0,
+      "coveredLevels": 0,
+      "decisions": 0,
+      "codes": []
+    },
+    "withDescription": {
+      "games": 100,
+      "levels": 636,
+      "covered": 7,
+      "coveredLevels": 42,
+      "decisions": 274,
+      "codes": [
+        "DAME",
+        "ISOS",
+        "REGN",
+        "REWI",
+        "SERI",
+        "STCK",
+        "THER"
+      ]
+    },
+    "withoutDescription": {
+      "games": 38,
+      "levels": 295,
+      "covered": 0,
+      "coveredLevels": 0,
+      "decisions": 0,
+      "codes": []
+    }
+  },
   "rows": [
     {
       "code": "AMZE",
@@ -601,7 +675,32 @@
       "steps": 25,
       "anchors": 6,
       "oracle": true,
-      "session": null
+      "session": {
+        "decisions": 25,
+        "consultations": 25,
+        "images": 42,
+        "disagreements": 0,
+        "partial": 0,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          3,
+          6,
+          10,
+          14,
+          19,
+          25
+        ],
+        "rules": [
+          "marges-croisées",
+          "préfixe",
+          "bornes-croisées",
+          "zéro-utile"
+        ],
+        "proof": "3a89513a0d5a76abf2b014094227f72adca7d44b2243f339f0f3ba3ff72bd201"
+      }
     },
     {
       "code": "ZIPP",
