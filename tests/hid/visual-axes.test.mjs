@@ -19,23 +19,30 @@ const names = [
   'counterclockwise',
   'anti',
   'combined',
+  'shift',
 ];
-const colour = (v, key) => (key === 'palette' ? (v * 5 + 3) % 16 : key === 'combined' ? (v + 7) % 16 : v);
+const colour = (v, key) => (key === 'palette' ? (v * 5 + 3) % 16 : ['combined', 'shift'].includes(key) ? (v + 7) % 16 : v);
 
-test('Projection covers every square isometry once, with a second palette on a quarter-turn', async () => {
+test('Projection preserves click, direction and film alignment for all ten presentations', async () => {
   const sample = new Set(),
     ids = [1, 4, 5, 6];
   const grid = Array.from({ length: 7 }, (_, y) => Array.from({ length: 7 }, (_, x) => x + 10 * y));
+  const pulse = grid.map(row => row.map(v => (v + 1) % 16));
   assert.deepEqual(projections, names);
   for (const key of names) {
     // Distinct synthetic cell identifiers encode x and y. No real puzzle.
     const lens = project(
-      { send: async (request) => ({ frame: grid, availableActionIds: ids, request }) },
+      { send: async (request) => ({ frame: grid, frames: [pulse, grid], availableActionIds: ids, request }) },
       key,
     );
     const b = await lens.send({ type: 'load' });
     const cells = b.frame.flat();
-    if (!['palette', 'combined'].includes(key)) {
+    assert.deepEqual(b.frames.at(-1), b.frame);
+    if (key === 'shift') {
+      assert.deepEqual(b.frame, grid.map(row => row.map(v => (v + 7) % 16)));
+      assert.deepEqual(b.availableActionIds, ids);
+    }
+    if (!['palette', 'combined', 'shift'].includes(key)) {
       assert.deepEqual(cells.slice().sort(), grid.flat().sort());
       sample.add(JSON.stringify(cells));
     }
@@ -43,6 +50,7 @@ test('Projection covers every square isometry once, with a second palette on a q
       for (const y of [0, 1, 4, 6]) {
         const { request } = await lens.send({ type: 'action', actionId: 6, data: { x, y } });
         assert.equal(colour(grid[request.data.y][request.data.x], key), b.frame[y][x]);
+        assert.equal(colour(pulse[request.data.y][request.data.x], key), b.frames[0][y][x]);
       }
     for (const d of [1, 2, 3, 4]) {
       const { request } = await lens.send({ type: 'action', actionId: d, data: {} });

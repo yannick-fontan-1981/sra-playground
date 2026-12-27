@@ -8079,3 +8079,9 @@ Le [banc d’essai](../../scripts/unified/glyph-stream.mjs) compare douze façon
 L’interaction vaut +16 niveaux et +11 parties terminées. Ce dernier nombre inclut la compensation des interférences. **Cinq présentations** seulement exigent strictement les deux capacités. Elles correspondent aux cinq permutations trompeuses des couleurs déjà visibles. Le découpage seul y fait perdre un niveau à chaque fois. Sur les six palettes étrangères, l’association sans découpage fait perdre à chaque fois le dernier niveau. Les solutions de repli du pilote changent la mesure par rapport au composant isolé de U191a. Ces cinq coopérations sont des variantes de REGN, pas cinq univers distincts.
 
 Archives [signes séparés](evidence/U191b-trials.json.gz) et [inscriptions accolées](evidence/U191c-trials.json.gz). Reproduire par `node scripts/unified/glyph-stream.mjs --check .` et `node scripts/unified/glyph-stream.mjs --check . --joined`. Le mode `--replay` réexécute les commandes et vérifie aussi les pixels présentés.
+
+## U195v · Alignement du test de repère avec les dix présentations
+
+Le [test HID historique](../../tests/hid/visual-axes.test.mjs) attendait encore neuf présentations. Le banc comprend aussi une translation des indices de couleur sans déplacement, `shift`. Le contrôle vérifie son résultat attendu sur tous les pixels, les réponses aux clics, les directions, les images intermédiaires et l’accord entre image finale et dernière image du film. Les sept isométries non triviales restent vérifiées.
+
+Contrôles locaux sous Node 24.22.3 à cette étape, avec les captures HID-01 vérifiées pour les tests qui les nécessitent. Les 1 380 tests unifiés et les 243 contrôles complémentaires HID, GSA et algèbre sont passés, dont les 19 cas qui demandent une capture. Les 35 traces de continuité SIC et le typage sont aussi validés. On compte une seule fois les cas HID rejoués avec leur capture.
