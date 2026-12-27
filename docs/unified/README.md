@@ -7361,3 +7361,17 @@ Exemple de révision. Au troisième niveau de LS19, en maintenant une direction 
 ### U175c · Nouveau test d’une prévision composée à trois gestes
 
 Les [5 900 prolongements](evidence/U175c-fields.json.gz) proposent une troisième commande à la suite des prévisions doubles restées jouables en U173e. Le [calcul commun](../../src/gsa/factors/forecast-series.mjs) distingue le contact dangereux, l’épuisement et l’obtention du crédit. Le plan fige la projection physique, sa combinaison avec une échéance observée et l’inversion de la priorité du crédit. Une condition supplémentaire peut réviser la durée après la première observation de la branche si aucun rythme n’était encore détecté. Les deux premières commandes sont déjà connues. La troisième sert à éprouver les nouvelles projections. Les tests sont séparés de la mesure du pilote U173p.
+
+### U175c · Rôle de la durée et de l’observation intermédiaire
+
+Le [plan préenregistré](https://github.com/yannick-fontan-1981/sra-playground/commit/6eb92ed4340c3d326fc36acdbc8529b856204587) a donné lieu à deux exécutions natives indépendantes dont les [résultats](evidence/U175c-tests.json.gz) concordent, pour 19 800 gestes chacune. Les 8 532 annulations ont été contrôlées et les 102 crédits ont imposé 102 reconstructions. La lecture prédite est l’occupation des cellules du champ ou le franchissement du niveau. La métrique exige une prédiction juste sur les trois commandes.
+
+| Jeu | Branches | Mouvement seul | Durée connue au départ de la branche | Révision possible après son premier geste | Crédits anticipés |
+|---|---:|---:|---:|---:|---:|
+| GRAV | 2 796 | 2 688 | 2 759 | 2 796 | 45 |
+| AS66 | 3 104 | 3 104 | 3 104 | 3 104 | 57 |
+| Ensemble | 5 900 | 5 792 | 5 863 | 5 900 | 102 |
+
+Les 1 412 doubles prévisions deviennent toutes exactes avec l’échéance. Sur les triples, les 71 corrections possibles dès la prévision initiale portent sur deux situations des deux premiers niveaux de GRAV. Les 37 corrections conditionnelles portent toutes sur la première image de GRAV, où la dépense n’avait encore jamais été observée. Elles nécessitent de relire le premier effet. Le crédit prime dans les cinq essais où l’inversion des priorités change le résultat, tous issus d’une même situation au deuxième niveau. Il n’y a pas de faux crédit dans la condition révisée. AS66 constitue un témoin de conservation. Ces branches partagent des préfixes, leurs scores ne représentent ni 5 900 univers indépendants ni une prédiction de chaque pixel de l’animation. Le pilote U173p n’utilisait pas encore le calcul de durée.
+
+Reproduire par `node scripts/unified/extend-fields.mjs --verify` puis `--replay` avec le même script. Le contrôle d’archive seul utilise `--check`.
