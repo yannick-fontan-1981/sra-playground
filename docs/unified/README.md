@@ -6700,3 +6700,21 @@ Au geste 31 du septième niveau, deux transformations par réflexion amènent si
 Les [projections à préfixe fixé](evidence/U157d-projection.json.gz) concordent sur 435 transitions ordinaires et les huit crédits. Quatre écarts subsistent. Les 933 alternatives comprennent 708 transitions prévues correctement, 222 cas stationnaires sans transition proposée, deux erreurs de position et une défaite au contact d’un danger déjà suspecté. Pour 298 gestes, la prévision du raisonnement sélectionné concorde tandis qu’au moins une autre proposition de la décision est réfutée. Le champ global `outcome` ne tranche donc pas la validité de chaque hypothèse.
 
 Les [cinq retraits séparés](evidence/U157c-results.json.gz) conservent le même départ. Ignorer la face des réflecteurs laisse six niveaux, accepter des destinations simultanées incompatibles en laisse sept, retirer les fragments masqués en laisse cinq, retirer la projection sur la couche hypothétique ou la recherche conjointe des obligations en laisse six. Ces pertes peuvent se recouvrir. Elles n’établissent pas la transférabilité de chacun des cinq mécanismes pris séparément. Reprendre par le contrôle de SS08, la robustesse des deux dossiers mobiles fragiles et le panel complet.
+
+### U157f–g puis U158a. Contrôler la fragilité perceptive après un succès
+
+Les [contrôles de SS08](evidence/U157g-results.json.gz) et le pilote U157b donnent un exemple de redondance. Sans l’arbitrage entre trajet et préparation, ni les deux contraintes physiques de projection, SS08 termine quatre niveaux en 250 gestes. L’arbitrage seul rétablit les huit niveaux en 281 gestes. Les contraintes seules donnent huit en 297 gestes. Ensemble, huit en 281 gestes. L’interaction vaut −4 niveaux, sans perte de niveau pour la combinaison par rapport à chaque apport séparé.
+
+Sur [dix transformations](evidence/U157f-transforms.json.gz), SS11 passe de trois à dix réussites. SS15 en obtient cinq. Les échecs concernent tous les changements échangeant les axes. Le total des deux univers est de 15 réussites sur 20 et 120 niveaux sur 160, en 6 369 gestes. Le premier écart identifié pour SS15 transpose une prévision de blocage d’un raisonnement sur le trajet encore viable d’un autre. Une annulation dépensée sur cette base prive le pilote d’une suite de douze gestes déjà projetée.
+
+Pour THER, le premier désaccord observé dans la vue miroir au niveau 4 concerne le foyer de la commande. Le remplissage et les cinq comparaisons mesurables sur les bords sont correctement anticipés. La lecture exigeait une marque à l’angle supérieur gauche. Pour une cellule de largeur impaire, une marque légèrement plus étroite peut être calée de l’un ou l’autre côté. La [nouvelle lecture](../../src/gsa/factors/propagation.mjs) vérifie quatre angles de même encre sur un seul rectangle. Une seconde réponse possible impose de suspendre l’attribution. En l’absence d’indice, aucune marque n’est inventée.
+
+Le [contrôle](../../scripts/unified/graduate-corners.mjs) transforme les images de 2 870 interventions publiques déjà mesurées. Il reconstruit les cellules sans fournir l’emplacement de la commande. Il compare après lecture la sélection et l’ensemble des cellules actives, y compris aux terminaisons avec témoin visuel. Il s’agit de dix lectures des mêmes observations, sans multiplication du nombre d’expériences indépendantes.
+
+| Lecture | THER sur 7 070 | PIPE sur 21 630 |
+|---|---:|---:|
+| [Référence asymétrique](evidence/U158r-corners.json.gz) | 2 163 | 21 630 |
+| [Décalage indépendant des quatre côtés](evidence/U158p-corners.json.gz) | 7 070 | 8 280 |
+| [Au plus un échantillon de retrait par axe](evidence/U158a-corners.json.gz) | 7 070 | 21 630 |
+
+La solution intermédiaire interprétait la partie intérieure d’une pièce comme un deuxième cadre. Son rejet montre l’intérêt de vérifier les variables perçues en plus des victoires. Les [tests](../../tests/unified/graduate-corners.test.mjs) ajoutent une région interne seule, une marque amputée, deux candidats concurrents et des variations de teinte et d’orientation. Refaire les campagnes complètes avec un pilote figé. Réserver au banc les observations archivées.

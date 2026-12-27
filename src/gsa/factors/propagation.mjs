@@ -136,25 +136,33 @@ export function correction(cfg,state,goal){
  return out;
 }
 
-// A focus may be drawn as a full border or as one mark near each
-// corner. No colour is presumed to mean focus, power or deficit.
-function selector(cfg,s){
- const choices=[];
- for(const {i,bbox:[x,y,r,b]}of cfg.g.cells){
-   const color=s.rows[y]?.[x];
-   if(color===cfg.bg||color==null)continue;
-   const near=(a,end)=>s.rows[a]?.[end]===color||s.rows[a]?.[end-1]===color||
-     s.rows[a-1]?.[end]===color||s.rows[a-1]?.[end-1]===color;
-   if((s.rows[y]?.[r]===color||s.rows[y]?.[r-1]===color)&&
-     (s.rows[b]?.[x]===color||s.rows[b-1]?.[x]===color)&&near(b,r))choices.push(i);
+// A drawn frame may be one sample narrower than the detected cell.
+// Require four corners of a single rectangle. Test an inset on either
+// side of each axis, with no distinguished top or left. The four ink
+// samples must remain distinct from each other and the central ports.
+export function cornerFocus(cells,bg,rows){
+ let found;
+ function mark([x,y,r,b]){
+   // Two opposite insets would also admit an interior block.
+   const dx=r-x>=4?1:0,dy=b-y>=4?1:0;
+   for(let a=x;a<=x+dx;a++)for(let c=y;c<=y+dy;c++){
+     const ink=rows[c]?.[a];
+     if(ink==null||ink===bg)continue;
+     for(let i=r;i>=r-dx+(a-x)&&i>a;i--)if(rows[c]?.[i]===ink)
+       for(let j=b;j>=b-dy+(c-y)&&j>c;j--)if(rows[j]?.[a]===ink&&rows[j]?.[i]===ink)return true;
+   }
+   return false;
  }
- if(choices.length>1)return null;
- return choices[0];
+ for(const cell of cells)if(mark(cell.bbox)){
+   if(found!==undefined)return null;
+   found=cell.i;
+ }
+ return found;
 }
 export function reading(cfg,s,measure){
  if(!s||cfg.w!==s.w||cfg.h!==s.h)return;
  const points=cfg.g.cells.map(t=>read(s,t.p));
- const focus=selector(cfg,s);
+ const focus=cornerFocus(cfg.g.cells,cfg.bg,s.rows);
  if(focus===null)return;
  if(cfg.paths){
    if(!cfg.g.cells.every(({bbox},i)=>{
