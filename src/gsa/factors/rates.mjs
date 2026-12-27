@@ -1,5 +1,6 @@
 // A mark that persists is a hypothesis about future change. Count
 // reactivation independently, even when another study selected the move.
+import {investigate,judge,constraints} from './glyph-experiments.mjs';
 import {decant} from './meters.mjs';
 import {PhraseReading} from './compound-signs.mjs';
 import {separation,separate} from './emergent-units.mjs';
@@ -15,6 +16,7 @@ export class Rates{
    this.observations=new Map();
    if(options.enabled)this.study=new GlyphDynamics(options);
    this.stableOnly=options.stableOnly;
+   if(options.experiments)this.experiments={noEquations:options.noEquations,observeOnly:options.observeOnly};
  }
  law(t){
    if(this.study)return this.study.forecast(t)??this.study.hypothesize(t);
@@ -47,10 +49,10 @@ export class Rates{
    }
    return {complete,learned,opposed,repeated,changes:evidence.length,final,peak};
  }
- combined(g,marks,{once=false,onlyDirect=false}={}){
+ combined(g,marks,{once=false,onlyDirect=false,resolve}={}){
    const impulse=g.values.map(()=>0),rate=g.values.map(()=>0);
    for(const t of marks){
-     const fact=this.law(t);
+     const fact=resolve?resolve(t):this.law(t);
      if(!fact||t.roles.length!==fact.effect.length)return;
      const target=fact.kept&&!once?rate:impulse;
      if(onlyDirect&&fact.effect.length>1)continue;
@@ -60,7 +62,7 @@ export class Rates{
  }
 }
 export function quantityModel(g,book,flags={}){
- const active=book.combined(g,flags.ignoreStock?[]:g.stock,{onlyDirect:flags.onlyDirect});
+ const active=book.combined(g,flags.ignoreStock?[]:g.stock,{onlyDirect:flags.onlyDirect,resolve:flags.resolve});
  if(!active||active.impulse.some(Boolean))return;
  const state={values:g.values,limits:g.limits,rate:active.rate};
  const sequence=g.choices.map(groups=>groups.flatMap((group,i)=>{
@@ -92,8 +94,14 @@ function select(g,book,left,avoid){
  const ideas=g.directions.map((d,i)=>({d,i,novelty:novelty[i],disputed:questions?.[i].disputed??0}))
    .filter(t=>!avoid.has(t.i)&&t.novelty).sort((a,b)=>b.disputed-a.disputed||b.novelty-a.novelty);
  const plan=plans[0];
- if(!plan&&!ideas.length)return;
- const i=plan?plan.choice[0].i:ideas[0].i;
+ let experiment;
+ if(!plan&&book.experiments){
+   const other=g.directions.flatMap((_,i)=>avoid.has(i)||ideas.some(t=>t.i===i)?[]:[{i}]);
+   experiment=investigate(book,g,ideas.concat(other),left,
+     resolve=>quantityModel(g,book,{resolve}),book.experiments);
+ }
+ if(!plan&&!ideas.length&&(!experiment||book.experiments.observeOnly))return;
+ const i=plan?plan.choice[0].i:experiment&&!book.experiments.observeOnly?experiment.preferred:ideas[0].i;
  const command={d:g.directions[i]};
  const projection=plan?.predictions[0].values;
  const used=g.stock.concat(g.choices[0][i]).map(t=>{
@@ -103,7 +111,7 @@ function select(g,book,left,avoid){
  });
  const proof={used,...questions&&{questions,active:g.stock.length,selection:i},law:'viability',phase:plan?'projection':'contrast',values:g.values,limits:g.limits,
    recurring:problem?.state.rate,remaining:count,novelty:novelty[i],viable:plans.map(p=>g.directions[p.choice[0].i]),
-   projection,winning:!!plan,forecast:plan?.predictions.map(t=>t.values),nodes:plan?.nodes,reductions:plan?.reductions};
+   ...experiment&&{experiment},projection,winning:!!plan,forecast:plan?.predictions.map(t=>t.values),nodes:plan?.nodes,reductions:plan?.reductions};
  return {command,proof,projection,terminal:!!plan&&count===1,
    utility:2+Math.log2(1+(plan?count:novelty[i]))+Number(!!plan)};
 }
@@ -176,6 +184,12 @@ export class Reserves{
    }
    const matched=test?.projection&&result.final?same(test.projection,result.final):undefined;
    if(verification)result.phrase=verification;
+   if(test?.proof?.experiment&&(credit||next)){
+     const experiment=test.proof.experiment;
+     const retained=continued?(test.proof.writingUnit?separate(next,test.proof.writingUnit):next)?.stock:undefined;
+     result.discrimination=judge(experiment,i,!!(credit||continued),measured,retained);
+     result.discrimination.constraints=constraints(forecasting.study,experiment);
+   }
    if(test?.projection&&(matched===false||verification?.retained===false||!credit&&n&&!continued)){
      const suspended=forecasting?.study?.suspend(test.proof?.used);
      if(suspended?.length)result.suspended=suspended;

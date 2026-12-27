@@ -52,25 +52,54 @@ export class EffectBasis{
     this.pivots.set(key,pivot);
     return 'independent';
   }
-  query(names){
+  // Express a question as a measured offset plus any free quantities.
+  // Returning an expression does not assign a value to a free variable.
+  describe(names){
     if(!names.length)return;
     for(const k of names){
-      const cluster=this.connected.get(k);
-      if(!cluster||[...this.conflicts].some(v=>cluster.has(v)))return;
+      const group=this.connected.get(k);
+      if(group&&[...this.conflicts].some(t=>group.has(t)))return;
     }
     const row=this.reduce({terms:count(names),value:0,support:new Map()});
-    if(row.terms.size||!Number.isFinite(row.value))return;
-    // Reconstruct the original query. An ill-conditioned cancellation
-    // must not silently select a target.
+    if(!Number.isFinite(row.value))return;
     const check=count(names),proof=[];
-    let value=0;
-    for(const [i,factor]of row.support){
+    let offset=0;
+    for(const [i,f]of row.support){
       const t=this.equations[i];
-      for(const k of t.names)add(check,k,factor);
-      value-=factor*t.value;
-      proof.push({source:t.source,weight:-factor});
+      for(const k of t.names)add(check,k,f);
+      offset-=f*t.value;
+      proof.push({source:t.source,weight:-f});
     }
-    if(check.size||!small(value+row.value))return;
-    return {value:small(value)?0:value,proof};
+    for(const [k,n]of row.terms)add(check,k,-n);
+    if(check.size||!small(offset+row.value))return;
+    return {offset:small(offset)?0:offset,free:[...row.terms],proof};
+  }
+  // Test a simultaneous assignment without adding it as an observation.
+  // Separate single-coordinate tests miss constraints such as x+y=0.
+  // Leave components with inconsistent evidence undecided.
+  compatible(assignment){
+    const extra=new EffectBasis();
+    for(const [name,value]of assignment){
+      if(!Number.isFinite(value))return;
+      const group=this.connected.get(name);
+      if(group&&[...this.conflicts].some(t=>group.has(t)))return;
+      const local={terms:new Map([[name,1]]),value,support:new Map()};
+      const row=extra.reduce(this.reduce(local));
+      if(!Number.isFinite(row.value))return;
+      if(!row.terms.size){
+        if(!small(row.value))return false;
+        continue;
+      }
+      const [key,factor]=row.terms.entries().next().value;
+      const pivot={terms:new Map(),support:new Map(),value:0};
+      adjust(pivot,row,1/factor);
+      extra.pivots.set(key,pivot);
+    }
+    return true;
+  }
+  query(names){
+    const law=this.describe(names);
+    if(!law||law.free.length)return;
+    return {value:law.offset,proof:law.proof};
   }
 }

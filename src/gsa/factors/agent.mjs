@@ -83,6 +83,8 @@ export function configuration(policy){
     compass:checkpoint.compass&&!cut.includes('compass'),
     lexicon:checkpoint.lexicon&&!cut.includes('lexicon'),noPrefixMemory:cut.includes('prefixmemory'),
     glyphStudy:{literal:cut.includes('fixedpigment'),parts:!cut.includes('wholeglyph'),stableOnly:cut.includes('glyphfilm'),
+      experiments:checkpoint.experiments&&!cut.includes('rivalmeanings'),
+      noEquations:cut.includes('jointobservations'),observeOnly:cut.includes('experimentvote'),
       morphology:checkpoint.morphology&&!cut.includes('profilelaw'),
       noAgreement:cut.includes('profileagreement'),
       grammar:checkpoint.grammar&&!cut.includes('wordbreaks')&&!cut.includes('wholeglyph'),
