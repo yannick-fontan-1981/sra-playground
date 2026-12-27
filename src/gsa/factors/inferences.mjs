@@ -42,7 +42,7 @@ export class Inferences{
     this.occupation=new Occupation();
     if(options.syntax)this.sequences=new Sequences(this.lessons);
     this.probes=[];
-    if(options.relative)this.probes.push(new Relative(this.lessons),new KeyedMotion(this.lessons),new Formation(this.lessons),new Reserves(),new Survival());
+    if(options.relative)this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons),new Formation(this.lessons),new Reserves(),new Survival());
     this.boundary();
   }
   boundary(){

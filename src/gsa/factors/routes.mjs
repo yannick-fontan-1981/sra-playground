@@ -1,22 +1,12 @@
-import {layerSearch} from './diverse-search.mjs';
+import {layerSearch,spreadBranches,assignment} from './diverse-search.mjs';
 // A goal can be blocked by a set of equivalent sites. Compute the
 // cuts on the optimistic surface. The estimates only order search.
 // Feasibility is established by the projected transitions themselves.
 import {alternatives} from './search.mjs';
-import {identify,transition,wins,closed} from './processes.mjs';
+import {identify,wins,closed} from './processes.mjs';
+import {actions,topology,distances,reach} from './travel-space.mjs';
+export {distances,topology};
 
-export function distances(g,from,exclude=[],span=false){
-  const queue=[from],dist=new Int16Array(g.count).fill(-1);
-  dist[from]=0;
-  for(const i of queue){
-    for(let k=1;k<=4;k++){
-      const j=g.step[k][i];
-      if(j<0||dist[j]>=0||g.wall[j]||g.water[j]&&!span||exclude.includes(j))continue;
-      dist[j]=1+dist[i];queue.push(j);
-    }
-  }
-  return dist;
-}
 const disjoint=(s,ds)=>s.agents.some(i=>ds.every(d=>d[i]<0));
 const constraints=(g,s,span)=>{
   const goals=g.sites.map(i=>distances(g,i,[],span));
@@ -229,20 +219,32 @@ function missingSupports(g,s,rules){
   }
 }
 
-// Distinguish places separated by uncertain crossings. These
-// components only help retain different intermediate achievements.
-function topology(g){
-  const zone=new Int16Array(g.count).fill(-1);
-  let region=0;
-  for(let i=0;i<g.count;i++){
-    if(zone[i]>=0||g.wall[i]||g.water[i]||g.barrier[i])continue;
-    const q=[i];zone[i]=++region;
-    for(const j of q)for(let k=1;k<=4;k++){
-      let p=g.step[k][j];
-      if(p>=0&&zone[p]<0&&!g.wall[p]&&!g.water[p]&&!g.barrier[p]){zone[p]=region;q.push(p)}
+// Crossing can change which *other* operators become available. Retain
+// several ways to reach each combination of islands before the final
+// destinations are reachable. Gates are optimistic here. The transition
+// and credit tests still use actual projected conditions.
+function crossings(g){
+  const bank=topology(g,true);
+  const goals=new Set(g.sites.map(i=>bank[i]));
+  const toward=g.sites.map(i=>distances(g,i,[],true));
+  const zone=s=>String.fromCharCode(s.turn,...s.agents.map(i=>bank[i]<0?g.count+i:bank[i]));
+  const detail=s=>String.fromCharCode(s.agents[s.turn],...s.bridges);
+  const joins=g.water.map((v,i)=>v&&new Set(g.step.slice(1).map(a=>bank[a[i]]).filter(n=>n>0)).size>1);
+  const rank=s=>{
+    let h=0;
+    for(const i of s.agents){
+      if(goals.has(bank[i]))h-=64;
+      if(g.sites.includes(i))h-=64;
+      h+=min(toward,d=>d[i]<0?g.count:d[i]);
     }
-  }
-  return zone;
+    for(const i of s.bridges){
+      if(joins[i])h-=44;
+      else if(g.step.slice(1).some(a=>s.bridges.includes(a[i])))h-=3;
+    }
+    for(const i of s.crates)if(g.step.slice(1).some(a=>s.agents.includes(a[i])))h-=1;
+    return h;
+  };
+  return {rank,zone,select:spreadBranches(detail)};
 }
 function coverage(g){
   const zone=topology(g);
@@ -250,11 +252,7 @@ function coverage(g){
   const N=g.w+g.h;
   const groups=g.conditions.filter(c=>c.linked.length);
   const inputs=groups.flatMap(c=>c.plates);
-  const dist=new Map();
-  const metric=(i,j)=>{
-    if(!dist.has(i))dist.set(i,distances(g,i,[],true));
-    const d=dist.get(i)[j];return d>=0?d:N;
-  };
+  const metric=reach(g);
   const vector=t=>{
     const z=t.agents.map(i=>zone[i]);
     let score=0;
@@ -319,14 +317,9 @@ function estimateTravel(g,s,rules,weights,factor,latent){
   return t=>weights.ranked(t)*factor;
 }
 
-export function route(g,s,rules,left,{limit=50000,avoid,order,factor=1.5,investigate=false,unverified=[],menu=[1,2,3,4]}={}){
+export function route(g,s,rules,left,{limit=50000,avoid,order,regional=true,factor=1.5,investigate=false,unverified=[],menu=[1,2,3,4]}={}){
   const weights=rankRoutes(g,s);
-  const controls=menu.filter(k=>k>=1&&k<=5);
-  if(menu.includes(6))for(const [i] of s.agents.entries())controls.push(-1-i);
-  const ops=controls.map(command=>({command,project(state){
-    const result=transition(g,state,command,rules);
-    if(result)return {state:result};
-  }}));
+  const ops=actions(g,s,menu,rules);
   let done=false;
   const latent=investigate?weights.remote.filter(c=>c.plates.length&&c.linked.some(t=>!t.reversed&&closed(s,t))):[];
   const engages=t=>latent.length&&latent.every(c=>c.plates.every(i=>t.crates.includes(i)||
@@ -349,7 +342,23 @@ export function route(g,s,rules,left,{limit=50000,avoid,order,factor=1.5,investi
     estimateTravel(g,s,rules,weights,factor,latent.length>0);
   const run=(operators,n)=>alternatives(s,operators,[goal],{identify,remaining:left,limit:n,estimate,
     complete:()=>done,avoid:op=>avoid?.has(op.command)});
-  let result=run(ops,limit),expanded=result.expanded;
+  let expanded=0;
+  // Independent banks can hide the first useful exchange. Try to reach
+  // distinct places before spending the full budget on equivalent walks.
+  const divide=regional&&!explore.length&&s.agents.length>1&&g.water.some(Boolean)&&
+    s.agents.some(i=>{const field=distances(g,i);return g.sites.every(j=>field[j]<0)});
+  const across=()=>{
+    const {rank,zone,select}=crossings(g);
+    const active=ops.filter(t=>!avoid?.has(t.command));
+    const extra=layerSearch(s,t=>t===s?active:ops,goal.holds,identify,zone,rank,left,Math.min(limit,97000),512,select);
+    expanded+=extra.expanded;
+    if(extra.path)return {expanded,path:extra.path,via:'regions'};
+  };
+  if(divide){
+    const early=across();
+    if(early)return early;
+  }
+  let result=run(ops,limit);expanded+=result.expanded;
   if(result.cut&&!result.paths.length&&s.agents.length>1&&g.conditions.length&&(s.mirrors.length||rules.some(t=>t.permute))){
     const {vector,key}=coverage(g);
     // Preserve the primitive action budget and the failed probes at the root.
@@ -360,7 +369,7 @@ export function route(g,s,rules,left,{limit=50000,avoid,order,factor=1.5,investi
       if(second.path)return {expanded,path:second.path};
     }
   }
-  if(result.cut&&!result.paths.length&&s.mirrors.length&&controls.slice(0,4).join()==='1,2,3,4'){
+  if(result.cut&&!result.paths.length&&s.mirrors.length&&ops.slice(0,4).map(t=>t.command).join()==='1,2,3,4'){
     // A tied front can be exhausted by equivalent turns. Try the other
     // readings of the two axes before declaring the search unsuccessful.
     for(const [a,b]of [[4,2],[2,4],[3,1],[4,1],[1,4],[2,3],[3,2]]){
@@ -371,5 +380,37 @@ export function route(g,s,rules,left,{limit=50000,avoid,order,factor=1.5,investi
       if(result.paths.length)break;
     }
   }
+  if(regional&&!divide&&result.cut&&!result.paths.length&&s.agents.length>1&&g.water.some(Boolean)){
+    const late=across();
+    if(late)return late;
+  }
   return {expanded,cut:result.cut,path:result.paths[0]?.path};
+}
+// A set may have no visible effect when each member is tested
+// separately. If the inferred quantifier needs co-presence, try
+// enough distinct actors at the same time. This is an experiment,
+// not a proof of either the condition or the final objective.
+export function consensusProbe(g,s,rules,left,menu,avoid,tried,cost){
+ if(g.relation?.op!=='all')return;
+ const choices=g.conditions.filter(c=>!c.linked.length&&c.plates.length>1&&
+   c.plates.length<=s.agents.length&&!tried.has(c.plates.join(',')));
+ if(!choices.length)return;
+ const ops=actions(g,s,menu,rules);
+ let expanded=0;
+ for(const group of choices){
+   const {plates}=group,tag=plates.join(',');
+   const occupied=u=>plates.every(i=>u.agents.includes(i)||u.crates.includes(i)||u.mirrors.includes(i));
+   if(occupied(s)){tried.add(tag);continue}
+   const metrics=plates.map(i=>distances(g,i,[],true));
+   const rank=u=>2*assignment(metrics.map((d,index)=>u.agents.map(i=>
+     u.crates.includes(plates[index])||u.mirrors.includes(plates[index])?0:d[i]<0?g.count:d[i])),u.agents.length);
+   let done=false;
+   const test={holds:u=>(occupied(u)||wins(g,u))&&(done=true),worth:()=>0,charge:v=>v};
+   const result=alternatives(s,ops,[test],{identify,remaining:left,estimate:rank,limit:22000,
+     complete:()=>done,avoid:op=>avoid?.has(op.command)});
+   expanded+=result.expanded;
+   if(cost)cost.expanded+=result.expanded;
+   tried.add(tag);
+   if(result.paths[0])return {path:result.paths[0].path,expanded,via:'simultaneous',contacts:plates};
+ }
 }

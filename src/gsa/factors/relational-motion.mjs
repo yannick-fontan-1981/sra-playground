@@ -1,3 +1,5 @@
+import {seekLanding} from './landing.mjs';
+import {bridgePlan} from './relay.mjs';
 // Pose tests, discriminate relative changes, compose the surviving
 // mechanisms and compare each intermediate state before continuing.
 import {anticipate,Comparisons} from './contact-evidence.mjs';
@@ -10,7 +12,7 @@ import {terrain} from './terrain.mjs';
 import {mechanisms} from './relativity.mjs';
 import {retrospective,challenge,transition,identify,wins,indexWorld,configure,compare} from './processes.mjs';
 import {readOccupants,uncover,equal,simultaneous} from './disclosures.mjs';
-import {distances,route} from './routes.mjs';
+import {distances,route,consensusProbe,topology} from './routes.mjs';
 
 export function interpret(s,menu,roles,memory={}){
   const f=survey(s,roles,memory.d?memory:undefined);
@@ -122,7 +124,8 @@ function expose(g,s){
   return d;
 }
 export class Relative{
-  constructor(memory){
+  constructor(memory,options={}){
+    this.options=options;
     const content=memory.find(t=>t.op==='relative');
     this.contacts=mechanisms(content?.contacts??[]);
     this.foreign=this.contacts.filter(t=>t.axial);
@@ -133,6 +136,8 @@ export class Relative{
     this.boundary();
   }
   boundary(){
+    this.combined=new Set();this.via=this.contactsAt=this.landing=undefined;
+    this.recent=false;this.resume=this.relay=undefined;
     this.scene=this.path=undefined;this.started=false;this.seen=new Map();this.solutions=0;
     this.beliefs=new Map();
     this.probed=new Set();this.excluded=new Map();this.revised=0;this.budget=0;this.episodes=0;
@@ -149,6 +154,24 @@ export class Relative{
     g.outlines=this.outlines;
     if(g.frame.outline)this.outlines.set(g.tones[0],g.frame.outline);
     this.state=g.base;
+  }
+  recovery(b,initial){
+    if(!this.recent||this.options.noBridgeRelay||this.relay||!b.canReset||b.left<2||!this.scene)return;
+    this.recent=false;
+    const g=this.scene,rules=g.tones.map(c=>this.confirmed.get(c));
+    if(!rules.every(Boolean))return;
+    const cost={expanded:0};
+    const result=bridgePlan(g,g.base,rules,b.left-1,this.menu,{noRegional:this.options.noRegional,cost});
+    this.budget+=cost.expanded;
+    if(!result)return;
+    const {path,expanded,spec}=result;
+    this.resume={g,menu:this.menu,path,expanded,spec};
+    return {host:'reset',before:initial,rationale:'a revealed link admits a projected route from the previous arrangement',
+      question:{relay:spec,length:path.length,expanded}};
+  }
+  restored({g,menu,path,expanded,spec}){
+    this.scene=g;this.state=g.base;this.menu=menu;this.started=true;
+    this.path=path;this.budget=expanded;this.relay=spec;
   }
   propose(s,menu,left){
     this.setup(s,menu);
@@ -202,9 +225,17 @@ export class Relative{
           const unknown=many?g.conditions.filter(c=>!c.linked.length||danger).flatMap(c=>c.plates)
             .filter(t=>!this.probed.has(t)&&!state.agents.includes(t)&&!mechanics(state).includes(t)):[];
           const limit=many?340000:450000;
-          const result=route(g,state,model,left,{limit:unknown.length?52000:limit,avoid:seen,investigate:!!g.range,menu,unverified:unknown});
-          this.budget+=result.expanded;expanded=result.expanded;
-          this.path=result.path;
+          const cost={expanded:0};
+          const {noRegional,noConjunction,noLanding}=this.options;
+          const together=!noConjunction&&!unknown.length&&many&&
+            consensusProbe(g,state,model,left,menu,seen,this.combined,cost);
+          const land=!noLanding&&!together&&!unknown.length&&many&&state.mirrors.length&&
+            seekLanding(g,state,model,left,menu,topology(g,true),seen,cost);
+          const result=together||land||route(g,state,model,left,{limit:unknown.length?52000:limit,
+            avoid:seen,investigate:!!g.range,menu,unverified:unknown,regional:!noRegional});
+          expanded=cost.expanded+(land||together?0:result.expanded);
+          this.budget+=expanded;
+          this.path=result.path;this.via=result.via;this.contactsAt=result.contacts;this.landing=result.landing;
           if(this.path?.length)this.solutions++;
           else{
             const probe=rules.includes(undefined)&&experiment(g,state,choices,seen,rules);
@@ -221,7 +252,7 @@ export class Relative{
       ...scope&&{area:scope,lift:!!lift},
       ...scope&&{perimeter:{radius:scope,sides:ring.covered,balance:this.beliefs.get(held)??0}},
       ...g.simultaneous&&{simultaneous:true},
-      activation:g.relation,
+      ...this.relay&&{relay:this.relay},activation:g.relation,
       actor:origin.score,guards:origin.guards,
       roles:g.tones.length,targets:g.sites.length,carriers:state.crates.length,
       rules:assigned.map(x=>x?[x.from,x.to]:null),local:rules.map(Boolean),visible:g.conditions.length,
@@ -231,7 +262,10 @@ export class Relative{
     const command=d<0?{d:6,p:g.cells[state.agents[-1-d]].source}:{d};
     const forecasts=scopeTest(g,state,d,scope);
     const trials=!scope&&anticipate(g,state,d);
-    return {command,proof,terminal,future,forecasts,trials,utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
+    if(this.via)proof.via=this.via;
+    if(this.landing)proof.landing=this.landing;
+    if(this.contactsAt)proof.requiredTogether=this.contactsAt;
+    return {command,proof,terminal,future,model,forecasts,trials,utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
   }
   effect(n,test){
     const r=readOccupants(this.scene,n);
@@ -292,7 +326,8 @@ export class Relative{
       // opening. Reconsider the plan under that actor's own contour.
       if(r.outline.radius!==this.confirmed.get(owner)?.area&&!this.beliefs.has(owner)){
         this.confirmed.delete(owner);
-        this.path=undefined;
+        if(old.turn!==next.turn||!test?.proof?.lift||test.proof.area!==r.outline.radius)
+          this.path=undefined;
       }
     }
     for(const t of next.agents.concat(mechanics(next)))this.probed.add(t);
@@ -356,18 +391,27 @@ export class Relative{
       }
     }
     compare(g,old,r,this.connections);
-    const added=uncover(g,r);
+    const added=uncover(g,r,this.options.noVacated?undefined:old);
     const hypothesis=forecasts?{area:ring.radius}:this.confirmed.get(g.tones[old.turn]);
     const reconstruction=retrospective(g,old,c.d,hypothesis,next,added);
     const relation=this.connections.relation();
     const changed=relation.op!==g.relation.op;
     configure(g,next,relation);
     this.revised+=added.length;
+    this.recent=!!added.length;
     const expected=test?.future;
     const ok=expected?equal(expected,next):!equal(old,next);
     if(!ok&&expected&&c.d===5)challenge(g,old,next);
     this.state=next;
-    if(!ok||added.length||changed||test?.proof.phase!=='projection')this.path=undefined;
+    if(test?.proof.phase==='projection'&&this.path&&test.model&&(reconstruction||changed)){
+      let updated=[],q=next;
+      for(const {command} of this.path.slice(1)){
+        q=transition(g,q,command,test.model);
+        if(!q)break;
+        updated.push({edge:{state:q},command});
+      }
+      this.path=q&&wins(g,q)?updated:undefined;
+    }else if(!ok||added.length||changed||test?.proof.phase!=='projection')this.path=undefined;
     else this.path?.shift();
     return {ok,induced,...comparison&&{comparison},...repair&&{repair},...reconstruction!=null&&{reconstruction},...contest&&{contest},...contradicted&&{contradicted},revealed:added,observed:next.agents};
   }

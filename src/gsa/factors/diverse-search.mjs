@@ -1,7 +1,7 @@
 // Preserve competing patterns of satisfied constraints. The ranking
 // limits the search effort. A retained pattern is never proof of success.
 // All edge costs count primitive actions, including changes of focus.
-export function layerSearch(start,actions,done,identify,milestone,rank,remaining,limit,width){
+export function layerSearch(start,actions,done,identify,milestone,rank,remaining,limit,width,distribute){
  let expanded=0;
  const open=new Map([[identify(start),0]]);
  let wave=[{s:start,path:[],cost:0}];
@@ -22,6 +22,10 @@ export function layerSearch(start,actions,done,identify,milestone,rank,remaining
     if(done(u))return {expanded,path:p};
     out.push({s:u,path:p,cost:c,rank:c+rank(u),k});
    }
+  }
+  if(distribute){
+    wave=distribute(out.filter(u=>open.get(u.k)===u.cost),width,milestone);
+    continue;
   }
   const kinds=new Set(),next=[],extra=[];
   out.sort((a,b)=>a.rank-b.rank);
@@ -54,4 +58,34 @@ export function assignment(rows,n){
   prev=next;
  }
  return Math.min(...prev.values());
+}
+
+// Stratified retention by region, active role and concrete position.
+// A branch in a new region has few chances to develop when all earlier
+// routes are much closer in screen coordinates. Compare ranks locally
+// before sharing a bounded number of expansions across regions.
+export function spreadBranches(detail){
+ const age=new Map();
+ return (out,width,partition)=>{
+   const groups=new Map();
+   for(const v of out){
+     const k=partition(v.s);
+     if(!groups.has(k))groups.set(k,[]);
+     groups.get(k).push(v);
+   }
+   const candidates=[];
+   for(const [key,a]of groups){
+     a.sort((p,q)=>p.rank-q.rank);
+     const elapsed=age.get(key)??0;
+     age.set(key,elapsed+1);
+     const seen=new Map();
+     for(const [i,v]of a.entries()){
+       const k=detail(v.s),copies=seen.get(k)??0;
+       seen.set(k,copies+1);
+       v.priority=i+15*copies+Math.min(elapsed/2,50)+.13*v.rank;
+       candidates.push(v);
+     }
+   }
+   return candidates.sort((a,b)=>a.priority-b.priority).slice(0,width);
+ };
 }

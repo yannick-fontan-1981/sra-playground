@@ -108,7 +108,7 @@ export function readOccupants(g,s,prior){
   return {faces,state:{agents,turn,crates,bridges,threats,mirrors,...covered.length&&{covered}},map,unclaimed,radius,outline};
 }
 
-export function uncover(g,reading){
+export function uncover(g,reading,previous){
   const {state:s,unclaimed}=reading;
   const added=[];
   for(const t of unclaimed){
@@ -116,7 +116,8 @@ export function uncover(g,reading){
     if(corner!==g.signal||g.barrier[i]||present(s,i))continue;
     // A partial outline over an already visible input is not an
     // additional barrier. Only a previously occupied site qualifies.
-    if(!present(g.base,i)||g.conditions.some(t=>t.plates.includes(i))&&all(ends,g.signal))continue;
+    const vacated=previous&&present(previous,i)&&ends.filter(x=>x===most(ends)).length>=ends.length-1;
+    if(!present(g.base,i)&&!vacated||g.conditions.some(t=>t.plates.includes(i))&&all(ends,g.signal))continue;
     const key=most(ends);
     const condition=g.conditions.find(c=>c.hue===key);
     if(!condition)continue;

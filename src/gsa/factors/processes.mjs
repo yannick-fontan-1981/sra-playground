@@ -128,12 +128,13 @@ function settle(g,before,s){
       }
     }
   }
+  // Safety must hold also in the intermediate state. The order of a
+  // collision, an adjacent contact and a potential award is uncertain.
+  if(s.threats.length&&s.agents.some(p=>g.step.some(a=>s.threats.includes(a[p]))))return;
   if(s.threats.length>=2){
     const contacts=s.threats.filter(p=>g.step.slice(1).some(v=>s.threats.includes(v[p])));
     if(contacts.length)s.threats=s.threats.filter(i=>!contacts.includes(i));
   }
-  // Preserve one unit of clearance around unclassified obstacles.
-  if(s.threats.length&&s.agents.some(p=>g.step.some(a=>s.threats.includes(a[p]))))return;
   return order(s);
 }
 
