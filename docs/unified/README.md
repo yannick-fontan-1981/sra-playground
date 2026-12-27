@@ -8160,3 +8160,20 @@ Coût cumulé du pilote avec réglages sur un processus de travail, 3 326,299 se
 Par rapport à U59x, les sept professeurs manquants sont G50T, M0R0, KEYD, GARE, ETAG, TICT et KLOT. Les sept autres sont SWCH, ISOS, SELE, UPST, TRCP, CWSE et DAME. Cinq autres titres perdent des niveaux. La comparaison entre architectures est descriptive. Seul le dernier retrait de ce tableau isole le changement de pilote à code constant.
 
 Le [tableau par jeu](evidence/U194n-milestones.csv) contient les niveaux réellement franchis pour chaque jalon, les coûts et les empreintes. Les [bilans par groupe](evidence/U194n-milestones.json) distinguent les gains bruts des pertes brutes. Le [calcul](../../scripts/unified/progress-audit.mjs) vérifie les budgets, les ouvertures, le rejeu et l’identité de version des deux exécutions. Il accepte les deux répertoires de mesure ou les archives de résultats et de contrôle correspondantes. Cette observation native ne suffit pas pour attribuer chaque victoire à un transfert de connaissance.
+
+## U196c et U196d · Que se passerait-il si une seule instruction manquait ?
+
+Sur les onze alphabets distincts de U195b, les [22 parcours appariés](evidence/U196c-episodes.json.gz) totalisent 2 442 gestes rejoués. Avec ou sans transmission des expériences, les onze parties complètes réussissent dans chaque condition et prennent les mêmes chemins. Avec la transmission, le raisonnement témoin [annonce les deux bilans](evidence/U196c-effects.json) avant les validations et les retrouve 22 fois sur 22. Le premier contraste exploitable porte selon l’écriture sur une consommation, une transformation ou un transport.
+
+Chaque fois qu’un signe déjà étudié est utilisé dans un nouveau lot, le pilote prévoit également le bilan si cette seule instruction disparaît. Les 212 annonces des variantes et les 18 de la partie native forment **trois séries physiques**, après regroupement des trajectoires et des annonces identiques. Les [61 vérifications distinctes](evidence/U196d-omissions.json.gz) repartent de la première image et rejouent le préfixe. On vérifie les sélections, les acteurs et les stocks avant de valider. Dans un cas, le budget permettait encore la validation mais interdisait un clic de plus. La dernière activation a été omise après vérification que son absence produisait exactement le réglage demandé.
+
+| Relation initiale observée | Annonces distinctes vérifiées | Sur un autre niveau | Avec un autre acteur | Avec un autre objet |
+|---|---:|---:|---:|---:|
+| Consommation | 25/25 | 24 | 17 | 4 |
+| Transformation | 18/18 | 16 | 8 | 14 |
+| Transport | 18/18 | 16 | 15 | 10 |
+| Total | **61/61** | **56** | **40** | **28** |
+
+Les trois dernières colonnes se recoupent. Les 61 bilans après retrait diffèrent du bilan sans retrait, et trois correspondent à une absence d’évolution. La vérification exécute 4 070 gestes, préfixes et parcours témoins inclus. Elle démontre la justesse de ces prévisions sur un seul univers. La relation est proposée à partir de l’observation, dans un vocabulaire d’effets déjà disponible. L’expérience n’attribue ni victoire supplémentaire ni transfert à un autre jeu à ce partage.
+
+Reproduire avec `node scripts/unified/paired-native.mjs --replay --alphabets` puis `node scripts/unified/setting-withdrawals.mjs --check`.
