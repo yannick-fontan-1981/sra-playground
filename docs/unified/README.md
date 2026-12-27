@@ -8109,3 +8109,22 @@ Pour extraire une [contribution physique](../../src/gsa/factors/setting-effects.
 Le lecteur prévoit ensuite ce qui resterait du tour **sans cet acteur**. Il retire la contribution induite du bilan complet, puis compare le résultat à une simulation indépendante du lot réduit. Il s’abstient en cas de conflit de capacité ou de désaccord. Une observation contraire suspend l’explication. Un crédit sans bilan lisible ne prouve pas une conséquence individuelle. Cette étape qualifie des explications sans ajouter de poids arbitraire à la sélection des gestes. Le réemploi est interne à la partie.
 
 Les [tests](../../tests/unified/paired-witness.test.mjs) couvrent les trois familles d’effets, les témoins manquants ou actifs, l’inversion des acteurs, les contradictions et les échanges à capacité pleine. Le [protocole du pilote](../../scripts/unified/paired-native.mjs) compare le retrait `sharedtrials` sur des épisodes sélectionnés avant l’essai. La validation de chaque prévision par une intervention supplémentaire reste une mesure séparée.
+
+## U196b · Qui apprend du contrôle avec et sans préparation ?
+
+Les [huit univers retenus](evidence/U196b-effects.json) sont ceux des expériences d’omission déjà terminées dans U181p et U194g. Le pilote part du premier écran avec les images publiques, y compris les animations. Pour chaque univers, on rejoue l’édition avec et sans partage de l’expérience. Les [seize parcours](evidence/U196b-episodes.json.gz) représentent 794 gestes. Dans les huit paires, on retrouve les mêmes commandes, les mêmes observations et les mêmes scores.
+
+| Univers | Expériences terminées | Pixels qui changent uniquement après préparation et validation | Pixels dont la préparation empêche le changement | Bilan sémantique annoncé dans les deux branches |
+|---|---:|---:|---:|---|
+| RSWP | 1 | 124 | 0 | Oui |
+| CLRS | 1 | 197 | 0 | Non |
+| STCK | 1 | 282 | 0 | Non |
+| KEYD | 1 | 16 | 0 | Non |
+| KLOT | 1 | 30 | 44 | Non |
+| SNAR | 1 | 26 | 147 | Non |
+| CWSE | 1 | 0 | 0 | Non |
+| HPDL | 2 | 0 puis 0 | 45 puis 0 | Non |
+
+La nouvelle comparaison des quatre écrans rend visible une différence auparavant noyée dans le retour commun. Dans la première paire de HPDL, 45 pixels changent sans la préparation et restent à leur valeur initiale avec elle. Dans la seconde, le résultat s’explique par superposition des deux changements. Aucune des deux observations ne suffit à identifier une machine ou une règle de filtrage. Une variation de pixels seule ne prouve ni causalité sémantique ni progrès de résolution.
+
+Dans RSWP, avant les validations des gestes 14 et 17, le lecteur extérieur à l’expérience annonce respectivement un bilan stationnaire et le déplacement conjoint d’un acteur et d’une unité de matière. Les deux mesures concordent. L’observateur en déduit une relation de transport et rattache à ce témoin 18 prévisions nouvelles de retrait individuel. Les sept autres univers n’obtiennent pas cette attribution. Cette limite borne la portée de la généralisation. Refaire `node scripts/unified/paired-native.mjs --check` ou `--replay` pour inclure les gestes physiques.
