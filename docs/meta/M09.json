@@ -1,0 +1,1060 @@
+[
+  {
+    "code": "SS01",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      },
+      {
+        "command": "ACTION2",
+        "n": 10
+      },
+      {
+        "command": "ACTION2",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS02",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS03",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS04",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS05",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 66
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS06",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS07",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS08",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 0
+      },
+      {
+        "command": "ACTION3",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS09",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS10",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS11",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS12",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS13",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS14",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS15",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 0
+      },
+      {
+        "command": "ACTION4",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS16",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS17",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 0
+      },
+      {
+        "command": "ACTION2",
+        "n": 16
+      },
+      {
+        "command": "ACTION1",
+        "n": 16
+      },
+      {
+        "command": "ACTION3",
+        "n": 2
+      }
+    ],
+    "gaps": [
+      {
+        "facts": [
+          "forecast-unreadable",
+          "visible-change",
+          "exchange"
+        ],
+        "question": "locate predicted body",
+        "command": "ACTION3",
+        "changed": 2,
+        "expected": null,
+        "considered": [
+          {
+            "id": "direction-map",
+            "missing": [
+              "no-source"
+            ]
+          },
+          {
+            "id": "fragment-flow",
+            "missing": [
+              "no-source"
+            ]
+          },
+          {
+            "id": "separate-effects",
+            "missing": [
+              "multiple-sources"
+            ]
+          },
+          {
+            "id": "test-residual",
+            "missing": []
+          },
+          {
+            "id": "partial-match",
+            "missing": []
+          }
+        ],
+        "operators": [
+          "orbit",
+          "transport"
+        ],
+        "limit": null,
+        "forecast": [
+          6,
+          15
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SS18",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 0
+      },
+      {
+        "command": "ACTION3",
+        "n": 2
+      },
+      {
+        "command": "ACTION2",
+        "n": 2
+      },
+      {
+        "command": "ACTION4",
+        "n": 2
+      }
+    ],
+    "gaps": [
+      {
+        "facts": [
+          "no-source",
+          "visible-change",
+          "exchange"
+        ],
+        "question": "locate control source",
+        "command": "ACTION4",
+        "changed": 2,
+        "expected": null,
+        "considered": [
+          {
+            "id": "direction-map",
+            "missing": []
+          },
+          {
+            "id": "fragment-flow",
+            "missing": []
+          },
+          {
+            "id": "separate-effects",
+            "missing": [
+              "multiple-sources"
+            ]
+          },
+          {
+            "id": "test-residual",
+            "missing": [
+              "forecast-unreadable"
+            ]
+          },
+          {
+            "id": "partial-match",
+            "missing": [
+              "forecast-unreadable"
+            ]
+          }
+        ],
+        "operators": [
+          "orbit",
+          "transport"
+        ],
+        "limit": null,
+        "anchor": {
+          "centre": [
+            45,
+            36
+          ],
+          "tone": 12,
+          "d": 3,
+          "phase": [
+            2,
+            2
+          ],
+          "floor": 3
+        }
+      }
+    ]
+  },
+  {
+    "code": "SS19",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 23
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS20",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS21",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS22",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS23",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS24",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS25",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "HDLE",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 42
+      },
+      {
+        "command": "ACTION2",
+        "n": 42
+      },
+      {
+        "command": "ACTION2",
+        "n": 42
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "HDL2",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 42
+      },
+      {
+        "command": "ACTION2",
+        "n": 42
+      },
+      {
+        "command": "ACTION2",
+        "n": 42
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "HDDM",
+    "level": 2,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 92
+      },
+      {
+        "command": "ACTION2",
+        "n": 92
+      },
+      {
+        "command": "ACTION2",
+        "n": 118
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS01",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS02",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS03",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS04",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 0
+      },
+      {
+        "command": "ACTION3",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS05",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 66
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS06",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      },
+      {
+        "command": "ACTION2",
+        "n": 10
+      },
+      {
+        "command": "ACTION2",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS07",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS08",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS09",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS10",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS11",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 16
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS12",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS13",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 0
+      },
+      {
+        "command": "ACTION2",
+        "n": 2
+      }
+    ],
+    "gaps": [
+      {
+        "facts": [
+          "no-source",
+          "visible-change",
+          "exchange"
+        ],
+        "question": "locate control source",
+        "command": "ACTION2",
+        "changed": 2,
+        "expected": null,
+        "considered": [
+          {
+            "id": "direction-map",
+            "missing": []
+          },
+          {
+            "id": "fragment-flow",
+            "missing": []
+          },
+          {
+            "id": "separate-effects",
+            "missing": [
+              "multiple-sources"
+            ]
+          },
+          {
+            "id": "test-residual",
+            "missing": [
+              "forecast-unreadable"
+            ]
+          },
+          {
+            "id": "partial-match",
+            "missing": [
+              "forecast-unreadable"
+            ]
+          }
+        ],
+        "operators": [
+          "orbit",
+          "transport"
+        ],
+        "limit": null
+      }
+    ]
+  },
+  {
+    "code": "SS14",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS15",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS16",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 14
+      },
+      {
+        "command": "ACTION2",
+        "n": 14
+      },
+      {
+        "command": "ACTION2",
+        "n": 14
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS17",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS18",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 23
+      }
+    ],
+    "gaps": [
+      {
+        "facts": [
+          "multiple-sources",
+          "visible-change"
+        ],
+        "question": "locate control source",
+        "command": "ACTION1",
+        "changed": 23,
+        "expected": null,
+        "considered": [
+          {
+            "id": "direction-map",
+            "missing": [
+              "no-source",
+              "exchange"
+            ]
+          },
+          {
+            "id": "fragment-flow",
+            "missing": [
+              "no-source"
+            ]
+          },
+          {
+            "id": "separate-effects",
+            "missing": []
+          },
+          {
+            "id": "test-residual",
+            "missing": [
+              "forecast-unreadable",
+              "exchange"
+            ]
+          },
+          {
+            "id": "partial-match",
+            "missing": [
+              "forecast-unreadable"
+            ]
+          }
+        ],
+        "operators": [
+          "transport"
+        ],
+        "limit": null,
+        "anchor": {
+          "centre": [
+            18,
+            21
+          ],
+          "tone": 12,
+          "d": 3,
+          "phase": [
+            2,
+            2
+          ],
+          "floor": 3
+        }
+      }
+    ]
+  },
+  {
+    "code": "SS19",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS20",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS21",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS22",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS23",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS24",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "SS25",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 10
+      }
+    ],
+    "gaps": []
+  },
+  {
+    "code": "HDLE",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 42
+      },
+      {
+        "command": "ACTION2",
+        "n": 42
+      },
+      {
+        "command": "ACTION2",
+        "n": 42
+      }
+    ],
+    "gaps": [
+      {
+        "facts": [
+          "forecast-unreadable",
+          "visible-change"
+        ],
+        "question": "locate predicted body",
+        "command": "ACTION2",
+        "changed": 42,
+        "expected": null,
+        "considered": [
+          {
+            "id": "direction-map",
+            "missing": [
+              "no-source",
+              "exchange"
+            ]
+          },
+          {
+            "id": "fragment-flow",
+            "missing": [
+              "no-source"
+            ]
+          },
+          {
+            "id": "separate-effects",
+            "missing": [
+              "multiple-sources"
+            ]
+          },
+          {
+            "id": "test-residual",
+            "missing": [
+              "exchange"
+            ]
+          },
+          {
+            "id": "partial-match",
+            "missing": []
+          }
+        ],
+        "operators": [
+          "transport"
+        ],
+        "limit": null,
+        "forecast": [
+          14,
+          23
+        ],
+        "anchor": {
+          "centre": [
+            19,
+            23
+          ],
+          "tone": 12,
+          "d": 5,
+          "phase": [
+            2,
+            1
+          ],
+          "floor": 1
+        }
+      }
+    ]
+  },
+  {
+    "code": "HDL2",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 0
+      },
+      {
+        "command": "ACTION2",
+        "n": 65
+      }
+    ],
+    "gaps": [
+      {
+        "facts": [
+          "no-source",
+          "visible-change"
+        ],
+        "question": "locate control source",
+        "command": "ACTION2",
+        "changed": 65,
+        "expected": null,
+        "considered": [
+          {
+            "id": "direction-map",
+            "missing": [
+              "exchange"
+            ]
+          },
+          {
+            "id": "fragment-flow",
+            "missing": []
+          },
+          {
+            "id": "separate-effects",
+            "missing": [
+              "multiple-sources"
+            ]
+          },
+          {
+            "id": "test-residual",
+            "missing": [
+              "forecast-unreadable",
+              "exchange"
+            ]
+          },
+          {
+            "id": "partial-match",
+            "missing": [
+              "forecast-unreadable"
+            ]
+          }
+        ],
+        "operators": [
+          "transport"
+        ],
+        "limit": null,
+        "anchor": {
+          "centre": [
+            39,
+            28
+          ],
+          "tone": 12,
+          "d": 5,
+          "phase": [
+            2,
+            1
+          ],
+          "floor": 1
+        }
+      }
+    ]
+  },
+  {
+    "code": "HDDM",
+    "level": 3,
+    "events": [
+      {
+        "command": "ACTION1",
+        "n": 0
+      },
+      {
+        "command": "ACTION4",
+        "n": 118
+      },
+      {
+        "command": "ACTION3",
+        "n": 93
+      }
+    ],
+    "gaps": []
+  }
+]

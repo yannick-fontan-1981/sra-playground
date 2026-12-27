@@ -1,0 +1,10 @@
+{
+  "budget": {"experiments": 4, "candidates": 48, "maxDelta": 256, "maxStride": 16},
+  "repairs": [
+    {"id":"direction-map","needs":["no-source","exchange"],"operator":"orbit","cost":1},
+    {"id":"fragment-flow","needs":["no-source","visible-change"],"operator":"transport","cost":2},
+    {"id":"separate-effects","needs":["multiple-sources"],"operator":"transport","cost":2},
+    {"id":"test-residual","needs":["forecast-unreadable","exchange"],"operator":"orbit","cost":1},
+    {"id":"partial-match","needs":["forecast-unreadable","visible-change"],"operator":"transport","cost":2}
+  ]
+}
