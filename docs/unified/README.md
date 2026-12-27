@@ -6933,3 +6933,20 @@ Le retrait du partage des livraisons change le résultat alors que la dépense t
 Le [contrôle à préfixe fixé](evidence/U165h-projection.json.gz) donne 413 transitions concordantes, huit crédits correctement anticipés, six désaccords et une fausse prédiction de victoire. Au niveau 6, le geste 39 échoue. Le pilote conserve le refus, modifie la disposition et gagne au geste 52. Les 906 alternatives se répartissent entre 644 transitions concordantes, 257 états stationnaires et cinq désaccords. Leur contrôle a utilisé 796 annulations, neuf réinitialisations et 101 reconstructions. Ces coûts expérimentaux sont séparés des 428 gestes autonomes.
 
 Les [dix transformations](evidence/U165g-transforms.json.gz) donnent cinq réussites et 50 niveaux sur 80. Les cinq variantes qui échangent les axes s’arrêtent à 2/8. Après les neuf premiers gestes du troisième niveau, essayer les deux hypothèses sur la propagation de la poussée laisse inchangé le résultat de la recherche par faisceau. À largeur 560, les quatre ordres qui privilégient l’autre axe retrouvent une trajectoire de 68 gestes. Les quatre ordres initiaux échouent. La piste suivante consiste à rouvrir un faisceau infructueux avec l’autre axe prioritaire, en conservant le budget d’actions et les refus expérimentaux.
+
+### U164p — Neuvième gain confirmé par retrait
+
+Sur la [révision c12bba0d2](https://github.com/yannick-fontan-1981/sra-playground/commit/c12bba0d250c4c7f15250c3c5611d2492e0b2b50), les [témoins historiques](evidence/U164p-replica.json.gz) et les [quatre conditions actuelles](evidence/U164p-results.json.gz) couvrent chacun 138 jeux et 931 niveaux. Le groupe de 50 professeurs est figé. Les temps CPU sont arrondis et dépendent de la charge de la machine.
+
+| Condition | Jeux | Niveaux | Jeux hors professeurs | Niveaux hors professeurs | Gestes | Annulations | Réinitialisations | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Historique vide | 24 | 169 | 16 | 104 | 8 557 | 21 | 2 | 859 |
+| Historique enseigné | 30 | 216 | 18 | 122 | 9 946 | 58 | 7 | 1 249 |
+| Actuel vide | 33 | 270 | 25 | 205 | 12 475 | 9 | 3 | 2 129 |
+| Anciens enseignements | 37 | 298 | 25 | 204 | 13 091 | 37 | 7 | 2 314 |
+| Inférences seules | 41 | 333 | 33 | 268 | 14 767 | 10 | 1 | 2 526 |
+| Ensemble | 48 | 378 | 36 | 284 | 15 902 | 32 | 5 | 2 748 |
+
+Par rapport à U162p, SS10 gagne le dernier niveau en économisant un geste. Les 137 autres empreintes sont inchangées dans la condition complète. Les 18 gains hors professeurs sur l’historique enseigné se divisent également entre ceux accessibles par apprentissage local et les [neuf nécessitant les inférences](evidence/U164p-transfer.json). L’interaction entre les banques est de +3 jeux et +17 niveaux. MIND a besoin des deux. Trois de ces neuf réussites, SS10, SS11 et SS15, sont absentes également de la [référence U59x](evidence/U164p-inventory.csv). Les trois pertes partielles face au pilote actuel vide demeurent sur GORI (−1), ONDE (−2) et CATR (−1), sans recul face à U162p ni à U134t enseigné.
+
+Le [contrôle des 36 dossiers](evidence/U164p-depth.csv) associe 246 niveaux, 8 239 gestes et 17 755 interventions à la trace retenue. Une décision reste sans alternative appariée. Les dix transformations par jeu, exécutées par vagues, donnent 360 réussites sur 360, soit 2 460 niveaux. Les transformations ont été réalisées aux révisions indiquées dans le registre. Elles ne mesurent pas 360 apprentissages indépendants.
