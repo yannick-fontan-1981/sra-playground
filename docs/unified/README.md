@@ -8085,3 +8085,17 @@ Archives [signes séparés](evidence/U191b-trials.json.gz) et [inscriptions acco
 Le [test HID historique](../../tests/hid/visual-axes.test.mjs) attendait encore neuf présentations. Le banc comprend aussi une translation des indices de couleur sans déplacement, `shift`. Le contrôle vérifie son résultat attendu sur tous les pixels, les réponses aux clics, les directions, les images intermédiaires et l’accord entre image finale et dernière image du film. Les sept isométries non triviales restent vérifiées.
 
 Contrôles locaux sous Node 24.22.3 à cette étape, avec les captures HID-01 vérifiées pour les tests qui les nécessitent. Les 1 380 tests unifiés et les 243 contrôles complémentaires HID, GSA et algèbre sont passés, dont les 19 cas qui demandent une capture. Les 35 traces de continuité SIC et le typage sont aussi validés. On compte une seule fois les cas HID rejoués avec leur capture.
+
+## U195b · Décoder le panneau pendant une partie autonome
+
+Dans le [pilote complet](evidence/U195b-pairs.json), chaque paire part des mêmes pixels et utilise la même mémoire préparée hors du jeu. Le retrait `settingaliases` coupe seulement l’affectation par les arguments. Les deux conditions utilisent les images stables. Les [34 parties](evidence/U195b-episodes.json.gz) totalisent 1 405 gestes contrôlés par rejeu physique et par comparaison avec les pixels transformés effectivement fournis au pilote.
+
+| Dessins du panneau | Sans affectation | Avec affectation | Niveaux avec affectation | Gestes avec affectation |
+|---|---:|---:|---:|---:|
+| Nouveaux et sans équivalent | 0/6 | 6/6 | 36/36 | 666 |
+| Familiers mais trompeurs | 0/5 | 5/5 | 30/30 | 555 |
+| Tous identiques | 0/6 | 0/6 | 0/36 | 48 |
+
+Les 1 177 réglages et bilans annoncés par le lecteur ont tous le retour attendu sur les onze parcours gagnants. La trajectoire physique coïncide exactement avec celle de U194g dans sept cas. Les quatre autres conservent le même coût de 111 gestes, mais le pilote réalise son expérience d’omission au premier ou au deuxième niveau au lieu du troisième. Le nouvel alphabet influe donc encore sur la décision d’expérimenter. Le sixième crédit reste acquis.
+
+L’échec sur les boutons tous identiques est une limite de l’identification par forme. Il ne démontre pas que les opérations sont indiscernables. Il reste à vérifier si les fonctions peuvent être distinguées à partir des arguments d’un emplacement avant de compter sur le dessin seul. Reproduction par `node scripts/unified/setting-transfer.mjs --check` ou `--replay` pour le parcours complet.
