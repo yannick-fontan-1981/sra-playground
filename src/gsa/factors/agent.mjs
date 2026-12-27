@@ -59,6 +59,7 @@ export function configuration(policy){
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
   return {controls:checkpoint.controls&&!cut.includes('controls'),
+    noGridFrames:cut.includes('gridframes'),
     noRegional:cut.includes('regional'),noConjunction:cut.includes('coincident'),noBridgeRelay:cut.includes('relay'),
     noLanding:cut.includes('landing'),noVacated:cut.includes('vacated'),
     noDirectContest:cut.includes('directcontest'),noOriented:cut.includes('oriented'),
@@ -311,7 +312,11 @@ export class Reasoner{
   }
   report(){return {factored:{...this.stats,prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,delivery:this.delivery?.counts,rewrite:this.revision?.counts,transactions:this.transactions?.counters,forecasts:this.predictor.totals,observations:this.predictor.detail,recurrence:this.predictor.repetition?.totals}}}
   modelReceipt(){return this.last}
-  view(rows){return readings(scan(rows),this.models)}
+  view(rows){
+    const scene=scan(rows);
+    scene.gridAudit=this.stats.gridAudit??={withhold:!!this.options.noGridFrames,queried:0,positive:0,returned:0};
+    return readings(scene,this.models);
+  }
   decide(b){
     if(!this.options.compass)return this.choose(b);
     // Learn axes once per world so a moving counter, a temporary
@@ -559,6 +564,7 @@ export class Reasoner{
     if(n){
       const separated=this.options.noParts?n:decompose(n,p.plan.bodies,p.c);
       if(separated!==n){
+        separated.gridAudit=n.gridAudit;
         n=readings(separated,this.models);
         this.stats.separations=(this.stats.separations??0)+1;
       }

@@ -53,6 +53,15 @@ export function frames(scene){
     for(const t of x.members)taken.add(t.i);
     return true;
   });
+  // Count fresh fits, never cache hits. This withdrawal affects only
+  // rectangular frames supplied to the consumers of this module.
+  const audit=scene.gridAudit;
+  if(audit){
+    audit.queried++;
+    if(scene.frames.length)audit.positive++;
+    if(audit.withhold)scene.frames=[];
+    else if(scene.frames.length)audit.returned++;
+  }
   return scene.frames;
 }
 function figure(scene,t){
@@ -87,4 +96,55 @@ export function places(scene,space){
 }
 export function layouts(scene){
   return frames(scene).map(t=>places(scene,t));
+}
+
+// A flat frame is only one possible lattice. Oblique generators below
+// must explain ALL supplied observations at integral coordinates. The
+// index is partial: a missing sample never creates an occupied site.
+const det=([a,b],[c,d])=>a*d-b*c;
+const delta=([x,y],[a,b])=>[a-x,b-y];
+const unitHalf=([x,y])=>x>0||x===0&&y>0?[x,y]:[-x,-y];
+const square=([x,y])=>x*x+y*y;
+
+export function indexLattice(points,a,b){
+  if(!points.length||!a.every(Number.isSafeInteger)||!b.every(Number.isSafeInteger))return;
+  const area=det(a,b);
+  if(!area)return;
+  const origin=points[0];
+  const locate=p=>{
+    const q=delta(origin,p),u=det(q,b),v=det(a,q);
+    if(u%area||v%area)return;
+    return [u/area||0,v/area||0];
+  };
+  const project=([u,v])=>origin.map((x,i)=>x+a[i]*u+b[i]*v);
+  const sites=new Map();
+  for(const p of points){
+    const uv=locate(p);
+    if(!uv||sites.has(key(uv)))return;
+    sites.set(key(uv),p);
+  }
+  const has=p=>sites.has(key(p));
+  return {basis:[a,b],area:Math.abs(area),origin,locate,project,has,sites};
+}
+
+export function latticeBases(points){
+  if(points.length<4||points.length>512)return [];
+  const gaps=new Map();
+  for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
+    const step=unitHalf(delta(points[i],points[j]));
+    if(!square(step))return [];
+    const k=key(step);
+    if(!gaps.has(k))gaps.set(k,{step,count:0});
+    gaps.get(k).count++;
+  }
+  const common=[...gaps.values()].filter(t=>t.count>=2)
+    .sort((a,b)=>b.count-a.count||square(a.step)-square(b.step)).slice(0,12);
+  const spaces=[];
+  for(let i=0;i<common.length;i++)for(let j=i+1;j<common.length;j++){
+    const a=common[i],b=common[j];
+    const space=indexLattice(points,a.step,b.step);
+    if(!space)continue;
+    spaces.push({...space,links:a.count+b.count,length:square(a.step)+square(b.step)});
+  }
+  return spaces.sort((a,b)=>b.links-a.links||a.length-b.length);
 }

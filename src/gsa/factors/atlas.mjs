@@ -67,6 +67,7 @@ export class Atlas extends SurfaceMemory{
       possible[Math.floor(index/this.w)][index%this.w]=this.last[index].color;
     }
     const scene=readings(scan(possible),this.models);
+    scene.gridAudit=s.gridAudit;
     const mapping=new Map(s.objects.map(x=>[x.signature,x]));
     const keys=new Map(scene.objects.map(x=>[x.signature,x]));
     const moving=bodies.map(x=>({...x,t:keys.get(x.t.signature)}));

@@ -8177,3 +8177,11 @@ Chaque fois qu’un signe déjà étudié est utilisé dans un nouveau lot, le p
 Les trois dernières colonnes se recoupent. Les 61 bilans après retrait diffèrent du bilan sans retrait, et trois correspondent à une absence d’évolution. La vérification exécute 4 070 gestes, préfixes et parcours témoins inclus. Elle démontre la justesse de ces prévisions sur un seul univers. La relation est proposée à partir de l’observation, dans un vocabulaire d’effets déjà disponible. L’expérience n’attribue ni victoire supplémentaire ni transfert à un autre jeu à ce partage.
 
 Reproduire avec `node scripts/unified/paired-native.mjs --replay --alphabets` puis `node scripts/unified/setting-withdrawals.mjs --check`.
+
+## U198a · Distinguer le réseau spatial de la lecture des signes
+
+Le travail sur ISOS relève de la géométrie du monde. Les positions de départ sont des sites d’un réseau, les extensions suivent des directions projetées et deux positions à des profondeurs différentes peuvent partager un pixel. La légende sert de cible de construction. La lecture de commandes emblématiques étudiée dans REGN et RSWP est indépendante de ce raisonnement.
+
+Le [module de réseau](../../src/gsa/factors/lattice.mjs) sait désormais chercher des bases entières obliques parmi les translations répétées. Une base doit indexer toutes les observations présentées. Un site non observé reste distinct d’un site occupé ou d’un site libre. Ces nouvelles bases n’interviennent encore dans aucune décision. Les tests couvrent les cisaillements, trous, doublons et phases incompatibles.
+
+Le témoin `factoredpolysemywithoutgridframes` retire uniquement les repères rectangulaires proposés par `frames` et `layouts` aux consommateurs du module commun. La mesure est locale au pilote et conserve les autres manières de mesurer des positions et des déplacements. Elle distingue les recherches, les ajustements possibles et les ajustements communiqués, sans recompter l’accès à un ajustement mémorisé. Il faut ensuite comparer les trajectoires et les crédits pour conclure à un effet.

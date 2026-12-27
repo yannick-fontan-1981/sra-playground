@@ -56,7 +56,7 @@ export function memberships(s,unit=1){
       if(colors.size===group.length)put(facts,group,'separate');
     }
   }
-  const reference=unit===1?s:{cells:new Map([...s.cells].filter(([,g])=>Math.min(g[0].a,g[0].b)>=2*unit))};
+  const reference=unit===1?s:{gridAudit:s.gridAudit,cells:new Map([...s.cells].filter(([,g])=>Math.min(g[0].a,g[0].b)>=2*unit))};
   for(const frame of frames(reference)){
     const {members}=frame;
     const groups=by(members,t=>t.color);
