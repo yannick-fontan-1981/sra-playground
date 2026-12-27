@@ -1,3 +1,4 @@
+import { defaults as gridBook } from './grid-inquiry.mjs';
 import { expectedCoherences } from '../sic/expected-coherences.ts';
 import patterns from '../sic/coherence-patterns.json' with { type: 'json' };
 import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
@@ -94,13 +95,13 @@ export class Expectations {
         this.meaning.roles = new RoleInquiry(!!policy || mode === 'roles-active', roleMemory, policy);
     }
     if (mode === 'meaning' || mode === 'transfer') this.meaning = new Meaning(fold, mode === 'transfer');
-    if (this.meaning || mode === 'investigate' || mode === 'curious') {
+    if (this.meaning || mode === 'investigate-grid' || mode === 'investigate' || mode === 'curious') {
       this.search = new ContactSearch();
       this.search.curiosity = !!this.meaning || mode === 'curious';
       this.search.extended = !!this.meaning;
       this.search.tree = this.meaning?.tree;
       this.search.infer = !!this.search.tree;
-      this.inquiry = new Inquiry();
+      this.inquiry = new Inquiry(mode === 'investigate-grid' ? gridBook : undefined);
     }
     this.reader = new Examples();
     this.log = [];
@@ -389,6 +390,7 @@ export class Expectations {
       ...(this.inquiry
         ? {
             plan: this.inquiry.issue(id, free ? 'waiting' : 'protected'),
+            ...(this.inquiry.context.grid ? { grid: this.inquiry.context.grid } : {}),
             incumbent: ordinary.id,
             trajectory: reach?.meta,
             ...(this.meaning ? { meaning: this.meaning.issue(b, id, role, run) } : {}),

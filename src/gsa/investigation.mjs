@@ -1,3 +1,4 @@
+import { examine, observeCentre, revise } from './grid-inquiry.mjs';
 // One executable experiment for every grounding, grouped for the journal by rule.
 // A failed proxy is evidence only against that proxy, never against the objective.
 import patterns from '../sic/coherence-patterns.json' with { type: 'json' };
@@ -144,6 +145,7 @@ export function compile(q, bindings) {
   };
 }
 export class Inquiry {
+  constructor(gridBook) { this.gridBook = gridBook; }
   history = new Map();
   tick = 0;
   begin(jobs, b, visual, bindings, log, example, run) {
@@ -181,6 +183,15 @@ export class Inquiry {
     const { log } = this.context;
     const prev = log.at(-1);
     const allowed = new Map(b.inputs.map((c) => [key(c), c]));
+    if (this.gridBook && this.tick === 1 && !this.next) {
+      const grid = examine(b.rows, [...allowed.keys()], this.gridBook);
+      this.context.grid = grid;
+      if (grid.selected) return {
+        id: grid.selected, rule: 'C13', continuation: false,
+        p: { command: allowed.get(grid.selected), rule: 'investigate-contrast',
+          cost: 1, support: 1, operations: ['C13'], program: 'C13/grid' },
+      };
+    }
     const candidates = [];
     // Resolve a contrast in the same state or complete the second leg only after an observed guard.
     if (this.next) candidates.push(this.next);
@@ -334,6 +345,12 @@ export class Inquiry {
             comparison: prior.id === 'C20' ? judge(prior.first === effect) : judge(effect === 'change'),
           }
         : undefined;
-    return { summary, counter, follow, passive, complete };
+    const result = { summary, counter, follow, passive, complete };
+    if (c.grid) {
+      result.grid = { plan: c.grid, issued: c.command };
+      if (c.grid.selected && c.grid.selected === c.command)
+        result.grid.review = revise(c.grid, c.command, observeCentre(c.grid, c.command, next.rows, effect === 'credit'));
+    }
+    return result;
   }
 }

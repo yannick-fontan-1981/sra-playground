@@ -1,0 +1,14 @@
+{
+  "scope":"one opening, one frame, one tracked centre",
+  "variables":["direction","target","floor","centre"],
+  "origin":"designed",
+  "rules":[
+    {"id":"surface","kind":"heuristic","when":["flat","sameTone"],"then":"supported"},
+    {"id":"relief","kind":"heuristic","when":["textured"],"then":"uncertain"},
+    {"id":"colour","kind":"heuristic","when":["otherTone"],"then":"uncertain"},
+    {"id":"translation","kind":"hypothesis","when":["target"],"model":"free","then":"step"},
+    {"id":"passage","kind":"hypothesis","when":["supported"],"model":"ground","then":"step"},
+    {"id":"obstacle","kind":"hypothesis","when":["uncertain"],"model":"ground","then":"stay"}
+  ],
+  "strategy":{"id":"C13","kind":"strategy","cost":1,"requires":"available","test":"unique centre after command","limit":"no identity across credit or ambiguous centres"}
+}
