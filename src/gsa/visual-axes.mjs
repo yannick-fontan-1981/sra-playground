@@ -1,7 +1,9 @@
 // A strip of repeated ticks is both a progress cue and a local reference.
 // Its edge gives a normal. Change between two credited panels identifies
 // a starting end. A cue is recomputed on every new panel, never from a key.
+import { coordinates, transpose } from './factors/cartesian.mjs';
 import { separatedBand } from './margin-bands.mjs';
+export { coordinates };
 function groups(line) {
   const back = line[0],
     parts = [];
@@ -110,7 +112,7 @@ function locate(t, previous) {
   if (reversed == null && t.start !== t.end) reversed = t.start > t.end;
   return reversed;
 }
-const transpose = (rows) => rows[0].map((_, i) => rows.map((r) => r[i]));
+
 function* margins(rows) {
   for (const swap of [false, true]) {
     const axes = swap ? transpose(rows) : rows;
@@ -265,66 +267,6 @@ export function readBasis(rows, prior, populated = false) {
     return { swap: true, evidence: 'transverse seam', splitOnly: true };
 }
 
-// The model works in its own axes. Decisions, costs, command sequences
-// and the return check stay paired with the public observation. Never
-// hand a local click to the engine or mutate a shared board.
-export function coordinates({ swap, reverseX, reverseY, evidence }, width, height) {
-  const w = swap ? height : width,
-    h = swap ? width : height;
-  function point([i, j]) {
-    const x = reverseX ? w - 1 - i : i,
-      y = reverseY ? h - 1 - j : j;
-    return swap ? [y, x] : [x, y];
-  }
-  const axis = (negative, positive, flipped) => (flipped ? [positive, negative] : [negative, positive]);
-  const mapping = [
-    0,
-    ...axis(swap ? 3 : 1, swap ? 4 : 2, reverseY),
-    ...axis(swap ? 1 : 3, swap ? 2 : 4, reverseX),
-  ];
-  const id = (d) => mapping[d] ?? d;
-  const external = (v) => (Array.isArray(v) ? point(v) : id(v));
-  function board(b) {
-    let rows = swap ? transpose(b.rows) : b.rows;
-    if (reverseY) rows = rows.slice().reverse();
-    if (reverseX) rows = rows.map((row) => row.slice().reverse());
-    const available_action_refs = b.o.available_action_refs
-      .map((ref) => {
-        const n = Number(ref.slice(6));
-        return n >= 1 && n <= 4 ? 'ACTION' + mapping.indexOf(n) : ref;
-      })
-      .sort();
-    return { rows, o: { ...b.o, available_action_refs }, left: b.left, inputs: [] };
-  }
-  function project(p) {
-    if (!p) return;
-    const d = Number(p.command.action_ref.slice(6));
-    let data = p.command.data;
-    if (d === 6) {
-      const [x, y] = point([data.x, data.y]);
-      data = { ...data, x, y };
-    }
-    const induction = { ...p.induction };
-    for (const name of ['revision', 'strategy']) {
-      const report = induction[name];
-      if (!report) continue;
-      // Model coordinates are intrinsic. The basis maps them back to the
-      // public screen. Forecasts, unlike the model state, are public.
-      induction[name] = {
-        ...report,
-        basis: { evidence, origin: point([0, 0]), directions: mapping.slice(1) },
-        forecast: report.forecast.map(external),
-      };
-    }
-    return {
-      ...p,
-      induction,
-      command: { ...p.command, action_ref: 'ACTION' + id(d), data },
-      test: p.test ? (after) => p.test(board(after)) : undefined,
-    };
-  }
-  return { board, project, point, external };
-}
 export class VisualAxes {
   constructor({ populated = false, progress = false, compartments = false, paired = false } = {}) {
     this.paired = paired;

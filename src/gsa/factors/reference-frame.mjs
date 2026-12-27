@@ -2,7 +2,7 @@
 // and the space to which it refers. Use a common reading convention
 // (first end to the left, content above). Preserve ambiguities.
 import {meters} from './glyphs.mjs';
-import {unit,move} from './scene.mjs';
+import {coordinates as basis} from './cartesian.mjs';
 
 const extent=(t,d)=>d?[t.y,t.s]:[t.x,t.r];
 const distance=(t,d,n,sign)=>sign===1?extent(t,d)[0]:n-1-extent(t,d)[1];
@@ -48,46 +48,30 @@ export function reference(s){
   return {right,out,evidence};
 }
 
-const ref=d=>'ACTION'+d;
-const code=x=>Number(x.slice(6));
-const id=(x,y)=>unit.findIndex(([a,b])=>a===x&&b===y);
 export function coordinates(frame,w,h){
   const {right:[a,b],out:[c,d]}=frame;
-  if(Math.abs(a)+Math.abs(b)!==1||Math.abs(c)+Math.abs(d)!==1||a*c+b*d!==0||Math.abs(a*d-b*c)!==1)
+  if(![a,b,c,d].every(Number.isInteger)||Math.abs(a)+Math.abs(b)!==1||
+      Math.abs(c)+Math.abs(d)!==1||a*c+b*d!==0)
     throw Error('A discrete perpendicular basis is required');
-  const firstX=a+c<0?w-1:0,firstY=b+d<0?h-1:0;
-  const width=a?w:h,height=a?h:w;
-  const publicPoint=([x,y])=>[firstX+a*x+c*y,firstY+b*x+d*y];
-  const internalPoint=([x,y])=>[0+(x-firstX)*a+(y-firstY)*b,0+(x-firstX)*c+(y-firstY)*d];
-  const toPublic=unit.map(([x,y])=>id(a*x+c*y,b*x+d*y));
-  const toInternal=unit.map((_,i)=>toPublic.indexOf(i));
-  return {publicPoint,internalPoint,toPublic,toInternal,width,height};
+  return basis({swap:a===0,reverseX:a+b<0,reverseY:c+d<0,evidence:frame.evidence},w,h);
 }
 
 export function inFrame(b,frame){
   if(!frame||frame.right[0]===1&&frame.out[1]===1)return b;
-  const {o,rows}=b;
+  const {rows}=b;
   const map=coordinates(frame,rows[0].length,rows.length);
-  const refs=o.available_action_refs.map(x=>{
-    const k=code(x);
-    return move(k)?ref(map.toInternal[k]):x;
-  }).sort((a,b)=>code(a)-code(b));
-  const grid=Array.from({length:map.height},(_,y)=>Array.from({length:map.width},(_,x)=>{
-    const [i,j]=map.publicPoint([x,y]);return rows[j][i];
-  }));
-  return {...b,rows:grid,o:{...o,available_action_refs:refs}};
+  const local=map.board(b);
+  // The outer hash and the observation reference continue to identify
+  // the original public packet for undo and reset. All sampled rasters
+  // must agree, including transient marks that vanish before settling.
+  return {...b,...local,...(b.film&&{film:b.film.map(map.raster)})};
 }
 
 export function release(decision,frame,rows){
   if(!decision?.action||!frame)return decision;
-  const {action}=decision,k=code(action.action_ref);
+  const {action}=decision;
   const map=coordinates(frame,rows[0].length,rows.length);
-  let outside=action;
-  if(move(k))outside={...action,action_ref:ref(map.toPublic[k])};
-  else if(k===6){
-    const [x,y]=map.publicPoint([action.data.x,action.data.y]);
-    outside={...action,data:{...action.data,x,y}};
-  }
+  const outside=map.project({command:action}).command;
   if(!decision.modeling?.question)return {...decision,action:outside};
   const referenceFrame={right:frame.right,out:frame.out,command:action,anchors:frame.evidence};
   const question={...decision.modeling.question,referenceFrame};

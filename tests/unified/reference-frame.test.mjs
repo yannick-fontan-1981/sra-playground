@@ -79,3 +79,23 @@ test('removing the common axes recovers the earlier reasoner configuration',()=>
   assert(configuration('factoredcompass').compass);
   assert.deepEqual(configuration('factoredcompasswithoutcompass'),configuration('factoredfield'));
 });
+test('a transient indication stays registered to both endpoints of the action',()=>{
+  const screen=page('bar');
+  for(const frame of frames){
+    const {publicPoint,width,height}=coordinates(frame,32,24);
+    const before=screen.map(r=>r.slice()),after=screen.map(r=>r.slice());
+    const [x,y]=publicPoint([7,13]);
+    const changed=before.map(r=>r.slice());
+    changed[y][x]=13;
+    const input={...observation(before,menu),film:[before,changed,after],canUndo:true};
+    const actual=inFrame(input,frame);
+    assert.deepEqual(actual.rows,actual.film[0]);
+    assert.deepEqual(actual.film[0],actual.film.at(-1));
+    assert.equal(actual.film[1][13][7],13);
+    assert.notEqual(actual.rows[13][7],13);
+    assert.equal(actual.rows.length,height);
+    assert.equal(actual.rows[0].length,width);
+    assert(actual.canUndo);
+    assert.equal(input.film[1][y][x],13);
+  }
+});
