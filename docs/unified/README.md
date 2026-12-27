@@ -7021,3 +7021,24 @@ Dans VALV, retirer la fermeture protectrice d’une cible pleine fait perdre la 
 REWI et DNOI séparent observation et pointage. Sur une image de REWI, deux points distants d’un pixel donnent des verdicts différents au bord gauche de l’occurrence. Sur ZIPP, une direction et un clic vers le même rang donnent des verdicts opposés derrière une cloison. Le domaine physique d’une commande peut différer de celui d’une modification de l’historique. Une branche stérile suivie d’une rétraction permet de reprendre la solution au sixième niveau.
 
 [DNOI](distillation/cases/DNOI.json) · [PIPE](distillation/cases/PIPE.json) · [REWI](distillation/cases/REWI.json) · [THER](distillation/cases/THER.json) · [VALV](distillation/cases/VALV.json) · [SELE](distillation/cases/SELE.json) · [ZIPP](distillation/cases/ZIPP.json). La vague ajoute 21 hypothèses examinées et 47 variantes natives, dont 47 résultats conformes à la prévision. Le [registre des essais](distillation/trials.json) atteint 76 dossiers sur 100, 390 variantes et 10 contradictions conservées.
+
+### U165p — Dix gains extérieurs nécessitent la connaissance transférée
+
+Sur la [révision 786adda3d](https://github.com/yannick-fontan-1981/sra-playground/commit/786adda3d39ad64edbc1a8922065849f801f272e), les [témoins historiques](evidence/U165p-replica.json.gz) et les [quatre conditions actuelles](evidence/U165p-results.json.gz) couvrent chacun 138 jeux et 931 niveaux. Le groupe de 50 professeurs est figé. Les temps CPU sont arrondis et dépendent de la charge de la machine.
+
+| Condition | Jeux | Niveaux | Jeux hors professeurs | Niveaux hors professeurs | Gestes | Annulations | Réinitialisations | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Historique vide | 24 | 169 | 16 | 104 | 8 557 | 21 | 2 | 1 125 |
+| Historique enseigné | 30 | 216 | 18 | 122 | 9 946 | 58 | 7 | 1 489 |
+| Actuel vide | 33 | 270 | 25 | 205 | 12 475 | 9 | 3 | 2 369 |
+| Anciens enseignements | 37 | 298 | 25 | 204 | 13 091 | 37 | 7 | 2 528 |
+| Inférences seules | 42 | 334 | 34 | 269 | 14 767 | 10 | 1 | 2 717 |
+| Ensemble | 49 | 379 | 37 | 285 | 15 902 | 32 | 5 | 3 109 |
+
+Les [six conditions appariées](evidence/U165p-transfer.json) confirment dix nouvelles victoires hors des 50 professeurs au regard de U134t. Chaque titre doit échouer dans les deux témoins historiques, dans le pilote actuel sans mémoire et avec les anciens enseignements seuls. Il doit réussir dans le pilote complet, avec son groupe de parenté exclu des exemples reçus.
+
+MIND requiert les deux banques dans cette expérience. CONN, SS05, SS06, SS07, SS08, SS10, SS11, SS15 et SS18 réussissent également avec les inférences seules. L’interaction sur les 138 jeux vaut +3 jeux et +17 niveaux. Les [dix titres](evidence/U165p-inventory.csv) ne représentent que trois groupes de parenté, dont huit titres d’une même famille. SS10, SS11, SS15 et SS18 sont également absents de l’ancien pilote U59x. Neuf autres gains extérieurs sur U134t sont accessibles par le pilote seul. Ces observations ont motivé des changements de code, la généralisation à des familles de développement entièrement inédites reste à mesurer.
+
+Sur les 15 902 gestes rejoués dans la condition complète, seul SS18 change de trajectoire par rapport à U164p, avec un niveau supplémentaire et un coût identique. Aucun niveau perdu par rapport à U134t enseigné ou à U164p. Les pertes relatives au pilote actuel sans leçons sont toujours de 1, 2 et 1 niveaux sur GORI, ONDE et CATR. Cette différence interdit d’annoncer une absence de perte vis-à-vis de tous les témoins sur U165.
+
+Le [registre par jeu](evidence/U165p-depth.csv) associe 37 réussites, 254 niveaux, 8 667 gestes et 18 661 essais alternatifs. Les vagues de transformation arrêtées à U165 donnent 365 réussites sur 370 et 2 510 niveaux sur 2 540. Les cinq échecs restants sont ceux de SS18, corrigés séparément en U166g.
