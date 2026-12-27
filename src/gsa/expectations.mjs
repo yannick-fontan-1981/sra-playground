@@ -1,3 +1,4 @@
+import { TemporalEpisode } from './temporal-episode.mjs';
 import { ReflectiveEpisode, composed } from './reflective-episode.mjs';
 import { IdentityEpisode, localBook } from './identity-episode.mjs';
 import { defaults as gridBook } from './grid-inquiry.mjs';
@@ -98,7 +99,8 @@ export class Expectations {
     }
     if (mode === 'meaning' || mode === 'transfer') this.meaning = new Meaning(fold, mode === 'transfer');
     const reflective = mode === 'investigate-reflection';
-    const identity = reflective || mode === 'investigate-recovery' || mode === 'investigate-identity';
+    const temporal = mode === 'investigate-temporal';
+    const identity = temporal || reflective || mode === 'investigate-recovery' || mode === 'investigate-identity';
     if (this.meaning || identity || mode === 'investigate-grid' || mode === 'investigate' || mode === 'curious') {
       this.search = new ContactSearch();
       this.search.curiosity = !!this.meaning || mode === 'curious';
@@ -106,7 +108,7 @@ export class Expectations {
       this.search.tree = this.meaning?.tree;
       this.search.infer = !!this.search.tree;
       this.inquiry = new Inquiry(mode === 'investigate-grid' ? gridBook : undefined,
-        reflective ? new ReflectiveEpisode(composed) :
+        temporal ? new TemporalEpisode() : reflective ? new ReflectiveEpisode(composed) :
           identity ? new IdentityEpisode(mode === 'investigate-recovery' ? localBook : undefined) : undefined);
     }
     this.reader = new Examples();

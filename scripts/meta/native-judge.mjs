@@ -27,7 +27,7 @@ export async function fixture(code,index=0,seed=317){
     if(index)g.practice(index);
     return {frame:g.render(),send(a){
       const o=g.step(a);
-      return {frame:g.render(),levelsCompleted:o.levels_completed};
+      return {frame:g.render(),frames:large?o.frames:o.frame,levelsCompleted:o.levels_completed};
     },position(){
       const state=large?g.current:g.engine.state;
       const {x,y}=state.actors.find(a=>a.id===state.selectedId);

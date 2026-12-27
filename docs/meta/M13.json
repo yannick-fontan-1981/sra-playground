@@ -1,0 +1,5830 @@
+[
+  {
+    "mode": "native",
+    "first": "ACTION1",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION1"
+        }
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION3",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION3",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION3",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION3"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION3"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION3"
+              ]
+            ]
+          }
+        },
+        "discovery": {
+          "stableChanges": 0,
+          "models": [
+            {
+              "centre": [
+                31,
+                11
+              ],
+              "d": 7,
+              "x": [
+                7,
+                0
+              ],
+              "y": [
+                0,
+                7
+              ],
+              "evidence": [
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                },
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                }
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "command": "ACTION1",
+              "ref": "f1",
+              "pixels": 129
+            },
+            {
+              "command": "ACTION3",
+              "ref": "f2",
+              "pixels": 129
+            }
+          ]
+        }
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ],
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION2",
+                  "31,18"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION2",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION2"
+              ]
+            ]
+          },
+          "command": "ACTION2",
+          "predictions": [
+            [
+              31,
+              18
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 1,
+            "rival": 0,
+            "hit": true
+          }
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ],
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f3",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION4",
+                  "38,11"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION4",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "disponible",
+                  "ACTION4"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION4"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION4"
+              ]
+            ]
+          },
+          "command": "ACTION4",
+          "predictions": [
+            [
+              38,
+              11
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 1,
+            "rival": 0,
+            "hit": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "native",
+    "first": "ACTION1",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION1"
+        }
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION3",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION3",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION3",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION3"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION3"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION3"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION2",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION2",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION2",
+                  "still"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION2"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION4",
+          "question": {
+            "id": "C13",
+            "source": "f3",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION4",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION4",
+                  "still"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "disponible",
+                  "ACTION4"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION4"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION4"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "mode": "native",
+    "first": "ACTION1",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION1"
+        }
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION3",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION3",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION3",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION3"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION3"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION3"
+              ]
+            ]
+          }
+        },
+        "discovery": {
+          "stableChanges": 0,
+          "models": [
+            {
+              "centre": [
+                31,
+                11
+              ],
+              "d": 7,
+              "x": [
+                7,
+                0
+              ],
+              "y": [
+                0,
+                7
+              ],
+              "evidence": [
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                },
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                }
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "command": "ACTION1",
+              "ref": "f1",
+              "pixels": 129
+            },
+            {
+              "command": "ACTION3",
+              "ref": "f2",
+              "pixels": 129
+            }
+          ]
+        }
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted",
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION2",
+                  "31,18"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION2",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION2"
+              ]
+            ]
+          },
+          "command": "ACTION2",
+          "predictions": [
+            [
+              31,
+              18
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 0,
+            "rival": 1,
+            "hit": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "native",
+    "first": "ACTION2",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION2"
+        }
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION3",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION3",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION3",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION3"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION3"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION3"
+              ]
+            ]
+          }
+        },
+        "discovery": {
+          "stableChanges": 0,
+          "models": [
+            {
+              "centre": [
+                31,
+                11
+              ],
+              "d": 7,
+              "x": [
+                7,
+                0
+              ],
+              "y": [
+                0,
+                7
+              ],
+              "evidence": [
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                },
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                }
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "command": "ACTION2",
+              "ref": "f1",
+              "pixels": 113
+            },
+            {
+              "command": "ACTION3",
+              "ref": "f2",
+              "pixels": 129
+            }
+          ]
+        }
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ],
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION1",
+                  "31,4"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION1",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION1"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION1"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION1"
+              ]
+            ]
+          },
+          "command": "ACTION1",
+          "predictions": [
+            [
+              31,
+              4
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 1,
+            "rival": 0,
+            "hit": true
+          }
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ],
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f3",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION4",
+                  "38,11"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION4",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "disponible",
+                  "ACTION4"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION4"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION4"
+              ]
+            ]
+          },
+          "command": "ACTION4",
+          "predictions": [
+            [
+              38,
+              11
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 1,
+            "rival": 0,
+            "hit": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "native",
+    "first": "ACTION2",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION2"
+        }
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION3",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION3",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION3",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION3"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION3"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION3"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION1",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION1",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION1",
+                  "still"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION1"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION1"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION1"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION4",
+          "question": {
+            "id": "C13",
+            "source": "f3",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION4",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION4",
+                  "still"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "disponible",
+                  "ACTION4"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION4"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION4"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "mode": "native",
+    "first": "ACTION2",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION2"
+        }
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION3",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION3",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION3",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION3"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION3"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION3"
+              ]
+            ]
+          }
+        },
+        "discovery": {
+          "stableChanges": 0,
+          "models": [
+            {
+              "centre": [
+                31,
+                11
+              ],
+              "d": 7,
+              "x": [
+                7,
+                0
+              ],
+              "y": [
+                0,
+                7
+              ],
+              "evidence": [
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                },
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                }
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "command": "ACTION2",
+              "ref": "f1",
+              "pixels": 113
+            },
+            {
+              "command": "ACTION3",
+              "ref": "f2",
+              "pixels": 129
+            }
+          ]
+        }
+      },
+      {
+        "actionId": 1,
+        "issued": 2,
+        "status": "transient-refuted",
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION1",
+                  "31,4"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION1",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION1"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION1"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION1"
+              ]
+            ]
+          },
+          "command": "ACTION1",
+          "predictions": [
+            [
+              31,
+              4
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 0,
+            "rival": 1,
+            "hit": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "native",
+    "first": "ACTION3",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION3"
+        }
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION1",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION1",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION1",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION1"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION1"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION1"
+              ]
+            ]
+          }
+        },
+        "discovery": {
+          "stableChanges": 0,
+          "models": [
+            {
+              "centre": [
+                31,
+                11
+              ],
+              "d": 7,
+              "x": [
+                7,
+                0
+              ],
+              "y": [
+                0,
+                7
+              ],
+              "evidence": [
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                },
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                }
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "command": "ACTION3",
+              "ref": "f1",
+              "pixels": 129
+            },
+            {
+              "command": "ACTION1",
+              "ref": "f2",
+              "pixels": 129
+            }
+          ]
+        }
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ],
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION2",
+                  "31,18"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION2",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION2"
+              ]
+            ]
+          },
+          "command": "ACTION2",
+          "predictions": [
+            [
+              31,
+              18
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 1,
+            "rival": 0,
+            "hit": true
+          }
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ],
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f3",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION4",
+                  "38,11"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION4",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "disponible",
+                  "ACTION4"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION4"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION4"
+              ]
+            ]
+          },
+          "command": "ACTION4",
+          "predictions": [
+            [
+              38,
+              11
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 1,
+            "rival": 0,
+            "hit": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "native",
+    "first": "ACTION3",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION3"
+        }
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION1",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION1",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION1",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION1"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION1"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION1"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION4",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION4",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION4",
+                  "still"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION4"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION4"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION4"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION2",
+          "question": {
+            "id": "C13",
+            "source": "f3",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION2",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION2",
+                  "still"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION2"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "mode": "native",
+    "first": "ACTION3",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION3"
+        }
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION1",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION1",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION1",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION1"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION1"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION1"
+              ]
+            ]
+          }
+        },
+        "discovery": {
+          "stableChanges": 0,
+          "models": [
+            {
+              "centre": [
+                31,
+                11
+              ],
+              "d": 7,
+              "x": [
+                7,
+                0
+              ],
+              "y": [
+                0,
+                7
+              ],
+              "evidence": [
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                },
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                }
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "command": "ACTION3",
+              "ref": "f1",
+              "pixels": 129
+            },
+            {
+              "command": "ACTION1",
+              "ref": "f2",
+              "pixels": 129
+            }
+          ]
+        }
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted",
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION2",
+                  "31,18"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION2",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION2"
+              ]
+            ]
+          },
+          "command": "ACTION2",
+          "predictions": [
+            [
+              31,
+              18
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 0,
+            "rival": 1,
+            "hit": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "native",
+    "first": "ACTION4",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION4"
+        }
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION1",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION1",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION1",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION1"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION1"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION1"
+              ]
+            ]
+          }
+        },
+        "discovery": {
+          "stableChanges": 0,
+          "models": [
+            {
+              "centre": [
+                31,
+                11
+              ],
+              "d": 7,
+              "x": [
+                7,
+                0
+              ],
+              "y": [
+                0,
+                7
+              ],
+              "evidence": [
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                },
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                }
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "command": "ACTION4",
+              "ref": "f1",
+              "pixels": 129
+            },
+            {
+              "command": "ACTION1",
+              "ref": "f2",
+              "pixels": 129
+            }
+          ]
+        }
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ],
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION2",
+                  "31,18"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION2",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION2"
+              ]
+            ]
+          },
+          "command": "ACTION2",
+          "predictions": [
+            [
+              31,
+              18
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 1,
+            "rival": 0,
+            "hit": true
+          }
+        ]
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ],
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f3",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION3",
+                  "24,11"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION3",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "disponible",
+                  "ACTION3"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION3"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION3"
+              ]
+            ]
+          },
+          "command": "ACTION3",
+          "predictions": [
+            [
+              24,
+              11
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 1,
+            "rival": 0,
+            "hit": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "native",
+    "first": "ACTION4",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION4"
+        }
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION1",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION1",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION1",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION1"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION1"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION1"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION3",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION3",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION3",
+                  "still"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION3"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION3"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION3"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION2",
+          "question": {
+            "id": "C13",
+            "source": "f3",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION2",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION2",
+                  "still"
+                ]
+              },
+              {
+                "source": "f3",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION2"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "mode": "native",
+    "first": "ACTION4",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary",
+        "offer": {
+          "stage": "start",
+          "command": "ACTION4"
+        }
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary",
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION1",
+          "question": {
+            "id": "C13",
+            "source": "f1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION1",
+                  "motion"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION1",
+                  "still"
+                ]
+              },
+              {
+                "source": "f1",
+                "terms": [
+                  "disponible",
+                  "ACTION1"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION1"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION1"
+              ]
+            ]
+          }
+        },
+        "discovery": {
+          "stableChanges": 0,
+          "models": [
+            {
+              "centre": [
+                31,
+                11
+              ],
+              "d": 7,
+              "x": [
+                7,
+                0
+              ],
+              "y": [
+                0,
+                7
+              ],
+              "evidence": [
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                },
+                {
+                  "body": 0.9795918367346939,
+                  "active": 1,
+                  "rival": 0,
+                  "hit": true
+                }
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "command": "ACTION4",
+              "ref": "f1",
+              "pixels": 129
+            },
+            {
+              "command": "ACTION1",
+              "ref": "f2",
+              "pixels": 129
+            }
+          ]
+        }
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted",
+        "offer": {
+          "stage": "time-contrast",
+          "question": {
+            "id": "C13",
+            "source": "f2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "directional",
+                  "ACTION2",
+                  "31,18"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "prévoit",
+                  "stable-only",
+                  "ACTION2",
+                  "no-local-pulse"
+                ]
+              },
+              {
+                "source": "f2",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "directional",
+                "stable-only",
+                "ACTION2"
+              ]
+            ]
+          },
+          "command": "ACTION2",
+          "predictions": [
+            [
+              31,
+              18
+            ]
+          ],
+          "score": 1
+        },
+        "evidence": [
+          {
+            "body": 0.9795918367346939,
+            "active": 0,
+            "rival": 1,
+            "hit": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION1",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION1",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION1",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION2",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION2",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION2",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 2,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION3",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION3",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION3",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION4",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION4",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "palette",
+    "first": "ACTION4",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION1",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          11
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION1",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION1",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION2",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          11
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION2",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION2",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 2,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION3",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          11
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION3",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION3",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION4",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          11
+        ]
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION4",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "first": "ACTION4",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION1",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          31
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION1",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION1",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION2",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          31
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION2",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION2",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 2,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION3",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          31
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION3",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION3",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION4",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          31
+        ]
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION4",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "first": "ACTION4",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION1",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          52
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          52
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION1",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION1",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION2",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          52
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          52
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION2",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION2",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 2,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION3",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          52
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          52
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION3",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION3",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION4",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          52
+        ]
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          52
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION4",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "vertical",
+    "first": "ACTION4",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION1",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          52
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          52
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION1",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION1",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION2",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          52
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          52
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION2",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION2",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 2,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION3",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          52
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          52
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION3",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION3",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION4",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          52
+        ]
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "pulse-supported",
+        "centre": [
+          32,
+          52
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION4",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "halfturn",
+    "first": "ACTION4",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION1",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION1",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION1",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION2",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION2",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION2",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 2,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION3",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION3",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION3",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION4",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION4",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "clockwise",
+    "first": "ACTION4",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION1",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          32
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION1",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION1",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION2",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          32
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION2",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION2",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 2,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION3",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          32
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION3",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION3",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION4",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          32
+        ]
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "pulse-supported",
+        "centre": [
+          11,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION4",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "counterclockwise",
+    "first": "ACTION4",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION1",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          32
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION1",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION1",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION2",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          32
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION2",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION2",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 2,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION3",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          32
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION3",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION3",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION4",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          32
+        ]
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION4",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "anti",
+    "first": "ACTION4",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION1",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION1",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION1",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION2",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION2",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION2",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 2,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION3",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION3",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION3",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION4",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "pulse-supported",
+        "centre": [
+          52,
+          31
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION4",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "combined",
+    "first": "ACTION4",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION1",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION1",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION1",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION2",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION2",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION2",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 2,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION3",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION3",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION3",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION4",
+    "arm": "film",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "pulse-supported",
+        "centre": [
+          31,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION4",
+    "arm": "stable",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 3,
+        "issued": 3,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 2,
+        "status": "end"
+      }
+    ]
+  },
+  {
+    "mode": "shift",
+    "first": "ACTION4",
+    "arm": "substitution",
+    "steps": [
+      {
+        "actionId": 4,
+        "issued": 4,
+        "status": "vary"
+      },
+      {
+        "actionId": 1,
+        "issued": 1,
+        "status": "vary"
+      },
+      {
+        "actionId": 2,
+        "issued": 1,
+        "status": "transient-refuted"
+      }
+    ]
+  }
+]
