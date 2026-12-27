@@ -1,0 +1,168 @@
+{
+  "code": "CRAF",
+  "view": "Un inventaire, des supports de transformation et des logements de demande partagent les mêmes types d’objets. La disposition compacte du stock change à chaque prélèvement.",
+  "hidden": "Séparer unités libres, tenues, placées, livrées et sorties possibles. Une recette peut donner plusieurs produits dont un intermédiaire réclamé ailleurs. Une décomposition possède sa propre règle.",
+  "plan": "Déduire les déficits par occurrence depuis les demandes. Réserver les produits déjà disponibles puis autoriser leur consommation si une autre branche en assure le remplacement. Relocaliser après chaque transaction.",
+  "transfer": "La conservation s’applique aux déplacements entre contenants alors que les transformations ont leur propre bilan de consommation et de production, y compris pour les sorties multiples.",
+  "limit": "Un plan juste en quantité peut échouer si un geste échange le contenu d’une main ou si la réorganisation de la liste rend une ancienne adresse trompeuse.",
+  "reviews": [
+    {
+      "passages": "66-104,133-148,153-170",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C04",
+        "C06",
+        "C10",
+        "C27"
+      ],
+      "evidence": "Une sélection enlève déjà une unité disponible. Un logement et une entrée de table ont des règles d’admission différentes.",
+      "proposal": "Tester chaque sélection comme transfert exclusif et chaque fabrication comme action séparée du dépôt des deux opérandes.",
+      "rival": "La table déclencherait immédiatement la fabrication ou plusieurs clics accumuleraient les réservations.",
+      "test": "Supprimer le bouton après chargement puis ajouter une double sélection avant la première livraison.",
+      "status": "retain",
+      "assessment": "Une sélection aller-retour doit rendre l’inventaire sans produire de nouvel ingrédient. La validation de transformation intervient après le chargement.",
+      "principle": "Identifier le moment exact du transfert de propriété avant de comptabiliser deux fois une ressource en attente."
+    },
+    {
+      "passages": "89-104,176-199,201-225",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "substitution",
+      "coherences": [
+        "C04",
+        "C16",
+        "C19",
+        "C28"
+      ],
+      "evidence": "Une préparation intermédiaire finance deux demandes. Un autre scénario consomme une quantité aussi demandée pour elle-même puis la reconstitue.",
+      "proposal": "Autoriser une transformation de secours pour combler un déficit, sans présumer qu’elle annule la fabrication précédente.",
+      "rival": "L’ouverture du stock ou une sélection exploratoire serait une préparation obligatoire à toute nouvelle recette.",
+      "test": "Enlever la première sélection remplacée au niveau trois et l’activation de décomposition au suivant.",
+      "status": "narrow",
+      "assessment": "Une sélection compensée peut disparaître du plan alors que le réapprovisionnement doit modifier le bilan.",
+      "principle": "Comparer le flux net de matière à l’effet des sélections pour isoler les opérations qu’un raccourci doit conserver."
+    },
+    {
+      "passages": "226-264,266-306",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "joint",
+      "coherences": [
+        "C04",
+        "C07",
+        "C18",
+        "C27"
+      ],
+      "evidence": "Un produit demandé sert aussi d’ingrédient consommé. La dernière scène requiert deux exemplaires du même produit et une matière à livrer séparément.",
+      "proposal": "Résoudre les préconditions sur un multiensemble de demandes, y compris une réservation distincte pour le produit terminal.",
+      "rival": "Une fois un type fabriqué il suffirait d’en attester la présence pour le réutiliser dans tous les buts.",
+      "test": "Supprimer la seconde production ou le deuxième chargement de même type, puis retirer une interaction extérieure au stock.",
+      "status": "retain",
+      "assessment": "Une contrainte de multiplicité devrait survivre au retrait d’actions sans effet, même si un surplus final est permis.",
+      "principle": "Compter chaque usage exclusif dans les dépendances d’un plan et déduire les surplus réaffectables après chaque production."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          5,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La seule présence de deux entrées ne devrait pas créer le produit à livrer."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            4,
+            36
+          ],
+          [
+            4,
+            36
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Prendre puis rendre la première unité rétablit le stock et la main."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La première sélection est remplacée avant tout dépôt, ce qui devrait la rendre dispensable."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          13,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La matière engagée dans les recettes ne sera pas remplacée sans l’activation de la décomposition."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          18,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Après consommation de la première unité, il faudra fabriquer celle destinée au logement."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          17,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Une seule unité de même type ne devrait pas financer deux emplacements d’une même transformation."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          14,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Cette interaction extérieure aux entrées précède un double chargement déjà réalisable."
+    }
+  ],
+  "trialInference": "L’activation de fabrication et celle du réapprovisionnement ne peuvent pas être omises dans ces séquences. La sélection remplacée et le clic hors du stock peuvent l’être. Un second exemplaire reste nécessaire après utilisation du premier, même pour un besoin de type identique."
+}

@@ -1,0 +1,240 @@
+{
+  "code": "DAME",
+  "view": "La population diminue par sauts de capture. Les marques de rang, la couleur des survivants et certains supports modifient le domaine des sauts ou le critère final.",
+  "hidden": "Conserver le mobile sélectionné, son rang et sa couleur séparés, l’occupation actuelle et la relation entre destination cliquée et arrivée après transport. Envisager plusieurs quantificateurs de victoire.",
+  "plan": "Remonter depuis une population acceptable. Créer les futurs intermédiaires sans sacrifier le seul survivant admissible, vérifier les atterrissages après retrait puis essayer un ordre indépendant.",
+  "transfer": "La même situation peut exiger une réduction à un seul individu ou une propriété commune à tous les survivants. Les moyens de satisfaire cette propriété incluent acquisition, conservation et élimination.",
+  "limit": "Un mobile sacrifié peut avoir préparé une capture utile. Une baisse de population identique ne renseigne ni sur l’identité conservée ni sur la disponibilité d’un prochain saut.",
+  "reviews": [
+    {
+      "passages": "58-83,130-143,193-213,219-239",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "credit",
+      "coherences": [
+        "C06",
+        "C14",
+        "C15",
+        "C27"
+      ],
+      "evidence": "La deuxième solution sacrifie un porteur de la couleur demandée et conserve deux autres porteurs. La première finit avec un seul survivant.",
+      "proposal": "Distinguer l’exigence d’unicité de l’exigence universelle d’attribut. Tester si deux sous-chaînes de réduction peuvent changer d’ordre.",
+      "rival": "Tout individu de la couleur demandée devrait survivre ou le dernier survivant devrait toujours être unique.",
+      "test": "Omettre la dernière prise de la première scène et avancer les deux captures de la dernière branche de la deuxième.",
+      "status": "retain",
+      "assessment": "La solution à deux survivants réfute l’unicité systématique. Le crédit après réordonnancement indique que le dernier acteur n’est pas imposé par ce trajet.",
+      "principle": "Faire varier l’identité et le nombre des survivants pour distinguer objectif de cardinalité et propriété universelle."
+    },
+    {
+      "passages": "138-144,154-172,246-270,279-301",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C15",
+        "C16",
+        "C24"
+      ],
+      "evidence": "Une pièce couronnée franchit un vide avant sa victime. Une pièce ordinaire colorée sur un bain quitte ensuite ce support.",
+      "proposal": "Attacher la portée au rang du mobile et l’attribut acquis à sa propre trajectoire, puis libérer le bain pour un autre.",
+      "rival": "Le rang serait transmis par la victime ou la couleur utile dépendrait d’une présence continue sur le bain.",
+      "test": "Remplacer la longue arrivée par une arrivée plus proche et avancer le dépôt colorant indépendant avant une capture latérale.",
+      "status": "narrow",
+      "assessment": "Le témoin indique que la couleur survit au départ. Un seul refus d’un saut court ne démontre pas la portée maximale.",
+      "principle": "Distinguer attribut durable du porteur, capacité de franchissement et condition locale d’acquisition d’un attribut."
+    },
+    {
+      "passages": "146-171,308-330,338-366",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "transport",
+      "coherences": [
+        "C06",
+        "C09",
+        "C21",
+        "C24"
+      ],
+      "evidence": "Une entrée éloignée de sa sortie permet au même mobile sélectionné de poursuivre la prise depuis sa position effective. Le voyageur peut aussi servir de victime.",
+      "proposal": "Calculer la position future depuis le partenaire après avoir libéré les occupations dues à la capture.",
+      "rival": "Cliquer le point d’arrivée serait équivalent à viser l’entrée, ou la sélection resterait sur le support d’entrée.",
+      "test": "Viser directement la sortie, intercaler un clic sur le voyageur arrivé puis permuter deux premières prises de branches distinctes.",
+      "status": "retain",
+      "assessment": "La sortie doit être traitée comme une nouvelle position physique qui change les futurs chemins et les droits de sélection.",
+      "principle": "Séparer la cible d’une commande de l’état résultant lors d’une transition indirecte et réutiliser le porteur depuis sa position effective."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          7,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Il reste deux pièces si la dernière prise de la première scène est omise."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          8,
+          [
+            49,
+            51
+          ],
+          [
+            35,
+            37
+          ],
+          [
+            49,
+            23
+          ],
+          [
+            28,
+            16
+          ],
+          [
+            14,
+            30
+          ],
+          [
+            28,
+            44
+          ],
+          [
+            35,
+            51
+          ],
+          [
+            21,
+            37
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "La branche de droite devrait pouvoir terminer ses deux prises avant le sacrifice de gauche."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          4,
+          1,
+          [
+            28,
+            30
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "La position occupée par la victime n’est pas un point d’atterrissage du saut long."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          5,
+          [
+            14,
+            44
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            28,
+            16
+          ],
+          [
+            42,
+            30
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "La première coloration peut précéder la préparation indépendante du côté opposé."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          4,
+          1,
+          [
+            14,
+            30
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Cliquer directement la sortie ne devrait pas déclencher la prise par l’entrée éloignée."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          5,
+          0,
+          [
+            14,
+            30
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Recliquer sur le voyageur à la sortie devrait le désélectionner avant sa capture suivante."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          4,
+          [
+            42,
+            16
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            28,
+            16
+          ],
+          [
+            14,
+            30
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "L’arrivée par le portail ne dépend pas de la première prise du côté gauche."
+    }
+  ],
+  "trialInference": "Avancer les captures indépendantes préserve les trois solutions essayées, dont celle à deux survivants. Viser directement la sortie au lieu de l’entrée et recliquer sur le voyageur à l’arrivée perturbent la suite. Ces résultats justifient de distinguer la position de commande, le lieu effectif et la sélection persistante."
+}

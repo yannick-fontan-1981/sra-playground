@@ -1,0 +1,181 @@
+{
+  "code": "CWSE",
+  "view": "Des caisses réagissent au déplacement d’un curseur et à l’orientation de son faisceau. Une même couleur peut désigner une liaison de mouvement ou le mode de réaction actif.",
+  "hidden": "Séparer la propagation d’une poussée par contacts, l’adhérence au curseur, le couplage des objets distants et la réponse à la lumière. Suivre les changements de mode pendant la réaction.",
+  "plan": "Anticiper la nouvelle exposition, puis les déplacements spontanés avant d’évaluer les cibles occupées. Tester une attente au lieu d’une commande bloquée quand seul le passage du temps semble utile.",
+  "transfer": "Une commande spatialement inefficace peut ouvrir l’intervalle pendant lequel une autre cause agit. Chercher une action témoin qui maintient toutes les conditions physiques utiles.",
+  "limit": "La même visée répétée peut être sans coût dynamique et laisser le temps immobile. Ne pas déduire d’un mouvement nul que le tour a avancé ou que le monde est figé.",
+  "reviews": [
+    {
+      "passages": "87-95,127-139,171-185,214-246,250-279",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "phase",
+      "coherences": [
+        "C09",
+        "C12",
+        "C13",
+        "C23"
+      ],
+      "evidence": "Une sous-scène remplace le transport par un changement de couleur. Dans la suivante une propulsion doit se poursuivre sous la même exposition.",
+      "proposal": "Distinguer les commandes qui changent la visée de celles qui la confirment et des attentes qui avancent la réaction.",
+      "rival": "Confirmer la visée serait équivalent à attendre un nouveau tour.",
+      "test": "Doubler la visée avant une autre orientation et remplacer la dernière attente par une confirmation identique.",
+      "status": "retain",
+      "assessment": "Une commande tolérée dans un plan peut être insuffisante pour accomplir un travail exigeant un vrai tour.",
+      "principle": "Identifier le déclencheur de l’horloge par substitution entre commandes dont l’effet spatial immédiat est identique."
+    },
+    {
+      "passages": "105-113,140-169,284-317,324-354,364-393",
+      "levels": [
+        3,
+        4,
+        5
+      ],
+      "law": "attachment",
+      "coherences": [
+        "C01",
+        "C07",
+        "C16",
+        "C24"
+      ],
+      "evidence": "La même caisse change d’appartenance lors de l’éclairage ou du contact. Une poussée peut mettre en relation deux objets avant l’intervention suivante.",
+      "proposal": "Calculer de nouveau les groupes après chaque changement de visée ou contact. Prévoir l’arrêt du piston si l’exposition cesse.",
+      "rival": "Le réseau serait invariant après le premier contact et tous les objets d’une couleur partageraient une seule contrainte fixe.",
+      "test": "Retirer la séparation initiale ou la durée d’exposition, puis répéter une visée déjà active sans laisser le piston avancer.",
+      "status": "narrow",
+      "assessment": "Ces tests distinguent le calendrier de commande de la géométrie des liaisons. Une reconstitution des groupes reste à confronter aux déplacements individuels.",
+      "principle": "Séparer le graphe des objets qui doivent bouger ensemble du graphe des contacts qui transmettent un mouvement."
+    },
+    {
+      "passages": "56-65,157-185,406-432,448-453",
+      "levels": [
+        6
+      ],
+      "law": "substitution",
+      "coherences": [
+        "C09",
+        "C12",
+        "C20",
+        "C28"
+      ],
+      "evidence": "Une marche terminale dirigée vers une chaîne bloquée laisse l’agent en place mais la dernière caisse évolue encore.",
+      "proposal": "Le mur permet un tour sans déplacement comme une attente explicite. La réponse de la caisse suffit si la visée est conservée.",
+      "rival": "La poussée locale aurait une influence directe indispensable sur la dernière caisse distante.",
+      "test": "Remplacer la marche finale par une attente, puis par une confirmation de la visée en cours.",
+      "status": "retain",
+      "assessment": "Le contraste doit porter sur la capacité de déclencher la phase de réaction tout en gardant le même faisceau.",
+      "principle": "Isoler l’effet d’un geste apparemment bloqué en lui substituant une attente puis une commande qui n’avance pas le temps."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          4,
+          0,
+          [
+            49,
+            55
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "La répétition de la visée active ne devrait pas empêcher le changement suivant."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          5,
+          1,
+          [
+            61,
+            55
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Confirmer l’orientation déjà active ne donne pas le tour requis pour la seconde propulsion."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans exposition sélective initiale la paire devrait demeurer liée pendant le passage critique."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            61,
+            55
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "La même visée confirmée ne devrait pas décaler la séquence des mouvements du piston."
+    },
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          2,
+          1,
+          [
+            61,
+            55
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "La confirmation ne remplace pas la période d’exposition avant extinction."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          117,
+          1,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Le tour d’attente devrait déclencher la dernière propulsion sans modifier la position du curseur."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          117,
+          1,
+          [
+            61,
+            55
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Répéter la direction allumée conserve la position mais ne laisse pas réagir la caisse."
+    }
+  ],
+  "trialInference": "La visée répétée n’empêche pas un travail futur mais ne tient pas lieu d’attente. À la toute dernière commande, remplacer la marche bloquée par une attente réussit et répéter l’orientation échoue. Il reste à déduire la même substitution sans trajectoire fournie et à la choisir en planification."
+}

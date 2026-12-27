@@ -1,0 +1,167 @@
+{
+  "code": "COLM",
+  "view": "Un groupe de trois pierres se déplace au-dessus de colonnes de formes variables. Sa couleur peut changer de rang avant que le groupe entier ne s’immobilise.",
+  "hidden": "Mémoriser la file de groupes visibles, leur ordre cyclique, les appuis stables et le crédit de suppressions. Une vague d’alignements chevauchants précède une nouvelle chute des survivants.",
+  "plan": "Explorer les réceptions atteignables par le groupe entier. Stabiliser chaque résultat avant de choisir le prochain appui et conserver les placements sans crédit qui serviront à des vagues futures.",
+  "transfer": "L’empreinte d’un mobile, l’ordre des propriétés qu’il porte et l’effet après pose obéissent à des transformations distinctes. Factoriser leurs calculs avant d’évaluer un plan en cascade.",
+  "limit": "Sans compter les disparitions par union et les réserves visibles, on peut prédire à tort une victoire ou écarter une pose qui crée un support utile plusieurs tours plus tard.",
+  "reviews": [
+    {
+      "passages": "34-46,69-86,125-144,146-162",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "match-pose",
+      "coherences": [
+        "C03",
+        "C11",
+        "C15",
+        "C26"
+      ],
+      "evidence": "Une même empreinte verticale expose trois ordres cycliques possibles. Un déplacement horizontal conserve les couleurs du groupe.",
+      "proposal": "Faire commuter permutation interne et déplacement tant que le contour reste à la même hauteur avant la chute.",
+      "rival": "Chaque permutation pourrait modifier la position accessible, ou seules deux positions seraient disponibles.",
+      "test": "Ajouter un cycle complet et échanger deux commandes adjacentes de translation et de permutation.",
+      "status": "retain",
+      "assessment": "La position de réception et le rang de la couleur utile constituent deux variables combinables sous réserve du passage.",
+      "principle": "Factoriser les commandes de pose et de déplacement quand leurs effets commutent avant l’engagement irréversible."
+    },
+    {
+      "passages": "75-110,164-183,184-203",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "footprint",
+      "coherences": [
+        "C04",
+        "C07",
+        "C09",
+        "C14"
+      ],
+      "evidence": "Plusieurs lignes se coupent, puis les survivants glissent avant que d’autres lignes puissent apparaître.",
+      "proposal": "Prévoir la suppression simultanée d’un ensemble de cellules et les cascades suivantes avant d’évaluer la nécessité du dernier groupe.",
+      "rival": "Le premier alignement ou le nombre brut de lignes compterait indépendamment des recouvrements.",
+      "test": "Interrompre le plan avant la dernière chute et modifier une seule orientation de la chaîne. Comparer aussi le nombre d’objets avant et après.",
+      "status": "narrow",
+      "assessment": "Ces interruptions testent le besoin de poursuivre. Seule une mesure des disparitions peut départager les méthodes de comptage.",
+      "principle": "Isoler le lot d’effets simultanés puis recalculer les relations sur les survivants avant de cumuler un crédit."
+    },
+    {
+      "passages": "204-223,225-255",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C05",
+        "C18",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Une chute sans crédit installe une couleur nécessaire à une diagonale ultérieure. Plusieurs colonnes contribuent à la dernière réaction.",
+      "proposal": "Préserver une suite de supports dont le bénéfice ne sera visible qu’après plusieurs suppressions.",
+      "rival": "Une chute qui n’enlève rien peut être rangée dans une autre colonne sans modifier le résultat.",
+      "test": "Déplacer d’une colonne une préparation sans gain puis lui substituer une séquence de même pose terminale.",
+      "status": "retain",
+      "assessment": "Un échec après déplacement doit être comparé à une modification équivalente qui préserve le support.",
+      "principle": "Tester la valeur différée d’un placement en perturbant sa fonction future à gain immédiat comparable."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Trois cycles doivent rétablir l’ordre initial du premier groupe sans modifier son contour."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Permuter l’ordre interne puis décaler ou décaler puis permuter doit donner le même groupe prêt à tomber."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          10,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le crédit cumulé avant la dernière chute devrait être insuffisant malgré les premières lignes."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          5,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une rotation manquante change la disposition après stabilisation et les lignes possibles ensuite."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          14,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La réception sans gain dans la colonne voisine ne devrait pas préparer la diagonale finale."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La première pose sans gain doit occuper le bord pour servir plusieurs vagues plus tard."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          3,
+          0,
+          4,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Un aller-retour avant la dernière translation laisse le support critique à la même place."
+    }
+  ],
+  "trialInference": "Un cycle complet ainsi qu’un échange entre rotation et translation réussissent. Décaler les deux préparations sans crédit de la fin de série fait perdre la suite. Au dernier niveau, le détour ramenant au support prévu fonctionne toujours. Cela isole un effet différé de la pose, sans certifier la loi de comptage des intersections."
+}

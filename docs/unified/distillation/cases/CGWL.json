@@ -1,0 +1,234 @@
+{
+  "code": "CGWL",
+  "view": "Un accompagnateur circule entre deux rives. Ses passagers peuvent rester déposés, être transportés ou être surveillés. La même commande de prise sert aussi au dépôt.",
+  "hidden": "Construire un graphe dirigé des menaces entre passagers libres et localiser les zones où le porteur peut à la fois calmer une menace, déposer un passager et reprendre le suivant.",
+  "plan": "Chercher une succession de poses de relève sûres. Autoriser le retour provisoire d’un passager déjà livré si cela ouvre une traversée impossible à vide. Vérifier chaque pas entre deux échanges.",
+  "transfer": "Un objet peut devoir être retiré de l’ensemble livré pour éviter un conflit entre deux autres obligations. Rechercher l’intersection des conditions du geste courant et du geste suivant.",
+  "limit": "Le transport réussi d’une paire ne démontre pas la symétrie ou la transitivité des menaces. La protection dépend à la fois du surveillant et de l’origine de la menace.",
+  "reviews": [
+    {
+      "passages": "56-62,80-101,110-129,131-152",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "transport",
+      "coherences": [
+        "C06",
+        "C09",
+        "C10",
+        "C28"
+      ],
+      "evidence": "Au premier trajet, la même commande encadre la traversée. Au deuxième la prise précède une préparation verticale vers le prochain service.",
+      "proposal": "Une prise modifie le statut de coexistence avant même la traversée. L’accompagnateur peut se déplacer librement une fois la charge isolée.",
+      "rival": "L’action ne ferait que marquer la cible et le passage sur l’autre rive suffirait à livrer.",
+      "test": "Omettre le dépôt puis effectuer un aller-retour local pendant le portage du deuxième trajet.",
+      "status": "retain",
+      "assessment": "Éprouver le portage dans une région dangereuse pour les passagers libres puis vérifier le retour à l’état déposé.",
+      "principle": "Tester si la prise soustrait un objet aux interactions locales avant de modéliser son déplacement."
+    },
+    {
+      "passages": "64-91,157-179,183-203",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C07",
+        "C13",
+        "C15",
+        "C24"
+      ],
+      "evidence": "La menace concerne une paire ordonnée. Le troisième problème laisse peu de latitude au départ tandis que deux autres voisins peuvent rester ensemble.",
+      "proposal": "Protéger l’émetteur d’une menace active puis supprimer cette menace par la prise. N’imposer aucune surveillance aux paires encore sans conflit observé.",
+      "rival": "Tous les passagers doivent toujours rester proches de leur gardien, indépendamment de leur identité.",
+      "test": "Introduire une excursion avant la prise dans deux arrangements de passagers différents.",
+      "status": "narrow",
+      "assessment": "Une différence de résultat justifie une protection conditionnée par la paire ou la distance, à dissocier sur d’autres scènes.",
+      "principle": "Établir les incompatibilités sur les relations entre rôles avant d’étendre une interdiction à toute cohabitation."
+    },
+    {
+      "passages": "98-103,209-236,243-275",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C05",
+        "C18",
+        "C21",
+        "C27"
+      ],
+      "evidence": "Une livraison est suivie d’une reprise immédiate. La traversée inverse diminue alors le nombre de passagers livrés.",
+      "proposal": "Reprendre le passager intermédiaire avant de sortir de la zone de protection et le ramener afin de rendre disponible le troisième.",
+      "rival": "Les deux pressions successives seraient un doublon ou pourraient attendre le premier mouvement de retour.",
+      "test": "Décaler la reprise d’un pas, omettre la reprise et déplacer le retour à vide dans un contexte où il est sûr.",
+      "status": "retain",
+      "assessment": "L’effet utile d’un retour dépend de la menace rétablie à la libération et de la prise rendue possible sur la rive suivante.",
+      "principle": "Accepter une diminution temporaire d’un indicateur quand elle crée une continuation vérifiable autrement inaccessible."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          10,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La simple présence à destination avec le passager porté ne devrait pas suffire."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          6,
+          0,
+          1,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Le premier passager est soustrait au conflit durant le portage et revient à la même hauteur."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          0,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "S’éloigner avant la prise expose la paire lorsque la protection sort de portée."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          0,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le même éloignement initial devrait être toléré en présence de la paire sûre."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          11,
+          2,
+          2,
+          5
+        ]
+      ],
+      "predict": false,
+      "why": "Décaler la reprise d’un pas après le dépôt risque de quitter la portée d’apaisement."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          19,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le retour sans reprendre le passager précédemment livré expose la paire demeurée libre."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          20,
+          0,
+          2,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le même aller-retour d’un pas devient sûr après la prise du partenaire menacé."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          0,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Traverser seul devrait provoquer le retour au départ par conflit et permettre le même trajet ensuite."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          0,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Traverser seul sans provoquer de conflit laisse le porteur sur l’autre rive et perturbe la suite."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          11,
+          4,
+          2,
+          2,
+          2,
+          5
+        ]
+      ],
+      "predict": false,
+      "why": "Une reprise après trois pas risque à la fois de laisser le danger actif et de manquer la prise."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          11,
+          0,
+          2,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Une brève excursion qui revient avant la prise peut conserver les conditions du relais."
+    }
+  ],
+  "trialInference": "Trois pas verticaux puis le retour passent pour les deux paires. Le franchissement immédiat ramène au premier écran dans la troisième scène et dérègle le trajet de la quatrième. Dans la cinquième, une prise décalée d’un pas réussit et rejoint le témoin dès la douzième action. Trois pas entraînent un retour au premier écran. La portée utile sur cette copie est donc à réestimer."
+}

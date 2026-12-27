@@ -1,0 +1,162 @@
+{
+  "code": "CASC",
+  "view": "Un ensemble de pièces orientées relaie une impulsion. Plusieurs curseurs modifiables empilent des fonctions différentes sur le support visible et peuvent se transmettre le contrôle.",
+  "hidden": "Suivre la sélection, les fronts actifs, les directions d’arrivée à chaque jonction et les branches déjà consommées. Une arrivée suspendue diffère d’un signal qui n’a jamais atteint la case.",
+  "plan": "Séparer préparation spatiale et progression de la rafale. Simuler les fronts simultanément jusqu’au prochain point de commande. Recommencer dès qu’un passage indispensable est consommé dans le mauvais sens.",
+  "transfer": "Dans un réseau à usage limité, bloquer un événement indésirable maintenant peut protéger un événement utile plus tard. Examiner si un outil spécial peut reproduire une coïncidence difficile à réaliser.",
+  "limit": "Une reprise peut conserver le savoir acquis sur les dates sans conserver l’état du réseau. Ne pas compter toutes les directions comme autant de changements de position.",
+  "reviews": [
+    {
+      "passages": "53-83,156-170,178-198",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C05",
+        "C10",
+        "C24",
+        "C27"
+      ],
+      "evidence": "Un départ libéré propage une branche concurrente. Des pressions dans la direction d’un autre curseur changent le mobile qui répond ensuite.",
+      "proposal": "Faire porter l’interception sur l’amont en utilisant les contacts comme changements de contrôle.",
+      "rival": "Il suffirait d’écarter le curseur initial ou de pousser le voisin d’une case.",
+      "test": "Écourter le placement d’une case et ajouter séparément un aller-retour du premier mobile avant les contacts.",
+      "status": "retain",
+      "assessment": "Distinguer l’objet commandé de l’objet qui doit rester posté et vérifier l’action suivante sur le nouveau porteur.",
+      "principle": "Identifier le destinataire de chaque commande avant de prédire la disponibilité d’une ressource locale."
+    },
+    {
+      "passages": "78-106,208-228,236-252,259-276",
+      "levels": [
+        3,
+        4,
+        5
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C07",
+        "C09",
+        "C16",
+        "C28"
+      ],
+      "evidence": "Le même outil sert de relais sur un intervalle et de distributeur sur un croisement qui aurait reçu une seule incidence.",
+      "proposal": "Conditionner la fonction à la relation entre support et flux attendus. Conserver deux incidences naturelles lorsqu’elles suffisent ensemble.",
+      "rival": "L’outil émettrait de lui-même, quelle que soit sa position exacte sur la branche.",
+      "test": "Retirer le dernier placement sur le vide ou sur la jonction et conserver la cadence des impulsions.",
+      "status": "narrow",
+      "assessment": "Le manque de relais ne justifie pas de bloquer les deux arrivées d’une jonction voisine qui doit s’ouvrir spontanément.",
+      "principle": "Tester un instrument sur des supports distincts avant de lui attribuer un effet indépendant de son contexte."
+    },
+    {
+      "passages": "111-122,284-316",
+      "levels": [
+        6
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C12",
+        "C17",
+        "C21",
+        "C27"
+      ],
+      "evidence": "Une première rafale laisse une réaction active mais condamne une sortie. Le témoin restaure la situation puis installe une protection différente.",
+      "proposal": "Traiter la première tentative comme une expérience dont on peut compiler le résultat en préparation directe.",
+      "rival": "Le premier essai débloquerait une condition cachée ou la restauration serait dispensable après le mauvais embranchement.",
+      "test": "Enlever toute la première tentative avec sa restauration, puis enlever uniquement la restauration.",
+      "status": "retain",
+      "assessment": "Le succès du préfixe raccourci et l’échec sans remise en état distingueraient une information acquise d’une précondition physique.",
+      "principle": "Réutiliser ce qu’une erreur révèle en réexécutant le plan corrigé depuis un état contrôlé sans exiger la répétition de l’erreur."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une case de moins laisse la première branche occuper la jonction avant la transmission utile."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          0,
+          1,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Un aller-retour sans déclenchement devrait rendre le premier mobile à son point de départ."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          20,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans placement du relais la réaction ne devrait pas pouvoir traverser la dernière lacune."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          17,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le double apport au croisement ne remplit pas à lui seul le trou vers la seconde destination."
+    },
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          15,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans le dernier pas sur le distributeur il manque une seconde arrivée pour la ramification."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          42
+        ]
+      ],
+      "predict": true,
+      "why": "Le trajet corrigé devrait être exécutable directement une fois le danger mémorisé."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          42,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La seule suppression de la remise en état laisse le passage prématurément utilisé."
+    }
+  ],
+  "trialInference": "Le sixième niveau réussit en 37 actions sans le préfixe d’enquête de 42 gestes. Garder ce préfixe en enlevant seulement le redémarrage échoue. L’examen initial peut ainsi être utile à l’apprentissage sans faire partie de la solution, contrairement aux placements de protection ou de relais retirés dans les autres essais."
+}
