@@ -57,7 +57,7 @@ export function configuration(policy){
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
   return {controls:checkpoint.controls&&!cut.includes('controls'),
-    noJointTasks:cut.includes('jointtasks'),noFlow:cut.includes('flow'),noNetwork:cut.includes('network'),noSignalRecall:cut.includes('signalrecall'),noSignalAgreement:cut.includes('signalagreement'),
+    noDiscriminants:cut.includes('discriminants'),noJointTasks:cut.includes('jointtasks'),noFlow:cut.includes('flow'),noNetwork:cut.includes('network'),noSignalRecall:cut.includes('signalrecall'),noSignalAgreement:cut.includes('signalagreement'),
     noControlMemory:cut.includes('controlmemory'),noRolesAtControls:cut.includes('controlrank'),
     glyphs:checkpoint.glyphs&&!cut.includes('glyphs'),
     noPrefixes:cut.includes('prefixes'),noRecallTask:cut.includes('antecedents'),noLetterTransfer:cut.includes('lettertransfer'),noFormTransfer:cut.includes('formtransfer'),strictRecall:cut.includes('glyphorbit'),holdPrefixes:cut.includes('interruption'),
@@ -270,6 +270,8 @@ export class Reasoner{
       this.pending=p;
       return {host:p.host,source:ref,strategy:'reconsider',restoration:{reason:p.experimental??p.rationale,question:p.question,expected:p.before.hash}};
     };
+    const change=this.courses?.symbols?.recovery(b,this.history.at(-1));
+    if(change&&!this.options.noRecovery)return returnTo({...change,ref});
     const back=this.transactions?.returnTo(b,this.initial,o);
     // A newly inferred local rule may apply only after a reset. Keep
     // testing a still affordable trajectory with verified effects before
@@ -467,7 +469,7 @@ export class Reasoner{
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
       const restored=exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(',');
       if(p.proof?.relation==='access'&&!restored)this.access?.unreliable.add(p.host);
-      this.courses?.revoke(restored&&p.reuseWords);
+      this.courses?.revoke(restored&&p.reuseWords,restored&&p.restoreSight);
       this.inferences?.restore(restored);
       this.pursuit?.reset();
       this.accord?.restore();

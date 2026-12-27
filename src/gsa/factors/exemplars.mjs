@@ -4,6 +4,8 @@
 // the probe. Submission requires the actual sample at decision time.
 import {framed} from './ribbons.mjs';
 import {by,midpoint,contains,key} from './scene.mjs';
+import {comparisons} from './counterparts.mjs';
+import {controls,indexEffect} from './index-actions.mjs';
 import {meters} from './glyphs.mjs';
 
 const crop=(rows,[x,y,r,b])=>rows.slice(y,b+1).map(row=>row.slice(x,r+1));
@@ -107,34 +109,71 @@ export class Exemplar{
     const {hits}=occurrences(s.rows,box,sample);
     const common={support,box,terminal:false};
     const proof={law:'exemplar',box,exemplar,measured:this.observed,seen:this.maps?.[0]?.slots.size};
-    if(hits.length===1)return {...common,remaining:1,terminal:true,
-      command:{d:6,p:midpoint(hits[0])},proof:{...proof,to:hits[0],mode:'match'},
+    const projected=this.index;
+    let read;
+    if(projected){
+      proof.identity=projected;
+      proof.original=this.open;
+      const row=this.maps[0];
+      const i=row.marks.findIndex(p=>key(p)===key(outlier(s.rows,row.marks)??[]));
+      if(i>=0){
+        const panel=controls(s,this.model,row.marks);
+        proof.controls={buttons:panel.buttons,index:i,choices:menu.filter(d=>d<6).map(d=>
+          ({d,prediction:indexEffect(this.model,row,panel,i,{d})}))};
+        read=command=>indexEffect(this.model,row,panel,i,command);
+      }
+    }
+    if(hits.length===1){
+      // A proposed address is a pointer to evidence, not the evidence.
+      // Always reread the selected display and its measured reference.
+      const known=this.maps?.[0];
+      const focus=known&&outlier(s.rows,known.marks);
+      const stored=focus&&known.slots.get(key(focus));
+      if(stored&&projected&&!agrees(s.rows,box,stored.display)){
+        this.maps=[];this.index=undefined;
+        return;
+      }
+      return {...common,remaining:1,terminal:true,
+      command:{d:6,p:midpoint(hits[0])},proof:{...proof,to:hits[0],mode:'match',prediction:read?.({d:6,p:midpoint(hits[0])})},
       learn:()=>{this.stopped=true}};
+    }
     if(!this.tested&&menu.includes(5)){
+      const cover=this.options.relative!==false&&!this.options.noDiscriminants;
       return {...common,remaining:2,predicate:'persistentSample',
-        rival:'the reference itself is replaced by the observation',command:{d:5},proof:{...proof,mode:'observe'},
-        test:n=>agrees(n.rows,exemplar,sample),
+        rival:'the reference itself is replaced by the observation',command:{d:5},proof:{...proof,mode:'observe',
+          ...cover&&{prediction:{event:'preview',restores:true}}},
+        test:n=>agrees(n.rows,exemplar,sample)&&(!cover||agrees(n.rows,box,crop(s.rows,box))),
         learn:(n,credit,ref,ok,film)=>{
           this.tested=true;
           if(!ok){this.stopped=true;return}
           this.observed=ref;
           this.maps=correspondences(this.options.noFilmEvidence?[]:film??[],this.model);
+          if(this.options.relative!==false&&!this.options.noDiscriminants&&this.maps.length){
+            const row=this.maps[0];
+            this.index=comparisons(this.model,row.slots.values());
+            const start=outlier(s.rows,row.marks);
+            const restored=String(start)===String(outlier(n.rows,row.marks))&&
+              agrees(n.rows,box,crop(s.rows,box));
+            this.open={start,restored,observed:row.slots.size,total:row.marks.length};
+          }
         }};
     }
     const row=this.maps?.[0],marks=row?.marks??axes[0];
     const selected=outlier(s.rows,marks);
     if(selected)this.examined.add(key(selected));
-    const found=row&&[...row.slots.values()].find(a=>a.hits.length===1&&!this.examined.has(key(a.p)));
+    const unique=projected?.coordinates.length===1?projected.coordinates[0]:undefined;
+    const found=row&&[...row.slots.values()].find(a=>a.hits.length===1&&
+      (!unique||unique[0]===a.i)&&!this.examined.has(key(a.p)));
     const p=found?.p??marks.find(p=>!this.examined.has(key(p)));
     if(!p)return;
     return {...common,remaining:2,predicate:'indexedRecall',
       rival:'the marker only reports the picture or a new picture replaces it',command:{d:6,p},proof:{...proof,mode:'recall',
-        from:selected,to:p,witness:found?.i,expected:found?.hits[0]},
+        from:selected,to:p,witness:found?.i,expected:found?.hits[0],prediction:read?.({d:6,p})},
       test:n=>String(outlier(n.rows,marks))===key(p)&&agrees(n.rows,exemplar,sample)&&
         (!found||agrees(n.rows,box,found.display)),
       learn:(n,credit,ref,ok)=>{
         this.examined.add(key(p));
-        if(!ok)this.maps=[];
+        if(!ok){this.maps=[];this.index=undefined}
       }};
   }
 }

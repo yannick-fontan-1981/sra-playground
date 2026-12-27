@@ -1,0 +1,147 @@
+{
+  "code": "REWI",
+  "source": "b43b46f6b030889351ac0365c9dfc33dcae53db7204996eaa94d002ac7849e91",
+  "review": "retrospective",
+  "opening": "Un petit cadre contient un extrait coloré ressemblant à une partie du grand cadre. Une bande de repères ordonnés porte un signe distinct. Deux commandes en miroir et une commande encadrée suggèrent un changement d’image. Rien ne prouve encore qu’une marque est actionnable ou qu’une ressemblance suffit.",
+  "proposal": "Chercher une égalité entre l’extrait et une région du champ. Si elle manque, tenter une observation qui conserve la référence, mémoriser les couples entre marque et image, puis tester le pouvoir causal d’une marque. L’extrait peut inclure du contexte. Conserver chaque position du fond et de l’objet quand on change d’image.",
+  "rival": "La bande pourrait être un compteur passif. La lecture pourrait avancer sans retour, remplacer la requête ou tourner en boucle même au pas manuel. L’identité pourrait reposer sur une couleur, une silhouette, un inventaire de pixels ou sur le meilleur exemplaire sans obligation de le remettre à l’écran.",
+  "world": "Distinguer la requête, le champ visible, la suite ordonnée d’états, le foyer actuel, les commandes et la mémoire datée des états déjà vus. Une adresse de mémoire n’est valide que pour la requête en cours. Une occurrence est définie par le moment, la fenêtre et son contenu ordonné. Le film peut apporter de l’information sans changement final de foyer.",
+  "simulation": "Pour chaque adresse observée, déplacer une fenêtre de la taille de l’extrait sur toute la scène et compter ses différences position par position. Enregistrer les rivales les plus proches et les détails indispensables. Comparer le coût d’un déplacement borné, de la lecture cyclique et de la sélection directe. Vérifier le foyer, la scène restaurée et la requête avant de désigner l’intérieur d’une correspondance unique. Un refus peut laisser le même écran après une animation.",
+  "test": "À partir de chaque foyer, exercer tous les points du champ, des contrôles, du décor et des indicateurs, ainsi que les commandes sans point. Chercher les prédictions qui séparent les rivales. Soumettre le centre de la fenêtre fausse la plus proche hors de la zone acceptée, puis redonner la décision au modèle. Comparer l’acquisition avec et sans les images de passage.",
+  "revision": "Six lectures ramènent à la vue de départ et couvrent soixante images distinctement adressées par niveau et position. Une seule égalité exacte par disposition parmi 104 940 fenêtres cumulées. Le pas manuel s’arrête aux bornes. La désignation directe restitue la vue. La teinte la plus abondante du fragment peut appartenir à l’objet. Pour analyser la silhouette, estimer le fond dans l’ensemble des scènes. L’égalité stricte reste indépendante de cette estimation.",
+  "principle": "Distinguer acquérir une preuve, retrouver l’état qui la rend utilisable et intervenir. Soumettre les invariances possibles à des contre-exemples explicites. Un détail apparemment périphérique devient indispensable dès qu’il sépare deux occurrences par ailleurs identiques. La réponse finale dépend de l’état courant et du contexte de la demande.",
+  "transfer": "Réutiliser cette distinction pour des panneaux paginés, des points de vue sélectionnables ou une suite d’états observée pendant un geste. Une jauge passive, deux contenus différents à la même adresse ou une cible qui change après chaque lecture doivent empêcher la réutilisation directe. Comparer avec le rappel de formes sous rotation où l’égalité brute est trop stricte.",
+  "limit": "La stabilité vaut sur les retours testés. La présence de toutes les marques ne prouve pas que le monde se réduit aux images observées. La comparaison des films intermédiaires porte sur un représentant de chaque groupe de résultats et de durées. La lecture seule n’établit pas la nécessité d’un ordre d’observation. Les différents paramètres aléatoires essayés n’ont produit aucune nouvelle campagne.",
+  "recovery": "Après un refus, attendre le retour de l’état de décision et contrôler la référence, la vue et la sélection. Si la scène est intacte, une sélection ou une soumission correcte suffit. Si une adresse est contredite, suspendre son usage et réexaminer la bande. Ne vider la mémoire de la tentative qu’en cas de rupture avérée de contexte.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C07",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "exemplars",
+    "counterparts",
+    "index-actions",
+    "symbols-in-use",
+    "courses"
+  ],
+  "oracle": {
+    "file": "REWI/REWI_description_raisonnement.md",
+    "sha256": "eb57f4251d61da1ee1e44c04393db8147b5b366be9f7199b1c8793f74c1ebd75",
+    "lines": [
+      [
+        39,
+        49
+      ],
+      [
+        63,
+        75
+      ],
+      [
+        137,
+        171
+      ],
+      [
+        198,
+        205
+      ],
+      [
+        242,
+        251
+      ],
+      [
+        289,
+        297
+      ],
+      [
+        335,
+        343
+      ],
+      [
+        380,
+        389
+      ],
+      [
+        424,
+        432
+      ],
+      [
+        468,
+        477
+      ],
+      [
+        511,
+        519
+      ],
+      [
+        903,
+        909
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "L’oracle propose de dissocier observation, indexation, sélection effective et preuve de correspondance, d’inclure le contexte extérieur à la figure et d’opposer lecture cyclique à navigation bornée. Les dimensions, sélections et positions sont reconstruites par le pilote dans les images publiques. L’index et les coordonnées de la solution décrite ne lui sont pas transmis."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Le champ actuel ne contient pas la requête exacte. Cinq marques et trois commandes apparaissent en dehors des cadres.",
+      "experiment": "Observer le déplacement du repère pendant la lecture, puis désigner directement l’adresse où se trouve la correspondance et contrôler l’ensemble du champ.",
+      "implication": "La lecture est informative malgré le retour à l’affichage de départ. Deux pas et une sélection directe ne coûtent pas le même nombre de commandes."
+    },
+    {
+      "level": 2,
+      "step": 2,
+      "situation": "La position cherchée est éloignée de quatre pas et les sujets ont plusieurs détails en commun.",
+      "experiment": "Opposer le rappel direct à un défilement, vérifier la position de l’indicateur et l’égalité de la scène, puis tester un sosie.",
+      "implication": "La marque est aussi un contrôle. Retenir la couleur de l’objet et la dernière position visitée ne détermine pas la bonne action."
+    },
+    {
+      "level": 3,
+      "step": 2,
+      "situation": "La teinte dominante de la requête diffère du fond dominant dans les vues. Deux rivales très proches échangent les couleurs de deux positions.",
+      "experiment": "Estimer le fond sur les vues. Comparer la silhouette et l’inventaire des couleurs, puis la place de chaque marque.",
+      "implication": "Onze fausses fenêtres échappent aux deux premiers critères combinés. La comparaison spatiale ordonnée les élimine."
+    },
+    {
+      "level": 4,
+      "step": 3,
+      "situation": "Onze vues montrent des objets aux mêmes formes avec de petites variations. Sept fenêtres fausses diffèrent de deux positions seulement.",
+      "experiment": "Mettre en concurrence une sélection par ressemblance maximale et une recherche d’égalité. Recontrôler le cadre après sélection.",
+      "implication": "L’extrait désigne une seule région exacte. Les six fausses fenêtres qui conservent simultanément la silhouette et les quantités de couleurs interdisent de s’arrêter à ces deux critères."
+    },
+    {
+      "level": 5,
+      "step": 3,
+      "situation": "La requête déborde du corps de la figure. Une marque se situe sur la ligne du haut.",
+      "experiment": "Masquer mentalement cette position et compter les fenêtres redevenues possibles, puis en soumettre une fausse et relire le champ.",
+      "implication": "Supprimer ce seul détail rend deux autres fenêtres compatibles. Le contexte fait partie de la demande."
+    },
+    {
+      "level": 6,
+      "step": 3,
+      "situation": "Dans quinze vues, cinq fenêtres rivales ne diffèrent de la cible que par une même position de bord. L’une appartient au bon instant.",
+      "experiment": "Vérifier séparément le temps et le lieu. À la bonne adresse, comparer le centre de la rivale et celui de la région exacte avant d’attribuer le crédit.",
+      "implication": "Être à la bonne date ne suffit pas. La dernière décision exige encore la localisation dans la scène et la préservation du détail de bord."
+    }
+  ]
+}

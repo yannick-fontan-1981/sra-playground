@@ -1,0 +1,149 @@
+{
+  "code": "MEMO",
+  "source": "66084b99e8b109b1639c54b77a203b61c659ed0ed093e16a2e21ca275f4cad4d",
+  "review": "retrospective",
+  "opening": "Une figure isolée occupe le champ. Une bordure l’entoure et deux suites de marques sont séparées de la zone centrale. L’unique action de jeu est un pointage. Le premier choix peut apprendre ce que désignent les indicateurs.",
+  "proposal": "Traiter les occurrences comme des objets distincts. Après un clic accepté, comparer chacune des nouvelles figures au contenu de la scène immédiatement antérieure. Maintenir en concurrence le rappel de la choisie, celui des autres et celui de toute la scène. Séparer le démarrage sur un singleton des rappels suivants.",
+  "rival": "Il pourrait suffire de garder la position, la couleur, le dernier objet choisi, tous les objets vus, la seule forme orientée ou une silhouette sans échelle. Un contour pourrait marquer un obstacle. Une erreur pourrait annuler le dernier coût en revenant à la scène précédente.",
+  "world": "Les scènes ordonnées portent des ensembles d’occurrences avec formes, couleurs, échelles, positions, occurrences choisies et marques de progression. Après une avancée, l’objet sélectionné cesse d’être la seule référence plausible. Lorsqu’un objet disparaît sa description peut rester utile. La progression et la réserve sont deux grandeurs indépendantes. Un objet peut masquer une partie d’un indicateur.",
+  "simulation": "Lire le nombre de positions acquises et relier la scène à son antécédent. Distinguer identité en couleur, forme orientée et rotations après réduction exacte des blocs uniformes. Chercher une occurrence actuelle justifiée et des différences observables avec les concurrentes. Simuler séparément absence de réponse, avancée et recul payé. En cas de retour, retrouver le bon antécédent et exclure le choix réfuté dans ce contexte.",
+  "test": "Confronter toutes les hypothèses aux déplacements et aux désignations initiales avant la disparition des contours. Mesurer chaque point de chaque écran en partant du trajet public. Proposer des portées carrées, en losange et radiales, les régler sur le premier singleton et conserver les centres ambigus. Forcer chaque autre figure puis éprouver l’annulation et la suite jusqu’au crédit. Retirer la mémoire de forme et les invariances.",
+  "revision": "Sur les 54 rappels, l’identité en couleur en distingue 27, la forme sous translation 45 et la rotation autorisée 54. Rappeler uniquement la dernière choisie n’en justifie que six. Sur ces écrans, toute la scène antérieure et les seuls objets épargnés avec exception du singleton donnent exactement les mêmes candidats. L’agent conserve les deux explications. Les 150 choix concurrents font reculer et leurs 150 reprises ont abouti.",
+  "principle": "Une identité dépend de ce qui doit rester invariant et de l’antécédent pertinent. Distinguer plusieurs occurrences semblables, les relier à des expériences datées et retenir les explications qui survivent aux changements de contexte. Un retour visuel peut coûter une ressource. Vérifier chaque dimension de l’état restauré avant de reprendre.",
+  "transfer": "Chercher un même élément dans un nouveau contexte, suivre des pièces après réarrangement ou reconnaître un objet changeant d’échelle. Demander une épreuve où figurent à la fois le dernier choix et un élément précédemment laissé de côté pour départager les hypothèses encore liées. Une identité par silhouette peut être fausse lorsque la couleur ou l’orientation est constitutive de l’objet recherché.",
+  "limit": "Les 60 écrans n’isolent pas la règle d’exclusion du dernier choix. Des motifs distincts peuvent avoir la même apparence. La cartographie des zones actives est une contre-épreuve calibrée hors ligne. Sur cinq formes dont une dimension est incomplète, les centres plausibles divergent pour 90 points. Le pilote choisit des intérieurs sans connaître le rayon exact. La prochaine scène inédite n’est pas prédite pixel par pixel.",
+  "recovery": "Un choix erroné peut rétablir la scène précédente tout en débitant la réserve. Si une autre compétence a testé un objet et qu’un recul est vu, retenir l’occurrence refusée, demander une annulation vérifiable et relire le nouveau choix. Restaurer l’antécédent correspondant au compteur, préserver les distinctions utiles et éviter de réessayer le même objet. En cas de rupture de l’historique, reconstruire à partir du début.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C07",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "glyphs",
+    "figures",
+    "symbols-in-use",
+    "counterparts",
+    "courses",
+    "quantity"
+  ],
+  "oracle": {
+    "file": "MEMO/MEMO_description_raisonnement.md",
+    "sha256": "86f46c10ca6c8c133a2ab6385902ab20b4a1e0dc5ee7afec557293d251030633",
+    "lines": [
+      [
+        24,
+        32
+      ],
+      [
+        52,
+        71
+      ],
+      [
+        83,
+        104
+      ],
+      [
+        108,
+        141
+      ],
+      [
+        166,
+        174
+      ],
+      [
+        193,
+        201
+      ],
+      [
+        220,
+        228
+      ],
+      [
+        247,
+        255
+      ],
+      [
+        274,
+        282
+      ],
+      [
+        301,
+        309
+      ],
+      [
+        329,
+        340
+      ],
+      [
+        370,
+        397
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "Le texte propose le rappel des occurrences non choisies avec exception de démarrage, les identités sous transformations et la distinction entre retour d’écran et remboursement. Ces hypothèses sont mises en concurrence. Le répertoire privé d’objets et les noms des figures ne sont pas des entrées du pilote."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 7,
+      "situation": "Après six choix signalés, trois figures sont visibles et le contour a disparu.",
+      "experiment": "Comparer la prédiction tirée de la scène immédiatement précédente à celle tirée de toutes les scènes plus anciennes. Examiner aussi l’effet d’un clic sur chaque concurrente.",
+      "implication": "La mémoire la plus ancienne conduit ici à un mauvais choix. La correspondance immédiate suffit. Une autre figure fait perdre un cran et coûte une unité."
+    },
+    {
+      "level": 2,
+      "step": 5,
+      "situation": "Le tutoriel a disparu. Le nombre d’occurrences passe de trois à quatre.",
+      "experiment": "Réutiliser la relation de rappel sans recopier la position. Comparer le choix établi avec chaque autre figure et l’historique plus ancien.",
+      "implication": "Le déplacement et l’ajout d’une possibilité ne changent pas le rôle de l’antécédent. La mémoire du démarrage est nécessaire au pilote actuel pour continuer sans contour."
+    },
+    {
+      "level": 3,
+      "step": 6,
+      "situation": "Les figures partagent une même couleur. Les trois autres possibilités participent toutes à l’ambiguïté de teinte.",
+      "experiment": "Comparer d’abord la teinte puis la disposition des pixels. Essayer séparément les trois concurrentes.",
+      "implication": "La teinte commune ne distingue rien. Le masque orienté retrouve une seule occurrence et les trois autres choix font reculer."
+    },
+    {
+      "level": 4,
+      "step": 3,
+      "situation": "Une figure revient après un changement de teinte et de direction.",
+      "experiment": "Comparer la forme orientée aux quarts de tour. Éprouver le choix que suggère la seule couleur.",
+      "implication": "La couleur indique une mauvaise occurrence. L’égalité après rotation permet de reconnaître la bonne. Le changement de repère ne prescrit pas de tourner l’objet dans le monde."
+    },
+    {
+      "level": 5,
+      "step": 2,
+      "situation": "Le premier objet, agrandi, réapparaît plus petit parmi deux figures.",
+      "experiment": "Vérifier les blocs uniformes, comparer les formes après réduction et mesurer les deux zones cliquables au lieu de réutiliser leur taille antérieure.",
+      "implication": "La première réapparition conserve l’organisation des cellules malgré un rapport d’échelle de deux. Le rayon d’action change avec la représentation."
+    },
+    {
+      "level": 6,
+      "step": 10,
+      "situation": "Sept figures coexistent. Une grande silhouette mord sur la bande de progression.",
+      "experiment": "Garder l’intégralité de la silhouette et mesurer la progression sur les parties encore visibles. Distinguer la dernière correspondance des six autres puis vérifier le crédit.",
+      "implication": "Le compteur et les figures se superposent. Le contexte immédiat et la séparation des couches permettent le dernier choix malgré cinq figures partageant une teinte avec la scène précédente."
+    }
+  ]
+}

@@ -4,7 +4,9 @@
 import {meters,figuresOn} from './glyphs.mjs';
 import {phrases,advance,completed,assignments,finish} from './prefixes.mjs';
 import {compare,predict,checkProgress,inverse} from './joint-tasks.mjs';
-import {move} from './scene.mjs';
+import {alternatives} from './counterparts.mjs';
+import {externalScale} from './quantity.mjs';
+import {move,contains} from './scene.mjs';
 import {examples,Exemplar} from './exemplars.mjs';
 
 const same=(x,y)=>String(x)===String(y);
@@ -55,7 +57,7 @@ export class Symbols{
     this.boundary();
   }
   boundary(){
-    this.active=undefined;this.past=[];this.streak=0;this.last=undefined;
+    this.active=undefined;this.past=[];this.rejected=new Set();this.rewind=undefined;this.streak=0;this.last=undefined;
     if(this.options.noLetterTransfer){this.bindings.clear();this.failed.clear();this.interference=undefined}
     if(this.options.noFormTransfer){this.beliefs.clear();this.recognized=undefined}
   }
@@ -85,43 +87,89 @@ export class Symbols{
     if(this.active===undefined)this.active=this.open(s,menu)??null;
     if(!this.active)return;
     const q=this.active instanceof Exemplar?this.active.propose(s,menu):
-      this.active.lines?this.ordered(s,menu,left,counter):this.recognize(s,menu);
+      this.active.lines?this.ordered(s,menu,left,counter):this.recognize(s,menu,counter);
     if(!q||q.remaining>left)return;
     q.proof.previous=this.last;
     return q;
   }
-  recognize(s,menu){
+  recognize(s,menu,counter){
     if(!menu.includes(6))return;
     const {scale}=this.active;
     const at=progress(s,scale),past=this.past[at-1];
     const {items,emphasis}=figuresOn(s,scale.area);
     if(!items.length||at===scale.order.length)return;
     const {votes,comparisons}=recall(past,items,this.beliefs,this.options.strictRecall);
-    const ordered=[...votes].sort((a,b)=>b[1]-a[1]);
-    const singled=emphasis.length===1?emphasis[0]:items.length===1?items[0]:undefined;
-    const target=singled??(ordered.length&&ordered[0][1]!==ordered[1]?.[1]?ordered[0][0]:undefined);
-    if(!target)return;
+    const discriminate=this.options.relative!==false&&!this.options.noDiscriminants;
+    const label=t=>[at,t.identity,t.bbox].join('/');
+    const usable=t=>!this.rejected.has(label(t));
+    const open=items.filter(usable);
+    const ordered=[...votes].filter(([t])=>usable(t)).sort((a,b)=>b[1]-a[1]);
+    const singled=emphasis.length===1&&usable(emphasis[0])?emphasis[0]:open.length===1?open[0]:undefined;
     const success=at+1,remaining=scale.order.length-at;
+    const meter=discriminate&&!this.options.noCounterLimit?
+      externalScale(counter,s,[...scale.area,...items.map(t=>t.bbox)]):undefined;
+    const choice=singled??(ordered.length&&ordered[0][1]!==ordered[1]?.[1]?ordered[0][0]:undefined);
+    // An unresolved tie licenses a paid experiment only with enough
+    // evidence of slack for the attempt and its possible reversal.
+    const target=choice??(meter&&meter.remaining>=remaining+2?ordered[0]?.[0]:undefined);
+    if(!target)return;
+    const evidence=discriminate&&alternatives(items,target,comparisons);
     const test=n=>progress(n,scale)===success;
+    // A repeated shape can be a different occurrence. Keep the actual
+    // predecessor and its selection status as separate evidence.
+    const sources=past?.items.flatMap(t=>t.orbit===target.orbit?[{
+      at:t.bbox,selected:t===past.chosen,color:t.ink===target.ink,oriented:t.form===target.form,
+      scale:[t.scale,target.scale]}]:[]);
     const proof={law:'antecedent',start:at,to:success,places:scale.order.length,
+      ...discriminate&&{identity:evidence,sources,experiment:!choice,target:items.indexOf(target),
+        alternatives:{miss:at,reversal:Math.max(0,at-1),accepted:success},
+        ...meter&&{allowance:{remaining:meter.remaining,capacity:meter.capacity,after:meter.remaining-1}}},
       displayed:items.length,marked:emphasis.length,transferred:at===0?this.recognized:undefined,
       from:past?.ref,evidence:comparisons.filter(q=>q.matching.includes(target)).map(q=>[q.key,q.matching.length,q.prior?.ref])};
-    return {command:{d:6,p:target.p},remaining,terminal:remaining===1,
+    const task={command:{d:6,p:target.p},remaining,terminal:remaining===1,
       box:target.bbox,support:items.length+scale.order.length,proof,test,
-      learn:(n,credit,ref,ok)=>{
+      // Observe a different experiment by another proposer. Assign the
+      // consequence only when one displayed occurrence contains the hit.
+      share:discriminate?(command,n,credit,ref)=>{
+        if(command.d!==6||!command.p)return;
+        const hits=items.filter(t=>contains(t.bbox,command.p));
+        if(hits.length!==1)return;
+        const ok=credit?task.terminal:!!n&&!task.terminal&&test(n);
+        task.learn(n,credit,ref,ok,undefined,hits[0]);
+        this.last=ref;this.streak=ok?this.streak+1:0;
+        return {occurrence:hits[0].bbox,advanced:ok,...task.identity};
+      }:undefined,
+      learn:(n,credit,ref,ok,film,hit=target)=>{
+        const observed=!credit&&n?progress(n,scale):undefined;
+        const amount=meter&&!credit&&n?meter.read(n):undefined;
+        if(discriminate)task.identity={observed,amount,credit,
+          expected:ok,cost:amount!=null?amount===meter.remaining-1:undefined};
         if(!ok){
-          if(n)this.past.length=Math.min(this.past.length,progress(n,scale));
+          if(discriminate&&observed<at){
+            this.rejected.add(label(hit));
+            this.rewind={ref,past:this.past.slice(),at,observed,remaining,target:hit.bbox};
+          }
+          if(observed!=null)this.past.length=Math.min(this.past.length,observed);
           return;
         }
         for(const {matching,key} of comparisons){
           const b=this.beliefs.get(key)??{for:0,against:0};
-          if(matching.includes(target))b.for+=1/matching.length;
+          if(matching.includes(hit))b.for+=1/matching.length;
           else b.against++;
           b.ref=ref;this.beliefs.set(key,b);
         }
-        this.past[at]={chosen:target,items,ref};
+        this.past[at]={chosen:hit,items,ref};
         if(credit)this.recognized=ref;
       }};
+    return task;
+  }
+  recovery(b,previous){
+    const t=this.rewind;
+    this.rewind=undefined;
+    if(!t||!previous||!b.canUndo||b.left<=t.remaining||t.ref!==b.o.observation_ref)return;
+    return {host:'undo',before:previous,restoreSight:t.past,
+      rationale:'an occurrence was rejected and an earlier display with alternatives is recoverable',
+      question:{before:t.at,after:t.observed,rejected:t.target}};
   }
   ordered(s,menu,left,counter){
     const {lines,words,alphabet}=this.active;

@@ -40,9 +40,15 @@ export class Courses{
   progressing(left){
     return this.symbols?.streak>0||this.pool?.some(p=>p.confirmed>0&&p.steps.length>0&&p.steps.length<=left);
   }
-  revoke(preserve=false){
+  revoke(preserve=false,remember){
     const active=preserve&&this.symbols?.active;
-    this.pool=[];this.offers=[];this.symbols?.boundary();
+    this.pool=[];this.offers=[];
+    if(remember&&this.symbols?.active?.scale){
+      this.symbols.past=remember;
+      this.symbols.streak=0;
+      return;
+    }
+    this.symbols?.boundary();
     if(active?.lines)this.symbols.active=active;
   }
   offer(s,menu,left,plans,counter){
@@ -115,6 +121,8 @@ export class Courses{
     for(const offer of this.offers){
       const p=offer.course,step=p.steps[0],selected=p===plan.course;
       if(!matches(step.command,c)){
+        const shared=p.live?.share?.(c,n,credit,ref);
+        if(shared)readings.push({law:theory(p),selected:false,ref,shared});
         // A failed probe on the wrong row leaves the competing
         // interpretation open if its proposed inputs are unchanged.
         if(p.trial&&n&&!credit&&plan.course?.trial&&
@@ -133,7 +141,8 @@ export class Courses{
       const law=theory(p);
       if(p.live){
         const confirmed=this.symbols.observe(p.live,n,credit,ref,film);
-        readings.push({law,selected,done:p.live.terminal,confirmed,ref,...p.live.result&&{joint:p.live.result}});
+        readings.push({law,selected,done:p.live.terminal,confirmed,ref,...p.live.result&&{joint:p.live.result},
+          ...p.live.identity&&{identity:p.live.identity}});
         continue;
       }
       const done=p.steps.length===1&&!p.net;
