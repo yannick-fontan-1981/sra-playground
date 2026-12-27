@@ -3,7 +3,15 @@
 import {key,at} from './scene.mjs';
 import {latticeBases} from './lattice.mjs';
 const centre=t=>[t.x+Math.floor(t.a/2),t.y+Math.floor(t.b/2)];
-export function* phases(s){
+// The historical census fixes a single half-open pixel convention.
+// For a live address, use the neighbouring phase to resolve the two
+// central pixels of an even-sized inset independently on both axes.
+function centres(t,symmetric){
+  const p=centre(t);
+  if(!symmetric||t.a%2)return [p];
+  return [p,at(p,[-1,0]),at(p,[0,-1]),at(p,[-1,-1])];
+}
+export function* phases(s,{symmetric=false}={}){
   const square=t=>t.a===t.b&&t.a>=2;
   for(const population of s.kinds.values()){
     const t=population[0];
@@ -18,8 +26,9 @@ export function* phases(s){
     const pitch=first.basis[0][0],grid=new Map();
     for(const u of s.objects){
       if(!square(u)||u.a>pitch||2*u.a<pitch||u.color===t.color)continue;
-      const p=centre(u);
-      if(first.locate(p)||!first.locate(at(p,[pitch,0])))continue;
+      const possible=centres(u,symmetric).filter(p=>!first.locate(p)&&first.locate(at(p,[pitch,0])));
+      if(possible.length!==1)continue;
+      const [p]=possible;
       let adjacent=0;
       for(const v of [[pitch,0],[0,pitch],[-pitch,0],[0,-pitch]]){
         const q=first.locate(at(p,v));

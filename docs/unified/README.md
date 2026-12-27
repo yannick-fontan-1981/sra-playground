@@ -8264,3 +8264,26 @@ Le retrait de toutes les trames rectangulaires confond des effets possibles sur 
 Sur les [33 préfixes](evidence/U199g-graduates.json.gz), les 33 clics proches de même teinte produisent exactement la même observation que le geste initial. Les 33 substitutions de l’autre côté d’une frontière de teinte donnent toutes un effet différent. Répéter le geste précédent donne le même résultat dans 5 des 23 cas testables. Cela soutient le choix d’une région de contact. On ne peut pas en déduire que deux régions éloignées de même teinte sont interchangeables. Le banc paie 295 gestes, dont 77 annulations, six reprises et 90 gestes de reconstitution. Les 89 alternatives sont rétrospectives et ne participent pas aux décisions du pilote.
 
 Les 41 dossiers possèdent ensemble 8 900 décisions et 19 288 alternatives du banc, avec une décision sans variante. Les expériences portent sur la réutilisation locale et la résistance à certaines transformations. La causalité du transfert entre univers relève du panel avec retrait des connaissances. `node scripts/unified/graduate-register.mjs` vérifie les inscriptions et `node scripts/unified/graduate-extensions.mjs` recalcule les comparaisons archivées.
+
+## U201a et U201b · Éprouver une adresse sur le plateau
+
+La [carte commune](../../src/gsa/factors/lattice-chart.mjs) associe à chaque adresse deux générateurs, des voisins et des rayons bornés par leur support. Elle distingue la maille intacte du lieu supposé par prolongement. Un trait isolé n’étend pas le domaine. Le [lecteur de directions](../../src/gsa/factors/lattice-controls.mjs) teste un écart entre des commandes homologues par rapport aux axes déjà calculés. Ni la lecture des commandes ni celle d’une parité ne sont nécessaires pour identifier les axes d’ISOS.
+
+Le premier test en miroir a fait perdre sept emplacements sur le premier damier. L’intérieur d’une case peut occuper un nombre pair de pixels sur un pas impair. On résout maintenant cette ambiguïté en confrontant les centres possibles à l’autre parité. Les 17 tests de réseaux passent, dont les six ouvertures de chaque jeu dans les huit orientations. Le recensement historique conserve sa convention pour rester reproductible.
+
+**STCK.** Les dimensions inférées sont 25, 25, 49, 30, 36 et 42 emplacements possibles. La marque mobile se retrouve sur les 52 observations précédant un geste du témoin. À partir des cinq ouvertures où ce mobile n’a encore aucune instruction, le [banc](../../scripts/unified/lattice-witness.mjs) essaie séparément chacune des commandes offertes, puis déclenche son exécution. L’édition seule laisse le mobile en place.
+
+| Essai | Observation |
+|---|---|
+| Quatre directions sur cinq niveaux | 20 essais |
+| Destination située sur le support | 18 déplacements observés sur 18 |
+| Destination extérieure | 2 blocages sur 2 |
+| Destination atteinte et conservée en fin de tour | 12 |
+| Destination atteinte puis retour au point initial | 6 |
+| Autres commandes | 8 positions finales inchangées sur 8 |
+
+Les [28 interventions](evidence/U201b-wire.json) comptent 197 gestes dont 28 reprises. La trajectoire visible est conservée dans l’ordre avec l’empreinte du film. Une simple comparaison entre le début et la fin sous-estimerait les mouvements. Le seul retour ne dit pas pourquoi l’acteur est revenu.
+
+**DAME.** Les 64 décisions du témoin touchent le centre d’une case de la même parité sur chacun des six damiers. Parmi les [192 variantes de clic](evidence/U201b-parity.json), le décalage d’un pixel dans la case choisie reproduit 64 fois sur 64 le même état public, crédits compris. Une case voisine de l’autre parité ne modifie jamais le plateau sur les 64 essais. Un autre voisin de la bonne parité le modifie 37 fois sans jamais reproduire le résultat initial. Ces comparaisons utilisent 634 gestes dont 186 annulations et 192 gestes de reconstitution. Les états obtenus après restauration sont contrôlés. Une contrainte de parité ne suffit pas à choisir la bonne prise.
+
+Les deux témoins sont des démonstrations HID antérieures totalement rejouées depuis le premier niveau. Le banc reproduit leurs 116 images avant action et reconstruit les variantes par les actions publiques. Aucune réussite du pilote commun ne résulte de ces deux démonstrations. Vérifier avec `node scripts/unified/lattice-witness.mjs --check wire` et `node scripts/unified/lattice-witness.mjs --check parity`.
