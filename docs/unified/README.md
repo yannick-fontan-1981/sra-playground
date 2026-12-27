@@ -8599,3 +8599,9 @@ Ces deux campagnes conservent les dix présentations de chaque réussite native 
 | [U194t](evidence/U194t-transforms.json.gz) | 57 | 424 | 570/570 | 3 820/3 820 | 106 200 | 276 |
 
 Le nombre de niveaux transformés est calculé sur les titres terminés et non sur les 931 niveaux du panel natif. La différence de 60 niveaux entre les deux campagnes correspond aux dix présentations du titre ajouté. Il s’agit de RSWP. Les transformations couvrent les symétries du carré, la permutation ou le décalage des valeurs de palette et une combinaison. Le mode `shift` décale les couleurs. Il ne translate pas la position du plateau. L’alignement spatial sur la position de départ est étudié séparément dans U206.
+
+## U207 · Comment décider qu’un jeu est affecté ?
+
+Le [registre par univers](../../scripts/unified/lattice-atlas.mjs) distingue le score, le coût, le premier geste différent et les observations géométriques. Le résultat principal utilise une seule paire à version fixe dans U206s, du retrait conjoint aux six voies disponibles. Les autres comparaisons mesurent la contribution conditionnelle d’une ou plusieurs voies. Elles ne sont pas sommées. Le champ `match` vérifie que les deux parcours partagés entre U203p et U206s ont les mêmes gestes physiques, nombres de gestes et scores. Un écart entre révisions resterait affiché.
+
+Les [tests](../../tests/unified/lattice-atlas.test.mjs) couvrent notamment les gains partiels, les pertes, la variation de coût à score égal, les chemins de même longueur et les solutions de remplacement. La présence d’un motif, la vérification locale d’un pas et un effet sur la résolution sont trois résultats distincts.
