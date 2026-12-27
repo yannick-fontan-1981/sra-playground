@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 export const board=(rows,film,i)=>({rows,film,left:10-i,o:{frame_hash:hash(rows),observation_ref:'r'+i}});
-function run(create,first,s){
+export function run(create,first,s){
   const game=create(),steps=[];
   let b=board(game.frame,null,0);
   const start=game.position(),claims=[];

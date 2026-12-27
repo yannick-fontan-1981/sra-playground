@@ -1,8 +1,10 @@
 # GSA — Modélisation explicite et métacognition
 
-[Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction)
+[Mémoire et transfert entre univers, M17 à M24](transfer.md) · [Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction)
 
-Le test prospectif passe de 86 à 96 positions correctes sur 112 départs, avec trois erreurs supplémentaires. Après analyse et correction, 99 positions sont correctes sur ces mêmes données. Les résultats portent sur la localisation et la prédiction, avec 28 jeux et quatre directions de départ.
+**M22.** Sur le niveau 7, le transfert entre les groupes SS et HD avec adaptation porte les localisations correctes de 110 à 112 sur 112 à nombre de gestes égal. Le rappel exact seul provoque une erreur sur HDL2. Les [contrôles réduits dans le moteur](transfer.md#m21-à-m23--transférer-entre-groupes) isolent les gains dans les deux sens. Ces modes sont expérimentaux.
+
+Le test prospectif M15 passe de 86 à 96 positions correctes sur 112 départs, avec trois erreurs supplémentaires. Après analyse et correction, 99 positions sont correctes sur ces mêmes données. Les résultats portent sur la localisation et la prédiction, avec 28 jeux et quatre directions de départ.
 
 ## M01 — Audit et protocole avant mesure
 
@@ -235,11 +237,11 @@ Les erreurs initiales sur SS05 et HDLE, direction 4, persistent. Les onze absten
 
 [Contrôleur M16](M16-controller.json). Les deux configurations ont été vérifiées dans le contrôleur sur les trois reprises de rôle de HDL2 et les trois expériences de surface de SS15 et HDLE, avec une proposition frontier constante par départ et les quatre flèches publiques. Les registres exhaustifs concernent les modules expérimentaux. Aucun parcours complet ni gain de niveau n’est revendiqué. Le mode de référence reste inchangé. La branche GSA parallèle a été vérifiée jusqu’à U208h, e72b99b. Les fichiers de raccordement utilisés ici n’y ont pas changé depuis la base 084465e. Aucune fusion de la branche HID ni de la branche GSA parallèle.
 
-### Portée et reproduction
+### Portée et reproduction de M01 à M16
 
-Les moteurs de jeu et les positions privées sont confinés aux scripts de mesure. Le raisonneur exploite les images, les commandes disponibles et émises, les budgets, les références d’observations et les frontières. Les bibliothèques d’opérations sont conçues, les modèles ajustés et testés sont locaux à l’épisode. Les journaux contiennent les conditions examinées, les hypothèses et leurs conséquences. La production autonome de nouveaux opérateurs, la mémorisation à long terme et le transfert entre familles ne sont pas démontrés. Les niveaux 6 à 8 restent disponibles pour de futurs contrôles.
+Les moteurs de jeu et les positions privées sont confinés aux scripts de mesure. Le raisonneur exploite les images, les commandes disponibles et émises, les budgets, les références d’observations et les frontières. Les bibliothèques d’opérations sont conçues, les modèles ajustés et testés sont locaux à l’épisode. Les journaux contiennent les conditions examinées, les hypothèses et leurs conséquences. La production autonome de nouveaux opérateurs, la mémorisation à long terme et le transfert entre familles ne sont pas démontrés. Les cycles [M17 à M24](transfer.md) utilisent ensuite les niveaux 6 et 7 et préservent le niveau 8.
 
-Depuis la racine, avec Node 24, dans l’ordre suivant. La suite de 26 tests inclut les contrôles de retrait, de budget, d’interruption, de changement d’échelle, de film absent et de révision. L’ordre des registres M09 à M16 compte pour les comparaisons entre versions.
+Depuis la racine, avec Node 24, dans l’ordre suivant. La suite initiale de 26 tests inclut les contrôles de retrait, de budget, d’interruption, de changement d’échelle, de film absent et de révision. L’ordre des registres M09 à M16 compte pour les comparaisons entre versions.
 
 ~~~sh
 node --test tests/meta/*.test.mjs
