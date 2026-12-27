@@ -162,6 +162,7 @@ export class Relative{
     this.menu=menu;
     this.marks=this.options.noFragments?[]:fragments(g);
     if(this.options.noRegionFrames)g.noRegionFrames=true;
+    if(this.options.noCoverOrder)g.noCoverOrder=true;
     if(this.options.noOriented)g.twoSided=true;
     if(this.options.noSingleImage)g.allowOverlap=true;
     this.scene=g;g.areas=this.areas;g.simultaneous=this.simultaneous;

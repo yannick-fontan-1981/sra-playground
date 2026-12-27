@@ -327,6 +327,14 @@ export function* orders(ops){
     yield [a,rev(a),b,rev(b)].map(d=>ops[d-1]).concat(ops.slice(4));
   }
 }
+export function transverse(ops){
+  const first=ops.slice(0,4);
+  if(first.length!==4||new Set(first.map(t=>t.command)).size!==4||
+    first.some(t=>t.command<1||t.command>4))return;
+  const axis=first[0].command<=2;
+  return first.filter(t=>(t.command<=2)!==axis)
+    .concat(first.filter(t=>(t.command<=2)===axis),ops.slice(4));
+}
 // Recover an intrinsic frame from two independent displacements when
 // a tied beam failed. The first axis distinguishes the active participant
 // from the team. The second distinguishes the team from its destinations.
@@ -415,6 +423,20 @@ export function route(g,s,rules,left,{limit=50000,avoid,order,regional=true,fact
   if(regional&&!divide&&result.cut&&!result.paths.length&&s.agents.length>1&&g.water.some(Boolean)){
     const late=across();
     if(late)return late;
+  }
+  // A bounded beam can discard every useful detour when one axis wins
+  // all early ties. Give the perpendicular axis the same final width.
+  // Keep the failed interventions at the root and every physical cost.
+  if(!g.noCoverOrder&&result.cut&&!result.paths.length&&!explore.length&&
+      s.agents.length>1&&g.conditions.some(c=>c.linked.length)&&
+      (s.mirrors.length||rules.some(t=>t.permute))){
+    const frame=transverse(ops);
+    if(frame){
+      const {vector,key}=coverage(g),first=frame.filter(t=>!avoid?.has(t.command));
+      const alternate=layerSearch(s,t=>t===s?first:frame,goal.holds,identify,key,vector,left,Math.min(limit,58000),560);
+      expanded+=alternate.expanded;
+      if(alternate.path)return {expanded,path:alternate.path,via:'transverse',frame:frame.slice(0,4).map(t=>t.command)};
+    }
   }
   return {expanded,cut:result.cut,path:result.paths[0]?.path};
 }

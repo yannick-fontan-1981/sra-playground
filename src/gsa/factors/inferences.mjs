@@ -15,6 +15,8 @@ import {validRelations} from './relativity.mjs';
 import {References,validReferences} from './referents.mjs';
 import {OrderedExchange} from './ordered-exchange.mjs';
 import {Diagnosis} from './diagnosis.mjs';
+import {Calibration} from './calibration.mjs';
+import {Contributions} from './superposition.mjs';
 import {Occupation} from './occupation.mjs';
 
 const array=(a,n)=>Array.isArray(a)&&a.length>0&&a.length<=n;
@@ -47,6 +49,8 @@ export class Inferences{
     if(options.syntax)this.sequences=new Sequences(this.lessons);
     this.probes=[];
     if(options.indication){
+      if(!options.noContributions)this.probes.push(new Contributions());
+      if(!options.noCalibration)this.probes.push(new Calibration());
       this.reference=new References(this.lessons);
       if(!options.noDiagnosis)this.probes.push(new Diagnosis(this.reference));
       if(!options.noAssignmentOrder)this.probes.push(new OrderedExchange(this.reference,this.lessons));
