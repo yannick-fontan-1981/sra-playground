@@ -7583,3 +7583,17 @@ Le banc cache ensuite toutes les bandes possibles de une à trois colonnes. Une 
 Le lecteur attend dans les 1 675 autres cas. Après ces observations ciblées, les 2 376 contributions ponctuelles et récurrentes correspondent aux contributions sur image complète. Les hauteurs finales correspondent aux mesures dans les films. Le banc de laboratoire peut révéler un pixel caché sur demande. Cette facilité expérimentale est absente du jeu et du pilote autonome. Les masques appliqués aux mêmes écrans donnent des données corrélées. Recalculer avec `node scripts/unified/glyph-masks.mjs --check REGN`.
 
 **Qualification annoncée.** Le [banc en partie réelle](../../scripts/unified/glyph-campaign.mjs) doit donner au pilote les seules images stables. Comparer les quatre combinaisons des deux mécanismes de découpage, sur affichage intact, après huit gestes et dès le premier écran. Effectuer dix transformations supplémentaires avec les signes accolés dès le départ. Mesurer également les sept autres moments de transition entre ces présentations. L’[adaptateur de test](../../scripts/unified/glyph-compact.mjs) permute les colonnes vides sans ajouter d’encre. Le rejeu recalcule la vue reçue et contrôle séparément les prévisions dans les animations. Ces parties restent distinctes du panel natif.
+
+## U181c · La décomposition a-t-elle une conséquence sur les décisions de REGN ?
+
+Les [29 parcours conservés](evidence/U181c-strips.json.gz) du commit `a1e9799d7` comportent 1 086 gestes. Le pilote reçoit uniquement les images stabilisées. Le rejeu natif contrôle les actions, les images réellement présentées et les variations des jauges dans les animations soustraites au pilote. Les [résultats par condition](evidence/U181c-outcomes.json) donnent 245,83 s de calcul processeur, 26 parties gagnées et 593 prévisions contrôlables toutes exactes. Les configurations sans prévision ne reçoivent aucun crédit de prédiction.
+
+| Début de la jonction des signes | Sans segmentation | Dictionnaire seul | Unité induite seule | Ensemble |
+|---|---:|---:|---:|---:|
+| Première image | 5/6 en 116 | 5/6 en 116 | 6/6 en 27 | 6/6 en 27 |
+| Après huit gestes | 5/6 en 115 | 6/6 en 27 | 6/6 en 35 | 6/6 en 27 |
+| Jamais | 6/6 en 27 | 6/6 en 27 | 6/6 en 27 | 6/6 en 27 |
+
+La réapparition d’une partie du stock suffit à induire la largeur d’une unité quand les signes se touchent dès le départ. Après huit gestes les deux mécanismes se substituent en partie l’un à l’autre. Leur interaction vaut −1 niveau et +80 gestes dans cette condition. Sur la présentation ordinaire, aucun gain de résolution n’est imputable au découpage. L’effet porte sur la robustesse à une écriture nouvelle.
+
+Le pilote complet termine **20 parties sur 20**, en 569 gestes avec 452 prévisions justes. Les dix transformations avec jonction immédiate aboutissent toutes en 27 gestes, six reproduisent la même suite physique. En changeant la présentation après un à sept gestes, les coûts respectifs sont de 29, 29, 32, 31, 31, 31 et 35 gestes. Ces variantes sont corrélées et ne constituent pas de nouveaux univers. Recalculer la synthèse avec `node scripts/unified/glyph-campaign.mjs --check` ou le rejeu entier avec `--replay`.
