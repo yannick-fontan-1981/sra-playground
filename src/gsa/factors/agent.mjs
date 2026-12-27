@@ -62,7 +62,7 @@ export function configuration(policy){
     noDirectContest:cut.includes('directcontest'),noOriented:cut.includes('oriented'),
     noSingleImage:cut.includes('singleimage'),noFragments:cut.includes('fragments'),
     noLayerPrediction:cut.includes('layerprediction'),noChains:cut.includes('obligations'),
-    noRegionFrames:cut.includes('framecontest'),
+    noRegionFrames:cut.includes('framecontest'),noRecoveryContest:cut.includes('recoverycontest'),noSustain:cut.includes('sustain'),noRecompose:cut.includes('recompose'),
     noDiscriminants:cut.includes('discriminants'),noJointTasks:cut.includes('jointtasks'),noFlow:cut.includes('flow'),noNetwork:cut.includes('network'),noSignalRecall:cut.includes('signalrecall'),noSignalAgreement:cut.includes('signalagreement'),
     noControlMemory:cut.includes('controlmemory'),noRolesAtControls:cut.includes('controlrank'),
     glyphs:checkpoint.glyphs&&!cut.includes('glyphs'),
@@ -292,10 +292,15 @@ export class Reasoner{
     if(control)return returnTo(control);
     const isolate=this.options.repair&&repairControl(e,b);
     if(isolate)return returnTo(isolate);
+    let continuation;
     if(!this.options.noRecovery){
-      const retry=this.inferences?.recovery(b,this.initial,this.history.at(-1))??
-        e.companion?.recovery(b,this.initial,this.history.at(-1));
+      const prior=this.history.at(-1);
+      const retry=this.inferences?.recovery(b,this.initial,prior);
       if(retry)return returnTo({...retry,ref});
+      const alternative=e.companion?.recovery(b,this.initial,prior);
+      if(alternative?.host==='undo'&&o.state!=='GAME_OVER')
+        continuation=this.inferences?.continuation(menu,left,prior,alternative.question);
+      if(alternative&&!continuation)return returnTo({...alternative,ref});
     }
     if(this.recover&&!this.options.noRecovery&&left>1){
       const host=this.history.length&&b.canUndo?'undo':b.canReset?'reset':undefined;
@@ -447,7 +452,7 @@ export class Reasoner{
     const weighted=this.predictor.question(prior.b,prior.focus,true);
     const field=this.options.regular&&c.d===6?inspectField(e,s,menu,c.p,remaining):undefined;
     const inventory=forecastInventory(e,s,c);
-    const question={...plan.inference&&{inference:plan.inference},...plan.access&&{access:plan.access},...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={...continuation&&{continuation},...plan.inference&&{inference:plan.inference},...plan.access&&{access:plan.access},...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};

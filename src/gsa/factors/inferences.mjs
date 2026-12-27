@@ -51,6 +51,18 @@ export class Inferences{
     this.sequences?.boundary();
     for(const study of this.probes)study.boundary();
     this.count=0;
+    this.verified=undefined;
+  }
+  // Only a recently tested trajectory can challenge another skill's
+  // suggestion to undo. A stale proposal or a partial path is insufficient.
+  continuation(menu,left,previous,trial){
+    const seen=this.verified;
+    if(!seen||!previous||seen.ref!==previous.ref||trial?.ref!==seen.ref||
+       this.options.noRecoveryContest||!trial.commands?.length)return;
+    const estimate=seen.study.continuation?.(menu);
+    if(!estimate?.complete||!(estimate.cost>0&&estimate.cost<=left&&estimate.cost<=1+trial.commands.length))return;
+    return {law:seen.law,source:seen.ref,remaining:estimate.cost,next:estimate.next,
+      insteadOf:'undo',restorationCost:1+trial.commands.length};
   }
   recovery(b,initial,previous){
     for(const study of this.probes){
@@ -121,12 +133,17 @@ export class Inferences{
     const binding=trial?.proof.law==='binding';
     const edited=this.sequences?.observe(p.s,n,p.c,credit,binding,p.ref);
     let result;
+    this.verified=undefined;
     for(const study of this.probes){
       const chosen=p.plan.study===study;
       const change=study.observe(p.s.raw??p.s,n?.raw??n,p.c,credit,chosen?trial:undefined,film);
       if(chosen)result=change;
     }
-    if(p.plan.study)return result;
+    if(p.plan.study){
+      if(!credit&&result?.ok&&trial?.future&&trial.proof.phase==='projection'&&!trial.terminal)
+        this.verified={ref:p.ref,study:p.plan.study,law:trial.proof.law};
+      return result;
+    }
     if(binding)return edited;
     if(!trial)return;
     const feedback=this.occupation.observe(trial,n,credit);

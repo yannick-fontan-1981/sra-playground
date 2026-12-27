@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {configure,indexWorld,closed,transition,ray} from '../../src/gsa/factors/processes.mjs';
+import {configure,wins,indexWorld,closed,transition,ray} from '../../src/gsa/factors/processes.mjs';
 import {orders,anchoredOrder} from '../../src/gsa/factors/routes.mjs';
 import {configuration} from '../../src/gsa/factors/agent.mjs';
 import {fragments,overlay,evaluateFragments} from '../../src/gsa/factors/occluded-links.mjs';
-import {dependencies} from '../../src/gsa/factors/obligations.mjs';
+import {dependencies,throughOpenGate,recompose} from '../../src/gsa/factors/obligations.mjs';
+
+import {Relative} from '../../src/gsa/factors/relational-motion.mjs';
+import {Inferences} from '../../src/gsa/factors/inferences.mjs';
 
 function domain(w,h,base,conditions,reflectors,wet=[]){
  const axis=[[0,0],[0,-1],[0,1],[-1,0],[1,0]];
@@ -112,4 +115,81 @@ test('the actor and destination axes follow rotations and abstain when they are 
  assert.deepEqual(frame([28,19],[9,16]),[3,4,2,1,5,-2]);
  assert.equal(frame([0,32],[10,11]),undefined);
  assert.equal(frame([3,38],[9,11]),undefined);
+});
+
+function nested(w=11,mirror=false){
+ const p=(x,y)=>y*w+(mirror?w-1-x:x);
+ const wet=Array.from({length:6},(_,y)=>[p(4,y),p(8,y)]).flat();
+ const input=p(1,4),gate=p(9,3);
+ const base={agents:[input,p(2,1)],crates:[p(3,4),p(7,4)],bridges:[p(4,1),p(4,2),p(8,0)],mirrors:[]};
+ const g=domain(w,6,base,[{plates:[input],linked:[{i:gate,open:true}]}],[],wet);
+ g.sites=[p(10,2),p(10,4)];
+ for(let y=0;y<6;y++)if(y!==3)g.wall[p(9,y)]=true;
+ const rules=[{permute:true},{area:2}];
+ return {g,rules,gate,input};
+}
+test('a temporary opening merits a substitute before carrying support across two separated regions',()=>{
+ for(const [w,r]of [[11,false],[13,true]]){
+   const {g,rules,input}=nested(w,r);
+   const search=(budget,models=rules)=>recompose(throughOpenGate,g,g.base,models,budget,[1,2,3,4,6],
+     new Set(),{expanded:0},true);
+   const path=search(40);
+   assert(path&&path.path.length<=40);
+   assert.deepEqual(path.chain.parts.map(q=>q.label),['secure','transfer','join','arrive']);
+   let state=g.base;
+   for(const {edge,command}of path.path){
+     state=transition(g,state,command,rules);
+     assert.deepEqual(state,edge.state);
+     assert(state.crates.includes(input));
+     assert(!closed(state,g.gates[0]));
+   }
+   assert(wins(g,state));
+   assert(!search(1));
+   assert(!search(40,[{},rules[1]]));
+   assert(g.base.agents.includes(input));
+   g.conditions[0].op='any';
+   assert(!search(40));
+ }
+});
+
+test('recovery may be deferred only by a fresh complete and affordable alternative',()=>{
+ const {g}=nested();
+ const lessons=new Inferences([],{});
+ const study=new Relative([]);
+ const step=(command,agents)=>({command,edge:{state:{agents}}});
+ study.scene=g;
+ study.path=[step(-2,[5,6]),step(4,g.sites)];
+ const earlier={ref:'earlier'},request={...earlier,commands:[1,2,3]};
+ lessons.verified={ref:'earlier',study,law:'motion'};
+ const ask=(left=4,menu=[4,6])=>lessons.continuation(menu,left,earlier,request);
+ assert.deepEqual(ask(),{law:'motion',source:'earlier',remaining:2,next:-2,insteadOf:'undo',restorationCost:4});
+ assert(!ask(1));
+ assert(!ask(4,[4]));
+ study.path.at(-1).edge.state.agents=[0,1];
+ assert(!ask());
+ study.path.at(-1).edge.state.agents=g.sites;
+ earlier.ref='later';
+ assert(!ask());
+ earlier.ref='earlier';
+ lessons.restore();
+ assert(!ask());
+});
+test('a second frame must preserve the original menu, exhausted budget and excluded commands',()=>{
+ const {g,rules}=nested();
+ const omit=new Set([3]);
+ let calls=0;
+ const solve=(world,s,model,left,menu,avoid,cost)=>{
+   assert.equal(world,g);
+   assert.equal(avoid,omit);
+   assert.equal(left,19);
+   assert.deepEqual(menu.slice().sort(),[1,2,3,4,6]);
+   calls++;
+   cost.expanded+=2;
+   if(menu[0]===4)return {path:[]};
+ };
+ const ask=enabled=>recompose(solve,g,g.base,rules,19,[1,2,3,4,6],omit,{expanded:0},enabled);
+ assert(!ask(false));
+ assert.equal(calls,1);
+ assert.equal(ask(true).frame[0],4);
+ assert.equal(calls,3);
 });

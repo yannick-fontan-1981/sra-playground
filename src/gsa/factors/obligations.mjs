@@ -1,3 +1,4 @@
+import {orders} from './routes.mjs';
 // Regress an obligatory conjunction into testable intermediate effects.
 // An optimistic cut proposes goals. Each stage contributes real simulated
 // transitions to a single itinerary, under the original move budget.
@@ -160,5 +161,68 @@ export function conjunctions(g,s,rules,left,menu,avoid,cost){
    const path=conjoint(g,s,rules,left,menu,avoid,cost,group)||
       detach(g,s,rules,left,menu,avoid,cost,group);
    if(path)return path;
+ }
+}
+// An already open crossing can depend on one of the departing actors.
+// Try a substitute on the support, then transfer an actor and carry
+// material for *both* crossings. The last step must reach actual goals.
+export function throughOpenGate(g,s,rules,left,menu,avoid,cost){
+ const driver=rules.findIndex(t=>t.area);
+ const shift=rules.findIndex(t=>t.permute);
+ if(driver<0||shift<0||driver===shift||s.agents.length!==g.sites.length||!g.sites.length)return;
+ const zone=topology(g,true);
+ const start=zone[s.agents[shift]],target=zone[g.sites[0]];
+ if(start<0||target<0||start===target||!g.sites.every(i=>zone[i]===target)||
+    s.agents.some(i=>zone[i]!==start))return;
+ for(const {plates,linked,op}of g.conditions){
+   if(op!=='all'||!plates.includes(s.agents[shift])||!plates.every(i=>held(s,i)||i===s.agents[shift]))continue;
+   const jump=linked.filter(t=>!t.reversed&&!closed(s,t)&&zone[t.i]===target)
+     .flatMap(t=>g.step.slice(1).map(v=>v[t.i]).filter(i=>g.water[i]&&!s.bridges.includes(i)));
+   if(!jump.length)continue;
+   const free=t=>t.bridges.concat(t.crates.filter(i=>!plates.includes(i)));
+   // One possible support for the approach, another for the gap on
+   // the goal side. This is a candidate decomposition, not a minimum.
+   const supply=2;
+   if(free(s).length<supply)continue;
+   const q=phases(g,s,rules,left,menu,avoid,cost);
+   const fixed=t=>plates.every(i=>held(t,i));
+   const keep=ops=>ops.map(v=>({...v,project(t){
+     const u=v.project(t);
+     if(u&&(fixed(u.state)||u.state.agents.every(i=>zone[i]===target)))return u;
+   }}));
+   const walk=q.ops.filter(v=>v.command>0||v.command===-1-shift);
+   const exit=t=>zone[t.agents[shift]]>0&&zone[t.agents[shift]]!==start&&zone[t.agents[shift]]!==target&&fixed(t);
+   const missing=t=>plates.filter(i=>!held(t,i)).length;
+   if(!q.segment('secure',fixed,t=>4*missing(t),1000,walk))continue;
+   if(!q.segment('transfer',exit,undefined,7000,keep(walk)))continue;
+   const far=zone[q.state.agents[shift]],radius=rules[driver].area;
+   const cargo=t=>free(t).filter(p=>area(g,p,t.agents[driver])<=radius).length;
+   const approach=t=>t.agents.every(i=>zone[i]===far)&&cargo(t)>=supply&&t.bridges.length>=supply;
+   const options=keep(q.ops.filter(v=>v.command>0||v.command===-1-driver));
+   const gathering=t=>q.toward(t)-4*Math.min(supply+1,cargo(t))-5*t.bridges.length;
+   if(!q.segment('join',approach,gathering,32000,options))continue;
+   const gap=t=>Math.min(g.w+g.h,...jump.flatMap(j=>free(t).map(i=>q.distance(i,j))));
+   const rank=t=>2*q.toward(t)+3*gap(t)+30*t.agents.filter(i=>zone[i]!==target).length;
+   if(!q.segment('arrive',t=>wins(g,t),rank,48000,keep(q.ops)))continue;
+   return q.finish('retain',{plates,jump,supply});
+ }
+}
+// Several placements may achieve an identical first objective while
+// stranding a needed resource. Reopen ties in the earlier stages using
+// the same physical operators, restrictions and remaining move budget.
+export function recompose(compose,g,s,rules,left,menu,avoid,cost,enabled){
+ const at=cost.expanded;
+ const first=compose(g,s,rules,left,menu,avoid,cost);
+ if(first||!enabled||cost.expanded===at)return first;
+ const ops=actions(g,s,menu,rules);
+ for(const sequence of orders(ops)){
+   if(cost.expanded-at>=100000)break;
+   const next=sequence.filter(o=>o.command>0).map(o=>o.command);
+   if(menu.includes(6))next.push(6);
+   const candidate=compose(g,s,rules,left,next,avoid,cost);
+   if(candidate){
+     candidate.frame=next.slice(0,4);
+     return candidate;
+   }
  }
 }

@@ -1,5 +1,5 @@
 import {fragments,evaluateFragments,overlay} from './occluded-links.mjs';
-import {conjunctions} from './obligations.mjs';
+import {conjunctions,throughOpenGate,recompose} from './obligations.mjs';
 import {seekLanding} from './landing.mjs';
 import {bridgePlan} from './relay.mjs';
 // Pose tests, discriminate relative changes, compose the surviving
@@ -163,6 +163,12 @@ export class Relative{
     if(g.frame.outline)this.outlines.set(g.tones[0],g.frame.outline);
     this.state=g.base;
   }
+  continuation(menu){
+    if(!this.scene||!this.path?.length)return;
+    const {command:next}=this.path[0];
+    if(!this.path.every(({command:d})=>menu.includes(d<0?6:d)))return;
+    return {next,cost:this.path.length,complete:wins(this.scene,this.path.at(-1).edge.state)};
+  }
   recovery(b,initial){
     if(!this.recent||this.options.noBridgeRelay||this.relay||!b.canReset||b.left<2||!this.scene)return;
     this.recent=false;
@@ -237,9 +243,11 @@ export class Relative{
           const cost={expanded:0};
           const {noRegional,noConjunction,noLanding}=this.options;
           const candidate=!this.options.noLayerPrediction&&this.episodes===0&&overlay(this.fragmentEvidence,this.marks,g);
-          const chain=!this.options.noChains&&many&&this.episodes===0&&assigned.every(Boolean)&&
-            conjunctions(candidate?.other??g,state,model,left,menu,seen,cost);
-          this.planTrace=chain?{...chain.chain,...candidate&&{hypotheses:candidate.inferred,
+          const retaining=!this.options.noSustain&&!unknown.length&&many&&rules.every(Boolean)&&
+            recompose(throughOpenGate,g,state,model,left,menu,seen,cost,!this.options.noRecompose);
+          const chain=retaining||!this.options.noChains&&many&&this.episodes===0&&assigned.every(Boolean)&&
+            recompose(conjunctions,candidate?.other??g,state,model,left,menu,seen,cost,!this.options.noRecompose);
+          this.planTrace=chain?{...chain.chain,...!retaining&&candidate&&{hypotheses:candidate.inferred,
             support:candidate.support,contradictions:candidate.contradictions}}:undefined;
           const together=!chain&&!noConjunction&&!unknown.length&&many&&
             consensusProbe(g,state,model,left,menu,seen,this.combined,cost);
