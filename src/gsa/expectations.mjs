@@ -1,3 +1,4 @@
+import { CriticalEpisode } from './critical-episode.mjs';
 import { TemporalEpisode } from './temporal-episode.mjs';
 import { ReflectiveEpisode, composed, extended } from './reflective-episode.mjs';
 import { IdentityEpisode, localBook } from './identity-episode.mjs';
@@ -75,6 +76,16 @@ export function preference(run, options) {
   return options.find((x) => winners.has(x.id));
 }
 
+// Construct fresh state at every boundary. Reference modes stay independent.
+const identityModes = new Map([
+  ['investigate-identity', () => new IdentityEpisode()],
+  ['investigate-recovery', () => new IdentityEpisode(localBook)],
+  ['investigate-reflection', () => new ReflectiveEpisode(composed)],
+  ['investigate-temporal', () => new TemporalEpisode(composed)],
+  ['investigate-revision', () => new TemporalEpisode(extended)],
+  ['investigate-critical', () => new CriticalEpisode()],
+]);
+
 export class Expectations {
   constructor(mode, fold, semanticMemory, roleMemory) {
     this.mode = mode;
@@ -98,18 +109,14 @@ export class Expectations {
         this.meaning.roles = new RoleInquiry(!!policy || mode === 'roles-active', roleMemory, policy);
     }
     if (mode === 'meaning' || mode === 'transfer') this.meaning = new Meaning(fold, mode === 'transfer');
-    const reflective = mode === 'investigate-reflection';
-    const temporal = mode === 'investigate-temporal' || mode === 'investigate-revision';
-    const identity = temporal || reflective || mode === 'investigate-recovery' || mode === 'investigate-identity';
+    const identity = identityModes.get(mode);
     if (this.meaning || identity || mode === 'investigate-grid' || mode === 'investigate' || mode === 'curious') {
       this.search = new ContactSearch();
       this.search.curiosity = !!this.meaning || mode === 'curious';
       this.search.extended = !!this.meaning;
       this.search.tree = this.meaning?.tree;
       this.search.infer = !!this.search.tree;
-      this.inquiry = new Inquiry(mode === 'investigate-grid' ? gridBook : undefined,
-        temporal ? new TemporalEpisode(mode === 'investigate-revision' ? extended : composed) : reflective ? new ReflectiveEpisode(composed) :
-          identity ? new IdentityEpisode(mode === 'investigate-recovery' ? localBook : undefined) : undefined);
+      this.inquiry = new Inquiry(mode === 'investigate-grid' ? gridBook : undefined, identity?.());
     }
     this.reader = new Examples();
     this.log = [];

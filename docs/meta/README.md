@@ -1,4 +1,10 @@
-# M01 — Audit et protocole avant mesure
+# GSA — Modélisation explicite et métacognition
+
+[Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction)
+
+Le test prospectif passe de 86 à 96 positions correctes sur 112 départs, avec trois erreurs supplémentaires. Après analyse et correction, 99 positions sont correctes sur ces mêmes données. Les résultats portent sur la localisation et la prédiction, avec 28 jeux et quatre directions de départ.
+
+## M01 — Audit et protocole avant mesure
 
 Base GSA 084465e, branche isolée feat/gsa-meta-principles. HID-13 intégré à cette base, branche HID indépendante b44d502 non fusionnée. Références publiées et non rejouées ici. HID-13 rapporte 30 jeux sur 137 et 259 niveaux, U198p 57 jeux et 424 niveaux avec cadre, 49 et 376 sans. U207 interdit d’additionner ces retraits conditionnels. U204e signale une solution de remplacement selon les axes dans LP85. Une réussite ne prouve donc pas l’usage du mécanisme attendu.
 
@@ -161,7 +167,7 @@ node scripts/meta/live.mjs --recovery
 
 ## M09 — Détecter une insuffisance opérationnelle
 
-Le raisonneur part du même parcours que M08. Quand la recherche ordinaire s’arrête sans source, que plusieurs sources restent en conflit ou que l’effet attendu est illisible, il compare les changements réels aux conditions des lecteurs de [repair-policy.json](../../src/gsa/repair-policy.json). Un échec du lecteur ne suffit pas pour réfuter la cause envisagée. Les commandes, surfaces et positions du juge ne sont pas des entrées de cette recherche. Le moteur reçoit seulement les images, les commandes publiques, le budget et le signal de frontière.
+Le raisonneur part du même parcours que M08. Quand la recherche ordinaire s’arrête sans source, que plusieurs sources restent en conflit ou que l’effet attendu est illisible, il compare les changements réels aux conditions des lecteurs de [repair-policy.json](../../src/gsa/repair-policy.json). Un échec du lecteur ne suffit pas pour réfuter la cause envisagée. Les positions privées et les identifiants des jeux ne sont pas des entrées de cette recherche. Le moteur reçoit seulement les images, les commandes publiques, le budget et le signal de frontière.
 
 [Rejeu M09](M09.json) sur les niveaux 2 et 3. Les 83 décisions sont reproduites. Six lacunes sont identifiées, quatre absences de localisation et deux retours que GSA ne peut valider. Les 50 autres épisodes ne déclenchent aucune recherche supplémentaire. Une conviction erronée mais cohérente avec son propre témoin peut donc rester inaperçue.
 
@@ -201,3 +207,50 @@ SS15 montre que la taille d’un objet et la distance qu’il franchit peuvent d
 ## M15 — Validation prospective
 
 Après gel de M14, ouvrir le niveau 5 auparavant réservé pour les mêmes 28 jeux et les quatre directions de départ. Garder les niveaux 6 à 8 hors expérience. Comparer sur chaque départ M08, M11 et M14 avec le film public, budget maximum de dix gestes consécutifs et quatre opérations de recherche supplémentaires. N’utiliser aucune position du juge pour guider les décisions. Une proposition de position doit correspondre à la position native sélectionnée à son origine, et les révisions au retour doivent aussi concorder avec la position obtenue. Vérifier chaque prévision d’application séparément. Compter les abstentions, les erreurs et le coût. Ne pas modifier les lecteurs après ouverture pour améliorer le chiffre du test.
+
+### Résultats M15 avant correction
+
+[Registre du niveau 5](M15.json), version gelée 1936758. Chaque configuration reçoit le même départ dans chacun des 28 jeux, quatre fois avec une direction initiale différente. Les trois configurations principales ont été exécutées séparément. Les retraits auxiliaires sont rejoués sur les parcours divergents. Une position annoncée est comptée erronée si au moins une des attributions du parcours est contredite par le juge.
+
+|Version|Départs|Corrects|Erronés|Abstentions|Actions|Prédictions d’application correctes|
+|---|---:|---:|---:|---:|---:|---:|
+|M08|112|86|2|24|152|Non mesurées dans cette série|
+|M11|112|94|5|13|187|4 sur 11|
+|M14|112|96|5|11|191|6 sur 13|
+
+M14 obtient dix positions correctes supplémentaires sur treize nouvelles propositions. Les trois erreurs supplémentaires concernent HDL2. Il faut 39 gestes de plus. Les deux prédictions supplémentaires de M14 sur SS15 sont exactes selon le juge sans confirmation suffisante du lecteur interne. Les sept prévisions manquées concernent SS21 et HDL2. Il s’agit de la commande appliquée après révision. Une erreur de prévision ne prouve pas que l’identification de départ était fausse.
+
+## M16 — Réexaminer la causalité d’un déplacement réversible
+
+Après examen de M15, le nouveau mode investigate-critical conserve les candidats suivis dans les deux sens même si le masque de couleur est revenu seul selon un autre lecteur. Avant un essai transversal, les deux lectures expriment leurs prédictions pour la même commande. Si le masque n’est pas confirmé et qu’un autre candidat prédit seul le déplacement observé, l’attribution est suspendue. La nouvelle attribution exige un retour vérifié sur ce deuxième axe. La révision peut être interrompue sans accepter le nouveau rôle. En cas d’échec d’une prévision de marque, l’épisode abandonne également la validité courante du centre fixe.
+
+[Rejeu M16](M16.json), après adaptation aux échecs. Sur le niveau 5 les trois attributions supplémentaires erronées de HDL2 sont corrigées. Pour les départs 2, 3 et 4, la région initialement retenue est centrée en (19,23). L’entité concurrente passe de (19,18) à (19,13). Le retour attendu à (19,18) est ensuite observé. Les essais sur un seul axe ne suffisaient pas à différencier ces deux entités.
+
+|Réévaluation|Corrects|Erronés|Abstentions|Actions|
+|---|---:|---:|---:|---:|
+|Niveau 4 après développement|112|0|0|243|
+|Niveau 5 après développement|99|2|11|194|
+
+Les erreurs initiales sur SS05 et HDLE, direction 4, persistent. Les onze abstentions concernent SS14, SS16, SS23 et SS24. Le retrait du contrôle d’identité remet les trois erreurs de HDL2. Les trois prévisions transversales manquées sont conservées dans M15. La correction ultérieure ne les transforme pas en prévisions correctes. L’écart de 99 contre 86 sur ces données ne constitue pas une nouvelle validation indépendante.
+
+[Contrôleur M16](M16-controller.json). Les deux configurations ont été vérifiées dans le contrôleur sur les trois reprises de rôle de HDL2 et les trois expériences de surface de SS15 et HDLE, avec une proposition frontier constante par départ et les quatre flèches publiques. Les registres exhaustifs concernent les modules expérimentaux. Aucun parcours complet ni gain de niveau n’est revendiqué. Le mode de référence reste inchangé. La branche GSA parallèle a été vérifiée jusqu’à U208h, e72b99b. Les fichiers de raccordement utilisés ici n’y ont pas changé depuis la base 084465e. Aucune fusion de la branche HID ni de la branche GSA parallèle.
+
+### Portée et reproduction
+
+Les moteurs de jeu et les positions privées sont confinés aux scripts de mesure. Le raisonneur exploite les images, les commandes disponibles et émises, les budgets, les références d’observations et les frontières. Les bibliothèques d’opérations sont conçues, les modèles ajustés et testés sont locaux à l’épisode. Les journaux contiennent les conditions examinées, les hypothèses et leurs conséquences. La production autonome de nouveaux opérateurs, la mémorisation à long terme et le transfert entre familles ne sont pas démontrés. Les niveaux 6 à 8 restent disponibles pour de futurs contrôles.
+
+Depuis la racine, avec Node 24, dans l’ordre suivant. La suite de 26 tests inclut les contrôles de retrait, de budget, d’interruption, de changement d’échelle, de film absent et de révision. L’ordre des registres M09 à M16 compte pour les comparaisons entre versions.
+
+~~~sh
+node --test tests/meta/*.test.mjs
+node scripts/meta/deficits.mjs
+node scripts/meta/reflection.mjs
+node scripts/meta/generalization.mjs
+node scripts/meta/live.mjs --reflection
+node scripts/meta/generalization.mjs --held
+node scripts/meta/temporal.mjs
+node scripts/meta/revision.mjs
+node scripts/meta/revision.mjs --held
+node scripts/meta/critical.mjs
+node scripts/meta/verify-critical.mjs
+~~~
