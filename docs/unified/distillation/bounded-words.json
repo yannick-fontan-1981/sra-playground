@@ -1,0 +1,55 @@
+{
+  "code": "REGN",
+  "alphabet": [
+    3,
+    4
+  ],
+  "origin": "Description du raisonnement. Mots gagnants sous le modèle, à vérifier depuis le début par les seules commandes disponibles. Exclure la reprise du niveau et arrêter au nombre de décisions du témoin.",
+  "levels": [
+    {
+      "width": 2,
+      "expected": [
+        "34",
+        "43"
+      ]
+    },
+    {
+      "width": 3,
+      "expected": [
+        "334",
+        "433",
+        "443"
+      ]
+    },
+    {
+      "width": 4,
+      "expected": [
+        "4344",
+        "4433",
+        "4434",
+        "4443"
+      ]
+    },
+    {
+      "width": 5,
+      "expected": [
+        "44333",
+        "44334",
+        "44444"
+      ]
+    },
+    {
+      "width": 6,
+      "expected": [
+        "443333",
+        "443334"
+      ]
+    },
+    {
+      "width": 7,
+      "expected": [
+        "3444443"
+      ]
+    }
+  ]
+}
