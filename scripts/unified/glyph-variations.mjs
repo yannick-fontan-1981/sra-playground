@@ -37,10 +37,10 @@ export function archive(data=read(observations)){
   return {start,levels,states,rows,next,visible,truth,forms:vocabulary(data)};
 }
 
-export function run(a,alphabet,options={},bound=116){
+export function run(a,alphabet,options={},bound=116,display=lens(alphabet)){
   const pupil=new Reserves({enabled:true,stableOnly:true,morphology:true,experiments:true,
     grammar:true,unitCue:true,...options});
-  const display=lens(alphabet),seen=new Map();
+  const seen=new Map();
   const observe=id=>{
     if(!seen.has(id)){
       const old=a.visible.get(id),view=display.render(old,0,0);
@@ -75,6 +75,7 @@ export function run(a,alphabet,options={},bound=116){
     const claim=result.discrimination;
     entries.push({index,command:command.d,frame:s.hash,changed:s.changed,credit:end,
       prediction,actual,match:prediction?same(prediction,actual):null,hypotheses,
+      ...(q.opening&&{ranks:q.opening.ranks,selection:q.selection}),
       ...(claim?.constraints.some(v=>v.extrapolation)&&{
         rivals:claim.constraints.flatMap(v=>v.extrapolation?[v.extrapolation]:[]),
         conditional:q.experiment.conditional?.forecast[0]}),

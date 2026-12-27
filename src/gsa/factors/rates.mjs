@@ -1,6 +1,7 @@
 // A mark that persists is a hypothesis about future change. Count
 // reactivation independently, even when another study selected the move.
 import {investigate,judge,constraints,extrapolation} from './glyph-experiments.mjs';
+import {opportunities} from './glyph-probe.mjs';
 import {decant} from './meters.mjs';
 import {PhraseReading} from './compound-signs.mjs';
 import {separation,separate} from './emergent-units.mjs';
@@ -16,6 +17,7 @@ export class Rates{
    this.observations=new Map();
    if(options.enabled)this.study=new GlyphDynamics(options);
    this.stableOnly=options.stableOnly;
+   this.discrimination=options.discrimination&&options.unitCue&&this.study?.factor;
    if(options.experiments)this.experiments={separate:options.separate,noEquations:options.noEquations,observeOnly:options.observeOnly};
  }
  law(t){
@@ -91,8 +93,11 @@ function select(g,book,left,avoid){
    return !law||!!law.analogy||!!extrapolation(book,t,law);
  }).map(t=>t.form)).size);
  const questions=book.study&&g.choices[0].map(group=>book.study.effects.question(group.concat(g.stock)));
+ const opening=book.discrimination&&!book.study.at&&!plans.length&&!g.stock.length?
+   opportunities(g.choices[0]):undefined;
  const ideas=g.directions.map((d,i)=>({d,i,novelty:novelty[i],disputed:questions?.[i].disputed??0}))
-   .filter(t=>!avoid.has(t.i)&&t.novelty).sort((a,b)=>b.disputed-a.disputed||b.novelty-a.novelty);
+   .filter(t=>!avoid.has(t.i)&&t.novelty).sort((a,b)=>b.disputed-a.disputed||
+      (opening?opening.ranks[b.i]-opening.ranks[a.i]:0)||b.novelty-a.novelty);
  let plan=plans[0];
  const tentative=t=>extrapolation(book,t,book.law(t));
  const conditional=plan&&book.experiments?.separate&&
@@ -120,7 +125,7 @@ function select(g,book,left,avoid){
  });
  const proof={used,...questions&&{questions,active:g.stock.length,selection:i},law:'viability',phase:plan?'projection':'contrast',values:g.values,limits:g.limits,
    recurring:problem?.state.rate,remaining:count,novelty:novelty[i],viable:plans.map(p=>g.directions[p.choice[0].i]),
-   ...experiment&&{experiment},projection,winning:!!plan,forecast:plan?.predictions.map(t=>t.values),nodes:plan?.nodes,reductions:plan?.reductions};
+   ...opening&&{opening},...experiment&&{experiment},projection,winning:!!plan,forecast:plan?.predictions.map(t=>t.values),nodes:plan?.nodes,reductions:plan?.reductions};
  return {command,proof,projection,terminal:!!plan&&count===1,
    utility:2+Math.log2(1+(plan?count:novelty[i]))+Number(!!plan)};
 }
