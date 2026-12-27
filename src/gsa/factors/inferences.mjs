@@ -24,6 +24,7 @@ import {Writing} from './writing.mjs';
 import {MaterialStudy} from './material-study.mjs';
 import {SettingStudy} from './setting-study.mjs';
 import {LatticeStudy} from './lattice-study.mjs';
+import {ContactStudy} from './contact-study.mjs';
 import {MaskedChoice} from './partial-figures.mjs';
 
 const array=(a,n)=>Array.isArray(a)&&a.length>0&&a.length<=n;
@@ -56,6 +57,7 @@ export class Inferences{
     if(options.syntax)this.sequences=new Sequences(this.lessons);
     this.probes=[];
     if(options.lattice)this.probes.push(new LatticeStudy(options.latticeStudy));
+    if(options.crossing)this.probes.push(new ContactStudy(options.crossingStudy));
     if(options.settings&&options.lexicon)this.probes.push(new SettingStudy(options.settingsStudy));
     if(options.material)this.probes.push(new MaterialStudy(options.flowStudy));
     if(options.inscription)this.probes.push(new Writing(options.writing));

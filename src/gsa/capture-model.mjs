@@ -5,14 +5,9 @@ import {
 } from '../logos-engine/v6-invited-reduction.ts';
 import { parts } from './causal-relations.mjs';
 import { only, point, mode, groups } from './skill-geometry.mjs';
-import { plan } from './skill-planning.mjs';
+import { captureSearch, sign } from './factors/line-contact.mjs';
+export { captureSearch } from './factors/line-contact.mjs';
 const key = JSON.stringify;
-const sign = (bodies) =>
-  [...bodies]
-    .map(([k, v]) => k + ':' + key(v))
-    .sort()
-    .join('/');
-const shift = ([x, y], [dx, dy], d) => key([x + dx * d, y + dy * d]);
 const allowed = (s, base, bodies) =>
   new Set([...s.cells].filter(([k, sq]) => !bodies.has(k) && !base.has(mode(sq.flat()))).map(([k]) => k));
 const parity = (k) => JSON.parse(k).reduce((a, b) => a + b) % 2;
@@ -80,63 +75,6 @@ function facts(scene, h) {
     if (!bodies.has(k) && scene.mask.every(([r, c]) => a[r + 1][c + 1] === ink)) bodies.set(k, [ink, h.rank]);
   }
   return bodies;
-}
-export function captureSearch(s, h, start, available, left, ignore = new Set(), immediate = false) {
-  const initial = sign(start.bodies);
-  return plan(start, {
-    left,
-    limit: 6000,
-    id: (t) => sign(t.bodies) + ';' + t.focus,
-    goal: ({ bodies }) =>
-      immediate
-        ? bodies.size < start.bodies.size
-        : h.goal == null
-          ? bodies.size === 1
-          : [...bodies.values()].every((v) => v[0] === h.goal),
-    estimate: ({ bodies }) => (immediate ? 0 : h.goal == null ? bodies.size - 1 : 0),
-    expand: ({ bodies, focus }, cost) => {
-      const arcs = [];
-      for (const [origin, v] of bodies) {
-        const here = JSON.parse(origin),
-          extended = v[1] !== h.rank;
-        for (const d of h.dirs) {
-          let victim;
-          for (let a = 1; extended || a <= 2; a++) {
-            const click = shift(here, d, a);
-            if (!s.cells.has(click)) break;
-            if (bodies.has(click)) {
-              if (victim) break;
-              victim = click;
-              continue;
-            }
-            if (!victim) continue;
-            const end = h.paired.get(click) ?? click;
-            if (end !== origin && end !== victim && bodies.has(end)) continue;
-            const selected = focus === origin;
-            if (
-              !cost &&
-              ((selected && !available.has(click)) || ignore.has(initial + ':' + (selected ? click : origin)))
-            )
-              continue;
-            const after = new Map(bodies);
-            after.delete(origin);
-            after.delete(victim);
-            after.set(end, h.paint?.k === end ? [h.paint.ink, v[1]] : v);
-            arcs.push({
-              origin,
-              click,
-              victim,
-              end,
-              extended,
-              cost: selected ? 1 : 2,
-              state: { bodies: after, focus: end },
-            });
-          }
-        }
-      }
-      return arcs;
-    },
-  });
 }
 export class Capture {
   boundary() {

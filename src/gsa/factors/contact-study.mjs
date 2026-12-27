@@ -1,0 +1,103 @@
+// A selection is an experiment. It must leave every identity in place
+// and reveal exactly the predicted addresses. After a displacement both
+// the new occupancy and the next admissible landings must be observed.
+import {captureSearch,crossings,sign} from './line-contact.mjs';
+import {boardHypotheses,occupancy} from './phase-board.mjs';
+
+const sameSet=(a,b)=>a.size===b.size&&[...a].every(t=>b.has(t));
+function effects(field,next){
+  const {bodies,focus}=next;
+  const offers=new Set([...crossings(field,field.law,bodies,focus)].map(t=>t.click));
+  return {bodies,focus,offers};
+}
+function describe(field,state){
+  const point=k=>field.cells.get(k).p;
+  const occupied=[...state.bodies].map(([q,kind])=>[point(q),...kind]);
+  const offered=[...state.offers].map(point);
+  return {occupied,offered};
+}
+function explanation(field,obs,focus,left){
+  const result=captureSearch(field,field.law,{bodies:obs.bodies,focus},obs.available,left);
+  const first=result.path?.[0];
+  if(!first)return;
+  const move=first.cost===1;
+  const next=effects(field,move?first.state:{bodies:obs.bodies,focus:first.origin});
+  const point=k=>field.cells.get(k).p;
+  const p=point(move?first.click:first.origin);
+  const path=result.path.map(t=>({source:point(t.origin),contact:point(t.victim),choice:point(t.click),
+    arrival:point(t.end),extended:t.extended,cost:t.cost}));
+  const terminal=result.cost===1;
+  const proof={law:'lineContact',phase:move?'displacement':'selection',terminal,
+    axes:field.map.basis,sites:field.map.sites.size,complement:field.fixed.sites.size,
+    before:obs.bodies.size,after:next.bodies.size,axisChoices:field.law.dirs.length,
+    objective:field.law.goal??null,choices:result.alternatives,nodes:result.nodes,
+    remaining:result.cost,path,forecast:terminal?null:describe(field,next)};
+  return {command:{d:6,p},proof,next,terminal,field};
+}
+export class ContactStudy{
+  constructor(flags={}){
+    this.flags=flags;
+    this.confirmed={selection:0,displacement:0};
+    this.boundary();
+  }
+  boundary(){
+    this.field=null;this.focus=undefined;this.paused=false;this.resume=undefined;
+  }
+  propose(s,menu,left){
+    if(this.paused||left<1||!menu.includes(6))return;
+    if(!this.field){
+      const candidates=boardHypotheses(s,this.flags);
+      for(const m of candidates){
+        const obs=occupancy(s,m);
+        if(!obs||obs.available.size||sign(obs.bodies)!==sign(m.bodies))continue;
+        const trial=explanation(m,obs,undefined,left);
+        if(!trial)continue;
+        this.field=m;
+        return this.offer(trial);
+      }
+      this.paused=true;
+      return;
+    }
+    const obs=occupancy(s,this.field);
+    if(!obs)return;
+    const trial=explanation(this.field,obs,this.focus,left);
+    if(trial)return this.offer(trial);
+  }
+  offer(t){
+    const n=this.confirmed[t.proof.phase];
+    t.proof.support=n;
+    t.utility=1+Math.log2(1+n)+Math.log2(1+t.proof.before);
+    return t;
+  }
+  measure(s,t){
+    const obs=s&&occupancy(s.raw??s,t.field);
+    const identities=!!obs&&sign(obs.bodies)===sign(t.next.bodies);
+    const invitations=!!obs&&sameSet(obs.available,t.next.offers);
+    return {identities,invitations,ok:identities&&invitations};
+  }
+  effect(s,t){return this.measure(s,t).ok}
+  observe(s,n,cmd,credit,t){
+    if(!t){
+      if(this.field)this.paused=true;
+      return;
+    }
+    const {phase}=t.proof;
+    const result=credit||t.terminal?{ok:!!credit===t.terminal}:this.measure(n,t);
+    if(result.ok){
+      this.confirmed[phase]++;
+      this.focus=t.next.focus;
+    }else{
+      this.confirmed[phase]=0;
+      this.paused=true;
+      if(!credit)this.resume={phase};
+    }
+    return result;
+  }
+  recovery(b,initial,previous){
+    if(!this.resume||!previous||b.left<2||b.o.frame_hash===previous.hash)return;
+    const rationale='reconsider an incorrect contact, displacement or invitation';
+    if(b.canUndo)return {host:'undo',before:previous,rationale};
+    if(b.canReset&&b.o.frame_hash!==initial.hash)return {host:'reset',before:initial,rationale};
+  }
+  restored(){this.paused=true}
+}
