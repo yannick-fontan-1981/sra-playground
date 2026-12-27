@@ -81,6 +81,8 @@ export function configuration(policy){
     noProbeValue:cut.includes('probevalue'),noCounterLimit:cut.includes('counterlimit'),
     exactSides:checkpoint.exactSides,inferences:checkpoint.inferences,syntax:checkpoint.syntax,relative:checkpoint.relative,
     compass:checkpoint.compass&&!cut.includes('compass'),
+    lexicon:checkpoint.lexicon&&!cut.includes('lexicon'),noPrefixMemory:cut.includes('prefixmemory'),
+    glyphStudy:{literal:cut.includes('fixedpigment'),parts:!cut.includes('wholeglyph'),stableOnly:cut.includes('glyphfilm')},
     field:checkpoint.field&&!cut.includes('field'),
     cellField:{noSettle:cut.includes('settle'),noRetain:cut.includes('retention'),
       noWrap:cut.includes('seamspace'),noClock:cut.includes('driftclock'),

@@ -4,6 +4,7 @@
 import {by,grain,scan,unit,move} from './scene.mjs';
 import {hollow} from './readouts.mjs';
 import {basis} from './basis.mjs';
+import {glyph} from './glyph-effects.mjs';
 
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>i+a);
 const row=(g,y,x,r)=>g[y].slice(x,r+1);
@@ -40,16 +41,24 @@ export function measures(s,base){
 // Connected marks may refer to multiple quantities together. Choose a
 // palette-free order by occupied area and local geometry. Normalising
 // a reflection of the scale must not reverse the direction of flow.
-function sign(points){
+function sign(points,structured){
  const l=Math.min(...points.map(p=>p[0])),r=Math.max(...points.map(p=>p[0]));
  const u=Math.min(...points.map(p=>p[1])),b=Math.max(...points.map(p=>p[1]));
+ if(structured){
+   const t={l,r,u,b,points};
+   const reading=glyph(t);
+   if(!reading)return;
+   t.roles=reading.slots.map(s=>s.address);
+   t.form=reading.shape;
+   return t;
+ }
  const colors=[...by(points,p=>p[2])].sort((a,b)=>b[1].length-a[1].length);
  if(colors.some((t,i)=>i&&t[1].length===colors[i-1][1].length))return;
  const roles=colors.map(t=>t[0]);
  const key=mirror=>points.map(([x,y,c])=>[mirror?r-x:x-l,y-u,roles.indexOf(c)].join('.')).sort().join('/');
  return {l,r,u,b,points,roles,form:[key(true),key(false)].sort()[0]};
 }
-export function signs(field,get){
+export function signs(field,get,structured=false){
  const seen=new Set(),out=[];
  for(const p of field){
    const id=p.join();
@@ -62,7 +71,7 @@ export function signs(field,get){
        if(!seen.has(k)&&get(...q)!==undefined){queue.push(q);seen.add(k)}
      }
    }
-   const t=sign(points);
+   const t=sign(points,structured);
    if(!t)return;
    out.push(t);
  }
@@ -86,9 +95,9 @@ export function symbols(g,field,rows){
    const id=g.indices[y*g.w+x];
    if(x>=0&&x<g.w&&y>=0&&y<g.h&&id===field)return g.colors.get(rows[y]?.[x]);
  };
- return signs(g.regions[field],pick);
+ return signs(g.regions[field],pick,g.structured);
 }
-function readGroups(s,ms,boxes){
+function readGroups(s,ms,boxes,structured){
  const [left,right]=boxes;
  const colors=new Map(ms.map((m,i)=>[m.ink,i]));
  if(ms.some(t=>t.x<=left.r||t.r>=right.x||t.ink===left.color||t.ink===right.color))return;
@@ -97,7 +106,7 @@ function readGroups(s,ms,boxes){
    .filter(([x])=>ms.every(m=>x<m.x||x>m.r)));
  const indices=new Int16Array(s.w*s.h).fill(-1);
  regions.forEach((a,k)=>a.forEach(([x,y])=>indices[y*s.w+x]=k));
- const g={meters:ms,w:s.w,h:s.h,regions,indices,colors,boxes};
+ const g={meters:ms,w:s.w,h:s.h,regions,indices,colors,boxes,structured};
  const sides=boxes.map((box,i)=>{
    const lines=bands(symbols(g,i,s.rows));
    if(lines?.[0].every(m=>m.u>box.y&&m.b<box.s&&m.l>box.x&&m.r<box.r)&&
@@ -110,7 +119,7 @@ function readGroups(s,ms,boxes){
    values:ms.map(t=>t.value),limits:ms.map(t=>[t.min,t.max])};
 }
 
-export function decant(s,menu){
+export function decant(s,menu,structured=false){
  const dirs=menu.filter(move);
  if(dirs.length!==2||Math.abs(dirs[0]-dirs[1])!==1||
     (dirs[0]>2)!==(dirs[1]>2)||menu.includes(6))return;
@@ -134,7 +143,7 @@ export function decant(s,menu){
      const [p,q]=pair.sort((a,b)=>a.x-b.x);
      if(p.r>=q.x)continue;
      for(const ms of measures(flat,p.s)){
-       const g=readGroups(flat,ms.sort((a,b)=>a.x-b.x),pair);
+       const g=readGroups(flat,ms.sort((a,b)=>a.x-b.x),pair,structured);
        if(g)projections.push({...g,frame,sample,rows:flat.rows,
          directions:[3,4].map(d=>frame.command({d}).d)});
      }

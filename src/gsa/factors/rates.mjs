@@ -3,21 +3,34 @@
 import {decant} from './meters.mjs';
 import {pulses,admissible} from './tides.mjs';
 import {horizon} from './horizon.mjs';
+import {GlyphDynamics,explanation} from './glyph-dynamics.mjs';
 const identity=t=>[t.form,...t.roles].join(':');
 const stamp=a=>a.map(identity).sort().join('|');
 const same=(a,b)=>a.length===b?.length&&a.every((v,i)=>v===b[i]);
 
 export class Rates{
- constructor(){this.observations=new Map()}
+ constructor(options={}){
+   this.observations=new Map();
+   if(options.enabled)this.study=new GlyphDynamics(options);
+   this.stableOnly=options.stableOnly;
+ }
  law(t){
+   if(this.study)return this.study.forecast(t);
    const records=this.observations.get(t.form);
    if(records?.size===1)return records.values().next().value;
  }
- see(g,selected,film){
-   const {evidence,other,final,peak}=pulses(g,film);
+ see(g,selected,film,next){
+   const {evidence,other,final,peak}=pulses(g,this.stableOnly?undefined:film);
    const incoming=g.choices[0][selected],expected=incoming.concat(g.stock);
    const complete=!other.length&&!!final&&stamp(expected)===stamp(evidence);
    let learned=0,opposed=0,repeated=0;
+   if(this.study){
+     const initial=new Set(expected.filter(t=>!this.law(t)).map(t=>this.study.key(t)));
+     const analysis=this.study.observe(g,selected,next,complete?evidence:undefined);
+     const acquired=new Set(expected.filter(t=>initial.has(this.study.key(t))&&this.law(t)).map(t=>this.study.key(t)));
+     return {complete:complete||analysis.paired,learned:acquired.size,changes:evidence.length,
+       final:final??(analysis.paired?next.values:undefined),peak,analysis};
+   }
    if(complete){
      for(const t of evidence){
        const key=[t.kept,...t.effect].join();
@@ -68,8 +81,9 @@ function select(g,book,left,avoid){
    }
  }
  const novelty=g.choices[0].map(group=>new Set(group.filter(t=>!book.law(t)).map(t=>t.form)).size);
- const ideas=g.directions.map((d,i)=>({d,i,novelty:novelty[i]}))
-   .filter(t=>!avoid.has(t.i)&&t.novelty).sort((a,b)=>b.novelty-a.novelty);
+ const questions=book.study&&g.choices[0].map(group=>book.study.effects.question(group.concat(g.stock)));
+ const ideas=g.directions.map((d,i)=>({d,i,novelty:novelty[i],disputed:questions?.[i].disputed??0}))
+   .filter(t=>!avoid.has(t.i)&&t.novelty).sort((a,b)=>b.disputed-a.disputed||b.novelty-a.novelty);
  const plan=plans[0];
  if(!plan&&!ideas.length)return;
  const i=plan?plan.choice[0].i:ideas[0].i;
@@ -77,20 +91,20 @@ function select(g,book,left,avoid){
  const projection=plan?.predictions[0].values;
  const used=g.stock.concat(g.choices[0][i]).map(t=>{
    const law=book.law(t);
-   return {roles:t.roles,form:t.form,...law&&{effect:law.effect,retained:law.kept,
+   return {roles:t.roles,form:t.form,...book.study?.factor&&{reading:explanation(t,law)},...law&&{effect:law.effect,retained:law.kept,
      observations:law.n,reactivations:law.replays}};
  });
- const proof={used,law:'viability',phase:plan?'projection':'contrast',values:g.values,limits:g.limits,
+ const proof={used,...questions&&{questions,active:g.stock.length,selection:i},law:'viability',phase:plan?'projection':'contrast',values:g.values,limits:g.limits,
    recurring:problem?.state.rate,remaining:count,novelty:novelty[i],viable:plans.map(p=>g.directions[p.choice[0].i]),
    projection,winning:!!plan,forecast:plan?.predictions.map(t=>t.values),nodes:plan?.nodes,reductions:plan?.reductions};
  return {command,proof,projection,terminal:!!plan&&count===1,
    utility:2+Math.log2(1+(plan?count:novelty[i]))+Number(!!plan)};
 }
 export class Reserves{
- constructor(){this.book=new Rates();this.boundary()}
+ constructor(options){this.book=new Rates(options);this.boundary()}
  boundary(){this.active=undefined;this.visited=new Map();this.retry=undefined}
  propose(s,menu,left){
-   const g=decant(s,menu);this.active=g;
+   const g=decant(s,menu,!!this.book.study);this.active=g;
    if(!g)return;
    const id=JSON.stringify([g.values,stamp(g.stock),g.choices.map(t=>t.map(stamp))]);
    if(!this.visited.has(id))this.visited.set(id,new Set());
@@ -99,7 +113,7 @@ export class Reserves{
  }
  effect(n,test){
    if(!this.active||!n)return;
-   const next=decant(n,this.active.directions);
+   const next=decant(n,this.active.directions,!!this.book.study);
    return !!next&&next.choices.length===this.active.choices.length-1&&
      (!test.projection||same(test.projection,next.values));
  }
@@ -109,10 +123,10 @@ export class Reserves{
    const i=g.directions.indexOf(c.d);
    if(i<0)return;
    g.avoid.add(i);
-   const result=this.book.see(g,i,film);
+   const next=!credit&&n?decant(n,g.directions,!!this.book.study):undefined;
+   const result=this.book.see(g,i,film,next);
    const matched=test?.projection&&result.final?same(test.projection,result.final):undefined;
    if(!credit&&n&&result.complete){
-     const next=decant(n,g.directions);
      const advanced=next?.choices.length===g.choices.length-1;
      result.continues=advanced;
      if((!advanced||!select(next,this.book,Infinity,new Set()))&&result.learned){

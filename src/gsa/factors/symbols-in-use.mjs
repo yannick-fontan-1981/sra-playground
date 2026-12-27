@@ -2,6 +2,7 @@
 // predecessor. Controls and coordinates from the previous scene
 // are never a substitute for perceiving the current occurrence.
 import {meters,figuresOn} from './glyphs.mjs';
+import {GlyphResponses} from './glyph-responses.mjs';
 import {phrases,advance,completed,assignments,finish} from './prefixes.mjs';
 import {compare,predict,checkProgress,inverse} from './joint-tasks.mjs';
 import {alternatives} from './counterparts.mjs';
@@ -58,6 +59,7 @@ export class Symbols{
   }
   boundary(){
     this.active=undefined;this.past=[];this.rejected=new Set();this.rewind=undefined;this.streak=0;this.last=undefined;
+    if(this.options.lexicon&&(!this.responses||this.options.noLetterTransfer))this.responses=new GlyphResponses(this.options.glyphStudy);
     if(this.options.noLetterTransfer){this.bindings.clear();this.failed.clear();this.interference=undefined}
     if(this.options.noFormTransfer){this.beliefs.clear();this.recognized=undefined}
   }
@@ -182,21 +184,28 @@ export class Symbols{
     const path=joint?.path??finish(words,at,interrupt,left);
     if(!path?.length||path.length>left)return;
     const letter=path[0];
-    const choices=assignments(alphabet,moves,letter,this.bindings,this.failed);
+    const prior=this.options.noPrefixMemory?new Map():this.bindings;
+    let bindings=this.responses?.bindings(lines,moves,prior,this.failed)??prior;
+    let choices=assignments(alphabet,moves,letter,bindings,this.failed);
+    if(!choices.length&&bindings!==prior){
+      bindings=prior;
+      choices=assignments(alphabet,moves,letter,bindings,this.failed);
+    }
     if(!choices.length)return;
     const d=choices[0],intended=advance(words,at,letter,interrupt);
     const rival=advance(words,at,letter,!interrupt);
     const effect=joint&&predict(words,at,letter,interrupt,joint.meter);
     const expected=effect?.next??intended;
     const proof={law:'sharedPrefix',start:at,to:expected,places:words.map(w=>w.length),
-      joint:path.map(k=>alphabet.indexOf(k)),choices,binding:this.bindings.get(letter)?.ref,
+      joint:path.map(k=>alphabet.indexOf(k)),choices,binding:bindings.get(letter)?.ref,
+      ...bindings.get(letter)?.basis&&{activation:bindings.get(letter)},
       interference:this.interference,alternative:!same(rival,intended)?rival:undefined,
       ...joint&&{competition:joint.report,effect}};
     const test=n=>same(positions(n),expected)&&
       (effect?.remaining==null||joint.meter.read(n)===effect.remaining);
     // A recommendation to discard progress needs a measured payment,
     // known bindings and at least one discriminating observation.
-    const retry=joint?.report.allowance?.shortfall>0&&alphabet.every(x=>this.bindings.has(x))&&
+    const retry=joint?.report.allowance?.shortfall>0&&alphabet.every(x=>bindings.has(x))&&
       (words.length===1||this.interference!=null)&&this.last!=null;
     const task={command:{d},remaining:path.length,terminal:path.length===1,retry,
       support:words.flat().length,proof,test,learn:(n,credit,ref,ok,film)=>{
@@ -209,6 +218,7 @@ export class Symbols{
           if(!cause)return;
           if(cause.excluded){
             for(const x of cause.excluded){
+              this.responses?.learn(lines,at,x,d,false,ref);
               if(this.bindings.get(x)?.d===d)this.bindings.delete(x);
               if(!this.failed.has(x))this.failed.set(x,new Set());
               this.failed.get(x).add(d);
@@ -218,6 +228,7 @@ export class Symbols{
           }
           for(const [x,v]of this.bindings)if(x!==cause.letter&&v.d===d)this.bindings.delete(x);
           this.failed.get(cause.letter)?.delete(d);
+          this.responses?.learn(lines,at,cause.letter,d,true,ref);
           this.bindings.set(cause.letter,{d,ref});
           result.bound=alphabet.indexOf(cause.letter);
           if(cause.interrupt!=null)this.interference={interrupt:cause.interrupt,ref};
