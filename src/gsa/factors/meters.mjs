@@ -97,13 +97,25 @@ export function symbols(g,field,rows){
  };
  return signs(g.regions[field],pick,g.structured);
 }
-function readGroups(s,ms,boxes,structured){
+function readGroups(s,ms,boxes,structured,allowAliases){
  const [left,right]=boxes;
- const colors=new Map(ms.map((m,i)=>[m.ink,i]));
+ let colors=new Map(ms.map((m,i)=>[m.ink,i]));
  if(ms.some(t=>t.x<=left.r||t.r>=right.x||t.ink===left.color||t.ink===right.color))return;
  const regions=boxes.map(t=>area(t.x,t.r,0,t.s));
  regions.push(area(left.r+1,right.x-1,ms[0].y,ms[0].b)
    .filter(([x])=>ms.every(m=>x<m.x||x>m.r)));
+ // Infer a provisional vocabulary without assuming that equal colors
+ // refer to one another. Keep already observed inks as a partial display
+ // loses letters, e.g. after a word has been consumed.
+ if(allowAliases&&structured){
+   const ground=new Set([left.color,right.color,...ms.map(m=>m.air)]);
+   const inks=new Set(regions.slice(0,boxes.length).flat().map(([x,y])=>s.rows[y][x]).filter(k=>!ground.has(k)));
+   if(Array.isArray(allowAliases)&&allowAliases.length===ms.length&&
+      [...inks].every(k=>allowAliases.includes(k)))
+     for(const k of allowAliases)inks.add(k);
+   if(inks.size===ms.length&&[...inks].some(k=>!colors.has(k)))
+     colors=new Map([...inks].sort((a,b)=>a-b).map((k,j)=>[k,j]));
+ }
  const indices=new Int16Array(s.w*s.h).fill(-1);
  regions.forEach((a,k)=>a.forEach(([x,y])=>indices[y*s.w+x]=k));
  const g={meters:ms,w:s.w,h:s.h,regions,indices,colors,boxes,structured};
@@ -119,7 +131,7 @@ function readGroups(s,ms,boxes,structured){
    values:ms.map(t=>t.value),limits:ms.map(t=>[t.min,t.max])};
 }
 
-export function decant(s,menu,structured=false){
+export function decant(s,menu,structured=false,allowAliases=false){
  const dirs=menu.filter(move);
  if(dirs.length!==2||Math.abs(dirs[0]-dirs[1])!==1||
     (dirs[0]>2)!==(dirs[1]>2)||menu.includes(6))return;
@@ -143,7 +155,7 @@ export function decant(s,menu,structured=false){
      const [p,q]=pair.sort((a,b)=>a.x-b.x);
      if(p.r>=q.x)continue;
      for(const ms of measures(flat,p.s)){
-       const g=readGroups(flat,ms.sort((a,b)=>a.x-b.x),pair,structured);
+       const g=readGroups(flat,ms.sort((a,b)=>a.x-b.x),pair,structured,allowAliases);
        if(g)projections.push({...g,frame,sample,rows:flat.rows,
          directions:[3,4].map(d=>frame.command({d}).d)});
      }

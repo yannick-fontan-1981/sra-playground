@@ -3,7 +3,7 @@
 import {extent,symbols} from './meters.mjs';
 const same=(a,b)=>a.every((v,i)=>v===b[i]);
 const indexes=xs=>xs.flatMap((v,i)=>v?[i]:[]);
-export function pulses(g,film){
+export function pulses(g,film,signals){
  const evidence=[],other=[];
  if(!film?.length||film.length===1)return {evidence,other};
  let last=g.rows,prev=g.values,pending,final,peak=false;
@@ -24,6 +24,10 @@ export function pulses(g,film){
    if(same(prev,value))return;
    const delta=value.map((v,i)=>v-prev[i]);
    prev=value;
+   // A calibration trial knows the visible source and the actual
+   // changes before it knows which quantities its pigments address.
+   if(mark&&signals&&!value.some(hidden)&&indexes(delta).length===mark.roles.length)
+     signals.push({index,form:mark.form,roles:mark.roles,delta});
    if(!mark||!same(indexes(delta).sort(),mark.roles.slice().sort())||
       indexes(delta).length!==mark.roles.length){
      other.push({index,delta});

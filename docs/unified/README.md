@@ -7851,3 +7851,32 @@ Lorsque les signes se touchent dès l’ouverture, les deux pilotes terminent le
 Les [deux bras](evidence/U190g-results.json.gz) sur `ed81b23aa` terminent les mêmes cinq univers avec les mêmes commandes. REGN demande 27 gestes, CRAF 106, SEQN 47, GRIL 61 et SC25 127. Les 736 opérations sont rejouées. Le coût cumulé des pilotes est de 130,189 secondes CPU. Il n’y a ni gain ni perte de niveau.
 
 Le [contrôle chronologique](evidence/U190g-history.json) confronte les prévisions inscrites avant le geste aux effets réellement mesurés. L’outil reconstitue les références à leurs tours antérieurs. Dans REGN les cinq prévisions d’échange sont exactes aux gestes 8, 9, 17, 20 et 22. Les deux premières anticipent le sens encore absent de l’historique d’une paire. Sur le parcours gagnant de CRAF, l’agent n’a jamais eu besoin de tester les deux ordres dans une même situation. Le contrôle par bifurcation U190a apporte des preuves que ce seul parcours n’offre pas. Refaire `node scripts/unified/glyph-order-online.mjs --check`.
+
+## U191a · Apprendre la cible du signe indépendamment de sa couleur
+
+**Problème.** Sur REGN ordinaire, la teinte d’un argument coïncide avec celle d’une jauge. Le succès ordinaire ne permettait donc pas de savoir si le lecteur apprenait cette relation. Le [banc](../../scripts/unified/glyph-dyes.mjs) permute uniquement les pigments des signes, y compris dans la réserve et les images intermédiaires. Les jauges, leurs niveaux, les règles physiques et les commandes ne changent pas. Une palette conserve l’identité, cinq la contredisent et six emploient des pigments absents de l’image initiale. Le pilote ne reçoit ni la substitution ni sa réciproque.
+
+**Modèle.** L’édition `factoredaddress` maintient des [correspondances concurrentes](../../src/gsa/factors/glyph-addresses.mjs). Un changement mesuré doit avoir une source active. Une somme nulle peut cacher une compensation. Chaque hypothèse doit également satisfaire les équations partagées des signes. Les couleurs identiques ne reçoivent aucun privilège de preuve. L’espace de recherche suppose ici une bijection entre deux vocabulaires visibles de même taille. Une recherche tronquée ne valide jamais l’unique réponse examinée. La première correspondance identifiée permet de [réinterpréter les observations](../../src/gsa/factors/glyph-linking.mjs) sous le nouveau code. Le retrait est `withoutrolelinks`.
+
+**Enquête.** Voir trois formes différentes donne trois contraintes morphologiques. Voir une même forme dans deux couleurs permet de distinguer plus vite des groupes de cibles. Le premier choix exploite la morphologie. L’autre expérience, testée séparément, laisse deux interprétations compatibles sur six. Quand la segmentation est nécessaire, la réapparition d’une unité en réserve peut conduire à reprendre la mesure après découpage.
+
+![Le troisième geste avec une permutation sans point fixe](evidence/U191a-reading.svg)
+
+Sur cette présentation sans animation, le troisième geste porte sur un signe inédit. Les six associations encore possibles s’accordent avant le choix sur sa récurrence et son effet de −6. Elles impliquent six triplets différents. La réapparition du signe et la nouvelle mesure vérifient ces propriétés indépendamment. Le banc fige les hypothèses avant de révéler le résultat. Une seule association produit (22, 28, 34). Les douze essais vérifient ces deux propriétés. Sur les six palettes qui reprennent les teintes des jauges, la règle d’identité ne donne le bon triplet qu’une fois.
+
+**Comparaison des lecteurs seuls.** Boucle fermée sur le [graphe des observations publiques](evidence/U179-forks.json.gz). Le lecteur reçoit les pixels et le menu, choisit, puis reçoit la réponse à son seul choix. En cas d’abstention le parcours s’arrête. Un résultat sur ce banc ne représente ni une partie du pilote complet ni un univers indépendant.
+
+| Présentation | Lecture | Terminées | Niveaux | Gestes | Prévisions exactes / émises |
+|---|---|---:|---:|---:|---:|
+| 12 palettes avec animation | Couleur commune | 1/12 | 21 | 112 | 25/31 |
+| Idem | Association apprise | 12/12 | 72 | 324 | 300/300 |
+| 12 palettes stables | Couleur commune | 1/12 | 21 | 112 | 24/30 |
+| Idem | Association apprise | 12/12 | 72 | 324 | 264/264 |
+| 96 écritures accolées et recodées, stables | Couleur commune | 8/96 | 120 | 696 | 192/240 |
+| Idem | Association apprise | 96/96 | 576 | 2 592 | 2 112/2 112 |
+
+Le [contrôle des palettes](evidence/U191a-palette.json.gz) identifie la bijection au premier geste avec le film, au troisième avec les images stables. L’abstention a un coût. Sur la présentation native stable le nombre de prévisions numériques fermes passe de 24 à 22. Les hypothèses conditionnelles sont comptées séparément. Le [croisement](evidence/U191a-compound.json.gz) attribue huit écritures à chaque palette. Il ne couvre pas le produit complet des 96 alphabets et des douze codes. Les 96 anticipations de persistance et d’amplitude sont vérifiées. La composition est une compétence apprise dans la partie. Ces essais ne démontrent pas de transfert entre jeux.
+
+**Retrait conjoint.** Pour les douze [présentations accolées de l’alphabet initial](evidence/U191c-coupling.json.gz), les niveaux franchis sont respectivement 12, 15, 12 et 72 sans aucun mécanisme, avec la segmentation seule, avec l’association seule et avec les deux. L’interaction vaut +57 niveaux. Onze présentations exigent les deux. Il existe aussi une interférence. Dans deux permutations, découper les mots en conservant l’identité des couleurs ramène le score de deux niveaux à zéro.
+
+Reproduire avec `node scripts/unified/glyph-bindings.mjs --check palette` et `--check compound`, puis `node scripts/unified/glyph-stream.mjs --verify` et `node scripts/unified/glyph-binding-chart.mjs --check`. Les contrôles de la version complète et de son rejeu physique sont séparés.

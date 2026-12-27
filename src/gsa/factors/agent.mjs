@@ -82,7 +82,7 @@ export function configuration(policy){
     exactSides:checkpoint.exactSides,inferences:checkpoint.inferences,syntax:checkpoint.syntax,relative:checkpoint.relative,
     compass:checkpoint.compass&&!cut.includes('compass'),
     lexicon:checkpoint.lexicon&&!cut.includes('lexicon'),noPrefixMemory:cut.includes('prefixmemory'),
-    glyphStudy:{argumentOrder:checkpoint.interchange&&!cut.includes('roleexchange'),
+    glyphStudy:{links:checkpoint.address&&!cut.includes('rolelinks'),argumentOrder:checkpoint.interchange&&!cut.includes('roleexchange'),
       literal:cut.includes('fixedpigment'),parts:!cut.includes('wholeglyph'),stableOnly:cut.includes('glyphfilm'),
       experiments:checkpoint.experiments&&!cut.includes('rivalmeanings'),
       discrimination:checkpoint.readiness&&!cut.includes('discrimrank'),

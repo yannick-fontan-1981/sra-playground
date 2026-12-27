@@ -9,7 +9,7 @@ import {by} from './scene.mjs';
 
 const stamp=t=>JSON.stringify([glyph(t).shape,glyph(t).slots.map(s=>s.address)]);
 const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
-function retained(before,added,after){
+export function retained(before,added,after){
   const prior=by(before,stamp),next=by(after,stamp),groups=by(added,stamp),out=[];
   for(const k of new Set([...prior.keys(),...next.keys(),...groups.keys()])){
     const diff=(next.get(k)?.length??0)-(prior.get(k)?.length??0);
@@ -20,7 +20,7 @@ function retained(before,added,after){
   return out;
 }
 
-function compatible(g,next){
+export function compatible(g,next){
   return next&&next.choices.length===g.choices.length-1&&
     same(g.meters.map(t=>t.ink),next.meters.map(t=>t.ink))&&
     g.meters.every((t,i)=>['x','r','b','y','min','max'].every(k=>t[k]===next.meters[i][k]))&&

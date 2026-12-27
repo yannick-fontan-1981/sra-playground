@@ -9,6 +9,7 @@ import {validCohort} from './cohorts.mjs';
 import {KeyedMotion} from './keyed-motion.mjs';
 import {Survival} from './survival.mjs';
 import {Reserves} from './rates.mjs';
+import {LinkedReserves} from './glyph-linking.mjs';
 import {Formation} from './joining.mjs';
 import {Relative} from './relational-motion.mjs';
 import {validRelations} from './relativity.mjs';
@@ -63,7 +64,11 @@ export class Inferences{
       if(!options.noDiagnosis)this.probes.push(new Diagnosis(this.reference));
       if(!options.noAssignmentOrder)this.probes.push(new OrderedExchange(this.reference,this.lessons));
     }
-    if(options.relative)this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons),new Formation(this.lessons),new Reserves({...options.glyphStudy,enabled:options.lexicon}),new Survival());
+    if(options.relative){
+      const Reader=options.lexicon&&options.glyphStudy?.links?LinkedReserves:Reserves;
+      this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons),
+        new Formation(this.lessons),new Reader({...options.glyphStudy,enabled:options.lexicon}),new Survival());
+    }
     this.boundary();
   }
   boundary(){

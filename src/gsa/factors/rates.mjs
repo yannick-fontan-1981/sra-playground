@@ -145,8 +145,9 @@ export class Reserves{
    this.book.study?.orders?.boundary();
    this.derived?.book.study?.orders?.boundary();
  }
- propose(s,menu,left){
-   const g=decant(s,menu,!!this.book.study);this.active=g;
+ screen(s,menu){return decant(s,menu,!!this.book.study)}
+ propose(s,menu,left,g=this.screen(s,menu)){
+   this.active=g;
    if(!g)return;
    const id=JSON.stringify([g.values,stamp(g.stock),g.choices.map(t=>t.map(stamp))]);
    if(!this.visited.has(id))this.visited.set(id,new Set());
@@ -162,7 +163,7 @@ export class Reserves{
  }
  effect(n,test){
    if(!this.active||!n)return;
-   const next=decant(n,this.active.directions,!!this.book.study);
+   const next=this.screen(n,this.active.directions);
    return !!next&&next.choices.length===this.active.choices.length-1&&
      (!test.projection||same(test.projection,next.values));
  }
@@ -172,7 +173,7 @@ export class Reserves{
    const i=g.directions.indexOf(c.d);
    if(i<0)return;
    g.avoid.add(i);
-   const next=!credit&&n?decant(n,g.directions,!!this.book.study):undefined;
+   const next=!credit&&n?this.screen(n,g.directions):undefined;
    let result=this.book.see(g,i,film,next);
    const continued=next?.choices.length===g.choices.length-1;
    const measured=result.final??(continued?next.values:undefined);

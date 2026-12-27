@@ -1,6 +1,7 @@
 // This is a parent-side experiment on presentation, never a native
 // benchmark entry. Commands and post-action receipts remain physical.
-// Only public stable rasters reach the isolated student in every arm.
+// The default arms use only public stable rasters. When a lens supplies
+// movie(), it must also account for every public intermediate frame.
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {game,joint,digest,read,save} from './harness.mjs';
@@ -48,6 +49,16 @@ function present(packet,turn,start,record,display){
   return view;
 }
 
+// An optional treatment remaps public intermediate frames using only
+// the regions visible before the gesture. Keep native frame hashes in
+// the replay and a separate sequence of hashes for the pupil's view.
+function presentMovie(frame,prior,record,display){
+  const mapped=display.movie(frame,prior);
+  const t=record.at(-1);
+  (t.movie??=[]).push({raw:digest(frame),seen:digest(mapped)});
+  return mapped;
+}
+
 export async function trial(code,policy,start,view='native',display=strips){
   assert(view==='native'||projections.includes(view));
   assert(start===null||Number.isSafeInteger(start)&&start>=0);
@@ -58,15 +69,26 @@ export async function trial(code,policy,start,view='native',display=strips){
   const seed=joint.witnesses.find(v=>v.code===code).joint.seed;
   const examples=await trainingPacket(policy,code),record=[];
   const native=dispatcher(seed),raw=view==='native'?native:project(native,view);
+  let stablePacket=false,prior,current;
   const engine={
     async send(req){
       const response=await raw.send(req);
       const {frames,...stable}=response;
-      return stable;
+      prior=current;
+      current=stable;
+      stablePacket=true;
+      return display.movie?response:stable;
     },
     close(){raw.close()}
   };
-  const lens={observe:packet=>present(packet,record.length,start,record,display),physical:c=>c};
+  const lens={
+    observe(packet){
+      if(!stablePacket&&display.movie)return {...packet,frame:presentMovie(packet.frame,prior,record,display)};
+      stablePacket=false;
+      return present(packet,record.length,start,record,display);
+    },
+    physical:c=>c
+  };
   const source=inputs();
   const result=await play({code,levels,group},fold,budgets,lens,examples,undefined,engine,seed);
   assert.equal(record.length,result.steps.length+1);
@@ -83,6 +105,7 @@ export async function physical(row,record,start,decisions,display=strips){
   const proof=await replay(row,async(before,after,i,s,film)=>{
     if(!i)present(before,0,start,seen,display);
     present(after,i+1,start,seen,display);
+    if(display.movie&&film?.length>1)for(const frame of film)presentMovie(frame,before,seen,display);
     const f=decisions[i].modeling?.question?.inference;
     if(f?.law!=='viability'||!f.projection)return;
     const g=decant(scan(before.frame),before.availableActionIds,true);
