@@ -1,0 +1,106 @@
+{
+  "code": "SS09",
+  "source": "edb602eca8a8938cd30c8fb5ecffe8d275b4abf489c1724f18821adb9e30c4ab",
+  "review": "retrospective",
+  "opening": "Deux croix de couleurs différentes partagent une rive avec deux petites pièces pleines, un motif diagonal et une troisième marque au sol. Deux cibles semblables sont de l’autre côté. Des commandes directionnelles, une commande supplémentaire et la sélection à la souris sont disponibles. Que les deux croix soient mobiles et doivent chacune atteindre une cible reste une hypothèse.",
+  "proposal": "Changer la figure sélectionnée sans modifier les positions. Sur le premier déplacement de la seconde, comparer le sort de tous les corps proches et éloignés, y compris celui du premier acteur. Si une pièce s’efface au bord, inspecter la surface laissée puis essayer de l’emprunter. Tester séparément la commande supplémentaire depuis un alignement avec le motif diagonal.",
+  "rival": "Le contour pourrait ne signaler que la sélection. La perte d’une pièce pourrait être définitive. Un passage ouvert devant un mobile pourrait résulter du simple passage du temps, du déplacement de ce mobile ou d’un appui distant auparavant invisible. Des passages de même apparence pourraient réagir en sens contraires.",
+  "world": "Chaque lieu porte un support, éventuellement une commande sensible à la présence, et un occupant mobile. Une même cellule peut cumuler les trois rôles. L’influence de proximité déplace potentiellement un ensemble hétérogène, y compris un support déjà créé. Une occupation peut entretenir plusieurs passages et son retrait en rétablir certains tout en condamnant les autres. Une frontière qui se rétablit peut expulser son occupant. Celui-ci peut alors transformer la surface voisine. Le rapprochement de deux dangers peut les faire disparaître.",
+  "simulation": "Évaluer les déplacements d’un groupe sur un état initial commun. Recalculer les appuis après les contacts, puis les changements de passage, les expulsions et les transformations de surface. Pour un transfert par réflexion, prévoir aussi l’emplacement d’arrivée du second acteur. Simuler un départ et une nouvelle occupation du même point. Éliminer toute branche qui perd une ressource indispensable, qui expose un acteur ou qui laisse le dernier acteur sans moyen de traversée.",
+  "test": "Maintenir un appui et déplacer un autre corps sur le second. Comparer l’ouverture locale et celle du passage éloigné quand les deux conditions deviennent vraies. Retirer un seul appui et distinguer les effets qui persistent. Contrôler sur le même état la sélection sans déplacement, un déplacement orthogonal et la commande de réflexion. Exiger un franchissement ultérieur pour interpréter comme support une pièce qui semble disparaître.",
+  "principle": "Lorsqu’une action a un effet au-delà de sa portée apparente, rechercher un intermédiaire dont elle vient de modifier la condition. Inférer séparément l’existence d’une commande cachée, le sens de son effet et l’ordre de résolution des effets. Une même condition peut permettre une action et en empêcher une autre. Exploiter cette opposition pour préparer le passage avant de libérer la commande.",
+  "transfer": "Dans un mécanisme de verrouillage, l’appui qui ouvre le passage peut aussi libérer une charge retenue à distance. Dans une manipulation de groupe, une main peut modifier le support qui sert à l’autre. Tester sur une nouvelle scène un effet simultané, son retrait et l’emploi du résultat. Rejeter la liaison proposée si l’effet se reproduit sans son déclencheur présumé.",
+  "limit": "Les positions numériques du dossier servent à retrouver les observations. Elles ne sont accessibles à aucun sélecteur de stratégie. Les essais départagent quelques explications du trajet suivi. Ils ne déterminent ni toutes les conditions suffisantes, ni l’ordre de toutes les collisions possibles. L’économie de gestes avec mémoire ne constitue pas une victoire supplémentaire due au transfert.",
+  "recovery": "Après une surprise, relire les supports démasqués et comparer l’état reconstruit à la prévision précédente. Garder la contradiction même si le résultat est favorable. Si la nouvelle issue condamne le passage du second acteur, revenir à la dernière configuration réversible, par déplacement inverse vérifié ou par annulation. En cas de perte irréversible, réinitialiser, conserver le test et éviter sa répétition.",
+  "coherences": [
+    "C01",
+    "C03",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C13",
+    "C15",
+    "C16",
+    "C17",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "occluded-links",
+    "disclosures",
+    "processes",
+    "relational-motion",
+    "travel-space",
+    "obligations"
+  ],
+  "revision": "La perte de la charge éloignée après un changement d’appui et le déplacement d’une charge couvrant une commande surprennent le modèle. À deux autres reprises, le plan conservé prévoit correctement une traversée que la reconstruction immédiate refuse. Sur les 857 alternatives, quatre contredisent le calcul immédiat. Il faut conserver des prévisions concurrentes et dater leur origine.",
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 6,
+      "situation": "La croix sélectionnée en 165 est proche d’un autre acteur et de deux charges. Une des charges borde la surface continue qui sépare les rives.",
+      "experiment": "Un pas vers le bas déplace les deux acteurs et une charge. L’autre charge disparaît et un support apparaît en 207. Vers la gauche, les deux charges restent présentes. Répéter la sélection conserve toute la disposition.",
+      "implication": "Distinguer la portée collective, la transformation au contact d’un terrain et l’acte de sélectionner. Vérifier ensuite la mobilité du support créé."
+    },
+    {
+      "level": 2,
+      "step": 7,
+      "situation": "Deux charges, en 167 et 247, sont alignées sur deux marques. Le passage en 210 reste fermé.",
+      "experiment": "Vers la droite, les deux charges occupent 168 et 248 et le passage s’ouvre. Vers le bas elles restent en place. Vers la gauche elles s’éloignent ensemble des marques.",
+      "implication": "Tester une commande qui exige des appuis simultanés. Une arrivée conjointe rend la conjonction plausible. Il faut aussi observer les appuis isolés pour la distinguer d’une seule cause suffisante."
+    },
+    {
+      "level": 3,
+      "step": 33,
+      "situation": "Les appuis en 103 et 263 ont déjà été obtenus séparément. Chacun a modifié le passage voisin. Le passage distant en 151 reste fermé.",
+      "experiment": "La dernière charge passe de 188 à 189. Le passage local en 188 se ferme et celui en 151 s’ouvre. La commande opposée laisse la charge en 187, les deux appuis antérieurs demeurent.",
+      "implication": "Associer à un ensemble de causes un effet commun et à chaque cause un effet local dont le sens peut être opposé. Anticiper l’ordre des traversées."
+    },
+    {
+      "level": 4,
+      "step": 6,
+      "situation": "Deux dangers sont encore visibles et une charge en 285 est éloignée de l’acteur sélectionné. Le calcul initial prévoit que la charge restera sur place.",
+      "experiment": "Vers la gauche les dangers se rejoignent et disparaissent. La charge disparaît aussi et un support apparaît en 286. Vers la droite le support apparaît également, alors que les deux dangers subsistent. Vers le bas la disposition est conservée.",
+      "implication": "Réfuter l’idée que le contact des dangers est nécessaire à la création du support. Examiner la libération d’un appui sous un danger et la fermeture d’une barrière qui expulse la charge."
+    },
+    {
+      "level": 5,
+      "step": 10,
+      "situation": "Deux acteurs séparés, en 233 et 226, sont alignés avec des motifs diagonaux distincts. Une charge est proche de l’acteur sélectionné.",
+      "experiment": "La commande supplémentaire transfère les acteurs en 296 et 112 en conservant la charge en 245. Les essais vers la droite et vers le haut déplacent la charge et un seul acteur.",
+      "implication": "Évaluer la même commande pour plusieurs alignements simultanés. La proximité ne suffit pas à prédire l’ensemble des objets touchés par chaque type d’action."
+    },
+    {
+      "level": 6,
+      "step": 17,
+      "situation": "Un point de franchissement comporte déjà deux supports en 184 et 224. Il ne reste qu’une charge en 265.",
+      "experiment": "Vers la gauche la charge devient un troisième support en 264. Vers le bas la charge se déplace en 285 et le support en 224 suit en 244. Vers la droite rien ne change.",
+      "implication": "Tenir l’inventaire des surfaces mobiles après transformation. Le coût d’un nouveau passage dépend de la possibilité de déplacer un support déjà formé sans défaire le trajet en cours."
+    },
+    {
+      "level": 7,
+      "step": 22,
+      "situation": "Une charge occupe 111, une autre 150. Un acteur en 208 est à un pas de la commande en 209. Deux barrières s’interposent entre l’autre acteur et l’arrivée.",
+      "experiment": "À droite le contact ferme le passage en 150, la seconde charge se retrouve en 151 et le passage en 267 s’ouvre. La sélection répétée et le mouvement vers le bas laissent les charges sur place. Les gestes ultérieurs traversent aussi 268.",
+      "implication": "Une fermeture peut fournir le déplacement manquant pour un autre mécanisme. Garder la prévision du plan et le recalcul depuis les positions visibles pour identifier une dépendance mal représentée."
+    },
+    {
+      "level": 8,
+      "step": 2,
+      "situation": "Une charge posée en 264 maintient le passage en 146. Un acteur attend juste à côté. Au-delà du motif diagonal, le terrain ne semble pas praticable.",
+      "experiment": "La commande supplémentaire déplace la charge et laisse un support en 150. Le passage se referme. À droite la charge reste visible en 265 et vers le haut elle reste en 264. L’occupation suivante de 264 par un acteur permet son transfert vers 150.",
+      "implication": "Faire jouer successivement le même rôle à une ressource et à son utilisateur. Vérifier la condition après le départ de chacun et prévoir l’itinéraire du dernier acteur avant la dépense."
+    }
+  ]
+}

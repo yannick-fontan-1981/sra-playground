@@ -6781,3 +6781,19 @@ Le témoin public d’une commande peut rester partiellement visible sous un dan
 Les simulations essaient le maintien conjoint de commandes, la traversée de deux passages en opposition et le contact réversible. Un déplacement prévu puis refusé peut être dû à une obstruction sur une autre partie de l’objet réfléchi. La recherche d’un accès calcule aussi la matière nécessaire pour rejoindre le point de départ d’une projection à distance. Chaque proposition avec effet différé exige une chaîne simulée et une révision à la prochaine observation.
 
 Les retraits disponibles sont `occluded`, `exposed`, `parallelSource`, `interlock`, `opposition`, `markedSites`, `jointRefusal`, `approach`. Les essais de développement motivent une vérification séparée de SS09, SS10 et SS18 sur version figée. Aucun gain de transfert ne leur est encore attribué. Les 1 385 tests passent, avec la continuité et le contrôle de types.
+
+### U160k à U160n — Ce qu’apporte un effet éloigné de l’action
+
+Vérification sur trois univers, depuis leur première observation publique, moteur `e58863ca3`. Chaque cellule donne les niveaux puis les gestes autonomes. Rejeu indépendant des quatre variantes à budget identique.
+
+| Univers | Sans mémoire | Leçons antérieures seules | Inférences seules | Ensemble |
+| --- | ---: | ---: | ---: | ---: |
+| SS09 | 8/8 · 445 | 1/8 · 139 | 8/8 · 408 | 8/8 · 408 |
+| SS10 | 0/8 · 160 | 0/8 · 160 | 7/8 · 625 | 7/8 · 625 |
+| SS18 | 1/8 · 134 | 1/8 · 119 | 7/8 · 432 | 7/8 · 428 |
+
+**SS09** rejoint automatiquement le registre comme 33ᵉ réussite externe. Sur les quatre variantes, l’interaction de +7 niveaux provient de la compensation d’une interférence des leçons antérieures. Le pilote vide termine déjà le jeu. Le bénéfice mesuré face à lui est de 37 gestes. Les dix transformations U160n sont franchies intégralement, de 398 à 425 gestes. Les 13 niveaux de plus sur SS10 et SS18 face à l’apprentissage local restent deux parties inachevées.
+
+[Analyse HID de SS09](distillation/graduates/SS09.json) fondée sur les images publiques et les essais contradictoires. Aucune description oracle pour ce cas dans le corpus figé. Huit situations commentées, une par niveau, chacune avec deux issues alternatives différentes de l’issue suivie. Au niveau 4, l’apparition d’un support survit à une variante qui sépare les dangers. La disparition des dangers n’est donc pas nécessaire à cet effet. Il faut rechercher ce qui change sous la pièce qui se déplace, puis les effets distants du changement de commande.
+
+La projection U160m sur le parcours figé donne 396 transitions et huit passages de niveau correctement prévus sur 408. Quatre erreurs, dont deux où le plan conservé prévoyait la traversée que le recalcul refusait. Parmi 857 alternatives indépendantes, 514 transitions concordent, 339 restent stationnaires sans successeur proposé et quatre contredisent le calcul. Les 767 annulations et neuf réinitialisations du banc ne sont pas des actions du pilote. Ces mesures bornent la portée de la modélisation. Les observations hors trajectoire restent réservées à l’évaluation.
