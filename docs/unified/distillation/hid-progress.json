@@ -2,9 +2,9 @@
   "registered": 43,
   "levels": 290,
   "decisions": 9000,
-  "reviewed": 1,
-  "reviewedLevels": 6,
-  "reviewedDecisions": 41,
+  "reviewed": 2,
+  "reviewedLevels": 12,
+  "reviewedDecisions": 74,
   "pending": [
     "AMZE",
     "COMB",
@@ -18,7 +18,6 @@
     "GRIL",
     "HDL2",
     "HDLE",
-    "ISOS",
     "LOGI",
     "MEMO",
     "MIND",
@@ -49,7 +48,7 @@
     "THER",
     "ZIPP"
   ],
-  "proof": "5e1f6bfc5ca861ab5fca6ee54a7252f7eb164564985bed1463375c88325668ef",
+  "proof": "bbfa8c4cc4ccdc0e97db62bba3b1c9d3769576654e839ef4c22a28848270e55a",
   "rows": [
     {
       "code": "AMZE",
@@ -166,7 +165,35 @@
       "steps": 33,
       "anchors": 6,
       "oracle": true,
-      "session": null
+      "session": {
+        "decisions": 33,
+        "consultations": 33,
+        "images": 75,
+        "disagreements": 0,
+        "partial": 3,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          3,
+          7,
+          12,
+          17,
+          24,
+          33
+        ],
+        "rules": [
+          "réseau-projeté",
+          "site-ou-face",
+          "double-rendu",
+          "ancrage",
+          "propriétaire-visible",
+          "appui-temporaire",
+          "permutation-conditionnelle"
+        ],
+        "proof": "b68defdfd452eb0578cf8ba8afdbfb9257cde78c63d4714d57808abc49d5b78a"
+      }
     },
     {
       "code": "LOGI",
