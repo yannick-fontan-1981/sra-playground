@@ -29,16 +29,18 @@ function run(create,policy){
     b=n;
   }
   const anchor=s.plan.anchor?.centre;
-  const claimed=steps.find(t=>t.status==='rebound'||t.actor);
+  // Assignments are about the opening, including after a return.
+  const rebound=steps.find(t=>t.status==='rebound');
+  const claimed=rebound??steps.find(t=>t.actor);
   const blocked=[...new Set(steps.flatMap(t=>t.blocked))];
   const still=steps.filter(t=>same(t.from,t.after)).map(t=>t.command);
   const prediction=steps.find(t=>t.stage==='transfer');
   return {anchor,steps,
     metrics:{actions:steps.length,assigned:+!!claimed,
-      wrong:+!!(claimed&&!same(claimed.actor,claimed.from)),
+      wrong:+!!(claimed&&!same(claimed.actor,steps[0].from)),
       initialError:+!!(anchor&&!same(anchor,steps[0].from)),
       detected:+steps.some(t=>t.misbound),falseAlarm:+(steps.some(t=>t.misbound)&&same(anchor,steps[0].from)),
-      recovered:+!!(claimed&&claimed.status==='rebound'&&same(claimed.actor,claimed.from)),
+      recovered:+!!(rebound&&same(rebound.actor,rebound.after)&&same(rebound.actor,steps[0].from)),
       stops:blocked.length,falseStops:blocked.filter(c=>!still.includes(c)).length,
       transfer:+!!prediction,hit:+!!(prediction&&same(prediction.forecast,prediction.after))}};
 }

@@ -1,0 +1,5032 @@
+{
+  "totals": {
+    "live": {
+      "actions": 38,
+      "assigned": 24,
+      "wrong": 0,
+      "initialError": 1,
+      "detected": 1,
+      "falseAlarm": 0,
+      "recovered": 2,
+      "stops": 2,
+      "falseStops": 0,
+      "transfer": 2,
+      "hit": 2
+    },
+    "noRebind": {
+      "actions": 36,
+      "assigned": 23,
+      "wrong": 0,
+      "initialError": 1,
+      "detected": 1,
+      "falseAlarm": 0,
+      "recovered": 0,
+      "stops": 2,
+      "falseStops": 0,
+      "transfer": 0,
+      "hit": 0
+    },
+    "noVariation": {
+      "actions": 32,
+      "assigned": 22,
+      "wrong": 0,
+      "initialError": 1,
+      "detected": 1,
+      "falseAlarm": 0,
+      "recovered": 2,
+      "stops": 0,
+      "falseStops": 0,
+      "transfer": 2,
+      "hit": 2
+    },
+    "noReturn": {
+      "actions": 34,
+      "assigned": 23,
+      "wrong": 0,
+      "initialError": 1,
+      "detected": 1,
+      "falseAlarm": 0,
+      "recovered": 0,
+      "stops": 2,
+      "falseStops": 0,
+      "transfer": 0,
+      "hit": 0
+    }
+  },
+  "rows": [
+    {
+      "code": "SS01",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                27,
+                15
+              ],
+              "after": [
+                27,
+                12
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                27,
+                15
+              ],
+              "after": [
+                27,
+                12
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                27,
+                15
+              ],
+              "after": [
+                27,
+                12
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                27,
+                15
+              ],
+              "after": [
+                27,
+                12
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS02",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS03",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            27,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                27,
+                39
+              ],
+              "after": [
+                27,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                27,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            27,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                27,
+                39
+              ],
+              "after": [
+                27,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                27,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            27,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                27,
+                39
+              ],
+              "after": [
+                27,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                27,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            27,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                27,
+                39
+              ],
+              "after": [
+                27,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                27,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS04",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS05",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            15,
+            24
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                24
+              ],
+              "after": [
+                15,
+                21
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                24
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS06",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            39,
+            48
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                39,
+                48
+              ],
+              "after": [
+                39,
+                45
+              ],
+              "status": "end",
+              "actor": [
+                39,
+                48
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            39,
+            48
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                39,
+                48
+              ],
+              "after": [
+                39,
+                45
+              ],
+              "status": "end",
+              "actor": [
+                39,
+                48
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            39,
+            48
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                39,
+                48
+              ],
+              "after": [
+                39,
+                45
+              ],
+              "status": "end",
+              "actor": [
+                39,
+                48
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            39,
+            48
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                39,
+                48
+              ],
+              "after": [
+                39,
+                45
+              ],
+              "status": "end",
+              "actor": [
+                39,
+                48
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS07",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            21,
+            30
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                21,
+                30
+              ],
+              "after": [
+                21,
+                27
+              ],
+              "status": "end",
+              "actor": [
+                21,
+                30
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            21,
+            30
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                21,
+                30
+              ],
+              "after": [
+                21,
+                27
+              ],
+              "status": "end",
+              "actor": [
+                21,
+                30
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            21,
+            30
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                21,
+                30
+              ],
+              "after": [
+                21,
+                27
+              ],
+              "status": "end",
+              "actor": [
+                21,
+                30
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            21,
+            30
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                21,
+                30
+              ],
+              "after": [
+                21,
+                27
+              ],
+              "status": "end",
+              "actor": [
+                21,
+                30
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS08",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            18,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                42
+              ],
+              "after": [
+                18,
+                42
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION3",
+              "stage": "vary",
+              "from": [
+                18,
+                42
+              ],
+              "after": [
+                15,
+                42
+              ],
+              "status": "end",
+              "actor": [
+                18,
+                42
+              ],
+              "blocked": [
+                "ACTION1"
+              ],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 2,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 1,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            18,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                42
+              ],
+              "after": [
+                18,
+                42
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION3",
+              "stage": "vary",
+              "from": [
+                18,
+                42
+              ],
+              "after": [
+                15,
+                42
+              ],
+              "status": "end",
+              "actor": [
+                18,
+                42
+              ],
+              "blocked": [
+                "ACTION1"
+              ],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 2,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 1,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            18,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                42
+              ],
+              "after": [
+                18,
+                42
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            18,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                42
+              ],
+              "after": [
+                18,
+                42
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION3",
+              "stage": "vary",
+              "from": [
+                18,
+                42
+              ],
+              "after": [
+                15,
+                42
+              ],
+              "status": "end",
+              "actor": [
+                18,
+                42
+              ],
+              "blocked": [
+                "ACTION1"
+              ],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 2,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 1,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS09",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            12,
+            33
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                33
+              ],
+              "after": [
+                12,
+                30
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            12,
+            33
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                33
+              ],
+              "after": [
+                12,
+                30
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            12,
+            33
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                33
+              ],
+              "after": [
+                12,
+                30
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            12,
+            33
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                33
+              ],
+              "after": [
+                12,
+                30
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS10",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            18,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                36
+              ],
+              "after": [
+                18,
+                33
+              ],
+              "status": "end",
+              "actor": [
+                18,
+                36
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            18,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                36
+              ],
+              "after": [
+                18,
+                33
+              ],
+              "status": "end",
+              "actor": [
+                18,
+                36
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            18,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                36
+              ],
+              "after": [
+                18,
+                33
+              ],
+              "status": "end",
+              "actor": [
+                18,
+                36
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            18,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                36
+              ],
+              "after": [
+                18,
+                33
+              ],
+              "status": "end",
+              "actor": [
+                18,
+                36
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS11",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            24,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                24,
+                39
+              ],
+              "after": [
+                24,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                24,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            24,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                24,
+                39
+              ],
+              "after": [
+                24,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                24,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            24,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                24,
+                39
+              ],
+              "after": [
+                24,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                24,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            24,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                24,
+                39
+              ],
+              "after": [
+                24,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                24,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS12",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            9,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                39
+              ],
+              "after": [
+                9,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                9,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            9,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                39
+              ],
+              "after": [
+                9,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                9,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            9,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                39
+              ],
+              "after": [
+                9,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                9,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            9,
+            39
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                39
+              ],
+              "after": [
+                9,
+                36
+              ],
+              "status": "end",
+              "actor": [
+                9,
+                39
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            18,
+            27
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                27
+              ],
+              "after": [
+                18,
+                24
+              ],
+              "status": "end",
+              "actor": [
+                18,
+                27
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            18,
+            27
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                27
+              ],
+              "after": [
+                18,
+                24
+              ],
+              "status": "end",
+              "actor": [
+                18,
+                27
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            18,
+            27
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                27
+              ],
+              "after": [
+                18,
+                24
+              ],
+              "status": "end",
+              "actor": [
+                18,
+                27
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            18,
+            27
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                18,
+                27
+              ],
+              "after": [
+                18,
+                24
+              ],
+              "status": "end",
+              "actor": [
+                18,
+                27
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS14",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            21,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                21,
+                42
+              ],
+              "after": [
+                21,
+                39
+              ],
+              "status": "end",
+              "actor": [
+                21,
+                42
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            21,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                21,
+                42
+              ],
+              "after": [
+                21,
+                39
+              ],
+              "status": "end",
+              "actor": [
+                21,
+                42
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            21,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                21,
+                42
+              ],
+              "after": [
+                21,
+                39
+              ],
+              "status": "end",
+              "actor": [
+                21,
+                42
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            21,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                21,
+                42
+              ],
+              "after": [
+                21,
+                39
+              ],
+              "status": "end",
+              "actor": [
+                21,
+                42
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            9,
+            12
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                12
+              ],
+              "after": [
+                9,
+                12
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION4",
+              "stage": "vary",
+              "from": [
+                9,
+                12
+              ],
+              "after": [
+                12,
+                12
+              ],
+              "status": "end",
+              "actor": [
+                9,
+                12
+              ],
+              "blocked": [
+                "ACTION1"
+              ],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 2,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 1,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            9,
+            12
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                12
+              ],
+              "after": [
+                9,
+                12
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION4",
+              "stage": "vary",
+              "from": [
+                9,
+                12
+              ],
+              "after": [
+                12,
+                12
+              ],
+              "status": "end",
+              "actor": [
+                9,
+                12
+              ],
+              "blocked": [
+                "ACTION1"
+              ],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 2,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 1,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            9,
+            12
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                12
+              ],
+              "after": [
+                9,
+                12
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            9,
+            12
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                12
+              ],
+              "after": [
+                9,
+                12
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION4",
+              "stage": "vary",
+              "from": [
+                9,
+                12
+              ],
+              "after": [
+                12,
+                12
+              ],
+              "status": "end",
+              "actor": [
+                9,
+                12
+              ],
+              "blocked": [
+                "ACTION1"
+              ],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 2,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 1,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS16",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            12,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                36
+              ],
+              "after": [
+                12,
+                33
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                36
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            12,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                36
+              ],
+              "after": [
+                12,
+                33
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                36
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            12,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                36
+              ],
+              "after": [
+                12,
+                33
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                36
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            12,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                36
+              ],
+              "after": [
+                12,
+                33
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                36
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS17",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                15
+              ],
+              "after": [
+                9,
+                15
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION2",
+              "stage": "vary",
+              "from": [
+                9,
+                15
+              ],
+              "after": [
+                9,
+                18
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 2,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                15
+              ],
+              "after": [
+                9,
+                15
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION2",
+              "stage": "vary",
+              "from": [
+                9,
+                15
+              ],
+              "after": [
+                9,
+                18
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 2,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                15
+              ],
+              "after": [
+                9,
+                15
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                15
+              ],
+              "after": [
+                9,
+                15
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION2",
+              "stage": "vary",
+              "from": [
+                9,
+                15
+              ],
+              "after": [
+                9,
+                18
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 2,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS18",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            45,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION3",
+              "stage": "vary",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION2",
+              "stage": "vary",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION4",
+              "stage": "vary",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 4,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            45,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION3",
+              "stage": "vary",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION2",
+              "stage": "vary",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION4",
+              "stage": "vary",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 4,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            45,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            45,
+            36
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION3",
+              "stage": "vary",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION2",
+              "stage": "vary",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "vary",
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION4",
+              "stage": "vary",
+              "from": [
+                45,
+                36
+              ],
+              "after": [
+                45,
+                36
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 4,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS19",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            15,
+            15
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                15
+              ],
+              "after": [
+                15,
+                12
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                15
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            15,
+            15
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                15
+              ],
+              "after": [
+                15,
+                12
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                15
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            15,
+            15
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                15
+              ],
+              "after": [
+                15,
+                12
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                15
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            15,
+            15
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                15
+              ],
+              "after": [
+                15,
+                12
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                15
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS20",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            51,
+            45
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                51,
+                45
+              ],
+              "after": [
+                51,
+                42
+              ],
+              "status": "end",
+              "actor": [
+                51,
+                45
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            51,
+            45
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                51,
+                45
+              ],
+              "after": [
+                51,
+                42
+              ],
+              "status": "end",
+              "actor": [
+                51,
+                45
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            51,
+            45
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                51,
+                45
+              ],
+              "after": [
+                51,
+                42
+              ],
+              "status": "end",
+              "actor": [
+                51,
+                45
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            51,
+            45
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                51,
+                45
+              ],
+              "after": [
+                51,
+                42
+              ],
+              "status": "end",
+              "actor": [
+                51,
+                45
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS21",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            24,
+            18
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                24,
+                18
+              ],
+              "after": [
+                24,
+                15
+              ],
+              "status": "end",
+              "actor": [
+                24,
+                18
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            24,
+            18
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                24,
+                18
+              ],
+              "after": [
+                24,
+                15
+              ],
+              "status": "end",
+              "actor": [
+                24,
+                18
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            24,
+            18
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                24,
+                18
+              ],
+              "after": [
+                24,
+                15
+              ],
+              "status": "end",
+              "actor": [
+                24,
+                18
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            24,
+            18
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                24,
+                18
+              ],
+              "after": [
+                24,
+                15
+              ],
+              "status": "end",
+              "actor": [
+                24,
+                18
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS22",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            12,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                42
+              ],
+              "after": [
+                12,
+                39
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                42
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            12,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                42
+              ],
+              "after": [
+                12,
+                39
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                42
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            12,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                42
+              ],
+              "after": [
+                12,
+                39
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                42
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            12,
+            42
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                12,
+                42
+              ],
+              "after": [
+                12,
+                39
+              ],
+              "status": "end",
+              "actor": [
+                12,
+                42
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS23",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            15,
+            30
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                30
+              ],
+              "after": [
+                15,
+                27
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                30
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            15,
+            30
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                30
+              ],
+              "after": [
+                15,
+                27
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                30
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            15,
+            30
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                30
+              ],
+              "after": [
+                15,
+                27
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                30
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            15,
+            30
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                30
+              ],
+              "after": [
+                15,
+                27
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                30
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS24",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            36,
+            18
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                36,
+                18
+              ],
+              "after": [
+                36,
+                15
+              ],
+              "status": "end",
+              "actor": [
+                36,
+                18
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            36,
+            18
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                36,
+                18
+              ],
+              "after": [
+                36,
+                15
+              ],
+              "status": "end",
+              "actor": [
+                36,
+                18
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            36,
+            18
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                36,
+                18
+              ],
+              "after": [
+                36,
+                15
+              ],
+              "status": "end",
+              "actor": [
+                36,
+                18
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            36,
+            18
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                36,
+                18
+              ],
+              "after": [
+                36,
+                15
+              ],
+              "status": "end",
+              "actor": [
+                36,
+                18
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "SS25",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            15,
+            33
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                33
+              ],
+              "after": [
+                15,
+                30
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            15,
+            33
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                33
+              ],
+              "after": [
+                15,
+                30
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            15,
+            33
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                33
+              ],
+              "after": [
+                15,
+                30
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            15,
+            33
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                15,
+                33
+              ],
+              "after": [
+                15,
+                30
+              ],
+              "status": "end",
+              "actor": [
+                15,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "HDLE",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                14,
+                18
+              ],
+              "after": [
+                14,
+                13
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noRebind": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                14,
+                18
+              ],
+              "after": [
+                14,
+                13
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                14,
+                18
+              ],
+              "after": [
+                14,
+                13
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noReturn": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                14,
+                18
+              ],
+              "after": [
+                14,
+                13
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "HDL2",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                33
+              ],
+              "after": [
+                9,
+                28
+              ],
+              "status": "reverse",
+              "actor": [
+                9,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION2",
+              "stage": "reverse",
+              "from": [
+                9,
+                28
+              ],
+              "after": [
+                9,
+                33
+              ],
+              "status": "rebound",
+              "forecast": [
+                9,
+                33
+              ],
+              "actor": [
+                9,
+                33
+              ],
+              "blocked": []
+            },
+            {
+              "command": "ACTION2",
+              "stage": "transfer",
+              "from": [
+                9,
+                33
+              ],
+              "after": [
+                9,
+                38
+              ],
+              "status": "prediction-supported",
+              "forecast": [
+                9,
+                38
+              ],
+              "blocked": []
+            }
+          ],
+          "metrics": {
+            "actions": 3,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 1,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 1,
+            "hit": 1
+          }
+        },
+        "noRebind": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                33
+              ],
+              "after": [
+                9,
+                28
+              ],
+              "status": "reverse",
+              "actor": [
+                9,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION2",
+              "stage": "reverse",
+              "from": [
+                9,
+                28
+              ],
+              "after": [
+                9,
+                33
+              ],
+              "status": "suspended",
+              "forecast": [
+                9,
+                33
+              ],
+              "blocked": []
+            }
+          ],
+          "metrics": {
+            "actions": 2,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                33
+              ],
+              "after": [
+                9,
+                28
+              ],
+              "status": "reverse",
+              "actor": [
+                9,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            },
+            {
+              "command": "ACTION2",
+              "stage": "reverse",
+              "from": [
+                9,
+                28
+              ],
+              "after": [
+                9,
+                33
+              ],
+              "status": "rebound",
+              "forecast": [
+                9,
+                33
+              ],
+              "actor": [
+                9,
+                33
+              ],
+              "blocked": []
+            },
+            {
+              "command": "ACTION2",
+              "stage": "transfer",
+              "from": [
+                9,
+                33
+              ],
+              "after": [
+                9,
+                38
+              ],
+              "status": "prediction-supported",
+              "forecast": [
+                9,
+                38
+              ],
+              "blocked": []
+            }
+          ],
+          "metrics": {
+            "actions": 3,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 1,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 1,
+            "hit": 1
+          }
+        },
+        "noReturn": {
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                9,
+                33
+              ],
+              "after": [
+                9,
+                28
+              ],
+              "status": "end",
+              "actor": [
+                9,
+                33
+              ],
+              "blocked": [],
+              "misbound": false
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 0,
+            "detected": 0,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    {
+      "code": "HDDM",
+      "level": 2,
+      "outcomes": {
+        "live": {
+          "anchor": [
+            59,
+            6
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                17,
+                18
+              ],
+              "after": [
+                17,
+                11
+              ],
+              "status": "reverse",
+              "blocked": [],
+              "misbound": true
+            },
+            {
+              "command": "ACTION2",
+              "stage": "reverse",
+              "from": [
+                17,
+                11
+              ],
+              "after": [
+                17,
+                18
+              ],
+              "status": "rebound",
+              "forecast": [
+                17,
+                18
+              ],
+              "actor": [
+                17,
+                18
+              ],
+              "blocked": []
+            },
+            {
+              "command": "ACTION2",
+              "stage": "transfer",
+              "from": [
+                17,
+                18
+              ],
+              "after": [
+                17,
+                25
+              ],
+              "status": "prediction-supported",
+              "forecast": [
+                17,
+                25
+              ],
+              "blocked": []
+            }
+          ],
+          "metrics": {
+            "actions": 3,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 1,
+            "detected": 1,
+            "falseAlarm": 0,
+            "recovered": 1,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 1,
+            "hit": 1
+          }
+        },
+        "noRebind": {
+          "anchor": [
+            59,
+            6
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                17,
+                18
+              ],
+              "after": [
+                17,
+                11
+              ],
+              "status": "reverse",
+              "blocked": [],
+              "misbound": true
+            },
+            {
+              "command": "ACTION2",
+              "stage": "reverse",
+              "from": [
+                17,
+                11
+              ],
+              "after": [
+                17,
+                18
+              ],
+              "status": "suspended",
+              "forecast": [
+                17,
+                18
+              ],
+              "blocked": []
+            }
+          ],
+          "metrics": {
+            "actions": 2,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 1,
+            "detected": 1,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        },
+        "noVariation": {
+          "anchor": [
+            59,
+            6
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                17,
+                18
+              ],
+              "after": [
+                17,
+                11
+              ],
+              "status": "reverse",
+              "blocked": [],
+              "misbound": true
+            },
+            {
+              "command": "ACTION2",
+              "stage": "reverse",
+              "from": [
+                17,
+                11
+              ],
+              "after": [
+                17,
+                18
+              ],
+              "status": "rebound",
+              "forecast": [
+                17,
+                18
+              ],
+              "actor": [
+                17,
+                18
+              ],
+              "blocked": []
+            },
+            {
+              "command": "ACTION2",
+              "stage": "transfer",
+              "from": [
+                17,
+                18
+              ],
+              "after": [
+                17,
+                25
+              ],
+              "status": "prediction-supported",
+              "forecast": [
+                17,
+                25
+              ],
+              "blocked": []
+            }
+          ],
+          "metrics": {
+            "actions": 3,
+            "assigned": 1,
+            "wrong": 0,
+            "initialError": 1,
+            "detected": 1,
+            "falseAlarm": 0,
+            "recovered": 1,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 1,
+            "hit": 1
+          }
+        },
+        "noReturn": {
+          "anchor": [
+            59,
+            6
+          ],
+          "steps": [
+            {
+              "command": "ACTION1",
+              "stage": "start",
+              "from": [
+                17,
+                18
+              ],
+              "after": [
+                17,
+                11
+              ],
+              "status": "end",
+              "blocked": [],
+              "misbound": true
+            }
+          ],
+          "metrics": {
+            "actions": 1,
+            "assigned": 0,
+            "wrong": 0,
+            "initialError": 1,
+            "detected": 1,
+            "falseAlarm": 0,
+            "recovered": 0,
+            "stops": 0,
+            "falseStops": 0,
+            "transfer": 0,
+            "hit": 0
+          }
+        }
+      }
+    }
+  ]
+}
