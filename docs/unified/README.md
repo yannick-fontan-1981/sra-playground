@@ -8519,3 +8519,19 @@ Le banc essaie les quatre commandes depuis chacune des deux premières positions
 À une position donnée, il faut prédire au moins un déplacement sur chaque axe à partir de la même observation. Les sept autres affectations obtenues par inversion et permutation des deux directions sont testées. La répétition exige deux positions distinctes, dont au moins une nouvelle, deux axes vérifiés à chacune, aucune origine hors trame et aucun autre déplacement mesuré. Pour exclure le réseau trivial des pixels, le relevé le plus strict exige en outre une aire de maille supérieure à un. Les [tests](../../tests/unified/latent-lattices.test.mjs) portent sur les mouvements obliques, les répétitions, les pertes d’identité, les actions spontanées et les contradictions.
 
 Il s’agit d’un diagnostic sur les commandes disponibles, indépendant des cadres rectangulaires. Un effet local ne démontre ni la géométrie du plateau entier, ni sa contribution à la victoire. Un résultat négatif est peu informatif si le pilote a fait peu de gestes, si l’objet se transforme, ou si les déplacements nécessitent une séquence de clics.
+
+## U205a · Résultats des interventions sur le mouvement
+
+Le [tableau des 138 jeux](evidence/U205a-motion.csv) se recalcule avec `node scripts/unified/latent-lattices.mjs --check`. Les [branches](evidence/U205a-motion.json.gz) et le [bilan](evidence/U205a-motion.json) ont aussi été reproduits en repartant des parcours de U199n. L’expérience comporte 29 234 commandes hors score, dont 12 968 du parcours de référence, 13 362 répétées pour reconstituer un état, 1 456 essais directionnels et 1 448 tentatives d’annulation. Les 1 355 restaurations directes vérifiées et les 101 reconstructions rendent compte de chaque essai.
+
+- Sur 90 jeux où l’élève a utilisé au moins une direction, 83 ont fourni des commandes des deux axes. Une base a été proposée dans 58 jeux. Au moins deux pas indépendants ont été observés depuis une même position dans 45 jeux.
+- Sur 189 hypothèses réparties sur 364 positions, les 1 456 essais donnent **691 déplacements exacts, 332 autres déplacements**, 376 immobilités, 49 pertes d’identité et 8 franchissements. Les 61 hypothèses contredites comprennent aussi des origines sorties de la trame. Les réponses immobiles ne permettent pas de trancher entre plusieurs pas possibles.
+- **72 niveaux dans 34 jeux** satisfont l’épreuve de répétition. Dans les 72 cas, les deux pas mesurés sont perpendiculaires, de même longueur et parallèles aux bords. Le déplacement horizontal observé dans AR25 est inversé. Aucun de ces constats n’implique un plateau en losanges.
+
+| État du lecteur rectangulaire U198b | Jeux où le test de mouvement aboutit sur au moins un niveau |
+|---|---|
+| Aucun ajustement sur les ouvertures disponibles | CN04, KA59, LS20, SWCH, LS19, GIGO, SNAR, SS05 |
+| Aucun ajustement au niveau 1, au moins un plus tard | AR25, DC22, RE86, SP80, FITE, GABA, SS09, SS12, SS14, HDL3, HDL2, HDLE |
+| Ajustement dès le niveau 1 | SKBN, PORT, SIGN, CASC, ESCT, SS20, SS22, SS24, HDDM, DIM6, DIM4, DIM3, DIM2, DIMS |
+
+Ces groupes croisent deux informations **par jeu**. Le cadre initial, éventuellement une légende, peut être sans rapport avec la figure mobile. La répétition locale coexiste avec une contradiction à un autre niveau dans LS20, PORT, FITE, SS05, SS09 et SS14. LS19 change de pas, de huit à quatre pixels. Ces 34 jeux ne s’ajoutent pas aux gains causaux du retrait de cadres ou des raisonnements obliques.
