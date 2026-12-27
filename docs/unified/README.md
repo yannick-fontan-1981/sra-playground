@@ -7728,3 +7728,16 @@ Le [schéma des deux conventions](evidence/U186a-roles.svg) isole les transferts
 ## U180i · Raccorder les substitutions au registre commun
 
 Pour une [identification sous occultation](../../scripts/unified/graduate-depth.mjs), la mesure ciblée du registre relit désormais la sélection d’origine, ses réponses de remplacement et le crédit obtenu en gardant la suite fixée. Elle vérifie l’identité de la source, les emplacements, les retours de chaque expérience et la synthèse. Sur GRIL, elle retrouve les 19 réponses du trajet retenu et l’absence de crédit dans les 72 essais concurrents, dont trois qui restaient compatibles avec la dernière vue seule. Cette mesure conserve son propre dénominateur et ne devient pas un taux de prédiction du prochain écran.
+
+## U183c · L’analogie apparaît-elle dans une décision réelle ?
+
+Le [banc](../../scripts/unified/glyph-novel.mjs) masque toutes les animations au pilote, puis les réserve au rejeu. Il exige que chaque lecture de la nouvelle forme soit émise sans activation personnelle préalable et s’appuie sur trois autres signes mesurés auparavant. Les [28 parties](evidence/U183c-trials.json.gz) ont été rejouées, soit 845 gestes et 207,7 secondes CPU cumulées dans les décisions isolées. Les [mesures](evidence/U183c-observations.json.gz) séparent les prévisions agrégées des lectures portant sur une partie du choix.
+
+| Présentation, pilote complet | Parcours terminés | Gestes | Jauges vérifiées | Quatrième signe proposé et vérifié |
+|---|---:|---:|---:|---:|
+| Espacement ordinaire | 11/11 | 297 | 264/264 | 11/11 |
+| Signes accolés dès le premier écran | 11/11 | 297 | 250/250 | 4/11 |
+
+Au troisième geste, le [schéma issu de la décision](evidence/U183c-analogy.svg) montre les trois témoins et la prévision du quatrième signe. La jauge visée perd six unités et le signe reste en stock. Sur la présentation habituelle, le retrait du raisonnement par profils ou de la comparaison des deux extrémités ramène les prévisions de 24 à 23, sans changer le résultat. En joignant les symboles dès le départ, le retrait de la décomposition entière réduit le résultat à 5/6 en 116 gestes.
+
+Avec jonction, seuls le miroir, le demi-tour, la rotation antihoraire et la réflexion autour de l’autre diagonale conduisent au même type d’analogie. La première expérience ne révèle pas toujours trois signes différents. Ce constat motive une comparaison du nombre de relations indépendantes que chaque premier choix peut révéler. Refaire `node scripts/unified/glyph-novel.mjs --replay` puis `node scripts/unified/glyph-analogy-chart.mjs --check`.
