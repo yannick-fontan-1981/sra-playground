@@ -40,14 +40,15 @@ export function compact(packet){
 }
 
 const image=(packet,turn,start)=>start!==null&&turn>=start?compact(packet):packet;
-function present(packet,turn,start,record){
-  const view=image(packet,turn,start);
+const strips={kind:'stable-strips',render:image};
+function present(packet,turn,start,record,display){
+  const view=display.render(packet,turn,start);
   const raw=digest(packet.frame),seen=digest(view.frame);
   record.push({turn,raw,seen});
   return view;
 }
 
-export async function trial(code,policy,start,view='native'){
+export async function trial(code,policy,start,view='native',display=strips){
   assert(view==='native'||projections.includes(view));
   assert(start===null||Number.isSafeInteger(start)&&start>=0);
   environment();
@@ -65,7 +66,7 @@ export async function trial(code,policy,start,view='native'){
     },
     close(){raw.close()}
   };
-  const lens={observe:packet=>present(packet,record.length,start,record),physical:c=>c};
+  const lens={observe:packet=>present(packet,record.length,start,record,display),physical:c=>c};
   const source=inputs();
   const result=await play({code,levels,group},fold,budgets,lens,examples,undefined,engine,seed);
   assert.equal(record.length,result.steps.length+1);
@@ -74,14 +75,14 @@ export async function trial(code,policy,start,view='native'){
     memoryDigest:digest(examples),donors:examples.length}));
   const packet={receipt,sha256:digest(receipt)};
   const row=inspect(packet);
-  const proof=await physical(row,record,start,packet.receipt.unified.decisions);
-  return {intervention:'stable-strips',start,record,packet,proof};
+  const proof=await physical(row,record,start,packet.receipt.unified.decisions,display);
+  return {intervention:display.kind,start,record,packet,proof};
 }
-export async function physical(row,record,start,decisions){
+export async function physical(row,record,start,decisions,display=strips){
   const seen=[],forecasts=[];
   const proof=await replay(row,async(before,after,i,s,film)=>{
-    if(!i)present(before,0,start,seen);
-    present(after,i+1,start,seen);
+    if(!i)present(before,0,start,seen,display);
+    present(after,i+1,start,seen,display);
     const f=decisions[i].modeling?.question?.inference;
     if(f?.law!=='viability'||!f.projection)return;
     const g=decant(scan(before.frame),before.availableActionIds,true);
@@ -95,8 +96,8 @@ export async function physical(row,record,start,decisions){
   return { ...proof,forecasts };
 }
 
-export function summary({intervention,start,record,packet,proof}){
-  assert.equal(intervention,'stable-strips');
+export function summary({intervention,start,record,packet,proof},kind=strips.kind){
+  assert.equal(intervention,kind);
   const row=inspect(packet);
   assert.equal(proof.hash,row.hash);
   assert.equal(proof.count,row.steps.length);
