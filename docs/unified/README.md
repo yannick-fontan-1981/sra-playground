@@ -8811,3 +8811,23 @@ Parmi les [43 réussites hors démonstrations](evidence/U203p-depth.csv), douze 
 ## U209n · Contrôle de la consigne de population
 
 Les [deux conditions natives](evidence/U209n-milestones.json) sur [8563d8148](https://github.com/yannick-fontan-1981/sra-playground/commit/8563d81480768b6be4a5c2cbe2ec878c1c82684e) reproduisent les 138 parcours de U203n, actions et observations, en 16 130 gestes chacune. Aucun gain, aucune perte. La consigne supplémentaire n’est donc pas nécessaire à ces résultats. Ces expériences ont commencé avant la fermeture du retour des échecs au développement.
+
+## U210d · Quelles parties du modèle commun changent le résultat de CAVA et de PORT ?
+
+Les [traces](evidence/U210d-native.json.gz) et le [bilan](evidence/U210d-results.json) portent sur le pilote commun [8563d8148](https://github.com/yannick-fontan-1981/sra-playground/commit/8563d81480768b6be4a5c2cbe2ec878c1c82684e) de U209n. On part du premier écran, avec les plafonds natifs et les mêmes données d’apprentissage. Les quatre jeux avaient déjà servi aux études. Trois sont des professeurs et SS04 est une réussite déjà enregistrée. Il s’agit d’un contrôle rétrospectif. On ne peut lui attribuer ni découverte indépendante ni sens de transmission entre jeux.
+
+| Intervention isolée | CAVA | PORT | SS04 | TICT |
+| --- | ---: | ---: | ---: | ---: |
+| Toutes les opérations | 6/6 · 84 | 6/6 · 114 | 8/8 · 403 | 2/6 · 118 |
+| Sans recherche de trajets sur les sites proposés | 0/6 · 12 | 0/6 · 21 | 8/8 · 398 | 2/6 · 122 |
+| Sans obligations conjointes | 1/6 · 24 | 0/6 · 21 | 8/8 · 398 | 2/6 · 118 |
+| Sans échange des autorisations | 2/6 · 41 | 6/6 · 114 | 8/8 · 403 | 2/6 · 118 |
+| Sans redirection de l’arrivée | 3/6 · 53 | 0/6 · 21 | 8/8 · 403 | 2/6 · 118 |
+| Sans sites à disponibilité limitée | 5/6 · 89 | 6/6 · 114 | 8/8 · 403 | 2/6 · 118 |
+| Sans obligations ni redirection | 1/6 · 24 | 0/6 · 21 | 8/8 · 398 | 2/6 · 118 |
+
+Chaque cellule donne les niveaux franchis et les gestes dépensés, y compris dans le dernier niveau essayé. La comparaison des coûts de réussite suppose un même résultat. Sur SS04, les obligations ajoutent cinq gestes. Le contrôle de la redirection et des obligations donne **+6 niveaux d’interaction sur PORT**, +3 sur CAVA et zéro sur les deux autres jeux. Sur CAVA, les niveaux sont séquentiels. Un blocage précoce empêche de tester la suite. Les dix retraits doubles montrent des dépendances de parcours sans établir dix mécanismes de synergie indépendants.
+
+Au premier geste de chacun des six niveaux, les longueurs annoncées sur CAVA sont 7, 12, 17, 10, 15 et 20. Les plans sont comparés commande par commande à la trace native et au crédit. Au niveau 4, le quatrième clic apporte la première observation d’une sortie décalée. Dès le cinquième, la suite change et le niveau prend 13 gestes. Aux cinq autres niveaux, le plan d’ouverture est suivi intégralement. Le [pilote HID historique](../hid/HID-03-06-pilote.md) suivait une autre trajectoire en 83 gestes. La suppression de la précaution devant une surface inconnue, celle du coût d’exposition et, séparément, celle du seul enseignement sur les sites ne changent pas les 84 gestes. Cette dernière intervention remplace uniquement le champ `sites` du paquet d’apprentissage par son absence. Les autres retraits conservent le paquet complet.
+
+Le [contrôle](../../scripts/unified/hid-transfer-check.mjs) vérifie les empreintes, les ouvertures et la composition de la mémoire. `node scripts/unified/hid-transfer-check.mjs --replay` rejoue les 14 trajectoires distinctes et vérifie les 40 bras, soit 1 521 gestes distincts pour 4 872 gestes cumulés. Pour reproduire les décisions, utiliser `--experiment <dossier-de-mesure> <copie-propre-du-SHA>` à la place de `--replay`. Les [tests](../../tests/unified/hid-transfer-check.test.mjs) rejettent une proposition d’ouverture altérée, une comparaison de mémoires différentes et un bras absent ou dupliqué.
