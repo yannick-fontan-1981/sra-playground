@@ -6998,3 +6998,16 @@ Au cinquième niveau de SWCH, une première proposition accordait trop de poids 
 FITE permet de tester directement deux fins après abandon d’une tentative. SKBN confirme un essai suivi d’une annulation et une livraison suivie d’une reprise. Dans AMZE et COMB le retour de la position ne rend pas le budget. Dans SEQN une acquisition provisoire peut disparaître sans interdire l’objectif. Les sept voisins à une substitution du dernier parcours de REGN échouent. Ce dernier essai n’établit pas l’unicité parmi toutes les suites.
 
 [AMZE](distillation/cases/AMZE.json) · [COMB](distillation/cases/COMB.json) · [FITE](distillation/cases/FITE.json) · [REGN](distillation/cases/REGN.json) · [SEQN](distillation/cases/SEQN.json) · [SKBN](distillation/cases/SKBN.json) · [SWCH](distillation/cases/SWCH.json). La vague ajoute 21 hypothèses examinées et 55 variantes natives, dont 54 résultats conformes à la prévision. Le [registre des essais](distillation/trials.json) atteint 69 dossiers sur 100, 343 variantes et 10 contradictions conservées.
+
+### U166g et U166i — Effet du changement d’ordre sous dix projections
+
+Les [essais avec reprise de la recherche](evidence/U166g-transforms.json.gz) et les [retraits de cette seule reprise](evidence/U166i-transforms.json.gz) ont la même révision e2056cadf, la même empreinte de code, la même ouverture, la même graine et le même paquet de mémoire par paire. Vérification supplémentaire des gestes après conversion dans le référentiel physique. Les dix trajectoires avec retrait reproduisent à l’identique les empreintes de U165g.
+
+| SS18 | Parties terminées | Niveaux | Gestes | CPU s |
+|---|---:|---:|---:|---:|
+| Sans reprise sur l’autre axe | 5/10 | 50/80 | 3 062 | 1 147 |
+| Avec reprise sur l’autre axe | 10/10 | 80/80 | 4 187 | 1 367 |
+
+Les cinq parcours sans permutation des axes restent identiques. Les autres passent de 2/8 à 8/8. Pour trois présentations, le nombre de commandes passe de 186 à 411. Pour les deux autres, il passe de 184 à 409. L’effort supplémentaire inclut les six niveaux devenus accessibles. La mesure ne sépare pas à elle seule le coût du départage et celui de la poursuite. L’hypothèse d’un biais d’ordre a été établie sur ces mêmes variantes. Le contrôle causal ne constitue pas une réplication sur un groupe de jeux inconnus.
+
+Les mêmes dix présentations donnent 60/60 niveaux pour ONDE, 60/60 pour CATR et 10/60 pour GORI. La vérification des 36 autres succès extérieurs sur la même révision utilise un lot disjoint.
