@@ -1,0 +1,127 @@
+{
+  "code": "DAME",
+  "source": "5f4bcf5829b91607f7836ad63593b54970887e8a6de46861a29d8d263b526c4c",
+  "review": "retrospective",
+  "opening": "Sur une trame alternée, les objets de même empreinte occupent un seul des deux sous-ensembles. Des emplacements libres dans ce sous-ensemble prolongent des alignements d’objets.",
+  "proposal": "Essayer les axes qui conservent la parité. Sélectionner un objet dont une trajectoire passe au-dessus d’un seul autre objet vers une place libre. Avant le second geste, annoncer toutes les arrivées offertes par cette sélection.",
+  "rival": "L’alternance peut n’être qu’un décor. Les directions orthogonales pourraient être disponibles en plus des diagonales. La couleur pourrait désigner une faction au lieu d’un attribut à conserver. Une invitation pourrait commander un transport plutôt qu’une arrivée sur place.",
+  "world": "Un lieu possède une adresse et un support durable. Un corps possède une position, un attribut et une portée possible. Une sélection révèle des arrivées. Un passage peut consommer un autre corps. Le sol peut attribuer une propriété ou relier deux lieux, même lorsqu’un occupant le cache. Une condition sur le groupe résiduel peut porter sur son effectif, sur tous ses attributs ou sur les deux.",
+  "simulation": "Distinguer le lieu visé, l’intermédiaire retiré et l’arrivée effective. Libérer le départ et la position de l’intermédiaire avant de tester l’arrivée. Garder le nouveau point de contrôle pour chiffrer une continuation sans nouvelle sélection. Comparer les états complets et préserver les intermédiaires encore nécessaires, même quand une prise locale les rend immédiatement consommables.",
+  "test": "Comparer les occupants et l’ensemble des destinations visibles après chaque sélection ou déplacement. Contrôler les crédits séparément. Retirer les directions de la sous-trame, admettre les deux familles d’axes, restreindre la portée, retirer les paires, la transformation ou le but d’attribut. Reprendre les mêmes préfixes avec des clics voisins ou un clic répété.",
+  "revision": "Les deux variantes voisines de chacun des 59 clics donnent le même effet, y compris en franchissant la frontière locale de couleur. Aucun des 53 essais de répétition ne reproduit l’effet attendu. Le lieu de la commande est ici plus large que la silhouette. Autoriser davantage de directions finit par donner les bons occupants avec de mauvaises destinations annoncées. Le classement des plans doit donc tenir compte de la justesse des possibilités prédites.",
+  "principle": "Inférer le domaine de déplacement depuis les invariants de position, puis contrôler séparément l’effet du geste et les possibilités qu’il laisse. Quand un moyen d’action est consommable, comparer les suites possibles avant de le sacrifier.",
+  "transfer": "Réutiliser l’opérateur de passage avec d’autres bases, supports troués et attributs. Une trame alternée occupée sur les deux parités ou une sélection qui ne confirme pas les destinations justifie de suspendre cette explication. Tester les effets de transport indépendamment de ceux d’une transformation.",
+  "limit": "La famille de prises et les buts possibles proviennent du répertoire du moteur. Au dernier niveau le chemin laisse effectivement un seul survivant de l’attribut voulu. La règle simulée exige l’attribut de tous les survivants et ne démontre pas que la condition supplémentaire d’unicité a été inférée. Dix vues d’un même univers ne prouvent pas un transfert inter-univers.",
+  "recovery": "Si la sélection contredit les arrivées prévues, ne pas engager le déplacement. Si le transport contredit les positions attendues, revoir le couple entrée-sortie. Privilégier le retour exact par annulation quand il est disponible, sinon reconstruire depuis une reprise en comptant les actions.",
+  "coherences": [
+    "C02",
+    "C03",
+    "C05",
+    "C06",
+    "C15",
+    "C20",
+    "C21",
+    "C24",
+    "C26",
+    "C28"
+  ],
+  "operators": [
+    "lattice",
+    "lattice-chart",
+    "phase-board",
+    "line-contact",
+    "contact-study"
+  ],
+  "oracle": {
+    "file": "DAME/DAME_description_raisonnement.md",
+    "sha256": "e8fff65338b4833ff585d51f4276bf382afce083458b9d539b6bc8f3018123ae",
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "lines": [
+      [
+        58,
+        86
+      ],
+      [
+        90,
+        126
+      ],
+      [
+        128,
+        185
+      ],
+      [
+        193,
+        218
+      ],
+      [
+        219,
+        245
+      ],
+      [
+        246,
+        278
+      ],
+      [
+        279,
+        307
+      ],
+      [
+        308,
+        337
+      ],
+      [
+        338,
+        372
+      ],
+      [
+        395,
+        433
+      ]
+    ],
+    "contribution": "La description précise le coût d’une sélection, le rôle futur d’une victime possible, l’ordre des retraits et du transport, ainsi que la distinction entre quantité et attribut. Elle signale que des prises légales peuvent épuiser les moyens de continuer. Le parcours natif fait ses propres choix et emploie cinq gestes de moins que les 64 du témoin."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 6,
+      "situation": "Après deux sélections, le corps actif dispose encore d’une continuation.",
+      "experiment": "Recalculer les arrivées après chaque déplacement et utiliser la nouvelle prise disponible sans resélectionner le corps.",
+      "implication": "Quatre déplacements suffisent avec deux sélections. Une cible locale peut rester utile pour la prise suivante."
+    },
+    {
+      "level": 2,
+      "step": 8,
+      "situation": "L’attribut mis en évidence est partagé par plusieurs occupants.",
+      "experiment": "Prédire le franchissement avec deux survivants de cet attribut et retirer la contrainte sur le groupe.",
+      "implication": "Le crédit confirme la suffisance de cette configuration. Viser systématiquement un unique survivant fait échouer le parcours de contrôle."
+    },
+    {
+      "level": 3,
+      "step": 10,
+      "situation": "Le dernier contact disponible implique un corps décoré et un intermédiaire distant.",
+      "experiment": "Franchir le vide avant le contact et viser une place libre au-delà. Limiter séparément la portée de toutes les pièces.",
+      "implication": "La portée longue donne le crédit. La recherche restreinte ne trouve pas de suite gagnante dans le budget."
+    },
+    {
+      "level": 4,
+      "step": 2,
+      "situation": "Une arrivée marquée peut accorder l’attribut recherché à un corps.",
+      "experiment": "Prédire l’attribut au moment du contact, puis le conserver au départ suivant. Comparer à la simulation sans cette transformation.",
+      "implication": "La couleur suit le corps lorsqu’il repart. Omettre cette possibilité empêche le calcul d’aboutir au quatrième niveau."
+    },
+    {
+      "level": 5,
+      "step": 4,
+      "situation": "Deux lieux portent la même marque creuse.",
+      "experiment": "Viser le premier, annoncer l’occupant sur le second et prédire les nouvelles arrivées accessibles depuis cette autre origine.",
+      "implication": "Le corps peut enchaîner depuis le partenaire. Assimiler la position cliquée à la destination finale contredit les occupants observés."
+    },
+    {
+      "level": 6,
+      "step": 14,
+      "situation": "Un corps a acquis la propriété cible puis est resté à distance pendant la préparation des derniers contacts.",
+      "experiment": "Conserver son attribut, libérer une arrivée et lui fournir un dernier intermédiaire. Vérifier le crédit obtenu.",
+      "implication": "Le résultat cumule unicité et attribut. Distinguer les deux nécessités exigerait un contre-exemple atteignable qui les sépare."
+    }
+  ]
+}

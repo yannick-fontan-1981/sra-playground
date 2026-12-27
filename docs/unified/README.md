@@ -8319,3 +8319,27 @@ L’édition `factoredcrossing` teste une population de supports alternés. Elle
 Le [raisonnement](../../src/gsa/factors/contact-study.mjs) chiffre les sélections et les déplacements, cherche un chemin vers l’objectif et propose un seul geste. Une sélection doit préserver les corps et révéler exactement les arrivées prévues. La suite est recalculée après chaque observation. En cas de désaccord, l’explication est suspendue et une récupération peut être proposée. Six tests couvrent les coordonnées, le budget de sélection, les trous, les attributs, les annonces contredites et un même problème synthétique de contact soumis à quatre bases différentes.
 
 Le premier essai du pilote complet depuis la première image de DAME réussit en 59 gestes, dont 23 sélections et 36 déplacements. La comparaison à révision figée et les autres présentations sont traitées séparément. Le raisonnement ne présuppose pas que tout damier implique une prise.
+
+## U202g · DAME, choisir les bons axes change les possibilités
+
+Le [pilote figé](https://github.com/yannick-fontan-1981/sra-playground/commit/6c1cbbc4d27238d11d57d432c7f1546c5fd34ffa) franchit les six niveaux depuis la première image. Les 59 gestes se répartissent en 6, 8, 10, 10, 11 et 14. La recherche développe 1 828 états au total. Les 23 sélections et 36 déplacements donnent **53 prévisions visibles confirmées et six crédits**. Le coût processeur mesuré du pilote natif est de 10,141 s. Aucun geste n’est fourni en cours de partie par une référence extérieure.
+
+| Intervention sur le même pilote | Niveaux | Gestes |
+|---|---:|---:|
+| Retirer le plan ou ne garder que les axes orthogonaux | 0 | 12 |
+| Autoriser les deux familles d’axes | 2 | 31 |
+| Garder la sous-trame mais interdire les prises longues | 2 | 31 |
+| Oublier le transport par paire | 4 | 50 |
+| Oublier la transformation à l’arrivée | 3 | 39 |
+| Viser toujours un seul survivant | 1 | 22 |
+| Retirer ensemble les glyphes, le lexique, la trame rectangulaire et la construction en profondeur | 6 | 59 |
+| Neutraliser les connaissances transférées entre jeux | 6 | 59 |
+| Toutes les possibilités, axes de même parité | **6** | **59** |
+
+L’essai qui admet les deux familles d’axes finit par prévoir les bons occupants et de mauvaises destinations. L’essai sans transport se trompe simultanément sur les occupants et les destinations. Le troisième écart vient d’un crédit annoncé à tort dans l’essai sans contrainte d’attribut. Les retraits comptent les niveaux consécutifs accessibles. Un échec au niveau 3 ne dit rien à lui seul de la nécessité d’un mécanisme au niveau 6.
+
+Les dix transformations donnent six crédits en 59 gestes chacune. La permutation des couleurs et le décalage conservent le chemin physique. Les huit autres vues conduisent à d’autres choix. Ni la robustesse visuelle ni cette réussite locale n’établissent un transfert causal de connaissances entre univers.
+
+Le [bilan](evidence/U202g-controls.json) repose sur [20 exécutions](evidence/U202g-runs.json.gz) et 964 gestes rejoués. Le [contrôle indépendant des conséquences](../../scripts/unified/spatial-effects.mjs) confronte les prévisions à la population, aux invitations et aux crédits publics avec `node scripts/unified/spatial-effects.mjs --replay U202`. Les 786 observations et 90 crédits confirmés concernent les décisions du modèle testé. Trois prévisions échouent dans les retraits. Les gestes des autres compétences restent comptés.
+
+DAME rejoint le [registre](distillation/graduate-register.json) au titre de 42ᵉ réussite hors des professeurs. La [distillation des six niveaux](distillation/graduates/DAME.json) distingue l’hypothèse, les contre-exemples, les conditions de réemploi et la limite sur le but du dernier niveau. Les [171 variantes locales](evidence/U202g-graduates.json.gz) coûtent 741 gestes hors score. Les 118 changements de point dans ou près de la silhouette préservent le résultat et aucune des 53 répétitions n’y suffit. Cette tolérance locale diffère de celle observée sur les faces de construction.

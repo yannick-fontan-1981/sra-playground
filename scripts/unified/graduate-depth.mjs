@@ -144,6 +144,26 @@ export function latticeContribution(item,tag){
  return {id,code,source:r.hash,kind:'projection spatiale et profondeur',observation,
    detail:{levels,signIndependent:withoutSigns.same,isolated:controls.isolated}};
 }
+export function spatialContribution(item,tag){
+ const {code,source:r}=item;
+ const law=r.intents[0]?.inference?.law;
+ if(law!=='lineContact')return;
+ const id=tag+'-controls',controls=read(evidence+id+'.json');
+ const t=controls.native[0];
+ assert.equal(controls.manifest.source,r.source);
+ assert.equal(controls.manifest.policy,r.policy);
+ assert.equal(t.physical,r.physical);
+ assert.equal(t.gestures,r.steps.length);
+ assert.equal(t.credit,r.won);
+ assert.equal(t.missed,0);
+ const ablations=controls.native.slice(1).map(({policy,won,gestures,missed,same})=>({policy,won,gestures,missed,same}));
+ const arm=k=>ablations.find(z=>z.policy===r.policy+'without'+k);
+ const observation=t.visible+' effets visibles et '+t.credit+' franchissements confirmés. '+
+   arm('phaseaxes').won+' niveau sur les axes orthogonaux seuls, '+arm('phaseconstraint').won+
+   ' en admettant aussi les diagonales, '+arm('extendedcontacts').won+' à courte portée, '+
+   arm('pairedsites').won+' sans les paires et '+arm('arrivalattribute').won+' sans modification d’attribut.';
+ return {id,code,source:r.hash,kind:'sous-trame et réduction par passage',observation,detail:{ablations}};
+}
 export async function depth(tag,cohort,transforms,projections){
  const entries=loadRegister().filter(t=>cohort.includes(t.tag));
  assert(cohort.every(t=>entries.some(q=>q.tag===t)));
@@ -160,7 +180,7 @@ export async function depth(tag,cohort,transforms,projections){
    const d=read(graduates+code+'.json');
    const anchor=anchorRows(item,d);
    const origin=entries.find(t=>t.code===code).tag;
-   const views=visualCases.get(code),test=targeted.get(code)??identification(item,origin)??materialOrders(item,origin)??latticeContribution(item,origin);
+   const views=visualCases.get(code),test=targeted.get(code)??identification(item,origin)??materialOrders(item,origin)??latticeContribution(item,origin)??spatialContribution(item,origin);
    assert(views&&test,code);
    if(test.source)assert.equal(test.source,r.hash);
    const t=transfer.rows.find(z=>z.code===code);
