@@ -1,5 +1,6 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
+import {reference,inFrame,release} from './reference-frame.mjs';
 import {checkIdentity} from './tracking.mjs';
 import {Inferences} from './inferences.mjs';
 import {Courses} from './courses.mjs';
@@ -79,6 +80,7 @@ export function configuration(policy){
     noAccessBudget:cut.includes('accessbudget'),
     noProbeValue:cut.includes('probevalue'),noCounterLimit:cut.includes('counterlimit'),
     exactSides:checkpoint.exactSides,inferences:checkpoint.inferences,syntax:checkpoint.syntax,relative:checkpoint.relative,
+    compass:checkpoint.compass&&!cut.includes('compass'),
     field:checkpoint.field&&!cut.includes('field'),
     cellField:{noSettle:cut.includes('settle'),noRetain:cut.includes('retention'),
       noWrap:cut.includes('seamspace'),noClock:cut.includes('driftclock'),
@@ -278,6 +280,13 @@ export class Reasoner{
   modelReceipt(){return this.last}
   view(rows){return readings(scan(rows),this.models)}
   decide(b){
+    if(!this.options.compass)return this.choose(b);
+    // Learn axes once per world so a moving counter, a temporary
+    // occlusion or a new level cannot silently permute the memory.
+    if(this.frame===undefined)this.frame=reference(scan(b.rows))??null;
+    return release(this.choose(inFrame(b,this.frame)),this.frame,b.rows);
+  }
+  choose(b){
     const {o,rows,left}=b,e=this.world,ref=o.observation_ref;
     if(this.pending)throw Error('Outstanding forecast');
     this.last=undefined;
@@ -481,6 +490,7 @@ export class Reasoner{
     return {action:a,source:ref,strategy:'factorized',prediction:true,modeling:{question}};
   }
   feedback(next){
+    if(this.frame)next=inFrame(next,this.frame);
     const p=this.pending;
     this.pending=undefined;
     const o=next.o,e=this.world,ref=o.observation_ref;
