@@ -1,0 +1,110 @@
+{
+  "code": "SS18",
+  "source": "66be37b9c0fc979d54cfb91fdb8fee92c71f8a108f05a9ec91bfe41b72be2fbf",
+  "review": "retrospective",
+  "opening": "Trois acteurs de couleurs distinctes, trois destinations possibles et plusieurs pièces de même dessin sont visibles. Les commandes permettent de sélectionner un élément et de choisir une direction. La symétrie des marques suggère une arrivée conjointe. Les couleurs des acteurs pourraient aussi signaler des capacités différentes.",
+  "proposal": "Séparer les rôles en provoquant des contacts comparables pour des acteurs différents. Observer également ce qui change au-delà du voisin immédiat. Pour tout contour qui suit une sélection, examiner un point intérieur, un point extérieur et l’effet du déplacement sur chacun. Tester la portée d’un échange et l’intervention éventuelle d’un outil sur son trajet.",
+  "rival": "Un corps proche peut être poussé, échangé ou entraîné avec un groupe. Une fermeture peut provenir de la perte d’un contact, de l’occupation de l’arrivée ou de l’influence d’une autre ouverture. Un outil peut dévier une action, en bloquer le trajet ou servir lui-même de poids. La simple proximité ne distingue pas ces causes.",
+  "world": "Représenter séparément les acteurs, leurs moyens d’action, les commandes à maintenir, les outils, les surfaces et les objets qui peuvent les modifier. Un même corps peut être un opérateur dans une étape et la charge d’un autre opérateur à l’étape suivante. Une place de remise est définie par la portée du prochain acteur, l’accès de celui qui livre et les possibilités de sortie de chacun. Une condition peut rester vraie après substitution de son occupant. À l’inverse, la mise en place de la dernière charge peut immobiliser le transporteur qui vient de la livrer.",
+  "simulation": "Partir des buts concernés par une ouverture et compter les conditions qui devront rester satisfaites sans immobiliser un acteur. Simuler des positions d’échange accessibles et garder les postures distinctes obtenues au même coût. Répartir provisoirement les contacts entre les opérateurs, puis vérifier la remise et le maintien de chaque appui. Comparer plusieurs ordres de livraison. Rechercher une issue pour chaque opérateur, y compris par échange à distance depuis une zone déjà rejointe. Refuser les plans qui dépassent le budget, même si leur état final est favorable.",
+  "test": "Retirer successivement les connaissances relatives aux contacts puis la composition des livraisons. À état visible identique, comparer la commande retenue à une direction différente, une autre sélection et un retrait lorsqu’ils sont disponibles. Vérifier les positions de tous les participants et des objets. Tester le même calcul avec deux opérateurs, sans réflecteur et après échange des axes.",
+  "revision": "Un premier échange contredit la poussée attribuée par analogie. Un refus ultérieur écarte la poussée collective. La découverte de deux mécanismes masqués explique une réponse distante. À un autre moment les positions des outils concordent malgré un désaccord sur leur ordre. La fausse victoire annoncée au sixième niveau est réfutée par une absence de mouvement. La suite est recalculée. Sur le dernier niveau les 80 réponses de mouvement concordent, alors que des prévisions auxiliaires restent contredites.",
+  "principle": "Une affectation efficace prévoit à la fois la tâche à accomplir, le prochain utilisateur du résultat et la libération des personnes ou ressources qu’elle mobilise. Raisonner sur la continuité d’une condition indépendamment de l’identité de celui qui la maintient. Le coût d’un relais se mesure jusqu’au départ du dernier participant.",
+  "transfer": "Dans un travail de maintenance, une équipe qui installe un accès peut devoir être relevée par l’équipe arrivée sur l’autre rive. Sur un réseau, une connexion temporaire peut être remplacée sans interrompre un service. Rechercher un relais assurant la même fonction, simuler la libération de l’installateur et vérifier expérimentalement que le service se maintient. Abandonner cette analogie si la condition dépend en réalité de l’identité du premier acteur.",
+  "limit": "Les huit niveaux n’identifient pas toutes les lois des surfaces ou de la réflexion. Les essais alternatifs ne couvrent qu’une partie des interventions. Un ordre de recherche différent peut éliminer une trajectoire correcte. La nécessité de la mémoire et du nouveau planificateur est mesurée dans le budget commun, sans prétendre qu’aucun autre raisonnement ne puisse gagner.",
+  "recovery": "Lors d’une réponse inattendue, conserver l’intervention et la disposition qui l’a réfutée. Rechercher une substitution ou changer la configuration avant d’essayer à nouveau. En cas de perte de la seule ressource utile, annuler ou réinitialiser si la commande existe et qu’un nouvel essai reste possible. Vérifier que la restauration a réellement reproduit le point de départ.",
+  "coherences": [
+    "C01",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "relational-motion",
+    "scope",
+    "contact-evidence",
+    "processes",
+    "disclosures",
+    "delivery-exchange",
+    "obligations",
+    "routes"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 12,
+      "situation": "Le troisième acteur se trouve en 226 devant une pièce en 246. La poussée observée avec un autre acteur prédirait une pièce en 266.",
+      "experiment": "Descendre place l’acteur en 246 mais la pièce revient en 226. À droite comme à gauche l’acteur fait un pas et la pièce reste en 246.",
+      "implication": "Conserver une loi de contact par acteur. L’échange à courte distance et la permutation à distance restent deux explications possibles tant que le cas non adjacent manque."
+    },
+    {
+      "level": 2,
+      "step": 14,
+      "situation": "Le premier acteur en 150 rencontre une charge en 149 puis un outil en 148. Pousser une seule charge et pousser une file expliquaient jusque-là les expériences utiles.",
+      "experiment": "Vers la gauche, les trois places restent inchangées. Vers la droite, l’acteur s’écarte sans déplacer ni l’outil ni la charge. Vers le bas, la disposition reste inchangée. Le pilote retire la propagation en chaîne de ses hypothèses pour ce contact.",
+      "implication": "Retenir la résistance d’une file comme une contrainte sur cette interaction. Une poussée unitaire peut réussir avec une destination vide même si une poussée composée ne passe pas."
+    },
+    {
+      "level": 3,
+      "step": 9,
+      "situation": "Le troisième acteur en 152 peut atteindre un contact encore sans effet connu. Deux endroits éloignés sont occupés par une menace et une charge.",
+      "experiment": "À droite, l’acteur arrive en 153. La menace en 195 disparaît et la charge en 274 passe en 275. Les deux autres essais laissent ces corps en place. La relecture fait apparaître deux mécanismes sous les positions libérées et permet de reconstruire le changement.",
+      "implication": "Un écart de prévision distant incite à chercher une commande masquée. Vérifier si une cause unique peut expliquer la disparition et le déplacement simultanés avant de modifier les lois de déplacement."
+    },
+    {
+      "level": 4,
+      "step": 4,
+      "situation": "Quatre réflecteurs sont visibles. Le premier acteur en 274 peut déplacer celui situé en 254 au-delà d’un autre réflecteur dans l’ordre de lecture de l’image.",
+      "experiment": "En montant, l’acteur arrive en 254 et l’outil en 234. La liste prévue finit par 250 puis 234, la liste relue par 234 puis 250. L’ensemble des places coïncide. Les deux alternatives laissent tous les réflecteurs en place.",
+      "implication": "Distinguer une permutation de la liste et une erreur de localisation. Vérifier également les orientations et les associations des outils avant de conclure que leur identité est préservée."
+    },
+    {
+      "level": 5,
+      "step": 14,
+      "situation": "L’acteur en 283 peut pousser la dernière charge sur un terrain différent. Quatre autres occupants ont été interprétés comme des menaces.",
+      "experiment": "Descendre libère la place 303 pour l’acteur. La charge disparaît et un support apparaît en 323. Aller à droite ou à gauche conserve la charge en 303. Les positions des menaces restent identiques dans ces trois cas.",
+      "implication": "Séparer la consommation d’une ressource de sa transformation en nouvelle possibilité de passage. Recalculer les accès et les distances aux dangers après la transformation."
+    },
+    {
+      "level": 6,
+      "step": 39,
+      "situation": "Les acteurs en 237 et 28 occupent déjà deux buts. L’acteur en 207 semble pouvoir atteindre le dernier en 302 avec la commande de réflexion.",
+      "experiment": "La commande ne produit aucun déplacement et aucun crédit. Un pas vers le bas aurait amené l’acteur en 227. Après révision, le pilote change l’emplacement d’un réflecteur et la répartition des acteurs. Une nouvelle réflexion au geste 52 du niveau est créditée.",
+      "implication": "Un alignement apparent ne suffit pas à prédire une arrivée. Garder le refus attaché à la configuration testée. Une nouvelle position de l’outil ou un nouvel occupant peut autoriser un autre essai."
+    },
+    {
+      "level": 7,
+      "step": 15,
+      "situation": "Une première permutation a déplacé une pièce de 172 en 168. L’acteur se place en 173, sur l’appui qu’il faudrait maintenir après son départ.",
+      "experiment": "Vers la gauche, la pièce passe de 168 en 173 et l’acteur prend sa place en 168. À droite ou vers le haut, ni l’acteur ni la pièce ne bougent. Le passage 211 reste accessible après la substitution.",
+      "implication": "Pour conserver une condition, chercher un remplaçant et prévoir aussi le lieu où aboutira l’acteur libéré. L’échange peut à la fois maintenir le contact et préparer le déplacement suivant."
+    },
+    {
+      "level": 8,
+      "step": 5,
+      "situation": "Après le déplacement d’un réflecteur, un acteur en 164 est dans la portée du transporteur en 123. La pièce inaccessible est en 76. Il faut maintenir quatre contacts avant de terminer à trois.",
+      "experiment": "Vers la droite, une permutation dépose la pièce en 164 et envoie l’acteur en 76. Ni aller à gauche ni monter ne transfère la pièce. Les quatre contacts restent occupés à partir du geste 51. Les vingt-neuf gestes suivants libèrent le transporteur puis amènent le dernier acteur à destination.",
+      "implication": "Choisir le point de remise d’après ce que les autres opérateurs pourront encore accomplir et le coût de leur départ. Une fois les charges en place, une permutation entre acteurs peut éviter de les entraîner de nouveau. Vérifier la suite entière avant le premier engagement."
+    }
+  ]
+}

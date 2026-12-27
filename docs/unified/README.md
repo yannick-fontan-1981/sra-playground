@@ -6914,3 +6914,22 @@ Le contrôle de mouvement se vérifie sur les 80 étapes finales, crédit compri
 Un [essai indépendant](../../tests/unified/delivery-exchange.test.mjs) utilise deux acteurs, deux salles, une portée d’une case et aucun réflecteur. Il aboutit dans les deux orientations et échoue si l’on retire la sélection, un rôle, une commande nécessaire ou un geste du budget. Ces essais contrôlent la composition, sans compter le cas synthétique comme une réussite sur le panel.
 
 Le contrôle U165 passe les 1 403 tests, la continuité et le typage. La qualification sur une tête figée est distincte de ces tests.
+
+### U165f–h — Ce que démontre la nouvelle coopération
+
+Sur la [révision figée 786adda3d](https://github.com/yannick-fontan-1981/sra-playground/commit/786adda3d39ad64edbc1a8922065849f801f272e), [six essais complets de SS18](evidence/U165f-results.json.gz) ont été vérifiés en rejeu indépendant.
+
+| Condition | Niveaux | Gestes |
+|---|---:|---:|
+| Apprentissage local seul | 1 | 134 |
+| Mémoire antérieure sans les inférences | 1 | 119 |
+| Inférences seules | 8 | 432 |
+| Ensemble | 8 | 428 |
+| Ensemble sans le partage des livraisons | 7 | 428 |
+| Ensemble sans le mouvement relatif transféré | 1 | 119 |
+
+Le retrait du partage des livraisons change le résultat alors que la dépense totale est identique. La mémoire antérieure économise quatre gestes quand les inférences sont présentes. Le [dossier rétrospectif](distillation/graduates/SS18.json) rattache les huit niveaux à des [interventions vérifiables](evidence/U165f-graduates.json.gz). La collection atteint 37 jeux, 254 niveaux, 8 667 gestes et 18 661 essais alternatifs. SS18 n’a pas de description oracle dans le corpus accessible.
+
+Le [contrôle à préfixe fixé](evidence/U165h-projection.json.gz) donne 413 transitions concordantes, huit crédits correctement anticipés, six désaccords et une fausse prédiction de victoire. Au niveau 6, le geste 39 échoue. Le pilote conserve le refus, modifie la disposition et gagne au geste 52. Les 906 alternatives se répartissent entre 644 transitions concordantes, 257 états stationnaires et cinq désaccords. Leur contrôle a utilisé 796 annulations, neuf réinitialisations et 101 reconstructions. Ces coûts expérimentaux sont séparés des 428 gestes autonomes.
+
+Les [dix transformations](evidence/U165g-transforms.json.gz) donnent cinq réussites et 50 niveaux sur 80. Les cinq variantes qui échangent les axes s’arrêtent à 2/8. Après les neuf premiers gestes du troisième niveau, essayer les deux hypothèses sur la propagation de la poussée laisse inchangé le résultat de la recherche par faisceau. À largeur 560, les quatre ordres qui privilégient l’autre axe retrouvent une trajectoire de 68 gestes. Les quatre ordres initiaux échouent. La piste suivante consiste à rouvrir un faisceau infructueux avec l’autre axe prioritaire, en conservant le budget d’actions et les refus expérimentaux.
