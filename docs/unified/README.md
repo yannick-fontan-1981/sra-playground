@@ -8376,3 +8376,17 @@ La [recherche de programmes](../../src/gsa/factors/programs.mjs) chiffre la supp
 **Interaction avec la récupération.** Le premier pilote conjoint s’arrêtait au troisième niveau de STCK. Après une première édition aux effets conformes, un essai d’omission proposait de reprendre la partie pour comparer une exécution à vide. Le même outil reste disponible. Quand un chemin au but rentre dans le budget, qu’un effet vient d’être vérifié et que la même compétence annonce une suite raccourcie d’un geste, la [comparaison coûteuse](../../src/gsa/factors/omission.mjs) est différée et inscrite au ticket. Une autre observation, une contradiction ou un budget insuffisant retirent cette justification. Une annulation et une reprise restent disponibles en cas d’échec observable.
 
 Les [tests](../../tests/unified/actor-registers.test.mjs) couvrent notamment les mots réétiquetés, les ordres en concurrence, la distinction entre trou et bord, l’ambiguïté, le coût de l’édition et la perte d’une garantie après une seule observation. Les mesures sur trajectoires réelles sont conservées séparément.
+
+## U203x · Comparaisons à version constante
+
+Trois familles sont soumises à retrait dans le même pilote, sans changement de la bibliothèque d’expériences autorisées pour le destinataire. Les noms des options et la convention de comparaison sont fixés avant le dépouillement complet des 138 jeux.
+
+| Famille | Intervention | Portée de la conclusion |
+|---|---|---|
+| Trames rectangulaires | `gridframes` | Masquer les cadres transmis aux consommateurs de `frames()` |
+| Raisonnements sur trames obliques | `latticebuild`, `crossingplan`, `registerplan` | Retirer ensemble la construction projetée, le passage sur sous-trame et le programme sur réseau de sommets |
+| Signes et lexique | `glyphs`, `lexicon` | Retirer les deux voies de lecture, dont la liaison aux réglages. Les autres détecteurs de motifs restent actifs |
+
+Le [calcul](../../scripts/unified/lattice-interactions.mjs) examine les huit combinaisons. Il vérifie la version, les traces de rejeu, le budget des commandes, les connaissances fournies et l’image initiale. Le premier contraste spatial conserve le lexique dans les deux conditions. Les voies obliques incluent les lois d’action qui emploient leurs coordonnées. Leur retrait collectif ne permet pas d’attribuer leur effet à la seule géométrie. Les expériences de permutation et de restriction des axes portent sur cette question plus étroite. Quatre bras additionnels, dont un commun, isolent le passage sur sous-trame et les registres persistants tout en conservant la construction projetée.
+
+Pour un couple de mécanismes, l’interaction est le résultat conjoint moins la somme des résultats isolés, plus le socle. Les calculs distinguent les variations de niveaux, les jeux terminés et le coût des actions. Une victoire exige les deux mécanismes si elle n’apparaît dans aucune des trois autres conditions. Une interaction négative peut exprimer une redondance utile lorsque chaque mécanisme suffit. Un résultat conjoint inférieur à une solution isolée signale une interférence à examiner. Les [tests](../../tests/unified/lattice-interactions.test.mjs) contrôlent les huit configurations et ces distinctions.
