@@ -1,3 +1,4 @@
+import { MethodMemory } from './method-memory.mjs';
 import { induceProbe, signature } from './probe.mjs';
 import { session, assess, choose } from './live.mjs';
 import { Correspondence, Reduction } from './synthesis.mjs';
@@ -23,7 +24,8 @@ export function replicatedControls(run, history, mixed = true) {
   return false;
 }
 import { Expectations } from './expectations.mjs';
-export function controller(active, protect = true, rank = true, mixed = true, mode, fold) {
+export function controller(active, protect = true, rank = true, mixed = true, mode, fold, checkpoint) {
+  const methods = mode === 'investigate-memory' ? new MethodMemory(checkpoint) : undefined;
   let focus, shared;
   const semanticMemory = new Map(),
     roleMemory = new Map();
@@ -46,8 +48,9 @@ export function controller(active, protect = true, rank = true, mixed = true, mo
     run,
     forecast;
   return {
+    methodCheckpoint() { return methods?.checkpoint(); },
     boundary() {
-      focus = mode ? new Expectations(mode, fold, semanticMemory, roleMemory) : undefined;
+      focus = mode ? new Expectations(mode, fold, semanticMemory, roleMemory, methods) : undefined;
       if (active) {
         stream = observationStream();
         evidence = evidenceRouter();

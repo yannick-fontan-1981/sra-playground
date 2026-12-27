@@ -1,3 +1,4 @@
+import { MemoryEpisode } from './memory-episode.mjs';
 import { CriticalEpisode } from './critical-episode.mjs';
 import { TemporalEpisode } from './temporal-episode.mjs';
 import { ReflectiveEpisode, composed, extended } from './reflective-episode.mjs';
@@ -83,11 +84,12 @@ const identityModes = new Map([
   ['investigate-reflection', () => new ReflectiveEpisode(composed)],
   ['investigate-temporal', () => new TemporalEpisode(composed)],
   ['investigate-revision', () => new TemporalEpisode(extended)],
+  ['investigate-memory', (memory) => new MemoryEpisode(memory)],
   ['investigate-critical', () => new CriticalEpisode()],
 ]);
 
 export class Expectations {
-  constructor(mode, fold, semanticMemory, roleMemory) {
+  constructor(mode, fold, semanticMemory, roleMemory, methods) {
     this.mode = mode;
     if (mode === 'model-shadow' || mode === 'model-active') {
       this.purpose = new Purpose(mode === 'model-active', roleMemory);
@@ -116,7 +118,7 @@ export class Expectations {
       this.search.extended = !!this.meaning;
       this.search.tree = this.meaning?.tree;
       this.search.infer = !!this.search.tree;
-      this.inquiry = new Inquiry(mode === 'investigate-grid' ? gridBook : undefined, identity?.());
+      this.inquiry = new Inquiry(mode === 'investigate-grid' ? gridBook : undefined, identity?.(methods));
     }
     this.reader = new Examples();
     this.log = [];
