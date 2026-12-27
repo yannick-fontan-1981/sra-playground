@@ -8217,3 +8217,23 @@ L’édition `factoredlattice` ajoute une [étude spatiale](../../src/gsa/factor
 4. L’ancrage laisse de la place pour la construction entière. Avant chaque clic, le pilote inscrit les plages de pixels colorés prévues. Il confronte ensuite tous les intérieurs de faces visibles ou le crédit attendu au dernier geste. Une contradiction suspend la construction et peut proposer une annulation ou une reprise.
 
 Les retraits ciblés s’appellent `withoutlatticebuild`, `withoutdepthindex` (interdit de réutiliser une projection déjà occupée) et `withoutscalesearch` (même échelle imposée). Le premier essai local du pilote complet franchit six niveaux d’ISOS en 33 gestes, dont 27 confrontations des surfaces et six attentes de crédit. Les onze tests de réseau passent, dont une nouvelle construction sur des axes différents, deux profondeurs projetées au même endroit et un contrôle sans lexique. Ce premier essai est séparé de la qualification sur révision figée.
+
+## U199g · Quand une troisième coordonnée change-t-elle le résultat ?
+
+Les [sept essais natifs et dix changements de présentation](evidence/U199g-controls.json) portent sur ISOS, de la première image du premier niveau jusqu’au verdict du pilote. Le moteur utilise une hypothèse de construction déjà programmée. Il déduit de l’écran les axes, les positions possibles, l’échelle, les couleurs des faces, les contacts disponibles et la suite à proposer. Le jeu ne figure pas parmi les 50 professeurs. La neutralisation du transfert conserve sa réussite.
+
+| Condition | Niveaux | Gestes | Même suite physique que la référence |
+|---|---:|---:|---|
+| Référence | 6/6 | 33 | oui |
+| Lecture des glyphes et lexique désactivés | 6/6 | 33 | oui |
+| Repères rectangulaires retirés | 6/6 | 33 | oui |
+| Transfert neutralisé | 6/6 | 33 | oui |
+| Interdiction de réutiliser une projection | 4/6 | 29 | non |
+| Recherche d’échelle supprimée | 0/6 | 8 | non |
+| Construction sur le réseau supprimée | 0/6 | 8 | non |
+
+**Le cinquième niveau sépare les modèles.** Les poses 4 et 7 ont les adresses (2, 0, 1) et (3, 1, 2), qui se projettent toutes deux en (28, 17). Les profondeurs diffèrent de trois. Le premier support permet les extensions intermédiaires avant son occultation. Le retrait empêche le pilote d’atteindre le sixième niveau. Un contrôle supplémentaire hors partie repart séparément des six images initiales archivées. En interdisant les projections répétées, le calcul retrouve exactement les gestes gagnants des niveaux 1 à 4 et 6. Il ne livre aucun plan au niveau 5. Au niveau 6, il développe 305 états contre 12 969 dans la recherche complète. Ce contrôle n’ajoute aucun crédit. Il suggère de commencer par tester une explication plus économique.
+
+La référence demande 12,078 secondes de calcul processeur, sans annulation ni reprise. Le pilote soumet 27 prévisions des couleurs intérieures visibles et six prévisions de franchissement. Toutes correspondent au rejeu. Les dix présentations transformées se terminent en 33 gestes chacune. Trois retrouvent le même chemin physique, sept en suivent un autre. Ces essais établissent une invariance du résultat sur ces présentations d’un seul jeu. Ils ne mesurent pas un transfert vers une autre mécanique, et les plafonds de recherche laissent ouverte l’existence d’autres solutions.
+
+Le [banc de contrôle](../../scripts/unified/lattice-effects.mjs) relit les [17 parcours](evidence/U199g-runs.json.gz), vérifie les 507 gestes, les 391 prévisions visibles et les 88 franchissements annoncés avec `node scripts/unified/lattice-effects.mjs --replay`. Les crédits d’un niveau terminé sont contrôlés séparément des pixels, car l’environnement peut montrer directement la scène suivante.
