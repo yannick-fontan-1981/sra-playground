@@ -8390,3 +8390,22 @@ Trois familles sont soumises à retrait dans le même pilote, sans changement de
 Le [calcul](../../scripts/unified/lattice-interactions.mjs) examine les huit combinaisons. Il vérifie la version, les traces de rejeu, le budget des commandes, les connaissances fournies et l’image initiale. Le premier contraste spatial conserve le lexique dans les deux conditions. Les voies obliques incluent les lois d’action qui emploient leurs coordonnées. Leur retrait collectif ne permet pas d’attribuer leur effet à la seule géométrie. Les expériences de permutation et de restriction des axes portent sur cette question plus étroite. Quatre bras additionnels, dont un commun, isolent le passage sur sous-trame et les registres persistants tout en conservant la construction projetée.
 
 Pour un couple de mécanismes, l’interaction est le résultat conjoint moins la somme des résultats isolés, plus le socle. Les calculs distinguent les variations de niveaux, les jeux terminés et le coût des actions. Une victoire exige les deux mécanismes si elle n’apparaît dans aucune des trois autres conditions. Une interaction négative peut exprimer une redondance utile lorsque chaque mécanisme suffit. Un résultat conjoint inférieur à une solution isolée signale une interférence à examiner. Les [tests](../../tests/unified/lattice-interactions.test.mjs) contrôlent les huit configurations et ces distinctions.
+
+## U204a · Quelles autres scènes justifient le même raisonnement ?
+
+Le [second examen](../../scripts/unified/lattice-screening.mjs) reprend les 931 images initiales archivées par U198b, dont les 138 départs natifs. Chaque image est lue isolément, sans souvenir des niveaux précédents. Il n’y a ni menu supposé, ni appel au moteur du jeu, ni score. Le [tableau](evidence/U204a-openings.csv) et les [constats géométriques](evidence/U204a-openings.json.gz) se vérifient avec `node scripts/unified/lattice-screening.mjs --check`.
+
+| Indice | Premiers niveaux | Toutes les ouvertures | Jeux concernés |
+|---|---:|---:|---|
+| Au moins un cadre rectangulaire | 69 | 534 | 115 |
+| Alternance en deux sous-trames | 6 | 33 | DAME, FT09, SC25, SKBN, TN36, TRIA, TU93, WEAV |
+| Sous-trame avec corps identifiables et hypothèse de prise | 1 | 6 | DAME |
+| Réseau candidat de jonctions répétées | 1 | 8 | STCK et TRCP |
+| Reconstruction de lieux à partir des jonctions | 1 | 7 | STCK et TRCP |
+| Correspondance entre les directions et les commandes visibles | 1 | 6 | STCK |
+| Registres compatibles sans expérience préalable | 1 | 5 | STCK |
+| Projection de faces avec exemple lisible | 1 | 6 | ISOS |
+
+Le rapprochement avec STCK s’arrête aux jonctions dans TRCP. Au niveau 6 la reconstruction est rejetée. Au niveau 3 elle extrapole vingt lieux à partir de trois cellules intactes, sans rangée de commandes correspondante. Dans STCK au quatrième niveau, le contrôle de direction reste possible mais le registre d’un autre acteur contient une opération absente de la barre d’édition. La mémoire locale de son effet permet d’interpréter cette pile.
+
+Les alternances hors DAME concernent FT09 au niveau 5, SC25 au niveau 1, SKBN aux niveaux 1 et 2, TN36 aux sept niveaux, TRIA aux six, TU93 aux neuf et WEAV au deuxième. Elles n’autorisent pas à postuler les mêmes prises. Dans FT09 et SC25 le retrait rectangulaire U198p explique déjà une variation de six crédits dans chaque jeu. La ressemblance des parités ne suffit pas à l’expliquer. La réutilisation des outils de géométrie est démontrée dans le code. Le transfert des lois d’action entre ces trois univers n’est pas établi par cet inventaire.
