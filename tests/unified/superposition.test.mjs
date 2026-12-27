@@ -19,10 +19,17 @@ test('inverting sparse signed effects agrees with a separate exhaustive enumerat
        return contributions.every((n,j)=>target[j]==null||target[j]===(relation==='sum'?n:Math.sign(n)));
      }).map(t=>t.join());
      const truth=preimages({table,target},relation);
-     assert.deepEqual([...truth.result],wanted);
+     assert.deepEqual(truth.result,new Set(wanted));
    }
  }
  assert.equal(preimages({target:[null],table:[[[1],[2]]]},'sum',1),undefined);
+});
+
+test('only signs have preimages in a directional reading, including fractional magnitudes',()=>{
+ const data={table:[[[0],[-.25],[.5]]]};
+ for(const [value,keys]of [[2,[]],[1,['2']],[-1,['1']],[0,['0']],[null,['0','1','2']]]){
+   assert.deepEqual(preimages({...data,target:[value]},'direction').result,new Set(keys));
+ }
 });
 
 test('a setting shared by multiple outputs can require breaking an initial equality',()=>{

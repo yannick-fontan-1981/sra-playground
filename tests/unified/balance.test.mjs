@@ -1,9 +1,43 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {solve} from '../../src/gsa/factors/balance.mjs';
+import {allChoices,solve} from '../../src/gsa/factors/balance.mjs';
 import {spin,measured,branches,rotations} from '../../src/gsa/factors/junctions.mjs';
 import {effect} from '../../src/gsa/factors/courses.mjs';
 import {configuration} from '../../src/gsa/factors/agent.mjs';
+
+test('complete enumeration distinguishes an exhausted budget from proven infeasibility',()=>{
+ const dom=[[0,1],[0,2]].map(row=>row.map(n=>({n,terms:[[0,n],[0,n],[1,-n]]})));
+ const bounds=[[0,6],[-3,0]],all=allChoices(dom,bounds);
+ assert.equal(all.choices.length,4);
+ assert.equal(allChoices(dom,bounds,{limit:all.nodes-1}),undefined);
+ assert.deepEqual(allChoices(dom,bounds,{limit:all.nodes}).choices,all.choices);
+ assert.deepEqual(solve(dom,bounds).choice,all.choices[0]);
+ assert.deepEqual(allChoices(dom,[[3],[-3,0]]).choices,[]);
+ assert.deepEqual(allChoices([[]],[]).choices,[]);
+ assert.equal(solve(dom,bounds,{accept:()=>false}),undefined);
+ assert.equal(allChoices(dom,bounds,{limit:0}),undefined);
+});
+
+test('joint and individual choices agree with a complete search under signed bounds and ties',()=>{
+ for(let s=0;s<23;s++){
+   const dom=Array.from({length:4+s%3},(_,j)=>
+     Array.from({length:2+(j+s)%3},(_,k)=>({k,terms:[
+       [0,(s*j+k)%5-2],[1,(s+j*k)%3-1],[1,(2*s+j+k)%2],[2,k-j%2]
+     ]})));
+   const bounds=[[-1,2],[s%4,s%4],[-Infinity,1+s%5]];
+   const brute=dom.reduce((a,d)=>a.flatMap(row=>d.map(x=>row.concat(x))),[[]])
+     .filter(row=>{
+       const values=[0,0,0];
+       for(const x of row)for(const [j,n]of x.terms)values[j]+=n;
+       return bounds.every(([lo,hi],j)=>lo<=values[j]&&values[j]<=hi);
+     });
+   const keys=a=>a.map(row=>row.map(t=>t.k).join()).sort();
+   const got=allChoices(dom,bounds);
+   assert.deepEqual(keys(got.choices),keys(brute));
+   assert.deepEqual(solve(dom,bounds)?.choice,got.choices[0]);
+   assert.deepEqual(solve(dom,bounds,{accept:q=>q[0].k>0})?.choice,got.choices.find(q=>q[0].k>0));
+ }
+});
 
 test('signed balances agree with enumeration, including duplicate terms and nonlocal refusals',()=>{
   const dom=Array.from({length:4},(_,i)=>[-1,0,1].map(v=>({v,

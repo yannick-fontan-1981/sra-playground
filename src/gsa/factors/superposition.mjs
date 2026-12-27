@@ -3,6 +3,7 @@ import {indicators} from './linked-indicators.mjs';
 // contributes a vector. One command can change multiple coordinates,
 // including ones whose outputs already agree with the current objective.
 import {alternatives} from './search.mjs';
+import {allChoices} from './balance.mjs';
 import {contours} from './sampled-contours.mjs';
 
 const mod=(k,n)=>(k%n+n)%n;
@@ -22,28 +23,28 @@ export function readout(table,values,relation){
 }
 export const satisfied=(expected,measured)=>expected.every((x,k)=>x==null||x===measured[k]);
 
-// Invert the measurements before planning. Suffix bounds reject a
-// partial assignment only if no remaining contribution can compensate.
+// Express the readout as bounds for the same sparse balance solver
+// used by network ports, cumulative rates and counts of filled prefixes.
+// A sign reports a half-line. Unconstrained coordinates contribute nothing.
 export function preimages({table,target},relation,limit=70000){
- const lower=[target.map(()=>0)],upper=[target.map(()=>0)];
- const f=combine[relation];
- for(const unit of table.slice().reverse()){
-   lower.unshift(lower[0].map((v,i)=>v+Math.min(...unit.map(u=>u[i]))));
-   upper.unshift(upper[0].map((v,i)=>v+Math.max(...unit.map(u=>u[i]))));
+ const bounds=[],axes=[];
+ for(const [i,y] of target.entries()){
+   if(y==null)continue;
+   axes.push(i);
+   if(relation==='sum'||y===0)bounds.push([y]);
+   else if(relation==='direction'&&(y===1||y===-1)){
+     bounds.push(y>0?[Number.MIN_VALUE,Infinity]:[-Infinity,-Number.MIN_VALUE]);
+   }else return {result:new Set(),inspected:0};
  }
- const result=new Set(),q=[];
- let inspected=0;
- function visit(i,values){
-   if(++inspected>limit)return;
-   if(target.some((n,j)=>n!=null&&(f(lower[i][j]+values[j])>n||f(upper[i][j]+values[j])<n)))return;
-   if(i===table.length){result.add(q.join());return}
-   for(const [k,vector]of table[i].entries()){
-     q.push(k);visit(i+1,values.map((x,j)=>x+vector[j]));q.pop();
-     if(inspected>limit)return;
-   }
- }
- visit(0,target.map(()=>0));
- if(inspected<=limit)return {result,inspected};
+ const domains=table.map(unit=>unit.map((vector,index)=>{
+   const terms=[];
+   for(const [k,i]of axes.entries())if(vector[i])terms.push([k,vector[i]]);
+   return {index,terms};
+ }));
+ const all=allChoices(domains,bounds,{limit});
+ if(!all)return;
+ const result=new Set(all.choices.map(a=>a.map(t=>t.index).join()));
+ return {result,inspected:all.nodes};
 }
 
 export function explain(model,state){
