@@ -7791,3 +7791,16 @@ Au contrôle de développement, le pilote complet parti du premier écran a fran
 Le [banc](../../scripts/unified/glyph-inquiry.mjs) utilise l’édition `factoredexperiment` du commit `46c8bdad2`, avant activation des extensions qui suivent. Les animations ne sont pas transmises à l’élève. Les [21 parties](evidence/U184b-trials.json.gz) de 27 gestes ont été vérifiées en rejeu physique, pour 567 commandes et 134,31 secondes CPU cumulées de décisions.
 
 Sur l’original et les dix transformations, les [contrôles](evidence/U184b-observations.json.gz) confirment 11 parcours terminés, 264 prévisions numériques exactes et 22 essais pour départager les hypothèses. Les dix comparaisons complémentaires portent sur l’original et le miroir. Toutes aboutissent à six niveaux en 27 gestes. Dans chaque vue, retirer les équations conjointes change la première fois le geste 7. Conserver le calcul de l’information tout en retirant sa voix ne change le geste 7 que dans le miroir. Retirer la lecture par profils coûte une anticipation dans chacune des deux vues. Ces différences mesurent la contribution à l’enquête et à la décision. Aucun gain de niveau ne leur est imputable sur ce test. Refaire `node scripts/unified/glyph-inquiry.mjs --check` ou `--replay` pour renouveler la vérification physique.
+
+## U179p et U179t · Qualification de la lecture des signes
+
+Le [panel natif](evidence/U179p-inventory.csv) sur `602b82983` termine 53 jeux et 400 niveaux en 15 740 gestes. Les 138 parcours sont identiques au [témoin contemporain](evidence/U179p-control.json.gz) avec le lecteur précédent. Entre U177p et ce témoin, la correction U177b conserve les scores et modifie seulement la fin de LOGI. Les treize premières commandes et l’image finale sont identiques, les trois dernières commutations changent d’ordre. La décomposition enrichit les prévisions sur REGN sans apporter de victoire supplémentaire.
+
+| Leçons actives | Jeux | Niveaux | Gestes | Undo | Reset | CPU en secondes |
+|---|---:|---:|---:|---:|---:|---:|
+| Aucune | 37 | 291 | 12 191 | 8 | 3 | 2 668,828 |
+| Anciennes | 41 | 319 | 12 929 | 37 | 7 | 2 959,881 |
+| Inférences récentes | 46 | 355 | 14 483 | 9 | 1 | 3 374,957 |
+| Ensemble | 53 | 400 | 15 740 | 32 | 5 | 2 504,372 |
+
+Les quatre bras, le témoin et les deux [répliques historiques](evidence/U179p-replica.json.gz) couvrent 89 586 gestes rejoués. Le [retrait des leçons](evidence/U179p-transfer.json) conserve les dix gains externes imputables au transfert depuis U134t, répartis entre trois familles. L’interaction agrégée vaut +3 jeux et +17 niveaux. Les [dix vues](evidence/U179p-robustness.csv) des jeux terminés donnent 530 sur 530 et 3 580 niveaux sur 3 580 en 102 218 gestes et 18 967,91 secondes CPU. 259 parcours gardent la séquence native après projection. Le [registre de profondeur](evidence/U179p-depth.csv) porte sur 38 réussites hors des 50 professeurs.
