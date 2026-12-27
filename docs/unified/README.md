@@ -7544,3 +7544,18 @@ L’expérience porte sur la partie perceptive du lecteur de REGN. Le [même dé
 Le [pilote](../../src/gsa/factors/partial-figures.mjs) émet une hypothèse de comparaison quand il distingue des référents sélectionnables, des exemples différents et une surface distincte où retrouver leurs pigments. Il retient les lectures compatibles pour chaque référent. Le déplacement d’essai choisi doit exposer une différence entre deux lectures. Le score est la fraction de paires que le déplacement pourrait distinguer, divisée par le coût en gestes. La confirmation d’une réponse exige une marque autour du modèle visé ou la progression. Une réponse enregistrée constitue une hypothèse jusqu’au résultat du niveau.
 
 **Protocole.** Registre des risques avant qualification. Une lecture de GRIL et les écrans publics du parcours de référence ont guidé la formulation du problème. Ce cas extérieur au groupe initial est donc un cas de développement. Comparer le pilote à son prédécesseur, aux quatre combinaisons mémoire × choix informatif, au retrait des observations de fond et à celui des déplacements expérimentaux. Vérifier séparément les rotations et permutations de couleurs. Une ancienne étiquette de test se divisait en deux retraits étrangers au contrôle visé. Les essais de mise au point sont exclus. Un [test](../../tests/unified/glyph-sight.test.mjs) vérifie désormais chaque étiquette isolée et l’intervention combinée. Aucune liste de solutions, de tailles, de couleurs ou de formes de GRIL n’entre dans le pilote.
+
+## U180g · Coopération de la mémoire visuelle et du choix d’expérience
+
+Le pilote du commit `c0159ecd7` entre au premier écran de GRIL. Les [sept parties](evidence/U180g-results.json.gz) représentent 323 gestes rejoués et 57,64 s de calcul processeur des pilotes. Le [contrôle des retraits](../../scripts/unified/glyph-exposure.mjs) vérifie l’identité du groupe d’enseignement, la trajectoire et les différences de preuves présentes dans les décisions.
+
+| Mémoire des lectures | Choix du déplacement | Niveaux | Gestes |
+|---|---|---:|---:|
+| Non | Premier sens encore disponible | 5/6 | 78 |
+| Oui | Premier sens encore disponible | 5/6 | 78 |
+| Non | Valeur informative | 5/6 | 76 |
+| Oui | Valeur informative | **6/6** | **61** |
+
+Le gain conjoint vaut **+1 niveau et +1 jeu** au budget de cette expérience. Le contrôle sans classement conserve le suivi des essais. Avec les deux mécanismes, les 29 déplacements, les 13 changements de référent et les 19 réponses ont leur effet attendu. Aux gestes [48 et 55](evidence/U180g-comparisons.json), la dernière vue admet respectivement trois et deux possibilités. L’intersection avec les observations antérieures laisse une seule réponse dans chaque cas. Retirer la prise en compte des vides visibles, les déplacements exploratoires ou le lecteur de figures partielles produit trois échecs au premier niveau en dix gestes chacun. Reproduire par `node scripts/unified/glyph-exposure.mjs --check`.
+
+Cette expérience démontre l’intérêt de rechercher activement une distinction et de conserver les indices. Elle ne départage pas deux formats de stockage équivalents, traits ou pixels. Le rôle de la couleur et le sens d’une réponse se reconstruisent localement. L’épreuve d’occultation qui suit porte sur les conséquences des signes de REGN.
