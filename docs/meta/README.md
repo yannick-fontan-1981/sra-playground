@@ -33,3 +33,57 @@ Le catalogue SIC coherence-patterns.json donne à C13 deux prévisions distincte
 4. Avant promotion, rejouer à version fixe le panel U207, première divergence, actions, niveaux, jeux, temps et pertes par univers. Séparer les contributions conçues, transmises, induites et les compositions inédites.
 
 Langage cible commun à la perception et aux connaissances enseignées ou acquises. Un fait porte sujet, relation, valeur, référentiel, temps et provenance. Un événement relie deux états. Une action lie rôle, contrainte de disponibilité et coût. Un objectif est un prédicat recherché, un sous-objectif une prémisse manquante. Les invariants sont des attentes testables sous transformation. Chaque principe relie variables, déclencheur, conditions, conclusion, alternatives, test et portée. Une contradiction logique impose de revoir les prémisses, une loi empirique exige répétition, une causalité des interventions contrôlées, une heuristique et une stratégie une utilité comparée. Le premier fragment se limite à une ouverture, une entité et une direction par liaison. Aucun échec isolé ne réécrit le catalogue global.
+
+## Résultats M01 et M02
+
+**Décision de recherche.** Maintenir le mode optionnel. Le bénéfice démontré concerne la recherche d’information sur une ouverture réinitialisable. Aucune conclusion sur les victoires ni sur une supériorité générale en prédiction.
+
+### M01 — Départager deux lectures
+
+Sur 138 entrées U205c, 91 disposent des quatre interventions. Le lecteur reproduit les centres natifs archivés, dont 31 ouvertures avec proposition de cadre. Pour chaque commande, la fermeture des règles relie texture et teinte à un support présumé, puis à une conséquence. Le modèle libre prédit un pas. Le modèle conditionnel prédit un arrêt si le sol semble incertain. Les deux sont des hypothèses conçues. La couleur ne prouve pas l’existence d’un obstacle.
+
+Le moteur interroge directement expectedCoherences sur les conséquences. Les paires symétriques sont dédoublonnées. Il privilégie le nombre de paires séparées, à égalité la première direction. Une règle ne tire qu’une fois, au plus 32 règles par direction. Un cycle sans prémisse ne produit rien. Les conséquences incompatibles d’un même modèle suspendent son vote. Le journal conserve les faits, les identifiants des règles utilisées, les prémisses absentes, les témoins C13, le geste et le retour. Les règles sont liées par leurs prédicats, la sélection de ce vocabulaire reste humaine.
+
+- [Contrôleur](controller.json) sur les 91 ouvertures. Même entrée frontier ACTION1, quatre directions disponibles, budget reconstruit de deux actions, comparaison investigate et investigate-grid par propose, arbitrate et feedback. 25 offres, 12 gestes effectivement différents, tous dans la série SS. 22 restrictions et 3 suspensions. Aucun parcours complet. Les autres choix demeurent identiques.
+- [Contrôles M01](M01.json) au niveau Inquiry. Retirer C13, retirer les producteurs de la prémisse uncertain ou remplacer la prédiction d’arrêt par un pas supprime toutes les offres. Avec ACTION1 fixe, 10 restrictions contre 22. Les six cadres sans divergence reçoivent le geste fixe dans le banc. Sur les trois autres directions, 79 réponses justes sur 84 lisibles contre 68 en déplacement libre et 80 avec le sol seul. Temps observé pour le banc natif avec ses contrôles environ 4,2 s, pas une latence de décision.
+- SS23 invalide le transfert d’un pas réussi à toutes les cases incertaines. Sur TR87, GMAP et HDDM, l’identité ne peut être relue. Aucune de ces observations ne réfute une loi générale.
+
+### M02 — Réexaminer le rôle du centre
+
+Ajout manuel de la seule règle grid-landmark.json. Le même centre peut être un repère fixe. Après un retour, reconsider retire les modèles contredits, recalcule les paires restantes et choisit un nouvel essai. Ce second choix suppose une remise à l’ouverture strictement identique. Il est limité au laboratoire et ne commande pas un second geste dans une partie en cours. Une absence de divergence entraîne un contrôle dans la première direction restante.
+
+[Mesures M02](M02.json) sur les mêmes données de développement. Le premier choix à trois modèles est souvent à égalité. Sur 31 ouvertures, 22 seconds essais sont proposés pour résoudre un désaccord et 13 modifient la direction par rapport au premier contrôle restant. Les deux directions non consultées servent à la mesure. Les observations ininterprétables restent hors dénominateur.
+
+|Politique native|Retours lisibles|Prévisions émises|Justes|Erreurs|Abstentions|
+|---|---:|---:|---:|---:|---:|
+|Deux essais adaptatifs|56|56|55|1|0|
+|Mêmes essais sans repère fixe|56|52|51|1|4|
+|Sol seul sur les mêmes cibles|56|56|54|2|0|
+|Meilleure des six paires fixes en nombre juste|56|51|50|1|5|
+
+La paire fixe évalue d’autres directions, ce qui limite la comparaison. Le retrait à gestes identiques isole quatre abstentions évitées sur HDL2 et HDLE. Dans HDL2, après ACTION1 immobile, restent le sol conditionnel et le repère fixe. ACTION3 les départage. Son immobilité rend le repère compatible et permet deux prédictions supplémentaires. La même immobilité pourrait provenir d’un acteur bloqué. Cette ambiguïté reste ouverte. SS23 coûte toujours une erreur.
+
+Sur les dix projections HID, 525 réponses justes sur 538 lisibles avec six abstentions, contre 526 pour le sol seul et 493 après retrait du repère à essais identiques. Plusieurs orientations modifient même le nombre de cadres retenus. Il s’agit de mesures répétées. Le nouveau modèle a été conçu après examen des erreurs natives. Ni les projections ni les directions réservées ne sont des univers inédits.
+
+### Reproduction et limites
+
+Depuis la racine, Node 24, sans variable HID_VIEW. Les scripts utilisent exclusivement les branches U205c enregistrées. Les observations de contrôle restent hors de la fonction de choix.
+
+~~~sh
+node --test tests/meta/grid.test.mjs
+node scripts/meta/grid.mjs
+node scripts/meta/reconsider.mjs
+node scripts/meta/controller.mjs
+~~~
+
+Le mode est accessible par le paramètre mode du contrôleur actif. La trace agenda.grid décrit l’offre et agenda.experiments.grid le retour. Les anciens compteurs P01 restent distincts. Le deuxième cycle utilise le même interpréteur dans le banc. La restriction est locale aux branches du même état. Ni mise à jour durable de Knowledge, ni induction autonome du repère, ni transmission HID nouvelle, ni découverte de concepts autonomes ne sont établies.
+
+Priorité suivante après ces mesures, distinguer repère fixe, acteur bloqué et mauvaise identification par un changement contrôlé de contexte. Mesurer séparément l’abstention et l’erreur, puis figer la règle avant un panel inédit. Laisser le comportement de référence inchangé tant que l’écart sous transformation et le coût en partie restent inconnus.
+
+## M03 — Le repère et l’acteur peuvent être deux entités
+
+Le centre de la grille et le rôle commandé sont désormais deux variables. Un témoin de transport exige la disparition à la source et l’apparition à destination d’une marque centrale et d’au moins la moitié du masque coloré qui l’entoure. La largeur du composant donne le pas candidat. La lecture par grille demeure une autre source de mouvement. Un blocage est local à une direction et demande aussi un déplacement dans une autre intervention. La stabilité locale seule laisse le rôle ouvert. Une seconde direction qui transporte le même candidat autorise le changement de référentiel.
+
+Sur les 31 ouvertures M01, quatre interventions publiques depuis la même origine donnent 20 liaisons retenues, 7 conflits et 18 directions de blocage proposées. Les marques initiales de HDDM, HDL2 et HDLE restent stables pendant qu’une autre région répond. Le rattachement du rôle est révisé dans les deux derniers cas. HDDM manque d’une seconde direction positive. Les 7 conflits incluent des objets entraînés avec le candidat. Ces diagnostics portent sur les quatre retours consultés, sans mesure prédictive.
+
+Reproduction avec node scripts/meta/identity.mjs. Les règles sont dans src/gsa/identity-principles.json. Les traces sont dans [M03](M03.json). Les journaux Knowledge séparent observations et inférences dans un contexte local. Les identifiants de commande ne doivent pas être réutilisés entre ouvertures.

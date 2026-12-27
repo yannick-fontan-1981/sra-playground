@@ -1,0 +1,13 @@
+{
+  "scope": "one public origin and its interventions",
+  "origin": "designed",
+  "rules": [
+    {"id":"directional-response","when":["translated"],"then":"mobile"},
+    {"id":"unchanged-response","when":["mobile","stationary"],"then":"blocked"},
+    {"id":"local-reference","when":["stable-patch","independent-motion"],"then":"landmark"},
+    {"id":"identity-error","when":["landmark","mobile","separate-source"],"then":"misbound"},
+    {"id":"replace","when":["misbound","replicated"],"then":"rebind"},
+    {"id":"seek-return","when":["misbound"],"then":"test-reversal"},
+    {"id":"seek-mobility","when":["stationary"],"then":"vary-direction"}
+  ]
+}
