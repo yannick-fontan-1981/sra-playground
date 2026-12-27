@@ -1,0 +1,172 @@
+// Infer a comparison task from a choice of referents, several
+// distinct exemplars and a separate surface sharing their backing.
+import {by,unit} from './scene.mjs';
+import {hollow} from './readouts.mjs';
+import {decompose} from './glyph-parts.mjs';
+import {stencil,candidates,exposure} from './glyph-sight.mjs';
+
+function proposal(t){
+  const glyph=decompose(t.mask.map(([i,j])=>[i,j,t.color]));
+  return {p:t.p,bbox:t.bbox,...stencil(glyph)};
+}
+export function displays(s){
+  const proposals=[];
+  for(const [axis,cross]of [[0,1],[1,0]]){
+    const iso=t=>[t.a,t.b,t.p[cross]].join();
+    const keys=[...by(s.objects.filter(t=>t.rectangular&&Math.min(t.a,t.b)>1),iso).values()]
+      .filter(a=>a.length>=2&&new Set(a.map(t=>t.color)).size===a.length);
+    if(!keys.length)continue;
+    const decks=by(s.objects.filter(t=>!t.rectangular),t=>iso(t)+'/'+t.color);
+    for(const list of decks.values()){
+      if(list.length<2||new Set(list.map(t=>t.shape)).size!==list.length)continue;
+      const ink=list[0].color;
+      list.sort((a,b)=>a.p[axis]-b.p[axis]);
+      if(list.some((t,i)=>i&&t.bbox[axis]<=list[i-1].bbox[axis+2]))continue;
+      const blanks=new Set();
+      for(const t of list)for(let y=t.y;y<=t.s;y++)for(let x=t.x;x<=t.r;x++)
+        if(s.rows[y][x]!==ink)blanks.add(s.rows[y][x]);
+      if(blanks.size!==1)continue;
+      const [ground]=blanks;
+      for(const tabs of keys.filter(a=>a.some(t=>t.color===ink))){
+        for(const window of s.all.filter(hollow)){
+          const [x,y,r,b]=window.bbox;
+          if([...list,...tabs].some(t=>t.x<=r&&t.r>=x&&t.y<=b&&t.s>=y))continue;
+          const board=s.rows.slice(y+1,b).map(row=>row.slice(x+1,r));
+          const seen=new Set(board.flat());
+          if(!seen.has(ground)||!tabs.every(t=>seen.has(t.color)))continue;
+          const choices=list.map(t=>proposal(t));
+          proposals.push({axis,tabs,ink,inks:new Set([ink]),choices,ground,board,window:window.bbox});
+        }
+      }
+    }
+  }
+  return proposals;
+}
+
+// An answer is a hypothesis until the interface marks the intended
+// alternative or the environment reports progress. Changes to a clock
+// or to the active selector alone do not count as registration.
+function marked(s,n,{axis,choices}){
+  return choices.filter(({bbox})=>{
+    const i=1-axis,width=bbox[axis+2]-bbox[axis]+1,depth=bbox[i+2]-bbox[i]+1;
+    const side=(edge,sign)=>{
+      for(let j=1;j<=depth;j++){
+        const v=edge+sign*j;
+        for(let u=bbox[axis];u<bbox[axis]+width;u++){
+          const [x,y]=axis?[v,u]:[u,v];
+          if(s.rows[y]?.[x]!==n.rows[y]?.[x])return true;
+        }
+      }
+      return false;
+    };
+    return side(bbox[i],-1)&&side(bbox[i+2],1);
+  });
+}
+
+// Retain the surviving readings independently for each referent. A
+// command that changes the displayed alternatives should not erase
+// observations of the other subjects.
+export class MaskedChoice{
+ constructor(options={}){this.options=options;this.boundary()}
+ boundary(){
+   this.keys=new Map();this.visits=new Map();this.stop=false;this.inactive=false;
+   this.measures=new Map();this.previous=undefined;this.pending=undefined;
+ }
+ propose(s,menu,left){
+   this.pending=undefined;
+   if(!menu.includes(6)||this.stop||this.inactive)return;
+   const dirs=menu.filter(d=>unit[d]&&d);
+   if(!dirs.length)return;
+   const proposals=displays(s);
+   if(proposals.length!==1){this.inactive=true;return}
+   const g=proposals[0],{tabs,ink,choices}=g;
+   const readings=candidates(g,this.options);
+   if(!readings.length)return;
+   const names=choices.map(v=>v.glyph.shape),current=new Set(readings.map(q=>names[q.id]));
+   const prior=this.keys.get(ink),possible=!prior||this.options.forget?current:
+       new Set([...prior.possible].filter(q=>current.has(q)));
+   if(!possible.size)return;
+   const poses=readings.filter(q=>possible.has(names[q.id]));
+   const signature=JSON.stringify([ink,[...possible].sort(),poses.map(t=>[t.x,t.y,t.scale])]);
+   const skip=this.visits.get(signature)??new Set();
+   const tracked={...prior,possible,answered:prior?.answered===true};
+   this.keys.set(ink,tracked);
+   const remaining=tabs.filter(t=>!this.keys.get(t.color)?.answered);
+   if(!remaining.length||remaining.length>left)return;
+   const proof={law:'partialFigure',ink,frame:g.window,offers:names,visual:[...current],
+     surviving:[...possible],pending:remaining.length,last:this.previous};
+   let command,terminal=false,mode;
+   if(possible.size===1&&!tracked.answered){
+     const target=choices[poses[0].id];
+     proof.chosen=target.glyph.shape;
+     command={d:6,p:target.p};
+     terminal=remaining.length===1;
+     mode='identify';
+   }else if(!tracked.answered){
+     const locations=this.options.noReveal?[]:this.options.noRank?
+       dirs.filter(d=>!skip.has(d)).map(d=>({d,n:1})):
+       exposure(g,poses,dirs,{skip,stride:this.measures});
+     const best=locations.find(p=>p.n+remaining.length<=left);
+     if(best){
+       proof.probe=best;
+       command={d:best.d};
+       mode='reveal';
+     }
+   }
+   if(!command){
+     const others=remaining.filter(t=>t.color!==ink&&!skip.has('to'+t.color));
+     const next=others.find(t=>!this.keys.has(t.color))??others[0];
+     if(!next)return;
+     proof.focus=next.color;
+     command={d:6,p:next.p};
+     mode='focus';
+   }
+   const task={proof:{...proof,phase:mode},command,terminal,utility:2+Math.log2(1+names.length)+Number(mode==='identify')};
+   this.pending={s,g,poses,task,signature,skip};
+   return task;
+ }
+ effect(s,t){
+   if(!s||!this.pending||this.pending.task!==t)return false;
+   const {ink,focus,phase}=t.proof;
+   const next=displays(s);
+   if(next.length!==1)return false;
+   const n=next[0];
+   if(phase==='focus')return n.ink===focus;
+   if(phase==='identify'){
+     const keys=marked(this.pending.s,s,n);
+     return n.ink===ink&&keys.length===1&&keys[0].glyph.shape===t.proof.chosen;
+   }
+   const [dx,dy]=unit[t.command.d];
+   return n.ink===ink&&candidates(n,this.options).some(p=>this.pending.poses.some(q=>
+     p.id===q.id&&Math.sign(p.x-q.x)===dx&&Math.sign(p.y-q.y)===dy));
+ }
+ observe(s,n,c,credit,test){
+   const old=this.pending;
+   if(!old||!test||test!==old.task)return;
+   const {g,poses,signature,skip}=old,{phase,focus}=test.proof;
+   const changed=credit||n&&s.rows.some((row,y)=>row.some((v,x)=>n.rows[y]?.[x]!==v));
+   if(credit)return {ok:test.terminal,complete:true};
+   const a=n&&displays(n),next=a?.length===1?a[0]:undefined;
+   const ok=!!changed&&!!next&&this.effect(n,test);
+   if(phase==='identify'){
+     if(ok)this.keys.get(g.ink).answered=true;
+     if(!ok||test.terminal)this.stop=true;
+   }
+   if(phase==='focus')skip.add('to'+focus);
+   if(phase==='reveal'){
+     skip.add(c.d);
+     const after=next&&candidates(next,this.options);
+     if(after?.length){
+       const axis=unit[c.d][0]?'x':'y';
+       const diffs=new Set(poses.flatMap(p=>after.filter(q=>q.id===p.id).map(q=>q[axis]-p[axis])));
+       if(diffs.size===1){
+         const [delta]=diffs;
+         if(delta)this.measures.set(axis,Math.abs(delta));
+       }
+     }
+   }
+   this.visits.set(signature,skip);
+   this.previous={phase,ok};
+   return this.previous;
+ }
+}

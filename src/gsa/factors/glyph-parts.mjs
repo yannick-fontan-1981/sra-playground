@@ -125,3 +125,15 @@ export function constituent(sign,core){
   variants.sort((p,q)=>p.distance-q.distance);
   if(variants.length&&variants[0].distance!==variants[1]?.distance)return variants[0];
 }
+
+// Rendering the parts is useful when the same figure must be matched to
+// a second surface with missing pixels. Junctions are emitted only once.
+export function glyphCells(g){
+  const cells=new Map();
+  for(const {address,parts}of g.slots)for(const {at,strokes}of parts)
+    for(const [x,y,dx,dy,n]of strokes)for(let j=0;j<n;j++){
+      const a=at[0]+x+j*dx,b=at[1]+y+j*dy;
+      cells.set(xy([a,b]),[a,b,address]);
+    }
+  return [...cells.values()];
+}
