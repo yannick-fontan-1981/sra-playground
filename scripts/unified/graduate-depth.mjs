@@ -121,6 +121,29 @@ export function materialOrders(item,tag){
  if(control)notes.push(control.unchanged+' bilans inchangés en '+control.n+' essais sur une autre commande');
  return {id,source:r.hash,kind:'arguments et effets d’une transformation',observation:notes.join(', ')+'.',detail};
 }
+export function latticeContribution(item,tag){
+ const {code,source:r}=item;
+ if(!r.intents.some(t=>t.inference?.law==='projectedLattice'))return;
+ const id=tag+'-controls';
+ const controls=read(evidence+id+'.json');
+ const t=controls.native[0];
+ assert.equal(controls.manifest.source,r.source);
+ assert.equal(controls.manifest.policy,r.policy);
+ assert.equal(t.physical,r.physical);
+ assert.equal(t.gestures,r.steps.length);
+ assert.equal(t.credit,r.won);
+ const arm=suffix=>controls.native.find(z=>z.policy===r.policy+'without'+suffix);
+ const noDepth=arm('depthindex'),noGrowth=arm('latticebuild'),noScale=arm('scalesearch');
+ const withoutSigns=arm('glyphslexicon');
+ const equivalent=controls.isolated.filter(x=>x.same).length;
+ const levels=t.paths.filter(x=>x.coincidences).map(x=>x.level);
+ const observation=t.visible+' prévisions de surface et '+t.credit+' franchissements confirmés. '+
+   noGrowth.won+' niveau avec retrait de la construction, '+noScale.won+' à taille fixe, '+
+   noDepth.won+' après interdiction des projections répétées. '+
+   equivalent+' chemins retrouvés avec cette contrainte sur les ouvertures isolées.';
+ return {id,code,source:r.hash,kind:'projection spatiale et profondeur',observation,
+   detail:{levels,signIndependent:withoutSigns.same,isolated:controls.isolated}};
+}
 export async function depth(tag,cohort,transforms,projections){
  const entries=loadRegister().filter(t=>cohort.includes(t.tag));
  assert(cohort.every(t=>entries.some(q=>q.tag===t)));
@@ -137,7 +160,7 @@ export async function depth(tag,cohort,transforms,projections){
    const d=read(graduates+code+'.json');
    const anchor=anchorRows(item,d);
    const origin=entries.find(t=>t.code===code).tag;
-   const views=visualCases.get(code),test=targeted.get(code)??identification(item,origin)??materialOrders(item,origin);
+   const views=visualCases.get(code),test=targeted.get(code)??identification(item,origin)??materialOrders(item,origin)??latticeContribution(item,origin);
    assert(views&&test,code);
    if(test.source)assert.equal(test.source,r.hash);
    const t=transfer.rows.find(z=>z.code===code);

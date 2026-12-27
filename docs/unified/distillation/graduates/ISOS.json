@@ -1,0 +1,124 @@
+{
+  "code": "ISOS",
+  "source": "4e8467de5c07b9717014235141e053c30698dd60254f72e1832ab24c789b4d12",
+  "review": "retrospective",
+  "opening": "Des supports sont répétés par des translations obliques. Une forme miniature de dimensions différentes utilise les mêmes familles de surfaces que l’exemple visible au-dessus de la zone de travail.",
+  "proposal": "Déduire les translations de base des répétitions du plateau. Tester si les faces représentent des directions de croissance. Relier la miniature au plateau en cherchant l’échelle et l’alignement qui permettent d’expliquer tous ses intérieurs colorés.",
+  "rival": "La miniature pourrait demander une copie à la même taille. Même en changeant d’échelle, une position projetée pourrait ne servir qu’une fois. La présence de plusieurs plans concurrents ne suffit pas à choisir parmi ces hypothèses.",
+  "world": "Un lieu de construction a une adresse entière. Les directions de croissance déterminent à la fois le déplacement sur l’image et la variation de profondeur. Plusieurs lieux peuvent se projeter au même point. Un objet plus proche peut masquer tout ou partie d’un objet plus ancien. Une face visible fournit une prise tant qu’il reste possible de la toucher.",
+  "simulation": "Énumérer des supports initiaux qui permettent d’expliquer la vue. Ajouter une unité depuis une face encore exposée, reconstruire les couleurs par profondeur et rejeter les débordements. Conserver les écarts de couleur susceptibles d’être recouverts. Quand le modèle explique la miniature, vérifier qu’une amorce du plateau permet de réaliser la construction entière.",
+  "test": "Prédire avant chaque geste l’emplacement des intérieurs de faces ou le franchissement. Retirer séparément la lecture de signes, la grille rectangulaire, le transfert, l’ajustement de taille, la possibilité de superposer des projections et la construction. Examiner aussi chaque image initiale séparément pour dissocier échec et absence d’accès au niveau suivant. À partir des préfixes publics, déplacer le point choisi vers un échantillon voisin de même teinte ou franchir un changement de couleur. Comparer les observations suivantes.",
+  "revision": "Le même point de départ peut désigner une amorce puis une prise. La profondeur distingue des unités coïncidentes au cinquième niveau. Au sixième, l’essai indépendant retrouve le chemin sans cette liberté, à moindre coût. Distinguer la complexité de l’image de celle du modèle réellement nécessaire. Les 33 substitutions locales de même teinte reproduisent l’effet, aucune des 33 substitutions à travers une frontière ne le fait. Un élément entier est un candidat pour l’action. L’équivalence de tous les points de sa couleur resterait une généralisation abusive.",
+  "principle": "Déduire le repère de mesures répétées avant d’interpréter les marques. Conserver les adresses cachées quand une projection est ambiguë. Distinguer un support provisoire encore utile pour agir d’un élément qui doit rester visible dans le résultat.",
+  "transfer": "Chercher la même séparation entre état latent, vue projetée et point de commande dans les empilements, plans en coupe ou assemblages avec occultation. Une alternance entre sites ou un simple plateau oblique ne justifie pas à elle seule une troisième coordonnée.",
+  "limit": "L’hypothèse d’extension par unités identiques et la famille de projections sont fournies au moteur. Il n’apprend ni l’effacement ni l’ensemble des configurations cachées. Un crédit confirme une réalisation acceptable sans identifier la structure interne exacte. Les dix transformations qualifient un seul univers. Le transfert entre univers reste à établir pour cette compétence.",
+  "recovery": "En cas d’écart sur les faces visibles, suspendre les gestes prévus. Vérifier les coordonnées, l’échelle, le contact et les occultations avant de reprendre. Une annulation n’est utile qu’avec retour observé à l’état attendu. Une partie recommencée ou une bifurcation du banc garde son coût.",
+  "coherences": [
+    "C02",
+    "C03",
+    "C05",
+    "C06",
+    "C15",
+    "C20",
+    "C21",
+    "C24",
+    "C26",
+    "C28"
+  ],
+  "operators": [
+    "lattice",
+    "lattice-surface",
+    "lattice-projection",
+    "lattice-sampling",
+    "lattice-growth",
+    "lattice-study"
+  ],
+  "oracle": {
+    "file": "ISOS/ISOS_description_raisonnement.md",
+    "sha256": "fc3f0a696511838969b2c1e0a94ef2072177225c9eb5e2b802e25f5cc046d8a2",
+    "lines": [
+      [
+        53,
+        65
+      ],
+      [
+        67,
+        105
+      ],
+      [
+        112,
+        158
+      ],
+      [
+        184,
+        188
+      ],
+      [
+        212,
+        246
+      ],
+      [
+        249,
+        265
+      ],
+      [
+        269,
+        285
+      ],
+      [
+        289,
+        307
+      ],
+      [
+        311,
+        332
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description distingue les coordonnées logiques, la projection, l’échelle et le support des faces. Elle avertit qu’un élément masqué peut rester nécessaire et qu’un effacement peut changer un état invisible. Le pilote recalcule ses propres points de départ et ses propres suites avec les observations du joueur. Les expériences sur l’effacement demeurent hors de son plan gagnant."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 2,
+      "situation": "Le premier clic a remplacé une zone libre par des surfaces colorées.",
+      "experiment": "Réutiliser exactement le même point et comparer les intérieurs attendus aux pixels du plateau suivant.",
+      "implication": "L’effet dépend de la face actuellement rencontrée. Un point fixe n’est pas une commande à effet immuable."
+    },
+    {
+      "level": 2,
+      "step": 3,
+      "situation": "La première extension laisse d’autres côtés de l’amorce visibles.",
+      "experiment": "Repartir de l’amorce et employer une seconde direction, puis prolonger cette nouvelle branche.",
+      "implication": "La construction peut bifurquer. Le dernier élément ajouté ne constitue pas l’unique origine du geste suivant."
+    },
+    {
+      "level": 3,
+      "step": 4,
+      "situation": "Deux branches distinctes proviennent de la même amorce.",
+      "experiment": "Reprendre la première branche après la seconde puis revenir à cette dernière. Vérifier les deux prises et le crédit final.",
+      "implication": "La persistance des points d’appui rend possible une alternance entre branches éloignées dans l’ordre des actions."
+    },
+    {
+      "level": 4,
+      "step": 4,
+      "situation": "Deux extensions attendues ont en commun une unité intermédiaire.",
+      "experiment": "Distinguer l’accès à cette unité et celui à la nouvelle extrémité. Comparer avec une recherche sans projections réutilisées.",
+      "implication": "La recherche simplifiée reproduit les cinq gestes. La bifurcation n’implique pas ici de superposition complète."
+    },
+    {
+      "level": 5,
+      "step": 7,
+      "situation": "La quatrième pose sert à prolonger une branche dont le retour se projette sur cette même pose.",
+      "experiment": "Comparer le chemin avec les deux adresses (2, 0, 1) et (3, 1, 2) au calcul qui interdit toute projection déjà utilisée.",
+      "implication": "Le dernier geste franchit le niveau. Le calcul restreint ne fournit aucun plan dans le budget. L’adresse projetée (28, 17) n’identifie pas à elle seule l’unité."
+    },
+    {
+      "level": 6,
+      "step": 9,
+      "situation": "Une suite longue change plusieurs fois de direction, avec des occultations partielles.",
+      "experiment": "Sur la même image de départ, comparer les neuf clics de la solution à la recherche où toute projection est unique.",
+      "implication": "Les neuf clics coïncident. Le passage de 12 969 à 305 états développés fait de cette contrainte une première hypothèse économique, à relâcher si elle échoue."
+    }
+  ]
+}
