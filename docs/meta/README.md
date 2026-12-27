@@ -101,3 +101,13 @@ Le mode investigate-identity du contrôleur est volontairement séparé des mode
 ## Protocole M06 fixé avant lecture
 
 Tester le niveau 2 de chacun des 28 jeux M04, sans adaptation par univers. Première commande ACTION1, au plus six actions consécutives et quatre directions. Comparer le module seul à trois retraits séparés, changement de liaison, variation de direction, test du retour. Comptabiliser actions, positions attribuées et fausses, erreurs initiales, alertes, immobilités et prédictions après révision. Les budgets consommés peuvent différer. Aucun crédit d’indépendance entre niveaux d’un même jeu. Les niveaux ultérieurs restent réservés.
+
+[M05, traces du contrôleur](M05.json). Les trois allers-retours sur HDLE, HDL2 et HDDM rétablissent les pixels et les positions attendues. Deux déplacements ultérieurs sont prédits correctement. Le troisième, dans HDDM, échoue. Une prédiction de passage est retirée pour cette tentative, l’identité reste compatible. SS03 et SS06 fournissent une réponse en changeant de direction après un premier geste qui ne déplace pas l’acteur. Sur SS23 la première action réussit, le blocage de droite n’est pas recherché.
+
+## M06 — Niveaux 2
+
+[Résultats détaillés](M06.json). 38 gestes, 24 positions exactes, 4 abstentions, 2 immobilités identifiées, 2 retours vérifiés et 2 nouvelles prédictions justes. Une erreur initiale de rôle détectée, dans HDDM. HDL2 n’avait pas de repère initial. Sans variation, 22 positions et aucune immobilité qualifiée en 32 gestes. Sans révision ou sans essai inverse, 23 positions et aucune prédiction après retour. La métrique de position inclut les localisations candidates sans grille, même avant confirmation. Le juge initial comparait la position restaurée à celle précédant le retour. Correction au commit 94f46a0 après examen de la trace, sans changement des décisions. Le résultat concerne une identification locale et un transfert intra-famille sur peu d’exemples.
+
+## M07 — Comparer deux nouvelles lectures
+
+Les échecs du niveau 2 motivent la recherche d’un masque à l’arrivée si le départ est partiellement occulté, et la combinaison d’un corps incomplet avec une marque isolée. Comparer les deux ensemble, chaque lecture seule et le témoin M06. Les niveaux 2 sont du développement. Le niveau 3 de la même série constitue le test suivant, sans autre adaptation. Ne pas agréger ces populations pour conclure. Les niveaux 4 et suivants restent hors essai.

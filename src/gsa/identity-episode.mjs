@@ -1,6 +1,6 @@
 import {expectationFor} from '../sic/expected-coherences.ts';
 import {examine} from './grid-inquiry.mjs';
-import {diagnoseIdentity,contrastBook,inferIdentity,inverse,transports} from './identity-inquiry.mjs';
+import {diagnoseIdentity,contrastBook,inferIdentity,inverse,recoverMotion} from './identity-inquiry.mjs';
 import {at,unit,key} from './factors/scene.mjs';
 
 export const liveBook={...contrastBook,rules:[...contrastBook.rules,
@@ -8,6 +8,7 @@ export const liveBook={...contrastBook,rules:[...contrastBook.rules,
   {id:'verified-return',when:['restored','carried-back'],then:'replicated'},
   {id:'recover-without-grid',when:['unlocated','mobile','replicated'],then:'rebind'},
   {id:'test-new-frame',when:['unlocated','mobile'],then:'test-reversal'}]};
+export const recoveryBook={...liveBook,readers:['arrival','composite']};
 const equal=(a,b)=>a.length===b.length&&a.every((r,y)=>r.length===b[y].length&&r.every((v,x)=>v===b[y][x]));
 const directional=c=>/^ACTION[1-4]$/.test(c);
 const goal=(m,c)=>at(m.centre,unit[Number(c.at(-1))],m.d);
@@ -85,7 +86,7 @@ export class IdentityEpisode {
       return {status:'interrupted'};
     this.expected=next.rows;
     if(offer.stage==='transfer'){
-      const witness=transports(b.rows,next.rows,command).find(t=>
+      const witness=recoverMotion(b.rows,next.rows,command,this.policy.readers).find(t=>
         key(t.centre)===key(offer.actor)&&key(t.dest)===key(offer.prediction));
       const unchanged=equal(b.rows,next.rows);
       return {status:witness?'prediction-supported':unchanged?'blocked':'unverified',witness,
@@ -96,7 +97,7 @@ export class IdentityEpisode {
       const restored=equal(this.open,next.rows);
       // Under occlusion the outbound component can be incomplete on the way back.
       // Check the original mask against both images in the original orientation.
-      const carried=transports(next.rows,b.rows,this.motion.command).some(t=>
+      const carried=recoverMotion(next.rows,b.rows,this.motion.command,this.policy.readers).some(t=>
         key(t.centre)===key(this.motion.centre)&&key(t.dest)===key(this.motion.dest));
       const facts=[...this.facts];
       if(restored)facts.push(['restored',next.o.observation_ref]);

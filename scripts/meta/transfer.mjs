@@ -1,5 +1,5 @@
 import {fixture,panel,commands} from './native-judge.mjs';
-import {IdentityEpisode,liveBook} from '../../src/gsa/identity-episode.mjs';
+import {IdentityEpisode,liveBook,recoveryBook} from '../../src/gsa/identity-episode.mjs';
 import {writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -10,7 +10,9 @@ function board(rows,revision){
 }
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const drop=ids=>({...liveBook,rules:liveBook.rules.filter(r=>!ids.includes(r.id))});
-const arms={live:liveBook,noRebind:drop(['replace','recover-without-grid']),
+const recovery=process.argv.includes('--recovery');
+const arms=recovery?{live:liveBook,both:recoveryBook,arrival:{...liveBook,readers:['arrival']},
+  composite:{...liveBook,readers:['composite']}}:{live:liveBook,noRebind:drop(['replace','recover-without-grid']),
   noVariation:drop(['seek-mobility']),noReturn:drop(['seek-return','test-new-frame'])};
 
 function run(create,policy){
@@ -45,11 +47,11 @@ function run(create,policy){
       transfer:+!!prediction,hit:+!!(prediction&&same(prediction.forecast,prediction.after))}};
 }
 const rows=[];
-for(const code of panel){
-  const create=await fixture(code,1);
+for(const level of recovery?[2,3]:[2])for(const code of panel){
+  const create=await fixture(code,level-1);
   const outcomes=Object.fromEntries(Object.entries(arms).map(([name,p])=>[name,run(create,p)]));
   assert(Object.values(outcomes).every(t=>same(t.steps[0].from,outcomes.live.steps[0].from)));
-  rows.push({code,level:2,outcomes});
+  rows.push({code,level,outcomes});
 }
 const totals={};
 for(const name of Object.keys(arms)){
@@ -57,4 +59,4 @@ for(const name of Object.keys(arms)){
   totals[name]=Object.fromEntries(Object.keys(metrics[0]).map(k=>[k,metrics.reduce((n,t)=>n+t[k],0)]));
 }
 console.log(totals);
-writeFileSync('docs/meta/M06.json',JSON.stringify({totals,rows},null,2)+'\n');
+writeFileSync(recovery?'docs/meta/M07.json':'docs/meta/M06.json',JSON.stringify({totals,rows},null,2)+'\n');

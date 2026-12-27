@@ -7,7 +7,7 @@ export {book};
 export const contrastBook={...book,rules:[...book.rules,
   {id:'independent-control',when:['shared-motion','moves-alone','covers-responses'],then:'prefer-source'}]};
 
-const same=(a,b)=>key(a)===key(b);
+
 const pixel=(frame,[x,y])=>frame[y]?.[x];
 const id=t=>key(t.centre)+'/'+t.d;
 const direction=c=>Number(c.slice(6));
@@ -42,12 +42,50 @@ export function transports(before,after,command){
   return results;
 }
 
-export function readResponse(before,plan,command,after,credit=false){
+// A rectangular fragment can have a contrasting isolated tip along its
+// short dimension. Test the composite shape before and after translation.
+function composites(rows){
+  const scene=scan(rows), tips=new Map(scene.objects.filter(t=>t.area===1).map(t=>[key(t.p),t.color]));
+  const result=[];
+  for(const t of scene.objects){
+    const d=Math.max(t.a,t.b);
+    if(d%2===0||d<3||Math.abs(t.a-t.b)!==1||t.area<d)continue;
+    const h=(d-1)/2;
+    for(const sign of [-1,1]){
+      const tip=t.a===d?[t.p[0],sign<0?t.y-1:t.s+1]:[sign<0?t.x-1:t.r+1,t.p[1]];
+      if(!tips.has(key(tip)))continue;
+      const centre=at(tip,t.a===d?[0,-sign]:[-sign,0],h);
+      if(pixel(rows,centre)===t.color)
+        result.push({centre,d,color:t.color,mark:tips.get(key(tip)),area:t.area});
+    }
+  }
+  return result;
+}
+
+export function recoverMotion(before,after,command,readers=[]){
+  const direct=transports(before,after,command);
+  if(direct.length)return direct;
+  if(readers.includes('arrival')){
+    const reversed=transports(after,before,inverse(command));
+    if(reversed.length)return reversed.map(m=>({...m,centre:m.dest,dest:m.centre,via:'arrival'}));
+  }
+  if(!readers.includes('composite'))return [];
+  const destinations=composites(after),out=[];
+  for(const t of composites(before)){
+    const dest=target(t,command);
+    if(pixel(before,dest)===t.color||pixel(after,t.centre)===t.color)continue;
+    if(destinations.some(m=>m.d===t.d&&m.area===t.area&&m.color===t.color&&m.mark===t.mark&&key(m.centre)===key(dest)))
+      out.push({...t,dest,via:'composite'});
+  }
+  return out;
+}
+
+export function readResponse(before,plan,command,after,credit=false,readers=[]){
   if(!/^ACTION[1-4]$/.test(command))throw Error('direction required');
   if(credit||!after?.length||before.length!==after.length||before.some((r,i)=>r.length!==after[i]?.length))
     return {command,state:'boundary',motions:[]};
   const anchor=plan.anchor;
-  const motions=transports(before,after,command);
+  const motions=recoverMotion(before,after,command,readers);
   const state=anchor&&plan.candidates.some(c=>c.command===command)
     ?observeCentre(plan,command,after):'unreadable';
   if(state==='step'&&!motions.some(t=>id(t)===id(anchor)))
@@ -77,8 +115,8 @@ export function inferIdentity(scope,facts,rules=book.rules){
 export function diagnoseIdentity(before,plan,trials,policy=book){
   const readings=[],frames=new Map();
   for(const {command,after,credit} of trials){
-    if(frames.has(command))throw Error('duplicate intervention');
-    const reading=readResponse(before,plan,command,after,credit);
+    if(readings.some(r=>r.command===command))throw Error('duplicate intervention');
+    const reading=readResponse(before,plan,command,after,credit,policy.readers);
     readings.push(reading);
     if(reading.state!=='boundary')frames.set(command,after);
   }
