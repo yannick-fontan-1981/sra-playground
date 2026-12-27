@@ -119,8 +119,8 @@ function select(g,book,left,avoid){
  const command={d:g.directions[i]};
  const projection=plan?.predictions[0].values;
  const used=g.stock.concat(g.choices[0][i]).map(t=>{
-   const law=book.law(t),rival=extrapolation(book,t,law);
-   return {roles:t.roles,form:t.form,...rival&&{unidentified:rival.unresolved},...t.origin&&{origin:t.origin},...book.study?.factor&&{reading:explanation(t,law)},...law&&{effect:law.effect,retained:law.kept,
+   const law=book.law(t),rival=extrapolation(book,t,law),exchange=book.study?.exchange(t);
+   return {roles:t.roles,form:t.form,...exchange&&{exchange},...rival&&{unidentified:rival.unresolved},...t.origin&&{origin:t.origin},...book.study?.factor&&{reading:explanation(t,law)},...law&&{effect:law.effect,retained:law.kept,
      observations:law.n,reactivations:law.replays}};
  });
  const proof={used,...questions&&{questions,active:g.stock.length,selection:i},law:'viability',phase:plan?'projection':'contrast',values:g.values,limits:g.limits,
@@ -140,7 +140,11 @@ export class Reserves{
    this.unpack=!!options?.grammar;
    this.boundary();
  }
- boundary(){this.active=undefined;this.visited=new Map();this.retry=undefined}
+ boundary(){
+   this.active=undefined;this.visited=new Map();this.retry=undefined;
+   this.book.study?.orders?.boundary();
+   this.derived?.book.study?.orders?.boundary();
+ }
  propose(s,menu,left){
    const g=decant(s,menu,!!this.book.study);this.active=g;
    if(!g)return;

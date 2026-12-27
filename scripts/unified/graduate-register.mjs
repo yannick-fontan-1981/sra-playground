@@ -10,7 +10,7 @@ import {verifyBatches} from './transfer-score.mjs';
 
 export const rosterFile='docs/unified/distillation/graduate-register.json';
 const prefix='docs/unified/distillation/graduates/';
-const policies=['counted-factoredmaterial','counted-factoredreadiness','counted-factoredcovariation','counted-factoredattribution','counted-factoredexperiment','counted-factoredmorphology','counted-factoredinscription','counted-factoredgrammar','counted-factoredreveal','counted-factoredlexicon','counted-factoredcompass','counted-factoredfield','counted-factoredindication','counted-factoredrelative'];
+const policies=['counted-factoredinterchange','counted-factoredmaterial','counted-factoredreadiness','counted-factoredcovariation','counted-factoredattribution','counted-factoredexperiment','counted-factoredmorphology','counted-factoredinscription','counted-factoredgrammar','counted-factoredreveal','counted-factoredlexicon','counted-factoredcompass','counted-factoredfield','counted-factoredindication','counted-factoredrelative'];
 export function enrolledPolicy(arms){
  return policies.find(p=>arms.some(a=>a.manifest.view==='native'&&a.manifest.policy===p));
 }

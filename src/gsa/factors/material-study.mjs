@@ -1,6 +1,7 @@
 // An inscription is a proposed material transformation, not a command.
 // Compose its preconditions backwards with the common search, check the
 // balances forwards, then bind each operation to the current display.
+import {OrderMemory,difference,agrees} from './glyph-order.mjs';
 import {alternatives} from './search.mjs';
 import {allocate,predictBalance,schedule,empty} from './material-flow.mjs';
 import {readLedger,balances} from './glyph-inventory.mjs';
@@ -65,12 +66,14 @@ export class MaterialStudy{
   constructor(options={}){
     this.options=options;
     this.results=new Map();
+    if(options.argumentOrder)this.orders=new OrderMemory();
     this.boundary();
   }
   boundary(){
     this.g=this.plan=this.pending=this.resume=undefined;
     this.paused=false;
     this.confirmed=0;
+    this.orders?.boundary();
   }
   propose(s,menu,left){
     if(!menu.includes(6)||this.paused||left<1)return;
@@ -87,12 +90,23 @@ export class MaterialStudy{
     if(!same(this.plan?.path[0]?.state,state))this.plan=obligations(g,state,left,this.options);
     if(!this.plan||this.plan.path.length>left)return;
     const {path,search}=this.plan;
+    // Check consequences before withdrawing the first resource, not
+    // only when the operator is ready and the resources are committed.
+    let exchange;
+    if(this.orders)for(const step of path){
+      const sign=evidence(g,step.action);
+      if(!sign)continue;
+      const q=this.orders.suggest(id([sign.form,sign.address]),sign.from);
+      if(!q)continue;
+      if(agrees(q,difference(sign.from,step.state.stock,step.expected.stock))===false)return;
+      if(step===path[0])exchange=q;
+    }
     const {action,expected}=path[0];
     const target=bind(g,observation,action,this.options);
     if(!target)return;
     const command={d:6,p:observation.point(target.p)},terminal=path.length===1;
     const mark=evidence(g,action);
-    const proof={law:'materialFlow',phase:'projection',action,state,expected,
+    const proof={law:'materialFlow',phase:'projection',action,state,expected,...exchange&&{exchange},
       ...!this.confirmed&&{inscription:reading(g)},
       ...mark&&{mark,verifiedEarlier:this.results.get(id(mark))??0},
       binding:target.binding,relocated:target.relocated,
@@ -111,7 +125,7 @@ export class MaterialStudy{
       this.plan=undefined;
       return;
     }
-    const {action,state,expected,mark}=tried.proof;
+    const {action,state,expected,mark,exchange}=tried.proof;
     const actual=!credit&&n?balances(n,this.g)?.state:undefined;
     const ok=credit?tried.terminal:!tried.terminal&&same(actual,expected);
     if(ok){
@@ -123,7 +137,14 @@ export class MaterialStudy{
       this.paused=true;
       if(test&&!credit&&actual&&!same(actual,state))this.resume={rejected:action};
     }
-    return {ok,action,credit,actual,confirmed:this.confirmed,
+    let comparison;
+    if(this.orders&&mark&&actual&&ok){
+      const effect=difference(mark.from,state.stock,actual.stock);
+      const sample={symbol:id([mark.form,mark.address]),context:'table',args:mark.from,effect};
+      const row=this.orders.observe(sample,{at:this.confirmed},exchange??null);
+      if(exchange||row?.contrasts.length)comparison={contrasts:row?.contrasts,agrees:agrees(exchange,effect)};
+    }
+    return {ok,action,credit,actual,confirmed:this.confirmed,...comparison&&{comparison},
       ...mark&&{mark,observations:this.results.get(id(mark))??0}};
   }
   continuation(){

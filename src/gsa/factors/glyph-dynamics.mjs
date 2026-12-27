@@ -1,6 +1,7 @@
 // Bind public measurements to the marks that were actually chosen.
 // Isolated events and endpoint differences are independent readings.
 // A new scene, missing stock or failed turn cannot supply a zero.
+import {OrderMemory,altered,agrees} from './glyph-order.mjs';
 import {GlyphEffects,glyph} from './glyph-effects.mjs';
 import {constituent} from './glyph-parts.mjs';
 import {GlyphFamilies} from './glyph-families.mjs';
@@ -32,6 +33,7 @@ export class GlyphDynamics{
     this.effects=new GlyphEffects(options);
     this.fixed=options.literal;
     this.factor=!this.fixed&&options.parts!==false;
+    if(this.factor&&options.argumentOrder)this.orders=new OrderMemory();
     if(this.factor&&(options.morphology||options.covariation))this.analogy={
       noAgreement:!!options.noAgreement,noProfiles:!options.morphology,covariation:!!options.covariation
     };
@@ -52,13 +54,27 @@ export class GlyphDynamics{
     row.n++;
     if(replay)row.replays++;
   }
+  exchange(t){return this.orders?.suggest(glyph(t).shape,t.roles)}
   forecast(t){
     const rec=this.memory.get(this.key(t));
     if(rec?.readings.size!==1)return;
-    const causes=t.roles.map(role=>this.effects.predict([t],role)?.result);
-    if(causes.some(q=>!q))return;
+    const order=this.exchange(t);
+    let causes=t.roles.map(role=>this.effects.predict([t],role)?.result);
+    if(causes.some(q=>!q)){
+      const local=this.orders?.measured(glyph(t).shape,t.roles);
+      const moved=local?.effect??order?.forecast;
+      if(!moved?.acted||moved.changes.some(([k])=>!t.roles.includes(k)))return;
+      const changes=new Map(moved.changes);
+      if(causes.some((q,i)=>q&&q.value!==(changes.get(t.roles[i])??0)))return;
+      const source=local?{name:'local',source:local.ref,tested:1}:
+        {name:'exchange',tested:order.sources[0].support.length,sources:order.sources};
+      causes=t.roles.map((role,i)=>causes[i]??{...source,value:changes.get(role)??0,errors:0});
+    }
     const effect=causes.map(q=>Math.round(q.value));
     if(causes.some((q,i)=>Math.abs(q.value-effect[i])>1e-9))return;
+    // A second, independently tested reading can withhold a projection.
+    // It may not install a new quantitative law from its own forecast.
+    if(order&&agrees(order,altered(t.roles,effect))===false)return;
     return {kept:rec.readings.has(true),effect,n:rec.n,replays:rec.replays,
       causes,installed:rec.references.values().next().value};
   }
@@ -152,6 +168,7 @@ export class GlyphDynamics{
         isolated.push({at:e.index,shape:glyph(mark).shape,addresses:e.roles,effect:e.effect,kept:e.kept});
       }
     }
+    const order=this.orders&&trackOrders(this.orders,isolated,id);
     const changes=updates.flatMap(q=>q.reports);
     const contrasts=this.contrasts().filter(t=>{
       const id=JSON.stringify(t);
@@ -166,10 +183,26 @@ export class GlyphDynamics{
         same(actual.effect,law.effect)&&actual.kept===law.kept:undefined;
       return {form,predicted:law.analogy.outcome,verified};
     });
-    return {turn:id,paired,contrasts,...readings.length&&{readings},
+    return {turn:id,paired,contrasts,...order&&{order},...readings.length&&{readings},
       equations:updates.length,independent:changes.filter(q=>q.update==='independent').length,
       conflicts:[...new Set(changes.filter(q=>q.update==='contradiction').map(t=>t.name))],isolated};
   }
+}
+
+function trackOrders(memory,isolated,turn){
+  // Freeze each question before this observation can teach any law.
+  const packets=isolated.flatMap(({at,shape,addresses,effect})=>{
+    if(addresses.length<2)return [];
+    const sample={symbol:shape,context:turn,args:addresses,effect:altered(addresses,effect)};
+    return [{at,sample,proposal:memory.suggest(shape,addresses)}];
+  });
+  const confirmed=[],contrasts=[];
+  for(const {at,sample,proposal}of packets){
+    if(proposal)confirmed.push({at,proposal,agrees:agrees(proposal,sample.effect)});
+    const row=memory.observe(sample,{turn,at},proposal??null);
+    if(row)contrasts.push(...row.contrasts);
+  }
+  if(confirmed.length||contrasts.length)return {checked:confirmed,contrasts};
 }
 
 export function explanation(t,law){
