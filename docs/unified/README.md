@@ -7228,3 +7228,28 @@ Le [second passage expérimental](evidence/U173c-trials.json.gz) vérifie le dé
 Sur les 334 autres commandes disponibles du vocabulaire, 316 surfaces d’arrivée prévues correspondent et 18 essais ont un avertissement de collision. Ces 18 redonnent la surface initiale. L’avertissement seul ne prédisait pas ce retour. Aucun gain de niveau n’a été observé sur ces 334 commandes. Les 334 annulations ont restitué l’empreinte de départ. Vérification par `node scripts/unified/field-evidence.mjs`.
 
 **Épreuve suivante U173e.** Tester en [deux commandes](../../scripts/unified/field-continuations.mjs) les 1 412 prolongements des alternatives, sans fournir l’effet de la première à la prévision de la seconde. Le banc ajoute l’hypothèse d’un retour au plateau initial après collision, apprise des résultats précédents. La première réponse étant connue, c’est le prolongement qui fournit le test nouveau. Exiger l’accord des deux réponses et distinguer les crédits terminaux. Les six lois rivales sont modifiées à l’instant de la bifurcation, sans réinterpréter le passé. Ce test local reste distinct du retrait de la loi pendant une partie complète.
+
+### U172r — Le choix d’une variante et sa probabilité de succès sont deux problèmes distincts
+
+Les [4 398 essais](evidence/U172-results.json.gz) ont été exécutés sur les 100 jeux du protocole. Les 633 témoins gagnent et les 1 127 variantes créditées ont toutes été jugées par le moteur natif. Coût des témoins et variantes depuis l’ouverture, préfixes compris et un témoin par niveau, 395 843 gestes. Aucun refus de commande. Les 2 199 paires ont été constituées avant le test. Dans 293 paires les deux parcours donnent des issues différentes. Le score net est le nombre de fois où la seule réussite est préférée moins le nombre de fois où elle est écartée. Une égalité ne rapporte aucun point.
+
+| Modèle | Paires ordonnées | Seule préférée | Seule écartée | Solde | Prédictions justes | Score de Brier ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| U170 | 193 | 29 | 29 | 0 | 2 916 | 0,20195 |
+| Commandes sans effets | 365 | 64 | 44 | +20 | 3 438 | 0,15513 |
+| Relations avec les exemples U169 seuls | 597 | 77 | 29 | +48 | 3 165 | 0,20314 |
+| Relations avec les exemples U169 et U170 | 347 | 57 | 30 | +27 | 3 403 | 0,16055 |
+
+Le modèle enrichi s’abstient sur 1 852 paires, dont 206 où le choix était décisif. Son solde est positif dans 25 univers, négatif dans 11, nul dans 64. Chaque répartition des origines conservée à l’écart a un solde positif, respectivement +15, +8 et +4. Le solde +27 représente une espérance de 13,5 succès de plus que le tirage équiprobable d’une variante par paire. Il ne mesure aucun jeu autonome supplémentaire.
+
+| Changement | Paires | U170 | Commandes | Relations avant ajout | Relations après ajout |
+|---|---:|---:|---:|---:|---:|
+| Petit décalage de visée | 420 | 0 | 0 | +22 | +4 |
+| Autre emplacement déjà rencontré | 358 | 0 | +3 | +7 | −3 |
+| Suppression | 542 | +1 | +8 | +7 | +4 |
+| Permutation | 527 | −1 | +9 | +12 | +21 |
+| Changement de direction | 352 | 0 | 0 | 0 | +1 |
+
+L’ajout des exemples améliore le score de Brier et dégrade le choix relatif par rapport aux relations apprises auparavant. Sur les petits décalages, l’ancien apprentissage départage 59 paires contre 17 avec les exemples supplémentaires. L’information d’effet procure un solde de +10 sur 191 paires où les seules commandes ne proposent aucun ordre. Sa contribution globale aux classements reste faible et sa calibration est moins bonne. Aucun sélecteur construit a posteriori sur ces chiffres ne doit être promu comme gain validé.
+
+Le prochain modèle devra séparer la localisation d’une même commande et le choix d’une autre commande. Il faudra tester son ordre relatif sur des situations nouvelles, en conservant le coût, les identités de familles et la neutralisation de la mémoire. Recalcul des tableaux et vérification des empreintes par `node scripts/unified/dependency-results.mjs --check`. Les mesures U169 à U174 restent hors de la boucle de décision autonome.
