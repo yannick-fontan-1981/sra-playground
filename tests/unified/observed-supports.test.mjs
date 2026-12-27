@@ -96,3 +96,48 @@ test('a contradicted counter loses its constraint independently of the spatial c
   assert.equal(updated.reading.related.length,2);
   assert.equal(updated.reading.targets.length,1);
 });
+
+test('the shape alignment and the exposed support are independent sources of the origin',()=>{
+  for(const d of [4,5,7])for(const p of [0,1,3]){
+    const s=scan(board(d,p,[3,2]));
+    const from=[2*d+p+2,2*d+p+2],to=[from[0]+d,from[1]];
+    const reference=tiles(s,d);
+    for(const staticOff of [false,true])for(const motionOff of [false,true]){
+      const origins={staticOff,motionOff,fitted:0,nonzero:0,attempts:0,possible:0,refined:0};
+      s.gridAudit={origins};
+      const initial=tiles(s,d),alignment=staticOff?0:p;
+      assert.deepEqual(initial.phase,[alignment,alignment]);
+      assert.deepEqual(initial.estimates,reference.estimates);
+      // A third independent source can still supply its own explicit offset.
+      assert.deepEqual(tiles(s,d,[1,2]).phase,[1,2]);
+      const result=frameByDeparture(s,d,from,to);
+      const final=staticOff&&motionOff?0:p;
+      assert.deepEqual(result.map.phase,[final,final]);
+      assert.deepEqual(origins,{staticOff,motionOff,fitted:2,nonzero:p?2:0,
+        attempts:1,possible:1,refined:+(alignment!==final)});
+    }
+  }
+});
+
+test('offset withdrawals preserve the contact and replication guards',()=>{
+  const s=scan(board(5,2,[3,2]));
+  for(const staticOff of [false,true])for(const motionOff of [false,true]){
+    const audit={staticOff,motionOff,fitted:0,nonzero:0,attempts:0,possible:0,refined:0};
+    s.gridAudit={origins:audit};
+    assert.equal(frameByDeparture(s,5,[12,12],[12,12]),undefined);
+    assert.equal(frameByDeparture(s,5,[-2,-2],[15,15]),undefined);
+    assert.equal(audit.possible,0);
+    assert.equal(audit.attempts,2);
+  }
+});
+
+test('both offset interventions can be crossed without changing exposure to other grids',async()=>{
+  const {configuration}=await import('../../src/gsa/factors/agent.mjs');
+  for(const a of [false,true])for(const b of [false,true]){
+    const suffix=(a?'tileorigin':'')+(b?'departureorigin':'');
+    const flags=configuration('factoredregisters'+(suffix?'without'+suffix:''));
+    assert.equal(flags.noTileOrigin,a);
+    assert.equal(flags.noDepartureOrigin,b);
+    assert.equal(flags.noGridFrames,false);
+  }
+});

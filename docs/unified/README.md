@@ -8535,3 +8535,11 @@ Le [tableau des 138 jeux](evidence/U205a-motion.csv) se recalcule avec `node scr
 | Ajustement dès le niveau 1 | SKBN, PORT, SIGN, CASC, ESCT, SS20, SS22, SS24, HDDM, DIM6, DIM4, DIM3, DIM2, DIMS |
 
 Ces groupes croisent deux informations **par jeu**. Le cadre initial, éventuellement une légende, peut être sans rapport avec la figure mobile. La répétition locale coexiste avec une contradiction à un autre niveau dans LS20, PORT, FITE, SS05, SS09 et SS14. LS19 change de pas, de huit à quatre pixels. Ces 34 jeux ne s’ajoutent pas aux gains causaux du retrait de cadres ou des raisonnements obliques.
+
+## U206a · D’où vient l’origine d’une grille implicite ?
+
+Le retrait de `frames()` dans U198p ne retirait pas les métriques inférées par d’autres voies. La [découpe](../../src/gsa/factors/tiling.mjs) propose un pas et une origine qui évitent de couper les corps visibles. Une deuxième voie observe ce que laisse apparaître le déplacement d’un mobile. Elle cherche le décalage qui explique le plus de répétitions du support libéré. Les deux peuvent trouver la même origine ou se corriger.
+
+Le [protocole](../../tests/unified/observed-supports.test.mjs) croise deux retraits. `tileorigin` impose le coin supérieur gauche aux découpes automatiques, en gardant la confiance liée aux marges de l’ajustement. Les origines explicitement fournies par un autre raisonnement restent disponibles. `departureorigin` confronte le support à la seule origine proposée, en gardant les mêmes conditions d’acceptation. Le retrait simultané permet donc une grille ancrée au coin, les autres voies indépendantes et le calcul du pas. Les compteurs distinguent calcul de l’ajustement, proposition non nulle, recherche du support découvert, disponibilité d’une solution et révision effective du décalage.
+
+Sur neuf scènes synthétiques de trois tailles et trois décalages, une voie seule suffit à retrouver l’origine. Le retrait conjoint perd le bon décalage dans les six scènes excentrées. Le test conserve les refus en cas de destination identique ou d’origine extérieure. Les 30 tests ciblés réussissent. Ces contrôles ne suffisent pas à établir un apport sur les jeux.

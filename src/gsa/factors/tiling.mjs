@@ -32,7 +32,15 @@ export function extract(rows,x,y,stride){
 export function tiles(s,stride,phase){
   if(!Number.isInteger(stride)||stride<2||stride*3>Math.min(s.h,s.w))return;
   const estimates=phase?undefined:[axis(s,0,stride),axis(s,1,stride)];
-  const [a,b]=phase??estimates.map(x=>x.offset);
+  const inferred=phase??estimates.map(x=>x.offset);
+  const audit=s.gridAudit?.origins;
+  // Intervene only on automatic alignment. Other readers can still pass
+  // independent origins. Keep the fit margins for the confidence control.
+  if(!phase&&audit){
+    audit.fitted++;
+    if(inferred.some(Boolean))audit.nonzero++;
+  }
+  const [a,b]=!phase&&audit?.staticOff?[0,0]:inferred;
   const cells=[],locations=new Map(),at=p=>locations.get(key(p));
   const hit=([x,y])=>at([Math.floor((x-a)/stride),Math.floor((y-b)/stride)]);
   for(let y=b;y+stride<=s.h;y+=stride)for(let x=a;x+stride<=s.w;x+=stride){
@@ -78,9 +86,13 @@ export function domain(map,anchor){
 // that public sample, then by compactness and preservation of boundaries.
 export function frameByDeparture(scene,stride,from,to){
   if(!Number.isInteger(stride)||stride<2||stride*3>Math.min(scene.h,scene.w))return;
-  const raw=tiles(scene,stride);
+  const raw=tiles(scene,stride),audit=scene.gridAudit?.origins;
+  if(audit)audit.attempts++;
   let best;
   for(let i=0;i<stride;i++)for(let j=0;j<stride;j++){
+    // In the control, test the very same exposed support and domain
+    // conditions, but only at the previously proposed static origin.
+    if(audit?.motionOff&&(i!==raw.phase[0]||j!==raw.phase[1]))continue;
     const g=tiles(scene,stride,[i,j]),old=g.hit(from),now=g.hit(to);
     if(!old||!now||now.code===old.code||old.copies<4)continue;
     const board=domain(g,from);
@@ -89,6 +101,10 @@ export function frameByDeparture(scene,stride,from,to){
     if(!best||old.copies>best.copies||old.copies===best.copies&&(
       g.classes.size<best.map.classes.size||g.classes.size===best.map.classes.size&&faithful>best.faithful))
       best={map:g,board,copies:old.copies,faithful};
+  }
+  if(best&&audit){
+    audit.possible++;
+    if(best.faithful<2)audit.refined++;
   }
   return best;
 }
