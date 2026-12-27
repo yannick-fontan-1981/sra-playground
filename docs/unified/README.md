@@ -8060,3 +8060,22 @@ On repart du premier écran des 138 univers avec le même protocole de retrait. 
 **Changements isolés.** U181p conserve les 138 empreintes natives de U180p. Lire des signes accolés donne accès à d’autres présentations du même problème, sans progresser sur ce panel natif. U182p change une seule empreinte, celle de SC25. La relation `diagram` entre dans les décisions et le score passe de 0 à 6. Les crédits arrivent en 17, 5, 12, 21, 36 et 36 gestes. Les mêmes six crédits en 127 gestes subsistent sans transfert. Les 137 autres empreintes restent identiques. Une opération de décision de plus ne vaut pas une capacité indépendante de plus dans le catalogue théorique.
 
 **Généralisation.** Les [540](evidence/U181p-robustness.csv) et [550](evidence/U182p-robustness.csv) présentations portent sur les réussites de chaque version. Dans U182p, 272 trajectoires physiques sont identiques à la trajectoire native après inversion du repère et 278 diffèrent. Tous les crédits restent acquis. Les [retraits U181p](evidence/U181p-transfer.json) et [U182p](evidence/U182p-transfer.json) conservent dix gains de transfert hors des professeurs par rapport à U134t. Les [39 élèves hors du groupe initial](evidence/U182p-depth.csv) restent soumis aux obligations de distillation. Le coût processeur a été mesuré sous charge parallèle. Il ne permet pas une comparaison fine de la vitesse.
+
+## U191b–c · Attribution des signes et découpage des inscriptions dans le pilote complet
+
+Le [banc d’essai](../../scripts/unified/glyph-stream.mjs) compare douze façons de nommer les quantités de REGN. Il conserve la graine, les commandes et les budgets. Dans chaque essai, le pilote part du premier écran. On vérifie séparément la commande exécutée, l’image traitée par le lecteur et l’effet mesuré. L’accès ou non aux images intermédiaires fait partie de la condition expérimentale.
+
+**Signes séparés.** Dans les [48 essais U191b](evidence/U191b-observations.json.gz), le rapprochement appris entre signes et jauges fait passer le résultat de 7 à 12 parties terminées sur 12, de 62 à 72 niveaux et de 1 037 à 324 gestes, avec et sans les images intermédiaires. Les 24 trajets restent identiques par paire entre les deux conditions d’animation. Lorsque les associations sont actives, la lecture de l’animation donne 300 prévisions numériques exactes au lieu de 264, sans économie de gestes. Sans cette lecture des associations, il reste six erreurs dans chaque condition.
+
+**Inscriptions accolées.** Les [48 essais U191c](evidence/U191c-observations.json.gz) utilisent seulement les images stables. Les deux retraits portent sur le découpage en unités et sur la mise en relation des étiquettes et des jauges.
+
+| Découpage | Association | Parties terminées / 12 | Niveaux / 72 | Gestes | Prévisions justes / annoncées |
+|---|---|---:|---:|---:|---:|
+| Non | Non | 6 | 66 | 1 146 | 0/0 |
+| Oui | Non | 7 | 62 | 1 016 | 24/30 |
+| Non | Oui | 0 | 60 | 1 656 | 0/0 |
+| Oui | Oui | 12 | 72 | 324 | 264/264 |
+
+L’interaction vaut +16 niveaux et +11 parties terminées. Ce dernier nombre inclut la compensation des interférences. **Cinq présentations** seulement exigent strictement les deux capacités. Elles correspondent aux cinq permutations trompeuses des couleurs déjà visibles. Le découpage seul y fait perdre un niveau à chaque fois. Sur les six palettes étrangères, l’association sans découpage fait perdre à chaque fois le dernier niveau. Les solutions de repli du pilote changent la mesure par rapport au composant isolé de U191a. Ces cinq coopérations sont des variantes de REGN, pas cinq univers distincts.
+
+Archives [signes séparés](evidence/U191b-trials.json.gz) et [inscriptions accolées](evidence/U191c-trials.json.gz). Reproduire par `node scripts/unified/glyph-stream.mjs --check .` et `node scripts/unified/glyph-stream.mjs --check . --joined`. Le mode `--replay` réexécute les commandes et vérifie aussi les pixels présentés.
