@@ -87,3 +87,25 @@ export function revise(plan, command, observed) {
     status: !compatible.length ? 'gap' : rejected.length ? 'restricted' : 'open',
     goal: !compatible.length ? 'check identity, stride and direction' : 'test another direction' };
 }
+
+// Only valid for interventions from the identical opening, never successive moves.
+export function reconsider(plan, trials) {
+  const remaining = plan.candidates.filter(c => !trials.some(t => t.command === c.command));
+  const rejected = new Map();
+  for (const {command, observed} of trials) {
+    const c = plan.candidates.find(c => c.command === command);
+    if (!c) throw Error('unavailable intervention');
+    if (['unreadable','boundary'].includes(observed)) continue;
+    for (const [model, expected] of Object.entries(c.predictions)) {
+      if (expected !== observed) rejected.set(model, {command, expected, observed});
+    }
+  }
+  const options = remaining.map(c => {
+    const pairs = c.pairs.filter(q => q.forecasts[0].slice(1,3).every(m => !rejected.has(m)));
+    const effects = new Set(Object.entries(c.predictions).filter(([m]) => !rejected.has(m)).map(([,e])=>e));
+    return {command:c.command, pairs, prediction:effects.size===1?[...effects][0]:null};
+  });
+  const next = options.filter(o => o.pairs.length).sort((a,b)=>b.pairs.length-a.pairs.length)[0];
+  return {rejected:Object.fromEntries(rejected), options, next:next?.command,
+    goal:next?.pairs[0].forecasts[0] ?? (options.some(o=>!o.prediction)?'review representation':'verify consensus')};
+}

@@ -1,0 +1,1053 @@
+[
+  {
+    "code": "AR25",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "CD82",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "CN04",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "DC22",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "G50T",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "KA59",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "LF52",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "LS20",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "M0R0",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "RE86",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SC25",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SK48",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SP80",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "TR87",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "suspended"
+    }
+  },
+  {
+    "code": "TU93",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "WA30",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SKBN",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "CLRS",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SWCH",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SEQN",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "KEYD",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "PORT",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "FOGW",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SIGN",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "CASC",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "ESCT",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "LS19",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "FITE",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "AS66",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "COLM",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "GABA",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "FUIT",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "ETAG",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "KATA",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "HOLE",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "GRAV",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "VOIS",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "ELAS",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "TRIA",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SERI",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "COMB",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "LKEY",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "TEQU",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "GMAP",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "suspended"
+    }
+  },
+  {
+    "code": "CGWL",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "WEAV",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "KLOT",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "THER",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "ZIPP",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "PIPE",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "GIGO",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "PRTL",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "MOTO",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SNAR",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "CWSE",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "HPDL",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SS01",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 4,
+      "kind": "contrast",
+      "proposed": "ACTION4",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS02",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SS03",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS04",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SS05",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SS06",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS07",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 3,
+      "kind": "contrast",
+      "proposed": "ACTION3",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS08",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SS09",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SS10",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS11",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 3,
+      "kind": "contrast",
+      "proposed": "ACTION3",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS12",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS13",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS14",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 2,
+      "kind": "contrast",
+      "proposed": "ACTION2",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS15",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS16",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 4,
+      "kind": "contrast",
+      "proposed": "ACTION4",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS17",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 4,
+      "kind": "contrast",
+      "proposed": "ACTION4",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS18",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 3,
+      "kind": "contrast",
+      "proposed": "ACTION3",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS19",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS20",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "SS21",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 4,
+      "kind": "contrast",
+      "proposed": "ACTION4",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS22",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 4,
+      "kind": "contrast",
+      "proposed": "ACTION4",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS23",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 3,
+      "kind": "contrast",
+      "proposed": "ACTION3",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS24",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 4,
+      "kind": "contrast",
+      "proposed": "ACTION4",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "SS25",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 2,
+      "kind": "contrast",
+      "proposed": "ACTION2",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "HDDM",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "suspended"
+    }
+  },
+  {
+    "code": "DIM6",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "DIM5",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "DIM4",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "DIM3",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "DIM2",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "DIMS",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "HDL3",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "prior"
+    }
+  },
+  {
+    "code": "HDL2",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "restricted"
+    }
+  },
+  {
+    "code": "HDLE",
+    "base": {
+      "action": 1,
+      "kind": "prior"
+    },
+    "active": {
+      "action": 1,
+      "kind": "contrast",
+      "proposed": "ACTION1",
+      "review": "restricted"
+    }
+  }
+]
