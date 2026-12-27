@@ -1,0 +1,137 @@
+{
+  "code": "GRIL",
+  "source": "1e89b9849ffd06f4722f518dac0ec246847ed4233513cec6e85484bd9002f242",
+  "review": "retrospective",
+  "opening": "Une zone tramée laisse voir des fragments de plusieurs couleurs. Sous cette zone, des aplats distincts correspondent aux encres de la scène. Une rangée de motifs proches est dessinée dans une seule de ces encres. Les fragments visibles d’une même couleur pourraient appartenir à un seul objet caché.",
+  "proposal": "Tester séparément trois actions. Déplacer pour révéler ce qui manque, changer de couleur pour consulter une autre famille de réponses et choisir une silhouette pour l’enregistrer. Les réponses peuvent être dépendantes au moment de la validation sans être exclusives entre elles.",
+  "rival": "Un fragment de contour suffirait à reconnaître le motif le plus proche. Une zone sans encre serait un trou, même derrière une autre couche. Autre possibilité, la réponse à une couleur réserverait ce numéro dans les autres catalogues. Enfin, une marque autour d’une réponse pourrait en certifier la justesse.",
+  "world": "Je distingue le support, les écrans, le sujet actif, les autres sujets et les onglets qui changent le catalogue. Chaque modèle est une composition de traits avec une pose et un facteur d’agrandissement possibles. Une case visible du fond interdit la présence d’un trait. Une case masquée ne permet de conclure ni à une présence ni à une absence. J’intersecte les identités qui restent compatibles pour chaque sujet, même après changement de position. Un registre séparé mémorise les réponses émises et les validations collectives.",
+  "simulation": "Pour chaque paire de lectures encore possibles, calculer où les deux silhouettes se contrediraient en les déplaçant. Chercher à quelle distance un tel point peut devenir visible sans sortir du support. Privilégier le mouvement qui sépare beaucoup de paires à coût faible. Mesurer ce qu’il révèle effectivement, corriger la distance et répéter si nécessaire. Quand une seule hypothèse subsiste, cliquer dans la proposition correspondante puis contrôler son enregistrement. Réserver assez de gestes pour les autres réponses.",
+  "test": "Sur les 61 décisions de l’élève, essayer 154 gestes voisins ou concurrents en restaurant chaque fois l’image publique. Pour chaque réponse, remplacer le motif par chacun de ses concurrents, garder les autres gestes inchangés jusqu’à la même échéance puis contrôler le niveau effectivement atteint. Comparer en outre les décisions avec et sans mémoire et avec ou sans choix du mouvement informatif.",
+  "revision": "Les 64 variantes locales qui reproduisent la même observation montrent qu’un clic voisin ne teste pas nécessairement une autre réponse. Les 72 véritables substitutions de motif modifient toutes l’observation. Aucune ne franchit le niveau au même terme. Trois substituts restent compatibles avec la dernière vue. Seules les vues antérieures les excluent. Les 19 réponses du témoin se répartissent sur six validations collectives. Une marque autour du choix confirme sa prise en compte, elle ne prouve pas sa justesse.",
+  "principle": "Pour identifier une cause cachée, déplacer le point de vue ou le sujet pour rendre des hypothèses concurrentes observablement différentes. Conserver les contraintes acquises dans le repère où elles restent vraies. Distinguer l’inconnu de l’absence et l’enregistrement d’une proposition de la confirmation de son contenu.",
+  "transfer": "Le même découpage des traits et la même différence entre encre, fond et zone masquée s’appliquent à un groupe de signes qui se touchent. Pour une commande dont la position change, conserver l’identité de la forme et recalculer les coordonnées. Dans une légende ou un inventaire, conserver plusieurs associations tant que les vues disponibles ne les départagent pas.",
+  "limit": "Les essais modifient une seule réponse sur le parcours réussi. Ils ne prouvent ni qu’il existe un unique parcours ni que la solution est minimale. L’élève suppose un catalogue de silhouettes distinctes sur un même fond et une identité par encre. Il ne reconstruit pas toutes les profondeurs, rotations, identités dupliquées ou transformations d’un sujet caché. L’intersection actuelle conserve les formes compatibles et recalcule leurs poses. Elle ne transporte pas une distribution complète de poses de vue en vue.",
+  "recovery": "Une réponse refusée collectivement ne désigne pas sa cause. Annuler la modification dont on veut mesurer l’effet, vérifier la restauration de l’image et de la sélection, puis ne garder que les contraintes qui restent compatibles avec cette scène. Après une réinitialisation, vérifier à nouveau le catalogue et le repère avant de réutiliser les preuves. Les 442 annulations de l’expérience de substitution ont toutes retrouvé leur observation attendue. Elles appartiennent au banc, pas au parcours autonome.",
+  "coherences": [
+    "C02",
+    "C07",
+    "C11",
+    "C13",
+    "C14",
+    "C17",
+    "C19",
+    "C22",
+    "C24"
+  ],
+  "operators": [
+    "glyph-parts",
+    "glyph-sight",
+    "partial-figures",
+    "inferences"
+  ],
+  "oracle": {
+    "file": "GRIL/GRIL_description_raisonnement.md",
+    "sha256": "b89c4bfc5fa866e21f26b20526ce54605cff2332d5d9008d4bec35878fc01c9a",
+    "lines": [
+      [
+        39,
+        65
+      ],
+      [
+        88,
+        112
+      ],
+      [
+        124,
+        154
+      ],
+      [
+        156,
+        186
+      ],
+      [
+        205,
+        239
+      ],
+      [
+        265,
+        304
+      ],
+      [
+        325,
+        380
+      ],
+      [
+        410,
+        461
+      ],
+      [
+        495,
+        524
+      ],
+      [
+        566,
+        597
+      ],
+      [
+        605,
+        639
+      ],
+      [
+        658,
+        686
+      ],
+      [
+        727,
+        742
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "Le raisonnement décrit les occultations, la comparaison au catalogue et la conservation de contraintes lors d’un retour. Il signale notamment qu’une réponse fournie à l’avance peut réussir sans avoir été découverte. L’élève segmente les catalogues sur les pixels, énumère lui-même les poses et choisit sa propre suite de tests. Le parcours du dernier niveau diffère de la démonstration."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 2,
+      "situation": "Sur trois modèles, le premier déplacement n’en laisse qu’un. Le premier clic de réponse ne fait pas encore avancer le niveau.",
+      "experiment": "Comparer un clic voisin, un clic sur une autre silhouette puis conserver la réponse du second sujet.",
+      "implication": "Le voisin peut donner la même inscription, tandis que les deux autres modèles empêchent le franchissement. Le clic est interprété par région."
+    },
+    {
+      "level": 2,
+      "step": 5,
+      "situation": "Les deux sujets conduisent à la deuxième place de leurs catalogues respectifs.",
+      "experiment": "Vérifier l’avancement en réutilisant ce rang, puis remplacer le dernier choix par chacun des trois autres.",
+      "implication": "L’identité dépend du sujet et du motif. Une règle d’exclusion par rang empêcherait la bonne réponse."
+    },
+    {
+      "level": 3,
+      "step": 7,
+      "situation": "Deux réponses inscrites ne suffisent plus. Quatre silhouettes expliquent encore la couleur active.",
+      "experiment": "Opposer les deux déplacements et vérifier le nombre de modèles encore compatibles après le geste retenu.",
+      "implication": "Le déplacement choisi sépare ici les six paires possibles. La dernière identification doit aussi être émise."
+    },
+    {
+      "level": 4,
+      "step": 1,
+      "situation": "Le catalogue passe à cinq propositions. L’élève a jusqu’ici commencé par déplacer vers la gauche.",
+      "experiment": "Comparer les points de désaccord qui deviendraient visibles de chaque côté au lieu de reconduire le premier mouvement.",
+      "implication": "Le déplacement à droite laisse une seule lecture compatible avec la vue. Il précède le choix du cinquième modèle."
+    },
+    {
+      "level": 5,
+      "step": 10,
+      "situation": "Trois réponses sont déjà en place. Il reste cinq hypothèses pour le quatrième sujet.",
+      "experiment": "Comparer le mouvement vers la droite, le mouvement inverse et la répétition du changement de sélection.",
+      "implication": "Les deux interventions concurrentes produisent des observations différentes. Après le mouvement à droite, une seule réponse subsiste. Elle partage son rang avec une réponse précédente."
+    },
+    {
+      "level": 6,
+      "step": 11,
+      "situation": "Après sept mouvements du second sujet, la dernière image autorise encore trois formes. L’historique complet n’en admet qu’une. Le même phénomène revient au geste 18 pour le troisième sujet avec deux formes visibles.",
+      "experiment": "Aux gestes 11 et 18, remplacer l’identification par chacune des trois possibilités supplémentaires qui résistent à la dernière vue, puis conserver la fin du parcours.",
+      "implication": "Les trois substitutions empêchent le franchissement. La mémoire des contraintes évite une ambiguïté que la vue courante ne résout pas. Les deux retraits séparés de la mémoire et du classement des vues s’arrêtent à cinq niveaux."
+    }
+  ]
+}
