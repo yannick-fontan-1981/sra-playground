@@ -1,0 +1,1682 @@
+{
+  "protocol": "alternate-approaches",
+  "source": "c94a45fa8229616c498846625add0269fd5c5ef2f1f4b22b92e8bf5307195e14",
+  "plans": {
+    "LS19": {
+      "probes": [
+        {
+          "review": 4,
+          "level": 6,
+          "basis": 6,
+          "autonomous": "fc094fa52da8727a4f87b643d29b15a556c72f5962a729cbd01444687dbd4e45",
+          "predict": true,
+          "why": "La trajectoire autonome plus courte doit pouvoir réactiver le support masqué, même après une approche antérieure différente. Elle est extraite du pilote sans recopier ses gestes.",
+          "kind": "shorter",
+          "edits": [
+            [
+              2,
+              44,
+              1,
+              1,
+              2,
+              1,
+              3,
+              3,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              4,
+              1,
+              2,
+              4,
+              4,
+              4,
+              4,
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              3,
+              2,
+              2,
+              2,
+              4,
+              2,
+              2,
+              2,
+              2,
+              3,
+              2,
+              4,
+              4,
+              4,
+              4,
+              2,
+              4
+            ]
+          ],
+          "changed": "a4cd0476e807684d6f8c457e0711def33e99d027d123eb88212d329b816bb5e9"
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "basis": 6,
+          "predict": true,
+          "why": "Changer l’axe de la seconde sortie et rentrée, après avoir obtenu la couleur. Si la case voisine est libre et neutre, le dernier passage doit encore donner la forme voulue.",
+          "kind": "substitute",
+          "edits": [
+            [
+              9,
+              2,
+              3,
+              4
+            ]
+          ],
+          "changed": "35ede06881260a5c484d204d6b5489571e7353796a05de1fbc6ac728e81226f7"
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "basis": 6,
+          "predict": false,
+          "why": "Remplacer la seconde sortie haute par une boucle basse. La case avait permis l’approche de la couleur. Le support peut interférer avec la signature attendue.",
+          "kind": "reorder",
+          "edits": [
+            [
+              9,
+              2,
+              2,
+              1
+            ]
+          ],
+          "changed": "9f05a357995dc872a69abfd050d84851e3bb16b209c89a67a27376564cc24ceb"
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "basis": 6,
+          "predict": true,
+          "why": "Faire le second retour depuis le côté opposé. La propriété déclenchée devrait dépendre de l’entrée sur le support et non du chemin antérieur.",
+          "kind": "substitute",
+          "edits": [
+            [
+              9,
+              2,
+              4,
+              3
+            ]
+          ],
+          "changed": "bebf7a2c69b7c64df4b13dd6d2fb0f0a0fc4207b1c557d72e8b6b22bdc919cb6"
+        }
+      ]
+    },
+    "LS20": {
+      "probes": [
+        {
+          "review": 5,
+          "level": 4,
+          "basis": 3,
+          "autonomous": "bdb7bc6033a4eced8fa265fc1e6c3456fd3a588842d7a261a272c04593e1bc5c",
+          "predict": true,
+          "why": "Le pilote a obtenu la bonne forme avec une autre approche et une commande de moins. Rejouer cette suite en changeant le passé de la campagne.",
+          "kind": "shorter",
+          "edits": [
+            [
+              1,
+              42,
+              1,
+              2,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              3,
+              2,
+              3,
+              2,
+              3,
+              3,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              3,
+              3,
+              1,
+              2,
+              3,
+              3,
+              1,
+              1,
+              1,
+              2,
+              2,
+              4,
+              1,
+              1,
+              1,
+              1,
+              4,
+              1,
+              4
+            ]
+          ],
+          "changed": "24778248fdce40e752bae308ee2fa7cebaf8385cd3b1360f59cb0a3eaa187ca2"
+        },
+        {
+          "review": 5,
+          "level": 4,
+          "basis": 3,
+          "predict": false,
+          "why": "Deux réentrées supplémentaires doivent modifier la forme même si le trajet est restauré. La comparaison précède la dépense de toute la réserve.",
+          "kind": "longer",
+          "edits": [
+            [
+              34,
+              0,
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "changed": "95df3fb417d01a639925ff5e9b05df6175c789ae56e2132209bab0a68df9fc9c"
+        },
+        {
+          "review": 5,
+          "level": 4,
+          "basis": 3,
+          "predict": false,
+          "why": "Trois réentrées supplémentaires testent un cycle court de la forme. Une fermeture demanderait également une réserve compatible avec le retour.",
+          "kind": "longer",
+          "edits": [
+            [
+              34,
+              0,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "changed": "bd4dd48f553c3b50c3035fb9f93c7ba58e738b2b7aed6f7f885bcd7f998711cd"
+        },
+        {
+          "review": 5,
+          "level": 4,
+          "basis": 3,
+          "predict": false,
+          "why": "Quatre réentrées mettraient à l’épreuve une confusion avec le cycle de rotation. Un retour de la légende ne suffirait pas si la réserve était épuisée.",
+          "kind": "longer",
+          "edits": [
+            [
+              34,
+              0,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "changed": "40513f82ecc128590e110ba356a21d0d2d30be912739117ec220a814b078a495"
+        },
+        {
+          "review": 5,
+          "level": 4,
+          "basis": 3,
+          "predict": false,
+          "why": "Cinq réentrées testent un cycle de forme plus étendu. Séparer la récurrence de la signature et les effets éventuels d’une reprise.",
+          "kind": "longer",
+          "edits": [
+            [
+              34,
+              0,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "changed": "f1c7039873951c18ce31154b3d210cb079929777e54dce1791cd6405c953c1ce"
+        },
+        {
+          "review": 5,
+          "level": 4,
+          "basis": 3,
+          "predict": false,
+          "why": "Six réentrées après la première doivent permettre de tester si le masque original revient. La durée de la continuation risque de dépasser la réserve.",
+          "kind": "longer",
+          "edits": [
+            [
+              34,
+              0,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          ],
+          "changed": "ba35ae05ddd0d9153326b757b38e98edb40cd3dd18484f7e0ce9a91037220eb8"
+        },
+        {
+          "review": 7,
+          "level": 6,
+          "basis": 5,
+          "autonomous": "bdb7bc6033a4eced8fa265fc1e6c3456fd3a588842d7a261a272c04593e1bc5c",
+          "predict": true,
+          "why": "La seconde acquisition du pilote devrait fonctionner après le parcours antérieur du témoin. Le mécanisme attendu est un changement de condition une fois la première cible retirée.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              77,
+              2,
+              1,
+              1,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4,
+              2,
+              1,
+              3,
+              3,
+              2,
+              1,
+              2,
+              3,
+              3,
+              1,
+              4,
+              3,
+              1,
+              1,
+              1,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              1,
+              4,
+              1,
+              4,
+              1,
+              1,
+              4,
+              2,
+              2,
+              1,
+              1,
+              3,
+              1,
+              2,
+              3,
+              3,
+              2,
+              1,
+              4,
+              4,
+              1,
+              1,
+              1,
+              3,
+              3,
+              1,
+              4,
+              4,
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              4,
+              4,
+              4,
+              3,
+              3,
+              2,
+              4,
+              4,
+              4,
+              4,
+              4,
+              1,
+              1,
+              1,
+              1,
+              1,
+              4,
+              1
+            ]
+          ],
+          "changed": "3ae29069391d676ddfaf679672574ce19bb8f8404d5e60991b68660756ab04f7"
+        },
+        {
+          "review": 7,
+          "level": 6,
+          "basis": 5,
+          "predict": true,
+          "why": "Un aller-retour après le dernier accord et la recharge devrait conserver la première acquisition. Les prochaines stations doivent pouvoir être évitées.",
+          "kind": "longer",
+          "edits": [
+            [
+              69,
+              0,
+              3,
+              4
+            ]
+          ],
+          "changed": "a658b0a77e5ed551c86d07d27e470d4c9f7007924a8c7ef27cb5689b4d7f58dc"
+        },
+        {
+          "review": 7,
+          "level": 6,
+          "basis": 5,
+          "predict": false,
+          "why": "Enlever un aller-retour au moment des trois contacts attendus. Retrouver la même position après le retrait ne suffit pas si l’orientation requise a changé.",
+          "kind": "shorter",
+          "edits": [
+            [
+              60,
+              2
+            ]
+          ],
+          "changed": "c427fb9559addf47b2e627891301f3fa2c19d207fd8db448738fd647a381400b"
+        },
+        {
+          "review": 7,
+          "level": 6,
+          "basis": 5,
+          "predict": true,
+          "why": "Tester le même détour deux pas plus tôt. Si une station revient sur la trajectoire ou si la réserve manque, la continuation peut différer.",
+          "kind": "longer",
+          "edits": [
+            [
+              67,
+              0,
+              3,
+              4
+            ]
+          ],
+          "changed": "241f17d1a76f6f1e8d63a86bf5df3b3efa97c8e881ddaee6b946c713a061621e"
+        },
+        {
+          "review": 8,
+          "level": 7,
+          "basis": 7,
+          "autonomous": "bdb7bc6033a4eced8fa265fc1e6c3456fd3a588842d7a261a272c04593e1bc5c",
+          "predict": true,
+          "why": "Après un autre passé de campagne, le trajet autonome doit retrouver la cible précédemment occultée et sa dernière orientation utile.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              80,
+              1,
+              1,
+              2,
+              2,
+              2,
+              3,
+              2,
+              3,
+              2,
+              2,
+              4,
+              4,
+              4,
+              4,
+              1,
+              4,
+              4,
+              4,
+              1,
+              3,
+              1,
+              2,
+              2,
+              1,
+              1,
+              1,
+              3,
+              3,
+              3,
+              3,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              2,
+              1,
+              2,
+              4,
+              4,
+              1,
+              2,
+              3,
+              2,
+              1,
+              4,
+              1,
+              2,
+              1,
+              2,
+              1,
+              3,
+              3,
+              1,
+              1,
+              4,
+              4,
+              4,
+              4,
+              2,
+              4,
+              4,
+              1,
+              2,
+              3,
+              2,
+              2,
+              4,
+              1,
+              4,
+              2,
+              1,
+              4,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              1,
+              1,
+              4,
+              2,
+              3,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3
+            ]
+          ],
+          "changed": "77ccf146f759af7c60acb1d6959a43264047c03716c0cc42d30e378382787999"
+        },
+        {
+          "review": 8,
+          "level": 7,
+          "basis": 7,
+          "predict": false,
+          "why": "Un second aller-retour avant l’interception peut encore décaler la station mobile alors que les objets fixes conservent leur géométrie.",
+          "kind": "longer",
+          "edits": [
+            [
+              49,
+              0,
+              4,
+              3,
+              4,
+              3
+            ]
+          ],
+          "changed": "033db9c767ebccb2804716d7fb05c38f51c17d3303ddd91313cbcd245071ce1a"
+        },
+        {
+          "review": 8,
+          "level": 7,
+          "basis": 7,
+          "predict": false,
+          "why": "Trois boucles devant la patrouille testent une période différente de la trajectoire et le coût du détour.",
+          "kind": "longer",
+          "edits": [
+            [
+              49,
+              0,
+              4,
+              3,
+              4,
+              3,
+              4,
+              3
+            ]
+          ],
+          "changed": "042bc78cb101fde74fd3da965a3ea835df06bf7e11aae9bab54271c5da5f4c15"
+        },
+        {
+          "review": 8,
+          "level": 7,
+          "basis": 7,
+          "predict": true,
+          "why": "Après la dernière correction, un détour en territoire déjà vu peut laisser intacte la mémoire de la cible et la recharge au bout du trajet.",
+          "kind": "longer",
+          "edits": [
+            [
+              68,
+              0,
+              1,
+              2
+            ]
+          ],
+          "changed": "8b698a73442f03fb2af49eec6759767d3c1c9e3d0a1bc32465adcabd1f2ac5dd"
+        },
+        {
+          "review": 8,
+          "level": 7,
+          "basis": 7,
+          "predict": false,
+          "why": "Remplacer le double contact au bout de la découverte par un détour transversal de même durée. Comparer la légende et le crédit après le même retour.",
+          "kind": "substitute",
+          "edits": [
+            [
+              60,
+              2,
+              3,
+              4
+            ]
+          ],
+          "changed": "79063cc1f7a40832d7c7fb08d5c7896eb89c2d7e9375edb701f5dfd2007a8ea3"
+        }
+      ]
+    },
+    "M0R0": {
+      "repairs": [
+        {
+          "level": 6,
+          "control": [
+            1,
+            1,
+            [
+              32,
+              44
+            ],
+            3,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            3,
+            [
+              20,
+              16
+            ],
+            2,
+            2,
+            2,
+            [
+              20,
+              20
+            ],
+            2,
+            2,
+            [
+              20,
+              16
+            ],
+            2,
+            4,
+            3,
+            3,
+            2,
+            2,
+            2,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            2,
+            4,
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "review": 1,
+          "level": 2,
+          "basis": 1,
+          "autonomous": "2b99c84e645b86c2193d16c2da064473a7704c57841d42336efa3921d41d60ef",
+          "predict": true,
+          "why": "Remplacer la transcription erronée par les commandes extraites du reçu autonome. L’effet du seul geste 20 sera comparé à la variante déjà perdante.",
+          "kind": "shorter",
+          "edits": [
+            [
+              1,
+              31,
+              2,
+              4,
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              4,
+              4,
+              1,
+              4,
+              4,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              4,
+              4,
+              4,
+              1,
+              3
+            ]
+          ],
+          "changed": "4b2f083817886fb35321681f4e5e0dabb3544ad1a13e0584d1aedb44d3df4204"
+        }
+      ]
+    },
+    "R11L": {
+      "repairs": [
+        {
+          "level": 2,
+          "control": [
+            [
+              47,
+              58
+            ],
+            [
+              8,
+              21
+            ],
+            [
+              27,
+              58
+            ],
+            [
+              49,
+              9
+            ],
+            [
+              50,
+              34
+            ],
+            [
+              54,
+              48
+            ],
+            [
+              61,
+              8
+            ]
+          ]
+        },
+        {
+          "level": 3,
+          "control": [
+            [
+              59,
+              46
+            ],
+            [
+              23,
+              21
+            ],
+            [
+              51,
+              58
+            ],
+            [
+              39,
+              16
+            ],
+            [
+              59,
+              30
+            ],
+            [
+              34,
+              9
+            ],
+            [
+              43,
+              58
+            ],
+            [
+              52,
+              40
+            ],
+            [
+              15,
+              46
+            ],
+            [
+              37,
+              34
+            ],
+            [
+              56,
+              60
+            ]
+          ]
+        },
+        {
+          "level": 4,
+          "control": [
+            [
+              51,
+              54
+            ],
+            [
+              39,
+              6
+            ],
+            [
+              23,
+              42
+            ],
+            [
+              27,
+              52
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              10,
+              47
+            ],
+            [
+              51,
+              2
+            ],
+            [
+              17,
+              36
+            ],
+            [
+              56,
+              32
+            ],
+            [
+              46,
+              36
+            ],
+            [
+              3,
+              54
+            ],
+            [
+              46,
+              52
+            ],
+            [
+              31,
+              54
+            ]
+          ]
+        },
+        {
+          "level": 5,
+          "control": [
+            [
+              61,
+              48
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              43,
+              34
+            ],
+            [
+              33,
+              48
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              51,
+              2
+            ],
+            [
+              33,
+              48
+            ],
+            [
+              45,
+              16
+            ],
+            [
+              34,
+              55
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              41,
+              47
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              52,
+              55
+            ],
+            [
+              24,
+              60
+            ],
+            [
+              21,
+              24
+            ]
+          ]
+        },
+        {
+          "level": 6,
+          "control": [
+            [
+              4,
+              19
+            ],
+            [
+              60,
+              12
+            ],
+            [
+              7,
+              60
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              19,
+              56
+            ],
+            [
+              59,
+              10
+            ],
+            [
+              7,
+              60
+            ],
+            [
+              60,
+              15
+            ],
+            [
+              49,
+              43
+            ],
+            [
+              14,
+              31
+            ],
+            [
+              40,
+              3
+            ],
+            [
+              3,
+              51
+            ],
+            [
+              50,
+              57
+            ],
+            [
+              19,
+              59
+            ]
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "review": 3,
+          "level": 4,
+          "basis": 5,
+          "predict": true,
+          "why": "Inverser deux groupes complets de sélections et placements. Le premier système est fermé, et les deux groupes suivants commandent chacun leurs propres fournisseurs.",
+          "kind": "reorder",
+          "edits": [
+            [
+              4,
+              10,
+              [
+                46,
+                36
+              ],
+              [
+                3,
+                54
+              ],
+              [
+                46,
+                52
+              ],
+              [
+                31,
+                54
+              ],
+              [
+                27,
+                52
+              ],
+              [
+                43,
+                2
+              ],
+              [
+                10,
+                47
+              ],
+              [
+                51,
+                2
+              ],
+              [
+                17,
+                36
+              ],
+              [
+                56,
+                32
+              ]
+            ]
+          ],
+          "changed": "efa435709f41ae49e5e7aeeaa0c4357f7a755d139c73e5b94b4c4e73c56075de",
+          "control": [
+            [
+              51,
+              54
+            ],
+            [
+              39,
+              6
+            ],
+            [
+              23,
+              42
+            ],
+            [
+              27,
+              52
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              10,
+              47
+            ],
+            [
+              51,
+              2
+            ],
+            [
+              17,
+              36
+            ],
+            [
+              56,
+              32
+            ],
+            [
+              46,
+              36
+            ],
+            [
+              3,
+              54
+            ],
+            [
+              46,
+              52
+            ],
+            [
+              31,
+              54
+            ]
+          ]
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "basis": 5,
+          "predict": true,
+          "why": "Échanger les deux premières affectations de la même famille. Les destinations restent les mêmes mais le trajet du centre change.",
+          "kind": "reorder",
+          "edits": [
+            [
+              4,
+              4,
+              [
+                10,
+                47
+              ],
+              [
+                51,
+                2
+              ],
+              [
+                27,
+                52
+              ],
+              [
+                43,
+                2
+              ]
+            ]
+          ],
+          "changed": "cd198a4adf8508001991c37ab7cdd0fe1bac8c7e812bb204d19a50d1fa9d0d8e",
+          "control": [
+            [
+              51,
+              54
+            ],
+            [
+              39,
+              6
+            ],
+            [
+              23,
+              42
+            ],
+            [
+              27,
+              52
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              10,
+              47
+            ],
+            [
+              51,
+              2
+            ],
+            [
+              17,
+              36
+            ],
+            [
+              56,
+              32
+            ],
+            [
+              46,
+              36
+            ],
+            [
+              3,
+              54
+            ],
+            [
+              46,
+              52
+            ],
+            [
+              31,
+              54
+            ]
+          ]
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "basis": 5,
+          "predict": true,
+          "why": "Rétablir réellement l’ancre active après la comparaison en sélectionnant celle qui vient d’être placée. Vérifier la marque avant le septième geste original.",
+          "kind": "longer",
+          "edits": [
+            [
+              7,
+              0,
+              [
+                51,
+                54
+              ],
+              [
+                43,
+                2
+              ]
+            ]
+          ],
+          "changed": "4e6a5fdd2b529f0a8e173bef1ac2f9e3bb83c7b18ca54325e73f9b4d6fa43bf6",
+          "control": [
+            [
+              51,
+              54
+            ],
+            [
+              39,
+              6
+            ],
+            [
+              23,
+              42
+            ],
+            [
+              27,
+              52
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              10,
+              47
+            ],
+            [
+              51,
+              2
+            ],
+            [
+              17,
+              36
+            ],
+            [
+              56,
+              32
+            ],
+            [
+              46,
+              36
+            ],
+            [
+              3,
+              54
+            ],
+            [
+              46,
+              52
+            ],
+            [
+              31,
+              54
+            ]
+          ]
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "basis": 3,
+          "predict": true,
+          "why": "Après avoir déplacé la première ancre, sélectionner la suivante puis réactiver la première à sa position actuelle et réexécuter le choix initial.",
+          "kind": "longer",
+          "edits": [
+            [
+              4,
+              0,
+              [
+                7,
+                58
+              ],
+              [
+                43,
+                34
+              ]
+            ]
+          ],
+          "changed": "c7f346d0a25121053737b838718cdd807ab6aeae1a29b8269641be0d0576e1bb",
+          "control": [
+            [
+              61,
+              48
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              43,
+              34
+            ],
+            [
+              33,
+              48
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              51,
+              2
+            ],
+            [
+              33,
+              48
+            ],
+            [
+              45,
+              16
+            ],
+            [
+              34,
+              55
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              41,
+              47
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              52,
+              55
+            ],
+            [
+              24,
+              60
+            ],
+            [
+              21,
+              24
+            ]
+          ]
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "basis": 3,
+          "predict": true,
+          "why": "Après la construction du premier système, permuter les deux dernières attributions. Un obstacle au centre ou une priorité de transformation pourrait empêcher la commutation.",
+          "kind": "reorder",
+          "edits": [
+            [
+              12,
+              5,
+              [
+                52,
+                55
+              ],
+              [
+                24,
+                60
+              ],
+              [
+                21,
+                24
+              ],
+              [
+                43,
+                2
+              ],
+              [
+                7,
+                58
+              ]
+            ]
+          ],
+          "changed": "0d93eb94ff3f8902c302f1994d05bcdc837f3a8c7d943483388b32b7084b4021",
+          "control": [
+            [
+              61,
+              48
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              43,
+              34
+            ],
+            [
+              33,
+              48
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              51,
+              2
+            ],
+            [
+              33,
+              48
+            ],
+            [
+              45,
+              16
+            ],
+            [
+              34,
+              55
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              41,
+              47
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              52,
+              55
+            ],
+            [
+              24,
+              60
+            ],
+            [
+              21,
+              24
+            ]
+          ]
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "basis": 4,
+          "predict": true,
+          "why": "Changer l’ordre des systèmes entiers après avoir repéré les sélections réelles au premier et au neuvième geste. Les sélections explicites doivent rendre les groupes indépendants.",
+          "kind": "reorder",
+          "edits": [
+            [
+              1,
+              14,
+              [
+                49,
+                43
+              ],
+              [
+                14,
+                31
+              ],
+              [
+                40,
+                3
+              ],
+              [
+                3,
+                51
+              ],
+              [
+                50,
+                57
+              ],
+              [
+                19,
+                59
+              ],
+              [
+                4,
+                19
+              ],
+              [
+                60,
+                12
+              ],
+              [
+                7,
+                60
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                19,
+                56
+              ],
+              [
+                59,
+                10
+              ],
+              [
+                7,
+                60
+              ],
+              [
+                60,
+                15
+              ]
+            ]
+          ],
+          "changed": "bd93d316d94938af70a0ea8e8962c7f53bcd82867c486fd1765a19aced66206c",
+          "control": [
+            [
+              4,
+              19
+            ],
+            [
+              60,
+              12
+            ],
+            [
+              7,
+              60
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              19,
+              56
+            ],
+            [
+              59,
+              10
+            ],
+            [
+              7,
+              60
+            ],
+            [
+              60,
+              15
+            ],
+            [
+              49,
+              43
+            ],
+            [
+              14,
+              31
+            ],
+            [
+              40,
+              3
+            ],
+            [
+              3,
+              51
+            ],
+            [
+              50,
+              57
+            ],
+            [
+              19,
+              59
+            ]
+          ]
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "basis": 4,
+          "predict": false,
+          "why": "Supprimer la première sélection puis jouer au même endroit. Sans cette préparation, le premier transfert devrait affecter le fournisseur actif au chargement.",
+          "kind": "shorter",
+          "edits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "changed": "199ca51353c4061a70df81a1be64d1493d8cb01c765368f33e1b8f0b6792fec7",
+          "control": [
+            [
+              4,
+              19
+            ],
+            [
+              60,
+              12
+            ],
+            [
+              7,
+              60
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              19,
+              56
+            ],
+            [
+              59,
+              10
+            ],
+            [
+              7,
+              60
+            ],
+            [
+              60,
+              15
+            ],
+            [
+              49,
+              43
+            ],
+            [
+              14,
+              31
+            ],
+            [
+              40,
+              3
+            ],
+            [
+              3,
+              51
+            ],
+            [
+              50,
+              57
+            ],
+            [
+              19,
+              59
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

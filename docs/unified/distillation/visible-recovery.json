@@ -1,0 +1,48 @@
+{
+  "source": "U176b",
+  "origin": "MEMO",
+  "reviews": [
+    "residual",
+    "correspondence",
+    "budget"
+  ],
+  "protocol": "visible-recovery",
+  "cap": 24,
+  "conditions": [
+    {
+      "mode": "observe",
+      "prediction": "111111",
+      "why": "Après une erreur, reconstruire chaque référence depuis le dernier progrès et tester le lien entre le motif restant et la nouvelle collection. Une ambiguïté visuelle peut empêcher la continuation."
+    },
+    {
+      "mode": "identity",
+      "prediction": "100000",
+      "why": "Garder la correspondance exacte entre motifs. Avec les changements de repère et de taille, les correspondances plus larges peuvent devenir nécessaires. Le premier niveau est le moins contraint."
+    },
+    {
+      "mode": "forget",
+      "prediction": "101000",
+      "why": "Oublier les collections après le recul. La référence peut être reconstruite quand la phase d’amorçage revient, alors qu’elle manque si une position avancée est restaurée."
+    },
+    {
+      "mode": "undo",
+      "prediction": "111111",
+      "why": "Si la commande de retour est disponible et que son effet public est exact, réactiver la référence préservée. Comparer la réserve et les futurs avec le rattrapage direct."
+    },
+    {
+      "mode": "reset",
+      "prediction": "111111",
+      "why": "Après avoir observé le recul, reprendre depuis le début via la commande publique. Vérifier l’identité de l’ouverture puis recomposer chaque choix. Le coût cumulé est explicite."
+    },
+    {
+      "mode": "two",
+      "prediction": "110111",
+      "why": "Introduire une seconde déviation vers une occurrence concurrente lorsque la question revient. La réserve devrait normalement autoriser deux rattrapages. Une ambiguïté ou une autre question pourrait les compromettre."
+    },
+    {
+      "mode": "three",
+      "prediction": "000000",
+      "why": "Si les trois erreurs déclenchent chacune un recul payant, la réserve ne doit plus permettre un retour gagnant sans reprise. Distinguer une autre issue de l’impossibilité de produire les trois erreurs."
+    }
+  ]
+}
