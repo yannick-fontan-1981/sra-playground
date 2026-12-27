@@ -1,0 +1,3028 @@
+{
+  "origin": "09720f309e389cdd9337371f79ac42d9704247ab",
+  "prior": "9876777a6af2ef00904d7740de66b34747103c1fbc552eb22639821bda447772",
+  "plans": {
+    "AR25": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              15,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Le deuxième masque paraît recouvrir la première barre mais il faut encore sélectionner sa source pour compléter la cible verticale."
+        },
+        {
+          "review": 2,
+          "level": 5,
+          "edits": [
+            [
+              12,
+              17,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          ],
+          "predict": true,
+          "why": "Une fois les axes réglés, permuter les deux translations de la source doit reconstruire les trois images aux mêmes endroits."
+        },
+        {
+          "review": 2,
+          "level": 6,
+          "edits": [
+            [
+              1,
+              2
+            ]
+          ],
+          "predict": true,
+          "why": "Deux pas qui ne changent aucun élément visible avant la composition des quatre quadrants semblent dispensables."
+        }
+      ]
+    },
+    "AS66": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 4,
+          "edits": [
+            [
+              3,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Une première approche verticale n’installe pas le porteur sur le bras demandé par sa couleur."
+        },
+        {
+          "review": 3,
+          "level": 7,
+          "edits": [
+            [
+              4,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Le décalage entre les butées et la bande doit être corrigé avant de pouvoir conserver la bonne teinte jusqu’au siège."
+        },
+        {
+          "review": 4,
+          "level": 9,
+          "edits": [
+            [
+              15,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Si le premier siège ne reste pas validé après son abandon, arrêter juste après avoir livré le second doit priver du crédit."
+        },
+        {
+          "review": 4,
+          "level": 9,
+          "edits": [
+            [
+              14,
+              2,
+              2,
+              3
+            ]
+          ],
+          "predict": false,
+          "why": "Restaurer le premier siège avant la livraison du second devrait changer les butées qui protégeaient une des deux occupations."
+        }
+      ]
+    },
+    "BP35": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              5,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Le premier obstacle non retiré devrait empêcher la remontée et rendre inactifs les clics adressés à la vue suivante."
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "edits": [
+            [
+              2,
+              0,
+              [
+                40,
+                28
+              ],
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Rétablir la vue après une sonde de la seconde ouverture devrait conserver l’accès à la suite connue."
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              10,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Sans la seconde inversion le trajet qui referme la distance verticale à la cible reste orienté vers le bas."
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "edits": [
+            [
+              12,
+              4
+            ]
+          ],
+          "predict": false,
+          "why": "Les commandes contraires ne s’annulent pas si elles règlent le changement d’étage pendant la remontée."
+        }
+      ]
+    },
+    "CAVA": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 3,
+          "edits": [
+            [
+              2,
+              6
+            ]
+          ],
+          "predict": false,
+          "why": "Le retour au même carrefour sans passer par le commutateur devrait laisser fermée la porte de la branche de collecte."
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "edits": [
+            [
+              5,
+              0,
+              [
+                35,
+                50
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Après la bascule, cliquer la porte orange utilisée à l’aller devrait être refusé sans invalider le trajet par la porte violette."
+        },
+        {
+          "review": 4,
+          "level": 4,
+          "edits": [
+            [
+              5,
+              1,
+              [
+                7,
+                29
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Viser la sortie effective plutôt que l’entrée cliquable ne devrait pas procurer le même accès à la collecte."
+        },
+        {
+          "review": 4,
+          "level": 4,
+          "edits": [
+            [
+              7,
+              1,
+              [
+                7,
+                8
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Dans l’autre sens aussi il faut viser l’entrée locale et non le point où repartira le curseur."
+        }
+      ]
+    },
+    "CN04": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              2,
+              0,
+              [
+                31,
+                44
+              ],
+              [
+                41,
+                16
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Un changement de foyer puis un retour avant le premier mouvement devraient rendre les ports de la première pièce sans modifier leur géométrie."
+        },
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              37,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Le dernier pas ne devrait pas fermer les deux jonctions si le porteur précédent reste sélectionné."
+        }
+      ]
+    },
+    "DC22": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 2,
+          "edits": [
+            [
+              2,
+              0,
+              [
+                53,
+                31
+              ]
+            ],
+            [
+              19,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Avancer la tentative d’action rouge avant l’acquisition du sélecteur doit la priver d’effet sur le passage supérieur."
+        },
+        {
+          "review": 2,
+          "level": 2,
+          "edits": [
+            [
+              19,
+              1
+            ],
+            [
+              21,
+              0,
+              [
+                53,
+                31
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Si le droit acquis se conserve au-delà du poste, retarder d’un pas le clic rouge doit laisser le passage supérieur utilisable."
+        },
+        {
+          "review": 2,
+          "level": 6,
+          "edits": [
+            [
+              54,
+              1
+            ]
+          ],
+          "predict": true,
+          "why": "La commande locale essayée loin de son poste ne devrait pas préparer le groupe suivant."
+        }
+      ]
+    },
+    "ELAS": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              26,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Ne pas dégager le sommet de la pile devrait faire porter le clic suivant sur la mauvaise identité."
+        },
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              28,
+              0,
+              [
+                25,
+                10
+              ],
+              1,
+              "undo",
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Sonder le deuxième porteur et revenir au moment où il vient d’être découvert doit préserver la suite des dépilements."
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              51,
+              5
+            ]
+          ],
+          "predict": false,
+          "why": "La deuxième lecture de la même région correspond à un autre morceau nécessaire à la zone uniforme."
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "edits": [
+            [
+              62,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Omettre le premier des deux départs au même emplacement risque de garder les pièces homologues superposées."
+        }
+      ]
+    },
+    "ETAG": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 3,
+          "edits": [
+            [
+              14,
+              10
+            ]
+          ],
+          "predict": false,
+          "why": "Supprimer la transition descendante et la traversée de l’étage inférieur conserve quelques passages mais n’atteint plus l’autre aile."
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              1,
+              6
+            ]
+          ],
+          "predict": false,
+          "why": "La première descente suivie de la remontée place le curseur sur une autre région. La hauteur seule ne permet pas de retirer ce motif."
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "edits": [
+            [
+              2,
+              0,
+              2,
+              1
+            ]
+          ],
+          "predict": true,
+          "why": "Retourner par le premier puits puis le reprendre devrait rétablir la composante d’arrivée avant toute sortie de palier."
+        }
+      ]
+    },
+    "FOGW": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              8,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Le premier croisement ne doit pas donner de crédit en dehors de la zone de réception."
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "edits": [
+            [
+              6,
+              0,
+              2,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "L’approche de deux tours plus tard à la même pose peut manquer la fenêtre du mobile."
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "edits": [
+            [
+              3,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Sans le troisième contact qui infléchit la circulation distante la réception attendue ne devrait plus se produire."
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "edits": [
+            [
+              3,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Supprimer le dernier déplacement vers le fuyard et son retour devrait empêcher l’activation distante malgré une position nette inchangée."
+        }
+      ]
+    },
+    "FT09": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              8,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Le deuxième clic de cette paire doit atteindre la valeur imposée par l’intersection des contraintes."
+        },
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              9,
+              0,
+              [
+                24,
+                33
+              ],
+              [
+                24,
+                33
+              ],
+              [
+                24,
+                33
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Si les trois valeurs forment un cycle complet, trois pas depuis le résultat déjà admissible doivent y revenir."
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              1,
+              2,
+              [
+                46,
+                40
+              ],
+              [
+                55,
+                39
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Le geste au voisin supérieur absent et celui sur la colonne occupée devraient commuter si les transmissions sont locales et additives."
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "L’absence de receveur au-dessus ne signifie pas que l’effet sur la case directement visée peut être omis."
+        }
+      ]
+    },
+    "FUIT": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              14,
+              2,
+              5,
+              3
+            ]
+          ],
+          "predict": false,
+          "why": "Commander l’intervention avant le recul de gauche pourrait laisser au fuyard une issue que ce recul devait fermer."
+        },
+        {
+          "review": 3,
+          "level": 2,
+          "edits": [
+            [
+              1,
+              0,
+              5
+            ]
+          ],
+          "predict": true,
+          "why": "La capture déjà obtenue par déplacement peut tolérer une interaction sans voisin au départ si elle ne change pas les issues."
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "edits": [
+            [
+              24,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Retirer la manipulation tardive devrait faire perdre cette fin précise même si d’autres niveaux se gagnent exclusivement par déplacement."
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              13,
+              2,
+              3,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "À déplacement net inchangé avant la manipulation, aborder le coin horizontalement un tour plus tôt pourrait modifier la réponse du poursuivi et rouvrir la sortie."
+        }
+      ]
+    },
+    "GABA": {
+      "probes": [
+        {
+          "review": 4,
+          "level": 1,
+          "edits": [
+            [
+              14,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "La libération de la première charge doit précéder la préparation du second transport sous peine de déplacer le premier objet."
+        },
+        {
+          "review": 4,
+          "level": 1,
+          "edits": [
+            [
+              15,
+              0,
+              4,
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Tester le bord de l’objet déjà déposé, puis annuler la sonde, devrait restituer la livraison et l’usage libre du porteur."
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              94,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Une approche finale complète sans engagement de la dernière livraison devrait rester insuffisante."
+        }
+      ]
+    },
+    "GARE": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              1,
+              2,
+              [
+                49,
+                43
+              ],
+              [
+                49,
+                13
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "La première modification doit ouvrir une destination indispensable à la chaîne de transferts suivante."
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              2,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "La première chaîne de mouvements ne suffit pas si la baie erronée est encore occupée."
+        },
+        {
+          "review": 2,
+          "level": 5,
+          "edits": [
+            [
+              1,
+              0,
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Un clic loin des voies ne devrait pas reproduire la vague provoquée par une translation effective."
+        }
+      ]
+    },
+    "GLOB": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 3,
+          "edits": [
+            [
+              1,
+              1,
+              [
+                13,
+                10
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Un autre port de départ change la séquence de transitions forcées même si les cinq flèches visibles restent identiques."
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "edits": [
+            [
+              1,
+              1,
+              [
+                22,
+                5
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Utiliser la prise du problème précédent ne doit pas préparer le même mouvement après les réactions en chaîne."
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "edits": [
+            [
+              1,
+              0,
+              5
+            ]
+          ],
+          "predict": true,
+          "why": "Le programme lancé avant sélection peut être réarmé puis exécuté depuis le port voulu sans perte de la suite forcée."
+        }
+      ]
+    },
+    "GMAP": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 2,
+          "edits": [
+            [
+              3,
+              0,
+              3,
+              4
+            ]
+          ],
+          "predict": true,
+          "why": "La salle précédente doit être retrouvable par la direction opposée avant d’accéder au couloir de la clé."
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "edits": [
+            [
+              4,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Le détour du fond de branche a pour fonction de prendre une clé et ne devrait pas être supprimable par simple connaissance de l’itinéraire."
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              7,
+              0,
+              1,
+              2
+            ]
+          ],
+          "predict": true,
+          "why": "Repasser par la salle contenant le premier acquis avant de repartir doit conserver le droit déjà obtenu."
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "edits": [
+            [
+              12,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Le retour depuis la gravure doit conserver le droit acquis mais sauter la liaison vers le prochain embranchement compromet la progression."
+        }
+      ]
+    },
+    "HANO": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 3,
+          "edits": [
+            [
+              1,
+              14,
+              [
+                14,
+                52
+              ],
+              [
+                50,
+                52
+              ],
+              [
+                14,
+                52
+              ],
+              [
+                32,
+                52
+              ],
+              [
+                50,
+                52
+              ],
+              [
+                32,
+                52
+              ],
+              [
+                14,
+                52
+              ],
+              [
+                50,
+                52
+              ],
+              [
+                32,
+                52
+              ],
+              [
+                14,
+                52
+              ],
+              [
+                32,
+                52
+              ],
+              [
+                50,
+                52
+              ],
+              [
+                14,
+                52
+              ],
+              [
+                50,
+                52
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Projeter les deux transferts de la paire supérieure sur les mêmes centres de supports, avec un renommage autour du déplacement de la base, devrait suffire."
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "edits": [
+            [
+              9,
+              2,
+              [
+                14,
+                53
+              ],
+              [
+                32,
+                53
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Prendre le premier transfert du sous-problème initial sans renommer les supports ne doit pas permettre la reconstruction au-dessus de la base."
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "edits": [
+            [
+              7,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Retirer uniquement le transfert de la base maintient les deux transferts de sommet sans leur avoir donné le bon support."
+        }
+      ]
+    },
+    "HOLE": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 2,
+          "edits": [
+            [
+              3,
+              1,
+              [
+                31,
+                59
+              ]
+            ],
+            [
+              5,
+              1,
+              [
+                22,
+                59
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Permuter les traitements correspondant à une et deux poches devrait rompre les deux demandes malgré des aires voisines."
+        },
+        {
+          "review": 1,
+          "level": 3,
+          "edits": [
+            [
+              1,
+              4,
+              [
+                22,
+                59
+              ],
+              [
+                11,
+                26
+              ],
+              [
+                13,
+                59
+              ],
+              [
+                39,
+                2
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Échanger les deux couples complets doit respecter la relation entre la demande et le corps, même à des positions différentes."
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "edits": [
+            [
+              16,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Retirer la graine commune devrait laisser sans correction les intérieurs des cinq poches."
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "edits": [
+            [
+              17,
+              0,
+              [
+                20,
+                33
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Une seconde application de la même valeur dans le domaine déjà corrigé ne devrait pas rétablir les anciennes poches."
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              8,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Rendre la coque indiscernable du fond est une transformation requise. L’absence de contraste dans la demande ne dispense pas du geste."
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              9,
+              0,
+              [
+                17,
+                5
+              ],
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Une sonde suivie de son annulation au point de l’ancienne coque doit conserver sa contribution devenue peu visible."
+        }
+      ]
+    },
+    "KLOT": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              5,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "La rangée haute libérée ne devrait pas suffire à faire passer le carré si la seconde rangée reste occupée."
+        },
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              6,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Sans retirer la barre verticale une partie de la future emprise du carré reste déjà occupée."
+        },
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              11,
+              0,
+              2,
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Retenter l’engagement après avoir sondé la pose du carré doit fonctionner si la contrainte est bien liée à l’occupation présente."
+        }
+      ]
+    },
+    "LKEY": {
+      "probes": [
+        {
+          "review": 4,
+          "level": 5,
+          "edits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Choisir le porteur extrême plutôt que le second au premier engagement doit priver la serrure du profil transformable requis."
+        },
+        {
+          "review": 4,
+          "level": 5,
+          "edits": [
+            [
+              12,
+              0,
+              2,
+              1
+            ]
+          ],
+          "predict": true,
+          "why": "Après l’ouverture, échanger le porteur avec une ligne de transit puis revenir doit conserver le premier acquis."
+        },
+        {
+          "review": 4,
+          "level": 5,
+          "edits": [
+            [
+              11,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "La ligne qui satisfait le gabarit avant échange doit être validée avant de déplacer les profils pour la seconde demande."
+        }
+      ]
+    },
+    "LP85": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 2,
+          "edits": [
+            [
+              1,
+              2,
+              [
+                49,
+                36
+              ],
+              [
+                39,
+                17
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Retarder le premier transfert d’une rotation change la position présente à l’intersection entre les deux circuits."
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              5,
+              4
+            ]
+          ],
+          "predict": false,
+          "why": "Omettre la rotation qui emporte les carrés hors de leur première boucle empêche leur distribution sur l’autre circuit."
+        },
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              13,
+              1,
+              [
+                46,
+                54
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Un clic voisin dans la même zone de commande doit provoquer le même dernier transfert entre boucles."
+        }
+      ]
+    },
+    "LS19": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Manquer le changement de forme tout en avançant vers le contenant doit empêcher l’acceptation."
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              4,
+              0,
+              1,
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Une sonde de direction annulée après l’acquisition doit restituer le pouvoir déjà porté en quittant la station."
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              9,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Ne pas revenir sur le support initialement recouvert devrait laisser manquer une transformation malgré la présence au chargement."
+        },
+        {
+          "review": 6,
+          "level": 8,
+          "edits": [
+            [
+              12,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Une réentrée de moins sur la station découverte hors du premier champ doit laisser l’accord incomplet à la cible distante."
+        },
+        {
+          "review": 6,
+          "level": 8,
+          "edits": [
+            [
+              54,
+              0,
+              4,
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Le retour sur le dernier segment observé avant la cible devrait permettre une sonde réversible sans rechercher les stations à nouveau."
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              11,
+              0,
+              2,
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Sonder une seconde sortie puis annuler juste après la réentrée doit restituer la transformation acquise au retour sur le support."
+        }
+      ]
+    },
+    "LS20": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 2,
+          "edits": [
+            [
+              19,
+              4
+            ]
+          ],
+          "predict": false,
+          "why": "Écarter l’aller-retour de la première recharge ramène au même endroit avec une jauge entamée avant les dernières rotations."
+        },
+        {
+          "review": 3,
+          "level": 2,
+          "edits": [
+            [
+              21,
+              0,
+              4,
+              3
+            ]
+          ],
+          "predict": true,
+          "why": "Un retour court sur la recharge déjà consommée devrait coûter deux pas mais laisser assez de réserve jusqu’au second ravitaillement."
+        },
+        {
+          "review": 4,
+          "level": 3,
+          "edits": [
+            [
+              8,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Sans le pas d’entrée le déplacement latéral imposé manque et le prochain segment part du mauvais endroit."
+        },
+        {
+          "review": 4,
+          "level": 3,
+          "edits": [
+            [
+              9,
+              0,
+              3,
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "La première commande après transport peut être sondée et annulée. Le point de reprise doit être l’arrivée stabilisée de la poussée."
+        },
+        {
+          "review": 6,
+          "level": 5,
+          "edits": [
+            [
+              35,
+              0,
+              3,
+              4
+            ]
+          ],
+          "predict": false,
+          "why": "Revenir d’un pas sur ses traces puis avancer sur le même contact doit modifier la phase de la station et l’accord final."
+        },
+        {
+          "review": 6,
+          "level": 5,
+          "edits": [
+            [
+              35,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Le couple de directions opposées réalise deux rencontres. Le retirer conserve le déplacement net mais devrait perdre l’orientation."
+        },
+        {
+          "review": 7,
+          "level": 6,
+          "edits": [
+            [
+              26,
+              0,
+              1,
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Le retour au premier seuil franchi après une sortie ne doit pas annuler la première acquisition ni interrompre le parcours du second seuil."
+        },
+        {
+          "review": 7,
+          "level": 6,
+          "edits": [
+            [
+              24,
+              4
+            ]
+          ],
+          "predict": false,
+          "why": "Retirer la descente et la remontée de même amplitude supprime la première entrée. Le passage tardif avec un nouvel attribut risque de ne pas la rattraper."
+        },
+        {
+          "review": 8,
+          "level": 7,
+          "edits": [
+            [
+              60,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "La cible alors masquée impose encore sa pose. Le retour final devrait échouer si les deux entrées opposées sur le rotateur sont retirées."
+        },
+        {
+          "review": 8,
+          "level": 7,
+          "edits": [
+            [
+              82,
+              0,
+              2,
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Après l’impulsion de retour, sonder la direction de la cible mémorisée puis annuler doit laisser la porte accessible sans refaire les corrections."
+        },
+        {
+          "review": 9,
+          "level": 1,
+          "edits": [
+            [
+              13,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "La transformation et l’approche seules ne donnent pas le crédit avant le pas d’entrée terminal."
+        },
+        {
+          "review": 9,
+          "level": 1,
+          "edits": [
+            [
+              13,
+              0,
+              2,
+              1
+            ]
+          ],
+          "predict": true,
+          "why": "Un détour local suivi de l’entrée avec la même représentation devrait conduire à la même transition de scène."
+        }
+      ]
+    },
+    "M0R0": {
+      "demonstration": "a5d131e2173d0a17f6c23d71aeb399dc36e9e010aa089a30855638f5383e041c",
+      "probes": [
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              138,
+              3
+            ]
+          ],
+          "predict": false,
+          "why": "Supprimer le réajustement latéral juste avant la seconde montée devrait laisser le maintien du dernier accès dans une pose défavorable."
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              73,
+              3
+            ]
+          ],
+          "predict": true,
+          "why": "La première série de commandes en butée doit pouvoir disparaître si la pression dépend de la pose et non du temps de maintien."
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              13,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Omettre l’intervention au premier point du groupe de deux supports doit empêcher le second mobile de poursuivre le passage.",
+          "control": [
+            1,
+            1,
+            [
+              32,
+              44
+            ],
+            3,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            3,
+            [
+              20,
+              16
+            ],
+            2,
+            2,
+            2,
+            [
+              20,
+              20
+            ],
+            2,
+            2,
+            [
+              20,
+              16
+            ],
+            2,
+            4,
+            3,
+            3,
+            2,
+            2,
+            2,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            2,
+            4,
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              14,
+              0,
+              2,
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Une sonde et son annulation doivent restituer le relais du groupe sans devoir répéter la première prise.",
+          "control": [
+            1,
+            1,
+            [
+              32,
+              44
+            ],
+            3,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            3,
+            [
+              20,
+              16
+            ],
+            2,
+            2,
+            2,
+            [
+              20,
+              20
+            ],
+            2,
+            2,
+            [
+              20,
+              16
+            ],
+            2,
+            4,
+            3,
+            3,
+            2,
+            2,
+            2,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            2,
+            4,
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "ONDE": {
+      "probes": [
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              1,
+              2,
+              4,
+              [
+                48,
+                3
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Changer le premier déplacement de place sans imposer le maintien d’une lecture déjà exacte devrait conserver les trois égalités à la fin."
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Les trois translations individuelles ne devraient pas suffire si la commande collective nécessaire à la réorganisation des autres pistes est omise."
+        }
+      ]
+    },
+    "PORT": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              11,
+              0,
+              2
+            ]
+          ],
+          "predict": true,
+          "why": "Après la première traversée, la tentative de retour devrait être refusée par le mur à l’autre extrémité et permettre de reprendre le détour."
+        },
+        {
+          "review": 2,
+          "level": 5,
+          "edits": [
+            [
+              5,
+              0,
+              3
+            ]
+          ],
+          "predict": true,
+          "why": "La réentrée immédiate supposée bloquée par la sortie opposée devrait laisser le même trajet disponible."
+        },
+        {
+          "review": 2,
+          "level": 5,
+          "edits": [
+            [
+              7,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Enlever le pas de côté et la descente avant le passage laisse le risque de retraverser par la mauvaise extrémité."
+        }
+      ]
+    },
+    "PRTL": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 4,
+          "edits": [
+            [
+              7,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Un tour de chute en moins avant le geste latéral pourrait raccourcir la projection ou changer sa commande d’arrivée."
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "edits": [
+            [
+              4,
+              0,
+              [
+                19,
+                3
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "La reconfiguration du même canal avant le tir ne devrait pas prendre de temps de chute."
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "edits": [
+            [
+              12,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Si la portée dépend encore d’une phase après le transfert, enlever le dernier tour avant la marche devrait manquer la plate-forme."
+        }
+      ]
+    },
+    "R11L": {
+      "demonstration": "9d365662d99e6dce6454d657721dddff22ca3dfdb3f9f6f763b88d4919644465",
+      "probes": [
+        {
+          "review": 2,
+          "level": 2,
+          "edits": [
+            [
+              1,
+              4,
+              [
+                27,
+                58
+              ],
+              [
+                49,
+                9
+              ],
+              [
+                47,
+                58
+              ],
+              [
+                8,
+                21
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Permuter les deux premiers transports d’ancre peut faire passer le centre par un obstacle même si leurs extrémités restent admissibles.",
+          "control": [
+            [
+              47,
+              58
+            ],
+            [
+              8,
+              21
+            ],
+            [
+              27,
+              58
+            ],
+            [
+              49,
+              9
+            ],
+            [
+              50,
+              34
+            ],
+            [
+              54,
+              48
+            ],
+            [
+              61,
+              8
+            ]
+          ]
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              4,
+              1,
+              [
+                51,
+                16
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Écarter une seule destination du point visé devrait modifier le centre partagé sans changer la sélection du terminal.",
+          "control": [
+            [
+              59,
+              46
+            ],
+            [
+              23,
+              21
+            ],
+            [
+              51,
+              58
+            ],
+            [
+              39,
+              16
+            ],
+            [
+              59,
+              30
+            ],
+            [
+              34,
+              9
+            ],
+            [
+              43,
+              58
+            ],
+            [
+              52,
+              40
+            ],
+            [
+              15,
+              46
+            ],
+            [
+              37,
+              34
+            ],
+            [
+              56,
+              60
+            ]
+          ]
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "edits": [
+            [
+              7,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Omettre la présentation d’un autre porteur doit compromettre la composition faite ensuite même si des couleurs sont déjà présentes.",
+          "control": [
+            [
+              51,
+              54
+            ],
+            [
+              39,
+              6
+            ],
+            [
+              23,
+              42
+            ],
+            [
+              27,
+              52
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              10,
+              47
+            ],
+            [
+              51,
+              2
+            ],
+            [
+              17,
+              36
+            ],
+            [
+              56,
+              32
+            ],
+            [
+              46,
+              36
+            ],
+            [
+              3,
+              54
+            ],
+            [
+              46,
+              52
+            ],
+            [
+              31,
+              54
+            ]
+          ]
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              7,
+              1,
+              [
+                7,
+                58
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Reprendre une ancre de l’autre côté à la place de l’ancre préparée doit changer les contacts qui fournissent les deux moitiés.",
+          "control": [
+            [
+              61,
+              48
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              43,
+              34
+            ],
+            [
+              33,
+              48
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              51,
+              2
+            ],
+            [
+              33,
+              48
+            ],
+            [
+              45,
+              16
+            ],
+            [
+              34,
+              55
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              41,
+              47
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              7,
+              58
+            ],
+            [
+              52,
+              55
+            ],
+            [
+              24,
+              60
+            ],
+            [
+              21,
+              24
+            ]
+          ]
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "edits": [
+            [
+              9,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Le retrait de cette paire de sélection et transport doit priver la balise d’une des contributions encore ouvertes.",
+          "control": [
+            [
+              4,
+              19
+            ],
+            [
+              60,
+              12
+            ],
+            [
+              7,
+              60
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              19,
+              56
+            ],
+            [
+              59,
+              10
+            ],
+            [
+              7,
+              60
+            ],
+            [
+              60,
+              15
+            ],
+            [
+              49,
+              43
+            ],
+            [
+              14,
+              31
+            ],
+            [
+              40,
+              3
+            ],
+            [
+              3,
+              51
+            ],
+            [
+              50,
+              57
+            ],
+            [
+              19,
+              59
+            ]
+          ]
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "edits": [
+            [
+              9,
+              0,
+              [
+                49,
+                43
+              ],
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Le retour à la pose précédant une sélection doit conserver les contributions déjà enregistrées avant ce transport.",
+          "control": [
+            [
+              4,
+              19
+            ],
+            [
+              60,
+              12
+            ],
+            [
+              7,
+              60
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              19,
+              56
+            ],
+            [
+              59,
+              10
+            ],
+            [
+              7,
+              60
+            ],
+            [
+              60,
+              15
+            ],
+            [
+              49,
+              43
+            ],
+            [
+              14,
+              31
+            ],
+            [
+              40,
+              3
+            ],
+            [
+              3,
+              51
+            ],
+            [
+              50,
+              57
+            ],
+            [
+              19,
+              59
+            ]
+          ]
+        }
+      ]
+    },
+    "RE86": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              13,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Retrancher l’approche ultime du fournisseur et le premier recul conserve le bilan spatial mais devrait priver la croix de son nouveau rôle."
+        },
+        {
+          "review": 2,
+          "level": 5,
+          "edits": [
+            [
+              4,
+              0,
+              4,
+              3
+            ]
+          ],
+          "predict": true,
+          "why": "Repasser vers la même source avant de partir devrait préserver la capacité du premier contributeur à remplir les deux demandes bleues."
+        }
+      ]
+    },
+    "RSWP": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 2,
+          "edits": [
+            [
+              1,
+              3,
+              [
+                45,
+                22
+              ],
+              [
+                60,
+                22
+              ],
+              [
+                45,
+                40
+              ],
+              [
+                50,
+                40
+              ],
+              [
+                45,
+                58
+              ],
+              [
+                55,
+                58
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Substituer aux trois changements de matière un cycle de destinations compatibles. Les mêmes fours devraient consommer les ressources importées."
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              2,
+              1,
+              [
+                55,
+                40
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Renvoyer le deuxième chargement à la mauvaise destination devrait rompre la couverture même avec le même nombre de transports demandés."
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "edits": [
+            [
+              11,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Confondre deux tours en préparant dès maintenant la conversion du chargement non livré devrait interrompre la dépendance temporelle."
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "edits": [
+            [
+              8,
+              3,
+              [
+                45,
+                48
+              ],
+              [
+                45,
+                40
+              ],
+              [
+                50,
+                40
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Régler la consommation du stock disponible avant le déplacement voisin dans le même tour devrait préserver le bilan collectif."
+        },
+        {
+          "review": 4,
+          "level": 5,
+          "edits": [
+            [
+              5,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Sans la destination de retour de la deuxième unité, le transport ne ramène plus de personnel pour la matière restée dans la première salle."
+        },
+        {
+          "review": 4,
+          "level": 5,
+          "edits": [
+            [
+              1,
+              5,
+              [
+                40,
+                40
+              ],
+              [
+                45,
+                40
+              ],
+              [
+                50,
+                40
+              ],
+              [
+                40,
+                17
+              ],
+              [
+                55,
+                22
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Programmer le retour chargé avant le départ sans changer la frontière du tour devrait fournir du personnel dans les deux salles."
+        },
+        {
+          "review": 5,
+          "level": 6,
+          "edits": [
+            [
+              35,
+              1
+            ]
+          ],
+          "predict": true,
+          "why": "Conserver le premier opérateur actif devrait transférer à celui-ci le dernier traitement sans ôter la possibilité de conclure."
+        },
+        {
+          "review": 5,
+          "level": 6,
+          "edits": [
+            [
+              35,
+              3
+            ]
+          ],
+          "predict": true,
+          "why": "Omettre aussi les deux réglages du remplaçant devrait laisser une capacité de travail suffisante malgré une autre répartition."
+        }
+      ],
+      "corrections": [
+        {
+          "level": 2,
+          "pixels": 4,
+          "hash": "b15f5b91821a95bbcfc1e512caffe7de3d3feb69c34698cd81d54468a7f41d57",
+          "after": "c069d66ba6c8dca054f92255bf4cb7fb12f1f947298ad367ea76a711fe5ab001"
+        },
+        {
+          "level": 3,
+          "pixels": 8,
+          "hash": "a09de948fddbf6cc5b04d5a0ffc6d04bff0859b16930455edd7176a4f207da5d",
+          "after": "12ac04485444b05ef6509fbe6dbfe092079152b6d01e7586bbdd90d60bf39d85"
+        },
+        {
+          "level": 4,
+          "pixels": 12,
+          "hash": "4f418a38ab264c2d796686d48fec083c393802feb7e158687dc8869fede3faf6",
+          "after": "36947609e93ca4551e1bd3a879f06e37a9298b5e6fa1dffa6e506081cabafa9d"
+        },
+        {
+          "level": 5,
+          "pixels": 16,
+          "hash": "9cc0432a3fa638b15f41e6db972ba720aaf59771a06ec452f76951b15e5fb6d5",
+          "after": "f7f7e2cf80b565fb67189f59f6c4f1b5b95f5312515a95fe3100a1eeb9e0122b"
+        },
+        {
+          "level": 6,
+          "pixels": 20,
+          "hash": "d33ad50cc3025f05b9ae09db99d0c3a09b7aedcd9b617f22fac638d593703a9e",
+          "after": "3211205ec817da00116c0de42f00cff20ab3404918bdd3ddc8f2d1d23ccf892c"
+        }
+      ]
+    },
+    "S5I5": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              5,
+              1
+            ]
+          ],
+          "predict": true,
+          "why": "Supprimer la deuxième tentative d’extension, revenue à son point de départ, devrait préserver le premier incrément utile."
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              4,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Supprimer aussi le premier incrément réellement permis devrait laisser le suffixe décalé malgré le dégagement ultérieur."
+        },
+        {
+          "review": 4,
+          "level": 7,
+          "edits": [
+            [
+              28,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Enlever le dernier pivot avant allongement devrait modifier la pose du suffixe et faire manquer la cible."
+        },
+        {
+          "review": 4,
+          "level": 7,
+          "edits": [
+            [
+              29,
+              0,
+              [
+                40,
+                51
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Si le dernier pivot atteint déjà la pose voulue, une impulsion supplémentaire devrait la défaire ou la dépasser."
+        }
+      ]
+    },
+    "SB26": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 2,
+          "edits": [
+            [
+              1,
+              1,
+              [
+                39,
+                58
+              ]
+            ],
+            [
+              14,
+              1,
+              [
+                32,
+                60
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Échanger les symboles des deux extrémités de la rangée appelante sans toucher au développement devrait rompre la séquence émise."
+        },
+        {
+          "review": 1,
+          "level": 3,
+          "edits": [
+            [
+              3,
+              4,
+              [
+                25,
+                59
+              ],
+              [
+                26,
+                35
+              ],
+              [
+                17,
+                60
+              ],
+              [
+                19,
+                36
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Écrire deux couples symbole et position de la définition dans l’autre ordre devrait préserver le mot obtenu par expansion."
+        }
+      ]
+    },
+    "SK48": {
+      "demonstration": "7a8517287e5c5eb63d3b5a3d58457fd18b2ebe79f437b5f5e35b804e1b50afe5",
+      "probes": [
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              5,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Le mouvement doit changer de destinataire après activation de la première poignée. Sans la sélection les mêmes directions visent encore le support initial.",
+          "control": [
+            4,
+            4,
+            2,
+            4,
+            [
+              32,
+              5
+            ],
+            2,
+            2,
+            4,
+            2,
+            1,
+            4,
+            2,
+            2,
+            3,
+            [
+              8,
+              35
+            ],
+            3,
+            2,
+            2,
+            4,
+            [
+              38,
+              5
+            ],
+            2,
+            2,
+            1,
+            1,
+            [
+              8,
+              47
+            ],
+            3,
+            1,
+            4,
+            2,
+            4,
+            1,
+            [
+              38,
+              5
+            ],
+            1,
+            1,
+            4,
+            4,
+            2,
+            2,
+            [
+              8,
+              41
+            ],
+            4,
+            4
+          ]
+        },
+        {
+          "review": 4,
+          "level": 7,
+          "edits": [
+            [
+              12,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "La seconde sélection devait rendre l’autre axe contrôlable. Les mêmes directions appliquées au premier acteur ne devraient pas fermer la scène.",
+          "control": [
+            4,
+            4,
+            [
+              32,
+              5
+            ],
+            2,
+            3,
+            2,
+            4,
+            4,
+            4,
+            2,
+            3,
+            [
+              8,
+              29
+            ],
+            4,
+            2,
+            2,
+            4,
+            1,
+            1,
+            3,
+            1,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "review": 4,
+          "level": 8,
+          "edits": [
+            [
+              15,
+              1,
+              [
+                32,
+                5
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Réactiver la première poignée au lieu de passer à la prise latérale devrait modifier la portée des derniers gestes.",
+          "control": [
+            4,
+            4,
+            [
+              32,
+              5
+            ],
+            2,
+            2,
+            4,
+            2,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            [
+              8,
+              29
+            ],
+            4,
+            4,
+            4,
+            4,
+            2,
+            3,
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "review": 4,
+          "level": 8,
+          "edits": [
+            [
+              16,
+              0,
+              4,
+              "undo"
+            ]
+          ],
+          "predict": true,
+          "why": "Sonder l’axe de la nouvelle prise puis revenir à son état juste sélectionné doit permettre de poursuivre le travail sur cette prise.",
+          "control": [
+            4,
+            4,
+            [
+              32,
+              5
+            ],
+            2,
+            2,
+            4,
+            2,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            [
+              8,
+              29
+            ],
+            4,
+            4,
+            4,
+            4,
+            2,
+            3,
+            3,
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    "SU15": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              1,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Omettre la fabrication du produit terminal réservé devrait empêcher la double livraison malgré le maintien de la fabrication longue."
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              1,
+              2
+            ],
+            [
+              15,
+              0,
+              [
+                58,
+                23
+              ],
+              [
+                52,
+                23
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Retarder la fabrication de la part réservée tant que ses composants restent isolés devrait permettre de satisfaire les deux demandes."
+        }
+      ]
+    },
+    "TICT": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 2,
+          "edits": [
+            [
+              2,
+              2,
+              [
+                16,
+                29
+              ],
+              [
+                16,
+                45
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Intervertir deux poses en laissant inchangé le dernier objectif devrait ouvrir une réponse différente de l’adversaire sur ce tirage."
+        },
+        {
+          "review": 2,
+          "level": 2,
+          "edits": [
+            [
+              2,
+              1,
+              [
+                32,
+                13
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Répondre directement à la menace sur la ligne supérieure devrait changer le déroulement et exiger une autre continuation."
+        }
+      ]
+    },
+    "TR87": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 2,
+          "edits": [
+            [
+              10,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Sauter l’avancement du focus à l’intérieur d’un bloc de plusieurs signes devrait décaler une partie de la sortie."
+        },
+        {
+          "review": 1,
+          "level": 3,
+          "edits": [
+            [
+              8,
+              0,
+              3,
+              4
+            ]
+          ],
+          "predict": true,
+          "why": "Parcourir une frontière et revenir sans modifier de glyphe devrait préserver le mot obtenu par contraction."
+        }
+      ]
+    },
+    "TRIA": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              1,
+              4,
+              [
+                40,
+                23
+              ],
+              [
+                3,
+                53
+              ],
+              [
+                31,
+                26
+              ],
+              [
+                7,
+                49
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Si les réglages sont propres à chaque cube, résoudre les deux placements dans l’autre ordre doit garder cette origine réalisable."
+        },
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              6,
+              1,
+              [
+                31,
+                49
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Remplacer la commande d’un cube par celle d’un autre sans compenser ses degrés de liberté devrait détruire l’affectation."
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              3,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Maintenir la superposition au moment de la sélection suivante devrait priver de prise sur le cube caché et désorganiser le placement."
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              2,
+              1
+            ]
+          ],
+          "predict": true,
+          "why": "Passer directement au dernier réglage de ce levier devrait laisser l’autre cube visible sans détour par la superposition."
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              21,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "Omettre le retour au centre devrait laisser en défaut le cube initialement décalé malgré la neutralité graphique du réglage final."
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              21,
+              0,
+              [
+                35,
+                57
+              ]
+            ]
+          ],
+          "predict": true,
+          "why": "Réafficher sa position déjà réglée avant de recentrer le levier devrait conserver l’effet du retour au centre."
+        }
+      ]
+    },
+    "VOIS": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 2,
+          "edits": [
+            [
+              17,
+              1,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Rompre le dernier contact devrait perturber aussi le degré d’un cube déjà en place."
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              12,
+              0,
+              4,
+              3
+            ]
+          ],
+          "predict": true,
+          "why": "Faire puis défaire une approche avant la série de déplacements devrait préserver le voisinage final si les effets sont recalculés."
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "edits": [
+            [
+              19,
+              5
+            ]
+          ],
+          "predict": false,
+          "why": "Supprimer seulement le parcours de l’auxiliaire extérieur conserve le carré interne mais devrait priver un coin de son troisième voisin."
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "edits": [
+            [
+              20,
+              4,
+              3,
+              3,
+              3,
+              1
+            ]
+          ],
+          "predict": true,
+          "why": "Si le voisin agit depuis sa position finale, on doit pouvoir terminer son approche depuis une autre direction sans jamais le placer dans le masque."
+        }
+      ]
+    },
+    "WA30": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 2,
+          "edits": [
+            [
+              58,
+              4,
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "predict": true,
+          "why": "Laisser quatre tours au relais avec un autre déplacement du porteur devrait suffire à finir malgré le surplus d’emplacements."
+        },
+        {
+          "review": 3,
+          "level": 9,
+          "edits": [
+            [
+              65,
+              1
+            ]
+          ],
+          "predict": false,
+          "why": "La présence du dernier colis sur la zone ne devrait pas suffire tant que le porteur ne l’a pas libéré, même si d’autres emplacements sont occupés."
+        }
+      ]
+    },
+    "WEAV": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "predict": false,
+          "why": "Inverser le choix de couche au départ devrait avancer tout autant mais laisser une incohérence avec la deuxième famille de fils."
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "edits": [
+            [
+              1,
+              1,
+              [
+                15,
+                26
+              ]
+            ]
+          ],
+          "predict": false,
+          "why": "Choisir le fil voisin de même couleur à la place du premier devrait changer le lieu de la pose et laisser une ligne inachevée."
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "edits": [
+            [
+              4,
+              1,
+              2
+            ],
+            [
+              22,
+              1,
+              4
+            ]
+          ],
+          "predict": true,
+          "why": "Inverser les deux couches au croisement de deux fils verts devrait conserver l’apparence et la compatibilité locale."
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "edits": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              14,
+              1,
+              4
+            ]
+          ],
+          "predict": false,
+          "why": "Inverser pareillement les couches entre deux fils de couleurs différentes devrait conserver la compatibilité physique mais changer le dessin."
+        }
+      ]
+    }
+  }
+}
