@@ -1,63 +1,11 @@
 import { readProduction,readStock } from './resource-display.mjs';
-import { multiset,produce,applyRule } from './production.mjs';
-
+import {produce} from './production.mjs';
+import {allocate,predictBalance,empty} from './factors/material-flow.mjs';
+export {predictBalance};
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const empty=s=>s.hand===null&&s.loads.every(xs=>xs.every(x=>x===null));
 
 export function compilePlan(scene,state,left,options={}){
-  if(!empty(state))return;
-  const required=scene.goals.flatMap(({c},i)=>state.given[i]?[]:[c]);
-  if(!required.length||required.length*2>left)return;
-  const stock=new Map(state.stock);
-  const search=produce(stock,multiset(required),scene.rules,left-2*required.length,options);
-  if(!search)return;
-  const actions=[];
-  let current=stock;
-  for(const rule of search.route){
-    const r=scene.rules[rule];
-    current=applyRule(current,r);
-    if(!current||r.to.some(c=>!stock.has(c)))return;
-    for(const [seat,c]of r.from.entries()){
-      actions.push({op:'take',c},{op:'place',c,rule,seat});
-    }
-    actions.push({op:'operate',rule});
-  }
-  for(const [i,{c}]of scene.goals.entries()){
-    if(state.given[i])continue;
-    current=applyRule(current,{from:[c],to:[]});
-    if(!current)return;
-    actions.push({op:'take',c},{op:'deliver',c,i});
-  }
-  if(actions.length!==search.cost+required.length*2)return;
-  return {search,actions};
-}
-
-export function predictBalance(scene,state,act){
-  const {op,c,rule,i,seat}=act;
-  const r=scene.rules[rule],next=structuredClone(state);
-  const counts=new Map(state.stock);
-  if(op==='take'){
-    if(state.hand!==null||!(counts.get(c)>0))return;
-    counts.set(c,counts.get(c)-1);
-    next.hand=c;
-  }else if(op==='place'){
-    if(state.hand!==c||r?.from[seat]!==c||state.loads[r.slots][seat]!==null)return;
-    next.hand=null;
-    next.loads[r.slots][seat]=c;
-  }else if(op==='operate'){
-    if(state.hand!==null||!r||!equal(state.loads[r.slots],r.from))return;
-    next.loads[r.slots].fill(null);
-    for(const t of r.to){
-      if(!counts.has(t))return;
-      counts.set(t,counts.get(t)+1);
-    }
-  }else if(op==='deliver'){
-    if(state.hand!==c||scene.goals[i]?.c!==c||state.given[i])return;
-    next.hand=null;
-    next.given[i]=true;
-  }else return;
-  next.stock=[...counts];
-  return next;
+  return allocate(produce,scene,state,left,options);
 }
 
 export function locate(scene,read,act,options={}){
