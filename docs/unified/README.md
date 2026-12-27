@@ -7957,3 +7957,18 @@ Dans [dix réexpressions de RSWP](evidence/U194a-views.json.gz) en composant iso
 | Décisions sur argument encore masqué | 0 | 28 |
 
 La palette, la transposition et le décalage de couleurs réussissent dans les deux bras. Dans les sept autres vues, un parcours différent place un acteur sur un argument de la demande au niveau 6. L’absence de mesure empêche alors la validation du bilan suivant. Dans chaque paire, quatre décisions se fondent sur une même valeur retenue. Elles ne constituent pas quatre confirmations. Le gain est causal sur sept occurrences d’une difficulté commune. Il ne représente pas sept jeux supplémentaires. Reproduction par `node scripts/unified/glyph-settings.mjs --check views`.
+
+## U194d · Les contours des signes déterminent-ils leur sens ?
+
+Le [banc de substitution](../../scripts/unified/setting-alphabets.mjs) modifie uniquement le dessin visible. Les commandes et leurs conséquences restent celles du moteur natif. Les trois formes nouvelles comportent chacune cinq pixels dans la même étendue et sont étrangères aux symétries des dessins initiaux. Les six permutations de chaque alphabet évitent d’attribuer un sens permanent à un signe.
+
+| Substitution | Lecture testée | Parcours terminés |
+|---|---|---:|
+| [Signes familiers permutés des deux côtés](evidence/U194d-paired.json.gz) | Forme précise | 6/6 |
+| Trois signes nouveaux des deux côtés | Forme précise | 6/6 |
+| Les deux séries précédentes | Même taille et même surface seulement | 0/12 |
+| [Trois signes nouveaux de couleur différente entre les deux côtés](evidence/U194d-ink.json.gz) | Forme et pigment identiques exigés | 0/6 |
+| Les mêmes signes avec un pigment commun | Forme et pigment identiques exigés | 6/6 |
+| [Nouveau dessin dans le panneau seulement](evidence/U194d-arbitrary.json.gz) | Forme précise | 0/6 |
+
+Le lecteur exécuté isolément utilise la géométrie comme lien entre occurrences. L’hypothèse d’une table de trois silhouettes fixes est incompatible avec les douze résultats appariés. Exiger la même couleur fonctionne quand les deux pigments sont effectivement identiques. Les bras en échec s’abstiennent dès l’ouverture. Ils ne prouvent pas l’impossibilité d’agir autrement. Le dernier contrôle fait apparaître une limite plus intéressante. Des signes visuellement étrangers pourraient être appariés par les arguments possibles et les conséquences mesurées. Pour reproduire, lancer `node scripts/unified/setting-alphabets.mjs --check paired`, puis `--check ink` et `--check arbitrary`.
