@@ -6797,3 +6797,20 @@ Vérification sur trois univers, depuis leur première observation publique, mot
 [Analyse HID de SS09](distillation/graduates/SS09.json) fondée sur les images publiques et les essais contradictoires. Aucune description oracle pour ce cas dans le corpus figé. Huit situations commentées, une par niveau, chacune avec deux issues alternatives différentes de l’issue suivie. Au niveau 4, l’apparition d’un support survit à une variante qui sépare les dangers. La disparition des dangers n’est donc pas nécessaire à cet effet. Il faut rechercher ce qui change sous la pièce qui se déplace, puis les effets distants du changement de commande.
 
 La projection U160m sur le parcours figé donne 396 transitions et huit passages de niveau correctement prévus sur 408. Quatre erreurs, dont deux où le plan conservé prévoyait la traversée que le recalcul refusait. Parmi 857 alternatives indépendantes, 514 transitions concordent, 339 restent stationnaires sans successeur proposé et quatre contredisent le calcul. Les 767 annulations et neuf réinitialisations du banc ne sont pas des actions du pilote. Ces mesures bornent la portée de la modélisation. Les observations hors trajectoire restent réservées à l’évaluation.
+
+### U158b et U158f — Requalification du groupe antérieur à SS09
+
+Résultats arrivés après l’analyse U160n. Le périmètre reste celui des 32 premiers succès externes. Le moteur figé est `6bacb5e5b`. Les deux références antérieures sont réexécutées sur ce même commit pour vérifier l’identité des résultats. [Attribution par univers](evidence/U158b-transfer.json), [recensement](evidence/U158b-inventory.csv), [dossiers comparés](evidence/U158b-depth.csv).
+
+| Configuration | Jeux sur 138 | Niveaux sur 931 | Jeux hors professeurs sur 88 | Gestes | Secondes CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Historique vide | 24 | 169 | 16 | 8 557 | 915 |
+| Historique instruit | 30 | 216 | 18 | 9 946 | 1 112 |
+| Courant vide | 30 | 254 | 22 | 12 406 | 2 299 |
+| Leçons antérieures seules | 35 | 290 | 23 | 13 274 | 2 511 |
+| Inférences seules | 37 | 303 | 29 | 13 964 | 2 649 |
+| Ensemble | 44 | 351 | 32 | 15 183 | 2 722 |
+
+Huit gains stricts dans trois groupes de parenté, MIND, CONN, SS05, SS06, SS07, SS08, SS11 et SS15. MIND exige les deux banques. Interaction agrégée de +2 jeux, +12 niveaux et +351 gestes. Aucun niveau perdu face à U157a ou à la référence historique instruite. Seul SS15 change de parcours face à U157a, avec trois commandes supplémentaires. Le système vide garde l’avantage sur GORI d’un niveau, ONDE de deux et CATR d’un. Il faut donc distinguer les références avant de parler d’absence de régression.
+
+Les 32 univers réussissent chacun les dix transformations de la même édition. Les 320 parcours représentent 2 180 niveaux, 66 947 gestes vérifiés en rejeu et 10 091 secondes CPU. Les transformations partagent la structure de leurs originaux. Elles mesurent une robustesse perceptive, sans augmenter le nombre d’univers indépendants. Les 218 ancrages sémantiques et les 15 257 alternatives des dossiers historiques sont évalués séparément.
