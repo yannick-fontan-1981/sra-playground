@@ -4,6 +4,9 @@ import {observeCentre} from './grid-inquiry.mjs';
 import {Knowledge} from './knowledge.mjs';
 
 export {book};
+export const contrastBook={...book,rules:[...book.rules,
+  {id:'independent-control',when:['shared-motion','moves-alone','covers-responses'],then:'prefer-source'}]};
+
 const same=(a,b)=>key(a)===key(b);
 const pixel=(frame,[x,y])=>frame[y]?.[x];
 const id=t=>key(t.centre)+'/'+t.d;
@@ -82,14 +85,25 @@ export function diagnoseIdentity(before,plan,trials,policy=book){
   const anchor=plan.anchor;
   const moves=readings.flatMap(r=>r.motions.map(m=>({...m,command:r.command})));
   const sources=new Set(moves.map(id));
-  const body=sources.size===1?moves[0]:undefined;
+  // A passenger may move on some commands. Require a contrast in which
+  // the candidate moves alone AND participation in every observed movement.
+  const active=readings.filter(r=>r.motions.length);
+  const winner=moves.find(t=>active.some(r=>r.motions.length===1&&id(r.motions[0])===id(t))&&
+    active.every(r=>r.motions.some(m=>id(t)===id(m))));
+  const evidence=sources.size>1&&winner?[
+    ['shared-motion',active.filter(r=>r.motions.length>1).map(r=>r.command).join('+')],
+    ['moves-alone',active.find(r=>r.motions.length===1).command],
+    ['covers-responses',active.map(r=>r.command).join('+')]]:[];
+  const preference=inferIdentity('compare/'+JSON.stringify([...sources]),evidence,policy.rules);
+  const body=sources.size===1?moves[0]:preference.holds('prefer-source')?winner:undefined;
+  const selected=body?moves.filter(m=>id(m)===id(body)):[];
   const accepted=readings.filter(r=>r.state!=='boundary');
-  const facts=[],stops=[];
+  const facts=[...evidence],stops=[];
   const refs=accepted.map(r=>r.command).join('+');
   if(accepted.length && accepted.every(r=>r.stable))facts.push(['stable-patch',refs]);
   if(body){
-    for(const m of moves)facts.push(['translated',m.command]);
-    if(new Set(moves.map(m=>m.command)).size>1)facts.push(['replicated',refs]);
+    for(const m of selected)facts.push(['translated',m.command]);
+    if(new Set(selected.map(m=>m.command)).size>1)facts.push(['replicated',refs]);
     if(anchor&&Math.max(...anchor.centre.map((v,i)=>Math.abs(v-body.centre[i])))>=(anchor.d+body.d)/2){
       facts.push(['separate-source',refs],['independent-motion',body.command]);
     }
@@ -104,6 +118,6 @@ export function diagnoseIdentity(before,plan,trials,policy=book){
   const actor=body&&(revised||!anchor||id(anchor)===id(body))&&graph.holds('mobile')
     ?{centre:body.centre,d:body.d}:null;
   return {readings,facts,...graph.report(),actor,blocked:graph.holds('blocked')?stops:[],
-    conflict:sources.size>1,goal:sources.size>1?'isolate source':graph.holds('misbound')&&!revised?
+    conflict:sources.size>1&&!body,goal:sources.size>1&&!body?'isolate source':graph.holds('misbound')&&!revised?
       'replicate motion':actor?'predict motion':'seek independent displacement'};
 }

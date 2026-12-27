@@ -1,0 +1,1338 @@
+[
+  {
+    "code": "SS01",
+    "replay": true,
+    "truth": [
+      15,
+      33
+    ],
+    "still": [],
+    "prior": [
+      15,
+      33
+    ],
+    "baseline": {
+      "actor": [
+        15,
+        33
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        15,
+        33
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS02",
+    "replay": true,
+    "truth": [
+      15,
+      30
+    ],
+    "still": [],
+    "prior": [
+      15,
+      30
+    ],
+    "baseline": {
+      "actor": [
+        15,
+        30
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        15,
+        30
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS03",
+    "replay": true,
+    "truth": [
+      15,
+      27
+    ],
+    "still": [
+      "ACTION1"
+    ],
+    "prior": [
+      15,
+      27
+    ],
+    "baseline": {
+      "actor": null,
+      "right": null,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [],
+      "conflict": true
+    },
+    "contrast": {
+      "actor": [
+        15,
+        27
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION1"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility",
+        "independent-control"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS04",
+    "replay": true,
+    "truth": [
+      15,
+      36
+    ],
+    "still": [],
+    "prior": [
+      15,
+      36
+    ],
+    "baseline": {
+      "actor": [
+        15,
+        36
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        15,
+        36
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS05",
+    "replay": true,
+    "truth": [
+      15,
+      39
+    ],
+    "still": [],
+    "prior": [
+      15,
+      39
+    ],
+    "baseline": {
+      "actor": null,
+      "right": null,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [],
+      "conflict": true
+    },
+    "contrast": {
+      "actor": [
+        15,
+        39
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "independent-control"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS06",
+    "replay": true,
+    "truth": [
+      9,
+      21
+    ],
+    "still": [
+      "ACTION1",
+      "ACTION3",
+      "ACTION4"
+    ],
+    "prior": [
+      9,
+      21
+    ],
+    "baseline": {
+      "actor": [
+        9,
+        21
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION1",
+        "ACTION3",
+        "ACTION4"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        9,
+        21
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION1",
+        "ACTION3",
+        "ACTION4"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS07",
+    "replay": true,
+    "truth": [
+      12,
+      24
+    ],
+    "still": [
+      "ACTION3"
+    ],
+    "prior": [
+      12,
+      24
+    ],
+    "baseline": {
+      "actor": [
+        12,
+        24
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        12,
+        24
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS08",
+    "replay": true,
+    "truth": [
+      21,
+      33
+    ],
+    "still": [],
+    "prior": [
+      21,
+      33
+    ],
+    "baseline": {
+      "actor": [
+        21,
+        33
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        21,
+        33
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS09",
+    "replay": true,
+    "truth": [
+      9,
+      36
+    ],
+    "still": [],
+    "prior": [
+      9,
+      36
+    ],
+    "baseline": {
+      "actor": [
+        9,
+        36
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        9,
+        36
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS10",
+    "replay": true,
+    "truth": [
+      12,
+      36
+    ],
+    "still": [],
+    "prior": [
+      12,
+      36
+    ],
+    "baseline": {
+      "actor": [
+        12,
+        36
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        12,
+        36
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS11",
+    "replay": true,
+    "truth": [
+      24,
+      21
+    ],
+    "still": [
+      "ACTION3"
+    ],
+    "prior": [
+      24,
+      21
+    ],
+    "baseline": {
+      "actor": [
+        24,
+        21
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        24,
+        21
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS12",
+    "replay": true,
+    "truth": [
+      15,
+      51
+    ],
+    "still": [],
+    "prior": [
+      15,
+      51
+    ],
+    "baseline": {
+      "actor": [
+        15,
+        51
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        15,
+        51
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS13",
+    "replay": true,
+    "truth": [
+      9,
+      15
+    ],
+    "still": [
+      "ACTION1"
+    ],
+    "prior": [
+      9,
+      15
+    ],
+    "baseline": {
+      "actor": null,
+      "right": null,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [],
+      "conflict": true
+    },
+    "contrast": {
+      "actor": [
+        9,
+        15
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION1"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility",
+        "independent-control"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS14",
+    "replay": true,
+    "truth": [
+      15,
+      18
+    ],
+    "still": [
+      "ACTION2",
+      "ACTION4"
+    ],
+    "prior": [
+      15,
+      18
+    ],
+    "baseline": {
+      "actor": null,
+      "right": null,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [],
+      "conflict": true
+    },
+    "contrast": {
+      "actor": [
+        15,
+        18
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION2",
+        "ACTION4"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility",
+        "independent-control"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS15",
+    "replay": true,
+    "truth": [
+      9,
+      12
+    ],
+    "still": [
+      "ACTION1",
+      "ACTION3"
+    ],
+    "prior": [
+      9,
+      12
+    ],
+    "baseline": {
+      "actor": [
+        9,
+        12
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION1",
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        9,
+        12
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION1",
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS16",
+    "replay": true,
+    "truth": [
+      9,
+      12
+    ],
+    "still": [],
+    "prior": [
+      9,
+      12
+    ],
+    "baseline": {
+      "actor": null,
+      "right": null,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [],
+      "conflict": true
+    },
+    "contrast": {
+      "actor": [
+        9,
+        12
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "independent-control"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS17",
+    "replay": true,
+    "truth": [
+      12,
+      15
+    ],
+    "still": [],
+    "prior": [
+      12,
+      15
+    ],
+    "baseline": {
+      "actor": [
+        12,
+        15
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        12,
+        15
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS18",
+    "replay": true,
+    "truth": [
+      18,
+      30
+    ],
+    "still": [
+      "ACTION3"
+    ],
+    "prior": [
+      18,
+      30
+    ],
+    "baseline": {
+      "actor": [
+        18,
+        30
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        18,
+        30
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS19",
+    "replay": true,
+    "truth": [
+      21,
+      21
+    ],
+    "still": [
+      "ACTION1",
+      "ACTION2",
+      "ACTION3"
+    ],
+    "prior": [
+      21,
+      21
+    ],
+    "baseline": {
+      "actor": [
+        21,
+        21
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        21,
+        21
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS20",
+    "replay": true,
+    "truth": [
+      24,
+      18
+    ],
+    "still": [],
+    "prior": [
+      24,
+      18
+    ],
+    "baseline": {
+      "actor": [
+        24,
+        18
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        24,
+        18
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS21",
+    "replay": true,
+    "truth": [
+      9,
+      9
+    ],
+    "still": [],
+    "prior": [
+      9,
+      9
+    ],
+    "baseline": {
+      "actor": null,
+      "right": null,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [],
+      "conflict": true
+    },
+    "contrast": {
+      "actor": [
+        9,
+        9
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "independent-control"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS22",
+    "replay": true,
+    "truth": [
+      9,
+      42
+    ],
+    "still": [],
+    "prior": [
+      9,
+      42
+    ],
+    "baseline": {
+      "actor": null,
+      "right": null,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [],
+      "conflict": true
+    },
+    "contrast": {
+      "actor": [
+        9,
+        42
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "independent-control"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS23",
+    "replay": true,
+    "truth": [
+      12,
+      9
+    ],
+    "still": [
+      "ACTION4"
+    ],
+    "prior": [
+      12,
+      9
+    ],
+    "baseline": {
+      "actor": [
+        12,
+        9
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION4"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        12,
+        9
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION4"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS24",
+    "replay": true,
+    "truth": [
+      9,
+      12
+    ],
+    "still": [
+      "ACTION4"
+    ],
+    "prior": [
+      9,
+      12
+    ],
+    "baseline": {
+      "actor": [
+        9,
+        12
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION4"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        9,
+        12
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [
+        "ACTION4"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "seek-mobility"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "SS25",
+    "replay": true,
+    "truth": [
+      12,
+      9
+    ],
+    "still": [],
+    "prior": [
+      12,
+      9
+    ],
+    "baseline": {
+      "actor": [
+        12,
+        9
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        12,
+        9
+      ],
+      "right": true,
+      "wrongRole": false,
+      "landmark": false,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "HDLE",
+    "replay": true,
+    "truth": [
+      4,
+      18
+    ],
+    "still": [
+      "ACTION2",
+      "ACTION3"
+    ],
+    "prior": [
+      49,
+      32
+    ],
+    "baseline": {
+      "actor": [
+        4,
+        18
+      ],
+      "right": true,
+      "wrongRole": true,
+      "landmark": true,
+      "blocked": [
+        "ACTION2",
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "local-reference",
+        "identity-error",
+        "replace",
+        "seek-return",
+        "seek-mobility"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        4,
+        18
+      ],
+      "right": true,
+      "wrongRole": true,
+      "landmark": true,
+      "blocked": [
+        "ACTION2",
+        "ACTION3"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "local-reference",
+        "identity-error",
+        "replace",
+        "seek-return",
+        "seek-mobility"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "HDL2",
+    "replay": true,
+    "truth": [
+      14,
+      18
+    ],
+    "still": [],
+    "prior": [
+      19,
+      42
+    ],
+    "baseline": {
+      "actor": [
+        14,
+        18
+      ],
+      "right": true,
+      "wrongRole": true,
+      "landmark": true,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "local-reference",
+        "identity-error",
+        "replace",
+        "seek-return"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": [
+        14,
+        18
+      ],
+      "right": true,
+      "wrongRole": true,
+      "landmark": true,
+      "blocked": [],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "local-reference",
+        "identity-error",
+        "replace",
+        "seek-return"
+      ],
+      "conflict": false
+    }
+  },
+  {
+    "code": "HDDM",
+    "replay": false,
+    "truth": [
+      38,
+      25
+    ],
+    "still": [
+      "ACTION2",
+      "ACTION3",
+      "ACTION4"
+    ],
+    "prior": [
+      59,
+      30
+    ],
+    "baseline": {
+      "actor": null,
+      "right": null,
+      "wrongRole": true,
+      "landmark": true,
+      "blocked": [
+        "ACTION2",
+        "ACTION3",
+        "ACTION4"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "local-reference",
+        "identity-error",
+        "seek-return",
+        "seek-mobility"
+      ],
+      "conflict": false
+    },
+    "contrast": {
+      "actor": null,
+      "right": null,
+      "wrongRole": true,
+      "landmark": true,
+      "blocked": [
+        "ACTION2",
+        "ACTION3",
+        "ACTION4"
+      ],
+      "falseStops": [],
+      "fired": [
+        "directional-response",
+        "unchanged-response",
+        "local-reference",
+        "identity-error",
+        "seek-return",
+        "seek-mobility"
+      ],
+      "conflict": false
+    }
+  }
+]
