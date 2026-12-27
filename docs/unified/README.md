@@ -8185,3 +8185,24 @@ Le travail sur ISOS relève de la géométrie du monde. Les positions de départ
 Le [module de réseau](../../src/gsa/factors/lattice.mjs) sait désormais chercher des bases entières obliques parmi les translations répétées. Une base doit indexer toutes les observations présentées. Un site non observé reste distinct d’un site occupé ou d’un site libre. Ces nouvelles bases n’interviennent encore dans aucune décision. Les tests couvrent les cisaillements, trous, doublons et phases incompatibles.
 
 Le témoin `factoredpolysemywithoutgridframes` retire uniquement les repères rectangulaires proposés par `frames` et `layouts` aux consommateurs du module commun. La mesure est locale au pilote et conserve les autres manières de mesurer des positions et des déplacements. Elle distingue les recherches, les ajustements possibles et les ajustements communiqués, sans recompter l’accès à un ajustement mémorisé. Il faut ensuite comparer les trajectoires et les crédits pour conclure à un effet.
+
+## U198b · Quels univers présentent des réseaux et de quelle nature ?
+
+Le [recensement](evidence/U198b-lattices.csv) porte sur **931 images initiales de niveau**. Le [banc de mesure](../../scripts/unified/lattice-survey.mjs) vérifie les 138 premières images natives par empreinte. Les 786 autres images de la collecte HID sont les images antérieures au premier geste du niveau. Pour les sept niveaux sans enregistrement, seule l’image affichée par le sélecteur public de niveau est lue, hors du pilote. Aucun crédit n’est accordé par cette opération. Les [observations archivées](evidence/U198b-frames.json.gz) ne contiennent aucune suite de commandes. La [mesure par scène](evidence/U198b-survey.json.gz) se recalcule par `node scripts/unified/lattice-survey.mjs --check`.
+
+| Structure compatible | Univers dès le premier écran | Univers sur les niveaux disponibles | Écrans |
+|---|---:|---:|---:|
+| Alignements rectangulaires du lecteur existant | 69 | 115 | 534 |
+| Mailles aux arêtes échantillonnées | 1 | 2 | 8 |
+| Réseau projeté en trois directions | 1 | 1 | 6 |
+| Deux classes alternées sur une trame carrée | 6 | 8 | 33 |
+
+Les catégories peuvent se recouvrir. Ce sont des **indices perceptifs**. Un alignement dans un menu compte ici. Inversement une grille de déplacement peut rester invisible à ce détecteur. C’est le cas de LS20, où la navigation utilise un pas et une origine malgré l’absence de groupes rectangulaires ajustés.
+
+- **ISOS**, six niveaux. Le maillage des 16 amorces donne notamment les translations (12, 0) et (6, 9). Les axes d’extension sont (0, −6), (6, 3) et (−6, 3). Le test retire entièrement la légende et change la palette. Les mêmes axes se déduisent encore du seul plateau. Dans une projection de direction (1, 1, 1), les différences des axes engendrent le réseau des positions de profondeur constante. Le barycentre d’un triangle de ce réseau donne les axes candidats. Les intérieurs mesurés des faces les départagent. L’hypothèse de projection reste à confronter aux effets.
+- **STCK**, six niveaux. Les traits sont échantillonnés plus finement que les intersections. Le réseau de losanges a pour vecteurs (4, −2) et (4, 2) à un signe et à l’ordre près. Le nombre de mailles entièrement visibles est de 17, 17, 40, 23, 24 puis 21. Les mailles masquées ne sont pas déclarées libres. La mesure ne décide ni des commandes ni de l’effet d’une pile.
+- **TRCP**, niveaux 3 et 6. Les réseaux apparents admettent une base rectangulaire. Par exemple (16, 8) moins deux fois (8, 0) donne (0, 8). Ils sous-échantillonnent les trames de pas 4 et 3 détectées par ailleurs. On ne peut en déduire un droit de déplacement oblique.
+- **DAME**, six niveaux. La trame de pas 7 se sépare en deux parités. Les vecteurs (7, 7) et (7, −7) conservent la parité. Les vingt-cinq positions du premier plateau se répartissent en douze et treize sites. La définition d’une prise exige des observations supplémentaires.
+- D’autres alternances apparaissent dans **TN36** (7 niveaux), **TU93** (9), **TRIA** (6), **SKBN** (2), **SC25**, **FT09** et **WEAV** (un niveau chacun). Il peut s’agir de fond, de motifs ou d’une interface de saisie. Une couleur alternée ne prouve aucune règle de déplacement.
+
+Ni un losange isolé ni un déplacement diagonal ne suffisent à reconnaître un réseau de losanges. GLOB requiert par exemple de reconstruire des connexions entre anneaux. Les effets sur les décisions des détecteurs rectangulaires, les effets de la représentation spatiale avec profondeur et les contributions du lecteur de signes doivent être contrôlés séparément.

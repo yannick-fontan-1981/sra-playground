@@ -107,11 +107,13 @@ const unitHalf=([x,y])=>x>0||x===0&&y>0?[x,y]:[-x,-y];
 const square=([x,y])=>x*x+y*y;
 
 export function indexLattice(points,a,b){
-  if(!points.length||!a.every(Number.isSafeInteger)||!b.every(Number.isSafeInteger))return;
+  const pair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isSafeInteger);
+  if(!points.length||!pair(a)||!pair(b)||!points.every(pair))return;
   const area=det(a,b);
   if(!area)return;
   const origin=points[0];
   const locate=p=>{
+    if(!pair(p))return;
     const q=delta(origin,p),u=det(q,b),v=det(a,q);
     if(u%area||v%area)return;
     return [u/area||0,v/area||0];
@@ -127,7 +129,7 @@ export function indexLattice(points,a,b){
   return {basis:[a,b],area:Math.abs(area),origin,locate,project,has,sites};
 }
 
-export function latticeBases(points){
+export function repeatedSteps(points){
   if(points.length<4||points.length>512)return [];
   const gaps=new Map();
   for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
@@ -137,8 +139,12 @@ export function latticeBases(points){
     if(!gaps.has(k))gaps.set(k,{step,count:0});
     gaps.get(k).count++;
   }
-  const common=[...gaps.values()].filter(t=>t.count>=2)
+  return [...gaps.values()].filter(t=>t.count>=2)
     .sort((a,b)=>b.count-a.count||square(a.step)-square(b.step)).slice(0,12);
+}
+
+export function latticeBases(points){
+  const common=repeatedSteps(points);
   const spaces=[];
   for(let i=0;i<common.length;i++)for(let j=i+1;j<common.length;j++){
     const a=common[i],b=common[j];

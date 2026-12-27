@@ -1,0 +1,932 @@
+code,level,source,rectangular,wire_grids,projected,alternating
+AR25,1,native,0,0,0,0
+AR25,2,HID capture,0,0,0,0
+AR25,3,HID capture,0,0,0,0
+AR25,4,HID capture,0,0,0,0
+AR25,5,HID capture,0,0,0,0
+AR25,6,HID capture,5,0,0,0
+AR25,7,HID capture,2,0,0,0
+AR25,8,HID capture,1,0,0,0
+BP35,1,native,0,0,0,0
+BP35,2,HID capture,1,0,0,0
+BP35,3,HID capture,0,0,0,0
+BP35,4,HID capture,0,0,0,0
+BP35,5,HID capture,1,0,0,0
+BP35,6,HID capture,1,0,0,0
+BP35,7,HID capture,0,0,0,0
+BP35,8,HID capture,0,0,0,0
+BP35,9,HID capture,0,0,0,0
+CD82,1,native,0,0,0,0
+CD82,2,HID capture,0,0,0,0
+CD82,3,HID capture,0,0,0,0
+CD82,4,HID capture,0,0,0,0
+CD82,5,HID capture,0,0,0,0
+CD82,6,HID capture,0,0,0,0
+CN04,1,native,0,0,0,0
+CN04,2,HID capture,0,0,0,0
+CN04,3,HID capture,0,0,0,0
+CN04,4,HID capture,0,0,0,0
+CN04,5,HID capture,0,0,0,0
+CN04,6,HID capture,0,0,0,0
+DC22,1,native,0,0,0,0
+DC22,2,HID capture,1,0,0,0
+DC22,3,HID capture,0,0,0,0
+DC22,4,HID capture,0,0,0,0
+DC22,5,HID capture,0,0,0,0
+DC22,6,HID capture,2,0,0,0
+FT09,1,native,4,0,0,0
+FT09,2,HID capture,2,0,0,0
+FT09,3,HID capture,2,0,0,0
+FT09,4,HID capture,2,0,0,0
+FT09,5,HID capture,2,0,0,2
+FT09,6,HID capture,2,0,0,0
+G50T,1,native,0,0,0,0
+G50T,2,HID capture,0,0,0,0
+G50T,3,HID capture,0,0,0,0
+G50T,4,HID capture,0,0,0,0
+G50T,5,HID capture,0,0,0,0
+G50T,6,HID capture,0,0,0,0
+G50T,7,HID capture,0,0,0,0
+KA59,1,native,0,0,0,0
+KA59,2,HID capture,0,0,0,0
+KA59,3,HID capture,0,0,0,0
+KA59,4,HID capture,0,0,0,0
+KA59,5,HID capture,0,0,0,0
+KA59,6,HID capture,0,0,0,0
+KA59,7,HID capture,0,0,0,0
+LF52,1,native,1,0,0,0
+LF52,2,HID capture,1,0,0,0
+LF52,3,HID capture,1,0,0,0
+LF52,4,HID capture,1,0,0,0
+LF52,5,HID capture,1,0,0,0
+LF52,6,HID capture,1,0,0,0
+LF52,7,HID capture,1,0,0,0
+LF52,8,HID capture,2,0,0,0
+LF52,9,HID capture,1,0,0,0
+LF52,10,HID capture,1,0,0,0
+LP85,1,native,2,0,0,0
+LP85,2,HID capture,2,0,0,0
+LP85,3,HID capture,1,0,0,0
+LP85,4,HID capture,5,0,0,0
+LP85,5,HID capture,2,0,0,0
+LP85,6,HID capture,1,0,0,0
+LP85,7,HID capture,1,0,0,0
+LP85,8,HID capture,2,0,0,0
+LS20,1,native,0,0,0,0
+LS20,2,HID capture,0,0,0,0
+LS20,3,HID capture,0,0,0,0
+LS20,4,HID capture,0,0,0,0
+LS20,5,HID capture,0,0,0,0
+LS20,6,HID capture,0,0,0,0
+LS20,7,HID capture,0,0,0,0
+M0R0,1,native,0,0,0,0
+M0R0,2,HID capture,0,0,0,0
+M0R0,3,HID capture,0,0,0,0
+M0R0,4,HID capture,0,0,0,0
+M0R0,5,HID capture,0,0,0,0
+M0R0,6,HID capture,1,0,0,0
+R11L,1,native,0,0,0,0
+R11L,2,HID capture,0,0,0,0
+R11L,3,HID capture,0,0,0,0
+R11L,4,HID capture,0,0,0,0
+R11L,5,HID capture,0,0,0,0
+R11L,6,HID capture,0,0,0,0
+RE86,1,native,0,0,0,0
+RE86,2,HID capture,0,0,0,0
+RE86,3,HID capture,0,0,0,0
+RE86,4,HID capture,2,0,0,0
+RE86,5,HID capture,0,0,0,0
+RE86,6,HID capture,1,0,0,0
+RE86,7,HID capture,0,0,0,0
+RE86,8,HID capture,2,0,0,0
+S5I5,1,native,0,0,0,0
+S5I5,2,HID capture,0,0,0,0
+S5I5,3,HID capture,7,0,0,0
+S5I5,4,HID capture,5,0,0,0
+S5I5,5,HID capture,0,0,0,0
+S5I5,6,HID capture,0,0,0,0
+S5I5,7,HID capture,3,0,0,0
+S5I5,8,HID capture,4,0,0,0
+SB26,1,native,1,0,0,0
+SB26,2,HID capture,3,0,0,0
+SB26,3,HID capture,3,0,0,0
+SB26,4,HID capture,3,0,0,0
+SB26,5,HID capture,2,0,0,0
+SB26,6,HID capture,6,0,0,0
+SB26,7,HID capture,2,0,0,0
+SB26,8,HID capture,4,0,0,0
+SC25,1,native,1,0,0,1
+SC25,2,HID capture,1,0,0,0
+SC25,3,HID capture,1,0,0,0
+SC25,4,HID capture,1,0,0,0
+SC25,5,HID capture,1,0,0,0
+SC25,6,HID capture,1,0,0,0
+SK48,1,native,0,0,0,0
+SK48,2,HID capture,1,0,0,0
+SK48,3,HID capture,0,0,0,0
+SK48,4,HID capture,2,0,0,0
+SK48,5,HID capture,0,0,0,0
+SK48,6,HID capture,2,0,0,0
+SK48,7,HID capture,2,0,0,0
+SK48,8,HID capture,2,0,0,0
+SP80,1,native,0,0,0,0
+SP80,2,HID capture,0,0,0,0
+SP80,3,HID capture,0,0,0,0
+SP80,4,HID capture,0,0,0,0
+SP80,5,HID capture,1,0,0,0
+SP80,6,HID capture,0,0,0,0
+SU15,1,native,0,0,0,0
+SU15,2,HID capture,0,0,0,0
+SU15,3,HID capture,0,0,0,0
+SU15,4,HID capture,0,0,0,0
+SU15,5,HID capture,0,0,0,0
+SU15,6,HID capture,0,0,0,0
+SU15,7,HID capture,0,0,0,0
+SU15,8,HID capture,2,0,0,0
+SU15,9,HID capture,1,0,0,0
+TN36,1,native,1,0,0,2
+TN36,2,HID capture,1,0,0,2
+TN36,3,HID capture,1,0,0,2
+TN36,4,HID capture,1,0,0,2
+TN36,5,HID capture,2,0,0,2
+TN36,6,HID capture,2,0,0,1
+TN36,7,HID capture,1,0,0,2
+TR87,1,native,3,0,0,0
+TR87,2,HID capture,2,0,0,0
+TR87,3,HID capture,3,0,0,0
+TR87,4,HID capture,5,0,0,0
+TR87,5,HID capture,2,0,0,0
+TR87,6,HID capture,3,0,0,0
+TU93,1,native,1,0,0,1
+TU93,2,HID capture,1,0,0,1
+TU93,3,HID capture,1,0,0,1
+TU93,4,HID capture,1,0,0,1
+TU93,5,HID capture,1,0,0,1
+TU93,6,HID capture,1,0,0,1
+TU93,7,HID capture,1,0,0,1
+TU93,8,HID capture,1,0,0,1
+TU93,9,HID capture,1,0,0,1
+VC33,1,native,0,0,0,0
+VC33,2,HID capture,0,0,0,0
+VC33,3,HID capture,0,0,0,0
+VC33,4,HID capture,0,0,0,0
+VC33,5,HID capture,0,0,0,0
+VC33,6,HID capture,1,0,0,0
+VC33,7,HID capture,2,0,0,0
+WA30,1,native,0,0,0,0
+WA30,2,HID capture,0,0,0,0
+WA30,3,HID capture,0,0,0,0
+WA30,4,HID capture,2,0,0,0
+WA30,5,HID capture,0,0,0,0
+WA30,6,HID capture,0,0,0,0
+WA30,7,HID capture,0,0,0,0
+WA30,8,HID capture,3,0,0,0
+WA30,9,HID capture,0,0,0,0
+SKBN,1,native,1,0,0,1
+SKBN,2,HID capture,1,0,0,1
+SKBN,3,HID capture,1,0,0,0
+SKBN,4,HID capture,3,0,0,0
+SKBN,5,HID capture,8,0,0,0
+SKBN,6,HID capture,1,0,0,0
+CLRS,1,native,0,0,0,0
+CLRS,2,HID capture,0,0,0,0
+CLRS,3,HID capture,0,0,0,0
+CLRS,4,HID capture,0,0,0,0
+CLRS,5,HID capture,0,0,0,0
+CLRS,6,HID capture,0,0,0,0
+SWCH,1,native,0,0,0,0
+SWCH,2,HID capture,0,0,0,0
+SWCH,3,HID capture,0,0,0,0
+SWCH,4,HID capture,0,0,0,0
+SWCH,5,HID capture,0,0,0,0
+SWCH,6,HID capture,0,0,0,0
+STCK,1,native,0,1,0,0
+STCK,2,HID capture,1,1,0,0
+STCK,3,HID capture,0,1,0,0
+STCK,4,HID capture,1,1,0,0
+STCK,5,HID capture,1,1,0,0
+STCK,6,HID capture,1,1,0,0
+HANO,1,native,0,0,0,0
+HANO,2,HID capture,0,0,0,0
+HANO,3,HID capture,0,0,0,0
+HANO,4,HID capture,0,0,0,0
+SEQN,1,native,0,0,0,0
+SEQN,2,HID capture,1,0,0,0
+SEQN,3,HID capture,1,0,0,0
+SEQN,4,HID capture,1,0,0,0
+SEQN,5,HID capture,2,0,0,0
+SEQN,6,HID capture,2,0,0,0
+MIND,1,native,1,0,0,0
+MIND,2,HID capture,1,0,0,0
+MIND,3,HID capture,1,0,0,0
+MIND,4,HID capture,1,0,0,0
+MIND,5,HID capture,1,0,0,0
+MIND,6,HID capture,1,0,0,0
+MEMO,1,native,0,0,0,0
+MEMO,2,HID capture,0,0,0,0
+MEMO,3,HID capture,0,0,0,0
+MEMO,4,HID capture,0,0,0,0
+MEMO,5,HID capture,0,0,0,0
+MEMO,6,HID capture,1,0,0,0
+REGN,1,native,0,0,0,0
+REGN,2,HID capture,2,0,0,0
+REGN,3,HID capture,2,0,0,0
+REGN,4,HID capture,4,0,0,0
+REGN,5,HID capture,3,0,0,0
+REGN,6,HID capture,4,0,0,0
+CONN,1,native,4,0,0,0
+CONN,2,HID capture,1,0,0,0
+CONN,3,HID capture,1,0,0,0
+CONN,4,HID capture,1,0,0,0
+CONN,5,HID capture,1,0,0,0
+CONN,6,HID capture,1,0,0,0
+DNOI,1,native,1,0,0,0
+DNOI,2,HID capture,1,0,0,0
+DNOI,3,HID capture,1,0,0,0
+DNOI,4,HID capture,1,0,0,0
+DNOI,5,HID capture,1,0,0,0
+DNOI,6,HID capture,1,0,0,0
+SYME,1,native,1,0,0,0
+SYME,2,HID capture,1,0,0,0
+SYME,3,HID capture,1,0,0,0
+SYME,4,HID capture,1,0,0,0
+SYME,5,HID capture,1,0,0,0
+SYME,6,HID capture,1,0,0,0
+GORI,1,native,0,0,0,0
+GORI,2,HID capture,0,0,0,0
+GORI,3,HID capture,0,0,0,0
+GORI,4,HID capture,0,0,0,0
+GORI,5,HID capture,0,0,0,0
+GORI,6,HID capture,0,0,0,0
+KEYD,1,native,1,0,0,0
+KEYD,2,HID capture,1,0,0,0
+KEYD,3,HID capture,1,0,0,0
+KEYD,4,HID capture,1,0,0,0
+KEYD,5,HID capture,1,0,0,0
+KEYD,6,HID capture,2,0,0,0
+LOGI,1,native,0,0,0,0
+LOGI,2,HID capture,0,0,0,0
+LOGI,3,HID capture,0,0,0,0
+LOGI,4,HID capture,0,0,0,0
+LOGI,5,HID capture,0,0,0,0
+LOGI,6,HID capture,0,0,0,0
+PORT,1,native,3,0,0,0
+PORT,2,HID capture,2,0,0,0
+PORT,3,HID capture,4,0,0,0
+PORT,4,HID capture,2,0,0,0
+PORT,5,HID capture,3,0,0,0
+PORT,6,HID capture,2,0,0,0
+FOGW,1,native,3,0,0,0
+FOGW,2,HID capture,3,0,0,0
+FOGW,3,HID capture,3,0,0,0
+FOGW,4,HID capture,3,0,0,0
+FOGW,5,HID capture,4,0,0,0
+FOGW,6,HID capture,4,0,0,0
+LIFE,1,native,0,0,0,0
+LIFE,2,HID capture,0,0,0,0
+LIFE,3,HID capture,0,0,0,0
+LIFE,4,HID capture,1,0,0,0
+LIFE,5,HID capture,0,0,0,0
+LIFE,6,HID capture,0,0,0,0
+VALV,1,native,1,0,0,0
+VALV,2,HID capture,0,0,0,0
+VALV,3,HID capture,0,0,0,0
+VALV,4,HID capture,1,0,0,0
+VALV,5,HID capture,1,0,0,0
+VALV,6,HID capture,1,0,0,0
+SIGN,1,native,1,0,0,0
+SIGN,2,HID capture,0,0,0,0
+SIGN,3,HID capture,1,0,0,0
+SIGN,4,HID capture,0,0,0,0
+SIGN,5,HID capture,0,0,0,0
+SIGN,6,HID capture,1,0,0,0
+CASC,1,native,1,0,0,0
+CASC,2,HID capture,1,0,0,0
+CASC,3,HID capture,1,0,0,0
+CASC,4,HID capture,1,0,0,0
+CASC,5,HID capture,1,0,0,0
+CASC,6,HID capture,1,0,0,0
+CRAF,1,native,4,0,0,0
+CRAF,2,HID capture,4,0,0,0
+CRAF,3,HID capture,4,0,0,0
+CRAF,4,HID capture,4,0,0,0
+CRAF,5,HID capture,4,0,0,0
+CRAF,6,HID capture,4,0,0,0
+ESCT,1,native,1,0,0,0
+ESCT,2,HID capture,1,0,0,0
+ESCT,3,HID capture,2,0,0,0
+ESCT,4,HID capture,1,0,0,0
+ESCT,5,HID capture,2,0,0,0
+ESCT,6,HID capture,2,0,0,0
+LS19,1,native,0,0,0,0
+LS19,2,HID capture,0,0,0,0
+LS19,3,HID capture,0,0,0,0
+LS19,4,HID capture,0,0,0,0
+LS19,5,HID capture,0,0,0,0
+LS19,6,HID capture,0,0,0,0
+LS19,7,HID capture,0,0,0,0
+LS19,8,HID capture,0,0,0,0
+FITE,1,native,0,0,0,0
+FITE,2,HID capture,2,0,0,0
+FITE,3,HID capture,2,0,0,0
+FITE,4,HID capture,1,0,0,0
+FITE,5,HID capture,2,0,0,0
+FITE,6,HID capture,3,0,0,0
+AS66,1,native,1,0,0,0
+AS66,2,HID capture,1,0,0,0
+AS66,3,HID capture,1,0,0,0
+AS66,4,HID capture,1,0,0,0
+AS66,5,HID capture,1,0,0,0
+AS66,6,HID capture,1,0,0,0
+AS66,7,HID capture,1,0,0,0
+AS66,8,HID capture,1,0,0,0
+AS66,9,HID capture,1,0,0,0
+GARE,1,native,1,0,0,0
+GARE,2,HID capture,0,0,0,0
+GARE,3,HID capture,3,0,0,0
+GARE,4,HID capture,2,0,0,0
+GARE,5,HID capture,2,0,0,0
+GARE,6,HID capture,4,0,0,0
+COLM,1,native,2,0,0,0
+COLM,2,HID capture,2,0,0,0
+COLM,3,HID capture,2,0,0,0
+COLM,4,HID capture,2,0,0,0
+COLM,5,HID capture,2,0,0,0
+COLM,6,HID capture,2,0,0,0
+GABA,1,native,0,0,0,0
+GABA,2,HID capture,1,0,0,0
+GABA,3,HID capture,0,0,0,0
+GABA,4,HID capture,1,0,0,0
+GABA,5,HID capture,1,0,0,0
+GABA,6,HID capture,1,0,0,0
+FUIT,1,native,0,0,0,0
+FUIT,2,HID capture,0,0,0,0
+FUIT,3,HID capture,1,0,0,0
+FUIT,4,HID capture,0,0,0,0
+FUIT,5,HID capture,1,0,0,0
+FUIT,6,HID capture,1,0,0,0
+ETAG,1,native,1,0,0,0
+ETAG,2,HID capture,1,0,0,0
+ETAG,3,HID capture,1,0,0,0
+ETAG,4,HID capture,2,0,0,0
+ETAG,5,HID capture,1,0,0,0
+ETAG,6,HID capture,3,0,0,0
+TICT,1,native,1,0,0,0
+TICT,2,HID capture,2,0,0,0
+TICT,3,HID capture,3,0,0,0
+TICT,4,HID capture,3,0,0,0
+TICT,5,HID capture,1,0,0,0
+TICT,6,HID capture,1,0,0,0
+GLOB,1,native,16,0,0,0
+GLOB,2,HID capture,13,0,0,0
+GLOB,3,HID capture,13,0,0,0
+GLOB,4,HID capture,13,0,0,0
+GLOB,5,HID capture,13,0,0,0
+GLOB,6,HID capture,17,0,0,0
+KATA,1,native,1,0,0,0
+KATA,2,HID capture,0,0,0,0
+KATA,3,HID capture,1,0,0,0
+KATA,4,HID capture,1,0,0,0
+KATA,5,HID capture,1,0,0,0
+KATA,6,HID capture,1,0,0,0
+HOLE,1,native,0,0,0,0
+HOLE,2,HID capture,0,0,0,0
+HOLE,3,HID capture,0,0,0,0
+HOLE,4,HID capture,1,0,0,0
+HOLE,5,HID capture,1,0,0,0
+HOLE,6,HID capture,0,0,0,0
+GRAV,1,native,0,0,0,0
+GRAV,2,HID capture,0,0,0,0
+GRAV,3,HID capture,0,0,0,0
+GRAV,4,HID capture,1,0,0,0
+GRAV,5,HID capture,0,0,0,0
+GRAV,6,HID capture,1,0,0,0
+VOIS,1,native,3,0,0,0
+VOIS,2,HID capture,4,0,0,0
+VOIS,3,HID capture,4,0,0,0
+VOIS,4,HID capture,4,0,0,0
+VOIS,5,HID capture,4,0,0,0
+VOIS,6,HID capture,4,0,0,0
+POLA,1,native,1,0,0,0
+POLA,2,HID capture,1,0,0,0
+POLA,3,HID capture,1,0,0,0
+POLA,4,HID capture,2,0,0,0
+POLA,5,HID capture,1,0,0,0
+POLA,6,HID capture,1,0,0,0
+ELAS,1,native,0,0,0,0
+ELAS,2,HID capture,0,0,0,0
+ELAS,3,HID capture,0,0,0,0
+ELAS,4,HID capture,0,0,0,0
+ELAS,5,HID capture,1,0,0,0
+ELAS,6,HID capture,9,0,0,0
+TRIA,1,native,2,0,0,1
+TRIA,2,HID capture,2,0,0,1
+TRIA,3,HID capture,2,0,0,1
+TRIA,4,HID capture,2,0,0,2
+TRIA,5,HID capture,2,0,0,1
+TRIA,6,HID capture,2,0,0,2
+SERI,1,native,3,0,0,0
+SERI,2,HID capture,3,0,0,0
+SERI,3,HID capture,4,0,0,0
+SERI,4,HID capture,2,0,0,0
+SERI,5,HID capture,3,0,0,0
+SERI,6,HID capture,3,0,0,0
+COMB,1,native,0,0,0,0
+COMB,2,HID capture,1,0,0,0
+COMB,3,HID capture,1,0,0,0
+COMB,4,HID capture,1,0,0,0
+COMB,5,HID capture,1,0,0,0
+COMB,6,HID capture,1,0,0,0
+ISOS,1,native,8,0,1,0
+ISOS,2,HID capture,8,0,1,0
+ISOS,3,HID capture,8,0,1,0
+ISOS,4,HID capture,8,0,1,0
+ISOS,5,HID capture,8,0,1,0
+ISOS,6,HID capture,8,0,1,0
+SELE,1,native,0,0,0,0
+SELE,2,HID capture,0,0,0,0
+SELE,3,HID capture,0,0,0,0
+SELE,4,HID capture,0,0,0,0
+SELE,5,HID capture,0,0,0,0
+SELE,6,HID capture,0,0,0,0
+REWI,1,native,0,0,0,0
+REWI,2,HID capture,0,0,0,0
+REWI,3,HID capture,0,0,0,0
+REWI,4,HID capture,0,0,0,0
+REWI,5,HID capture,0,0,0,0
+REWI,6,HID capture,2,0,0,0
+LKEY,1,native,1,0,0,0
+LKEY,2,HID capture,1,0,0,0
+LKEY,3,HID capture,1,0,0,0
+LKEY,4,HID capture,2,0,0,0
+LKEY,5,HID capture,1,0,0,0
+LKEY,6,HID capture,2,0,0,0
+TEQU,1,native,0,0,0,0
+TEQU,2,HID capture,1,0,0,0
+TEQU,3,HID capture,1,0,0,0
+TEQU,4,HID capture,1,0,0,0
+TEQU,5,HID capture,1,0,0,0
+TEQU,6,HID capture,1,0,0,0
+GMAP,1,native,1,0,0,0
+GMAP,2,HID capture,1,0,0,0
+GMAP,3,HID capture,2,0,0,0
+GMAP,4,HID capture,1,0,0,0
+GMAP,5,HID capture,1,0,0,0
+GMAP,6,HID capture,1,0,0,0
+CGWL,1,native,0,0,0,0
+CGWL,2,HID capture,0,0,0,0
+CGWL,3,HID capture,1,0,0,0
+CGWL,4,HID capture,0,0,0,0
+CGWL,5,HID capture,0,0,0,0
+CGWL,6,HID capture,1,0,0,0
+WEAV,1,native,3,0,0,0
+WEAV,2,HID capture,4,0,0,1
+WEAV,3,HID capture,3,0,0,0
+WEAV,4,HID capture,3,0,0,0
+WEAV,5,HID capture,3,0,0,0
+WEAV,6,HID capture,3,0,0,0
+GRIL,1,native,0,0,0,0
+GRIL,2,HID capture,0,0,0,0
+GRIL,3,HID capture,0,0,0,0
+GRIL,4,HID capture,0,0,0,0
+GRIL,5,HID capture,0,0,0,0
+GRIL,6,HID capture,0,0,0,0
+DICO,1,native,3,0,0,0
+DICO,2,HID capture,3,0,0,0
+DICO,3,HID capture,1,0,0,0
+DICO,4,HID capture,1,0,0,0
+DICO,5,HID capture,1,0,0,0
+DICO,6,HID capture,1,0,0,0
+EVAS,1,native,0,0,0,0
+EVAS,2,HID capture,0,0,0,0
+EVAS,3,HID capture,0,0,0,0
+EVAS,4,HID capture,0,0,0,0
+EVAS,5,HID capture,0,0,0,0
+EVAS,6,HID capture,0,0,0,0
+KLOT,1,native,0,0,0,0
+KLOT,2,HID capture,0,0,0,0
+KLOT,3,HID capture,0,0,0,0
+KLOT,4,HID capture,0,0,0,0
+KLOT,5,HID capture,0,0,0,0
+KLOT,6,HID capture,0,0,0,0
+UPST,1,native,0,0,0,0
+UPST,2,HID capture,1,0,0,0
+UPST,3,HID capture,1,0,0,0
+UPST,4,HID capture,1,0,0,0
+UPST,5,HID capture,1,0,0,0
+UPST,6,HID capture,2,0,0,0
+THER,1,native,1,0,0,0
+THER,2,HID capture,1,0,0,0
+THER,3,HID capture,2,0,0,0
+THER,4,HID capture,1,0,0,0
+THER,5,HID capture,2,0,0,0
+THER,6,HID capture,1,0,0,0
+ZIPP,1,native,1,0,0,0
+ZIPP,2,HID capture,1,0,0,0
+ZIPP,3,HID capture,1,0,0,0
+ZIPP,4,HID capture,1,0,0,0
+ZIPP,5,HID capture,1,0,0,0
+ZIPP,6,HID capture,2,0,0,0
+AMZE,1,native,1,0,0,0
+AMZE,2,HID capture,3,0,0,0
+AMZE,3,HID capture,3,0,0,0
+AMZE,4,HID capture,3,0,0,0
+AMZE,5,HID capture,3,0,0,0
+AMZE,6,HID capture,3,0,0,0
+PIPE,1,native,1,0,0,0
+PIPE,2,HID capture,1,0,0,0
+PIPE,3,HID capture,3,0,0,0
+PIPE,4,HID capture,3,0,0,0
+PIPE,5,HID capture,5,0,0,0
+PIPE,6,HID capture,3,0,0,0
+GIGO,1,native,0,0,0,0
+GIGO,2,HID capture,0,0,0,0
+GIGO,3,HID capture,0,0,0,0
+GIGO,4,HID capture,0,0,0,0
+GIGO,5,HID capture,0,0,0,0
+GIGO,6,HID capture,0,0,0,0
+CATL,1,native,1,0,0,0
+CATL,2,HID capture,1,0,0,0
+CATL,3,HID capture,1,0,0,0
+CATL,4,HID capture,1,0,0,0
+CATL,5,HID capture,1,0,0,0
+CATL,6,HID capture,1,0,0,0
+PRTL,1,native,0,0,0,0
+PRTL,2,HID capture,0,0,0,0
+PRTL,3,HID capture,0,0,0,0
+PRTL,4,HID capture,0,0,0,0
+PRTL,5,HID capture,0,0,0,0
+PRTL,6,HID capture,1,0,0,0
+MOTO,1,native,1,0,0,0
+MOTO,2,HID capture,1,0,0,0
+MOTO,3,HID capture,1,0,0,0
+MOTO,4,HID capture,1,0,0,0
+MOTO,5,HID capture,1,0,0,0
+MOTO,6,HID capture,1,0,0,0
+ONDE,1,native,1,0,0,0
+ONDE,2,HID capture,1,0,0,0
+ONDE,3,HID capture,1,0,0,0
+ONDE,4,HID capture,1,0,0,0
+ONDE,5,HID capture,1,0,0,0
+ONDE,6,HID capture,1,0,0,0
+SNAR,1,native,0,0,0,0
+SNAR,2,HID capture,0,0,0,0
+SNAR,3,HID capture,0,0,0,0
+SNAR,4,HID capture,0,0,0,0
+SNAR,5,HID capture,0,0,0,0
+SNAR,6,HID capture,0,0,0,0
+TRCP,1,native,1,0,0,0
+TRCP,2,HID capture,1,0,0,0
+TRCP,3,HID capture,1,1,0,0
+TRCP,4,HID capture,1,0,0,0
+TRCP,5,HID capture,1,0,0,0
+TRCP,6,HID capture,1,1,0,0
+SPOR,1,native,2,0,0,0
+SPOR,2,HID capture,2,0,0,0
+SPOR,3,HID capture,2,0,0,0
+SPOR,4,HID capture,2,0,0,0
+SPOR,5,HID capture,2,0,0,0
+SPOR,6,HID capture,2,0,0,0
+CWSE,1,native,2,0,0,0
+CWSE,2,HID capture,2,0,0,0
+CWSE,3,HID capture,2,0,0,0
+CWSE,4,HID capture,2,0,0,0
+CWSE,5,HID capture,2,0,0,0
+CWSE,6,HID capture,2,0,0,0
+CAVA,1,native,2,0,0,0
+CAVA,2,HID capture,2,0,0,0
+CAVA,3,HID capture,2,0,0,0
+CAVA,4,HID capture,2,0,0,0
+CAVA,5,HID capture,4,0,0,0
+CAVA,6,HID capture,3,0,0,0
+SMLP,1,native,0,0,0,0
+SMLP,2,HID capture,0,0,0,0
+SMLP,3,HID capture,0,0,0,0
+SMLP,4,HID capture,1,0,0,0
+SMLP,5,HID capture,1,0,0,0
+SMLP,6,HID capture,1,0,0,0
+DAME,1,native,3,0,0,1
+DAME,2,HID capture,3,0,0,2
+DAME,3,HID capture,3,0,0,2
+DAME,4,HID capture,5,0,0,1
+DAME,5,HID capture,4,0,0,1
+DAME,6,HID capture,5,0,0,1
+HPDL,1,native,0,0,0,0
+HPDL,2,HID capture,2,0,0,0
+HPDL,3,HID capture,2,0,0,0
+HPDL,4,HID capture,2,0,0,0
+HPDL,5,HID capture,2,0,0,0
+HPDL,6,HID capture,3,0,0,0
+CATR,1,native,3,0,0,0
+CATR,2,HID capture,4,0,0,0
+CATR,3,HID capture,4,0,0,0
+CATR,4,HID capture,6,0,0,0
+CATR,5,HID capture,7,0,0,0
+CATR,6,HID capture,5,0,0,0
+RECR,1,native,2,0,0,0
+RECR,2,HID capture,2,0,0,0
+RECR,3,HID capture,4,0,0,0
+RECR,4,HID capture,4,0,0,0
+RECR,5,HID capture,4,0,0,0
+RECR,6,HID capture,6,0,0,0
+RSWP,1,native,3,0,0,0
+RSWP,2,HID capture,3,0,0,0
+RSWP,3,HID capture,3,0,0,0
+RSWP,4,HID capture,3,0,0,0
+RSWP,5,HID capture,4,0,0,0
+RSWP,6,HID capture,4,0,0,0
+SS01,1,native,0,0,0,0
+SS01,2,HID capture,0,0,0,0
+SS01,3,HID capture,0,0,0,0
+SS01,4,HID capture,0,0,0,0
+SS01,5,HID capture,0,0,0,0
+SS01,6,HID capture,0,0,0,0
+SS01,7,HID capture,0,0,0,0
+SS01,8,HID capture,0,0,0,0
+SS02,1,native,0,0,0,0
+SS02,2,HID capture,0,0,0,0
+SS02,3,HID capture,0,0,0,0
+SS02,4,HID capture,1,0,0,0
+SS02,5,HID capture,1,0,0,0
+SS02,6,HID capture,0,0,0,0
+SS02,7,HID capture,1,0,0,0
+SS02,8,HID capture,2,0,0,0
+SS03,1,native,0,0,0,0
+SS03,2,HID capture,0,0,0,0
+SS03,3,HID capture,1,0,0,0
+SS03,4,HID capture,0,0,0,0
+SS03,5,HID capture,0,0,0,0
+SS03,6,HID capture,1,0,0,0
+SS03,7,HID capture,0,0,0,0
+SS03,8,HID capture,0,0,0,0
+SS04,1,native,0,0,0,0
+SS04,2,HID capture,1,0,0,0
+SS04,3,HID capture,1,0,0,0
+SS04,4,HID capture,0,0,0,0
+SS04,5,HID capture,0,0,0,0
+SS04,6,HID capture,0,0,0,0
+SS04,7,HID capture,0,0,0,0
+SS04,8,HID capture,0,0,0,0
+SS05,1,native,0,0,0,0
+SS05,2,HID capture,0,0,0,0
+SS05,3,HID capture,0,0,0,0
+SS05,4,HID capture,0,0,0,0
+SS05,5,HID capture,0,0,0,0
+SS05,6,HID capture,0,0,0,0
+SS05,7,HID capture,0,0,0,0
+SS05,8,HID capture,0,0,0,0
+SS06,1,native,0,0,0,0
+SS06,2,HID capture,0,0,0,0
+SS06,3,HID capture,0,0,0,0
+SS06,4,HID capture,0,0,0,0
+SS06,5,HID capture,0,0,0,0
+SS06,6,HID capture,0,0,0,0
+SS06,7,HID capture,0,0,0,0
+SS06,8,HID capture,0,0,0,0
+SS07,1,native,0,0,0,0
+SS07,2,HID capture,1,0,0,0
+SS07,3,HID capture,0,0,0,0
+SS07,4,HID capture,1,0,0,0
+SS07,5,HID capture,0,0,0,0
+SS07,6,HID capture,0,0,0,0
+SS07,7,HID capture,0,0,0,0
+SS07,8,HID capture,1,0,0,0
+SS08,1,native,0,0,0,0
+SS08,2,HID capture,0,0,0,0
+SS08,3,HID capture,0,0,0,0
+SS08,4,HID capture,0,0,0,0
+SS08,5,HID capture,0,0,0,0
+SS08,6,HID capture,0,0,0,0
+SS08,7,HID capture,0,0,0,0
+SS08,8,HID capture,2,0,0,0
+SS09,1,native,0,0,0,0
+SS09,2,HID capture,0,0,0,0
+SS09,3,HID capture,1,0,0,0
+SS09,4,HID capture,1,0,0,0
+SS09,5,HID capture,0,0,0,0
+SS09,6,HID capture,0,0,0,0
+SS09,7,HID capture,0,0,0,0
+SS09,8,HID capture,1,0,0,0
+SS10,1,native,0,0,0,0
+SS10,2,HID capture,0,0,0,0
+SS10,3,HID capture,0,0,0,0
+SS10,4,HID capture,0,0,0,0
+SS10,5,HID capture,0,0,0,0
+SS10,6,HID capture,0,0,0,0
+SS10,7,HID capture,0,0,0,0
+SS10,8,HID capture,0,0,0,0
+SS11,1,native,0,0,0,0
+SS11,2,HID capture,1,0,0,0
+SS11,3,HID capture,0,0,0,0
+SS11,4,HID capture,1,0,0,0
+SS11,5,HID capture,0,0,0,0
+SS11,6,HID capture,0,0,0,0
+SS11,7,HID capture,0,0,0,0
+SS11,8,HID capture,0,0,0,0
+SS12,1,native,0,0,0,0
+SS12,2,HID capture,0,0,0,0
+SS12,3,HID capture,0,0,0,0
+SS12,4,HID capture,0,0,0,0
+SS12,5,HID capture,1,0,0,0
+SS12,6,HID capture,0,0,0,0
+SS12,7,HID capture,0,0,0,0
+SS12,8,HID capture,0,0,0,0
+SS13,1,native,0,0,0,0
+SS13,2,HID capture,0,0,0,0
+SS13,3,HID capture,0,0,0,0
+SS13,4,HID capture,0,0,0,0
+SS13,5,HID capture,0,0,0,0
+SS13,6,HID capture,0,0,0,0
+SS13,7,HID capture,1,0,0,0
+SS13,8,HID capture,0,0,0,0
+SS14,1,native,0,0,0,0
+SS14,2,HID capture,0,0,0,0
+SS14,3,HID capture,0,0,0,0
+SS14,4,HID capture,0,0,0,0
+SS14,5,HID capture,0,0,0,0
+SS14,6,HID capture,1,0,0,0
+SS14,7,HID capture,1,0,0,0
+SS14,8,HID capture,0,0,0,0
+SS15,1,native,0,0,0,0
+SS15,2,HID capture,0,0,0,0
+SS15,3,HID capture,0,0,0,0
+SS15,4,HID capture,1,0,0,0
+SS15,5,HID capture,0,0,0,0
+SS15,6,HID capture,0,0,0,0
+SS15,7,HID capture,0,0,0,0
+SS15,8,HID capture,0,0,0,0
+SS16,1,native,1,0,0,0
+SS16,2,HID capture,0,0,0,0
+SS16,3,HID capture,0,0,0,0
+SS16,4,HID capture,0,0,0,0
+SS16,5,HID capture,1,0,0,0
+SS16,6,HID capture,0,0,0,0
+SS16,7,HID capture,1,0,0,0
+SS16,8,HID capture,0,0,0,0
+SS17,1,native,0,0,0,0
+SS17,2,HID capture,1,0,0,0
+SS17,3,HID capture,1,0,0,0
+SS17,4,HID capture,0,0,0,0
+SS17,5,HID capture,0,0,0,0
+SS17,6,HID capture,0,0,0,0
+SS17,7,HID capture,0,0,0,0
+SS17,8,HID capture,0,0,0,0
+SS18,1,native,0,0,0,0
+SS18,2,HID capture,0,0,0,0
+SS18,3,HID capture,0,0,0,0
+SS18,4,HID capture,0,0,0,0
+SS18,5,HID capture,0,0,0,0
+SS18,6,HID capture,0,0,0,0
+SS18,7,HID capture,0,0,0,0
+SS18,8,HID capture,0,0,0,0
+SS19,1,native,0,0,0,0
+SS19,2,HID capture,1,0,0,0
+SS19,3,HID capture,0,0,0,0
+SS19,4,HID capture,0,0,0,0
+SS19,5,HID capture,0,0,0,0
+SS19,6,HID capture,0,0,0,0
+SS19,7,HID capture,0,0,0,0
+SS19,8,HID capture,0,0,0,0
+SS20,1,native,1,0,0,0
+SS20,2,HID capture,0,0,0,0
+SS20,3,HID capture,1,0,0,0
+SS20,4,HID capture,0,0,0,0
+SS20,5,HID capture,0,0,0,0
+SS20,6,HID capture,0,0,0,0
+SS20,7,HID capture,0,0,0,0
+SS20,8,HID capture,0,0,0,0
+SS21,1,native,1,0,0,0
+SS21,2,HID capture,0,0,0,0
+SS21,3,HID capture,1,0,0,0
+SS21,4,HID capture,2,0,0,0
+SS21,5,HID capture,0,0,0,0
+SS21,6,HID capture,0,0,0,0
+SS21,7,HID capture,0,0,0,0
+SS21,8,HID capture,1,0,0,0
+SS22,1,native,1,0,0,0
+SS22,2,HID capture,0,0,0,0
+SS22,3,HID capture,0,0,0,0
+SS22,4,HID capture,0,0,0,0
+SS22,5,HID capture,0,0,0,0
+SS22,6,HID capture,0,0,0,0
+SS22,7,HID capture,0,0,0,0
+SS22,8,HID capture,0,0,0,0
+SS23,1,native,1,0,0,0
+SS23,2,HID capture,0,0,0,0
+SS23,3,HID capture,0,0,0,0
+SS23,4,HID capture,1,0,0,0
+SS23,5,HID capture,0,0,0,0
+SS23,6,HID capture,0,0,0,0
+SS23,7,HID capture,0,0,0,0
+SS23,8,HID capture,0,0,0,0
+SS24,1,native,2,0,0,0
+SS24,2,HID capture,1,0,0,0
+SS24,3,HID capture,1,0,0,0
+SS24,4,HID capture,1,0,0,0
+SS24,5,HID capture,1,0,0,0
+SS24,6,HID capture,0,0,0,0
+SS24,7,HID capture,0,0,0,0
+SS24,8,HID capture,0,0,0,0
+SS25,1,native,2,0,0,0
+SS25,2,HID capture,1,0,0,0
+SS25,3,HID capture,1,0,0,0
+SS25,4,HID capture,1,0,0,0
+SS25,5,HID capture,0,0,0,0
+SS25,6,HID capture,1,0,0,0
+SS25,7,HID capture,0,0,0,0
+SS25,8,HID capture,0,0,0,0
+HDDM,1,native,5,0,0,0
+HDDM,2,public selection,7,0,0,0
+HDDM,3,public selection,8,0,0,0
+HDDM,4,public selection,9,0,0,0
+HDDM,5,public selection,5,0,0,0
+HDDM,6,public selection,6,0,0,0
+HDDM,7,public selection,7,0,0,0
+HDDM,8,public selection,9,0,0,0
+DIM6,1,native,6,0,0,0
+DIM6,2,HID capture,6,0,0,0
+DIM6,3,HID capture,4,0,0,0
+DIM6,4,HID capture,9,0,0,0
+DIM6,5,HID capture,4,0,0,0
+DIM6,6,HID capture,8,0,0,0
+DIM6,7,HID capture,8,0,0,0
+DIM6,8,HID capture,7,0,0,0
+DIM5,1,native,6,0,0,0
+DIM5,2,HID capture,9,0,0,0
+DIM5,3,HID capture,7,0,0,0
+DIM5,4,HID capture,6,0,0,0
+DIM5,5,HID capture,8,0,0,0
+DIM5,6,HID capture,7,0,0,0
+DIM4,1,native,2,0,0,0
+DIM4,2,HID capture,3,0,0,0
+DIM4,3,HID capture,2,0,0,0
+DIM4,4,HID capture,2,0,0,0
+DIM4,5,HID capture,2,0,0,0
+DIM4,6,HID capture,2,0,0,0
+DIM3,1,native,1,0,0,0
+DIM3,2,HID capture,1,0,0,0
+DIM3,3,HID capture,2,0,0,0
+DIM3,4,HID capture,3,0,0,0
+DIM3,5,HID capture,2,0,0,0
+DIM3,6,HID capture,3,0,0,0
+DIM3,7,HID capture,3,0,0,0
+DIM3,8,HID capture,3,0,0,0
+DIM2,1,native,1,0,0,0
+DIM2,2,HID capture,1,0,0,0
+DIM2,3,HID capture,2,0,0,0
+DIM2,4,HID capture,2,0,0,0
+DIM2,5,HID capture,2,0,0,0
+DIM2,6,HID capture,2,0,0,0
+DIM2,7,HID capture,2,0,0,0
+DIM2,8,HID capture,2,0,0,0
+DIMS,1,native,1,0,0,0
+DIMS,2,HID capture,2,0,0,0
+DIMS,3,HID capture,2,0,0,0
+DIMS,4,HID capture,3,0,0,0
+DIMS,5,HID capture,1,0,0,0
+DIMS,6,HID capture,3,0,0,0
+DIMS,7,HID capture,3,0,0,0
+DIMS,8,HID capture,4,0,0,0
+DIMS,9,HID capture,3,0,0,0
+HDL3,1,native,0,0,0,0
+HDL3,2,HID capture,0,0,0,0
+HDL3,3,HID capture,1,0,0,0
+HDL3,4,HID capture,1,0,0,0
+HDL3,5,HID capture,0,0,0,0
+HDL3,6,HID capture,1,0,0,0
+HDL3,7,HID capture,1,0,0,0
+HDL3,8,HID capture,1,0,0,0
+HDL2,1,native,0,0,0,0
+HDL2,2,HID capture,0,0,0,0
+HDL2,3,HID capture,2,0,0,0
+HDL2,4,HID capture,0,0,0,0
+HDL2,5,HID capture,1,0,0,0
+HDL2,6,HID capture,2,0,0,0
+HDL2,7,HID capture,0,0,0,0
+HDL2,8,HID capture,2,0,0,0
+HDLE,1,native,0,0,0,0
+HDLE,2,HID capture,0,0,0,0
+HDLE,3,HID capture,0,0,0,0
+HDLE,4,HID capture,0,0,0,0
+HDLE,5,HID capture,0,0,0,0
+HDLE,6,HID capture,1,0,0,0
+HDLE,7,HID capture,1,0,0,0
+HDLE,8,HID capture,1,0,0,0
+RLAI,1,native,4,0,0,0
+RLAI,2,HID capture,4,0,0,0
+RLAI,3,HID capture,4,0,0,0
+RLAI,4,HID capture,5,0,0,0
+RLAI,5,HID capture,4,0,0,0
+RLAI,6,HID capture,5,0,0,0
+RSRV,1,native,7,0,0,0
+RSRV,2,HID capture,6,0,0,0
+RSRV,3,HID capture,7,0,0,0
+RSRV,4,HID capture,7,0,0,0
+RSRV,5,HID capture,7,0,0,0
+RSRV,6,HID capture,7,0,0,0
+PRSM,1,native,1,0,0,0
+PRSM,2,HID capture,0,0,0,0
+PRSM,3,HID capture,0,0,0,0
+PRSM,4,HID capture,0,0,0,0
+PRSM,5,HID capture,0,0,0,0
+PRSM,6,HID capture,0,0,0,0
