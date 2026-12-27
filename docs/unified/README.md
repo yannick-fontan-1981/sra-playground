@@ -6871,3 +6871,15 @@ Sur 88 univers hors professeurs, 17 nouvelles réussites face à l’historique 
 Les [35 dossiers](evidence/U162p-depth.csv) couvrent les 238 niveaux des premiers parcours, avec 19 descriptions de raisonnement disponibles. Les 35 réussites sont toujours présentes au panel. Le contrôle de dix transformations par univers rassemble U158f, U160n et U162c, soit 350 parcours complets sur 350 et 2 380 niveaux. Il s’agit de contrôles par vagues. Les expériences complémentaires n’ont pas le même dénominateur d’un modèle à l’autre.
 
 Les [six comparaisons](evidence/U162p-transfer.json) et [l’inventaire](evidence/U162p-inventory.csv) sont recalculables à partir des archives [témoins](evidence/U162p-replica.json.gz) et [récepteur](evidence/U162p-results.json.gz). Pour reproduire les contrôles de profondeur, exécuter `node scripts/unified/graduate-depth.mjs U162p U146s,U149a,U156b,U157b,U160k,U161j,U162b U158f,U160n,U162c U156d,U156e,U157d,U160m,U162d`.
+
+### U163–U164 — Passage coudé et relais de manipulation
+
+Pendant les essais U163 sur les identités répétées et les objets réfléchis, une limite de la recherche est apparue sur les transports exigeant plusieurs passages. Déposer tout le matériel avant de franchir le premier seuil peut faire dépasser le budget. Un acteur peut attendre de l’autre côté, orienté pour reprendre la manutention, pendant que l’autre revient chercher le dernier groupe.
+
+L’analyse hors ligne de SS10 a testé cette hypothèse avec une recherche inverse exhaustive restreinte à une configuration de cinq supports. Elle a fourni un trajet de 152 actions vérifié depuis le préfixe natif, après plus d’un milliard d’états examinés. Cette borne porte sur cette hypothèse et ne donne aucune information au pilote. Une autre épreuve a écarté l’idée de tirer une file entière de charges au contact.
+
+Le moteur cherche les supports communs aux accès vers plusieurs buts éloignés. Sous les hypothèses de poussée et de traction, un virage peut nécessiter deux positions de manœuvre hors du trajet. L’agent propose un état de relais, en vérifie la suite dans une zone réduite, cherche ses causes possibles en sens inverse, les raccorde aux effets atteints depuis l’état présent, puis simule à nouveau chaque commande dans le sens direct. La recherche est bornée et peut rater un relais viable. Elle se retire si des mécanismes non couverts rendent la reconstruction inverse douteuse.
+
+Les tests croisent les antécédents de deux opérateurs avec la relation directe sur un petit terrain, vérifient les conditions de refus et résolvent une disposition synthétique de charges décalées dans deux orientations. Sur la version de développement, SS10 atteint 8/8 en 624 gestes, dont 159 sur le dernier niveau. Les 88 premiers gestes de ce niveau rejoignent le relais. Les 71 suivants aboutissent au crédit. Ce calcul conserve la limite native de 160 gestes. La vérification indépendante sur une tête figée ainsi que l’inscription dans la distillation suivent séparément.
+
+Les 1 400 tests, la continuité et le typage sont validés.
