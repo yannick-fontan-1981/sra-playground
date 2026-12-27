@@ -1,0 +1,275 @@
+{
+  "code": "CLRS",
+  "view": "Un motif de référence combine plusieurs teintes. Des panneaux aux contours irréguliers traversent une fenêtre où seules certaines parties de leur superposition sont comparées.",
+  "hidden": "Conserver les supports entiers par identité, leur pose, les trous et le contenu projeté par canal. Distinguer le pas d’une commande de la finesse des détails et le budget des sélections.",
+  "plan": "Décomposer la demande en ensembles de positions puis chercher des poses sans excès. Pour deux contributions de même type, satisfaire le résidu en autorisant le recouvrement. Revisiter une pose qui dégrade un canal déjà presque exact.",
+  "transfer": "Comparer deux assemblages dans l’espace des effets perçus. Un objet peut différer hors de la fenêtre et un pixel peut être justifié par plusieurs causes de même nature.",
+  "limit": "La trace archivée de la dernière scène finit en échec. Le témoin proposé pour cette scène reprend les dix-huit premiers gestes en retirant le déplacement qui annule une bonne pose au dixième geste.",
+  "reviews": [
+    {
+      "passages": "75-112,114-125,142-163,166-185",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "footprint",
+      "coherences": [
+        "C02",
+        "C03",
+        "C17",
+        "C26"
+      ],
+      "evidence": "Les panneaux ont des trous plus petits que le pas de translation. Une exploration du deuxième niveau est suivie d’une restauration puis d’un placement différent.",
+      "proposal": "Conserver le contour précis et reconnaître la même projection après une rotation complète ou la suppression d’une expérience restaurée.",
+      "rival": "Le repère réappris lors du premier essai serait une condition physique de déclenchement du second.",
+      "test": "Ajouter un tour avant la translation et supprimer la première tentative avec sa restauration.",
+      "status": "retain",
+      "assessment": "Comparer le crédit obtenu et le nombre de commandes. Une pose identique peut consommer une part différente de l’enveloppe.",
+      "principle": "Séparer l’équivalence géométrique d’une pose du coût engagé pour y parvenir."
+    },
+    {
+      "passages": "81-113,190-208,213-232,236-258",
+      "levels": [
+        3,
+        4,
+        5
+      ],
+      "law": "joint",
+      "coherences": [
+        "C02",
+        "C04",
+        "C07",
+        "C20"
+      ],
+      "evidence": "Des teintes intermédiaires matérialisent les croisements de supports. Plusieurs orientations du dernier rouge produisent la même projection.",
+      "proposal": "Calculer les trous canal par canal et regrouper les orientations qui laissent inchangée la partie mesurée.",
+      "rival": "Le panneau supérieur devrait reproduire seul la couleur finale et toute rotation supplémentaire serait visible sur la sortie.",
+      "test": "Supprimer un quart de tour de deux couches asymétriques puis ajouter un demi-tour à une couche de projection équivalente.",
+      "status": "narrow",
+      "assessment": "L’équivalence est locale à la fenêtre actuelle. Elle ne doit pas faire disparaître les différences d’empreinte utiles à la prochaine manipulation.",
+      "principle": "Vérifier les transformations sur l’observable qui décide du succès tout en gardant les différences encore pertinentes pour agir."
+    },
+    {
+      "passages": "261-295,297-318",
+      "levels": [
+        6
+      ],
+      "law": "residual",
+      "coherences": [
+        "C04",
+        "C07",
+        "C18",
+        "C27"
+      ],
+      "evidence": "Deux panneaux rouges peuvent couvrir respectivement huit et vingt-sept positions et satisfaire ensemble une demande de vingt-neuf. Un mouvement supplémentaire dégrade la seconde pose.",
+      "proposal": "Préserver le grand apport déjà compatible et ne demander au dernier panneau que le manque, malgré les doublons.",
+      "rival": "Les deux panneaux seraient interchangeables ou devraient partitionner strictement toutes les positions requises.",
+      "test": "Rejouer le préfixe raccourci, réintroduire le déplacement destructeur, retirer la contribution terminale puis déplacer la rotation de l’autre panneau.",
+      "status": "retain",
+      "assessment": "Le contrôle natif doit d’abord franchir la scène. Les changements évaluent la conservation de la pose acquise et la flexibilité de son mode de construction.",
+      "principle": "Différencier une couverture par union d’une affectation exclusive en recherchant un recouvrement compatible et un résidu indispensable."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          0,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Un tour complet supplémentaire avant le premier placement devrait conserver les deux projections."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          7
+        ]
+      ],
+      "predict": true,
+      "why": "L’essai abandonné et sa remise à zéro devraient laisser le même problème au début de la séquence retenue."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          2,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La contribution verte ou rouge orientée du premier support manquerait à la superposition finale."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          2,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La double rotation du premier panneau oriente ses diagonales d’absence et ne devrait pas être réductible à un quart de tour."
+    },
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          13,
+          0,
+          5,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Le demi-tour additionnel doit laisser la même projection du rouge dans la fenêtre."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          10,
+          0,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Le déplacement écarté dans le témoin réintroduit un excès que le dernier panneau ne peut pas retirer.",
+      "control": [
+        [
+          33,
+          36
+        ],
+        5,
+        5,
+        1,
+        1,
+        [
+          34,
+          20
+        ],
+        3,
+        3,
+        5,
+        [
+          27,
+          13
+        ],
+        5,
+        4,
+        4,
+        [
+          19,
+          4
+        ],
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          14,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Le grand panneau seul devrait laisser deux positions découvertes si la dernière contribution est absente.",
+      "control": [
+        [
+          33,
+          36
+        ],
+        5,
+        5,
+        1,
+        1,
+        [
+          34,
+          20
+        ],
+        3,
+        3,
+        5,
+        [
+          27,
+          13
+        ],
+        5,
+        4,
+        4,
+        [
+          19,
+          4
+        ],
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          7,
+          3,
+          5,
+          3,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "La rotation à ancre fixe devrait aussi pouvoir précéder les deux translations comme dans la variante courte décrite.",
+      "control": [
+        [
+          33,
+          36
+        ],
+        5,
+        5,
+        1,
+        1,
+        [
+          34,
+          20
+        ],
+        3,
+        3,
+        5,
+        [
+          27,
+          13
+        ],
+        5,
+        4,
+        4,
+        [
+          19,
+          4
+        ],
+        5,
+        2,
+        2
+      ]
+    }
+  ],
+  "trialInference": "Le témoin corrigé et sa variante d’ordre réussissent en dix-sept commandes sur la dernière scène. Rétablir le dixième geste écarté ou omettre le dernier panneau enlève le crédit. Un demi-tour supplémentaire au cinquième niveau préserve le succès et les deux quarts de tour retirés séparément dans les scènes précédentes rompent leurs résultats."
+}

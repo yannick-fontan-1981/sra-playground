@@ -1,0 +1,193 @@
+{
+  "code": "GRIL",
+  "view": "Des silhouettes colorées passent sous une trame et peuvent se masquer entre elles. Un catalogue par couleur propose plusieurs motifs que les vues initiales ne départagent pas toujours.",
+  "hidden": "Conserver les poses relatives, l’ordre des couches, les pixels dont la présence ou l’absence est établie et l’ensemble des hypothèses compatibles avec toutes les vues acquises pour chaque identité.",
+  "plan": "Chercher une translation peu coûteuse qui découvre une différence entre deux candidats. Reporter chaque mesure dans le repère du porteur. Réviser une réponse avant le verdict global si une nouvelle vue la contredit.",
+  "transfer": "Un retour à une ancienne pose peut enrichir la connaissance sans rien changer à la situation physique. Mesurer séparément la nécessité d’une action pour agir et pour savoir quelle action choisir.",
+  "limit": "La saisie de réponses déjà connues teste les conditions de validation de l’environnement. Elle ne démontre aucune reconnaissance visuelle ni la pertinence d’une stratégie de découverte autonome.",
+  "reviews": [
+    {
+      "passages": "39-65,124-154,205-239,265-304",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C02",
+        "C13",
+        "C22",
+        "C24"
+      ],
+      "evidence": "Plusieurs silhouettes compatibles apparaissent sous le même écran. Dans la deuxième scène deux sélections portent sur le même rang de catalogue.",
+      "proposal": "Distinguer l’action qui révèle un détail de celle qui fournit la réponse. Une valeur identique peut être requise indépendamment pour plusieurs porteurs.",
+      "rival": "Les déplacements débloqueraient physiquement chaque proposition, ou une même réponse vaudrait pour deux couleurs.",
+      "test": "Déclarer les réponses connues sans déplacer les silhouettes puis retirer le changement de couleur entre deux réponses identiques.",
+      "status": "retain",
+      "assessment": "Le crédit direct n’autorise pas à prendre un pixel masqué pour une absence. Il isole seulement le rôle informatif du déplacement.",
+      "principle": "Tester si une sonde est une précondition de l’environnement ou une condition d’identification pour un décideur incertain."
+    },
+    {
+      "passages": "156-186,325-380,410-461,495-524,566-597",
+      "levels": [
+        3,
+        4,
+        5
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C13",
+        "C14",
+        "C19"
+      ],
+      "evidence": "Les réponses sont modifiables avant le dernier choix. Certaines couleurs proches masquent des pixels différents selon la profondeur.",
+      "proposal": "Calculer séparément les candidats encore compatibles et tenir un registre de réponses révisables avant le contrôle collectif.",
+      "rival": "Un mauvais premier choix verrouillerait une couleur ou le dernier catalogue visible suffirait à résoudre la scène.",
+      "test": "Intercaler un mauvais choix immédiatement corrigé, conserver une erreur isolée puis permuter deux déclarations complètes.",
+      "status": "retain",
+      "assessment": "Un verdict collectif négatif ne désigne pas la mauvaise couleur. Revenir aux preuves locales avant de changer plusieurs propositions.",
+      "principle": "Traiter un verdict global comme une contrainte sur une combinaison et isoler les engagements révisables par substitution locale."
+    },
+    {
+      "passages": "57-66,174-186,605-639,658-686,727-742",
+      "levels": [
+        6
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C11",
+        "C13",
+        "C17",
+        "C22"
+      ],
+      "evidence": "Un aller-retour révèle des détails à gauche, puis restitue le même champ avant l’exploration à droite. Plusieurs alternatives ont pourtant déjà été éliminées.",
+      "proposal": "Un retour physique, y compris par reprise, doit préserver les preuves qui restent valides dans le même repère.",
+      "rival": "La vue actuelle suffirait toujours à reconstruire les observations, ou le passage par la gauche serait requis pour autoriser la réponse.",
+      "test": "Supprimer l’aller-retour en conservant les réponses puis essayer une réinitialisation suivie de leur saisie directe.",
+      "status": "narrow",
+      "assessment": "Le crédit peut persister avec moins d’observations. Pour qualifier la stratégie il faudra mesurer les ambiguïtés restantes avant de répondre.",
+      "principle": "Comparer les connaissances compatibles avant et après un cycle physiquement neutre pour décider si sa répétition a encore une valeur informative."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Les réponses connues restent exécutables si l’on retire les deux translations d’observation."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          6,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans changement de catalogue le même rang est saisi deux fois pour une seule couleur."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          7,
+          0,
+          [
+            9,
+            54
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Une première proposition fausse peut être remplacée avant la conclusion collective."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          7,
+          1,
+          [
+            8,
+            54
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Une seule réponse modifiée doit empêcher la validation des trois catalogues réunis."
+    },
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          10,
+          4,
+          [
+            36,
+            4
+          ],
+          [
+            8,
+            54
+          ],
+          [
+            26,
+            4
+          ],
+          [
+            32,
+            54
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Deux propositions correctement liées à leurs sélecteurs devraient pouvoir changer d’ordre."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          10,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "L’aller-retour est une source de preuve, sa suppression ne devrait pas bloquer la déclaration mémorisée."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          10,
+          7,
+          7,
+          [
+            11,
+            4
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Une remise à zéro locale suivie de la sélection du premier catalogue laisse les mêmes réponses connues valables."
+    }
+  ],
+  "trialInference": "Le registre accepte une réponse corrigée et des déclarations permutées, mais une seule réponse erronée fait perdre le crédit. La suppression de l’aller-retour et la restauration avant saisie des réponses connues fonctionnent en dernière scène. Cela confirme la distinction entre prérequis d’information et prérequis d’exécution, sans rendre la sonde inutile à un agent ignorant."
+}

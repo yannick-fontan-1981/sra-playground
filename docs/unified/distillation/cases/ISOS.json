@@ -1,0 +1,261 @@
+{
+  "code": "ISOS",
+  "view": "Une miniature de volume coloré est présentée auprès d’un treillis. Un même point peut viser une base libre puis une face pleine dont la couleur donne une direction d’extension.",
+  "hidden": "Conserver des positions volumétriques et leurs projections, la face actuellement visible à chaque prise et les états concurrents que l’occlusion empêche encore de départager.",
+  "plan": "Expliquer le contour par plusieurs constructions possibles puis choisir une amorce qui laisse la place aux sommets. Vérifier à chaque ajout que la face qui doit fournir le suivant reste disponible.",
+  "transfer": "Une structure provisoire peut être indispensable comme support de fabrication même si un objet plus proche masque toute sa contribution à l’image finale.",
+  "limit": "Une translation admissible dans l’image ne garantit pas une amorce disponible. Un objet qui ne modifie plus l’image ne peut pas être déclaré absent sur cette seule base.",
+  "reviews": [
+    {
+      "passages": "60-65,112-138,184-188,212-246",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C02",
+        "C03",
+        "C20",
+        "C24"
+      ],
+      "evidence": "Le premier point est cliqué deux fois pour empiler. Une extension latérale peut ensuite partir de la même base. L’image demandée ne fixe pas de position absolue visible.",
+      "proposal": "Comparer la forme à translation près et distinguer le rôle d’un point vide de celui du même point après création d’un support.",
+      "rival": "La miniature imposerait une origine unique ou le deuxième clic sur l’amorce serait redondant.",
+      "test": "Reprojeter toute la première construction d’un pas latéral puis omettre la seconde action au même endroit.",
+      "status": "retain",
+      "assessment": "Le test déplace l’ensemble du repère. Un résultat négatif peut venir d’une limite spatiale et demande un autre ancrage.",
+      "principle": "Tester une équivalence de forme par déplacement cohérent du plan entier et vérifier séparément l’admissibilité de sa première action."
+    },
+    {
+      "passages": "94-105,132-142,249-265,269-285",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "independent",
+      "coherences": [
+        "C05",
+        "C06",
+        "C15",
+        "C26"
+      ],
+      "evidence": "Deux branches partagent un fournisseur. Le point désignant un côté peut ensuite devenir le dessus d’un nouveau porteur.",
+      "proposal": "Autoriser la permutation des constructions lorsque les deux points de reprise restent visibles après le changement d’ordre.",
+      "rival": "Toute branche verticale imposerait de commencer par le sommet pour que les côtés restent accessibles.",
+      "test": "Inverser la colonne et le pied puis avancer la montée sur la charnière avant la création de la marche latérale.",
+      "status": "narrow",
+      "assessment": "Une même forme terminale peut être constructible selon plusieurs ordres. Contrôler le propriétaire des faces à chaque commutation.",
+      "principle": "Tester la commutation de deux branches en vérifiant la persistance de leurs supports actifs après chaque ordre."
+    },
+    {
+      "passages": "53-59,141-158,289-307,311-332",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C02",
+        "C05",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Une pièce qui disparaît visuellement derrière la dernière a fourni un côté indispensable à un prolongement. Une pose haute ressemble à un décalage vers l’avant.",
+      "proposal": "Garder les fournisseurs dans l’historique de construction au-delà de leur visibilité et réviser la profondeur si un point active un autre axe.",
+      "rival": "Toutes les pièces invisibles au terme du plan peuvent être retirées de la construction.",
+      "test": "Omettre le relais qui sera masqué puis échanger deux gestes utilisant le côté et le dessus d’un nouveau support.",
+      "status": "retain",
+      "assessment": "Un échec de la trace amputée prouve le rôle du relais dans cette construction, sans exclure une réalisation de silhouette par une autre géométrie.",
+      "principle": "Préserver les préconditions historiques d’un état visible avant de simplifier les parties occultées de sa représentation."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          3,
+          [
+            38,
+            26
+          ],
+          [
+            38,
+            26
+          ],
+          [
+            38,
+            20
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Un décalage de toute la construction vers une base voisine conserve le dessin recadré."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          2,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le clic répété ajoute un étage réel que les extensions latérales ne devraient pas remplacer."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          2,
+          4,
+          [
+            30,
+            27
+          ],
+          [
+            24,
+            30
+          ],
+          [
+            32,
+            23
+          ],
+          [
+            32,
+            17
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "La branche latérale construite en premier devrait laisser le dessus de la base disponible."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          3,
+          3,
+          [
+            32,
+            17
+          ],
+          [
+            32,
+            11
+          ],
+          [
+            38,
+            20
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "La tour centrale peut laisser visible la prise de la dernière marche latérale."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Retirer le futur relais caché devrait priver l’extension suivante de sa face de départ."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          4,
+          2,
+          [
+            36,
+            18
+          ],
+          [
+            38,
+            20
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Le côté n’est pas encore visible au bon étage si l’on essaie de prolonger avant de monter."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          3,
+          0,
+          [
+            38,
+            26
+          ],
+          "undo"
+        ]
+      ],
+      "predict": true,
+      "why": "Annuler l’étage intermédiaire puis le reconstruire devrait rétablir les prises suivantes."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          3,
+          [
+            44,
+            23
+          ],
+          [
+            44,
+            23
+          ],
+          [
+            44,
+            17
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Déplacer toute la suite du pas horizontal des bases visibles, distinct de celui des extensions, doit préserver la colonne."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          3,
+          [
+            38,
+            32
+          ],
+          [
+            38,
+            32
+          ],
+          [
+            38,
+            26
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Changer de rangée avec le décalage de la trame des amorces doit aussi laisser monter la colonne."
+    }
+  ],
+  "trialInference": "Le décalage de six pixels et trois lignes échoue. C’est le pas d’une extension de côté. Les deux décalages selon les amorces visibles, de douze pixels ou de six pixels et neuf lignes, gagnent. Les deux permutations de branches et l’annulation suivie d’une reconstruction réussissent. Retirer le relais masqué échoue."
+}

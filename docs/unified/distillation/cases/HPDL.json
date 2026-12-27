@@ -1,0 +1,285 @@
+{
+  "code": "HPDL",
+  "view": "Un train traverse une série de récepteurs paramétrables. Les marqueurs de dépendance peuvent relier une machine en aval et un dispositif situé avant elle sur le rail.",
+  "hidden": "Représenter séparément l’ordre de passage, les fenêtres de groupes contigus, les transformations de couleur et les dépendances de déclenchement. Mémoriser les occasions déjà consommées pendant cette traversée.",
+  "plan": "Partir des groupes qui doivent être retirés ensemble, chercher la première rencontre compatible et propager les contraintes d’instant aux parents. Configurer les commandes puis vérifier l’effet global du lancement.",
+  "transfer": "Deux préparations peuvent commuter alors que leurs effets déclenchés doivent être synchronisés. Rechercher une transformation intermédiaire qui rend homogènes plusieurs éléments destinés à un même traitement.",
+  "limit": "Une relation parent enfant n’implique pas systématiquement un retard. Tester le signal à la même date avant d’inventer une file d’attente ou une transmission selon la distance.",
+  "reviews": [
+    {
+      "passages": "108-134,152-157,203-232,253-279",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C07",
+        "C12",
+        "C15",
+        "C23"
+      ],
+      "evidence": "Deux groupes de même taille doivent d’abord être distingués. Le groupe destiné à une prise ultérieure doit parfois traverser la première sans effet.",
+      "proposal": "Déduire filtre et taille depuis le premier groupe compatible attendu puis vérifier la substituabilité des réglages avant le signal.",
+      "rival": "La taille seule suffirait à répartir les captures ou la préparation modifierait déjà le train.",
+      "test": "Permuter deux réglages puis enlever le filtre qui laisse passer un groupe antérieur.",
+      "status": "retain",
+      "assessment": "L’absence de progression visible du train pendant les réglages rend plausible la séparation entre préparation et passage.",
+      "principle": "Vérifier que les premières occasions de déclenchement ne consomment pas une ressource réservée pour une rencontre ultérieure."
+    },
+    {
+      "passages": "134-178,315-358,389-432",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "phase",
+      "coherences": [
+        "C01",
+        "C07",
+        "C12",
+        "C16"
+      ],
+      "evidence": "Un peintre prépare quatre éléments compatibles. Ailleurs un réglage n’agit qu’au signal du récepteur situé plus loin.",
+      "proposal": "Aligner les fenêtres par date d’occupation puis simuler les effets d’une chaîne de dépendances à cette date.",
+      "rival": "Les groupes seraient saisis indépendamment à leur première apparition, quel que soit l’état des autres machines.",
+      "test": "Retirer le réglage de sortie du peintre puis modifier celui du donneur du signal tout en gardant l’enfant préparé.",
+      "status": "retain",
+      "assessment": "Les échecs isolent le besoin de préparation et de signal. La date exacte reste à confronter aux observations du passage.",
+      "principle": "Rechercher des événements liés dans le temps avant de contraindre les dépendances d’après la seule proximité spatiale."
+    },
+    {
+      "passages": "57-67,158-185,453-484,541-566,606-647",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C09",
+        "C12",
+        "C28"
+      ],
+      "evidence": "Deux ateliers et une chaîne de récepteurs ont des réglages distincts. Les parents peuvent agir sur des wagons éloignés de ceux de leurs enfants.",
+      "proposal": "Factoriser les réglages par champ, mais tester le programme complet pour détecter les interférences entre fenêtres et produits intermédiaires.",
+      "rival": "Le réglage des postes devrait reproduire exactement l’ordre d’activation du train.",
+      "test": "Inverser les réglages avant lancement puis déplacer une commande de préparation après un premier essai inachevé.",
+      "status": "narrow",
+      "assessment": "Le changement d’ordre pendant l’édition doit être confronté à la conservation des réglages entre les essais.",
+      "principle": "Distinguer ordre d’édition, ordre causal d’exécution et persistance de la configuration lorsqu’un essai échoue."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            41,
+            28
+          ],
+          [
+            14,
+            31
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Deux champs de machines indépendantes devraient conserver leur réglage avant le signal."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le mauvais filtre de départ risque de saisir le groupe qu’il fallait laisser passer."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La couleur de sortie doit permettre la réunion de quatre éléments pour la prise suivante."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La préparation de la taille du second poste conditionne la synchronisation avec le premier."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          10,
+          [
+            9,
+            30
+          ],
+          [
+            9,
+            30
+          ],
+          [
+            34,
+            33
+          ],
+          [
+            59,
+            30
+          ],
+          [
+            59,
+            30
+          ],
+          [
+            25,
+            14
+          ],
+          [
+            30,
+            17
+          ],
+          [
+            30,
+            17
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            15,
+            14
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Inverser les éditions sans faire circuler le train devrait conserver le programme d’exécution."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          19,
+          [
+            25,
+            46
+          ],
+          [
+            25,
+            46
+          ],
+          [
+            5,
+            46
+          ],
+          [
+            5,
+            46
+          ],
+          [
+            9,
+            30
+          ],
+          [
+            9,
+            30
+          ],
+          [
+            29,
+            30
+          ],
+          [
+            34,
+            33
+          ],
+          [
+            59,
+            30
+          ],
+          [
+            59,
+            30
+          ],
+          [
+            45,
+            14
+          ],
+          [
+            45,
+            14
+          ],
+          [
+            50,
+            17
+          ],
+          [
+            25,
+            14
+          ],
+          [
+            25,
+            14
+          ],
+          [
+            30,
+            17
+          ],
+          [
+            30,
+            17
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            15,
+            14
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "L’ordre d’édition devrait rester libre malgré la cascade de huit récepteurs."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          19,
+          0,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Un essai à une correction de la solution pourrait laisser tous les réglages en place pour la dernière modification."
+    }
+  ],
+  "trialInference": "L’inversion complète des réglages conserve le résultat même dans la dernière chaîne. Un lancement avant la dernière correction permet encore la réussite au lancement suivant. Retirer les réglages de filtre, de sortie et de taille du parent échoue dans les configurations testées. Les dates de signal restent à inférer sans ce témoin."
+}
