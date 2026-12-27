@@ -88,6 +88,10 @@ export class Spatial{
   }
   bind(plan,graph,ask){
     const {cell,receipt}=plan.field;
+    if(plan.field.investigate){
+      const tests=plan.field.investigate();
+      if(tests.length)receipt.exclusions=tests;
+    }
     const trial=graph.node('address','intervention',{site:cell.p});
     const image=graph.node('support','display',{bounds:cell.t.bbox});
     const link=graph.echo(graph.link(trial,'responseTo',image));

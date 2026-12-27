@@ -9,6 +9,7 @@ import {departure,continuation,restrict} from './availability.mjs';
 import {learnLink,bindings} from './links.mjs';
 import {exchanges,install,result} from './exchange.mjs';
 import {deliberate} from './inquiry.mjs';
+import {avoidUse} from './exclusions.mjs';
 import {assemble,fluents,complete,transition,siteId} from './completion.mjs';
 
 export function mark(x){
@@ -141,7 +142,70 @@ function construct(memory,page,h,left,settings,unexplained){
     const form=t===x?(page.standing?.address===key(x.source)&&page.standing.form):t.pattern;
     return form&&!memory.limited.has(form)&&!memory.landmarks.has(form)&&!laws.has(siteId(t));
   }));
-  return {search,obligations,exchangesHere,relays,limits,unknown,makeModel};
+  return {search,obligations,exchangesHere,relays,limits,unknown,makeModel,options,laws};
+}
+// Translate sites into roles in the current model. Keep the entry and
+// the resulting position: a redirection can consume either endpoint.
+export function passageTests({initial,options,laws,classes,goal,path,remaining,limit}){
+  const successors=function*(s){
+    for(const op of options){
+      const edge=op.edge(s);
+      if(!edge)continue;
+      const step=transition(s,edge,laws);
+      if(step)yield {command:edge.to,state:step.state,uses:[edge.to]};
+    }
+  };
+  const tests=avoidUse({initial,successors,key:s=>[s.at,String(s.flags),!!s.initial].join('@'),
+    accept:goal.holds,occupies:s=>[s.at]},path,classes,{remaining,limit});
+  return tests;
+}
+function exclusions(h,model,best,left){
+  const {options,laws,exchangesHere,relays,limits}=model;
+  const groups=[],unaccounted=new Map();
+  const group=(role,cells)=>{
+    const members=[...new Set(cells.map(siteId))];
+    if(members.length)groups.push({role,members});
+  };
+  for(const rule of exchangesHere){
+    group('control',rule.control);
+    group('currently open',rule.on);
+    group('currently closed',rule.off);
+  }
+  group('redirect',[...relays.keys()]);
+  group('consumable',limits.selected);
+  const known=new Set(groups.flatMap(t=>t.members));
+  for(const t of h.area.cells){
+    if(!t.pattern||known.has(siteId(t))||t===best.goal.t||t===h.x)continue;
+    if(!unaccounted.has(t.pattern))unaccounted.set(t.pattern,[]);
+    unaccounted.get(t.pattern).push(t);
+  }
+  for(const cells of unaccounted.values())if(cells.length>=2)group('repeated mark',cells);
+  const route=best.path.map(t=>t.edge.edge.to);
+  const initial={at:siteId(h.x),flags:limits.flags,initial:true};
+  const tests=passageTests({initial,options,laws,goal:best.goal,path:route,remaining:left,
+    classes:groups,limit:4500});
+  const places=new Map(h.area.cells.map(t=>[siteId(t),t.source]));
+  // Evidence refers to perceived locations. No component index is a
+  // portable name. There is no assumption of a symmetric return link.
+  return tests.map(({members,witness,...t})=>{
+    const proof={...t,sites:members.map(i=>places.get(i))};
+    if(!witness)return proof;
+    let state=initial;
+    const actions=[];
+    for(const to of witness){
+      const matches=options.flatMap(op=>{
+        const edge=op.edge(state);
+        if(edge?.to!==to)return [];
+        const step=transition(state,edge,laws);
+        return step?[{op,step}]:[];
+      });
+      if(matches.length!==1)throw Error('Counterexample does not identify a command');
+      const [{op,step}]=matches;
+      state=step.state;
+      actions.push(op.command.d??places.get(to));
+    }
+    return {...proof,via:actions};
+  });
 }
 function roadmap(memory,page,h,left,settings){
   const a=construct(memory,page,h,left,settings),models=[a];
@@ -157,7 +221,9 @@ function roadmap(memory,page,h,left,settings){
     const best=candidates[routes.findIndex(r=>JSON.stringify(r)===pick.key)];
     const commands=h.actions&&best.path.map(t=>t.command.d);
     const tested={models:models.length,agreement:pick.success,legal:pick.valid,distinction:pick.info};
-    paths.push({commands,precursor:best.goal.precursor,steps:best.path.map(c=>c.edge.edge.t),value:best.value-.25*(models.length-pick.success),goal,tested});
+    const investigate=settings.exclusions&&!best.goal.precursor?
+      ()=>exclusions(h,models.find(m=>m.search.paths.includes(best)),best,left):undefined;
+    paths.push({commands,investigate,precursor:best.goal.precursor,steps:best.path.map(c=>c.edge.edge.t),value:best.value-.25*(models.length-pick.success),goal,tested});
   }
   return {...a,search,paths};
 }
@@ -182,7 +248,7 @@ export function destinations(memory,page,h,left,settings={}){
       origin:x.source,confirmed:!!h.supported,possible:list.map(z=>z.source),target:p.goal?.source};
     return {command:p.commands?{d:p.commands[0]}:{d:6,p:t.source},tested:p.tested,utility:.35+score,terms:[x.t,(p.goal??t).t],
       relation:p.precursor?'precondition':p.goal?'contact':'responseTo',expanded:search.expanded,cut:search.cut,route,
-      field:{area,cell:t,receipt,offer:h,corroborated:!!(p.goal&&memory.landmarks.has(p.goal.pattern)),terminal,obligations,exchangesHere,redirect,limits}};
+      field:{area,cell:t,receipt,offer:h,...p.investigate&&{investigate:p.investigate},corroborated:!!(p.goal&&memory.landmarks.has(p.goal.pattern)),terminal,obligations,exchangesHere,redirect,limits}};
   });
 }
 export function arrival(field,next){
