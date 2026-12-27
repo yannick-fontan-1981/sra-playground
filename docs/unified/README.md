@@ -6718,3 +6718,22 @@ Le [contrôle](../../scripts/unified/graduate-corners.mjs) transforme les images
 | [Au plus un échantillon de retrait par axe](evidence/U158a-corners.json.gz) | 7 070 | 21 630 |
 
 La solution intermédiaire interprétait la partie intérieure d’une pièce comme un deuxième cadre. Son rejet montre l’intérêt de vérifier les variables perçues en plus des victoires. Les [tests](../../tests/unified/graduate-corners.test.mjs) ajoutent une région interne seule, une marque amputée, deux candidats concurrents et des variations de teinte et d’orientation. Refaire les campagnes complètes avec un pilote figé. Réserver au banc les observations archivées.
+
+### U157a. Huit apports nécessaires sur trois familles
+
+Le [panel natif](evidence/U157a-results.json.gz) est arrêté à `3f161e9b5` avant les corrections perceptives suivantes. Deux références historiques à `abc2d710d` ont été reproduites jeu par jeu. Le [comparatif](evidence/U157a-transfer.json) et l’[inventaire](evidence/U157a-inventory.csv) conservent les six configurations et les 50 professeurs initiaux.
+
+| Configuration | Jeux / 138 | Niveaux / 931 | Hors professeurs / 88 | Niveaux / 601 | Gestes sur le panel |
+|---|---:|---:|---:|---:|---:|
+| Ancien pilote seul | 24 | 169 | 16 | 104 | — |
+| Ancien pilote instruit | 30 | 216 | 18 | 122 | — |
+| Récepteur seul | 30 | 254 | 22 | 189 | 12 406 |
+| Leçons précédentes | 35 | 290 | 23 | 196 | 13 274 |
+| Inférences nouvelles | 37 | 303 | 29 | 238 | 13 961 |
+| Ensemble | 44 | 351 | 32 | 257 | 15 180 |
+
+Les 15 180 gestes du pilote complet ont été rejoués, avec 33 annulations et cinq remises à zéro. Temps processeur cumulé du pilote selon le banc, 3 022 secondes. Par rapport à U156a, SS08 regagne quatre niveaux et SS15 en gagne trois. Par rapport à U151d, SS11 et SS15 s'ajoutent et SS12 est également acquis par apprentissage local. Aucun recul face à ces deux versions complètes ni à la référence historique instruite. Les mêmes désavantages du transfert face au récepteur seul subsistent sur GORI (−1), ONDE (−2) et CATR (−1, professeur).
+
+Des quatorze nouvelles réussites hors professeurs depuis la référence instruite, huit échouent aussi avec le récepteur seul et avec les anciennes leçons seules. Ce sont MIND, CONN, SS05, SS06, SS07, SS08, SS11 et SS15. Les deux banques sont nécessaires à MIND. L'interaction agrégée vaut +2 jeux, +12 niveaux et +351 gestes. L'indépendance entre les six variantes SS ne peut être présumée. Le critère de dix jeux reste ouvert.
+
+Le [contrôle des dossiers](evidence/U157a-depth.csv) reconstruit 218 ancrages sur les 32 victoires hors professeurs. Dix-sept disposent d’un texte de raisonnement. Sur 7 092 gestes examinés, 15 257 alternatives ont été jouées, dont 13 219 se distinguent publiquement de la suite retenue. Une terminaison ne permettait aucun second choix. La [synthèse détaillée](evidence/U157a-depth.json.gz) juxtapose plusieurs versions pour les vues transformées, soit 308/320 et 2 121/2 180 niveaux. Ce chiffre décrit les dossiers accumulés. Reprendre les 320 essais ensemble sur la prochaine version figée. Un ancrage par niveau et des bifurcations observées laissent ouverte la capacité à prédire les suites inconnues.
