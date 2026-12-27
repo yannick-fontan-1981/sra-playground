@@ -1,0 +1,157 @@
+// A click can edit one argument while another field remains active.
+// First forecast that local change. Commit only after the visible
+// configuration implements the simulated batch, then test its effects.
+import {ground} from './setting-grounding.mjs';
+import {hit} from './setting-panels.mjs';
+import {stateOf,rulesOf,forecast,testForecast,chosen,transition,target} from './setting-pairs.mjs';
+import {program} from './setting-plans.mjs';
+
+const id=JSON.stringify;
+const same=(a,b)=>id(a)===id(b);
+
+function edit(z,batch){
+  const current=chosen(z);
+  for(const [i,c]of z.controls.entries()){
+    const op=batch[i];
+    if(same(op,current[i]))continue;
+    if(!op){
+      const t=c.marks.find(t=>t.row===c.mark);
+      if(t)return {i,t,what:'pause'};
+      continue;
+    }
+    if(c.item!==op.item)return {i,t:c.inputs.find(t=>t.ink===op.item),what:'item',value:op.item};
+    const t=c.marks.find(t=>t.row===op.sign);
+    if(c.mark!==op.sign)return {i,t,what:'mark',value:op.sign};
+    if(op.kind==='carry')return {i,t:t?.args.find(t=>t.ink===op.dest),what:'target',value:op.dest};
+    return {i,what:'unknown'};
+  }
+}
+function configured(test,after){
+  if(!after||!same(stateOf(after),test.state))return false;
+  const {i,what,value}=test.edit,c=after.controls[i];
+  if(!c)return false;
+  if(what==='pause')return c.mark==null;
+  if(what==='target')return c.marks.find(t=>t.row===c.mark)?.target===value;
+  return c[what]===value;
+}
+
+function tags(z){
+  const {axis}=z.memory;
+  return z.memory.symbols.map(t=>{
+    const current=z.view.signs.find(k=>k[axis.b]===t.row);
+    return {sign:t.row,form:t.shape,arity:t.arity,
+      from:current?.buttons.map(k=>k.p)??[],to:current?.sites.map(k=>k.p)??[]};
+  });
+}
+
+function checkPath(model,state,path,blocked,delay){
+  const forecasts=[];
+  for(const batch of path){
+    const next=transition(model,state,batch,blocked);
+    if(!next)return;
+    state=next.state;
+    blocked=delay?next.used:[];
+    forecasts.push(state);
+  }
+  return forecasts;
+}
+
+function prepare(z,blocked,options){
+  const state=stateOf(z),model=rulesOf(z);
+  // Compare immediate reuse of a shared destination against one turn
+  // of interruption. Prefer a schedule robust to both when lengths tie.
+  const safe=program(model,state,z.controls,{...options,blocked,delay:1});
+  const open=safe?.depth===1?undefined:program(model,state,z.controls,{...options,blocked});
+  const chosen=!safe||open&&open.depth<safe.depth?open:safe;
+  if(!chosen)return;
+  return {...chosen,delay:Number(chosen===safe),tested:[safe?.depth,open?.depth]};
+}
+
+export class SettingStudy{
+  constructor(options={}){
+    this.options=options;
+    this.confirmed=0;
+    this.support=new Map();
+    this.boundary();
+  }
+  boundary(){
+    this.plan=undefined;this.paused=false;
+    this.blocked=[];this.resume=undefined;
+    if(this.memory)this.memory={...this.memory,live:false};
+    if(this.options.noTransfer){
+      this.memory=undefined;this.support.clear();this.confirmed=0;
+    }
+  }
+  propose(s,menu,left){
+    if(this.paused||left<1||!menu.includes(5)||!menu.includes(6))return;
+    const z=ground(s,this.memory,this.options);
+    if(!z){this.paused=true;return}
+    this.memory=z.memory;
+    const model=rulesOf(z),state=stateOf(z);
+    let plan=this.plan;
+    let worlds=plan&&checkPath(model,state,plan.path,this.blocked,plan.delay);
+    if(!worlds?.length){
+      plan=prepare(z,this.blocked,this.options);
+      if(!plan)return;
+      worlds=checkPath(model,state,plan.path,this.blocked,plan.delay);
+      if(!worlds?.length)return;
+      this.plan=plan;
+    }
+    const batch=plan.path[0];
+    const next=edit(z,batch);
+    const commit=!next;
+    if(next&&!next.t||left<worlds.length+Number(!!next))return;
+    const command=next?{d:6,p:hit(next.t.p,z.view.zoom)}:{d:5};
+    const expected=commit&&forecast(z);
+    if(commit&&(!expected||!same(expected.after,worlds[0])))return;
+    const terminal=commit&&expected.terminal;
+    const mapping=tags(z).map(t=>({...t,consistent:this.support.get(t.form)??0}));
+    const proof={law:'delayedSettings',phase:'projection',state,
+      predicted:worlds[0],commit,commands:batch,remaining:worlds.length,mapping,covered:z.covered,
+      tested:plan.tested,expanded:plan.expanded,effect:next&&{i:next.i,what:next.what,value:next.value},
+      outcome:worlds.at(-1),complete:target(worlds.at(-1))};
+    return {command,proof,terminal,future:plan.path.slice(1),expected,edit:next,state,
+      utility:2+Math.log2(1+batch.filter(Boolean).length)+Math.log2(1+this.confirmed)};
+  }
+  test(q,n,credit){
+    const z=n&&!credit?ground(n,this.memory,this.options):undefined;
+    const ok=q.edit?!credit&&configured(q,z):testForecast(q.expected,z,credit);
+    return {ok,z};
+  }
+  effect(n,q){return this.test(q,n,false).ok}
+  observe(s,n,cmd,credit,q){
+    if(!q){this.plan=undefined;return}
+    const {ok,z}=this.test(q,n,credit);
+    if(z)this.memory=z.memory;
+    if(ok){
+      this.confirmed++;
+      if(!q.edit){
+        const signs=new Set(q.expected.commands.filter(Boolean).map(t=>t.sign));
+        for(const t of q.proof.mapping)if(signs.has(t.sign))
+          this.support.set(t.form,1+(this.support.get(t.form)??0));
+        this.plan.path.shift();
+        this.blocked=[];
+        for(const site of q.expected.used){
+          const demand=z?.memory.symbols.find(t=>t.arity===1&&signs.has(t.row));
+          const token=demand?.records.find(r=>r.ink===site);
+          if(!token)continue;
+          const mark=z.view.objects.find(t=>same(t.p,token.p)&&t.glyph?.shape===demand.shape);
+          if(!mark)this.blocked.push(site);
+        }
+        if(!this.plan.path.length)this.plan=undefined;
+      }
+    }else{
+      this.plan=undefined;
+      this.paused=true;
+      if(!credit&&z&&!same(stateOf(z),q.state))this.resume={rejected:cmd};
+    }
+    return {ok,actual:z&&stateOf(z),commit:!q.edit,withheld:this.blocked};
+  }
+  recovery(b,initial,previous){
+    if(!this.resume||!previous||b.left<2||b.o.frame_hash===previous.hash)return;
+    const rationale='retract an observed batch that contradicted the predicted balances';
+    if(b.canUndo)return {host:'undo',before:previous,rationale};
+    if(b.canReset&&b.o.frame_hash!==initial.hash)return {host:'reset',before:initial,rationale};
+  }
+  restored(){this.paused=true}
+}

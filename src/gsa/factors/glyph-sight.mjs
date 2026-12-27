@@ -105,3 +105,18 @@ export function exposure(g,poses,directions,{skip=new Set(),stride}={}){
   }
   return trials.sort((p,q)=>q.value-p.value||q.gain-p.gain||p.n-q.n);
 }
+
+// Operational persistence under a registered foreground object.
+// A previous reading can survive invisibility at the same support.
+// A visible contradiction, a new context or a shifted cover cannot
+// supply the old value. A retained value is never a new measurement.
+export function readingUnderCover(previous,cell,visible,foreground,{fresh=false}={}){
+  const [x,y]=cell.p;
+  const here=t=>t.p[0]===x&&t.p[1]===y&&t.w===cell.w&&t.h===cell.h;
+  const readings=visible.filter(here);
+  if(readings.length===1&&readings[0].ink!=null)
+    return {ink:readings[0].ink,observed:true};
+  if(readings.length||fresh||!previous||!here(previous)||previous.ink==null)return;
+  const cover=foreground.filter(here);
+  if(cover.length===1)return {ink:previous.ink,observed:false,by:cover[0].ink};
+}
