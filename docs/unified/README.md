@@ -7839,3 +7839,15 @@ Les onze échanges réellement exécutés sur CRAF confirment le bilan prévu. I
 ![Deux traitements de l’ordre](evidence/U190a-order.svg)
 
 Le pilote `factoredinterchange` garde la règle acquise et efface les bilans locaux en changeant de niveau. Un premier effet mesuré dans le nouveau contexte reste nécessaire. Une prévision contradictoire peut suspendre l’extrapolation. Les tests figent les questions avant d’apprendre le résultat du tour. Retrait ciblé avec `withoutroleexchange`. Refaire `node scripts/unified/glyph-order.mjs --check` puis `node scripts/unified/glyph-order-chart.mjs --check`.
+
+## U188b · L’ouverture change-t-elle le raisonnement du pilote complet ?
+
+Les [24 essais physiques](evidence/U188b-trials.json.gz) sur `5a8fae7f3` emploient uniquement les images stables. Le [retrait contrôlé](evidence/U188b-observations.json.gz) de l’estimation des contrastes dès la première offre conserve la segmentation ultérieure et le même apprentissage. Avec les signes espacés, les deux pilotes finissent en 27 gestes avec 24 prévisions confirmées chacun.
+
+Lorsque les signes se touchent dès l’ouverture, les deux pilotes terminent les onze présentations en 297 gestes chacun. Le choix initial change dans sept vues. Les prévisions de jauges vérifiées passent de 250 à 264. Les lectures vérifiées d’un signe encore inconnu passent de quatre à onze. Il n’y a aucune prévision numérique réfutée dans cette comparaison. Le gain tient à l’information disponible plus tôt. L’ensemble des 648 gestes est rejoué, pour un coût cumulé des pilotes de 183,125 secondes CPU. Refaire `node scripts/unified/glyph-opening.mjs --check` ou `--replay`.
+
+## U190g · Anticipation chronologique et retrait de la règle d’échange
+
+Les [deux bras](evidence/U190g-results.json.gz) sur `ed81b23aa` terminent les mêmes cinq univers avec les mêmes commandes. REGN demande 27 gestes, CRAF 106, SEQN 47, GRIL 61 et SC25 127. Les 736 opérations sont rejouées. Le coût cumulé des pilotes est de 130,189 secondes CPU. Il n’y a ni gain ni perte de niveau.
+
+Le [contrôle chronologique](evidence/U190g-history.json) confronte les prévisions inscrites avant le geste aux effets réellement mesurés. L’outil reconstitue les références à leurs tours antérieurs. Dans REGN les cinq prévisions d’échange sont exactes aux gestes 8, 9, 17, 20 et 22. Les deux premières anticipent le sens encore absent de l’historique d’une paire. Sur le parcours gagnant de CRAF, l’agent n’a jamais eu besoin de tester les deux ordres dans une même situation. Le contrôle par bifurcation U190a apporte des preuves que ce seul parcours n’offre pas. Refaire `node scripts/unified/glyph-order-online.mjs --check`.
