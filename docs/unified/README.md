@@ -8206,3 +8206,14 @@ Les catégories peuvent se recouvrir. Ce sont des **indices perceptifs**. Un ali
 - D’autres alternances apparaissent dans **TN36** (7 niveaux), **TU93** (9), **TRIA** (6), **SKBN** (2), **SC25**, **FT09** et **WEAV** (un niveau chacun). Il peut s’agir de fond, de motifs ou d’une interface de saisie. Une couleur alternée ne prouve aucune règle de déplacement.
 
 Ni un losange isolé ni un déplacement diagonal ne suffisent à reconnaître un réseau de losanges. GLOB requiert par exemple de reconstruire des connexions entre anneaux. Les effets sur les décisions des détecteurs rectangulaires, les effets de la représentation spatiale avec profondeur et les contributions du lecteur de signes doivent être contrôlés séparément.
+
+## U199a · Construire sur un réseau projeté et vérifier la profondeur
+
+L’édition `factoredlattice` ajoute une [étude spatiale](../../src/gsa/factors/lattice-study.mjs) indépendante du lecteur de glyphes. Un réseau d’amorces peut donner lieu à des extensions selon plusieurs axes. Le calcul de la base précède l’usage éventuel d’une légende. Une vue annotée permet de lier une face à sa teinte et une autre vue peut donner l’état visé.
+
+1. Chaque position de la construction est indexée par des coordonnées entières. L’image d’une position et sa profondeur permettent de retrouver son adresse. Les points de l’écran correspondant à une position plus proche de l’observateur peuvent occulter une position antérieure.
+2. La [recherche d’échelle](../../src/gsa/factors/lattice-sampling.mjs) élimine les placements qui peindraient un vide de la vue de référence. Une couleur différente demeure possible si une autre face peut la masquer.
+3. La [simulation](../../src/gsa/factors/lattice-growth.mjs) ne prolonge que les faces encore atteignables. Elle conserve les branches, les axes et les projections coïncidentes. La recherche en largeur est plafonnée à douze poses et 25 000 états suivants par hypothèse d’échantillonnage. Un plafond atteint ne prouve pas l’impossibilité.
+4. L’ancrage laisse de la place pour la construction entière. Avant chaque clic, le pilote inscrit les plages de pixels colorés prévues. Il confronte ensuite tous les intérieurs de faces visibles ou le crédit attendu au dernier geste. Une contradiction suspend la construction et peut proposer une annulation ou une reprise.
+
+Les retraits ciblés s’appellent `withoutlatticebuild`, `withoutdepthindex` (interdit de réutiliser une projection déjà occupée) et `withoutscalesearch` (même échelle imposée). Le premier essai local du pilote complet franchit six niveaux d’ISOS en 33 gestes, dont 27 confrontations des surfaces et six attentes de crédit. Les onze tests de réseau passent, dont une nouvelle construction sur des axes différents, deux profondeurs projetées au même endroit et un contrôle sans lexique. Ce premier essai est séparé de la qualification sur révision figée.

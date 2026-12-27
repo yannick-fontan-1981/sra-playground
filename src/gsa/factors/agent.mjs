@@ -98,6 +98,8 @@ export function configuration(policy){
       grammar:checkpoint.grammar&&!cut.includes('wordbreaks')&&!cut.includes('wholeglyph'),
       unitCue:checkpoint.grammar&&!cut.includes('unitcue')&&!cut.includes('wholeglyph')},
     sharedTrials:checkpoint.witnesses&&!cut.includes('sharedtrials'),
+    lattice:checkpoint.lattice&&!cut.includes('latticebuild'),
+    latticeStudy:{unique:cut.includes('depthindex'),sizes:cut.includes('scalesearch')?[1]:undefined},
     settings:checkpoint.settings,
     settingsStudy:{aliases:checkpoint.aliases&&!cut.includes('settingaliases'),
       contexts:checkpoint.polysemy&&!cut.includes('aliascontext'),
