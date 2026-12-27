@@ -1,0 +1,157 @@
+{
+  "d/CAVA/5": {
+    "observation": "Les clics 5 et 6 ne changent aucun pixel. Le parcours de 19 gestes rejoint au septième l’image 5 du témoin et réussit.",
+    "revision": "La sortie proposée est désormais fermée. Cliquer sur le commutateur encore occupé ne prouve aucune bascule supplémentaire.",
+    "test": "Sortir par la case accessible, revenir sur le commutateur puis vérifier quelle famille de destinations redevient atteignable."
+  },
+  "d/CAVA/9": {
+    "observation": "Le sixième clic change 227 pixels. Les deux suivants n’en changent aucun. La nouvelle arrivée du neuvième geste modifie 238 pixels mais la suite échoue.",
+    "revision": "L’ancienne entrée du transport n’est pas forcément accessible depuis l’autre bifurcation. Un clic accepté par le menu ne garantit pas un trajet.",
+    "test": "Recalculer les destinations lumineuses depuis la nouvelle position et contrôler l’état du ramassage avant le retour."
+  },
+  "d/CRAF/3": {
+    "observation": "La variante ne retrouve l’image 6 qu’au quinzième geste. Elle retrouve l’ouverture au dix-huitième et ne termine pas en 24 gestes.",
+    "revision": "Les deux préparations ne sont pas interchangeables avec cette suite de livraisons. Le retour à l’origine efface une partie des acquis.",
+    "test": "Comparer les stocks après chaque fabrication sur un plan qui échange aussi les livraisons dépendantes."
+  },
+  "d/CWSE/7": {
+    "observation": "Le pas opposé change 89 pixels et valide encore le niveau au geste 117. L’avant-dernière image était identique.",
+    "revision": "La validation peut dépendre du temps laissé à un mécanisme déjà aligné. Cette paire terminale ne renseigne pas sur un contact en cours de poussée.",
+    "test": "Remplacer une attente plus tôt, pendant que la charge peut encore changer de voie. Comparer position et orientation."
+  },
+  "d/DICO/2": {
+    "observation": "L’image change de 69 pixels au cinquième geste. Au neuvième, les deux branches rejoignent exactement la même observation et finissent en 13 gestes.",
+    "revision": "Les dernières observations peuvent rétablir une subdivision pertinente malgré des essais initiaux différents.",
+    "test": "Conserver une seule des deux corrections et tester ce qui redevient visible avant la réponse finale."
+  },
+  "d/ESCT/1": {
+    "observation": "L’aller puis le retour modifient 27 puis 30 pixels. Le geste 13 restitue la scène initiale. Le niveau ne passe pas en 18 commandes.",
+    "revision": "Le retour du curseur ne remet pas l’environnement dans son état antérieur. Les autres déplacements ou la durée restent des explications concurrentes.",
+    "test": "Comparer avant la première activation une attente, un détour et une vraie annulation en mesurant les positions relatives."
+  },
+  "d/EVAS/1": {
+    "observation": "La cible anticipée rend l’image initiale après le troisième geste. Le quatrième rejoint l’image 2 et le cinquième rejoint l’image 5. Le sixième valide.",
+    "revision": "L’erreur ouvre une autre approche et la suite la corrige avant la sortie. Le succès ne prouve pas une liaison directe avec le but.",
+    "test": "Retirer le premier geste de récupération et vérifier la position stable avant la dernière visée."
+  },
+  "d/FUIT/1": {
+    "observation": "Le geste 4 ne modifie rien. Le cinquième reproduit la quatrième image du témoin. La suite reste décalée et manque la validation au geste 18.",
+    "revision": "Le virage anticipé est bloqué. Le même nombre de commandes ne fournit plus le même nombre de déplacements utiles.",
+    "test": "Comparer deux virages qui ont chacun deux déplacements effectifs et mesurer le retard avant la dernière approche."
+  },
+  "d/GARE/1": {
+    "observation": "Les deux premières commandes déplacent 276 puis 143 pixels. Les deux suivantes sont inertes. Il reste un écart de 65 pixels juste avant la dernière commande.",
+    "revision": "Changer une descente peut déplacer le bord actif du convoyeur. Les deux commandes suivantes perdent alors leur cible.",
+    "test": "Séparer les couples de mouvements et vérifier le côté encore actif sur chaque étage avant de les permuter."
+  },
+  "d/GARE/2": {
+    "observation": "Les images 9 et 10 sont toutes deux l’image 8 du témoin. La commande suivante diverge et la validation manque après 31 gestes.",
+    "revision": "Un retour au même alignement peut éviter un chargement que la fin du plan utilise encore.",
+    "test": "Retirer ensemble des chargements et les gestes de livraison qui en dépendent. Vérifier séparément le dernier retour du relais."
+  },
+  "d/HANO/1": {
+    "observation": "Après le détour on retrouve la scène initiale au geste 16 puis les images 1 et 2. Les 18 commandes ne donnent aucun passage.",
+    "revision": "Le déplacement inverse et sa répétition coûtent quatre sélections. Le temps disponible fait partie de l’équivalence des sous-problèmes.",
+    "test": "Remplacer le premier déplacement par deux transferts légaux via le support libre. Le surcoût tombe à deux sélections."
+  },
+  "d/HANO/2": {
+    "observation": "Le détour situé juste avant le déplacement de la base retrouve lui aussi l’image initiale au geste 16. Les deux dernières commandes reprennent le début.",
+    "revision": "Deux détours éloignés se heurtent à la même limite de longueur. Cela ne réfute pas le renommage des supports.",
+    "test": "Décomposer seulement le dernier déplacement du plus petit élément en deux passages par le support du milieu."
+  },
+  "d/MOTO/1": {
+    "observation": "Le premier clic de la permutation laisse l’ouverture intacte. Le deuxième atteint la première sélection du témoin. Le départ final ne valide rien.",
+    "revision": "La destination n’est interprétée comme un placement que si un objet a d’abord été sélectionné.",
+    "test": "Permuter deux couples complets de sélection et de destination. Vérifier la disposition avant le déclenchement."
+  },
+  "d/MOTO/2": {
+    "observation": "Les gestes 4 et 5 changent respectivement 8 et 50 pixels. Juste avant la course il reste 17 pixels de différence et le lancement échoue.",
+    "revision": "La permutation coupe deux opérations en leur milieu. La paire de positions ne suffit pas à spécifier une installation.",
+    "test": "Déplacer les deux dernières préparations complètes et vérifier si seule l’identité de la sélection finale change."
+  },
+  "d/POLA/1": {
+    "observation": "Le changement de pivot modifie 100 pixels. Le geste suivant en modifie un, puis les trois suivants sont inertes. La dernière image diffère de l’ouverture.",
+    "revision": "La rotation inverse n’agit plus forcément sur le même porteur. Il faut d’abord vérifier si le contrôle est resté disponible.",
+    "test": "Suivre l’identité sélectionnée après le premier pivot et comparer le retour avec et sans nouvelle sélection."
+  },
+  "d/POLA/8": {
+    "observation": "La permutation conserve le passage en 16 gestes avec dix pixels d’écart juste avant la dernière commande.",
+    "revision": "Les deux ordres peuvent restaurer la condition de fin. Le signe des rotations successives et la pièce visée restent à séparer.",
+    "test": "Répéter le même sens puis changer le porteur du second pivot, à budget constant."
+  },
+  "d/PRTL/1": {
+    "observation": "Le sixième geste change 22 pixels mais produit la même image que le témoin. Les observations suivantes sont également identiques jusqu’au crédit.",
+    "revision": "Pendant cette phase, l’évolution spontanée peut imposer la même trajectoire aux deux directions opposées.",
+    "test": "Intervenir une étape avant et après la chute pour délimiter la fenêtre où une commande modifie encore l’arrivée."
+  },
+  "d/RECR/1": {
+    "observation": "La substitution laisse un pixel de différence avant le dernier geste. La branche obtient la validation après douze commandes.",
+    "revision": "Plusieurs ressources peuvent satisfaire la dernière obligation. Une réservation n’est nécessaire que si la suite l’exige encore.",
+    "test": "Réserver le même substitut dans deux lots concurrents et suivre la première demande qui ne trouve plus de ressource."
+  },
+  "d/REGN/1": {
+    "observation": "La première diminution laisse l’image initiale intacte. Les gestes 2 à 5 suivent les images 1 à 4. Le sixième ramène à l’origine.",
+    "revision": "La somme finale seule ne suffit pas. Les commandes doivent conserver les trois hauteurs entre les bornes à chaque fin de tour.",
+    "test": "Rejouer tous les mots de la longueur du témoin et contrôler les jauges en réactivant les signes déjà installés."
+  },
+  "d/REGN/2": {
+    "observation": "Les gestes 2, 4 et 5 redonnent l’image initiale. Le sixième retrouve encore la première image du témoin et ne valide rien.",
+    "revision": "Après une reprise, la suite ne s’applique plus au même groupe de signes. La commutation des sommes ne s’étend pas à la suite de décisions.",
+    "test": "Évaluer le prochain groupe et les taux présents à chaque reprise avec et sans contrôle des bornes intermédiaires."
+  },
+  "d/SU15/2": {
+    "observation": "Les deux gestes permutés modifient 79 puis 89 pixels. L’avant-dernière image présente encore 190 pixels d’écart et il manque la validation.",
+    "revision": "La visée distante ménage un temps de rencontre autonome. Son déplacement peut modifier plusieurs bénéficiaires à la fois.",
+    "test": "Comparer deux ordres de livraison seulement après les deux transformations, et suivre les rangs obtenus avant chaque livraison."
+  },
+  "d/TICT/1": {
+    "observation": "Les deux premières réponses du second plateau changent 36 pixels chacune. Les deux clics suivants sont inertes et aucun passage n’est obtenu.",
+    "revision": "Le premier choix modifie la réponse adverse. Une paire de cases prévues peut cesser d’être disponible pendant le groupe.",
+    "test": "Calculer des continuations qui assurent le nul depuis la réponse observée, puis identifier le plateau rendu disponible."
+  },
+  "d/TICT/3": {
+    "observation": "Le premier clic modifie 36 pixels, le deuxième reste inerte et le troisième redonne l’ouverture. Une seule petite différence subsiste au geste 14.",
+    "revision": "L’adversaire peut fermer une ligne avant que les prises permutées soient jouées. Le retour impose de reconstituer le plateau actif.",
+    "test": "Tester une autre défense complète, puis échanger seulement le premier groupe pour contrôler les effets sur les réponses suivantes."
+  },
+  "d/UPST/2": {
+    "observation": "Après le neuvième geste, les deux observations diffèrent de 58 pixels. Il en reste 63 avant le dernier virage et la variante valide au geste 15.",
+    "revision": "Plusieurs trajectoires locales peuvent garder l’accès au prochain virage. Il faut conserver un ensemble de continuations acceptables.",
+    "test": "Éloigner encore l’approche médiane et chercher la première position qui perd toute continuation vers le haut."
+  },
+  "d/VALV/1": {
+    "observation": "Les gestes intermédiaires divergent mais l’image 6 est déjà identique au témoin. Les deux derniers gestes valident la variante.",
+    "revision": "Le délai de protection tolère ces arrivées. La quantité au moment du prochain transfert est plus informative que l’ordre seul.",
+    "test": "Décaler l’activation d’une arrivée de plus et mesurer le contenu du récepteur avant la reconnexion."
+  },
+  "d/WEAV/1": {
+    "observation": "La première paire inversée laisse 20 pixels d’écart avec la paire originale. L’avant-dernière image diffère de 49 pixels et aucun passage ne survient en 23 gestes.",
+    "revision": "Une montée et une descente ne s’annulent pas si elles ont modifié la couche active ou les croisements déjà fixés.",
+    "test": "Réaliser la paire en présence et en absence d’un croisement, puis comparer la couche sélectionnée et la trace persistante."
+  },
+  "e/FITE/3": {
+    "observation": "Le deuxième geste est inerte. Le troisième rejoint l’image 2 du témoin, puis un autre effet devient visible. La validation arrive au geste 7, avant la dernière commande prévue.",
+    "revision": "Une direction de retour peut être bloquée par la trace. Un temps utile peut néanmoins être économisé lors de la rencontre suivante.",
+    "test": "Comparer les compteurs à chaque avancée et rejouer le même détour sans trace récente pour distinguer pas bloqué et tour dépensé."
+  },
+  "e/GLOB/3": {
+    "observation": "Le premier placement change 151 pixels. L’image obtenue diffère de huit pixels de celle du témoin mais la seconde commande valide le niveau.",
+    "revision": "La préparation intermédiaire suffit à elle seule. Le dernier point de la préparation plus longue était l’une de plusieurs possibilités.",
+    "test": "Comparer les premières étapes de propagation depuis les deux positions. Rechercher des sites différents qui atteignent le même ensemble de bénéficiaires."
+  },
+  "e/SU15/2": {
+    "observation": "La commande intercalée modifie 18 pixels et laisse 16 pixels d’écart à l’instant 12. La suite n’obtient pas le passage après quinze gestes.",
+    "revision": "L’attente ne fige pas le second bénéficiaire. Sa nouvelle position ou le délai peut invalider la livraison.",
+    "test": "Suivre séparément les deux bénéficiaires et recalculer la cible la plus proche après l’attente, à durée totale contrôlée."
+  },
+  "e/SU15/3": {
+    "observation": "À longueur identique, la nouvelle visée laisse seize pixels d’écart après le geste 12 et encore après le geste 13. La dernière livraison ne valide pas.",
+    "revision": "Un retour raccourci change l’approche de la zone. On ne peut pas supposer que la commande suivante compensera le décalage.",
+    "test": "Recalculer le dernier contact en fonction de la position mesurée et tester si le même rang reste livrable."
+  },
+  "e/TICT/2": {
+    "observation": "La quatrième image diffère de 192 pixels du témoin et l’écart atteint 890 pixels à la huitième. Le parcours hybride n’obtient pas le passage en quatorze clics.",
+    "revision": "Une première défense qui mène à un nul peut modifier les réponses suivantes. La solution alternative complète reste valide.",
+    "test": "Comparer la première réponse de chaque grille et replanifier après chaque coup adverse au lieu de recopier la défense suivante."
+  }
+}
