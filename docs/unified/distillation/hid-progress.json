@@ -2,9 +2,9 @@
   "registered": 43,
   "levels": 290,
   "decisions": 9000,
-  "reviewed": 4,
-  "reviewedLevels": 24,
-  "reviewedDecisions": 206,
+  "reviewed": 6,
+  "reviewedLevels": 36,
+  "reviewedDecisions": 249,
   "pending": [
     "AMZE",
     "COMB",
@@ -23,11 +23,9 @@
     "ONDE",
     "PIPE",
     "RECR",
-    "REWI",
     "RLAI",
     "RSRV",
     "SEQN",
-    "SERI",
     "SKBN",
     "SS02",
     "SS03",
@@ -46,7 +44,7 @@
     "THER",
     "ZIPP"
   ],
-  "proof": "9317b6c094e39c4d273c3aaf6a743e8c7a2a76543684a3fed0807322d78ad1dd",
+  "proof": "fcf65fe31a08eb2775d0ddb866d23bd0cbcbcdc61c27ba6f745b3ae9cacad0ba",
   "rows": [
     {
       "code": "AMZE",
@@ -321,7 +319,32 @@
       "steps": 18,
       "anchors": 6,
       "oracle": true,
-      "session": null
+      "session": {
+        "decisions": 18,
+        "consultations": 18,
+        "images": 120,
+        "disagreements": 0,
+        "partial": 0,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          3,
+          6,
+          9,
+          12,
+          15,
+          18
+        ],
+        "rules": [
+          "mémoire-indexée",
+          "rappel-direct",
+          "référence-et-cible",
+          "preuve-périphérique"
+        ],
+        "proof": "5b4533ab2dd26fcb9671e2cd108ca665d53e394f62abb8bfcea804378b5765b0"
+      }
     },
     {
       "code": "RLAI",
@@ -357,7 +380,40 @@
       "steps": 25,
       "anchors": 6,
       "oracle": true,
-      "session": null
+      "session": {
+        "decisions": 25,
+        "consultations": 25,
+        "images": 85,
+        "disagreements": 1,
+        "partial": 0,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          4,
+          8,
+          12,
+          16,
+          21,
+          25
+        ],
+        "rules": [
+          "place-libre",
+          "accroissement",
+          "pas-cyclique",
+          "contraintes-conjointes",
+          "rebond",
+          "séries-entrelacées",
+          "variation-du-pas",
+          "lois-équivalentes",
+          "cadence-par-groupe",
+          "conservation-et-flux",
+          "lacune-intérieure",
+          "occlusion"
+        ],
+        "proof": "d658edb82a49d31ee107ad5fc1ade7bd43cbe756efe5520127770f86a0d00f73"
+      }
     },
     {
       "code": "SKBN",
