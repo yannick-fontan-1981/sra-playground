@@ -7460,3 +7460,45 @@ Les 577 premiers essais et les 148 compléments ont été refaits en 87 269 comm
 Il reste donc **55 propositions dans 40 jeux** à reprendre au troisième filtre. Une image nouvelle peut encore se réduire à une dépense de réserve ou à un déplacement de mire. Même le quatrième filtre ne certifie pas qu’un principe est compris ou transférable. Les 348 paires de commandes et les 293 paires de trajectoires ne sont pas des scores de résolution. Il faut comparer les effets prédits, les préconditions et leur rôle dans les choix autonomes.
 
 Contrôles enregistrés par `node scripts/unified/visible-recovery.mjs --replay` et `node scripts/unified/material-evidence.mjs --check`. Pour les essais à commandes fixées, remplacer le plan de U176b par `alternate-approaches.json` et fournir le même fichier en dernier argument de `mechanism-results.mjs --reproduce <traces> <images> <codes> <plan>`.
+
+## U176f · Quand la diversité des chemins gagnants est bornée
+
+Le [domaine annoncé](distillation/bounded-words.json) dans `ded57fd8a` reprend, pour chaque niveau de REGN, le nombre de décisions directionnelles du témoin et les suites prévues dans la description du raisonnement. Les [252 essais](evidence/U176f-words.json.gz) utilisent à chaque fois un chargement au niveau 1 et le préfixe public du témoin. Les 5 376 gestes confirment exactement 15 suites gagnantes, réparties en 2, 3, 4, 3, 2 et 1. Le [contrôle des préfixes](../../scripts/unified/bounded-words.mjs) refuse un choix indisponible, un arrêt anticipé ou deux observations divergentes pour un même historique.
+
+Au niveau 5, les deux réussites ne se distinguent que par la dernière commande et conduisent à la même série d’images stables. Au niveau 6, une seule suite réussit. Le déficit de variante gagnante visuellement distincte pour la troisième proposition de REGN est donc documenté sur ces deux horizons. Cette borne laisse ouvertes les reprises et les trajectoires plus longues. Les 15 suites sont ensuite retrouvées par le modèle quantitatif appris au lot U179.
+
+Vérifier les justificatifs par `node scripts/unified/bounded-words.mjs --check`. Ajouter le chemin du dossier des traces HID-08 pour repartir des observations et rejouer chaque commande.
+
+## U179a–b · Du signe visible à la conséquence vérifiable
+
+**Question de Yannick.** Comment un signe peut-il indiquer à la fois une opération, ses arguments et sa durée ? Le [lecteur commun](../../src/gsa/factors/glyph-parts.mjs) sépare la position, le pas, les variables de couleur, les fragments connexes, leurs contacts et les traits de chaque fragment. Les traits permettent de reconstruire les pixels, y compris les diagonales et les points isolés. Une rotation peut changer le sens. L’identification d’un signe réutilisable reste distincte d’une hypothèse sur ses symétries.
+
+Le [moteur d’association](../../src/gsa/factors/glyph-effects.mjs) compare la forme liée à ses arguments, les fragments, les traits positionnés et les traits sans position. Une observation quantitative impose une équation. La [base d’équations](../../src/gsa/factors/effect-basis.mjs) restitue les mesures et coefficients qui justifient une réponse. Elle peut connaître une somme sans connaître ses termes. Une mesure absente, un retour au début et un passage au niveau suivant ne justifient aucun zéro. La lecture des changements de stock et l’attribution dans les animations sont deux voies de mesure. Dans [SEQN](../../src/gsa/factors/glyph-responses.mjs), le même mécanisme apprend une réponse discrète à partir d’un avancement constaté. Chaque action possède son propre indicateur.
+
+**Erreur corrigée.** Un premier modèle de traits positionnés attribuait −12 et +12 à un transfert après deux échanges qui s’annulaient. Il avait crédité la recombinaison de formes connues comme preuve pour une forme jamais testée. L’autorisation d’extrapoler exige désormais une prévision exacte sur un signe absent de l’alphabet observé et aucune réfutation du modèle employé. La règle garde le bilan nul après six gestes stables. Le septième départage les deux quantités. Une erreur sur un autre caractère peut toujours réfuter une décomposition. Les [essais de recomposition](../../tests/unified/glyph-parts.test.mjs) comportent des contre-exemples artificiels ainsi que 700 reconstructions de motifs.
+
+![Les effets appris pour les signes observés dans REGN](evidence/U179-signs.svg)
+
+Les [comparaisons de formes](evidence/U179-predictions.json.gz) repèrent la barre dans la croix, puis la croix dans deux signes de même masse. Deux ajouts en haut ou en bas correspondent à des effets périodiques opposés. Cette comparaison seule ne démontre aucune loi universelle des pixels ajoutés. Les observations ont réfuté l’addition aveugle des longueurs de traits. La partie gauche et la partie droite du signe bicolore portent des variables distinctes. Leurs activations déplacent six unités de la première jauge vers la seconde, y compris si ces deux couleurs échangent leurs rôles.
+
+### Prédictions figées et interventions sur REGN
+
+L’archive [U173p](evidence/U173p-results.json.gz) fournit un trajet autonome antérieur au changement. Les [bifurcations](evidence/U179-forks.json.gz) partent du premier écran et interrogent les deux commandes dans 38 situations. Les 76 transitions incluent 4 504 images. Coût de constitution et de chaque reproduction, 336 commandes, dont 61 annulations contrôlées et 199 gestes répétés. Les 15 passages exigent de reconstruire le préfixe. Les informations internes du jeu ne sont pas consultées.
+
+Le modèle reçoit les **sept premiers gestes** du trajet, avec les seules images stables. Les deux changements de niveau ne livrent pas de différence de jauges. Cinq observations utilisables identifient les cinq signes. Le moteur reste ensuite figé. La lecture des hauteurs dans le film pour la notation intervient après l’écriture des prévisions. Les niveaux 4 à 6 donnent 22 situations, donc 44 réponses à prévoir. Sur ces 44 choix, 31 présentent une combinaison de formes nouvelle, avec 19 combinaisons distinctes. Le détail des formes est connu. La nouveauté porte sur la composition et l’affectation des rôles dans le même univers.
+
+| Interprétation appliquée au même choix | Triplets de hauteurs exacts / 44 | Décisions de poursuite exactes / 44 |
+|---|---:|---:|
+| Modèle complet | 44 | 44 |
+| Forme entière et variables de rôle | 44 | 44 |
+| Seulement les liaisons exactes de couleur déjà apprises | 0 prévision disponible | 0 prévision disponible |
+| Lire l’autre choix | 6 | 14 |
+| Ne compter qu’une occurrence de chaque signe lié | 9 | 32 |
+| Ignorer les relations entre jauges | 14 | 32 |
+| Omettre les activations déjà installées | 8 | 33 |
+
+Les 44 effets comprennent 25 progressions ou validations et 19 retours à l’origine. Le stock prédit est exact sur les 19 continuations lisibles. Sur les six réponses où les deux options donnent les mêmes quantités, deux continuations se distinguent par le stock. Les deux autres paires comportent respectivement deux passages de niveau et deux reprises. Une animation masque des effets intermédiaires sur une branche du dernier niveau. Les hauteurs finales y restent mesurables. Hors des sept gestes de calibration, les 69 triplets sont corrects. Les 44 réponses de la table en font partie.
+
+**Portée.** La séparation des rôles et la composition d’occurrences ont une valeur mesurée. Le découpage interne est exécutable et ses prévisions sont testées sur des formes recomposées. REGN ne départage pas sa contribution propre de celle de la mémorisation de la forme entière avec rôles variables. Aucune de ces 44 observations ne démontre un gain de jeu inédit. La découverte des jauges et de deux séries encadrées dépend encore d’une hypothèse géométrique du [lecteur de quantités](../../src/gsa/factors/meters.mjs).
+
+**Reproduction.** Partir du commit du moteur `602b82983` pour les essais du pilote, avec les justificatifs ajoutés dans ce lot pour les analyses. Lancer `node scripts/unified/glyph-forks.mjs --replay REGN`, `node scripts/unified/glyph-forecast.mjs --check REGN` puis `node scripts/unified/glyph-chart.mjs --check`. Le [test de prévision](../../tests/unified/glyph-forecast.test.mjs) refait l’ajustement sans donner les films au lecteur.
