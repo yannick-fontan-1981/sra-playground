@@ -222,7 +222,6 @@
         "question": "locate predicted body",
         "command": "ACTION3",
         "changed": 2,
-        "expected": null,
         "considered": [
           {
             "id": "direction-map",
@@ -294,7 +293,6 @@
         "question": "locate control source",
         "command": "ACTION4",
         "changed": 2,
-        "expected": null,
         "considered": [
           {
             "id": "direction-map",
@@ -645,7 +643,6 @@
         "question": "locate control source",
         "command": "ACTION2",
         "changed": 2,
-        "expected": null,
         "considered": [
           {
             "id": "direction-map",
@@ -752,7 +749,6 @@
         "question": "locate control source",
         "command": "ACTION1",
         "changed": 23,
-        "expected": null,
         "considered": [
           {
             "id": "direction-map",
@@ -908,7 +904,6 @@
         "question": "locate predicted body",
         "command": "ACTION2",
         "changed": 42,
-        "expected": null,
         "considered": [
           {
             "id": "direction-map",
@@ -986,7 +981,6 @@
         "question": "locate control source",
         "command": "ACTION2",
         "changed": 65,
-        "expected": null,
         "considered": [
           {
             "id": "direction-map",

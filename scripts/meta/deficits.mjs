@@ -5,7 +5,7 @@ import {writeFileSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 
-export const board=(rows,revision)=>({rows,left:10-revision,o:{observation_ref:'r'+revision,
+const board=(rows,revision)=>({rows,left:10-revision,o:{observation_ref:'r'+revision,
   frame_hash:createHash('sha256').update(JSON.stringify(rows)).digest('hex')}});
 const ref=JSON.parse(readFileSync('docs/meta/M08.json')).rows;
 const rows=[];

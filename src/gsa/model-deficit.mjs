@@ -22,7 +22,7 @@ export function deficit(review,event,plan=policy){
   const applicable=plan.repairs.filter(r=>r.needs.every(t=>facts.includes(t))).sort((a,b)=>a.cost-b.cost);
   const over=changes.length>plan.budget.maxDelta;
   return {facts,question:status==='unverified'?'locate predicted body':'locate control source',
-    command:event.command,changed:changes.length,expected:review.witness??null,
+    command:event.command,changed:changes.length,
     considered:plan.repairs.map(r=>({id:r.id,missing:r.needs.filter(t=>!facts.includes(t))})),
     operators:over?[]:[...new Set(applicable.map(r=>r.operator))],
     limit:over?'delta budget':!applicable.length?'no applicable reader':null};
