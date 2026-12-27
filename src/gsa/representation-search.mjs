@@ -8,7 +8,7 @@ const projections=[[1,0],[0,1],[-1,0],[0,-1]];
 const sign=(p,n)=>p.map(x=>x*n);
 const add=(p,q)=>p.map((x,i)=>x+q[i]);
 const deltaKey=changes=>changes.map(({p,from,to})=>[...p,from,to].join(',')).sort().join('|');
-const predict=(h,command)=>{
+export const predict=(h,command)=>{
   const [a,b]=vec(command);
   return add(h.centre,add(sign(h.x,a),sign(h.y,b)));
 };

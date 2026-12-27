@@ -158,3 +158,26 @@ node scripts/meta/transfer.mjs --recovery
 node scripts/meta/transfer.mjs --local
 node scripts/meta/live.mjs --recovery
 ~~~
+
+## M09 — Détecter une insuffisance opérationnelle
+
+Le raisonneur part du même parcours que M08. Quand la recherche ordinaire s’arrête sans source, que plusieurs sources restent en conflit ou que l’effet attendu est illisible, il compare les changements réels aux conditions des lecteurs de [repair-policy.json](../../src/gsa/repair-policy.json). Un échec du lecteur ne suffit pas pour réfuter la cause envisagée. Les commandes, surfaces et positions du juge ne sont pas des entrées de cette recherche. Le moteur reçoit seulement les images, les commandes publiques, le budget et le signal de frontière.
+
+[Rejeu M09](M09.json) sur les niveaux 2 et 3. Les 83 décisions sont reproduites. Six lacunes sont identifiées, quatre absences de localisation et deux retours que GSA ne peut valider. Les 50 autres épisodes ne déclenchent aucune recherche supplémentaire. Une conviction erronée mais cohérente avec son propre témoin peut donc rester inaperçue.
+
+## M10 — Rechercher une représentation et une expérience
+
+- Une paire de pixels qui échangent leurs valeurs permet d’ajuster un centre, un rayon, deux axes et une marque sans connaître les couleurs ni l’orientation. C13 compare les changements de pixels prédits par chaque interprétation et par l’absence d’effet. Le moteur choisit la commande qui sépare le plus de paires, puis écarte chaque modèle contredit. Deux vérifications sont demandées avant de retenir un pivot.
+- La seconde lecture rapproche les pixels disparus et apparus selon des pas candidats. Elle conserve les masques partiels de même couleur. C17 suggère l’inverse. La réponse de chaque masque est évaluée séparément. Seul un survivant unique avec retour majoritaire donne un centre candidat. Il reste à distinguer un acteur directement commandé d’un passager.
+
+Le [registre M10](M10.json) consigne six déclenchements. Cinq centres concordent avec la position du juge avant la lacune et au retour. Sans lecture directionnelle, trois subsistent. Sans lecture de fragments, deux. Ces résultats demandent neuf gestes supplémentaires. Sur SS17 au niveau 2, une carte directionnelle réussit puis échoue. Ce contre-exemple motive M11.
+
+## M11 — Réviser une hypothèse réfutée et utiliser le résultat
+
+SS17 fournit une réfutation de la permanence du centre. GSA essaie de conserver les axes et les couleurs appris tout en autorisant une translation du référentiel. Il ajuste un pas de trois pixels, prévoit le retour du centre et de la marque, puis confronte cette prévision au geste suivant. Le retrait de cette extension laisse cette situation sans explication. Dans les autres cas, le moteur éprouve une direction supplémentaire pour le pivot ou une direction orthogonale pour le fragment.
+
+[Comparaison M11](M11.json) sur les 56 ouvertures de développement. Les six centres proposés concordent avec le juge, dont quatre nouvelles localisations. Deux centres concernaient des prévisions déjà émises. Le total passe de 83 à 98 commandes. Les cinq essais d’application donnent une position correcte avec confirmation visuelle. Le sixième cas est le contrôle de la carte mobile de SS17. Un pivot peut aussi être un indicateur directionnel, et une absence de déplacement n’établit pas la nature physique du blocage. Les opérations possibles sont conçues. Le choix des lecteurs, les paramètres géométriques, les prévisions, les rejets et les essais sont calculés. Il n’y a pas d’invention autonome de nouveaux opérateurs généraux.
+
+## M12 — Protocole avant évaluation
+
+Geler M11 pour évaluer le niveau 4 de chaque jeu du panel, quatre premières commandes distinctes, sans changement de politique. Une série de quatre départs est une mesure répétée dans le même contexte. Comparer la référence M08, le système complet et les retraits de la composition, de l’application, des cartes directionnelles et des fragments. Lorsqu’aucune lacune ne se déclenche, la partie commune est partagée entre retraits. Vérifier les commandes, images sources et positions sur le préfixe de référence. Compter le coût, les erreurs initiales, les nouvelles localisations, les erreurs de localisation et les positions prédites après réparation. Une localisation est comptée correcte si le centre s’accorde avec la position sélectionnée avant l’incident et au retour. Une application est notée sur la position postérieure. Le juge privé est séparé du moteur. Les niveaux 5 et suivants restent hors expérience.

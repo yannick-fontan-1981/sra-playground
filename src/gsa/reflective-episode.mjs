@@ -4,6 +4,9 @@ import {OrbitSearch,FragmentSearch,orbitCandidates,fragmentCandidates} from './r
 import {key} from './factors/scene.mjs';
 
 const same=(a,b)=>a.length===b.length&&a.every((row,y)=>row.length===b[y].length&&row.every((v,x)=>v===b[y][x]));
+import {Application,MovingOrigin,lift} from './revised-frames.mjs';
+export const composed={...policy,compose:true,apply:true};
+
 export class ReflectiveEpisode extends IdentityEpisode {
   constructor(search=policy){
     super(localBook);
@@ -17,7 +20,7 @@ export class ReflectiveEpisode extends IdentityEpisode {
       return;
     }
     const menu=available.filter(c=>/^ACTION[1-4]$/.test(c));
-    this.pending=this.repair.offer(menu,b.o.observation_ref,this.sourceHash,b.o.frame_hash);
+    this.pending=this.repair.offer(menu,b.o.observation_ref,this.sourceHash,b.o.frame_hash,b.rows);
     return this.pending;
   }
   review(b,command,next,credit){
@@ -52,6 +55,14 @@ export class ReflectiveEpisode extends IdentityEpisode {
     const verdict=offer.stage==='orient'?search.review(offer,residual(b.rows,next.rows,command)):
       search.review(offer,next.rows);
     if(verdict.status==='testing'&&this.extra<this.search.budget.experiments)this.repair=search;
+    if(verdict.status==='refuted'&&offer.stage==='orient'&&this.search.compose){
+      const alternatives=lift(offer,next.rows,this.search.budget);
+      verdict.reconsider={assumption:'constant centre',retained:['axes','marker','body'],alternatives};
+      if(alternatives.length)this.repair=new MovingOrigin(alternatives,command,b.o.frame_hash);
+    }
+    if(verdict.centre&&this.search.apply&&['orient','separate'].includes(offer.stage))
+      this.repair=new Application(verdict,search,offer,b.rows);
+    if(this.extra>=this.search.budget.experiments)this.repair=undefined;
     this.expected=next.rows;
     const old=this.plan.anchor;
     if(verdict.centre){
