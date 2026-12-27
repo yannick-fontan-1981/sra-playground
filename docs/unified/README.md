@@ -8237,3 +8237,16 @@ Les [sept essais natifs et dix changements de présentation](evidence/U199g-cont
 La référence demande 12,078 secondes de calcul processeur, sans annulation ni reprise. Le pilote soumet 27 prévisions des couleurs intérieures visibles et six prévisions de franchissement. Toutes correspondent au rejeu. Les dix présentations transformées se terminent en 33 gestes chacune. Trois retrouvent le même chemin physique, sept en suivent un autre. Ces essais établissent une invariance du résultat sur ces présentations d’un seul jeu. Ils ne mesurent pas un transfert vers une autre mécanique, et les plafonds de recherche laissent ouverte l’existence d’autres solutions.
 
 Le [banc de contrôle](../../scripts/unified/lattice-effects.mjs) relit les [17 parcours](evidence/U199g-runs.json.gz), vérifie les 507 gestes, les 391 prévisions visibles et les 88 franchissements annoncés avec `node scripts/unified/lattice-effects.mjs --replay`. Les crédits d’un niveau terminé sont contrôlés séparément des pixels, car l’environnement peut montrer directement la scène suivante.
+
+## U197b · L’entourage suffit-il pour distinguer des signes identiques ?
+
+Sur RSWP, les [72 épisodes](evidence/U197b-episodes.json.gz) changent les indications visibles par une transformation réversible. Chaque forme remplace les trois signes de commande à la fois. Les six permutations déplacent les lignes **avec leurs arguments** et les clics sont ramenés aux coordonnées natives. Les 36 conditions visuelles indépendantes du choix du pilote sont jouées deux fois, avec et sans la lecture contextuelle. Les deux conditions partagent le programme, les budgets et les souvenirs initiaux. Chaque essai commence au premier niveau.
+
+| Agencement | Avec le contexte | Avec retrait du contexte | Gestes avec contexte | Gestes avec retrait |
+|---|---:|---:|---:|---:|
+| Ordre initial | 6/6 | 0/6 | 666 | 48 |
+| Cinq autres ordres | 30/30 | 0/30 | 3 258 | 240 |
+
+Les [comparaisons](evidence/U197b-pairs.json) montrent **216 franchissements sur 216** avec le contexte. Les 3 780 prévisions d’opération traduites sont confirmées. Dix-huit parties demandent 107 gestes, les dix-huit autres 111. Seules quinze conservent exactement les gestes physiques du témoin natif. Les 4 212 gestes des deux conditions ont été rejoués. Pour vérifier, lancer `node scripts/unified/setting-transfer.mjs --layouts --replay`.
+
+La position fixe des trois commandes n’explique donc pas à elle seule ces résultats. Les arguments et leur correspondance visible demeurent disponibles. Cette expérience ne répond pas au cas où deux opérations auraient à la fois la même forme **et** des arguments indiscernables. Les 36 variantes proviennent du même univers. Elles ne comptent pas comme 36 victoires indépendantes du panel, et cette expérience de lecture ne participe pas à la mesure de profondeur d’ISOS.
