@@ -9,6 +9,7 @@ import {verifyArm,verifyReplay} from './transfer-score.mjs';
 import {allCases} from './graduate-extensions.mjs';
 import {project,projections as views} from '../hid/strategy-views.mjs';
 import {measures} from './graduate-measures.mjs';
+import {prepare,results} from './graduate-identifications.mjs';
 
 const graduates='docs/unified/distillation/graduates/';
 const count=(a,f)=>a.filter(f).length;
@@ -87,6 +88,22 @@ export function anchorRows(item,d){
      relation:intent.relation??intent.method,phase:intent.inference?.phase};
  });
 }
+// A matched partial figure has a different outcome measure from a
+// predicted next screen. Keep its later, fixed-continuation failures.
+export function identification(item,tag){
+ const {code,source:r}=item;
+ if(!r.intents.some(t=>t.inference?.law==='partialFigure'))return;
+ const id=tag+'-'+code+'-answers';
+ const packet=read(evidence+id+'.json.gz');
+ const plan=prepare(item),{experiment}=packet;
+ const summary=results(r,plan,experiment);
+ assert.equal(digest({plan,experiment,summary}),digest(packet));
+ const {changes,...detail}=summary;
+ return {id,source:r.hash,kind:'identification sous occultation',
+   observation:summary.positives+' réponses sur le trajet gagnant, '+summary.refuted+
+     ' crédits sur '+summary.alternatives+' substitutions à suite fixée, dont '+
+     summary.initiallyCompatible+' compatibles avec la dernière vue seule.',detail};
+}
 export async function depth(tag,cohort,transforms,projections){
  const entries=loadRegister().filter(t=>cohort.includes(t.tag));
  assert(cohort.every(t=>entries.some(q=>q.tag===t)));
@@ -102,7 +119,7 @@ export async function depth(tag,cohort,transforms,projections){
    const {source:r,code,summary}=item;
    const d=read(graduates+code+'.json');
    const anchor=anchorRows(item,d);
-   const views=visualCases.get(code),test=targeted.get(code);
+   const views=visualCases.get(code),test=targeted.get(code)??identification(item,entries.find(t=>t.code===code).tag);
    assert(views&&test,code);
    if(test.source)assert.equal(test.source,r.hash);
    const t=transfer.rows.find(z=>z.code===code);
