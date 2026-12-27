@@ -2,9 +2,9 @@
   "registered": 43,
   "levels": 290,
   "decisions": 9000,
-  "reviewed": 7,
-  "reviewedLevels": 42,
-  "reviewedDecisions": 274,
+  "reviewed": 8,
+  "reviewedLevels": 48,
+  "reviewedDecisions": 307,
   "pending": [
     "AMZE",
     "COMB",
@@ -20,7 +20,6 @@
     "LOGI",
     "MEMO",
     "MIND",
-    "ONDE",
     "PIPE",
     "RECR",
     "RLAI",
@@ -43,18 +42,19 @@
     "SYME",
     "ZIPP"
   ],
-  "proof": "8f2bd0e7970b05ccb23211ff5f18184a0abc04db50555541226b0e3487078f7f",
+  "proof": "15287f5d46abeb9b109e1de7b0538b6ef2c0bd7ecd448f20debc14eb353edcbd",
   "coverage": {
     "unit": "one complete reviewed winning trajectory per title",
     "panel": {
       "games": 138,
       "levels": 931,
-      "covered": 7,
-      "coveredLevels": 42,
-      "decisions": 274,
+      "covered": 8,
+      "coveredLevels": 48,
+      "decisions": 307,
       "codes": [
         "DAME",
         "ISOS",
+        "ONDE",
         "REGN",
         "REWI",
         "SERI",
@@ -73,12 +73,13 @@
     "graduates": {
       "games": 43,
       "levels": 290,
-      "covered": 7,
-      "coveredLevels": 42,
-      "decisions": 274,
+      "covered": 8,
+      "coveredLevels": 48,
+      "decisions": 307,
       "codes": [
         "DAME",
         "ISOS",
+        "ONDE",
         "REGN",
         "REWI",
         "SERI",
@@ -97,12 +98,13 @@
     "withDescription": {
       "games": 100,
       "levels": 636,
-      "covered": 7,
-      "coveredLevels": 42,
-      "decisions": 274,
+      "covered": 8,
+      "coveredLevels": 48,
+      "decisions": 307,
       "codes": [
         "DAME",
         "ISOS",
+        "ONDE",
         "REGN",
         "REWI",
         "SERI",
@@ -328,7 +330,34 @@
       "steps": 33,
       "anchors": 6,
       "oracle": true,
-      "session": null
+      "session": {
+        "decisions": 33,
+        "consultations": 33,
+        "images": 237,
+        "disagreements": 5,
+        "partial": 1,
+        "refuted": 1,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          2,
+          6,
+          11,
+          17,
+          24,
+          33
+        ],
+        "rules": [
+          "somme-échantillonnée",
+          "portée-du-contrôle",
+          "complément-commun",
+          "phase-relative",
+          "plateau-observable",
+          "composition-des-commandes"
+        ],
+        "proof": "3506f071b5892dc9e50d3c36a32c2df48cd848ab329a7b9eb82bb58ef7f87b12"
+      }
     },
     {
       "code": "PIPE",
