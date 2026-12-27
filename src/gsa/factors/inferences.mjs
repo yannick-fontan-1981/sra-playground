@@ -19,6 +19,7 @@ import {Calibration} from './calibration.mjs';
 import {Contributions} from './superposition.mjs';
 import {Occupation} from './occupation.mjs';
 import {FieldStudy} from './field-study.mjs';
+import {Writing} from './writing.mjs';
 import {MaskedChoice} from './partial-figures.mjs';
 
 const array=(a,n)=>Array.isArray(a)&&a.length>0&&a.length<=n;
@@ -50,6 +51,7 @@ export class Inferences{
     this.occupation=new Occupation();
     if(options.syntax)this.sequences=new Sequences(this.lessons);
     this.probes=[];
+    if(options.inscription)this.probes.push(new Writing(options.writing));
     if(options.reveal)this.probes.push(new MaskedChoice(options.sight));
     if(options.field)this.probes.push(new FieldStudy(options.cellField));
     if(options.indication){
