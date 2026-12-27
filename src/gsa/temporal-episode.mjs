@@ -44,7 +44,7 @@ export function temporalModels(samples,budget){
 }
 export class TemporalEpisode extends ReflectiveEpisode {
   samples=[];
-  constructor(){super(composed);}
+  constructor(search=composed){super(search);}
   suggest(b,available,prior){
     if(!this.temporal)return super.suggest(b,available,prior);
     if(this.pending||!same(b.rows,this.expected)||b.left<1)return;

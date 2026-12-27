@@ -1,11 +1,15 @@
 import {IdentityEpisode,localBook} from './identity-episode.mjs';
 import {residual,deficit,policy} from './model-deficit.mjs';
 import {OrbitSearch,FragmentSearch,orbitCandidates,fragmentCandidates} from './representation-search.mjs';
+import {RegionReturn,pairRegions,reversibleRegion,SurfaceProbe} from './region-search.mjs';
 import {key} from './factors/scene.mjs';
 
 const same=(a,b)=>a.length===b.length&&a.every((row,y)=>row.length===b[y].length&&row.every((v,x)=>v===b[y][x]));
 import {Application,MovingOrigin,lift} from './revised-frames.mjs';
 export const composed={...policy,compose:true,apply:true};
+
+export const extended={...composed,revisePartition:true,repairs:[...composed.repairs,
+  {id:'separate-scale',needs:['visible-change'],operator:'regions',cost:3}]};
 
 export class ReflectiveEpisode extends IdentityEpisode {
   constructor(search=policy){
@@ -35,7 +39,15 @@ export class ReflectiveEpisode extends IdentityEpisode {
       gap.anchor=this.plan.anchor;
       this.sourceHash=b.o.frame_hash;
       const attempts=[];
+      this.incident={before:b.rows,exposed:next.rows,command};
       for(const operator of gap.operators){
+        if(operator==='regions'){
+          const models=pairRegions(b.rows,next.rows,command,this.search.budget);
+          attempts.push({operator,models});
+          if(!models.length)continue;
+          this.repair=new RegionReturn(models,command,b.rows,b.o.frame_hash);
+          break;
+        }
         const models=operator==='orbit'?orbitCandidates(event,next.rows,this.search.budget):
           fragmentCandidates(event,b.rows,next.rows,this.plan.anchor,this.search.budget);
         attempts.push({operator,models});
@@ -62,6 +74,18 @@ export class ReflectiveEpisode extends IdentityEpisode {
     }
     if(verdict.centre&&this.search.apply&&['orient','separate'].includes(offer.stage))
       this.repair=new Application(verdict,search,offer,b.rows);
+    if(this.search.revisePartition&&offer.stage==='separate'&&verdict.status==='refuted'){
+      const {before,exposed}=this.incident;
+      const region=reversibleRegion(before,exposed,next.rows,this.search.budget);
+      verdict.reconsider={assumption:'single transported colour',region};
+      if(region)this.repair=new SurfaceProbe(region,exposed,command,this.search.budget);
+    }
+    if(offer.stage==='region-return'&&verdict.centre&&this.search.apply)
+      this.repair=new SurfaceProbe(verdict.model,this.incident.exposed,command,this.search.budget);
+    if(offer.stage==='surface-probe'&&verdict.status==='surface-supported'){
+      verdict.centre=offer.prediction;
+      verdict.origin=offer.origin;
+    }
     if(this.extra>=this.search.budget.experiments)this.repair=undefined;
     this.expected=next.rows;
     const old=this.plan.anchor;
