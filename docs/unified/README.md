@@ -7203,3 +7203,28 @@ Le [contrôle du protocole](../../scripts/unified/review-challenge.mjs) compare 
 Exemples de prédictions à confronter au jeu public. Sur LS20, inverser le côté de réentrée de la station ou ajouter quatre rotations. Sur CAVA, traverser de nouveau les deux entrées du portail en dépensant exactement la marge restante. Sur COMB, conserver le balayage interne en supprimant toute transition d’étage. Sur SB26, préparer un rappel avant sa définition. Sur TU93, déplacer une attente sans changer l’heure du croisement. Sur PORT, rajouter un aller-retour après l’ouverture de la sortie.
 
 Reproduire le contrôle avec `node scripts/unified/review-challenge.mjs ../hid08-complete`. Rejouer chaque proposition depuis le début au moyen de `oracle-contrasts.mjs` et conserver toutes les contradictions, y compris les erreurs de visée. Les variantes n’entrent pas dans les décisions du pilote.
+
+### U173b–c, g — Deux mécanismes de placement, un même simulateur
+
+À la [révision figée e1e510793](https://github.com/yannick-fontan-1981/sra-playground/commit/e1e510793d4547af8290e7ddb098de13433b5894), les [retraits unitaires](evidence/U173b-withdrawals.json.gz) et [dix transformations](evidence/U173g-transforms.json.gz) partent de la première observation du premier niveau. Les deux cas ont participé à la conception. GRAV était déjà résolu par l’ancienne architecture HID. Aucune des deux victoires ne compte comme nouveau transfert hors des 50 professeurs.
+
+| Condition | GRAV sur 6 | AS66 sur 9 |
+|---|---:|---:|
+| Simulateur commun | 6 | 9 |
+| Mémoire enseignée vide | 6 | 9 |
+| Sans transmission entre niveaux des lois observées | 6 | 9 |
+| Sans cette famille d’hypothèses | 2 | 4 |
+| Un seul pas au lieu de poursuivre jusqu’à l’arrêt | 2 | 4 |
+| Sans fixation au contact | 2 | 9 |
+| Sans déplacement périodique aux limites | 6 | 2 |
+| Obstacles immobiles | 6 | 2 |
+| Sans changement de type en cours de trajet | 6 | 4 |
+| Sans libération sous la force courante | 4 | 9 |
+
+GRAV prend 2, 4, 6, 8, 9 et 10 gestes. AS66 prend 3, 3, 7, 4, 10, 8, 7, 9 et 15 gestes. Les 105 gestes natifs et les 1 050 gestes en vues transformées ont été vérifiés en rejeu. Les vingt variantes de présentation passent intégralement. Cela vérifie une invariance à ces vues, avec les mêmes lois physiques.
+
+Le [second passage expérimental](evidence/U173c-trials.json.gz) vérifie le détail des 105 décisions. Le pilote a correctement prédit 90 changements de surface ou maintiens et les 15 passages de niveau. Sur 35 décisions, deux explications au moins attendaient des conséquences observables différentes. Sur 41 décisions avec des placements partiels, cinq abandonnent un placement. Une stratégie qui fige tout acquis pourrait ainsi perdre des solutions.
+
+Sur les 334 autres commandes disponibles du vocabulaire, 316 surfaces d’arrivée prévues correspondent et 18 essais ont un avertissement de collision. Ces 18 redonnent la surface initiale. L’avertissement seul ne prédisait pas ce retour. Aucun gain de niveau n’a été observé sur ces 334 commandes. Les 334 annulations ont restitué l’empreinte de départ. Vérification par `node scripts/unified/field-evidence.mjs`.
+
+**Épreuve suivante U173e.** Tester en [deux commandes](../../scripts/unified/field-continuations.mjs) les 1 412 prolongements des alternatives, sans fournir l’effet de la première à la prévision de la seconde. Le banc ajoute l’hypothèse d’un retour au plateau initial après collision, apprise des résultats précédents. La première réponse étant connue, c’est le prolongement qui fournit le test nouveau. Exiger l’accord des deux réponses et distinguer les crédits terminaux. Les six lois rivales sont modifiées à l’instant de la bifurcation, sans réinterpréter le passé. Ce test local reste distinct du retrait de la loi pendant une partie complète.
