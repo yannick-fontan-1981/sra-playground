@@ -5,6 +5,7 @@ import {ground} from './setting-grounding.mjs';
 import {hit} from './setting-panels.mjs';
 import {stateOf,rulesOf,forecast,testForecast,chosen,transition,target} from './setting-pairs.mjs';
 import {program} from './setting-plans.mjs';
+import {Effects} from './setting-effects.mjs';
 
 const id=JSON.stringify;
 const same=(a,b)=>id(a)===id(b);
@@ -79,8 +80,28 @@ export class SettingStudy{
     this.blocked=[];this.resume=undefined;
     if(this.memory)this.memory={...this.memory,live:false};
     if(this.options.noTransfer){
-      this.memory=undefined;this.support.clear();this.confirmed=0;
+      this.memory=undefined;this.effects=undefined;this.support.clear();this.confirmed=0;
     }
+  }
+  anticipatePair(s,command){
+    if(command.d!==5||!this.memory||this.paused)return;
+    const z=ground(s,this.memory,this.options);
+    if(!z)return;
+    const expected=forecast(z);
+    if(!expected)return;
+    const scope={actors:z.controls.map(t=>t.who),sites:z.stock.map(t=>t.ink),
+      signs:z.memory.symbols.map(({row,shape,arity})=>({row,shape,arity}))};
+    return {memory:z.memory,expected,proof:{law:'delayedSettings',scope,
+      state:expected.state,commands:expected.commands,predicted:expected.after}};
+  }
+  evaluatePair(trial,n){
+    const z=ground(n,trial.memory,this.options);
+    if(!z)return;
+    return {ok:testForecast(trial.expected,z,false),actual:stateOf(z)};
+  }
+  inducePair(control,active,witness){
+    this.effects??=new Effects();
+    return this.effects.learn(control,active,witness);
   }
   propose(s,menu,left){
     if(this.paused||left<1||!menu.includes(5)||!menu.includes(6))return;
@@ -105,10 +126,12 @@ export class SettingStudy{
     const expected=commit&&forecast(z);
     if(commit&&(!expected||!same(expected.after,worlds[0])))return;
     const terminal=commit&&expected.terminal;
+    const contributions=commit&&this.effects?.explain(z,model,expected);
     const mapping=tags(z).map(t=>({...t,consistent:this.support.get(t.form)??0}));
     const proof={law:'delayedSettings',phase:'projection',state,
       predicted:worlds[0],commit,commands:batch,remaining:worlds.length,mapping,covered:z.covered,
       ...z.memory.reading&&{dictionary:z.memory.reading},
+      ...contributions?.length&&{contributions},
       tested:plan.tested,expanded:plan.expanded,effect:next&&{i:next.i,what:next.what,value:next.value},
       outcome:worlds.at(-1),complete:target(worlds.at(-1))};
     return {command,proof,terminal,future:plan.path.slice(1),expected,edit:next,state,
@@ -144,6 +167,9 @@ export class SettingStudy{
     }else{
       this.plan=undefined;
       this.paused=true;
+      // A failed balance implicates the batch, not any particular actor.
+      // Suspend its explanations until a fresh isolated trial succeeds.
+      if(!q.edit&&this.effects)this.effects=undefined;
       if(!credit&&z&&!same(stateOf(z),q.state))this.resume={rejected:cmd};
     }
     return {ok,actual:z&&stateOf(z),commit:!q.edit,withheld:this.blocked};

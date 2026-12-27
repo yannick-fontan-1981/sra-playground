@@ -5,6 +5,7 @@ import {move} from './scene.mjs';
 import {opinions,situation} from './precedence.mjs';
 import {editWitness} from './changes.mjs';
 import {family} from './interaction.mjs';
+import {isolate,readControl,learnTogether} from './paired-witness.mjs';
 const menu=b=>b.o.available_action_refs.join(',');
 const match=(b,state)=>b.o.frame_hash===state.hash&&menu(b)===state.menu&&b.o.state===state.status;
 const boundary=b=>({hash:b.o.frame_hash,menu:menu(b),status:b.o.state});
@@ -153,7 +154,9 @@ export class Omission{
       t.stopped=b.o.state==='GAME_OVER';
       t.omitted=summary(p.s,n);t.control=n;
       t.stage='rewind';
-      return {quiet:t.quiet,difference:t.omitted};
+      if(p.witnesses)t.forecasts=readControl(p.witnesses,n,credit);
+      const views=t.forecasts?.map(({response,proof})=>({law:proof.law,response}));
+      return {quiet:t.quiet,difference:t.omitted,...views?.length&&{views}};
     }
     if(stage==='reproduce'){
       if(credit||!match(b,t.post)){this.abandon();return {reproduced:false}}
@@ -177,6 +180,11 @@ export class Omission{
       this.methods.set(t.cue.kind,{ref:t.ref,works:1,rejected:0});
     }
     this.branch=undefined;
-    return {isolated,peripheral,blocked,live,verdict,stopped:t.stopped,control:t.omitted,joint,residue};
+    const views=p.witnesses&&!t.stopped&&b.o.state!=='GAME_OVER'&&
+      learnTogether(t.forecasts,p.witnesses,n,credit,t.ref,p.ref);
+    const contrast=this.options.sharedTrials&&!credit&&!t.stopped&&n&&t.control&&
+      isolate(t.origin.raw??t.origin,p.s.raw??p.s,t.control.raw??t.control,n.raw??n);
+    return {isolated,peripheral,blocked,live,verdict,stopped:t.stopped,control:t.omitted,joint,residue,
+      ...contrast&&{contrast},...views?.length&&{views}};
   }
 }
