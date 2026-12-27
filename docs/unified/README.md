@@ -7972,3 +7972,20 @@ Le [banc de substitution](../../scripts/unified/setting-alphabets.mjs) modifie u
 | [Nouveau dessin dans le panneau seulement](evidence/U194d-arbitrary.json.gz) | Forme précise | 0/6 |
 
 Le lecteur exécuté isolément utilise la géométrie comme lien entre occurrences. L’hypothèse d’une table de trois silhouettes fixes est incompatible avec les douze résultats appariés. Exiger la même couleur fonctionne quand les deux pigments sont effectivement identiques. Les bras en échec s’abstiennent dès l’ouverture. Ils ne prouvent pas l’impossibilité d’agir autrement. Le dernier contrôle fait apparaître une limite plus intéressante. Des signes visuellement étrangers pourraient être appariés par les arguments possibles et les conséquences mesurées. Pour reproduire, lancer `node scripts/unified/setting-alphabets.mjs --check paired`, puis `--check ink` et `--check arbitrary`.
+
+## U185b à U187b · Le pilote de REGN face aux alphabets absents de son apprentissage
+
+Le [banc complet](../../scripts/unified/glyph-permutations.mjs) repart au premier écran et effectue les gestes dans l’environnement natif. Les changements de dessin sont réversibles. Il conserve pour chaque tour les observations du pilote, la commande exécutée, la prévision et la comparaison à la conséquence observée. Les 216 parcours totalisent 5 832 gestes. Toutes les parties atteignent le sixième crédit. Il s’agit de variantes d’un seul univers.
+
+| Comparaison principale | Parties terminées | Prévisions numériques exactes / annoncées | Gestes |
+|---|---:|---:|---:|
+| [U185b, attribution par profil](evidence/U185b-observations.json.gz) | 72/72 | 1 722/1 726 | 1 944 |
+| [U186b, attribution prudente](evidence/U186b-observations.json.gz) | 72/72 | 1 718/1 718 | 1 944 |
+| [U187b, variation intérieure sans covariation](evidence/U187b-observations.json.gz) | 24/24 | 542/542 | 648 |
+| U187b, avec covariation | 24/24 | 566/566 | 648 |
+
+**Attribution.** Dans les [72 paires](evidence/U186b-comparison.json), les commandes physiques restent identiques, ainsi que dans les 12 paires de contrôle sans profils. U186b convertit en demandes d’expérience quatre affirmations incorrectes mais aussi quatre correctes. Le taux de réponses justes parmi les réponses données masque cette perte de couverture. Les quatre blocages du composant isolé U185a n’étaient pas des échecs du pilote entier. Les colonnes de concordance avec le composant isolé indiquent si ses gestes, ses observations ou ses prévisions coïncident avec ceux du pilote.
+
+**Décomposition des traits.** Sur les 24 paires de signes dont la distinction se trouve à l’intérieur du cadre, la décomposition par covariation produit chaque fois une prévision anticipée au troisième geste, vérifiée après exécution. Son retrait fait disparaître les 24 prévisions. Les commandes restent identiques dans les 24 paires. La contribution démontrée est une connaissance supplémentaire avant l’essai, sans économie de gestes ni crédit supplémentaire.
+
+Archives [U185b](evidence/U185b-trials.json.gz), [U186b](evidence/U186b-trials.json.gz), [U187b](evidence/U187b-trials.json.gz). Refaire `node scripts/unified/glyph-permutations.mjs --check . REGN 0 1 U185`, idem U186 et U187, puis `node scripts/unified/glyph-attribution.mjs --check`. L’option `--replay` réexécute aussi les parcours dans le moteur.
