@@ -2,11 +2,10 @@
   "registered": 43,
   "levels": 290,
   "decisions": 9000,
-  "reviewed": 8,
-  "reviewedLevels": 48,
-  "reviewedDecisions": 307,
+  "reviewed": 9,
+  "reviewedLevels": 54,
+  "reviewedDecisions": 341,
   "pending": [
-    "AMZE",
     "COMB",
     "CONN",
     "CRAF",
@@ -42,16 +41,17 @@
     "SYME",
     "ZIPP"
   ],
-  "proof": "15287f5d46abeb9b109e1de7b0538b6ef2c0bd7ecd448f20debc14eb353edcbd",
+  "proof": "caceb0bb00c1da7f74b3a4f1a7a1aa003b234c17f948baa8f8f44467e11fbac6",
   "coverage": {
     "unit": "one complete reviewed winning trajectory per title",
     "panel": {
       "games": 138,
       "levels": 931,
-      "covered": 8,
-      "coveredLevels": 48,
-      "decisions": 307,
+      "covered": 9,
+      "coveredLevels": 54,
+      "decisions": 341,
       "codes": [
+        "AMZE",
         "DAME",
         "ISOS",
         "ONDE",
@@ -73,10 +73,11 @@
     "graduates": {
       "games": 43,
       "levels": 290,
-      "covered": 8,
-      "coveredLevels": 48,
-      "decisions": 307,
+      "covered": 9,
+      "coveredLevels": 54,
+      "decisions": 341,
       "codes": [
+        "AMZE",
         "DAME",
         "ISOS",
         "ONDE",
@@ -98,10 +99,11 @@
     "withDescription": {
       "games": 100,
       "levels": 636,
-      "covered": 8,
-      "coveredLevels": 48,
-      "decisions": 307,
+      "covered": 9,
+      "coveredLevels": 54,
+      "decisions": 341,
       "codes": [
+        "AMZE",
         "DAME",
         "ISOS",
         "ONDE",
@@ -129,7 +131,32 @@
       "steps": 34,
       "anchors": 6,
       "oracle": true,
-      "session": null
+      "session": {
+        "decisions": 34,
+        "consultations": 34,
+        "images": 182,
+        "disagreements": 0,
+        "partial": 0,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          3,
+          7,
+          12,
+          18,
+          25,
+          34
+        ],
+        "rules": [
+          "rayon-du-départ",
+          "coût-par-choix",
+          "priorité-du-signal",
+          "prédécesseurs-viables"
+        ],
+        "proof": "8b8b835d78bede0a0c41671622cfc8dcfd800ac4b035338aebb1ae87ffe8502e"
+      }
     },
     {
       "code": "COMB",
