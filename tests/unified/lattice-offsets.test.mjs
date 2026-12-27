@@ -24,3 +24,20 @@ test('the transformed rectangular contrast is frozen to the earlier measured imp
   assert.equal(selected.length,11);
   assert.equal(new Set(selected).size,selected.length);
 });
+
+test('joint withdrawal keeps sign interpretation available in all conditions',async()=>{
+  const {conditions}=await import('../../scripts/unified/lattice-scope.mjs');
+  const ref=configuration('factoredregisters');
+  assert.equal(new Set(conditions).size,4);
+  for(const [i,name]of conditions.entries()){
+    const cfg=configuration(name);
+    assert.equal(cfg.noGridFrames,!(i&1));
+    assert.equal(cfg.noTileOrigin,!(i&2));
+    assert.equal(cfg.noDepartureOrigin,!(i&2));
+    assert.equal(!!cfg.registers,!!(i&1));
+    assert.equal(!!cfg.lattice,!!(i&1));
+    assert.equal(!!cfg.crossing,!!(i&1));
+    assert.deepEqual(cfg.glyphStudy,ref.glyphStudy);
+    assert.deepEqual(cfg.settingsStudy,ref.settingsStudy);
+  }
+});

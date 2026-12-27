@@ -9,9 +9,10 @@ import {csv} from './progress-audit.mjs';
 
 export const settings=['tileorigindepartureorigin','departureorigin','tileorigin','']
   .map(k=>'factoredregisters'+(k?'without'+k:''));
-export function audit(row,arm){
+export function audit(row,arm,withheld=false){
   const r=row.learning.gridAudit;
-  assert(!r.withhold&&!r.cut);
+  assert.equal(r.withhold,withheld);
+  assert(!r.cut);
   const t=r.origins;
   assert.equal(t.staticOff,!(arm&1));
   assert.equal(t.motionOff,!(arm&2));
@@ -43,7 +44,7 @@ export function compare(arms){
   const rows=selected.all.map((code,i)=>{
     const series=indices.map(group=>group.get(code)),end=series[3];
     const r=paired(series);
-    const origins=series.map(audit);
+    const origins=series.map((t,j)=>audit(t,j));
     assert.equal(before[i].code,code);
     assert.equal(end.opening,series[0].opening);
     return {...r,origins,observed:eligible.has(code),sameNative:end.hash===before[i].hash&&r.hashes[3]===before[i].physical,
