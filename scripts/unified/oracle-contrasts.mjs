@@ -114,11 +114,15 @@ for(const c of codes){
   const rows=[],repairs=new Map();
   // Auxiliary, public demonstrations may also fill gaps in the original archive.
   // Every replacement is played from the campaign opening and must get credit.
-  for(const p of [...lesson.probes,...probes])
+  for(const p of [...lesson.probes,...followup?.[c]?.repairs??[],...probes])
     if(p.control&&!tape[p.level-1].won&&!repairs.has(p.level))repairs.set(p.level,p.control);
   for(const [i,p] of probes.entries()){
     const {review,level,edits,predict,why,control}=p;
-    if(study?.protocol==='prospective-pair'){
+    if(study?.protocol==='effect-conditions'){
+      assert.equal(level,probes[i-i%2].level);
+      assert(Array.isArray(p.proof)&&!review&&p.chance>=0&&p.chance<=1);
+      assert.equal(predict,p.chance>=.5);
+    }else if(study?.protocol==='prospective-pair'){
       assert.equal(level,Math.floor(i/2)+1);
       assert(Array.isArray(p.proof)&&!review&&p.chance>=0&&p.chance<=1);
       assert.equal(predict,p.chance>=.5);

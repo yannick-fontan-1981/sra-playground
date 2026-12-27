@@ -100,13 +100,18 @@ export function retainTerms(mask,terms){
 // One basket per independent donor family. A large donor cannot supply
 // enough evidence on its own, even if it contains thousands of decisions.
 export function learnRevisions(baskets,terms=revisionTerms){
+  return learnMasks(baskets,revisionTerms,terms);
+}
+export function learnMasks(baskets,vocabulary,terms=vocabulary){
+  if(vocabulary.length>30)throw Error('Too many conditions');
+  const used=encode(Object.fromEntries(terms.map(k=>[k,true])),vocabulary);
   const training=baskets.filter(b=>b.length).map(list=>list.map(({mask,credit})=>{
-    if(!Number.isSafeInteger(mask)||mask<0||mask>=(1<<revisionTerms.length)||typeof credit!=='boolean')
+    if(!Number.isSafeInteger(mask)||mask<0||mask>=(1<<vocabulary.length)||typeof credit!=='boolean')
       throw Error('Invalid revision evidence');
     const weight=1/list.length;
-    return {mask:retainTerms(mask,terms),pos:credit?weight:0,neg:credit?0:weight};
+    return {mask:mask&used,pos:credit?weight:0,neg:credit?0:weight};
   }));
-  return checkTree(induce(training,{sources:3,depth:5,vocabulary:revisionTerms}),revisionTerms);
+  return checkTree(induce(training,{sources:3,depth:5,vocabulary}),vocabulary);
 }
 export function anticipateRevision(model,mask){
   const proof=[];
