@@ -7943,3 +7943,17 @@ Une politique de contrôle efface les [liaisons](evidence/U193a-forget.json.gz) 
 **Résultat isolé.** Depuis l’ouverture native de RSWP, le [lecteur avec planification](evidence/U194a-native.json.gz) termine les six niveaux en 106 gestes, soit 3, 8, 8, 11, 30 et 46 gestes. Les 82 modifications de contrôles conservent le stock et les localisations comme prévu. Pour les 24 exécutions, 18 états suivants coïncident sur les inventaires et les salles des acteurs. Les six autres livrent le crédit attendu. Une transition gagnante ne fournit pas la dernière image des stocks et ne constitue donc pas une mesure de leur état final.
 
 **Limites.** Les trois familles d’effets et l’objectif d’épuisement sont des hypothèses apportées par la distillation. Les résultats confirment leur composition sur les trajectoires choisies. Ils n’établissent ni l’invention spontanée des trois familles ni une loi universelle des pictogrammes. Le lecteur suppose des cadres réguliers, des arguments lisibles et des opérateurs repérables. Les [tests](../../tests/unified/setting-study.test.mjs) changent les couleurs, les dessins, l’échelle, le nombre d’acteurs, les contraintes et les commandes. Les contrôles des dix interventions de U191r et les tests sur dispositions synthétiques ne remplacent pas une mesure sur un deuxième jeu. Reproduire avec `node --test tests/unified/setting-study.test.mjs` et `node scripts/unified/glyph-settings.mjs --check native`. Les mesures du pilote complet et de ses retraits sont séparées.
+
+## U194b · Persistance sous une figure mobile
+
+Dans [dix réexpressions de RSWP](evidence/U194a-views.json.gz) en composant isolé, on retire seulement la possibilité de retenir une valeur quand un acteur identifié recouvre exactement son support. Les commandes précédant le premier désaccord sont vérifiées identiques dans chaque paire.
+
+| Mesure | Lecture visible seule | Avec persistance |
+|---|---:|---:|
+| Présentations terminées | 3/10 | 10/10 |
+| Niveaux franchis | 53/60 | 60/60 |
+| Gestes | 865 | 1 009 |
+| Consignes et bilans vérifiés ou crédits prévus | 858 | 1 009 |
+| Décisions sur argument encore masqué | 0 | 28 |
+
+La palette, la transposition et le décalage de couleurs réussissent dans les deux bras. Dans les sept autres vues, un parcours différent place un acteur sur un argument de la demande au niveau 6. L’absence de mesure empêche alors la validation du bilan suivant. Dans chaque paire, quatre décisions se fondent sur une même valeur retenue. Elles ne constituent pas quatre confirmations. Le gain est causal sur sept occurrences d’une difficulté commune. Il ne représente pas sept jeux supplémentaires. Reproduction par `node scripts/unified/glyph-settings.mjs --check views`.
