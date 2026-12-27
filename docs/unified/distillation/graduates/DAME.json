@@ -14,16 +14,10 @@
   "limit": "La famille de prises et les buts possibles proviennent du répertoire du moteur. Au dernier niveau le chemin laisse effectivement un seul survivant de l’attribut voulu. La règle simulée exige l’attribut de tous les survivants et ne démontre pas que la condition supplémentaire d’unicité a été inférée. Dix vues d’un même univers ne prouvent pas un transfert inter-univers.",
   "recovery": "Si la sélection contredit les arrivées prévues, ne pas engager le déplacement. Si le transport contredit les positions attendues, revoir le couple entrée-sortie. Privilégier le retour exact par annulation quand il est disponible, sinon reconstruire depuis une reprise en comptant les actions.",
   "coherences": [
-    "C02",
-    "C03",
-    "C05",
-    "C06",
-    "C15",
-    "C20",
-    "C21",
-    "C24",
-    "C26",
-    "C28"
+    "C04",
+    "C13",
+    "C17",
+    "C21"
   ],
   "operators": [
     "lattice",

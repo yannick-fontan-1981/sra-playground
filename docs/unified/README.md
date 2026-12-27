@@ -8467,3 +8467,32 @@ node scripts/unified/register-omissions.mjs --replay
 node scripts/unified/register-omissions.mjs --replay --replace
 node scripts/unified/register-omissions.mjs --check --pool
 ```
+
+## U204b · Distinguer coopération sur une même scène et déblocage des scènes suivantes
+
+Le [croisement](evidence/U204b-order.json) conserve le même pilote, le même budget et le même départ au niveau 1 de STCK. Trois [doubles retraits](evidence/U204b-order.json.gz) complètent les retraits individuels de U203g. Les 45 gestes supplémentaires ont été rejoués. Le [calcul](../../scripts/unified/program-interactions.mjs) vérifie les identités de version et les ouvertures atteintes avec `node scripts/unified/program-interactions.mjs --check`.
+
+| A | B | Sans les deux | A seul | B seul | Ensemble | Interaction en niveaux | Franchissement conjoint depuis la même ouverture |
+|---|---|---:|---:|---:|---:|---:|---|
+| Mémoire des rôles | Report des retraits exploratoires | 1 | 2 | 1 | 6 | +4 | Aucun isolé |
+| Répétition et réédition | Réponses des autres acteurs | 1 | 1 | 1 | 6 | +5 | Niveau 2 |
+| Mémoire des rôles | Réponses des autres acteurs | 1 | 1 | 1 | 6 | +5 | Niveau 2 |
+
+Pour les deux derniers couples, les quatre conditions atteignent la même ouverture du niveau 2. Seule la combinaison complète la franchit. Les deux comparaisons portent sur **un seul franchissement**, avec au moins trois contributions conditionnelles. Le résultat de +5 inclut quatre niveaux ultérieurs qui n’ont pas pu être essayés dans les trois autres conditions. La mémoire et l’arbitrage des essais agissent en série. Le premier obstacle se trouve au niveau 2 et le second au niveau 3. Ce couple améliore le résultat de la partie sans fournir une preuve d’action simultanée sur une même ouverture.
+
+## U204c · Relier les principes aux essais qui les soutiennent
+
+Les premières fiches d’ISOS et de DAME reprenaient dix rapprochements larges avec le catalogue des cohérences. Ils ne justifiaient pas d’imputer leur exécution au pilote. La [vérification commune](../../scripts/unified/lattice-coherences.mjs) conserve quatre correspondances pour lesquelles les trois jeux permettent de vérifier au moins un cas documenté. Les [preuves par intervention](evidence/U204c-principles.json) associent la définition du catalogue, les références aux gestes et le verdict. Ce rattachement est rétrospectif. Il ne dénombre ni activations du catalogue pendant le jeu ni capacités causales sur 443.
+
+| Question expérimentale | ISOS | DAME | STCK |
+|---|---:|---:|---:|
+| C04, même score et même nombre de gestes sous transformation | 10/10 | 10/10 | 10/10 |
+| C04, mêmes commandes après retour dans les coordonnées natives | 3/10 | 2/10 | 10/10 |
+| C13, effet identique au point voisin de même teinte | 33/33 | 59/59 | 23/23 |
+| C13, effet identique au premier point de teinte différente | 0/33 | 59/59 | 22/23 |
+| C17, annulations vers la même observation après un changement réel | 44 | 152 | 64 |
+| C21, produit antérieur réutilisé avec retour conforme | 27/27 | 36/36 | 6/6 |
+
+C13 oppose le même résultat et l’absence de changement à partir d’un même état. Le banc laisse une troisième possibilité ouverte en cas d’effet différent. L’hypothèse d’une frontière active coïncidant avec la frontière visible explique les clics de construction et échoue sur les prises. Sur les registres, la zone de retrait et les boutons d’ajout ont des tolérances distinctes. Une compétence commune peut donc proposer les deux explications, puis choisir un essai qui les départage avant de généraliser le rôle du point cliqué.
+
+C17 compte les essais où la bifurcation a changé l’observation et une annulation a effectivement retrouvé l’empreinte de départ. Une reprise, une reconstruction depuis le début ou un clic sans effet n’apportent pas cette preuve. C21 relie une face produite à son extension, une invitation à la destination choisie ou une liste préparée à sa première exécution. Il s’agit d’un enchaînement réussi. Sa nécessité demande une expérience distincte de retrait, telle que les suppressions sur les registres. Le contrôle se relance avec `node scripts/unified/lattice-coherences.mjs --check`.

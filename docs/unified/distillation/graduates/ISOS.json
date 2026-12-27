@@ -14,16 +14,10 @@
   "limit": "L’hypothèse d’extension par unités identiques et la famille de projections sont fournies au moteur. Il n’apprend ni l’effacement ni l’ensemble des configurations cachées. Un crédit confirme une réalisation acceptable sans identifier la structure interne exacte. Les dix transformations qualifient un seul univers. Le transfert entre univers reste à établir pour cette compétence.",
   "recovery": "En cas d’écart sur les faces visibles, suspendre les gestes prévus. Vérifier les coordonnées, l’échelle, le contact et les occultations avant de reprendre. Une annulation n’est utile qu’avec retour observé à l’état attendu. Une partie recommencée ou une bifurcation du banc garde son coût.",
   "coherences": [
-    "C02",
-    "C03",
-    "C05",
-    "C06",
-    "C15",
-    "C20",
-    "C21",
-    "C24",
-    "C26",
-    "C28"
+    "C04",
+    "C13",
+    "C17",
+    "C21"
   ],
   "operators": [
     "lattice",
