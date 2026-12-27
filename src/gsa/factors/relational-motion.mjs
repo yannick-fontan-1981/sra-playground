@@ -1,3 +1,5 @@
+import {fragments,evaluateFragments,overlay} from './occluded-links.mjs';
+import {conjunctions} from './obligations.mjs';
 import {seekLanding} from './landing.mjs';
 import {bridgePlan} from './relay.mjs';
 // Pose tests, discriminate relative changes, compose the surviving
@@ -132,11 +134,13 @@ export class Relative{
     this.roles=content?.roles;
     this.connections=new Connections(memory);
     this.confirmed=new Map();this.laws=new Comparisons();
+    this.fragmentEvidence={support:0,contradictions:0};
     this.single=new Set();this.areas=new Map();this.outlines=new Map();
     this.boundary();
   }
   boundary(){
-    this.combined=new Set();this.via=this.contactsAt=this.landing=undefined;
+    this.marks=[];this.planTrace=undefined;
+    this.combined=new Set();this.routeFrame=this.via=this.contactsAt=this.landing=this.contest=undefined;
     this.recent=false;this.resume=this.relay=undefined;
     this.scene=this.path=undefined;this.started=false;this.seen=new Map();this.solutions=0;
     this.beliefs=new Map();
@@ -150,6 +154,10 @@ export class Relative{
     if(!g)return;
     configure(g,g.base,this.connections.relation());
     this.menu=menu;
+    this.marks=this.options.noFragments?[]:fragments(g);
+    if(this.options.noRegionFrames)g.noRegionFrames=true;
+    if(this.options.noOriented)g.twoSided=true;
+    if(this.options.noSingleImage)g.allowOverlap=true;
     this.scene=g;g.areas=this.areas;g.simultaneous=this.simultaneous;
     g.outlines=this.outlines;
     if(g.frame.outline)this.outlines.set(g.tones[0],g.frame.outline);
@@ -222,20 +230,39 @@ export class Relative{
         }else{
           const many=state.agents.length>1;
           const danger=state.threats.length>1&&g.conditions.length>1;
-          const unknown=many?g.conditions.filter(c=>!c.linked.length||danger).flatMap(c=>c.plates)
+          const masked=this.marks.filter(t=>t.control.linked.length&&!g.barrier[t.place]);
+          const unknown=many?g.conditions.filter(c=>!c.linked.length||danger||masked.some(t=>t.control===c)).flatMap(c=>c.plates)
             .filter(t=>!this.probed.has(t)&&!state.agents.includes(t)&&!mechanics(state).includes(t)):[];
           const limit=many?340000:450000;
           const cost={expanded:0};
           const {noRegional,noConjunction,noLanding}=this.options;
-          const together=!noConjunction&&!unknown.length&&many&&
+          const candidate=!this.options.noLayerPrediction&&this.episodes===0&&overlay(this.fragmentEvidence,this.marks,g);
+          const chain=!this.options.noChains&&many&&this.episodes===0&&assigned.every(Boolean)&&
+            conjunctions(candidate?.other??g,state,model,left,menu,seen,cost);
+          this.planTrace=chain?{...chain.chain,...candidate&&{hypotheses:candidate.inferred,
+            support:candidate.support,contradictions:candidate.contradictions}}:undefined;
+          const together=!chain&&!noConjunction&&!unknown.length&&many&&
             consensusProbe(g,state,model,left,menu,seen,this.combined,cost);
-          const land=!noLanding&&!together&&!unknown.length&&many&&state.mirrors.length&&
+          const land=!chain&&!noLanding&&!together&&!unknown.length&&many&&state.mirrors.length&&
             seekLanding(g,state,model,left,menu,topology(g,true),seen,cost);
-          const result=together||land||route(g,state,model,left,{limit:unknown.length?52000:limit,
+          // A speculative setup must compete with a full route already
+          // reachable from the present arrangement. Spending moves on
+          // an incomplete precondition can close a shorter alternative.
+          let direct;
+          if(land?.via==='prepareLanding'&&!this.options.noDirectContest){
+            const trial=route(g,state,model,left,{limit:Math.min(limit,40000),
+              avoid:seen,investigate:!!g.range,menu,unverified:[],regional:!noRegional});
+            cost.expanded+=trial.expanded;
+            const end=trial.path?.at(-1)?.edge.state;
+            if(end&&wins(g,end))direct=trial;
+          }
+          const result=chain||together||direct||land||route(g,state,model,left,{limit:unknown.length?52000:limit,
             avoid:seen,investigate:!!g.range,menu,unverified:unknown,regional:!noRegional});
-          expanded=cost.expanded+(land||together?0:result.expanded);
+          expanded=cost.expanded+(land||together||chain?0:result.expanded);
           this.budget+=expanded;
-          this.path=result.path;this.via=result.via;this.contactsAt=result.contacts;this.landing=result.landing;
+          this.path=result.path;this.routeFrame=result.frame;
+          this.via=result.via??(masked.length&&unknown.length?'occlusion':undefined);this.contactsAt=result.contacts;this.landing=result.landing;
+          this.contest=direct?{alternative:land.via,preparation:land.path.length,route:direct.path.length}:undefined;
           if(this.path?.length)this.solutions++;
           else{
             const probe=rules.includes(undefined)&&experiment(g,state,choices,seen,rules);
@@ -263,7 +290,10 @@ export class Relative{
     const forecasts=scopeTest(g,state,d,scope);
     const trials=!scope&&anticipate(g,state,d);
     if(this.via)proof.via=this.via;
+    if(this.planTrace)proof.plan=this.planTrace;
+    if(this.routeFrame)proof.axisOrder=this.routeFrame;
     if(this.landing)proof.landing=this.landing;
+    if(this.contest)proof.comparison=this.contest;
     if(this.contactsAt)proof.requiredTogether=this.contactsAt;
     return {command,proof,terminal,future,model,forecasts,trials,utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
   }
@@ -397,13 +427,14 @@ export class Relative{
     const relation=this.connections.relation();
     const changed=relation.op!==g.relation.op;
     configure(g,next,relation);
+    const findings=evaluateFragments(this.fragmentEvidence,this.marks,g,added);
     this.revised+=added.length;
     this.recent=!!added.length;
     const expected=test?.future;
     const ok=expected?equal(expected,next):!equal(old,next);
     if(!ok&&expected&&c.d===5)challenge(g,old,next);
     this.state=next;
-    if(test?.proof.phase==='projection'&&this.path&&test.model&&(reconstruction||changed)){
+    if(test?.proof.phase==='projection'&&this.path&&test.model&&(reconstruction||changed||this.planTrace&&added.length)){
       let updated=[],q=next;
       for(const {command} of this.path.slice(1)){
         q=transition(g,q,command,test.model);
@@ -413,6 +444,6 @@ export class Relative{
       this.path=q&&wins(g,q)?updated:undefined;
     }else if(!ok||added.length||changed||test?.proof.phase!=='projection')this.path=undefined;
     else this.path?.shift();
-    return {ok,induced,...comparison&&{comparison},...repair&&{repair},...reconstruction!=null&&{reconstruction},...contest&&{contest},...contradicted&&{contradicted},revealed:added,observed:next.agents};
+    return {ok,induced,...findings.length&&{findings},...comparison&&{comparison},...repair&&{repair},...reconstruction!=null&&{reconstruction},...contest&&{contest},...contradicted&&{contradicted},revealed:added,observed:next.agents};
   }
 }

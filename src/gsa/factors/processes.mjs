@@ -151,7 +151,8 @@ function settle(g,before,s,watch){
 function turn(g,s,t,d){
   const a=s.mirrors.indexOf(t);
   if(a<0)return;
-  const incline=g.reflectors[a].incline;
+  const {incline,directions}=g.reflectors[a];
+  if(!g.twoSided&&directions&&!directions.includes(reverse[d]))return -1;
   const [x,y]=g.axis[d];
   return g.axis.findIndex(([u,v])=>u===incline*y&&v===incline*x);
 }
@@ -162,6 +163,7 @@ export function ray(g,s,p,d,limit=Infinity){
     if(s.agents.includes(p))return p===s.agents[s.turn]?undefined:p;
     if(s.crates.includes(p)||s.threats.includes(p))return p;
     const reflection=turn(g,s,p,d);
+    if(reflection===-1)return;
     if(reflection)d=reflection;
     else if(!g.barrier[p]?.submerged&&blocked(g,s,p))return;
   }
@@ -286,6 +288,7 @@ function exchange(g,s,watch){
   const z=copy(s);
   const proposals=images(g,s);
   if(g.disproved?.has(signature(s,proposals)))return;
+  if(!g.allowOverlap&&proposals.some((a,i)=>proposals.some((b,j)=>j<i&&(a.from===b.from||a.to===b.to))))return;
   const assigned=new Set();
   for(const {from,to} of proposals){
     if(assigned.has(from)||assigned.has(to))continue;

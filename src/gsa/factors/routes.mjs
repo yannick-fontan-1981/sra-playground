@@ -317,6 +317,35 @@ function estimateTravel(g,s,rules,weights,factor,latent){
   return t=>weights.ranked(t)*factor;
 }
 
+// Break arbitrary ties in more than one frame before discarding a
+// complete but pruned crossing. The physical action and any exclusions
+// remain in the original coordinate system.
+export function* orders(ops){
+  if(ops.slice(0,4).map(t=>t.command).join()!=='1,2,3,4')return;
+  const rev=x=>x%2?x+1:x-1;
+  for(const [a,b] of [[4,2],[2,4],[3,1],[4,1],[1,4],[2,3],[3,2]]){
+    yield [a,rev(a),b,rev(b)].map(d=>ops[d-1]).concat(ops.slice(4));
+  }
+}
+// Recover an intrinsic frame from two independent displacements when
+// a tied beam failed. The first axis distinguishes the active participant
+// from the team. The second distinguishes the team from its destinations.
+// Avoid imposing an order if the scene does not determine a direction.
+export function anchoredOrder(g,s,ops){
+  if(s.agents.length<2||!g.sites.length)return;
+  const xy=i=>[i%g.w,Math.floor(i/g.w)];
+  const sum=(xs,k)=>xs.reduce((n,i)=>n+xy(i)[k],0);
+  const n=s.agents.length,m=g.sites.length;
+  const center=[sum(s.agents,0),sum(s.agents,1)];
+  const gap=xy(s.agents[s.turn]).map((v,k)=>n*v-center[k]);
+  if(Math.abs(gap[0])===Math.abs(gap[1]))return;
+  const first=Number(Math.abs(gap[1])>Math.abs(gap[0])),other=1-first;
+  const side=m*center[other]-n*sum(g.sites,other);
+  if(!side)return;
+  const direction=(axis,value)=>(axis?1:3)+Number(value>0);
+  const a=direction(first,gap[first]),b=direction(other,side);
+  for(const frame of orders(ops))if(frame[0].command===a&&frame[2].command===b)return frame;
+}
 export function route(g,s,rules,left,{limit=50000,avoid,order,regional=true,factor=1.5,investigate=false,unverified=[],menu=[1,2,3,4]}={}){
   const weights=rankRoutes(g,s);
   const ops=actions(g,s,menu,rules);
@@ -347,16 +376,21 @@ export function route(g,s,rules,left,{limit=50000,avoid,order,regional=true,fact
   // distinct places before spending the full budget on equivalent walks.
   const divide=regional&&!explore.length&&s.agents.length>1&&g.water.some(Boolean)&&
     s.agents.some(i=>{const field=distances(g,i);return g.sites.every(j=>field[j]<0)});
-  const across=()=>{
+  const across=(order=ops,budget=97000)=>{
     const {rank,zone,select}=crossings(g);
-    const active=ops.filter(t=>!avoid?.has(t.command));
-    const extra=layerSearch(s,t=>t===s?active:ops,goal.holds,identify,zone,rank,left,Math.min(limit,97000),512,select);
+    const active=order.filter(t=>!avoid?.has(t.command));
+    const extra=layerSearch(s,t=>t===s?active:order,goal.holds,identify,zone,rank,left,Math.min(limit,budget),512,select);
     expanded+=extra.expanded;
-    if(extra.path)return {expanded,path:extra.path,via:'regions'};
+    if(extra.path)return {expanded,path:extra.path,via:'regions',...order!==ops&&{frame:order.slice(0,4).map(t=>t.command)}};
   };
   if(divide){
     const early=across();
     if(early)return early;
+    if(!g.noRegionFrames){
+      const frame=anchoredOrder(g,s,ops);
+      const revised=frame&&across(frame);
+      if(revised)return revised;
+    }
   }
   let result=run(ops,limit);expanded+=result.expanded;
   if(result.cut&&!result.paths.length&&s.agents.length>1&&g.conditions.length&&(s.mirrors.length||rules.some(t=>t.permute))){
@@ -369,12 +403,10 @@ export function route(g,s,rules,left,{limit=50000,avoid,order,regional=true,fact
       if(second.path)return {expanded,path:second.path};
     }
   }
-  if(result.cut&&!result.paths.length&&s.mirrors.length&&ops.slice(0,4).map(t=>t.command).join()==='1,2,3,4'){
+  if(result.cut&&!result.paths.length&&s.mirrors.length){
     // A tied front can be exhausted by equivalent turns. Try the other
     // readings of the two axes before declaring the search unsuccessful.
-    for(const [a,b]of [[4,2],[2,4],[3,1],[4,1],[1,4],[2,3],[3,2]]){
-      const rev=x=>x%2?x+1:x-1;
-      const rotated=[a,rev(a),b,rev(b)].map(d=>ops[d-1]).concat(ops.slice(4));
+    for(const rotated of orders(ops)){
       result=run(rotated,Math.min(15500,Math.floor(limit/12)));
       expanded+=result.expanded;
       if(result.paths.length)break;
