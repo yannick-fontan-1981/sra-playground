@@ -7804,3 +7804,26 @@ Le [panel natif](evidence/U179p-inventory.csv) sur `602b82983` termine 53 jeux e
 | Ensemble | 53 | 400 | 15 740 | 32 | 5 | 2 504,372 |
 
 Les quatre bras, le témoin et les deux [répliques historiques](evidence/U179p-replica.json.gz) couvrent 89 586 gestes rejoués. Le [retrait des leçons](evidence/U179p-transfer.json) conserve les dix gains externes imputables au transfert depuis U134t, répartis entre trois familles. L’interaction agrégée vaut +3 jeux et +17 niveaux. Les [dix vues](evidence/U179p-robustness.csv) des jeux terminés donnent 530 sur 530 et 3 580 niveaux sur 3 580 en 102 218 gestes et 18 967,91 secondes CPU. 259 parcours gardent la séquence native après projection. Le [registre de profondeur](evidence/U179p-depth.csv) porte sur 38 réussites hors des 50 professeurs.
+
+## U189g · Quel effet attribuer à l’opérateur, aux entrées et à leur ordre ?
+
+Sur la révision `5a8fae7f3`, le [pilote commun](evidence/U189g-results.json.gz) termine CRAF en 106 gestes, dont 45 prises, 28 poses, 16 transformations et 17 livraisons. Les [bilans enregistrés avant observation](evidence/U189g-ledgers.json) concordent sur les 100 transitions non terminales. Six transitions donnent le crédit attendu. L’agent relocalise les types de ressources sur 25 transitions. Les 16 activations comportent neuf transformations distinctes. Le coût du bras complet est de 13,078 secondes CPU. L’ensemble des dix bras couvre 1 158 gestes rejoués et 137,751 secondes CPU.
+
+| Retrait | Niveaux sur 6 | Gestes |
+|---|---:|---:|
+| Aucun | 6 | 106 |
+| Relations inscrites | 0 | 80 |
+| Assemblage | 1 | 159 |
+| Séparation | 4 | 176 |
+| Assemblage et séparation | 1 | 159 |
+| Coproduits | 2 | 100 |
+| Chaînage | 2 | 100 |
+| Relocalisation | 1 | 89 |
+| Chaînage et relocalisation | 1 | 89 |
+| Coproduits et chaînage | 2 | 100 |
+
+L’interaction mesurée en niveaux atteint +2 entre assemblage et séparation, +4 entre chaînage et relocalisation, +4 entre coproduits et chaînage. Ces valeurs incluent le déblocage en série des niveaux. Elles ne s’additionnent pas.
+
+**Essais contradictoires.** Sur les [62 variantes](evidence/U189g-CRAF-orders.json.gz) au même point de départ, les onze échanges de logements conservent le bilan. Dix donnent la même image. Au premier, 40 pixels diffèrent autour du cadre. Le remplacement de la dernière entrée donne sept produits différents conformes à la table, sept objets gardés en main et 21 chargements sans activation. Choisir une autre commande conserve l’inventaire dans les seize essais. Le banc emploie 165 annulations pour rétablir les états comparés. Il dépense 436 gestes. Ces essais sont distincts du pilote autonome.
+
+**Retour vers le tronc commun.** Le [quarantième dossier externe](distillation/graduates/CRAF.json) rejoint automatiquement le registre. Le [contrôle des 106 gestes](evidence/U189g-graduates.json.gz) comprend 312 bifurcations élémentaires. La réutilisation porte sur la lecture des opérateurs, le bilan et la composition. Le gain face à l’élève antérieur ne suffit pas à l’attribuer au transfert entre univers. Refaire `node scripts/unified/glyph-ledger-audit.mjs --check`, `node scripts/unified/graduate-materials.mjs --replay U189g` puis `node scripts/unified/graduate-register.mjs`.

@@ -1,0 +1,137 @@
+{
+  "code": "CRAF",
+  "source": "a39d715f09ef9fd5451655987a5ba93d4d3ad0e9cc00029519beb86a153be11f",
+  "review": "retrospective",
+  "opening": "Des jetons pleins et creux se répètent devant des marques de quantité, dans des groupes séparés par un petit dessin et dans des logements. Les cadres et les contenus changent séparément.",
+  "proposal": "Interpréter chaque ligne comme une hypothèse de transformation. Relier ses arguments aux logements, son séparateur au signal d’une commande et ses produits aux déficits du but. Prévoir le bilan avant de déclencher la commande.",
+  "rival": "Les lignes pourraient illustrer un classement, une simple correspondance réversible ou un ordre imposé de gestes. Un signal pourrait dépendre de la quantité de places occupées et ignorer les identités. Un contour pourrait être une recommandation sans effet direct.",
+  "world": "Un même type peut être en réserve, tenu, chargé ou livré. Sa position à l’écran reste révisable. La main possède au plus un objet. Plusieurs occurrences d’un même type peuvent être nécessaires. Une transformation consomme les entrées et produit un ensemble d’unités qui restent utilisables à des fins différentes.",
+  "simulation": "Partir de toutes les demandes. Pour un prédécesseur, retrancher uniquement les sorties effectivement utiles, puis ajouter chaque entrée nécessaire. Estimer le coût, remonter aux ressources présentes, exécuter la projection dans le sens causal et réidentifier les positions avant chaque geste.",
+  "test": "Reproduire le parcours du pilote. Comparer une autre commande sur les mêmes entrées, une autre dernière entrée et l’échange des supports à retraits identiques. Mesurer séparément la main, les charges, les quantités, les demandes et l’égalité complète de l’image.",
+  "revision": "L’ordre des entrées distinctes peut varier dans les onze transactions contrôlées. Le cadre déplacé du premier niveau ne modifie pas leur bilan. Les entrées ne suffisent pas à déterminer le produit dans un autre contexte. Au troisième niveau la paire déjà rencontrée au premier produit cette fois un intermédiaire. La table locale doit rester une prémisse.",
+  "principle": "Pour comprendre un opérateur dessiné, isoler l’effet d’un changement de commande, d’identité et de place. Pour composer plusieurs opérateurs, conserver simultanément les déficits, les sous-produits, les réservations et les identités qui changent de position.",
+  "transfer": "Transposer le raisonnement aux assemblages, répartitions et conversions de ressources. Distinguer la symétrie testée d’une relation dont chaque argument porte son propre effet. Une nouvelle table ou un contre-exemple impose une nouvelle vérification.",
+  "limit": "Le pilote reconnaît un format de tableau avec marque répétée, stocks dénombrables, supports identifiables par arité et demandes visibles. Il n’apprend pas ici le fonctionnement de toute interface. Il suit l’ordre écrit pour la production. L’équivalence de permutations est testée à part. Les essais ne classent pas toutes les interactions possibles en main pleine et ne prouvent pas l’optimalité globale.",
+  "recovery": "Distinguer une entrée refusée, une entrée acceptée sans activation et un produit imprévu. Si un état mesurable a changé en contradiction avec la prévision, retirer la continuation et tenter une annulation vérifiable, puis un retour au début si nécessaire. Les annulations du banc ne sont pas des gestes du pilote gagnant.",
+  "coherences": [
+    "C01",
+    "C04",
+    "C06",
+    "C07",
+    "C11",
+    "C13",
+    "C14",
+    "C17",
+    "C19",
+    "C21",
+    "C23",
+    "C24",
+    "C28"
+  ],
+  "operators": [
+    "glyph-parts",
+    "glyph-dynamics",
+    "printed-relations",
+    "glyph-inventory",
+    "material-flow",
+    "material-study",
+    "search",
+    "inferences"
+  ],
+  "oracle": {
+    "file": "CRAF/CRAF_description_raisonnement.md",
+    "sha256": "68d2ab80c6598e2a810835c370ab79e5b2ab0c3426f68d5f52b120f28057cfe2",
+    "lines": [
+      [
+        36,
+        56
+      ],
+      [
+        64,
+        131
+      ],
+      [
+        133,
+        151
+      ],
+      [
+        153,
+        174
+      ],
+      [
+        176,
+        199
+      ],
+      [
+        201,
+        225
+      ],
+      [
+        227,
+        264
+      ],
+      [
+        266,
+        308
+      ],
+      [
+        310,
+        329
+      ],
+      [
+        458,
+        480
+      ],
+      [
+        495,
+        501
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description distingue une indication d’une condition obligatoire, explique le calcul des déficits et propose de tester l’ordre des entrées. Elle documente déjà la faisabilité de 106 gestes avec accès au mécanisme de construction. L’élève recalcule son plan sur les seules observations publiques. La réutilisation de l’algèbre de production existante est explicite. La comparaison des variantes est hors pilote."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 5,
+      "situation": "Les deux supports sont chargés et un signal correspond au séparateur dessiné.",
+      "experiment": "Échanger les supports pendant le chargement, garder les retraits et la commande. Essayer aussi l’autre commande sur les deux charges de référence.",
+      "implication": "Le bilan est le même sous échange, malgré un cadre déplacé. L’autre commande ne transforme rien."
+    },
+    {
+      "level": 2,
+      "step": 5,
+      "situation": "Deux demandes sont couvertes par les réserves et une seule impose une production.",
+      "experiment": "Remplacer successivement la dernière entrée par chacun des trois autres types disponibles puis actionner le même emplacement.",
+      "implication": "Une substitution produit un autre article, deux laissent les supports chargés. Remplir le bon nombre de places ne suffit pas."
+    },
+    {
+      "level": 3,
+      "step": 10,
+      "situation": "La première transformation a fourni un intermédiaire. Avec une autre unité, il doit produire deux types demandés.",
+      "experiment": "Comparer les quantités après l’opération, échanger les deux entrées, puis substituer un autre type à la seconde.",
+      "implication": "L’échange conserve les deux sorties, la substitution n’active pas la commande. Les deux produits méritent un crédit distinct dans le calcul des besoins."
+    },
+    {
+      "level": 4,
+      "step": 13,
+      "situation": "Deux fabrications ont nécessité un type également réclamé. Un opérateur à un argument peut le fournir en double.",
+      "experiment": "Comparer deux autres arguments libres à celui du plan. Observer la main avant l’activation puis les sorties.",
+      "implication": "Une substitution produit deux unités différentes de celles attendues. L’autre reste dans la main. Le refus a lieu avant le déclenchement."
+    },
+    {
+      "level": 5,
+      "step": 13,
+      "situation": "Un article de la demande peut servir de prérequis pour un autre à condition de financer son remplacement.",
+      "experiment": "Modifier la dernière entrée puis mesurer la sortie. Reprendre le chemin qui consomme un exemplaire et en reforme un autre.",
+      "implication": "Une alternative active une autre transformation et l’autre ne s’active pas. Réserver une occurrence pour le but et financer la suivante sont deux obligations distinctes."
+    },
+    {
+      "level": 6,
+      "step": 21,
+      "situation": "Deux occurrences identiques doivent être réunies alors qu’un autre type doit encore être livré.",
+      "experiment": "Conserver la première occurrence et remplacer l’autre par l’un ou l’autre des deux types disponibles.",
+      "implication": "Aucune de ces deux paires ne transforme les charges. La demande porte sur une multiplicité. Échanger deux entrées identiques ne testerait pas l’importance de leur ordre."
+    }
+  ]
+}

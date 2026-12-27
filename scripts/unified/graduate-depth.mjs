@@ -10,6 +10,7 @@ import {allCases} from './graduate-extensions.mjs';
 import {project,projections as views} from '../hid/strategy-views.mjs';
 import {measures} from './graduate-measures.mjs';
 import {prepare,results} from './graduate-identifications.mjs';
+import {results as materialResults} from './graduate-materials.mjs';
 
 const graduates='docs/unified/distillation/graduates/';
 const count=(a,f)=>a.filter(f).length;
@@ -104,6 +105,22 @@ export function identification(item,tag){
      ' crédits sur '+summary.alternatives+' substitutions à suite fixée, dont '+
      summary.initiallyCompatible+' compatibles avec la dernière vue seule.',detail};
 }
+export function materialOrders(item,tag){
+ const {code,source:r}=item;
+ if(!r.intents.some(t=>t.inference?.law==='materialFlow'))return;
+ const id=tag+'-'+code+'-orders';
+ const packet=read(evidence+id+'.json.gz');
+ const summary=materialResults(r,packet.experiment);
+ assert.equal(digest(summary),digest(packet.summary));
+ const {effects,...detail}=summary;
+ const get=kind=>summary.groups.find(t=>t.kind===kind);
+ const swap=get('exchange'),sub=get('replace'),control=get('otherControl');
+ const notes=[];
+ if(swap)notes.push(swap.sameResult+' bilans identiques en '+swap.n+' échanges de positions');
+ if(sub)notes.push(sub.compatible+' autres productions conformes en '+sub.n+' substitutions');
+ if(control)notes.push(control.unchanged+' bilans inchangés en '+control.n+' essais sur une autre commande');
+ return {id,source:r.hash,kind:'arguments et effets d’une transformation',observation:notes.join(', ')+'.',detail};
+}
 export async function depth(tag,cohort,transforms,projections){
  const entries=loadRegister().filter(t=>cohort.includes(t.tag));
  assert(cohort.every(t=>entries.some(q=>q.tag===t)));
@@ -119,7 +136,8 @@ export async function depth(tag,cohort,transforms,projections){
    const {source:r,code,summary}=item;
    const d=read(graduates+code+'.json');
    const anchor=anchorRows(item,d);
-   const views=visualCases.get(code),test=targeted.get(code)??identification(item,entries.find(t=>t.code===code).tag);
+   const origin=entries.find(t=>t.code===code).tag;
+   const views=visualCases.get(code),test=targeted.get(code)??identification(item,origin)??materialOrders(item,origin);
    assert(views&&test,code);
    if(test.source)assert.equal(test.source,r.hash);
    const t=transfer.rows.find(z=>z.code===code);
