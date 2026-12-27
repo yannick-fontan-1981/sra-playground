@@ -8766,3 +8766,18 @@ Les [34 décisions](distillation/hid/AMZE.jsonl) de six niveaux ont été contr�
 Le [test de la réserve](distillation/hid/AMZE-budget.json.gz) compare une route de neuf clics avec un détour ou un refus initial. Les deux variantes gagnent au dixième clic, au moment où la réserve tombe à zéro. Avec deux refus, le départ du niveau réapparaît avant la victoire. [Après cinq mouvements du même niveau](distillation/hid/AMZE-recovery.json.gz), un clic prématuré sur un futur pivot est également refusé. Annuler immédiatement ce refus restaure une unité, conservée jusqu’à la fin. Après deux refus, la reprise anticipée rétablit le même état de départ que l’épuisement automatique. Dans ce banc, la remise à zéro et la commande 7 conservent les niveaux acquis. Il faut distinguer ces opérations d’une réinitialisation de toute la campagne.
 
 Le [calcul de trajet](../../src/gsa/factors/itinerary.mjs) trouve déjà un plus court chemin orienté. [L’observation des retours](../../src/gsa/factors/itinerary-feedback.mjs) confronte le marqueur, la mesure et les destinations à ses prévisions. La séance apporte une règle de récupération à tester sur d’autres problèmes. Si une borne sûre sur le coût restant dépasse la réserve, rechercher la restauration la moins coûteuse qui rende une poursuite possible. Pour comparer deux retours, conserver aussi l’information acquise lors du refus. [U203n](evidence/U203n-milestones.csv) n’a besoin d’aucune reprise sur ce parcours.
+
+## U206p · Deux familles de repères, six conditions sur 138 jeux
+
+Les [quatre combinaisons](evidence/U206p-combined.csv) portent sur les lecteurs de cadres rectangulaires et les trois raisonnements obliques d’une part, le placement automatique de l’origine d’une maille d’autre part. Les autres voies de lecture, dont les glyphes, restent disponibles. Les six essais sur [ccaaacb2c](https://github.com/yannick-fontan-1981/sra-playground/commit/ccaaacb2c30959d1dc477842393a5059a08dc20c) reproduisent 76 610 gestes en rejeu indépendant. Deux conditions servent aux deux comparaisons.
+
+| Cadres et raisonnements obliques | Origines automatiques | Jeux | Niveaux | Gestes | Secondes processeur du pilote |
+|---|---|---:|---:|---:|---:|
+| retirés | retirées | 32 | 228 | 9 217 | 1 508 |
+| présents | retirées | 43 | 294 | 9 767 | 1 655 |
+| retirés | présentes | 49 | 376 | 15 580 | 3 424 |
+| présents | présentes | 60 | 442 | 16 130 | 3 609 |
+
+Les [deux familles](evidence/U206p-combined.json) apportent respectivement 66 niveaux sur 12 titres et 148 sur 20 autres. L’interaction est nulle sur chacun des scores. En tout 28 victoires dépendent de ces retraits, dont celles de STCK, ISOS et DAME pour la première famille, PORT et SKBN pour la deuxième. LF52, SS13, SS14 et HDL3 progressent partiellement. Aucune perte de niveau. Quarante autres parcours changent sans gain de niveau. Parmi eux, BP35, LS20, TICT et TRIA dépensent davantage de gestes. REGN et RSWP n’ont pas de gain de score dans cette comparaison. Cela ne tranche pas la valeur d’une lecture de glyphes sur ces jeux.
+
+[Décomposition des origines](evidence/U206p-offsets.csv). En gardant les cadres et les trois raisonnements obliques, la découpe statique seule donne 59 jeux et 437 niveaux, la révision après déplacement seule 44 et 300, aucune des deux 43 et 294. Le retrait de la révision affecte le score du seul PORT. Les quatre résultats de ce titre sont 0, 1, 6 et 6. L’interaction de −1 niveau vient d’un recouvrement. Le mouvement suffit ici à reproduire les six niveaux et les 114 gestes du pilote complet. Les facteurs de ce test natif diffèrent du partage du repère et de la transmission des observations étudiés sur PORT transformé. Les [138 empreintes complètes](evidence/U206p-offsets.json) reproduisent U203n.
