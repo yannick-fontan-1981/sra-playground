@@ -1,8 +1,9 @@
 // A menu cannot by itself establish a consequence. Look for typed
 // arguments on either side of repeated drawings, and for independent
 // witnesses in the scene. Retain ambiguity rather than sorting by hue.
-import {contains,taxicab} from './scene.mjs';
+import {contains,taxicab,by} from './scene.mjs';
 import {panels} from './setting-panels.mjs';
+import {unpaired,translate,matchRoles,applies} from './setting-aliases.mjs';
 import {readingUnderCover} from './glyph-sight.mjs';
 
 const single=xs=>xs.length===1?xs[0]:undefined;
@@ -61,7 +62,7 @@ function adjacent(q,drawing,zone){
 
 function diagrams(q,axis,zones,prior,owners,options){
   const {b}=axis;
-  const signs=q.signs.map(t=>({row:t[b],shape:t.glyph.shape,sites:t.sites}));
+  const signs=q.signs.map(t=>({row:t[b],shape:t.buttons?.[0].refersTo??t.glyph.shape,sites:t.sites}));
   for(const t of prior?.symbols??[])if(!signs.some(s=>s.row===t.row)){
     signs.push({row:t.row,shape:t.shape,sites:q.objects.filter(x=>x.glyph?.shape===t.shape)});
   }
@@ -111,7 +112,7 @@ function fields(q,axis,zones,owners,symbols,prior){
     const home=resides(zones,owners[i].p);
     const inputs=c.tiles.filter(t=>dir*(t[a]-line)<0);
     const marks=c.tiles.filter(t=>t[a]===line).map(t=>{
-      const symbol=symbols.find(k=>k.row===t[b]&&k.shape===t.glyph.shape);
+      const symbol=symbols.find(k=>k.row===t[b]&&k.shape===(t.refersTo??t.glyph.shape));
       const args=c.tiles.filter(x=>dir*(x[a]-line)>0&&x[b]===t[b]);
       return {...t,row:t[b],symbol,args};
     });
@@ -195,17 +196,67 @@ function* interpretations(q,prior,options){
     const reading=diagrams(q,axis,zones,prior,owners,options);
     if(!reading)continue;
     const {symbols,covered}=reading;
+    if(options?.aliases&&uniq(symbols.map(t=>t.shape)).length!==symbols.length)continue;
     const f=fields(q,axis,zones,owners,symbols,prior);
     if(!f)continue;
     const stock=inventory(q,zones,symbols);
     if(f.controls.some(c=>c.inputs.some(t=>!stock.find(z=>z.ink===c.home)?.items.includes(t.ink))))continue;
     const memory={identity:[q.w,q.h,q.step,names],axis,zones,symbols,on:f.on};
     memory.live=true;
+    if(q.reading)memory.reading=q.reading;
     yield {...f,memory,view:q,stock,owners,covered};
   }
 }
+// If no common silhouette accounts for the scene, ask whether the
+// independent argument fields and the printed operands identify a
+// unique bijection. An arbitrary tie is not a new dictionary.
+function* indirect(q,options){
+  for(const signs of unpaired(q))for(const axis of axes({...q,signs})){
+    const {a,b,line,dir}=axis;
+    const zones=areas(q,axis);
+    if(zones.length<2)continue;
+    const owners=representatives(q,zones);
+    if(!owners)continue;
+    const visible=q.objects.filter(t=>!t.solid&&t.glyph&&!owners.includes(t));
+    const candidates=[];
+    for(const sites of by(visible,t=>t.glyph.shape).values()){
+      const one={glyph:sites[0].glyph,sites,[b]:0};
+      const mark=diagrams({...q,signs:[one]},axis,zones,null,owners,options);
+      if(mark)candidates.push({...mark.symbols[0],span:sites[0].w*sites[0].h});
+    }
+    // The ink and the neighbouring negative space can identify
+    // the same printed relation. Count the operands and sites once.
+    const roles=[...by(candidates,t=>JSON.stringify([t.records,t.links])).values()]
+      .map(group=>group.sort((l,r)=>l.span-r.span)[0]);
+    const readings=matchRoles(signs,roles,(slot,role)=>q.cards.every((card,i)=>{
+      const here=card.tiles.find(t=>t[a]===line&&t[b]===slot[b]);
+      if(!here)return true;
+      const home=resides(zones,owners[i].p);
+      const inputs=card.tiles.filter(t=>dir*(t[a]-line)<0).map(t=>t.ink);
+      const args=card.tiles.filter(t=>dir*(t[a]-line)>0&&t[b]===slot[b]).map(t=>t.ink);
+      if(!role.arity)return args.length&&args.every(ink=>ink!==home&&zones.some(z=>z.ink===ink));
+      const local=role.records.find(t=>t.ink===home);
+      if(!local)return false;
+      const terms=local.neighbors;
+      if(terms.length===1)return inputs.includes(terms[0].ink);
+      return terms.some((t,j)=>inputs.includes(t.ink)&&args.includes(terms[1-j].ink));
+    }));
+    if(readings)yield translate(q,readings);
+  }
+}
+
 export function ground(scene,prior,options){
-  const forms=[];
-  for(const q of panels(scene,options))forms.push(...interpretations(q,prior,options));
+  const forms=[],canInfer=options?.aliases&&!options.sameInk&&!options.opaque;
+  for(const q of panels(scene,options)){
+    if(!canInfer){forms.push(...interpretations(q,prior,options));continue}
+    const current=prior?.reading&&applies(q,prior);
+    const primary=current?translate(q,prior.reading):q;
+    const inherited=current||!prior?.reading?prior:undefined;
+    const direct=[...interpretations(primary,inherited,options)];
+    if(direct.length){forms.push(...direct);continue}
+    if(dimensions(q)<2)continue;
+    for(const alt of indirect(q,options))
+      forms.push(...interpretations(alt,undefined,options));
+  }
   return single(forms);
 }

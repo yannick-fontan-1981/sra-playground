@@ -75,7 +75,7 @@ function exterior(s,cards,step){
 }
 
 export function homology(cards,objects,{sameInk,opaque}={}){
-  const form=t=>opaque?[t.glyph.patch.a,t.glyph.patch.b,t.glyph.patch.tokens.filter(x=>x!=null).length].join():t.glyph.shape;
+  const form=t=>opaque?[t.glyph.patch.a,t.glyph.patch.b,t.glyph.patch.tokens.filter(x=>x!=null).length].join():t.refersTo??t.glyph.shape;
   const place=t=>key([t.i,t.j,t.glyph.shape]);
   const controls=by(cards.flatMap(t=>t.tiles.filter(q=>!q.solid)),place);
   const outside=by(objects.filter(t=>t.glyph&&!t.solid),form);
@@ -94,7 +94,7 @@ export function* panels(scene,options){
     const {cards,step}=surface;
     const objects=exterior(s,cards,step);
     const signs=homology(cards,objects,options);
-    if(signs.length||cards.some(c=>!c.tiles.length))yield {...surface,zoom,objects,signs,scene:s};
+    if(options?.aliases||signs.length||cards.some(c=>!c.tiles.length))yield {...surface,zoom,objects,signs,scene:s};
   }
 }
 

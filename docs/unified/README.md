@@ -8025,3 +8025,19 @@ Le [banc d’interventions](../../scripts/unified/setting-interventions.mjs) rep
 Doubler le choix de l’opérateur modifie le bilan dans 48 cas sur 48. Doubler le choix d’une destination ou d’une matière le conserve dans 34 cas sur 34. Cela justifie de distinguer un bouton à bascule et une affectation. Inverser l’ordre des réglages change la configuration dans quatre cas, tous avec une sélection de matière et d’opérateur pour un même acteur. Les quatre cas mènent bien à un autre bilan. Ces résultats ne prouvent pas que le modèle anticipe déjà l’effet d’un double clic avant de l’observer.
 
 Les deux abstentions correspondent à la même situation physique aux niveaux 5 et 6. Deux acteurs demandent une seule unité. La conversion a lieu, le transport concurrent n’a pas lieu et le troisième acteur réalise son opération ailleurs. Le simulateur refuse le lot indivisible. Répéter la même scène ne suffit pas à établir une priorité universelle entre conversion et transport. Les 186 interventions ne sont donc ni 186 situations indépendantes ni 186 parties. Reproduire avec `node scripts/unified/setting-interventions.mjs --check omit`, puis `--check twice` et `--check reverse`.
+
+## U195a · Retrouver la fonction d’un signe sans ressemblance graphique
+
+Le lecteur `factoredaliases` essaie d’abord le rapprochement direct. S’il échoue, il [compare les arguments](../../src/gsa/factors/setting-grounding.mjs) permis à chaque emplacement avec des relations observées séparément. Une inscription relie-t-elle deux lieux ou présente-t-elle une ou deux matières à proximité ? Chaque hypothèse limite les commandes compatibles. Les [correspondances](../../src/gsa/factors/setting-aliases.mjs) passent par le même [solveur de bijections](../../src/gsa/factors/glyph-addresses.mjs) que les quantités de REGN et les commandes de SEQN. La présence de plusieurs solutions, une recherche tronquée ou une étiquette dupliquée ne justifient aucune traduction. Les correspondances restent locales. La mémoire vérifie les identités, les adresses et les arguments encore exposés avant réemploi.
+
+Le [banc](../../scripts/unified/setting-dictionaries.mjs) change les seuls boutons de RSWP en vérifiant l’intégrité du terrain, des arguments et des cadres. Le jeu physique reste inchangé. Chaque paire repart à vide de la première image, avec les mêmes pixels présentés pour la première décision. Le composant est évalué avant arbitrage.
+
+| Présentation | Rapprochement direct | Avec inférence des rôles |
+|---|---:|---:|
+| Dessins nouveaux sans équivalent sur le terrain | 0/6 | 6/6 |
+| Dessins familiers associés à la mauvaise fonction par leur silhouette | 0/5 | 5/5 |
+| Même dessin sur tous les opérateurs | Non comparé | 6 abstentions sur 6 |
+
+Les [onze parcours complets](evidence/U195a-operators.json.gz) ont les mêmes commandes physiques que la présentation d’origine. Les 1 166 retours sont conformes. Le premier dictionnaire est déduit avant toute réaction, ses effets sont ensuite mis à l’épreuve. Une [épreuve distincte](../../tests/unified/setting-study.test.mjs) change le nombre de rôles, d’acteurs et de sites, l’échelle et la disposition. Un [contrôle contradictoire](../../tests/unified/setting-aliases.test.mjs) déplace les étiquettes et retire les associations périmées. Le mécanisme réemploie une opération générale. Cette série ne démontre pas un transfert de souvenirs entre univers, ni une victoire de plus. Elle suppose que les arguments visibles permettent de distinguer les rôles, sans résoudre les écritures arbitraires qui nécessitent des essais actifs.
+
+Reproduction par `node --test "tests/unified/setting-*.test.mjs"` et `node scripts/unified/setting-dictionaries.mjs --check`. Le [banc du pilote](../../scripts/unified/setting-transfer.mjs) traite séparément la portée de cette lecture après arbitrage.

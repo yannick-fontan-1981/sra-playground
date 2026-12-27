@@ -108,6 +108,7 @@ export class SettingStudy{
     const mapping=tags(z).map(t=>({...t,consistent:this.support.get(t.form)??0}));
     const proof={law:'delayedSettings',phase:'projection',state,
       predicted:worlds[0],commit,commands:batch,remaining:worlds.length,mapping,covered:z.covered,
+      ...z.memory.reading&&{dictionary:z.memory.reading},
       tested:plan.tested,expanded:plan.expanded,effect:next&&{i:next.i,what:next.what,value:next.value},
       outcome:worlds.at(-1),complete:target(worlds.at(-1))};
     return {command,proof,terminal,future:plan.path.slice(1),expected,edit:next,state,

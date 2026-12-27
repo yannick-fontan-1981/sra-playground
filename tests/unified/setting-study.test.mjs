@@ -9,8 +9,9 @@ import {program} from '../../src/gsa/factors/setting-plans.mjs';
 import {SettingStudy} from '../../src/gsa/factors/setting-study.mjs';
 import {read,evidence} from '../../scripts/unified/harness.mjs';
 
-function display({n=2,selected=[],enlargement=1,mirror=false,mask=false,sameInk=false}={}){
-  const rows=Array.from({length:n*16+1},()=>Array(44).fill(0));
+function display({n=2,selected=[],enlargement=1,mirror=false,mask=false,sameInk=false,linked=false}={}){
+  const pitch=linked?17:16;
+  const rows=Array.from({length:n*pitch+1},()=>Array(44).fill(0));
   const rect=(x,y,w,h,c,fill=false)=>{
     for(let u=0;u<w;u++)for(let v=0;v<h;v++)
       if(fill||!u||u===w-1||!v||v===h-1)rows[y+v][x+u]=c;
@@ -22,7 +23,7 @@ function display({n=2,selected=[],enlargement=1,mirror=false,mask=false,sameInk=
   const stamp=[[0,0],[1,1],[2,0],[1,2]];
   const actor=[[0,0],[1,0],[2,0],[2,1],[2,2]];
   for(let i=0;i<n;i++){
-    const y=16*i+1;
+    const y=pitch*i+1;
     const who=10+i,tag=6+i;
     rect(1,y,21,14,tag);
     rect(25,y+1,17,12,who);
@@ -32,14 +33,40 @@ function display({n=2,selected=[],enlargement=1,mirror=false,mask=false,sameInk=
     rect(5,y+8,3,3,4,true);
     rect(26,y+2,5,5,1);
     rect(27,y+3,3,3,4,true);
-    token(32,y+3,2,stamp);
+    if(linked){
+      token(32,y+3,2,[[0,0],[0,1],[0,2],[1,2],[2,2]]);
+      token(32,y+8,2,[[0,0],[1,1],[2,2],[2,0]]);
+      if(i+1<n)token(11,y+14,5,[[0,1],[1,0],[1,1],[2,1],[1,2]]);
+    }else token(32,y+3,2,stamp);
     if(selected.includes(i))rect(31,y+2,5,5,1);
-    rect(37,y+8,3,3,tag,true);
+    rect(37,y+8,3,3,linked?6+(i+1)%n:tag,true);
   }
   if(mask)rows[4][32]=0;
   const repeat=v=>Array(enlargement).fill(v);
   return scan(rows.flatMap(row=>repeat((mirror?row.reverse():row).flatMap(repeat))));
 }
+
+test('infer two absent labels on independent worlds with different actor counts and scales',()=>{
+  for(const n of [2,3,4])for(const mirror of [false,true])for(const enlargement of [1,2]){
+    const opts={n,mirror,enlargement,linked:true};
+    const before=display(opts);
+    assert(!ground(before));
+    const study=new SettingStudy({aliases:true});
+    const q=study.propose(before,[6,5],10);
+    assert(q?.proof.complete);
+    assert.equal(q.proof.dictionary.links.length,2);
+    assert(q.proof.commands.every(c=>c.kind==='use'&&c.item===4));
+    const selected=[q.edit.i];
+    const after=display({...opts,selected});
+    const result=study.observe(before,after,q.command,false,q);
+    assert(result.ok);
+    assert(!result.commit);
+    assert.deepEqual(result.actual,q.state);
+    const repeated=study.propose(after,[5,6],9);
+    assert.deepEqual(repeated.proof.dictionary,q.proof.dictionary);
+    assert.notEqual(repeated.edit.i,q.edit.i);
+  }
+});
 
 test('a repeated drawing links controls and externally labelled agents without palette identity',()=>{
   for(const n of [2,3,4])for(const mirror of [false,true])for(const enlargement of [1,2]){
