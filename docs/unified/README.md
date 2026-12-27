@@ -6883,3 +6883,20 @@ Le moteur cherche les supports communs aux accès vers plusieurs buts éloignés
 Les tests croisent les antécédents de deux opérateurs avec la relation directe sur un petit terrain, vérifient les conditions de refus et résolvent une disposition synthétique de charges décalées dans deux orientations. Sur la version de développement, SS10 atteint 8/8 en 624 gestes, dont 159 sur le dernier niveau. Les 88 premiers gestes de ce niveau rejoignent le relais. Les 71 suivants aboutissent au crédit. Ce calcul conserve la limite native de 160 gestes. La vérification indépendante sur une tête figée ainsi que l’inscription dans la distillation suivent séparément.
 
 Les 1 400 tests, la continuité et le typage sont validés.
+
+### U164b–d — Accès anticipé et limites du modèle
+
+Sur [la révision c12bba0d2](https://github.com/yannick-fontan-1981/sra-playground/commit/c12bba0d250c4c7f15250c3c5611d2492e0b2b50), les [six essais depuis la première image](evidence/U164b-results.json.gz) de SS10 donnent les résultats suivants. L’agent n’a accès ni aux solutions ni aux dossiers HID. Le lot d’inférences est appris sur les univers autorisés par le partage de données.
+
+| Connaissances et opérations disponibles | Niveaux | Gestes |
+|---|---:|---:|
+| Apprentissage local seul | 0 | 160 |
+| Mémoire antérieure sans les inférences | 0 | 160 |
+| Inférences seules | 8 | 624 |
+| Ensemble | 8 | 624 |
+| Ensemble privé du relais de transport | 7 | 625 |
+| Ensemble privé des inférences de mouvement relatif | 0 | 160 |
+
+En croisant le témoin U162p et le retrait ciblé U164b, le relais apporte un niveau avec les inférences et aucun sans elles. La contribution des inférences et celle du relais se complètent. Le rapprochement des deux révisions dépend de l’absence d’autre changement effectif sur ce trajet. Les [dix répétitions sous transformation](evidence/U164c-transforms.json.gz) franchissent chacune les huit niveaux, entre 545 et 630 gestes. Cette robustesse visuelle ne démontre pas le transfert vers dix univers indépendants.
+
+Le [dossier de SS10](distillation/graduates/SS10.json) distingue une proposition rétrospective pour chaque niveau, les explications rivales et ce qui peut être réutilisé. Aucun texte oracle correspondant n’a été trouvé. Les [1 332 essais alternatifs](evidence/U164b-graduates.json.gz) accompagnent les 624 décisions. La [simulation à état de départ fixé](evidence/U164d-projection.json.gz) concorde sur 611 transitions retenues, huit crédits et un cas stationnaire. Elle échoue sur trois transitions et ne peut en reconstruire une. Parmi les alternatives, 742 transitions concordent, 582 restent stationnaires, cinq contredisent le calcul et trois aboutissent à une défaite. Les deux franchissements mal reconstruits au sixième niveau justifient de garder la comparaison entre la prévision initiale et la reconstruction ultérieure. Une trajectoire gagnante n’établit pas que tous les mécanismes sont compris.

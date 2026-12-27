@@ -1,0 +1,108 @@
+{
+  "code": "SS10",
+  "source": "4f1b4ebc1304fb3db0360545462ded9de4971ec505a636731013363637682d23",
+  "review": "retrospective",
+  "opening": "Deux croix différentes sont en contact. Plusieurs petites pièces et une diagonale se détachent du sol. Deux marques semblables se trouvent au-delà d’une rupture du terrain. La première hypothèse est une coordination de deux acteurs, avec des objets qui pourraient faciliter le franchissement. Ni le mode de déplacement de chaque acteur ni la valeur de la diagonale ne sont encore établis.",
+  "proposal": "Sur le premier contact, annoncer séparément les positions futures du corps sélectionné, du voisin et de ce qui se trouve au-delà. Comparer le déplacement vers le voisin à un retrait et à un déplacement orthogonal. Changer ensuite de sélection, retrouver un contact équivalent et vérifier si la même loi tient. Conserver les différences entre les deux opérateurs comme des moyens de coopération possibles.",
+  "rival": "Un contact peut arrêter le mouvement, repousser le premier élément, transmettre un déplacement à toute la ligne, échanger deux places ou entraîner un voisin situé derrière. La disparition d’une charge pourrait signaler sa perte, son occultation ou sa transformation en appui. Le passage apparemment libre peut dépendre d’un contact éloigné qui doit rester occupé.",
+  "world": "Distinguer pour chaque lieu sa surface, la commande qu’elle porte, l’occupant et ses accès. Pour chaque acteur, maintenir le côté du contact, le déplacement relatif imposé au voisin et la profondeur de propagation vérifiée. Représenter les charges selon leur disponibilité, leur capacité à tenir un appui et leur conversion possible en surface praticable. Un même outil mobile peut aussi maintenir une commande. L’ouverture d’une voie dépend de ces relations et du moment où l’opérateur peut se placer devant ou derrière la charge.",
+  "simulation": "Partir des destinations, recenser les coupures et les endroits où il manque un appui ou une place pour manœuvrer. Chercher aussi les besoins latéraux du manipulateur. Comparer plusieurs états où les opérateurs peuvent se relayer. Développer en avant les apports de ressources et à rebours les états compatibles avec la sortie. Rejouer chaque raccord dans le sens des actions avec les positions exactes, puis vérifier chaque prévision avant de réutiliser la suite.",
+  "test": "Faire varier la direction du contact, le rôle sélectionné, la longueur de la ligne et l’état de son extrémité. Vérifier qu’un support supposé peut être emprunté. Quand plusieurs commandes existent, observer ce que change l’occupation de la dernière et ce qui se maintient au retrait de l’opérateur. Comparer une livraison anticipée et le maintien des pièces en réserve. Retirer séparément les inférences transférées et la recherche du relais.",
+  "revision": "La première interaction découvre un élément masqué. L’observation immédiate ne suffit pas à la reconstruire. Une traction du second acteur dément la prévision initiale. Deux franchissements ultérieurs réussissent alors que le modèle recalculé à cet instant les refuse. Cinq essais alternatifs contredisent aussi la projection. Dater chaque explication et réexaminer la condition des passages avant d’en faire une loi commune.",
+  "principle": "Un intermédiaire peut devoir être consommé avant que le reste des ressources ait atteint sa destination. Une place libérée pour le prochain opérateur peut valoir autant qu’une pièce livrée. Pour choisir le moment du relais, chercher un état commun entre ce que le premier opérateur sait produire et ce que le second sait encore achever.",
+  "transfer": "Dans un atelier, préparer un accès provisoire pendant que les fournitures suivantes attendent encore en amont. Sur un réseau, maintenir une liaison jusqu’à la mise en service d’une route de remplacement. Dans chaque nouvel univers, reconstruire les places, les relations et les effets à partir des perceptions, puis réfuter la décomposition si le relais n’est pas exécutable ou si un effet supposé n’a pas lieu.",
+  "limit": "Les 624 gestes, les 1 332 essais alternatifs et les dix variations visuelles contrôlent des situations rencontrées. Ils ne prouvent ni l’optimalité de l’itinéraire ni l’exhaustivité du modèle. Les variantes visuelles restent le même univers. Le retrait d’un mécanisme mesure sa contribution dans ces conditions et ce budget.",
+  "recovery": "Après un résultat informatif, conserver la relation testée et ses exceptions. Si le prochain opérateur est bloqué, annuler la livraison ou revenir à un état antérieur vérifié. Après consommation irréversible, réinitialiser si le budget et les commandes le permettent. Rechercher un autre ordre de livraison sans refaire le même essai à l’identique.",
+  "coherences": [
+    "C01",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "relational-motion",
+    "processes",
+    "obligations",
+    "transport-cut",
+    "disclosures",
+    "travel-space"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 16,
+      "situation": "Un acteur en 284 fait face à une pièce en 285. Le second reste en 266. Lors d’un essai précédent, ce dernier a entraîné un acteur situé derrière lui.",
+      "experiment": "Vers la droite, la pièce passe en 286 et l’acteur prend sa place. Vers la gauche, seule la position de l’acteur change. Vers le bas, rien ne bouge. Deux gestes plus tard, une pièce cesse d’être visible et un appui apparaît en 288.",
+      "implication": "Distinguer les rôles en repérant le côté du contact et la place libérée. Quand une pièce disparaît, vérifier si elle a changé la surface accessible."
+    },
+    {
+      "level": 2,
+      "step": 59,
+      "situation": "Le passage 193 reste fermé avec une charge en 252. Une autre charge en 223 peut rejoindre le second contact 243.",
+      "experiment": "Descendre installe la seconde charge en 243. Le passage est ouvert à l’observation suivante et les deux charges restent en place quand l’acteur se retire. Monter ou aller à gauche au même point de départ laisse la seconde charge en 223.",
+      "implication": "Tester la dernière condition manquante et le maintien après le départ de l’opérateur. L’ordre observé ne prouve pas qu’un seul ordre soit possible."
+    },
+    {
+      "level": 3,
+      "step": 38,
+      "situation": "Deux charges sont alignées en 152 et 172 devant le premier acteur. Une seule pièce pourrait avancer, toute la ligne pourrait reculer, ou tout pourrait rester bloqué.",
+      "experiment": "En descendant, la ligne se déplace en 172 et 192. Le mouvement suivant crée un appui en 212. Monter ou aller à droite conserve les deux positions de départ des charges.",
+      "implication": "Évaluer la propagation au-delà du premier voisin et la place disponible à l’extrémité. Retester cette propriété lorsqu’un autre acteur manipule la ligne."
+    },
+    {
+      "level": 4,
+      "step": 8,
+      "situation": "Deux corps dangereux subsistent en 126 et 190. Un réflecteur est en 186. Le second acteur en 145 peut intervenir sans entrer sur l’une des deux cases.",
+      "experiment": "La commande de réflexion fait disparaître les deux dangers et conserve les positions des acteurs. La branche vers le haut se termine par une défaite. La branche vers le bas déplace le second acteur et laisse les deux dangers visibles.",
+      "implication": "Un outil qui transporte des objets peut indirectement supprimer une menace. Comparer un déplacement dangereux à une intervention distante. La disparition simultanée motive une hypothèse de contact à vérifier ailleurs."
+    },
+    {
+      "level": 5,
+      "step": 13,
+      "situation": "Les pièces ordinaires ont disparu de cette disposition. Deux réflecteurs sont en 186 et 211. Le premier coïncide avec un contact. Le second acteur est en 206.",
+      "experiment": "La réflexion amène le second acteur en 111, sans déplacer les deux outils. Les deux essais verticaux laissent la situation inchangée. Le premier acteur atteindra ensuite l’autre destination avec la même commande.",
+      "implication": "Un outil peut servir de poids tout en gardant sa fonction de transport. Recalculer les points d’entrée et de sortie après chaque déplacement de cet outil."
+    },
+    {
+      "level": 6,
+      "step": 118,
+      "situation": "Un acteur en 251, une charge en 231 et un danger en 211 sont alignés. Le détour précédent a évité une défaite constatée en allant à droite.",
+      "experiment": "En montant, l’acteur avance en 231, la charge en 211 et le danger en 191. Les alternatives vers la droite et vers le bas ne déplacent ni la charge ni le danger. Plus tard, les deux acteurs traversent un passage que la reconstruction immédiate classe encore fermé.",
+      "implication": "Considérer une propagation entre objets de rôles différents. Distinguer une traversée constatée et une liaison causale proposée. Conserver une contradiction locale même lorsque le plan aboutit."
+    },
+    {
+      "level": 7,
+      "step": 3,
+      "situation": "La première traction a remplacé l’acteur par une charge en 130. La cellule initialement masquée pourrait être une commande ou un sol quelconque.",
+      "experiment": "Une seconde traction déplace la charge en 150 et révèle un mécanisme en 130. La reconstruction du déplacement avec ce mécanisme réussit. Vers la droite, la charge reste en 130. Vers le haut, rien ne change.",
+      "implication": "Une place n’est réellement démasquée que lorsque le dernier occupant la libère. Réinterpréter l’observation précédente avec la nouvelle structure, puis contrôler que la suite du plan reste possible."
+    },
+    {
+      "level": 8,
+      "step": 50,
+      "situation": "Les appuis 166 et 185 sont établis. Une pièce est en 206, deux autres attendent en 153 et 154. Les deux opérateurs ne peuvent se remplacer partout dans le couloir.",
+      "experiment": "Descendre crée le passage 226 avant la livraison des deux dernières pièces. Les deux alternatives conservent la pièce en 206 et les appuis antérieurs. La trajectoire vérifiée établit ensuite 249 puis 245 avant le dernier geste vers 250, avec le premier acteur en 244.",
+      "implication": "Une livraison partielle peut ouvrir l’espace nécessaire aux autres livraisons. Rechercher un point de rencontre entre la production et l’emploi des ressources, puis simuler les deux parties avec les emplacements et les capacités propres à chaque opérateur."
+    }
+  ]
+}
