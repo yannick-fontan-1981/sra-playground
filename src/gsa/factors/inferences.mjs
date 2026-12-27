@@ -12,6 +12,8 @@ import {Reserves} from './rates.mjs';
 import {Formation} from './joining.mjs';
 import {Relative} from './relational-motion.mjs';
 import {validRelations} from './relativity.mjs';
+import {References,validReferences} from './referents.mjs';
+import {Diagnosis} from './diagnosis.mjs';
 import {Occupation} from './occupation.mjs';
 
 const array=(a,n)=>Array.isArray(a)&&a.length>0&&a.length<=n;
@@ -22,6 +24,7 @@ function shape(form){
     JSON.stringify(form)===JSON.stringify(orbit(form)[0]);
 }
 function valid(v){
+  if(v?.op==='reference')return validReferences(v);
   if(v?.op==='cohort')return validCohort(v);
   if(v?.op==='relative')return validRelations(v);
   if(v?.op==='syntax')return syntaxRule(v);
@@ -42,6 +45,10 @@ export class Inferences{
     this.occupation=new Occupation();
     if(options.syntax)this.sequences=new Sequences(this.lessons);
     this.probes=[];
+    if(options.indication){
+      this.reference=new References(this.lessons);
+      if(!options.noDiagnosis)this.probes.push(new Diagnosis(this.reference));
+    }
     if(options.relative)this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons),new Formation(this.lessons),new Reserves(),new Survival());
     this.boundary();
   }
@@ -130,6 +137,8 @@ export class Inferences{
     this.attendance.see(p.s,p.c.p,n,credit,p.ref);
     if(credit)this.local=arrangements(this.attendance.samples);
     const trial=p.plan.trialInference;
+    if(p.c.d===6)this.reference?.see(p.s.raw??p.s,p.c,
+      credit||n&&p.s.rows.some((row,y)=>row.some((v,x)=>v!==n.rows[y]?.[x])));
     const binding=trial?.proof.law==='binding';
     const edited=this.sequences?.observe(p.s,n,p.c,credit,binding,p.ref);
     let result;

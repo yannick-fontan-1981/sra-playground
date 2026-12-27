@@ -77,6 +77,7 @@ export function configuration(policy){
     noAccessBudget:cut.includes('accessbudget'),
     noProbeValue:cut.includes('probevalue'),noCounterLimit:cut.includes('counterlimit'),
     exactSides:checkpoint.exactSides,inferences:checkpoint.inferences,syntax:checkpoint.syntax,relative:checkpoint.relative,
+    indication:checkpoint.indication&&!cut.includes('indication'),noDiagnosis:cut.includes('diagnosis'),
     balance:checkpoint.balance&&!cut.includes('balance'),
     noPortAgreement:cut.includes('portagreement'),noMargins:cut.includes('marginals'),
     itinerary:checkpoint.itinerary&&!cut.includes('itinerary'),

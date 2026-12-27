@@ -4,13 +4,12 @@ import assert from 'node:assert/strict';
 import {existsSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {evidence,read,save,digest,sum,matchSet} from './harness.mjs';
-import {loadRegister} from './graduate-register.mjs';
+import {loadRegister,supportedPolicy} from './graduate-register.mjs';
 import {verifyArm,verifyReplay} from './transfer-score.mjs';
 import {allCases} from './graduate-extensions.mjs';
 import {project,projections as views} from '../hid/strategy-views.mjs';
 import {measures} from './graduate-measures.mjs';
 
-const policy='counted-factoredrelative';
 const graduates='docs/unified/distillation/graduates/';
 const count=(a,f)=>a.filter(f).length;
 
@@ -37,7 +36,8 @@ export async function visual(archives){
    assert.equal(file.digest,digest(file.arms));
    matchSet(file.arms.map(t=>({code:t.manifest.view})),views);
    const byCase=new Map();
-   const {source,fingerprint}=file.arms[0].manifest;
+   const {source,fingerprint,policy}=file.arms[0].manifest;
+   assert(supportedPolicy(policy));
    for(const arm of file.arms){
      const {manifest:m,rows}=arm;
      assert.equal(m.source,source);

@@ -73,7 +73,7 @@ function empty(){return {belief:.5,yes:0,no:0}}
 // Block a learned operator in the packet, keeping the same runtime,
 // all model-building facilities and every other family's evidence.
 function exclude(given,names){
-  const allowed=['relative','cohort','transverse','occupy','syntax'];
+  const allowed=['relative','cohort','transverse','occupy','syntax','reference'];
   assert(Array.isArray(given.inferences));
   assert.deepEqual(names,[...new Set(names)].sort(),'Use distinct operations in alphabetical order');
   assert(names.every(x=>allowed.includes(x)),'Unknown learned operation');

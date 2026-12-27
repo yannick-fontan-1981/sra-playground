@@ -10,7 +10,11 @@ import {verifyBatches} from './transfer-score.mjs';
 
 export const rosterFile='docs/unified/distillation/graduate-register.json';
 const prefix='docs/unified/distillation/graduates/';
-const policy='counted-factoredrelative';
+const policies=['counted-factoredindication','counted-factoredrelative'];
+export function enrolledPolicy(arms){
+ return policies.find(p=>arms.some(a=>a.manifest.view==='native'&&a.manifest.policy===p));
+}
+export const supportedPolicy=p=>policies.includes(p);
 
 export function partition(){
  const {rows}=read(evidence+'U146s-inventory.json');
@@ -63,6 +67,8 @@ export function pending(entries){
 export function register(out,panel,batches,at=new Date().toISOString()){
  const code=/^(U[0-9]+[a-zA-Z0-9-]*)-results\.json\.gz$/.exec(basename(out));
  if(!code||resolve(dirname(out))!==resolve(evidence))return;
+ const policy=enrolledPolicy(panel.arms);
+ if(!policy)return;
  const arm=panel.arms.find(a=>a.manifest.view==='native'&&a.manifest.policy===policy);
  if(!arm)return;
  const {roles,teachers}=partition();
