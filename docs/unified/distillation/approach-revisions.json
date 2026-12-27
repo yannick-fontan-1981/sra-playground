@@ -1,0 +1,42 @@
+{
+  "LS19/3": {
+    "observation": "Les quatre directions donnent chacune une image distincte au geste 9 et la même image au geste 10. Le détour vers le bas réussit aussi en 45 gestes.",
+    "revision": "C’est le retour au support qui est commun aux quatre essais. L’approche basse pendant une seule excursion ne suffit pas à atteindre le lointain dispositif de couleur.",
+    "test": "Comparer les valeurs de légende à chaque départ puis retour. Intercaler un second déplacement vers la station de couleur et mesurer la rupture du parallélisme."
+  },
+  "LS20/6": {
+    "observation": "Les cinq premières réentrées supplémentaires laissent respectivement 8, 20, 12, 20 et 28 pixels différents dans la légende, hors réserve. Après la sixième, il reste seulement 24 pixels de jauge différents. Le parcours gagne en 59 gestes.",
+    "revision": "Le retour du masque a ici une période observée de six entrées. La réserve est suffisante pour les douze commandes supplémentaires. Il faut prévoir séparément les cycles et leur coût.",
+    "test": "Réestimer la période sur une autre station en exigeant le retour du masque sous une même orientation. Vérifier que la marge de déplacement autorise chaque rentrée."
+  },
+  "R11L/2": {
+    "observation": "L’échange des deux premières attributions du même ensemble donne un seul pixel modifié au geste 5 au lieu du déplacement espéré. Au geste 9 le déplacement suivant ne se produit pas non plus.",
+    "revision": "Dans un même ensemble, déplacer une extrémité peut exiger que son homologue soit dans une certaine région. Deux systèmes complets permutent dans le premier essai, deux attributions internes échouent ici.",
+    "test": "Tester une position intermédiaire du premier fournisseur qui rende possible le second déplacement. Vérifier le changement de position du centre à chaque pas."
+  },
+  "R11L/3": {
+    "observation": "Après comparaison, la sélection revient au fournisseur placé au cinquième geste. Le sixième avait activé un autre fournisseur. Il reste 27 pixels différents, puis une seule variation au geste 9.",
+    "revision": "Le fournisseur récemment déplacé et le fournisseur actuellement sélectionné sont distincts. L’hypothèse du test était fausse sur l’identité du dernier. Conserver cette erreur comme contrôle.",
+    "test": "Après la comparaison, sélectionner la position du geste 6, vérifier le marqueur puis comparer le déplacement avec la position du geste 5."
+  },
+  "R11L/5": {
+    "observation": "Les gestes 12 à 16 modifient chacun entre 25 et 184 pixels. Seul le premier est une sélection du dernier fournisseur. Les deux gestes de la fin déplacent ce même fournisseur, sans nouvelle sélection.",
+    "revision": "La permutation a séparé une sélection de ses destinations. Un bloc de commandes à déplacer ensemble commence à la sélection et conserve les placements consécutifs jusqu’au prochain changement.",
+    "test": "Déplacer le bloc qui commence au geste 11 en conservant ses deux placements, puis comparer avec la permutation incomplète."
+  },
+  "identity/2": {
+    "observation": "La correspondance exacte suffit au premier niveau après l’erreur tardive. Le dernier choix est refait sur une image différente, avec crédit au geste 12.",
+    "revision": "Les changements de disposition ne demandent pas nécessairement une invariance à la rotation ou à la taille. Le retrait de ces invariances conserve ici une correspondance exploitable.",
+    "test": "Tester indépendamment les symétries et les changements d’échelle lorsque la correspondance stricte s’abstient."
+  },
+  "identity/3": {
+    "observation": "La relation exacte rejoint le niveau suivant malgré le recul initial au troisième niveau. L’hypothèse d’une invariance nécessaire à ce stade était trop forte.",
+    "revision": "Une situation admettant plusieurs correspondances peut être résolue par essai si la réserve le permet. Une réussite ponctuelle ne démontre pas l’unicité de la prédiction.",
+    "test": "Retirer la permission de tester en cas d’égalité de scores. Comparer le refus ou l’action prise au huitième geste."
+  },
+  "two/3": {
+    "observation": "Après deux reculs provoqués au troisième niveau, le lecteur franchit l’étape en 14 gestes. Les deux erreurs ont été observées et débitées.",
+    "revision": "La suite des collections après deux erreurs peut différer de celle obtenue avec une seule. Deux corrections payantes restent compatibles avec la réserve observée.",
+    "test": "Vérifier si les candidats du troisième niveau après deux reculs sont identiques à ceux observés après un seul. Varier le moment de la seconde erreur."
+  }
+}

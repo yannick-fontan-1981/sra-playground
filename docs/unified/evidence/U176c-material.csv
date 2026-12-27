@@ -1,0 +1,349 @@
+code,review,law,strict,commands,visible,material,novel,witnesses
+AMZE,1,passage,negative,mixed,mixed,mixed,mixed,0/2/0 3/1/1 3/2/1
+AMZE,2,budget,negative,mixed,mixed,mixed,mixed,0/3/0 0/4/0 2/2/0 3/3/1 3/4/0
+AMZE,3,reservation,mixed,mixed,mixed,mixed,mixed,0/5/1 0/6/0
+AR25,1,correspondence,mixed,mixed,mixed,positive,positive,0/1/1
+AR25,2,occlusion,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/1
+AR25,3,residual,mixed,mixed,mixed,mixed,mixed,0/4/1 2/1/0
+AS66,1,passage,mixed,mixed,negative,negative,negative,2/1/0
+AS66,2,phase,mixed,mixed,mixed,mixed,mixed,0/2/0 0/3/0 2/2/1
+AS66,3,conditional,mixed,mixed,mixed,mixed,mixed,1/2/0 2/3/1
+AS66,4,joint,mixed,mixed,mixed,mixed,positive,1/4/0 2/4/1
+BP35,1,occlusion,negative,mixed,mixed,mixed,mixed,1/1/0 3/1/1 3/2/0
+BP35,2,preparation,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+BP35,3,bridge,mixed,mixed,mixed,mixed,mixed,1/3/0 1/4/0 2/1/1
+BP35,4,recursion,negative,mixed,mixed,mixed,mixed,0/3/0 2/4/0 3/3/1 3/4/0
+CASC,1,reservation,mixed,mixed,mixed,mixed,positive,0/1/0 0/2/1
+CASC,2,bridge,mixed,mixed,mixed,mixed,negative,0/3/0 0/4/0 0/5/0 2/1/0 2/2/1
+CASC,3,retrigger,mixed,mixed,mixed,mixed,negative,0/6/1 0/7/0
+CATL,1,alternative,negative,mixed,mixed,mixed,none,0/1/0 2/4/0 3/1/1
+CATL,2,correspondence,negative,mixed,mixed,mixed,none,0/2/0 2/5/0 3/2/1
+CATL,3,joint,negative,mixed,mixed,mixed,none,0/3/0 0/4/0 2/6/0 3/3/1 3/4/0
+CATR,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+CATR,2,joint,mixed,mixed,mixed,mixed,mixed,0/2/0 2/2/1
+CATR,3,independent,mixed,mixed,mixed,mixed,mixed,0/3/1 2/3/0
+CAVA,1,passage,mixed,mixed,negative,none,none,
+CAVA,2,latch,mixed,mixed,mixed,mixed,mixed,0/2/0 0/4/0 2/2/1
+CAVA,3,conditional,mixed,mixed,negative,none,none,
+CAVA,4,transport,mixed,mixed,negative,negative,negative,1/3/0
+CAVA,5,reservation,mixed,mixed,mixed,mixed,mixed,0/3/0 2/4/1
+CD82,1,alternative,negative,mixed,mixed,mixed,mixed,0/1/0 2/1/0 3/1/1 3/2/1 3/3/0
+CD82,2,occlusion,mixed,mixed,mixed,mixed,mixed,0/2/0 0/3/0 2/4/1 2/5/0
+CD82,3,independent,mixed,mixed,mixed,mixed,mixed,0/4/1 2/3/0
+CGWL,1,transport,mixed,mixed,mixed,positive,positive,0/2/1
+CGWL,2,conditional,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/1 0/9/0
+CGWL,3,preparation,mixed,mixed,mixed,mixed,mixed,0/5/1 0/6/0 0/7/1 0/10/0 0/11/1
+CLRS,1,footprint,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/1 2/1/0
+CLRS,2,joint,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/0 0/5/1
+CLRS,3,residual,mixed,mixed,mixed,mixed,mixed,0/6/0 0/8/1
+CN04,1,footprint,mixed,mixed,mixed,mixed,mixed,0/1/0 2/1/1
+CN04,2,occlusion,mixed,mixed,mixed,mixed,positive,1/1/1 1/2/0
+CN04,3,preparation,mixed,mixed,mixed,mixed,mixed,0/2/0 0/3/0 0/4/1
+COLM,1,match-pose,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/1 2/1/0
+COLM,2,footprint,mixed,mixed,mixed,mixed,mixed,0/4/0 2/2/1 2/3/1
+COLM,3,preparation,mixed,mixed,mixed,mixed,negative,0/5/0 0/6/0 0/7/1
+COMB,1,joint,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0
+COMB,2,recursion,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/1 0/5/1 2/1/0 2/2/0
+COMB,3,budget,mixed,mixed,mixed,mixed,mixed,0/6/1 0/7/0
+CONN,1,independent,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+CONN,2,alternative,mixed,mixed,mixed,mixed,positive,0/3/1 0/4/0
+CONN,3,preparation,negative,mixed,mixed,mixed,mixed,3/1/1 3/2/0
+CRAF,1,reservation,mixed,mixed,mixed,mixed,negative,0/1/0 0/2/1
+CRAF,2,substitution,mixed,mixed,mixed,positive,none,0/3/1
+CRAF,3,joint,mixed,mixed,negative,negative,negative,0/5/0 0/6/0
+CWSE,1,phase,mixed,mixed,negative,none,none,
+CWSE,2,attachment,mixed,mixed,negative,negative,negative,0/3/0 0/5/0
+CWSE,3,substitution,mixed,mixed,negative,none,none,
+DAME,1,credit,mixed,mixed,mixed,positive,positive,0/2/1
+DAME,2,passage,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+DAME,3,transport,mixed,mixed,mixed,mixed,mixed,0/5/0 0/6/0 0/7/1
+DC22,1,passage,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+DC22,2,preparation,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/1 1/3/1
+DC22,3,attachment,mixed,mixed,mixed,mixed,mixed,0/3/0 2/3/1
+DC22,4,conditional,mixed,mixed,mixed,mixed,mixed,0/4/1 2/2/0
+DICO,1,conditional,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0
+DICO,2,preparation,negative,mixed,mixed,mixed,mixed,0/3/0 0/4/0 2/2/0 3/1/1 3/2/1 3/3/0
+DICO,3,credit,mixed,mixed,mixed,positive,positive,0/6/1
+DNOI,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0
+DNOI,2,alternative,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+DNOI,3,match-pose,mixed,mixed,mixed,mixed,mixed,0/5/0 0/6/1
+ELAS,1,correspondence,mixed,mixed,mixed,positive,positive,2/1/1
+ELAS,2,occlusion,negative,mixed,mixed,mixed,mixed,1/1/0 3/1/1 3/2/1 3/3/0
+ELAS,3,joint,mixed,mixed,mixed,mixed,negative,1/3/0 1/4/0 2/2/1
+ELAS,4,retrigger,mixed,mixed,mixed,mixed,negative,0/2/1 0/3/0
+ESCT,1,conditional,mixed,mixed,negative,negative,negative,0/1/0
+ESCT,2,latch,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0 0/5/1
+ESCT,3,passage,mixed,mixed,mixed,mixed,mixed,0/6/0 0/7/1 0/8/0
+ETAG,1,passage,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0 0/3/1
+ETAG,2,occlusion,mixed,mixed,mixed,mixed,mixed,0/4/1 2/1/0
+ETAG,3,bridge,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/0 1/3/1
+EVAS,1,passage,mixed,mixed,mixed,positive,none,2/1/1
+EVAS,2,phase,mixed,mixed,mixed,mixed,negative,0/2/0 0/3/1
+EVAS,3,budget,mixed,mixed,mixed,mixed,negative,0/4/0 0/5/0 2/2/1
+FITE,1,conditional,mixed,mixed,negative,none,none,
+FITE,2,alternative,mixed,mixed,mixed,positive,none,0/3/1
+FITE,3,budget,mixed,mixed,mixed,positive,positive,0/6/1 0/7/1
+FOGW,1,occlusion,mixed,mixed,mixed,mixed,mixed,1/2/0 2/1/1
+FOGW,2,phase,mixed,mixed,mixed,mixed,mixed,0/2/1 0/3/0
+FOGW,3,preparation,mixed,mixed,mixed,mixed,mixed,1/3/0 1/4/0 2/2/1
+FOGW,4,latch,mixed,mixed,mixed,mixed,mixed,0/4/0 2/3/1
+FT09,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+FT09,2,alternative,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/1
+FT09,3,joint,mixed,mixed,mixed,mixed,mixed,0/2/1 0/3/0 0/4/1
+FT09,4,transmission,mixed,mixed,mixed,mixed,mixed,1/3/1 1/4/0
+FUIT,1,containment,mixed,mixed,mixed,mixed,mixed,1/1/0 1/4/1
+FUIT,2,attachment,mixed,mixed,mixed,mixed,mixed,0/1/0 0/3/0 2/1/1 2/2/1 2/3/1
+FUIT,3,alternative,mixed,mixed,negative,negative,negative,1/3/0
+G50T,1,transmission,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/0 2/1/1
+G50T,2,retrigger,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0
+G50T,3,bridge,mixed,mixed,mixed,mixed,mixed,0/5/0 2/2/0 2/3/1
+GABA,1,footprint,mixed,mixed,mixed,mixed,negative,0/1/0 2/1/1
+GABA,2,conditional,mixed,mixed,negative,negative,negative,2/2/0
+GABA,3,match-pose,mixed,mixed,negative,negative,negative,0/4/0
+GABA,4,latch,negative,mixed,mixed,mixed,negative,1/1/0 3/1/0 3/3/1
+GARE,1,passage,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+GARE,2,transmission,mixed,mixed,negative,negative,negative,1/1/0
+GARE,3,reservation,mixed,mixed,mixed,mixed,mixed,0/2/1 0/3/1 0/4/0
+GIGO,1,containment,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0
+GIGO,2,transport,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0 0/5/1 0/9/0 0/10/0
+GIGO,3,passage,mixed,mixed,mixed,mixed,mixed,0/6/1 0/7/1 0/8/0
+GLOB,1,preparation,mixed,mixed,negative,none,none,
+GLOB,2,passage,mixed,mixed,mixed,mixed,mixed,0/3/0 2/3/1
+GLOB,3,transport,mixed,mixed,negative,negative,negative,1/1/0
+GMAP,1,passage,mixed,mixed,mixed,mixed,mixed,1/1/1 1/2/0
+GMAP,2,conditional,mixed,mixed,mixed,mixed,mixed,0/4/0 2/1/1
+GMAP,3,occlusion,mixed,mixed,mixed,mixed,mixed,1/3/1 1/4/0
+GMAP,4,credit,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/1 0/3/1 2/2/0
+GORI,1,preparation,mixed,mixed,mixed,mixed,negative,0/1/1 0/2/0
+GORI,2,residual,mixed,mixed,mixed,positive,positive,0/3/1
+GORI,3,passage,mixed,mixed,mixed,mixed,mixed,0/4/1 0/6/1 0/7/0 0/8/0 0/9/1 0/10/0 0/11/1 0/12/0 0/13/0 0/14/0 0/15/0 0/16/0
+GORI,4,budget,positive,mixed,mixed,mixed,negative,0/5/1 2/2/1 3/1/0 3/2/0
+GRAV,1,joint,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+GRAV,2,reservation,mixed,mixed,mixed,mixed,mixed,0/2/0 2/2/1
+GRAV,3,retrigger,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+GRAV,4,bridge,mixed,mixed,mixed,mixed,mixed,0/5/0 2/3/1
+GRIL,1,occlusion,mixed,mixed,mixed,positive,positive,0/1/1
+GRIL,2,joint,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0 0/5/1
+GRIL,3,retrigger,mixed,mixed,mixed,mixed,mixed,0/6/1 2/1/0
+HANO,1,preparation,mixed,mixed,mixed,mixed,none,0/3/1 2/1/0
+HANO,2,reservation,negative,mixed,mixed,mixed,negative,0/4/0 3/1/1 3/2/0
+HANO,3,recursion,mixed,mixed,negative,negative,negative,1/2/0 1/3/0
+HANO,4,credit,mixed,mixed,mixed,mixed,negative,0/1/1 0/2/1 2/3/0
+HOLE,1,correspondence,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/1
+HOLE,2,preparation,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+HOLE,3,transmission,mixed,mixed,negative,negative,negative,1/3/0
+HOLE,4,occlusion,negative,mixed,mixed,mixed,mixed,1/5/0 3/1/1 3/2/1 3/3/0
+HOLE,5,bridge,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0
+HPDL,1,preparation,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0
+HPDL,2,phase,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/0 2/1/1
+HPDL,3,joint,mixed,mixed,mixed,mixed,mixed,0/5/1 0/6/1 0/7/1 2/2/0
+ISOS,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/0 0/8/1 0/9/1
+ISOS,2,independent,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/1 2/1/0
+ISOS,3,occlusion,negative,mixed,mixed,mixed,mixed,0/5/0 3/1/0 3/2/1 3/3/0
+KA59,1,transport,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/0 2/4/1
+KA59,2,bridge,mixed,mixed,mixed,mixed,mixed,0/3/0 2/5/1
+KA59,3,phase,mixed,mixed,mixed,mixed,mixed,0/4/1 2/3/0
+KATA,1,residual,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/0 2/1/1 2/2/1
+KATA,2,substitution,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0 0/5/1
+KATA,3,joint,mixed,mixed,mixed,mixed,mixed,0/6/1 0/7/1 0/8/0
+KEYD,1,transmission,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+KEYD,2,reservation,mixed,mixed,mixed,mixed,mixed,0/2/0 0/3/0 2/2/1
+KEYD,3,substitution,mixed,mixed,mixed,mixed,negative,0/4/1 2/3/0
+KEYD,4,residual,mixed,mixed,mixed,mixed,mixed,0/5/0 2/4/1
+KLOT,1,preparation,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+KLOT,2,footprint,negative,mixed,mixed,mixed,mixed,1/1/0 1/2/0 3/1/1 3/2/1 3/3/0
+KLOT,3,reservation,mixed,mixed,mixed,mixed,mixed,0/2/0 2/2/1
+KLOT,4,budget,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0
+LF52,1,alternative,negative,mixed,mixed,mixed,mixed,0/1/0 3/1/1 3/2/1
+LF52,2,transport,mixed,mixed,mixed,mixed,mixed,0/4/0 2/4/1
+LF52,3,substitution,negative,mixed,mixed,mixed,mixed,0/5/0 2/5/0 3/3/1 3/4/0 3/5/0
+LF52,4,reservation,negative,mixed,mixed,mixed,mixed,0/6/0 2/6/0 3/6/1 3/7/1
+LIFE,1,occlusion,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0
+LIFE,2,match-pose,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+LIFE,3,preparation,mixed,mixed,mixed,mixed,mixed,0/5/0 0/6/1
+LKEY,1,credit,mixed,mixed,mixed,mixed,negative,0/1/0 2/1/1
+LKEY,2,preparation,mixed,mixed,mixed,mixed,mixed,0/2/1 2/2/0
+LKEY,3,phase,mixed,mixed,mixed,mixed,negative,0/3/0 0/4/1
+LKEY,4,alternative,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/1 1/3/0
+LOGI,1,joint,mixed,mixed,mixed,mixed,negative,0/1/1 2/1/0
+LOGI,2,preparation,mixed,mixed,mixed,mixed,mixed,0/2/0 0/3/1
+LOGI,3,alternative,mixed,mixed,mixed,mixed,mixed,0/4/0 0/5/1
+LP85,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+LP85,2,transport,negative,mixed,mixed,mixed,mixed,1/1/0 1/2/0 3/1/1 3/2/0
+LP85,3,reservation,negative,mixed,mixed,mixed,mixed,0/4/0 2/3/0 3/3/1 3/4/0 3/5/1
+LP85,4,joint,mixed,mixed,mixed,mixed,mixed,0/5/1 2/2/0
+LS19,1,match-pose,negative,mixed,mixed,mixed,mixed,1/1/0 3/1/1 3/2/1
+LS19,2,retrigger,negative,mixed,mixed,mixed,mixed,0/2/0 0/4/0 0/5/0 2/1/0 2/2/0 3/3/0 3/4/0 3/5/1
+LS19,3,budget,mixed,mixed,mixed,mixed,mixed,0/1/1 2/3/0
+LS19,4,occlusion,negative,mixed,mixed,mixed,mixed,1/3/0 3/6/0 3/7/0 4/1/1 4/2/1 4/3/1 4/4/1
+LS19,5,latch,mixed,mixed,mixed,mixed,mixed,0/3/1 2/4/0
+LS19,6,occlusion,negative,mixed,mixed,mixed,mixed,1/4/0 3/8/1 3/9/1
+LS20,1,match-pose,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+LS20,2,retrigger,mixed,mixed,mixed,mixed,mixed,0/3/0 2/1/1
+LS20,3,budget,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/1
+LS20,4,transport,negative,mixed,mixed,mixed,mixed,1/3/0 3/1/1 3/2/1
+LS20,5,independent,negative,mixed,mixed,mixed,mixed,0/4/0 2/2/0 3/3/0 3/4/0 4/1/1 4/2/0 4/3/0 4/4/0 4/5/0 4/6/1
+LS20,6,phase,mixed,mixed,mixed,mixed,mixed,1/5/1 1/6/0
+LS20,7,latch,negative,mixed,mixed,mixed,mixed,1/8/0 3/5/0 3/6/0 4/7/1 4/8/1 4/9/0 4/10/1
+LS20,8,occlusion,negative,mixed,mixed,mixed,mixed,1/9/0 3/7/0 3/8/0 4/11/1 4/12/0 4/13/0 4/14/1 4/15/0
+LS20,9,credit,mixed,mixed,mixed,positive,positive,1/12/1
+M0R0,1,correspondence,negative,mixed,mixed,mixed,mixed,2/1/0 3/1/0 3/2/0 4/1/1
+M0R0,2,preparation,mixed,mixed,mixed,mixed,mixed,0/2/0 0/3/0 2/3/1
+M0R0,3,joint,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/1
+M0R0,4,conditional,negative,mixed,mixed,mixed,mixed,1/3/0 3/3/1 3/4/1
+MEMO,1,residual,negative,mixed,mixed,mixed,mixed,3/1/0 3/2/0 5/1/1 5/2/1
+MEMO,2,correspondence,negative,mixed,mixed,mixed,mixed,3/3/0 3/4/0 5/3/1 5/4/1
+MEMO,3,budget,negative,mixed,mixed,mixed,mixed,0/1/0 3/5/0 3/6/0 5/5/1 5/6/1
+MIND,1,preparation,mixed,mixed,negative,negative,negative,2/1/0
+MIND,2,reservation,mixed,mixed,mixed,mixed,mixed,0/2/0 0/5/0 2/2/1
+MIND,3,alternative,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/1 2/3/0
+MOTO,1,passage,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0 0/3/1
+MOTO,2,preparation,mixed,mixed,negative,negative,negative,0/6/0
+MOTO,3,independent,mixed,mixed,mixed,mixed,mixed,0/7/1 0/8/1 0/9/0
+ONDE,1,joint,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/1 2/1/0
+ONDE,2,conditional,negative,mixed,mixed,mixed,mixed,0/3/0 2/2/0 3/1/1 3/2/0 3/3/1
+ONDE,3,independent,mixed,mixed,mixed,mixed,mixed,0/4/1 0/5/0 0/6/1
+ONDE,4,reservation,mixed,mixed,mixed,mixed,mixed,1/1/1 1/2/0
+PIPE,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+PIPE,2,joint,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+PIPE,3,preparation,mixed,mixed,mixed,mixed,mixed,0/5/1 0/6/1 2/2/0
+POLA,1,conditional,mixed,mixed,negative,negative,negative,0/1/0
+POLA,2,passage,mixed,mixed,negative,negative,negative,2/1/0
+POLA,3,preparation,mixed,mixed,negative,negative,negative,0/5/0
+POLA,4,retrigger,mixed,mixed,negative,none,none,
+PORT,1,credit,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+PORT,2,passage,mixed,mixed,negative,negative,negative,1/3/0
+PORT,3,conditional,mixed,mixed,mixed,mixed,negative,0/3/0 2/2/1
+PORT,4,bridge,mixed,mixed,mixed,mixed,negative,0/2/0 2/3/1
+PRTL,1,passage,mixed,mixed,negative,negative,negative,0/2/0
+PRTL,2,transport,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0
+PRTL,3,match-pose,mixed,mixed,mixed,positive,none,1/1/1
+PRTL,4,substitution,mixed,mixed,mixed,mixed,mixed,0/5/1 2/1/0
+R11L,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/1 0/3/0 0/4/1
+R11L,2,passage,negative,mixed,mixed,mixed,mixed,1/1/0 1/2/0 2/3/0 2/4/0 3/1/1 3/2/1
+R11L,3,joint,negative,mixed,mixed,mixed,mixed,1/3/0 1/4/0 1/5/0 3/3/0 3/4/0 3/5/0 4/1/1 4/2/0 4/3/0 4/4/1 4/5/0 4/6/1 4/7/0
+RE86,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/0 2/1/1
+RE86,2,substitution,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/1
+RE86,3,footprint,mixed,mixed,mixed,mixed,mixed,0/2/0 0/3/1 0/4/0
+RECR,1,residual,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+RECR,2,alternative,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0
+RECR,3,reservation,mixed,mixed,mixed,positive,positive,0/6/1
+REGN,1,phase,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/1 2/1/0 2/2/0
+REGN,2,transmission,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+REGN,3,reservation,mixed,mixed,negative,negative,none,0/5/0 0/8/0 0/9/0 0/10/0 0/11/0 0/12/0 0/13/0
+REWI,1,occlusion,mixed,mixed,negative,none,none,
+REWI,2,correspondence,mixed,mixed,negative,none,none,
+REWI,3,alternative,mixed,mixed,mixed,mixed,none,0/6/0 0/7/1
+RSWP,1,residual,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+RSWP,2,alternative,mixed,mixed,mixed,mixed,mixed,1/1/1 1/2/0
+RSWP,3,reservation,mixed,mixed,mixed,mixed,mixed,1/3/0 1/4/1
+RSWP,4,bridge,mixed,mixed,mixed,mixed,mixed,1/5/0 1/6/1
+RSWP,5,substitution,mixed,mixed,mixed,mixed,mixed,1/7/1 1/8/1 2/1/0
+S5I5,1,footprint,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+S5I5,2,joint,mixed,mixed,mixed,mixed,mixed,0/3/0 2/2/1
+S5I5,3,bridge,mixed,mixed,mixed,mixed,mixed,1/1/1 1/2/0
+S5I5,4,match-pose,negative,mixed,mixed,mixed,mixed,1/3/0 1/4/0 2/3/0 3/1/1 3/2/0
+S5I5,5,retrigger,mixed,mixed,mixed,mixed,mixed,0/2/1 2/4/0
+SB26,1,correspondence,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/1
+SB26,2,recursion,mixed,mixed,mixed,mixed,mixed,0/1/0 2/1/1 2/2/1
+SB26,3,residual,mixed,mixed,mixed,mixed,mixed,0/2/1 0/3/0
+SB26,4,recursion,mixed,mixed,mixed,mixed,mixed,0/5/0 2/3/1
+SC25,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1 0/8/1
+SC25,2,match-pose,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+SC25,3,bridge,mixed,mixed,mixed,mixed,mixed,0/5/0 2/2/1
+SELE,1,correspondence,mixed,mixed,mixed,positive,positive,0/2/1
+SELE,2,transmission,mixed,mixed,mixed,mixed,negative,0/3/1 0/4/0
+SELE,3,preparation,mixed,mixed,mixed,mixed,mixed,0/5/1 0/6/0 0/7/1
+SEQN,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0
+SEQN,2,latch,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0
+SEQN,3,joint,mixed,mixed,mixed,mixed,mixed,0/5/1 0/6/0
+SERI,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+SERI,2,independent,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+SERI,3,alternative,mixed,mixed,mixed,mixed,mixed,0/5/0 0/6/1
+SIGN,1,preparation,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0
+SIGN,2,latch,mixed,mixed,mixed,mixed,negative,0/3/1 0/4/0 0/5/0
+SIGN,3,phase,mixed,mixed,mixed,mixed,mixed,0/6/0 0/7/1
+SK48,1,preparation,mixed,mixed,mixed,mixed,mixed,0/1/0 2/1/1
+SK48,2,attachment,mixed,mixed,mixed,mixed,mixed,0/2/1 0/3/0
+SK48,3,reservation,mixed,mixed,mixed,mixed,mixed,0/4/0 2/2/1 2/3/1
+SK48,4,alternative,negative,mixed,mixed,mixed,mixed,1/1/0 1/2/0 1/3/0 3/1/1 3/2/1 3/3/1
+SKBN,1,transport,mixed,mixed,mixed,mixed,negative,0/1/0 0/2/0 2/1/1 2/2/1
+SKBN,2,reservation,negative,mixed,mixed,mixed,mixed,0/4/0 3/1/1 3/2/0
+SKBN,3,passage,negative,mixed,mixed,mixed,mixed,0/5/0 3/3/1 3/4/1
+SMLP,1,joint,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+SMLP,2,phase,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+SMLP,3,retrigger,mixed,mixed,mixed,mixed,mixed,0/5/1 0/6/1 2/1/0
+SNAR,1,phase,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/1 0/3/1 0/4/1 2/1/0
+SNAR,2,transmission,mixed,mixed,mixed,mixed,mixed,0/5/1 0/6/0
+SNAR,3,reservation,mixed,mixed,mixed,mixed,mixed,0/7/0 0/8/1
+SP80,1,preparation,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+SP80,2,joint,mixed,mixed,mixed,mixed,mixed,0/3/1 0/6/0 0/7/0
+SP80,3,alternative,mixed,mixed,mixed,mixed,mixed,0/4/1 2/1/0
+SPOR,1,phase,mixed,mixed,mixed,positive,positive,0/2/1
+SPOR,2,budget,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/0 0/8/1 0/9/0
+SPOR,3,preparation,mixed,mixed,mixed,mixed,mixed,0/5/0 0/6/0 0/7/0 0/10/0 0/11/1
+STCK,1,preparation,negative,mixed,mixed,mixed,negative,0/1/0 2/4/0 3/1/0 3/2/1 3/3/0
+STCK,2,transport,mixed,mixed,mixed,mixed,negative,0/3/0 0/4/0 2/5/1
+STCK,3,retrigger,negative,mixed,mixed,mixed,mixed,0/5/0 3/4/1 3/5/0
+SU15,1,preparation,mixed,mixed,mixed,mixed,mixed,0/1/0 2/2/1
+SU15,2,reservation,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/1
+SU15,3,substitution,mixed,mixed,negative,negative,negative,0/3/0
+SU15,4,joint,mixed,mixed,mixed,mixed,mixed,0/4/1 0/5/1 0/6/0
+SWCH,1,occlusion,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/1 2/1/0
+SWCH,2,reservation,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+SWCH,3,preparation,mixed,mixed,mixed,mixed,mixed,0/5/1 0/6/1 0/7/0 0/8/1 0/9/0 0/10/1
+SYME,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0 0/3/1
+SYME,2,match-pose,mixed,mixed,mixed,mixed,mixed,0/4/0 0/7/1
+SYME,3,retrigger,mixed,mixed,mixed,mixed,negative,0/5/1 0/6/0
+TEQU,1,joint,mixed,mixed,mixed,mixed,negative,0/1/1 0/2/0
+TEQU,2,conditional,mixed,mixed,mixed,mixed,negative,0/3/0 0/4/1
+TEQU,3,substitution,mixed,mixed,mixed,mixed,mixed,0/5/1 0/6/0 0/7/1 0/8/0
+THER,1,conditional,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+THER,2,joint,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+THER,3,residual,mixed,mixed,mixed,mixed,mixed,0/5/1 0/6/1 2/1/0
+TICT,1,joint,mixed,mixed,mixed,mixed,mixed,0/1/0 2/5/1
+TICT,2,alternative,positive,mixed,mixed,mixed,mixed,1/1/1 1/2/1 2/2/1 3/1/0 3/2/0
+TICT,3,reservation,mixed,mixed,mixed,mixed,mixed,0/2/1 2/3/0
+TICT,4,bridge,mixed,mixed,negative,none,none,
+TN36,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+TN36,2,footprint,mixed,mixed,mixed,mixed,mixed,0/2/1 2/2/0
+TN36,3,phase,mixed,mixed,mixed,mixed,mixed,0/3/0 0/4/1
+TR87,1,correspondence,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/1
+TR87,2,bridge,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0
+TR87,3,alternative,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0 0/5/1
+TR87,4,joint,mixed,mixed,mixed,mixed,mixed,0/6/1 0/7/0
+TRCP,1,reservation,mixed,mixed,mixed,mixed,mixed,0/1/1 0/2/0
+TRCP,2,joint,mixed,mixed,mixed,mixed,mixed,0/3/1 0/4/0 0/5/1
+TRCP,3,budget,mixed,mixed,mixed,mixed,mixed,0/7/1 2/1/0
+TRIA,1,independent,mixed,mixed,mixed,positive,positive,0/2/1
+TRIA,2,alternative,mixed,mixed,mixed,mixed,mixed,1/1/1 1/2/0
+TRIA,3,occlusion,mixed,mixed,mixed,mixed,mixed,1/3/0 1/4/0 2/2/1
+TRIA,4,match-pose,mixed,mixed,negative,negative,negative,1/5/0
+TU93,1,alternative,negative,mixed,mixed,mixed,mixed,0/1/0 3/1/1 3/2/0
+TU93,2,phase,negative,mixed,mixed,mixed,mixed,0/4/0 2/1/0 3/3/1 3/4/1
+TU93,3,bridge,negative,mixed,mixed,mixed,mixed,0/5/0 0/6/0 2/2/0 2/3/0 3/5/1 3/6/0 3/7/0
+UPST,1,phase,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+UPST,2,passage,negative,mixed,mixed,mixed,mixed,0/4/0 2/2/0 3/1/1 3/2/1
+UPST,3,alternative,mixed,mixed,mixed,positive,positive,0/6/1 0/7/1
+VALV,1,transmission,mixed,mixed,mixed,mixed,mixed,0/2/0 2/1/1
+VALV,2,conditional,mixed,mixed,mixed,positive,none,0/4/1
+VALV,3,reservation,mixed,mixed,mixed,mixed,mixed,0/5/0 0/6/1 0/7/0
+VC33,1,independent,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+VC33,2,bridge,mixed,mixed,mixed,mixed,mixed,0/2/0 2/2/1
+VC33,3,transmission,negative,mixed,mixed,mixed,mixed,0/3/0 2/5/0 3/1/1 3/2/0 3/3/1
+VC33,4,reservation,mixed,mixed,mixed,mixed,mixed,0/4/1 2/4/0
+VOIS,1,correspondence,mixed,mixed,mixed,mixed,mixed,0/1/1 2/1/0
+VOIS,2,joint,mixed,mixed,mixed,mixed,negative,1/1/0 1/2/1
+VOIS,3,transmission,mixed,mixed,mixed,positive,positive,1/4/1
+VOIS,4,bridge,mixed,mixed,mixed,mixed,mixed,0/2/0 0/3/1
+WA30,1,attachment,mixed,mixed,mixed,mixed,mixed,0/1/0 0/2/1
+WA30,2,transmission,mixed,mixed,mixed,mixed,mixed,0/3/0 2/1/1
+WA30,3,credit,mixed,mixed,mixed,positive,positive,1/1/1
+WA30,4,phase,mixed,mixed,mixed,mixed,mixed,0/4/0 0/5/0 2/2/0 2/3/1
+WEAV,1,preparation,mixed,mixed,mixed,mixed,mixed,1/1/0 1/2/0 2/2/1
+WEAV,2,reservation,mixed,mixed,negative,negative,negative,0/3/0
+WEAV,3,correspondence,mixed,mixed,mixed,mixed,mixed,1/3/1 1/4/0
+WEAV,4,alternative,mixed,mixed,mixed,mixed,mixed,0/1/1 0/4/0
+ZIPP,1,conditional,mixed,mixed,negative,negative,none,0/2/0
+ZIPP,2,retrigger,mixed,mixed,mixed,mixed,negative,0/3/1 0/4/0
+ZIPP,3,passage,mixed,mixed,mixed,mixed,mixed,0/7/0 0/8/1

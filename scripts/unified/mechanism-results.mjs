@@ -88,7 +88,8 @@ export function score(design,records,notes){
   return {source:digest(design),...notes&&{revisions:digest(notes)},report,inputs,reviews,records};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const [mode,output,dir,only]=process.argv.slice(2),design=read(trialsFile);
+  const [mode,output,dir,only,source]=process.argv.slice(2);
+  const design=read(mode==='--reproduce'&&source?source:trialsFile);
   if(mode==='--reproduce'){
     const names=only?.split(',')??Object.keys(design.plans);
     let actions=0;
