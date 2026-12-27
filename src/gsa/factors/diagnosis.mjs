@@ -45,7 +45,7 @@ export function indexes(s,reference){
  const out=[];
  for(const q of groups){
    const peers=groups.filter(t=>t!==q&&q.axis===t.axis&&same(t.colors,q.colors)&&
-     t.line.every(p=>p.p[1-q.axis]===q.line[0].p[1-q.axis]));
+     t.line.every(p=>p.bbox[1-q.axis]<=q.line[0].p[1-q.axis]&&q.line[0].p[1-q.axis]<=p.bbox[3-q.axis]));
    if(!peers.length)continue;
    const boxes=envelopes(s,q);
    if(!boxes)continue;

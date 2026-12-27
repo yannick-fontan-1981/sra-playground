@@ -13,6 +13,7 @@ import {Formation} from './joining.mjs';
 import {Relative} from './relational-motion.mjs';
 import {validRelations} from './relativity.mjs';
 import {References,validReferences} from './referents.mjs';
+import {OrderedExchange} from './ordered-exchange.mjs';
 import {Diagnosis} from './diagnosis.mjs';
 import {Occupation} from './occupation.mjs';
 
@@ -48,6 +49,7 @@ export class Inferences{
     if(options.indication){
       this.reference=new References(this.lessons);
       if(!options.noDiagnosis)this.probes.push(new Diagnosis(this.reference));
+      if(!options.noAssignmentOrder)this.probes.push(new OrderedExchange(this.reference,this.lessons));
     }
     if(options.relative)this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons),new Formation(this.lessons),new Reserves(),new Survival());
     this.boundary();

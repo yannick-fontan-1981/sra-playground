@@ -114,3 +114,14 @@ test('a mistaken first intervention can reveal navigation, trigger recovery and 
  assert.notDeepEqual(retry.command,p.command);
  assert(retry.proof.roleEvidence>0);
 });
+test('the same band tolerates a displaced component midpoint when bounds still overlap',()=>{
+ const s=scene(),prior=new References([nominate(s,[10,3])]);
+ for(let offset of [3,17,31]){
+    s.rows[6][offset]=s.rows[5][offset];
+    s.rows[7][offset]=s.rows[5][offset];
+ }
+ const flipped=scan(s.rows.slice().reverse());
+ const out=indexes(flipped,prior);
+ assert(out.length);
+ assert.equal(out[0].points.length,12);
+});
