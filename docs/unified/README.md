@@ -6850,3 +6850,24 @@ Les dossiers [DICO](distillation/graduates/DICO.json) et [RECR](distillation/gra
 - Sur RECR, 53 réponses du parcours et 159 réponses alternatives concordent sur le contenu des files ou le résultat prévu. 101 de ces alternatives testent une commande hors phase. Les 58 autres changent le type d’un renfort avant de poursuivre le plan d’origine. Les 193 transitions ultérieures et les verdicts concordent, avec 23 crédits et 35 épuisements. Ce contrôle n’établit pas que les branches perdues soient irrécupérables par une autre stratégie.
 
 Les trois nouveaux tests vérifient l’incertitude, le maintien du plan de comparaison et l’identité des films avec les archives initiales.
+
+### U162p — Six conditions sur les 138 univers
+
+Le pilote est figé sur `0e32114ae`, avec le même registre initial de 50 professeurs. Les deux témoins historiques ont été exécutés à nouveau sur la même tête et contrôlés face à U134t sur 138 cas chacun. Chaque geste a été soumis au rejeu indépendant. Les temps CPU sont arrondis sur cette machine et sous exécution parallèle.
+
+| Condition | Jeux | Niveaux | Jeux hors professeurs | Niveaux hors professeurs | Gestes | Annulations | Réinitialisations | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Historique vide | 24 | 169 | 16 | 104 | 8 557 | 21 | 2 | 790 |
+| Historique enseigné | 30 | 216 | 18 | 122 | 9 946 | 58 | 7 | 924 |
+| Actuel vide | 33 | 270 | 25 | 205 | 12 475 | 9 | 3 | 2 047 |
+| Anciens enseignements | 37 | 298 | 25 | 204 | 13 091 | 37 | 7 | 2 184 |
+| Inférences seules | 40 | 332 | 32 | 267 | 14 768 | 11 | 1 | 2 361 |
+| Ensemble | 47 | 377 | 35 | 283 | 15 903 | 32 | 5 | 1 854 |
+
+L’écart à U158b est de trois jeux et 26 niveaux. Les gains de DICO (+4), RECR (+4), SS09 (+5), SS10 (+7) et SS18 (+6) s’accompagnent de 21 gestes économisés sur SS11. Les 132 autres trajectoires gardent leur empreinte. Aucun niveau perdu face à U158b ou à l’historique enseigné. La comparaison différente avec le récepteur actuel vide reste défavorable sur GORI (−1), ONDE (−2) et CATR (−1). Il faut donc continuer à éprouver la concurrence des propositions.
+
+Sur 88 univers hors professeurs, 17 nouvelles réussites face à l’historique enseigné. Neuf se maintiennent après suppression des inférences. Les huit dépendances démontrées couvrent trois groupes de parenté, avec les deux banques nécessaires sur MIND. L’interaction totale entre les deux banques est de +3 jeux et +17 niveaux. Une interaction sur un effectif ne compte pas comme autant de coopérations individuelles démontrées.
+
+Les [35 dossiers](evidence/U162p-depth.csv) couvrent les 238 niveaux des premiers parcours, avec 19 descriptions de raisonnement disponibles. Les 35 réussites sont toujours présentes au panel. Le contrôle de dix transformations par univers rassemble U158f, U160n et U162c, soit 350 parcours complets sur 350 et 2 380 niveaux. Il s’agit de contrôles par vagues. Les expériences complémentaires n’ont pas le même dénominateur d’un modèle à l’autre.
+
+Les [six comparaisons](evidence/U162p-transfer.json) et [l’inventaire](evidence/U162p-inventory.csv) sont recalculables à partir des archives [témoins](evidence/U162p-replica.json.gz) et [récepteur](evidence/U162p-results.json.gz). Pour reproduire les contrôles de profondeur, exécuter `node scripts/unified/graduate-depth.mjs U162p U146s,U149a,U156b,U157b,U160k,U161j,U162b U158f,U160n,U162c U156d,U156e,U157d,U160m,U162d`.
