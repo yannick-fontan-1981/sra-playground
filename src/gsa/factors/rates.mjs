@@ -74,6 +74,14 @@ export function quantityModel(g,book,flags={}){
  return {state,sequence};
 }
 
+export function signsForChoice(g,i,book){
+ return g.stock.concat(g.choices[0][i]).map(t=>{
+   const law=book.law(t),rival=extrapolation(book,t,law),exchange=book.study?.exchange(t);
+   return {roles:t.roles,form:t.form,...exchange&&{exchange},...rival&&{unidentified:rival.unresolved},...t.origin&&{origin:t.origin},...book.study?.factor&&{reading:explanation(t,law)},...law&&{effect:law.effect,retained:law.kept,
+     observations:law.n,reactivations:law.replays}};
+ });
+}
+
 function select(g,book,left,avoid){
  const problem=quantityModel(g,book);
  const plans=[];
@@ -118,11 +126,7 @@ function select(g,book,left,avoid){
  const i=plan?plan.choice[0].i:experiment&&!book.experiments.observeOnly?experiment.preferred:ideas[0].i;
  const command={d:g.directions[i]};
  const projection=plan?.predictions[0].values;
- const used=g.stock.concat(g.choices[0][i]).map(t=>{
-   const law=book.law(t),rival=extrapolation(book,t,law),exchange=book.study?.exchange(t);
-   return {roles:t.roles,form:t.form,...exchange&&{exchange},...rival&&{unidentified:rival.unresolved},...t.origin&&{origin:t.origin},...book.study?.factor&&{reading:explanation(t,law)},...law&&{effect:law.effect,retained:law.kept,
-     observations:law.n,reactivations:law.replays}};
- });
+ const used=signsForChoice(g,i,book);
  const proof={used,...questions&&{questions,active:g.stock.length,selection:i},law:'viability',phase:plan?'projection':'contrast',values:g.values,limits:g.limits,
    recurring:problem?.state.rate,remaining:count,novelty:novelty[i],viable:plans.map(p=>g.directions[p.choice[0].i]),
    ...opening&&{opening},...experiment&&{experiment},projection,winning:!!plan,forecast:plan?.predictions.map(t=>t.values),nodes:plan?.nodes,reductions:plan?.reductions};

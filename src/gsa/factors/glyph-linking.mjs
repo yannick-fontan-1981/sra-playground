@@ -2,6 +2,8 @@
 // measured effects. Keep the directly visible roles separate until all
 // competing correspondences have been tested on the same observations.
 import {Associations} from './glyph-addresses.mjs';
+import {ContextReadings} from './glyph-contexts.mjs';
+import {continued as reconsider} from './glyph-revision.mjs';
 import {compatible,retained} from './glyph-dynamics.mjs';
 import {expression} from './glyph-effects.mjs';
 import {GlyphFamilies} from './glyph-families.mjs';
@@ -202,6 +204,7 @@ export class LinkedReserves extends Reserves{
   boundary(){
     super.boundary();
     this.raw=undefined;
+    this.epochs?.boundary();
     this.tried=new Map();
   }
   setup(g){
@@ -213,6 +216,7 @@ export class LinkedReserves extends Reserves{
       this.failedUnits?.clear();
     }
     this.atlas=new Associations(labels(g),targets(g));
+    if(this.calibration.revise)this.epochs=new ContextReadings(labels(g),targets(g));
     this.archive=[];
     this.units=undefined;
     this.forms=new Set();
@@ -232,9 +236,17 @@ export class LinkedReserves extends Reserves{
     this.raw=g;
     if(!this.atlas?.accepts(labels(g),targets(g)))this.setup(g);
     const links=this.atlas.binding();
-    if(links){
+    if(links&&!this.epochs?.active){
       const plan=super.propose(s,menu,left,bind(g,links));
       g.avoid=this.active.avoid;
+      if(!plan?.projection&&this.epochs&&!this.calibration.noRevisionProbe){
+        const rival=this.epochs.question();
+        const alternative=rival&&reconsider(rival,this.calibration,this.units,bind,g,left,g.avoid);
+        if(alternative?.proof.correspondence.proposals[0].plans){
+          alternative.proof.correspondence.provisional=true;
+          return alternative;
+        }
+      }
       if(plan)plan.proof.correspondence={links};
       return plan;
     }
@@ -242,6 +254,7 @@ export class LinkedReserves extends Reserves{
     if(!this.tried.has(key))this.tried.set(key,new Set());
     g.avoid=this.tried.get(key);
     this.active=g;
+    if(this.epochs?.active)return reconsider(this.epochs,this.calibration,this.units,bind,g,left,g.avoid);
     if(!this.moment&&!this.calibration.forceInquiry){
       // Before any measurement, reuse the morphological comparison
       // for a first experiment. A color match has no evidential weight.
@@ -286,6 +299,20 @@ export class LinkedReserves extends Reserves{
       if(rows.length)this.units=rule;
     }
     let binding;
+    // Isolated pulses already provide a direct test. For accumulated
+    // variations, compare assignments over stable contexts instead.
+    if(this.epochs&&(this.epochs.active||!rows.some(t=>t.source.index!=null))){
+      const result=this.epochs.consider(rows,{turn,g,i,next});
+      if(this.epochs.active){
+        g.avoid.add(i);
+        this.active=undefined;
+        const continued=next?.choices.length===g.choices.length-1;
+        const matched=test?.projection&&continued?id(test.projection)===id(next.values):undefined;
+        return {binding:result&&{...result,observations:describe(rows)},complete:!!rows.length,
+          continues:continued,matched,learned:0,analysis:{paired:continued,equations:rows.length,
+            isolated:[],contrasts:[]}};
+      }
+    }
     if(!current){
       g.avoid.add(i);
       const parsed=this.units?separate(g,this.units):g;

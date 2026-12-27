@@ -39,7 +39,7 @@ export function assay(a,setup,flags={},budget=116,make=options=>new Reserves(opt
     const row=a.rows[index],credit=a.states[row.after].completed>a.states[at].completed;
     const {s:next}=observe(row.after);
     const g=flags.stableOnly?undefined:parse(a.states[at]);
-    const film=g&&row.film.map(p=>view.pixels(decode(p,a.states[at].width),g));
+    const film=g&&row.film.map(p=>view.pixels(decode(p,a.states[at].width),g,a.visible.get(at)));
     const frozen=digest(plan.proof);
     const update=agent.observe(s,next,plan.command,credit,plan,film);
     assert.equal(digest(plan.proof),frozen);
@@ -49,7 +49,8 @@ export function assay(a,setup,flags={},budget=116,make=options=>new Reserves(opt
     const fact=update?.binding;
     if(fact?.links){
       const m=new Map(fact.links);
-      fact.correct=setup.labels.every((k,j)=>m.get(k)===setup.actual[j]);
+      const expected=view.answer?.(a.visible.get(at))??setup;
+      fact.correct=expected.labels.every((k,j)=>m.get(k)===expected.actual[j]);
     }
     history.push({index,hash,action:plan.command.d,credit,forecast:projection,actual,
       correct,binding:fact,hypothesis:plan.proof.correspondence,phase:plan.proof.phase});

@@ -7896,3 +7896,20 @@ Reproduire avec `node scripts/unified/glyph-bindings.mjs --check palette` et `--
 Sur les [138 ouvertures](evidence/U180p-results.json.gz), 54 victoires, 406 niveaux, 15 791 gestes, dont 32 annulations et cinq reprises. Le calcul cumulé sur le processeur est de 3 225 secondes pour la version complète. Les 137 autres trajectoires sont identiques au [témoin](evidence/U180p-control.json.gz) et à U179p. Le seul gain est GRIL de 0 à 6 en 61 gestes. Les [dix vues](evidence/U180p-robustness.csv) conservent les 540 victoires et les 3 640 niveaux associés en 102 816 gestes.
 
 Le [retrait croisé](evidence/U180p-results.json.gz) des inférences transmises et des autres connaissances donne respectivement 38, 42, 47 et 54 victoires pour 297, 325, 361 et 406 niveaux. L’interaction agrégée est de +3 jeux et +17 niveaux. GRIL garde ses six niveaux dans les quatre cas. C’est un gain du mécanisme local. Les [39 réussites extérieures](evidence/U180p-depth.csv) incluent toujours dix gains dépendant du transfert par rapport à U134t. Les dix changements de vue testent des réexpressions des jeux gagnés. Ils ne représentent pas 540 nouveaux univers.
+
+## U192a · Un même signe peut changer de cible
+
+Une association établie au tour précédent est une hypothèse de continuité. Le [lecteur](../../src/gsa/factors/glyph-contexts.mjs) commence par rechercher un dictionnaire constant. Après une contradiction, il conserve les histoires comportant le moins de réaffectations aux frontières d’écrans observées. Chacune doit expliquer toutes les mesures passées avec les mêmes lois de variation. Les lectures courantes équivalentes ont le même poids, même si plus de passés aboutissent à l’une d’elles. Une énumération incomplète ne tranche pas. Si le modèle n’offre plus de plan, une [expérience](../../src/gsa/factors/glyph-revision.mjs) peut comparer une lecture concurrente avant toute contradiction. L’absence de plan ne réfute rien à elle seule.
+
+**Épreuve du composant sur REGN.** Le [banc](../../scripts/unified/glyph-shifts.mjs) remplace les pigments des signes à des changements d’écran, jamais les quantités, les commandes ou leurs effets. Le calendrier de substitution reste extérieur au lecteur. Les [images stables](evidence/U192a-stable.json.gz) isolent le cas où les contributions ne sont pas visibles séparément.
+
+| Modifications du dictionnaire | Dictionnaire constant | Révision après contradiction | Révision et expérience devant une impasse | Prévisions exactes du dernier bras |
+|---|---:|---:|---:|---:|
+| Aucune | 1/1 | 1/1 | 1/1 | 22/22 |
+| Une | 2/25 | 23/25 | 25/25 | 519/534 |
+| Deux | 0/20 | 20/20 | 20/20 | 404/424 |
+| À chaque frontière | 0/10 | 6/10 | 10/10 | 152/182 |
+
+Les 55 variantes modifiées passent ainsi de 161 à 330 niveaux. Les six expériences supplémentaires du dernier bras portent les victoires de 49 à 55. Les 167 nouveaux dictionnaires annoncés dans ces variantes coïncident avec les substitutions effectivement utilisées. Cela n’implique pas une anticipation parfaite des changements. Une ancienne correspondance est encore retenue après une mesure non discriminante dans quatre essais et 65 prévisions numériques sont fausses. La version recevant les [images intermédiaires](evidence/U192a-movie.json.gz) termine les 25 changements simples en 675 gestes avec 598 prévisions justes sur 615. Cette dernière condition était déjà résolue par U191a.
+
+Ces variantes mesurent la révision du lecteur sur un univers connu, séparément du pilote complet. Pour reproduire, exécuter `node scripts/unified/glyph-shifts.mjs --check stable` et `--check movie`. La campagne U191a antérieure a également passé 1 550 tests et la vérification des types.
