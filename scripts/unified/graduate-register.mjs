@@ -61,6 +61,11 @@ export function loadRegister(){
  matchSet(entries,entries.map(e=>e.code));
  return entries;
 }
+// pending() tracks the historical single-anchor dossiers only.
+// File presence is triage. The HID ledger validates the ordered entries.
+export function missingJournals(entries) {
+ return entries.filter(t=>!existsSync('docs/unified/distillation/hid/'+t.code+'.jsonl')).map(t=>t.code);
+}
 export function pending(entries){
  return entries.filter(t=>!existsSync(prefix+t.code+'.json')).map(t=>t.code);
 }
@@ -81,7 +86,7 @@ export function register(out,panel,batches,at=new Date().toISOString()){
    const {entries}=next;
    save(rosterFile,{teachers,entries,proof:digest([teachers,entries])});
  }
- return {added:next.added,registered:next.entries.length,awaitingReview:pending(next.entries)};
+ return {added:next.added,registered:next.entries.length,awaitingReview:pending(next.entries),awaitingHIDJournal:missingJournals(next.entries)};
 }
 export function verifiedSources(entries=loadRegister()){
  const records=new Map();
@@ -111,6 +116,6 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
    console.log(result);
  }else{
    const entries=loadRegister(),records=verifiedSources(entries);
-   console.log({registered:records.length,awaitingReview:pending(entries)});
+   console.log({registered:records.length,awaitingReview:pending(entries),awaitingHIDJournal:missingJournals(entries)});
  }
 }
