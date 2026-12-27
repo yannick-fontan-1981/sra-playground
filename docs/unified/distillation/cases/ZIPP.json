@@ -1,0 +1,193 @@
+{
+  "code": "ZIPP",
+  "view": "Une ligne part d’une cellule marquée et sa tête se déplace sur une grille avec des cloisons. La couverture et la seconde extrémité semblent liées. Des segments relient les cases visitées dans un ordre visible.",
+  "hidden": "Je distingue le graphe de circulation, le chemin écrit et le sous-graphe encore disponible. L’arrivée doit rester accessible après les autres visites. Si un retour sur un ancien rang supprime le suffixe, deux histoires de même tête et même couverture peuvent répondre différemment à cette commande.",
+  "plan": "Projeter chaque prolongement puis vérifier la connexité résiduelle, les degrés des cases qui resteront internes, la possibilité d’atteindre l’arrivée en dernier et les cycles forcés. Si l’on a déjà suivi une branche stérile, annuler jusqu’au dernier embranchement utile.",
+  "transfer": "Un robot de pose de câble doit visiter tout un plan avant de fermer le raccord terminal. Défaire la pose jusqu’à un repère est une opération sur l’historique qui peut rester accessible même si une translation vers ce point est bloquée.",
+  "limit": "L’équivalence entre deux états pour de nouvelles extensions peut disparaître quand le menu autorise l’effacement. La présence d’un chemin légal ne montre pas que chaque branche prolongeable conduit au but.",
+  "reviews": [
+    {
+      "passages": "131-153,198-225,407-417",
+      "levels": [
+        1
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C05",
+        "C13",
+        "C17",
+        "C24"
+      ],
+      "evidence": "Au-dessus de la tête se trouve un ancien point du tracé derrière un mur. Un clic peut viser ce rang alors qu’un déplacement vertical tente de franchir le mur.",
+      "proposal": "La direction vérifie d’abord le passage matériel. Un pointage sur l’histoire peut opérer directement sur la suite ordonnée.",
+      "rival": "Deux commandes désignant la même case voisine auraient le même effet.",
+      "test": "À préfixe fixé, insérer alternativement la direction ou un clic vers la même cellule déjà visitée.",
+      "status": "retain",
+      "assessment": "Le mur sépare les deux canaux. Leur rôle peut être équivalent pour un prolongement neuf et diverger lors d’une reprise.",
+      "principle": "Comparer la cible physique et la cible dans l’historique lorsqu’un même endroit accepte plusieurs modes de désignation."
+    },
+    {
+      "passages": "153-185,226-315,399-406",
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C10",
+        "C17",
+        "C20",
+        "C21"
+      ],
+      "evidence": "Les segments tracés distinguent des chemins de même couverture. Un effacement d’un pas ou un retour à une occurrence antérieure rendent des portions de l’espace de nouveau disponibles.",
+      "proposal": "Conserver l’ordre complet lorsque la suite peut inclure une rétraction. Pour une extension stricte tester une représentation réduite.",
+      "rival": "Une tête et un masque de cellules déjà visitées suffiraient à toutes les décisions.",
+      "test": "Défaire un pas puis le refaire. Dans un autre préfixe, pointer une ancienne position sans reconstruire son suffixe.",
+      "status": "retain",
+      "assessment": "Les observations réduites peuvent suffire à écarter un prolongement. Calculer les effets d’effacement exige de connaître la portion retirée.",
+      "principle": "Adapter l’équivalence de deux états aux interventions envisagées et conserver les informations requises pour leur réversibilité."
+    },
+    {
+      "passages": "153-178,316-398",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C06",
+        "C14",
+        "C26"
+      ],
+      "evidence": "Un début admis peut augmenter la couverture puis isoler un sous-ensemble des cellules encore à visiter. Une autre direction ne présente pas ce déficit de continuation.",
+      "proposal": "Le gain de couverture n’est intéressant que si le sous-graphe restant peut encore relier chaque région à la sortie sans répétition.",
+      "rival": "Toute commande qui gagne une cellule rapproche nécessairement de l’acceptation.",
+      "test": "Essayer un détour initial, puis comparer un enchaînement direct et le même après rétraction explicite.",
+      "status": "narrow",
+      "assessment": "Une suite modifiée qui échoue ne démontre pas l’impasse à elle seule. La justification globale de l’impasse vient de la preuve de continuation donnée dans le dossier.",
+      "principle": "Avant une occupation difficile à défaire, contrôler les degrés et les accès des éléments que le plan laisse derrière lui."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          5,
+          0,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La cloison empêche la direction de modifier le chemin, la fin devrait rester valide."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          5,
+          0,
+          [
+            32,
+            12
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Le même point ancien choisi par clic doit supprimer trois visites du chemin témoin."
+    },
+    {
+      "review": 2,
+      "level": 2,
+      "edits": [
+        [
+          2,
+          0,
+          5,
+          [
+            14,
+            34
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Retirer le premier pas puis le restituer garde la suite accessible."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          5,
+          0,
+          [
+            26,
+            10
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Le retour au premier rang prive le trajet de plusieurs cellules non reprises."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            26,
+            34
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Un clic sur la tête ne doit pas compter comme un retrait."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          22,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le saut d’un rang prive la continuation de la couverture complète."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Une descente autorisée met la tête hors de l’embranchement de départ avant la suite."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          0,
+          2,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Rétracter le départ stérile doit restituer une branche gagnante et toutes ses possibilités."
+    }
+  ],
+  "trialInference": "Les huit variantes confirment les résultats attendus. Au premier niveau, à préfixe identique, la commande vers la case derrière le mur laisse la suite réussir alors que cliquer cette case la fait échouer. Au dernier, le départ vers le bas empêche la suite prévue. Une rétraction d’un pas suffit à la rétablir. L’essai fournit une vérification de récupération au-delà du gain de couverture immédiat."
+}

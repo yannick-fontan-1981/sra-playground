@@ -1,0 +1,231 @@
+{
+  "code": "SELE",
+  "view": "Plusieurs sphères sont liées par des fils à de petits disques dont la phase varie. La source et le récepteur terminal sont distincts. Il faut tester si le fil commande la sphère ou conduit le signal.",
+  "hidden": "Je sépare le graphe de commande, les réglages angulaires et la chaîne de premiers impacts. Une sphère atteinte pourrait émettre dans sa direction propre. Un même objet peut donc être récepteur puis fournisseur d’une autre étape.",
+  "plan": "Relever les appariements par sélection et les angles par incréments. Calculer quels disques sont rencontrés en premier par chaque direction. Rechercher depuis la cible une chaîne réalisable depuis la source puis préparer les orientations et vérifier la chaîne complète par un tir.",
+  "transfer": "Dans un réseau d’antennes, un technicien peut régler un relais distant avant que son émetteur amont soit opérationnel. L’ordre des travaux diffère de l’ordre de propagation du signal.",
+  "limit": "La cible peut admettre plusieurs angles voisins du fait de sa taille. Un tir manqué peut remettre tous les réglages à zéro. Vérifier le premier impact et les cadrans avant toute reprise.",
+  "reviews": [
+    {
+      "passages": "57-75,99-149,176-191,294-356",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C11",
+        "C20",
+        "C24"
+      ],
+      "evidence": "Un fil relie le disque sélectionné à une sphère dont la phase varie. Deux disques demandent des sens de correction opposés.",
+      "proposal": "Les rotations agissent sur la sphère liée au sélecteur courant et la commande de lancement agit sur la source.",
+      "rival": "Les contrôleurs seraient des relais traversés dans l’ordre de leurs positions au bas de l’image.",
+      "test": "Inverser les blocs complets de réglage tout en conservant les rotations du contrôleur auquel ils appartiennent.",
+      "status": "retain",
+      "assessment": "L’identité de la liaison peut être mesurée sans alimenter les relais. Une permutation des blocs n’implique pas la permutation des impacts.",
+      "principle": "Distinguer qui règle un élément de qui le sollicite dans la réalisation de l’objectif."
+    },
+    {
+      "passages": "192-233,357-433",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C05",
+        "C16",
+        "C22",
+        "C23"
+      ],
+      "evidence": "Des rayons obliques atteignent des disques dont le centre ne se trouve pas exactement sur la direction sélectionnée. Le segment suivant part dans une nouvelle direction.",
+      "proposal": "Comparer les premiers contacts sur les surfaces. Le relais peut imposer une direction absolue indépendante de la direction incidente.",
+      "rival": "Il faudrait viser le centre exact ou appliquer à chaque impact une réflexion spéculaire.",
+      "test": "Supprimer un incrément proche d’une limite angulaire et produire un trajet après une paire d’incréments inverses.",
+      "status": "narrow",
+      "assessment": "Un changement de crédit borne la tolérance pour cette suite. Une prédiction complète doit distinguer interception, ordre des surfaces et réémission.",
+      "principle": "Calculer le premier événement physique observable avant de propager les effets suivants."
+    },
+    {
+      "passages": "219-257,434-511",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C07",
+        "C17",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Les contrôleurs de gauche et de droite peuvent servir des maillons dans un ordre spatial différent. Un tir lancé trop tôt peut restaurer les orientations.",
+      "proposal": "Les réglages sur des contrôleurs indépendants peuvent être intervertis avant le signal. Le lancement constitue une frontière.",
+      "rival": "Une préparation distante resterait sans effet tant que son fournisseur précédent n’a pas été activé.",
+      "test": "Préparer d’abord les derniers contrôleurs et comparer une tentative avec un lancement partiel au milieu des réglages.",
+      "status": "retain",
+      "assessment": "La transmission impose une chaîne lors du tir mais aucun besoin de l’alimenter à chaque réglage. Les remises à zéro après échec doivent être contrôlées.",
+      "principle": "Séparer une dépendance de mise en service d’une contrainte d’ordre sur les préparations."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans la rotation du premier relais le lancement ne doit pas atteindre la cible."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          6,
+          [
+            43,
+            52
+          ],
+          3,
+          3,
+          [
+            21,
+            52
+          ],
+          4,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Les deux paquets conservent leurs destinataires et leurs angles en ordre inverse."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          2,
+          0,
+          3,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Deux incréments inverses avant le réglage doivent rendre le même angle."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          10,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La dernière sphère manquerait son deuxième incrément avant le tir."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          12,
+          [
+            8,
+            52
+          ],
+          3,
+          3,
+          3,
+          [
+            32,
+            52
+          ],
+          4,
+          4,
+          4,
+          [
+            56,
+            52
+          ],
+          3,
+          3,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Préparer la sortie avant les relais antérieurs conserve l’activation finale."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          5,
+          0,
+          5
+        ]
+      ],
+      "predict": false,
+      "why": "Le lancement après la seule première préparation devrait restaurer ce réglage avant les autres."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          20,
+          [
+            8,
+            52
+          ],
+          4,
+          4,
+          4,
+          [
+            44,
+            52
+          ],
+          3,
+          3,
+          3,
+          [
+            56,
+            52
+          ],
+          3,
+          3,
+          3,
+          [
+            32,
+            52
+          ],
+          4,
+          4,
+          4,
+          [
+            20,
+            52
+          ],
+          3,
+          3,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Les cinq réglages opérés dans l’ordre inverse doivent réaliser la même chaîne de propagation."
+    }
+  ],
+  "trialInference": "Sept essais sur sept concordent. Renverser les cinq blocs de préparation réussit au dernier niveau. Insérer un lancement dès la fin du premier bloc empêche ensuite la même suite d’aboutir. Les activités séparées avant lancement peuvent donc être ordonnées librement dans ces témoins. L’inversion complète des réglages ne signifie pas que le signal traverse la chaîne dans l’autre sens."
+}

@@ -1,0 +1,208 @@
+{
+  "code": "THER",
+  "view": "Des suites coudées relient un bulbe à des cellules adjacentes. Les deux marges semblent compter les cellules remplies sur des axes perpendiculaires. Des indications de dépassement peuvent apparaître sans dire où se trouve l’erreur.",
+  "hidden": "J’assigne à chaque chaîne un propriétaire, un ordre depuis le bulbe et une longueur entière de préfixe rempli. Pour chaque longueur, un vecteur de contributions aux lignes et colonnes est calculable. Le remplissage d’une cellule implique tous ses prédécesseurs.",
+  "plan": "Enlever les longueurs qui dépassent un total ou ne peuvent combler un déficit même avec les autres chaînes. Chercher une affectation entière satisfaisant les deux axes, puis choisir la cellule qui réalise directement la longueur demandée depuis l’état actuel.",
+  "transfer": "Dans un système de distribution séquentiel, chaque ouverture alimente un préfixe de foyers. Un décompte par secteur et un autre par type de foyer contraignent les mêmes longueurs, y compris les départs à laisser fermés.",
+  "limit": "Une indication sans dépassement n’établit pas que toutes les sommes sont atteintes. Une manière de calculer les longueurs ne donne pas le support de clic sans la correspondance entre cellules et tube.",
+  "reviews": [
+    {
+      "passages": "81-125,155-173,191-234",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C01",
+        "C05",
+        "C11",
+        "C24"
+      ],
+      "evidence": "Une action peut modifier plusieurs cases du même tube en restant localisée à un seul point. Après un coude, deux cellules voisines à l’écran ne sont pas forcément consécutives.",
+      "proposal": "Donner à chaque cellule son rang dans une chaîne et prévoir la frontière de remplissage à partir de ce rang et de la longueur actuelle.",
+      "rival": "Un clic basculerait toujours une cellule indépendante de ses voisines.",
+      "test": "Cliquer à nouveau un rang déjà rempli et vérifier sur une autre chaîne que les changements d’ordre conservent la solution.",
+      "status": "retain",
+      "assessment": "Une bascule sur un rang vide inclut ce rang. Un clic sur un rang rempli le retire ainsi que sa suite.",
+      "principle": "Rechercher une relation d’ordre quand la modification d’un emplacement ajoute ou retire tout un segment."
+    },
+    {
+      "passages": "126-154,235-289",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "joint",
+      "coherences": [
+        "C04",
+        "C07",
+        "C14",
+        "C18"
+      ],
+      "evidence": "Deux axes de nombres contraignent ensemble chaque tube. Une chaîne visible peut rester entièrement vide dans l’affectation retenue.",
+      "proposal": "Résoudre les deux familles de sommes sur les mêmes variables de longueur en incluant zéro dans chaque domaine.",
+      "rival": "Chaque élément devrait recevoir au moins une goutte ou les deux marges seraient indépendantes.",
+      "test": "Supprimer une contribution et modifier l’ordre des quatre réglages positifs dans la scène qui laisse un tube vide.",
+      "status": "retain",
+      "assessment": "Les sommes sont couplées par les mêmes cellules. Il faut établir lesquelles contribuent avant de propager une égalité.",
+      "principle": "Partager une seule variable entre toutes les mesures qui dépendent du même réglage et autoriser l’absence d’activation."
+    },
+    {
+      "passages": "290-353,381-406",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "residual",
+      "coherences": [
+        "C10",
+        "C13",
+        "C17",
+        "C20"
+      ],
+      "evidence": "Un affichage sans surremplissage peut encore signaler des déficits. Une première correction sur un tube ne verrouille pas définitivement son contenu.",
+      "proposal": "Un état en dessous et un état au-dessus de la cible demandent des points de correction différents. Les affectations de tubes distincts doivent commuter.",
+      "rival": "Toute erreur obligerait à réinitialiser le niveau et à refaire la suite complète.",
+      "test": "Répéter un réglage puis le rétablir et comparer à l’exécution en ordre inverse des réglages d’autres propriétaires.",
+      "status": "narrow",
+      "assessment": "Ces essais mettent à l’épreuve une réparation locale. Ils ne permettent pas de conclure qu’un double clic sur un rang quelconque rétablit toujours la longueur antérieure.",
+      "principle": "Calculer l’édition corrective dans l’état courant et réserver la reprise globale aux conflits qu’elle ne peut plus résoudre."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            21,
+            49
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Le premier bulbe sera retiré et le déficit de sa colonne persistera."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            49,
+            49
+          ],
+          [
+            35,
+            49
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les deux premiers réglages visent des propriétaires distincts même avec le coude."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La suppression du troisième réglage laissera un déficit au moins sur une des marges."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          4,
+          [
+            50,
+            39
+          ],
+          [
+            20,
+            39
+          ],
+          [
+            50,
+            19
+          ],
+          [
+            30,
+            29
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Intervertir les réglages positifs du quatrième niveau doit laisser le tube vide intact."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            19,
+            26
+          ],
+          [
+            19,
+            26
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Après une troncature on devrait pouvoir rétablir directement la même longueur finale."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          6,
+          [
+            35,
+            50
+          ],
+          [
+            27,
+            42
+          ],
+          [
+            19,
+            42
+          ],
+          [
+            51,
+            42
+          ],
+          [
+            51,
+            26
+          ],
+          [
+            27,
+            26
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "La contribution de chaque tube reste la même si ses voisins ont déjà été réglés."
+    }
+  ],
+  "trialInference": "Les six variantes concordent. Les deux axes tolèrent l’inversion des réglages qui appartiennent à des tubes distincts, y compris lorsqu’un autre tube doit rester vide. La double reprise d’un rang tout juste sélectionné répare la troncature. Un clic de trop sur le premier bulbe laisse en revanche la suite en défaut. Il faut conserver la longueur avant l’édition."
+}

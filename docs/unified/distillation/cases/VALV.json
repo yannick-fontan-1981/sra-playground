@@ -1,0 +1,168 @@
+{
+  "code": "VALV",
+  "view": "Des conduits orientés relient une réserve, des organes intermédiaires et des récipients gradués. Un motif de grille peut signaler une perte. Le même clic de pompage peut modifier plusieurs niveaux de remplissage.",
+  "hidden": "Je distingue traversabilité, contenu disponible, seuil de transmission, stockage temporaire et capacité finale encore libre. Un relais chargé peut conserver sa charge. Une tour peut au contraire remettre la totalité de sa charge en circulation lors de sa libération.",
+  "plan": "Partir des déficits et de la matière totale disponible. Réserver les quantités immobilisées, couper les pertes possibles et ouvrir assez de capacité avant de franchir le prochain seuil. Simuler séparément une impulsion directe et la redistribution complète d’un lot.",
+  "transfer": "Un réseau logistique peut facturer un stock de sécurité par entrepôt mais réemployer une livraison temporairement regroupée avant son expédition. Additionner tous les volumes successifs surestime le besoin initial.",
+  "limit": "La saturation ne provoque pas le même traitement avec tous les distributeurs. La récupération inverse ne rejoue pas une livraison antérieure. Isoler quelle réserve a changé avant de reprendre ou de relancer.",
+  "reviews": [
+    {
+      "passages": "73-114,120-133,149-195",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C05",
+        "C07",
+        "C22",
+        "C24"
+      ],
+      "evidence": "La première étape remplit un relais avant d’obtenir une livraison en aval. Une première cible pleine doit parfois être isolée pour conserver la réserve disponible.",
+      "proposal": "Un réservoir intermédiaire consomme des unités jusqu’à un seuil puis cesse d’être un puits terminal. L’impulsion est partagée entre les destinataires du moment.",
+      "rival": "Une impulsion traverserait immédiatement tout chemin ouvert et ignorerait toujours les cibles saturées.",
+      "test": "Retirer une impulsion initiale et laisser ouverte une demande déjà satisfaite lors de la seconde distribution.",
+      "status": "retain",
+      "assessment": "La traversabilité est un état acquis. L’ordre des vannes détermine aussi les pertes possibles de la source.",
+      "principle": "Découvrir quand un destinataire change de rôle et réévaluer tout le réseau dès le passage de son seuil."
+    },
+    {
+      "passages": "96-120,196-240",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C07",
+        "C11",
+        "C18",
+        "C23"
+      ],
+      "evidence": "Une tour attend sa pleine charge et libère un lot. Une scène dispose déjà de réserves sans nouvelle matière à pomper.",
+      "proposal": "La décharge collective peut réaffecter chaque unité aux places libres, contrairement à la distribution directe.",
+      "rival": "Un geste qui protège une cible pleine lors d’un pompage serait toujours nécessaire lors d’une vidange.",
+      "test": "Retirer une arrivée du lot puis retirer la fermeture protectrice lors de deux libérations successives.",
+      "status": "narrow",
+      "assessment": "La marge appartient au processus de distribution. Deux transferts qui utilisent les mêmes tuyaux peuvent demander des précautions différentes.",
+      "principle": "Vérifier si la liste des bénéficiaires est figée au départ ou recalculée après chaque unité distribuée."
+    },
+    {
+      "passages": "120-143,241-288,334-350",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C04",
+        "C07",
+        "C18",
+        "C28"
+      ],
+      "evidence": "Le réseau peut proposer une issue de perte au moment exact de la vidange. Au dernier niveau une partie de la réserve demeure dans le relais, le reste passe par une tour puis aux destinations.",
+      "proposal": "Distinguer les quantités simultanément immobilisées et celles qui sont réutilisées dans un lot. Fermer le drain avant toute décharge qui pourrait l’alimenter.",
+      "rival": "Il faudrait allouer trois fois la matière au relais, à la tour et aux récepteurs finaux ou traiter les vannes après l’arrivée.",
+      "test": "Supprimer la fermeture du drain et permuter les réglages qui ont tous lieu avant la première impulsion.",
+      "status": "retain",
+      "assessment": "Une ouverture en amont peut servir de déclencheur. Une permutation de préparations n’est sûre que si aucune ne déclenche une redistribution irréversible.",
+      "principle": "Construire un bilan daté des stocks disponibles, immobilisés et perdus avant de conclure à une pénurie."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une impulsion manquante laisse le relais ou une cible sous son seuil."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          6,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une part du stock risque de repartir vers le premier récepteur déjà plein."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          8,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le sixième apport est nécessaire au départ du lot, pas seulement à une dernière goutte."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La tour devrait sauter le récepteur déjà plein et livrer intégralement les autres même si sa voie reste ouverte."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Laisser l’évacuation disponible au départ du lot supprime une part indispensable du stock."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          2,
+          2,
+          [
+            33,
+            13
+          ],
+          [
+            58,
+            43
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "L’ouverture de la demande et l’isolement du drain précèdent tous deux le pompage. Leur ordre devrait rester libre."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sept places libres ne devraient pas suffire pour la distribution complète du lot de neuf."
+    }
+  ],
+  "trialInference": "Sept variantes confirment la distinction. Omettre la fermeture protectrice du récipient déjà plein bloque le deuxième niveau après pompage direct, et le quatrième réussit sans la fermeture analogue lors de la vidange. Les deux derniers niveaux perdent le crédit si la voie de perte reste ouverte ou si les places libres sont insuffisantes. Les trois réglages du sixième tolèrent en revanche la permutation testée avant chargement."
+}

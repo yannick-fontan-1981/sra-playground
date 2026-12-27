@@ -1,0 +1,325 @@
+{
+  "code": "PIPE",
+  "view": "Chaque tuile contient un trait terminé sur certaines faces et un point de source reste identifiable. La torsion d’une pièce peut changer la teinte de cellules éloignées qui ne semblent pas avoir pivoté.",
+  "hidden": "Je sépare forme locale, orientation, réciprocité des ports et alimentation par composante. Les sorties sans partenaire restent des fuites. Le nombre total de demi-arêtes est invariant sous rotation. Le rang de cycle dépend du réseau entier.",
+  "plan": "Énumérer les orientations distinctes des pièces, retirer celles qui débouchent sur un bord et propager les obligations réciproques. Vérifier la connectivité à la source, les sorties libres et les cycles. Réaliser les réglages en comptant les quarts de tour dans le sens réellement disponible.",
+  "transfer": "Dans un ensemble de raccords de distribution, un coude et un segment ont chacun deux ports mais ne répondent pas à la même demande de voisinage. L’état d’alimentation se déduit du branchement collectif.",
+  "limit": "Ces six inventaires contraignent déjà certaines conditions terminales. Les parcours seuls ne suffisent pas à prouver séparément l’exigence d’absence de boucle et d’alimentation totale dans un inventaire différent.",
+  "reviews": [
+    {
+      "passages": "71-104,120-147,161-178,194-329",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C04",
+        "C11",
+        "C20"
+      ],
+      "evidence": "Un clic change l’orientation d’une pièce et la désigne. Une rotation de la sélection peut répéter cet effet. Deux faces opposées ouvertes forment une liaison.",
+      "proposal": "Modéliser les sorties de chaque pièce dans sa propre orbite et les deux commandes comme des moyens distincts d’induire une même rotation.",
+      "rival": "La teinte d’un fragment commanderait directement son raccordement à la source.",
+      "test": "Changer l’ordre de deux rotations et remplacer le second clic sur une tuile par une rotation de sélection.",
+      "status": "retain",
+      "assessment": "Les pièces gardent leur forme sous rotation. Une sélection antérieure est nécessaire à l’équivalence du second geste.",
+      "principle": "Tester l’équivalence de canaux de commande en conservant explicitement le destinataire de l’action."
+    },
+    {
+      "passages": "140-161,330-537,878-900",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "joint",
+      "coherences": [
+        "C05",
+        "C07",
+        "C14",
+        "C22"
+      ],
+      "evidence": "Les positions de bord excluent des sorties. Des raccords valides peuvent appartenir à une autre composante que la source.",
+      "proposal": "Déduire l’alimentation par fermeture des arêtes réciproques et compter les cycles et demi-arêtes libres séparément.",
+      "rival": "Une grille sans défaut visible à proximité de la source serait déjà terminée.",
+      "test": "Retirer une rotation de bord et vérifier si l’inversion de l’ordre des réparations conserve le résultat collectif.",
+      "status": "narrow",
+      "assessment": "Dans les exemples donnés le nombre de demi-arêtes est le double du nombre de sommets diminué d’une unité. Les propriétés globales peuvent alors se recouvrir.",
+      "principle": "Vérifier si des critères concurrents sont distinguables avec les invariants de l’inventaire avant de les déclarer indépendants."
+    },
+    {
+      "passages": "538-557,676-698,859-878,901-918",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C07",
+        "C10",
+        "C21",
+        "C27"
+      ],
+      "evidence": "Plusieurs rotations nécessaires dans le témoin n’augmentent pas immédiatement la zone alimentée. La réalisation finale ne prescrit pas un unique ordre des réglages.",
+      "proposal": "Séparer l’affectation finale et son exécution. Un raccord temporaire utile pour observer une réponse peut disparaître avant la clôture.",
+      "rival": "Protéger systématiquement toutes les zones qui ont pris la couleur de la source.",
+      "test": "Inverser une suite entière et effectuer un tour complet d’une pièce avant de reprendre une autre suite.",
+      "status": "retain",
+      "assessment": "Le nombre d’orientations à corriger est indépendant du moment où le réseau devient alimenté. La préparation physique conserve un coût.",
+      "principle": "Évaluer les réglages locaux par les contraintes qu’ils rendent satisfaisables et mesurer séparément la propagation visible."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            48,
+            28
+          ],
+          [
+            16,
+            28
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les rotations de deux pièces distinctes doivent conserver leurs effets après permutation."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          2,
+          1,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Une rotation de la sélection doit viser la même tuile que le second clic identique."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          2,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une rotation de bord en moins laisse une face incompatible avec l’affectation complète."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          14,
+          [
+            50,
+            46
+          ],
+          [
+            50,
+            46
+          ],
+          [
+            38,
+            46
+          ],
+          [
+            38,
+            46
+          ],
+          [
+            50,
+            34
+          ],
+          [
+            38,
+            34
+          ],
+          [
+            38,
+            34
+          ],
+          [
+            14,
+            34
+          ],
+          [
+            50,
+            22
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            38,
+            10
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            14,
+            10
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les orientations finales doivent persister malgré une évolution très différente de la zone alimentée."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            22,
+            8
+          ],
+          [
+            22,
+            8
+          ],
+          [
+            22,
+            8
+          ],
+          [
+            22,
+            8
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Un tour complet ramène la pièce à son orientation avant les autres corrections."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          24,
+          [
+            42,
+            48
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            22,
+            48
+          ],
+          [
+            22,
+            48
+          ],
+          [
+            12,
+            48
+          ],
+          [
+            12,
+            48
+          ],
+          [
+            52,
+            38
+          ],
+          [
+            42,
+            38
+          ],
+          [
+            32,
+            38
+          ],
+          [
+            22,
+            38
+          ],
+          [
+            22,
+            38
+          ],
+          [
+            12,
+            38
+          ],
+          [
+            52,
+            28
+          ],
+          [
+            12,
+            28
+          ],
+          [
+            12,
+            28
+          ],
+          [
+            22,
+            18
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            52,
+            8
+          ],
+          [
+            52,
+            8
+          ],
+          [
+            42,
+            8
+          ],
+          [
+            32,
+            8
+          ],
+          [
+            22,
+            8
+          ],
+          [
+            22,
+            8
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les obligations des branches finales doivent pouvoir être exécutées avant celles de l’amont."
+    }
+  ],
+  "trialInference": "Les six variantes confirment les prévisions. Le canal de rotation de la sélection remplace un clic sur la même pièce. L’ordre intégralement inversé des quatorze et des vingt-quatre rotations réussit, tout comme un tour complet supplémentaire au cinquième. Enlever un quart de tour au bord échoue. Ces trajets ne séparent pas le test de connectivité des autres critères quand le nombre de ports les lie déjà."
+}

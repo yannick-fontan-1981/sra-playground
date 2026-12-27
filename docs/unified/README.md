@@ -7011,3 +7011,13 @@ Les [essais avec reprise de la recherche](evidence/U166g-transforms.json.gz) et 
 Les cinq parcours sans permutation des axes restent identiques. Les autres passent de 2/8 à 8/8. Pour trois présentations, le nombre de commandes passe de 186 à 411. Pour les deux autres, il passe de 184 à 409. L’effort supplémentaire inclut les six niveaux devenus accessibles. La mesure ne sépare pas à elle seule le coût du départage et celui de la poursuite. L’hypothèse d’un biais d’ordre a été établie sur ces mêmes variantes. Le contrôle causal ne constitue pas une réplication sur un groupe de jeux inconnus.
 
 Les mêmes dix présentations donnent 60/60 niveaux pour ONDE, 60/60 pour CATR et 10/60 pour GORI. La vérification des 36 autres succès extérieurs sur la même révision utilise un lot disjoint.
+
+### U167c — La même cible peut demander des commandes différentes
+
+Les contrôles de PIPE et THER conservent les résultats en inversant des réglages indépendants. Une action locale peut modifier l’alimentation du réseau entier ou plusieurs comptes à la fois. C’est aussi ce qui motive le rapprochement avec les vecteurs de contributions de U166. Dans SELE, les cinq groupes de réglage peuvent être exécutés à l’envers, tandis qu’un lancement prématuré fait perdre la suite. L’ordre des effets physiques diffère de l’ordre des commandes.
+
+Dans VALV, retirer la fermeture protectrice d’une cible pleine fait perdre la livraison directe du deuxième niveau. Au quatrième niveau, la distribution d’une tour réussit encore sans la fermeture analogue. Le principe de protection doit donc être conditionné au mode de distribution et à la façon dont les destinataires sont recalculés.
+
+REWI et DNOI séparent observation et pointage. Sur une image de REWI, deux points distants d’un pixel donnent des verdicts différents au bord gauche de l’occurrence. Sur ZIPP, une direction et un clic vers le même rang donnent des verdicts opposés derrière une cloison. Le domaine physique d’une commande peut différer de celui d’une modification de l’historique. Une branche stérile suivie d’une rétraction permet de reprendre la solution au sixième niveau.
+
+[DNOI](distillation/cases/DNOI.json) · [PIPE](distillation/cases/PIPE.json) · [REWI](distillation/cases/REWI.json) · [THER](distillation/cases/THER.json) · [VALV](distillation/cases/VALV.json) · [SELE](distillation/cases/SELE.json) · [ZIPP](distillation/cases/ZIPP.json). La vague ajoute 21 hypothèses examinées et 47 variantes natives, dont 47 résultats conformes à la prévision. Le [registre des essais](distillation/trials.json) atteint 76 dossiers sur 100, 390 variantes et 10 contradictions conservées.

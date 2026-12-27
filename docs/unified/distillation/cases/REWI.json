@@ -1,0 +1,170 @@
+{
+  "code": "REWI",
+  "view": "Une vignette isolée sert de référence. Le reste de l’écran réunit une grande image et une série d’index. La lecture défile puis l’affichage revient à une photo déjà vue. De très petits éléments changent entre des objets presque identiques.",
+  "hidden": "Je conserve une liste de fenêtres candidates avec index temporel et position spatiale. Les observations fugitives peuvent compléter cette liste sans modifier la photo courante. Un essai porte sur une zone dans une image active.",
+  "plan": "Délimiter la photo et exclure son propre exemple du domaine de recherche. Comparer les fenêtres sans lisser les détails. Localiser l’occurrence dans la séquence, y revenir par un canal de navigation et proposer un point intérieur en vérifiant le crédit.",
+  "transfer": "Pour localiser l’apparition d’un défaut sur un film industriel, plusieurs pièces peuvent se ressembler et seule une petite marque sur une seule vue identifier l’incident demandé.",
+  "limit": "La suite de navigation du professeur permet d’omettre une collecte d’images. Un agent qui ne sait pas encore où se trouve la bonne occurrence a besoin d’une autre preuve avant d’économiser la lecture.",
+  "reviews": [
+    {
+      "passages": "39-81,131-160,181-221,289-379",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C10",
+        "C12",
+        "C13",
+        "C17"
+      ],
+      "evidence": "Une lecture complète ramène à la même image stable. Des déplacements unitaires vers la gauche changent l’image active.",
+      "proposal": "La lecture est une expérience d’observation. La navigation réalise l’état à présenter pour validation.",
+      "rival": "Lancer la lecture déverrouillerait matériellement le droit de proposer une zone.",
+      "test": "Refaire la suite sans la lecture puis omettre un déplacement de navigation dans une autre scène.",
+      "status": "retain",
+      "assessment": "Le gain d’information est visible dans les images intermédiaires. Les retrouver dans la mémoire de l’inspecteur ne donne pas encore le bon état du support.",
+      "principle": "Distinguer l’effet informatif d’un parcours de l’effet qui installe l’état à valider."
+    },
+    {
+      "passages": "101-131,161-179,380-467",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C13",
+        "C20"
+      ],
+      "evidence": "Plusieurs objets ont la même silhouette. Leur entourage n’est pas identique. Le pointeur témoin tombe à l’intérieur d’une petite fenêtre.",
+      "proposal": "Le motif entier détermine une occurrence, puis plusieurs adresses de cette occurrence peuvent convenir.",
+      "rival": "Il faudrait viser le centre d’une entité suivie au fil de son déplacement.",
+      "test": "Essayer le bord annoncé de la fenêtre et un point extérieur situé sur la même image.",
+      "status": "narrow",
+      "assessment": "L’équivalence spatiale d’une zone de réponse ne s’étend pas à une autre photo. La ressemblance d’une silhouette fournit au mieux une liste de candidats.",
+      "principle": "Séparer l’identité d’une occurrence de la tolérance spatiale de l’action qui la désigne."
+    },
+    {
+      "passages": "113-137,198-241,468-546",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C12",
+        "C15",
+        "C19",
+        "C24"
+      ],
+      "evidence": "Au dernier niveau, plusieurs fenêtres vérifient la quasi-totalité des positions. Une marque grise suffit à départager deux occurrences sur une même photo.",
+      "proposal": "Garder les détails isolés comme hypothèses discriminantes et relier chaque fenêtre à son propre index.",
+      "rival": "Une recherche tolérante supprimant les pixels rares désignerait toujours la bonne occurrence.",
+      "test": "Conserver le point final et ajouter un déplacement temporel puis revenir à l’index avec les deux déplacements opposés.",
+      "status": "retain",
+      "assessment": "La réponse à un déplacement vérifie l’importance de l’index. Le rôle précis du pixel isolé vient de la comparaison décrite par le professeur et requiert une autre image pour être isolé expérimentalement.",
+      "principle": "Avant de supprimer une variation rare, mesurer son pouvoir de séparation sur les candidats qui demeurent."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La bonne navigation devrait suffire sans déclenchement préalable de la lecture."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le même point sur la photographie voisine ne désigne pas l’occurrence requise."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          4,
+          1,
+          [
+            6,
+            14
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Le côté gauche de la fenêtre est encore inclus dans la zone acceptée."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          4,
+          1,
+          [
+            5,
+            14
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Un pixel supplémentaire à gauche doit sortir du support accepté."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le parcours de sept crans est déjà fourni et conserve l’index sans consultation préalable."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          8,
+          0,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "La même adresse sur l’image suivante devrait être un leurre."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          6,
+          0,
+          4,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Le retour à l’image active rétablit le support d’acceptation avant la proposition."
+    }
+  ],
+  "trialInference": "Les sept modifications ont le résultat annoncé. Deux lectures intégrales sont supprimables lorsque les choix sont connus. Une image voisine échoue malgré le maintien du point. Au niveau 3, le bord gauche est accepté et son voisin extérieur est refusé. Cela localise une frontière pour un index, sans généraliser une taille d’objet."
+}
