@@ -1,0 +1,119 @@
+{
+  "code": "RECR",
+  "source": "921e2fb870e6daf5517556b6c72fb4e6bf0105d91d403e9c5c6632c37fa5a196",
+  "review": "retrospective",
+  "opening": "Les compartiments reliés contiennent deux groupes de petites marques. Un seul montre les deux groupes dès le départ. Une bande répète des paires de symboles de part et d’autre de chevrons et une autre offre un choix de marques. Les teintes diffèrent entre les côtés. De petites unités supplémentaires se tiennent en marge de plusieurs compartiments.",
+  "proposal": "Rechercher une correspondance répétée entre les deux alphabets. Lire les flèches comme une relation locale orientée. Chercher l’ordre des rencontres depuis le seul compartiment déjà occupé des deux côtés. Comparer une activation et une désignation sur le même état. Si une des files survit, voir quels signes persistent et à quel moment les emplacements libres deviennent utilisables.",
+  "rival": "La légende pourrait indiquer une conversion. La relation pourrait s’appliquer à l’envers, les deux unités disparaître à chaque rencontre, une égalité favoriser un camp ou le nombre total déterminer le vainqueur. Les ressources latérales pourraient être des réserves déjà utilisables ou de simples repères de progression.",
+  "world": "Conserver la relation orientée entre classes, les deux alphabets visibles qui les désignent, l’ordre des unités depuis la ligne de rencontre, le graphe des compartiments et les quotas de compléments. L’unité de tête victorieuse subsiste et peut agir plusieurs fois. En cas d’égalité les deux têtes sont retirées dans le modèle préféré. Un renfort vient après les survivants. Son utilisation peut être différée de plusieurs compartiments.",
+  "simulation": "Réduire les deux files jusqu’à épuisement de l’une. Exiger une survie avant tout approvisionnement, explorer les choix ordonnés autorisés, puis propager le suffixe survivant à la rencontre suivante. Mémoriser les échecs par étape et par file ordonnée. Écarter le plan qui n’a aucune continuation même s’il conserve davantage de ressources à court terme.",
+  "test": "À chaque préfixe, activer et essayer chaque désignation accessible. Pour chaque autre renfort possible, annoncer dès le choix l’évolution des deux files et le verdict, puis rejouer sans réoptimiser les décisions ultérieures. Comparer séparément la réaction immédiate, la survie à la prochaine rencontre et le verdict éventuel. Vérifier qu’une activation hors phase laisse la composition inchangée.",
+  "revision": "Les cinq lois concurrentes de réduction deviennent trois au premier essai, deux au premier échange du deuxième niveau, puis une au troisième niveau. L’inventaire a d’abord sous-estimé des marques en bord de cadre. Leur inclusion géométrique rétablit les prédictions. Le niveau cinq fournit un cas où quatre survivants ne garantissent aucune réussite avec la suite fixée.",
+  "principle": "Lier les représentations qui ont une fonction commune avant de comparer leurs effets. Une relation orientée peut être cyclique et son effet se répéter tant que son porteur survit. Pour évaluer une ressource ajoutée maintenant, rechercher son premier usage futur et les engagements irréversibles qu’elle impose au reste de la séquence.",
+  "transfer": "Un atelier peut consommer des lots ordonnés à deux vocabulaires. Un outil intact peut traiter plusieurs pièces avant d’être sacrifié. Comparer deux ordres contenant les mêmes unités. Si leur permutation modifie les résultats, conserver la file, sinon tester une représentation moins coûteuse par quantités. Rechercher un ordre partiel lorsque la légende ne spécifie pas toutes les paires.",
+  "limit": "Les 58 trajectoires alternatives changent un seul renfort puis gardent les décisions ultérieures fixes. Une défaite dans ces conditions ne prouve pas qu’un autre plan après ce choix serait impossible. L’analyse ne couvre ni toutes les compositions de plusieurs modifications, ni toutes les légendes. Le mécanisme est décisif sur le jeu, la mémoire inter-univers n’y apporte aucune victoire supplémentaire.",
+  "recovery": "Devant une survie inattendue, distinguer une erreur de lecture d’une contradiction avec la relation. Réexaminer le contenu des deux files, puis écarter les lois prédisant un autre résultat. Quand la réserve le permet, annuler un choix encore révocable ou reprendre depuis le début avec la loi corrigée. Ne pas sacrifier une tentative supplémentaire à un parcours déjà réfuté.",
+  "coherences": [
+    "C01",
+    "C04",
+    "C06",
+    "C07",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "referents",
+    "precedence-table",
+    "ordered-resources",
+    "ordered-exchange",
+    "inferences"
+  ],
+  "oracle": {
+    "file": "RECR/RECR_description_raisonnement.md",
+    "sha256": "42df6c76bacdf91e7b542a344b44779f633017f09b804c6da2a22e29e4ec41bb",
+    "lines": [
+      [
+        87,
+        132
+      ],
+      [
+        133,
+        164
+      ],
+      [
+        165,
+        183
+      ],
+      [
+        184,
+        223
+      ],
+      [
+        224,
+        348
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description propose deux alphabets pour une même classe, une priorité cyclique, la survie des têtes victorieuses et le coût différé d’un choix. Les chevrons et les paires sont lus dans la scène. Les rencontres et les quotas sont reconstruits à chaque ouverture. Le contrôle des continuations par intervention n’emploie ni le tableau des recrutements du professeur ni une arithmétique fixe sur trois classes."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 2,
+      "situation": "La première activation a laissé les deux unités initiales. Trois renforts de même coût sont apparemment possibles avant la dernière rencontre.",
+      "experiment": "Changer le renfort en gardant l’activation finale conduit deux fois à l’épuisement. Avec le type retenu une unité survit et le niveau est crédité.",
+      "implication": "La quantité est identique dans les trois branches. C’est la relation aux futures unités qui rend le renfort utile."
+    },
+    {
+      "level": 2,
+      "step": 2,
+      "situation": "À la première occasion de compléter une file de deux unités, un second renfort doit encore être désigné avant de pouvoir tester l’effet.",
+      "experiment": "En changeant la première désignation, une continuation se termine dès la prochaine activation tandis que l’autre va au bout. La seconde désignation a été maintenue.",
+      "implication": "Évaluer la combinaison de choix. Plusieurs ressources peuvent convenir au même engagement même si une autre, au même prix, rompt le plan."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Les deux unités en tête rencontrent deux exemplaires du même type adverse et une unité se tient en réserve.",
+      "experiment": "Après activation, seule la réserve demeure. La sélection hors phase ne reproduit pas cet effet. Une des deux lois encore plausibles devient incompatible avec l’observation.",
+      "implication": "L’égalité donne une expérience de séparation. Une explication des victoires sur les types différents ne suffit pas à déterminer le coût d’une rencontre entre égaux."
+    },
+    {
+      "level": 4,
+      "step": 2,
+      "situation": "La chaîne réclame plusieurs compléments. Trois unités sont encore disponibles après la première rencontre.",
+      "experiment": "Remplacer le premier renfort par chacun des deux autres laisse une seule unité après le prochain échange au lieu de deux. Les deux trajectoires modifiées mènent néanmoins au crédit.",
+      "implication": "Une marge immédiate plus faible peut rester suffisante. Garder les variantes viables pour réviser un plan si une rencontre ultérieure change."
+    },
+    {
+      "level": 5,
+      "step": 3,
+      "situation": "Deux choix successifs précèdent une confrontation qui semble facile. La seconde désignation peut sembler interchangeable avec une autre.",
+      "experiment": "Les trois possibilités laissent quatre survivants après la rencontre. Dans les deux variantes, la même suite de renforts échoue à la rencontre suivante. La file prévue continue.",
+      "implication": "Une quantité et une position identiques ne suffisent pas pour fusionner deux états. Conserver le type et l’ordre des survivants au moment de mémoriser une impasse."
+    },
+    {
+      "level": 6,
+      "step": 9,
+      "situation": "Les réserves sont basses et la fin de la chaîne comprend encore trois activations. Une ressource en queue pourrait sembler sans influence immédiate.",
+      "experiment": "Après chacune des deux substitutions, deux unités passent la première activation, comme sur le chemin retenu. Après un même renfort elles sont épuisées à la suivante. L’ordre retenu laisse de quoi conclure.",
+      "implication": "Calculer une contribution différée au-delà de la prochaine activation. La validation du plan requiert à la fois la survie intermédiaire et le crédit terminal."
+    }
+  ]
+}

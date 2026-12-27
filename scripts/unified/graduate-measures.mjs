@@ -103,6 +103,21 @@ export function measures(projections){
    for(const t of records){
      const {factual:a,branches:b}=t.stats;
      assert.equal(t.proof,digest({levels:t.levels,rows:t.rows}));
+     if(t.stats.predictions){
+       const v=t.stats;
+       for(const h of [a,b])assert.equal(h.match+h.error+h.uncertain+h.unreadable,h.total);
+       const branches='Alternatives '+ratio(b.match,b.total)+', incertaines '+b.uncertain+
+         ', erreurs '+b.error+', illisibles '+b.unreadable+'. ';
+       if(v.partitions){
+         add(t.code,k,'intervention et cadrage',branches+'Partition à réponse positive unique '+
+           ratio(v.singlePositive,v.partitions)+'.',v,t.source);
+       }else{
+         add(t.code,k,'engagement différé',branches+'Suites entièrement prévues '+
+           ratio(v.fullyPredicted,v.continuations)+', dont '+v.outcomes.filter(x=>x==='credit').length+
+           ' avec crédit observé.',v,t.source);
+       }
+       continue;
+     }
      add(t.code,k,'simulation à préfixe fixé','Transitions et crédits '+ratio(a.matched+a.credited,a.total)+
        ', alternatives projetées concordantes '+ratio(b.matched,b.total)+
        ', stationnaires sans transition '+(b.still??0)+', défaites '+(b.loss??0)+'.',t.stats,t.source);

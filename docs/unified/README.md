@@ -6828,3 +6828,25 @@ La description du raisonnement de DICO a servi à formuler cette proposition hor
 Une légende peut exprimer une même classe par des signes différents selon le camp. La répétition des paires et l’orientation des chevrons proposent une correspondance et une relation de dominance, potentiellement cyclique. Les compartiments voisins et leurs emplacements libres suggèrent une succession de rencontres avec des occasions de réapprovisionnement. Le moteur simule les files dans leur ordre effectif, recherche un plan qui conserve une ressource jusqu’au bout et compare à chaque étape les survivants prévus aux signes effectivement lus. Une priorité inversée, une consommation systématique et plusieurs effets d’une égalité restent en concurrence. Les témoins sans mémoire disposent du même simulateur.
 
 Le raisonnement de RECR a suggéré cette hypothèse hors ligne. Un écart de lecture au bord des compartiments a été corrigé. Une seconde correction sur les alignements légèrement décentrés de DICO remplace l’égalité stricte des centres par l’appartenance au contour. Les tests vérifient notamment cinq types synthétiques, le miroir, l’inversion des flèches, la contradiction d’une paire et un choix localement viable qui compromet la suite. En développement RECR passe en 53 gestes avec ou sans transmission et DICO en 62 contre 64. Ces deux résultats ne suffisent donc pas à attribuer deux victoires au transfert. 1 394 tests, continuité et typage validés. Rejeux indépendants et interventions sur la version figée à suivre.
+
+### U161j–U162e — Deux nouvelles réussites hors des 50 professeurs
+
+Le registre atteint 35 jeux et 238 niveaux. Les décisions de leurs premiers parcours vérifiés ont donné 16 423 branches publiques sur 7 615 pas. Un pas reste sans alternative dans ce protocole. Ces effectifs réunissent plusieurs versions. La réévaluation d’ensemble sur une seule tête est distincte.
+
+| Sur la tête 0e32114ae | DICO | RECR |
+|---|---|---|
+| Sans mémoire ou anciens enseignements seuls | 6/6 en 64, une réinitialisation | 6/6 en 53 |
+| Inférences seules ou ensemble | 6/6 en 62 | 6/6 en 53 |
+| Retrait de la désignation apprise | 6/6 en 64 | 6/6 en 53 |
+| Retrait de l’enquête par groupes | 2/6 | 6/6 |
+| Retrait du raisonnement sur les files | 6/6 | 2/6 |
+| Transformations avec tous les enseignements | 10/10 | 10/10 |
+
+U161k reproduit la fragilité de DICO avant correction, cinq transformations arrêtées au sixième niveau. U162c récupère les cinq. Les quatre comparaisons natives U162b et les trois retraits U162e confirment le rôle des raisonnements dans les victoires et une économie de deux gestes due à la mémoire. Ces deux gains ne s’ajoutent pas aux victoires strictes par transfert.
+
+Les dossiers [DICO](distillation/graduates/DICO.json) et [RECR](distillation/graduates/RECR.json) relient l’ouverture, les rivales, les propositions des descriptions, les tests et la révision à un moment précis par niveau. U161j et U162b conservent les 180 et 129 branches de proximité. Le contrôle complémentaire U162d reconstruit les hypothèses, engage toutes leurs prévisions avant de lancer les branches et ne montre au raisonnement que le résultat de son action d’origine. On peut le répéter avec `node scripts/unified/graduate-predictions.mjs <sortie.json.gz> DICO,RECR`.
+
+- Sur DICO, 29 prévisions déterminées sur 62 gestes et 137 sur 186 alternatives sont exactes. Les 82 autres interrogations restent indéterminées à ce stade, dont les feuilles sans subdivision testable. Les deux commandes d’interrogation donnent exactement un signal positif ou un crédit sur chacun des 62 préfixes. Cela teste la cohérence de la cause unique dans ces circonstances.
+- Sur RECR, 53 réponses du parcours et 159 réponses alternatives concordent sur le contenu des files ou le résultat prévu. 101 de ces alternatives testent une commande hors phase. Les 58 autres changent le type d’un renfort avant de poursuivre le plan d’origine. Les 193 transitions ultérieures et les verdicts concordent, avec 23 crédits et 35 épuisements. Ce contrôle n’établit pas que les branches perdues soient irrécupérables par une autre stratégie.
+
+Les trois nouveaux tests vérifient l’incertitude, le maintien du plan de comparaison et l’identité des films avec les archives initiales.

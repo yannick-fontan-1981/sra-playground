@@ -1,0 +1,114 @@
+{
+  "code": "DICO",
+  "source": "84945aabb3201cbd10e5f7213ff0be70dec23b4d5861932999001dcc3e9f2545",
+  "review": "retrospective",
+  "opening": "Des unités visuellement semblables se répartissent dans des contours de couleurs différentes. Deux familles de commandes reprennent les couleurs des contours. Ni la position d’une anomalie ni même son unicité ne sont visibles. Un cadre pourrait désigner un groupe, ou simplement le décorer.",
+  "proposal": "Comparer une pression et un changement de cadre de même couleur. Examiner d’abord quelles unités réagissent, puis chercher une propagation hors du groupe visé pendant les images intermédiaires. Si le cadre se resserre sans ce signal, lui attribuer provisoirement un rôle de navigation. Revenir en arrière si cette expérience a masqué des possibilités utiles.",
+  "rival": "Une réponse étendue peut dépendre du bouton, de la taille du groupe ou du temps écoulé. Plusieurs sources peuvent aussi coexister. Une réaction des deux groupes complémentaires ou l’absence de réaction des deux obligerait à abandonner l’hypothèse d’une source unique et stable.",
+  "world": "Séparer le support persistant, la fenêtre de désignation et l’ensemble des sources encore plausibles. Chaque unité conserve une identité pendant les changements de fenêtre. L’intervention porte sur un sous-ensemble. Sa première empreinte indique ce qui a été interrogé, son extension ultérieure renseigne sur l’appartenance possible de la source. Une restriction de fenêtre change ce qui peut être interrogé sans constituer par elle-même un indice sur la source.",
+  "simulation": "Pour chaque question légale, répartir les candidats selon les deux réponses encore possibles. Optimiser le nombre minimal d’éliminations, puis préférer la plus petite région. Si la fenêtre ne sépare plus les candidats, subdiviser le groupe qui les contient. Prévoir le coût de la désignation finale, y compris quand le dernier essai a exclu l’autre singleton. Un test positif sur un groupe entier et la validation d’une unité sont des événements distincts.",
+  "test": "Au même préfixe, essayer les deux familles et les deux adresses. Exiger que la première empreinte corresponde au groupe demandé avant d’interpréter l’extension de la réponse. Compter séparément les prévisions certaines, les cas où les deux réponses restent possibles et l’exclusivité observée sur les groupes complémentaires. Éprouver la navigation vers le groupe exclu autant que vers celui conservé.",
+  "revision": "Les questions au dernier niveau peuvent partager 45 possibilités en 20 et 25, ou six en deux et quatre. La règle naïve de division exacte par deux sous-estime les cas difficiles. Le témoin sans mémoire se trompe initialement de famille et apprend de son essai après réinitialisation. Une différence de centrage d’un pixel sous réflexion perturbait la reconnaissance. L’alignement est maintenant testé sur l’étendue du contour.",
+  "principle": "Distinguer l’endroit interrogé, le domaine de validité de l’observation et ce qu’elle apprend sur une cause invisible. Un effet fugitif et un retour à l’apparence précédente peuvent être très informatifs. Une restriction réversible des commandes disponibles peut rendre une hypothèse testable sans changer la cause recherchée.",
+  "transfer": "Sur un réseau, activer un sous-réseau et observer les signaux propagés hors de ses limites. Sur une carte hiérarchique, ouvrir une région pour y poser une question plus fine. Inverser la correspondance entre propagation et présence si une expérience indépendante la contredit. Si plusieurs groupes disjoints répondent, conserver plusieurs causes ou une dépendance commune.",
+  "limit": "Les six historiques naturels valident un chemin par niveau. Les branches concurrentes gardent le même état invisible initial. Les autres emplacements possibles de la source et une pluralité de défauts restent des extrapolations. Les commandes offertes, leurs couleurs et leur nombre varient dans les tests synthétiques. Le sens positif de la propagation reste une hypothèse du modèle.",
+  "recovery": "Si une action de cadrage a caché un groupe encore possible, essayer d’annuler et vérifier le retour des possibilités d’intervention. Réinitialiser si la reprise est impossible et que le budget autorise un nouvel essai. Conserver le rôle révisé des commandes. Une réponse illisible ou une intersection vide impose de suspendre la réduction.",
+  "coherences": [
+    "C01",
+    "C02",
+    "C04",
+    "C09",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "referents",
+    "diagnosis",
+    "inferences"
+  ],
+  "oracle": {
+    "file": "DICO/DICO_description_raisonnement.md",
+    "sha256": "40c0c3b4fdf24557037e63142532b5af20ad1365a26d3ac53b71ce9967978aa5",
+    "lines": [
+      [
+        80,
+        132
+      ],
+      [
+        133,
+        156
+      ],
+      [
+        157,
+        204
+      ],
+      [
+        205,
+        375
+      ],
+      [
+        376,
+        453
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description distingue la réalité cachée, la connaissance et la présentation. Elle suggère de regarder les unités extérieures au groupe et de compter le dernier test du complément. Le banc utilise les films issus des actions publiques et des branches concurrentes. Il ne reprend ni les emplacements de défaut injectés par le professeur, ni ses listes de gestes."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Huit unités sont réparties en deux ensembles de quatre. Les deux familles de marques proposent les mêmes adresses.",
+      "experiment": "L’empreinte des quatre unités s’étend aux huit. Les deux clics voisins aboutissent au même état visible stabilisé que le geste enregistré.",
+      "implication": "Conserver les quatre interrogées. Le changement transitoire renseigne mieux que la seule dernière image. La ressemblance des clics voisins n’établit pas encore le rôle des deux familles."
+    },
+    {
+      "level": 2,
+      "step": 3,
+      "situation": "Après le premier recadrage, huit des seize unités restent possibles et le groupe choisi en contient quatre.",
+      "experiment": "La réponse reste confinée à ces quatre. Répéter la commande précédente au même préfixe conduit à une image différente.",
+      "implication": "Une pression locale écarte son groupe. Utiliser la commande de cadrage pour rendre les quatre autres individuellement plus accessibles."
+    },
+    {
+      "level": 3,
+      "step": 1,
+      "situation": "Le domaine initial s’étend à 32 unités. Toutes ont une apparence comparable et aucune expérience locale ne distingue un individu.",
+      "experiment": "Le premier ensemble de seize réagit sans propagation. Les trois questions de groupe suivantes restent également locales sur des ensembles plus petits.",
+      "implication": "Composer les exclusions dans l’espace des identités stables. Un long enchaînement de réponses négatives est une suite d’informations utiles."
+    },
+    {
+      "level": 4,
+      "step": 5,
+      "situation": "Il reste seize possibilités sur 64 après deux exclusions. Une répétition de la même réponse semble plausible.",
+      "experiment": "Cette fois la réponse déborde les huit unités interrogées. Le pilote les conserve puis en distingue quatre au test suivant.",
+      "implication": "Réviser à partir du contenu de chaque observation. Une direction privilégiée dans l’arbre de subdivisions ne constitue pas une loi de recherche."
+    },
+    {
+      "level": 5,
+      "step": 13,
+      "situation": "Deux unités sur 128 restent possibles. Un seul essai pourrait suffire, mais le premier choix peut aussi être éliminé.",
+      "experiment": "Le premier singleton reçoit le crédit. Les deux clics proches le reçoivent également, contrairement à la répétition du changement de cadre.",
+      "implication": "Une réussite immédiate avec deux candidats ne prouve aucune prescience. Conserver une marge pour valider le second candidat si le test échoue."
+    },
+    {
+      "level": 6,
+      "step": 9,
+      "situation": "Sur 360 unités, vingt demeurent possibles. La géométrie propose désormais des groupes de huit et douze.",
+      "experiment": "La réponse reste limitée aux huit. Les douze autres sont conservées. Plus tard, deux unités sur six provoquent une propagation et le premier choix individuel est écarté avant la validation du dernier.",
+      "implication": "Traiter les partitions inégales, intégrer le coût du cadrage et réserver le test final du complément. L’entropie idéale ne donne pas à elle seule le coût réel."
+    }
+  ]
+}
