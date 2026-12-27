@@ -1,0 +1,2923 @@
+{
+  "protocol": "material-branch",
+  "source": "83fd694ebcb6a91e6da4cb094e81c576dfb65171edc3b48f55b065c1eabff7b6",
+  "plans": {
+    "AR25": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Au premier changement d’axe, imposer le retour sur la composante déjà parcourue au lieu d’engager l’autre. Le décalage des deux effets doit laisser une condition manquante.",
+          "kind": "substitute",
+          "edits": [
+            [
+              6,
+              1,
+              4
+            ]
+          ],
+          "changed": "64ff3eceaae4f24178a3af588f3594f3e5f81192368ee8e2b319a11167400df7"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Commencer la course perpendiculaire un pas plus tôt. Tester si l’alignement de l’autre objet reste nécessaire au passage final.",
+          "kind": "substitute",
+          "edits": [
+            [
+              5,
+              1,
+              2
+            ]
+          ],
+          "changed": "f03c0c28ce766b47329671c64a151c8e668ff7da7e69d6c3e8e8ebd395f8870f"
+        }
+      ]
+    },
+    "AS66": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Revenir à la butée précédente puis refaire la première glissade. Le point stable, plutôt que le nombre de cases balayées, devrait permettre de réutiliser la fin.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              1,
+              2
+            ]
+          ],
+          "changed": "28577ae67c11c65b8d41441e531475f12a8b384a31ab6a6f1f1c01c4f37e96a6"
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "predict": true,
+          "why": "Après le premier mouvement horizontal, tester l’aller-retour selon cet axe avant de changer de direction. La glissade inverse peut rencontrer une autre butée.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              3,
+              4
+            ]
+          ],
+          "changed": "2faaf9875d10eb1ffbe9dc9c14c6255984ea903c4ad37ac3667d3312ce827020"
+        },
+        {
+          "review": 1,
+          "level": 7,
+          "predict": true,
+          "why": "Mesurer le nouveau lieu de stabilisation après une excursion horizontale. Vérifier si le retour reconstruit la position requise pour la suite.",
+          "kind": "longer",
+          "edits": [
+            [
+              3,
+              0,
+              4,
+              3
+            ]
+          ],
+          "changed": "9924eb5fde2981e1bd1e3c97bc9a4ec4ecb80f3b0ae02e18970683b69f47deb0"
+        }
+      ]
+    },
+    "CAVA": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Tester l’autre destination lumineuse initiale puis cliquer sur la case libérée. Une relation de déplacement réversible doit redonner les deux destinations et permettre la même suite.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              0,
+              [
+                28,
+                43
+              ],
+              [
+                14,
+                50
+              ]
+            ]
+          ],
+          "changed": "ff450d339b767238052651c2eb144fe6732c479e7156ce55a995c95724f093a3"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "À durée égale, changer la première arrivée en conservant les six autres clics. Si la permission est relative à la nouvelle position, le second clic ne peut plus conserver le trajet.",
+          "kind": "substitute",
+          "edits": [
+            [
+              1,
+              1,
+              [
+                28,
+                43
+              ]
+            ]
+          ],
+          "changed": "66b6adf7752361d3037f9da8c811d52b19133e43ef4a89cbecdede64f35df38a"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Choisir une des cinq branches centrales inexplorées. Prévoir le retour à la bifurcation puis l’accès au même couloir terminal.",
+          "kind": "longer",
+          "edits": [
+            [
+              4,
+              0,
+              [
+                49,
+                29
+              ],
+              [
+                35,
+                36
+              ]
+            ]
+          ],
+          "changed": "dd9c8e4692ac0551fe0465ffce26fbcb749769d336a22b73672196c2048c35f4"
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "predict": true,
+          "why": "Revenir à deux reprises sur le commutateur depuis une porte adjacente. Une double bascule devrait restituer les deux classes de permissions, sous réserve de pouvoir sortir à chaque fois.",
+          "kind": "longer",
+          "edits": [
+            [
+              5,
+              0,
+              [
+                35,
+                50
+              ],
+              [
+                21,
+                43
+              ],
+              [
+                35,
+                50
+              ],
+              [
+                21,
+                43
+              ]
+            ]
+          ],
+          "changed": "e741828099e856e6f838d1cb889d2af90aefd7870c8c99a9bd88024f23274751"
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "predict": false,
+          "why": "Faire une seule bascule supplémentaire. Si la sortie vers la porte désormais fermée est impossible, la chaîne avant le second ramassage doit être interrompue.",
+          "kind": "longer",
+          "edits": [
+            [
+              5,
+              0,
+              [
+                35,
+                50
+              ],
+              [
+                21,
+                43
+              ]
+            ]
+          ],
+          "changed": "dd8529ff947a58a6c79a66d03f6428aed54e5a27f02d9bed45969693b8450b1f"
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "predict": true,
+          "why": "Comparer à un aller-retour de même durée par la branche ordinaire du carrefour, avant la première bascule. Le changement de permission doit attendre le contact avec le commutateur.",
+          "kind": "longer",
+          "edits": [
+            [
+              4,
+              0,
+              [
+                28,
+                36
+              ],
+              [
+                35,
+                50
+              ]
+            ]
+          ],
+          "changed": "06d18891f8f18a8f7877a6fc251fc3e30fe4596cd85390c9a5c9a708507d8a75"
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "predict": true,
+          "why": "Mesurer le carrefour après l’échange des couleurs en arrivant une seconde fois depuis la même case neutre. L’ouverture vers le second ramassage doit rester acquise.",
+          "kind": "longer",
+          "edits": [
+            [
+              8,
+              0,
+              [
+                35,
+                15
+              ],
+              [
+                42,
+                29
+              ]
+            ]
+          ],
+          "changed": "f43ad2ad6c487a97b3280fd9e1c04e319a2368f95d811ea3fb33834af28ea77f"
+        },
+        {
+          "review": 4,
+          "level": 4,
+          "autonomous": "347ba4afa7f76b3782ad14af5aaccdc3c763812e260695a420b3a26b1ebe9a87",
+          "predict": true,
+          "why": "Le trajet autonome passe par une approche différente avant le cercle. Vérifier si l’issue, et non l’emplacement demandé, commande encore la suite de la collecte.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              12,
+              [
+                27,
+                28
+              ],
+              [
+                34,
+                14
+              ],
+              [
+                20,
+                21
+              ],
+              [
+                6,
+                28
+              ],
+              [
+                20,
+                14
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                13,
+                14
+              ],
+              [
+                6,
+                28
+              ],
+              [
+                20,
+                14
+              ],
+              [
+                27,
+                28
+              ],
+              [
+                13,
+                35
+              ],
+              [
+                20,
+                49
+              ],
+              [
+                6,
+                56
+              ]
+            ]
+          ],
+          "changed": "4139883615fbb461c66d6cd9d26cacc9ff136dee6930bd46c4a6566a5b33e2d3"
+        },
+        {
+          "review": 4,
+          "level": 4,
+          "predict": true,
+          "why": "Depuis l’issue du transport, explorer l’autre branche autorisée. Réentrer sur le cercle et observer si la même position stable permet de recueillir la ressource.",
+          "kind": "longer",
+          "edits": [
+            [
+              6,
+              0,
+              [
+                21,
+                22
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          ],
+          "changed": "baaebb8757d501d44e8ae26a941d8153cb64f12e3ebdf0e0fca5028e20870d08"
+        }
+      ]
+    },
+    "CGWL": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Remplacer la prise par une marche dans le sens de la livraison. La commande finale devrait alors trouver une charge ou une position différente.",
+          "kind": "substitute",
+          "edits": [
+            [
+              7,
+              1,
+              4
+            ]
+          ],
+          "changed": "db77673752646278fc00efe7dc2512248df72742993d949fc9691b02b4daacfb"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "En transportant, revenir vers la prise peu avant le dépôt. Un dépôt en dehors de la destination ne devrait pas obtenir le crédit.",
+          "kind": "substitute",
+          "edits": [
+            [
+              9,
+              1,
+              3
+            ]
+          ],
+          "changed": "5f3ead6a40eb49513ba49ad54da2127e2963e03c23696b50cef803ddab2e18fa"
+        }
+      ]
+    },
+    "CRAF": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 3,
+          "predict": false,
+          "why": "Conserver la quantité d’actions mais viser le second emplacement de fabrication à la première insertion. Si la substitution porte sur un seul rôle, un ingrédient devrait manquer au montage.",
+          "kind": "substitute",
+          "edits": [
+            [
+              3,
+              1,
+              [
+                55,
+                14
+              ]
+            ]
+          ],
+          "changed": "e575b45979adb323693a3cb88a61313d97cb74c79f9a1a279494f5c08edf3427"
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "predict": false,
+          "why": "Resélectionner une ressource antérieure avant la dernière demande. La production finale doit refléter la substitution la plus récente.",
+          "kind": "substitute",
+          "edits": [
+            [
+              16,
+              1,
+              [
+                4,
+                10
+              ]
+            ]
+          ],
+          "changed": "ed2d2091cbd1a77906954dc4e8573e90a00cbc1b25001b39a381baebb7918bd4"
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "predict": true,
+          "why": "Réaliser la seconde préparation avant la première. Tester si les produits déjà posés sont conservés lorsque la demande suivante consomme un exemplaire du même type.",
+          "kind": "reorder",
+          "edits": [
+            [
+              1,
+              5,
+              [
+                5,
+                11
+              ],
+              [
+                47,
+                14
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                49,
+                30
+              ],
+              [
+                52,
+                21
+              ]
+            ]
+          ],
+          "changed": "fc65b94dc6bace0c3c455907ba6267b53762c867cdbda916cc18b31e84123f3b"
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "predict": true,
+          "why": "Permuter uniquement les deux chargements de ressources de la phase finale. Les deux consommations devraient rester possibles si chaque place est indépendante.",
+          "kind": "reorder",
+          "edits": [
+            [
+              19,
+              4,
+              [
+                4,
+                21
+              ],
+              [
+                53,
+                44
+              ],
+              [
+                4,
+                16
+              ],
+              [
+                47,
+                45
+              ]
+            ]
+          ],
+          "changed": "501aee651682aaa8e143ef809655a48fdf434994352c2083c50f6addd810399e"
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "predict": true,
+          "why": "Avant de solliciter le troisième emplacement, changer l’élément sélectionné et reprendre le premier. La conservation des stocks devrait distinguer sélection et consommation.",
+          "kind": "longer",
+          "edits": [
+            [
+              3,
+              0,
+              [
+                5,
+                11
+              ],
+              [
+                4,
+                11
+              ]
+            ]
+          ],
+          "changed": "0f00f99353a00f8719ae350ea1cce6d704b86289d0a776b72ebbfc09decf3ce4"
+        }
+      ]
+    },
+    "CWSE": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Reculer après la première approche puis revenir à la même distance avant d’orienter la lumière. Le mode de déplacement antérieur à l’exposition devrait rester disponible.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              3,
+              4
+            ]
+          ],
+          "changed": "0f59c82a34e570115bee9bdaa399ee1ff349e663826502de71e85b2d77544c8b"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Après la première exposition, viser un troisième côté. Le contenu de la seconde orientation devrait importer au-delà du nombre d’expositions.",
+          "kind": "substitute",
+          "edits": [
+            [
+              4,
+              1,
+              [
+                55,
+                61
+              ]
+            ]
+          ],
+          "changed": "f538bed0aa0817cf27a120c5aef27ecc92e6bc2001312e27cf4847a1bc65d974"
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "predict": true,
+          "why": "Rétablir la position initiale en sens inverse, puis remettre la même visée. Une seconde phase réellement différente devrait admettre la confirmation habituelle.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              3,
+              4
+            ]
+          ],
+          "changed": "0548515b56681cefa884d06b693c54e31ddba040b963695d4b9bada4bae45c73"
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "predict": true,
+          "why": "Avant le premier éclairage, inverser puis refaire un pas. Une éventuelle liaison ne doit se manifester qu’après la modification d’appartenance.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              3,
+              4
+            ]
+          ],
+          "changed": "7863db4f21ec664af646c738d8d241b9d290d4aa58c2c1a0afc1d0d5e1031dd9"
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "predict": true,
+          "why": "Avant la première poussée après activation, changer brièvement la visée puis restituer celle observée. Distinguer liaison persistante et contact instantané.",
+          "kind": "longer",
+          "edits": [
+            [
+              4,
+              0,
+              [
+                55,
+                61
+              ],
+              [
+                59,
+                51
+              ]
+            ]
+          ],
+          "changed": "d39e5505a7eb5db0e1c14268faa1eb7e7f20a7de58685e2563685771929e1654"
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "predict": true,
+          "why": "Ajouter une excursion avant la première exposition sans changer la suite des visées. La condition de fin sur la chaîne bloquée devrait alors être conservée.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              2,
+              1
+            ]
+          ],
+          "changed": "8f4167c7e366a54f54fd497c1be11cdfd4597e46a62eeec80db44e71af7ba5f3"
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "predict": false,
+          "why": "Substituer le pas opposé à la marche terminale supposée bloquée. Un changement de position réel devrait empêcher la fin ou déplacer les éléments requis.",
+          "kind": "substitute",
+          "edits": [
+            [
+              117,
+              1,
+              4
+            ]
+          ],
+          "changed": "63c6981ac3b9ad41a9f9d2f56f8902f090b88413e8791bc594e2512887e1074e"
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "predict": true,
+          "why": "Après la première orientation, basculer temporairement la visée et revenir au même côté avant de déplacer. La possibilité de conserver la fin dépend de l’effet réel de cette double exposition.",
+          "kind": "longer",
+          "edits": [
+            [
+              5,
+              0,
+              [
+                49,
+                55
+              ],
+              [
+                61,
+                55
+              ]
+            ]
+          ],
+          "changed": "1ea359782dd69357388afdd4fc8976586ddb4a11d1e0833b29186d38ab363be9"
+        }
+      ]
+    },
+    "DAME": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Après la première action, tenter de répéter la même prise avant de continuer ailleurs. Vérifier si le changement de position rend la seconde prise irremplaçable.",
+          "kind": "substitute",
+          "edits": [
+            [
+              3,
+              2,
+              [
+                31,
+                19
+              ],
+              [
+                45,
+                33
+              ]
+            ]
+          ],
+          "changed": "d52249cc839f1f094e146a96722f2ed9c5df48488e5ec2b6baa4edf5495fde42"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Reprendre une case déjà occupée plus tôt au lieu de sélectionner la pièce qui poursuit la série. L’action finale ne doit plus solder les prises.",
+          "kind": "substitute",
+          "edits": [
+            [
+              5,
+              1,
+              [
+                24,
+                26
+              ]
+            ]
+          ],
+          "changed": "09edda12529311c6c4f2be56590c509cbc6cfa30e54a89a0643142b8776be256"
+        }
+      ]
+    },
+    "DICO": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 5,
+          "predict": false,
+          "why": "Au deuxième recadrage tardif, remplacer la réponse par celle du premier cadrage. Un retour à la même question ne doit pas effacer une attribution contradictoire.",
+          "kind": "substitute",
+          "edits": [
+            [
+              10,
+              1,
+              [
+                38,
+                3
+              ]
+            ]
+          ],
+          "changed": "f93270affc2b298b922f7422dcf6e2c4a2c90095d1538c43db1f410f5c2bb3e8"
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "predict": false,
+          "why": "Modifier deux réponses pendant la recherche et maintenir les dernières réorientations. Si la première subdivision est déterminante, l’erreur devrait survivre à ce nouvel examen.",
+          "kind": "reorder",
+          "edits": [
+            [
+              5,
+              4,
+              [
+                38,
+                3
+              ],
+              [
+                7,
+                3
+              ],
+              [
+                17,
+                3
+              ],
+              [
+                7,
+                3
+              ]
+            ]
+          ],
+          "changed": "4843e550f7cdbd15ac670316f2a1490125a34479f8ce2b26e7e4a774ea13a9fa"
+        }
+      ]
+    },
+    "ELAS": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 2,
+          "predict": false,
+          "why": "Substituer deux déformations de directions différentes aux premières corrections, tout en gardant la pose finale demandée. Vérifier la persistance du premier écart.",
+          "kind": "substitute",
+          "edits": [
+            [
+              2,
+              1,
+              4
+            ]
+          ],
+          "changed": "89f0e809bea9a59ad2577ae7feaecc45f52e34eec9cd955252ab378e424acd16"
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "predict": false,
+          "why": "Substituer à la première cible celle du troisième geste et conserver le reste. Le déplacement ne s’applique plus au même sommet.",
+          "kind": "substitute",
+          "edits": [
+            [
+              1,
+              1,
+              [
+                29,
+                23
+              ]
+            ]
+          ],
+          "changed": "2cf8e7df8aa20017ecb91855c7d48bd5204ce68dcaf870f11d33063cf4fcd4a4"
+        }
+      ]
+    },
+    "ESCT": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Vérifier la liberté du curseur avant la première activation en revenant à son point de départ. Les autres éléments devraient attendre l’ouverture du passage.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              2,
+              1
+            ]
+          ],
+          "changed": "06071757b8d136efe4b1d1fe15c699bafa3e32a75e170fa431e3c0d013af98bd"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Viser tout de suite la colonne du premier mécanisme puis gagner sa hauteur. L’ordre des composantes ne devrait pas compter si le curseur franchit les parois.",
+          "kind": "reorder",
+          "edits": [
+            [
+              1,
+              5,
+              3,
+              3,
+              1,
+              1,
+              1
+            ]
+          ],
+          "changed": "03a9ba103606f49db003eddb738c57094dc6845113950bbfc519db3a159ed4e4"
+        }
+      ]
+    },
+    "EVAS": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Viser le point final dès le troisième clic, puis poursuivre les corrections prévues. Une évasion segmentée exige que la voie soit déjà accessible au moment de chaque cible.",
+          "kind": "substitute",
+          "edits": [
+            [
+              3,
+              1,
+              [
+                50,
+                14
+              ]
+            ]
+          ],
+          "changed": "39e248c3e3bb0482c4600076c4a642adbe4bd4ecf5d061314b250ee374aa1f21"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Renverser les deux approches intermédiaires sans changer le dernier objectif. Une trajectoire gênée doit produire un arrêt différent.",
+          "kind": "reorder",
+          "edits": [
+            [
+              4,
+              2,
+              [
+                37,
+                18
+              ],
+              [
+                35,
+                31
+              ]
+            ]
+          ],
+          "changed": "eb33648018b7862b9f855b7fb747929ba64c946bd169da0885d034c72d603d8c"
+        }
+      ]
+    },
+    "FITE": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 4,
+          "predict": false,
+          "why": "Modifier la préparation du virage au milieu de la séquence courte. La trajectoire devrait rencontrer un obstacle ou sa propre trace avant de clore la ronde.",
+          "kind": "substitute",
+          "edits": [
+            [
+              4,
+              1,
+              2
+            ]
+          ],
+          "changed": "930508ec619ef0c9e01fe501ebb97a4c3e74e1d235a6fffdd4ad61a1ffe3bc58"
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "predict": false,
+          "why": "Démarrer sur l’alternative courte du pilote puis inverser les deux pas finaux. Si le mouvement réel et la trace comptent, l’horizon ne doit plus suffire.",
+          "kind": "shorter",
+          "edits": [
+            [
+              1,
+              17,
+              2,
+              4,
+              4,
+              2,
+              3,
+              3
+            ]
+          ],
+          "changed": "522b6951a882adf0c1de715c68c5dd34542208de46873c5bf3518cf39f0c6472"
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "predict": false,
+          "why": "Deux déplacements inverses après le premier virage testent si une trace récente interdit de tenir assez de tours malgré le même nombre de commandes.",
+          "kind": "substitute",
+          "edits": [
+            [
+              3,
+              2,
+              4,
+              4
+            ]
+          ],
+          "changed": "1af14245a225c9149aba6a35838e474d9a45459cfd16052036b4bd25b1d9ffc8"
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "predict": false,
+          "why": "Continuer vers le bas au lieu de remonter et bifurquer. Vérifier si la survie est un préalable à l’avancement du temps.",
+          "kind": "substitute",
+          "edits": [
+            [
+              3,
+              2,
+              2,
+              2
+            ]
+          ],
+          "changed": "31a4e1d662422822eb1b52ba4da65bc163fb1269693286182c5c5b4022a828d0"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Revenir directement sur une trace après les trois premiers pas. Tester si la position recule effectivement ou si un tour est dépensé en place.",
+          "kind": "substitute",
+          "edits": [
+            [
+              4,
+              1,
+              3
+            ]
+          ],
+          "changed": "8855b0087614a78d6093d17bceb011fc958fd86d478d65e3c00261b359386677"
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "predict": true,
+          "why": "Reprendre la suite utile après annulation observée par le pilote sans lui transmettre la première impasse. Le départ devrait admettre l’autre course sans retour préalable.",
+          "kind": "substitute",
+          "edits": [
+            [
+              1,
+              7,
+              1,
+              3,
+              3,
+              1,
+              4,
+              4,
+              4
+            ]
+          ],
+          "changed": "1ff6c693b7588deafc12a3f72f3ed8eaf3ebb191b7531c5c5d5cd09bc75c25ef"
+        }
+      ]
+    },
+    "FUIT": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 2,
+          "predict": true,
+          "why": "Inverser deux pas à la première bifurcation. Cette trajectoire doit décrire la même destination sans employer la commande spéciale si aucune paroi ne gêne le virage.",
+          "kind": "reorder",
+          "edits": [
+            [
+              4,
+              2,
+              2,
+              4
+            ]
+          ],
+          "changed": "d01aeb6cf8f6523f2c684f044ac948fd1b1029f7681ed255fa61934762db239a"
+        },
+        {
+          "review": 3,
+          "level": 2,
+          "predict": true,
+          "why": "Essayer un aller-retour terrestre supplémentaire puis reprendre la même fuite. Un adversaire autonome pourrait invalider cette trajectoire malgré le retour au même endroit.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              3,
+              4
+            ]
+          ],
+          "changed": "20734a45dbbcb4f4b0e87a59c6d8315f648a03bb7ae680ca413eca25c450d37c"
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "predict": true,
+          "why": "Après le virage, vérifier le coût d’un retour sur la première rangée horizontale. Le détour pourrait perdre l’avance prise sur le poursuivant.",
+          "kind": "longer",
+          "edits": [
+            [
+              11,
+              0,
+              3,
+              4
+            ]
+          ],
+          "changed": "b830aba2b723207fab8f999ca93a092ccd0f1c5c79bcaa49cbeb4ce35e706855"
+        }
+      ]
+    },
+    "GABA": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 1,
+          "predict": true,
+          "why": "Défaire deux pas de montée puis ramener l’ensemble avant le premier changement d’axe. Le maintien supposé de la prise doit préserver l’effet du pivot.",
+          "kind": "longer",
+          "edits": [
+            [
+              7,
+              0,
+              2,
+              2,
+              1,
+              1
+            ]
+          ],
+          "changed": "df8030a1b3abd7c03cc000f2dd920fd11a30a9c5fa3540f2395c05f350fe3921"
+        },
+        {
+          "review": 2,
+          "level": 2,
+          "predict": true,
+          "why": "Vérifier la réversibilité d’une pose avant un pivot de charge. Une butée asymétrique empêche une restitution purement arithmétique.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              1,
+              2
+            ]
+          ],
+          "changed": "a42430ec7199f55cd4c3bded6afe23c0d7e1a89a80a9de2848695c126aab5622"
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "predict": true,
+          "why": "Sur la partie montante, refaire un pas déjà exécuté puis retrouver la pose d’arrivée. La livraison ultérieure dépend à la fois du point et de la rotation.",
+          "kind": "longer",
+          "edits": [
+            [
+              7,
+              0,
+              2,
+              1
+            ]
+          ],
+          "changed": "096479f651aae32a4a2e082fab353401aa7b745996f4696e586fbb28cded63a9"
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "predict": true,
+          "why": "Tester la même sortie avant la première manipulation. L’absence de charge doit permettre de distinguer le blocage par le porteur de celui par le colis.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              2,
+              1
+            ]
+          ],
+          "changed": "8620b7078a498a4707d7bdb7723c468d51c24d93da4eabe72829b5d62ad23906"
+        }
+      ]
+    },
+    "GARE": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 4,
+          "predict": true,
+          "why": "Échanger les deux premières descentes dans des colonnes parallèles. L’ordre ne devrait importer que si un étage reçoit les deux boîtes ou si leurs appuis communiquent.",
+          "kind": "reorder",
+          "edits": [
+            [
+              1,
+              4,
+              [
+                49,
+                13
+              ],
+              [
+                49,
+                23
+              ],
+              [
+                44,
+                13
+              ],
+              [
+                44,
+                23
+              ]
+            ]
+          ],
+          "changed": "17ac512b0f196f6bd15a0b9e03f815f17cea2a461d9626de17d17c66d4e28691"
+        },
+        {
+          "review": 2,
+          "level": 4,
+          "predict": true,
+          "why": "Permuter les opérations éloignées avant le retour au convoyeur. Vérifier la présence du récepteur et de la boîte au même moment avant de poursuivre.",
+          "kind": "reorder",
+          "edits": [
+            [
+              8,
+              2,
+              [
+                4,
+                13
+              ],
+              [
+                54,
+                13
+              ]
+            ]
+          ],
+          "changed": "cb4d8a3dfc79ce2aaed76e8db9ff37da358995ff10d7d168d9b4bb1b98eb1184"
+        }
+      ]
+    },
+    "GLOB": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Placer une marque sur une autre position puis la déplacer au point retenu avant lancement. L’instruction de départ doit refléter le dernier choix.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              0,
+              [
+                31,
+                22
+              ]
+            ]
+          ],
+          "changed": "4d7185290e712a5e9626d4c1740931d4b766574555e012084bdfbaa664fccc69"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Armer la position du bas au lieu de celle du haut et lancer exactement le même programme. La seule disponibilité du lancement ne garantit pas le résultat du trajet.",
+          "kind": "substitute",
+          "edits": [
+            [
+              1,
+              1,
+              [
+                31,
+                22
+              ]
+            ]
+          ],
+          "changed": "28cbac7147af641b65072a6f2c095e248dd354aa93d82f193ad28306a81fb91f"
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "predict": true,
+          "why": "Essayer deux conditions initiales admissibles sans lancer entre les deux. Rechercher une seule marque et mesurer si le second choix remplace le premier.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              0,
+              [
+                13,
+                24
+              ]
+            ]
+          ],
+          "changed": "ca4431acdeb69f0e82acb86d3b41f5b946768e3f219e7e41c29f8ce04f6ee86b"
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "predict": true,
+          "why": "Choisir un autre sommet avant le départ puis reprendre le sommet du parcours gagnant. Les réactions au terrain doivent encore dépendre de la dernière position retenue.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              0,
+              [
+                31,
+                22
+              ]
+            ]
+          ],
+          "changed": "d89addef725f3adb3b026bd09ddfed40269131687411b148e305d4014b417d09"
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "predict": true,
+          "why": "Comparer deux départs donnant des suites de segments différentes, sans lancer après la première sélection. Vérifier si les réactions du premier choix affectent la seconde trajectoire.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              0,
+              [
+                45,
+                13
+              ]
+            ]
+          ],
+          "changed": "6c909f918eff180eac0fb97e7a028bae2dc0c6428f1b6ef21a99198741440ab4"
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "predict": true,
+          "why": "Avec une chaîne plus longue, placer la marque sur une autre position autorisée puis à la position témoin. La simulation de l’exécution ne doit commencer qu’au lancement.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              0,
+              [
+                33,
+                9
+              ]
+            ]
+          ],
+          "changed": "5e00d9c148112d87160074c13cd5fea1f48f24f6abad3a6a57fd913fe3a8f59b"
+        }
+      ]
+    },
+    "GORI": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 2,
+          "predict": false,
+          "why": "Modifier la position de tir sans changer le point visé. Si l’effet dépend de la relation entre source et impact, le tir corrigé perd sa justesse.",
+          "kind": "substitute",
+          "edits": [
+            [
+              3,
+              1,
+              3
+            ]
+          ],
+          "changed": "5ffd59948837faab3392731dabf81606dd23697fb9049b2c149169f95db1eedc"
+        },
+        {
+          "review": 2,
+          "level": 2,
+          "predict": false,
+          "why": "Depuis la même source, reporter le tir à droite à hauteur fixe. Le résultat doit départager l’intention de viser une région et le point de contact exact.",
+          "kind": "substitute",
+          "edits": [
+            [
+              5,
+              1,
+              [
+                20,
+                26
+              ]
+            ]
+          ],
+          "changed": "a82b50c59bfe3f4c329546669c858b09d8de6fc0578b7e3ecadde6737fbb8761"
+        }
+      ]
+    },
+    "GRIL": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 2,
+          "predict": false,
+          "why": "Appliquer les deux rangs distincts du premier écran aux silhouettes du second. L’erreur des deux déclarations similaires doit subsister après la seconde sélection.",
+          "kind": "substitute",
+          "edits": [
+            [
+              5,
+              3,
+              [
+                12,
+                54
+              ],
+              [
+                36,
+                4
+              ],
+              [
+                52,
+                54
+              ]
+            ]
+          ],
+          "changed": "1f8e80ed0a7e0fe716a1e4c93be4400d45563236ec975fc5796679296dd06fce"
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "predict": false,
+          "why": "Manipuler une seconde fois le premier porteur puis désigner un exemplaire d’une autre classe pour la seconde demande. L’identité de rang devrait compter séparément pour chaque silhouette.",
+          "kind": "substitute",
+          "edits": [
+            [
+              3,
+              5,
+              [
+                36,
+                4
+              ],
+              4,
+              [
+                24,
+                54
+              ],
+              [
+                36,
+                4
+              ],
+              [
+                12,
+                54
+              ]
+            ]
+          ],
+          "changed": "9c1cce38179c39559caa65b47116942ab1dacb301c787de414581d33e29c78fe"
+        }
+      ]
+    },
+    "HANO": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 3,
+          "predict": true,
+          "why": "Transférer en retour le premier disque isolé puis refaire le transfert avant de continuer. Le sous-problème suivant ne devrait dépendre que de l’ordre courant des piles.",
+          "kind": "longer",
+          "edits": [
+            [
+              3,
+              0,
+              [
+                49,
+                53
+              ],
+              [
+                12,
+                50
+              ],
+              [
+                12,
+                50
+              ],
+              [
+                49,
+                53
+              ]
+            ]
+          ],
+          "changed": "1dd37bb774bbe60942f167ebefeef139747eb9c22ba7bddc343a5abbad6361e4"
+        },
+        {
+          "review": 3,
+          "level": 3,
+          "predict": true,
+          "why": "Revenir sur le dernier déplacement du sous-ensemble supérieur puis le reproduire avant d’attaquer le disque de base. Distinguer ordre des piles et longueur du parcours.",
+          "kind": "longer",
+          "edits": [
+            [
+              7,
+              0,
+              [
+                32,
+                52
+              ],
+              [
+                50,
+                55
+              ],
+              [
+                50,
+                55
+              ],
+              [
+                32,
+                52
+              ]
+            ]
+          ],
+          "changed": "21836a7317b47c55d58156b5c07f4727c525dd75065f75f074382156d6520d11"
+        }
+      ]
+    },
+    "HOLE": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 4,
+          "autonomous": "fb1a390e88158dec05595e3da2e834c2fc8f3cfa89d39c1792b3e12442d91cc3",
+          "predict": true,
+          "why": "Tester l’ordre de coloration trouvé indépendamment par l’élève. Plusieurs poches ont reçu des choix différents avant le même résultat terminal.",
+          "kind": "substitute",
+          "edits": [
+            [
+              1,
+              9,
+              [
+                14,
+                8
+              ],
+              [
+                40,
+                59
+              ],
+              [
+                43,
+                5
+              ],
+              [
+                22,
+                59
+              ],
+              [
+                17,
+                20
+              ],
+              [
+                13,
+                59
+              ],
+              [
+                22,
+                31
+              ],
+              [
+                49,
+                59
+              ],
+              [
+                26,
+                41
+              ]
+            ]
+          ],
+          "changed": "879868dcfd4e89c559bcfe5784fe3427d69aa2f3b375963b742072076580f4f9"
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "predict": true,
+          "why": "Permuter les réglages distants tout en conservant les deux extrémités du programme. La jonction par un même contour peut rendre ces réglages non commutatifs.",
+          "kind": "reorder",
+          "edits": [
+            [
+              2,
+              6,
+              [
+                40,
+                59
+              ],
+              [
+                39,
+                2
+              ],
+              [
+                22,
+                59
+              ],
+              [
+                11,
+                16
+              ],
+              [
+                13,
+                59
+              ],
+              [
+                11,
+                27
+              ]
+            ]
+          ],
+          "changed": "5df16de410d4a9a716b83f3f86b0dbc97bdbed00a7c4f8b8bfb4e1f69dde200a"
+        }
+      ]
+    },
+    "LS20": {
+      "probes": [
+        {
+          "review": 9,
+          "level": 1,
+          "predict": false,
+          "why": "Prendre une sortie latérale au lieu de la dernière entrée. Un accord de légende déjà acquis ne suffit pas pour obtenir le crédit sans atteindre l’emplacement.",
+          "kind": "substitute",
+          "edits": [
+            [
+              13,
+              1,
+              3
+            ]
+          ],
+          "changed": "afa0bb8b48d9c6f93c1d14db6a0751ba02447b2121b0ed4493b76de00967ad24"
+        },
+        {
+          "review": 9,
+          "level": 1,
+          "predict": false,
+          "why": "S’éloigner au moment d’approcher la destination puis faire encore le dernier pas prévu. Vérifier si le crédit dépend du contact ou de l’accord préalable.",
+          "kind": "substitute",
+          "edits": [
+            [
+              11,
+              2,
+              2,
+              2
+            ]
+          ],
+          "changed": "7e50b921926365ab5c4fc9b5f089c3470f51fed2b2a71471f9bebdf3b2dbb29f"
+        }
+      ]
+    },
+    "MIND": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 2,
+          "autonomous": "01c9b3d143ce89346de3794ac6906aeb482a29990340f08e527be1fdf377e8d6",
+          "predict": true,
+          "why": "Transposer les requêtes de l’élève. Il engage une autre valeur en premier puis relit la palette après les réponses, avec une validation au clavier.",
+          "kind": "substitute",
+          "edits": [
+            [
+              1,
+              12,
+              [
+                22,
+                54
+              ],
+              [
+                4,
+                54
+              ],
+              [
+                4,
+                54
+              ],
+              5,
+              [
+                4,
+                54
+              ],
+              [
+                4,
+                54
+              ],
+              [
+                10,
+                54
+              ],
+              5,
+              [
+                10,
+                54
+              ],
+              [
+                16,
+                54
+              ],
+              [
+                4,
+                54
+              ],
+              5
+            ]
+          ],
+          "changed": "c5c7a35f572ac7994f7556ff4a7906f02756c9c8198be51d07e6b0710b3493c2"
+        },
+        {
+          "review": 1,
+          "level": 4,
+          "autonomous": "01c9b3d143ce89346de3794ac6906aeb482a29990340f08e527be1fdf377e8d6",
+          "predict": true,
+          "why": "Répéter une requête différente sur le message plus long. Vérifier le stock réellement disponible après chaque clic, puis le crédit à longueur égale.",
+          "kind": "substitute",
+          "edits": [
+            [
+              1,
+              15,
+              [
+                28,
+                54
+              ],
+              [
+                4,
+                54
+              ],
+              [
+                10,
+                54
+              ],
+              [
+                16,
+                54
+              ],
+              5,
+              [
+                28,
+                54
+              ],
+              [
+                16,
+                54
+              ],
+              [
+                4,
+                54
+              ],
+              [
+                22,
+                54
+              ],
+              5,
+              [
+                28,
+                54
+              ],
+              [
+                16,
+                54
+              ],
+              [
+                28,
+                54
+              ],
+              [
+                4,
+                54
+              ],
+              5
+            ]
+          ],
+          "changed": "55fef0ca9cdeb8ed0c93109ae0d31e6e00587e7be6204fd877149f1305a96159"
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "predict": true,
+          "why": "Inverser deux propositions complètes en conservant leur validation. Si une requête ne modifie pas la solution attendue, la dernière devrait rester acceptable.",
+          "kind": "reorder",
+          "edits": [
+            [
+              1,
+              8,
+              [
+                23,
+                54
+              ],
+              [
+                5,
+                54
+              ],
+              [
+                5,
+                54
+              ],
+              [
+                55,
+                54
+              ],
+              [
+                4,
+                54
+              ],
+              [
+                4,
+                54
+              ],
+              [
+                4,
+                54
+              ],
+              [
+                52,
+                54
+              ]
+            ]
+          ],
+          "changed": "2641faf69cb1bab060621aa32c01f663c2347e0f3ab10db49b0c7d60f3250f1a"
+        }
+      ]
+    },
+    "MOTO": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 3,
+          "predict": true,
+          "why": "Échanger deux installations avant le départ. Des balises persistantes devraient désigner le même trajet si leur ordre de construction n’a pas d’effet.",
+          "kind": "reorder",
+          "edits": [
+            [
+              1,
+              2,
+              [
+                18,
+                42
+              ],
+              [
+                30,
+                50
+              ]
+            ]
+          ],
+          "changed": "9764d62942e0b275936f39a45f6709c1c3575ee95e47e20e96e40711a0250b51"
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "predict": true,
+          "why": "Construire deux balises éloignées dans l’autre ordre. Distinguer une carte de commandes simultanées d’une séquence de visites.",
+          "kind": "reorder",
+          "edits": [
+            [
+              4,
+              2,
+              [
+                50,
+                46
+              ],
+              [
+                10,
+                34
+              ]
+            ]
+          ],
+          "changed": "b981edbd0d8c9debcbaf95465e3d150e07888d2fe7bbfc89d08ea7a68254f2e4"
+        }
+      ]
+    },
+    "POLA": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Faire un pivot inverse suivi du pivot de retour en réactivant le point initial. La commande finale ne devrait retrouver le même effet que si les autres positions sont également revenues.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              3,
+              [
+                21,
+                25
+              ],
+              4,
+              [
+                21,
+                25
+              ]
+            ]
+          ],
+          "changed": "378a39230e1ec2d746b3da681924d5831e1ddfbd4d50714c9573618b8cb12edd"
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "predict": true,
+          "why": "Tester quatre rotations en resélectionnant le point avant la paire habituelle. Le mécanisme peut retrouver son orientation sans que la matière déplacée retrouve sa place.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              4,
+              [
+                26,
+                25
+              ],
+              4,
+              [
+                26,
+                25
+              ],
+              4,
+              [
+                26,
+                25
+              ],
+              4,
+              [
+                26,
+                25
+              ]
+            ]
+          ],
+          "changed": "6b69a80d80e54aa45ef47f09b28ad795587bf32c56b9dade6a08b1c821a43939"
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "predict": true,
+          "why": "Comparer la pièce centrale et son homologue puis reprendre la première avant tout pivot. Observer la différence entre le marquage et un changement d’alignement.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              [
+                21,
+                30
+              ],
+              [
+                16,
+                30
+              ]
+            ]
+          ],
+          "changed": "719b59cc9b62630cf2ad40b41256ee0c0c9ed28d9f5f57e38f88ff5c02e1a4c6"
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "predict": true,
+          "why": "Tester deux rotations opposées d’une autre pièce avant de reprendre la première. Vérifier si le terrain limite la translation ou seulement la portée de l’attraction.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              0,
+              [
+                21,
+                30
+              ],
+              3,
+              [
+                21,
+                30
+              ],
+              4
+            ]
+          ],
+          "changed": "8e9f558725ccd815e33b1a062ea5c0a0eeb2e992d45f39f42f33f40db9b699f4"
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "predict": true,
+          "why": "Visiter une pièce distante pour inspecter un axe puis revenir à la sélection initiale avant le premier pivot. Conserver l’ordre des effets matériels.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              [
+                31,
+                25
+              ],
+              [
+                11,
+                25
+              ]
+            ]
+          ],
+          "changed": "ca1457798bc6bda0e646edfdff95928041dafa847c621af4d99c3a8313c9c67a"
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "predict": true,
+          "why": "Inverser les deux derniers réglages après la même préparation. Tester si chacun possède encore la même ligne de portée au moment du contact.",
+          "kind": "reorder",
+          "edits": [
+            [
+              5,
+              3,
+              [
+                31,
+                40
+              ],
+              3,
+              [
+                31,
+                25
+              ]
+            ]
+          ],
+          "changed": "86c2d7842e9aab345eae08db39378700f008c5e7374b8f4457dbc566756a674f"
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "predict": true,
+          "why": "Désigner l’autre aimant puis rétablir le premier avant le départ. Une désignation sans rotation devrait rester réversible même si un pivot inverse ne l’est pas.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              [
+                46,
+                40
+              ],
+              [
+                16,
+                40
+              ]
+            ]
+          ],
+          "changed": "49558a3867a7fa0a0e57c847300faf2222f17e4d3bbaa2fb47aa1b09622dc2e6"
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "predict": false,
+          "why": "Comparer l’aller-retour final à la paire en ordre inverse. L’angle final peut être le même sans avoir rapproché les pièces au bon moment.",
+          "kind": "reorder",
+          "edits": [
+            [
+              14,
+              3,
+              4,
+              [
+                46,
+                20
+              ],
+              3
+            ]
+          ],
+          "changed": "671ebc7969f1b2012d04e00725704f833b4b6cae3392daa8bfdab3ea8520dbc7"
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "predict": true,
+          "why": "Après la longue préparation, sélectionner un élément différent puis rendre le contrôle à celui des deux derniers pivots. Tester le rôle de la seule désignation.",
+          "kind": "longer",
+          "edits": [
+            [
+              14,
+              0,
+              [
+                16,
+                10
+              ],
+              [
+                46,
+                20
+              ]
+            ]
+          ],
+          "changed": "5d3615ffcac672842d2a41338d9bb26d31bc9120d9a6fa71b33636d3afedc537"
+        }
+      ]
+    },
+    "PORT": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 3,
+          "autonomous": "5e06d9315b2be0dc902c6ab6139b467b14610895444598f9828a046c73560209",
+          "predict": true,
+          "why": "La trajectoire différente de l’élève réutilise la liaison dans la même salle. Vérifier si les gestes d’approche supplémentaires donnent bien accès au côté de retour.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              24,
+              1,
+              2,
+              2,
+              2,
+              4,
+              2,
+              4,
+              4,
+              1,
+              1,
+              3,
+              3,
+              2,
+              2,
+              4,
+              1,
+              4,
+              4,
+              2,
+              2,
+              3,
+              3,
+              2,
+              2,
+              4
+            ]
+          ],
+          "changed": "aa2027ee85bbd20b118242ffe4e062726a6266ed72ce85564c556626481e1c47"
+        },
+        {
+          "review": 2,
+          "level": 5,
+          "autonomous": "5e06d9315b2be0dc902c6ab6139b467b14610895444598f9828a046c73560209",
+          "predict": true,
+          "why": "Une seconde approche autonome commence par un déplacement et son inverse avant le trajet témoin. Vérifier séparément la possibilité de repartir et le lieu atteint.",
+          "kind": "longer",
+          "edits": [
+            [
+              1,
+              0,
+              2,
+              1
+            ]
+          ],
+          "changed": "dca709c06f29906df259458192e570851853adbcadb2d1829fb82cd7a76528be"
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "predict": true,
+          "why": "Après deux pas vers la première transition, reprendre l’un des pas avant de poursuivre. Une entrée déjà franchie pourrait rompre cette réversibilité.",
+          "kind": "longer",
+          "edits": [
+            [
+              3,
+              0,
+              1,
+              2
+            ]
+          ],
+          "changed": "a0f80e7a8dd4047d88c7f12ed4a3f4933947dc6586fec257472bfb4099cfb7c7"
+        }
+      ]
+    },
+    "PRTL": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 4,
+          "predict": false,
+          "why": "Inverser le premier pas de chute après la mise en place des deux canaux. Le dernier déplacement ne devrait plus avoir la même portée d’approche.",
+          "kind": "substitute",
+          "edits": [
+            [
+              6,
+              1,
+              1
+            ]
+          ],
+          "changed": "00b0f15f5ebc82f29d9054ce0b6ee1d7097bafbcbef7aad2b516bcf5a8777a6d"
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "predict": false,
+          "why": "Relever le second débouché d’une fraction de la hauteur disponible. Tester séparément la durée de chute et le lieu de sortie.",
+          "kind": "substitute",
+          "edits": [
+            [
+              5,
+              1,
+              [
+                60,
+                23
+              ]
+            ]
+          ],
+          "changed": "188d7df168422553660b7fac7ba32acd85c7232deaa6698c7bacef6d4ac48bf4"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Poser les deux canaux dans l’ordre opposé. Après leur mise en place, conserver la même approche pour tester la symétrie du partenariat.",
+          "kind": "reorder",
+          "edits": [
+            [
+              1,
+              4,
+              [
+                20,
+                3
+              ],
+              [
+                60,
+                51
+              ],
+              [
+                7,
+                3
+              ],
+              [
+                3,
+                51
+              ]
+            ]
+          ],
+          "changed": "b2d9c6d2c17eafbf3ec93820b6efb8d6aa0172d6760a9f15a178b059636e2daf"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Choisir l’autre canal puis redésigner le premier et le poser de nouveau au même endroit. La dernière pose doit commander la relation effective.",
+          "kind": "longer",
+          "edits": [
+            [
+              4,
+              0,
+              [
+                7,
+                3
+              ],
+              [
+                3,
+                51
+              ],
+              [
+                20,
+                3
+              ]
+            ]
+          ],
+          "changed": "13c1672e781e3cad0b32753a2b8360cbcf99452b2f75e07c40ecb50a3b0e96a4"
+        }
+      ]
+    },
+    "RECR": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 5,
+          "predict": false,
+          "why": "Remplacer la première ressource du dernier lot par une déjà utilisée dans la seconde phase. Le prochain consommateur doit manquer de sa réservation.",
+          "kind": "substitute",
+          "edits": [
+            [
+              10,
+              1,
+              [
+                26,
+                55
+              ]
+            ]
+          ],
+          "changed": "a319ffa5f855e7babfcbf012ac54b37de036b3dc40ab0f843451e9e8895213eb"
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "predict": false,
+          "why": "Changer l’allocation juste avant validation du second lot. Un manque à ce stade peut affecter les réserves destinées au dernier.",
+          "kind": "substitute",
+          "edits": [
+            [
+              6,
+              1,
+              [
+                16,
+                55
+              ]
+            ]
+          ],
+          "changed": "81764aac77610119a1b334dcb1330eacd753232b267602b59a83e413fd95ec0a"
+        }
+      ]
+    },
+    "REGN": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 5,
+          "predict": true,
+          "why": "Déplacer une des diminutions avant les deux augmentations. L’ordre des bornes peut autoriser une somme identique avec moins de pression sur la limite supérieure.",
+          "kind": "reorder",
+          "edits": [
+            [
+              1,
+              3,
+              3,
+              4,
+              4
+            ]
+          ],
+          "changed": "7330109e13ddc1472f3a2fb5d837551a07e8330dfbe00168be76cf2fffaa12e0"
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "predict": true,
+          "why": "Permuter une augmentation et la première diminution. La somme reste égale, mais une borne intermédiaire pourrait rendre le retour impossible.",
+          "kind": "reorder",
+          "edits": [
+            [
+              2,
+              2,
+              3,
+              4
+            ]
+          ],
+          "changed": "2cf1984dd793f9f472654c6700a2940dde85f8eaf3d1ef47e22ea38140e35f68"
+        }
+      ]
+    },
+    "REWI": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Depuis la première image passée, revenir vers l’image suivante puis retrouver la vue intermédiaire et achever l’identification. Un historique consultable doit tolérer cet aller-retour.",
+          "kind": "longer",
+          "edits": [
+            [
+              3,
+              0,
+              4,
+              3
+            ]
+          ],
+          "changed": "51621e06c88ff1fab36545a69c393abf25a92189f358f524bc10e7fa5cbfa884"
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "predict": false,
+          "why": "Revenir vers le présent avant la deuxième lecture et retarder à nouveau la recherche au dernier recul. La même zone devrait alors désigner un autre instant.",
+          "kind": "substitute",
+          "edits": [
+            [
+              2,
+              4,
+              4,
+              3,
+              3,
+              4
+            ]
+          ],
+          "changed": "c6f2b11b122e8f1029b2eb2cdae3452f3223434810dbe91e6d2a13f100b8c6fa"
+        },
+        {
+          "review": 2,
+          "level": 4,
+          "autonomous": "b43b46f6b030889351ac0365c9dfc33dcae53db7204996eaa94d002ac7849e91",
+          "predict": true,
+          "why": "Rejouer la recherche par accès direct à un repère temporel depuis la trace autonome plutôt que par sept reculs. Vérifier si les deux vues permettent le même repérage.",
+          "kind": "shorter",
+          "edits": [
+            [
+              2,
+              8,
+              [
+                23,
+                48
+              ],
+              [
+                38,
+                28
+              ]
+            ]
+          ],
+          "changed": "41a6377c41092ac2a671b3c4ed8616e6e2744711c31a718fb81ffa3e8290e449"
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "predict": true,
+          "why": "Revenir au présent pendant l’examen puis relire le même voisinage avant de décider. Distinguer la ressemblance de l’objet et son contexte temporel.",
+          "kind": "longer",
+          "edits": [
+            [
+              3,
+              0,
+              4,
+              3
+            ]
+          ],
+          "changed": "9d8511615aeeed4bb637f5f35e3c857bd01311544eb9f7cde40dcac3405c9f18"
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "predict": false,
+          "why": "Après retour vers le présent, répondre avec l’emplacement plausible d’un autre motif. La similarité de forme ne devrait pas suffire pour valider cette correspondance.",
+          "kind": "substitute",
+          "edits": [
+            [
+              3,
+              2,
+              4,
+              [
+                33,
+                24
+              ]
+            ]
+          ],
+          "changed": "31f8cc29ff5ed016b50a691379e30c7f2d5ace8cec51c5c1fc2f68c6d7239707"
+        }
+      ]
+    },
+    "SELE": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Sélectionner le même réglage mais le réorienter dans l’autre sens avant de lancer. Distinguer l’orientation finale d’une simple confirmation.",
+          "kind": "substitute",
+          "edits": [
+            [
+              2,
+              1,
+              3
+            ]
+          ],
+          "changed": "a996dc6c3d26de836d2eea04fff1d2ec557d72ecab11ff8b931a8ab2a9ec6ecb"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Effectuer une seconde rotation à la place du lancement. Un changement de pose supplémentaire ne devrait pas déclencher seul l’exécution.",
+          "kind": "substitute",
+          "edits": [
+            [
+              3,
+              1,
+              4
+            ]
+          ],
+          "changed": "2fecba30d5cfd5fbb2dc1a5a99aa4071b50759192ebfaa5cf48aef8ca75bcaab"
+        }
+      ]
+    },
+    "SPOR": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 2,
+          "predict": false,
+          "why": "Avant que les deux apports n’aient atteint le même poste, activer le destinataire suivant deux fois. Le démarrage différé ne devrait pas compenser un apport absent.",
+          "kind": "substitute",
+          "edits": [
+            [
+              4,
+              2,
+              [
+                40,
+                51
+              ],
+              [
+                40,
+                51
+              ]
+            ]
+          ],
+          "changed": "ffe73078fb6509a9c96c8d5ca0a9d0fed51bd41fa52c560b50f639f11fdcfbbc"
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "predict": false,
+          "why": "Retarder l’entrée du troisième poste en doublant la demande sur le poste amont. La réserve ou la phase de transmission devrait changer malgré les répétitions finales.",
+          "kind": "substitute",
+          "edits": [
+            [
+              6,
+              1,
+              [
+                22,
+                29
+              ]
+            ]
+          ],
+          "changed": "660915433d8cce527216c5d260b8cf56def0605e4c6861914880055dc649776b"
+        }
+      ]
+    },
+    "SU15": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 6,
+          "predict": true,
+          "why": "Viser un autre point de la zone distante. Vérifier si une évolution autonome proche du mobile produit encore la même réunion avant le passage suivant.",
+          "kind": "substitute",
+          "edits": [
+            [
+              3,
+              1,
+              [
+                52,
+                53
+              ]
+            ]
+          ],
+          "changed": "b41c2f0fca1db239c158da8d418cdda9806dca02b6758cb6827e9234bd158830"
+        },
+        {
+          "review": 3,
+          "level": 6,
+          "predict": true,
+          "why": "Retarder la visée lointaine d’un tour. Si le contact utile était déjà préparé localement, le prochain changement de rang peut subsister.",
+          "kind": "reorder",
+          "edits": [
+            [
+              3,
+              2,
+              [
+                13,
+                29
+              ],
+              [
+                43,
+                54
+              ]
+            ]
+          ],
+          "changed": "8cae7ed89e8c0b287759f6b18d8fa85b032a2a16af4fec8c0ef9bd69076f6838"
+        }
+      ]
+    },
+    "TICT": {
+      "probes": [
+        {
+          "review": 4,
+          "level": 6,
+          "predict": true,
+          "why": "Conserver les mêmes cases sur le second plateau mais inverser deux paires. Distinguer le résultat local de la liberté de choisir le plateau suivant.",
+          "kind": "reorder",
+          "edits": [
+            [
+              5,
+              4,
+              [
+                55,
+                15
+              ],
+              [
+                41,
+                22
+              ],
+              [
+                48,
+                15
+              ],
+              [
+                41,
+                8
+              ]
+            ]
+          ],
+          "changed": "e9493a28fa70152d5792c0d9afd16e5a34d48f41210d36274eeb3aed3f9681e3"
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "predict": false,
+          "why": "Sur le troisième plateau, occuper plus tôt la case destinée à un tour tardif. Une réponse de l’adversaire peut empêcher le passage vers la dernière scène.",
+          "kind": "substitute",
+          "edits": [
+            [
+              10,
+              1,
+              [
+                9,
+                36
+              ]
+            ]
+          ],
+          "changed": "b2651c06932c8c72f13d9e8078dafcc65340e652ebdafd50935188f4e54a1a5b"
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "predict": true,
+          "why": "Échanger les contacts gauche et haut en conservant les angles choisis à la fin de ce groupe. Vérifier si la même issue locale ouvre encore la suite.",
+          "kind": "reorder",
+          "edits": [
+            [
+              1,
+              3,
+              [
+                9,
+                15
+              ],
+              [
+                23,
+                8
+              ],
+              [
+                16,
+                15
+              ]
+            ]
+          ],
+          "changed": "846bd165d87b8d8db8e05e0692e9c4f4f61681bd707b1d8326b505d8af63cbb7"
+        }
+      ]
+    },
+    "TRIA": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": false,
+          "why": "Actionner la commande adjacente après la même localisation. La réponse devrait distinguer le choix lié à ce levier d’une touche générique.",
+          "kind": "substitute",
+          "edits": [
+            [
+              2,
+              1,
+              [
+                15,
+                53
+              ]
+            ]
+          ],
+          "changed": "0525ac7d33f3a107c21d0721a6e83cc0381d17ba6d21555bef2852f7aac0272f"
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "predict": false,
+          "why": "Employer la dernière commande dès le premier réglage. La position intermédiaire du levier ne devrait pas permettre la même livraison.",
+          "kind": "substitute",
+          "edits": [
+            [
+              2,
+              1,
+              [
+                35,
+                57
+              ]
+            ]
+          ],
+          "changed": "ee089c9d94ba7190a3a9dca11d511a5910c135abfbdcb5e3374c9f95bd5c8547"
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "predict": true,
+          "why": "Sur un levier sélectionné, effectuer un aller-retour entre deux touches distinctes avant de poursuivre. Une réaction au centre peut s’intercaler pendant ce retour.",
+          "kind": "longer",
+          "edits": [
+            [
+              2,
+              0,
+              [
+                35,
+                57
+              ],
+              [
+                11,
+                53
+              ],
+              [
+                35,
+                57
+              ]
+            ]
+          ],
+          "changed": "d5bb19e921b897b399c375417311c5998f477e0019c9185b477bc9bf23b7e447"
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "predict": true,
+          "why": "Séparer les deux premiers réglages en blocs de sélection et deux actions, puis inverser les blocs. Tester si un seul levier commande les deux livraisons.",
+          "kind": "reorder",
+          "edits": [
+            [
+              1,
+              6,
+              [
+                58,
+                14
+              ],
+              [
+                25,
+                53
+              ],
+              [
+                39,
+                49
+              ],
+              [
+                55,
+                17
+              ],
+              [
+                11,
+                53
+              ],
+              [
+                35,
+                57
+              ]
+            ]
+          ],
+          "changed": "ca66159211775336e6dea582efe05cd8f5d1bd179c3911068268fadec293e7a8"
+        }
+      ]
+    },
+    "UPST": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 5,
+          "predict": false,
+          "why": "Engager la seconde rotation au lieu de celle adjacente à la première traversée. Une inversion peut mettre le mobile du mauvais côté malgré la même longueur.",
+          "kind": "substitute",
+          "edits": [
+            [
+              5,
+              1,
+              [
+                59,
+                17
+              ]
+            ]
+          ],
+          "changed": "d753859513715cb00aab6e82b17f3b4fdf32aa97b76b8eb63a30c28effc29a10"
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "predict": false,
+          "why": "Changer l’ordre des deux dernières approches de la rangée médiane. L’accès au virage suivant devrait être perdu.",
+          "kind": "reorder",
+          "edits": [
+            [
+              8,
+              2,
+              [
+                56,
+                20
+              ],
+              [
+                42,
+                20
+              ]
+            ]
+          ],
+          "changed": "7c2c565e9dd7aa29943065927234f0a1d2425c9222cb60726b8d37e08ba1e3ac"
+        }
+      ]
+    },
+    "VALV": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 3,
+          "predict": false,
+          "why": "Retarder l’activation protectrice jusqu’à la quatrième arrivée. Comparer le contenu du récepteur pendant cette période et le crédit final.",
+          "kind": "substitute",
+          "edits": [
+            [
+              2,
+              5,
+              [
+                33,
+                50
+              ],
+              [
+                33,
+                50
+              ],
+              [
+                34,
+                50
+              ],
+              [
+                34,
+                50
+              ],
+              [
+                8,
+                13
+              ]
+            ]
+          ],
+          "changed": "fac7cdb8bfdc0cf47dd92fa3da36f7408d8352f47946edad470e5ca4b9e2a3d0"
+        },
+        {
+          "review": 2,
+          "level": 3,
+          "predict": false,
+          "why": "Modifier le réglage après les premières arrivées. Même après un début correct, l’ouverture d’une autre branche peut gêner les dernières.",
+          "kind": "substitute",
+          "edits": [
+            [
+              5,
+              1,
+              [
+                33,
+                13
+              ]
+            ]
+          ],
+          "changed": "48eb0968d4d707d62faca3e4f11816aa57a4e04eb11da40010e1445576c45ffa"
+        }
+      ]
+    },
+    "VOIS": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 4,
+          "predict": false,
+          "why": "Rediriger l’un des voisins à l’opposé avant l’épreuve de groupement. Ses voisins restants ne devraient pas fournir la même signature.",
+          "kind": "substitute",
+          "edits": [
+            [
+              8,
+              2,
+              3,
+              3
+            ]
+          ],
+          "changed": "fb58b45b6f001753c8347ff274a928933cc8578d5a6da2c08d8e8d48e46f8838"
+        },
+        {
+          "review": 3,
+          "level": 4,
+          "predict": false,
+          "why": "Inverser seulement la translation tardive du groupe sélectionné. Le crédit en fin de séquence départage présence globale et voisinage local.",
+          "kind": "substitute",
+          "edits": [
+            [
+              17,
+              2,
+              3,
+              3
+            ]
+          ],
+          "changed": "24dad9044692b07adcaaa6f5a5e65ecb0001936a394650b0787a839082041986"
+        }
+      ]
+    },
+    "WA30": {
+      "probes": [
+        {
+          "review": 3,
+          "level": 2,
+          "predict": false,
+          "why": "Déplacer l’agent au lieu de livrer lors du premier retour. Même si le trajet continue, une obligation de livraison doit rester ouverte.",
+          "kind": "substitute",
+          "edits": [
+            [
+              14,
+              1,
+              2
+            ]
+          ],
+          "changed": "e910dc1d6f84e703a3b9606e93305e30eadb5e5beccbed1819c750d0654be420"
+        },
+        {
+          "review": 3,
+          "level": 2,
+          "predict": false,
+          "why": "Modifier la position précédant une interaction intermédiaire. Tester si le crédit final dépend du nombre de livraisons ou de la seule durée.",
+          "kind": "substitute",
+          "edits": [
+            [
+              20,
+              1,
+              3
+            ]
+          ],
+          "changed": "bad76786081c26fab47fa4e0827a82e504be0ba8201b6f6ba67aac74f4a44ca2"
+        }
+      ]
+    },
+    "WEAV": {
+      "probes": [
+        {
+          "review": 2,
+          "level": 1,
+          "predict": true,
+          "why": "Inverser l’aller-retour de la première série. La dernière direction reste identique, mais la première couche peut avoir été engagée dans un autre sens.",
+          "kind": "reorder",
+          "edits": [
+            [
+              1,
+              2,
+              2,
+              1
+            ]
+          ],
+          "changed": "ad40d55d1c65fa1bceee5a0aac6a89988157ca7b3a9a90b75419a09e144c06b9"
+        },
+        {
+          "review": 2,
+          "level": 1,
+          "predict": true,
+          "why": "Inverser les deux opérations voisines avec leurs sélections. Rechercher si elles peuvent coexister avant le croisement avec les fils perpendiculaires.",
+          "kind": "reorder",
+          "edits": [
+            [
+              4,
+              8,
+              [
+                15,
+                32
+              ],
+              1,
+              2,
+              1,
+              [
+                15,
+                26
+              ],
+              2,
+              1,
+              2
+            ]
+          ],
+          "changed": "c949c4c412953c071698f7149a67d995b7de469dc4883e3438f891fac5d91578"
+        },
+        {
+          "review": 2,
+          "level": 1,
+          "predict": true,
+          "why": "Répéter un aller-retour au départ du second fil. Vérifier si le support conserve la première réservation lors de la seconde traversée.",
+          "kind": "longer",
+          "edits": [
+            [
+              8,
+              0,
+              1,
+              2
+            ]
+          ],
+          "changed": "96e3e585bd06915db9f5fd7ecb65a0a505483a56f0e1b89431bbb57389f2187e"
+        }
+      ]
+    },
+    "ZIPP": {
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Revenir par pointage à un ancien sommet au-delà de la paroi, puis reconstruire exactement le suffixe. Le clic doit agir sur l’histoire même sans passage direct.",
+          "kind": "longer",
+          "edits": [
+            [
+              5,
+              0,
+              [
+                48,
+                12
+              ],
+              [
+                48,
+                28
+              ],
+              [
+                32,
+                28
+              ]
+            ]
+          ],
+          "changed": "6356d49bebf1bb127f487d0584584fcdaedcddf3568ac9cb6b69f2d4a0bf78df"
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "predict": true,
+          "why": "Revenir à l’avant-dernier segment de la rangée du haut puis reformer le tracé. La progression finale doit encore compter chaque case une seule fois.",
+          "kind": "longer",
+          "edits": [
+            [
+              4,
+              0,
+              [
+                32,
+                12
+              ],
+              [
+                48,
+                12
+              ],
+              [
+                48,
+                28
+              ]
+            ]
+          ],
+          "changed": "a996f7715e7954cb3a48c778f24625735f8ddf8063a671f8a4255ce44752ae07"
+        }
+      ]
+    }
+  }
+}
