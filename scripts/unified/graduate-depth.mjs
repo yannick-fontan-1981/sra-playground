@@ -15,7 +15,7 @@ const count=(a,f)=>a.filter(f).length;
 
 // The archived physical receipt is expressed in native coordinates.
 // Apply the same public bijection used by independent replay.
-async function physicalDigests(rows,view){
+export async function physicalDigests(rows,view,commands){
  const map=new Map();
  const adapter=project({send:async req=>({frame:[],availableActionIds:[],req})},view);
  for(const r of rows){
@@ -25,6 +25,7 @@ async function physicalDigests(rows,view){
      const {req}=await adapter.send({type:'action',actionId:action,data:point});
      steps.push([req.actionId,req.data?.x,req.data?.y]);
    }
+   commands?.set(r.code,steps);
    map.set(r.code,digest(steps));
  }
  return map;

@@ -1,0 +1,112 @@
+{
+  "GABA/1": {
+    "observation": "Après le dépôt, le pas gauche ne change aucun pixel. Le pas droit qui devait l’annuler en change 50 et reproduit déjà l’image du geste suivant du témoin. La suite finit sans crédit.",
+    "revision": "La barre livrée peut encore bloquer le porteur. L’inverse d’une commande bloquée devient un nouveau déplacement. La branche sans ce pas droit gagne.",
+    "test": "Dater l’éventuel changement de pose avant de commander le retour sur deux bords d’un même volume."
+  },
+  "ISOS/1": {
+    "observation": "La permutation de trois gestes produit 149 pixels de différence dès la troisième pose. Les neuf gestes ne suffisent plus.",
+    "revision": "L’appui latéral du deuxième geste appartient au corps construit par le premier. Deux points distincts ne sont pas nécessairement deux bases disponibles.",
+    "test": "Suivre le propriétaire de chaque face avant et après la pose. Intervertir seulement deux poses dont les supports sont déjà présents."
+  },
+  "LF52/4": {
+    "observation": "Les quatre gestes avancés ne changent chacun qu’un pixel de la bande supérieure. Le déplacement attendu sur le plateau manque avant les sauts suivants.",
+    "revision": "Les captures de fin de ligne ne sont possibles qu’après avoir amené un corps sur la ligne. La permanence de l’appui ne fournit ni sauteur ni réception.",
+    "test": "Tester la permutation seulement après arrivée d’un corps sur chacune des deux origines."
+  },
+  "LF52/5": {
+    "observation": "La branche droite peut commencer plus tôt. Les quatre premiers clics déplacés modifient le plateau, mais l’état après les quatorze commandes permutées diffère sur 2 518 pixels du témoin.",
+    "revision": "J’avais agrégé la descente et le rapprochement terminal. Ce dernier utilise un résultat de l’autre descente.",
+    "test": "Avancer seulement les quatre gestes préparatoires de droite et conserver le rapprochement après la descente de gauche."
+  },
+  "LP85/2": {
+    "observation": "Les deux commandes supposées inverses changent respectivement 29 et 93 pixels. Après les deux il en reste 122 de différents, et la suite ne ferme plus les deux cibles.",
+    "revision": "Le sens contraire d’un indice ne garantit pas un inverse. Les domaines d’entraînement peuvent se croiser et changer à la première action.",
+    "test": "Mesurer le support affecté avant et après le premier transfert. Essayer l’ordre inverse depuis la même position."
+  },
+  "LS19/4": {
+    "observation": "Au retour de quatre boucles latérales, deux zones de la légende diffèrent encore de celle du témoin. Le niveau n’est pas crédité après 40 commandes.",
+    "revision": "Le retour du même angle ne garantit pas celui du dessin. Chaque nouvelle entrée a pu agir sur deux cycles distincts et sur la réserve.",
+    "test": "Comparer le plus petit retour de chaque attribut puis examiner s’il existe un instant de retour commun avant épuisement."
+  },
+  "LS19/6": {
+    "observation": "L’aller-retour immédiat produit un changement du signe inférieur de 27 pixels sans compter les deux points débités. Le signe diffère de 63 pixels de celui du témoin au dixième geste.",
+    "revision": "L’entrée déclenche bien un changement. Le raccourci a supprimé d’autres corrections, dont celle du quatrième geste. La fin du témoin n’est plus compatible.",
+    "test": "Reprendre la trajectoire autonome entière en distinguant le coût du premier déclenchement et l’ordre des corrections à refaire."
+  },
+  "LS20/3": {
+    "observation": "Dès le retour de la boucle, huit pixels du signe et quatre de la réserve diffèrent. Le même désaccord dans le signe subsiste à la veille de l’arrivée. Le dernier geste laisse l’image identique.",
+    "revision": "Le changeur est réarmé lors de la nouvelle entrée. Le trajet géométrique vers le cadre reste possible avec un attribut refusé.",
+    "test": "Faire varier le nombre de réentrées sur le changeur de forme et chercher le premier retour au signe requis avant de tenter le même accès."
+  },
+  "LS20/4": {
+    "observation": "La première commande du détour ne modifie que deux pixels de la réserve. L’action opposée modifie alors la position. Les deux images restent distantes de 54 pixels avant l’arrivée attendue.",
+    "revision": "Même un geste bloqué est débité dans cette situation. Revenir sans vérifier le premier mouvement modifie le prochain point de départ.",
+    "test": "Comparer un seul essai contre la paroi et un vrai détour amorcé depuis une autre position."
+  },
+  "LS20/5": {
+    "observation": "Les deux pas de la boucle après la première cible laissent 36 différences hors réserve, réparties sur plusieurs marques. La légende ultérieure ne suit plus le cycle de cinq changements. Aucun crédit au geste 88.",
+    "revision": "L’écart de phase avec les dispositifs mobiles explique une perte de rendez-vous même si la première acquisition a été conservée.",
+    "test": "Comparer un trajet qui conserve la phase au passage et une attente de deux commandes après l’acquisition. Lire le premier cadre séparément du second."
+  },
+  "LS20/6": {
+    "observation": "En déplaçant le détour de deux positions, on retrouve exactement l’image de l’autre branche ratée au geste 29 et la même image finale. Les recharges arrivent aux gestes 34, 44 et 66.",
+    "revision": "Cette permutation ne suffit pas à isoler la persistance du crédit. Les deux plans se rejoignent dans un état qui a perdu l’alignement temporel du témoin.",
+    "test": "Retarder la commande seulement après la dernière correction mobile, puis observer si la première marque reste absente à la seconde livraison."
+  },
+  "LS20/7": {
+    "observation": "Après la boucle latérale, seize pixels du signe ont changé en plus de la dépense. Le retour n’est pas neutre et il reste vingt différences dans la légende avant la dernière commande.",
+    "revision": "Le mouvement de la fenêtre n’était pas la seule intervention. Le retour passe de nouveau sur le dispositif de forme et compte une correction supplémentaire.",
+    "test": "Comparer deux itinéraires revenant aux mêmes repères avec le même nombre de contacts sur le changeur de forme."
+  },
+  "LS20/8": {
+    "observation": "Immédiatement après l’aller-retour, seules huit différences dans la réserve sont visibles. Une différence apparaît dans la zone du porteur au pas suivant. La branche ne reçoit ensuite qu’une correction de pose au lieu de deux.",
+    "revision": "Même un retour apparemment neutre au même repère peut déphaser un porteur temporairement masqué. Les motifs fixes ne suffisent pas à synchroniser le retour.",
+    "test": "Extrapoler le porteur pendant l’occultation et choisir une attente différente pour conserver les deux contacts attendus."
+  },
+  "M0R0/1": {
+    "observation": "La variante de 25 commandes ne reproduisait pas le succès autonome annoncé. Par transcription, un pas vers le bas a été remplacé par un pas à droite dans la suite de mouvements parallèles.",
+    "revision": "Le refus est réel pour cette variante. Il ne réfute pas la réussite du pilote initial. L’étiquette de reproduction est retirée pour cet essai.",
+    "test": "Extraire directement les commandes de la trace autonome, comparer chaque signature puis remplacer uniquement le pas qui différencie les deux suites."
+  },
+  "MEMO/2": {
+    "observation": "Après la mauvaise réponse au geste 10, la scène du geste 8 revient à six pixels de réserve près. Rejouer le geste 9 fait apparaître une scène différente de la première de 84 pixels. L’ancienne réponse finale échoue.",
+    "revision": "La reprise replace dans une étape déjà vue, sans garantir que la question suivante sera identique. Conserver la relation entre images et symboles, réévaluer la question visible après chaque réponse.",
+    "test": "Provoquer une erreur avant le dernier choix, puis réinterpréter la nouvelle scène. Comparer la réponse à celle du trajet enregistré et vérifier le crédit."
+  },
+  "R11L/3": {
+    "observation": "Après un premier transfert, cliquer au geste 3 sur l’ancienne position de l’ancre change 109 pixels. Les seize gestes de la solution prolongés de ce clic ne donnent plus le crédit.",
+    "revision": "Une position libérée peut servir de destination. Dans une scène avec sélection persistante, revisiter une position ne signifie donc pas reprendre l’objet initial.",
+    "test": "Retrouver le même objet à sa nouvelle position. Comparer un clic sur ce motif déplacé et un clic sur son ancienne position, puis suivre la même attribution."
+  },
+  "R11L/4": {
+    "observation": "Les deux premiers gestes en ordre inversé changent respectivement 113 et 120 pixels. Au bout des quatre gestes, 169 pixels distinguent les deux dispositions. La fin commune ne suffit pas.",
+    "revision": "Les fournisseurs visuellement distincts peuvent se partager un état de sélection initial. Vérifier qui est déjà actif avant de supposer deux transferts indépendants.",
+    "test": "Comparer les premiers gestes des deux ordres en distinguant un déplacement d’une sélection. Permuter ensuite deux transferts qui débutent chacun par une sélection vérifiée."
+  },
+  "R11L/5": {
+    "observation": "Les gestes supplémentaires 7 et 8 changent 25 puis 26 pixels. Après les deux, 27 pixels diffèrent encore du point de départ. Le geste suivant change 132 pixels et le trajet échoue.",
+    "revision": "La comparaison de deux ancres modifie la sélection active même lorsque les positions semblent conservées. La réversibilité dépend du fournisseur actif juste avant le déplacement.",
+    "test": "Relever le marquage avant les deux sélections. Réactiver le fournisseur initial et vérifier si le déplacement suivant rejoint le trajet de référence."
+  },
+  "STCK/1": {
+    "observation": "Après les trois premières inscriptions, 88 pixels distinguent les programmes. Après les sept gestes, l’image retrouve le départ à douze pixels près en haut à droite, sans crédit.",
+    "revision": "Un changement d’ordre peut provoquer une chute ou une reprise pendant l’exécution. Vérifier les états intermédiaires atteignables avant de raisonner sur la somme des déplacements.",
+    "test": "Comparer deux programmes de même déplacement total avec des trajectoires intermédiaires différentes. Relever si le premier lancement modifie ou restitue le point de départ."
+  },
+  "STCK/3": {
+    "observation": "Enlever une autre instruction modifie 138 pixels dès le premier geste. Après ajout de la frappe et lancement, le troisième geste ne fournit aucun crédit.",
+    "revision": "La position et le moment de la frappe dépendent de la ligne conservée. Une capacité disponible dans le programme ne suffit pas à garantir son effet.",
+    "test": "Faire varier la ligne supprimée à nombre d’instructions constant. Comparer ensuite deux programmes identiques à une frappe près au contact présumé."
+  },
+  "TU93/3": {
+    "observation": "Le report des deux allers-retours avant le croisement réussit en 17 gestes. Au geste 9 il reste deux pixels de différence. Dès le dixième geste les images coïncident à nouveau.",
+    "revision": "Plusieurs distributions temporelles de l’attente préservent un passage. L’instant de convergence peut être postérieur au premier contact présumé dangereux.",
+    "test": "Déplacer la même durée d’attente sur une troisième partie du trajet. Tester aussi une attente plus courte pour séparer la contrainte de phase de la simple pénalité de détour."
+  },
+  "TU93/7": {
+    "observation": "Après la seconde boucle au geste 17, par rapport au premier retour au geste 11, quatre blocs de neuf pixels changent en haut et huit pixels dans la jauge. La partie se termine en échec au geste 22.",
+    "revision": "Le retour au même emplacement ne restitue pas la phase des autres mobiles. Répéter une manœuvre utile une fois peut refermer le créneau de traversée.",
+    "test": "Faire varier le nombre de pas avant le retour. Comparer les positions relatives des autres mobiles et le passage possible au même endroit."
+  }
+}
