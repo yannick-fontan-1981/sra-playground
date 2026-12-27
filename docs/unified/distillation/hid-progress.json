@@ -2,15 +2,14 @@
   "registered": 43,
   "levels": 290,
   "decisions": 9000,
-  "reviewed": 2,
-  "reviewedLevels": 12,
-  "reviewedDecisions": 74,
+  "reviewed": 3,
+  "reviewedLevels": 18,
+  "reviewedDecisions": 133,
   "pending": [
     "AMZE",
     "COMB",
     "CONN",
     "CRAF",
-    "DAME",
     "DICO",
     "DIM6",
     "DNOI",
@@ -48,7 +47,7 @@
     "THER",
     "ZIPP"
   ],
-  "proof": "bbfa8c4cc4ccdc0e97db62bba3b1c9d3769576654e839ef4c22a28848270e55a",
+  "proof": "104dfc0bb93d265d97c568db1fe8e452ff6cf1ad3beab577d918513286b54f56",
   "rows": [
     {
       "code": "AMZE",
@@ -93,7 +92,36 @@
       "steps": 59,
       "anchors": 6,
       "oracle": true,
-      "session": null
+      "session": {
+        "decisions": 59,
+        "consultations": 59,
+        "images": 354,
+        "disagreements": 2,
+        "partial": 0,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          6,
+          14,
+          24,
+          34,
+          45,
+          59
+        ],
+        "rules": [
+          "parité-et-saut",
+          "contact-consommé",
+          "sélection-révisable",
+          "contrat-résiduel",
+          "attribution-des-relais",
+          "portée-conditionnelle",
+          "production-d-attribut",
+          "ordre-des-effets"
+        ],
+        "proof": "414e74d895cf20101db7f8b4a896f808b25481ecde24ebff0cd4880aa7c8cc0e"
+      }
     },
     {
       "code": "DICO",
