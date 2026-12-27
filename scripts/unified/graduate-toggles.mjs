@@ -13,7 +13,7 @@ import {coupled} from '../../src/gsa/factors/products.mjs';
 import {wiring} from '../../src/gsa/factors/signals.mjs';
 
 const click=([x,y])=>({action:6,point:{x,y}});
-export async function survey(r){
+export async function survey(r,inverse=false){
  const h=dispatcher(r.seed),b=bench(h,r);
  try{
    const levels=[];
@@ -28,14 +28,14 @@ export async function survey(r){
      const addresses=[...g.inputs,...g.feedback,...g.bits,...g.sources.map(t=>t.p)];
      const commands=addresses.map(click);
      const states=new Map([[0,{id:0,path:[],before:signature(s),frame:pixels(s)}]]);
-     const restore=async row=>{
-       let p=await b.prefix(i);
+     const restore=async(row,p)=>{
+       p??=await b.prefix(i);
        for(const j of row.path){p=await b.call(commands[j]);b.costs.repeated++}
        assert.equal(signature(p),row.before);
        return p;
      };
      for(const row of states.values()){
-       s=await restore(row);
+       s=await restore(row,inverse?s:undefined);
        const tests=[];
        for(const [j,command]of commands.entries()){
          const v=await b.call(command),result=signature(v),credit=v.levelsCompleted>s.levelsCompleted;
@@ -63,6 +63,12 @@ export async function survey(r){
          s=await restore(row);
        }
        row.tests=tests;
+       if(!inverse)continue;
+       // Reuse the origin only after independently checking its entire signature.
+       for(const j of row.path.slice().reverse()){
+         s=await b.call(commands[j]);b.costs.repeated++;
+       }
+       assert.equal(signature(s),states.get(0).before);
      }
      levels.push({level:t.level,opening:i,w:origin.w,addresses,n:g.inputs.length,outputs:g.feedback.length,
        nodes:g.gates.length,states:[...states.values()]});
@@ -71,7 +77,9 @@ export async function survey(r){
  }finally{h.close()}
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
- const r=await survey(sources.find(t=>t.code==='LOGI'));
+ const [mode,path]=process.argv.slice(2);
+ const inverse=mode==='--inverse';
+ const r=await survey(sources.find(t=>t.code==='LOGI'),inverse);
  console.log(r.cost,r.levels.map(t=>[t.states.length,t.states.flatMap(v=>v.tests).filter(c=>c.credit).length]));
- save(process.argv[2]??evidence+'U152a-toggles.json.gz',r);
+ save(inverse?(path??evidence+'U152a-inverse.json.gz'):(mode??evidence+'U152a-toggles.json.gz'),r);
 }

@@ -42,14 +42,20 @@ export function verifyArm(arm){
 // A targeted run may be extended by an explicitly disjoint set. Verify
 // each native receipt in its original order, then the combined totals.
 // The complete reference above still requires a single 138-game receipt.
-export function verifyBatches({manifest,rows,summary,proof},batches){
-  assert.equal(manifest.view,'native');
+export function verifyBatches(arm,batches){
+  return verifyReplay(arm,batches,'native');
+}
+export function verifyReplay({manifest,rows,summary,proof},batches,expectedView,projected){
+  assert(expectedView);
+  assert.equal(manifest.view,expectedView);
   assert(batches.length&&batches.every(list=>list.length));
   matchSet(rows,batches.flat());
   const runs=rows.map(row=>{
     const r=check(row);
     for(const k of ['view','policy','source','fingerprint'])assert.equal(r[k],manifest[k]);
-    assert.equal(r.physical,digest(r.steps.map(t=>[t.action,t.point?.x,t.point?.y])));
+    const physical=expectedView==='native'?digest(r.steps.map(t=>[t.action,t.point?.x,t.point?.y])):projected?.get(r.code);
+    assert(physical);
+    assert.equal(r.physical,physical);
     let cost=0;
     assert.deepEqual(r.reached,r.cost.slice(0,r.won).map(n=>cost+=n));
     return {code:r.code,view:r.view,hash:r.hash,count:r.steps.length,physical:r.physical,

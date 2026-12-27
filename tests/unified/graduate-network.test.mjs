@@ -73,3 +73,11 @@ test('the short path leaves open questions, adaptive measurements stay separate 
  }
  assert.deepEqual([baseline,pairs],[2862,4802]);
 });
+
+test('reversing an observed route recovers the same public intervention table at lower cost',()=>{
+ const quick=read(evidence+'U152a-inverse.json.gz');
+ assert.deepEqual({...quick,cost:table.cost},table);
+ assert.equal(quick.cost.rebuild,table.cost.rebuild);
+ assert.equal(quick.cost.paid-quick.cost.repeated,table.cost.paid-table.cost.repeated);
+ assert(quick.cost.paid<table.cost.paid);
+});

@@ -1,0 +1,155 @@
+// Evidence ledger. Keep the winning run, the current pilot, the probes
+// and the counterfactual evaluation distinct. Never imported by the agent.
+import assert from 'node:assert/strict';
+import {existsSync,writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {evidence,read,save,digest,sum,matchSet} from './harness.mjs';
+import {loadRegister} from './graduate-register.mjs';
+import {verifyArm,verifyReplay} from './transfer-score.mjs';
+import {allCases} from './graduate-extensions.mjs';
+import {project,projections as views} from '../hid/strategy-views.mjs';
+import {measures} from './graduate-measures.mjs';
+
+const policy='counted-factoredrelative';
+const graduates='docs/unified/distillation/graduates/';
+const count=(a,f)=>a.filter(f).length;
+
+// The archived physical receipt is expressed in native coordinates.
+// Apply the same public bijection used by independent replay.
+async function physicalDigests(rows,view){
+ const map=new Map();
+ const adapter=project({send:async req=>({frame:[],availableActionIds:[],req})},view);
+ for(const r of rows){
+   const steps=[];
+   for(const {action,point}of r.steps){
+     if(action==='undo'||action==='reset'){steps.push([action,null,null]);continue}
+     const {req}=await adapter.send({type:'action',actionId:action,data:point});
+     steps.push([req.actionId,req.data?.x,req.data?.y]);
+   }
+   map.set(r.code,digest(steps));
+ }
+ return map;
+}
+export async function visual(archives){
+ const pool=new Map();
+ for(const tag of archives){
+   const file=read(evidence+tag+'-transforms.json.gz');
+   assert.equal(file.digest,digest(file.arms));
+   matchSet(file.arms.map(t=>({code:t.manifest.view})),views);
+   const byCase=new Map();
+   const {source,fingerprint}=file.arms[0].manifest;
+   for(const arm of file.arms){
+     const {manifest:m,rows}=arm;
+     assert.equal(m.source,source);
+     assert.equal(m.fingerprint,fingerprint);
+     assert.equal(m.policy,policy);
+     const checked=verifyReplay({...arm,proof:[arm.proof]},[file.arms[0].rows.map(t=>t.code)],m.view,
+       await physicalDigests(rows,m.view));
+     for(const [code,r]of checked){
+       if(!byCase.has(code))byCase.set(code,{source,tag,coverage:[]});
+       byCase.get(code).coverage.push({view:m.view,won:r.won,levels:r.levels,steps:r.steps.length,hash:r.hash});
+     }
+   }
+   // Replace the previous ten views together. No selection by score.
+   for(const [key,value]of byCase)pool.set(key,value);
+ }
+ return pool;
+}
+export function anchorRows(item,d){
+ const {source:r,trace,audit}=item;
+ assert.equal(r.hash,d.source);
+ assert.equal(d.review,'retrospective');
+ assert.equal(r.code,d.code);
+ for(const name of ['proposal','opening','rival','world','simulation','test','revision','principle','transfer','limit','recovery'])
+   assert.equal(typeof d[name]==='string'&&!!d[name].trim(),true,name);
+ for(const name of ['operators','coherences'])assert(d[name].length&&new Set(d[name]).size===d[name].length);
+ for(const module of d.operators)assert(/^[a-z0-9-]+$/.test(module)&&existsSync('src/gsa/factors/'+module+'.mjs'),module);
+ for(const id of d.coherences)assert(/^C(0[1-9]|1[0-9]|2[0-8])$/.test(id));
+ if(d.oracle){
+   assert.match(d.oracle.sha256,/^[0-9a-f]{64}$/);
+   assert(d.oracle.contribution&&d.oracle.lines.length);
+ }
+ assert.equal(d.levels.length,r.levels);
+ let start=0;
+ return d.levels.map(({level,step,situation,experiment,implication},j)=>{
+   assert.equal(level,1+j);
+   assert(Number.isSafeInteger(step)&&step>0&&step<=r.cost[j],r.code+' '+level);
+   assert(situation&&experiment&&implication);
+   const i=start+step-1;
+   start+=r.cost[j];
+   const {before,after,forks}=audit.rows[i],event=trace.events[i];
+   const action=r.steps[i],intent=r.intents[i];
+   assert.equal(level,action.level);
+   assert.equal(action.after,after.hash);
+   return {level,step,i,before:before.hash,action,credit:event.credit,alternatives:forks.length,
+     different:count(forks,q=>q.result.hash!==after.hash),outcome:intent.outcome,
+     relation:intent.relation??intent.method,phase:intent.inference?.phase};
+ });
+}
+export async function depth(tag,cohort,transforms,projections){
+ const entries=loadRegister().filter(t=>cohort.includes(t.tag));
+ assert(cohort.every(t=>entries.some(q=>q.tag===t)));
+ const transfer=read(evidence+tag+'-transfer.json');
+ const panel=read(evidence+tag+'-results.json.gz');
+ assert.deepEqual(panel.arms.map(a=>a.manifest.policy),transfer.order.slice(2));
+ const policies=panel.arms.map(a=>verifyArm(a));
+ const current=policies.at(-1);
+ const visualCases=await visual(transforms);
+ const targeted=measures(projections);
+ const cases=allCases(entries);
+ const rows=cases.map(item=>{
+   const {source:r,code,summary}=item;
+   const d=read(graduates+code+'.json');
+   const anchor=anchorRows(item,d);
+   const views=visualCases.get(code),test=targeted.get(code);
+   assert(views&&test,code);
+   if(test.source)assert.equal(test.source,r.hash);
+   const t=transfer.rows.find(z=>z.code===code);
+   const now=current.get(code);
+   assert.equal(t.demonstrated,false);
+   assert.equal(now.source,transfer.source);
+   assert.equal(now.opening,r.opening);
+   assert.deepEqual(t.levels.slice(2),policies.map(a=>a.get(code).won));
+   assert.deepEqual(t.actions.slice(2),policies.map(a=>a.get(code).steps.length));
+   const causal=!!t.games[5]&&![0,1,2,3].some(i=>t.games[i]);
+   assert.equal(causal,transfer.summary.qualified.includes(code));
+   const outcomes=Object.fromEntries(Object.entries(Object.groupBy(r.intents,x=>x.outcome)).map(([k,a])=>[k,a.length]));
+   return {code,source:r.hash,first:entries.find(x=>x.code===code).tag,summary,review:digest(d),anchor,
+     oracle:d.oracle?.sha256??null,principle:d.principle,limit:d.limit,operators:d.operators,coherences:d.coherences,
+     outcomes,test,views,completeViews:count(views.coverage,q=>q.won===q.levels),
+     native:{hash:now.hash,won:now.won,gestures:now.steps.length,claims:now.claims,restored:now.learning.restored,
+       undo:count(now.steps,t=>t.action==='undo'),reset:count(now.steps,t=>t.action==='reset')},
+     controlled:{levels:t.levels,actions:t.actions,interaction:t.interaction,kinship:t.kinship,causal}};
+ });
+ const totals={cases:rows.length,oracles:count(rows,r=>r.oracle),anchors:sum(rows,r=>r.anchor.length),
+   decisions:sum(rows,r=>r.summary.steps),forks:sum(rows,r=>r.summary.forks),unpaired:sum(rows,r=>r.summary.unpaired),
+   distinct:sum(rows,r=>r.summary.forks-r.summary.same),stopped:sum(rows,r=>r.summary.stopped),
+   fullNative:count(rows,r=>r.native.won===r.summary.levels),fullViews:sum(rows,r=>r.completeViews),
+   allViews:count(rows,r=>r.completeViews===views.length),
+   won:sum(rows,r=>sum(r.views.coverage,t=>t.won)),
+   causal:rows.filter(r=>r.controlled.causal).map(r=>r.code)};
+ const data={tag,cohort,transforms,projections,source:transfer.source,order:transfer.order,totals,rows};
+ return {...data,proof:digest(data)};
+}
+export function csv({rows,tag}){
+ const header=['Univers','Premier lot','Niveaux','Source oracle','Situations commentées','Décisions du témoin',
+   'Alternatives','Effets différents','Défaites alternatives','UNDO du banc','RESET du banc','Mécanisme étudié',
+   'Mesure ciblée','Preuve','Natif '+tag,'Local seul','Transfert décisif','Gestes natifs','UNDO natifs','RESET natifs',
+   'Vues terminées sur 10','Lot des vues','Vues incomplètes','Principe proposé','Limite documentée','Dossier'];
+ const lines=rows.map(r=>{
+   const {summary:s,test,controlled:c,native:n}=r;
+   return [r.code,r.first,s.levels,r.oracle?'oui':'non',r.anchor.length,s.steps,s.forks,s.forks-s.same,s.stopped,
+     s.undo,s.reset,test.kind,test.observation,test.id,n.won,c.levels[2],c.causal?'oui':'non',n.gestures,n.undo,n.reset,
+     r.completeViews,r.views.tag,r.views.coverage.filter(q=>q.won<q.levels).map(q=>q.view+' '+q.won+'/'+q.levels).join(', '),
+     r.principle,r.limit,graduates+r.code+'.json'];
+ });
+ return [header,...lines].map(t=>t.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\n')+'\n';
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+ const [tag,...args]=process.argv.slice(2);
+ assert.equal(args.length,3,'panel, enrollment tags, transform tags, projection tags');
+ const audit=await depth(tag,...args.map(t=>t.split(',')));
+ console.log(audit.totals);
+ save(evidence+tag+'-depth.json.gz',audit);
+ writeFileSync(evidence+tag+'-depth.csv',csv(audit));
+}

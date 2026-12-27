@@ -18,8 +18,7 @@ export function unpack({cases,proof},rows){
    return {...t,source:r,summary:reviewCase(r,t.trace,t.audit)};
  });
 }
-function groups(){
- const entries=loadRegister();
+function groups(entries=loadRegister()){
  const rows=verifiedSources(entries);
  const baseline=read(archive);
  const initial=new Set(baseline.cases.map(t=>t.code));
@@ -29,8 +28,8 @@ function groups(){
    .map(([tag,group])=>({tag,records:group.map(e=>rows.find(r=>r.code===e.code))}));
  return {historical,batches};
 }
-export function allCases(){
- const {historical,batches}=groups();
+export function allCases(entries){
+ const {historical,batches}=groups(entries);
  return historical.concat(batches.flatMap(t=>unpack(read(bundle(t.tag)),t.records)));
 }
 export async function extend(trials,traces){
