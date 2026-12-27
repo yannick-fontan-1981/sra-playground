@@ -7626,3 +7626,24 @@ Le [registre](distillation/graduate-register.json) conserve la première réussi
 Les [essais de voisinage](evidence/U180g-graduates.json.gz) couvrent les 61 décisions, avec 154 alternatives et 659 commandes de banc dont 136 annulations et six réinitialisations réussies. Dans 64 cas, un geste différent reproduit l’observation de référence. Le [second contrôle](evidence/U180g-GRIL-answers.json.gz) remplace tour à tour chaque réponse par chacun des autres dessins présentés. Les 72 substitutions changent toutes l’observation. Aucune n’obtient le passage du niveau en conservant le reste du parcours. Les 442 commandes des variantes ont été retirées par 442 annulations contrôlées, en plus des 61 gestes du témoin.
 
 Sur les 19 identifications, 17 sont uniques dans la vue du moment. Au niveau 6, les gestes 11 et 18 demandent l’intersection des vues pour écarter respectivement deux et une réponses encore compatibles. La réussite seule n’aurait pas démontré l’élimination de ces possibilités. Une mémoire vide ne rend pas toute réussite impossible par hasard. Le contraste porte sur les propositions justifiées de cet élève. Reproduire avec `node scripts/unified/graduate-identifications.mjs --replay U180g` et contrôler le registre avec `node scripts/unified/graduate-register.mjs`.
+
+## U182g · Quelle part de l’écriture contribue à la résolution ?
+
+Les [huit contrôles](evidence/U182g-results.json.gz) sur SC25 partent du même premier écran sur le commit `e7732be99`. Les 563 gestes sont rejoués, pour 88,501 secondes de calcul processeur des pilotes. Les [prévisions et mesures](evidence/U182g-inscriptions.json) conservent les références des apprentissages et les positions anticipées. Les interventions portent sur un professeur fixe, utilisé pour le développement.
+
+| Composants retirés | Niveaux | Gestes | Réemplois prédits | Nature exacte | Nature et pose exactes |
+|---|---:|---:|---:|---:|---:|
+| Aucun | 6 | 127 | 15 | 15 | 15 |
+| Rappel des effets | 0 | 22 | 0 | — | — |
+| Insertion des dessins dans le plan | 3 | 67 | 0 | — | — |
+| Hypothèse d’inversion | 4 | 109 | 10 | 10 | 10 |
+| Recalage lors de la croissance | 6 | 127 | 15 | 15 | 13 |
+| Contrôle du passage à distance | 3 | 67 | 2 | 0 | 0 |
+| Rappel et insertion | 0 | 22 | 0 | — | — |
+| Lecture et écriture de la grille | 0 | 22 | 0 | — | — |
+
+L’interaction entre rappel et composition atteint **+3 niveaux** (6 − 0 − 3 + 0). Les coûts en gestes diffèrent aussi de +60 selon ce contraste, sur des horizons de progression inégaux. Le témoin sans recalage choisit exactement les mêmes gestes et se trompe sur les poses des gestes 82 et 110. La correction produit ici un progrès explicatif sans gain de niveau.
+
+Le pilote complet réalise 66 mouvements et 61 pressions sur la grille. Une pression initiale sans inscription entraîne une seconde tentative. Les 18 dessins menés à terme comprennent trois expériences qui découvrent un changement de dimensions, un déplacement discontinu et la disparition d’un signal avec son obstacle associé. Les 15 suivants réutilisent ces observations. Le [contrôle des pixels](../../scripts/unified/diagram-check.mjs) suit les deux pigments mobiles en écartant les pixels fixes du premier écran de chaque niveau. Il vérifie l’encombrement, la position, l’orientation et la disparition des pigments liés. Les 75 poses prévues et mesurables correspondent aux images suivantes. Les trois expériences initiales, les 43 pressions intermédiaires et les six changements de niveau ont des verdicts séparés.
+
+Pour les trois derniers niveaux, la première suite de mouvements et d’effets proposée rejoint le but en simulation et correspond à la suite effectivement jouée. Les 80 suffixes annoncés qui arrivent au but sont emboîtés et ne constituent pas 80 expériences indépendantes. Certaines étapes futures comportent des hypothèses de destination ou d’inversion déclarées dans le plan. Le moteur réévalue son trajet après chaque changement. Refaire `node scripts/unified/diagram-check.mjs --replay`. La suite générale au commit de l’élève a passé 1 501 tests, les contrôles de continuité et le contrôle de types.
