@@ -7076,3 +7076,22 @@ Sur ESCT et SNAR, comparer une intervention et un simple tour qui conserve la pr
 L’audit complet a vérifié les empreintes des **100 descriptions et des 100 traces**, 1 101 références et les renvois aux 28 cohérences. Les 348 arguments se répartissent en 229 propositions retenues, 111 restreintes, 5 rejetées et 3 ouvertes. Les 24 thèmes se retrouvent chacun dans plusieurs dossiers. Les 636 niveaux appartiennent au périmètre des arguments. Le nombre de variantes ne mesure ni la couverture de chaque règle ni la capacité du pilote à la redécouvrir. Les prédictions du rédacteur utilisent la description et le trajet. Les 560 accords avec le rejeu sur 577 ne sont donc pas une estimation en aveugle. Les essais démentis restent visibles, y compris les interventions mal ciblées. La prochaine épreuve doit isoler les leçons réutilisables hors de la parenté des exemples.
 
 [ESCT](distillation/cases/ESCT.json) · [MOTO](distillation/cases/MOTO.json) · [SIGN](distillation/cases/SIGN.json) · [SNAR](distillation/cases/SNAR.json) · [TEQU](distillation/cases/TEQU.json) · [UPST](distillation/cases/UPST.json). La vague ajoute 18 hypothèses examinées et 49 variantes natives, dont 49 résultats conformes à la prévision. Le [registre des essais](distillation/trials.json) atteint 100 dossiers sur 100, 577 variantes et 17 contradictions conservées.
+
+### U166p — Les dix transferts résistent au rétablissement des trois niveaux de référence
+
+Sur la [révision e2056cadf](https://github.com/yannick-fontan-1981/sra-playground/commit/e2056cadff6439f5bac2547447c579fc136d15c8), les [témoins historiques](evidence/U166p-replica.json.gz) et les [quatre conditions actuelles](evidence/U166p-results.json.gz) couvrent chacun 138 jeux et 931 niveaux. Le groupe de 50 professeurs est figé. Les temps CPU sont arrondis et dépendent de la charge de la machine.
+
+| Condition | Jeux | Niveaux | Jeux hors professeurs | Niveaux hors professeurs | Gestes | Annulations | Réinitialisations | CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Historique vide | 24 | 169 | 16 | 104 | 8 557 | 21 | 2 | 1 189 |
+| Historique enseigné | 30 | 216 | 18 | 122 | 9 946 | 58 | 7 | 1 449 |
+| Actuel vide | 35 | 278 | 26 | 208 | 12 236 | 9 | 3 | 2 709 |
+| Anciens enseignements | 39 | 310 | 26 | 210 | 12 996 | 37 | 7 | 3 006 |
+| Inférences seules | 44 | 342 | 35 | 272 | 14 528 | 10 | 1 | 3 315 |
+| Ensemble | 51 | 391 | 38 | 291 | 15 807 | 32 | 5 | 3 287 |
+
+Les [six contrôles appariés](evidence/U166p-transfer.json) ont exécuté et rejoué 74 070 gestes. Face à U165p, le moteur complet gagne 12 niveaux sur GORI (+1), ONDE (+5) et CATR (+6), termine les deux derniers et économise 95 gestes. Une trajectoire de SS25 change à score et coût égaux. Aucune perte de niveau sur les 138 jeux face à U165p ni face aux cinq autres conditions ci-dessus. Le groupe de 50 professeurs atteint 13 jeux et 100 niveaux sur 330. La victoire sur ONDE est également présente sans transfert.
+
+Le [recensement par jeu](evidence/U166p-inventory.csv) distingue les 18 acquis hors professeurs de U134t, les dix nouveaux également gagnés localement et les dix qui nécessitent le transfert. MIND exige les deux banques. Pour CONN, SS05, SS06, SS07, SS08, SS10, SS11, SS15 et SS18 les inférences seules suffisent. L’interaction vaut +3 jeux et +17 niveaux. Huit titres relèvent d’une même parenté et seuls SS10, SS11, SS15 et SS18 sont également absents du pilote historique U59x. Ces comparaisons sur le panel de développement ne mesurent pas la performance sur une collection inconnue.
+
+Les [38 dossiers extérieurs](evidence/U166p-depth.csv) couvrent les 260 niveaux des jeux terminés, dont 20 jeux avec un texte d’oracle. Sur les 8 700 décisions des témoins archivés, 18 733 variantes ont été rejouées et une décision reste sans alternative appariée. Ces témoins peuvent différer des trajectoires actuelles. [Les 36 jeux réévalués](evidence/U166j-transforms.json.gz) rejoignent [les deux autres](evidence/U166g-transforms.json.gz) sur la même révision. Le contrôle réuni donne 380 réussites sur 380 et 2 600 niveaux sur 2 600. C’est une invariance vérifiée pour ces transformations de ces jeux déjà terminés, sans généralisation présumée à un autre mécanisme.
