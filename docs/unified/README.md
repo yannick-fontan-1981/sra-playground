@@ -7989,3 +7989,25 @@ Le [banc complet](../../scripts/unified/glyph-permutations.mjs) repart au premie
 **Décomposition des traits.** Sur les 24 paires de signes dont la distinction se trouve à l’intérieur du cadre, la décomposition par covariation produit chaque fois une prévision anticipée au troisième geste, vérifiée après exécution. Son retrait fait disparaître les 24 prévisions. Les commandes restent identiques dans les 24 paires. La contribution démontrée est une connaissance supplémentaire avant l’essai, sans économie de gestes ni crédit supplémentaire.
 
 Archives [U185b](evidence/U185b-trials.json.gz), [U186b](evidence/U186b-trials.json.gz), [U187b](evidence/U187b-trials.json.gz). Refaire `node scripts/unified/glyph-permutations.mjs --check . REGN 0 1 U185`, idem U186 et U187, puis `node scripts/unified/glyph-attribution.mjs --check`. L’option `--replay` réexécute aussi les parcours dans le moteur.
+
+## U194g · RSWP depuis la première image avec le pilote autonome
+
+Les [neuf conditions](evidence/U194g-results.json.gz) utilisent les mêmes images initiales, la même graine, les mêmes budgets publics et le même code à la révision [10b9ac1ac](https://github.com/yannick-fontan-1981/sra-playground/commit/10b9ac1ace15be8112a1c12fe27b5f1c8b603728). Le [rejeu indépendant](../../scripts/unified/setting-impact.mjs) exécute les 383 gestes et vérifie chaque image finale, les crédits et les commandes physiques. Les retours comptent pour un geste chacun. Le témoin limité à un acteur actif utilise une annulation, le pilote complet deux reprises du niveau. Le temps processeur du pilote complet dans cette mesure est de 23,05 secondes.
+
+| Condition | Niveaux | Clics | Tours collectifs | Retours | Gestes |
+|---|---:|---:|---:|---:|---:|
+| Avant l’intégration | 0/6 | 8 | 0 | 0 | 8 |
+| Lexique et programmes dépendants désactivés | 0/6 | 8 | 0 | 0 | 8 |
+| Même pigment obligatoire entre panneau et monde | 0/6 | 8 | 0 | 0 | 8 |
+| Surface et étendue à la place du contour | 0/6 | 8 | 0 | 0 | 8 |
+| Mémoire de la lecture effacée à chaque niveau | 1/6 | 15 | 1 | 0 | 16 |
+| Choix limité au prochain tour | 6/6 | 68 | 30 | 2 | 100 |
+| Simuler un seul acteur actif à la fois | 1/6 | 9 | 8 | 1 | 18 |
+| Sans expériences d’omission | 6/6 | 82 | 24 | 0 | 106 |
+| Pilote complet | 6/6 | 83 | 26 | 2 | 111 |
+
+**Ce qui est acquis.** Deux retraits ciblés empêchent le premier niveau, même avec le reste du moteur actif. Le contour et son rapprochement entre couleurs différentes ont donc ici un effet sur la décision. La lecture apprise au premier niveau ressert dès le premier geste du deuxième. L’effacement empêche ce réemploi et bloque le pilote à ce stade. Le modèle qui autorise un seul acteur par tour échoue lui aussi au niveau 2. Le témoin sans lexique désactive plusieurs mécanismes, il ne permet pas d’attribuer la réussite à REGN. L’effet propre de la recherche longue est mixte. Quatre tours collectifs économisés au prix de quinze clics supplémentaires. Il reste à intégrer le coût des réglages futurs.
+
+**Expérience dans la partie.** Le [contraste observé](evidence/U194g-comparison.json) couvre les gestes 12 à 17 au troisième niveau. Un clic règle une destination sans modifier ni les positions ni les stocks. Après un premier retour vérifié, la validation seule laisse ces variables inchangées. Après un second retour au même écran, le même réglage puis la validation déplacent un acteur et une unité de son stock d’origine vers un autre lieu. Cette expérience n’est pas nécessaire pour réussir. Le contrôleur général la classe comme périphérique et n’en tire pas encore la relation de transport. La lecture du bilan physique est ici vérifiée séparément. Elle ne doit pas être comptée comme un apprentissage autonome du contrôleur d’expériences.
+
+**Parcours.** 3, 8, 13, 11, 30 et 46 gestes. Les 107 propositions de la lecture différée sont suivies d’un réglage, d’un bilan ou d’un crédit conforme, dont 24 validations collectives. Les quatre autres gestes proviennent de l’expérimentation. Les 107 retours ne sont pas 107 confirmations indépendantes des lois. Reproduction par `node scripts/unified/setting-impact.mjs --check`. Le contrôle local à cette étape vérifie 1 564 tests, la continuité SIC et le typage. La qualification sur l’ensemble des univers reste distincte.
