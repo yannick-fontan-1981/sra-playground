@@ -8291,3 +8291,21 @@ Les deux témoins sont des démonstrations HID antérieures totalement rejouées
 ## U197p · Vérifier l’innocuité sur les 138 parties natives
 
 La [campagne du pilote](evidence/U197p-results.json.gz) sur `3bdc83c54` termine 57 jeux, franchit 424 niveaux et paie 16 025 gestes dont 32 annulations et sept reprises. Elle consomme 3 442,33 secondes processeur pour les décisions. Le rejeu indépendant a exécuté les 16 025 gestes. Pour chacune des 138 lignes, l’empreinte des actions avec leurs observations et celle du parcours physique sont identiques au [témoin U194n](evidence/U194n-milestones.csv). L’amélioration de résistance aux signes identiques mesurée sur RSWP transformé n’apporte aucun gain natif ici. Cette révision précède l’introduction de la construction dans un réseau projeté.
+
+## U200b · Quelle partie de la scène est décisive ?
+
+Les [quatre conditions](evidence/U200b-zones.json) utilisent le même pilote `factoredlattice` et la même révision `b99783c67`. Chaque cellule donne les niveaux gagnés puis les gestes payés. La géométrie des régions est mesurée avant le retrait des trames. Le pilote conserve l’image entière et tous ses autres moyens de lecture.
+
+| Jeu | Aucune trame rectangulaire | Plus grande région seule | Autres régions seules | Toutes les régions | Chemins distincts |
+|---|---:|---:|---:|---:|---:|
+| GLOB | 0 en 80 | 6 en 238 | 0 en 80 | 6 en 263 | 4 |
+| SERI | 0 en 80 | 6 en 24 | 0 en 80 | 6 en 24 | 2 |
+| STCK | 0 en 8 | 0 en 8 | 0 en 8 | 0 en 8 | 1 |
+| DAME | 0 en 12 | 0 en 12 | 0 en 12 | 0 en 12 | 2 |
+| ISOS | 6 en 33 | 6 en 33 | 6 en 33 | 6 en 33 | 1 |
+
+Sur GLOB, la région géométrique principale est comprise entre (4, 2) et (59, 33) dans le repère de travail. Elle contient les anneaux. Les repères de la partie inférieure, de (2, 40) à (60, 60), apparaissent à 68 des 238 observations du parcours qui les retire. Le pilote gagne uniquement avec les repères du haut disponibles. Enlever les repères inférieurs économise ici 25 gestes. On conserve le signal d’interférence sans supprimer de manière générale les informations d’une région secondaire. Sur SERI, une seule région contient les repères. Dans les cinq cas, l’interaction sur les niveaux est nulle.
+
+DAME montre une influence sur les gestes, sans gain de niveau. STCK ne fournit aucune trame de cette famille sur le parcours. ISOS en fournit mais garde les mêmes gestes quand elles disparaissent. Ces résultats expliquent pourquoi une liste d’alignements ne mesure pas directement la contribution au score.
+
+Les [20 parties](evidence/U200b-results.json.gz) et leurs 1 081 gestes sont contrôlables par `node scripts/unified/lattice-regions.mjs --replay`. L’expérience isole la disponibilité de trames dans chaque région. Elle ne prouve pas que les mouvements suivent les axes de ces trames.
