@@ -1,0 +1,248 @@
+{
+  "code": "REGN",
+  "view": "Trois jauges ont une bande admissible. Deux choix présentent chacun plusieurs signes, dont des paires orientées bicolores. Une ligne de signes reste visible après un choix, certaines marques disparaissent.",
+  "hidden": "L’état comprend les quantités présentes, les effets récurrents et la suite de choix. Les transferts changent la répartition sans créer de quantité totale. Il faut compter les occurrences, y compris quand le même opérateur est proposé trois fois.",
+  "plan": "Comparer les écarts après un premier choix et à l’activation suivante pour distinguer les effets ponctuels des dérives. Dérouler les suites jusqu’à l’horizon en vérifiant chaque quantité au moment où le contrôle est effectué.",
+  "transfer": "Dans un atelier, un apport instantané de matière diffère d’une livraison permanente. Un transfert entre ateliers équilibre deux stocks mais peut vider un troisième lors des commandes suivantes.",
+  "limit": "Un modèle linéaire sans saturation suppose des pas constants et un contrôle aux fins de tour. Une observation de plafonnement ou de refus en cours de commande imposerait une nouvelle simulation.",
+  "reviews": [
+    {
+      "passages": "68-116,170-206",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "phase",
+      "coherences": [
+        "C04",
+        "C11",
+        "C12",
+        "C18"
+      ],
+      "evidence": "Des croix disparaissent alors que des triangles persistent. Deux choix dans des ordres différents peuvent être acceptés sans laisser les mêmes réserves.",
+      "proposal": "Comparer quantité présente et taux de variation installé. Un effet qui revient lors d’une commande ultérieure doit entrer dans l’état.",
+      "rival": "Les deux côtés seraient deux commandes inverses sur une seule jauge.",
+      "test": "Échanger les deux premiers choix puis essayer une suite qui répète la même orientation à la fin.",
+      "status": "retain",
+      "assessment": "Les alternatives décrites donnent des niveaux de fin distincts. Le dernier stock ne renseigne pas à lui seul sur l’effet du prochain tour.",
+      "principle": "Séparer le niveau d’une grandeur de sa dérive lorsque les effets de certaines interventions restent actifs."
+    },
+    {
+      "passages": "94-116,207-247",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C04",
+        "C07",
+        "C18",
+        "C21"
+      ],
+      "evidence": "Une flèche et une barre de couleurs différentes sont adjacentes. Une ressource peut baisser pendant qu’une autre augmente et que les stocks restent tous acceptables.",
+      "proposal": "Une arête orientée peut débiter et créditer deux canaux à chaque activation. Conserver les compensations jusqu’au contrôle groupé.",
+      "rival": "Toute baisse intermédiaire d’une ressource invaliderait immédiatement le choix.",
+      "test": "Tester une séquence permanente de même sens puis une modification de l’ordre des installations.",
+      "status": "narrow",
+      "assessment": "Les simulations du professeur montrent que des contrôles intermédiaires trop stricts éliminent même les solutions observées. L’ordre effectif reste à vérifier si une limite sature.",
+      "principle": "Distinguer la frontière de contrôle d’une transaction des changements internes qui se compensent avant cette frontière."
+    },
+    {
+      "passages": "248-293,331-346",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C04",
+        "C10",
+        "C14",
+        "C21"
+      ],
+      "evidence": "Trois diminutions identiques peuvent être nécessaires pour éviter un dépassement ultérieur. Plusieurs transferts se compensent près d’une borne haute au dernier niveau.",
+      "proposal": "Calculer les continuations viables sous deux bornes, en conservant la multiplicité des effets.",
+      "rival": "Une option qui maximise toutes les jauges serait toujours préférable et les répétitions d’un signe seraient redondantes.",
+      "test": "Remplacer le groupe de trois diminutions, modifier un choix central puis essayer chacune des inversions unitaires de la dernière suite.",
+      "status": "retain",
+      "assessment": "Une réserve plus élevée peut diminuer la marge disponible pour la dérive future. L’unicité du mot final annoncée dans la description demande un test plus fort que ses voisins directs.",
+      "principle": "Raisonner par marge restante vers chaque borne et conserver la multiplicité des corrections simultanées."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Le témoin inversé est aussi compatible avec les deux tours disponibles."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          2,
+          1,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "La dérive installée autorise aussi deux choix droits suivis du choix gauche."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Une inversion précoce laissera une autre dérive active pour les tours suivants."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          3,
+          2,
+          4,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "La suite constante à droite reste viable selon les vecteurs du professeur."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          4,
+          1,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Perdre les trois diminutions simultanées compromettra un des contrôles futurs."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          6,
+          1,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "L’autre décision terminale reste compatible avec les bornes à la fin de cet horizon."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          1,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Modifier uniquement le choix 1 doit faire sortir de la bande à ce tour ou dans le suffixe prévu."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      "predict": false,
+      "why": "Modifier uniquement le choix 2 doit faire sortir de la bande à ce tour ou dans le suffixe prévu."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          3,
+          1,
+          3
+        ]
+      ],
+      "predict": false,
+      "why": "Modifier uniquement le choix 3 doit faire sortir de la bande à ce tour ou dans le suffixe prévu."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          4,
+          1,
+          3
+        ]
+      ],
+      "predict": false,
+      "why": "Modifier uniquement le choix 4 doit faire sortir de la bande à ce tour ou dans le suffixe prévu."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          5,
+          1,
+          3
+        ]
+      ],
+      "predict": false,
+      "why": "Modifier uniquement le choix 5 doit faire sortir de la bande à ce tour ou dans le suffixe prévu."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          6,
+          1,
+          3
+        ]
+      ],
+      "predict": false,
+      "why": "Modifier uniquement le choix 6 doit faire sortir de la bande à ce tour ou dans le suffixe prévu."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          7,
+          1,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Modifier uniquement le choix 7 doit faire sortir de la bande à ce tour ou dans le suffixe prévu."
+    }
+  ],
+  "trialInference": "Les treize variantes concordent. Des suites constantes ou des choix terminaux distincts donnent encore un crédit sur les premiers horizons. Au sixième niveau, inverser n’importe lequel des sept choix du témoin échoue. Ce voisinage interdit les changements isolés pour ce suffixe. Il ne constitue pas une énumération des 128 mots possibles."
+}

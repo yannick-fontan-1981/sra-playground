@@ -1,0 +1,165 @@
+{
+  "code": "FITE",
+  "view": "Un avatar laisse des croix, change de mode au cours de la partie et subit des effets déclenchés par d’autres corps. Le compteur de rondes et la réserve de vie peuvent varier indépendamment de la longueur de son déplacement.",
+  "hidden": "L’état d’un acteur comporte une position, des directions encore possibles, une portée, une capacité et une réserve. La trace peut interdire son départ volontaire sans bloquer uniformément tous les déplacements. Une décision peut contenir plusieurs réactions.",
+  "plan": "Prévoir le déplacement jusqu’au premier arrêt, puis l’effet orienté et les réponses des autres acteurs. Conserver un ensemble de continuations qui laissent une vie positive jusqu’au terme. Réexaminer après chaque série automatique avant de prolonger le trajet.",
+  "transfer": "Pour franchir une période de danger, un opérateur peut accepter un coût immédiat qui laisse une sortie praticable au prochain tour. Son déplacement ne constitue pas une horloge fiable quand des événements indépendants se déclenchent.",
+  "limit": "La survie d’un suffixe à partir d’un état restauré ne reconstitue pas le choix fait dans l’incertitude. Les résistances et les réactions de chaque adversaire restent à identifier séparément.",
+  "reviews": [
+    {
+      "passages": "23-69,131-165",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C05",
+        "C09",
+        "C13",
+        "C16"
+      ],
+      "evidence": "Une direction bloquée au départ, une frappe sans déplacement et une course écourtée peuvent laisser des positions proches avec des conséquences temporelles différentes.",
+      "proposal": "Traiter l’avancement du compteur et les effets sur les autres comme les indices d’une ronde réellement jouée.",
+      "rival": "Tout ordre directionnel débiterait une ronde quels que soient l’obstacle et la réponse.",
+      "test": "Retirer le geste terminal et insérer une tentative de marche précisément sur une trace récente.",
+      "status": "narrow",
+      "assessment": "Un refus géométrique n’est pas une attente fiable. À proximité d’un autre acteur, le même geste peut encore déclencher une capacité.",
+      "principle": "Mesurer l’effet d’une action stationnaire sur les participants et l’horloge avant de la qualifier de refus."
+    },
+    {
+      "passages": "70-98,166-206",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C10",
+        "C17",
+        "C21",
+        "C26"
+      ],
+      "evidence": "Des tentatives infructueuses précèdent une reprise. Une succession de modes et de déplacements peut rapprocher le joueur d’une issue ou l’enfermer.",
+      "proposal": "Une reprise autorise à conserver l’explication de l’échec tout en restaurant les issues et les modes de départ.",
+      "rival": "Les impasses précédentes prépareraient matériellement le terrain de la victoire.",
+      "test": "Démarrer directement avec la partie suivant la dernière reprise et comparer à un trajet auquel il manque une ronde.",
+      "status": "retain",
+      "assessment": "Une reprise peut améliorer les connaissances de l’agent. Le test avec la suite déjà fournie ne mesure que l’éventuelle dépendance physique envers les essais antérieurs.",
+      "principle": "Comparer un trajet repris à son suffixe exécuté depuis l’ouverture pour isoler le rôle matériel des explorations abandonnées."
+    },
+    {
+      "passages": "85-110,207-250",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "budget",
+      "coherences": [
+        "C04",
+        "C10",
+        "C14",
+        "C21"
+      ],
+      "evidence": "La cinquième manche peut franchir dix rondes après six commandes avec une vie restante. La suivante comporte deux reprises et des trajectoires qui épuisent l’espace local.",
+      "proposal": "Le terme repose sur un horizon atteint avec une réserve viable. Certaines activités autonomes avancent aussi l’horloge.",
+      "rival": "Il faudrait émettre exactement une commande par unité de l’horizon ou terminer avec toutes ses vies.",
+      "test": "Retirer la fin de la courte trajectoire et remplacer une longue tentative avec reprises par son suffixe utile.",
+      "status": "narrow",
+      "assessment": "Le nombre de décisions n’est pas la durée subie. Les périodes sans décision doivent être incluses dans la simulation de survie.",
+      "principle": "Prévoir le temps restant au prochain retour du contrôle et vérifier que la ressource vitale y reste strictement positive."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          6,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Avec cinq rondes effectives, la sixième encore demandée devrait manquer."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Revenir immédiatement sur la trace fraîche devrait être un refus sans effet sur la suite."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          10
+        ]
+      ],
+      "predict": true,
+      "why": "Après les deux essais et le second redémarrage, les sept ordres restants devraient suffire."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          9,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Les huit premières rondes ne suffisent pas au témoin qui en demande neuf."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          6,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Même avec les réactions automatiques, le dernier geste est supposé nécessaire à l’horizon."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          18
+        ]
+      ],
+      "predict": true,
+      "why": "Depuis la scène initiale le dernier suffixe de sept gestes doit retrouver les mêmes issues."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          25,
+          4,
+          2,
+          2,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Éprouver la variante courte indiquée par le professeur pour comparer commandes et rondes."
+    }
+  ],
+  "trialInference": "Sept variantes sur sept concordent. Les niveaux 3 et 6 sont gagnés avec les seuls suffixes après la dernière remise à zéro. Les six commandes du cinquième restent nécessaires dans le test du dernier geste. Au sixième, quatre commandes suffisent avec une autre suite, ce qui empêche de déduire le temps de survie du nombre d’appels. L’essai de retour sur trace conserve le crédit, sans déterminer à lui seul les réactions intermédiaires."
+}

@@ -1,0 +1,178 @@
+{
+  "code": "AMZE",
+  "view": "Une case courante porte une flèche. Plusieurs cases alignées semblent accessibles et leur mise en évidence se déplace avec le curseur. Une arrivée se distingue par sa bordure et une réserve diminue après les clics.",
+  "hidden": "À chaque case relativement stable j’associe une direction sortante. L’ensemble des successeurs est un rayon orienté de destinations possibles. Le coût dépend du nombre de décisions et la réserve fait partie de l’état.",
+  "plan": "Tester une case non adjacente puis comparer le rayon d’arrivée au motif de cette case. Remonter le graphe depuis le but pour calculer un minimum de décisions. Après un refus, mesurer le coût avant de garder le suffixe.",
+  "transfer": "Un moyen de transport express dessert tous les arrêts en aval sur un axe. Le plus proche à vol d’oiseau peut demander beaucoup de correspondances alors qu’un arrêt lointain en rejoint une seule.",
+  "limit": "L’accessibilité d’une destination sur le rayon doit être à nouveau vérifiée si un obstacle apparaît. Un affichage animé des cases traversées ne suffit pas à leur attribuer un effet.",
+  "reviews": [
+    {
+      "passages": "66-81,112-145,171-180,204-261",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C13",
+        "C24"
+      ],
+      "evidence": "Les destinations proposées sont colinéaires et certaines sont distantes de plusieurs cases. Au saut suivant, leur direction peut changer.",
+      "proposal": "L’origine impose la direction, le clic choisit la distance et l’atterrissage donne la nouvelle direction.",
+      "rival": "Il faudrait visiter chaque case intermédiaire ou viser exactement le pixel coloré du symbole.",
+      "test": "Réduire un saut à une étape et comparer des points voisins à l’intérieur de la même destination.",
+      "status": "retain",
+      "assessment": "Un saut long consomme une décision et peut ignorer des flèches intermédiaires. La correspondance entre support de pointage et effet se vérifie indépendamment de la direction.",
+      "principle": "Inférer si une commande désigne un arrêt ou une suite de pas avant de donner des effets aux positions intermédiaires."
+    },
+    {
+      "passages": "181-193,262-325,435-460",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "budget",
+      "coherences": [
+        "C09",
+        "C21",
+        "C26"
+      ],
+      "evidence": "Deux destinations autorisées peuvent différer par le nombre de relais encore nécessaires. Une voie qui rapproche du but oblige à repartir en arrière.",
+      "proposal": "Calculer une borne sur le coût du reste du trajet après le choix, même si celui-ci est accepté.",
+      "rival": "Toute destination autorisée visuellement laisserait une continuation abordable.",
+      "test": "Remplacer le choix par un prédécesseur plus proche ou par un saut court sur le même rayon et garder le suffixe.",
+      "status": "retain",
+      "assessment": "Le coût minimal cité dépasse la réserve dans certains embranchements. Une trajectoire modifiée qui échoue ne prouve pas seule l’impossibilité de toute autre continuation.",
+      "principle": "Filtrer les successeurs légaux par le coût minimal d’une continuation en incluant les détours imposés par les sens de passage."
+    },
+    {
+      "passages": "135-170,326-396,452-460",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C04",
+        "C10",
+        "C17",
+        "C21"
+      ],
+      "evidence": "La même position peut être observée après un refus, tandis que la réserve a changé. Le réseau reste visible avant le dernier saut.",
+      "proposal": "Comparer le chemin restant à la marge plutôt que d’interdire toute répétition.",
+      "rival": "Une répétition sans déplacement serait neutre pour la suite quelles que soient les dépenses.",
+      "test": "Introduire un clic sur la position courante et répéter le trajet à réserve décroissante.",
+      "status": "narrow",
+      "assessment": "Une meilleure visite de la même position peut dominer une autre si le graphe reste fixe. La signature doit inclure la réserve pour étudier une reprise.",
+      "principle": "Tester la conservation des ressources après un geste stationnaire avant de l’assimiler à une identité."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1,
+          [
+            20,
+            31
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Déplacer légèrement le point à l’intérieur de la même destination conserve l’atterrissage."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          2,
+          1,
+          [
+            37,
+            25
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Un arrêt court change la case de départ du saut horizontal qui suit."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          3,
+          1,
+          [
+            25,
+            37
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Ce saut court laisse une suite trop longue selon le calcul à rebours du professeur."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          2,
+          1,
+          [
+            11,
+            41
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "La proximité géométrique conduit à un réseau de directions qui dépasse la réserve."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            41,
+            11
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Une seule répétition de la case courante devrait encore laisser la marge du trajet témoin."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            11,
+            35
+          ],
+          [
+            11,
+            35
+          ],
+          [
+            11,
+            35
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Trois répétitions avant de continuer devraient épuiser la réserve plus tôt."
+    }
+  ],
+  "trialInference": "Six prévisions concordent. Décaler un pointeur dans une destination conserve le résultat. Deux nouveaux arrêts proches échouent avec la même continuation, conformément au diagnostic sur la réserve. Un refus inséré au niveau 5 est absorbé et trois répétitions au niveau 6 échouent. Les cartes diffèrent, cette comparaison seule ne mesure pas la marge à carte constante."
+}

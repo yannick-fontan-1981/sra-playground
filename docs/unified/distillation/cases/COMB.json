@@ -1,0 +1,199 @@
+{
+  "code": "COMB",
+  "view": "Chaque commande semble faire progresser un seul des petits indicateurs. Des vignettes de combinaisons subsistent après le retour d’une commande à son état initial. Les domaines changent de taille quand la légende s’enrichit.",
+  "hidden": "Je représente l’état local par le produit des cycles inférés. J’y ajoute l’ensemble des configurations déjà reconnues et la réserve. Une revisite peut laisser le premier identique à un ancien état sans rien annuler du second.",
+  "plan": "Identifier le pas et la période de chaque facteur, vérifier la couverture des vignettes puis organiser des traversées de sous-produits en ne changeant qu’un facteur par geste. Recalculer les manques après un essai imprévu.",
+  "transfer": "Un banc d’essais demande d’avoir visité tous les réglages combinés. Quand chaque bouton ne fait qu’avancer modulo sa période, la position de départ du balayage suivant dépend de la fin du précédent.",
+  "limit": "Le produit sert d’hypothèse uniquement si les facteurs restent indépendants et si toutes les configurations sont demandées. Une combinaison interdite ou un ordre exigé imposerait une autre recherche.",
+  "reviews": [
+    {
+      "passages": "31-54,56-96,158-193",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "joint",
+      "coherences": [
+        "C04",
+        "C07",
+        "C14",
+        "C20"
+      ],
+      "evidence": "Deux boutons binaires admettent quatre états. Les allumer tous deux ne clôt pas la tâche, le témoin revient ensuite sur une valeur éteinte.",
+      "proposal": "Le but porte sur l’ensemble des états visités, y compris l’ouverture.",
+      "rival": "Il faudrait simplement aboutir à une configuration finale où toutes les valeurs sont actives.",
+      "test": "Permuter deux axes binaires et comparer à deux corrections successives qui reviennent trop tôt au départ.",
+      "status": "retain",
+      "assessment": "Deux parcours peuvent terminer en des lieux différents. L’identité du point d’arrivée ne suffit pas à caractériser une tâche de couverture.",
+      "principle": "En présence de témoins persistants, tester si la réalisation se mesure sur l’ensemble des états rencontrés."
+    },
+    {
+      "passages": "97-116,194-235",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "recursion",
+      "coherences": [
+        "C02",
+        "C04",
+        "C19",
+        "C21"
+      ],
+      "evidence": "Le même parcours de deux interrupteurs est répété dans plusieurs couches après modification d’un autre facteur. L’un de ces facteurs possède maintenant trois valeurs.",
+      "proposal": "Transférer le balayage du sous-produit en mesurant séparément la période qui change.",
+      "rival": "Chaque commande resterait une involution, même lorsque son alphabet vient de s’élargir.",
+      "test": "Insérer deux puis trois incréments du nouveau facteur en gardant le même parcours et tester un renommage de deux axes binaires.",
+      "status": "narrow",
+      "assessment": "Un cycle complet rétablit les valeurs. Des vignettes nouvelles peuvent avoir été acquises en chemin. Le crédit seul ne certifie pas le retour de toutes les variables.",
+      "principle": "Réutiliser une traversée comme sous-programme si son état de sortie est compatible avec l’entrée à la couche suivante."
+    },
+    {
+      "passages": "117-151,236-279",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "budget",
+      "coherences": [
+        "C10",
+        "C14",
+        "C17",
+        "C21"
+      ],
+      "evidence": "Une pression ne peut inscrire qu’une combinaison. Les revisites restent possibles mais chaque commande improductive consomme une partie de la marge.",
+      "proposal": "Comparer le nombre d’états encore absents aux commandes restantes, puis prévoir le coût supplémentaire des raccordements.",
+      "rival": "Chaque revisite annulerait les acquis ou, au contraire, serait gratuite.",
+      "test": "Revenir au même réglage après un cycle court puis multiplier les cycles jusqu’à rendre la borne impossible.",
+      "status": "retain",
+      "assessment": "Le retour des valeurs ne restaure pas le temps disponible. Une reprise complète peut en outre effacer la couverture.",
+      "principle": "Déduire une borne de faisabilité du nombre maximal de nouvelles obligations qu’une action peut acquitter."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          3,
+          2,
+          1,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Inverser l’identité des deux axes doit donner une autre suite complète, avec une autre pose finale."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La revisite immédiate rend impossible la couverture de huit états par cette seule suite de sept actions."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          0,
+          3,
+          3,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Une révolution du troisième facteur restaure la pose de départ et garde assez de commandes."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          0,
+          3,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Même si deux pas ne restaurent pas la pose, le trajet translaté sur le cycle doit encore couvrir les trois couches."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          15,
+          4,
+          2,
+          4,
+          3,
+          4,
+          2,
+          4,
+          1,
+          4,
+          2,
+          4,
+          3,
+          4,
+          2,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Une permutation de deux commandes de même période conserve le parcours du produit."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Un cycle binaire dépense une partie de la marge et conserve les poses nécessaires."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Douze pas sur un seul axe revisitent dix positions déjà comptées et dépassent la marge de neuf."
+    }
+  ],
+  "trialInference": "Les sept essais concordent. Un parcours translaté de deux positions ternaires réussit aussi bien qu’après un tour entier, ce qui réfute l’idée qu’il faut revenir à l’origine avant un balayage. Au dernier niveau, les répétitions provoquent la défaite à la trente-cinquième commande, avant la fin de la suite prévue. Le nombre de visites perdues fournit une limite indépendante de la pose finale."
+}

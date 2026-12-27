@@ -1,0 +1,151 @@
+{
+  "code": "SEQN",
+  "view": "Plusieurs bandes de symboles ont chacune un premier emplacement encore actif. Un même geste peut modifier plusieurs bandes. La dernière image marque certains cadres autrement que les simples préfixes réussis.",
+  "hidden": "J’associe aux formes des classes de commandes. Les positions atteintes constituent un vecteur de préfixes. Chaque composante est soit ouverte à une position, soit acquise. Une commande sans destinataire et une commande qui avance un concurrent peuvent avoir des effets différents.",
+  "plan": "Déduire le codage par les premières avancées, observer tous les groupes après chaque essai et rechercher un mot dans le produit des automates. Préférer les recouvrements entre fins et débuts sans figer une avance provisoire. Garder le coût des essais sans changement.",
+  "transfer": "Une séquence de tests peut armer plusieurs verrous à la fois. Un signal ignoré par tous est sans effet, tandis qu’un signal reçu par un autre verrou peut réinitialiser ceux qui n’ont pas encore été validés.",
+  "limit": "Une bijection sur les types de signes n’interdit pas leur répétition dans une séquence. Si les groupes terminés sont à nouveau affectés, retirer le verrouillage du modèle.",
+  "reviews": [
+    {
+      "passages": "54-108,131-167",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C11",
+        "C13",
+        "C21"
+      ],
+      "evidence": "Le premier niveau donne quatre appariements. Au suivant une commande correspond à deux foyers et peut clore un groupe en ouvrant l’autre.",
+      "proposal": "Décoder les symboles par ce qui avance réellement et appliquer l’entrée à tous les foyers présents avant la commande.",
+      "rival": "Le mécanisme ne ferait avancer que le premier groupe de haut en bas.",
+      "test": "Insérer une commande sans destinataire puis retirer le signal de jonction entre deux suites.",
+      "status": "retain",
+      "assessment": "Le nombre de commandes nécessaires peut être inférieur au nombre de symboles. Une commande superflue peut être tolérée dans la limite des essais.",
+      "principle": "Chercher les effets d’un même signal sur tous ses destinataires avant de diviser une séquence de tâches."
+    },
+    {
+      "passages": "73-109,168-206",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "latch",
+      "coherences": [
+        "C07",
+        "C10",
+        "C25",
+        "C27"
+      ],
+      "evidence": "Une coïncidence de deux foyers peut avancer les deux lignes. Une autre intervention peut faire perdre le début d’une ligne tout en laissant intact un cadre achevé.",
+      "proposal": "Conserver les acquisitions closes et réinitialiser les préfixes concurrents seulement lors d’un succès ailleurs.",
+      "rival": "Tout signal non attendu ramènerait systématiquement chaque groupe à zéro.",
+      "test": "Introduire un symbole qui n’agit sur aucun foyer au début, puis altérer un symbole attendu simultanément.",
+      "status": "narrow",
+      "assessment": "L’existence de reprises partielles rend les progrès visibles non uniformes. Un conflit dépend des autres destinataires activés.",
+      "principle": "Distinguer un silence collectif d’un événement concurrent et modéliser séparément la stabilité des résultats acquis."
+    },
+    {
+      "passages": "207-249,270-277,299-315",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C10",
+        "C14",
+        "C21"
+      ],
+      "evidence": "Un suffixe peut amorcer une autre séquence. Le cinquième niveau utilise le dernier essai alors qu’un démarrage différent peut en libérer deux.",
+      "proposal": "Chercher les recouvrements sur le vecteur complet plutôt que concaténer les solutions de chaque bande.",
+      "rival": "La première avance de chaque groupe serait indispensable à la fin du trajet observé.",
+      "test": "Enlever les deux premiers signaux du cinquième puis tester la perte du relais triple au sixième.",
+      "status": "retain",
+      "assessment": "Le même suffixe peut conduire au crédit en terminant les groupes dans un autre ordre. Une action critique dans un contexte peut être évitable dans une autre construction.",
+      "principle": "Évaluer les préfixes par les continuations accessibles et réviser l’ordre proposé lorsque plusieurs tâches partagent des signaux."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Un symbole sans cible à l’ouverture devrait être toléré par la marge de trois essais."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Supprimer le signal qui ferme une ligne et ouvre la suivante rend la fin trop courte."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La première commande supplémentaire ne correspond à aucun foyer et consomme le seul essai libre."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          4,
+          1,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Détourner la commande de jonction enlève une des contributions à la fermeture des lignes."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Le suffixe de dix commandes du professeur utilise un ordre différent de clôture des cadres."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          5,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans le signal triple, la séquence restante ne peut plus acquitter les mêmes obligations."
+    }
+  ],
+  "trialInference": "Les six résultats concordent. Une entrée sans destinataire supplémentaire est tolérée avec marge, la suppression du relais fait perdre le niveau. La trajectoire de dix commandes au cinquième conserve le crédit avec deux actions supprimées. Ce suffixe a été fourni par le professeur. Sa réussite ne certifie pas que le moteur l’a découvert seul."
+}

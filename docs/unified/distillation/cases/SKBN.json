@@ -1,0 +1,155 @@
+{
+  "code": "SKBN",
+  "view": "Un corps unique se faufile entre des volumes répétés et des emplacements marqués. Certains emplacements disparaissent sous une caisse. Les murs définissent des cases sans indiquer que tous les rôles y ont les mêmes droits.",
+  "hidden": "Conserver la carte des appuis, les cibles couvertes et la position exacte du pousseur. Un transfert vers une case libre requiert une case de poussée accessible derrière la charge. Les autres volumes modifient simultanément les chemins du pousseur et les affectations possibles.",
+  "plan": "Calculer depuis chaque arrivée les prédécesseurs possibles d’une caisse, puis vérifier l’accès réel du pousseur avec les autres caisses en place. Chercher une affectation collective, autoriser les parkings et chiffrer les pas entre deux poussées.",
+  "transfer": "Déplacer des palettes dans une réserve demande de garder le couloir du transpalette jusqu’au dernier dépôt. Un sol impropre au stockage peut constituer précisément le bon appui du manutentionnaire.",
+  "limit": "Une impossibilité dans le graphe relâché est une raison de rejet. Un chemin dans ce graphe ne garantit pas une réalisation avec tous les autres objets. Réviser les interdits appris si le tirage ou la poussée en chaîne sont observés.",
+  "reviews": [
+    {
+      "passages": "43-87,115-166",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "transport",
+      "coherences": [
+        "C05",
+        "C06",
+        "C26",
+        "C28"
+      ],
+      "evidence": "Le trajet commence par atteindre le côté opposé au déplacement de la caisse. Une seconde charge est parfois garée hors de sa destination pour dégager une voie.",
+      "proposal": "Une poussée ne peut être projetée que si son appui et son lieu de réception sont tous deux disponibles.",
+      "rival": "Le voisinage de la caisse avec une cible en déterminerait directement le prochain déplacement.",
+      "test": "Omettre une des poussées d’éloignement, puis essayer sans le déplacement préparatoire de la seconde charge.",
+      "status": "retain",
+      "assessment": "Les deux côtés d’une transition sont à vérifier. Les premiers mouvements peuvent augmenter la distance au but et libérer pourtant l’unique côté nécessaire.",
+      "principle": "Identifier le lieu requis pour produire le mouvement en plus de la trajectoire du mobile déplacé."
+    },
+    {
+      "passages": "167-221,289-351",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C07",
+        "C10",
+        "C21",
+        "C27"
+      ],
+      "evidence": "Un trajet bref en poussées peut exiger une longue marche de réorientation. Dans une croix, le centre ressert à plusieurs affectations.",
+      "proposal": "Planifier l’accès futur aux appuis avec les autres occupants en place. Valoriser séparément les poussées et les commandes réelles.",
+      "rival": "Seule la distance parcourue par les charges compterait et l’ordre des livraisons serait indifférent.",
+      "test": "Interrompre une préparation par un geste annulé, puis enlever un des déplacements de placement du pousseur.",
+      "status": "narrow",
+      "assessment": "Rétablir exactement le même état doit rendre au plan sa validité. Omettre un détour utile peut modifier toute l’affectation possible.",
+      "principle": "Réserver les lieux de manœuvre partagés et tester qu’une récupération reconstitue les préconditions, même si les objectifs visibles sont inchangés."
+    },
+    {
+      "passages": "222-271,318-337",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C06",
+        "C17",
+        "C26"
+      ],
+      "evidence": "Une rangée de trois caisses est défaite par une sortie perpendiculaire. Une livraison dans un coin est correcte si le coin est une cible.",
+      "proposal": "Rejeter une impasse seulement pour le rôle concerné et vérifier la nécessité d’un corridor après chaque placement.",
+      "rival": "Tous les coins seraient morts ou il suffirait de pousser la première caisse dans le sens de la file.",
+      "test": "Retirer la sortie perpendiculaire. Au dernier niveau, essayer la première livraison puis réinitialiser et la refaire.",
+      "status": "retain",
+      "assessment": "L’interdit dépend de la destination et de l’obligation de déplacer encore cet occupant. Une restauration doit être revérifiée après le premier dépôt.",
+      "principle": "Conditionner les règles de blocage à l’identité de l’occupant et à la nécessité future de le sortir de cet endroit."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          6,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans la seconde poussée descendante l’appui latéral préparé ne sert plus le même trajet."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          5,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La charge laissée sur le point de transfert doit empêcher la reprise par la suivante."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          7,
+          0,
+          2,
+          "undo"
+        ]
+      ],
+      "predict": true,
+      "why": "Après annulation de la poussée d’essai, sa reprise et le reste du plan doivent être possibles."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          15,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Un déplacement vers le bas en moins laisserait le pousseur hors de l’appui de la dernière charge."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La suppression de la sortie perpendiculaire conserve le blocage de la file."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          0,
+          1,
+          3,
+          3,
+          3,
+          7
+        ]
+      ],
+      "predict": true,
+      "why": "Une reprise locale après le dépôt doit permettre de retrouver les mêmes conditions d’ouverture."
+    }
+  ],
+  "trialInference": "Les quatre suppressions de placement interrompent le crédit. Une poussée annulée suivie du trajet prévu, puis une série de quatre gestes suivie d’une remise à zéro locale, donnent à nouveau le crédit aux niveaux 3 et 6. Ces essais soutiennent la récupération du plan utile. Ils ne permettent pas d’assimiler n’importe quel coup inverse à une annulation."
+}

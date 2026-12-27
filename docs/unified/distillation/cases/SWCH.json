@@ -1,0 +1,208 @@
+{
+  "code": "SWCH",
+  "view": "Des régions opaques se découvrent sous l’effet de contacts. Les couleurs rapprochent un interrupteur d’une salle distante. Une marque bicolore relie deux salles. Une réserve de capacité et un coût des déplacements évoluent séparément.",
+  "hidden": "Conserver pour chaque région le dernier plan confirmé et sa visibilité actuelle. Les sources allumées réservent des unités de capacité. Une porte peut demander une unité disponible au moment de la commande sans la monopoliser par la suite. Le menu reste directionnel même lorsque le contact ne déplace pas le mobile.",
+  "plan": "Rechercher un trajet incluant les appuis nécessaires aux commandes distantes. Une fois la salle cartographiée, envisager d’éteindre sa lumière pour rendre une capacité. Tester séparément la franchissabilité, l’information disponible et la marge de retour.",
+  "transfer": "Dans un réseau de surveillance, une caméra et un mécanisme d’ouverture peuvent se partager un même canal. La carte obtenue reste informative après déconnexion de la caméra si l’espace n’a pas changé.",
+  "limit": "Un trajet fourni permet des traversées dans le noir. Il ne dispense pas un agent ignorant le plan de le découvrir. Les observations devenues invisibles doivent rester contestables si la scène évolue.",
+  "reviews": [
+    {
+      "passages": "53-93,129-166",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C01",
+        "C05",
+        "C10",
+        "C25"
+      ],
+      "evidence": "Des contacts sans mouvement éclairent un autre lieu et les mêmes contacts peuvent en retirer la lumière avant d’y entrer.",
+      "proposal": "Séparer la disponibilité du plan de la praticabilité du sol sous-jacent.",
+      "rival": "Une salle sombre n’aurait pas de passage jusqu’à son illumination permanente.",
+      "test": "Supprimer l’éclairage ou le couple allumage et extinction en maintenant toutes les directions de la suite.",
+      "status": "retain",
+      "assessment": "Ce témoin à plan connu distingue un moyen de perception d’une précondition de franchissement. La carte mémorisée reste un postulat de permanence.",
+      "principle": "Dissocier l’existence d’un support de la disponibilité de l’observation qui le révèle."
+    },
+    {
+      "passages": "78-124,167-212",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C07",
+        "C08",
+        "C25",
+        "C28"
+      ],
+      "evidence": "Deux salles visibles peuvent saturer la capacité. Une fermeture de lumière peut rendre opérante une commande de porte qui ne déplace personne.",
+      "proposal": "Représenter séparément la capacité en cours d’utilisation, la capacité disponible au contact et les portes déjà ouvertes.",
+      "rival": "Chaque bascule consommerait définitivement une unité ou l’ouverture serait possible même à saturation.",
+      "test": "Omettre seulement l’extinction avant la deuxième porte puis comparer à l’omission de deux bascules inverses plus tôt dans une autre scène.",
+      "status": "retain",
+      "assessment": "Le moment de l’allocation importe. Le test entre scènes ne mesure pas la consommation exacte, mais le refus à saturation motive le suivi d’une capacité réutilisable.",
+      "principle": "Distinguer les ressources tenues pendant un état de celles qui sont requises seulement lors d’une transition."
+    },
+    {
+      "passages": "213-270,288-305",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C10",
+        "C17",
+        "C21",
+        "C26"
+      ],
+      "evidence": "Un détour peut obtenir une recharge ou simplement révéler une carte. Une région intermédiaire peut être traversée sans éclairage direct.",
+      "proposal": "Calculer le besoin de capacité jusqu’au prochain point de restitution et évaluer séparément la valeur informative du détour.",
+      "rival": "Tout détour vers une commande ou une recharge serait obligatoire puisque le témoin le prend.",
+      "test": "Retirer une restitution isolée et retirer ensuite une visite d’information complète à état matériel final présumé égal.",
+      "status": "narrow",
+      "assessment": "Les variantes à carte connue donnent une borne sur le coût de navigation. Leur économie ne doit pas être confondue avec celle d’un pilote qui doit encore acquérir cette carte.",
+      "principle": "Comparer le coût de révéler une voie à la valeur de cette connaissance pour la décision, puis chercher une utilisation différente des ressources libérées."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La route fournie peut encore mener à la sortie sans en demander la première révélation."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          3,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "La paire de bascules est informative mais son effet matériel devrait être nul à la fin."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          15,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Laisser la salle finale allumée devrait empêcher l’ouverture de la seconde porte."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Retirer toute la consultation initiale rend la même capacité à la suite avec un plan déjà connu."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          10,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "L’extinction manquante laisse trop peu de capacité pour la première commande distante."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          14,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Sans consultation distante, les commandes déjà prévues restent exécutables dans le noir."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          15,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans la seule restitution, la voie devrait rester fermée au moment du contact."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          18,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Si le geste 10 restitue la capacité, le geste 18 qui éteint l’autre région peut aussi être omis isolément."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          10,
+          1
+        ],
+        [
+          18,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Les deux lumières devraient rester allumées ensemble au moment du contact de porte et saturer la capacité."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          18,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le retrait de la première activation devrait compenser le retrait conjoint des deux restitutions."
+    }
+  ],
+  "trialInference": "Au cinquième niveau, j’avais supposé que le geste 10 était indispensable. Sa suppression isolée réussit car le geste 18 libère aussi une unité. Supprimer seulement le geste 18 réussit, supprimer les deux échoue, et omettre en plus la première activation rétablit le crédit. La contrainte porte sur la capacité libre à l’instant du besoin. Les gestes de restitution sont substituables pour cette suite, contrairement au cas du sixième où l’extinction isolée manque."
+}
