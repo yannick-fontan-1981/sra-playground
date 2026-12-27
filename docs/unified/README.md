@@ -8543,3 +8543,24 @@ Le retrait de `frames()` dans U198p ne retirait pas les métriques inférées pa
 Le [protocole](../../tests/unified/observed-supports.test.mjs) croise deux retraits. `tileorigin` impose le coin supérieur gauche aux découpes automatiques, en gardant la confiance liée aux marges de l’ajustement. Les origines explicitement fournies par un autre raisonnement restent disponibles. `departureorigin` confronte le support à la seule origine proposée, en gardant les mêmes conditions d’acceptation. Le retrait simultané permet donc une grille ancrée au coin, les autres voies indépendantes et le calcul du pas. Les compteurs distinguent calcul de l’ajustement, proposition non nulle, recherche du support découvert, disponibilité d’une solution et révision effective du décalage.
 
 Sur neuf scènes synthétiques de trois tailles et trois décalages, une voie seule suffit à retrouver l’origine. Le retrait conjoint perd le bon décalage dans les six scènes excentrées. Le test conserve les refus en cas de destination identique ou d’origine extérieure. Les 30 tests ciblés réussissent. Ces contrôles ne suffisent pas à établir un apport sur les jeux.
+
+## U205b · Une partie de l’objet peut se déplacer dans son propre repère
+
+Les [1 456 retours](evidence/U205b-films.json.gz) sont exactement ceux de U205a. Ils sont restitués avec leurs 4 907 images d’animation, dont 850 séquences comportant au moins deux images. Les 24 675 gestes de cette reconstitution hors score incluent les retours à l’état de départ. Le [banc](../../scripts/unified/motion-returns.mjs) et [l’analyse](../../scripts/unified/motion-centers.mjs) acceptent `--check`. Les [résultats par situation](evidence/U205b-centers.json) conservent aussi les contradictions. L’expérience répond à deux questions distinctes.
+
+**Que suit-on ?** Avant chaque essai, un deuxième observateur cherche une cellule orientée contenant la marque suivie. Le découpage et la détection du périmètre sont ceux du moteur commun, sans leçons importées. Sur les 364 positions, il propose une autre référence 76 fois, dans 13 jeux SS. Les deux hypothèses portent sur des points différents. La première prévoit le déplacement d’une tache, la seconde celui de la cellule entière.
+
+| Point suivi, mêmes 304 interventions | Prévu | Immobile | Autre déplacement | Illisible |
+|---|---:|---:|---:|---:|
+| Tache isolée | 22 | 13 | 267 | 2 |
+| Centre de la cellule | 229 | 57 | 16 | 2 |
+
+Parmi les 267 déplacements inattendus, 208 deviennent des déplacements prédits du centre et 44 des centres immobiles. À l’inverse, le suivi de la tache explique un déplacement que l’autre observateur manque dans SS11 au troisième niveau. Changer le point suivi résout une partie des contradictions. Cela ne rend pas rétroactivement juste la prévision sur le pixel.
+
+Avec le critère de deux axes depuis deux positions, 22 niveaux supplémentaires de la famille SS passent le contrôle du centre. **SS02, SS03, SS04, SS10, SS11, SS18 et SS19** s’ajoutent aux 34 univers pour lesquels une métrique de mouvement a été répétée. Au total, 41 jeux ont au moins un tel témoin, dont dix sans cadre rectangulaire détecté sur aucune ouverture par U198b. Ce sont les huit de U205a plus SS10 et SS18. Les 25 jeux SS constituent une même famille pour les contrôles de transfert.
+
+Dans SS05 aux niveaux 2 à 4, le centre se déplace douze fois de trois pixels et reste immobile douze fois. Le contour se maintient dans les 24 observations à deux cases du centre. Les deux positions du niveau 2 vérifient deux axes chacune. Aux niveaux 3 et 4, une des positions manque de liberté sur un axe. SS19 au premier niveau fournit également deux positions avec deux axes de mouvement et conservation du contour. Cette géométrie ne détermine pas à elle seule l’effet d’une aura sur les objets.
+
+**Quel instant compare-t-on ?** Sur les 332 déplacements inattendus de U205a, 26 sont des combinaisons entières des deux pas proposés depuis l’origine de l’essai. Dans 21 des 332 cas, le point prévu apparaît dans l’animation avant une arrivée différente. Neuf fois c’est la première nouvelle position identifiable. Ces catégories peuvent se recouvrir.
+
+Au cinquième niveau de LS20, après 155 gestes, l’action vers le bas part de (46, 38) et atteint le point prévu (46, 43). La marque passe ensuite par les abscisses 48, 51, 54 et 56. Après 156 gestes, l’action vers la droite part de (46, 33), atteint (51, 33) puis descend jusqu’à (51, 43). Chacun de ces deux essais indépendants comporte 17 images. L’hypothèse d’un seul pas comme résultat final est fausse, alors que la grille de cinq pixels explique le premier pas et les deux arrivées. Il reste à distinguer expérimentalement les déclencheurs des mouvements additionnels.
