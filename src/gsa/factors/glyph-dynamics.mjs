@@ -3,6 +3,7 @@
 // A new scene, missing stock or failed turn cannot supply a zero.
 import {GlyphEffects,glyph} from './glyph-effects.mjs';
 import {constituent} from './glyph-parts.mjs';
+import {GlyphFamilies} from './glyph-families.mjs';
 import {by} from './scene.mjs';
 
 const stamp=t=>JSON.stringify([glyph(t).shape,glyph(t).slots.map(s=>s.address)]);
@@ -31,6 +32,8 @@ export class GlyphDynamics{
     this.effects=new GlyphEffects(options);
     this.fixed=options.literal;
     this.factor=!this.fixed&&options.parts!==false;
+    if(this.factor&&options.morphology)this.analogy={noAgreement:!!options.noAgreement};
+    this.suspended=new Set();
     this.examples=new Map();
     this.shared=new Set();
     this.memory=new Map();
@@ -57,6 +60,43 @@ export class GlyphDynamics{
     return {kept:rec.readings.has(true),effect,n:rec.n,replays:rec.replays,
       causes,installed:rec.references.values().next().value};
   }
+  // The family is a disposable view of direct evidence. Rebuild it
+  // when a new observation changes an equation, also dropping any
+  // earlier reading that has become inconsistent or underdetermined.
+  hypothesize(t){
+    if(!this.analogy||this.examples.size<3||this.memory.has(this.key(t))||this.suspended.has(this.key(t)))return;
+    if(this.turn!==this.at){
+      this.turn=this.at;
+      this.family=new GlyphFamilies(this.analogy);
+      this.guesses=new Map();
+      for(const known of this.examples.values()){
+        const law=this.forecast(known);
+        if(!law||!law.causes.every(q=>q.name==='relation'))continue;
+        const {effect,kept,installed,causes}=law;
+        this.family.record(known,{effect,kept},{installed,
+          evidence:causes.map(q=>q.proof.map(p=>p.source.ref))});
+      }
+    }
+    const k=this.key(t);
+    if(!this.guesses.has(k)){
+      const proposal=this.family.propose(t,['effect','kept']);
+      const law=proposal&&{...proposal.outcome,n:0,replays:0,analogy:proposal};
+      this.guesses.set(k,law);
+    }
+    return this.guesses.get(k);
+  }
+  // An unexpected aggregate need not identify an erroneous part.
+  // Stop relying on the involved guesses without declaring them false
+  // or retracting observations of the other, already measured marks.
+  suspend(used){
+    const held=[];
+    for(const t of used??[])if(t.reading?.analogy){
+      const form=t.reading.analogy.form;
+      if(!this.suspended.has(form))held.push(form);
+      this.suspended.add(form);
+    }
+    return held;
+  }
   // A recurring inner sign and its residue are a testable comparison.
   // Their measured difference is descriptive until it predicts other pairs.
   contrasts(){
@@ -82,8 +122,13 @@ export class GlyphDynamics{
   }
   observe(g,i,next,events){
     const incoming=g.choices[0][i],all=g.stock.concat(incoming);
-    const id=++this.at;
     const updates=[],isolated=[];
+    const prior=new Map();
+    if(this.analogy)for(const t of incoming){
+      const law=this.hypothesize(t);
+      if(law)prior.set(this.key(t),{t,law});
+    }
+    const id=++this.at;
     const installation=compatible(g,next)?retained(g.stock,incoming,next.stock):undefined;
     if(installation){
       const delta=next.values.map((v,j)=>v-g.values[j]);
@@ -111,7 +156,15 @@ export class GlyphDynamics{
       if(this.shared.has(id))return false;
       this.shared.add(id);return true;
     });
-    return {turn:id,paired,contrasts,
+    // Score only if the new observation has independently determined
+    // both attributes. A forecast cannot be its own supervision.
+    const readings=[...prior].map(([form,{t,law}])=>{
+      const actual=this.forecast(t);
+      const verified=actual&&actual.causes.every(q=>q.name==='relation')?
+        same(actual.effect,law.effect)&&actual.kept===law.kept:undefined;
+      return {form,predicted:law.analogy.outcome,verified};
+    });
+    return {turn:id,paired,contrasts,...readings.length&&{readings},
       equations:updates.length,independent:changes.filter(q=>q.update==='independent').length,
       conflicts:[...new Set(changes.filter(q=>q.update==='contradiction').map(t=>t.name))],isolated};
   }
@@ -120,5 +173,5 @@ export class GlyphDynamics{
 export function explanation(t,law){
   const {shape,slots,joins}=glyph(t);
   return {shape,slots:slots.map(({address,parts})=>({address,parts:parts.map(({at,size,strokes})=>({at,size,strokes}))})),joins,
-    causes:law?.causes,installation:law?.installed};
+    causes:law?.causes,installation:law?.installed,...law?.analogy&&{analogy:law.analogy}};
 }

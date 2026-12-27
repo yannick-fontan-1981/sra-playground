@@ -17,7 +17,7 @@ export class Rates{
    this.stableOnly=options.stableOnly;
  }
  law(t){
-   if(this.study)return this.study.forecast(t);
+   if(this.study)return this.study.forecast(t)??this.study.hypothesize(t);
    const records=this.observations.get(t.form);
    if(records?.size===1)return records.values().next().value;
  }
@@ -27,9 +27,9 @@ export class Rates{
    const complete=!other.length&&!!final&&stamp(expected)===stamp(evidence);
    let learned=0,opposed=0,repeated=0;
    if(this.study){
-     const initial=new Set(expected.filter(t=>!this.law(t)).map(t=>this.study.key(t)));
+     const initial=new Set(expected.filter(t=>!this.study.forecast(t)).map(t=>this.study.key(t)));
      const analysis=this.study.observe(g,selected,next,complete?evidence:undefined);
-     const acquired=new Set(expected.filter(t=>initial.has(this.study.key(t))&&this.law(t)).map(t=>this.study.key(t)));
+     const acquired=new Set(expected.filter(t=>initial.has(this.study.key(t))&&this.study.forecast(t)).map(t=>this.study.key(t)));
      return {complete:complete||analysis.paired,learned:acquired.size,changes:evidence.length,
        final:final??(analysis.paired?next.values:undefined),peak,analysis};
    }
@@ -82,7 +82,12 @@ function select(g,book,left,avoid){
      if(path)plans.push(path);
    }
  }
- const novelty=g.choices[0].map(group=>new Set(group.filter(t=>!book.law(t)).map(t=>t.form)).size);
+ // A tentative interpretation can propose a plan but cannot cancel
+ // the value of an identifying experiment if no such plan works.
+ const novelty=g.choices[0].map(group=>new Set(group.filter(t=>{
+   const law=book.law(t);
+   return !law||!!law.analogy;
+ }).map(t=>t.form)).size);
  const questions=book.study&&g.choices[0].map(group=>book.study.effects.question(group.concat(g.stock)));
  const ideas=g.directions.map((d,i)=>({d,i,novelty:novelty[i],disputed:questions?.[i].disputed??0}))
    .filter(t=>!avoid.has(t.i)&&t.novelty).sort((a,b)=>b.disputed-a.disputed||b.novelty-a.novelty);
@@ -146,6 +151,7 @@ export class Reserves{
    const continued=next?.choices.length===g.choices.length-1;
    const measured=result.final??(continued?next.values:undefined);
    const verification=this.reading?.check(test,measured,continued?next.stock:undefined);
+   const forecasting=test?.proof?.writingUnit?this.derived?.book:this.book;
    if(this.cueOptions){
      const induction=continued&&!this.derived&&separation(g.choices[0][i],g.stock,next.stock);
      if(induction&&!this.failedUnits.has(JSON.stringify(induction)))
@@ -170,6 +176,10 @@ export class Reserves{
    }
    const matched=test?.projection&&result.final?same(test.projection,result.final):undefined;
    if(verification)result.phrase=verification;
+   if(test?.projection&&(matched===false||verification?.retained===false||!credit&&n&&!continued)){
+     const suspended=forecasting?.study?.suspend(test.proof?.used);
+     if(suspended?.length)result.suspended=suspended;
+   }
    if(!credit&&n&&result.complete){
      const advanced=next?.choices.length===g.choices.length-1;
      result.continues=advanced;
