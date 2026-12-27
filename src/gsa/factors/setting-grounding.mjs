@@ -211,7 +211,7 @@ function* interpretations(q,prior,options){
 // independent argument fields and the printed operands identify a
 // unique bijection. An arbitrary tie is not a new dictionary.
 function* indirect(q,options){
-  for(const signs of unpaired(q))for(const axis of axes({...q,signs})){
+  for(const signs of unpaired(q,options.contexts))for(const axis of axes({...q,signs})){
     const {a,b,line,dir}=axis;
     const zones=areas(q,axis);
     if(zones.length<2)continue;
@@ -241,7 +241,7 @@ function* indirect(q,options){
       if(terms.length===1)return inputs.includes(terms[0].ink);
       return terms.some((t,j)=>inputs.includes(t.ink)&&args.includes(terms[1-j].ink));
     }));
-    if(readings)yield translate(q,readings);
+    if(readings)yield translate(q,signs[0].scoped?{...readings,scoped:true}:readings);
   }
 }
 
@@ -249,7 +249,7 @@ export function ground(scene,prior,options){
   const forms=[],canInfer=options?.aliases&&!options.sameInk&&!options.opaque;
   for(const q of panels(scene,options)){
     if(!canInfer){forms.push(...interpretations(q,prior,options));continue}
-    const current=prior?.reading&&applies(q,prior);
+    const current=prior?.reading&&(!prior.reading.scoped||options.contexts)&&applies(q,prior);
     const primary=current?translate(q,prior.reading):q;
     const inherited=current||!prior?.reading?prior:undefined;
     const direct=[...interpretations(primary,inherited,options)];

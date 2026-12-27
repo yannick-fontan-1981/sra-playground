@@ -87,7 +87,11 @@ export async function trial(code,policy,start,view='native',display=strips){
       stablePacket=false;
       return present(packet,record.length,start,record,display);
     },
-    physical:c=>c
+    physical(c){
+      if(!display.physical)return c;
+      record.at(-1).issued=structuredClone(c);
+      return display.physical(c);
+    }
   };
   const source=inputs();
   const result=await play({code,levels,group},fold,budgets,lens,examples,undefined,engine,seed);
@@ -104,6 +108,13 @@ export async function physical(row,record,start,decisions,display=strips){
   const seen=[],forecasts=[];
   const proof=await replay(row,async(before,after,i,s,film)=>{
     if(!i)present(before,0,start,seen,display);
+    if(display.physical&&!['reset','undo'].includes(s.action)){
+      const issued=record[i].issued;
+      const actual=display.physical(issued);
+      assert.equal(actual.actionId,s.action);
+      assert.deepEqual(actual.data,s.point);
+      seen.at(-1).issued=issued;
+    }
     present(after,i+1,start,seen,display);
     if(display.movie&&film?.length>1)for(const frame of film)presentMovie(frame,before,seen,display);
     const f=decisions[i].modeling?.question?.inference;

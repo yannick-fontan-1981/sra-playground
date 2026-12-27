@@ -23,17 +23,22 @@ export function matchRoles(rows,records,compatible){
   return {links,facts:facts.map(t=>t.constraint),examined:answer.examined};
 }
 
+// When the same silhouette occurs in two slots it cannot serve as a
+// unique address. Keep the slot in the key, relative to each repeated
+// panel. Only argument constraints may resolve its meaning.
+const token=(t,scoped)=>scoped?id([t.i,t.j,t.glyph.shape]):t.glyph.shape;
+
 export function translate(q,reading){
   const dictionary=new Map(reading.links);
   const cards=q.cards.map(c=>({...c,tiles:c.tiles.map(t=>{
-    const surface=dictionary.get(t.glyph.shape);
+    const surface=dictionary.get(token(t,reading.scoped));
     return surface?{...t,refersTo:surface}:t;
   })}));
   const signs=homology(cards,q.objects);
   return {...q,cards,signs,reading};
 }
 
-export function* unpaired(q){
+export function* unpaired(q,contexts=false){
   // A rank of aligned pictograms can itself be discovered before
   // any of them is associated with the inscription outside the menu.
   const buttons=q.cards.flatMap(c=>c.tiles).filter(t=>!t.solid&&
@@ -43,9 +48,10 @@ export function* unpaired(q){
       i:xs[0].i,j:xs[0].j,shape:xs[0].glyph.shape,buttons:xs
     }));
     const other=axis==='i'?'j':'i';
-    if(rows.length<2||new Set(rows.map(t=>t.shape)).size!==rows.length||
-       new Set(rows.map(t=>t[other])).size!==rows.length)continue;
-    yield rows;
+    if(rows.length<2||new Set(rows.map(t=>t[other])).size!==rows.length)continue;
+    const repeats=new Set(rows.map(t=>t.shape)).size!==rows.length;
+    if(repeats&&!contexts)continue;
+    yield repeats?rows.map(t=>({...t,shape:token(t.buttons[0],true),scoped:true})):rows;
   }
 }
 
@@ -58,7 +64,7 @@ export function applies(q,prior){
   const dictionary=new Map(reading.links);
   return q.cards.every(c=>c.tiles.every(t=>{
     if(t[axis.a]!==axis.line)return true;
-    const meaning=dictionary.get(t.glyph.shape);
+    const meaning=dictionary.get(token(t,reading.scoped));
     return meaning!=null&&symbols.some(k=>k.row===t[axis.b]&&k.shape===meaning);
   }));
 }

@@ -9,7 +9,8 @@ import {program} from '../../src/gsa/factors/setting-plans.mjs';
 import {SettingStudy} from '../../src/gsa/factors/setting-study.mjs';
 import {read,evidence} from '../../scripts/unified/harness.mjs';
 
-function display({n=2,selected=[],enlargement=1,mirror=false,mask=false,sameInk=false,linked=false}={}){
+function display({n=2,selected=[],enlargement=1,mirror=false,mask=false,sameInk=false,linked=false,
+  repeated=false,tie=false}={}){
   const pitch=linked?17:16;
   const rows=Array.from({length:n*pitch+1},()=>Array(44).fill(0));
   const rect=(x,y,w,h,c,fill=false)=>{
@@ -35,7 +36,8 @@ function display({n=2,selected=[],enlargement=1,mirror=false,mask=false,sameInk=
     rect(27,y+3,3,3,4,true);
     if(linked){
       token(32,y+3,2,[[0,0],[0,1],[0,2],[1,2],[2,2]]);
-      token(32,y+8,2,[[0,0],[1,1],[2,2],[2,0]]);
+      token(32,y+8,2,repeated?[[0,0],[0,1],[0,2],[1,2],[2,2]]:[[0,0],[1,1],[2,2],[2,0]]);
+      if(tie)rect(37,y+3,3,3,6+(i+1)%n,true);
       if(i+1<n)token(11,y+14,5,[[0,1],[1,0],[1,1],[2,1],[1,2]]);
     }else token(32,y+3,2,stamp);
     if(selected.includes(i))rect(31,y+2,5,5,1);
@@ -45,6 +47,28 @@ function display({n=2,selected=[],enlargement=1,mirror=false,mask=false,sameInk=
   const repeat=v=>Array(enlargement).fill(v);
   return scan(rows.flatMap(row=>repeat((mirror?row.reverse():row).flatMap(repeat))));
 }
+
+test('resolve repeated silhouettes only when different argument types identify each function',()=>{
+  const options={aliases:true,contexts:true};
+  for(const n of [2,3,4])for(const mirror of [false,true])for(const enlargement of [1,2]){
+    const settings={n,mirror,enlargement,linked:true,repeated:true};
+    const scene=display(settings);
+    assert(!ground(scene,undefined,{aliases:true}));
+    const z=ground(scene,undefined,options);
+    assert(z.memory.reading.scoped);
+    assert.deepEqual(z.memory.symbols.map(t=>t.arity).sort(),[0,1]);
+    const study=new SettingStudy(options);
+    const offer=study.propose(scene,[6,5],10);
+    assert(offer?.proof.complete);
+    const changed=display({...settings,selected:[offer.edit.i]});
+    assert(study.observe(scene,changed,offer.command,false,offer).ok);
+    // With the same available arguments on both rows the address alone
+    // can no longer select a unique assignment on a fresh reading.
+    const tied=display({...settings,tie:true});
+    assert(!ground(tied,undefined,options));
+    assert(!new SettingStudy(options).propose(tied,[6,5],10));
+  }
+});
 
 test('infer two absent labels on independent worlds with different actor counts and scales',()=>{
   for(const n of [2,3,4])for(const mirror of [false,true])for(const enlargement of [1,2]){

@@ -99,6 +99,7 @@ export function configuration(policy){
     sharedTrials:checkpoint.witnesses&&!cut.includes('sharedtrials'),
     settings:checkpoint.settings,
     settingsStudy:{aliases:checkpoint.aliases&&!cut.includes('settingaliases'),
+      contexts:checkpoint.polysemy&&!cut.includes('aliascontext'),
       sameInk:cut.includes('settinglinks'),noTransfer:cut.includes('settingmemory'),
       myopic:cut.includes('settingplan'),serial:cut.includes('settingbatch'),
       opaque:cut.includes('settingroles'),noCover:cut.includes('settingcover')},
