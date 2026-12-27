@@ -69,7 +69,7 @@ export function run(a,alphabet,options={},bound=116){
       if(!h)return [];
       assert.equal(t.observations,0);
       const test=result.analysis.readings?.find(v=>v.form===t.form);
-      return [{form:t.form,roles:t.roles,expect:h.outcome,axis:h.readings.map(v=>v.profile.axis),
+      return [{form:t.form,roles:t.roles,expect:h.outcome,axis:h.readings.map(v=>v.profile?.axis??v.method),
         verified:test?.verified??null}];
     });
     const claim=result.discrimination;

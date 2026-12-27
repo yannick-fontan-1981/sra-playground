@@ -4,6 +4,7 @@
 // readings predict the same value. Never teach from a conjecture.
 import {glyph} from './glyph-effects.mjs';
 import {glyphCells} from './glyph-parts.mjs';
+import {GlyphVariations} from './glyph-covariation.mjs';
 const signature=JSON.stringify;
 const same=(p,q)=>signature(p)===signature(q);
 
@@ -63,6 +64,7 @@ function rectangle(samples,q){
 export class GlyphFamilies{
   constructor(options={}){
     this.options=options;
+    if(options.covariation)this.changes=new GlyphVariations();
     this.groups=new Map();
     this.measured=new Set();
   }
@@ -71,6 +73,8 @@ export class GlyphFamilies{
     if(!sign||!outcome||!Object.keys(outcome).length)return;
     const form=sign.shape;
     this.measured.add(form);
+    this.changes?.record(mark,outcome,source);
+    if(this.options.noProfiles)return;
     for(const p of profiles(sign)){
       if(!this.groups.has(p.core))this.groups.set(p.core,new Map());
       const group=this.groups.get(p.core),old=group.get(form);
@@ -82,8 +86,10 @@ export class GlyphFamilies{
   propose(mark,fields){
     const sign=glyph(mark);
     if(!sign||!fields.length||this.measured.has(sign.shape))return;
-    const supported=[];
-    for(const q of profiles(sign)){
+    // Keep both explanations when they agree. The inferred parts
+    // must have been acquired without using the queried raster.
+    const supported=this.changes?.readings(sign,fields)??[];
+    for(const q of this.options.noProfiles?[]:profiles(sign)){
       const group=this.groups.get(q.core);
       if(!group||group.size<3)continue;
       const samples=[...group.values()];

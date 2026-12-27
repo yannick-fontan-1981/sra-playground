@@ -84,6 +84,7 @@ export function configuration(policy){
     lexicon:checkpoint.lexicon&&!cut.includes('lexicon'),noPrefixMemory:cut.includes('prefixmemory'),
     glyphStudy:{literal:cut.includes('fixedpigment'),parts:!cut.includes('wholeglyph'),stableOnly:cut.includes('glyphfilm'),
       experiments:checkpoint.experiments&&!cut.includes('rivalmeanings'),
+      covariation:checkpoint.covariation&&!cut.includes('visualfactors'),
       separate:checkpoint.attribution&&!cut.includes('individualeffects'),
       noEquations:cut.includes('jointobservations'),observeOnly:cut.includes('experimentvote'),
       morphology:checkpoint.morphology&&!cut.includes('profilelaw'),

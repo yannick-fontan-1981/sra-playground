@@ -7741,3 +7741,23 @@ Le [banc](../../scripts/unified/glyph-novel.mjs) masque toutes les animations au
 Au troisième geste, le [schéma issu de la décision](evidence/U183c-analogy.svg) montre les trois témoins et la prévision du quatrième signe. La jauge visée perd six unités et le signe reste en stock. Sur la présentation habituelle, le retrait du raisonnement par profils ou de la comparaison des deux extrémités ramène les prévisions de 24 à 23, sans changer le résultat. En joignant les symboles dès le départ, le retrait de la décomposition entière réduit le résultat à 5/6 en 116 gestes.
 
 Avec jonction, seuls le miroir, le demi-tour, la rotation antihoraire et la réflexion autour de l’autre diagonale conduisent au même type d’analogie. La première expérience ne révèle pas toujours trois signes différents. Ce constat motive une comparaison du nombre de relations indépendantes que chaque premier choix peut révéler. Refaire `node scripts/unified/glyph-novel.mjs --replay` puis `node scripts/unified/glyph-analogy-chart.mjs --check`.
+
+## U187a · Inférer les parties qui varient ensemble
+
+Le [décomposeur par covariation](../../src/gsa/factors/glyph-covariation.mjs) cherche des ensembles de positions qui ont changé ensemble entre les signes déjà mesurés. Les membres d’une même partie peuvent être éloignés, de polarités opposées et se trouver à l’intérieur de la forme. Les parties sont induites **avant de consulter le dessin à prédire**. Chacune doit avoir au moins un contraste entre deux exemples où toutes les autres restent fixes. Les témoins, les masques, le codage des états et les règles retenues sont conservés.
+
+Dans cette première version, les dessins comparés doivent avoir le même cadre normalisé et le même nombre d’arguments. Chaque position peut avoir deux états, avec au plus six parties variables. Les propriétés binaires sont modélisées par le maintien ou l’inversion de leur valeur quand une partie change. Pour des vecteurs de quantités à plusieurs valeurs, une variation additive est aussi possible si les écarts mesurés le permettent. Toutes les observations de la famille doivent être expliquées. Les combinaisons encore absentes restent des prédictions provisoires. Une forme connue n’est pas comptée comme extrapolation. L’édition `factoredcovariation` confronte cette décomposition à celle par profils et s’abstient en cas de désaccord.
+
+Le [croisement des deux retraits](../../scripts/unified/glyph-factors.mjs) inclut 96 permutations visuelles et 4 configurations. La dernière famille contient une variation centrale qui modifie le corps commun pour les deux axes. Le tableau compte les lectures du quatrième signe avant sa première activation, vérifiées par l’observation suivante.
+
+| Famille | Aucun mécanisme | Profils seuls | Parties apprises seules | Ensemble |
+|---|---:|---:|---:|---:|
+| Signes initiaux | 0 | 24 | 0 | 24 |
+| Autres extrémités | 0 | 24 | 24 | 24 |
+| Autre axe | 0 | 24 | 24 | 24 |
+| Variation centrale | 0 | 0 | 24 | 24 |
+| **Total** | **0/96** | **72/96** | **72/96** | **96/96** |
+
+Les [observations sur 10 368 décisions](evidence/U187a-parts.json.gz) donnent 2 208, 2 280, 2 280 et 2 304 prévisions numériques, toutes exactes. Les deux mécanismes apportent chacun 24 lectures exclusives et 48 communes. L’interaction sur le nombre de lectures est de −48, par recouvrement. Il n’y a ni dégradation ni synergie sur le score. Le composant isolé termine les 96 variantes dans chaque condition. Les profils conservent un rôle propre pour les signes initiaux car le simple trait et les autres formes n’ont pas le même cadre.
+
+Sur [d’autres inscriptions synthétiques](../../tests/unified/glyph-covariation.test.mjs), cinq exemples parmi seize permettent d’annoncer les onze combinaisons manquantes, à quatre rotations et deux échelles. Un changement contradictoire fait retirer la propriété démentie. Ces tests couvrent un langage d’hypothèses fini, avec des alphabets construits pour le mettre à l’épreuve. Ils ne démontrent pas que chaque écriture obéit à ces relations. Refaire `node scripts/unified/glyph-factors.mjs --check`.

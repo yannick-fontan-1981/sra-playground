@@ -32,7 +32,9 @@ export class GlyphDynamics{
     this.effects=new GlyphEffects(options);
     this.fixed=options.literal;
     this.factor=!this.fixed&&options.parts!==false;
-    if(this.factor&&options.morphology)this.analogy={noAgreement:!!options.noAgreement};
+    if(this.factor&&(options.morphology||options.covariation))this.analogy={
+      noAgreement:!!options.noAgreement,noProfiles:!options.morphology,covariation:!!options.covariation
+    };
     this.suspended=new Set();
     this.examples=new Map();
     this.shared=new Set();

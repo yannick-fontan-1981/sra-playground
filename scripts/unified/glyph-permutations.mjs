@@ -5,12 +5,18 @@ import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {trial,physical,summary} from './glyph-compact.mjs';
 import {inspect} from './panel.mjs';
+import {alternatives} from './glyph-factors.mjs';
 import {catalog,lens} from './glyph-alphabets.mjs';
 import {evidence,read,save,digest,sum} from './harness.mjs';
 
-const base='counted-factoredexperiment',updated='counted-factoredattribution';
+const base='counted-factoredexperiment',updated='counted-factoredattribution',inferred='counted-factoredcovariation';
 export function design(reference){
   const {alphabets}=reference;
+  if(reference.groups){
+    assert.equal(digest(alphabets),digest(alternatives()));
+    const paired=alphabets.flatMap((alphabet,i)=>alphabet.family==='interior'?[{alphabet,i}]:[]);
+    return paired.flatMap(x=>[{...x,policy:inferred,arm:3},{...x,policy:inferred+'withoutvisualfactors',arm:1}]);
+  }
   const policy=reference.scores[0].options.separate?updated:base;
   assert(reference.scores.every(t=>!!t.options.separate===(policy===updated)));
   assert.equal(digest(alphabets),digest(catalog()));
@@ -25,7 +31,7 @@ export function compare(arm,reference,t){
   assert.equal(v.start,0);assert.equal(v.view,'native');assert.equal(v.policy,policy);
   const r=t.packet.receipt;
   assert(r.steps.every(s=>!s.film));
-  const trace=reference.scores[i];
+  const trace=(reference.groups?reference.groups[arm.arm]:reference).scores[i];
   const sameFrames=r.steps.length===trace.steps&&trace.entries.every((e,j)=>e.frame===t.record[j].seen);
   const sameRoute=r.steps.map(s=>s.action).join('')===trace.route;
   const checked=trace.entries.filter(e=>e.prediction);
@@ -42,11 +48,11 @@ export function compare(arm,reference,t){
     for(const mark of q.used){
       const a=mark.reading?.analogy;
       if(!a)continue;
-      assert([base,updated].includes(policy));
+      assert([base,updated,inferred,inferred+'withoutvisualfactors'].includes(policy));
       assert.equal(mark.observations,0);
       const check=obs.analysis.readings?.find(t=>t.form===a.form);
       const matches=t.proof.forecasts.find(t=>t.at===j+1)?.matches;
-      early.push({at:j+1,form:a.form,outcome:a.outcome,axes:a.readings.map(x=>x.profile.axis),
+      early.push({at:j+1,form:a.form,outcome:a.outcome,axes:a.readings.map(x=>x.profile?.axis??x.method),
         verified:check?.verified===true&&matches===true});
     }
     if(obs.discrimination){
@@ -86,8 +92,8 @@ export function results(arms,ref){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [mode,dir,code,from='0',stride='1',version='U185']=process.argv.slice(2);
-  assert(['U185','U186'].includes(version));
-  const study=evidence+version+'a-variations.json.gz';
+  assert(['U185','U186','U187'].includes(version));
+  const study=evidence+version+(version==='U187'?'a-parts':'a-variations')+'.json.gz';
   const archive=evidence+version+'b-trials.json.gz',out=evidence+version+'b-observations.json.gz';
   assert(['--run','--pack','--check','--replay'].includes(mode));
   const ref=read(study),spec=design(ref);
