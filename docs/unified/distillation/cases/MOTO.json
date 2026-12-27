@@ -1,0 +1,318 @@
+{
+  "code": "MOTO",
+  "view": "Un véhicule avance seul après lancement. Des balises de plusieurs formes s’installent à côté de sa trajectoire. Le passage près de l’une peut déplacer le véhicule vers un autre couloir.",
+  "hidden": "Mémoriser la pose et le cap à l’approche, le décalage latéral qui engage la balise et l’arc de sortie. Conserver le volume parcouru, les obstacles et les contacts déjà actifs.",
+  "plan": "Raisonner à rebours depuis l’ouverture et son cap d’entrée. Relier les segments par des arcs candidats, simuler les collisions avant de lancer et conserver les placements utiles après une course infructueuse.",
+  "transfer": "Une même orientation terminale peut être obtenue par plusieurs manœuvres dont les points de sortie et les volumes occupés diffèrent. Chercher les positions qui préservent le service de la manœuvre.",
+  "limit": "Une trajectoire plus courte ne réduit pas forcément le coût en commandes de préparation. Vérifier séparément la libre permutation des placements et l’ordre obligatoire des contacts.",
+  "reviews": [
+    {
+      "passages": "59-70,140-165,213-270,278-330",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "passage",
+      "coherences": [
+        "C03",
+        "C05",
+        "C20",
+        "C26"
+      ],
+      "evidence": "Un détour en demi-tour permet de changer de couloir. Plusieurs positions sont possibles pour la balise qui effectue ce service.",
+      "proposal": "Les points de passage sont flexibles tant que les approches et les sorties tangentent les bons couloirs sans rencontrer de mur.",
+      "rival": "Chaque balise devrait atteindre un emplacement fixe ou son orientation finale suffirait à décrire son action.",
+      "test": "Déplacer une balise longitudinalement, la déplacer transversalement puis permuter les premières opérations de préparation.",
+      "status": "retain",
+      "assessment": "Un déplacement longitudinal compatible ne rend pas arbitraire le décalage latéral d’approche. Mesurer le succès de la course entière.",
+      "principle": "Chercher les degrés de liberté qui conservent les raccordements entre segments avant de fixer des positions absolues."
+    },
+    {
+      "passages": "122-132,155-195,356-403,447-511",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C09",
+        "C12",
+        "C17",
+        "C23"
+      ],
+      "evidence": "Une succession de contacts dirige la course. La configuration des balises reste disponible après un échec, alors que la position du véhicule revient au départ.",
+      "proposal": "Tester tôt une configuration partielle puis reprendre les éditions en distinguant la relance de la remise à zéro explicite.",
+      "rival": "Chaque lancement effacerait toute la préparation ou n’importe quelle reprise conserverait le tracé installé.",
+      "test": "Lancer après le premier placement, refaire avec restauration puis retirer une installation de la scène suivante.",
+      "status": "retain",
+      "assessment": "Une relance réussie après une course partielle permet d’attribuer une mémoire physique aux réglages, distincte de la phase du véhicule.",
+      "principle": "Découvrir la frontière de persistance entre configuration et état d’exécution en comparant un échec et une restauration volontaire."
+    },
+    {
+      "passages": "67-70,124-129,171-183,551-616,668-733,752-775",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "independent",
+      "coherences": [
+        "C05",
+        "C06",
+        "C07",
+        "C21"
+      ],
+      "evidence": "Six virages imbriqués forment un seul parcours. Les opérations d’édition ciblent des positions distinctes avant ce parcours.",
+      "proposal": "Traiter chaque prise et son placement comme une transaction et vérifier si la pose finale est indépendante de l’ordre des transactions.",
+      "rival": "La première balise engagée devrait être préparée avant la suivante pour programmer l’ordre du trajet.",
+      "test": "Inverser les six couples complets puis permuter seulement deux destinations dans la scène terminale.",
+      "status": "narrow",
+      "assessment": "La commutation dépend de la disponibilité des emplacements et de l’identité des porteurs. Elle ne justifie pas la permutation des effets en course.",
+      "principle": "Distinguer la liberté d’ordonnancement des préparations de la contrainte de continuité entre les événements qu’elles produiront."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          4,
+          1,
+          [
+            30,
+            34
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Le demi-tour décalé le long du segment doit conserver la liaison des deux couloirs."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          4,
+          1,
+          [
+            34,
+            30
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Un décalage latéral de la même amplitude ne déclenche plus le demi-tour depuis le couloir prévu."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          4,
+          [
+            42,
+            46
+          ],
+          [
+            54,
+            34
+          ],
+          [
+            58,
+            26
+          ],
+          [
+            50,
+            42
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les deux premières transactions ciblent des emplacements distincts et devraient commuter."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          3,
+          0,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Après la course partielle manquée, la première balise devrait conserver son placement."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          3,
+          0,
+          7
+        ]
+      ],
+      "predict": false,
+      "why": "Un redémarrage demandé doit au contraire effacer le premier placement de la préparation."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          5,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Omettre un couple de prise et placement compromet la continuité de la suite des virages."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          12,
+          [
+            38,
+            26
+          ],
+          [
+            30,
+            14
+          ],
+          [
+            10,
+            30
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            38,
+            18
+          ],
+          [
+            42,
+            22
+          ],
+          [
+            18,
+            50
+          ],
+          [
+            34,
+            46
+          ],
+          [
+            34,
+            50
+          ],
+          [
+            22,
+            46
+          ],
+          [
+            38,
+            42
+          ],
+          [
+            14,
+            38
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les six transactions indépendantes peuvent préparer le même tracé dans l’ordre inverse."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          12,
+          [
+            18,
+            6
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            18,
+            46
+          ],
+          [
+            14,
+            50
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            46,
+            42
+          ],
+          [
+            38,
+            26
+          ],
+          [
+            54,
+            30
+          ],
+          [
+            34,
+            18
+          ],
+          [
+            54,
+            34
+          ],
+          [
+            54,
+            18
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "L’inversion de la préparation conserve les positions terminales si chaque prise reste accessible."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          2,
+          1,
+          [
+            34,
+            18
+          ]
+        ],
+        [
+          4,
+          1,
+          [
+            54,
+            18
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Changer seulement les destinations des deux premières balises risque de modifier les rayons et les sorties."
+    }
+  ],
+  "trialInference": "Un déplacement longitudinal du deuxième virage reste gagnant et le même écart transversal échoue. Un lancement partiel avant la fin de la préparation laisse les réglages utiles, contrairement à une restauration demandée. Les six transactions inversées passent dans les deux dernières scènes, échanger seulement deux destinations échoue."
+}

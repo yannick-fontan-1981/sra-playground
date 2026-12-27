@@ -1,0 +1,180 @@
+{
+  "code": "SIGN",
+  "view": "Des pastilles similaires, fixes ou mobiles, partagent un espace avec des signes, un indicateur de proximité et des modes de visibilité. Le retour d’une couleur favorable peut précéder toute acquisition.",
+  "hidden": "Distinguer la calibration globale, le mode accessible, le délai de préparation propre au contact, les phases de passage des cibles et les identités dont l’acquisition reste enregistrée hors de la vue.",
+  "plan": "Chercher le geste qui rend les indices fiables puis éprouver les candidates. Pour une cible mobile prévoir la prochaine fenêtre assez longue, rester en place tant qu’un rendez-vous est crédible et conserver les acquis des autres modes.",
+  "transfer": "Une disponibilité instantanée ne garantit pas la durée de contact requise. Comparer les phases d’arrivée et la persistance de la préparation avant de conclure à une erreur d’identification.",
+  "limit": "Les délais et coordonnées du commentaire du professeur ne se retrouvent pas tous dans la trace enregistrée. Mesurer chaque seuil à nouveau et distinguer le rejet d’une identité d’une préparation interrompue.",
+  "reviews": [
+    {
+      "passages": "42-65,81-121,145-163,167-185",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C10",
+        "C13",
+        "C23",
+        "C28"
+      ],
+      "evidence": "Certains essais de la première scène donnent un verdict sans remplissage. Un dispositif distinct intervient avant les acquisitions suivantes malgré un voyant parfois favorable.",
+      "proposal": "Distinguer une expérience locale négative d’une commande qui autorise les essais futurs.",
+      "rival": "Toute pastille visitée ou toute interaction sans gain immédiat aurait la même fonction.",
+      "test": "Omettre l’essai sur une fausse candidate puis la calibration préalable dans la deuxième scène.",
+      "status": "retain",
+      "assessment": "Si leur suppression a des effets distincts, conserver l’information du premier et la condition d’exécution de la seconde.",
+      "principle": "Comparer la suppression d’un test d’identité à celle d’une action qui change le domaine des tests admissibles."
+    },
+    {
+      "passages": "97-116,191-215,219-239",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "latch",
+      "coherences": [
+        "C09",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "evidence": "Une activation peut préparer un acquis qui disparaît au départ. Des essais de sortie et retour précèdent deux activations rapprochées.",
+      "proposal": "La préparation est locale et fragile. Écourter les expériences déjà interprétées en maintenant les deux impulsions dans la fenêtre de contact.",
+      "rival": "Les activations s’additionneraient sur toute la scène, même séparées par un déplacement.",
+      "test": "Omettre les deux séquences interrompues ou garder la première activation isolée avec une seule activation au retour. Interrompre aussi une paire sur cible fixe.",
+      "status": "retain",
+      "assessment": "La distinction entre amorce et acquis explique pourquoi on peut éliminer certains essais mais conserver des commandes consécutives identiques.",
+      "principle": "Tester la persistance d’un progrès partiel en insérant un départ et un retour entre deux contributions normalement contiguës."
+    },
+    {
+      "passages": "99-107,241-265,268-304",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "phase",
+      "coherences": [
+        "C10",
+        "C12",
+        "C21",
+        "C27"
+      ],
+      "evidence": "La même cellule connaît des contacts brefs puis un arrêt prolongé. Les deux dernières patrouilles doivent être traitées sous des modes différents.",
+      "proposal": "Prévoir la phase du mobile pendant les interactions sans changement de position et conserver les identités scellées après bascule.",
+      "rival": "Un essai sans verdict serait sans effet temporel et pourrait toujours être supprimé au milieu d’une attente.",
+      "test": "Écourter un créneau de rendez-vous, rétablir le temps par un aller-retour puis enlever une impulsion de l’acquisition finale.",
+      "status": "narrow",
+      "assessment": "Une attente n’est remplaçable par un déplacement que si elle n’entretenait pas une préparation et si l’objet revient au créneau prévu.",
+      "principle": "Vérifier que deux séquences physiquement équivalentes conservent la phase des processus indépendants et les engagements déjà amorcés."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La première tentative non créditée fournit une information et ne devrait pas être une condition de la seconde."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          6,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans calibration, la plupart des gestes de scellement devraient rester sans effet."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          7,
+          3
+        ],
+        [
+          29,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Les amorces perdues avec leurs excursions peuvent disparaître avant les deux paires utiles."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          11,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La première activation après retour ne devrait pas hériter de celle qui précède la sortie."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          8,
+          0,
+          3,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Une brève sortie avant la seconde impulsion de départ devrait casser la préparation de la cible fixe."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          40,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une attente de moins avant le retour de la cible peut laisser une seule activation au bon moment."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          22,
+          2,
+          1,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Un bref aller-retour de même durée pendant l’absence de la cible devrait préserver le rendez-vous."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          73,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Après le second rendez-vous les deux activations sur la dernière cible fixe restent nécessaires."
+    }
+  ],
+  "trialInference": "Omettre le premier test négatif passe, omettre la calibration échoue. Les deux essais interrompus de la troisième scène peuvent disparaître, mais un essai isolé n’évite pas de reconstituer la paire. Un tour de moins fait manquer le rendez-vous de la cinquième scène alors qu’une excursion de même durée dans la dernière scène conserve le crédit."
+}

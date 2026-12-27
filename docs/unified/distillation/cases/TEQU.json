@@ -1,0 +1,180 @@
+{
+  "code": "TEQU",
+  "view": "Une prévisualisation indique l’endroit où une poutre va tomber. La structure progresse depuis deux fondations vers une zone haute, avec des ressources de plusieurs largeurs et des indicateurs de contrainte.",
+  "hidden": "Distinguer ascendance par contact, transfert de charge et stabilité mécanique. Conserver les intervalles de support, la provenance des appuis et les stocks, y compris après l’ajout d’une charge décentrée.",
+  "plan": "Planifier à rebours les surfaces nécessaires pour atteindre la zone avec une ascendance commune. Réévaluer les appuis inférieurs après chaque dépôt et privilégier une commande directe si elle n’enlève aucun élément posé.",
+  "transfer": "Une liaison structurelle peut donner une propriété à son descendant sans supporter l’essentiel de sa charge. Tester la suppression d’une branche quand un autre appui peut en assurer les différents services.",
+  "limit": "La réussite finale ne valide pas une loi quantitative de flexion. Il faudra prédire les indicateurs et réfuter les poses instables pour distinguer plusieurs modèles de répartition des efforts.",
+  "reviews": [
+    {
+      "passages": "65-77,179-221,357-394,402-438",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "joint",
+      "coherences": [
+        "C04",
+        "C06",
+        "C07",
+        "C26"
+      ],
+      "evidence": "Deux bases soutiennent des branches séparées. Un pont atteint les deux ascendances avant qu’une poutre supérieure rejoigne la cible.",
+      "proposal": "Séparer le placement horizontal de la décision de dépôt et tester la nécessité d’une origine qui participe à l’ascendance finale.",
+      "rival": "La cible imposerait seulement une hauteur ou les pas du réglage participeraient à la construction mécanique.",
+      "test": "Remplacer la traversée horizontale par un réglage direct au centre voulu, puis omettre la pose de départ.",
+      "status": "retain",
+      "assessment": "La forme finale requiert un chemin d’appuis depuis les deux branches selon le professeur. Une pose omise change aussi la hauteur disponible.",
+      "principle": "Séparer la façon d’atteindre un paramètre de la contribution causale d’un objet construit avec ce paramètre."
+    },
+    {
+      "passages": "89-92,225-289,480-498,527-539",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C05",
+        "C07",
+        "C18",
+        "C27"
+      ],
+      "evidence": "Un appui central est présent mais la résultante peut sortir de son intervalle lorsque les étages sont ajoutés d’un seul côté.",
+      "proposal": "Recalculer les contacts effectivement porteurs depuis les charges supérieures. Les gestes de réglage peuvent changer de forme s’ils préservent les poses.",
+      "rival": "La seule présence d’un appui central suffirait toujours et la configuration des branches basses serait libre après le pont.",
+      "test": "Retirer la première jonction commune puis transposer le réglage initial du cas symétrique en une seule commande.",
+      "status": "narrow",
+      "assessment": "Ces variantes évaluent la nécessité d’une jonction et la géométrie du réglage. Elles ne départagent pas toutes les lois de réaction.",
+      "principle": "Suivre séparément les liaisons structurelles et les liaisons actives quand une nouvelle charge peut redistribuer les efforts sans déplacement."
+    },
+    {
+      "passages": "83-91,550-588,621-644,679-708,720-729",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "substitution",
+      "coherences": [
+        "C07",
+        "C19",
+        "C21",
+        "C27"
+      ],
+      "evidence": "Le deuxième étage au-dessus de la jonction comporte deux branches de même provenance. Une branche peut supporter la suite à elle seule.",
+      "proposal": "Ne pas imposer une seconde jonction par analogie visuelle. Supprimer une pose latérale en conservant le réglage du gabarit pour la suivante.",
+      "rival": "Chaque branche supérieure devrait être conservée pour assurer la stabilité ou transmettre une seconde fois les deux origines.",
+      "test": "Retirer uniquement la sixième pose puis retirer sa voisine. Comparer les crédits malgré les charges réorganisées.",
+      "status": "retain",
+      "assessment": "Un succès sans une branche réfute la nécessité du motif complet dans cette disposition. Il n’autorise pas à supprimer indistinctement n’importe quel appui.",
+      "principle": "Supprimer les contributeurs un par un tout en conservant les commandes dépendantes qui devaient préparer les autres ressources."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          9,
+          [
+            50,
+            0
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Un clic de centre sur une zone libre devrait rejoindre en une commande la deuxième base."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "L’absence du premier support perturbe la transmission de provenance et la hauteur des dépôts."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          34,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans la jonction commune le reste du plan ne devrait plus transmettre les deux ascendances."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          2,
+          9,
+          [
+            14,
+            0
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Rejoindre directement le bord gauche devrait restituer l’abscisse atteinte par neuf translations."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          40,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Omettre la pose de la sixième poutre laisse intacte la préparation de sa voisine qui peut soutenir la suite."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          46,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La branche opposée seule est supposée trop éloignée de la charge pour remplacer la septième poutre."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          41,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La seconde branche peut porter la suite malgré l’absence de la première dans la dernière scène."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          47,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Omettre l’appui situé du côté du dernier dépôt devrait déstabiliser la fin de la structure."
+    }
+  ],
+  "trialInference": "Les réglages directs remplacent chacun neuf translations du témoin. Les suppressions d’une pose de fondation ou de jonction échouent. Dans les deux dernières constructions le retrait du sixième dépôt fonctionne alors que celui du septième échoue. La redondance de la première branche n’autorise pas à supposer les appuis symétriques."
+}

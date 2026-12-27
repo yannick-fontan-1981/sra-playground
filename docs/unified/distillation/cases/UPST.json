@@ -1,0 +1,196 @@
+{
+  "code": "UPST",
+  "view": "Le joueur agit sur des passages entre salles. Les occupants se déplacent et changent de taille et de disposition entre eux. Plusieurs candidats peuvent finir par éliminer la même cible.",
+  "hidden": "Conserver les identités, les domaines de circulation, les paliers, les proies accessibles, la protection des témoins et les transitions de comportement induites par l’absence de ressources. Suivre le droit de passage restant par tour.",
+  "plan": "Chercher à rebours une rencontre admissible avec la cible. Favoriser la croissance d’un candidat que la concurrence peut transformer puis financer les tours nécessaires sans ouvrir prématurément la confrontation.",
+  "transfer": "Un acteur peut servir le but en consommant une ressource, en la refusant à un concurrent ou en laissant agir un autre atelier. Tester le remplacement du bénéficiaire de tout le plan.",
+  "limit": "Une intervention physiquement réversible peut entraîner des conséquences irréversibles. Le nombre de portes ouvertes ne mesure ni le temps disponible ni l’état de la population.",
+  "reviews": [
+    {
+      "passages": "132-163,184-205,214-235,343-350",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "phase",
+      "coherences": [
+        "C07",
+        "C09",
+        "C12",
+        "C24"
+      ],
+      "evidence": "Un concurrent privé de nourriture acquiert un nouveau comportement. Une autre salle évolue pendant une commande éloignée du futur vainqueur.",
+      "proposal": "Distinguer l’apport matériel d’une ouverture de sa contribution comme tour d’évolution avant une confrontation.",
+      "rival": "Il faudrait alimenter directement le futur vainqueur à chaque étape ou ouvrir exactement les mêmes portes.",
+      "test": "Avancer l’accès à la cible dans le premier trajet puis remplacer l’ouverture périphérique par une fermeture ailleurs dans le suivant.",
+      "status": "retain",
+      "assessment": "Le maintien du succès après fermeture montre que les gains de la salle distante ne sont pas nécessaires sur cette continuation.",
+      "principle": "Tester la valeur temporelle d’une action apparemment productive en lui substituant une action qui laisse intactes les dépendances décisives."
+    },
+    {
+      "passages": "168-205,239-257,261-273,351-356",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C09",
+        "C11",
+        "C12"
+      ],
+      "evidence": "Une porte est basculée trois fois. Un individu peut franchir une frontière par tour tout en progressant de plusieurs cases à l’intérieur d’une salle.",
+      "proposal": "Séparer la connectivité des salles de la phase des réactions et de la distance que l’acteur peut réellement parcourir à chaque tour.",
+      "rival": "Deux changements inverses d’une même porte seraient annulables sans changer les rencontres suivantes.",
+      "test": "Omettre deux bascules successives puis omettre la fermeture qui précède l’ouverture de la chambre finale.",
+      "status": "retain",
+      "assessment": "La topologie restituée ne suffit pas pour restituer le droit de mouvement ou la taille des concurrents.",
+      "principle": "Raisonner sur les effets intercalés entre deux bascules qui restaurent le même réseau physique."
+    },
+    {
+      "passages": "276-297,300-322,327-337,357-374",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C07",
+        "C18",
+        "C19",
+        "C21"
+      ],
+      "evidence": "Une permutation des ouvertures modifie le lieu de la rencontre. Le premier groupe nourri dans la dernière scène ne fournit pas obligatoirement le vainqueur.",
+      "proposal": "Garder plusieurs lignées de candidats. Tester les deux ordres d’ouverture et rechercher si une autre lignée peut se développer sans la préparation initiale.",
+      "rival": "Les mêmes ouvertures conduiraient toujours à la même rencontre, ou il faudrait obligatoirement faire croître le premier acteur favorisé.",
+      "test": "Enlever le dernier tour avec et sans permutation des deux ouvertures, puis enlever la première préparation et le passage terminal séparément.",
+      "status": "retain",
+      "assessment": "Un succès après suppression d’une préparation n’identifie pas à lui seul le nouveau vainqueur. Il écarte la nécessité de cette branche de départ.",
+      "principle": "Lorsqu’un but peut être réalisé par plusieurs acteurs, comparer les chaînes causales complètes plutôt que protéger l’identité du premier candidat."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          2,
+          [
+            52,
+            31
+          ],
+          [
+            42,
+            13
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Ouvrir l’accès à la confrontation avant la croissance décisive devrait compromettre le premier plan."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          3,
+          1,
+          [
+            42,
+            13
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Fermer la première porte plutôt qu’ouvrir l’aile éloignée devrait financer le même tour utile."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          11,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Deux bascules inverses rendent la même connectivité mais les retirer supprime deux tours de progression."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          5,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le dernier palier du candidat dépend encore de la progression pendant cette fermeture."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          15,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Avec l’ordre de référence, une dernière traversée doit encore être financée."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          11,
+          2,
+          [
+            42,
+            6
+          ],
+          [
+            56,
+            6
+          ]
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La permutation des deux ouvertures hautes peut avancer la rencontre et rendre le dernier tour superflu."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Un autre groupe peut fournir le vainqueur sans la première ouverture de l’atelier initial."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          16,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Supprimer l’accès terminal laisse la cible hors d’atteinte malgré la préparation des groupes."
+    }
+  ],
+  "trialInference": "Dans la deuxième scène une fermeture finance le même tour qu’une ouverture lointaine. Retirer deux bascules inverses dans la troisième échoue. Dans la cinquième, supprimer le dernier tour ne fonctionne qu’après permutation des deux ouvertures hautes. La dernière solution se passe de son premier déclenchement mais pas du dernier raccord."
+}

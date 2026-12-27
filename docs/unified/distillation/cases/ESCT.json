@@ -1,0 +1,179 @@
+{
+  "code": "ESCT",
+  "view": "Le curseur modifie des passages tandis qu’un bénéficiaire et plusieurs adversaires se déplacent sans commande directe. Des points isolés près des mobiles suggèrent des intentions à court terme.",
+  "hidden": "Séparer la pose du curseur, les destinations déjà annoncées, le terrain modifiable, l’éventuel occupant captif et les prochains choix de route. Conserver les identités après un arrêt apparent.",
+  "plan": "Partir des interceptions possibles, atteindre leur lieu avant l’événement dangereux puis fermer ou ouvrir. Réserver une occasion de libération si le bénéficiaire est temporairement immobilisé. Replanifier à chaque annonce.",
+  "transfer": "Une intervention sur le milieu peut annuler une intention présente ou modifier seulement les choix suivants. Comparer les effets d’une même intervention à plusieurs instants et à durée égale.",
+  "limit": "Une capture visible peut être facultative si le danger est déjà passé. Une trajectoire différente de celle commentée exige de mesurer les effets sur la copie effectivement rejouée.",
+  "reviews": [
+    {
+      "passages": "59-101,149-170,174-193",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C05",
+        "C09",
+        "C12",
+        "C24"
+      ],
+      "evidence": "Le curseur peut franchir les murs. La même préparation initiale sert à ouvrir un passage ou immobiliser une menace sur le trajet.",
+      "proposal": "Intervenir sur l’état du lieu avant le déplacement annoncé du bénéficiaire ou d’un poursuivant.",
+      "rival": "Seule la proximité du curseur guiderait directement le bénéficiaire ou chaque pas final serait imposé.",
+      "test": "Omettre la première ouverture et changer le sens de la dernière commande après la préparation d’un détour.",
+      "status": "retain",
+      "assessment": "Une arrivée dans plusieurs directions de commande reste compatible avec une progression autonome qui a besoin du tour.",
+      "principle": "Distinguer l’influence d’un agent sur les possibilités d’un autre de son contrôle direct du déplacement."
+    },
+    {
+      "passages": "82-95,198-216,223-244",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "latch",
+      "coherences": [
+        "C06",
+        "C09",
+        "C17",
+        "C25"
+      ],
+      "evidence": "Un adversaire peut rester enfermé dans un passage qui sera nécessaire plus tard. Une autre capture très tardive intervient après la zone de risque.",
+      "proposal": "Séparer neutralisation, réouverture du passage et simple consommation d’un tour. Tester l’utilité de chaque transformation après la dernière menace.",
+      "rival": "Chaque élimination contribuerait obligatoirement au but, ou réouvrir annulerait intégralement la capture.",
+      "test": "Substituer une direction à la capture marginale, puis à la réouverture importante et à l’élimination secondaire.",
+      "status": "narrow",
+      "assessment": "Une réussite avec une neutralisation omise permet d’abandonner cette obligation locale. Ne pas généraliser aux occupants situés sur la voie.",
+      "principle": "Comparer les effets persistants et les obligations encore ouvertes avant de juger nécessaire une action qui change visiblement le monde."
+    },
+    {
+      "passages": "67-90,250-268,274-299",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C12",
+        "C18",
+        "C27"
+      ],
+      "evidence": "Le bénéficiaire peut rester en attente pendant l’ouverture d’un détour. Deux bascules successives changent la fonction du même lieu après son départ.",
+      "proposal": "Autoriser une interruption temporaire pour préparer le passage mais vérifier la libération et la valeur de la fermeture derrière le bénéficiaire.",
+      "rival": "Deux bascules rapprochées seraient toujours annulables ou chaque couple de bascules serait indispensable.",
+      "test": "Remplacer à durée constante la seconde fermeture et une paire de commandes tardives, puis tester une ouverture manquante avant libération.",
+      "status": "retain",
+      "assessment": "La nécessité d’un tel couple dépend de l’état du bénéficiaire entre les deux instants et du temps disponible pour la suite.",
+      "principle": "Simuler les événements autonomes intercalés entre deux transformations inverses avant de supprimer ces transformations d’un plan."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          6,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La sortie de la première enceinte devrait rester indisponible si l’ouverture manque."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          17,
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La dernière commande doit surtout fournir le tour d’arrivée après l’ouverture du raccourci."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          19,
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La capture tardive peut être remplacée par un pas qui laisse le bénéficiaire avancer."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          13,
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Maintenir le captif sur la liaison devrait empêcher la traversée à temps."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          16,
+          1,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "La seconde élimination peut être échangée contre un pas hors du passage utile."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          10,
+          1,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Sans fermeture arrière, la route préférée risque de redevenir celle qui s’éloigne de la sortie."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          32,
+          2,
+          1,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Un aller-retour fournit la même durée que la pose et le retrait de la dernière cage."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          15,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La libération après une préparation incomplète laisse la sortie du bas fermée."
+    }
+  ],
+  "trialInference": "À durée égale, une commande de mouvement remplace la capture tardive de la troisième scène et le retrait secondaire de la quatrième. Elle ne remplace pas la réouverture de la cage sur le passage ni la fermeture arrière de la cinquième. Dans la dernière, deux mouvements remplacent la pose et le retrait tardifs sans empêcher l’arrivée."
+}

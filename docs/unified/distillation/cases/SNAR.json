@@ -1,0 +1,178 @@
+{
+  "code": "SNAR",
+  "view": "Un labyrinthe partiellement visible contient obstacles, blocs mobiles, silhouettes et des éléments qui réagissent à une onde. Les indices visuels s’éteignent alors que l’obstacle peut subsister.",
+  "hidden": "Conserver la carte observée avec sa date, le domaine encore inconnu, les phases des obstacles, les portes susceptibles de basculer et la dernière origine sonore qui a pu attirer une patrouille.",
+  "plan": "Choisir entre sondage et contact à partir des incertitudes qui changent le plan. Simuler le coût temporel du sondage, la réémission et les mouvements forcés jusqu’à une nouvelle position contrôlable.",
+  "transfer": "La collecte d’information peut transformer le monde qu’elle mesure. Chercher un autre moyen de laisser passer une échéance quand l’expérience compromettrait un état favorable.",
+  "limit": "Un chemin raccourci grâce à une carte déjà connue ne démontre pas une exploration autonome à coût égal. Comparer à durée constante la sonde et une action qui n’émet rien.",
+  "reviews": [
+    {
+      "passages": "63-67,109-139,156-160,230-274,288-337,358-392",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "law": "phase",
+      "coherences": [
+        "C10",
+        "C12",
+        "C13",
+        "C22"
+      ],
+      "evidence": "Les premières solutions commencent par une émission. Une tentative contre une paroi et un sondage font chacun avancer les mobiles mais consomment des ressources distinctes.",
+      "proposal": "Supprimer le premier écho si le trajet est fourni ou le remplacer par un contact au même instant pour conserver les phases.",
+      "rival": "Le sondage initial autoriserait physiquement le premier déplacement, indépendamment de la phase.",
+      "test": "Remplacer l’émission par un pas contre le bord dans trois départs et retirer entièrement la première impulsion dans une scène.",
+      "status": "narrow",
+      "assessment": "Le trajet connu contrôle l’information fournie. Un succès avec contact isole la nécessité temporelle éventuelle sans prouver qu’une carte vide suffirait au départ.",
+      "principle": "Pour isoler la valeur informative d’un test, conserver le temps du monde et changer le moyen d’obtenir ou de perdre l’observation."
+    },
+    {
+      "passages": "141-168,448-497,550-615",
+      "levels": [
+        4,
+        5
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C01",
+        "C09",
+        "C12",
+        "C16"
+      ],
+      "evidence": "Les relais étendent la portée d’une onde au-delà de sa source. La scène suivante lie cette émission à une porte et impose des éjections.",
+      "proposal": "Un relais peut transmettre une mesure ou une transformation. Après une impulsion, vérifier les modifications avant d’attribuer tout le résultat au seul temps écoulé.",
+      "rival": "Une émission supplémentaire ne changerait que la carte mémorisée ou le nombre de charges.",
+      "test": "Remplacer une impulsion de relais par un contact local et enlever l’activation sur le trajet qui dépend de la porte.",
+      "status": "narrow",
+      "assessment": "La substitution à durée égale vaut seulement si la position ne change pas. Le retrait complet confond temporalité et cause physique.",
+      "principle": "Examiner si une propagation qui élargit le champ perceptif modifie aussi les conditions d’un passage distant."
+    },
+    {
+      "passages": "55-61,162-193,652-709,726-750",
+      "levels": [
+        6
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C05",
+        "C09",
+        "C12",
+        "C27"
+      ],
+      "evidence": "Une porte déjà ouverte conditionne la destination d’un déplacement forcé. Une sonde émise avant le départ pourrait la refermer ou attirer un autre mobile.",
+      "proposal": "Laisser passer le tour par une action silencieuse dont le blocage est anticipé, puis utiliser le poussoir tant que le passage reste ouvert.",
+      "rival": "Tout geste sans déplacement immédiat serait équivalent à ce moment de la trajectoire.",
+      "test": "Remplacer le contact bloqué par une émission et comparer à un autre essai bloqué sans émission au même lieu.",
+      "status": "retain",
+      "assessment": "Une perte avec émission peut avoir plusieurs causes à distance. Il faut conserver la relation entre l’instant, le lieu et la portée de l’onde.",
+      "principle": "Comparer les effets secondaires d’actions procurant la même durée d’attente avant de protéger une précondition temporaire."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "La paroi de départ devrait procurer un tour sans émettre ni déplacer le porteur."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Avec l’itinéraire connu le départ sans émission peut rester compatible avec le passage du premier bloc."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          1,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Un contact au bord droit devrait synchroniser les deux obstacles sans utiliser la première charge."
+    },
+    {
+      "review": 1,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "La frontière gauche devrait laisser la patrouille progresser du même nombre de tours."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          4,
+          1,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Le contact à droite est supposé bloqué. Le trajet fourni peut se passer de l’information supplémentaire."
+    },
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans la première émission la traversée perd son état de porte ou son alignement temporel."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          22,
+          1,
+          5
+        ]
+      ],
+      "predict": false,
+      "why": "Émettre au lieu de buter risque de refermer la porte de la prochaine projection."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          22,
+          1,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Un autre heurt silencieux conserverait la phase si la case de gauche est inaccessible."
+    }
+  ],
+  "trialInference": "La sonde peut être remplacée par un geste directionnel dans les quatre premiers trajets connus. Le premier passe aussi en onze gestes sans émission. Retirer la première onde du cinquième trajet échoue. Au sixième, le pas opposé conserve le crédit et la sonde l’enlève à durée égale. L’essai ne sépare pas le rôle de la porte de celui de la poursuite sonore."
+}
