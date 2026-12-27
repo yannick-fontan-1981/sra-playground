@@ -1,0 +1,114 @@
+{
+  "code": "ONDE",
+  "source": "f0b2017792e1422b906590a5d432e54d4e65cf3713f7856092d01b8f4d368592",
+  "review": "retrospective",
+  "opening": "Plusieurs profils périodiques ont chacun un signe de même couleur dans une rangée. Une bordure distingue un seul signe. Les niveaux de remplissage plus bas sont flanqués de graduations, avec des indices alignés verticalement sur les profils. Deux autres commandes encadrent une série de vignettes.",
+  "proposal": "Considérer les hauteurs comme des contributions échantillonnées, chercher les positions où leur somme coïncide simultanément avec les indications puis calculer un moyen d’y parvenir avec les commandes individuelles. Comparer au signe de la somme et à la conservation obligatoire des accords intermédiaires.",
+  "rival": "Une seule piste active suffirait à produire toutes les lectures. Une graduation satisfaite devrait le rester. Les vignettes pourraient imposer un état final indépendant des sommes.",
+  "world": "Le modèle actif associe à chaque profil une période, un décalage et un tableau des hauteurs par position et par repère. Les réglages vivent dans un produit de cycles, la sélection choisit la composante modifiée. Le vecteur observé agrège toutes les contributions. Une mesure identique peut masquer des décalages différents et donc des continuations distinctes.",
+  "simulation": "Énumérer les tuples compatibles avec les cibles, en rejetant une somme partielle seulement lorsque même les extrêmes restants l’excluent. Planifier avec sélection payante et deux translations inverses. Prédire chaque phase, la sélection et les hauteurs avant de recevoir le résultat. Au dernier geste, prédire le crédit plutôt que l’image d’un autre niveau.",
+  "test": "Conserver les préfixes de la partie et tester les autres commandes reconnues, y compris sélectionner à nouveau le même élément. Comparer aussi au trajet du professeur qui passe par un décalage collectif. Échanger sélection et correction, puis échanger des translations à sélection fixe.",
+  "revision": "La trace invalide l’interdiction de perdre une égalité acquise. L’égalité de deux projections ne suffit pas pour fusionner les états. Les six variantes du professeur confirment deux permutations de translations à sélection fixe et deux pertes dues au choix du destinataire. À l’avenir, apprendre la réponse de chaque canal collectif en mesurant le déplacement indépendant des profils.",
+  "principle": "Séparer les variables libres des mesures qui les contraignent. Résoudre la conjonction sur les états finaux, puis chercher comment la réaliser en tenant compte de l’adressage des commandes et des compensations possibles.",
+  "transfer": "Sur une grille de relations entre voisins, chaque réglage fournit une contribution opposée aux deux extrémités. Le signe de la somme peut y être observable alors que sa magnitude ne l’est pas. Le même calcul doit trouver des affectations compatibles puis les réaliser par bascules. Les contrôles sur CATR éprouvent cette seconde lecture.",
+  "limit": "Le pilote emploie les commandes individuelles. Il ne sait pas encore découvrir les gains des commandes collectives ou les limites de toutes les zones cliquables. Les prévisions ne concernent ni chaque pixel ni la durée de l’animation. La résolution en 33 gestes ne constitue pas un optimum global.",
+  "recovery": "Après contradiction, distinguer erreur de lecture, effet d’une commande et critère de victoire. Un déplacement inverse permet de tester le retour d’un profil. Vérifier aussi la sélection et les autres positions avant de déclarer un retour exact. En cas de doute, reconstruire depuis le début du niveau et conserver l’observation discriminante.",
+  "coherences": [
+    "C01",
+    "C04",
+    "C07",
+    "C10",
+    "C13",
+    "C14",
+    "C17",
+    "C18",
+    "C20",
+    "C21",
+    "C24",
+    "C27"
+  ],
+  "operators": [
+    "superposition",
+    "sampled-contours",
+    "linked-indicators",
+    "inferences",
+    "search",
+    "basis"
+  ],
+  "oracle": {
+    "file": "ONDE/ONDE_description_raisonnement.md",
+    "sha256": "1c0839673c4916a2324a21e1d0b4e1dfda935605fe43d0895c78b6b16f69ba51",
+    "lines": [
+      [
+        60,
+        82
+      ],
+      [
+        83,
+        118
+      ],
+      [
+        119,
+        214
+      ],
+      [
+        215,
+        366
+      ],
+      [
+        423,
+        467
+      ],
+      [
+        574,
+        618
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description distingue phase commune, phase de chaque piste et sélection. Elle indique un contrôle exhaustif sur la perte provisoire d’une égalité au dernier niveau. Ses parcours collectifs servent à tester la composition hors ligne. Le moteur utilise ses propres décalages extraits des profils et ses propres commandes."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 1,
+      "situation": "Une seule mesure vaut 1 pour un repère à 5. Deux profils ont chacun une période de huit et le calcul propose onze couples admissibles.",
+      "experiment": "Décaler la première piste d’un cran vers la gauche, prévoir 3. Répéter pour obtenir le crédit à 5.",
+      "implication": "Deux corrections locales remplacent une commande collective. L’obtention d’une somme n’identifie pas les deux phases."
+    },
+    {
+      "level": 2,
+      "step": 1,
+      "situation": "Le premier repère est déjà juste. Le couple observé vaut (4,3) pour une demande (4,2).",
+      "experiment": "Accepter (6,1) après décalage. Sélectionner la seconde piste et la déplacer deux fois pour rétablir les deux cibles.",
+      "implication": "Il existe une compensation a posteriori. Cet exemple ne prouve pas qu’un détour est indispensable."
+    },
+    {
+      "level": 3,
+      "step": 4,
+      "situation": "Les périodes diffèrent, dix et douze. Avant la correction de la seconde piste le couple mesuré est (5,0).",
+      "experiment": "Décaler la seconde vers la droite. Prévoir (3,1), la même lecture qu’à l’ouverture, puis atteindre (2,3) au prochain geste.",
+      "implication": "Le retour de deux hauteurs n’est pas une boucle sur les variables internes."
+    },
+    {
+      "level": 4,
+      "step": 1,
+      "situation": "Trois pistes contribuent à deux mesures. La première translation de la piste initiale ne change aucune des deux hauteurs.",
+      "experiment": "Comparer la phase 7 à la phase 0, toutes deux lues (2,4). Continuer le déplacement, puis sélectionner la troisième piste.",
+      "implication": "La phase relative du profil constitue une preuve de changement quand le capteur n’en montre aucune."
+    },
+    {
+      "level": 5,
+      "step": 2,
+      "situation": "Le premier réglage a fait passer les sorties de (7,6,5) à (8,5,6) pour une demande (3,3,4).",
+      "experiment": "Continuer sur le même canal. Prévoir (7,3,5), puis (5,2,3), et changer de piste pour compléter les corrections.",
+      "implication": "Une réduction immédiate de l’écart sur toutes les sorties exclurait ce chemin réalisable en sept gestes."
+    },
+    {
+      "level": 6,
+      "step": 7,
+      "situation": "Après deux changements de sélection, les lectures valent (5,2,3). Deux repères sont justes et il reste à atteindre (7,2,3).",
+      "experiment": "Déplacer trois fois la dernière piste en prévoyant (5,2,6), puis (5,2,4), puis le crédit.",
+      "implication": "Le plan restaure une contrainte qu’il relâche délibérément. Le geste qui la rompt doit être évalué avec sa continuation."
+    }
+  ]
+}

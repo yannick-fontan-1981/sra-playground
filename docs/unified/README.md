@@ -6964,3 +6964,17 @@ Après le geste, le modèle vérifie les mesures et l’état des commandes. Il 
 Les trois opérations peuvent être retirées séparément. Elles sont accessibles sans mémoire externe. Tout gain également obtenu par apprentissage sur place sera compté à part des victoires qui exigent le transfert.
 
 Les 1 410 tests, la continuité et le typage passent avant la qualification comparative.
+
+### U166f et U166h — Effets projetés, autres réglages et nouvelle victoire extérieure
+
+Sur [e2056cadf](https://github.com/yannick-fontan-1981/sra-playground/commit/e2056cadff6439f5bac2547447c579fc136d15c8), les [six conditions natives](evidence/U166f-results.json.gz) ont toutes été rejouées. Le résultat local sans leçon atteint 13 niveaux sur 18, comme l’ensemble avec mémoire. Il s’agit ici de nouvelles solutions du pilote commun sans nécessité démontrée des connaissances reçues.
+
+| Condition | ONDE | CATR | GORI | Gestes |
+|---|---:|---:|---:|---:|
+| Chacune des quatre conditions de mémoire | 6 | 6 | 1 | 79 |
+| Ensemble sans contributions | 1 | 0 | 1 | 180 |
+| Ensemble sans calibration | 6 | 6 | 0 | 73 |
+
+Les [contre-épreuves à préfixe fixé](evidence/U166h-projection.json.gz) sont reconstruites par le [programme d’intervention](../../scripts/unified/graduate-contributions.mjs). Chaque groupe de prévisions est arrêté avant la première branche. La prévision retenue doit être identique à celle de la partie et seule sa conséquence est enseignée. Pour les commandes de sélection et de réglage reconnues, les six crédits et les 27 transitions de chaque jeu concordent. Sur ONDE, les 121 alternatives comprennent 33 sélections déjà actives. Sur CATR, 303 autres réglages sont éprouvés. Les 424 résultats concordent, sans crédit alternatif. Une annulation par essai a rétabli l’observation de départ, pour 914 commandes de laboratoire en comptant les gestes témoins. Cela ne mesure ni la prédiction de tous les pixels ni la capacité à repérer un raccourci collectif. Là où les deux lois restaient en lice, aucune des alternatives exécutées n’a séparé leurs prédictions.
+
+[ONDE](distillation/graduates/ONDE.json) rejoint les 37 dossiers extérieurs. Les [72 essais du protocole HID](evidence/U166f-graduates.json.gz) portent sur un autre échantillon d’interventions. Ils ne sont pas additionnés aux 121. Le registre cumulé contient 260 niveaux, 8 700 décisions et 18 733 interventions. CATR appartient déjà au groupe enseignant, GORI reste ouvert. Deux tests supplémentaires vérifient les alternatives stationnaires, l’attribution d’un faux crédit et les réponses illisibles.

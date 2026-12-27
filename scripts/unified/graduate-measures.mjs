@@ -103,6 +103,19 @@ export function measures(projections){
    for(const t of records){
      const {factual:a,branches:b}=t.stats;
      assert.equal(t.proof,digest({levels:t.levels,rows:t.rows}));
+     if(t.stats.contributions){
+       const v=t.stats;
+       for(const h of [a,b]){
+         assert.equal(h.match+h.error+h.unreadable,h.total);
+         assert(h.correctWins<=h.observedWins&&h.correctWins<=h.expectedWins&&h.correctWins<=h.match);
+         assert(h.correctIdle<=h.idle&&h.idle<=h.total);
+       }
+       const detail='États ou crédits conformes '+ratio(a.match,a.total)+' sur la trajectoire, '+
+         ratio(b.match,b.total)+' sur les autres commandes représentées. Parmi les alternatives, '+
+         b.idle+' réglages identiques, '+b.error+' erreurs et '+b.unreadable+' lectures impossibles.';
+       add(t.code,k,'contributions combinées',detail,v,t.source);
+       continue;
+     }
      if(t.stats.predictions){
        const v=t.stats;
        for(const h of [a,b])assert.equal(h.match+h.error+h.uncertain+h.unreadable,h.total);
