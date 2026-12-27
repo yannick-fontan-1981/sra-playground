@@ -1,0 +1,270 @@
+{
+  "code": "SPOR",
+  "view": "Des machines relient des ports de couleurs distinctes, une demande graduée et des réserves. Une même région peut lancer une préparation, attendre ou livrer.",
+  "hidden": "Suivre les lots exposés avec leur date de péremption, les ports stables séparément, la commande en cours, les intrants encore accessibles et la qualité à la livraison.",
+  "plan": "Remonter depuis la dernière acceptation possible, réserver les ressources périssables et avancer les autres travaux pendant les latences. Repartir du début si une ressource irremplaçable passe sous le seuil.",
+  "transfer": "Une chaîne de production avec plusieurs horloges peut épargner une attente en y plaçant une opération indépendante sans compromettre les échéances déjà promises.",
+  "limit": "Une animation concurrente ne prouve pas que les réserves vieillissent ensemble. Mesurer les limites à l’entrée et à la sortie de chaque transformation.",
+  "reviews": [
+    {
+      "passages": "158-184,211-235,260-301,308-365",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "phase",
+      "coherences": [
+        "C06",
+        "C09",
+        "C12",
+        "C23"
+      ],
+      "evidence": "Plusieurs clics voisins au même endroit terminent la chaîne. Deux apports distincts précèdent le démarrage à l’étape suivante.",
+      "proposal": "Distinguer l’occupation transitoire du poste et la présence d’un produit prêt à transmettre.",
+      "rival": "Chaque impulsion consécutive serait nécessaire pour travailler à la main.",
+      "test": "Substituer une attente à la commande médiane et permuter les apports en amont.",
+      "status": "retain",
+      "assessment": "Le calendrier du lot autorise une substitution pendant le travail. L’action sur la sortie doit rester après son achèvement.",
+      "principle": "Remplacer une intervention répétée par le même temps écoulé pour séparer durée d’exécution et travail commandé."
+    },
+    {
+      "passages": "61-74,190-217,398-427,502-532",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "budget",
+      "coherences": [
+        "C04",
+        "C12",
+        "C21",
+        "C27"
+      ],
+      "evidence": "Le stock de départ change entre deux objectifs proches. Un lot en sortie se trouve déjà juste au seuil demandé.",
+      "proposal": "Protéger la livraison disponible avant toute action payante, puis chevaucher le remplissage et la fabrication pour le lot suivant.",
+      "rival": "Toute opération préparatoire peut précéder la livraison si le nombre total de gestes reste identique.",
+      "test": "Déplacer l’alimentation de la réserve avant une mise en marche ou avant la livraison au seuil.",
+      "status": "narrow",
+      "assessment": "Le même décalage est dangereux pour une dose exposée et peut être neutre pour des ingrédients stockés.",
+      "principle": "Évaluer la marge de chaque engagement au moment où il sera vérifié, en distinguant stock et production exposée."
+    },
+    {
+      "passages": "135-174,219-238,620-667,780-824",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C04",
+        "C10",
+        "C18",
+        "C28"
+      ],
+      "evidence": "Une double production alimente des usages différents. Les deux scènes finales commencent avec des ports inégalement garnis.",
+      "proposal": "Comptabiliser les réserves différées dans le bilan et prévoir la recharge intermédiaire avant de compter le dernier produit.",
+      "rival": "La dernière recette pourrait réutiliser les ingrédients du premier cycle sans réapprovisionnement.",
+      "test": "Retirer le deuxième apport destiné à la dernière fabrication puis permuter deux approvisionnements indépendants en contrôle.",
+      "status": "retain",
+      "assessment": "Un changement de commande prioritaire peut faire échouer une séquence de bonne longueur. Recalculer les ports attendus après chaque injection.",
+      "principle": "Tenir séparément les quantités produites, réservées et immédiatement utilisables quand plusieurs étapes se partagent une ressource."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          3,
+          1,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Une attente pendant le travail devrait suffire à mettre la sortie à disposition."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            7,
+            39
+          ],
+          [
+            7,
+            24
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les deux ports stables ont des approvisionnements indépendants."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            9,
+            53
+          ],
+          [
+            56,
+            29
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Le premier démarrage peut attendre une action si le cycle reste assez long pour livrer."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          3,
+          [
+            9,
+            53
+          ],
+          [
+            56,
+            29
+          ],
+          [
+            56,
+            29
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Un tour de recharge devrait suffire à rendre la première dose irrecevable."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          11,
+          1,
+          5
+        ]
+      ],
+      "predict": false,
+      "why": "L’attente conserve la durée mais omet le rechargement après utilisation des ports pleins."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          15,
+          1,
+          5
+        ]
+      ],
+      "predict": false,
+      "why": "L’ultime production manque de réserve si l’on attend au lieu d’alimenter le poste."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          17,
+          2,
+          [
+            7,
+            39
+          ],
+          [
+            7,
+            24
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Permuter les deux ingrédients du dernier lot devrait les fournir à la même date."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          3,
+          [
+            9,
+            53
+          ],
+          [
+            56,
+            29
+          ],
+          5,
+          [
+            56,
+            29
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "L’ordre inversé sépare la recharge du travail. Une attente supplémentaire doit rétablir la date de livraison."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          0,
+          5
+        ]
+      ],
+      "predict": false,
+      "why": "Avec une seule attente ajoutée avant le premier transfert, les autres cycles restent complets mais la dose passe sous le seuil."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          14,
+          1,
+          5
+        ]
+      ],
+      "predict": false,
+      "why": "Pour isoler l’apport, remplacer précisément la recharge intermédiaire et conserver la livraison suivante."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          16,
+          2,
+          [
+            7,
+            39
+          ],
+          [
+            7,
+            24
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "L’inversion des deux seules entrées indépendantes, sans remplacement du démarrage qui les suit, devrait fonctionner."
+    }
+  ],
+  "trialInference": "La permutation initiale au troisième niveau échoue, puis réussit avec un tour de travail rétabli. Au quatrième, le même délai avant livraison fait perdre le crédit. En sixième, les essais 6 et 7 touchaient par erreur la livraison et le démarrage suivant. Les essais 10 et 11 isolent la recharge, nécessaire dans le témoin, et la permutation des deux entrées, tolérée."
+}

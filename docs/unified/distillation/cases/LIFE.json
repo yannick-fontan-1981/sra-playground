@@ -1,0 +1,200 @@
+{
+  "code": "LIFE",
+  "view": "La scène décrit des générations. Des motifs intérieurs, des contours et des ports de liaison peuvent jouer des rôles différents. Une rangée de réceptacles demande des formes orientées.",
+  "hidden": "Garder par lignée la signature du noyau, sa rotation, la compatibilité des parents, les descendants issus de la séparation et l’identité actuellement sélectionnée, même si le noyau est masqué.",
+  "plan": "Partir des demandes, produire les membres manquants, puis affecter tous les descendants en une fois en minimisant le coût des rotations. Revisiter l’affectation après un refus sans perdre la sélection.",
+  "transfer": "Une transformation de l’apparence peut cacher une propriété exploitable. Tester si la relation entre origine et rôle persiste sous occultation et si l’orientation reste modifiable indépendamment.",
+  "limit": "Une correspondance individuelle ne garantit pas une affectation complète. Éviter de consommer le seul porteur capable de satisfaire une demande future.",
+  "reviews": [
+    {
+      "passages": "37-53,98-133,145-185",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C02",
+        "C06",
+        "C15",
+        "C22"
+      ],
+      "evidence": "Dans la seconde scène, une couleur uniforme masque une information auparavant visible. L’ordre des réceptacles change.",
+      "proposal": "Réassocier chaque identité à la signature apprise à sa naissance, même lorsque les sorties changent de place.",
+      "rival": "Déposer par rang fixe ou accepter tout descendant à l’apparence compatible avec le masque.",
+      "test": "Transposer deux dépôts entiers puis échanger seulement leurs destinations dans la scène masquée.",
+      "status": "narrow",
+      "assessment": "La position absolue ne suffit pas à prévoir l’acceptation. Conserver une hypothèse d’identité tant que les dépôts la confirment.",
+      "principle": "Distinguer une propriété rendue invisible d’une propriété supprimée par l’opération qui la masquait."
+    },
+    {
+      "passages": "77-97,119-130,187-231",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "match-pose",
+      "coherences": [
+        "C03",
+        "C11",
+        "C15",
+        "C24"
+      ],
+      "evidence": "Un même dispositif agit plusieurs fois sur une sélection maintenue. Certains contacts entre voisins ne donnent pas de composé.",
+      "proposal": "Séparer la compatibilité des partenaires et la pose finale du noyau du descendant. Modéliser l’action locale comme un générateur cyclique.",
+      "rival": "Toute rotation du contour serait équivalente ou tournerait l’ensemble des autres descendants.",
+      "test": "Remplacer une rotation par quatre de plus ou une de moins et contrôler le dépôt déjà préparé.",
+      "status": "retain",
+      "assessment": "L’invariance à un tour complet ne suffit pas seule. Il faut aussi trouver un dépôt sensible à un quart de tour.",
+      "principle": "Estimer sur quel porteur agit une transformation répétable en comparant une période complète à un résidu incomplet."
+    },
+    {
+      "passages": "233-290,309-339",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C06",
+        "C15",
+        "C19",
+        "C28"
+      ],
+      "evidence": "Les lignes tardives comportent des producteurs de parents et des descendants déjà compatibles avec plusieurs demandes après rotation.",
+      "proposal": "Réserver une capacité de production en remontant de chaque réceptacle à son fournisseur puis composer les branches indépendantes.",
+      "rival": "Les objets initiaux se répartissent tous directement entre les cibles présentes.",
+      "test": "Retirer une activation de production et, séparément, permuter deux fabrications complètes avant l’affectation.",
+      "status": "retain",
+      "assessment": "Le coût du plan tient à ses dépendances de naissance et d’orientation. Le premier ordre rencontré ne décrit pas forcément une contrainte.",
+      "principle": "Déduire les préconditions d’existence avant de résoudre une affectation entre produits transformables et demandes exclusives."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          7,
+          4,
+          [
+            18,
+            22
+          ],
+          [
+            57,
+            7
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            25,
+            6
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Deux dépôts complets sur des destinations différentes devraient commuter."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          8,
+          1,
+          [
+            39,
+            7
+          ]
+        ],
+        [
+          10,
+          1,
+          [
+            8,
+            7
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Une permutation des seules destinations devrait mettre en défaut les descendants masqués."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          10,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Un descendant sensible à la pose ne devrait plus être accepté dans sa pose de départ."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          15,
+          0,
+          [
+            33,
+            40
+          ],
+          [
+            33,
+            40
+          ],
+          [
+            33,
+            40
+          ],
+          [
+            33,
+            40
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Un tour complet avant la correction laisse la même orientation au noyau actif."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Les futures fusions ne compensent pas la perte de leur premier producteur."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            31,
+            48
+          ],
+          [
+            12,
+            47
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Inverser deux naissances avant toute fusion devrait conserver les associations finales."
+    }
+  ],
+  "trialInference": "Un tour complet et des permutations de naissances ou de dépôts entiers conservent le crédit. Retirer un parent, omettre une correction d’orientation ou échanger uniquement les destinations sous masque le supprime ici. La conservation de l’identité explique ces contrastes sans imposer un ordre entre branches indépendantes."
+}

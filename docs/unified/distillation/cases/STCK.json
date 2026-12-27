@@ -1,0 +1,164 @@
+{
+  "code": "STCK",
+  "view": "Les acteurs portent des piles qui peuvent changer de hauteur. Des boutons ressemblent aux cartes et un autre contrôle lance une activité collective. Une perte de hauteur ne signifie pas à elle seule un déplacement.",
+  "hidden": "Je garde le pied de chaque corps, sa pile ordonnée, sa capacité d’édition et l’accès au point de modification. La pile adverse peut être à la fois la réserve de résistance et le programme qui sera appliqué à sa prochaine activation.",
+  "plan": "Simuler l’édition séparément de l’exécution. Composer un premier passage, les effets de portée, la réponse des acteurs encore présents puis la répétition du même programme. Réouvrir le calcul quand le programme d’un adversaire perd un élément.",
+  "transfer": "Une station automatique doit enchaîner les mêmes commandes pendant plusieurs cycles. Une modification de l’ordre des instructions peut supprimer une intervention utile alors que les mêmes opérations figurent toujours dans la liste.",
+  "limit": "L’effet d’une nouvelle exécution dépend de l’état physique actualisé. Une réédition peut être impossible hors d’une station. La suppression d’une instruction n’entraîne pas nécessairement le déplacement de son porteur.",
+  "reviews": [
+    {
+      "passages": "44-103,131-159",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C06",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Le premier programme n’a pas de place libre. Le trajet suivant emploie plusieurs fois le même ensemble de déplacements et de frappes sans réédition.",
+      "proposal": "Supprimer une occurrence pour ouvrir un emplacement, ajouter en fin et garder le programme après une exécution.",
+      "rival": "Les cartes seraient consommées lors du lancement ou un ajout remplacerait directement la plus ancienne carte.",
+      "test": "Enlever la suppression initiale et retirer séparément le second lancement sans modifier les cartes.",
+      "status": "retain",
+      "assessment": "Le maintien du programme donne une action réutilisable avec un coût d’installation. Sa capacité disponible doit être connue avant de proposer une insertion.",
+      "principle": "Distinguer le coût de configurer un opérateur du coût de l’invoquer à nouveau."
+    },
+    {
+      "passages": "78-110,160-195",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "transport",
+      "coherences": [
+        "C05",
+        "C10",
+        "C16",
+        "C21"
+      ],
+      "evidence": "Des ordres de translation conduisent à une autre zone de programmation. Ailleurs une seconde poussée nécessite de rétablir le contact perdu lors de la première.",
+      "proposal": "La pose terminale du premier cycle est la condition d’accès au prochain éditeur ou au prochain bénéficiaire.",
+      "rival": "Deux poussées successives produiraient forcément deux déplacements de la même cible.",
+      "test": "Retirer une exécution de transport et supprimer la translation entre les deux poussées du programme suivant.",
+      "status": "narrow",
+      "assessment": "Un effet peut en détruire une précondition. Les groupes répétés doivent donc être simulés en conservant les portées mises à jour.",
+      "principle": "Avant de réitérer une interaction, reconstruire la relation de portée à partir des positions produites par l’effet précédent."
+    },
+    {
+      "passages": "196-235,246-276",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C07",
+        "C12",
+        "C17",
+        "C22"
+      ],
+      "evidence": "Un court programme permet aux adversaires de se rapprocher. Un autre frappe plusieurs fois puis revient hors de portée avant l’activité adverse.",
+      "proposal": "Simuler une invocation comme une transaction sur plusieurs acteurs. Le programme adverse peut être amputé par la première phase.",
+      "rival": "Lancer à nouveau sans modifier la pile serait une répétition n’apportant aucun changement.",
+      "test": "Supprimer une invocation d’attente puis une invocation d’un programme d’attaque réutilisé. Tester aussi une édition annulée.",
+      "status": "retain",
+      "assessment": "Les étapes automatiques peuvent créer le contact ou réduire le risque. Le bénéfice d’une répétition doit être établi par les états des autres acteurs.",
+      "principle": "Conserver un programme réutilisable lorsque des exécutions successives agissent sur des conditions externes en évolution."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "L’ajout terminal reste bloqué si la première suppression ne libère pas sa place."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          7,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le premier cycle ne doit pas produire les effets cumulés des deux lancements."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          5,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le programme de transport n’aura parcouru qu’une partie de la distance vers le second lieu d’édition."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans l’ordre de rapprochement la seconde poussée devrait se produire hors de portée."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "L’adversaire n’aura pas encore rejoint l’emplacement de traitement préparé par deux attentes."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          10,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Deux activations ne devraient pas suffire pour éliminer la pile qui réclame trois cycles."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            36,
+            57
+          ],
+          "undo"
+        ]
+      ],
+      "predict": true,
+      "why": "Si l’édition du premier déplacement est annulée, la station et la capacité devraient retrouver leur état initial."
+    }
+  ],
+  "trialInference": "Les raccourcis échouent aussi bien quand ils modifient le programme que lorsqu’ils réduisent la durée du transport ou du rapprochement. En fin de série, annuler la première édition puis refaire le programme rend le crédit. Tester séparément la réversibilité du programme et celle de son exécution."
+}

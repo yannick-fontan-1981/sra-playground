@@ -1,0 +1,276 @@
+{
+  "code": "TRCP",
+  "view": "Des zones à alimenter et des sources occupent une grille creusable. Une excavation peut réunir plusieurs composantes qui partagent alors une même apparence.",
+  "hidden": "Représenter les sources originales de chaque composante comme un ensemble, les demandes qu’elle atteint, les frontières encore creusables et les places qu’exigent les réseaux concurrents.",
+  "plan": "Chercher à rebours une provenance admissible pour chaque demande. Réserver les déviations peu nombreuses avant les jonctions libres. Repartir si une fusion irréversible interdit toute complétion.",
+  "transfer": "Une erreur visible peut rester réparable si les transformations encore permises peuvent compléter la provenance. Une fusion de trop peut condamner un but qui paraissait acquis.",
+  "limit": "La possibilité de réordonner les excavations ne prouve ni un minimum de coût ni le caractère indispensable de chaque case choisie. Examiner les sous-ensembles et les détours.",
+  "reviews": [
+    {
+      "passages": "56-62,95-106,178-198,207-241,282-313",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C05",
+        "C07",
+        "C21",
+        "C27"
+      ],
+      "evidence": "Un passage central plus court pour une liaison concurrence une autre liaison. Une réserve de gestes laisse essayer une branche.",
+      "proposal": "Le dommage vient d’une jonction précise. Une ouverture isolée peut rester neutre si le réseau menaçant la contourne.",
+      "rival": "Toute utilisation d’une case appartenant au raccourci serait intrinsèquement interdite.",
+      "test": "Ouvrir une seule case du raccourci avant le témoin long et retirer dans une autre scène une jonction du détour.",
+      "status": "narrow",
+      "assessment": "La preuve de blocage porte sur un préfixe complet. Il faut mesurer le contexte des connexions déjà présentes.",
+      "principle": "Déterminer si le coût futur d’une occupation tient au lieu en soi ou à la combinaison de liaisons qu’il rend inévitable."
+    },
+    {
+      "passages": "64-74,122-163,367-405,463-495",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C09",
+        "C18",
+        "C24"
+      ],
+      "evidence": "Une poche reçoit d’abord un pigment inadéquat avant qu’une seconde liaison ne change la teinte de la composante entière.",
+      "proposal": "Calculer sur les provenances réunies, quitte à laisser une demande provisoirement erronée et à commencer par la seconde branche.",
+      "rival": "Le premier apport figerait la teinte, ou la couleur courante remplacerait définitivement l’identité des sources.",
+      "test": "Renverser le début d’une liaison et supprimer seulement la dernière connexion vers le complément.",
+      "status": "retain",
+      "assessment": "Un crédit après réordonnancement soutient l’indépendance de cet ordre. Tester d’autres mélanges avant d’inférer une table complète.",
+      "principle": "Prévoir les propriétés finales à partir des causes encore actives quand un résultat local peut être révisé à distance."
+    },
+    {
+      "passages": "157-197,569-603,686-721,824-841",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "budget",
+      "coherences": [
+        "C04",
+        "C11",
+        "C26",
+        "C27"
+      ],
+      "evidence": "Les dernières grilles exigent de nombreux réseaux voisins alors que le nombre d’ouvertures restantes est faible.",
+      "proposal": "Les répétitions sur une zone déjà ouverte ne consomment pas la même ressource qu’une excavation nouvelle.",
+      "rival": "Tout clic consommerait une unité ou changerait la connexion existante.",
+      "test": "Répéter la première ouverture plus de fois que la marge et essayer une liaison tardive en sens inverse.",
+      "status": "retain",
+      "assessment": "Déduire le coût du type d’effet et préserver la séparation des réseaux. Une longue suite de gestes ne mesure pas le nombre d’ouvertures.",
+      "principle": "Chercher l’unité physique réellement débitée par le monde avant de rejeter un plan pour dépassement de budget."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            28,
+            33
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "La cellule centrale seule, sans le reste du raccourci, devrait rester compatible avec la déviation complète."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          6,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une rupture du détour ne devrait pas être comblée par les autres liaisons du témoin."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          8,
+          [
+            44,
+            49
+          ],
+          [
+            44,
+            45
+          ],
+          [
+            44,
+            41
+          ],
+          [
+            44,
+            37
+          ],
+          [
+            44,
+            33
+          ],
+          [
+            48,
+            29
+          ],
+          [
+            44,
+            29
+          ],
+          [
+            44,
+            25
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Ouvrir la liaison en sens inverse conserve sa provenance terminale."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          8,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le pigment complémentaire ne devrait pas arriver quand la dernière connexion manque."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          6,
+          [
+            24,
+            25
+          ],
+          [
+            24,
+            29
+          ],
+          [
+            24,
+            33
+          ],
+          [
+            20,
+            37
+          ],
+          [
+            16,
+            37
+          ],
+          [
+            16,
+            41
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Traiter en premier le côté opposé du raccord conserve les jonctions réalisées."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            19,
+            24
+          ],
+          [
+            19,
+            24
+          ],
+          [
+            19,
+            24
+          ],
+          [
+            19,
+            24
+          ],
+          [
+            19,
+            24
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Cinq clics redondants dépassent la marge disponible si chaque clic coûte une ouverture."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          50,
+          9,
+          [
+            16,
+            27
+          ],
+          [
+            16,
+            33
+          ],
+          [
+            16,
+            39
+          ],
+          [
+            19,
+            42
+          ],
+          [
+            25,
+            42
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            31,
+            42
+          ],
+          [
+            37,
+            42
+          ],
+          [
+            40,
+            45
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les neuf derniers creusements devraient réunir les mêmes extrémités quel que soit leur ordre."
+    }
+  ],
+  "trialInference": "L’ouverture isolée au centre garde le crédit avec le détour, malgré le danger de la même ouverture dans un autre préfixe décrit. Plusieurs inversions de construction réussissent. Omettre la connexion finale du premier mélange échoue alors que cinq ouvertures répétées au même endroit passent malgré la faible marge."
+}

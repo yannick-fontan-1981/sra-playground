@@ -1,0 +1,201 @@
+{
+  "code": "SERI",
+  "view": "Chaque ligne contient une série de cartes et une lacune. Une bordure semble sélectionner la question. Un autre cadre désigne une réponse parmi des propositions recentrées selon leur nombre. Il faut préserver le rang de la carte absente.",
+  "hidden": "Je représente les attributs de chaque carte et les horloges possibles de chaque attribut. Des changements indépendants peuvent concerner la teinte, l’orientation, le contenu, le nombre ou la position. Je distingue question active, choix ciblé et ensemble des réponses acceptées.",
+  "plan": "Chercher des règles qui expliquent toutes les observations, notamment celles qui suivent le trou. Séparer des sous-suites alternées si besoin. Croiser les contraintes sur les cartes proposées et retenir les prédictions partagées avant d’identifier une règle unique.",
+  "transfer": "Sur une feuille d’horaires alternant deux lignes de transport, l’heure et le véhicule peuvent dépendre d’horloges différentes. Utiliser le dernier véhicule observé ne donne pas nécessairement le suivant du même service.",
+  "limit": "Un crédit valide la proposition dans ce contexte. Une suite périodique et une récurrence peuvent produire le même terme sur toutes les positions disponibles, sans que leurs mécanismes soient identifiés.",
+  "reviews": [
+    {
+      "passages": "94-145,174-218,280-398",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C02",
+        "C13",
+        "C20"
+      ],
+      "evidence": "Les premiers manques se résolvent sur un seul attribut. L’écran distingue la ligne active et le choix ciblé. Les réponses ne restent pas centrées aux mêmes abscisses.",
+      "proposal": "Relier la prédiction à un indice de proposition dans la rangée actuelle puis tester l’équivalence du pointage et de la soumission du choix visé.",
+      "rival": "Le même bouton spatial désignerait toujours la même réponse et la navigation suffirait pour soumettre.",
+      "test": "Remplacer le premier clic par deux changements de choix puis validation. Insérer une réponse distincte avant le bon choix.",
+      "status": "retain",
+      "assessment": "L’acquisition de la ligne doit être distinguée du mouvement de sélection. Une erreur n’a pas nécessairement d’effet sur les acquis précédents.",
+      "principle": "Résoudre une correspondance dans le référentiel courant du choix puis vérifier séparément la validation."
+    },
+    {
+      "passages": "227-250,399-523",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "independent",
+      "coherences": [
+        "C02",
+        "C04",
+        "C07",
+        "C21"
+      ],
+      "evidence": "Deux propriétés peuvent changer ensemble et des séries entrelacées peuvent imposer des prédictions sur les seuls rangs pairs ou impairs.",
+      "proposal": "Composer les contraintes au rang demandé sans supposer un seul prédécesseur et garder les questions déjà résolues.",
+      "rival": "Une réussite dépendrait de l’ordre de soumission des lignes ou du dernier voisin visible.",
+      "test": "Commencer par une autre question et faire tourner les réponses avec leurs destinataires. Intervertir seulement les réponses dans un témoin séparé.",
+      "status": "narrow",
+      "assessment": "La conservation du destinataire est testable même quand le crédit ne distingue pas les explications de la série.",
+      "principle": "Permuter les sous-tâches avec leurs obligations associées avant de décider qu’elles sont indépendantes."
+    },
+    {
+      "passages": "251-264,524-547,610-673",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C03",
+        "C07",
+        "C13",
+        "C15"
+      ],
+      "evidence": "Deux lois donnent le même terme manquant sur la cinquième scène. Au dernier niveau, deux marqueurs doivent conserver des identités distinctes malgré plusieurs déplacements.",
+      "proposal": "Autoriser une prédiction commune à plusieurs règles puis attendre un rang sur lequel elles divergent pour sélectionner une loi.",
+      "rival": "Un unique choix récompensé prouverait que la règle interne de génération est connue.",
+      "test": "Soumettre une autre proposition au premier rang et agir sur l’ordre des questions sans permuter leurs réponses.",
+      "status": "narrow",
+      "assessment": "L’acceptation sépare les cartes proposées. Elle ne discrimine pas deux constructions qui coïncident sur toute la ligne accessible.",
+      "principle": "Décider par accord des prédictions et garder les explications indiscernables séparées dans la mémoire."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1,
+          4,
+          4,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Depuis le premier choix, avancer deux fois puis soumettre doit réaliser la troisième proposition."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            16,
+            54
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Une réponse erronée devrait laisser ouverte la même question pour le clic correct."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            46,
+            54
+          ],
+          [
+            26,
+            54
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Permuter seulement les deux premières réponses devrait laisser une ligne ouverte."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          4,
+          2,
+          [
+            31,
+            54
+          ],
+          [
+            21,
+            54
+          ],
+          [
+            41,
+            54
+          ],
+          [
+            51,
+            54
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "En commençant par la deuxième ligne, le passage automatique doit ramener à la première après les trois autres."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          1,
+          [
+            6,
+            54
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Une autre proposition rompt l’accord sur la première carte attendue."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          4,
+          2,
+          [
+            56,
+            54
+          ],
+          [
+            36,
+            54
+          ],
+          [
+            46,
+            54
+          ],
+          [
+            16,
+            54
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les prédictions restent propres à chaque ligne, indépendamment de l’ordre de sa clôture."
+    }
+  ],
+  "trialInference": "Les six essais réussissent selon la prévision. La navigation suivie d’une commande de soumission conserve la première réponse. Les niveaux 4 et 6 admettent une autre ligne de départ quand chaque proposition conserve sa destination. La permutation des seules réponses fait échouer le niveau 3. Ces tests établissent le mécanisme de sélection, pas l’unicité des règles générant chaque suite."
+}

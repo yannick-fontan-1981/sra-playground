@@ -1,0 +1,205 @@
+{
+  "code": "SMLP",
+  "view": "Plusieurs coureurs sont séparés de la sortie par des cloisons. Deux portes peuvent partager une commande et des signes ponctuent certains passages. Les animations après lancement permettent de comparer leurs temps d’arrivée.",
+  "hidden": "Je distingue le réglage des portes, la route choisie par chaque coureur, l’instant d’entrée dans chaque passage, les attentes et la date de première arrivée. Une sortie déjà occupée peut rester visible sans nouvel événement.",
+  "plan": "Proposer des configurations, calculer d’abord le trajet que le coureur suivrait réellement puis dater ses étapes avec une horloge commune. Allonger éventuellement une voie trop courte. Comparer les premières arrivées et mesurer le coût des changements qui restent à produire.",
+  "transfer": "À un quai, une correspondance exige que les livraisons soient déchargées au même créneau. Ralentir le véhicule le plus rapide est parfois moins coûteux qu’ouvrir un raccourci aux autres. Un véhicule garé depuis longtemps ne vient pas d’arriver.",
+  "limit": "Une égalité de longueur ne suffit pas quand un portail impose une phase de passage. Inversement, choisir le trajet minimisant le temps serait erroné si les acteurs suivent un autre critère.",
+  "reviews": [
+    {
+      "passages": "92-153,172-207,213-281",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C10",
+        "C14",
+        "C21"
+      ],
+      "evidence": "Un détour imposé au trajet court permet d’aligner les arrivées. La proximité de plusieurs corps avec une sortie ne donne pas leurs instants de première entrée.",
+      "proposal": "Distinguer un rendez-vous sur événement de l’occupation persistante d’un même lieu.",
+      "rival": "Les premiers arrivés pourraient attendre indéfiniment jusqu’à ce que le dernier les rejoigne.",
+      "test": "Lancer sans le premier détour. Inverser séparément deux préparations avant le départ.",
+      "status": "retain",
+      "assessment": "Une défaite en fin de course avec des chemins ouverts motive la comparaison des dates. Il faut conserver les arrivées individuelles dans le film.",
+      "principle": "Vérifier si la conjonction recherchée concerne des états persistants ou des événements à synchroniser."
+    },
+    {
+      "passages": "146-179,282-380",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "phase",
+      "coherences": [
+        "C04",
+        "C12",
+        "C18",
+        "C24"
+      ],
+      "evidence": "Un trajet court peut accumuler des temps de séjour. Une seule commande peut ouvrir une branche et en fermer une autre.",
+      "proposal": "Dater le trajet retenu en tenant compte du déplacement et des pauses. Réévaluer l’ensemble des participants après chaque changement de passage.",
+      "rival": "La longueur libre de chaque chemin donnerait toujours le temps d’arrivée et deux portes auraient forcément des commandes indépendantes.",
+      "test": "Omettre un changement puis effectuer tous les réglages en ordre inverse avant le signal.",
+      "status": "narrow",
+      "assessment": "Les commandes agissent sur les paramètres du réseau. Le trajet choisi n’est pas librement imposé au participant par le planificateur.",
+      "principle": "Séparer la politique de choix d’un acteur de la mesure de coût utilisée pour coordonner l’ensemble."
+    },
+    {
+      "passages": "156-179,188-207,381-450,517-534",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C08",
+        "C12",
+        "C17",
+        "C23"
+      ],
+      "evidence": "Une course démarre avec des délais propres aux passages. Un échec replace les coureurs mais peut conserver les réglages des portes.",
+      "proposal": "Établir deux frontières de reprise, l’une pour la dynamique d’une course et l’autre pour les paramètres de départ.",
+      "rival": "Chaque lancement manqué effacerait aussi tous les choix précédents.",
+      "test": "Intercaler un lancement après une première bascule puis faire le reste du parcours et inverser les sept réglages de la dernière scène.",
+      "status": "retain",
+      "assessment": "Le maintien de la configuration après un essai permet de corriger à faible coût. La restauration de toute la scène demanderait de reconstruire les réglages.",
+      "principle": "Mesurer quelles variables survivent à une tentative avant de décider entre correction locale et remise à zéro."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le départ direct devrait laisser des dates distinctes malgré la sortie disponible."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            44,
+            38
+          ],
+          [
+            52,
+            30
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les deux réglages inversés avant l’instant initial donnent la même configuration."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Ce contrôle appartient aux obligations fixes du troisième problème décrit par le professeur."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          5,
+          [
+            46,
+            36
+          ],
+          [
+            37,
+            15
+          ],
+          [
+            37,
+            51
+          ],
+          [
+            40,
+            24
+          ],
+          [
+            34,
+            48
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Le partage des portes change les réponses spatiales mais les bascules restent commutatives avant le départ."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          2,
+          0,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Le premier essai manqué devrait conserver le réglage installé avant de lancer."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          7,
+          [
+            49,
+            39
+          ],
+          [
+            40,
+            42
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            7,
+            33
+          ],
+          [
+            55,
+            21
+          ],
+          [
+            28,
+            36
+          ],
+          [
+            43,
+            39
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les sept préparations doivent conserver leur effet ensemble quelle que soit leur date avant le signal final."
+    }
+  ],
+  "trialInference": "Le changement d’ordre avant le départ conserve les crédits des deuxième, quatrième et sixième scènes. En cinquième, un lancement prématuré entre deux réglages n’empêche pas le succès. Réexaminer la persistance de la configuration après l’échec, séparément de celle des mobiles."
+}
