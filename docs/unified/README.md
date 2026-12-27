@@ -7340,3 +7340,24 @@ Face au [pilote U168p](evidence/U168p-results.json.gz), chacune des quatre condi
 Les [dix victoires externes attribuées au transfert](evidence/U173p-transfer.json) restent MIND, CONN, SS05, SS06, SS07, SS08, SS10, SS11, SS15 et SS18. Elles représentent trois groupes de parenté. Seules SS10, SS11, SS15 et SS18 sont également inédites face à l’ancien pilote spécialisé U59x. Parmi les 38 mondes sans description, 18 sont terminés. La liste des 38 élèves extérieurs gagnants reste identique.
 
 L’interaction des deux mémoires vaut +3 jeux et +17 niveaux. Seul MIND exige véritablement les deux apports dans ces conditions, avec six niveaux impossibles séparément. SS09 et SS12 retrouvent 7 et 8 niveaux que les anciens enseignements seuls faisaient perdre. Les deux mécanismes se recouvrent sur trois niveaux de CONN et un de SS15. La combinaison conserve au moins le score local et celui de chaque retrait dans chaque monde. Ces observations distinguent la création d’une compétence, la correction d’une interférence et la redondance.
+
+### U175b · Les commandes, les actions efficaces et l’expiration
+
+Les [448 interventions](evidence/U175b-outcomes.json.gz) prévues au [7b1b0c8fe](https://github.com/yannick-fontan-1981/sra-playground/commit/7b1b0c8fe6e7aad324fd363cf2f140ab0eaa0dd8) ont été exécutées puis rejouées intégralement avec les mêmes observations. Chacune des deux exécutions a coûté 29 248 commandes, dont 10 692 d’intervention, 18 126 de reconstitution et 430 de retour vérifié par annulation (13) ou réinitialisation (417). Après 18 crédits, il a fallu reprendre depuis le niveau 1. Le contrôle `node scripts/unified/expiry-results.mjs --check <résultats>` compare tous les essais, dates, signatures, retours et coûts à l’archive.
+
+| Première issue de l’essai | Branches |
+|---|---:|
+| Retour à plein et image initiale identique hors jauge | 108 |
+| Retour à plein avec un autre état du plateau ou des indicateurs | 30 |
+| Fin de partie | 83 |
+| Niveau franchi | 18 |
+| Indicateur devenu illisible | 30 |
+| Aucune de ces issues avant la fin des commandes prévues | 179 |
+
+Le retour strict à l’ouverture à la date prévue est juste **90 fois sur 448**. La date locale améliore le témoin au débit constant (80) mais la pondération apprise sur les donneurs en retrouve 60. Quarante-cinq fins de partie coïncident avec la date et 69 essais affichent un compteur entièrement consommé, dont 63 à la date prévue. Ces coïncidences ne sont pas comptées comme des retours à l’ouverture. Les comparaisons de dates restent bornées par l’horizon du modèle local. Les deux politiques testées à partir du même état donnent des issues différentes pour 32 des 214 paires et une même issue à une autre date pour 13 paires supplémentaires.
+
+Exemple de révision. Au troisième niveau de LS19, en maintenant une direction après quatre gestes, le plateau change deux fois, puis les 18 tentatives bloquées laissent six marques consommées. Avec deux directions alternées, l’indicateur revient à plein au dix-huitième geste ajouté et quatre pixels restent différents hors jauge. Dans LS20 au même rang, le maintien d’une direction déplace le mobile quatre fois, puis le compteur continue de baisser de deux unités même sans changement extérieur. La barre se vide au dix-septième geste ajouté et revient à plein au suivant avec quatre pixels de différence. Les 14 essais de LS20 présentent cette dernière différence. Il faut donc tester séparément ce qui débite une ressource, si l’affichage vide est possible et ce que signifie sa reconstitution. La cadence de dépense seule est insuffisante pour décider de recommencer.
+
+### U175c · Nouveau test d’une prévision composée à trois gestes
+
+Les [5 900 prolongements](evidence/U175c-fields.json.gz) proposent une troisième commande à la suite des prévisions doubles restées jouables en U173e. Le [calcul commun](../../src/gsa/factors/forecast-series.mjs) distingue le contact dangereux, l’épuisement et l’obtention du crédit. Le plan fige la projection physique, sa combinaison avec une échéance observée et l’inversion de la priorité du crédit. Une condition supplémentaire peut réviser la durée après la première observation de la branche si aucun rythme n’était encore détecté. Les deux premières commandes sont déjà connues. La troisième sert à éprouver les nouvelles projections. Les tests sont séparés de la mesure du pilote U173p.
