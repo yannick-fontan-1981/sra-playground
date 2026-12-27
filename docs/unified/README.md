@@ -6681,3 +6681,22 @@ Sur les 29 premiers, [la référence](evidence/U154r-transforms.json.gz) termine
 Sur LOGI, [le retour par commandes inverses](evidence/U152a-inverse.json.gz) reproduit à l’identique la table d’interventions de référence. Le coût passe de 20 665 à 9 725 gestes, dont 2 745 répétitions après optimisation. Les 29 reconstructions restent nécessaires après les transitions créditées. La commande `node scripts/unified/graduate-toggles.mjs --inverse` vérifie la signature de départ après chaque séquence de retour. Cette économie concerne le banc d’étude.
 
 Pour reproduire la matrice, exécuter `node scripts/unified/graduate-depth.mjs U156a U146s,U149a,U156b U155f,U156f U156d,U156e`. Reprendre par la réparation de l’orientation et le contrôle des nouveaux dossiers sur la même révision.
+
+### U157b–d. Distinguer une prévision conservée d’une reconstruction après coup
+
+Le [croisement ciblé](evidence/U157b-results.json.gz) sur la révision `3f161e9b5d8ebc684a377d63dd6306972248eda9` vérifie indépendamment quatre configurations depuis le début. Les cellules indiquent les niveaux gagnés sur huit, puis les gestes.
+
+| Univers | Local | Acquis antérieurs | Inférences seules | Ensemble |
+|---|---:|---:|---:|---:|
+| SS08 | 0 en 51 | 0 en 51 | 8 en 281 | 8 en 281 |
+| SS11 | 0 en 240 | 0 en 240 | 8 en 389 | 8 en 389 |
+| SS12 | 8 en 437 | 0 en 80 | 8 en 450 | 8 en 450 |
+| SS15 | 0 en 80 | 1 en 116 | 8 en 447 | 8 en 447 |
+
+Le [dossier de SS15](distillation/graduates/SS15.json) entre automatiquement dans les obligations de revue. Sa rédaction repose sur les observations publiques, sans description oracle disponible. Les [essais contradictoires](evidence/U157b-graduates.json.gz) portent le registre à 32 univers, 218 situations commentées, 7 092 gestes et 15 257 alternatives. Le registre reste cumulatif. Les 32 ne constituent pas encore une mesure sur les 138 jeux d’une même révision.
+
+Au geste 31 du septième niveau, deux transformations par réflexion amènent simultanément une charge sur un contact et un acteur sur une autre commande. La seconde commande déplace un réflecteur sur le dernier appui nécessaire à l’ouverture. Le plan mémorisé dès le début du niveau indique la cause occultée, son orientation, les deux appuis, le retrait et les futures arrivées. Il dispose de deux exemples observés aux niveaux 4 et 6 de cette partie. Le modèle recalculé depuis les seules surfaces lisibles laisse le réflecteur sur place. Le [contrôle](../../tests/unified/graduate-occlusion.test.mjs) conserve cette erreur et vérifie séparément la prévision produite avant l’action.
+
+Les [projections à préfixe fixé](evidence/U157d-projection.json.gz) concordent sur 435 transitions ordinaires et les huit crédits. Quatre écarts subsistent. Les 933 alternatives comprennent 708 transitions prévues correctement, 222 cas stationnaires sans transition proposée, deux erreurs de position et une défaite au contact d’un danger déjà suspecté. Pour 298 gestes, la prévision du raisonnement sélectionné concorde tandis qu’au moins une autre proposition de la décision est réfutée. Le champ global `outcome` ne tranche donc pas la validité de chaque hypothèse.
+
+Les [cinq retraits séparés](evidence/U157c-results.json.gz) conservent le même départ. Ignorer la face des réflecteurs laisse six niveaux, accepter des destinations simultanées incompatibles en laisse sept, retirer les fragments masqués en laisse cinq, retirer la projection sur la couche hypothétique ou la recherche conjointe des obligations en laisse six. Ces pertes peuvent se recouvrir. Elles n’établissent pas la transférabilité de chacun des cinq mécanismes pris séparément. Reprendre par le contrôle de SS08, la robustesse des deux dossiers mobiles fragiles et le panel complet.

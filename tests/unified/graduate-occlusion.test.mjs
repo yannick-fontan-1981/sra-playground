@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {read,evidence,digest} from '../../scripts/unified/harness.mjs';
+import {verifyBatches} from '../../scripts/unified/transfer-score.mjs';
+import {reviewCase} from '../../scripts/unified/graduate-archive.mjs';
+import {anchorRows} from '../../scripts/unified/graduate-depth.mjs';
+import {lessonsFor} from '../../scripts/unified/graduate-projection.mjs';
+import {loadRegister} from '../../scripts/unified/graduate-register.mjs';
+
+const panel=read(evidence+'U157b-results.json.gz').arms;
+const checked=a=>verifyBatches(a,[a.rows.map(t=>t.code)]);
+const native=panel.at(-1);
+const run=checked(native).get('SS15');
+const {records,proof}=read(evidence+'U157d-projection.json.gz');
+const [r]=records;
+test('the external win is replayed, anchored in the roster and compared with fresh public forks',()=>{
+ const a=read(evidence+'U157b-graduates.json.gz');
+ assert.equal(a.proof,digest(a.cases));
+ const item=a.cases.find(t=>t.code===run.code);
+ const id=loadRegister().find(t=>t.code===run.code);
+ assert.equal(run.hash,id.hash);
+ assert.equal(run.hash,r.source);
+ assert.equal(proof,digest(records));
+ assert.equal(r.proof,digest({levels:r.levels,rows:r.rows}));
+ assert.equal(r.bank,digest(lessonsFor(run.code)));
+ assert.equal(item.trace.proof,r.trace);
+ assert.equal(item.audit.proof,r.forks);
+ const n=reviewCase(run,item.trace,item.audit);
+ const notes=read('docs/unified/distillation/graduates/SS15.json');
+ const anchors=anchorRows({...item,source:run},notes);
+ assert.deepEqual([anchors.length,n.steps,n.forks],[8,447,933]);
+ assert.equal(notes.oracle,null);
+ assert.deepEqual(r.rows.filter(x=>x.main?.verdict==='mismatch').map(x=>x.i),[11,131,261,330]);
+ assert.deepEqual(r.rows.filter(x=>x.branches.some(t=>t.verdict==='mismatch')).map(x=>x.i),[170,172]);
+ assert.equal(r.rows.filter(t=>t.main?.verdict==='credited').length,8);
+ assert.equal(run.intents.filter(t=>t.inference?.terminal&&t.outcome==='credit').length,8);
+ const fatal=r.rows[402].branches.find(x=>x.verdict==='loss');
+ assert.equal(fatal.risk,'contact');
+ assert.equal(fatal.action,1);
+ assert(item.audit.rows[402].forks.some(x=>x.command.action===1&&x.result.state==='GAME_OVER'));
+});
+test('the stored preview of a hidden effect is separable from a projection of the visible surface',()=>{
+ const j=run.steps.findIndex(t=>t.level===7),plan=run.intents[j].inference.plan;
+ assert.equal(plan.support,2);
+ assert.equal(plan.contradictions,0);
+ const i=j+plan.parts[0].length;
+ const vote=run.intents[i],observation=r.rows[i];
+ assert.equal(i,330);
+ assert.deepEqual(vote.inference.plan,plan);
+ assert.equal(vote.inference.remaining,49);
+ assert.equal(observation.consistent,false);
+ assert.equal(observation.main.verdict,'mismatch');
+ assert.equal(vote.response.ok,true);
+ assert.deepEqual(vote.response.findings,[{place:105,expected:2,measured:2,matched:true}]);
+ assert.deepEqual(plan.hypotheses,[{place:105,dir:2,control:[153]}]);
+ assert(observation.main.observed[3].includes(plan.moved));
+ assert(!observation.main.projection[3].includes(plan.moved));
+});
+test('withdrawals and local controls use the same opening and the same policy build',()=>{
+ const removals=read(evidence+'U157c-results.json.gz').arms;
+ const values=panel.concat(removals).map(a=>{
+   const row=checked(a).get(run.code);
+   for(const k of ['opening','seed','source','fingerprint'])assert.equal(row[k],run[k]);
+   return row.won;
+ });
+ assert.deepEqual(values,[0,1,8,8,6,7,5,6,6]);
+});

@@ -1,0 +1,103 @@
+{
+  "code": "SS15",
+  "source": "0984d6f186d721300386ecd640ad86fd72830d5f681c06de19a64906abd6c815",
+  "review": "retrospective",
+  "opening": "Deux figures différentes, deux lieux marqués près d’un bord et un petit objet proche d’une seule figure. Le contour de cette dernière s’étend jusqu’à cet objet. Une zone continue sépare les deux côtés. Un geste de sélection est disponible en plus des commandes de déplacement.",
+  "proposal": "Sélectionner la figure dont le contour entoure un objet. Comparer le déplacement du porteur, de cet objet et de la surface sous lui. Avec l’autre acteur, tenter un déplacement vers une figure lointaine alignée. Distinguer le mouvement de voisinage d’un échange à distance. Chercher alors comment l’un peut libérer l’autre, sans défaire un placement obtenu.",
+  "rival": "Le contour pourrait signaler un rayon de destruction, une protection ou un simple état de sélection. Une disparition pourrait être une perte ou la création d’un support. Un déplacement à distance pourrait être un saut du seul acteur. Une surface entrevue sous une pièce pourrait aussi être neutre.",
+  "world": "Conserver séparément le porteur actif, la portée de son effet, les charges, les dangers, les réflecteurs et les propriétés du sol, même sous une pièce. Relier un contact à plusieurs effets de sens éventuellement opposés. Distinguer un support mobile, une surface acquise par transformation et une porte dont l’ouverture exige plusieurs appuis. Une zone d’influence peut s’appliquer à l’autre porteur et rendre problématique le départ de l’acteur qui entretient les appuis.",
+  "simulation": "Remonter des arrivées vers les coupures et les combinaisons de contacts. Projeter sur un même état initial tous les trajets produits par une commande, avec les changements de direction et la place de chaque objet après transformation. Recalculer ensuite les contacts et les effets indirects. En présence d’un fragment masqué, comparer la carte directement lisible et une carte conditionnelle induite d’observations antérieures. Conserver une possibilité de sortie de la zone d’influence après une pose collective.",
+  "test": "Écarter l’hypothèse du simple saut si les deux occupants échangent leurs positions. Comparer la pose collective suivie d’un retrait au dégagement par permutation. Tester la direction suggérée par l’interruption du motif en découvrant le support, puis chercher un autre déclencheur et une autre direction. Vérifier aussi une commande qui met l’acteur au contact d’un danger.",
+  "revision": "Le premier échange surprend le modèle de marche. Deux déplacements de réflecteur révèlent des surfaces cachées. Lors d’une troisième découverte, le trajet conditionnel conservé prévoit déjà le déplacement que le calcul depuis la seule surface visible omet. Conserver les deux prévisions datées. Le simulateur échoue encore sur deux variantes du quatrième niveau.",
+  "principle": "Une obligation peut être remplie par un effet secondaire. Chercher la combinaison de causes qui rend plusieurs conditions vraies simultanément, puis un moyen de désengager l’action collective en préservant leur effet. Traiter les occultations comme des hypothèses réfutables dont le sens peut s’apprendre avant leur prochaine occurrence.",
+  "transfer": "Dans une manipulation collective, un outil peut déplacer un lot entier avant qu’un autre outil le sépare du lot. Dans un circuit, une commande peut à la fois acheminer un signal et modifier le support d’un autre. Vérifier l’ordre des effets, la conservation des obligations et l’accessibilité du retrait sur le nouvel exemple.",
+  "limit": "La forme partielle d’un motif ne garantit ni sa fonction ni sa direction. Des effets séquentiels, des collisions simultanées résolues autrement ou un changement de loi entre deux niveaux peuvent invalider le trajet. Le succès du plan ne prouve pas l’exactitude de toutes les branches. L’apprentissage des surfaces masquées se fait au sein de cette partie.",
+  "recovery": "Après désaccord, consigner le déplacement effectivement observé, retirer la liaison contredite et recalculer les conditions encore accessibles. Si un support indispensable est perdu, préférer un retour vérifiable par commande inverse ou annulation. À défaut, reconstruire la dernière configuration utile après une réinitialisation. Ne pas reproduire un contact reconnu fatal.",
+  "coherences": [
+    "C01",
+    "C03",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C10",
+    "C13",
+    "C15",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28"
+  ],
+  "operators": [
+    "occluded-links",
+    "obligations",
+    "travel-space",
+    "relational-motion",
+    "processes",
+    "routes"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 12,
+      "situation": "L’acteur sélectionné en 162 est éloigné de celui en 167, sur la même rangée.",
+      "experiment": "Vers la droite les acteurs permutent. Le modèle de marche annonçait 163. Les deux commandes alternatives essayées ne déplacent aucun des deux.",
+      "implication": "Distinguer l’échange à distance du déplacement ordinaire et garder le résultat contradictoire."
+    },
+    {
+      "level": 2,
+      "step": 28,
+      "situation": "Un contact en 126 commande un passage en 90. Une charge doit rester disponible pour cet appui.",
+      "experiment": "En remontant, le premier acteur permute avec une charge. Elle occupe 126 et le second acteur demeure en 114. Le premier peut ensuite rejoindre 94.",
+      "implication": "La case quittée par le porteur est une destination possible pour un objet distant."
+    },
+    {
+      "level": 3,
+      "step": 2,
+      "situation": "Un acteur occupait 67 au départ. Un deuxième contact se trouve en 225.",
+      "experiment": "Après l’échange des acteurs, un second échange place une charge en 67. L’autre porteur emmène ensuite la seconde charge de 204 à 224 puis 225.",
+      "implication": "Maintenir un premier appui par substitution avant de préparer le second."
+    },
+    {
+      "level": 4,
+      "step": 12,
+      "situation": "Une pièce réfléchissante occulte le support en 94. Un contact est accessible en 192.",
+      "experiment": "L’arrivée en 192 déplace la pièce de 94 à 114 et révèle le motif dirigé vers le bas. L’alternative de retour ne produit pas ce déplacement.",
+      "implication": "Mémoriser ensemble le fragment avant découverte, le contact et l’effet mesuré. Le modèle visible seul était incomplet."
+    },
+    {
+      "level": 5,
+      "step": 31,
+      "situation": "Deux dangers peuvent servir d’appuis à deux commandes liées. Une charge occupe déjà 228.",
+      "experiment": "Une permutation vers la gauche laisse les dangers en 108 et 110. Les deux acteurs traversent ensuite la séparation et rejoignent les deux arrivées.",
+      "implication": "Dissocier la dangerosité pour l’acteur du rôle mécanique d’un poids."
+    },
+    {
+      "level": 6,
+      "step": 2,
+      "situation": "L’appui en 184 est près du second acteur et plusieurs séparations peuvent changer d’état.",
+      "experiment": "Son déplacement vers le bas amène le réflecteur de 128 à 129. Le motif découvert est orienté vers la droite. La charge est ensuite transformée en surface et l’autre acteur est entraîné dans la traversée.",
+      "implication": "Tester une seconde orientation avant de transférer le sens de l’effet masqué."
+    },
+    {
+      "level": 7,
+      "step": 31,
+      "situation": "Deux appuis en 45 et 125 commandent le même passage. Une charge en 102 et un acteur en 115 peuvent agir par deux réflexions.",
+      "experiment": "La commande commune place la charge en 45 et le premier acteur en 153. Le réflecteur de 105 rejoint 125 comme prévu dans le plan conservé. La projection limitée à la carte visible l’annonçait immobile.",
+      "implication": "Prévoir l’effet indirect en raisonnant sur l’occupation future des deux contacts. Comparer explicitement les deux cartes."
+    },
+    {
+      "level": 8,
+      "step": 7,
+      "situation": "Les deux dangers entraînés par la zone du second acteur reposent sur 143 et 147. Un troisième appui en 94 reste à obtenir.",
+      "experiment": "La permutation des acteurs laisse les deux dangers en place. Plus tard, au geste 24, monter tue l’acteur dans l’essai alternatif. Le trajet retenu crée un support près de 289, transporte une charge jusque 94 et conduit les deux acteurs aux arrivées.",
+      "implication": "Planifier le désengagement au même titre que la pose. Une commande réversible ailleurs peut être fatale près du groupe maintenu."
+    }
+  ]
+}
