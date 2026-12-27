@@ -44,7 +44,9 @@ export async function replay(row,onStep) {
       if(host){assert.equal(credit,0);assert.equal(b.level,before.level)}
       assert(credit===0||credit===1);
       if(credit){reached.push(i+1);used=0}
-      if(onStep)await onStep(expose(before),expose(b),i,s);
+      // Optional evidence for a post-run check. A stable-only player
+      // never receives this film from the independent replay.
+      if(onStep)await onStep(expose(before),expose(b),i,s,b.frames);
     }
     assert.equal(b.state,row.state);
     assert.equal(b.levelsCompleted,row.won);

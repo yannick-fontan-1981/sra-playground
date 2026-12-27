@@ -7559,3 +7559,27 @@ Le pilote du commit `c0159ecd7` entre au premier écran de GRIL. Les [sept parti
 Le gain conjoint vaut **+1 niveau et +1 jeu** au budget de cette expérience. Le contrôle sans classement conserve le suivi des essais. Avec les deux mécanismes, les 29 déplacements, les 13 changements de référent et les 19 réponses ont leur effet attendu. Aux gestes [48 et 55](evidence/U180g-comparisons.json), la dernière vue admet respectivement trois et deux possibilités. L’intersection avec les observations antérieures laisse une seule réponse dans chaque cas. Retirer la prise en compte des vides visibles, les déplacements exploratoires ou le lecteur de figures partielles produit trois échecs au premier niveau en dix gestes chacun. Reproduire par `node scripts/unified/glyph-exposure.mjs --check`.
 
 Cette expérience démontre l’intérêt de rechercher activement une distinction et de conserver les indices. Elle ne départage pas deux formats de stockage équivalents, traits ou pixels. Le rôle de la couleur et le sens d’une réponse se reconstruisent localement. L’épreuve d’occultation qui suit porte sur les conséquences des signes de REGN.
+
+## U181a–b · Lire des signes accolés ou entièrement masqués
+
+Le [lecteur de groupes](../../src/gsa/factors/glyph-phrase.mjs) cherche une attribution de chaque pixel visible à une occurrence d’un signe connu. Il reconstruit les supports à partir des traits, admet les changements de pigments, respecte les vides observés et maintient plusieurs segmentations possibles. Deux lectures qui annoncent la même conséquence peuvent suffire à la prévoir. Attribuer l’effet à un signe précis demande une identité commune aux lectures. L’[intégration aux décisions](../../src/gsa/factors/compound-signs.mjs) conserve l’observation brute comme témoin indépendant.
+
+**Cas sans vocabulaire préalable.** Un [second mécanisme](../../src/gsa/factors/emergent-units.mjs) cherche à reconnaître une partie d’un choix qui réapparaît isolément, par exemple parmi les effets conservés à l’écran. L’hypothèse porte sur un axe et un pas d’écriture. Elle exige la conservation des éléments antérieurs, les correspondances de forme, de rôle et de nombre. Des découpages concurrents empêchent d’en retenir un. La première transition doit être vérifiable. Le [modèle de quantités](../../src/gsa/factors/rates.mjs) apprend les équations de cette interprétation séparément. Une contradiction sur les mesures, la persistance ou la progression suspend la lecture. Les [tests](../../tests/unified/glyph-phrase.test.mjs) comprennent 240 variations d’écriture ainsi que des contre-exemples de liaison, de disparition et d’ambiguïté.
+
+**Épreuve de lecture conditionnelle.** Les [données](evidence/U181b-masks.json.gz) proviennent des mêmes 44 choix de REGN que U179b. Le vocabulaire et les effets sont appris sur les sept premiers gestes autonomes et figés. Aucune position des trois signes contenus dans l’option n’est donnée au lecteur. Les 44 conséquences sont retrouvées avec et sans espaces. Avec les signes accolés, traiter chaque composante connexe comme une lettre ne donne aucune des 44 conséquences. Le gain vient de la segmentation et de l’affectation des variables. Une carte de pixels reconstruisant exactement les mêmes traits pourrait aussi servir à cette recherche.
+
+Le banc cache ensuite toutes les bandes possibles de une à trois colonnes. Une largeur de trois colonnes peut cacher un signe entier. Supposer que chaque signe reste au moins en partie visible produit 264 prévisions fausses. Le lecteur corrigé demande à voir une case compatible avec une occurrence cachée. Pour les autres désaccords, il interroge la case qui sépare le plus de couples de lectures prédisant des effets différents.
+
+| Présentation | Essais | Justes immédiatement | Pixels demandés | Lecture dans l’ordre | Maximum par essai |
+|---|---:|---:|---:|---:|---:|
+| Espacée, une colonne | 484 | 352 | 132 | 178 | 1 |
+| Espacée, deux colonnes | 440 | 56 | 384 | 828 | 1 |
+| Espacée, trois colonnes | 396 | 2 | 997 | 1 826 | 4 |
+| Accolée, une colonne | 396 | 264 | 132 | 178 | 1 |
+| Accolée, deux colonnes | 352 | 27 | 325 | 681 | 1 |
+| Accolée, trois colonnes | 308 | 0 | 825 | 1 426 | 4 |
+| **Total** | **2 376** | **701** | **2 795** | **5 117** | **4** |
+
+Le lecteur attend dans les 1 675 autres cas. Après ces observations ciblées, les 2 376 contributions ponctuelles et récurrentes correspondent aux contributions sur image complète. Les hauteurs finales correspondent aux mesures dans les films. Le banc de laboratoire peut révéler un pixel caché sur demande. Cette facilité expérimentale est absente du jeu et du pilote autonome. Les masques appliqués aux mêmes écrans donnent des données corrélées. Recalculer avec `node scripts/unified/glyph-masks.mjs --check REGN`.
+
+**Qualification annoncée.** Le [banc en partie réelle](../../scripts/unified/glyph-campaign.mjs) doit donner au pilote les seules images stables. Comparer les quatre combinaisons des deux mécanismes de découpage, sur affichage intact, après huit gestes et dès le premier écran. Effectuer dix transformations supplémentaires avec les signes accolés dès le départ. Mesurer également les sept autres moments de transition entre ces présentations. L’[adaptateur de test](../../scripts/unified/glyph-compact.mjs) permute les colonnes vides sans ajouter d’encre. Le rejeu recalcule la vue reçue et contrôle séparément les prévisions dans les animations. Ces parties restent distinctes du panel natif.
