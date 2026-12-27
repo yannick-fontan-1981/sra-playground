@@ -170,3 +170,30 @@ export function contrastingPlans(model,plan,effects=[],eligible=()=>true){
   }
   return best;
 }
+
+// Retrospective omission on plans already witnessed. Compare only
+// contiguous interior cuts of equal cost. Cancellation and restart belong
+// to the host protocol and are never synthesized as a substitute.
+export function compareOmissions(model,plan,effects=[]){
+  let pair,margin=-1;
+  for(const n of [1,2]){
+    const trials=[];
+    for(let i=1;i+n<plan.length;i++){
+      if(plan.slice(i,i+n).some(control))continue;
+      // A deletion may slide through equivalent repeated inputs. Anchor it
+      // at the first input that would actually diverge from the witness.
+      if(match(plan[i],plan[i+n]))continue;
+      const edits=[[i+1,n]],facts=editFacts(plan,edits,effects);
+      const mask=encode(facts,revisionTerms);
+      // Independent local comparator. Does the omitted segment have
+      // observable effects? Prefer no change, then edge-only activity.
+      const local=facts.silent?3:facts.onlyEdge?2:facts.partlySilent?1:0;
+      trials.push({edits,mask,local,...anticipateRevision(model,mask)});
+    }
+    if(trials.length<2)continue;
+    trials.sort((a,b)=>b.chance-a.chance);
+    const a=trials[0],b=trials.at(-1),gap=a.chance-b.chance;
+    if(gap>margin){pair=[a,b];margin=gap}
+  }
+  return pair;
+}
