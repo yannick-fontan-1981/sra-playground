@@ -35,3 +35,26 @@ test('a new alphabet cannot supply information about the direction of a transfer
     if(r.won)assert.deepEqual(r.entries[6].effects,items[i].flip?[[6,-6]]:[[-6,6]]);
   }
 });
+
+test('the same measured total keeps alternatives live after a useful but fallible visual generalisation',()=>{
+  const a2=read(evidence+'U186a-variations.json.gz');
+  const b=read(evidence+'U185a-variations.json.gz');
+  assert.deepEqual(a2.alphabets,b.alphabets);
+  assert.equal(a2.archive,b.archive);
+  for(const i of [12,58,61]){
+    const r=run(a,items[i],{separate:true});
+    assert.deepEqual(JSON.parse(JSON.stringify(r)),a2.scores[i]);
+    const probe=r.entries[6];
+    assert.equal(probe.sample,3);
+    assert.equal(probe.survivors,1);
+    assert.equal(probe.rivals.length,1);
+    assert.equal(probe.rivals[0].verified,i===58);
+    assert.deepEqual(probe.effects,items[i].flip?[[6,-6]]:[[-6,6]]);
+    assert.equal(r.won,true);
+    assert.equal(r.forecasts,r.correct);
+    if(i===12){
+      assert.deepEqual(probe.conditional,b.scores[i].entries[6].prediction);
+      assert.notDeepEqual(probe.conditional,probe.actual);
+    }
+  }
+});

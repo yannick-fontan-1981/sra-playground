@@ -8,15 +8,15 @@ import {inspect} from './panel.mjs';
 import {catalog,lens} from './glyph-alphabets.mjs';
 import {evidence,read,save,digest,sum} from './harness.mjs';
 
-const base='counted-factoredexperiment';
-const study=evidence+'U185a-variations.json.gz';
-const archive=evidence+'U185b-trials.json.gz',out=evidence+'U185b-observations.json.gz';
+const base='counted-factoredexperiment',updated='counted-factoredattribution';
 export function design(reference){
   const {alphabets}=reference;
+  const policy=reference.scores[0].options.separate?updated:base;
+  assert(reference.scores.every(t=>!!t.options.separate===(policy===updated)));
   assert.equal(digest(alphabets),digest(catalog()));
-  const standard=alphabets.map((alphabet,i)=>({alphabet,i,policy:base}));
+  const standard=alphabets.map((alphabet,i)=>({alphabet,i,policy}));
   // Counterpart for every sixth permutation, in each family.
-  const control=standard.filter(t=>t.alphabet.index%6===0).map(t=>({...t,policy:base+'withoutprofilelaw'}));
+  const control=standard.filter(t=>t.alphabet.index%6===0).map(t=>({...t,policy:policy+'withoutprofilelaw'}));
   return standard.concat(control);
 }
 export function compare(arm,reference,t){
@@ -34,7 +34,7 @@ export function compare(arm,reference,t){
     return trace.entries[q.at-1]===e&&digest(q.expected)===digest(e.prediction)&&
       digest(q.actual)===digest(e.actual)&&q.matches===e.match;
   });
-  const early=[],bindings=[];
+  const early=[],bindings=[],rivals=[],probes=[];
   for(const [j,d]of r.unified.decisions.entries()){
     const q=d.modeling?.question?.inference;
     if(q?.law!=='viability')continue;
@@ -42,19 +42,24 @@ export function compare(arm,reference,t){
     for(const mark of q.used){
       const a=mark.reading?.analogy;
       if(!a)continue;
-      assert.equal(policy,base);
+      assert([base,updated].includes(policy));
       assert.equal(mark.observations,0);
       const check=obs.analysis.readings?.find(t=>t.form===a.form);
       const matches=t.proof.forecasts.find(t=>t.at===j+1)?.matches;
       early.push({at:j+1,form:a.form,outcome:a.outcome,axes:a.readings.map(x=>x.profile.axis),
         verified:check?.verified===true&&matches===true});
     }
+    if(obs.discrimination){
+      const {considered,consistent}=obs.discrimination;
+      probes.push({at:j+1,considered,survivors:consistent.length});
+    }
     for(const condition of obs.discrimination?.constraints??[]){
+      if(condition.extrapolation)rivals.push({at:j+1,...condition.extrapolation});
       if(condition.individual.length<2||condition.individual.some(t=>t.free.length))continue;
       bindings.push({at:j+1,form:condition.form,effect:condition.individual.map(t=>t.offset)});
     }
   }
-  return {...v,i,family,index,flip,sameFrames,sameRoute,sameForecasts,early,bindings};
+  return {...v,i,family,index,flip,sameFrames,sameRoute,sameForecasts,early,bindings,rivals,probes};
 }
 export function results(arms,ref){
   const planned=design(ref);
@@ -72,13 +77,18 @@ export function results(arms,ref){
     steps:sum(group,t=>t.steps),changed:sum(group,t=>t.changed),correct:sum(group,t=>t.correct),
     forecasts:sum(group,t=>t.forecasts),predicted:sum(group,t=>t.early.length),
     verified:sum(group,t=>t.early.filter(x=>x.verified).length),
+    verifiedParts:sum(group,t=>t.rivals.filter(x=>x.verified===true).length),
+    refutedParts:sum(group,t=>t.rivals.filter(x=>x.verified===false).length),
     bindings:group.flatMap(t=>t.bindings.map(v=>v.effect.join('/'))).sort()
   }));
   return {source,fingerprint,node,code,memoryDigest,reference:digest(ref),trialDigest:digest(arms),
     rows,summaries,steps:sum(rows,t=>t.steps),cpuUs:sum(rows,t=>t.cpuUs)};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const [mode,dir,code,from='0',stride='1']=process.argv.slice(2);
+  const [mode,dir,code,from='0',stride='1',version='U185']=process.argv.slice(2);
+  assert(['U185','U186'].includes(version));
+  const study=evidence+version+'a-variations.json.gz';
+  const archive=evidence+version+'b-trials.json.gz',out=evidence+version+'b-observations.json.gz';
   assert(['--run','--pack','--check','--replay'].includes(mode));
   const ref=read(study),spec=design(ref);
   const path=i=>join(dir,'run-'+i+'.json.gz');

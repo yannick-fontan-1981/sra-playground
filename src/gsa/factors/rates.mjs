@@ -1,6 +1,6 @@
 // A mark that persists is a hypothesis about future change. Count
 // reactivation independently, even when another study selected the move.
-import {investigate,judge,constraints} from './glyph-experiments.mjs';
+import {investigate,judge,constraints,extrapolation} from './glyph-experiments.mjs';
 import {decant} from './meters.mjs';
 import {PhraseReading} from './compound-signs.mjs';
 import {separation,separate} from './emergent-units.mjs';
@@ -16,7 +16,7 @@ export class Rates{
    this.observations=new Map();
    if(options.enabled)this.study=new GlyphDynamics(options);
    this.stableOnly=options.stableOnly;
-   if(options.experiments)this.experiments={noEquations:options.noEquations,observeOnly:options.observeOnly};
+   if(options.experiments)this.experiments={separate:options.separate,noEquations:options.noEquations,observeOnly:options.observeOnly};
  }
  law(t){
    if(this.study)return this.study.forecast(t)??this.study.hypothesize(t);
@@ -88,25 +88,34 @@ function select(g,book,left,avoid){
  // the value of an identifying experiment if no such plan works.
  const novelty=g.choices[0].map(group=>new Set(group.filter(t=>{
    const law=book.law(t);
-   return !law||!!law.analogy;
+   return !law||!!law.analogy||!!extrapolation(book,t,law);
  }).map(t=>t.form)).size);
  const questions=book.study&&g.choices[0].map(group=>book.study.effects.question(group.concat(g.stock)));
  const ideas=g.directions.map((d,i)=>({d,i,novelty:novelty[i],disputed:questions?.[i].disputed??0}))
    .filter(t=>!avoid.has(t.i)&&t.novelty).sort((a,b)=>b.disputed-a.disputed||b.novelty-a.novelty);
- const plan=plans[0];
+ let plan=plans[0];
+ const tentative=t=>extrapolation(book,t,book.law(t));
+ const conditional=plan&&book.experiments?.separate&&
+   g.stock.concat(g.choices[0][plan.choice[0].i]).some(tentative);
  let experiment;
- if(!plan&&book.experiments){
+ if((!plan||conditional)&&book.experiments){
    const other=g.directions.flatMap((_,i)=>avoid.has(i)||ideas.some(t=>t.i===i)?[]:[{i}]);
    experiment=investigate(book,g,ideas.concat(other),left,
      resolve=>quantityModel(g,book,{resolve}),book.experiments);
+   // Record the conditional route even if it loses the vote. Do not
+   // suppress a verifiable rival when a safer probe is available.
+   if(conditional&&experiment&&!book.experiments.observeOnly){
+     experiment.conditional={choice:plan.choice.map(t=>t.i),forecast:plan.predictions.map(t=>t.values)};
+     plan=undefined;
+   }
  }
  if(!plan&&!ideas.length&&(!experiment||book.experiments.observeOnly))return;
  const i=plan?plan.choice[0].i:experiment&&!book.experiments.observeOnly?experiment.preferred:ideas[0].i;
  const command={d:g.directions[i]};
  const projection=plan?.predictions[0].values;
  const used=g.stock.concat(g.choices[0][i]).map(t=>{
-   const law=book.law(t);
-   return {roles:t.roles,form:t.form,...t.origin&&{origin:t.origin},...book.study?.factor&&{reading:explanation(t,law)},...law&&{effect:law.effect,retained:law.kept,
+   const law=book.law(t),rival=extrapolation(book,t,law);
+   return {roles:t.roles,form:t.form,...rival&&{unidentified:rival.unresolved},...t.origin&&{origin:t.origin},...book.study?.factor&&{reading:explanation(t,law)},...law&&{effect:law.effect,retained:law.kept,
      observations:law.n,reactivations:law.replays}};
  });
  const proof={used,...questions&&{questions,active:g.stock.length,selection:i},law:'viability',phase:plan?'projection':'contrast',values:g.values,limits:g.limits,

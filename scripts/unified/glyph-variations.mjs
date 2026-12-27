@@ -75,6 +75,9 @@ export function run(a,alphabet,options={},bound=116){
     const claim=result.discrimination;
     entries.push({index,command:command.d,frame:s.hash,changed:s.changed,credit:end,
       prediction,actual,match:prediction?same(prediction,actual):null,hypotheses,
+      ...(claim?.constraints.some(v=>v.extrapolation)&&{
+        rivals:claim.constraints.flatMap(v=>v.extrapolation?[v.extrapolation]:[]),
+        conditional:q.experiment.conditional?.forecast[0]}),
       ...(claim&&{sample:claim.considered,survivors:claim.consistent.length,
         effects:claim.constraints.map(v=>v.individual.map(z=>z.free.length?null:z.offset))})});
     if(end)pupil.boundary();
@@ -95,17 +98,18 @@ export function totals(rows){
       .map(k=>[k,sum(items,t=>t[k])]))
   }));
 }
-export function survey(){
+export function survey(options={}){
   const a=archive(),alphabets=catalog(a.forms);
-  const scores=alphabets.map(h=>run(a,h));
+  const scores=alphabets.map(h=>run(a,h,options));
   const summary=totals(scores);
   return {archive:digest(a.rows),alphabets,scores,summary};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const [mode]=process.argv.slice(2);
+  const [mode,version='U185a']=process.argv.slice(2);
   assert(['--write','--check'].includes(mode));
-  const file=evidence+'U185a-variations.json.gz';
-  const r=survey();
+  assert(['U185a','U186a'].includes(version));
+  const file=evidence+version+'-variations.json.gz';
+  const r=survey(version==='U186a'?{separate:true}:{});
   if(mode==='--write')save(file,r);
   else assert.equal(digest(read(file)),digest(r));
   console.log(r.summary);

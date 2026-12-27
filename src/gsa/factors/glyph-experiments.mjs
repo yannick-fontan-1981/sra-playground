@@ -12,6 +12,23 @@ function* vectors(domains,prefix=[]){
   }
 }
 
+// A decomposition can have predicted a different sign correctly and
+// still conflate opposed roles. A joint reading does not certify the
+// extrapolated contribution of each part. Keep it as a testable rival.
+export function extrapolation(book,t,law){
+  if(!book.experiments?.separate||!book.study?.factor||
+      !law?.causes?.some(v=>v.name!=='relation'))return;
+  const {basis}=book.study.effects.views.find(v=>v.name==='relation');
+  const {shape:form,slots}=glyph(t);
+  const unresolved=slots.flatMap((s,i)=>{
+    const [name]=expression([t],s.address).relation;
+    return basis.query([name])?[]:[i];
+  });
+  if(!unresolved.length)return;
+  return {form,unresolved,effect:law.effect,kept:law.kept,
+    support:law.causes.map(({name,tested,errors})=>({name,tested,errors}))};
+}
+
 export function meanings(book,g,{limit=64,noEquations=false}={}){
   const study=book.study;
   if(!study?.factor)return;
@@ -19,7 +36,10 @@ export function meanings(book,g,{limit=64,noEquations=false}={}){
   if(!terms)return;
   const marks=g.stock.concat(g.choices[0].flat());
   const unknown=new Map();
-  for(const t of marks)if(!book.law(t))unknown.set(glyph(t).shape,t);
+  for(const t of marks){
+    const law=book.law(t),rival=extrapolation(book,t,law);
+    if(!law||rival)unknown.set(glyph(t).shape,{t,rival});
+  }
   if(!unknown.size)return;
   const pool=new Set([0]),witnesses=[];
   for(const t of study.examples.values()){
@@ -32,20 +52,21 @@ export function meanings(book,g,{limit=64,noEquations=false}={}){
   const amounts=[...pool].sort((a,b)=>a-b);
   const symbols=[],domains=[];
   let bound=1;
-  for(const [form,t]of unknown){
+  for(const [form,{t,rival}]of unknown){
     const observed=study.memory.get(form);
     if(observed?.readings.size>1)return;
     const kept=observed?[...observed.readings]:
       g.stock.some(p=>glyph(p).shape===form)?[true]:[false,true];
     const names=glyph(t).slots.map(s=>expression([t],s.address).relation[0]);
-    const dimensions=names.map(k=>{
+    const dimensions=names.map((k,i)=>{
       const known=!noEquations&&terms.query([k]);
-      return known?[known.value]:amounts;
+      if(known)return [known.value];
+      return rival?[...new Set([...amounts,rival.effect[i]])]:amounts;
     });
     bound*=dimensions.reduce((p,d)=>p*d.length,kept.length);
     if(bound>limit)return;
     const sum=noEquations?undefined:terms.query(names);
-    symbols.push({form,names,kept,sum});
+    symbols.push({form,names,kept,sum,...rival&&{rival}});
     domains.push(...dimensions,kept);
   }
   const alternatives=[];
@@ -136,8 +157,15 @@ export function judge(experiment,selection,advanced,measured,remaining){
 export function constraints(study,experiment){
   const basis=study.effects.views.find(t=>t.name==='relation')?.basis;
   if(!basis)return;
-  return experiment.symbols.map(({form,names})=>({
-    form,individual:names.map(name=>basis.describe([name])),joint:basis.describe(names),
-    retained:[...study.memory.get(form)?.readings??[]]
-  }));
+  return experiment.symbols.map(({form,names,rival})=>{
+    const individual=names.map(name=>basis.describe([name]));
+    const retained=[...study.memory.get(form)?.readings??[]];
+    const result={form,individual,joint:basis.describe(names),retained};
+    if(rival){
+      const conflict=individual.some((law,i)=>law&&!law.free.length&&Math.abs(law.offset-rival.effect[i])>1e-8);
+      const complete=individual.every(law=>law&&!law.free.length);
+      result.extrapolation={proposed:rival.effect,verified:conflict?false:complete?true:undefined};
+    }
+    return result;
+  });
 }

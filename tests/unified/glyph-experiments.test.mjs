@@ -129,3 +129,27 @@ test('the availability of an animation is not assumed when choosing a probe',()=
     assert.equal(y.choices[0].groups,1);
   }
 });
+
+test('a successful stroke analogy cannot certify two cancelling contributions',()=>{
+  for(const sign of [1,-1]){
+    const {book,g,send}=confounded(4);
+    const reported=book.law.bind(book);
+    book.law=t=>reported(t)??{
+      kept:true,effect:[4*sign,-4*sign],
+      causes:[0,1].map(()=>({name:'strokes',tested:3,errors:0}))
+    };
+    assert.equal(meanings(book,g),undefined);
+    book.experiments.separate=true;
+    const test=investigate(book,g,[{i:0},{i:1}],6,resolve=>quantityModel(g,book,{resolve}));
+    assert.equal(test.preferred,1);
+    assert.equal(test.alternatives.length,3);
+    const proposed=test.symbols[0].rival;
+    assert.deepEqual(proposed.unresolved,[0,1]);
+    assert.deepEqual(proposed.effect,[4*sign,-4*sign]);
+    assert.equal(constraints(book.study,test)[0].extrapolation.verified,undefined);
+    book.study.effects.teach([send],[[0,4],[1,-4]],3);
+    assert.equal(constraints(book.study,test)[0].extrapolation.verified,sign===1);
+    assert.deepEqual(book.law(send).effect,[4,-4]);
+    assert.equal(meanings(book,g),undefined);
+  }
+});
