@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Distillation HID des réussites hors professeurs.** Au départ de [U208a](evidence/U208a-HID.csv), aucun des 43 parcours gagnants ne possède de journal HID complet. Les 290 analyses de niveau et les 19 552 essais alternatifs ne remplacent pas les propositions, consultations et révisions successives à chacune des 9 000 décisions. Compter séparément les séances, l’intégration des principes, les tests de réutilisation et les gains par transfert.
 
-**Résultat natif U199n.** Le [détail des 138 jeux](evidence/U199n-milestones.csv) donne **58 jeux terminés et 430 niveaux sur 931**. Les 16 050 gestes sont reproduits par rejeu indépendant. Sur les 50 professeurs, 17 sont gagnés par l’élève. Parmi les 88 autres jeux, 41 sont gagnés. Les [écarts avec les références](evidence/U199n-milestones.json) conservent les pertes et les gains séparément. Le programme historique U59x gagne encore 13 titres manquants à l’élève. Les mesures de transfert et de robustesse ont leur propre périmètre.
+**Résultat natif U203n.** Le [détail des 138 jeux](evidence/U203n-milestones.csv) donne **60 jeux terminés et 442 niveaux sur 931**. Les 16 130 gestes sont reproduits par rejeu indépendant. Sur les 50 professeurs, 17 sont gagnés par l’élève. Parmi les 88 autres jeux, 43 sont gagnés. Les [écarts avec les références](evidence/U203n-milestones.json) conservent les pertes et les gains séparément. Le programme historique U59x gagne encore 12 titres manquants à l’élève. Les mesures de transfert et de robustesse ont leur propre périmètre.
 
 **Dernière qualification complète U182p.** Le [moteur commun](evidence/U182p-inventory.csv) termine **55 jeux sur 138** et franchit **412 niveaux sur 931**. Le rejeu indépendant reproduit les 15 896 gestes. Sur 50 professeurs fixes, 16 sont gagnés intégralement par l’élève. Hors de ce groupe, l’élève passe de 18 à 39 jeux terminés depuis U134t. Le [contrôle par retrait](evidence/U182p-transfer.json) attribue dix des vingt et un gains au transfert inter-univers. Onze restent gagnés par apprentissage local, dont [GRIL](distillation/graduates/GRIL.json). Huit des dix transferts concernent la famille SS. Les intégrations et les contrôles des éditions suivantes sont datés séparément.
 
@@ -8625,3 +8625,18 @@ Le [registre contrôlé](evidence/U208a-HID.csv) fixe les premières démonstrat
 - Les 25 fiches disponibles ont été vérifiées octet par octet au moyen de leur empreinte. Pour les 18 absences, rechercher une explication concurrente et signaler la limite. Les remarques humaines sur DIM6 et SS05 conservent leur provenance.
 - L’ancien HID-09 traite 11 033 gestes sur ces mêmes titres, avec 278 crédits. Les parcours diffèrent des premières réussites du moteur commun. Les prédicats testés à chaque geste ne documentent pas une proposition personnelle suivie d’une lecture d’oracle et d’une révision.
 - Reprendre le [protocole HID](../hid/HID-02.md) en mode guidé, avec délégation à Codex. Le fait que le trajet ait déjà été étudié exclut toute revendication de prédiction aveugle. La validation par Codex ne vaut ni accord humain ni preuve d’utilité. Chaque hypothèse doit rejoindre une épreuve contradictoire avant de conclure à son apport au moteur commun.
+
+## U203n · Quels parcours sont gagnants aujourd’hui
+
+Le [moteur évalué](https://github.com/yannick-fontan-1981/sra-playground/commit/89a5230c9a4bb363a6c38ca6af5d8ceaa0c9126f) part de la première image. Les 138 parties et les 138 témoins sans les quatre usages géométriques ciblés sont rejoués indépendamment, soit 31 710 gestes. Le [détail](evidence/U203n-milestones.csv) distingue ce retrait conjoint de la progression chronologique. Depuis U199n, seuls DAME et STCK changent. Le premier passe de 12 gestes sans gain à 59 gestes et six niveaux. Le second passe de 8 gestes sans gain à 41 gestes et six niveaux. Les 136 autres parcours ont les mêmes empreintes et aucune perte. Le changement d’ISOS était déjà présent dans U199n.
+
+| Population | Terminés | Partiels | Aucun niveau | Niveaux | Gestes |
+|---|---:|---:|---:|---:|---:|
+| 50 professeurs | 17 | 7 | 26 | 121/330 | 3 541 |
+| 88 autres | 43 | 11 | 34 | 321/601 | 12 589 |
+| Ensemble | **60** | **18** | **60** | **442/931** | **16 130** |
+| Retrait conjoint | 49 | 18 | 71 | 376/931 | 15 580 |
+
+Il faut distinguer les 9 000 décisions des premières réussites hors professeurs de U208a et les 8 609 décisions des 43 réussites correspondantes de U203n. Treize empreintes changent. Pour ces titres, vérifier séparément la réutilisation sur le nouveau chemin. Les 290 niveaux réussis et les 31 niveaux gagnés dans des jeux encore partiels donnent les 321 crédits hors enseignants. Les 43 succès restent tous inscrits à la distillation HID.
+
+L’écart de 11 jeux et 66 niveaux avec le retrait conjoint concerne douze jeux, dont LF52 qui gagne un niveau. Il ne suffit pas pour isoler l’effet du repère oblique. Les [autres comparaisons](evidence/U203n-milestones.json) conservent les pertes de 74 niveaux relativement à U59x et les 125 gains. Le calcul du pilote représente 3 660,881 secondes CPU. Les 32 annulations et 5 réinitialisations ont été conservées. Les 92 937 confirmations, 26 389 contradictions et 13 185 observations sans verdict sont des relevés du moteur autonome, distincts des appréciations de Codex dans HID.
