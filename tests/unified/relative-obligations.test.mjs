@@ -193,3 +193,66 @@ test('a second frame must preserve the original menu, exhausted budget and exclu
  assert.equal(ask(true).frame[0],4);
  assert.equal(calls,3);
 });
+import {interlocks,crossing,buildApproach} from '../../src/gsa/factors/obligations.mjs';
+import {coveredSources} from '../../src/gsa/factors/occluded-links.mjs';
+import {images,challenge} from '../../src/gsa/factors/processes.mjs';
+test('when two neighbouring shutters change in opposition the traversable side is the new one',()=>{
+ const g=domain(9,2,{agents:[0,3],mirrors:[]},[{plates:[1],linked:[
+   {i:4,dir:4,open:false},{i:5,dir:4,open:true}]}],[]);
+ assert.deepEqual([...interlocks(g,g.base)],[{first:4,next:5,exit:6,plates:[1]}]);
+ const step=(s,d)=>transition(g,s,d,[{},{}]);
+ const entered=[4,-2,4,-1].reduce(step,g.base);
+ assert.deepEqual(entered.agents,[1,4]);
+ assert.deepEqual(step(entered,3).agents,[0,5]);
+ assert.deepEqual(step(step(entered,3),4).agents,[1,6]);
+ g.noOpposition=true;
+ assert.equal(step(entered,3),undefined);
+ g.noOpposition=false;
+ g.gates[1].condition={op:'all',plates:[1],linked:[g.gates[1]]};
+ assert.equal(step(entered,3),undefined);
+ assert.deepEqual([...interlocks(g,g.base)],[]);
+});
+test('a parallel placement is a reason to investigate, never evidence of an actual gate',()=>{
+ const g=domain(8,4,{agents:[0],mirrors:[],crates:[12]},[
+    {plates:[2],linked:[{i:4,dir:4,open:true}]},
+    {plates:[5,13],linked:[{i:20,open:false}]}],[]);
+ assert.deepEqual(coveredSources(g,g.base),[{p:2,source:4,covered:12,receiver:13}]);
+ assert(!g.barrier[12]);
+ assert.deepEqual(coveredSources(g,{...g.base,crates:[11]}),[]);
+ assert.deepEqual(coveredSources(g,{...g.base,agents:[2]}),[]);
+});
+test('failed coupled transport does not blacklist the unblocked image after the obstruction is gone',()=>{
+ const mirrors=[29,68],g=domain(9,9,{agents:[20,50],mirrors},[],
+   mirrors.map(i=>({i,directions:[1,4],incline:1})));
+ g.wall[69]=true;
+ assert.deepEqual(images(g,g.base).map(t=>t.to),[30]);
+ challenge(g,g.base,g.base);
+ assert.equal(g.simultaneous,true);
+ assert.deepEqual(images(g,g.base),[]);
+ assert(!g.disproved);
+ assert.equal(transition(g,g.base,5,[{},{}]),undefined);
+ const clear={...g.base,agents:[20,51]};
+ assert.deepEqual(transition(g,clear,5,[{},{}]).agents,[30,51]);
+ g.simultaneous=false;
+ g.wall[69]=false;
+ challenge(g,g.base,g.base);
+ assert.equal(g.simultaneous,false);
+ assert.equal(g.disproved.size,1);
+});
+test('least-material approach honours existing supports, disconnected banks and limited supplies',()=>{
+ const g=domain(6,2,{agents:[0],mirrors:[],crates:[1]},[],[],[2,3,8]);
+ const home=g.cells.map(t=>+(t.i%6===0));
+ assert.deepEqual(crossing(g,g.base,5,home),[8]);
+ g.wall[8]=true;
+ assert.equal(crossing(g,g.base,5,home),undefined);
+ assert.deepEqual(crossing(g,{...g.base,bridges:[2]},5,home),[3]);
+ assert.deepEqual(crossing(g,{...g.base,crates:[1,7]},5,home),[2,3]);
+ assert.equal(buildApproach(g,g.base,[{}],50,[1,2,3,4,5],new Set(),{expanded:0}),undefined);
+});
+test('each experimental control has one independent withdrawal',()=>{
+ const base=configuration('factoredrelative');
+ for(const term of ["occluded","exposed","parallelSource","interlock","opposition","markedSites","jointRefusal","approach"]){
+   const option='no'+term[0].toUpperCase()+term.slice(1);
+   assert.deepEqual(configuration('factoredrelativewithout'+term.toLowerCase()),{...base,[option]:true});
+ }
+});

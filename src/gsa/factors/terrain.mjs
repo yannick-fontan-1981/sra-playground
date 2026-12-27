@@ -12,7 +12,7 @@ export function panel(t){
   return 0;
 }
 
-export function terrain(frame){
+export function terrain(frame,flags={}){
   const {cells,m,options,floor,dock,tones,bodies,inputs,signal,pressure,range}=frame;
   const count=cells.length,w=cells.filter(t=>!t.p[1]).length,h=count/w;
   const edges=cells.filter(t=>t.flat&&(!t.p[0]||!t.p[1]||t.p[0]===w-1||t.p[1]===h-1));
@@ -25,6 +25,12 @@ export function terrain(frame){
     switches.get(color).push(t.i);
   };
   for(const t of inputs)engage(t,t.center);
+  // A familiar site whose centre is filled can simultaneously mark an
+  // input. Ask whether a second, remote object bears the same band.
+  // Keep ordinary hollow receivers out of that conjunction.
+  const marked=flags.noMarkedSites?[]:dock.sites.filter(t=>t.flat&&t.center===dock.hue);
+  const dependent=pressure.some(t=>t.ends.filter(c=>c===dock.hue).length>t.ends.length/2);
+  if(dependent&&marked.length<sites.length)for(const t of marked)engage(t,dock.hue);
   const taken=new Set([...pieces,...bodies]);
   for(const t of taken)if(t.corner===signal)engage(t,t.vertices.find(c=>c!==signal)??signal);
   const signatures=new Set(switches.keys());
@@ -39,6 +45,7 @@ export function terrain(frame){
   }));
   for(const t of cells){
     const i=t.i;
+    if(!flags.noMarkedSites&&sites.includes(i)&&t.flat){plain[i]=1;continue}
     if(t.flat){
       if(t.center===floor)plain[i]=1;
       else if(t.center===border)wall[i]=1;
@@ -74,7 +81,14 @@ export function terrain(frame){
       if(layered)engage(t,key);
       const submerged=consistent(t.ends)&&t.center!==floor&&!t.enclosed&&
         cells.some(q=>q.flat&&q.center===votes&&q.center!==floor&&q.center!==border);
-      const moving=signatures.has(t.center)&&consistent(t.ends)&&(!t.enclosed||!t.corners);
+      // A repeated cross can cover a control. Match the exposed part
+      // against a whole occurrence before assigning the control a
+      // self-dependency simply because its colours coincide.
+      const cover=!flags.noOccluded&&t.center===top(t)&&consistent(t.ends)&&t.center!==t.ends[0]&&
+        cells.find(q=>q!==t&&q.corners&&q.center===t.center&&q.corner===q.center&&
+          q.ends.every((v,j)=>v===t.ends[j])&&!q.ink.includes(ink)&&
+          t.vertices.every((v,j)=>v===signal||v===q.vertices[j]));
+      const moving=!cover&&signatures.has(t.center)&&consistent(t.ends)&&(!t.enclosed||!t.corners);
       if(moving&&signatures.has(top(t)))engage(t,top(t));
       const danger=top(t)!=null&&consistent(t.ends)&&t.center!==floor&&!moving;
       if(danger){engage(t,top(t));obstacles.push(t);continue}

@@ -226,3 +226,152 @@ export function recompose(compose,g,s,rules,left,menu,avoid,cost,enabled){
    }
  }
 }
+// Two opposing gates governed by the same contact can serve as
+// an airlock. If closing one pushes its occupant onto the other, a
+// reversible activation is a better candidate than permanent support.
+export function* interlocks(g,s){
+ for(const c of g.conditions)for(const a of c.linked){
+   if(!a.dir||!closed(s,a)||a.reversed||a.submerged)continue;
+   const b=g.barrier[g.step[a.dir][a.i]];
+   if(!b||b.condition!==c||!b.reversed||closed(s,b)||b.submerged)continue;
+   const exit=g.step[a.dir][b.i];
+   if(exit<0||g.wall[exit])continue;
+   yield {first:a.i,next:b.i,exit,plates:c.plates};
+ }
+}
+function* angles(g,s,plate,zone,distance){
+ const mounts=[];
+ for(const [j,p]of s.mirrors.entries()){
+   const directions=g.reflectors[j].directions;
+   if(!directions||zone[p]<0||zone[p]===zone[plate])continue;
+   for(const [k,d]of directions.entries())for(const {pivot,other,range}of reflected(g,plate,d,directions[1-k])){
+     if(zone[pivot]!==zone[p]||zone[other]!==zone[p])continue;
+     mounts.push({j,pivot,source:other,plate,home:zone[p],range,adjust:distance(pivot,p)});
+   }
+ }
+ yield* mounts.sort((a,b)=>a.adjust-b.adjust||a.range-b.range);
+}
+// When the needed operator is itself behind a shutter, try borrowing a
+// movable support, and recovering it for use by the next control.
+function releaseOperators(g,q,zone,home){
+ const outside=t=>t.agents.filter(i=>zone[i]!==home&&!g.sites.includes(i));
+ for(const p of outside(q.state)){
+   const gate=g.gates.find(t=>t.condition&&closed(q.state,t)&&g.step.slice(1).some(v=>zone[v[t.i]]===zone[p]));
+   if(!gate||gate.reversed)return false;
+   if(!q.segment('release',t=>!closed(t,gate),undefined,2000))return false;
+   const count=outside(q.state).length;
+   if(!q.segment('join',t=>outside(t).length<count,undefined,3000))return false;
+ }
+ if(outside(q.state).length)return false;
+ return q.segment('retrieve',t=>t.crates.some(i=>zone[i]===home),undefined,2000);
+}
+export function cycleBarrier(g,s,rules,left,menu,avoid,cost){
+ if(!s.mirrors.length||!s.crates.length||!menu.includes(5))return;
+ const zone=topology(g),distance=reach(g),before=cost.expanded;
+ const pushers=rules.flatMap((r,i)=>r.translation&&!r.area&&r.from[0]>0?[i]:[]);
+ for(const gap of interlocks(g,s)){
+   const {first,next,exit,plates}=gap;
+   const pressed=t=>plates.every(i=>held(t,i));
+   for(const p of plates)for(const setup of angles(g,s,p,zone,distance)){
+     if(cost.expanded-before>40000)return;
+     const {j,pivot,source,home}=setup;
+     if(!g.sites.some(i=>zone[i]===zone[exit])||zone[exit]===home)continue;
+     const q=phases(g,s,rules,left,menu,avoid,cost);
+     if(!releaseOperators(g,q,zone,home))continue;
+     const align=t=>{
+       const span=g.w+g.h;
+       const load=Math.min(span,...t.crates.map(i=>distance(i,source)));
+       const grip=Math.min(span,...pushers.map(i=>distance(t.agents[i],t.mirrors[j])));
+       return 8*distance(t.mirrors[j],pivot)+5*load+(pivot===t.mirrors[j]?0:3*grip);
+     };
+     const ready=t=>t.mirrors[j]===pivot&&t.crates.includes(source);
+     if(!q.segment('aim',ready,align,12000))continue;
+     if(!q.segment('hold',pressed,undefined,600))continue;
+     const approach=t=>3*Math.min(...t.agents.map(i=>distance(i,first)))+(pressed(t)?0:g.w+g.h);
+     if(!q.segment('enter',t=>pressed(t)&&t.agents.includes(first),approach,2000))continue;
+     const actor=q.state.agents.indexOf(first);
+     if(!q.segment('reverse',t=>t.agents[actor]===next,undefined,200))continue;
+     if(!q.segment('leave',t=>pressed(t)&&t.agents[actor]===exit,undefined,800))continue;
+     const plan=q.finish('alternate',{first,next,exit,setup,actor});
+     if(plan)return plan;
+   }
+ }
+}
+// Work backwards from a remote exit. An unobstructed reflected
+// endpoint may itself be unreachable on foot. Find a least-material
+// corridor to that endpoint before deciding where to send the loads.
+export function crossing(g,s,start,home){
+ if(g.wall[start]||home[start])return [];
+ const prior=new Int32Array(g.count).fill(-1);
+ const effort=new Float64Array(g.count).fill(Infinity);
+ const cost=i=>g.water[i]&&!s.bridges.includes(i)?g.count:0;
+ effort[start]=cost(start);
+ const queue=[start];
+ for(const p of queue)for(const side of g.step.slice(1)){
+   const i=side[p];
+   if(i<0||g.wall[i])continue;
+   const length=effort[p]+cost(i)+1;
+   if(length>=effort[i]||length>=(s.crates.length+1)*g.count)continue;
+   effort[i]=length;prior[i]=p;
+   if(!home[i])queue.push(i);
+ }
+ const goals=Array.from(effort,(_,i)=>i).filter(i=>home[i]&&Number.isFinite(effort[i]));
+ if(!goals.length)return;
+ const end=goals.reduce((i,j)=>effort[i]<effort[j]?i:j);
+ const need=[];
+ for(let i=end;i>=0;i=prior[i])if(cost(i))need.push(i);
+ return need;
+}
+export function* staging(g,s){
+ const water=g.water.slice();
+ for(const i of s.bridges)water[i]=0;
+ const region=topology({...g,water},true);
+ const first=region[s.agents[0]];
+ if(first<0||s.agents.some(i=>region[i]!==first))return;
+ const home=region.map(i=>+(i===first));
+ const far=region[g.sites[0]];
+ if(far<0||far===first||g.sites.some(i=>region[i]!==far))return;
+ for(const [j,p]of s.mirrors.entries()){
+   const face=g.reflectors[j].directions;
+   if(!face||!home[p])continue;
+   for(const exit of g.sites)for(const [k,d]of face.entries())
+     for(const {pivot,other:source}of reflected(g,exit,d,face[1-k])){
+       if(!home[pivot]||water[source]||region[source]===far)continue;
+       const need=crossing(g,s,source,home);
+       if(need?.length&&need.length<=s.crates.length)yield {j,exit,pivot,source,need};
+     }
+ }
+}
+export function buildApproach(g,s,rules,left,menu,avoid,cost){
+ if(!s.crates.length||!s.mirrors.length||!menu.includes(5)||g.sites.length!==s.agents.length)return;
+ const drivers=rules.flatMap((t,j)=>t.translation&&!t.area&&t.from[0]>0?[j]:[]);
+ if(!drivers.length)return;
+ const initial=cost.expanded;
+ for(const spec of staging(g,s)){
+   if(cost.expanded-initial>60000)break;
+   const {j,pivot,source,need}=spec;
+   const q=phases(g,s,rules,left,menu,avoid,cost);
+   const dist=q.distance;
+   const missing=t=>need.filter(p=>!t.bridges.includes(p));
+   const rank=t=>{
+     const holes=missing(t);
+     if(!holes.length)return 0;
+     if(t.crates.length<holes.length)return g.count;
+     const gap=p=>Math.min(...t.crates.map(i=>dist(p,i)));
+     return holes.reduce((n,p)=>n+2*gap(p)+12,gap(t.agents[t.turn]));
+   };
+   if(!q.segment('bridge',t=>!missing(t).length,rank,20000))continue;
+   const aim=t=>4*dist(t.mirrors[j],pivot)+2*Math.min(...drivers.map(k=>dist(t.agents[k],t.mirrors[j])));
+   if(!q.segment('aim',t=>t.mirrors[j]===pivot,aim,12000))continue;
+   const aboard=t=>t.agents.filter(p=>g.sites.includes(p));
+   for(let count=0;count<s.agents.length;count++){
+     const ready=t=>aboard(t).length>=count&&t.agents.includes(source);
+     const approach=t=>2*Math.min(g.count,...t.agents.filter(i=>!g.sites.includes(i)).map(i=>dist(i,source)))+
+       Math.max(0,count-aboard(t).length)*(g.h+g.w);
+     if(!q.segment('board',ready,approach,5000))break;
+     if(!q.segment('transfer',t=>aboard(t).length>count,t=>q.toward(t),1200))break;
+   }
+   const done=q.finish('approach',spec);
+   if(done)return done;
+ }
+}

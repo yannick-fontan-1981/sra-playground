@@ -1,5 +1,5 @@
-import {fragments,evaluateFragments,overlay} from './occluded-links.mjs';
-import {conjunctions,throughOpenGate,recompose} from './obligations.mjs';
+import {fragments,evaluateFragments,overlay,coveredSources} from './occluded-links.mjs';
+import {conjunctions,throughOpenGate,buildApproach,recompose,cycleBarrier} from './obligations.mjs';
 import {seekLanding} from './landing.mjs';
 import {bridgePlan} from './relay.mjs';
 // Pose tests, discriminate relative changes, compose the surviving
@@ -16,12 +16,16 @@ import {retrospective,challenge,transition,identify,wins,indexWorld,configure,co
 import {readOccupants,uncover,equal,simultaneous} from './disclosures.mjs';
 import {distances,route,consensusProbe,topology} from './routes.mjs';
 
-export function interpret(s,menu,roles,memory={}){
+export function interpret(s,menu,roles,memory={},flags={}){
   const f=survey(s,roles,memory.d?memory:undefined);
   if(!f)return;
   const q=skeleton(f,roles,menu,memory);
   if(!q)return;
-  return indexWorld(terrain(q));
+  const g=indexWorld(terrain(q,flags));
+  if(flags.noExposed)g.noExposed=true;
+  if(flags.noJointRefusal)g.noJointRefusal=true;
+  if(flags.noOpposition)g.noOpposition=true;
+  return g;
 }
 
 const mechanics=s=>s.crates.concat(s.threats,s.mirrors);
@@ -150,7 +154,7 @@ export class Relative{
     if(this.started)return;
     this.started=true;
     if(!unit.slice(1).every((u,i)=>menu.includes(i+1)))return;
-    const g=interpret(s,menu,this.roles,this.memory);
+    const g=interpret(s,menu,this.roles,this.memory,this.options);
     if(!g)return;
     configure(g,g.base,this.connections.relation());
     this.menu=menu;
@@ -237,7 +241,8 @@ export class Relative{
           const many=state.agents.length>1;
           const danger=state.threats.length>1&&g.conditions.length>1;
           const masked=this.marks.filter(t=>t.control.linked.length&&!g.barrier[t.place]);
-          const unknown=many?g.conditions.filter(c=>!c.linked.length||danger||masked.some(t=>t.control===c)).flatMap(c=>c.plates)
+          const covered=this.options.noParallelSource?[]:coveredSources(g,state);
+          const unknown=many?g.conditions.filter(c=>!c.linked.length||danger||masked.some(t=>t.control===c)||covered.some(t=>c.plates.includes(t.p))).flatMap(c=>c.plates)
             .filter(t=>!this.probed.has(t)&&!state.agents.includes(t)&&!mechanics(state).includes(t)):[];
           const limit=many?340000:450000;
           const cost={expanded:0};
@@ -245,10 +250,15 @@ export class Relative{
           const candidate=!this.options.noLayerPrediction&&this.episodes===0&&overlay(this.fragmentEvidence,this.marks,g);
           const retaining=!this.options.noSustain&&!unknown.length&&many&&rules.every(Boolean)&&
             recompose(throughOpenGate,g,state,model,left,menu,seen,cost,!this.options.noRecompose);
-          const chain=retaining||!this.options.noChains&&many&&this.episodes===0&&assigned.every(Boolean)&&
+          const cycling=!this.options.noInterlock&&!retaining&&many&&rules.every(Boolean)&&
+            recompose(cycleBarrier,g,state,model,left,menu,seen,cost,!this.options.noRecompose);
+          const approach=!this.options.noApproach&&many&&!retaining&&!cycling&&assigned.every(Boolean)&&
+            buildApproach(g,state,model,left,menu,seen,cost);
+          const chain=retaining||approach||cycling||!this.options.noChains&&many&&this.episodes===0&&assigned.every(Boolean)&&
             recompose(conjunctions,candidate?.other??g,state,model,left,menu,seen,cost,!this.options.noRecompose);
-          this.planTrace=chain?{...chain.chain,...!retaining&&candidate&&{hypotheses:candidate.inferred,
-            support:candidate.support,contradictions:candidate.contradictions}}:undefined;
+          this.planTrace=chain?{...chain.chain,...!retaining&&!approach&&!cycling&&candidate&&{hypotheses:candidate.inferred,
+            support:candidate.support,contradictions:candidate.contradictions}}:
+            covered.length&&unknown.length?{investigate:covered}:undefined;
           const together=!chain&&!noConjunction&&!unknown.length&&many&&
             consensusProbe(g,state,model,left,menu,seen,this.combined,cost);
           const land=!chain&&!noLanding&&!together&&!unknown.length&&many&&state.mirrors.length&&
@@ -286,7 +296,7 @@ export class Relative{
     const proof={law:'relative',phase,prior:phase==='contrast'&&!!this.foreign.length||!!g.relation.sources||!!lift,weight,
       ...scope&&{area:scope,lift:!!lift},
       ...scope&&{perimeter:{radius:scope,sides:ring.covered,balance:this.beliefs.get(held)??0}},
-      ...g.simultaneous&&{simultaneous:true},
+      ...g.simultaneous&&{simultaneous:true},...g.jointRefusal&&{jointRefusal:g.jointRefusal},
       ...this.relay&&{relay:this.relay},activation:g.relation,
       actor:origin.score,guards:origin.guards,
       roles:g.tones.length,targets:g.sites.length,carriers:state.crates.length,
@@ -329,7 +339,7 @@ export class Relative{
     if(!r&&g.tones.length>1&&move(c.d)&&!this.memory){
       const i=old.agents.indexOf(g.step[c.d][old.agents[old.turn]]);
       if(i>=0){
-        const h=interpret(s,this.menu,this.roles,{link:g.tones[i]});
+        const h=interpret(s,this.menu,this.roles,{link:g.tones[i]},this.options);
         if(h&&h.tones.length===g.tones.length){
           const v=readOccupants(h,n);
           if(v){

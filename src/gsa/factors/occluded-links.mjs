@@ -1,3 +1,4 @@
+import {closed} from './processes.mjs';
 // A fragment from a second layer in an occupied cell suggests a
 // receiver. The free arm and the arm matching the colour of an input
 // are read in the local coordinates of the movable object.
@@ -55,4 +56,22 @@ export function overlay(memory,marks,g){
  });
  return {other,support:memory.support,contradictions:memory.contradictions,
    inferred:active.map(({place,dir,control})=>({place,dir,control:control.plates.slice()}))};
+}
+// A row of like contacts can be fed by parallel moving shutters.
+// A missing input surface may be covered by the very object it
+// would deliver. Probe the upstream control; only a vacated surface
+// can confirm the second link.
+export function coveredSources(g,s){
+ const probes=[];
+ for(const control of g.conditions)for(const gate of control.linked){
+   if(!gate.dir||!gate.reversed||closed(s,gate))continue;
+   const direction=g.step[gate.dir],free=direction[gate.i];
+   for(const group of g.conditions){
+     if(group===control||!group.plates.includes(free)||!group.linked.length)continue;
+     const candidate=s.crates.find(i=>!g.barrier[i]&&group.plates.includes(direction[i]));
+     if(candidate==null)continue;
+     for(const p of control.plates)probes.push({p,source:gate.i,covered:candidate,receiver:direction[candidate]});
+   }
+ }
+ return probes;
 }

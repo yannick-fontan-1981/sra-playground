@@ -63,11 +63,14 @@ export function readOccupants(g,s,prior){
     }
     if(t.flat)continue;
     t.corner=most(t.vertices);
-    if(hazard.includes(t.center)&&all(t.ends,t.ends[0])&&t.center!==t.ends[0])threats.push(i);
+    // A pad can carry the colour of the former occupant in its centre.
+    // Its exposed arms still belong to the control layer.
+    const released=!g.noExposed&&all(t.ends,g.signal)&&g.conditions.some(c=>c.plates.includes(i)&&c.hue===t.center);
+    if(!released&&hazard.includes(t.center)&&all(t.ends,t.ends[0])&&t.center!==t.ends[0])threats.push(i);
     else if(t.center===t.corner&&all(t.ends,g.ink)){
       if(g.water[i]||g.barrier[i]?.submerged)bridges.push(i);
     }else if(all(t.ends,g.ink))crates.push(i);
-    else if(t.center===t.corner&&all(t.ends,t.ends[0])&&t.ends[0]!==t.corner&&t.corner!==g.signal)threats.push(i);
+    else if(!released&&t.center===t.corner&&all(t.ends,t.ends[0])&&t.ends[0]!==t.corner&&t.corner!==g.signal)threats.push(i);
     else if(catalog.length){
       // Distinguish the two faces of the same diagonal even when
       // their order in the scan reverses. Contact colours can cover a face.

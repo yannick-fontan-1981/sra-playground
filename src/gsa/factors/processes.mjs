@@ -126,7 +126,12 @@ function settle(g,before,s,watch){
       // displacing the body that originally closed the circuit.
       if(gate.layered)(s.covered??=[]).push(gate.i);
       const exposed=watch&&s.agents.includes(gate.i);
-      if(!gate.dir||!push(g,before,s,gate.i,gate.dir,true)){
+      // When two consecutive barriers move in opposition under the
+      // same control, the far one can open in the very transaction
+      // displacing the occupant of the near one.
+      const to=gate.dir&&g.barrier[g.step[gate.dir][gate.i]];
+      const together=!g.noOpposition&&to&&to.condition===c&&to.reversed!==gate.reversed&&!closed(s,to);
+      if(!gate.dir||!push(g,together?s:before,s,gate.i,gate.dir,true)){
         if(exposed&&gate.dir)watch.risk='displacement';
         return;
       }
@@ -277,7 +282,18 @@ function signature(s,pairs){
 }
 export function challenge(g,s,n){
   const pairs=images(g,s);
-  if(pairs.length&&identify(s)===identify(n))(g.disproved??=new Set()).add(signature(s,pairs));
+  if(pairs.length&&identify(s)===identify(n)){
+    // Another source can have an obstructed image. If a joint update
+    // predicts exactly this refusal, revise the synchronization model
+    // rather than vetoing a locally valid pair in every future context.
+    if(!g.noJointRefusal&&!g.simultaneous&&s.mirrors.length>1&&
+       !images({...g,simultaneous:true},s).length){
+      g.simultaneous=true;
+      g.jointRefusal={proposed:pairs.length,blocked:true};
+      return;
+    }
+    (g.disproved??=new Set()).add(signature(s,pairs));
+  }
   if(s.agents.length<2)return;
   const moved=images(g,s,true).filter(t=>!occupied(n,t.from)&&
     (occupied(n,t.to)||n.bridges.includes(t.to)&&!s.bridges.includes(t.to)));
