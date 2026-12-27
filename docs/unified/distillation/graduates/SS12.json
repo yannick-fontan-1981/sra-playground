@@ -1,0 +1,100 @@
+{
+  "code": "SS12",
+  "source": "6d1d03952665e1304543daf835d6357551b06df994e1bd175c4ab19decbd98da",
+  "review": "retrospective",
+  "opening": "Deux mobiles partagent la scène avec plusieurs charges, un contour autour d’un mobile, deux destinations et une marque de commande. Des objets de part et d’autre du contour permettent de tester l’étendue d’une influence sans connaître d’avance leur fonction.",
+  "proposal": "Tester si le déplacement du centre entraîne simultanément plusieurs occupants du domaine délimité. Une translation commune pourrait réunir des contacts séparés ou transporter le partenaire. Une première activation sans réponse visible peut aussi signaler une condition incomplète.",
+  "rival": "Une suite de poussées exigerait une chaîne de contacts. Deux interrupteurs indépendants autoriseraient des effets séparés. Une mémoire cumulative conserverait le premier contact après son départ. Une coïncidence exige de satisfaire ensemble les contraintes au même instant.",
+  "world": "Relier l’acteur sélectionné à son domaine d’influence, chaque occupant à ses déplacements admissibles et chaque groupe de contacts à des effets conditionnels. Les fonctions de poids, obstacle, outil de déviation et danger peuvent se cumuler ou changer. Une règle peut s’appliquer correctement alors que son récepteur reste occulté.",
+  "simulation": "Partir des accès nécessaires aux arrivées. Rechercher à rebours les ensembles de contacts qui libèrent ces accès et leurs porteurs possibles. Propager en un geste les mouvements compatibles, les collisions et les changements de terrain. Comparer les positions des acteurs et des objets, les appuis consommés et le maintien de l’ouverture jusqu’au passage.",
+  "test": "Séparer l’occupation d’un contact, celle d’un autre et leur maintien conjoint. Contrôler par un mouvement qui conserve l’un et abandonne l’autre. Rechercher une intervention locale ou collective qui modifie leur simultanéité sans changer le type de porteur. Tester le danger d’un détour avant de le recommander.",
+  "revision": "Des déplacements parallèles sans contact soutiennent le domaine mobile. Les deux contacts du deuxième niveau peuvent être chargés ensemble. Une première intervention incomplète au sixième niveau laisse un récepteur caché qui ne se révèle qu’avec le second contact. Au dernier niveau, l’occupation prédite est juste mais le terrain sous l’acteur surprend encore.",
+  "principle": "Représenter la coïncidence comme une condition sur des relations simultanées. Distinguer l’action coordonnée qui réalise cette condition de la loi qui en dépend. Un tiers, y compris un danger déplacé ou un outil jusque-là destiné à une autre fonction, peut satisfaire une des relations.",
+  "transfer": "Chercher le même schéma dans une synchronisation de ressources, une autorisation multiple ou un alignement de capteurs. Une activation mémorisée après départ et une ouverture par un seul porteur réfutent deux obligations différentes. Vérifier ces alternatives avant de transférer une nécessité.",
+  "limit": "La nécessité individuelle de chaque contact n’a pas été établie pour tous les groupes par un plan factoriel complet. Le moteur écarte une commande à cause d’un contact et l’essai indépendant fait perdre. Un déplacement écarté à cause du terrain produit toutefois un effet inattendu, alors que plusieurs autres sont simplement refusés.",
+  "recovery": "Après une branche perdante, conserver la conjonction dangereuse et comparer le coût d’annuler ou de réinitialiser. Reprendre seulement après vérification du domaine, des porteurs et des surfaces rétablies. Une révélation utile sans blocage justifie de poursuivre depuis le nouvel état.",
+  "coherences": [
+    "C01",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C13",
+    "C16",
+    "C17",
+    "C19",
+    "C21",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27"
+  ],
+  "operators": [
+    "perimeter",
+    "scope",
+    "processes",
+    "disclosures",
+    "travel-space",
+    "relational-motion"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 9,
+      "situation": "Deux charges encadrent une marque. Un autre occupant est plus loin.",
+      "experiment": "Le déplacement du second mobile translate les charges de 121 et 123 vers 122 et 124. Une charge qui masquait 94 laisse aussi un appui en 114.",
+      "implication": "Distinguer l’effet du domaine et la réponse distante d’un mécanisme déclenché dans le même geste."
+    },
+    {
+      "level": 2,
+      "step": 11,
+      "situation": "Deux charges sont alignées avec deux contacts séparés.",
+      "experiment": "Le centre avance de 166 à 167. Les charges passent ensemble de 124 et 204 à 125 et 205 et l’autre acteur avance aussi.",
+      "implication": "Un mouvement collectif peut satisfaire plusieurs préconditions conjointes sans produire une file de poussées."
+    },
+    {
+      "level": 3,
+      "step": 12,
+      "situation": "Une charge et un réflecteur sont voisins du contact.",
+      "experiment": "Le premier mobile déplace la charge en 109 et repousse le réflecteur en 110. Le partenaire et l’appui en 289 restent alors à leur place.",
+      "implication": "La loi locale peut modifier en un geste l’état d’une commande et la géométrie de la prochaine réflexion."
+    },
+    {
+      "level": 4,
+      "step": 20,
+      "situation": "Un détour proche de deux dangers peut mener à une fin de partie.",
+      "experiment": "Le mouvement à gauche est viable. Rejouer vers le haut depuis la même image fait perdre. La suite utilise deux menaces et une charge pour assurer trois contacts.",
+      "implication": "Tester le danger réel d’une commande sans déplacement prévu. Un occupant dangereux peut également servir de porteur."
+    },
+    {
+      "level": 5,
+      "step": 8,
+      "situation": "Le contact 103 est chargé et le trajet direct reste indirect.",
+      "experiment": "Une réflexion du second mobile l’envoie de 83 à 209 sans dégager la charge en 103.",
+      "implication": "Maintenir l’ouverture pendant tout le franchissement, y compris lors d’un déplacement non local."
+    },
+    {
+      "level": 6,
+      "step": 28,
+      "situation": "Deux commandes paraissent privées de récepteurs. Une première intervention a révélé 146.",
+      "experiment": "Le partenaire reste en 109. L’arrivée en 108 libère la charge dissimulant 193 et construit un appui en 213. Une collision des deux dangers les fait ensuite disparaître.",
+      "implication": "Une seconde cause peut rester invisible après une investigation partielle. Simuler aussi les interactions entre occupants indirects."
+    },
+    {
+      "level": 7,
+      "step": 52,
+      "situation": "Une seule pièce réfléchissante est proche de la commande commune à trois accès.",
+      "experiment": "En poussant le réflecteur de 255 à 256, le mobile le laisse sur la commande des accès 136, 156 et 176. La fonction de réflexion n’est pas utilisée dans cette solution.",
+      "implication": "Choisir les rôles par l’effet nécessaire. Une propriété saillante n’impose pas son emploi."
+    },
+    {
+      "level": 8,
+      "step": 17,
+      "situation": "Le mobile masque une partie du sol pendant qu’il pousse une charge.",
+      "experiment": "La poussée attendue en 188 révèle le sol de 186. La suite charge 210 puis une réflexion atteint 255 après repositionnement d’un autre réflecteur.",
+      "implication": "Une bonne prévision des occupants peut coexister avec une erreur sur la structure du terrain. Réévaluer la composition à chaque dévoilement."
+    }
+  ]
+}

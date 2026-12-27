@@ -1,0 +1,100 @@
+{
+  "code": "SS11",
+  "source": "2cd6ac4db84990505d08ea59003005ba01cde116be4eb99a0977953a751dacb3",
+  "review": "retrospective",
+  "opening": "Deux marques distinctes, deux emplacements d’arrivée, une charge et un contact. L’une des marques est alignée avec la charge, à plusieurs cases. Un passage au milieu dépend peut-être du contact. La simple proximité de l’autre acteur explique mal cet alignement.",
+  "proposal": "Éprouver séparément la mobilité de chaque acteur. Si une commande échange à distance les positions d’un mobile et d’un occupant, l’origine du mobile devient une destination possible pour la charge. Chercher une position de tir qui permette au mobile de céder un contact sans le libérer.",
+  "rival": "Une poussée nécessiterait un contact et repousserait la charge vers l’avant. Une traction déplacerait le mobile d’un pas. Une permutation impose deux déplacements opposés, la conservation des deux occupants et une ligne d’action admissible.",
+  "world": "Distinguer l’acteur sélectionné, l’effet qu’il transmet, le rôle actuel d’un objet et les propriétés du support. Un objet peut remplir successivement les fonctions de lest, relais, risque ou matériau de passage. Le franchissement entre deux régions dépend des appuis actuels, des contacts simultanés et des ressources qu’il restera possible de déplacer.",
+  "simulation": "Raisonner à rebours depuis les deux arrivées. Pour chaque coupure, chercher un support ou une ouverture. Pour maintenir une ouverture, envisager le remplacement de l’occupant du contact par un tiers en un geste. Pour chaque échange, vérifier le premier occupant atteint, les deux positions finales et les effets secondaires avant le prochain geste. Inclure le déplacement ultérieur de l’autre acteur.",
+  "test": "Commander un pas vers une charge éloignée. Comparer les deux positions, puis recommencer depuis un contact qu’il faudrait maintenir. À charge et obstacle comparables, changer l’acteur ou la direction. Un état qui libère une porte avant le passage réfute la succession candidate même si les positions finales semblaient bonnes.",
+  "revision": "Le premier déplacement à distance réfute le pas simple. Un échange maintient ensuite un appui en remplaçant son occupant. Trois surfaces masquées se révèlent plus tard. Au septième niveau, un retour vérifié permet d’éviter une impasse. La répétition du dernier événement reste mal anticipée par la prévision locale recalculée, alors que le plan mémorisé l’avait conservé.",
+  "principle": "Une contrainte porte parfois sur la continuité d’une relation, indépendamment de l’identité du porteur. Chercher ce qui peut prendre le relais avant d’évaluer le coût d’un détour ou d’immobiliser un acteur utile.",
+  "transfer": "Appliquer le même raisonnement au remplacement d’une alimentation ou au relais entre deux moyens de maintien. Vérifier si la contrainte exige la présence continue, un type de porteur ou la même identité. Une poignée réservée à un acteur constitue un contre-exemple.",
+  "limit": "Le raisonnement est testé ici sur des géométries discrètes et des échanges alignés. Une commande à distance ne garantit ni le traitement des objets intermédiaires ni la conservation d’un contact pendant les phases invisibles. Aucun nouveau transfert de cette leçon n’est déduit de sa formulation.",
+  "recovery": "Si une conversion irréversible supprime le dernier relais viable, comparer une annulation au coût de reconstruction depuis le départ. Conserver l’hypothèse testée, vérifier l’identité des positions restaurées et replacer la ressource avant de répéter le déclenchement.",
+  "coherences": [
+    "C01",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C10",
+    "C13",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C21",
+    "C23",
+    "C26",
+    "C27"
+  ],
+  "operators": [
+    "contact-evidence",
+    "processes",
+    "disclosures",
+    "relay",
+    "travel-space",
+    "relational-motion"
+  ],
+  "oracle": null,
+  "levels": [
+    {
+      "level": 1,
+      "step": 2,
+      "situation": "La charge est distante et alignée avec le second acteur.",
+      "experiment": "À gauche, l’acteur passe de 249 à 246 et la charge fait le trajet inverse. Plus tard, le même échange laisse la charge sur 129 tandis que l’autre acteur occupe déjà 285.",
+      "implication": "Le déplacement peut simultanément libérer un acteur et maintenir son ancienne fonction."
+    },
+    {
+      "level": 2,
+      "step": 6,
+      "situation": "Les charges sont groupées en plusieurs files devant une coupure.",
+      "experiment": "La poussée de la file transforme sa tête en appui sur 171. Deux autres appuis suivent. Un échange conserve ensuite un occupant sur 203.",
+      "implication": "Calculer séparément le nombre de supports à construire et la réserve nécessaire pour maintenir l’ouverture."
+    },
+    {
+      "level": 3,
+      "step": 8,
+      "situation": "Deux contacts sont distants et un occupant mobile présente un danger.",
+      "experiment": "Depuis 245, le second acteur échange sa position avec la menace en 145. La charge pourra ensuite assurer l’autre contact.",
+      "implication": "L’effet recherché désigne une fonction. Inclure les porteurs risqués dans la simulation en vérifiant qu’ils restent en place."
+    },
+    {
+      "level": 4,
+      "step": 2,
+      "situation": "La commande paraît ne desservir aucun mécanisme visible.",
+      "experiment": "L’arrivée sur 203 révèle un récepteur sous la charge en 187 et fait apparaître un support en 186. La suite exploite plusieurs réflexions.",
+      "implication": "Une charge peut masquer le mécanisme qui la déplace. Réviser le graphe des causes au lieu d’attribuer tout changement au geste de proximité."
+    },
+    {
+      "level": 5,
+      "step": 8,
+      "situation": "Une réflexion agit alors qu’un autre contact se charge.",
+      "experiment": "La charge revient en 229 et une autre passe en 89 au lieu de rester en 90. Trois gestes plus tard, son nouveau déplacement en 88 contredit encore la prévision.",
+      "implication": "La découverte d’un récepteur n’établit pas toute la chaîne de dépendances. Replanifier à partir de la configuration mesurée."
+    },
+    {
+      "level": 6,
+      "step": 8,
+      "situation": "Plusieurs objets sont sensibles à une même commande.",
+      "experiment": "Deux charges aboutissent en 95 et 103. Il faudra quitter cet état et, bien plus tard, rétablir l’appui en 103 depuis 292.",
+      "implication": "Une précondition intermittente peut être satisfaite à nouveau. Ne la figer que pendant les actions qui en dépendent."
+    },
+    {
+      "level": 7,
+      "step": 19,
+      "situation": "Un nouvel appui en 268 consomme la charge qui masquait 269.",
+      "experiment": "Après remise à zéro, une autre suite construit d’abord le passage en 290. Le second acteur revient ensuite sur 332 et le passage en 268 réapparaît.",
+      "implication": "L’ordre des conversions peut préserver la solution. Distinguer l’effet reproduit de sa prévision locale encore défaillante."
+    },
+    {
+      "level": 8,
+      "step": 90,
+      "situation": "Deux passages existent déjà et un acteur est arrivé en 191.",
+      "experiment": "La poussée de 351 vers 350 achève un troisième appui en laissant le second acteur en place.",
+      "implication": "Le coût d’accès au dernier objectif dépend encore des ressources et de leur position après le premier succès."
+    }
+  ]
+}

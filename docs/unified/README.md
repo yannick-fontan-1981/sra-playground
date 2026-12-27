@@ -6620,3 +6620,31 @@ Le pilote court termine les six niveaux en 16 gestes. Trois des six crédits son
 Une expérience hors partie propose alors une configuration à la fois, en privilégiant les signaux les moins déterminés. Après 24 lectures choisies sur les six niveaux, le modèle prévoit les 1 284 signaux des 170 autres configurations. À nombre de lectures identique par niveau, le choix par ordre de distance couvre entièrement 55 des 152 configurations communes inédites, le choix actif 152. Sur 32 ordres pseudo-aléatoires, les comparaisons appariées donnent 2 862 contre 4 802 lectures complètes sur 4 802, avec recouvrement des cas entre répétitions. Le coût en commandes de navigation n’est pas apparié. Ces lectures viennent de la table d’expériences, sans accès du pilote en jeu à la table ou aux essais. Leur contenu ne passe pas au niveau suivant. L’avantage porte sur la couverture prédictive de cet espace binaire fini.
 
 Reproduire avec [graduate-toggles](../../scripts/unified/graduate-toggles.mjs) puis [graduate-network](../../scripts/unified/graduate-network.mjs). Les [tests de séparation](../../tests/unified/graduate-network.test.mjs) contrôlent la connexité, les crédits, les adresses sondées et l’exclusion des données consultées dans chaque paire.
+
+### U156b–e et g. Quels éléments du modèle sont nécessaires sur les deux nouvelles réussites ?
+
+Les [parties natives](evidence/U156b-results.json.gz) partent de la première image sur la révision ac8096697. Quatre banques indépendantes utilisent les mêmes budgets. Les [retraits](evidence/U156c-results.json.gz) portent chacun sur un seul mécanisme du moteur commun.
+
+| Configuration | SS11 niveaux et gestes | SS12 niveaux et gestes |
+|---|---|---|
+| Apprentissage local | 0 / 240 | 8 / 437 |
+| Banque antérieure | 0 / 240 | 0 / 80 |
+| Nouvelles inférences seules | 8 / 397 | 8 / 450 |
+| Ensemble | 8 / 397 | 8 / 450 |
+| Sans recherche régionale | 7 / 551 | 0 / 80 |
+| Sans essai conjoint | 8 / 397 | 5 / 338 |
+| Sans relais | 6 / 476 | 8 / 450 |
+| Sans régression depuis une arrivée | 8 / 389 | 7 / 460 |
+| Sans prise en compte de la case libérée | 8 / 397 | 7 / 460 |
+
+Sur SS11, les inférences apportent huit niveaux par rapport aux deux témoins sans elles. Sur SS12, la mémoire antérieure seule nuit à la solution déjà accessible localement. L’interaction de +8 niveaux correspond à la compensation de cette perte. La combinaison coûte 13 gestes supplémentaires par rapport au témoin local. Aucun univers n’est ajouté au groupe des 50 professeurs.
+
+[SS11](distillation/graduates/SS11.json) et [SS12](distillation/graduates/SS12.json) complètent le [registre](distillation/graduate-register.json) de 31 réussites externes cumulées, 210 niveaux, 6 645 décisions et 14 324 essais alternatifs. Ces [deux dossiers](evidence/U156b-graduates.json.gz) ne disposent pas de texte oracle. La proposition de SS11 porte sur la continuité d’une fonction pendant le remplacement du porteur. Celle de SS12 sépare l’action collective d’une condition simultanée. Sur les plans exécutés, 390 des 394 projections de SS11 et 446 des 449 projections de SS12 concordent. Les deux séries annoncent les 16 crédits. L’échec d’une prévision de support est suivi d’un retour vérifié sur SS11.
+
+Le [contrôle sur préfixes fixés](../../scripts/unified/graduate-projection.mjs) recalcule les transitions avant d’apprendre des observations factuelles. Les [sept premières trajectoires](evidence/U156d-projection.json.gz) et les [deux nouvelles](evidence/U156e-projection.json.gz) réunissent 3 830 décisions. Sur 3 829 gestes ordinaires, 3 718 transitions et 72 crédits concordent, 37 écarts subsistent et deux cas sans transition simulée laissent les positions inchangées. Trois écarts concernent une prévision locale recalculée qui diffère du plan conservé. Sur 7 855 alternatives indépendantes, on obtient 5 155 transitions expliquées, 2 659 observations stationnaires sans transition prévue, neuf écarts et 32 défaites.
+
+Après inspection des erreurs, l’instrumentation du [simulateur](../../src/gsa/factors/processes.mjs) distingue les motifs de refus. Les 32 défaites comprennent 30 contacts dangereux, un atterrissage sans support et une expulsion bloquée. Une menace de chute lors d’un déplacement collectif s’accompagne de 93 refus sans mouvement et d’un écart. Un atterrissage écarté est également contredit sur le chemin factuel. Ces explications sont rétrospectives. Un veto du planificateur ne vaut pas prédiction de défaite. Les [tests](../../tests/unified/graduate-projection.test.mjs) distinguent les résultats.
+
+La [contre-épreuve sur SS08](evidence/U156g-results.json.gz) impose de suspendre la promotion de cette configuration. Le pilote complet a perdu les quatre derniers niveaux. Retirer soit la recherche régionale, soit la préparation d’un atterrissage restaure la réussite. Le retrait du relais, de la détection d’une surface libérée ou de l’essai conjoint ne répare rien. Une préparation partielle avait précédé la recherche d’un trajet complet. Prochain contrôle sur la comparaison des deux propositions et sur les prévisions contradictoires d’un même déplacement.
+
+Sur les [dix transformations par jeu](evidence/U156f-transforms.json.gz), SS12 termine les dix. SS11 termine le changement de palette, le décalage et le retournement vertical. Les sept autres vues s’arrêtent à 7/8. Total de 13 parties terminées sur 20, 153 niveaux sur 160, 9 264 gestes rejoués. Une même réussite native n’implique donc pas la même invariance sous changement de repère.

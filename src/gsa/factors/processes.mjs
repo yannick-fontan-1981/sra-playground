@@ -99,7 +99,7 @@ function push(g,before,s,p,d,force=false,depth=0){
   if(occupied(s,t)&&!push(g,before,s,t,d,force,depth+1))return false;
   return place(g,s,k,s[k].indexOf(p),t);
 }
-function settle(g,before,s){
+function settle(g,before,s,watch){
   // A restored barrier can displace a body. A speculative direction
   // comes from the open side of the marking and can be disproved.
   const events=g.conditions.filter(c=>c.linked.length&&holds(before,c)!==holds(s,c));
@@ -114,7 +114,10 @@ function settle(g,before,s){
       if(gate.submerged){
         if(s.bridges.includes(gate.i))continue;
         const k=groups.find(x=>s[x].includes(gate.i));
-        if(k==='agents'||k==='mirrors')return;
+        if(k==='agents'||k==='mirrors'){
+          if(watch&&k==='agents')watch.risk='submerged';
+          return;
+        }
         s[k].splice(s[k].indexOf(gate.i),1);
         if(k==='crates')s.bridges.push(gate.i);
         continue;
@@ -122,7 +125,11 @@ function settle(g,before,s){
       // A shutter over an input can maintain its own contact after
       // displacing the body that originally closed the circuit.
       if(gate.layered)(s.covered??=[]).push(gate.i);
-      if(!gate.dir||!push(g,before,s,gate.i,gate.dir,true))return;
+      const exposed=watch&&s.agents.includes(gate.i);
+      if(!gate.dir||!push(g,before,s,gate.i,gate.dir,true)){
+        if(exposed&&gate.dir)watch.risk='displacement';
+        return;
+      }
       for(const v of g.conditions)if(!seen.has(v)&&v.linked.length&&holds(before,v)!==holds(s,v)){
         events.push(v);seen.add(v);
       }
@@ -130,7 +137,10 @@ function settle(g,before,s){
   }
   // Safety must hold also in the intermediate state. The order of a
   // collision, an adjacent contact and a potential award is uncertain.
-  if(s.threats.length&&s.agents.some(p=>g.step.some(a=>s.threats.includes(a[p]))))return;
+  if(s.threats.length&&s.agents.some(p=>g.step.some(a=>s.threats.includes(a[p])))){
+    if(watch)watch.risk='contact';
+    return;
+  }
   if(s.threats.length>=2){
     const contacts=s.threats.filter(p=>g.step.slice(1).some(v=>s.threats.includes(v[p])));
     if(contacts.length)s.threats=s.threats.filter(i=>!contacts.includes(i));
@@ -191,7 +201,7 @@ function shift(g,s,d,op){
 // A pole can advertise its reach by a moving contour. Lift the
 // observed unit translation to each position in the indicated area.
 // The leading objects resolve first so an occupied site may clear.
-function spread(g,s,d,radius,diamond){
+function spread(g,s,d,radius,diamond,watch){
   const u=s.agents[s.turn],x=u%g.w,y=(u/g.w)|0;
   if(g.wall[g.step[d][u]])return;
   const [a,b]=g.axis[d],queue=[];
@@ -208,7 +218,10 @@ function spread(g,s,d,radius,diamond){
   for(const {k,i} of queue.sort((a,b)=>b.r-a.r)){
     const t=g.step[d][i];
     if(blocked(g,s,t)||occupied(next,t))continue;
-    if(k==='agents'&&pit(g,next,t))return;
+    if(k==='agents'&&pit(g,next,t)){
+      if(watch)watch.risk='drop';
+      return;
+    }
     if(k==='bridges'){
       if(!pit(g,next,t)||occupied(next,i))continue;
       next.bridges[next.bridges.indexOf(i)]=t;
@@ -268,7 +281,7 @@ export function challenge(g,s,n){
     (occupied(n,t.to)||n.bridges.includes(t.to)&&!s.bridges.includes(t.to)));
   if(moved.some(p=>moved.some(q=>p.i===q.i&&p.radius<q.radius)))g.simultaneous=true;
 }
-function exchange(g,s){
+function exchange(g,s,watch){
   let changed=false;
   const z=copy(s);
   const proposals=images(g,s);
@@ -286,7 +299,10 @@ function exchange(g,s){
       const b=groups.find(k=>s[k].includes(to));
       z[b][z[b].indexOf(to)]=from;
     }
-    if(k==='agents'&&s.agents.length>1&&pit(g,s,to))return;
+    if(k==='agents'&&s.agents.length>1&&pit(g,s,to)){
+      if(watch)watch.risk='landing';
+      return;
+    }
     if(place(g,z,k,j,to)){
       assigned.add(from);assigned.add(to);changed=true;
     }
@@ -294,7 +310,9 @@ function exchange(g,s){
   if(changed)return z;
 }
 
-export function transition(g,s,d,rules){
+// An excluded edge can mean either an unavailable move or a safety
+// veto. Preserve the distinction for an inquiring observer.
+export function transition(g,s,d,rules,watch){
   if(d<0){
     const k=-d-1;
     if(s.turn===k||k>=s.agents.length)return;
@@ -302,7 +320,7 @@ export function transition(g,s,d,rules){
   }
   const op=rules[s.turn];
   if(!op||d>5)return;
-  const next=d===5?exchange(g,s):op.area?spread(g,s,d,op.area,op.diamond):shift(g,s,d,op);
+  const next=d===5?exchange(g,s,watch):op.area?spread(g,s,d,op.area,op.diamond,watch):shift(g,s,d,op);
   if(!next)return;
-  return settle(g,s,next);
+  return settle(g,s,next,watch);
 }
