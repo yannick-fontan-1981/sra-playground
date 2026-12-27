@@ -60,6 +60,7 @@ export function configuration(policy){
     throw Error('Unknown experiment');
   return {controls:checkpoint.controls&&!cut.includes('controls'),
     noGridFrames:cut.includes('gridframes'),
+    frameCut:(cut.includes('primaryframes')?1:0)+(cut.includes('secondaryframes')?2:0),
     noRegional:cut.includes('regional'),noConjunction:cut.includes('coincident'),noBridgeRelay:cut.includes('relay'),
     noLanding:cut.includes('landing'),noVacated:cut.includes('vacated'),
     noDirectContest:cut.includes('directcontest'),noOriented:cut.includes('oriented'),
@@ -316,7 +317,8 @@ export class Reasoner{
   modelReceipt(){return this.last}
   view(rows){
     const scene=scan(rows);
-    scene.gridAudit=this.stats.gridAudit??={withhold:!!this.options.noGridFrames,queried:0,positive:0,returned:0};
+    scene.gridAudit=this.stats.gridAudit??={withhold:!!this.options.noGridFrames,queried:0,positive:0,returned:0,
+      ...this.options.frameCut&&{cut:this.options.frameCut,regions:{}}};
     return readings(scene,this.models);
   }
   decide(b){

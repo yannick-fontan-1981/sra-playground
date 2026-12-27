@@ -30,6 +30,47 @@ function measure(members,dx,dy){
   const weight=members.length*a*b*(.6+regularity);
   return {members,start,step:[dx,dy],size:[a,b],place,weight,regularity};
 }
+// For a region-specific withdrawal, join frames whose full windows
+// intersect. The largest connected window is defined by geometry only.
+// A dense palette can itself be the largest window. The labels do not
+// assert which region is the board, the command panel or a legend.
+export function frameRegions(frames){
+  const bounds=members=>[Math.min(...members.map(t=>t.x)),Math.min(...members.map(t=>t.y)),
+    Math.max(...members.map(t=>t.r)),Math.max(...members.map(t=>t.s))];
+  const boundsOf=frames=>bounds(frames.flatMap(t=>t.members));
+  const area=([x,y,r,b])=>(1+r-x)*(1+b-y);
+  const overlaps=([x,y,r,b],[a,c,d,e])=>a<=r&&x<=d&&y<=e&&c<=b;
+  const left=new Map(frames.map(t=>[t,bounds(t.members)]));
+  const regions=[];
+  while(left.size){
+    const seed=left.keys().next().value;
+    const group=[seed];
+    for(const t of group){
+      const box=left.get(t);
+      left.delete(t);
+      for(const [other,b]of left)if(overlaps(box,b)&&!group.includes(other))group.push(other);
+    }
+    const box=boundsOf(group);
+    regions.push({box,members:group,area:area(box)});
+  }
+  regions.sort((a,b)=>b.area-a.area);
+  return regions;
+}
+function withholdRegion(list,audit){
+  const regions=frameRegions(list);
+  if(!regions.length)return list;
+  const main=new Set();
+  for(const r of regions){
+    // Do not break a tie between equally large fields by screen order.
+    const large=r.area===regions[0].area;
+    if(large)for(const t of r.members)main.add(t);
+    const k=(large?'primary/':'secondary/')+r.box.join(',');
+    const counts=audit.regions[k]??={scenes:0,frames:0};
+    counts.scenes++;
+    counts.frames+=r.members.length;
+  }
+  return list.filter(t=>!(audit.cut&(main.has(t)?1:2)));
+}
 export function frames(scene){
   if(scene.frames)return scene.frames;
   const found=[];
@@ -60,7 +101,8 @@ export function frames(scene){
     audit.queried++;
     if(scene.frames.length)audit.positive++;
     if(audit.withhold)scene.frames=[];
-    else if(scene.frames.length)audit.returned++;
+    else if(audit.cut)scene.frames=withholdRegion(scene.frames,audit);
+    if(scene.frames.length)audit.returned++;
   }
   return scene.frames;
 }
