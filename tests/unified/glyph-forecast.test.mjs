@@ -58,3 +58,19 @@ test('stable observations suffice to predict both actions at every held-out deci
   assert.equal(results.heldOut.distinguishedByStock,2);
   assert(chart(results,data).includes('<svg'));
 });
+
+import {evaluate as compareGlyphs} from '../../scripts/unified/glyph-ablation.mjs';
+test('two independent bindings can each preserve a trajectory in the absence of the other',()=>{
+  const a=compareGlyphs(read(evidence+'U179g-results.json.gz'),data,results);
+  assert.equal(digest(a),digest(read(evidence+'U179g-comparisons.json')));
+  assert.equal(a.steps,866);
+  assert.deepEqual(a.tests.map(t=>t.levels.values),[[4,6,6,6],[0,6,6,6]]);
+  const stable=a.rows.filter(t=>t.policy.endsWith('withoutglyphfilm')).find(t=>t.readings.length);
+  assert.equal(stable.readings.length,23);
+  assert.equal(stable.isolated,0);
+  assert(stable.readings.every(t=>t.checked));
+  assert.equal(stable.matches,17);
+  const command=a.rows.find(t=>t.policy.endsWith('withoutprefixmemory')&&t.responses.length);
+  assert(command.equal);
+  assert.equal(command.responses.length,42);
+});

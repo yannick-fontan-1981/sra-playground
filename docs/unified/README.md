@@ -7515,3 +7515,24 @@ Les 44 effets comprennent 25 progressions ou validations et 19 retours à l’or
 **Portée.** La séparation des rôles et la composition d’occurrences ont une valeur mesurée. Le découpage interne est exécutable et ses prévisions sont testées sur des formes recomposées. REGN ne départage pas sa contribution propre de celle de la mémorisation de la forme entière avec rôles variables. Aucune de ces 44 observations ne démontre un gain de jeu inédit. La découverte des jauges et de deux séries encadrées dépend encore d’une hypothèse géométrique du [lecteur de quantités](../../src/gsa/factors/meters.mjs).
 
 **Reproduction.** Partir du commit du moteur `602b82983` pour les essais du pilote, avec les justificatifs ajoutés dans ce lot pour les analyses. Lancer `node scripts/unified/glyph-forks.mjs --replay REGN`, `node scripts/unified/glyph-forecast.mjs --check REGN` puis `node scripts/unified/glyph-chart.mjs --check`. Le [test de prévision](../../tests/unified/glyph-forecast.test.mjs) refait l’ajustement sans donner les films au lecteur.
+
+## U179g · Deux usages du signe et contrôles d’autonomie
+
+Le pilote `counted-factoredlexicon` du commit `602b82983` entre au premier écran. Les [dix configurations](evidence/U179g-results.json.gz) rejouent vingt parties et 866 gestes dans le même exécutable. Aucun plan de professeur, texte d’oracle, geste de SIC ni décision de Codex ne sont reçus pendant ces essais. L’expérience inter-univers autorisée est celle du pilote commun. Les cinq associations de REGN et les commandes de SEQN repartent à vide dans chaque univers. Les retraits portent sur l’organe indiqué. Le retrait des images intermédiaires dans le lecteur de jauges ne les supprime pas des autres organes.
+
+| Configuration | REGN | Gestes | Prévisions des jauges | SEQN | Gestes |
+|---|---:|---:|---:|---:|---:|
+| U177b, lecture antérieure | 6/6 | 27 | 24 | 6/6 | 47 |
+| U179a, deux sources d’observation | 6/6 | 27 | 24 | 6/6 | 47 |
+| Images stables pour les jauges | 6/6 | 27 | 23 | 6/6 | 47 |
+| Images stables, ancien lecteur | 4/6 | 109 | 0 | 6/6 | 47 |
+| Images stables, forme liée aux jauges concrètes | 6/6 | 38 | 13 | 6/6 | 47 |
+| Images stables, forme entière à arguments variables | 6/6 | 27 | 23 | 6/6 | 47 |
+| Nouvelle association seule pour la commande d’un préfixe | 6/6 | 27 | 24 | 6/6 | 47 |
+| Sans mémoire directe ni nouvelle association pour les préfixes | 6/6 | 27 | 24 | 0/6 | 80 |
+
+Les deux autres configurations retirent respectivement les décompositions fines et tout le nouvel apprentissage, avec les animations et la mémoire directe disponibles. Chacune reproduit les deux parcours initiaux. Les [témoins d’utilisation](evidence/U179g-comparisons.json) relient les prévisions à l’observation antérieure, au geste et à l’observation suivante. Le lecteur complet exploite 21 différences entre images stables et 253 activations isolées. Sur images stables, 17 prévisions sont contrôlables immédiatement et les six fins de niveau sont vérifiées a posteriori dans les films. Toutes les 23 correspondent aux hauteurs mesurées. La nouvelle association de SEQN intervient dans 42 gestes sur 47 même après retrait de la mémoire directe des préfixes.
+
+**Attribution.** Les images intermédiaires et l’apprentissage depuis les images stables peuvent chacun compenser le retrait de l’autre pour REGN. L’interaction sur les niveaux est de −2, sans régression du système conjoint. Pour SEQN, les deux formes de rappel donnent −6 selon le même calcul. Ces interactions correspondent à une redondance utile. Les deux jeux étaient déjà gagnés. Les deux univers partagent la méthode d’induction. La signification de chaque signe est apprise localement.
+
+La [vérification](../../scripts/unified/glyph-ablation.mjs) se lance par `node scripts/unified/glyph-ablation.mjs --check`. Les configurations, les coûts processeur et les empreintes du rejeu sont archivés. Le prochain test de généralité concerne les signes dont une partie est cachée ou les signes recomposés hors de l’alphabet appris.
