@@ -7275,3 +7275,26 @@ Les neuf interactions positives concernent deux victoires. Les gains se recouvre
 Sur les [1 412 prolongements](evidence/U173e-continuations.json.gz), le modèle expérimental a prévu les deux réponses pour 611 des 620 suites de GRAV et les 792 suites de AS66, dont les 31 passages de niveau, sans faux passage. Une réponse exacte signifie un accord des matériaux des cellules ou du crédit terminal. Les 72 prolongements des 18 premières collisions s’accordent avec une reprise à la disposition initiale, de même que les 56 collisions prévues au deuxième geste. Le banc a payé 6 334 commandes, dont 2 762 annulations et 643 gestes de reconstruction de préfixes. Vérification par `node scripts/unified/field-continuations.mjs --check`.
 
 Les neuf erreurs concernent le premier problème de GRAV. Après la première montée, trois choix de deuxième geste puis trois choix infructueux de troisième geste redonnent la surface initiale. La jauge de trois unités baisse dès la première commande. Aucun des six changements isolés de loi ne corrige ces neuf prévisions. L’explication à étudier est une échéance observable avec priorité du crédit final, distincte du budget expérimental de l’évaluateur.
+
+### U174r — Une contradiction doit modifier la compréhension
+
+Les [rejeux des 198 essais](evidence/U174-results.json.gz) ont exigé 26 993 gestes publics avec les témoins et les préfixes. Les 159 témoins passent, 104 variantes passent et 94 échouent. Les 23 prévisions contredites disposent chacune de leurs images avant et après intervention, d’une [révision argumentée](distillation/challenge-revisions.json) et d’une expérience à faire pour la départager. Deux de ces erreurs sont des succès inattendus. Le classement des hypothèses conserve les résultats précédents.
+
+| Forme de la modification | Essais | Crédits | Prévisions contredites | Même observation retrouvée avant une suite commune |
+|---|---:|---:|---:|---:|
+| Petite variation de visée | 36 | 34 | 2 | 31 |
+| Prolongation | 47 | 37 | 6 | 22 |
+| Permutation | 45 | 21 | 10 | 16 |
+| Raccourci | 35 | 4 | 1 | 3 |
+| Substitution | 35 | 8 | 4 | 7 |
+
+Sur 348 hypothèses issues de 100 descriptions, 202 avaient déjà les deux issues parmi les variantes U169. Parmi les 146 autres, 123 acquièrent l’issue absente sans dépendre d’une petite variation de pointage. Pour 14, seul ce type de variation apporte l’issue manquante. Pour neuf, toutes les variantes ont encore la même issue. Les deux derniers ensembles concernent 19 jeux. La présence des deux issues pour 339 hypothèses n’implique ni isolation de la cause ni implémentation par le moteur. Les 202 antérieures n’ont pas encore toutes subi ce tri de la visée.
+
+Les 48 variantes gagnantes hors petits décalages qui retrouvent la même observation avant une suite commune se répartissent sur 32 jeux. L’empreinte porte sur l’image, le niveau, la progression, l’état public et les commandes admises. Elle ne démontre pas une identité des états invisibles.
+
+- **LS20** retrouve les vingt dernières commandes après une réentrée par le côté opposé. En revanche, quatre rotations ajoutées épuisent la réserve avant la livraison. À la commande 46 du troisième parcours, quatre pixels distinguent encore le nouvel écran de l’ouverture. Retenir le besoin de vérifier le budget séparément de l’orientation. Sur LS19, les deux tentatives latérales laissent les pixels inchangés. Un aller-retour exige que le mobile sorte effectivement.
+- **CAVA** réussit une boucle supplémentaire de quatre sauts par les deux entrées, puis retrouve les quatre dernières commandes. **PORT** réussit une desserte de plus par la paire déjà acquise. Conserver un service utile après satisfaction de l’obligation associée.
+- **SB26** accepte la définition avant le second appel ainsi que le rappel avant la définition complète. **COMB** échoue quand les changements de couche sont supprimés malgré la conservation du balayage interne. Ces deux cas renforcent les essais intergroupes sur la récursion, sans identifier les deux mécanismes.
+- **VC33** rejoint la même séquence de 21 images d’échec après une adresse décalée ou une activation prématurée. Tester la précondition et le pointage séparément. **TICT** termine après trois poses au lieu de quatre et **GORI** après cinq gestes au lieu de quatorze. Une menace possible ne suffit pas à prédire la réplique, et le réglage du témoin n’est pas nécessairement unique.
+
+Recalculer par `node scripts/unified/review-results.mjs --check`. Pour reproduire les essais, définir `ORACLE_LAB_PRIVATE` vers un répertoire de traces avant le rejeu des variantes. Exécuter `--capture` puis `--write` avec les mêmes arguments, dans l’ordre le répertoire des résultats par jeu, celui des préfixes et celui des images des contradictions. Les dossiers restent extérieurs à la politique autonome.

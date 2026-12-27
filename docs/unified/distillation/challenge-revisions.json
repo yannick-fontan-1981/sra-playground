@@ -1,0 +1,117 @@
+{
+  "CASC/1": {
+    "observation": "Le détour permuté utilise autant de mouvements. La première différence est localisée au mobile et les images avant déclenchement divergent encore sur une large zone.",
+    "revision": "Le déplacement total ne caractérise pas le service d’un relais. Les interactions utiles doivent garder leur ordre de franchissement.",
+    "test": "À déplacement identique, échanger un pas de chaque côté du premier contact et vérifier les supports restants avant l’impulsion."
+  },
+  "CD82/1": {
+    "observation": "Après décalage de la sélection de couleur, les deux images sont encore identiques aux gestes 14 et 15. Le remplacement du dernier clic par le bouton échoue.",
+    "revision": "Distinguer une application à l’adresse de l’outil et une application à une adresse explicitement pointée. La correspondance du nuancier reste plausible.",
+    "test": "À la même pose, essayer le clic sur une autre partie de la même empreinte, puis le bouton. Comparer les cellules modifiées."
+  },
+  "CD82/5": {
+    "observation": "L’ordre révisé diverge dès le quatrième geste. Le cinquième ne change plus un seul pixel, contrairement à celui du parcours réussi.",
+    "revision": "Retirer la commutativité inconditionnelle des deux commandes. Une limite de position ou une orientation liée au chemin reste possible.",
+    "test": "Tester le pas qui ne produit rien avant puis après le déplacement horizontal et vérifier le centre et l’orientation de l’outil."
+  },
+  "G50T/2": {
+    "observation": "Le déplacement supplémentaire au geste 10 change plusieurs régions. Le plan prolongé exécute ses 53 commandes sans crédit.",
+    "revision": "Le maintien final seul ne prédit pas l’heure du service. Un détour peut aussi changer le trajet des enregistrements déjà en cours.",
+    "test": "Distinguer le premier instant où la plaque est occupée et la dernière occasion pour le tiers de l’utiliser, avec deux retards différents."
+  },
+  "GORI/2": {
+    "observation": "Un réglage suivi d’une correction et d’un seul tir gagne en cinq commandes, alors que la valeur supposée trop faible devait manquer.",
+    "revision": "Le réglage terminal du témoin ne démontre ni l’unicité ni le seuil de la zone d’atteinte. Recalculer le paramètre après toute reprise.",
+    "test": "Essayer les deux voisins depuis le départ, sans tentative intermédiaire, et relever la première surface rencontrée à visée constante."
+  },
+  "LF52/5": {
+    "observation": "Inverser deux paires de clics change le résultat dès le geste 3. Les 90 actions demeurent disponibles mais le dernier état diffère encore largement.",
+    "revision": "L’interchangeabilité de deux supports dépend de l’occupation des positions de départ et des réceptions, puis du statut de l’intermédiaire.",
+    "test": "Mesurer après le premier saut les trois rôles de la seconde opération avant de la réutiliser."
+  },
+  "LF52/6": {
+    "observation": "Les deux ordres de dégagement produisent des images différentes dès la première sélection. L’écart est encore visible à proximité de la dernière réception.",
+    "revision": "Comparer les dépendances locales de libération avant d’échanger deux usages auxiliaires. Le même nombre de sauts ne garantit pas la même place libre.",
+    "test": "Vérifier séparément l’occupation des deux réceptions après le premier déplacement, avant le dernier saut."
+  },
+  "LS19/1": {
+    "observation": "Les gestes latéraux 14 et 15 laissent tous les pixels inchangés. Aucun départ suivi d’un retour n’est visible.",
+    "revision": "La répétition exige une sortie réelle du mécanisme. Une paire de commandes opposées ne suffit pas à conclure que la station a été réarmée.",
+    "test": "Essayer un voisin dont l’accessibilité a déjà été constatée, puis comparer le changement de marque après retour."
+  },
+  "LS19/2": {
+    "observation": "Aux gestes 12 et 13, les deux commandes latérales ne produisent aucun changement visible non plus. La suite se termine sans crédit.",
+    "revision": "Corriger la condition géométrique de la boucle avant de supposer une dépendance à la forme courante.",
+    "test": "Tester un retour de même durée par un côté distinct dont le premier pas est vérifié sur l’image."
+  },
+  "LS20/2": {
+    "observation": "La bande de réserve change encore au geste 45. Au geste 46, quatre pixels seulement distinguent l’image de celle de départ. Le reste du programme ne rejoint plus la sortie.",
+    "revision": "Le test a rencontré une reprise avant de vérifier la livraison du symbole. Conserver séparément les hypothèses de rotation, de teinte et d’échéance.",
+    "test": "Ajouter une boucle spatiale plus courte après la recharge ou tenter un tour complet avec assez de réserve. Relire la légende avant la reprise et après celle-ci."
+  },
+  "ONDE/2": {
+    "observation": "Après les quatre activations ajoutées, l’image diffère encore de celle qui précédait cette série. Le suffixe ne termine plus le niveau.",
+    "revision": "Une période de quatre n’est pas établie. Conserver conjointement les réglages et la commande active avant de déclarer le cycle refermé.",
+    "test": "Chercher le premier retour des hauteurs puis lire la sélection et la réponse au prochain déplacement."
+  },
+  "R11L/3": {
+    "observation": "La permutation des deux premiers déplacements modifie déjà 126 pixels au premier geste et ne restitue pas le parcours gagnant.",
+    "revision": "La même somme de déplacements en fin de plan ne suffit pas. Les trajectoires des points de suspension et les rencontres intermédiaires comptent.",
+    "test": "Tester un ancrage seul puis la paire en relevant la position de la balise avant tout contact."
+  },
+  "S5I5/3": {
+    "observation": "Deux activations ajoutées ne restituent pas l’image précédant le couple. Des commandes du suffixe deviennent ensuite sans effet visible.",
+    "revision": "Une observation compatible avec un demi-tour ne prouve pas une involution de la commande. Le point d’action ou la liaison des segments peut bouger.",
+    "test": "Retrouver le pivot après chaque impulsion puis comparer plusieurs points du suffixe en ignorant le compteur marginal."
+  },
+  "STCK/4": {
+    "observation": "Le retrait et la restitution apparente du sommet ne ramènent pas le programme dans le même état observable. Les deux exécutions finales ne suffisent plus.",
+    "revision": "Un ajout et un retrait ne sont inverses que si le retrait concerne précisément l’élément ajouté et la même pile active.",
+    "test": "Comparer le premier et le dernier jeton après une suppression sur une pile asymétrique, puis reconstruire avant de relancer."
+  },
+  "SU15/1": {
+    "observation": "Les deux premières visées diffèrent d’un pixel par axe, pourtant 18 pixels changent de manière différente dès le départ. Cet écart suit l’approche.",
+    "revision": "Un point proche du centre estimé peut agir sur un autre voisin. Une tolérance géométrique fixe n’est pas une équivalence d’action.",
+    "test": "Perturber seulement la première adresse dans les deux directions et comparer les pièces déplacées avant de généraliser un rayon de clic."
+  },
+  "TICT/2": {
+    "observation": "Le nouveau choix au geste 2 permet le crédit au troisième geste, avant la dernière pose planifiée. Le témoin en exigeait quatre.",
+    "revision": "Une réplique adverse possible ne prédit pas sa réalisation. Distinguer menace accessible, réponse observée et stratégie sûre contre toutes les réponses.",
+    "test": "Dénombrer les réponses légales sur le plateau intermédiaire et vérifier séparément la réplique choisie à cet état."
+  },
+  "TU93/1": {
+    "observation": "La fin de partie survient au troisième mouvement, dès la première commande échangée. L’alternative n’atteint jamais le croisement où le temps devait coïncider.",
+    "revision": "Une trajectoire temporisée est soumise à la sûreté de chaque préfixe. L’égalité des heures au point de jonction ne suffit pas.",
+    "test": "Reculer la boucle plutôt que l’avancer et suivre les positions des deux participants pendant les deux pas."
+  },
+  "TU93/2": {
+    "observation": "Le parcours en sens inverse échoue dès le premier côté substitué, au geste 6. Aucune comparaison terminale de la piste de poursuite n’est possible.",
+    "revision": "La piste laissée au poursuivant demande une transition sûre avant chaque tentative de détour équivalent.",
+    "test": "Conserver la première arête et chercher un autre retour seulement à un sommet dont deux sorties ont été observées sans perte."
+  },
+  "TU93/3": {
+    "observation": "Une prolongation avant le rendez-vous se termine au troisième mouvement. Le deuxième pas différent modifie la rencontre avant la fin de l’attente.",
+    "revision": "Un cycle spatial n’est pas une ressource de temps libre. Le trajet d’attente fait partie du modèle des interactions.",
+    "test": "Tester le délai au dernier embranchement avant l’interception et interrompre le calcul dès la première traversée simultanée."
+  },
+  "UPST/2": {
+    "observation": "Une fois les deux ouvertures interverties, 19 pixels diffèrent encore après la seconde commande. Le parcours de six gestes ne gagne plus.",
+    "revision": "L’équivalence du réseau ouvert ne restitue pas les positions et phases des utilisateurs qui ont déjà franchi une porte.",
+    "test": "Mesurer le nombre de frontières franchies avant la deuxième ouverture, puis comparer les occupants du même compartiment."
+  },
+  "VC33/3": {
+    "observation": "Au geste 3, déplacer la visée du séparateur d’un pixel horizontal ne modifie qu’un pixel marginal. Les deux réglages précédents reproduisaient exactement les images attendues.",
+    "revision": "Une adresse voisine peut perdre entièrement le rôle d’une commande fine. Le coût et l’effet de passage doivent être prédits séparément.",
+    "test": "Garder l’abscisse de la commande et décaler la visée le long de l’interface. Comparer les deux bassins et le déplacement du corps."
+  },
+  "VC33/5": {
+    "observation": "L’activation anticipée modifie un seul pixel en bordure. À partir du troisième geste, les 21 images restantes coïncident avec l’essai à visée décalée qui échoue lui aussi.",
+    "revision": "Une visée décalée et une commande prématurée peuvent conduire à la même absence de passage. La hauteur doit être testée au moment de l’action.",
+    "test": "Répéter la commande au point exact après avoir rétabli le réglage, et comparer à une autre commande prématurée dans la même situation."
+  },
+  "WA30/2": {
+    "observation": "Le déplacement à la place de la prise anticipée change la position visible dès le huitième geste. Au neuvième, une autre différence de 32 pixels demeure dans le corridor.",
+    "revision": "Distinguer une attente qui conserve le porteur d’un mouvement qui modifie à la fois sa place, son orientation et l’instant de rencontre.",
+    "test": "Chercher un pas bloqué vers la même face ou deux commandes sans déplacement et vérifier séparément la position relative avant interception."
+  }
+}
