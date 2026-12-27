@@ -98,6 +98,16 @@ export class Omission{
       this.measures.declined++;
       return;
     }
+    // A validated prefix has already changed the state as predicted.
+    // Defer an exploratory reversal if the same experiment is producing
+    // testable effects with a complete continuation within the allowance.
+    // A missing or contradicted observation invalidates it immediately.
+    const path=top?.continued;
+    if(this.options.forecastCost&&path&&path.ref===a.ref&&previous.ref===a.ref&&top.inference&&
+       path.remaining>0&&path.remaining<=b.left){
+      top.inference.deferred={source:a.ref,mask,cost:5,remaining:path.remaining};
+      return;
+    }
     this.tested.add(tag);
     this.branch={stage:'withdraw',tag,cue,source,test,from:previous,post:boundary(b),origin:a.old,ref:a.ref,
       question:{mask,belief:prior.enabled.value,proof:prior.enabled.proof,cost:5}};

@@ -25,6 +25,7 @@ import {MaterialStudy} from './material-study.mjs';
 import {SettingStudy} from './setting-study.mjs';
 import {LatticeStudy} from './lattice-study.mjs';
 import {ContactStudy} from './contact-study.mjs';
+import {RegisterStudy} from './register-study.mjs';
 import {MaskedChoice} from './partial-figures.mjs';
 
 const array=(a,n)=>Array.isArray(a)&&a.length>0&&a.length<=n;
@@ -58,6 +59,7 @@ export class Inferences{
     this.probes=[];
     if(options.lattice)this.probes.push(new LatticeStudy(options.latticeStudy));
     if(options.crossing)this.probes.push(new ContactStudy(options.crossingStudy));
+    if(options.registers)this.probes.push(new RegisterStudy(options.registerStudy));
     if(options.settings&&options.lexicon)this.probes.push(new SettingStudy(options.settingsStudy));
     if(options.material)this.probes.push(new MaterialStudy(options.flowStudy));
     if(options.inscription)this.probes.push(new Writing(options.writing));
@@ -83,7 +85,7 @@ export class Inferences{
     this.sequences?.boundary();
     for(const study of this.probes)study.boundary();
     this.count=0;
-    this.verified=undefined;
+    this.verified=undefined;this.progress=undefined;
   }
   // Only a recently tested trajectory can challenge another skill's
   // suggestion to undo. A stale proposal or a partial path is insufficient.
@@ -114,7 +116,10 @@ export class Inferences{
       const test=study.propose(s.raw??s,menu,left);
       if(!test)continue;
       const {command,proof,utility,terminal}=test,t=command.p&&locus(s,command.p);
-      plans.push({command,terms:t?[t]:[],relation:proof.law,route:[token(command)],utility,
+      const previous=this.progress;
+      const continued=previous?.study===study&&test.suffix===previous.remaining-1&&test.suffix<=left
+        ?{ref:previous.ref,remaining:test.suffix}:undefined;
+      plans.push({command,terms:t?[t]:[],relation:proof.law,route:[token(command)],utility,continued,
         inference:{...proof,terminal},trialInference:test,study});
     }
     const entry=this.sequences?.propose(s,menu,left);
@@ -167,13 +172,15 @@ export class Inferences{
     const binding=trial?.proof.law==='binding';
     const edited=this.sequences?.observe(p.s,n,p.c,credit,binding,p.ref);
     let result;
-    this.verified=undefined;
+    this.verified=undefined;this.progress=undefined;
     for(const study of this.probes){
       const chosen=p.plan.study===study;
       const change=study.observe(p.s.raw??p.s,n?.raw??n,p.c,credit,chosen?trial:undefined,film);
       if(chosen)result=change;
     }
     if(p.plan.study){
+      if(!credit&&result?.ok&&!trial?.terminal&&Number.isSafeInteger(trial?.suffix)&&trial.suffix>1)
+        this.progress={ref:p.ref,study:p.plan.study,remaining:trial.suffix};
       if(!credit&&result?.ok&&trial?.future&&trial.proof.phase==='projection'&&!trial.terminal)
         this.verified={ref:p.ref,study:p.plan.study,law:trial.proof.law};
       return result;
