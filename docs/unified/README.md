@@ -8409,3 +8409,61 @@ Le [second examen](../../scripts/unified/lattice-screening.mjs) reprend les 931 
 Le rapprochement avec STCK s’arrête aux jonctions dans TRCP. Au niveau 6 la reconstruction est rejetée. Au niveau 3 elle extrapole vingt lieux à partir de trois cellules intactes, sans rangée de commandes correspondante. Dans STCK au quatrième niveau, le contrôle de direction reste possible mais le registre d’un autre acteur contient une opération absente de la barre d’édition. La mémoire locale de son effet permet d’interpréter cette pile.
 
 Les alternances hors DAME concernent FT09 au niveau 5, SC25 au niveau 1, SKBN aux niveaux 1 et 2, TN36 aux sept niveaux, TRIA aux six, TU93 aux neuf et WEAV au deuxième. Elles n’autorisent pas à postuler les mêmes prises. Dans FT09 et SC25 le retrait rectangulaire U198p explique déjà une variation de six crédits dans chaque jeu. La ressemblance des parités ne suffit pas à l’expliquer. La réutilisation des outils de géométrie est démontrée dans le code. Le transfert des lois d’action entre ces trois univers n’est pas établi par cet inventaire.
+
+## U203g · STCK, dissocier géométrie, instructions et temps des réponses
+
+Le [pilote figé](https://github.com/yannick-fontan-1981/sra-playground/commit/89a5230c9a4bb363a6c38ca6af5d8ceaa0c9126f) termine **six niveaux en 41 gestes** depuis l’ouverture native. Il supprime une occurrence, ajoute 22 instructions et déclenche 18 exécutions. Le temps processeur mesuré est de 8,234 s. Les 35 prévisions non terminales sont confrontées aux observations et les six franchissements attendus aux crédits publics. Aucun enseignant ne fournit de commande au pilote.
+
+| Niveau | Gestes | Longueur préparée | Exécutions | Enseignement du parcours |
+|---|---:|---:|---:|---|
+| 1 | 3 | 4 | 1 | Distinguer la réduction d’un voisin d’une poussée ou d’une commande inerte |
+| 2 | 7 | 5 | 2 | Réutiliser cette attribution en présence d’une autre forme |
+| 3 | 12 | 5 | 7 | Continuer après la perte du dernier élément du registre |
+| 4 | 5 | 4 | 1 | Rétablir le contact entre deux poussées |
+| 5 | 4 | 2 | 2 | Prévoir le déplacement adverse jusqu’au danger |
+| 6 | 10 | 5 | 5 | Répéter quand l’adresse semble inchangée mais qu’une autre pile diminue |
+
+La description de raisonnement contient un parcours de 52 gestes et une variante de 42. Le programme mesuré ici est plus court au dernier niveau. Une solution trouvée par recherche bornée ne donne pas de borne d’optimalité. Une partie des opérations et de leurs conditions est disponible à l’avance. La liaison entre les marques et les conséquences est testée localement.
+
+| Retrait depuis la même ouverture | Niveaux | Gestes |
+|---|---:|---:|
+| Programmation sur le réseau de sommets | 0 | 8 |
+| Mémoire des commandes de proximité entre niveaux | 1 | 15 |
+| Exécution répétée et réédition du programme | 1 | 15 |
+| Réponses des autres acteurs | 1 | 15 |
+| Danger de certaines arrivées | 1 | 15 |
+| Report des essais d’omission pendant une suite vérifiée | 2 | 33 |
+| Glyphes et lexique, trames rectangulaires, construction en profondeur et prises sur sous-trame | 6 | 41 |
+| Connaissances transmises entre univers | 6 | 41 |
+
+Au deuxième niveau, la perte de mémoire intervertit les rôles. La première exécution contredit la prévision et le pilote l’annule. Au troisième niveau, l’absence d’arbitrage laisse interrompre une première édition correcte pour faire un essai isolé après reprise. Dans le pilote complet, deux expériences envisagées au niveau 3 et une au niveau 6 sont différées. Aucun retrait ou retour n’est compté comme un gain.
+
+Dans les dix présentations transformées, le pilote retrouve les 41 commandes physiques après inversion de la transformation. Dans les [19 essais rejoués](evidence/U203g-runs.json.gz), les [contrôles](evidence/U203g-controls.json) portent sur 634 gestes. Pour les décisions du modèle testé, 487 prévisions visibles et 84 crédits sont confirmés. Trois prévisions sont contredites, une dans chacune des expériences sans mémoire des rôles, sans réponse des autres et sans prise en compte des dangers. Chacune déclenche une annulation. Les autres décisions restent comptées dans les gestes du pilote.
+
+Ces résultats distinguent une réutilisation entre niveaux clairement nécessaire et l’apport des souvenirs d’autres jeux. La neutralisation de ces derniers laisse la trajectoire inchangée. Cette réussite relève donc du raisonnement et de l’apprentissage locaux du pilote.
+
+### Prédire les suites écartées
+
+Le [banc rétrospectif](../../scripts/unified/register-omissions.mjs) rejoue les observations avant le premier lancement de chaque niveau. Il compare les commandes proposées par le modèle aux commandes enregistrées avant d’introduire une modification. [Dix-neuf mots](evidence/U203g-omissions.json.gz) résultent d’une suppression. [Quatre-vingt-dix-sept autres](evidence/U203g-replacements.json.gz) résultent d’une suppression suivie d’un ajout en fin de liste. Les variantes égales au mot initial et les doublons dans un niveau sont écartés. Chaque essai se limite au nombre de lancements initialement prévu et au budget restant. Un manque de crédit à cet horizon n’établit pas l’impossibilité de gagner plus tard.
+
+Les 116 programmes coûtent 2 803 gestes hors score, dont 2 205 pour rejouer les préfixes. Les 303 exécutions donnent **287 situations publiques distinctes** après regroupement par niveau, état, image et menu. Tous les retours sont compatibles avec la prévision univoque du modèle. Sept situations aboutissent à un crédit et 26 à un retour au départ ou à un échec. Pour une issue terminale, l’observation établit le franchissement ou l’échec, sans rendre observable chaque état intermédiaire imaginé.
+
+| Explication des mêmes états observés | Retours compatibles sur 287 |
+|---|---:|
+| Axes mesurés et réponses simulées | **287** |
+| Meilleure des sept permutations ou inversions concurrentes des axes de commande | 48 |
+| Autres acteurs immobiles | 107 |
+| Supports sans danger | 259 |
+| Réduction inerte | 177 |
+| Poussée inerte | 264 |
+
+Sur 178 situations, les sept orientations concurrentes sont toutes réfutées. Le [compte dédoublonné](evidence/U203g-distinct.json) accepte pour chaque concurrent toute prévision admissible parmi ses ordres de réponse. Les essais contrôlent une conséquence à partir du préfixe effectivement observé. Ils ne constituent ni 287 parties indépendantes ni une preuve de transfert vers un autre univers.
+
+La [distillation de STCK](distillation/graduates/STCK.json), 43ᵉ inscription hors des 50 professeurs, incorpore aussi [93 variantes ponctuelles](evidence/U203g-graduates.json.gz) dont 45 reproduisent l’effet, pour 227 gestes dont 87 annulations et six reprises. Toutes ont été restaurées sans reconstruction complète. Contrôles reproductibles depuis la racine avec les commandes suivantes.
+
+```sh
+node scripts/unified/spatial-effects.mjs --replay U203
+node scripts/unified/register-omissions.mjs --replay
+node scripts/unified/register-omissions.mjs --replay --replace
+node scripts/unified/register-omissions.mjs --check --pool
+```

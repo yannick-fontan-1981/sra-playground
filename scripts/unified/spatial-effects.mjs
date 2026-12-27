@@ -11,7 +11,20 @@ import {coordinates} from '../../src/gsa/factors/cartesian.mjs';
 import {scan} from '../../src/gsa/factors/scene.mjs';
 import {boardHypotheses,occupancy} from '../../src/gsa/factors/phase-board.mjs';
 
+import {wireBoards} from '../../src/gsa/factors/lattice-chart.mjs';
+import {compasses} from '../../src/gsa/factors/lattice-controls.mjs';
+
 const studies={
+  U203:{law:'orderedResponses',native:[
+    'factoredregisters',
+    'factoredregisterswithoutregisterplan',
+    'factoredregisterswithoutregistermemory',
+    'factoredregisterswithoutprogramreuse',
+    'factoredregisterswithoutotherturns',
+    'factoredregisterswithoutterrainloss',
+    'factoredregisterswithoutforecastcost',
+    'factoredregisterswithoutglyphslexicongridframeslatticebuildcrossingplan',
+    'factoredneutralallatregisters']},
   U202:{law:'lineContact',native:[
     'factoredcrossing',
     'factoredcrossingwithoutcrossingplan',
@@ -37,6 +50,37 @@ function visibleContacts(field,scene,{occupied,offered}){
   return {identities:!!result&&digest(sort(occupied))===digest(sort([...result.bodies].map(([p,v])=>[point(p),...v]))),
     invitations:!!result&&digest(sort(offered))===digest(sort([...result.available].map(point)))};
 }
+// Project the recorded piles and identities directly in depth order.
+// This check never invokes the instruction interpreter or the planner.
+function visibleRegisters(scene,q){
+  const candidates=[];
+  for(const w of wireBoards(scene)){
+    if(w.field.length!==q.sites||digest(w.map.basis)!==digest(q.axes))continue;
+    for(const u of compasses(scene,w))candidates.push({u,w});
+  }
+  const field=candidates.sort((a,b)=>b.w.observed-a.w.observed)[0];
+  assert(field);
+  return field;
+}
+function predictedInk({w,u},scene,q){
+  const {actors,editable}=q.forecast,cast=new Map();
+  const rank=t=>t.p.reduce((n,v,i)=>n+v*u.out[i],0);
+  const shown=u.labels.every(t=>scene.rows[t.p[1]]?.[t.p[0]]===t.c);
+  const touched=new Set();
+  for(const t of actors.toSorted((a,b)=>rank(a)-rank(b))){
+    assert.deepEqual(t.p,w.field[t.site].p);
+    assert(!touched.has(t.site));
+    touched.add(t.site);
+    for(const [n,c]of [t.ink,...t.word].entries()){
+      const [h,v]=t.p.map((x,i)=>x-n*u.out[i]);
+      for(const [dx,dy]of [[0,0],[1,0],[0,1],[-1,0],[0,-1]]){
+        const x=h+dx,y=v+dy;
+        if(scene.rows[y]?.[x]!=null)cast.set(y*scene.w+x,c);
+      }
+    }
+  }
+  return shown===editable&&[...cast].every(([i,c])=>scene.rows[Math.floor(i/scene.w)][i%scene.w]===c);
+}
 async function verifyRuns(row,law){
   let level,field;
   const run=await replay(row,(before,after,i,s)=>{
@@ -45,6 +89,13 @@ async function verifyRuns(row,law){
     const map=pixelMap(before.frame,frame);
     const credit=after.levelsCompleted>before.levelsCompleted;
     if(s.level!==level){level=s.level;field=undefined}
+    if(law==='orderedResponses'){
+      if(q.step===1)field=visibleRegisters(scan(map.raster(before.frame)),q);
+      assert.equal(s.action,q.phase==='execute'?5:6);
+      assert.equal(q.forecast.credit,q.terminal);
+      if(q.terminal||credit)assert.equal(response.ok,q.terminal===credit);
+      else if(response.ok)assert(predictedInk(field,scan(map.raster(after.frame)),q));
+    }
     if(law==='lineContact'){
       const first=q.path[0];
       const point=q.phase==='selection'?first.source:first.choice;
@@ -81,6 +132,16 @@ export function assess(row,law){
       path.failures.push({step:i+1,phase:q.phase,claimed:q.terminal,observed:row.reached.includes(i+1),response});
     }else if(q.terminal){assert(row.reached.includes(i+1));credit++}
     else {assert(!row.reached.includes(i+1));visible++}
+    if(law==='orderedResponses'){
+      if(q.step===1){
+        path.visits??=[];
+        path.visits.push({i:i+1,capacity:q.capacity,risks:q.risks,models:q.models,orders:q.orders,
+          programs:q.programs,branches:q.examined,simulations:q.trials,bindings:q.bindings,cut:q.cut});
+        path.nodes+=q.examined;
+      }
+      if(q.deferred)(path.deferred??=[]).push([i+1,q.deferred.remaining]);
+      for(const a of response.learned??[])(path.learned??=[]).push([i+1,a.role,a.prior]);
+    }
     if(law==='lineContact'){
       assert.equal(sum(q.path,t=>t.cost),q.remaining);
       path.nodes+=q.nodes;

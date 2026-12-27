@@ -1,0 +1,125 @@
+{
+  "code": "STCK",
+  "source": "d89a734602a02f82197b0aeb992d11094e398e7460c42cdde2c69a71cbd39aa0",
+  "review": "retrospective",
+  "opening": "Un réseau de segments obliques paraît traverser des piles. Une rangée de boutons reprend les pas mesurables de ce réseau. La marge montre une liste dont le contenu se retrouve sur l’acteur distinct.",
+  "proposal": "Reconstruire les deux translations du sol à partir de ses jonctions. Comparer la disposition des indicateurs sur les boutons à celle des déplacements possibles. Distinguer un bouton de direction d’un effet de proximité. Supposer que les symboles inscrivent un ordre persistant sur leur porteur.",
+  "rival": "Les couleurs pourraient coder uniquement une réserve. Un clic pourrait agir immédiatement. Une poussée et une réduction de la pile peuvent toutes deux éliminer un voisin, et une absence de mouvement ne prouve pas que la commande soit inerte. Les autres acteurs pourraient rester immobiles ou agir dans un ordre déterminant.",
+  "world": "Chaque lieu du plan possède une adresse entière, une présence et un support possible. Le bord, une case dangereuse et un occupant ont des effets différents. Un acteur porte un registre ordonné, lisible aussi dans la marge pour le porteur actif. Sa longueur représente à la fois ses opérations restantes et une réserve exposée aux autres. L’édition se pratique sur des lieux particuliers. Le temps des modifications et celui de l’exécution sont distincts.",
+  "simulation": "Conserver le plus long préfixe du programme souhaité que l’on peut obtenir par suppression. Ajouter le suffixe puis simuler le mot avant les réponses des autres acteurs. Relire la pile restante au début de chaque réponse. Départager réduction, poussée et inaction par leurs conséquences. Comparer les ordres possibles avant de retenir une exécution répétée. Vérifier la survie du porteur à la fin du mot entier.",
+  "test": "Confronter les inscriptions, les positions, les superpositions, les droits d’édition et les crédits à chaque retour. Comparer au pilote sans mémoire entre niveaux, sans répétition, sans réponse des autres ou sans prévision des dangers. Retirer une occurrence avant le premier lancement. Dans une seconde série, compléter la liste amputée par une autre instruction disponible et suivre les exécutions dans le même horizon. Comparer chaque observation aux sept autres orientations possibles.",
+  "revision": "La réduction se distingue dès le premier niveau, puis la poussée au quatrième. Se souvenir du premier effet empêche une permutation erronée dès le deuxième. Une poursuite terminée peut avoir subi un dommage intermédiaire. Une répétition peut être utile même lorsque le porteur retrouve son adresse. Parmi 93 bifurcations ponctuelles, les 23 points voisins de même teinte et 22 des 23 points au-delà de la couleur préservent l’effet. La divergence de frontière concerne la suppression initiale dans la marge. Ni les répétitions de geste, ni les changements de canal proposés par le banc ne suffisent à reproduire les retours des gestes remplacés.",
+  "principle": "Déduire les axes avant d’interpréter une commande. Traiter une suite inscrite comme un objet éditable et un processus. Après chaque intervention, réévaluer l’ordre des acteurs, les préfixes disponibles et les conséquences différées. Quand les prédictions tiennent, différer une expérience qui interromprait une suite déjà vérifiable.",
+  "transfer": "Tester ces opérations avec d’autres alphabets, d’autres dispositions de commande et d’autres domaines de déplacement. Réutiliser la simulation de réponses ordonnées pour des processus concurrents qui peuvent se raccourcir mutuellement. Conserver la calibration propre à chaque plateau. Si la marge ne confirme pas la pile ou si les réponses dépendent d’un ordre inconnu, chercher une expérience discriminante.",
+  "limit": "Le moteur dispose déjà des familles de lois pour l’édition, l’exécution, la diminution et le déplacement forcé. Les contrastes ne couvrent pas toute la mécanique. Le budget limite la recherche des mots et le nombre d’ordres. Le réemploi dans une scène suivante du même jeu ne prouve pas une transmission entre deux univers distincts. Le chemin de 41 gestes n’est pas certifié minimal.",
+  "recovery": "Si l’édition prévue n’a pas eu lieu ou si la pile observée contredit l’exécution, interrompre la suite et revenir par annulation quand le dernier état peut être vérifié. Employer une reprise si nécessaire et si le budget le permet. Une expérience supplémentaire doit garder son coût propre et ses preuves, même si elle aboutit à une autre solution.",
+  "coherences": [
+    "C04",
+    "C13",
+    "C17",
+    "C21"
+  ],
+  "operators": [
+    "lattice",
+    "lattice-wires",
+    "lattice-chart",
+    "lattice-controls",
+    "actor-registers",
+    "instructions",
+    "programs",
+    "register-study",
+    "omission"
+  ],
+  "oracle": {
+    "file": "STCK/STCK_description_raisonnement.md",
+    "sha256": "258234170f0b7cdb1ab53ec6eff24a100eb368a8a70794b78e249508ce9b8cdd",
+    "lines": [
+      [
+        28,
+        76
+      ],
+      [
+        78,
+        125
+      ],
+      [
+        131,
+        144
+      ],
+      [
+        145,
+        159
+      ],
+      [
+        160,
+        180
+      ],
+      [
+        182,
+        195
+      ],
+      [
+        196,
+        215
+      ],
+      [
+        217,
+        234
+      ],
+      [
+        238,
+        282
+      ],
+      [
+        407,
+        419
+      ]
+    ],
+    "commit": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+    "contribution": "La description distingue l’édition du tour, l’exécution du bas vers le haut et la suppression au sommet. Elle insiste sur le danger d’un suffixe après la dernière élimination et sur le bon moment pour copier un registre. Elle documente un témoin en 52 gestes et une variante en 42. Le pilote construit ses programmes depuis les images, notamment un mot plus court au dernier niveau."
+  },
+  "levels": [
+    {
+      "level": 1,
+      "step": 3,
+      "situation": "Une carte a été supprimée et une commande de proximité ajoutée. L’autre pile est toujours là.",
+      "experiment": "Déclencher le registre. Comparer la réduction à la poussée et à l’absence d’effet. Retirer séparément chaque occurrence du mot avant le lancement.",
+      "implication": "Le crédit départage les rôles concurrents. Une autre suite dont une instruction intermédiaire manque atteint également le but."
+    },
+    {
+      "level": 2,
+      "step": 1,
+      "situation": "Deux boutons de proximité se distinguent par leur motif. Un seul a déjà un effet étayé.",
+      "experiment": "Dès le premier ajout, comparer le programme prévu avec et sans la mémoire de cet effet. Vérifier la première exécution puis recommencer le programme conservé.",
+      "implication": "Sans cette connaissance, le moteur intervertit les deux fonctions et annule une exécution incorrecte. Le programme informé réussit en deux exécutions."
+    },
+    {
+      "level": 3,
+      "step": 11,
+      "situation": "Les multiples exécutions ont changé les rapports de distance. Un préfixe plus court devient visible sur le porteur actif.",
+      "experiment": "Réduire la longueur disponible dans la prévision suivante. Vérifier si la même activation suffit encore après la perte d’une opération.",
+      "implication": "La longueur passe de cinq à quatre. Le mot restant suffit. Les sept exécutions n’ont pas la même conséquence."
+    },
+    {
+      "level": 4,
+      "step": 5,
+      "situation": "La commande déjà caractérisée a disparu des boutons disponibles, mais apparaît encore sur un autre acteur. Une seconde forme reste utilisable.",
+      "experiment": "Simuler une poussée, un rapprochement puis une autre poussée. Vérifier si le crédit départage réduction, poussée et inaction.",
+      "implication": "L’attribution de la poussée survit au contraste. La disparition de la commande d’édition n’efface pas les opérations déjà inscrites sur les autres."
+    },
+    {
+      "level": 5,
+      "step": 3,
+      "situation": "La pile adverse est longue. Notre mot ne comporte que deux déplacements.",
+      "experiment": "Observer la nouvelle position des deux acteurs après le premier lancement. Répéter le mot et confronter le résultat à une simulation où les autres restent immobiles.",
+      "implication": "La réponse adverse contribue à l’élimination. Le programme amputé d’un des déplacements conduit au contraire à une perte."
+    },
+    {
+      "level": 6,
+      "step": 9,
+      "situation": "Deux exécutions successives reviennent à la même position du porteur actif. L’autre registre continue de diminuer.",
+      "experiment": "Comparer les longueurs résiduelles avant de répéter. Retirer une opération de réduction ou la dernière instruction de retrait et contrôler les conséquences.",
+      "implication": "La réserve passe de quatre à deux puis s’épuise à l’exécution suivante. Sans l’une des réductions, cinq opérations adverses subsistent à cet horizon. Sans le retrait, l’essai perd dès la première exécution."
+    }
+  ]
+}

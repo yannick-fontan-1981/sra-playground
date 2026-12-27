@@ -147,7 +147,7 @@ export function latticeContribution(item,tag){
 export function spatialContribution(item,tag){
  const {code,source:r}=item;
  const law=r.intents[0]?.inference?.law;
- if(law!=='lineContact')return;
+ if(!['lineContact','orderedResponses'].includes(law))return;
  const id=tag+'-controls',controls=read(evidence+id+'.json');
  const t=controls.native[0];
  assert.equal(controls.manifest.source,r.source);
@@ -158,6 +158,17 @@ export function spatialContribution(item,tag){
  assert.equal(t.missed,0);
  const ablations=controls.native.slice(1).map(({policy,won,gestures,missed,same})=>({policy,won,gestures,missed,same}));
  const arm=k=>ablations.find(z=>z.policy===r.policy+'without'+k);
+ if(law==='orderedResponses'){
+   const omissions=read(evidence+tag+'-omissions.json.gz');
+   assert.equal(omissions.hash,r.hash);
+   const {turns,models}=omissions.summary;
+   const observation=t.visible+' prévisions visibles et '+t.credit+' franchissements confirmés. '+
+     arm('registermemory').won+' niveau sans mémoire des rôles, '+arm('otherturns').won+
+     ' sans les réponses des autres, '+arm('forecastcost').won+' sans arbitrage des retraits. '+
+     models.measured.certain+' prévisions univoques confirmées sur '+turns+' tours avec une instruction retirée.';
+   return {id,code,source:r.hash,kind:'référentiel et registres persistants',observation,
+     detail:{ablations,omissions:omissions.summary}};
+ }
  const observation=t.visible+' effets visibles et '+t.credit+' franchissements confirmés. '+
    arm('phaseaxes').won+' niveau sur les axes orthogonaux seuls, '+arm('phaseconstraint').won+
    ' en admettant aussi les diagonales, '+arm('extendedcontacts').won+' à courte portée, '+
