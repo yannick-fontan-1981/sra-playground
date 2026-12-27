@@ -128,7 +128,8 @@ export function diagnoseIdentity(before,plan,trials,policy=book){
   const active=readings.filter(r=>r.motions.length);
   const winner=moves.find(t=>active.some(r=>r.motions.length===1&&id(r.motions[0])===id(t))&&
     active.every(r=>r.motions.some(m=>id(t)===id(m))));
-  const evidence=sources.size>1&&winner?[
+  const compare=policy.rules.some(r=>r.when.includes('shared-motion'));
+  const evidence=compare&&sources.size>1&&winner?[
     ['shared-motion',active.filter(r=>r.motions.length>1).map(r=>r.command).join('+')],
     ['moves-alone',active.find(r=>r.motions.length===1).command],
     ['covers-responses',active.map(r=>r.command).join('+')]]:[];

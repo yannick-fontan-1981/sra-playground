@@ -1,4 +1,4 @@
-import { IdentityEpisode } from './identity-episode.mjs';
+import { IdentityEpisode, localBook } from './identity-episode.mjs';
 import { defaults as gridBook } from './grid-inquiry.mjs';
 import { expectedCoherences } from '../sic/expected-coherences.ts';
 import patterns from '../sic/coherence-patterns.json' with { type: 'json' };
@@ -96,14 +96,15 @@ export class Expectations {
         this.meaning.roles = new RoleInquiry(!!policy || mode === 'roles-active', roleMemory, policy);
     }
     if (mode === 'meaning' || mode === 'transfer') this.meaning = new Meaning(fold, mode === 'transfer');
-    if (this.meaning || mode === 'investigate-identity' || mode === 'investigate-grid' || mode === 'investigate' || mode === 'curious') {
+    const identity = mode === 'investigate-recovery' || mode === 'investigate-identity';
+    if (this.meaning || identity || mode === 'investigate-grid' || mode === 'investigate' || mode === 'curious') {
       this.search = new ContactSearch();
       this.search.curiosity = !!this.meaning || mode === 'curious';
       this.search.extended = !!this.meaning;
       this.search.tree = this.meaning?.tree;
       this.search.infer = !!this.search.tree;
       this.inquiry = new Inquiry(mode === 'investigate-grid' ? gridBook : undefined,
-        mode === 'investigate-identity' ? new IdentityEpisode() : undefined);
+        identity ? new IdentityEpisode(mode === 'investigate-recovery' ? localBook : undefined) : undefined);
     }
     this.reader = new Examples();
     this.log = [];

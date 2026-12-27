@@ -111,3 +111,50 @@ Tester le niveau 2 de chacun des 28 jeux M04, sans adaptation par univers. Premi
 ## M07 — Comparer deux nouvelles lectures
 
 Les échecs du niveau 2 motivent la recherche d’un masque à l’arrivée si le départ est partiellement occulté, et la combinaison d’un corps incomplet avec une marque isolée. Comparer les deux ensemble, chaque lecture seule et le témoin M06. Les niveaux 2 sont du développement. Le niveau 3 de la même série constitue le test suivant, sans autre adaptation. Ne pas agréger ces populations pour conclure. Les niveaux 4 et suivants restent hors essai.
+
+### Résultats de M07
+
+[Registre par intervention](M07.json). Sur le niveau 2, le nombre de positions exactes passe de 24 à 27 sur 28 et le coût de 38 à 43 actions. Sur le niveau 3, le témoin obtient 21 positions exactes, le lecteur à l’arrivée 22, la lecture composite 23 et l’association 24 sur 28, en 37 actions pour cette dernière contre 33 pour le témoin. Les positions sans confirmation sont comprises dans ce nombre. Deux retours de niveau 3 restent en suspens après changement d’orientation et un après modification du décor. Le juge constate un retour à la position de départ dans les trois cas.
+
+## M08 — Séparer identité, orientation et état du monde
+
+Le mode expérimental investigate-recovery ajoute deux règles. La première accepte comme indice d’identité un déplacement inverse unique à position et pas concordants avec conservation des propriétés mesurées du corps et de la distribution locale des couleurs. La seconde conditionne la réutilisation du support à l’absence de modification du voisinage extérieur. Une similarité d’aspect ne garantit pas une identité physique, notamment avec des objets interchangeables.
+
+Sur les mêmes situations, déjà examinées, on obtient les résultats suivants. La comparaison des lectures d’arrivée et de départ relève du développement. [Données des trois bras](M08.json).
+
+|Mesure|Niveaux 2|Niveaux 3|
+|---|---:|---:|
+|Ouvertures|28|28|
+|Actions consécutives cumulées|44|39|
+|Positions correctes proposées|27|25|
+|Positions erronées proposées|0|0|
+|Absences d’attribution|1|3|
+|Erreurs du centre initial détectées par GSA / constatées par le juge|1/1|2/3|
+|Gestes sans déplacement qualifiés de blocage / constatés|3/8|2/5|
+|Liaisons validées par aller-retour|5|4|
+|Prédictions après retour correctes selon le juge|4/5|3/3|
+
+Une position proposée peut reposer sur la première observation. Seuls neuf cas ont été confirmés par retour. Les quatre nouvelles confirmations concernent SS01 au niveau 2, SS06, SS16 et HDDM au niveau 3. Sur HDDM, GSA suspend le transfert du support car des pixels extérieurs ont changé. Le retrait de la règle de réutilisation garde les neuf liaisons confirmées et fait passer les prévisions suivantes de huit à cinq. Les trois supplémentaires sont correctes. Le juge natif confirme sept prévisions sur huit. Le lecteur de GSA en reconnaît lui-même six, avec deux suspensions. La prédiction incorrecte concerne SS17 au niveau 2. HDLE au niveau 3 donne une prédiction correcte que le lecteur ne valide pas.
+
+[Rejeu par le contrôleur](M08-controller.json). Les quatre cas supplémentaires ont été reproduits dans le contrôleur, sur les moteurs natifs, avec la même proposition initiale et le même menu directionnel que M05. La comparaison avec investigate utilise autant de gestes. Sur les trois cas SS la séquence devient 1, 2, 2. Sur HDDM elle devient 1, 4, 3 puis le transfert est suspendu. Le témoin conserve trois fois la direction 1. Les autres lignes du panel M08 testent le module directement.
+
+### Limites et suite
+
+Sur les 56 ouvertures M08, GSA ne qualifie que cinq des treize gestes sans déplacement. SS18 au niveau 2 n’offre aucune preuve positive de mouvement parmi les quatre flèches. Le rôle y reste ouvert. HDL2 au niveau 3 conserve une attribution initiale inadéquate que le module ne détecte pas et suspend la localisation. Les autres abstentions concernent SS13 et SS18 au niveau 3. Les 56 ouvertures correspondent à 28 jeux, avec une forte représentation de la famille SS. Aucun nouveau niveau résolu ne découle de ces mesures.
+
+L’ajout des représentations et des règles est manuel. Le choix des essais, la confrontation, le changement de liaison et la suspension sont exécutés par GSA. La portée est locale à l’épisode et les journaux de preuves sont rejouables. Il reste à acquérir automatiquement des modèles de réponse et à diagnostiquer les situations sans témoin de mobilité, notamment par des changements de commande et de rôle. Les niveaux 4 et suivants n’ont pas servi à cette étude. Le pilote général reste inchangé par défaut.
+
+### Reproduction M03 à M08
+
+Node 24 depuis la racine de la branche. Les commandes réécrivent les registres correspondants. Le juge est limité aux scripts et tests. Les modules de raisonnement ne chargent ni jeux ni données de référence.
+
+~~~sh
+node --test tests/meta/*.test.mjs
+node scripts/meta/identity.mjs
+node scripts/meta/contrast.mjs
+node scripts/meta/live.mjs
+node scripts/meta/transfer.mjs
+node scripts/meta/transfer.mjs --recovery
+node scripts/meta/transfer.mjs --local
+node scripts/meta/live.mjs --recovery
+~~~

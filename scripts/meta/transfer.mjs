@@ -1,5 +1,5 @@
 import {fixture,panel,commands} from './native-judge.mjs';
-import {IdentityEpisode,liveBook,recoveryBook} from '../../src/gsa/identity-episode.mjs';
+import {IdentityEpisode,liveBook,recoveryBook,localBook} from '../../src/gsa/identity-episode.mjs';
 import {writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -10,8 +10,10 @@ function board(rows,revision){
 }
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const drop=ids=>({...liveBook,rules:liveBook.rules.filter(r=>!ids.includes(r.id))});
-const recovery=process.argv.includes('--recovery');
-const arms=recovery?{live:liveBook,both:recoveryBook,arrival:{...liveBook,readers:['arrival']},
+const local=process.argv.includes('--local');
+const recovery=local||process.argv.includes('--recovery');
+const arms=local?{whole:recoveryBook,local:localBook,
+  noSupport:{...localBook,rules:localBook.rules.filter(r=>r.id!=='retain-support')}}:recovery?{live:liveBook,both:recoveryBook,arrival:{...liveBook,readers:['arrival']},
   composite:{...liveBook,readers:['composite']}}:{live:liveBook,noRebind:drop(['replace','recover-without-grid']),
   noVariation:drop(['seek-mobility']),noReturn:drop(['seek-return','test-new-frame'])};
 
@@ -25,7 +27,7 @@ function run(create,policy){
     const n=board(ret.frame,i+1);
     const review=s.review(b,o.command,n,!!ret.levelsCompleted);
     const after=g.position();
-    steps.push({command:o.command,stage:o.stage,from,after,status:review.status,
+    steps.push({...(local&&o.stage==='reverse'?{restored:review.restored,reuseSupport:review.reuseSupport}:{}),command:o.command,stage:o.stage,from,after,status:review.status,
       forecast:o.prediction,actor:review.actor??review.diagnosis?.actor?.centre,
       blocked:review.blocked??review.diagnosis?.blocked??[],misbound:review.diagnosis?.supported.includes('misbound')});
     b=n;
@@ -38,7 +40,7 @@ function run(create,policy){
   const still=steps.filter(t=>same(t.from,t.after)).map(t=>t.command);
   const prediction=steps.find(t=>t.stage==='transfer');
   return {anchor,steps,
-    metrics:{actions:steps.length,assigned:+!!claimed,
+    metrics:{...(local?{suspended:+steps.some(t=>t.status==='suspended'),localOnly:+!!(rebound&&!rebound.restored)}:{}),actions:steps.length,assigned:+!!claimed,
       wrong:+!!(claimed&&!same(claimed.actor,steps[0].from)),
       initialError:+!!(anchor&&!same(anchor,steps[0].from)),
       detected:+steps.some(t=>t.misbound),falseAlarm:+(steps.some(t=>t.misbound)&&same(anchor,steps[0].from)),
@@ -50,7 +52,7 @@ const rows=[];
 for(const level of recovery?[2,3]:[2])for(const code of panel){
   const create=await fixture(code,level-1);
   const outcomes=Object.fromEntries(Object.entries(arms).map(([name,p])=>[name,run(create,p)]));
-  assert(Object.values(outcomes).every(t=>same(t.steps[0].from,outcomes.live.steps[0].from)));
+  assert(Object.values(outcomes).every(t=>same(t.steps[0].from,Object.values(outcomes)[0].steps[0].from)));
   rows.push({code,level,outcomes});
 }
 const totals={};
@@ -59,4 +61,4 @@ for(const name of Object.keys(arms)){
   totals[name]=Object.fromEntries(Object.keys(metrics[0]).map(k=>[k,metrics.reduce((n,t)=>n+t[k],0)]));
 }
 console.log(totals);
-writeFileSync(recovery?'docs/meta/M07.json':'docs/meta/M06.json',JSON.stringify({totals,rows},null,2)+'\n');
+writeFileSync(local?'docs/meta/M08.json':recovery?'docs/meta/M07.json':'docs/meta/M06.json',JSON.stringify({totals,rows},null,2)+'\n');

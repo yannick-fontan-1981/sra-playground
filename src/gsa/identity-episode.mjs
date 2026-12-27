@@ -9,6 +9,9 @@ export const liveBook={...contrastBook,rules:[...contrastBook.rules,
   {id:'recover-without-grid',when:['unlocated','mobile','replicated'],then:'rebind'},
   {id:'test-new-frame',when:['unlocated','mobile'],then:'test-reversal'}]};
 export const recoveryBook={...liveBook,readers:['arrival','composite']};
+export const localBook={...recoveryBook,rules:[...recoveryBook.rules,
+  {id:'return-of-entity',when:['unique-inverse','matched-body'],then:'replicated'},
+  {id:'retain-support',when:['rebind','unchanged-surroundings'],then:'reuse-support'}]};
 const equal=(a,b)=>a.length===b.length&&a.every((r,y)=>r.length===b[y].length&&r.every((v,x)=>v===b[y][x]));
 const directional=c=>/^ACTION[1-4]$/.test(c);
 const goal=(m,c)=>at(m.centre,unit[Number(c.at(-1))],m.d);
@@ -102,10 +105,31 @@ export class IdentityEpisode {
       const facts=[...this.facts];
       if(restored)facts.push(['restored',next.o.observation_ref]);
       if(carried)facts.push(['carried-back',next.o.observation_ref]);
+      // A reverse displacement may restore the binding but change a
+      // neighbour. Never transfer the uncovered support in that case.
+      const local=this.policy.rules.some(r=>r.when.includes('unique-inverse'));
+      let inverseWitness;
+      if(local&&!restored){
+        const motion=this.motion;
+        const returns=recoverMotion(b.rows,next.rows,command,this.policy.readers);
+        const t=returns.length===1?returns[0]:null;
+        if(t&&t.d===motion.d&&key(t.centre)===key(motion.dest)&&key(t.dest)===key(motion.centre)){
+          inverseWitness=t;
+          const ref=next.o.observation_ref;
+          facts.push(['unique-inverse',ref]);
+          const [u,v]=motion.centre,h=(motion.d-1)/2;
+          const palette=rows=>rows.slice(v-h,v+h+1).flatMap(row=>row.slice(u-h,u+h+1)).sort().join(',');
+          if(t.area===motion.area&&t.mark===motion.mark&&t.color===motion.color&&
+            palette(this.open)===palette(next.rows))facts.push(['matched-body',ref]);
+          if(this.open.every((row,y)=>row.every((p,x)=>p===next.rows[y][x]||
+            (Math.abs(x-u)<=h&&Math.abs(y-v)<=h))))facts.push(['unchanged-surroundings',ref]);
+        }
+      }
       const g=inferIdentity(this.source,facts,this.policy.rules);
-      const accepted=restored&&carried&&g.holds('rebind');
-      if(accepted)this.stage='transfer';
-      return {status:accepted?'rebound':'suspended',restored,carried,facts,...g.report(),
+      const accepted=g.holds('rebind')&&((restored&&carried)||!!inverseWitness);
+      if(accepted&&((restored&&carried)||g.holds('reuse-support')))this.stage='transfer';
+      return {status:accepted?'rebound':'suspended',restored,carried,
+        ...(local?{inverseWitness,reuseSupport:this.stage==='transfer'}:{}),facts,...g.report(),
         actor:accepted?this.motion.centre:null,blocked:accepted&&g.holds('blocked')?this.stops:[],
         journal:g.memory.checkpoint()};
     }
