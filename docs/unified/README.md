@@ -6757,3 +6757,19 @@ Les 30 ancrages sans réponse distincte parmi les premiers essais de U156a ont �
 Sur [sept univers](evidence/U159a-domains.json.gz), 98 sondes font apparaître une autre réponse active pour chacun des 30 cas. Sur les 192 points réservés avant enquête, les prédictions passent de 13 réponses justes et 179 abstentions à 192 réponses justes. Coût total incluant les préfixes, témoins et restaurations, 1 210 commandes, 272 annulations et 18 réinitialisations. Une réponse distincte n’établit pas la nécessité du geste.
 
 Les [667 essais supplémentaires](evidence/U159b-edges.json.gz) sur d'autres points au voisinage des bords ne donnent que 621 réponses justes, avec dix positions initiales mises en défaut, pour 1 964 commandes dont 580 annulations et 87 réinitialisations. Les bords partagés d’un pavage dans DNOI et SYME expliquent 35 erreurs. La confusion entre un câble et le contour de l’élément qu’il rejoint dans RLAI en explique onze. Les hypothèses nouvelles incluent le sens d’attribution du bord et la recherche d’un cadre fermé à l’intérieur d’un composant. Qualifier cette révision sur de nouveaux gestes avant de donner autorité à ces hypothèses dans le pilote.
+
+### U159c. Une règle d’emprise résiste-t-elle à un autre geste ?
+
+La révision peut expliquer après coup les 30 positions de mise au point. L’[expérience distincte](evidence/U159c-boundaries.json.gz) prend le premier autre clic non terminal suivi d'un changement dans chaque niveau éligible des 32 dossiers. Cette sélection rétrospective donne 157 positions sur 24 jeux. Les 1 829 points réservés excluent les anciens essais. Leurs emplacements sont décidés avant les 587 sondes. Leur réponse reste masquée jusqu'à l'enregistrement des prévisions. Le [banc](../../scripts/unified/graduate-revisions.mjs) écarte du transfert le même groupe de production, le même pli expérimental et toute empreinte de forme initiale identique. Les [tests](../../tests/unified/graduate-revisions.test.mjs) reconstruisent les prédictions depuis les observations publiques et les seules réponses d'entraînement.
+
+| Hypothèses | Justes | Fausses | Abstentions |
+|---|---:|---:|---:|
+| Révisées, sans expérience ni transfert | 0 | 0 | 1 829 |
+| Transfert avant expérience | 976 | 205 | 648 |
+| Initiales après enquête | 1 130 | 62 | 637 |
+| Révisées après les mêmes sondes | 1 466 | 64 | 299 |
+| Révisées puis départagées par transfert | 1 485 | 64 | 280 |
+
+Le gain sur la dernière ligne provient de 19 abstentions levées dans SS07, SS11 et SS12. Ces cas ne sont pas indépendants. La fréquence d'une règle dans d'autres familles permet un départage après confrontation au monde. Lui confier immédiatement le choix serait plus risqué. Les 64 erreurs résiduelles incluent 26 cas dans CONN et 18 dans MEMO. L’outil d’analyse garde le droit de s’abstenir et de révoquer toutes les hypothèses. Cet essai mesure l'égalité de l’effet public à un pas. Il ne confère aucune victoire au pilote.
+
+Sur le banc, les 89 545 commandes incluent 80 743 répétitions de préfixe. 1 869 annulations et 34 remises à zéro ont restauré le point vérifié. 513 contrôles ont nécessité la reconstruction du préfixe. La topologie des commandes et la valeur d'une expérience sont à reprendre dans la décision autonome, en laissant distincts le geste proposé, la portée réelle et son résultat temporaire.
