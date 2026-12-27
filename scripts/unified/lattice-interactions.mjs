@@ -157,3 +157,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   console.log(report.main,report.active);
   for(const [k,t]of Object.entries(report.comparisons))console.log(k,t.won,t.finished,t.positive,t.negative,t.joint);
 }
+
+// Fixed-version intervention helpers also used to test implicit alignment.
+export {verify,similar,first,summary,pairs,delta,paired};
