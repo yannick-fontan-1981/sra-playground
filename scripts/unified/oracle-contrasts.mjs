@@ -8,7 +8,8 @@ import { dispatcher } from '../hid/native.mjs';
 import { read, save, digest } from './harness.mjs';
 
 const [cache, output, selection, design] = process.argv.slice(2);
-const followup=design?read(design).plans:undefined;
+const study=design?read(design):undefined;
+const followup=study?.plans;
 const seeds=new Map(read('docs/unified/evidence/U59j-native-runs.json.gz').rows.map(r=>[r.code,r.seed]));
 const frame = b=>b.frame.flat().map(p=>p.toString(16)).join('');
 function packet(b) {
@@ -117,8 +118,14 @@ for(const c of codes){
     if(p.control&&!tape[p.level-1].won&&!repairs.has(p.level))repairs.set(p.level,p.control);
   for(const [i,p] of probes.entries()){
     const {review,level,edits,predict,why,control}=p;
-    assert(reviews[review-1]?.levels.includes(level),c+' review '+review);
-    assert(typeof predict==='boolean'&&why.length>20);
+    if(study?.protocol==='prospective-pair'){
+      assert.equal(level,Math.floor(i/2)+1);
+      assert(Array.isArray(p.proof)&&!review&&p.chance>=0&&p.chance<=1);
+      assert.equal(predict,p.chance>=.5);
+    }else{
+      assert(reviews[review-1]?.levels.includes(level),c+' review '+review);
+      assert(typeof predict==='boolean'&&why.length>20);
+    }
     assert(edits.length);
     const key=digest([level,control]);
     if(!refs.has(key))refs.set(key,await trial(c,tape,level,undefined,control,repairs));
