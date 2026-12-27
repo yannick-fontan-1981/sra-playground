@@ -1,0 +1,184 @@
+{
+  "code": "POLA",
+  "view": "Les objets sont bicolores. Les deux moitiés donnent un axe et un sens, les contours et les murs donnent les cases. Un repère sur une case peut être recouvert pendant le mouvement et réapparaître après le départ d’un objet.",
+  "hidden": "Je conserve qui est sélectionné, la position et la polarité de tous les corps, les sites visés et la topologie des obstacles. Je distingue les voisinages d’influence à distance, la circulation d’une pièce et les conflits d’occupation lors d’une mise à jour simultanée.",
+  "plan": "Remonter de l’occupant stable recherché à ses fournisseurs de force. Pour chaque pivot, recalculer les voisins alignés, proposer les déplacements compatibles puis suivre la relaxation jusqu’à l’arrêt. Ne créditer un passage sur la cible qu’après confirmation.",
+  "transfer": "Deux charges se répondent derrière une grille de séparation. La grille peut couper la circulation de chacune sans empêcher leur attraction. Déplacer la source peut rendre une destination accessible à l’autre charge.",
+  "limit": "Les signes permettent d’inférer une interaction. La loi quantitative des intensités, l’ordre des conflits, l’arrêt et l’ordre de sélection doivent être départagés chaque fois que deux trajectoires restent possibles.",
+  "reviews": [
+    {
+      "passages": "73-113,133-149,236-288",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C01",
+        "C09",
+        "C11",
+        "C24"
+      ],
+      "evidence": "Le clic marque une pièce. Le pivot suivant peut déplacer deux pièces ou ne déplacer personne. Une seconde sélection de la même pièce précède parfois sa deuxième rotation.",
+      "proposal": "Le contrôle persiste jusqu’à son changement et la rotation déclenche le calcul de toutes les influences.",
+      "rival": "Toute rotation consommerait la sélection et demanderait de cliquer à nouveau.",
+      "test": "Retirer le second clic sans retirer le pivot et inverser séparément le sens d’un quart de tour isolé.",
+      "status": "retain",
+      "assessment": "La différence entre prise de contrôle et action physique permet d’économiser un geste. Elle n’implique pas le maintien du contrôle à travers un changement de scène.",
+      "principle": "Tester la persistance du destinataire d’une commande en supprimant la désignation redondante."
+    },
+    {
+      "passages": "150-184,289-316,478-484",
+      "levels": [
+        3
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C16",
+        "C22",
+        "C26"
+      ],
+      "evidence": "Un corps s’approche d’une cloison tandis que l’autre poursuit sa course. Un nouvel ordre peut viser le premier à sa nouvelle position.",
+      "proposal": "Le graphe d’action à distance peut traverser un obstacle qui arrête une translation physique. Le contrôle reste lié au corps déplacé.",
+      "rival": "Une paroi isolerait les partenaires et seul un clic sur un nouveau site permettrait de poursuivre.",
+      "test": "Laisser se produire le déplacement puis agir de nouveau sans sélectionner ni la nouvelle ni l’ancienne position.",
+      "status": "retain",
+      "assessment": "L’interaction à travers une séparation et la continuité du contrôle sont compatibles avec les déplacements décrits. Leur domaine doit rester distinct.",
+      "principle": "Construire des relations de portée différentes pour le déplacement de matière et la transmission d’une influence."
+    },
+    {
+      "passages": "317-381,452-491",
+      "levels": [
+        4,
+        5
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C07",
+        "C16",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Un pivot sans translation prépare un axe qui devient pertinent lorsqu’un autre corps se place en face. Une solution courte change le corps préparé.",
+      "proposal": "Raisonner à rebours sur le partenaire nécessaire à la dernière interaction et laisser concurrencer plusieurs préparations.",
+      "rival": "Il faudrait forcément suivre l’ordre de sélection du trajet observé.",
+      "test": "Économiser une sélection intermédiaire ou retirer le pivot qui préparait l’orientation de sa source.",
+      "status": "narrow",
+      "assessment": "L’influence vient de la paire et de sa situation, et la pièce commandée peut rester loin de la cible. Un geste sans déplacement ne doit donc pas être écarté par principe.",
+      "principle": "Composer un but avec les conditions imposées aux autres participants, même hors de son voisinage immédiat."
+    },
+    {
+      "passages": "165-199,382-451",
+      "levels": [
+        6
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C06",
+        "C10",
+        "C14",
+        "C25"
+      ],
+      "evidence": "Une pièce quitte un alignement avant d’y revenir. Un autre aimant a changé de position dans l’intervalle. Deux mobiles veulent atteindre la même cellule au dernier tick.",
+      "proposal": "Couper puis réactiver une interaction peut produire une nouvelle configuration stable sans changement net de la polarité commandée.",
+      "rival": "Deux quarts de tour opposés seraient une annulation exacte, et le premier passage sur la cible suffirait.",
+      "test": "Supprimer la paire opposée en conservant la phase de préparation puis retirer seulement la sélection intermédiaire.",
+      "status": "narrow",
+      "assessment": "Une rotation inverse restaure éventuellement l’orientation locale. La relaxation intermédiaire impose de vérifier la pose de tous les partenaires et la stabilité de l’occupation.",
+      "principle": "Distinguer l’inversion d’une commande de la restauration de l’état global lorsqu’une évolution autonome intervient."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      "predict": false,
+      "why": "Le pivot opposé inverse la polarité utile et devrait supprimer le rapprochement."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La première pièce reste sélectionnée durant les deux rotations nécessaires à l’inversion."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La pièce contrôlée reste la même après son déplacement malgré le changement de son adresse."
+    },
+    {
+      "review": 3,
+      "level": 4,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le deuxième pivot de la même pièce doit rester possible sans répéter le clic."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          8,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Supprimer le pivot préparatoire modifie le champ au moment de l’activation finale."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          13,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Sans désactivation et réactivation du dernier partenaire, la pose correcte ne devrait pas être stable."
+    },
+    {
+      "review": 4,
+      "level": 6,
+      "edits": [
+        [
+          15,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "On peut conserver les deux évolutions du champ en supprimant seulement la redésignation."
+    }
+  ],
+  "trialInference": "Sept prévisions sur sept tiennent. Les quatre économies de clic montrent que la continuité du contrôle résiste à un déplacement et à un changement d’orientation sur ces préfixes. La paire de pivots de fin est requise pour ce trajet, même si les angles se compensent. L’échec après son retrait ne détermine ni la loi quantitative du champ ni la règle de résolution des conflits."
+}

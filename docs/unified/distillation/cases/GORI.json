@@ -1,0 +1,345 @@
+{
+  "code": "GORI",
+  "view": "Deux corps sur des reliefs sont séparés par une zone libre. L’index fixe d’une graduation reprend le blanc d’un repère dans le ciel au premier essai. Les images intermédiaires montrent un mobile très bref qui n’est plus présent après l’action.",
+  "hidden": "Le réglage agit sur la norme d’une vitesse initiale et le point visé sur sa direction. Un événement peut terminer le vol ou changer brutalement le repère de position et de vitesse. Les marques précédentes peuvent survivre à un échec ordinaire.",
+  "plan": "Apprendre la courbure dans un segment sans collision, borner les réglages compatibles avec l’espace libre puis remonter du contact final à l’état demandé juste après une traversée. Localiser la première divergence à l’aide des images intermédiaires.",
+  "transfer": "Une pièce projetée par un convoyeur doit franchir une ouverture avec une vitesse suffisante pour une seconde étape. Deux entrées au même endroit peuvent donner des sorties très différentes après une déviation.",
+  "limit": "L’alignement de deux indices suggère un essai seulement. Le moteur actuel sait confronter la graduation au premier repère. Il lui manque une estimation vérifiée de l’arc, des collisions et des changements de vitesse.",
+  "reviews": [
+    {
+      "passages": "47-94,160-195",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C01",
+        "C11",
+        "C13",
+        "C21"
+      ],
+      "evidence": "Une commande latérale agit sur le remplissage, un clic produit de nombreuses images avant le retour au contrôle. Le second terrain ne fournit plus le même indice de visée.",
+      "proposal": "Séparer le réglage de la direction du lancement et garder la courbe temporaire comme preuve.",
+      "rival": "Le repère serait une destination qui téléporte le corps dès le clic.",
+      "test": "Éliminer les commandes qui s’annulent avant la visée. Faire varier la graduation seule sur un autre relief.",
+      "status": "retain",
+      "assessment": "Une préparation peut être nécessaire sans faire avancer le corps. La suggestion de visée ne doit pas être transférée telle quelle lorsque le relief change.",
+      "principle": "Repérer la variable modifiée par une action préparatoire puis contrôler son effet sur l’intervention qui la consomme."
+    },
+    {
+      "passages": "95-107,136-152,196-214",
+      "levels": [
+        2,
+        3
+      ],
+      "law": "residual",
+      "coherences": [
+        "C04",
+        "C09",
+        "C13",
+        "C18"
+      ],
+      "evidence": "Une première parabole peut franchir la première crête et encore heurter une surface avant l’arrivée. Le point visé demeure fixe pendant la correction.",
+      "proposal": "Décomposer un échec selon le premier contact bloquant et tester un seul changement de force sur la même direction.",
+      "rival": "Toute erreur de portée signifierait qu’il faut augmenter la force indéfiniment.",
+      "test": "Refaire le tir corrigé en retirant la tentative antérieure sans changer le réglage terminal.",
+      "status": "narrow",
+      "assessment": "L’échec éclaire la correction. Une force plus grande peut aussi déplacer le premier impact vers un autre obstacle.",
+      "principle": "Situer le premier événement incompatible avec le but avant de choisir le paramètre à réviser."
+    },
+    {
+      "passages": "108-123,216-240,269-285",
+      "levels": [
+        4,
+        6
+      ],
+      "law": "passage",
+      "coherences": [
+        "C05",
+        "C16",
+        "C22",
+        "C24"
+      ],
+      "evidence": "La sortie peut être montante ou descendante selon la vitesse à l’entrée et la disposition relative des deux ouvertures.",
+      "proposal": "Propager une position et une vitesse à travers chaque rupture puis relancer le modèle libre dans le nouveau repère.",
+      "rival": "Tout transit par la bonne paire assurerait l’arrivée indépendamment de la vitesse.",
+      "test": "Écarter les visées intermédiaires en conservant l’entrée finale puis changer le réglage à direction fixée.",
+      "status": "narrow",
+      "assessment": "Le passage est une condition intermédiaire. Les orientations concordantes et perpendiculaires demandent de comparer les vecteurs des deux côtés avant de transférer une transformation.",
+      "principle": "Pour composer deux segments de mouvement, conserver l’état dynamique dont dépend la continuation après un passage."
+    },
+    {
+      "passages": "124-135,241-268,450-459",
+      "levels": [
+        5
+      ],
+      "law": "budget",
+      "coherences": [
+        "C10",
+        "C17",
+        "C20",
+        "C24"
+      ],
+      "evidence": "Après épuisement, une même visée est réessayée à un autre réglage de départ. Une nouvelle correction reproduit ensuite un couple déjà testé avant la reprise.",
+      "proposal": "Mémoriser les essais par géométrie, réglage et direction. Relever la nouvelle valeur de la commande après chaque reprise.",
+      "rival": "Rejouer le même clic serait toujours une répétition ou l’épuisement serait une condition d’ouverture.",
+      "test": "Atteindre depuis le début le réglage final et effectuer la dernière visée avant toute recharge.",
+      "status": "retain",
+      "assessment": "Une reprise publique permet d’utiliser un échec informatif. Elle n’implique pas que la réserve intervient dans le mécanisme d’arrivée.",
+      "principle": "Réinitialiser les paramètres effectivement restaurés tout en conservant les relations expérimentales dont le contexte reste identique."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Garder un incrément et un tir suffit si les commandes précédentes n’ont fait que calibrer."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          2,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une unité de force en moins à visée inchangée devrait supprimer la marge nécessaire."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          5,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La tentative ratée ne modifie pas le relief nécessaire au tir suivant."
+    },
+    {
+      "review": 3,
+      "level": 4,
+      "edits": [
+        [
+          2,
+          3
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La sortie attendue dépend des trois incréments et du dernier rayon, pas de la marque des tirs antérieurs."
+    },
+    {
+      "review": 4,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          13,
+          4,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Reconstruire directement le dernier réglage doit éviter la décharge et les essais de redécouverte."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une vitesse d’entrée plus faible modifie aussi l’état après le changement de repère."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          2,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Après le succès à deux incréments, réduire encore d’un cran pour chercher une limite inférieure sur ce rayon fixe."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          3
+        ]
+      ],
+      "predict": false,
+      "why": "Tester aussi l’absence de réglage pour distinguer un intervalle de réussite d’une visée toujours gagnante."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          4,
+          0,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Tester en sens inverse si un quatrième incrément ferait dépasser la fenêtre de sortie utile."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      "predict": false,
+      "why": "Avec un décrément depuis l’ouverture et le même rayon, l’entrée accessible à puissance accrue devrait manquer."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Avec 5 incréments depuis l’ouverture et le même rayon, le réglage voisin de la zone gagnante pourrait encore permettre l’arrivée."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Avec 6 incréments depuis l’ouverture et le même rayon, l’énergie supplémentaire devrait emmener le corps au-delà du domaine observé."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Avec 7 incréments depuis l’ouverture et le même rayon, l’énergie supplémentaire devrait emmener le corps au-delà du domaine observé."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Avec 8 incréments depuis l’ouverture et le même rayon, l’énergie supplémentaire devrait emmener le corps au-delà du domaine observé."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Avec 9 incréments depuis l’ouverture et le même rayon, l’énergie supplémentaire devrait emmener le corps au-delà du domaine observé."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Avec 10 incréments depuis l’ouverture et le même rayon, l’énergie supplémentaire devrait emmener le corps au-delà du domaine observé."
+    }
+  ],
+  "trialInference": "Le tir initial suffit en deux gestes et les tentatives intermédiaires sont évitables aux niveaux 3 à 5 lorsqu’on fournit déjà les corrections. La reprise du cinquième n’est donc pas une précondition. Deux refus prédits à tort au dernier niveau, avec deux puis quatre incréments, ont motivé un balayage complémentaire. À direction inchangée, les réglages de −1 à +1 et de +6 à +10 n’accordent aucun crédit, les quatre réglages de +2 à +5 en donnent un. Le réglage +3 est le témoin. L’intervalle est constaté pour cette visée et ce terrain. Un seul succès n’impose ni une vitesse unique ni le même trajet."
+}

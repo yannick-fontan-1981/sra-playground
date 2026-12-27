@@ -1,0 +1,183 @@
+{
+  "code": "DICO",
+  "view": "Des groupes de lampes sont délimités par deux bordures et quatre commandes reprennent leurs couleurs par paires. Un clic peut modifier le découpage sans éteindre de lampe. Un autre produit une propagation transitoire qui disparaît de la dernière image.",
+  "hidden": "Je garde distincts le défaut supposé fixe, la région affichée, les candidats compatibles avec les essais, la portée de la prochaine commande et les essais restant disponibles. Le dernier bouton marqué ne suffit pas à reconstruire cette mémoire.",
+  "plan": "Constituer les deux groupes visibles et mesurer l’extinction à l’extérieur du groupe interrogé. Conserver le groupe en cas de propagation globale, l’exclure sinon. Recadrer quand la subdivision disponible devient peu informative. Réserver l’essai final même après identification.",
+  "transfer": "On peut localiser une fuite en fermant des branches d’un circuit. Couper une branche peut modifier les mesures de tout le réseau. Si plusieurs fuites coexistent, un résultat positif ne permet plus d’éliminer systématiquement le complément.",
+  "limit": "La décision dépend du film public et de la fiabilité de l’hypothèse de défaut unique. Si aucun candidat ne subsiste, vérifier la portée et les images avant de postuler plusieurs causes.",
+  "reviews": [
+    {
+      "passages": "80-99,125-177,209-256",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C01",
+        "C13",
+        "C22"
+      ],
+      "evidence": "Une extinction peut atteindre des lampes non pressées avant le retour à la configuration initiale. La marque de sélection existe dans les deux cas.",
+      "proposal": "Mesurer la réponse hors de la zone sollicitée et conserver cette information après le retour à l’éclairage normal.",
+      "rival": "Le bouton qui reste marqué signalerait toujours une réponse positive.",
+      "test": "Supprimer une interrogation dans une suite dont les choix ultérieurs sont fixés et vérifier si elle conditionnait matériellement la réussite.",
+      "status": "retain",
+      "assessment": "La marque désigne une commande et la propagation indique une appartenance sous l’hypothèse retenue. Une interrogation informe même quand elle ne prépare pas le monde.",
+      "principle": "Distinguer le dernier réglage visible de la réponse transitoire produite par l’expérience."
+    },
+    {
+      "passages": "133-156,179-204,257-310",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C02",
+        "C13",
+        "C21",
+        "C24"
+      ],
+      "evidence": "Un bouton de cadrage réaffecte une même couleur à une sous-région. Plusieurs interrogations négatives successives peuvent conduire au bon élément.",
+      "proposal": "Les contrôles de navigation modifient la portée de la prochaine expérience, sans changer le défaut ni consommer une interrogation physique.",
+      "rival": "La couleur du premier groupe resterait l’identité de ses éléments à toutes les profondeurs.",
+      "test": "Enlever une subdivision centrale et poursuivre exactement les mêmes tests à l’écran.",
+      "status": "retain",
+      "assessment": "Une commande doit être indexée par sa portée au moment où elle est utilisée. La suite d’actions n’est pas indépendante du cadrage.",
+      "principle": "Recalculer le référent d’un signe après toute transformation du contexte qui le définit."
+    },
+    {
+      "passages": "311-375,378-457",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "credit",
+      "coherences": [
+        "C13",
+        "C14",
+        "C21",
+        "C28"
+      ],
+      "evidence": "L’espace des possibilités peut être réduit à un seul élément avant le dernier test. Une confirmation physique est encore présente dans le témoin.",
+      "proposal": "Distinguer identifier un candidat et faire constater son acceptation par un test de portée unitaire.",
+      "rival": "Une fois la dernière subdivision visible, le crédit serait attribué automatiquement.",
+      "test": "Retirer le dernier test et comparer à une suite où seuls les recadrages et la confirmation finale sont conservés.",
+      "status": "narrow",
+      "assessment": "Un trajet dont les choix sont connus permet de retirer des essais informatifs. Il n’indique pas comment choisir les bonnes régions en situation inconnue.",
+      "principle": "Réserver une action d’attestation lorsque la connaissance d’une réponse ne suffit pas à obtenir son effet."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "À branche ultérieure fixée, une observation d’appartenance ne devrait pas ouvrir physiquement la subdivision."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          7,
+          1,
+          [
+            28,
+            3
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "La confirmation tente le complément du dernier groupe identifié."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          4,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans cette subdivision, le même contrôle final devrait encore désigner plusieurs lampes."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          6,
+          1,
+          [
+            38,
+            3
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "À la troisième subdivision, une autre branche doit exclure le vrai candidat."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          13,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le cadrage final ne réalise pas à lui seul la vérification unitaire requise."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Avec l’ordre des régions déjà fixé, supprimer les sondes informatives doit préserver la confirmation terminale."
+    }
+  ],
+  "trialInference": "Les six essais concordent. Au sixième niveau, huit interrogations disparaissent du trajet de 17 commandes sans empêcher l’acceptation. C’est un témoin avec branche fournie. Il ne mesure aucune économie pour un diagnosticien qui ignore la position du défaut. Au troisième, oublier un découpage échoue. Au cinquième, l’identification sans test final reste insuffisante."
+}

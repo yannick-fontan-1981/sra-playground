@@ -1,0 +1,191 @@
+{
+  "code": "SYME",
+  "view": "Une grille dense présente des motifs presque répétés. Les premières erreurs ont des valeurs inhabituelles, mais des exemples ultérieurs utilisent les mêmes valeurs que les motifs sains. Il faut distinguer la cellule à corriger des témoins de sa corruption.",
+  "hidden": "Je garde plusieurs actions géométriques sur les coordonnées. Une orbite regroupe les cellules censées se correspondre. Sa valeur de référence est une hypothèse persistante fondée sur les partenaires, la fréquence des écarts et l’effet des clics observés.",
+  "plan": "Comparer réflexion, demi-tour et compositions sur les zones préservées. Chercher des perturbations rares expliquant les désaccords. Privilégier une correction isolée dont les partenaires s’accordent et vérifier après chaque clic si le modèle devient plus cohérent.",
+  "transfer": "Dans un document imprimé à plusieurs exemplaires, trois copies d’un libellé identique peuvent contredire une quatrième. Si les quatre ont été altérées de la même façon, la régularité ne suffit plus à reconnaître l’original.",
+  "limit": "Une opposition à deux valeurs équiprobables reste indéterminée sans autre signe. La réponse de crédit seule ne distingue pas une image attendue de toutes les images qui partagent sa symétrie.",
+  "reviews": [
+    {
+      "passages": "56-89,104-127,154-203",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C02",
+        "C03",
+        "C13",
+        "C19"
+      ],
+      "evidence": "La correspondance dominante change de direction puis devient un demi-tour. Plusieurs couleurs peuvent signaler une entrée incompatible avec son partenaire.",
+      "proposal": "Identifier le transport de coordonnées avant de chercher quelle valeur est défectueuse.",
+      "rival": "Il suffirait de corriger toutes les cellules d’une même teinte rare sur chaque grille.",
+      "test": "Permuter deux corrections indépendantes et retirer une correction de la deuxième famille d’erreurs.",
+      "status": "retain",
+      "assessment": "L’objet transférable est la procédure de comparaison des partenaires. Ni la teinte initiale ni un axe horizontal unique ne sont nécessaires à chaque nouvel exemple.",
+      "principle": "Chercher la transformation commune qui maximise les accords sur les éléments déjà fiables, puis diagnostiquer ses exceptions."
+    },
+    {
+      "passages": "72-89,128-149,204-219,247-262",
+      "levels": [
+        4,
+        6
+      ],
+      "law": "match-pose",
+      "coherences": [
+        "C02",
+        "C03",
+        "C14",
+        "C27"
+      ],
+      "evidence": "Des quadruplets peuvent présenter une répartition de trois contre un sans aucune teinte rare à l’échelle du plateau.",
+      "proposal": "Utiliser le consensus local pour proposer une correction, conserver la valeur proposée et vérifier ensuite l’acceptation.",
+      "rival": "Chaque cellule figurant dans une paire en désaccord devrait être modifiée.",
+      "test": "Doubler une correction ou en permuter plusieurs sur des orbites différentes avant de terminer la suite.",
+      "status": "narrow",
+      "assessment": "Le consensus vaut en présence d’une corruption minoritaire. Modifier tous les membres d’une orbite de façon cohérente pourrait préserver le motif tout en manquant la référence.",
+      "principle": "Séparer les témoins d’une violation des variables réellement à corriger et conserver la référence tant qu’elle est appuyée."
+    },
+    {
+      "passages": "74-90,220-246",
+      "levels": [
+        5
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C10",
+        "C17",
+        "C20"
+      ],
+      "evidence": "Deux points proches dans la suite touchent la même cellule. Un clic sur un élément conforme peut produire une erreur, puis une seconde intervention la corriger.",
+      "proposal": "Le support utile est toute la cellule. Deux bascules successives peuvent restaurer sa référence à coût supplémentaire.",
+      "rival": "Les deux points auraient chacun une fonction indépendante nécessaire pour terminer.",
+      "test": "Retirer ensemble les deux clics voisins, puis en retirer seulement un en gardant la fin identique.",
+      "status": "retain",
+      "assessment": "Le résultat d’une commande dépend du contenu courant. L’utilité du second geste peut être la réparation d’un dommage évitable.",
+      "principle": "Évaluer un cycle complet face au trajet qui le supprime avant de considérer sa dernière correction comme un sous-but permanent."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            12,
+            35
+          ],
+          [
+            7,
+            34
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les deux premières corrections occupent des cellules distinctes et devraient commuter."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          7,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Un défaut de la seconde classe resterait en place malgré la réparation des premiers."
+    },
+    {
+      "review": 1,
+      "level": 3,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            12,
+            23
+          ],
+          [
+            10,
+            16
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "La composition de deux corrections locales ne dépend pas de l’axe de symétrie."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            33,
+            43
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Recliquer sur la première correction devrait réintroduire l’écart initial."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          11,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Les deux points voisins constituent une erreur immédiatement réparée dans une cellule."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          11,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Un seul des deux clics doit laisser la cellule initialement saine en défaut."
+    },
+    {
+      "review": 2,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          3,
+          [
+            25,
+            43
+          ],
+          [
+            24,
+            31
+          ],
+          [
+            34,
+            31
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Changer l’ordre des trois premières corrections indépendantes doit préserver l’acceptation."
+    }
+  ],
+  "trialInference": "Les sept essais concordent. Les deux clics du cinquième niveau sont dispensables ensemble mais en enlever seulement un échoue. Les inversions d’ordre aux niveaux 1, 3 et 6 réussissent. Ce résultat ne justifie pas un ordre arbitraire si le protocole peut s’arrêter avant la fin ou si un clic change la référence d’autres cellules."
+}

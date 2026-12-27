@@ -1,0 +1,211 @@
+{
+  "code": "RECR",
+  "view": "La légende apparie des types dans un cycle de dominance. Deux listes s’affrontent en tête. Les emplacements à remplir ne sont utilisables qu’après une étape réussie et une file résiduelle subsiste entre les rencontres.",
+  "hidden": "Je distingue les rôles ordonnés encore disponibles, le préfixe adverse, les besoins des salles suivantes, le quota de recrutement et la phase. Un gagnant conserve sa place et peut servir plusieurs fois. Une égalité retire les deux têtes.",
+  "plan": "Simuler la réduction jusqu’à épuisement d’une liste. Écarter aussi l’épuisement simultané. Pour chaque recrutement légal, préfixer le reste de la file aux renforts possibles et tester la suite des salles avant de recommander le premier choix.",
+  "transfer": "Sur une chaîne de production, un outil adapté demeure en tête pour plusieurs pièces alors qu’un consommable peut disparaître au premier usage. La réserve nécessaire à la phase suivante dépend de l’ordre autant que des quantités.",
+  "limit": "Une file de même composition peut changer d’ordre sans changer le résultat de certaines suites. Une réussite ne démontre ni l’utilité individuelle de toutes les recrues ni un maximum de survivants.",
+  "reviews": [
+    {
+      "passages": "135-164,228-261",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "residual",
+      "coherences": [
+        "C06",
+        "C10",
+        "C21"
+      ],
+      "evidence": "Le premier renfort se place derrière deux unités qui vont disparaître. Il peut ensuite traiter deux adversaires identiques sans être consommé.",
+      "proposal": "Propager le suffixe ordonné tant que ses éléments ne sont pas éliminés, y compris après une victoire intermédiaire.",
+      "rival": "Chaque duel supprimerait automatiquement la première unité des deux files.",
+      "test": "Remplacer le spécialiste par une recrue déjà représentée et comparer une autre affectation de même longueur au niveau suivant.",
+      "status": "retain",
+      "assessment": "Les répétitions d’effets deviennent possibles si le vainqueur reste disponible. La force d’un renfort dépend des rôles qui seront encore présents lorsqu’il sera sollicité.",
+      "principle": "Suivre la durée de disponibilité des ressources en simulant leurs consommateurs successifs."
+    },
+    {
+      "passages": "149-166,262-301",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C04",
+        "C13",
+        "C20",
+        "C21"
+      ],
+      "evidence": "Les affectations sont ajoutées en queue. Deux permutations peuvent changer le reste d’un combat puis laisser le même rôle après le suivant.",
+      "proposal": "Maintenir les deux ordres jusqu’à ce que les continuations convergent sur le même état utile.",
+      "rival": "Il suffirait de compter le nombre de représentants de chaque type dans chaque salle.",
+      "test": "Permuter deux affectations voisines sans changer les effectifs et conserver tout le suffixe d’actions.",
+      "status": "narrow",
+      "assessment": "Ni la préservation des effectifs ni un même crédit ne suffisent à identifier les états intermédiaires. La première divergence et la possibilité d’une convergence sont à mesurer séparément.",
+      "principle": "Fusionner deux histoires lorsque leurs effets futurs deviennent équivalents sur les obligations restantes."
+    },
+    {
+      "passages": "165-207,302-348,383-397",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C07",
+        "C10",
+        "C14",
+        "C28"
+      ],
+      "evidence": "Un rôle peut être recruté sans être jamais consommé. Le dernier quota doit cependant être intégralement attribué avant le combat.",
+      "proposal": "Séparer l’obligation de remplir un quota et le besoin fonctionnel du prochain rôle. Optimiser les survivants à nombre de commandes égal.",
+      "rival": "Si un renfort ne combat pas, l’action qui l’attribue serait toujours supprimable.",
+      "test": "Retirer une attribution sans consommateur puis tester une autre affectation complète de toute une chaîne.",
+      "status": "retain",
+      "assessment": "La clôture de phase conditionne la prochaine commande. Une réalisation avec davantage de survivants reste une autre solution à l’objectif de crédit.",
+      "principle": "Distinguer participation causale à une transformation et contribution à l’ouverture de la phase qui la rend possible."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          1,
+          [
+            16,
+            55
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Un renfort du même type que les deux survivants ne devrait pas vaincre les adversaires restants."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          2,
+          1,
+          [
+            36,
+            55
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Deux renforts de même type constituent une autre affectation gagnante à effectif identique."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          2,
+          2,
+          [
+            36,
+            55
+          ],
+          [
+            16,
+            55
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Le premier combat modifié laisse une unité de plus, mais la réduction suivante devrait rétablir la même tête."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          5,
+          2,
+          [
+            26,
+            55
+          ],
+          [
+            36,
+            55
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "La permutation des deux recrues peut exposer trop tôt le rôle à conserver dans cette salle."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          10,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une commande de combat arrive alors que le dernier quota n’a pas été entièrement attribué."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          2,
+          13,
+          [
+            26,
+            55
+          ],
+          [
+            16,
+            55
+          ],
+          5,
+          [
+            16,
+            55
+          ],
+          [
+            36,
+            55
+          ],
+          5,
+          [
+            26,
+            55
+          ],
+          [
+            26,
+            55
+          ],
+          5,
+          [
+            16,
+            55
+          ],
+          5,
+          [
+            16,
+            55
+          ],
+          [
+            16,
+            55
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "L’affectation alternative de la description augmente les survivants avec la même longueur de file engagée."
+    }
+  ],
+  "trialInference": "Les six variantes concordent. L’ordre inversé laisse le crédit au troisième niveau et le supprime au quatrième. Le nombre de rôles par type ne suffit donc pas toujours à prévoir le résultat. Au cinquième, la suppression d’une affectation sans combat observé condamne la suite. La nouvelle affectation complète du sixième obtient aussi le crédit, sans que ce seul résultat mesure les survivants."
+}

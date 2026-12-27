@@ -1,0 +1,203 @@
+{
+  "code": "ONDE",
+  "view": "Des pistes colorées répétées partagent plusieurs verticales pointées. Chaque repère latéral d’une jauge reste à hauteur constante. Le liseré d’un onglet et les deux signes entourant une rangée de vignettes indiquent peut-être deux modes de commande.",
+  "hidden": "Je sépare les phases relatives de chaque piste, leur période, la sélection et une commande collective de gains inconnus. La lecture attendue en chaque repère dépend de toutes les pistes à cette abscisse. Plusieurs phases peuvent expliquer le même vecteur visible.",
+  "plan": "Mesurer plusieurs périodes d’un profil, chercher le décalage qui explique sa nouvelle silhouette puis former les contributions possibles aux repères. Inverser la conjonction des mesures. Comparer ensuite le coût d’un réglage individuel et d’un réglage collectif suivi de corrections.",
+  "transfer": "Pour alimenter plusieurs créneaux d’un réseau, deux producteurs périodiques peuvent conserver la même production à midi et modifier la réserve du soir. Une tarification par seuil ferait perdre l’information sur la somme exacte.",
+  "limit": "Les états effectivement utilisés par le pilote à commandes individuelles suffisent pour ces victoires. Ils ne renseignent pas les gains du canal collectif. Repartir d’une observation connue après une commande contradictoire.",
+  "reviews": [
+    {
+      "passages": "60-82,101-117,154-191,221-263",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "joint",
+      "coherences": [
+        "C04",
+        "C07",
+        "C14",
+        "C18"
+      ],
+      "evidence": "Deux sommets décalés peuvent contribuer à une seule graduation. La seconde scène comporte déjà une première égalité avant toute intervention.",
+      "proposal": "Supposer que les lectures simultanées additionnent des contributions locales évaluées à des positions fixes.",
+      "rival": "Le témoin serait lié à la hauteur de la première courbe seule ou à un emplacement imposé du film.",
+      "test": "Atteindre la même cible par deux translations d’une seule piste et comparer au trajet collectif.",
+      "status": "retain",
+      "assessment": "La première lecture admet plusieurs décompositions. Seule l’égalité des sorties est requise lors du crédit, la sélection finale reste à vérifier ailleurs.",
+      "principle": "Tester si plusieurs décompositions d’une même mesure finale sont substituables avant de verrouiller l’état de ses contributeurs."
+    },
+    {
+      "passages": "119-153,265-309",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C01",
+        "C13",
+        "C21",
+        "C24"
+      ],
+      "evidence": "Une sélection peut modifier le contour d’un bouton sans changer une seule hauteur. Deux actions de direction identiques peuvent alors agir sur des profils différents.",
+      "proposal": "Interpréter le bouton comme une variable d’adressage de la prochaine transformation individuelle.",
+      "rival": "Le clic agirait directement sur la somme et toute translation concernerait toujours la même piste.",
+      "test": "Déplacer une correction de l’autre côté du changement de sélection en conservant l’ensemble des gestes.",
+      "status": "retain",
+      "assessment": "Le résultat pertinent pour la suite est le couple réglages et sélection. Une équivalence de lectures immédiates est insuffisante pour agréger deux états.",
+      "principle": "Inclure dans la représentation d’un état le destinataire latent d’une intervention future."
+    },
+    {
+      "passages": "139-175,289-366",
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "law": "independent",
+      "coherences": [
+        "C04",
+        "C20",
+        "C27"
+      ],
+      "evidence": "Une même variation commune déplace plusieurs profils avec des gains distincts. Le réglage manuel ne modifie que la piste sélectionnée.",
+      "proposal": "Les deux déplacements s’additionnent modulo les périodes, tant que la sélection de la commande individuelle reste inchangée.",
+      "rival": "Le signe collectif ferait défiler une suite de situations enregistrées et effacerait les corrections antérieures.",
+      "test": "Effectuer les corrections individuelles avant la translation commune. Changer séparément leur piste d’application.",
+      "status": "narrow",
+      "assessment": "Le déplacement collectif peut commuter avec des incréments, mais une sélection peut changer leur support. Un crédit anticipé peut aussi couper la suite.",
+      "principle": "Éprouver séparément la commutation des effets et celle des commandes qui choisissent où ils agissent."
+    },
+    {
+      "passages": "337-366,423-436,582-597",
+      "levels": [
+        6
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C10",
+        "C14",
+        "C18",
+        "C27"
+      ],
+      "evidence": "Une jauge satisfait déjà son repère à l’ouverture du dernier niveau. Le témoin doit rompre cet accord.",
+      "proposal": "Interdire toute transition qui rendrait fausse une égalité déjà acquise.",
+      "rival": "Certaines égalités ne sont obligatoires qu’au terme du plan et peuvent être rétablies par compensation.",
+      "test": "Chercher d’abord un trajet contraint, puis libérer la première égalité et réévaluer simultanément les sorties au terme.",
+      "status": "reject",
+      "assessment": "Le contrôle exhaustif décrit dans le raisonnement épuise le sous-espace contraint au dernier niveau. Les solutions individuelles et collectives y paient un désaccord provisoire.",
+      "principle": "Avant de traiter une contrainte comme un invariant, tester si sa violation temporaire laisse une correction accessible."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1,
+          3,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Deux déplacements individuels donnent une autre décomposition de la cible cinq."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          1,
+          3,
+          [
+            11,
+            3
+          ],
+          3,
+          3
+        ]
+      ],
+      "predict": true,
+      "why": "Compenser la première somme tout en ajustant la seconde sans recourir au film."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          2,
+          2,
+          4,
+          [
+            11,
+            3
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "La correction précédant la sélection affecte un autre destinataire."
+    },
+    {
+      "review": 3,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          3,
+          3,
+          [
+            48,
+            3
+          ],
+          [
+            48,
+            3
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Corriger le canal initial avant les deux translations communes conserve toutes les phases finales."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          4,
+          2,
+          [
+            11,
+            3
+          ],
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "Un des deux décalages manuels intervient sur la mauvaise piste après permutation."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          4,
+          4,
+          4,
+          4,
+          [
+            48,
+            3
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Avec une sélection constante, l’ordre des décalages commun et individuels doit laisser identique le tuple final."
+    }
+  ],
+  "trialInference": "Les six variantes concordent. Aux deux premiers niveaux, le réglage individuel suffit sans avancer le film. Permuter la correction avec le changement de sélection supprime le crédit aux niveaux 3 et 5. Permuter les incréments collectifs et individuels sans changer leur destinataire conserve le crédit aux niveaux 4 et 6. Cela établit deux commutations de suites précises, sans identifier les gains de toutes les commandes."
+}
