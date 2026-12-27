@@ -7913,3 +7913,16 @@ Une association établie au tour précédent est une hypothèse de continuité. 
 Les 55 variantes modifiées passent ainsi de 161 à 330 niveaux. Les six expériences supplémentaires du dernier bras portent les victoires de 49 à 55. Les 167 nouveaux dictionnaires annoncés dans ces variantes coïncident avec les substitutions effectivement utilisées. Cela n’implique pas une anticipation parfaite des changements. Une ancienne correspondance est encore retenue après une mesure non discriminante dans quatre essais et 65 prévisions numériques sont fausses. La version recevant les [images intermédiaires](evidence/U192a-movie.json.gz) termine les 25 changements simples en 675 gestes avec 598 prévisions justes sur 615. Cette dernière condition était déjà résolue par U191a.
 
 Ces variantes mesurent la révision du lecteur sur un univers connu, séparément du pilote complet. Pour reproduire, exécuter `node scripts/unified/glyph-shifts.mjs --check stable` et `--check movie`. La campagne U191a antérieure a également passé 1 550 tests et la vérification des types.
+
+## U193a · Une commande peut changer de signification
+
+La [même révision](../../src/gsa/factors/glyph-contexts.mjs) s’applique désormais à des effets sans magnitude. Une touche peut faire progresser plusieurs mots, en interrompre un, ou ne rien déplacer. Pour chaque réponse publique, le [lecteur](../../src/gsa/factors/glyph-commands.mjs) garde les lettres compatibles avec les deux hypothèses d’interruption. Il peut éliminer des associations avant de savoir lire un signe. Il réutilise les préfixes et les liaisons précédentes tant que les mesures les permettent.
+
+**Transfert du principe de REGN à SEQN.** Dans le [banc de commandes](../../scripts/unified/glyph-commands.mjs), les 23 permutations non identiques des quatre commandes interviennent chacune après une des cinq frontières visibles. La permutation modifie la touche adressée au moteur physique et reste cachée au lecteur. Les cinq passages témoins sans permutation donnent une trajectoire identique dans chaque bras. Les preuves des choix sont figées avant les observations. Le vérificateur utilise le témoin ordinaire pour contrôler a posteriori les associations annoncées.
+
+| Lecture des mêmes 115 variantes | Campagnes terminées | Niveaux | Gestes | Prévisions de progression manquées |
+|---|---:|---:|---:|---:|
+| [Liaisons maintenues sans révision contextuelle](evidence/U193a-fixed.json.gz) | 44 | 459 | 3 790 | 314 |
+| [Révision contextuelle](evidence/U193a-revised.json.gz) | 115 | 690 | 6 170 | 427 |
+
+Le composant révisé publie une nouvelle correspondance exacte dans chacun des 115 essais. Le premier bras s’arrête souvent plus tôt. Les coûts bruts ne suffisent donc pas pour conclure à un gain d’efficacité. Ces essais démontrent la réutilisation du mécanisme de révision sur une autre sorte d’effet. Ils ne démontrent pas que des souvenirs de REGN ont été importés dans SEQN. Reproduire avec `node scripts/unified/glyph-commands.mjs --check fixed` et `--check revised`.

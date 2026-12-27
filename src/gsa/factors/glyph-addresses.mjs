@@ -13,7 +13,17 @@ export function solutions(labels,targets,observations,{limit=128,nodes=8192}={})
   if(!unique(labels)||!unique(targets)||labels.length!==targets.length||
      !Number.isSafeInteger(limit)||limit<1||!Number.isSafeInteger(nodes)||nodes<1)return;
   const candidates=labels.map(()=>new Set(targets));
-  for(const {terms,delta}of observations){
+  for(const row of observations){
+    // A categorical observation can delimit the set of responsive
+    // signs without giving a numeric magnitude, including a rejection.
+    if(row.constraint){
+      const {target,possible}=row.constraint;
+      if(!targets.includes(target)||!Array.isArray(possible)||
+         possible.some(t=>!labels.includes(t))||row.terms||row.delta)return;
+      for(const [i,k]of labels.entries())if(!possible.includes(k))candidates[i].delete(target);
+      continue;
+    }
+    const {terms,delta}=row;
     if(!(terms instanceof Map)||!(delta instanceof Map)||!equal(sorted([...delta.keys()]),sorted(targets))||
       [...terms].some(([k,ns])=>!labels.includes(k)||!Array.isArray(ns)||ns.some(t=>typeof t!=='string'||!t.length)))return;
     for(const [channel,n]of delta){
@@ -31,7 +41,7 @@ export function solutions(labels,targets,observations,{limit=128,nodes=8192}={})
     if(++examined>nodes){truncated=true;return}
     if(j===order.length){
       const basis=new EffectBasis();
-      for(const {terms,delta,source}of observations)for(const [ink,names]of terms){
+      for(const {terms,delta,source}of observations)for(const [ink,names]of terms??[]){
         const target=map.get(ink),v=delta.get(target);
         if(!names.length)continue;
         if(basis.observe(names,v,{source,ink,target})==='contradiction'){

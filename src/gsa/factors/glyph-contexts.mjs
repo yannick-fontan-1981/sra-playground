@@ -11,7 +11,7 @@ function fit(parts){
   const basis=new EffectBasis();
   for(const {rows,links}of parts){
     const dictionary=new Map(links);
-    for(const {terms,delta,source}of rows)for(const [ink,names]of terms){
+    for(const {terms,delta,source}of rows)for(const [ink,names]of terms??[]){
       const channel=dictionary.get(ink);
       if(basis.observe(names,delta.get(channel),{source,ink,channel})==='contradiction')return;
     }

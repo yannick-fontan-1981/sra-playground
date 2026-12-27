@@ -3,6 +3,7 @@
 // are never a substitute for perceiving the current occurrence.
 import {meters,figuresOn} from './glyphs.mjs';
 import {GlyphResponses} from './glyph-responses.mjs';
+import {ResponsiveLetters} from './glyph-commands.mjs';
 import {phrases,advance,completed,assignments,finish} from './prefixes.mjs';
 import {compare,predict,checkProgress,inverse} from './joint-tasks.mjs';
 import {alternatives} from './counterparts.mjs';
@@ -55,9 +56,12 @@ export class Symbols{
     this.options=options;
     this.bindings=new Map();this.failed=new Map();
     this.beliefs=new Map();
+    if(options.lexicon&&options.glyphStudy?.commandShifts&&!options.noPrefixMemory&&!options.noLetterTransfer)
+      this.dispatch=new ResponsiveLetters();
     this.boundary();
   }
   boundary(){
+    this.dispatch?.boundary();
     this.active=undefined;this.past=[];this.rejected=new Set();this.rewind=undefined;this.streak=0;this.last=undefined;
     if(this.options.lexicon&&(!this.responses||this.options.noLetterTransfer))this.responses=new GlyphResponses(this.options.glyphStudy);
     if(this.options.noLetterTransfer){this.bindings.clear();this.failed.clear();this.interference=undefined}
@@ -75,8 +79,10 @@ export class Symbols{
     if(moves.length>=2&&!this.options.noPrefixes){
       const lines=phrases(s);
       const alphabet=[...new Set(lines.flatMap(g=>g.word))];
-      if(lines.length&&alphabet.length>1&&alphabet.length<=moves.length)
+      if(lines.length&&alphabet.length>1&&alphabet.length<=moves.length){
+        this.dispatch?.enter(alphabet,moves);
         return {lines,alphabet,words:lines.map(g=>g.word)};
+      }
     }
     if(menu.includes(6)&&!this.options.noRecallTask){
       const scale=meters(s)[0];
@@ -191,12 +197,17 @@ export class Symbols{
       bindings=prior;
       choices=assignments(alphabet,moves,letter,bindings,this.failed);
     }
+    const remap=joint&&this.dispatch?.propose(words,at,letter,interrupt);
+    if(remap){
+      choices=remap.scores.map(t=>t.d);
+      bindings=new Map();
+    }
     if(!choices.length)return;
     const d=choices[0],intended=advance(words,at,letter,interrupt);
     const rival=advance(words,at,letter,!interrupt);
     const effect=joint&&predict(words,at,letter,interrupt,joint.meter);
     const expected=effect?.next??intended;
-    const proof={law:'sharedPrefix',start:at,to:expected,places:words.map(w=>w.length),
+    const proof={law:'sharedPrefix',...remap&&{remap},start:at,to:expected,places:words.map(w=>w.length),
       joint:path.map(k=>alphabet.indexOf(k)),choices,binding:bindings.get(letter)?.ref,
       ...bindings.get(letter)?.basis&&{activation:bindings.get(letter)},
       interference:this.interference,alternative:!same(rival,intended)?rival:undefined,
@@ -214,6 +225,8 @@ export class Symbols{
             this.options.noFilmEvidence?undefined:film);
           if(credit&&!ok||!credit&&(!n||effect.renewal||result.allowance===false))return;
           const observed=credit&&ok?intended:result.observed;
+          const signal=this.dispatch?.note(words,at,observed,d,ref);
+          if(signal)result.signal=signal;
           const cause=inverse(words,at,observed);
           if(!cause)return;
           if(cause.excluded){
