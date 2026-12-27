@@ -1,0 +1,4363 @@
+{
+  "AMZE": {
+    "kind": "guided",
+    "links": [
+      {
+        "index": 1,
+        "record": "93eb3cd6acc4d4dee26d02509cc7e76402ddbd141a5a502922bca56f184a936e",
+        "relation": "rayon-du-départ",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "itinerary",
+          "visits",
+          "itinerary-feedback"
+        ],
+        "reason": "Le rayon de départ engendre les arêtes et la prévision de l’offre suivante est relue après déplacement."
+      },
+      {
+        "index": 2,
+        "record": "cbe09244a8e5ab48d9b6d59d06027a6b62aec4a44d0b524a2753062e664bc7e4",
+        "relation": "coût-par-choix",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "itinerary-feedback",
+          "itinerary"
+        ],
+        "reason": "La réserve et le coût par commande sont représentés. La comparaison active des distances à nombre de choix égal manque."
+      },
+      {
+        "index": 3,
+        "record": "2c74debc6a385a16099f1aaeee1231995a37bbf98df84aedbc297b7bba11ec31",
+        "relation": "priorité-du-signal",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "itinerary-feedback",
+          "visits"
+        ],
+        "reason": "La marque du but est exclue des tests d’éclairage. Le crédit terminal est vérifié séparément."
+      },
+      {
+        "index": 4,
+        "record": "7625bc6cce56f9cde07d6ca43b3ca05920e0b22b66877132ed5d7c0c4ede676a",
+        "relation": "prédécesseurs-viables",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "itinerary",
+          "continuations"
+        ],
+        "reason": "La distance minimale est réellement cherchée sous budget. Pour un trajet dirigé simple la recherche part de la source, pas d’une propagation depuis le but."
+      }
+    ]
+  },
+  "AR25": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "f46a84092a0303d8dc9796d2ac56934ff6e60781016a8b86b345020c181592f2",
+        "relation": "correspondence",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "accord",
+          "substitution"
+        ],
+        "reason": "Les écarts et transformations sont séparés, sans correction systématique d’un paramètre collectif de projection."
+      },
+      {
+        "index": 2,
+        "record": "18a53055ecff398aa3fcf31df6d4480bfab572657276dac37f636e12583f4c40",
+        "relation": "occlusion",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "orbits",
+          "permutation"
+        ],
+        "reason": "Les transformations se composent sans reconstruction garantie de deux couches réfléchies sous superposition."
+      },
+      {
+        "index": 3,
+        "record": "88066d24a32b548e19e6b9f1e4eec930c15cf6ed4b1d3e7a692205b650dfb499",
+        "relation": "residual",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "regularities",
+          "balance"
+        ],
+        "reason": "La couverture, les écarts permis et le choix d’un domaine de faible cardinalité existent comme opérations indépendantes des mouvements."
+      }
+    ]
+  },
+  "AS66": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "abd95aa9110b262e85bc7797c4e52c0908cbcccfec01d0543b22fdf833250de8",
+        "relation": "passage",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "motion-field",
+          "field-study"
+        ],
+        "reason": "Les déplacements s’enchaînent jusqu’à l’arrêt contrôlable avec une hypothèse de raccord aux bords."
+      },
+      {
+        "index": 2,
+        "record": "5bdafa2493ff33fa53326de1908f699a72c23f8cd86784dd271b863e24d46d7f",
+        "relation": "phase",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "motion-field",
+          "field-study"
+        ],
+        "reason": "La trajectoire des mobiles et le mouvement périodique des obstacles sont suivis en unités distinctes."
+      },
+      {
+        "index": 3,
+        "record": "4ee832b0e291323451bbe414b990e39a9ed7ee55a0184217e948f07d56880527",
+        "relation": "conditional",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "motion-field",
+          "field-roles"
+        ],
+        "reason": "La séquence des contacts peut transformer un attribut avant la vérification de la destination."
+      },
+      {
+        "index": 4,
+        "record": "1940cc5a31cce9e8cdef5868dd894b9ec4a72d6d4e625ff245218d5fe2bc2a39",
+        "relation": "joint",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "motion-field",
+          "field-study"
+        ],
+        "reason": "L’état terminal teste les obligations ensemble et conserve les agents qui peuvent encore quitter un objectif."
+      }
+    ]
+  },
+  "BP35": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "0be2bf588385f103199bb2ef7c68f5f2ba72a91d07795c6d3df46b01264117bc",
+        "relation": "occlusion",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "survey",
+          "atlas"
+        ],
+        "reason": "Les translations de fenêtre sont recalées. Le danger et son coût d’apprentissage ne disposent pas du même suivi explicite."
+      },
+      {
+        "index": 2,
+        "record": "a6e0f96e5ce8f5f379e1c70db7feac472f2d5c62f2c6543c34756e8be5c43736",
+        "relation": "preparation",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "drift",
+          "supports"
+        ],
+        "reason": "Les butées limitent la course projetée. La préparation de l’interception avant inversion reste partielle."
+      },
+      {
+        "index": 3,
+        "record": "a9f80af28c867d904106523d779a94f2f7bbae1ccf3a415dbf818394cb94b53b",
+        "relation": "bridge",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "survey",
+          "access"
+        ],
+        "reason": "Une exploration peut viser une information manquante. La mémoire de toutes les approches hors champ n’est pas établie."
+      },
+      {
+        "index": 4,
+        "record": "f030430ebfe981a18669e260a9b5d34d726110085d939596106b75ed7e1f927c",
+        "relation": "recursion",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "availability",
+          "revision"
+        ],
+        "reason": "Le support consommé est lié à la transition. Une itération avec recréation d’accès dans un autre repère reste partielle."
+      }
+    ]
+  },
+  "CATL": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "bbe58af54baf3c64ff7c76e3074cc995218fa446077e2cbbbe2b8d35b8752f50",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "cases",
+          "examples"
+        ],
+        "reason": "Les relations concurrentes sont induites sur des listes mesurées. Leurs désaccords restent disponibles pour la classification."
+      },
+      {
+        "index": 2,
+        "record": "b90436b529f8d36ec84e6342ec8f3ec877b254df021c25ab95b0512a2bf54f84",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "cases"
+        ],
+        "reason": "Les mesures peuvent porter sur un élément, une paire ou une répétition contiguë et être comparées sur les exemples."
+      },
+      {
+        "index": 3,
+        "record": "d5a3a10ef9b72ccdc342cfff5f5398806bf602e715b66f4e725abf580bd7e878",
+        "relation": "joint",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "cases",
+          "examples"
+        ],
+        "reason": "Les conjonctions sont utilisables mais les contre-exemples isolant chaque composante ne sont pas systématiquement recherchés."
+      }
+    ]
+  },
+  "CATR": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "71fe2b094b7e5fb5663351f0f0cfd609cf5cbd42ed6014dde4bc8460060295fd",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "linked-indicators",
+          "superposition"
+        ],
+        "reason": "Les commandes communes ont des contributions signées dans le repère de chaque bénéficiaire."
+      },
+      {
+        "index": 2,
+        "record": "2aa850c77adab874074bff79537826e732aec0e6c81e9dd660f110b224d546b5",
+        "relation": "joint",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "superposition",
+          "balance"
+        ],
+        "reason": "Les compensations sont représentées sans provoquer systématiquement le changement isolant chaque contributeur."
+      },
+      {
+        "index": 3,
+        "record": "6f29f36fb5bb4535ae334d2248878af7aee781b5a13d7b069130120b7f4d0b5a",
+        "relation": "independent",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "superposition",
+          "balance"
+        ],
+        "reason": "La résolution des égalités est distincte de la recherche de commandes effectivement disponibles."
+      }
+    ]
+  },
+  "CAVA": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "a65e0872008a4c8f2cfecc190dc6ed69dd6156879ea892170e03ea85132467e2",
+        "relation": "passage",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "transport",
+          "passages"
+        ],
+        "reason": "Des lois de déplacement concurrentes produisent les accès futurs. Le changement observé permet de réviser l’identité du porteur."
+      },
+      {
+        "index": 2,
+        "record": "72fe088d3a7500ab87d2dc22de549d9df4bbee7c8b7cac7a5a9874c228366cfd",
+        "relation": "latch",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "completion",
+          "transport"
+        ],
+        "reason": "Les obligations, leur accomplissement et la destination sont séparés. La recherche peut repasser par un site dans un autre état."
+      },
+      {
+        "index": 3,
+        "record": "b0395ed68bb7101de8f3015f07634484fb5a186cdad1c5ab4c0824f9640fc746",
+        "relation": "conditional",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "exchange",
+          "transport"
+        ],
+        "reason": "La variation des autorisations est simulée conjointement avec les contacts qui échangent deux classes."
+      },
+      {
+        "index": 4,
+        "record": "34e29c26d02ddf30affa40b56b34114a8719ad110943eae28c1ce552081915ed",
+        "relation": "transport",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "transport",
+          "links",
+          "spatial"
+        ],
+        "reason": "Entrée et arrivée sont deux sites distincts. L’utilité du détour est prise en compte, sa nécessité par une route concurrente n’est pas systématiquement établie."
+      },
+      {
+        "index": 5,
+        "record": "3abca95f6718896a2b4d019c877e05acab46a1dcb5191a23cdfaec63a73db21b",
+        "relation": "reservation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "availability",
+          "transport"
+        ],
+        "reason": "La disparition après départ est apprise et les sites consommables restent marqués dans la recherche pour préserver les retours."
+      }
+    ]
+  },
+  "CD82": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "e66af84432a77852a78187e2df1d062ce445e0b8c1343fd8c8775786e0b4ca6c",
+        "relation": "alternative",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "carrier",
+          "activation"
+        ],
+        "reason": "Plusieurs parties partagent un mouvement sans fournir encore une carte de toutes les commandes locales."
+      },
+      {
+        "index": 2,
+        "record": "6a9184738b67e4b1cc676b74c26748aa3352b3a490c0c27b20918f95cff17fce",
+        "relation": "occlusion",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "regularities",
+          "partial-figures"
+        ],
+        "reason": "Les formes incomplètes admettent des hypothèses, mais la couverture différée de chaque excédent n’est pas garantie."
+      },
+      {
+        "index": 3,
+        "record": "06300b019e7ad569873810775f006555978cc177487bc36bb952ce824fc231c8",
+        "relation": "independent",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "dependencies",
+          "precedence"
+        ],
+        "reason": "Des relations d’ordre sont proposées, sans graphe complet d’effacement et de protection du fond."
+      }
+    ]
+  },
+  "CN04": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "5ba1b32ce09333263413b574d8ca7f13d42b61b385f028bdbb4f106f130d31bf",
+        "relation": "footprint",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "alignment"
+        ],
+        "reason": "Les alignements et les contraintes d’occupation sont comparables. La compatibilité de tous les ports simultanés manque."
+      },
+      {
+        "index": 2,
+        "record": "8bc113fe6f1d83c1dcfe6ddb88ffa30bada6b164b48710708c4e16dfb8b986d6",
+        "relation": "occlusion",
+        "model": "partial",
+        "principle": "unproven",
+        "modules": [
+          "carrier",
+          "alignment"
+        ],
+        "reason": "La correspondance entre une partie et son porteur existe. La conservation des ports occultés après déplacement et la fermeture du cycle ne sont pas établies."
+      },
+      {
+        "index": 3,
+        "record": "4657e01a802cc4257b57d738b004178befdc8a6e2f1a65339c9adb711c32f66a",
+        "relation": "preparation",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "Ni détection de l’invariant de distance bloquant ni recherche d’une modification de forme reliée à ce constat."
+      }
+    ]
+  },
+  "COMB": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "1c37c815e06df3e5ce70e6fb018462ba826e0639294b0914e17799118049a0da",
+        "relation": "joint",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "products",
+          "itinerary-feedback"
+        ],
+        "reason": "Le produit définit les obligations et la mémoire de visite tient compte du point initial et des nouvelles visites."
+      },
+      {
+        "index": 2,
+        "record": "4f5ba61c253a10a7a9c677b983b682a90537ace7bf3e7a9ca2edc247ac32569d",
+        "relation": "recursion",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "products",
+          "continuations",
+          "visits"
+        ],
+        "reason": "Les sous-produits et leurs transitions sont reconstruits. La réutilisation explicite d’une traversée comme sous-programme est partielle."
+      },
+      {
+        "index": 3,
+        "record": "5649a1b330fe3e84f98e2a885eb3b0f5e51ba7729ab5c2705d5c62ae8a30e8fd",
+        "relation": "budget",
+        "model": "partial",
+        "principle": "full",
+        "modules": [
+          "continuations",
+          "visits"
+        ],
+        "reason": "Le nombre de visites manquantes borne le coût. Les raccordements nécessaires sont traités pendant la recherche, sans garantie de coût supplémentaire minimal."
+      }
+    ]
+  },
+  "CONN": {
+    "kind": "guided",
+    "links": [
+      {
+        "index": 1,
+        "record": "038cb8c91306715ea89e7ef7be6cff782f6a1827a86a54b65cc35133dd8c4d3f",
+        "relation": "validations-locales",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "occupation",
+          "trellis"
+        ],
+        "reason": "Les grilles sont isolées, la relation commune est réappliquée. L’agent ne teste pas systématiquement l’indépendance des validations."
+      },
+      {
+        "index": 2,
+        "record": "6d1348711f80d7703bff398489da2a36cf922dc0560c73ec6158030efdad2eff",
+        "relation": "rôle-relationnel",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "contests",
+          "occupation"
+        ],
+        "reason": "La disponibilité d’un appui dépend de l’occupation, la fin du tour dépend du propriétaire."
+      },
+      {
+        "index": 3,
+        "record": "2304749ed39524b10758979a42fe84f94b943a092e2069a6762c13331fddddc5",
+        "relation": "ordre-des-effets",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "contests",
+          "occupation"
+        ],
+        "reason": "Le test de fin interrompt la paire. La lecture distingue les changements mais ne reconstruit pas tout l’ordre par l’animation."
+      },
+      {
+        "index": 4,
+        "record": "baf03542872125beda66e42acdb6cfdd286b3080aa74183c6db036811a0dc1b1",
+        "relation": "issue-accessible",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "contests"
+        ],
+        "reason": "Les occasions sont filtrées par les poses légales de chaque camp, puis vérifiées après la réponse."
+      },
+      {
+        "index": 5,
+        "record": "060e06c7f8149ab318d60bdf35e59b8e533cdbac548e28bf4b5197e3040bff0a",
+        "relation": "défense-qui-prépare",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "contests"
+        ],
+        "reason": "La recherche met à jour la colonne occupée avant de vérifier les conclusions restantes, y compris si la défense fournit un appui."
+      },
+      {
+        "index": 6,
+        "record": "2b26309bbdcfab52d5338106b5f06edb4e7f60e5c6187179cce469c331b94e53",
+        "relation": "fourchette-accessible",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "contests"
+        ],
+        "reason": "Chaque riposte légale est considérée avec priorité à la fin adverse. La suite peut dépendre de la riposte."
+      }
+    ]
+  },
+  "CRAF": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "1dfe9769048b48f84e281d235d355ca99d6dc82093d37bf46328eabe53888a3f",
+        "relation": "reservation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "material-study",
+          "material-flow"
+        ],
+        "reason": "Les engagements de ressources et le bilan de l’opération sont séparés et confrontés à l’observation."
+      },
+      {
+        "index": 2,
+        "record": "f89df2e34625f0d4e8dcf3ad33bf6088b4cae7bc349883a16b1ffc366dd311d2",
+        "relation": "substitution",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "material-flow",
+          "glyph-inventory"
+        ],
+        "reason": "Des recettes alternatives peuvent compenser un déficit. La nécessité de chaque sélection dans un raccourci reste à éprouver."
+      },
+      {
+        "index": 3,
+        "record": "8c0b4409686b114432d81cfa565d6ed0221eefa532cc7fa7e6bad09d1f5864f9",
+        "relation": "joint",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "material-flow"
+        ],
+        "reason": "La préimage ajoute les entrées après avoir défalqué les produits. Chaque occurrence est comptabilisée, même quand une demande reste à satisfaire."
+      }
+    ]
+  },
+  "DAME": {
+    "kind": "guided",
+    "links": [
+      {
+        "index": 1,
+        "record": "49ee4e8e8bf74b4d261123bccd918af91a5499a766e6d586ea5bd845724ac88d",
+        "relation": "parité-et-saut",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "phase-board",
+          "contact-study"
+        ],
+        "reason": "La parité, l’orientation et les rayons viennent des sites. La sélection sert à confronter les offres attendues à celles observées."
+      },
+      {
+        "index": 2,
+        "record": "2755607c3549cdf9b1679a9542effbfe9ecc154a2e2edfd5fbc0ce8527ccef6d",
+        "relation": "contact-consommé",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "line-contact"
+        ],
+        "reason": "La simulation retire le support intermédiaire et recalcule les suites réalisables sur la population restante."
+      },
+      {
+        "index": 3,
+        "record": "434afd5fdcf3ad3731aab74542d23590259479b1bbf917260242928382447282",
+        "relation": "sélection-révisable",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "line-contact",
+          "contact-study"
+        ],
+        "reason": "Le foyer de sélection et le coût du changement sont conservés. Il manque un test comparatif complet des trois méthodes de remplacement."
+      },
+      {
+        "index": 4,
+        "record": "03697d12382b8d32c0faf1796e00d28cb60b27cac8b3d3df0f284ded0fbc4fc4",
+        "relation": "contrat-résiduel",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "framed-counts",
+          "line-contact"
+        ],
+        "reason": "Le contrat de population est traduit en condition terminale. La recherche ne déduit pas en général les préconditions à rebours."
+      },
+      {
+        "index": 5,
+        "record": "53288ab4e52adcd155f96e6e12493c19b90c7c79d479a79c4773a0583f62601c",
+        "relation": "attribution-des-relais",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "line-contact"
+        ],
+        "reason": "La recherche distingue les plans qui se disputent un même relais sans établir explicitement son caractère indispensable par retrait contradictoire."
+      },
+      {
+        "index": 6,
+        "record": "75c4564f9404e0df56ff6282e2713880463ffcbeaed0c6f6e94a96926d88152e",
+        "relation": "portée-conditionnelle",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "phase-board",
+          "line-contact"
+        ],
+        "reason": "Les rayons courts et prolongés dépendent du rôle observé et s’arrêtent sur un obstacle. Les sites atteignables sont confrontés aux offres."
+      },
+      {
+        "index": 7,
+        "record": "b41916e45efd0e20a4b27088cb67f2fb3f1f2e89a6c576d3829379fab6dfbf5a",
+        "relation": "production-d-attribut",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "line-contact"
+        ],
+        "reason": "La mise à jour des attributs est prévue sur le trajet. L’induction séparée par survol et contact manque."
+      },
+      {
+        "index": 8,
+        "record": "3f6e1683f6b46515b0ca6e63bc2d6a1ccc2b503fa7b41ae5abefc03a28db8dec",
+        "relation": "ordre-des-effets",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "line-contact"
+        ],
+        "reason": "L’état après retrait détermine les libérations et la position finale. La case désignée reste distincte."
+      }
+    ]
+  },
+  "DC22": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "7d27342fb19a7dc284ace9de8640545f0910edbed756237d0e4283995f8354e5",
+        "relation": "passage",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "Aucun calcul établi des appuis communs aux orientations avant et après le pivot."
+      },
+      {
+        "index": 2,
+        "record": "9b752e8eabfc360aa75d1a0b5613a183f346323bfea0449a41d90957e531bb5c",
+        "relation": "preparation",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "purposes",
+          "availability"
+        ],
+        "reason": "Le bénéfice local et sa disparition sont observables. L’acquisition d’une faculté transportable reste à distinguer du maintien sur son poste."
+      },
+      {
+        "index": 3,
+        "record": "907bb811cbaf2706f79b1462d5451f2b7df6e1c16866ed7d323110aef786595c",
+        "relation": "attachment",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "couplings",
+          "contact-evidence"
+        ],
+        "reason": "Les réponses conjointes au contact sont testées. Une liaison à créer pour bâtir un futur passage n’est pas établie."
+      },
+      {
+        "index": 4,
+        "record": "752d5f186255e257b77ce2758f6c27e1eca2834714f43cbb726fa1987e168ea5",
+        "relation": "conditional",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "restoration"
+        ],
+        "reason": "Les effets persistants au retour peuvent être isolés. La séparation complète de la réserve et des commandes conditionnelles reste à montrer."
+      }
+    ]
+  },
+  "DICO": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "4b06910b75f47671c62c6e0f178743379d285d2c52a16476ddd814731b1ad73f",
+        "relation": "conditional",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "diagnosis"
+        ],
+        "reason": "La trace temporaire hors de la région d’essai contraint les candidats après le retour de l’éclairage."
+      },
+      {
+        "index": 2,
+        "record": "eeafa33da0dda82f5a3f1e7d6d59b218b03d0c727437a2a3df023239727238d5",
+        "relation": "preparation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "referents",
+          "diagnosis"
+        ],
+        "reason": "Les groupes accessibles et les référents sont recalculés en fonction de la vue après chaque changement de portée."
+      },
+      {
+        "index": 3,
+        "record": "f330ffd5d81b282c55be8b1dfea8b6392985d44a4235a163a43225cfcf8f9952",
+        "relation": "credit",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "diagnosis"
+        ],
+        "reason": "L’identification du dernier candidat et sa vérification par une commande isolante sont deux opérations."
+      }
+    ]
+  },
+  "DIM6": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "1ec49e7d02fdbf2a1714e92c139d71bcf0acd23c891cd71ba17d8114cb621b9b",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "relative-keys",
+          "legend-feedback",
+          "layers",
+          "cooperation",
+          "keyed-motion"
+        ],
+        "reason": "La légende est orientée indépendamment du plateau. Les échantillons et le clignotement apportent des rôles propres au porteur. La simulation garde le sol, le contenu et la coopération."
+      }
+    ]
+  },
+  "DNOI": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "46cd66221db896c5b6e845da83d4a3da4ea3a4dde2ef22ad34486cfb776268d4",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "regularities",
+          "quantity",
+          "interventions"
+        ],
+        "reason": "La correction est éprouvée avec les occurrences équivalentes et le témoin. Une expérience préalable sur un seul membre n’est pas impérative."
+      },
+      {
+        "index": 2,
+        "record": "8ba10c6dbaa669ce36209bddf9a99d5d4fed16b7afeaa7fd78c60cf4afc23de0",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "regularities",
+          "quantity"
+        ],
+        "reason": "Les descriptions qui imposent la même correction sont regroupées et la quantité disponible sert de contrainte."
+      },
+      {
+        "index": 3,
+        "record": "57623b7ecb7065333f93b75cc56fa174b7f9a743bcad0a80d7ab207f34eb400f",
+        "relation": "match-pose",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "regularities",
+          "insets"
+        ],
+        "reason": "Les positions homologues au sein des répétitions préservent les variations de phase malgré une majorité locale différente."
+      }
+    ]
+  },
+  "ELAS": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "ac1bddb1973425a09ba3d304ed909abcc2d5d94ba5e9eb982c9060cb95ee5a13",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "mesh",
+          "alignment"
+        ],
+        "reason": "Les sites discrets ont leur fenêtre d’image. L’évaluation métrique d’un contenu déformé ne s’étend pas à toute grille."
+      },
+      {
+        "index": 2,
+        "record": "b9861dd2af80f85eeac45c458e0847a8b4e8caafa711ca7ef5432dc3f67f5568",
+        "relation": "occlusion",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "layers",
+          "restoration"
+        ],
+        "reason": "Des couches cachées et des essais réversibles existent, sans inférence de la pile depuis le manque de stock."
+      },
+      {
+        "index": 3,
+        "record": "931577494f4b672abca62775fe1768f69845e9bc0a9696204d7555613ba43734",
+        "relation": "joint",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "mesh",
+          "inventory"
+        ],
+        "reason": "Les unités contraignent un inventaire. La multiplicité de pièces fusionnées et empilées n’est pas tranchée."
+      },
+      {
+        "index": 4,
+        "record": "ca3ead8e16083234b75ed4b1768faac59720a74e2ed18656af476f76b9dbeab1",
+        "relation": "retrigger",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "commitments",
+          "restoration"
+        ],
+        "reason": "Les obligations d’accès sont calculées. La conservation de toutes les couches avant suppression d’une boucle reste partielle."
+      }
+    ]
+  },
+  "ETAG": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "f26345ec4988091b8d7e96f71f22126cc76cf2b8d1a1b5b8ed08f9f1c1038544",
+        "relation": "passage",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "travel-space",
+          "permission"
+        ],
+        "reason": "La traversée est distinguée de l’arrivée. La mémoire de l’entrée après changement de carte n’est pas générale."
+      },
+      {
+        "index": 2,
+        "record": "707cf241bf0feacad4e298945f029d40433054a5c282ff45f4a47cb3ba4d6949",
+        "relation": "occlusion",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "survey",
+          "access"
+        ],
+        "reason": "Des vues et des états accessibles sont conservés. La fusion de plusieurs cartes avec localisations concurrentes reste à établir."
+      },
+      {
+        "index": 3,
+        "record": "8a3c5282befff19dbf43f038af23e1ece690a56320534e3658240d6f3b0533fb",
+        "relation": "bridge",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "access",
+          "opportunity"
+        ],
+        "reason": "Les nouveaux accès ont une valeur. La comparaison des composantes accessibles entre étages n’est pas établie."
+      }
+    ]
+  },
+  "EVAS": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "bd6610fc6bf98997315c7e26c7ec5c719231773c79a6f8960dd975ae20c4b05f",
+        "relation": "passage",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "drift",
+          "survival"
+        ],
+        "reason": "Les trajectoires et expositions sont partiellement simulées. Le départage interne des chemins équivalents reste à inférer."
+      },
+      {
+        "index": 2,
+        "record": "fbd35ce13f83c2587cdd517dd8040ed2094f692259e1bd5063eb6f52166c6ae5",
+        "relation": "phase",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "survival",
+          "rhythm"
+        ],
+        "reason": "Des phases dangereuses sont simulées. L’intervalle sûr avec durée d’intervention variable n’est pas généralisé."
+      },
+      {
+        "index": 3,
+        "record": "1bebeb991eb0e7436f55bc0000049e0850b3b32fb66e2fd1e30cf176baaf7e1b",
+        "relation": "budget",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "Aucun calcul vérifié de front de compromis entre durée physique exposée et nombre de gestes après compression."
+      }
+    ]
+  },
+  "FITE": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "6a877133ebefad3b5c1f129e8c475737a9e32fc666dfbddb545c04d1dbb77878",
+        "relation": "conditional",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "survival",
+          "metered",
+          "arena"
+        ],
+        "reason": "Les réponses et les variations du compteur sont lues indépendamment de la translation du contrôlé."
+      },
+      {
+        "index": 2,
+        "record": "6af442d20eb3b174460f3cc30ae7788fc57ffce41b93358decc0cbdd24ea4990",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "survival"
+        ],
+        "reason": "Les actions précédentes restent disponibles pour éviter de répéter une impasse. Le test de suffixe sans préparation reste externe."
+      },
+      {
+        "index": 3,
+        "record": "7494c2c2f1680f0b83e9b4e7ba31a6f9350f98e0609f664207a8c09f8fdc5d32",
+        "relation": "budget",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "survival",
+          "metered"
+        ],
+        "reason": "Le temps et la réserve sont distingués. Les retours d’activité autonome sont estimés, sans garantie de viabilité stricte jusqu’au retour du contrôle."
+      }
+    ]
+  },
+  "FOGW": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "51a82023443fbdaed6db3124c007a0111ebf30e57fec08181cd190006b69d2a9",
+        "relation": "occlusion",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "rhythm",
+          "atlas"
+        ],
+        "reason": "Une disparition peut laisser une hypothèse de trajectoire. L’acquisition distincte d’un objet invisible n’est pas entretenue complètement."
+      },
+      {
+        "index": 2,
+        "record": "b4f963c565aa85b98f816a7ca62835dd5fd89f01a2ae7f257164874c9025fa0f",
+        "relation": "phase",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "rhythm",
+          "survival"
+        ],
+        "reason": "Les changements autonomes et les phases d’exposition d’un déplacement nul peuvent modifier la valeur d’une suite."
+      },
+      {
+        "index": 3,
+        "record": "a2c66bac3db41b1efb0f3bf37c1c840fc039478a061759431e2121655f1d51cc",
+        "relation": "preparation",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "activation",
+          "accord"
+        ],
+        "reason": "Les effets distants et les mobiles peuvent être testés. Leur combinaison pour découvrir un régulateur fuyant reste partielle."
+      },
+      {
+        "index": 4,
+        "record": "53b1040837474d629e854d41bc6a66249f9e6c0c94eeceaff81dc08ff7a0d59e",
+        "relation": "latch",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "restoration",
+          "rhythm"
+        ],
+        "reason": "La reprise et l’évolution de phase sont disponibles sans remise à l’heure de toutes les circulations indépendantes."
+      }
+    ]
+  },
+  "FT09": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "5d09bae0a215cdf5edcb4b2f317192fbd0363d79bb3cd9334742ee374598ec88",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "insets"
+        ],
+        "reason": "La lecture par sous-motif rattache les restrictions aux supports puis combine les contraintes sur chaque cible."
+      },
+      {
+        "index": 2,
+        "record": "2d11738506321662bd8cfc28ca992a9a769856c0ed988fdd7d301a49b7b455fe",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "insets"
+        ],
+        "reason": "Les valeurs permises sont croisées avec le domaine réalisable et les configurations déjà compatibles sont conservées."
+      },
+      {
+        "index": 3,
+        "record": "ca31de47f64ac3d162a4388547cecc96f2e37f74d870bde00e8df5aa8774786b",
+        "relation": "joint",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "insets",
+          "interventions"
+        ],
+        "reason": "Les modifications composées peuvent restaurer une propriété temporairement modifiée et ne fixent pas les positions libres."
+      },
+      {
+        "index": 4,
+        "record": "b37647146bdd39cd462b694af101260c1f520992d17b6cd1967f956c87e16dfb",
+        "relation": "transmission",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "insets",
+          "interventions"
+        ],
+        "reason": "La portée est exprimée dans le voisinage mesuré. Les modifications locales sont comparées aux prédictions."
+      }
+    ]
+  },
+  "FUIT": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "c25fdd7b4c56150901ef1e607d3b2e8731c9dfaf8034652abff7f28c3d990d42",
+        "relation": "containment",
+        "model": "excluded",
+        "principle": "excluded",
+        "modules": [],
+        "reason": "Question ouverte, exclue du dénominateur validé."
+      },
+      {
+        "index": 2,
+        "record": "e57d8d6109d0244d0225a43ff850f6bee535926e2c7d546b9e9d7ea4f8b87797",
+        "relation": "attachment",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "couplings",
+          "companion"
+        ],
+        "reason": "Des transformations liées sont testées après variation d’une commande. La réversibilité de chaque prise n’est pas systématiquement requalifiée."
+      },
+      {
+        "index": 3,
+        "record": "5d2034960dfc9f36830cce8bafbae6df689ab161def2bc42747d76d64ead1b07",
+        "relation": "alternative",
+        "model": "excluded",
+        "principle": "excluded",
+        "modules": [],
+        "reason": "Proposition rejetée lors de la revue."
+      }
+    ]
+  },
+  "G50T": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "de1157ee317a17d5e362e7790d803f4a75eed372f0e13b82bef06bef384e9413",
+        "relation": "transmission",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "restoration"
+        ],
+        "reason": "Une restauration a un résultat mesuré. Le rejeu productif de la trajectoire précédente comme agent indépendant manque."
+      },
+      {
+        "index": 2,
+        "record": "b79e58d7af83148ae35ab3c9189afbf644ebfc620df0b284eec7fde7251d4362",
+        "relation": "retrigger",
+        "model": "partial",
+        "principle": "unproven",
+        "modules": [
+          "timing",
+          "phase"
+        ],
+        "reason": "Les phases existent, mais la réservation temporelle des prestations d’un autre acteur n’est pas établie."
+      },
+      {
+        "index": 3,
+        "record": "9d7455c2d6aa1b72521531c90b901fa29fac8eeea3d9550bff3a3f715b755b7e",
+        "relation": "bridge",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "Pas de construction reliée de trois services causaux en passant par la trajectoire modifiée d’un auxiliaire."
+      }
+    ]
+  },
+  "GABA": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "6360c9b3026f2ff93dee2c4a20cacef7549b220f395b2feb45de020d1d1e0a35",
+        "relation": "footprint",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "carrier",
+          "permission"
+        ],
+        "reason": "Le regroupement des parties mobiles et la liberté de déplacement sont estimés sans identification complète du responsable d’un blocage."
+      },
+      {
+        "index": 2,
+        "record": "edd7ad90673a6b726eb88e27b6f285bb0066916c95e5333c1020b3ab02757ea2",
+        "relation": "conditional",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "activation",
+          "conditions"
+        ],
+        "reason": "Les conditions de contact sont apprises, sans grammaire complète de libération de charge sur le récepteur."
+      },
+      {
+        "index": 3,
+        "record": "9ade5d96f7fb9fb94a2f5421c4712faebdcb41e0e9b6b4b9c2ca71592a4acebc",
+        "relation": "match-pose",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "substitution",
+          "carrier"
+        ],
+        "reason": "Les décalages et les rotations sont disponibles mais le transfert d’un pivot entre charges rigides étendues reste incomplet."
+      },
+      {
+        "index": 4,
+        "record": "a321c8880f187db92666f0b3a7300ea7bf73f30e02b6a3a726e86a24bd64c5b5",
+        "relation": "latch",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "arrangements",
+          "completion"
+        ],
+        "reason": "Les occupations et les exigences sont représentées séparément. La restitution de l’état complet au plan parent manque."
+      }
+    ]
+  },
+  "GARE": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "736ec97fed7eb4cc7847a01b921f77b2c90d391df0b3e9f75bb97d1e2d9cbe6c",
+        "relation": "passage",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "alignment",
+          "formation"
+        ],
+        "reason": "La géométrie des contacts peut être relative au porteur. Le calage d’une prise répartie sur la longueur d’un véhicule reste incomplet."
+      },
+      {
+        "index": 2,
+        "record": "99bc15c345a05962c7d184de0d5dd610225864c18dff51cb0dc758f4e8364181",
+        "relation": "transmission",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "processes",
+          "setting-pairs"
+        ],
+        "reason": "Des libérations et des étapes de réaction internes sont simulées sans commande fictive. La réservation simultanée à chaque vague n’est pas générale."
+      },
+      {
+        "index": 3,
+        "record": "5a8d94871e9f0dc2b0891998f1c3ded21e73c8b2b98c2f7dc262313642654094",
+        "relation": "reservation",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "delivery",
+          "setting-plans"
+        ],
+        "reason": "Les effets d’une action dépendent du stock. La réattribution de services sur des itinéraires ordonnés reste partielle."
+      }
+    ]
+  },
+  "GLOB": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "fea2f4b2ac7f8bd8c6f5fb4551e1eb74f84036eb8f48827ff165d6288b5dc861",
+        "relation": "preparation",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "allocation",
+          "permutation"
+        ],
+        "reason": "Un même système de déplacements est activable depuis plusieurs états. La découverte auto-dirigée de l’équivalence des interfaces reste partielle."
+      },
+      {
+        "index": 2,
+        "record": "72d0e170a37736d55014248d11e9cf58dbef40f88ca7bb078660e0569b3c6a70",
+        "relation": "passage",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "permutation",
+          "allocation"
+        ],
+        "reason": "Les correspondances possibles conservent les antécédents, y compris les positions fixes, avec les contraintes communes des observations."
+      },
+      {
+        "index": 3,
+        "record": "e1a247eadf7c65d7ba9e59d2010594eedf595f7f4399a26e153296922233e364",
+        "relation": "transport",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "processes",
+          "allocation"
+        ],
+        "reason": "Les processus composés sont simulés. Leur inversion complète avec annulations sur terrain n’est pas établie."
+      }
+    ]
+  },
+  "GMAP": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "3a28b0b47c3a3a342a7585cdae3637968fc42a75994a440bf3ce533722e35e36",
+        "relation": "passage",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "survey",
+          "access"
+        ],
+        "reason": "Les transitions entre vues sont exploitables sans modèle complet de lieu abstrait."
+      },
+      {
+        "index": 2,
+        "record": "5ff284cac4f9f1ab3df0debc374270f2dda78aaa7c4c3f12342a8704b7f0ba1b",
+        "relation": "conditional",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "completion",
+          "activation"
+        ],
+        "reason": "L’acquisition et l’accès sont distincts. Les droits persistants conditionnés par le côté d’arrivée ne sont pas complètement acquis."
+      },
+      {
+        "index": 3,
+        "record": "b7a008e9447694105f7a8416b972db8cdac7a1ff828015c7f6a62c4799309ba2",
+        "relation": "occlusion",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "access",
+          "omission"
+        ],
+        "reason": "Le détour peut viser l’information. Le retrait indépendant d’une ressource et de son indice n’est pas disponible en général."
+      },
+      {
+        "index": 4,
+        "record": "f80c49a7054e51073fbc7f04fdeff7e9340a1c3ba10aca5aba0417effbc0bd61",
+        "relation": "credit",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "restoration",
+          "agent"
+        ],
+        "reason": "Les retours physiques sont comparés et l’expérience peut survivre. L’inventaire variable par variable des restaurations est incomplet."
+      }
+    ]
+  },
+  "GRAV": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "4e641f2529045ccea6420086d33594179bd6f3849f748ef1cb848cffbd592632",
+        "relation": "joint",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "field-study",
+          "motion-field"
+        ],
+        "reason": "La simulation sépare la poussée commune et la libération des obstacles avec contrôle de l’occupation."
+      },
+      {
+        "index": 2,
+        "record": "5a18be32ed9901423d0f229209a4160e5a0525d896be9e91b865cf3553838a9c",
+        "relation": "reservation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "motion-field",
+          "field-roles"
+        ],
+        "reason": "Les positions de corps déjà fixés restent des contraintes des suites de transport."
+      },
+      {
+        "index": 3,
+        "record": "80ae3a03a91781afd67ee575051b3e2b541c3bd2911e7da4ee8a407a64e341a6",
+        "relation": "retrigger",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "field-study",
+          "motion-field"
+        ],
+        "reason": "Des hypothèses de mouvement persistant et conditionnel sont comparées aux observations au-delà de l’inversion d’une commande."
+      },
+      {
+        "index": 4,
+        "record": "b4b0ab8f608cf5f9e524d72c5ae159ed46eb3f07cc708b104b659811d01ab749",
+        "relation": "bridge",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "motion-field",
+          "field-study"
+        ],
+        "reason": "La simulation conserve les exigences et permet de les rétablir, sans démontrer la durée minimale de chaque ouverture."
+      }
+    ]
+  },
+  "GRIL": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "d6525856d8d5ee5f3475f645f6efbacae674583be15576c8813cca613e8d3fc4",
+        "relation": "occlusion",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "partial-figures",
+          "glyph-sight"
+        ],
+        "reason": "Distingue les demandes d’information des enregistrements effectifs. Le statut obligatoire de chaque sonde n’est pas systématiquement éprouvé."
+      },
+      {
+        "index": 2,
+        "record": "1ba7370d1c725d302710a4cf0ca9ec911f58f9da5d83407551510e2799f70d16",
+        "relation": "joint",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "partial-figures"
+        ],
+        "reason": "Les réponses possibles restent distinctes par référent et révisables. L’analyse d’une erreur de verdict par substitutions reste externe."
+      },
+      {
+        "index": 3,
+        "record": "bfb957aa5d0bb3cb83b80c934bda4a62a3158544b581650f155e2bb1ff5911c0",
+        "relation": "retrigger",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "partial-figures"
+        ],
+        "reason": "Les lectures compatibles sont conservées durant les retours de vue. Le rendement d’une restauration physique n’est pas établi dans tous les cas."
+      }
+    ]
+  },
+  "HANO": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "f18a74bccf9d93db0dc38428a20918aad36112ebfc7b77ea4d9539cde5286ea8",
+        "relation": "preparation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "commitments",
+          "allocation"
+        ],
+        "reason": "Une sélection engage la source. L’affectation, l’accessibilité et le coût de réalisation sont traités séparément."
+      },
+      {
+        "index": 2,
+        "record": "e3c65c9e3325232823a0ee6f38f28ea4b67041eb07860e4addb2c8f73d76fda7",
+        "relation": "reservation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "commitments",
+          "allocation"
+        ],
+        "reason": "La disponibilité des sources et récepteurs est recalculée sur les distributions futures, y compris après un rangement transitoire."
+      },
+      {
+        "index": 3,
+        "record": "40ace700ca6c2b5f213ede4f584562ea2a4934451683e5d135656c3ab5f7abf5",
+        "relation": "recursion",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "commitments"
+        ],
+        "reason": "Les distributions restent indexées par rôle. Le transfert inductif d’un sous-programme récursif avec preuve de décroissance manque."
+      },
+      {
+        "index": 4,
+        "record": "1215fe464276b12cb4fed960566a7bc1771bd2ce8a6d97b88cb5f712965aeefe",
+        "relation": "credit",
+        "model": "excluded",
+        "principle": "excluded",
+        "modules": [],
+        "reason": "Proposition rejetée lors de la revue."
+      }
+    ]
+  },
+  "HDL2": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "bfda3ad372e98cd98ea63bb1bbe66595a22240f07e9b2e6d20f6027177fdfe84",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "joints",
+          "formation",
+          "coupling",
+          "seating",
+          "joining",
+          "tension"
+        ],
+        "reason": "Les engagements orientés et les conflits sont projetés avec la formation présente avant chaque commande. Un placement collectif permet la séparation après prestation."
+      }
+    ]
+  },
+  "HDLE": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "f3980e80c3e030b96f31b58ef1141605e5de040719c4d4d5ef050dfc77b86181",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "joints",
+          "formation",
+          "joining",
+          "tension",
+          "agenda"
+        ],
+        "reason": "Les contacts, leurs orientations et les contributions sont considérés séparément des centres. Le nombre d’emplacements est révisable après dévoilement."
+      }
+    ]
+  },
+  "HOLE": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "133e1b751d02825d539249d89c3cc736f06911971777a9e1fb63f8ad1ef62d08",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "topology"
+        ],
+        "reason": "La segmentation des cavités et des exemples relie une demande aux appartenances déduites."
+      },
+      {
+        "index": 2,
+        "record": "d0ddd63f37f668f7dd717c51d02a43b90c3028667a340f52a1014de146fc3e3f",
+        "relation": "preparation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "topology"
+        ],
+        "reason": "La préparation d’une valeur et son réemploi sont suivis indépendamment de la modification du contenu."
+      },
+      {
+        "index": 3,
+        "record": "53ab768918ceafb111b4120764a9cd3a55d7ae8674f077e9a4cbdcadd7fb75eb",
+        "relation": "transmission",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "topology"
+        ],
+        "reason": "Les bénéficiaires sont regroupés par portée. La comparaison générale des médiateurs inchangés est plus étroite."
+      },
+      {
+        "index": 4,
+        "record": "22c80cf6a68682347ec28e33c467530617f0a06319869e42aa735a4b75e7b013",
+        "relation": "occlusion",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "topology"
+        ],
+        "reason": "Les contenants absents peuvent être inférés de l’organisation des autres. Cette reconstruction est conservée comme hypothèse."
+      },
+      {
+        "index": 5,
+        "record": "aa58c454d902d0cc863f258d5596c3b3fd902455043e80ffffb98f8932c293d7",
+        "relation": "bridge",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "topology",
+          "restoration"
+        ],
+        "reason": "Le changement de domaine et le retour existent, sans calcul commun du coût complet d’une extension temporaire puis restauration."
+      }
+    ]
+  },
+  "ISOS": {
+    "kind": "guided",
+    "links": [
+      {
+        "index": 1,
+        "record": "03b26b27e5cb7cdde0e483ac82f34c465ce7430fa42fc4a2a94923c5419cf593",
+        "relation": "réseau-projeté",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "lattice",
+          "lattice-projection",
+          "lattice-study"
+        ],
+        "reason": "Les axes et les périodes viennent de groupes réguliers. Les faces prédites sont contrôlées sur le résultat de l’ajout."
+      },
+      {
+        "index": 2,
+        "record": "92e693510704beae36feb876cda543039417bca2c55ca635ccb413d853565680",
+        "relation": "site-ou-face",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "lattice-growth",
+          "lattice-study"
+        ],
+        "reason": "Une occupation remplace les prises voisines. La comparaison volontaire du même point avant et après occupation n’est pas générale."
+      },
+      {
+        "index": 3,
+        "record": "c2cc7bdb298d3246fc7846f347fe42f0caac1f1f2c51ef1ca71429ada2cec062",
+        "relation": "double-rendu",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "lattice-sampling",
+          "lattice-study"
+        ],
+        "reason": "Deux résolutions sont ajustées et seuls les échantillons intérieurs fiables sont imposés."
+      },
+      {
+        "index": 4,
+        "record": "85876fe1c1c3130ffa5058c13020fa982dae66dbd121e17225bf1596bad05a08",
+        "relation": "ancrage",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "lattice-study"
+        ],
+        "reason": "Le choix de l’origine vérifie l’étendue de la construction entière."
+      },
+      {
+        "index": 5,
+        "record": "c15d2ec733e5bc0b31d5b64e14fdf9c6622038accb7e4b3f176982405e2af9e4",
+        "relation": "propriétaire-visible",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "lattice-growth",
+          "lattice-study"
+        ],
+        "reason": "Le calcul distingue le propriétaire visible de la position projetée. Le retrait actif d’un écran pour éprouver une mémoire d’occultation manque."
+      },
+      {
+        "index": 6,
+        "record": "8c40e42eacad03ddb365f62ca8f04ebf315ed1cebb98e880be2f9b1a4160a860",
+        "relation": "appui-temporaire",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "lattice-growth"
+        ],
+        "reason": "Un appui peut cesser d’être visible après l’extension. L’essai d’omission volontaire du support n’est pas systématisé."
+      },
+      {
+        "index": 7,
+        "record": "ceb06319fc99464f274644c743cb9e8046ce7c58f07775099a2523d90a396eaa",
+        "relation": "permutation-conditionnelle",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "lattice-growth"
+        ],
+        "reason": "Les états sont distingués par les adresses occupées et les prises possibles, pas uniquement par la position du dernier élément."
+      }
+    ]
+  },
+  "KA59": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "429e576911d8a973c95740655754a82cc6244f612e853fe1c78a448822d60aef",
+        "relation": "transport",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "couplings",
+          "carrier"
+        ],
+        "reason": "Le mouvement partagé est mesuré. Le changement de foyer et le suivi de deux corps identiques après séparation restent partiels."
+      },
+      {
+        "index": 2,
+        "record": "bbb1d4cc0d011bd82cb88953bfc4b5f9c40955c2dab4266274d0aabda5c63569",
+        "relation": "bridge",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "Ni transport planifié du lanceur ni réservation de ses prochains services."
+      },
+      {
+        "index": 3,
+        "record": "1f1a89285e169e36932e5379537577b3acd71c0145db5c5fc2189eea4b1f49e0",
+        "relation": "phase",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "phase",
+          "activation"
+        ],
+        "reason": "Une absence de réponse et un effet retardé sont distinguables. Aucune preuve que la source est reconsidérée comme objet déplaçable."
+      }
+    ]
+  },
+  "KEYD": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "08ddae43447ae823b417bf2c14168e489fcab07db7c4a705eb5e251ed8f7c133",
+        "relation": "transmission",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "tracking",
+          "conditions"
+        ],
+        "reason": "L’historique d’une propriété et les réfutations sont représentés. La distribution des possessions invisibles après changement de contexte ne l’est pas entièrement."
+      },
+      {
+        "index": 2,
+        "record": "af15aa9b69b2899b0a38493a1fe592f66e7ada1246b6ee70f0d959f831f5c669",
+        "relation": "reservation",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "agenda",
+          "delivery"
+        ],
+        "reason": "Les coûts de transport et les recettes ultérieures sont calculables, sans plan général de dépôt et de récupération."
+      },
+      {
+        "index": 3,
+        "record": "2965b08dfaa76f2192d9623f67bc7c814fe12e90882c68911bde9292c5dde105",
+        "relation": "substitution",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "activation",
+          "availability",
+          "commitments"
+        ],
+        "reason": "Activation, disponibilité et capacité sont séparées sans réestimation conjointe d’un stock après usage."
+      },
+      {
+        "index": 4,
+        "record": "e8d9e2e222dafc282142f7ead491c7e5ce0dcf53754c4dcc073978535a863bfc",
+        "relation": "residual",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "completion",
+          "dependencies"
+        ],
+        "reason": "Les obligations en suspens sont distinctes du stock. La détermination du dernier usage d’une ressource reste partielle."
+      }
+    ]
+  },
+  "KLOT": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "d76537142465f53880159142b11c9e1e1d879d38bf77104312729a8e49b9c758",
+        "relation": "preparation",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "agenda",
+          "arrangements"
+        ],
+        "reason": "Le dégagement est valorisé pour les déplacements futurs. La distinction exhaustive entre obligation et économie reste partielle."
+      },
+      {
+        "index": 2,
+        "record": "aa6423d86aeeddab1e82191554918eed31e36f724bcaf3effa30e142892f24a7",
+        "relation": "footprint",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "permission",
+          "supports",
+          "carrier"
+        ],
+        "reason": "Les nouvelles zones d’un déplacement sont confrontées aux obstacles. L’affectation est évaluée sur l’occupant complet."
+      },
+      {
+        "index": 3,
+        "record": "b3b5d1bb7c8c55532c0f5241f1740f32400c4509271b864b74e15c8b3773aac5",
+        "relation": "reservation",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "dependencies",
+          "commitments"
+        ],
+        "reason": "La durée d’utilité de chaque occupation temporaire n’est pas indexée sur tous ses consommateurs."
+      },
+      {
+        "index": 4,
+        "record": "cb5a4e7cb65cf3ec378f568317a294b3e52a0e37b5a9e224a8e30b4b3e1bf782",
+        "relation": "budget",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "line-contact",
+          "allowance"
+        ],
+        "reason": "La sélection et son coût modifient la recherche. Le rapprochement du coût des refus après restitution est incomplet."
+      }
+    ]
+  },
+  "LF52": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "f0f5236faf5f5195625fc0713cb4136870025f03b9e70b9e6cdbeda32232d6b6",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "replacements",
+          "restoration",
+          "search"
+        ],
+        "reason": "Les effets d’une réduction sont simulés jusqu’à l’offre résiduelle. La restauration ne rattache pas chaque impasse à son isolement causal."
+      },
+      {
+        "index": 2,
+        "record": "39676947ec1919dacc1d032530bcd6d4fd7379d3c855ed75e52f486638765e39",
+        "relation": "transport",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "replacements"
+        ],
+        "reason": "Les rôles de la transformation sont réappliqués au résultat. L’embarquement et la mobilité conditionnelle du support ne sont pas établis."
+      },
+      {
+        "index": 3,
+        "record": "b55898fbef91e132c1dcaf9431028f22be33feefa62521487bad9e633286ddb7",
+        "relation": "substitution",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "replacements"
+        ],
+        "reason": "Les effets sont reliés aux participants. La recherche de réduction ne prouve pas le relais permanent sans consommation."
+      },
+      {
+        "index": 4,
+        "record": "ac0e352d65cd9683ff3d13ade5c796ac14b89870a191932c05c26bec2f0dc7e5",
+        "relation": "reservation",
+        "model": "partial",
+        "principle": "unproven",
+        "modules": [
+          "replacements"
+        ],
+        "reason": "La condition peut ne viser qu’une classe. L’évacuation d’un auxiliaire après sa dernière intervention n’est pas vérifiée."
+      }
+    ]
+  },
+  "LKEY": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "91448c5b4a5d0f7c3957b3ea490e6d21a9c69459ec3dafa8bca8310f74210879",
+        "relation": "credit",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "alignment",
+          "activation"
+        ],
+        "reason": "La projection des écarts et l’éligibilité d’une activation distincte sont éprouvées par les changements observés."
+      },
+      {
+        "index": 2,
+        "record": "9e59949f5a521264cb910a146f32b69ec280216b157e7985261505d2eafa8f1a",
+        "relation": "preparation",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "agenda",
+          "delivery"
+        ],
+        "reason": "Les préparations peuvent être partagées, mais le déplacement latéral d’un outil ne donne pas un coût de réemploi complet."
+      },
+      {
+        "index": 3,
+        "record": "c5e917e2a8a45985dea94b93e2905f6aaa102f38f3f042fe6bab812398ac3507",
+        "relation": "phase",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "permutation",
+          "allocation"
+        ],
+        "reason": "Les transformations portent sur les occupants courants. La simplification par conjugaison d’inversions n’est pas une étape générale."
+      },
+      {
+        "index": 4,
+        "record": "5ba1422c2a9845ce76f311403f1e1b5def3d4982beda936ec0b11f57e9f61d06",
+        "relation": "alternative",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "allocation",
+          "accord"
+        ],
+        "reason": "L’affectation et l’accessibilité d’une transformation sont représentées séparément, sans filtrage commun des formes de chaque contributeur."
+      }
+    ]
+  },
+  "LOGI": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "e9b44b190183084f50078240fd53d0b332654f259131e506f6f2ce745318b014",
+        "relation": "joint",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "signals",
+          "cardinality",
+          "network"
+        ],
+        "reason": "Les fils reliés à une même source partagent leur domaine et les commandes définissent les observations réalisables."
+      },
+      {
+        "index": 2,
+        "record": "fa795a8e65374e48ef469c5d98eb47b85323ddc258e235fd85a65b39bd842232",
+        "relation": "preparation",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "network"
+        ],
+        "reason": "Les réglages et les lectures finales sont séparés. L’inversion contrôlée de l’ordre de chaque préparation reste à prouver."
+      },
+      {
+        "index": 3,
+        "record": "a35835ffb16dea4709a3b72cd45d0ae7172821b2d74e56a172382ff478c8ff22",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "consensus",
+          "network"
+        ],
+        "reason": "Les contraintes de plusieurs consommateurs sont considérées ensemble. Une configuration transitoire peut perdre un succès local."
+      }
+    ]
+  },
+  "LP85": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "56a32850b5e2a50554f714d4332e99585ed2fa257aa08f5f89a550bd99f40db9",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "allocation",
+          "permutation",
+          "restoration"
+        ],
+        "reason": "Le modèle apprend l’opération et repart de la distribution modifiée. La comparaison de coût avec une restauration est incomplète."
+      },
+      {
+        "index": 2,
+        "record": "dbb7158ff94c960b759591e2d7e9fd29a548759f9ddccc26452217208a10a8b8",
+        "relation": "transport",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "permutation",
+          "allocation"
+        ],
+        "reason": "Les déplacements contraignent la permutation et la composition des opérateurs fait passer des occupants d’un domaine à l’autre."
+      },
+      {
+        "index": 3,
+        "record": "e15a75add314e3772b4d752dfc34ac8374ecb819eb85c43dada8fd1a85dabf14",
+        "relation": "reservation",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "allocation"
+        ],
+        "reason": "Le stockage intermédiaire est représentable dans la permutation. Pas de preuve du diagnostic d’invariant ni d’une règle d’isolement délibérée."
+      },
+      {
+        "index": 4,
+        "record": "b3987ba3009cefae26471cc73bb16da9fa9db5720b48684c08d4c38e2cd9f4f4",
+        "relation": "joint",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "allocation"
+        ],
+        "reason": "La recherche vérifie un objectif conjoint après une suite de transformations. Le calcul explicite des préimages et de l’indépendance des préparations reste partiel."
+      }
+    ]
+  },
+  "LS19": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "5a2da08b72f9bd8b7f520dce78256bc071340b972bf3f60485634f8a748ff907",
+        "relation": "match-pose",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "accord",
+          "figures"
+        ],
+        "reason": "Le porteur, l’instrument, la variable affichée et la cible extérieure ont des représentations distinctes."
+      },
+      {
+        "index": 2,
+        "record": "ce8d0d0fa29f6feae5a22d6d32e47696c1dcd401336cc614841290352bc50754",
+        "relation": "retrigger",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "accord"
+        ],
+        "reason": "La simulation déroule les visites nécessaires à la réactivation, y compris les transformations rencontrées sur le chemin."
+      },
+      {
+        "index": 3,
+        "record": "319453fe5c14885728fa1d024f5461c9fe1b095d64e15cc08295da845d16f2ef",
+        "relation": "budget",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "allowance",
+          "accord"
+        ],
+        "reason": "Les recharges et la contrainte d’entrée à la dernière unité sont séparées dans la simulation."
+      },
+      {
+        "index": 4,
+        "record": "31e073cd5a70748e1aad86ff3b44301ab8266b67df5853b58245606da365f994",
+        "relation": "occlusion",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "accord",
+          "availability"
+        ],
+        "reason": "L’arrivée et le départ d’un contact sont distingués. Le test actif placement initial contre entrée manque."
+      },
+      {
+        "index": 5,
+        "record": "8bfd97bc07f96e99328c2c477eef1ac5764ec8b04524035bc8677164c3284312",
+        "relation": "latch",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "accord"
+        ],
+        "reason": "Les autres exigences et leur coût de poursuite sont considérés. L’optimalité globale de leur ordre n’est pas établie."
+      },
+      {
+        "index": 6,
+        "record": "3c0ed9b9c9460d3525dba2f20a8602ee959e6039ea539b0fd3155b5598e8cb21",
+        "relation": "occlusion",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "survey",
+          "accord"
+        ],
+        "reason": "Le changement de point de vue est recherché, mais la provenance d’une exigence invisible n’est pas maintenue dans toutes les hypothèses."
+      }
+    ]
+  },
+  "LS20": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "cdd7b548f7802a9fbd6f610ed07454f07d5dc2fb0f7165882d3126306ace3201",
+        "relation": "match-pose",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "figures",
+          "accord"
+        ],
+        "reason": "La réduction des motifs permet de comparer les versions orientées sans effacer la transformation que le plan devra corriger."
+      },
+      {
+        "index": 2,
+        "record": "0ce2f6c06570869c7a642a7990a8df12fc80e75edbb7aabaa6de340885604c5b",
+        "relation": "retrigger",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "accord"
+        ],
+        "reason": "La simulation compose les effets des visites successives et inclut la sortie du contact avant une nouvelle activation."
+      },
+      {
+        "index": 3,
+        "record": "241b94e96d46355e07f1060b054cd22cc51bd92470fe79325cb1eec82c70ae34",
+        "relation": "budget",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "accord",
+          "allowance"
+        ],
+        "reason": "Les réserves, les recharges utilisées et la distance à une prochaine issue entrent dans le même état de recherche."
+      },
+      {
+        "index": 4,
+        "record": "b6247e12bc562f8ed4b7b0252fe303c5e3575acaa9503a4879e4259f5c161bc6",
+        "relation": "transport",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "accord",
+          "supports"
+        ],
+        "reason": "Un déplacement proposé peut avoir un arrêt décalé. La prochaine transition part de cette arrivée et coûte une commande."
+      },
+      {
+        "index": 5,
+        "record": "1dcb47eb2b2c82e3c7b214818b0110aca94705cd288c76494b88bcbae50becf5",
+        "relation": "independent",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "accord",
+          "operators"
+        ],
+        "reason": "Les changements de silhouette et de teinte sont dissociés des rotations et de nouveaux opérateurs peuvent être recrutés."
+      },
+      {
+        "index": 6,
+        "record": "4bb9c71a1cb183abfc92ad9420326cf12125610295193f511679b0a25a18c019",
+        "relation": "phase",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "rhythm",
+          "accord"
+        ],
+        "reason": "La phase des contacts mobiles est projetée dans la recherche avec la position et les déplacements futurs."
+      },
+      {
+        "index": 7,
+        "record": "56001e11a7a7a014dae611df19ea44596e1d8d2a12a19542e7de5cc73e262c47",
+        "relation": "latch",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "accord",
+          "joint-tasks"
+        ],
+        "reason": "Plusieurs obligations persistent après une validation locale. Le contrôle systématique de persistance avant partage reste partiel."
+      },
+      {
+        "index": 8,
+        "record": "054e18bf7f28fde61850747493956108a91a3b5215bc71479738631ead9fa6d2",
+        "relation": "occlusion",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "survey",
+          "accord"
+        ],
+        "reason": "Le changement de point de vue et la recherche de nouvelles opérations existent. La mémoire d’une cible hors champ et la garantie de retour restent incomplètes."
+      },
+      {
+        "index": 9,
+        "record": "fb49cbee3988e772eae70c20e38e8489b4baea20823a97fa7c53f9f9cf799581",
+        "relation": "credit",
+        "model": "excluded",
+        "principle": "excluded",
+        "modules": [],
+        "reason": "Proposition rejetée lors de la revue."
+      }
+    ]
+  },
+  "M0R0": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "c8b24d217e4bf4074420faec5271954f4b9ef219953aafbdcf7a2e7871620d37",
+        "relation": "correspondence",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "companion",
+          "couplings"
+        ],
+        "reason": "Les réponses différenciées des acteurs sont accessibles. Le refus utilisé comme correction volontaire de décalage reste à prouver."
+      },
+      {
+        "index": 2,
+        "record": "31daef2ad20e622d88aab3c361d39862653571d0d31d2514d66c3abd46113b15",
+        "relation": "preparation",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "Aucun plan établi de stationnement choisi pour deux usages successifs."
+      },
+      {
+        "index": 3,
+        "record": "7b14ffa8bfbb08e6822ed5b69f64fe564ddeda0f7c5db5bd60bf4b642dbd7d01",
+        "relation": "joint",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "La succession des services mutuels sous condition de maintien continu n’est pas démontrée."
+      },
+      {
+        "index": 4,
+        "record": "346c4942d55a256c1931f4e4b9d618b0320b8d448ce8346b65e5e336a09404f8",
+        "relation": "conditional",
+        "model": "excluded",
+        "principle": "excluded",
+        "modules": [],
+        "reason": "Question ouverte sur la correspondance entre occupation et passage."
+      }
+    ]
+  },
+  "MEMO": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "8281228d0f15552bac4be9b89b6eaf0905761996cf2a37db8b0c563d9a162816",
+        "relation": "residual",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "symbols-in-use",
+          "counterparts"
+        ],
+        "reason": "Les prédécesseurs mémorisés aident à identifier la classe attendue. La règle exacte d’exclusion du dernier choix reste ouverte."
+      },
+      {
+        "index": 2,
+        "record": "f19fc5ba6dea09091dbc6e34c704ccfe8327f70d3a19e1b0b3f285c6c0d830df",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "figures",
+          "counterparts"
+        ],
+        "reason": "Les comparaisons testent des représentations de moins en moins contraignantes et gardent les ambiguïtés résiduelles."
+      },
+      {
+        "index": 3,
+        "record": "acf84b4908e37b491753fa0352767768089580ed04a5de2d4ec41738f35aebd8",
+        "relation": "budget",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "symbols-in-use",
+          "quantity"
+        ],
+        "reason": "La progression et les rejets guident la reprise. La distinction entre restitution du monde et restitution du futur reste incomplète."
+      }
+    ]
+  },
+  "MIND": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "73b9a1f46cd892c605491231c8e1bd902a0430d75b2986c685ec8add10ba116a",
+        "relation": "preparation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "sequences",
+          "bindings"
+        ],
+        "reason": "Le stock contraint les affectations et les référents sont relus après chaque saisie avant de constater la clôture."
+      },
+      {
+        "index": 2,
+        "record": "47d5b49a737fa883ea24baf77a55ebe3a14550f410eb719edf8cb714d6c79226",
+        "relation": "reservation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "bindings"
+        ],
+        "reason": "Les correspondances exactes consomment une occurrence. Les autres sont affectées aux occurrences restantes avant comparaison de la réponse complète."
+      },
+      {
+        "index": 3,
+        "record": "85fdf75e9ccc908806c44345227272e3610349d693a630e25adf0e403bfe37e4",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "bindings"
+        ],
+        "reason": "La qualité d’une sonde dépend des groupes de réponses qu’elle produit sur les hypothèses conservées, dans les bornes de la recherche."
+      }
+    ]
+  },
+  "ONDE": {
+    "kind": "guided",
+    "links": [
+      {
+        "index": 1,
+        "record": "d052f67009abba71f172932da4a4a68145ddf6a682cd51c760dbace562974b28",
+        "relation": "somme-échantillonnée",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "sampled-contours",
+          "superposition"
+        ],
+        "reason": "Le tableau garde les profils séparés, permet la contribution nulle et vérifie leur somme."
+      },
+      {
+        "index": 2,
+        "record": "e638d5ba55f8870fee2a5bce095f0dc19a2b0f8e586fed1fc01ab32e9ae79574",
+        "relation": "portée-du-contrôle",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "superposition"
+        ],
+        "reason": "Le champ d’action du sélecteur et des commandes conjointes est représenté. Le test systématique de chaque canal par retour au même état manque."
+      },
+      {
+        "index": 3,
+        "record": "f2d21e17702f6414b03c62b90d3d066dfa2f930c8f4b65517a5f57affea74c1a",
+        "relation": "complément-commun",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "balance",
+          "superposition"
+        ],
+        "reason": "Les vecteurs de plusieurs commandes sont évalués ensemble. Un accord intermédiaire n’est pas verrouillé."
+      },
+      {
+        "index": 4,
+        "record": "58f990ac427ef91262abfac2269daeda0a21df92f36d38aaa679aa2e8894830c",
+        "relation": "phase-relative",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "superposition",
+          "sampled-contours"
+        ],
+        "reason": "Le calcul des états futurs compose pas communs, pas locaux et coûts de sélection."
+      },
+      {
+        "index": 5,
+        "record": "5762d19fffed7b8d4f99cc533b5d0298aa180d68f0a01e0141cf5fe3d0efca57",
+        "relation": "plateau-observable",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "superposition"
+        ],
+        "reason": "Les phases restent disjointes à total égal. La recherche d’une expérience spécialement discriminante manque."
+      },
+      {
+        "index": 6,
+        "record": "4b9b4b8d5aaed596247285e38acffc51362c2f99c61f36a24823a4c7ee4f0b6e",
+        "relation": "composition-des-commandes",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "superposition"
+        ],
+        "reason": "La sélection fait partie de la clé de l’état et chaque commande est facturée dans la recherche."
+      }
+    ]
+  },
+  "PIPE": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "8409e5acb4f1655b9c9fcc49c1471e8df8aa191c936181e0a4543276f1b56108",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "junctions",
+          "propagation"
+        ],
+        "reason": "Les rotations sont des opérations sur les ports distinctes de leur effet visible. La substitution entre les deux canaux n’est pas établie en toute situation."
+      },
+      {
+        "index": 2,
+        "record": "44c350007e73e403c1fc362552d8983ec4ed3725418e8ee1695058f0932eec14",
+        "relation": "joint",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "junctions",
+          "balance",
+          "propagation"
+        ],
+        "reason": "La connexité des ports et les contraintes de degré sont disponibles. La preuve d’indépendance des invariants reste ouverte."
+      },
+      {
+        "index": 3,
+        "record": "3cfccf3e2120498c6038462d8ea6adcbcba03b31b41c7b732541a43e4678cdee",
+        "relation": "preparation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "balance",
+          "junctions",
+          "propagation"
+        ],
+        "reason": "L’affectation satisfait les contraintes communes et la propagation est vérifiée séparément pendant les opérations."
+      }
+    ]
+  },
+  "PORT": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "5872d3e833c0080fcf1a325752ae1b982032d7b409ed2767e6228278d50d6ef5",
+        "relation": "credit",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "completion",
+          "passages",
+          "transport"
+        ],
+        "reason": "Les acquisitions successives sont enregistrées indépendamment du passage terminal."
+      },
+      {
+        "index": 2,
+        "record": "40988ce0e526a94b976ba2f00631bcef32f39fb5f9884a809a4ed57415e6797f",
+        "relation": "passage",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "transport",
+          "spatial"
+        ],
+        "reason": "La simulation va jusqu’au lieu de départ du lien et repart de l’arrivée. Les liaisons dépendent du sens observé."
+      },
+      {
+        "index": 3,
+        "record": "5b49132b17d0a6eae22f2fd9ad92d8785d7f8431e202cd973cdf6e54dd849b8f",
+        "relation": "conditional",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "transport",
+          "spatial"
+        ],
+        "reason": "Les associations appelant révision sont mémorisées. La conservation de toutes les versions réactivables reste partielle."
+      },
+      {
+        "index": 4,
+        "record": "0beec9ac12f8eab58dde9521255f6b1630631ec9551e711910526f61b988117c",
+        "relation": "bridge",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "transport",
+          "completion"
+        ],
+        "reason": "La recherche distingue le coût d’un retour de son bénéfice immédiat et conserve les obligations déjà remplies."
+      }
+    ]
+  },
+  "PRTL": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "8ecf267d3dd2fb5b75b5531d1db6f6588db94ce867cc72765adfaa740c4576d4",
+        "relation": "passage",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "permission",
+          "activation"
+        ],
+        "reason": "L’état du réglage et les conditions d’intervention sont distincts. Une matrice complète des permissions par opération reste absente."
+      },
+      {
+        "index": 2,
+        "record": "0254bda7b12bbd0ee979b2daf16cb066798786490a1a0a6994a749bf50bc0819",
+        "relation": "transport",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "rhythm",
+          "accord"
+        ],
+        "reason": "La simulation met en relation déplacement dirigé et évolution spontanée d’un autre acteur pour rechercher une rencontre."
+      },
+      {
+        "index": 3,
+        "record": "818e6513c7a57fa436d8d51ce64ca73d3db94c05496acc8e222c5d49edf3bc80",
+        "relation": "match-pose",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "transport",
+          "drift"
+        ],
+        "reason": "Une arrivée différente du clic et des mouvements résiduels sont considérés, sans transport démontré de l’élan à la sortie d’un lien."
+      },
+      {
+        "index": 4,
+        "record": "79c666abc20f1b2d6312a782078cf65d97959b9dff0dae6525d0128ff8b538c9",
+        "relation": "substitution",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "commitments",
+          "dependencies"
+        ],
+        "reason": "La distribution des ressources et les dépendances sont représentées. Le dernier consommateur d’un support continu reste à déduire."
+      }
+    ]
+  },
+  "R11L": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "072ab379ad36707b58344701b6cf93ce19333ab3a4e5421b5695d8705a8cf39f",
+        "relation": "correspondence",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "La compensation d’un point dérivé par deux contributions indépendantes n’est pas établie."
+      },
+      {
+        "index": 2,
+        "record": "81c9ed30787c4b7e96cf436cb088632a96dc5da0b1973fa5a39d8e5963ae7621",
+        "relation": "passage",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "alignment",
+          "companion"
+        ],
+        "reason": "Le contrôle et les relations d’arrivée sont distingués. La contrainte sur le centre dérivé manque en cours de parcours."
+      },
+      {
+        "index": 3,
+        "record": "2ffa55d80d1689994d55093d7b8c214e6c718ceb46074458774bcef813e5be0c",
+        "relation": "joint",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "alignment"
+        ],
+        "reason": "Les motifs orientés et les contraintes de place existent. L’assemblage par acquisition en cours de route reste partiel."
+      }
+    ]
+  },
+  "RE86": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "97f04b4c31e840558832178cdd35b290a7f843bce7fff421a4fab16324f80bb4",
+        "relation": "correspondence",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "alignment",
+          "tracking"
+        ],
+        "reason": "L’alignement vise des relations dérivées. Le contrôle sous recouvrement d’occurrences semblables reste incomplet."
+      },
+      {
+        "index": 2,
+        "record": "a3a811adcd73edff155e13286c7cf485cb5c8ae9c7fa91f3b6979ce57fbd7acf",
+        "relation": "substitution",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "allocation",
+          "alignment"
+        ],
+        "reason": "Une distribution doit satisfaire plusieurs contraintes. Pas de preuve de réaffectation après une coloration volontaire."
+      },
+      {
+        "index": 3,
+        "record": "52280b49ed2c5addc52798fc67551919407a2ab2e12663cb50b11a38a598ccdf",
+        "relation": "footprint",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "Aucun calcul retrouvé de déformation conditionnelle et de silhouette de transit."
+      }
+    ]
+  },
+  "RECR": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "b5a7b6e0f54e70b9385a2005a5993f9affc4c8e2b53e222ac0ee0428e7e614be",
+        "relation": "residual",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "ordered-resources",
+          "ordered-exchange"
+        ],
+        "reason": "La réduction du premier couple conserve le suffixe ordonné et les survivants passent à la prochaine interaction."
+      },
+      {
+        "index": 2,
+        "record": "ad0050caa52fedb358caf283f800265af5f7dead3644deff9df76eb92051a781",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "ordered-resources",
+          "precedence-table"
+        ],
+        "reason": "La fusion est permise pour une même suite restante à une même étape. L’équivalence de suites distinctes reste partielle."
+      },
+      {
+        "index": 3,
+        "record": "6d094e4ede8a4f5e5ffadbe137342e14d5cc53fe35ea98492f85e245a0f2a878",
+        "relation": "reservation",
+        "model": "partial",
+        "principle": "full",
+        "modules": [
+          "ordered-resources",
+          "ordered-exchange"
+        ],
+        "reason": "Les ajouts de ressources et leur action en tête sont distincts. L’optimalité des survivants parmi les plans de même longueur n’est pas garantie."
+      }
+    ]
+  },
+  "REGN": {
+    "kind": "guided",
+    "links": [
+      {
+        "index": 1,
+        "record": "284e53a9c3503fe162e38cb18bf73d31151137cdf9ca95a7c9ec18391b6f47b1",
+        "relation": "option-composée",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "rates",
+          "glyph-parts"
+        ],
+        "reason": "Le modèle sépare les offres actives de leurs arguments et suit l’effet du choix sur la file."
+      },
+      {
+        "index": 2,
+        "record": "603037cf2aba8651119bb69aad86a1a25ad6ebf2e2c38f35834dc380b0cecb18",
+        "relation": "durée-du-signe",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "rates",
+          "tides",
+          "glyph-dynamics"
+        ],
+        "reason": "L’installation et la contribution ultérieure sont comparées à plusieurs échéances pour isoler le solde persistant."
+      },
+      {
+        "index": 3,
+        "record": "c0ea3e30f5d1cf43dd6ac698edfa753a4a918c4da61a50d72be17b1a8d7ea57c",
+        "relation": "décomposition-orientée",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "glyph-parts",
+          "glyph-dynamics",
+          "glyph-order"
+        ],
+        "reason": "Les arguments et la géométrie peuvent varier indépendamment. Les hypothèses sont confrontées à de nouveaux effets."
+      },
+      {
+        "index": 4,
+        "record": "15ca5d74cf1d34be96752fee0c8fb1c2c8d1e53896d7c7635c9e102dacd2774f",
+        "relation": "clôture-du-tour",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "tides",
+          "horizon"
+        ],
+        "reason": "Les contraintes sont posées aux bornes du tour. L’arbitrage expérimental de toutes les dates de contrôle reste partiel."
+      },
+      {
+        "index": 5,
+        "record": "6fdcf1fd8ab76ac203b7a7a12cbf23bd2aee4b993bb1da2a6a3b33a0e52207bb",
+        "relation": "état-prédictif",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "horizon",
+          "rates"
+        ],
+        "reason": "Les impulsions et pentes ont des durées distinctes. Les effets futurs sont composés sur les limites à respecter."
+      },
+      {
+        "index": 6,
+        "record": "fa130de740627bff7de59aa2f9ea3737b025275ed30420cfaa5cf6189a3b7560",
+        "relation": "viabilité-du-préfixe",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "horizon",
+          "balance"
+        ],
+        "reason": "Les préfixes impossibles sont éliminés en tenant compte de toutes les contributions restantes."
+      },
+      {
+        "index": 7,
+        "record": "c5be0c0b0c2868de9f14992778b912e922cc49e9559a2f24ee4a8db3dc38111d",
+        "relation": "réparation-locale",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "rates",
+          "agent"
+        ],
+        "reason": "Le retour volontaire après information et la comparaison avec l’état précédent permettent de corriger le choix."
+      },
+      {
+        "index": 8,
+        "record": "7708cede6a2dbc675c40c19a3971fd16f1930dfbf358379988b39cb7ba0e2648",
+        "relation": "équivalence-à-terme",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "rates",
+          "horizon"
+        ],
+        "reason": "Le modèle borne les effets au dernier contrôle encore exigible et vérifie le crédit annoncé."
+      }
+    ]
+  },
+  "REWI": {
+    "kind": "guided",
+    "links": [
+      {
+        "index": 1,
+        "record": "69ad27530e4e2f1dd7a2ffb88269d62c68f52755c0f257d7cbc6ac1316569980",
+        "relation": "mémoire-indexée",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "exemplars",
+          "index-actions"
+        ],
+        "reason": "Le souvenir associe rang et position. La soumission dépend de la vue réellement rappelée."
+      },
+      {
+        "index": 2,
+        "record": "d42bece34aabfc6595d1bcc83264ffa1bc0da8ab1a42734a2988029ed0636eb7",
+        "relation": "rappel-direct",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "exemplars",
+          "index-actions"
+        ],
+        "reason": "Les marqueurs sont relus et une commande de rappel est testée contre l’index obtenu."
+      },
+      {
+        "index": 3,
+        "record": "fb5055072144d02e5981dbe8735761c0da196dcfb1c93db54905d37b7ee24a96",
+        "relation": "référence-et-cible",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "counterparts",
+          "exemplars"
+        ],
+        "reason": "La comparaison de fenêtres complètes conserve les vides et le contexte. La réponse attendue est contrôlée."
+      },
+      {
+        "index": 4,
+        "record": "5bf94c53ecc39554818ab77ef615a7368acd233c374069902d4ae61b90117949",
+        "relation": "preuve-périphérique",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "counterparts"
+        ],
+        "reason": "Les différences périphériques et les concurrents sont conservés. L’agent ne réexécute pas chaque soumission après retrait de chaque détail."
+      }
+    ]
+  },
+  "RLAI": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "a89e6cc784fede093b7e997ac067f84d276eaeb92073c3009ea63fe99e130a54",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "inventory",
+          "opportunity",
+          "interventions",
+          "insets"
+        ],
+        "reason": "Les hypothèses concurrentes d’interprétation sont évaluées sur les mêmes commandes et le coût de perte d’une option est estimé."
+      }
+    ]
+  },
+  "RSRV": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "ce90ef79b8f044b1e1d07008dfeb827d59f0d92bf18cd220db575451026c3b79",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "inventory",
+          "opportunity",
+          "quantity",
+          "interventions"
+        ],
+        "reason": "Les capacités, la multiplicité et les choix de lecture sont estimés séparément. Une opération informative est confrontée au budget des suites possibles."
+      }
+    ]
+  },
+  "RSWP": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "2dde37f972ac0df9db23e9562feabf58864090bca4169d5101ba9949a262e70e",
+        "relation": "residual",
+        "model": "excluded",
+        "principle": "excluded",
+        "modules": [],
+        "reason": "Proposition rejetée lors de la revue."
+      },
+      {
+        "index": 2,
+        "record": "adc52f089a443c0003d5f5f7625937500c2316c4ee41a57bb7ed70010a8de1aa",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "setting-plans",
+          "setting-pairs"
+        ],
+        "reason": "Transformation, destination et acheminement entrent dans la même recherche de commandes."
+      },
+      {
+        "index": 3,
+        "record": "efd0229af4cd617435cdbf7b62f35d4c2e2908119661a1d50971f51e387b9eb7",
+        "relation": "reservation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "setting-pairs"
+        ],
+        "reason": "L’état d’entrée fixe les prélèvements. Départs, capacité et écritures sont contrôlés avant l’état suivant."
+      },
+      {
+        "index": 4,
+        "record": "9540e96bec6ea0f24aa640392449c9e3e894719916c8d62e186d612da01ea7c4",
+        "relation": "bridge",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "setting-plans",
+          "setting-pairs"
+        ],
+        "reason": "Les choix sont évalués sur les successeurs et les contraintes restantes. La destination intermédiaire peut préparer un transfert ultérieur."
+      },
+      {
+        "index": 5,
+        "record": "434af1253583074badd580ec266c04b5e07e9c457cffa564ae1361499ee69c94",
+        "relation": "substitution",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "setting-plans"
+        ],
+        "reason": "Les moyens disponibles sont représentés par site et capacité. Le contrôle de toutes les substitutions sur la totalité du futur reste partiel."
+      }
+    ]
+  },
+  "S5I5": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "4046b304503667ba6c598e102d7e448f6ddc3a07ca3278e9e12cb43c8a047dee",
+        "relation": "footprint",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "alignment",
+          "formation"
+        ],
+        "reason": "Repère de liaison et mouvement du groupe existent. La déduction d’une longueur de chaîne ajustable manque."
+      },
+      {
+        "index": 2,
+        "record": "e7001cc9b1fac8f788e2d7741d05a283df02c0d76071426b99466767e084a2bd",
+        "relation": "joint",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "formation",
+          "processes"
+        ],
+        "reason": "Les membres déplacés ensemble peuvent bloquer un mouvement commun. Le recensement des récepteurs distants d’un levier est partiel."
+      },
+      {
+        "index": 3,
+        "record": "4836a9b5f48eac39874015ae8c36f3516fb1b4b51256f0ed125666e310ac2f18",
+        "relation": "bridge",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "restoration",
+          "dependencies"
+        ],
+        "reason": "Les retours après une préparation sont considérés. Pas de dette générale de restitution transportée dans le suffixe."
+      },
+      {
+        "index": 4,
+        "record": "9e2b1dadebb9a87b10f3b21ceb28fab23243f27424f92525e6c019bc5d540e4f",
+        "relation": "match-pose",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "substitution",
+          "formation"
+        ],
+        "reason": "Les hypothèses locales sont révisables, mais le pivot d’une chaîne articulée n’est pas identifié."
+      },
+      {
+        "index": 5,
+        "record": "2c21c005fd55d205a6432efd5c0ba320b688181a589fed2f3792c49bb9ec2dc5",
+        "relation": "retrigger",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "access",
+          "rhythm"
+        ],
+        "reason": "Les états et périodes sont distingués. La comparaison systématique de deux suites après un retour apparent manque."
+      }
+    ]
+  },
+  "SB26": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "0c2629e87664631988bdd18ccbd59a8f90ff0a92ae21ad5ebad3cf7d1257bdf9",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "expansion"
+        ],
+        "reason": "Une référence développe sa collection avant la reprise de la suite appelante. Les symboles obtenus sont vérifiés dans l’ordre."
+      },
+      {
+        "index": 2,
+        "record": "9284963f13d8c2de2357d7985e8d4c2c6232c6dedf59b18a02b347bc8f8ccb62",
+        "relation": "recursion",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "expansion"
+        ],
+        "reason": "Les emplacements libres consomment un stock distinct. Les références réemploient la même affectation sans en consommer une seconde."
+      },
+      {
+        "index": 3,
+        "record": "2a9bf3be241f8d1a85f19409b5c56625aba662d138e1fd265cb5c25e4f926d1f",
+        "relation": "residual",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "allocation",
+          "expansion"
+        ],
+        "reason": "L’affectation recalcule les positions du stock à partir de la scène. L’élimination des corrections qui dépendent d’une faute reste partielle."
+      },
+      {
+        "index": 4,
+        "record": "d466c2cf988bf7e44658248cf46769ff77c97715b156558b4ca5654c15d7757a",
+        "relation": "recursion",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "expansion"
+        ],
+        "reason": "Les cycles doivent avancer dans la production. Une répétition périodique est bornée par la longueur de la demande."
+      }
+    ]
+  },
+  "SC25": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "f9e336710492aeba29302f6b5cd7c3cefb325a6a4e26aebffd6582432d229465",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "diagram-effects",
+          "diagram-plan"
+        ],
+        "reason": "Le dessin se rattache à une conséquence extérieure à la zone d’écriture. L’indépendance à l’ordre n’est pas établie pour toute saisie."
+      },
+      {
+        "index": 2,
+        "record": "a489b7c0c7dced4729dd2f2502a82a53303a76a2637fdc3c703c883b33db3350",
+        "relation": "match-pose",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "diagram-effects",
+          "diagram-plan"
+        ],
+        "reason": "Les transformations de taille affectent la pose, le pas et l’alignement requis. La cible distante et l’émission sont traitées séparément."
+      },
+      {
+        "index": 3,
+        "record": "b05c715e7308f51eb0a2e86cbad42ca6b0042d7338a6469aedde1c942e7387ce",
+        "relation": "bridge",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "diagram-plan"
+        ],
+        "reason": "Les états produits et les accès ouverts sont composés. Un financement dynamique de la suite n’est pas clairement projeté."
+      }
+    ]
+  },
+  "SEQN": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "ea110cdfe8eb0e26a6722050bef71c1d81a39c2f3c57a1ed82c8f31ab47771d7",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "prefixes",
+          "joint-tasks"
+        ],
+        "reason": "Les effets d’une entrée sont projetés sur le vecteur des positions antérieures puis confrontés à la progression."
+      },
+      {
+        "index": 2,
+        "record": "d84749bb075880f55368ce3d3c928da79507690e85b85ca9ee10878449327493",
+        "relation": "latch",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "prefixes",
+          "joint-tasks"
+        ],
+        "reason": "La conservation des acquisitions et l’interférence sur les préfixes restants ont des prévisions distinctes."
+      },
+      {
+        "index": 3,
+        "record": "43131dc85e689d9cddf60dd421d81e8179fa5163728de0525be13109107a0841",
+        "relation": "joint",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "prefixes",
+          "joint-tasks"
+        ],
+        "reason": "Une recherche commune permet les recouvrements et reconsidère le plan après observation des préfixes."
+      }
+    ]
+  },
+  "SERI": {
+    "kind": "guided",
+    "links": [
+      {
+        "index": 1,
+        "record": "25bd1b98d6ed808010cb34a39e5b5c9eb5c7393b44aa7febecb70511cfae46e6",
+        "relation": "place-libre",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "ribbons",
+          "phrases",
+          "missing"
+        ],
+        "reason": "Une place manquante conserve son rang. Les réponses admissibles sont confrontées à l’inscription."
+      },
+      {
+        "index": 2,
+        "record": "e6e90437104fcf41653e2f6fc01172f1e0eff151e67c66481beb7b2ffbf5aab6",
+        "relation": "accroissement",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "phrases",
+          "laws"
+        ],
+        "reason": "Plusieurs mesures décrivent les changements. Le test délibéré d’égalité d’effectif à emplacement différent reste partiel."
+      },
+      {
+        "index": 3,
+        "record": "338ed5ab00df9727e5a3a3621ccd2951d75dc0692c8ca26ea848a2aac83872c2",
+        "relation": "pas-cyclique",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "laws",
+          "credence"
+        ],
+        "reason": "La progression modulaire est vérifiée sur les valeurs disponibles."
+      },
+      {
+        "index": 4,
+        "record": "0ecfd13b4a21dd110fe31d86e739ec367d0ffcd5695de73d53db233d66457917",
+        "relation": "contraintes-conjointes",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "phrases",
+          "credence"
+        ],
+        "reason": "Les contraintes sur plusieurs attributs filtrent ensemble les propositions."
+      },
+      {
+        "index": 5,
+        "record": "58fd7f562045ef47af810793698e610b60d111c31db41e1498fe7059f27eb637",
+        "relation": "rebond",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "laws",
+          "phrases"
+        ],
+        "reason": "Les lois de réflexion et de périodicité sont comparées avant de retenir les valeurs compatibles."
+      },
+      {
+        "index": 6,
+        "record": "30f6367b5303e43e7fb4882df3b93a064c945999a811ad628c801c647cdb4c61",
+        "relation": "séries-entrelacées",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "laws",
+          "credence"
+        ],
+        "reason": "La comparaison à plusieurs décalages autorise des progressions entrelacées."
+      },
+      {
+        "index": 7,
+        "record": "3e4f1cb416f2d57f5c14a5f5aad177172401e19360545aed6ba354ded3ac644b",
+        "relation": "variation-du-pas",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "phrases",
+          "laws"
+        ],
+        "reason": "L’index de contour peut être projeté avec variation du pas et bouclage."
+      },
+      {
+        "index": 8,
+        "record": "328634d99da65a59b64149ff3f5f6f69e358fbb7e19e91093abf7e29628971ca",
+        "relation": "lois-équivalentes",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "phrases"
+        ],
+        "reason": "Les lois compatibles sont conservées sans choix expérimental d’une nouvelle entrée pour les départager."
+      },
+      {
+        "index": 9,
+        "record": "c82e6fa3aa44b808c206484ebaecb2b699b7a52d833cfefc3748e32b7515e307",
+        "relation": "cadence-par-groupe",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "laws",
+          "phrases"
+        ],
+        "reason": "Plusieurs périodes sont essayées. Les durées de maintien par propriété ne disposent pas d’un estimateur général."
+      },
+      {
+        "index": 10,
+        "record": "0251f65bce93910777b0d491379983f05d3c55c6b5abaf9db1f187898501c75a",
+        "relation": "conservation-et-flux",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "phrases",
+          "balance"
+        ],
+        "reason": "La progression de deux effectifs et la contrainte de somme existent séparément. Leur interprétation comme flux conjoint n’est pas établie."
+      },
+      {
+        "index": 11,
+        "record": "d47dbe8ede687cfecd75418a7654bf85edb92b141d812600c950790851daacab",
+        "relation": "lacune-intérieure",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "laws",
+          "phrases"
+        ],
+        "reason": "Les termes connus après la lacune restent des contraintes de la projection."
+      },
+      {
+        "index": 12,
+        "record": "66dd1bcaff72e0e5542eacb84b9d8e70f49a8c55e239c23bc88ad4bcce96efd0",
+        "relation": "occlusion",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "phrases"
+        ],
+        "reason": "La superposition doit être justifiée par les autres observations. Le choix actif entre fusion et rebond manque."
+      }
+    ]
+  },
+  "SK48": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "48e0727260220a9a1b1a9c93130bef0106bbd98bceb1c90162b564d8370bad06",
+        "relation": "preparation",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "precedence",
+          "ordered-resources"
+        ],
+        "reason": "Des précédences et un ordre des ressources sont représentés. Le chargement axial avec préparation de l’approche latérale manque."
+      },
+      {
+        "index": 2,
+        "record": "28d6cee973dd00b8d246b6b789d72b7906ae00bac4ea59d376cb54fafdc083f0",
+        "relation": "attachment",
+        "model": "partial",
+        "principle": "unproven",
+        "modules": [
+          "couplings"
+        ],
+        "reason": "Les partenaires de mouvement sont distingués. Pas de gestion établie de plusieurs attaches et de leur libération par axe."
+      },
+      {
+        "index": 3,
+        "record": "4081a2557658da75c8365cfc2d73575b76bf6a144bdba65939c6199821ffa358",
+        "relation": "reservation",
+        "model": "partial",
+        "principle": "unproven",
+        "modules": [
+          "allocation"
+        ],
+        "reason": "L’équivalence des exemplaires peut être traitée. Le démontage et la reconstruction conditionnelle d’une charge ne sont pas établis."
+      },
+      {
+        "index": 4,
+        "record": "b0f1887a00719930a3b365fd8c524577f44788a33292baaaf8b9bbbd2187cc2a",
+        "relation": "alternative",
+        "model": "excluded",
+        "principle": "excluded",
+        "modules": [],
+        "reason": "Référence de commande à éprouver."
+      }
+    ]
+  },
+  "SKBN": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "55b46e8a65449bb302bc598dc6ddc9b99ad804ec57908473ff323af1dd38f24c",
+        "relation": "transport",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "arrangements",
+          "viability"
+        ],
+        "reason": "Les manœuvres testent à la fois l’accès au point d’appui et la disponibilité du récepteur."
+      },
+      {
+        "index": 2,
+        "record": "af2d7b2f9dcce51931f1b4ac5b5f74c92a220644ad8498a4d927fabc9c064131",
+        "relation": "reservation",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "arrangements",
+          "viability"
+        ],
+        "reason": "La distribution et le coût réel guident l’accès futur. La reconstitution des préconditions après reprise reste partielle."
+      },
+      {
+        "index": 3,
+        "record": "6b4ea6908f240190b918f57ed43aadea4179bc437cd00e9cdc0b4719bd38ffd9",
+        "relation": "passage",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "viability",
+          "arrangements"
+        ],
+        "reason": "Les conditions d’immobilité et l’accès au prochain appui sont évalués en fonction des rôles et des destinations restantes."
+      }
+    ]
+  },
+  "SP80": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "cc40cd0371496d4f90c0a240b2054df612646236c357dc2697c24f19009bd5c2",
+        "relation": "preparation",
+        "model": "partial",
+        "principle": "unproven",
+        "modules": [
+          "propagation"
+        ],
+        "reason": "Une propagation peut dériver un réseau actif. L’inversion de relais directionnels pour satisfaire des sorties multiples n’est pas établie."
+      },
+      {
+        "index": 2,
+        "record": "aa23488823d631a6221be3483ae7660947e2182eda0341c4e83d275b15b36751",
+        "relation": "joint",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "La frontière de l’union, les interactions de flux et leurs fuites ne sont pas simulées ensemble."
+      },
+      {
+        "index": 3,
+        "record": "2b5ae191249909032fea1ce50e45ffcbc62724bbc696830de5524416fa640a9a",
+        "relation": "alternative",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "restoration"
+        ],
+        "reason": "Une reprise permet de tester ce qui a persisté. L’identification du premier réglage causal défaillant manque."
+      }
+    ]
+  },
+  "SS02": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "7b0c730c147cca78e05c892b72a96ae784042a608d9139cdd8443831e76f60d1",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "processes",
+          "couplings",
+          "relational-motion"
+        ],
+        "reason": "Les occurrences d’une file ont une occupation propre et un débouché commun. La conversion d’un mobile en support est intégrée aux transitions."
+      }
+    ]
+  },
+  "SS03": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "2a99bb01f41a54ee8e1eb93db4506d54754765685ed7da3a2b0c36bde1aa7e7c",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "processes",
+          "relational-motion",
+          "routes",
+          "disclosures"
+        ],
+        "reason": "Le déclenchement dépend de la géométrie présente et de la place à quitter. La projection vérifie les déplacements permis par la libération du contact."
+      }
+    ]
+  },
+  "SS04": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "5b8ab7022bde4f4db562c21cd2f9b320feffc421a096898e9abd28fc5f16ea4f",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "processes",
+          "relational-motion",
+          "disclosures"
+        ],
+        "reason": "Les changements de direction et le premier occupant du rayon sont distincts d’un parcours du corps. La permutation actualise les deux extrémités."
+      }
+    ]
+  },
+  "SS05": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "e571f8ef276ef4703b79d8856b1210b656a2f59c6571b3f1a57c6bcfe74e309a",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "perimeter",
+          "scope",
+          "grounds",
+          "processes",
+          "disclosures"
+        ],
+        "reason": "Le contour mobile délimite la portée supposée. La sensibilité des participants est éprouvée indépendamment des répercussions indirectes."
+      }
+    ]
+  },
+  "SS06": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "68e3c470e4bb2c5939a324e2a3577199b61781d5afcb8b0cdce64061d0f9b59b",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "relational-motion",
+          "processes",
+          "disclosures"
+        ],
+        "reason": "Les moyens d’action dépendent du porteur et les effets de renvoi sont groupés et résolus sur les occupations admises."
+      }
+    ]
+  },
+  "SS07": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "68e7f79f515457112f2c82b2691a58a58e07d7f01bdc776e5e0c311a3e7ee0ab",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "processes",
+          "relational-motion",
+          "routes"
+        ],
+        "reason": "La relation de contact et le dégagement sont projetés dans la suite des actions. La recherche explicite des trois postes de chaque remise est partielle."
+      }
+    ]
+  },
+  "SS08": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "29fe737d9d16a7561521c46155c37ca3b5fe6e552efe6da9e39758030ff437e3",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "processes",
+          "relational-motion",
+          "disclosures",
+          "routes"
+        ],
+        "reason": "Les signatures et capacités suivent les acteurs pendant la permutation. La projection de la suite utilise le lieu de réception du porteur."
+      }
+    ]
+  },
+  "SS09": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "2674a868cf385f712e272eb260e959b98006c95ff02340f93047e5143b4dc8ba",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "occluded-links",
+          "disclosures",
+          "processes",
+          "obligations",
+          "travel-space"
+        ],
+        "reason": "Les surfaces et contacts occultés sont des variables révisables. La simulation propage fermeture, expulsion et changement de support au-delà du domaine initial."
+      }
+    ]
+  },
+  "SS10": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "0446d0653d91c787f127b2e720a6690814a63aaaa87ae44e55b2ee2f2cb67620",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "processes",
+          "relational-motion",
+          "obligations",
+          "transport-cut",
+          "travel-space"
+        ],
+        "reason": "La transition réévalue les appuis et l’espace du prochain opérateur. Une remise compatible peut exiger une transformation préalable."
+      }
+    ]
+  },
+  "SS11": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "c2282772c164acde72588b623bd143f2ef5174b038a836d58469034355e4a48d",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "contact-evidence",
+          "processes",
+          "relay",
+          "travel-space"
+        ],
+        "reason": "Les conditions de maintien sont dissociées des porteurs. Un relais peut reprendre une obligation en cours de trajet."
+      }
+    ]
+  },
+  "SS12": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "c31eb2a45630643bac799416cdd54c1d3f9fd0f23bc5ece5e24e543c5cbbff4c",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "perimeter",
+          "scope",
+          "processes",
+          "disclosures",
+          "travel-space"
+        ],
+        "reason": "La projection vérifie l’influence et le contact conjoint, y compris celui d’un intermédiaire. La réponse d’un récepteur est révisable après dévoilement."
+      }
+    ]
+  },
+  "SS15": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "03a2f3fad221b0bc2393bbaa9e06754eb2f9b5c32e2e090b4aac5d3e62101b22",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "occluded-links",
+          "obligations",
+          "travel-space",
+          "processes"
+        ],
+        "reason": "Les hypothèses sur les surfaces cachées sont confrontées à la scène suivante. Le plan préserve les obligations pendant les déplacements et le dégagement."
+      }
+    ]
+  },
+  "SS18": {
+    "kind": "graduate",
+    "links": [
+      {
+        "index": 1,
+        "record": "11ddf9848e2ed1b74de3399847f495fe2fbaa4c4835c558c3ff2ae1b8f036e14",
+        "relation": "synthesis",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "processes",
+          "delivery-exchange",
+          "obligations",
+          "routes"
+        ],
+        "reason": "La remise et le dégagement des porteurs sont projetés avec l’état des obligations. Un changement d’occupant peut conserver une condition acquise."
+      }
+    ]
+  },
+  "STCK": {
+    "kind": "guided",
+    "links": [
+      {
+        "index": 1,
+        "record": "5002269bc16239d686686e8f1919746ed08f60077f2612bcc7c133d2c33b79c3",
+        "relation": "double-affichage",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "actor-registers",
+          "instructions"
+        ],
+        "reason": "Les deux lectures de la même pile sont confrontées à l’état prévu après édition."
+      },
+      {
+        "index": 2,
+        "record": "ee3d45923b59ce0f7347dcb24cb94acca86ca02d8668040fb2d96c6661a79b18",
+        "relation": "ordre-portee",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "instructions",
+          "actor-registers"
+        ],
+        "reason": "Les commandes sont appliquées dans le repère du réseau. La portée est recalculée depuis la position de chaque instruction."
+      },
+      {
+        "index": 3,
+        "record": "19fe88df65a40307587e830b6def8846a76f0c1cb92127550eb19e5419cc1893",
+        "relation": "multiplicite",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "actor-registers",
+          "instructions"
+        ],
+        "reason": "Les occurrences et la longueur du registre sont conservées. La vérification temporelle de chaque marque contiguë reste incomplète."
+      },
+      {
+        "index": 4,
+        "record": "16d4d62a0c8b0e285cf5edf15d15e23eafd75cca932f80b8b914bd8f8e28e45e",
+        "relation": "effet-trop-tot",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "instructions",
+          "programs"
+        ],
+        "reason": "Des ordres concurrents sont simulés. Le témoin explicite d’omission de chaque instruction manque."
+      },
+      {
+        "index": 5,
+        "record": "0a090ae60fad1140c9880216644ce291ca06880ba09ce4b3c174efc5a431a081",
+        "relation": "butée",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "instructions"
+        ],
+        "reason": "Le refus de déplacement, le danger et l’occupation ont des transitions distinctes. Le suffixe repart de la position obtenue."
+      },
+      {
+        "index": 6,
+        "record": "29b7f4daa56905c01ecbd9e596c17d4361ea94a70f2757995e03d94761d9c740",
+        "relation": "répétition-située",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "programs",
+          "instructions"
+        ],
+        "reason": "Les activations successives sont simulées sur les nouveaux états et les répétitions identiques limitées."
+      },
+      {
+        "index": 7,
+        "record": "13c6f7d1f764bc0528db83b63e8d189b1dc61be7294059b25fcd2799ee5c9ec5",
+        "relation": "champ-partiel",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "actor-registers"
+        ],
+        "reason": "Les appuis et la pile aident à expliquer les masques. La réapparition d’une partie hors champ n’est pas projetée en général."
+      },
+      {
+        "index": 8,
+        "record": "b4b72771e644dd53aa0df1afae2d4a2083da7be6a52d449e7a26a822243a86af",
+        "relation": "interception",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "instructions",
+          "programs"
+        ],
+        "reason": "Les mouvements autonomes et leur ordre d’exécution entrent dans la simulation des contacts."
+      },
+      {
+        "index": 9,
+        "record": "8f27d9c7e4b08f5722e55a7971c7c20237bf8e21d27d1e36f53a758382437ceb",
+        "relation": "programme-entamé",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "instructions"
+        ],
+        "reason": "La longueur est relue au début de chaque tour individuel. Le test qui sépare mobilité et résistance n’est pas imposé."
+      },
+      {
+        "index": 10,
+        "record": "91bcc6050b45aeacaee84e98dd224dc56b93755a09b804f93044bd2fce0208c9",
+        "relation": "poussée",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "instructions",
+          "programs"
+        ],
+        "reason": "Les poussées relatives sont simulées et les appuis recalculés. La recherche à rebours depuis un point final n’est pas systématique."
+      },
+      {
+        "index": 11,
+        "record": "553bf469be4bb2276e7488cb9bc80c80e33e4a81c0f3b72f95896d802250ab35",
+        "relation": "danger-indirect",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "instructions",
+          "register-study"
+        ],
+        "reason": "Le danger d’arrivée est simulé, sans essai systématiquement contrôlé de la même poussée sur deux sols différents."
+      },
+      {
+        "index": 12,
+        "record": "af7c98f560ac44cb2cb7f4b3b2f6635fca30e88ad483336cd50426998d227a88",
+        "relation": "obstacle-mobile",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "instructions",
+          "programs"
+        ],
+        "reason": "L’occupation peut infléchir un programme adverse. La paire d’observations contrôlées n’est pas systématiquement provoquée."
+      },
+      {
+        "index": 13,
+        "record": "c4ebf874d050f96ed79b7e7ba3e2d6504fe7b4e741bbf0567ed5d4448e24f763",
+        "relation": "incursion",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "instructions",
+          "programs"
+        ],
+        "reason": "La signature des positions conserve les stocks. Une incursion avec perte durable ne devient donc pas une fausse répétition."
+      },
+      {
+        "index": 14,
+        "record": "809012d4c48962ca7832c069812f843f646f46efa4ca13d1ca45446671a6d0d7",
+        "relation": "suffixe-terminal",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "instructions",
+          "programs"
+        ],
+        "reason": "La simulation joue le suffixe et les réponses. Un essai actif visant à inverser l’effet du dernier geste manque."
+      }
+    ]
+  },
+  "SU15": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "2f7da0d76a2fafd1f69040a80b28415a32c8156ed5bb831443b99872c6739267",
+        "relation": "preparation",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "material-flow"
+        ],
+        "reason": "Les opérations ont des entrées et des produits. Pas de liaison établie entre création et trajet du nouvel acteur."
+      },
+      {
+        "index": 2,
+        "record": "15cd1b939cb5acdb2f112d77de6801020379812be255e34ca9cb7d5815063661",
+        "relation": "reservation",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "material-flow",
+          "allocation"
+        ],
+        "reason": "Les contraintes de stock sont réutilisables. Elles ne suffisent pas à attester la production spatiale simultanée."
+      },
+      {
+        "index": 3,
+        "record": "00ef035fdbfbceae399c4c36de5e11de1b40735b91155b44e2fe5c8cc4b27ad0",
+        "relation": "substitution",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "Le passage d’une ressource dangereuse au rôle de producteur puis son évitement ne sont pas établis."
+      },
+      {
+        "index": 4,
+        "record": "deee8efde5f5364cb34a39453eecc48bc60783a9f0d0632c390c4a510043deb3",
+        "relation": "joint",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "La différence de deux zones mobiles suivie d’une séparation sélective n’est pas établie."
+      }
+    ]
+  },
+  "SYME": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "308952ed8a406169f4d672fe87f3ddf10f5eca990e7dcb30b37d8d29c6b54785",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "regularities",
+          "orbits",
+          "insets"
+        ],
+        "reason": "La régularité est choisie selon les accords avant l’attribution des écarts à un élément."
+      },
+      {
+        "index": 2,
+        "record": "d428802b969bf89c89448cc534ee8044abc43aa4a0b22389687c57a93af35cc3",
+        "relation": "match-pose",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "regularities",
+          "quantity"
+        ],
+        "reason": "Les homologues déterminent la valeur attendue, l’intervention et le compteur permettent de la mettre à l’épreuve."
+      },
+      {
+        "index": 3,
+        "record": "dd6dd3425127b5ba782e068a3d485e2fb982d5aef335bf3578e9f26f4816bb36",
+        "relation": "retrigger",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "insets",
+          "quantity"
+        ],
+        "reason": "Le support de la correction est localisé et la bascule est observable. La comparaison avec suppression du cycle reste externe."
+      }
+    ]
+  },
+  "THER": {
+    "kind": "guided",
+    "links": [
+      {
+        "index": 1,
+        "record": "d71aef5fe26c9e590371511e64c30c8864d32451182fa116f9b2204b67c46466",
+        "relation": "marges-croisées",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "junctions",
+          "propagation",
+          "balance"
+        ],
+        "reason": "Les deux marges, les zéros et les effets sur les deux familles de totaux sont représentés puis contrôlés."
+      },
+      {
+        "index": 2,
+        "record": "150f109b8a6671a5f94072ef5ffd714496e7e8acd31147a9d5220fce6c42d99d",
+        "relation": "préfixe",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "junctions",
+          "propagation"
+        ],
+        "reason": "Les préfixes issus d’une racine portent les contributions cumulées et sont confrontés au retour matériel."
+      },
+      {
+        "index": 3,
+        "record": "2097b0db64e3351ed76f4ebf973a5486639d18fdd010145dc874698f710f6382",
+        "relation": "bornes-croisées",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "balance"
+        ],
+        "reason": "Les minima et maxima résiduels des termes propagent les exclusions dans le solveur commun."
+      },
+      {
+        "index": 4,
+        "record": "7012273c9db47f4e707ca3c28917b6bd1491374ebe01242825666009dd517905",
+        "relation": "zéro-utile",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "junctions",
+          "balance"
+        ],
+        "reason": "Le préfixe vide figure parmi les valeurs possibles du domaine."
+      }
+    ]
+  },
+  "TICT": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "ee1a3b17bfedbe5dfcf7106b2018b82f9e71e6df5c345edcae88d5e7c772a194",
+        "relation": "joint",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "contests",
+          "occupation"
+        ],
+        "reason": "Le test de fin précède la riposte et les camps sont représentés séparément."
+      },
+      {
+        "index": 2,
+        "record": "04349f1ed4f15c2b3a77e4f1c0ee2a1ac3086ec0ec0df451d2212267a95d5833",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "contests"
+        ],
+        "reason": "Les répliques admissibles sont évaluées. La garantie porte sur l’horizon simulé."
+      },
+      {
+        "index": 3,
+        "record": "bcc055c8b391185567b3477fbc527e47e3adb92506ade78905834e0a15431bf6",
+        "relation": "reservation",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "contests"
+        ],
+        "reason": "Toutes les défenses immédiates peuvent être confrontées aux issues accessibles après chacune."
+      },
+      {
+        "index": 4,
+        "record": "b867317b1928184cad9389316a40751a1d3de26e1b34cfd1d1471efa6ff8e62e",
+        "relation": "bridge",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "contests",
+          "joint-tasks"
+        ],
+        "reason": "La continuation a une valeur mais la survie d’une partie locale dans une épreuve plus large reste incomplète."
+      }
+    ]
+  },
+  "TN36": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "a9b8ebd616566c1779c35010b3ccdc3d2640aef198fe094517f703be6747091c",
+        "relation": "correspondence",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "instructions",
+          "programs",
+          "register-study"
+        ],
+        "reason": "Des effets et des registres sont manipulés. Aucun lien complet entre déduction par deux démonstrations et compilation à capacité différente."
+      },
+      {
+        "index": 2,
+        "record": "3096098e6f191724a526858042018545c6b15f4f3cd2d6ee47e633934c954d97",
+        "relation": "footprint",
+        "model": "partial",
+        "principle": "unproven",
+        "modules": [
+          "instructions",
+          "register-study"
+        ],
+        "reason": "Un état d’édition persiste sous conditions. La distinction entre contraintes de transit et livraison n’est pas démontrée."
+      },
+      {
+        "index": 3,
+        "record": "15ac63717d4a9c2b65b8f5b9b144e0accb90ab647f695bef6fc0fb055ec37511",
+        "relation": "phase",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "restoration"
+        ],
+        "reason": "La reprise après essai conserve de l’information. Son choix selon l’échéance d’un danger futur manque."
+      }
+    ]
+  },
+  "TR87": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "cb730ecf8e2a6d0df93ca02e8f636b7fe03a198ecf2fbd5c1cedd261359e39db",
+        "relation": "correspondence",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "notation",
+          "equations"
+        ],
+        "reason": "La partition dépend des unités visibles et plusieurs découpages sont confrontés aux contraintes globales."
+      },
+      {
+        "index": 2,
+        "record": "56ae640559752d6c3f9d48bb183c0b3133f12d1089271b9129add95ba0d8ff5e",
+        "relation": "bridge",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "equations",
+          "reconstruction"
+        ],
+        "reason": "Le mot intermédiaire et les cycles de réglage sont représentés. L’omission expérimentale de tours jugés redondants reste incomplète."
+      },
+      {
+        "index": 3,
+        "record": "b82bd378c698787f229063d131c2bd3f5de2d57ef6d2afd072e42637d211928c",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "synthesis",
+          "equations"
+        ],
+        "reason": "Les domaines des variables libres se propagent dans les deux sens. Les interprétations concurrentes sont vérifiées avant décision."
+      },
+      {
+        "index": 4,
+        "record": "de7f826bd4786cf7c3850ed0da039129f60654ba4422f5b291b4f6cb195f41c3",
+        "relation": "joint",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "synthesis",
+          "reconstruction"
+        ],
+        "reason": "Les valeurs accessibles restent couplées et les affectations sont comparées selon le coût des opérations de navigation et de réglage."
+      }
+    ]
+  },
+  "TRIA": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "e7e81f0e694047391b00f74aa6f197faa8fc7495a0e10ab024290b5f24ac52c4",
+        "relation": "independent",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "superposition",
+          "operators"
+        ],
+        "reason": "Le système distingue réglage et mouvement. L’identification d’une action par différence de réglage n’est pas systématique."
+      },
+      {
+        "index": 2,
+        "record": "ffb1d1fdfdc9b234a4e29100bb83ac938d33d324dce4cff2b6978ff6fb7a5aea",
+        "relation": "alternative",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "superposition",
+          "allocation"
+        ],
+        "reason": "La composition de contributions et l’affectation sont disponibles. Le choix conjoint de tous les rôles et leviers est limité."
+      },
+      {
+        "index": 3,
+        "record": "6600af6d607cd2e841d1b515f7d6d89d88840c5fe7afb0d2c00ee0f3aa261fdb",
+        "relation": "occlusion",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "superposition",
+          "processes"
+        ],
+        "reason": "Les phases périodiques et superpositions sont disponibles séparément, sans preuve de continuité de toutes les identités."
+      },
+      {
+        "index": 4,
+        "record": "aeb2aac6bbe3f69c7f67fb42d5e358caf103d8ab1e42640d92752da2fc53123d",
+        "relation": "match-pose",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "superposition",
+          "alignment"
+        ],
+        "reason": "Les mesures conjointes servent d’origine. Le choix d’un second déplacement après troncature visuelle reste partiel."
+      }
+    ]
+  },
+  "VC33": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "a0357e7bf06e9dc0ceade5b84e86b53ba86ab52e4a312fc77f34fef92cad389f",
+        "relation": "independent",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "alignment",
+          "delivery"
+        ],
+        "reason": "La variation à distance et l’alignement sont reconnus. L’invariant de quantité couplée n’est pas identifié en général."
+      },
+      {
+        "index": 2,
+        "record": "38f54cc8c281e2974b08e33274fd376248c7f7f9aaa011e7c0006935e59f685e",
+        "relation": "bridge",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "delivery",
+          "transport-cut"
+        ],
+        "reason": "Des relais et capacités locales sont représentés sans propagation complète d’un débit cumulé."
+      },
+      {
+        "index": 3,
+        "record": "f23d292a2f6b4a3f2a0c37e9adfc87f0be1f8ead5964ee0fd53f4a3841d655fd",
+        "relation": "transmission",
+        "model": "partial",
+        "principle": "unproven",
+        "modules": [
+          "alignment"
+        ],
+        "reason": "La correspondance d’axes peut être apprise, sans invention automatique d’un nouveau passage à partir de l’impossibilité."
+      },
+      {
+        "index": 4,
+        "record": "f0b8f9d001a618f65a65a15ee1c7e42a039209df168de47795b79f9f781ad6a7",
+        "relation": "reservation",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "restoration",
+          "dependencies"
+        ],
+        "reason": "Les effets temporaires sont conservés. La suppression d’une boucle exige encore un test explicite des consommateurs intermédiaires."
+      }
+    ]
+  },
+  "VOIS": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "49d931643e602d721ae8545c83db3f0e47cf9990b6cb7d17266bad59607478a8",
+        "relation": "correspondence",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "conditions",
+          "regularities"
+        ],
+        "reason": "Les conditions de voisinage peuvent prédire une propriété. Il manque l’épreuve générale de recalcul après déplacement."
+      },
+      {
+        "index": 2,
+        "record": "b89ebab5a53597d2eab55faf40ce9235e726a0f3a4dc45fe4a12fdde61a76040",
+        "relation": "joint",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "junctions",
+          "balance"
+        ],
+        "reason": "Le bilan de contacts réciproques propage les contraintes de chaque paire dans les deux sens."
+      },
+      {
+        "index": 3,
+        "record": "e641b6bb592270ca2c6ecafe0a4c3a2d2fa2f156bcbecc9ad77aa9a2e9d13ec3",
+        "relation": "transmission",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "insets",
+          "topology"
+        ],
+        "reason": "Les supports, le lieu d’action et les cellules contraintes sont distincts. L’apport d’un occupant hors fenêtre reste partiel."
+      },
+      {
+        "index": 4,
+        "record": "ee8c2611448b8ea257ff62ec76111bc8daaf6b8c3b8724286db9452c5333abc6",
+        "relation": "bridge",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "insets",
+          "allocation"
+        ],
+        "reason": "Une position sans exigence peut aider ailleurs, sans comparaison générale des disponibilités dans le temps."
+      }
+    ]
+  },
+  "WEAV": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "8d83ba78f3a3c5647916d6005483e66dfc00603a2d54f3bba663a377b3f474a5",
+        "relation": "preparation",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "index-actions",
+          "glyph-commands"
+        ],
+        "reason": "Les commandes dépendent du foyer courant. La mise à jour d’une palette qui se réordonne elle-même reste partielle."
+      },
+      {
+        "index": 2,
+        "record": "dbf49046d816ff1d84fcecbdba3b479aaebc858830fed533e7d63bb18d5067ab",
+        "relation": "reservation",
+        "model": "unproven",
+        "principle": "unproven",
+        "modules": [],
+        "reason": "Aucun modèle suffisamment étayé de la réservation invisible entre insertions croisées."
+      },
+      {
+        "index": 3,
+        "record": "d348043e2757f0472329da14bb2dc4d753bbd1de65f538c8f35ff93f296162b1",
+        "relation": "correspondence",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "layers",
+          "regularities"
+        ],
+        "reason": "Les états persistants et les masques sont représentés, sans décomposition globale des fils en choix locaux de visibilité."
+      },
+      {
+        "index": 4,
+        "record": "8234746f8d6aa0e2ffe4a8410709f93eefd039e9c7d8050a939a140700565bae",
+        "relation": "alternative",
+        "model": "partial",
+        "principle": "partial",
+        "modules": [
+          "dependencies",
+          "programs"
+        ],
+        "reason": "Des séquences sont comparées. La permutation de blocs avec dépendances internes protégées manque."
+      }
+    ]
+  },
+  "ZIPP": {
+    "kind": "case",
+    "links": [
+      {
+        "index": 1,
+        "record": "072da42f8107f810fe898a420752f4d1c54e59472869a16156fb7dfc675ae5e8",
+        "relation": "conditional",
+        "model": "full",
+        "principle": "partial",
+        "modules": [
+          "visits",
+          "itinerary-feedback"
+        ],
+        "reason": "La succession dans le graphe et la rétraction sont distinctes. Comparaison des deux moyens d’action au même lieu incomplète."
+      },
+      {
+        "index": 2,
+        "record": "8f7f99d27c0078bcde674b3b4b39ddd0046bd2da4d609ccc35187555468d301f",
+        "relation": "retrigger",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "continuations",
+          "itinerary-feedback"
+        ],
+        "reason": "Les retours affectent l’ordre conservé, les contraintes d’une continuation sans retour se calculent sur le reliquat."
+      },
+      {
+        "index": 3,
+        "record": "d605efbbbe29573d01d70076f0cf4fbc4c57e779984fa187d45009faee3862bd",
+        "relation": "passage",
+        "model": "full",
+        "principle": "full",
+        "modules": [
+          "continuations",
+          "itinerary"
+        ],
+        "reason": "Les degrés disponibles, successeurs et prédécesseurs nécessaires limitent les routes de couverture avant engagement."
+      }
+    ]
+  }
+}
