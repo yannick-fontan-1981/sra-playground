@@ -8588,3 +8588,14 @@ Les [mêmes retours natifs](evidence/U205c-first.json.gz) sont ensuite présent�
 Le [calcul conjoint](../../scripts/unified/lattice-scope.mjs) ajoute deux conditions sur la même révision. Les deux premières mesures utiles sont déjà dans U206p. Un calcul y conserve les cadres et les règles sur trames obliques avec les deux origines, l’autre conserve ces lectures avec les deux origines retirées. On répète la paire après avoir masqué les cadres rectangulaires de `frames()` et retiré les trois raisonnements sur trames obliques. Les deux lecteurs lexicaux restent disponibles partout. Le [test des configurations](../../tests/unified/lattice-offsets.test.mjs) contrôle l’indépendance des réglages.
 
 Ce protocole permet de mesurer une variation totale par jeu sans additionner les effets de versions différentes ou compter deux fois une même réussite. On compare les quatre nombres de niveaux et les quatre nombres de gestes, on localise le premier désaccord et on cherche les éventuels franchissements qui imposent les deux familles depuis la même observation. Les calibrages indépendants, les correspondances de formes, les origines explicites et les pas acquis ailleurs restent accessibles. Le résultat est limité aux voies effectivement retirées.
+
+## U189t et U194t · Robustesse avant les nouveaux raisonnements obliques
+
+Ces deux campagnes conservent les dix présentations de chaque réussite native de leur propre version. Le [contrôle des gestes](../../scripts/unified/visual-consistency.mjs) inverse les coordonnées et les directions avant de comparer les parcours physiques. Les budgets, les observations initiales, les graines, les versions et les rejeux de toutes les présentations sont contrôlés.
+
+| Version du pilote | Jeux natifs terminés | Niveaux natifs | Présentations terminées | Niveaux de ces présentations | Gestes transformés rejoués | Même parcours physique |
+|---|---:|---:|---:|---:|---:|---:|
+| [U189t](evidence/U189t-transforms.json.gz) | 56 | 418 | 560/560 | 3 760/3 760 | 105 146 | 274 |
+| [U194t](evidence/U194t-transforms.json.gz) | 57 | 424 | 570/570 | 3 820/3 820 | 106 200 | 276 |
+
+Le nombre de niveaux transformés est calculé sur les titres terminés et non sur les 931 niveaux du panel natif. La différence de 60 niveaux entre les deux campagnes correspond aux dix présentations du titre ajouté. Il s’agit de RSWP. Les transformations couvrent les symétries du carré, la permutation ou le décalage des valeurs de palette et une combinaison. Le mode `shift` décale les couleurs. Il ne translate pas la position du plateau. L’alignement spatial sur la position de départ est étudié séparément dans U206.
