@@ -3,14 +3,15 @@
 // occupancy are distinct. A highlighted site can still be empty.
 import {at,by,contains,vector} from './scene.mjs';
 import {interleavedBoards} from './lattice-chart.mjs';
+import {framedCounts} from './framed-counts.mjs';
 
 const code=JSON.stringify;
 const mode=map=>[...map].sort((a,b)=>b[1].length-a[1].length)[0];
 const within=(t,box)=>contains(box,t.p);
-function panels(s,points,d){
+function exteriorObjects(s,points,d){
   const box=[0,1].map(k=>Math.min(...points.map(p=>p[k]))-d)
     .concat([0,1].map(k=>Math.max(...points.map(p=>p[k]))+d));
-  return s.objects.filter(t=>!within(t,box)&&t.rectangular&&t.area>1);
+  return s.objects.filter(t=>!within(t,box));
 }
 function footprint(s,centre,r){
   const colors=[];
@@ -51,7 +52,8 @@ function orient(s,field,flags){
   const {pitch,phases:[fixed,movable]}=field,d=(pitch-1)/2,r=d-1;
   if(!Number.isInteger(r)||r<1)return;
   const points=[...movable.sites.values()];
-  const outside=panels(s,points,d);
+  const exterior=exteriorObjects(s,points,d);
+  const outside=exterior.filter(t=>t.rectangular&&t.area>1);
   const samples=[],lookup=new Map();
   for(const p of points){
     const q=code(movable.locate(p)),patch=footprint(s,p,r);
@@ -111,6 +113,11 @@ function orient(s,field,flags){
   }
   const law={dirs,rank:0,paired,goal:flags.noGoal?null:goal,paint:flags.noPaint?null:paint,
     shortOnly:!!flags.shortOnly};
+  if(flags.contracts&&!flags.noGoal){
+    const current=[...bodies.values()].map(t=>t[0]);
+    const target=framedCounts(exterior,current,inks);
+    if(target)law.population=target;
+  }
   return {...model,bodies,stationary,fixed,law};
 }
 export function boardHypotheses(s,flags={}){

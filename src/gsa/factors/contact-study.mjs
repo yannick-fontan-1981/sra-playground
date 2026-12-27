@@ -30,7 +30,8 @@ function explanation(field,obs,focus,left){
   const proof={law:'lineContact',phase:move?'displacement':'selection',terminal,
     axes:field.map.basis,sites:field.map.sites.size,complement:field.fixed.sites.size,
     before:obs.bodies.size,after:next.bodies.size,axisChoices:field.law.dirs.length,
-    objective:field.law.goal??null,choices:result.alternatives,nodes:result.nodes,
+    objective:field.law.goal??null,...field.law.population&&{population:field.law.population},
+    choices:result.alternatives,nodes:result.nodes,
     remaining:result.cost,path,forecast:terminal?null:describe(field,next)};
   return {command:{d:6,p},proof,next,terminal,field};
 }

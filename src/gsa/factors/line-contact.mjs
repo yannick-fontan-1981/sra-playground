@@ -2,6 +2,7 @@
 // perception paths supply finite public sites, identities and accessible
 // destinations. Planning never reads the image or the host engine.
 import { plan } from '../skill-planning.mjs';
+import { matchesPopulation } from './framed-counts.mjs';
 const key = JSON.stringify;
 export const sign = (bodies) =>
   [...bodies]
@@ -37,13 +38,19 @@ export function captureSearch(s, h, start, available, left, ignore = new Set(), 
     left,
     limit: 6000,
     id: (t) => sign(t.bodies) + ';' + t.focus,
-    goal: ({ bodies }) =>
-      immediate
-        ? bodies.size < start.bodies.size
-        : h.goal == null
-          ? bodies.size === 1
-          : [...bodies.values()].every((v) => v[0] === h.goal),
-    estimate: ({ bodies }) => (immediate ? 0 : h.goal == null ? bodies.size - 1 : 0),
+    goal: ({ bodies }) => {
+      if (immediate) return bodies.size < start.bodies.size;
+      if (h.population) return matchesPopulation(h.population,Array.from(bodies.values(),v=>v[0]));
+      return h.goal == null ? bodies.size === 1 : [...bodies.values()].every(v=>v[0]===h.goal);
+    },
+    estimate: ({ bodies }) => {
+      if (immediate) return 0;
+      if (h.population?.exact) {
+        const remaining=bodies.size-h.population.exact.length;
+        return remaining<0?Infinity:remaining;
+      }
+      return h.population||h.goal!=null ? 0 : bodies.size-1;
+    },
     expand: ({ bodies, focus }, cost) => {
       const arcs = [];
       for (const [origin, v] of bodies) {
