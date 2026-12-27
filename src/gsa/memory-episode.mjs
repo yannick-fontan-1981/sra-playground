@@ -6,10 +6,11 @@ import {expectationFor} from '../sic/expected-coherences.ts';
 
 const same=(a,b)=>a?.join()===b?.join();
 export class MemoryEpisode extends CriticalEpisode {
-  constructor(memory=new MethodMemory(),recall=true){
+  constructor(memory=new MethodMemory(),recall=true,adapt=false){
     super();
     this.memory=memory;
     this.recall=recall;
+    this.adapt=adapt;
     this.path=[];
   }
   suggest(b,menu,prior){
@@ -49,16 +50,20 @@ export class MemoryEpisode extends CriticalEpisode {
     const from=b.o.frame_hash,to=next.o.frame_hash;
     this.path.push({from,to,before:b.rows,after:next.rows,command,motion:this.motion});
     this.path=this.path.slice(-2);
-    const learned=this.memory.learn(this.path,result);
-    if(learned)result.learned=learned;
+    const learn=()=>{
+      const learned=this.memory.learn(this.path,result);
+      if(learned)result.learned=learned;
+    };
     if(test&&offer.transfer&&from===test.to){
       const {h,gap}=test;
       const evidence=returned(h,next.rows);
       const r={support:h.support,layout:h.layout,method:'recall',gap,refs:[test.from,from,to],hit:evidence.hit};
+      const current=result.centre??result.actor;
+      // Never teach a local candidate that this very decision withdraws.
+      if(!evidence.hit||(current&&same(current,h.centre)))learn();
       const stored=this.memory.record(r);
       result.transfer={...r,...evidence,stored};
       if(!evidence.hit)return result;
-      const current=result.centre??result.actor;
       if(current&&same(current,h.centre))return result;
       // An unchanged symmetric patch cannot displace a rival attribution.
       if(gap==='rival'&&h.carried[1]===h.carried[2])return result;
@@ -68,11 +73,12 @@ export class MemoryEpisode extends CriticalEpisode {
       return {...this.representation,status:'method-supported',transfer:result.transfer,
         local:result,withdraw:test.previous,continueSearch:false};
     }
+    learn();
     if(!this.recall||!['start','vary'].includes(offer.stage)||
       !['end','reverse'].includes(result.status)||!from||!to||from===to)return result;
     const previous=result.diagnosis?.actor?.centre;
     const gap=previous?'rival':result.diagnosis?.conflict?'multiple-sources':'no-source';
-    const search=this.memory.seek(residual(b.rows,next.rows,command),b.rows,next.rows,gap,this.search.budget);
+    const search=this.memory.seek(residual(b.rows,next.rows,command),b.rows,next.rows,gap,this.search.budget,this.adapt);
     result.recall={gap,...search};
     const directional=search.matches.filter(h=>h.carried[1]!==h.carried[2]);
     // A smaller oriented feature inside an independently tracked body
@@ -83,7 +89,9 @@ export class MemoryEpisode extends CriticalEpisode {
     const options=distinct.length?distinct:body?aligned:search.matches;
     if(result.status!=='reverse'&&options.some(h=>same(h.centre,previous)))return result;
     if(options.length===1){
-      this.test={h:options[0],gap,previous,from,to};
+      const h=options[0];
+      const adapted=search.rules.find(r=>r.layout===h.layout)?.adapted;
+      this.test={h,gap,previous,from,to,...(adapted?{adapted}:{})};
       result.continueSearch=true;
     }
     return result;

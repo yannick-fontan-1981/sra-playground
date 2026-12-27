@@ -84,6 +84,7 @@ const identityModes = new Map([
   ['investigate-reflection', () => new ReflectiveEpisode(composed)],
   ['investigate-temporal', () => new TemporalEpisode(composed)],
   ['investigate-revision', () => new TemporalEpisode(extended)],
+  ['investigate-analogy', (memory) => new MemoryEpisode(memory, true, true)],
   ['investigate-memory', (memory) => new MemoryEpisode(memory)],
   ['investigate-critical', () => new CriticalEpisode()],
 ]);

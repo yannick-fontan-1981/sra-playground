@@ -74,7 +74,7 @@ export class MethodMemory {
     const r={method,gap,support:h.support,layout:pattern(h.carried),refs:[out.from,out.to,back.to],hit:true};
     if(valid(r)&&this.record(r))return r;
   }
-  rules(gap){
+  rules(gap,adapt=false){
     const groups=new Map();
     for(const r of this.#records.values()){
       if(r.method==='recall'&&r.gap!==gap)continue;
@@ -86,12 +86,27 @@ export class MethodMemory {
         g.min=Math.min(g.min,r.support);
       }
     }
+    // Try moving one sampled role at a time. This conserves the learned
+    // partition sizes, without telling the learner which slot is a marker.
+    if(adapt)for(const source of [...groups.values()]){
+      const seeds=Object.values(source.sources).reduce((a,b)=>a+b,0);
+      if(seeds<2||seeds<=source.misses)continue;
+      for(let i=0;i<5;i++)for(let j=0;j<i;j++){
+        const a=[...source.layout];
+        [a[i],a[j]]=[a[j],a[i]];
+        const layout=pattern(a);
+        const old=groups.get(layout);
+        if(old&&(Object.keys(old.sources).length||old.adapted))continue;
+        groups.set(layout,{layout,sources:source.sources,min:source.min,misses:old?.misses??0,
+          adapted:{from:source.layout,swap:[i,j]}});
+      }
+    }
     // A transferred success never votes itself into existence. Suspend
     // locally when there are as many failed tests as original witnesses.
-    return [...groups.values()].map(g=>({...g,active:Object.values(g.sources).reduce((a,b)=>a+b,0)>g.misses}));
+    return [...groups.values()].map(g=>({...g,active:g.adapted?g.misses===0:Object.values(g.sources).reduce((a,b)=>a+b,0)>g.misses}));
   }
-  seek(event,before,after,gap,budget){
-    const rules=this.rules(gap);
+  seek(event,before,after,gap,budget,adapt=false){
+    const rules=this.rules(gap,adapt);
     const active=new Map(rules.filter(r=>r.active).map(r=>[r.layout,r.min]));
     const matches=[];
     if(!active.size||event.changes.length>budget.maxDelta)return {rules,matches};

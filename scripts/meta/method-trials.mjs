@@ -38,6 +38,7 @@ function run(create,first,s){
     revised:uses.filter(t=>t.status==='method-supported').length}};
 }
 const write=(name,data)=>writeFileSync('docs/meta/'+name+'.json',JSON.stringify(data)+'\n');
+const adapt=process.argv.includes('--adapt');
 const train=process.argv.includes('--learn');
 const held=process.argv.includes('--held');
 if(train){
@@ -55,8 +56,8 @@ if(train){
   console.log(sources.length,combined.checkpoint().records.length,combined.rules('no-source'));
 }else if(process.argv.includes('--compare')){
   const sources=JSON.parse(readFileSync('docs/meta/M17.json'));
-  const level=held?6:5,rows=[];
-  const m16=held?null:JSON.parse(readFileSync('docs/meta/M16.json'))[1].rows;
+  const level=adapt?(held?7:6):held?6:5,rows=[];
+  const m16=held||adapt?null:JSON.parse(readFileSync('docs/meta/M16.json'))[1].rows;
   const family=c=>c.startsWith('SS')?'SS':'HD';
   for(const code of panel){
     const create=await fixture(code,level-1);
@@ -71,8 +72,8 @@ if(train){
         assert.deepEqual(cold.steps.map(t=>t.command),old.steps.map(t=>t.command));
       }
       const row={code,level,first,cold};
-      for(const [name,data] of Object.entries({transfer:all,distant})){
-        const warm=run(create,first,new MemoryEpisode(new MethodMemory(data)));
+      for(const [name,data] of Object.entries(adapt?{exact:distant,analogy:distant,transfer:all}:{transfer:all,distant})){
+        const warm=run(create,first,new MemoryEpisode(new MethodMemory(data),true,name==='analogy'));
         assert.deepEqual(warm.start,cold.start);
         assert.equal(warm.steps[0].source,cold.steps[0].source);
         assert.equal(warm.steps[0].command,first);
@@ -83,13 +84,13 @@ if(train){
     }
   }
   const totals={};
-  for(const k of ['cold','transfer','distant']){
+  for(const k of Object.keys(rows[0]).filter(k=>rows[0][k].score)){
     const scores=rows.map(r=>r[k].score);
     totals[k]=Object.fromEntries(Object.keys(scores[0]).map(key=>[key,scores.reduce((n,r)=>n+r[key],0)]));
     totals[k].lost=rows.filter(r=>r.cold.score.correct&&!r[k].score.correct).length;
   }
   console.table(totals);
-  write(held?'M19':'M18',{source:hash(sources),totals,rows});
+  write(adapt?(held?'M22':'M21'):held?'M19':'M18',{source:hash(sources),totals,rows});
 }
 export function bank(sources){
   const m=new MethodMemory();

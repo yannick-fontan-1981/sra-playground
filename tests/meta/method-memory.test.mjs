@@ -90,3 +90,25 @@ test('same relation binds to other colours, step and axis, leaving ambiguous ins
     assert.equal(returned(matches[0],c).hit,true);
   }
 });
+test('two independent observations allow slot exchange, a failed analogy stays local',async()=>{
+  const m=new MethodMemory();
+  for(const first of [commands[0],commands[3]]){
+    const g=(await fixture('HDLE',0))(),s=new MemoryEpisode(m,false);
+    let b=board(g.frame,null,0);
+    for(let i=0;i<8;i++){
+      const o=s.suggest(b,commands,first);
+      if(!o)break;
+      const ret=g.send(+o.command.at(-1)),next=board(ret.frame,ret.frames,i+1);
+      s.review(b,o.command,next,false);
+      b=next;
+    }
+  }
+  assert.equal(m.checkpoint().records.length,2);
+  assert.deepEqual(m.rules('no-source').map(r=>r.layout),['01111']);
+  const adapted=()=>m.rules('no-source',true).find(r=>r.layout==='01000');
+  assert.equal(adapted().adapted.from,'01111');
+  m.record({gap:'no-source',layout:'01000',refs:['x','y','y'],method:'recall',support:5,hit:false});
+  assert.equal(adapted().active,false);
+  assert.equal(m.rules('no-source')[0].active,true);
+  assert.equal(m.rules('rival',true).find(r=>r.layout==='01000').active,true);
+});
