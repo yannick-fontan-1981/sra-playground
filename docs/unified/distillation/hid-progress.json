@@ -2,9 +2,9 @@
   "registered": 43,
   "levels": 290,
   "decisions": 9000,
-  "reviewed": 3,
-  "reviewedLevels": 18,
-  "reviewedDecisions": 133,
+  "reviewed": 4,
+  "reviewedLevels": 24,
+  "reviewedDecisions": 206,
   "pending": [
     "AMZE",
     "COMB",
@@ -23,7 +23,6 @@
     "ONDE",
     "PIPE",
     "RECR",
-    "REGN",
     "REWI",
     "RLAI",
     "RSRV",
@@ -47,7 +46,7 @@
     "THER",
     "ZIPP"
   ],
-  "proof": "104dfc0bb93d265d97c568db1fe8e452ff6cf1ad3beab577d918513286b54f56",
+  "proof": "9317b6c094e39c4d273c3aaf6a743e8c7a2a76543684a3fed0807322d78ad1dd",
   "rows": [
     {
       "code": "AMZE",
@@ -284,7 +283,36 @@
       "steps": 73,
       "anchors": 6,
       "oracle": true,
-      "session": null
+      "session": {
+        "decisions": 73,
+        "consultations": 73,
+        "images": 3676,
+        "disagreements": 23,
+        "partial": 1,
+        "refuted": 0,
+        "open": 0,
+        "undo": 4,
+        "reset": 0,
+        "credits": [
+          2,
+          13,
+          22,
+          31,
+          49,
+          73
+        ],
+        "rules": [
+          "option-composée",
+          "durée-du-signe",
+          "décomposition-orientée",
+          "clôture-du-tour",
+          "état-prédictif",
+          "viabilité-du-préfixe",
+          "réparation-locale",
+          "équivalence-à-terme"
+        ],
+        "proof": "cb3b7c10838e5b1c09f1f937baec4cecab0fa34fa86aa186826a5268dbc4e0c7"
+      }
     },
     {
       "code": "REWI",
