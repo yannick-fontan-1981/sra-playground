@@ -7253,3 +7253,25 @@ Le modèle enrichi s’abstient sur 1 852 paires, dont 206 où le choix était d
 L’ajout des exemples améliore le score de Brier et dégrade le choix relatif par rapport aux relations apprises auparavant. Sur les petits décalages, l’ancien apprentissage départage 59 paires contre 17 avec les exemples supplémentaires. L’information d’effet procure un solde de +10 sur 191 paires où les seules commandes ne proposent aucun ordre. Sa contribution globale aux classements reste faible et sa calibration est moins bonne. Aucun sélecteur construit a posteriori sur ces chiffres ne doit être promu comme gain validé.
 
 Le prochain modèle devra séparer la localisation d’une même commande et le choix d’une autre commande. Il faudra tester son ordre relatif sur des situations nouvelles, en conservant le coût, les identités de familles et la neutralisation de la mémoire. Recalcul des tableaux et vérification des empreintes par `node scripts/unified/dependency-results.mjs --check`. Les mesures U169 à U174 restent hors de la boucle de décision autonome.
+
+### U173d–e — Ce qui exige deux mécanismes et ce que deux gestes permettent de réfuter
+
+Les [15 doubles retraits](evidence/U173d-paired.json.gz) complètent chaque retrait simple dans le même pilote sur les deux jeux, soit 30 parties supplémentaires vérifiées. Les quatre autres lois restent disponibles. Pour deux mécanismes A et B, on calcule le score avec les deux, moins celui avec A seul, moins celui avec B seul, plus celui sans les deux. Les lignes d’interaction nulle restent dans le calcul reproductible par `node scripts/unified/field-evidence.mjs --pairs`.
+
+| Cas | A | B | Aucun | A | B | Ensemble | Interaction en niveaux |
+|---|---|---|---:|---:|---:|---:|---:|
+| GRAV | Arrêt | Fixation | 2 | 2 | 2 | 6 | +4 |
+| GRAV | Arrêt | Libération | 2 | 4 | 2 | 6 | +2 |
+| GRAV | Fixation | Libération | 2 | 4 | 2 | 6 | +2 |
+| AS66 | Arrêt | Passage des bords | 2 | 2 | 4 | 9 | +5 |
+| AS66 | Arrêt | Horloge | 2 | 2 | 4 | 9 | +5 |
+| AS66 | Arrêt | Transmission du type | 4 | 4 | 4 | 9 | +5 |
+| AS66 | Passage des bords | Horloge | 2 | 2 | 2 | 9 | +7 |
+| AS66 | Passage des bords | Transmission du type | 2 | 4 | 2 | 9 | +5 |
+| AS66 | Horloge | Transmission du type | 2 | 4 | 2 | 9 | +5 |
+
+Les neuf interactions positives concernent deux victoires. Les gains se recouvrent, car un échec à un niveau bloque aussi l’accès aux suivants. Chaque paire est testée dans le contexte des quatre autres mécanismes et de l’arbitrage commun.
+
+Sur les [1 412 prolongements](evidence/U173e-continuations.json.gz), le modèle expérimental a prévu les deux réponses pour 611 des 620 suites de GRAV et les 792 suites de AS66, dont les 31 passages de niveau, sans faux passage. Une réponse exacte signifie un accord des matériaux des cellules ou du crédit terminal. Les 72 prolongements des 18 premières collisions s’accordent avec une reprise à la disposition initiale, de même que les 56 collisions prévues au deuxième geste. Le banc a payé 6 334 commandes, dont 2 762 annulations et 643 gestes de reconstruction de préfixes. Vérification par `node scripts/unified/field-continuations.mjs --check`.
+
+Les neuf erreurs concernent le premier problème de GRAV. Après la première montée, trois choix de deuxième geste puis trois choix infructueux de troisième geste redonnent la surface initiale. La jauge de trois unités baisse dès la première commande. Aucun des six changements isolés de loi ne corrige ces neuf prévisions. L’explication à étudier est une échéance observable avec priorité du crédit final, distincte du budget expérimental de l’évaluateur.
