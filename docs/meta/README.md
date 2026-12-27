@@ -87,3 +87,17 @@ Le centre de la grille et le rôle commandé sont désormais deux variables. Un 
 Sur les 31 ouvertures M01, quatre interventions publiques depuis la même origine donnent 20 liaisons retenues, 7 conflits et 18 directions de blocage proposées. Les marques initiales de HDDM, HDL2 et HDLE restent stables pendant qu’une autre région répond. Le rattachement du rôle est révisé dans les deux derniers cas. HDDM manque d’une seconde direction positive. Les 7 conflits incluent des objets entraînés avec le candidat. Ces diagnostics portent sur les quatre retours consultés, sans mesure prédictive.
 
 Reproduction avec node scripts/meta/identity.mjs. Les règles sont dans src/gsa/identity-principles.json. Les traces sont dans [M03](M03.json). Les journaux Knowledge séparent observations et inférences dans un contexte local. Les identifiants de commande ne doivent pas être réutilisés entre ouvertures.
+
+## M04 — Isoler les effets partagés
+
+Une source candidate doit participer à toutes les réponses mobiles et se déplacer seule lors d’au moins une intervention si plusieurs entités bougent. Les cas sans témoin distinctif restent ouverts. Le [juge natif](../../scripts/meta/native-judge.mjs) traduit la position sélectionnée après la décision. Les états privés et les identifiants de jeu ne sont jamais passés au module de raisonnement. Ici « bloqué » signifie que la commande directionnelle n’a pas déplacé l’acteur contrôlé. Le matériau ou le mécanisme de l’obstacle reste inconnu.
+
+Le [contrôle M04](M04.json) utilise les niveaux 1 de SS01 à SS25, HDLE, HDL2 et HDDM. Les 27 premiers reproduisent les images archivées. HDDM utilise la graine 317. Les 112 branches partent à nouveau de leur ouverture. Le retrait du principe de contrôle indépendant donne 20 positions exactes et 8 abstentions. Son activation donne 27 positions exactes et une abstention. Les 18 puis 22 immobilités détectées sont corroborées par le juge sur 22. Trois erreurs d’attribution du rôle au centre sont repérées. Un déplacement unique ne suffit pas à remplacer le repère de HDDM.
+
+## M05 — Intervenir sans réinitialisation
+
+Le mode investigate-identity du contrôleur est volontairement séparé des modes de référence. Le [banc M05](../../scripts/meta/live.mjs) propose toujours ACTION1 en exploration et ne fournit que les quatre flèches. Le contrôleur peut modifier ce choix. Les deux modes disposent du même nombre d’actions par cas. Il s’agit d’un banc de décision avec les moteurs natifs, sans partie complète. C13 varie la direction après une immobilité ou un changement purement local. C17 teste une commande opposée après une mobilité hors du repère initial. La restauration intégrale du raster et la vérification du masque autorisent ensemble une révision locale. Le sol découvert au départ sert ensuite à classer des directions inédites. Une interruption ou une discontinuité suspend ce chemin.
+
+## Protocole M06 fixé avant lecture
+
+Tester le niveau 2 de chacun des 28 jeux M04, sans adaptation par univers. Première commande ACTION1, au plus six actions consécutives et quatre directions. Comparer le module seul à trois retraits séparés, changement de liaison, variation de direction, test du retour. Comptabiliser actions, positions attribuées et fausses, erreurs initiales, alertes, immobilités et prédictions après révision. Les budgets consommés peuvent différer. Aucun crédit d’indépendance entre niveaux d’un même jeu. Les niveaux ultérieurs restent réservés.

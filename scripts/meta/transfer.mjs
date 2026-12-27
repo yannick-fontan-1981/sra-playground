@@ -1,0 +1,58 @@
+import {fixture,panel,commands} from './native-judge.mjs';
+import {IdentityEpisode,liveBook} from '../../src/gsa/identity-episode.mjs';
+import {writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+
+function board(rows,revision){
+  return {rows,left:6-revision,o:{observation_ref:'r'+revision,
+    frame_hash:createHash('sha256').update(JSON.stringify(rows)).digest('hex')}};
+}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const drop=ids=>({...liveBook,rules:liveBook.rules.filter(r=>!ids.includes(r.id))});
+const arms={live:liveBook,noRebind:drop(['replace','recover-without-grid']),
+  noVariation:drop(['seek-mobility']),noReturn:drop(['seek-return','test-new-frame'])};
+
+function run(create,policy){
+  const g=create(),s=new IdentityEpisode(policy),steps=[];
+  let b=board(g.frame,0);
+  for(let i=0;i<6;i++){
+    const o=s.suggest(b,commands,'ACTION1');
+    if(!o)break;
+    const from=g.position(),ret=g.send(Number(o.command.at(-1)));
+    const n=board(ret.frame,i+1);
+    const review=s.review(b,o.command,n,!!ret.levelsCompleted);
+    const after=g.position();
+    steps.push({command:o.command,stage:o.stage,from,after,status:review.status,
+      forecast:o.prediction,actor:review.actor??review.diagnosis?.actor?.centre,
+      blocked:review.blocked??review.diagnosis?.blocked??[],misbound:review.diagnosis?.supported.includes('misbound')});
+    b=n;
+  }
+  const anchor=s.plan.anchor?.centre;
+  const claimed=steps.find(t=>t.status==='rebound'||t.actor);
+  const blocked=[...new Set(steps.flatMap(t=>t.blocked))];
+  const still=steps.filter(t=>same(t.from,t.after)).map(t=>t.command);
+  const prediction=steps.find(t=>t.stage==='transfer');
+  return {anchor,steps,
+    metrics:{actions:steps.length,assigned:+!!claimed,
+      wrong:+!!(claimed&&!same(claimed.actor,claimed.from)),
+      initialError:+!!(anchor&&!same(anchor,steps[0].from)),
+      detected:+steps.some(t=>t.misbound),falseAlarm:+(steps.some(t=>t.misbound)&&same(anchor,steps[0].from)),
+      recovered:+!!(claimed&&claimed.status==='rebound'&&same(claimed.actor,claimed.from)),
+      stops:blocked.length,falseStops:blocked.filter(c=>!still.includes(c)).length,
+      transfer:+!!prediction,hit:+!!(prediction&&same(prediction.forecast,prediction.after))}};
+}
+const rows=[];
+for(const code of panel){
+  const create=await fixture(code,1);
+  const outcomes=Object.fromEntries(Object.entries(arms).map(([name,p])=>[name,run(create,p)]));
+  assert(Object.values(outcomes).every(t=>same(t.steps[0].from,outcomes.live.steps[0].from)));
+  rows.push({code,level:2,outcomes});
+}
+const totals={};
+for(const name of Object.keys(arms)){
+  const metrics=rows.map(r=>r.outcomes[name].metrics);
+  totals[name]=Object.fromEntries(Object.keys(metrics[0]).map(k=>[k,metrics.reduce((n,t)=>n+t[k],0)]));
+}
+console.log(totals);
+writeFileSync('docs/meta/M06.json',JSON.stringify({totals,rows},null,2)+'\n');

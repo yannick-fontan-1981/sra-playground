@@ -1,0 +1,4478 @@
+[
+  {
+    "code": "HDLE",
+    "mode": "investigate-identity",
+    "steps": [
+      {
+        "action": 1,
+        "offer": {
+          "stage": "start",
+          "command": "ACTION1"
+        },
+        "review": {
+          "status": "reverse",
+          "diagnosis": {
+            "readings": [
+              {
+                "command": "ACTION1",
+                "state": "stay",
+                "motions": [
+                  {
+                    "centre": [
+                      4,
+                      18
+                    ],
+                    "d": 5,
+                    "dest": [
+                      4,
+                      13
+                    ],
+                    "carried": 20,
+                    "area": 20
+                  }
+                ],
+                "stable": true
+              }
+            ],
+            "facts": [
+              [
+                "stable-patch",
+                "ACTION1"
+              ],
+              [
+                "translated",
+                "ACTION1"
+              ],
+              [
+                "separate-source",
+                "ACTION1"
+              ],
+              [
+                "independent-motion",
+                "ACTION1"
+              ]
+            ],
+            "supported": [
+              "stable-patch",
+              "translated",
+              "separate-source",
+              "independent-motion",
+              "mobile",
+              "landmark",
+              "misbound",
+              "test-reversal"
+            ],
+            "fired": [
+              "directional-response",
+              "local-reference",
+              "identity-error",
+              "seek-return"
+            ],
+            "missing": [
+              [
+                "unchanged-response",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-mobility",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "unchanged-image",
+                [
+                  "identical"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ]
+            ],
+            "actor": null,
+            "blocked": [],
+            "conflict": false,
+            "goal": "replicate motion"
+          },
+          "reasoning": {
+            "supported": [
+              "stable-patch",
+              "translated",
+              "separate-source",
+              "independent-motion",
+              "mobile",
+              "landmark",
+              "misbound",
+              "test-reversal"
+            ],
+            "fired": [
+              "directional-response",
+              "local-reference",
+              "identity-error",
+              "seek-return"
+            ],
+            "missing": [
+              [
+                "unchanged-response",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-mobility",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "unchanged-image",
+                [
+                  "identical"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ]
+            ]
+          }
+        },
+        "before": [
+          4,
+          18
+        ],
+        "after": [
+          4,
+          13
+        ],
+        "source": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+        "destination": "83f7730822a3c552b1f6ccb75fef0a37ff8f7c4457d222532b9197fcc3ac37f3"
+      },
+      {
+        "action": 2,
+        "offer": {
+          "stage": "reverse",
+          "command": "ACTION2",
+          "question": {
+            "id": "C17",
+            "source": "o1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "o1",
+                "terms": [
+                  "transition",
+                  "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                  "83f7730822a3c552b1f6ccb75fef0a37ff8f7c4457d222532b9197fcc3ac37f3",
+                  "ACTION1"
+                ]
+              },
+              {
+                "source": "o1",
+                "terms": [
+                  "opposé",
+                  "ACTION1",
+                  "ACTION2"
+                ]
+              },
+              {
+                "source": "o1",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "étatRestauré",
+                "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b"
+              ]
+            ]
+          },
+          "prediction": [
+            4,
+            18
+          ]
+        },
+        "review": {
+          "status": "rebound",
+          "restored": true,
+          "carried": true,
+          "facts": [
+            [
+              "stable-patch",
+              "ACTION1"
+            ],
+            [
+              "translated",
+              "ACTION1"
+            ],
+            [
+              "separate-source",
+              "ACTION1"
+            ],
+            [
+              "independent-motion",
+              "ACTION1"
+            ],
+            [
+              "restored",
+              "o2"
+            ],
+            [
+              "carried-back",
+              "o2"
+            ]
+          ],
+          "supported": [
+            "stable-patch",
+            "translated",
+            "separate-source",
+            "independent-motion",
+            "restored",
+            "carried-back",
+            "mobile",
+            "landmark",
+            "misbound",
+            "rebind",
+            "replicated",
+            "test-reversal"
+          ],
+          "fired": [
+            "directional-response",
+            "local-reference",
+            "identity-error",
+            "replace",
+            "seek-return",
+            "verified-return"
+          ],
+          "missing": [
+            [
+              "unchanged-response",
+              [
+                "stationary"
+              ]
+            ],
+            [
+              "seek-mobility",
+              [
+                "stationary"
+              ]
+            ],
+            [
+              "independent-control",
+              [
+                "shared-motion",
+                "moves-alone",
+                "covers-responses"
+              ]
+            ],
+            [
+              "unchanged-image",
+              [
+                "identical"
+              ]
+            ]
+          ],
+          "actor": [
+            4,
+            18
+          ],
+          "blocked": [],
+          "journal": [
+            {
+              "kind": "define",
+              "id": "claim/0",
+              "body": {
+                "alternative": null,
+                "object": "stable-patch",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/0",
+              "body": {
+                "contradicts": "claim/0"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/0",
+              "claim": "claim/0",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/1",
+              "body": {
+                "alternative": null,
+                "object": "translated",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/1",
+              "body": {
+                "contradicts": "claim/1"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/1",
+              "claim": "claim/1",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/2",
+              "body": {
+                "alternative": null,
+                "object": "separate-source",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/2",
+              "body": {
+                "contradicts": "claim/2"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/2",
+              "claim": "claim/2",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/3",
+              "body": {
+                "alternative": null,
+                "object": "independent-motion",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/3",
+              "body": {
+                "contradicts": "claim/3"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/3",
+              "claim": "claim/3",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/4",
+              "body": {
+                "alternative": null,
+                "object": "restored",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/4",
+              "body": {
+                "contradicts": "claim/4"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/4",
+              "claim": "claim/4",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "o2"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/5",
+              "body": {
+                "alternative": null,
+                "object": "carried-back",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/5",
+              "body": {
+                "contradicts": "claim/5"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/5",
+              "claim": "claim/5",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "o2"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/6",
+              "body": {
+                "alternative": null,
+                "object": "mobile",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/6",
+              "body": {
+                "contradicts": "claim/6"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/6",
+              "claim": "claim/6",
+              "premises": [
+                "claim/1"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "directional-response"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/7",
+              "body": {
+                "alternative": null,
+                "object": "blocked",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/7",
+              "body": {
+                "contradicts": "claim/7"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/8",
+              "body": {
+                "alternative": null,
+                "object": "stationary",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/8",
+              "body": {
+                "contradicts": "claim/8"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/7",
+              "claim": "claim/7",
+              "premises": [
+                "claim/6",
+                "claim/8"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "unchanged-response"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/9",
+              "body": {
+                "alternative": null,
+                "object": "landmark",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/9",
+              "body": {
+                "contradicts": "claim/9"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/8",
+              "claim": "claim/9",
+              "premises": [
+                "claim/0",
+                "claim/3"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "local-reference"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/10",
+              "body": {
+                "alternative": null,
+                "object": "misbound",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/10",
+              "body": {
+                "contradicts": "claim/10"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/9",
+              "claim": "claim/10",
+              "premises": [
+                "claim/2",
+                "claim/6",
+                "claim/9"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "identity-error"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/11",
+              "body": {
+                "alternative": null,
+                "object": "rebind",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/11",
+              "body": {
+                "contradicts": "claim/11"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/12",
+              "body": {
+                "alternative": null,
+                "object": "replicated",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/12",
+              "body": {
+                "contradicts": "claim/12"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/10",
+              "claim": "claim/11",
+              "premises": [
+                "claim/10",
+                "claim/12"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "replace"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/13",
+              "body": {
+                "alternative": null,
+                "object": "test-reversal",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/13",
+              "body": {
+                "contradicts": "claim/13"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/11",
+              "claim": "claim/13",
+              "premises": [
+                "claim/10"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "seek-return"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/14",
+              "body": {
+                "alternative": null,
+                "object": "vary-direction",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/14",
+              "body": {
+                "contradicts": "claim/14"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/12",
+              "claim": "claim/14",
+              "premises": [
+                "claim/8"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "seek-mobility"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/15",
+              "body": {
+                "alternative": null,
+                "object": "prefer-source",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/15",
+              "body": {
+                "contradicts": "claim/15"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/16",
+              "body": {
+                "alternative": null,
+                "object": "shared-motion",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/16",
+              "body": {
+                "contradicts": "claim/16"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/17",
+              "body": {
+                "alternative": null,
+                "object": "moves-alone",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/17",
+              "body": {
+                "contradicts": "claim/17"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/18",
+              "body": {
+                "alternative": null,
+                "object": "covers-responses",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/18",
+              "body": {
+                "contradicts": "claim/18"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/13",
+              "claim": "claim/15",
+              "premises": [
+                "claim/16",
+                "claim/17",
+                "claim/18"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "independent-control"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/19",
+              "body": {
+                "alternative": null,
+                "object": "identical",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/19",
+              "body": {
+                "contradicts": "claim/19"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/14",
+              "claim": "claim/8",
+              "premises": [
+                "claim/19"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "unchanged-image"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/15",
+              "claim": "claim/12",
+              "premises": [
+                "claim/4",
+                "claim/5"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "verified-return"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/20",
+              "body": {
+                "alternative": null,
+                "object": "unlocated",
+                "relation": "has",
+                "scope": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/20",
+              "body": {
+                "contradicts": "claim/20"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/16",
+              "claim": "claim/11",
+              "premises": [
+                "claim/12",
+                "claim/20",
+                "claim/6"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "recover-without-grid"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/17",
+              "claim": "claim/13",
+              "premises": [
+                "claim/20",
+                "claim/6"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "test-new-frame"
+              }
+            }
+          ]
+        },
+        "before": [
+          4,
+          13
+        ],
+        "after": [
+          4,
+          18
+        ],
+        "source": "83f7730822a3c552b1f6ccb75fef0a37ff8f7c4457d222532b9197fcc3ac37f3",
+        "destination": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b"
+      },
+      {
+        "action": 4,
+        "offer": {
+          "stage": "transfer",
+          "command": "ACTION4",
+          "prediction": [
+            9,
+            18
+          ],
+          "actor": [
+            4,
+            18
+          ],
+          "options": [
+            {
+              "command": "ACTION4",
+              "match": 25,
+              "total": 25,
+              "target": [
+                9,
+                18
+              ]
+            },
+            {
+              "command": "ACTION2",
+              "match": 0,
+              "total": 25,
+              "target": [
+                4,
+                23
+              ]
+            }
+          ]
+        },
+        "review": {
+          "status": "prediction-supported",
+          "witness": {
+            "centre": [
+              4,
+              18
+            ],
+            "d": 5,
+            "dest": [
+              9,
+              18
+            ],
+            "carried": 20,
+            "area": 20
+          }
+        },
+        "before": [
+          4,
+          18
+        ],
+        "after": [
+          9,
+          18
+        ],
+        "source": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+        "destination": "05890318aefba00ae73ac17ed5fbb38492f70872c9758ef5406cdc12f8d3b637"
+      }
+    ]
+  },
+  {
+    "code": "HDLE",
+    "mode": "investigate",
+    "steps": [
+      {
+        "action": 1,
+        "before": [
+          4,
+          18
+        ],
+        "after": [
+          4,
+          13
+        ],
+        "source": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+        "destination": "83f7730822a3c552b1f6ccb75fef0a37ff8f7c4457d222532b9197fcc3ac37f3"
+      },
+      {
+        "action": 1,
+        "before": [
+          4,
+          13
+        ],
+        "after": [
+          4,
+          8
+        ],
+        "source": "83f7730822a3c552b1f6ccb75fef0a37ff8f7c4457d222532b9197fcc3ac37f3",
+        "destination": "79a85fda6fca8551357ce74a703f7a25ce7fb16f79af20cd2746b55c0b3a7b03"
+      },
+      {
+        "action": 1,
+        "before": [
+          4,
+          8
+        ],
+        "after": [
+          4,
+          3
+        ],
+        "source": "79a85fda6fca8551357ce74a703f7a25ce7fb16f79af20cd2746b55c0b3a7b03",
+        "destination": "7ad03527bbe6007a90a799d686153b21dd2959ee548674368f6fad8fcd569dc5"
+      }
+    ]
+  },
+  {
+    "code": "HDL2",
+    "mode": "investigate-identity",
+    "steps": [
+      {
+        "action": 1,
+        "offer": {
+          "stage": "start",
+          "command": "ACTION1"
+        },
+        "review": {
+          "status": "reverse",
+          "diagnosis": {
+            "readings": [
+              {
+                "command": "ACTION1",
+                "state": "stay",
+                "motions": [
+                  {
+                    "centre": [
+                      14,
+                      18
+                    ],
+                    "d": 5,
+                    "dest": [
+                      14,
+                      13
+                    ],
+                    "carried": 12,
+                    "area": 20
+                  }
+                ],
+                "stable": true
+              }
+            ],
+            "facts": [
+              [
+                "stable-patch",
+                "ACTION1"
+              ],
+              [
+                "translated",
+                "ACTION1"
+              ],
+              [
+                "separate-source",
+                "ACTION1"
+              ],
+              [
+                "independent-motion",
+                "ACTION1"
+              ]
+            ],
+            "supported": [
+              "stable-patch",
+              "translated",
+              "separate-source",
+              "independent-motion",
+              "mobile",
+              "landmark",
+              "misbound",
+              "test-reversal"
+            ],
+            "fired": [
+              "directional-response",
+              "local-reference",
+              "identity-error",
+              "seek-return"
+            ],
+            "missing": [
+              [
+                "unchanged-response",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-mobility",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "unchanged-image",
+                [
+                  "identical"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ]
+            ],
+            "actor": null,
+            "blocked": [],
+            "conflict": false,
+            "goal": "replicate motion"
+          },
+          "reasoning": {
+            "supported": [
+              "stable-patch",
+              "translated",
+              "separate-source",
+              "independent-motion",
+              "mobile",
+              "landmark",
+              "misbound",
+              "test-reversal"
+            ],
+            "fired": [
+              "directional-response",
+              "local-reference",
+              "identity-error",
+              "seek-return"
+            ],
+            "missing": [
+              [
+                "unchanged-response",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-mobility",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "unchanged-image",
+                [
+                  "identical"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ]
+            ]
+          }
+        },
+        "before": [
+          14,
+          18
+        ],
+        "after": [
+          14,
+          13
+        ],
+        "source": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+        "destination": "2cbe9c8ef8d0f21e337e23dccbd49e5fa3cdd3e7d73daf42433c3e40dc288ef0"
+      },
+      {
+        "action": 2,
+        "offer": {
+          "stage": "reverse",
+          "command": "ACTION2",
+          "question": {
+            "id": "C17",
+            "source": "o1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "o1",
+                "terms": [
+                  "transition",
+                  "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                  "2cbe9c8ef8d0f21e337e23dccbd49e5fa3cdd3e7d73daf42433c3e40dc288ef0",
+                  "ACTION1"
+                ]
+              },
+              {
+                "source": "o1",
+                "terms": [
+                  "opposé",
+                  "ACTION1",
+                  "ACTION2"
+                ]
+              },
+              {
+                "source": "o1",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "étatRestauré",
+                "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34"
+              ]
+            ]
+          },
+          "prediction": [
+            14,
+            18
+          ]
+        },
+        "review": {
+          "status": "rebound",
+          "restored": true,
+          "carried": true,
+          "facts": [
+            [
+              "stable-patch",
+              "ACTION1"
+            ],
+            [
+              "translated",
+              "ACTION1"
+            ],
+            [
+              "separate-source",
+              "ACTION1"
+            ],
+            [
+              "independent-motion",
+              "ACTION1"
+            ],
+            [
+              "restored",
+              "o2"
+            ],
+            [
+              "carried-back",
+              "o2"
+            ]
+          ],
+          "supported": [
+            "stable-patch",
+            "translated",
+            "separate-source",
+            "independent-motion",
+            "restored",
+            "carried-back",
+            "mobile",
+            "landmark",
+            "misbound",
+            "rebind",
+            "replicated",
+            "test-reversal"
+          ],
+          "fired": [
+            "directional-response",
+            "local-reference",
+            "identity-error",
+            "replace",
+            "seek-return",
+            "verified-return"
+          ],
+          "missing": [
+            [
+              "unchanged-response",
+              [
+                "stationary"
+              ]
+            ],
+            [
+              "seek-mobility",
+              [
+                "stationary"
+              ]
+            ],
+            [
+              "independent-control",
+              [
+                "shared-motion",
+                "moves-alone",
+                "covers-responses"
+              ]
+            ],
+            [
+              "unchanged-image",
+              [
+                "identical"
+              ]
+            ]
+          ],
+          "actor": [
+            14,
+            18
+          ],
+          "blocked": [],
+          "journal": [
+            {
+              "kind": "define",
+              "id": "claim/0",
+              "body": {
+                "alternative": null,
+                "object": "stable-patch",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/0",
+              "body": {
+                "contradicts": "claim/0"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/0",
+              "claim": "claim/0",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/1",
+              "body": {
+                "alternative": null,
+                "object": "translated",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/1",
+              "body": {
+                "contradicts": "claim/1"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/1",
+              "claim": "claim/1",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/2",
+              "body": {
+                "alternative": null,
+                "object": "separate-source",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/2",
+              "body": {
+                "contradicts": "claim/2"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/2",
+              "claim": "claim/2",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/3",
+              "body": {
+                "alternative": null,
+                "object": "independent-motion",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/3",
+              "body": {
+                "contradicts": "claim/3"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/3",
+              "claim": "claim/3",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/4",
+              "body": {
+                "alternative": null,
+                "object": "restored",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/4",
+              "body": {
+                "contradicts": "claim/4"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/4",
+              "claim": "claim/4",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "o2"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/5",
+              "body": {
+                "alternative": null,
+                "object": "carried-back",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/5",
+              "body": {
+                "contradicts": "claim/5"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/5",
+              "claim": "claim/5",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "o2"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/6",
+              "body": {
+                "alternative": null,
+                "object": "mobile",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/6",
+              "body": {
+                "contradicts": "claim/6"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/6",
+              "claim": "claim/6",
+              "premises": [
+                "claim/1"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "directional-response"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/7",
+              "body": {
+                "alternative": null,
+                "object": "blocked",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/7",
+              "body": {
+                "contradicts": "claim/7"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/8",
+              "body": {
+                "alternative": null,
+                "object": "stationary",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/8",
+              "body": {
+                "contradicts": "claim/8"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/7",
+              "claim": "claim/7",
+              "premises": [
+                "claim/6",
+                "claim/8"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "unchanged-response"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/9",
+              "body": {
+                "alternative": null,
+                "object": "landmark",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/9",
+              "body": {
+                "contradicts": "claim/9"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/8",
+              "claim": "claim/9",
+              "premises": [
+                "claim/0",
+                "claim/3"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "local-reference"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/10",
+              "body": {
+                "alternative": null,
+                "object": "misbound",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/10",
+              "body": {
+                "contradicts": "claim/10"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/9",
+              "claim": "claim/10",
+              "premises": [
+                "claim/2",
+                "claim/6",
+                "claim/9"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "identity-error"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/11",
+              "body": {
+                "alternative": null,
+                "object": "rebind",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/11",
+              "body": {
+                "contradicts": "claim/11"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/12",
+              "body": {
+                "alternative": null,
+                "object": "replicated",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/12",
+              "body": {
+                "contradicts": "claim/12"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/10",
+              "claim": "claim/11",
+              "premises": [
+                "claim/10",
+                "claim/12"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "replace"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/13",
+              "body": {
+                "alternative": null,
+                "object": "test-reversal",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/13",
+              "body": {
+                "contradicts": "claim/13"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/11",
+              "claim": "claim/13",
+              "premises": [
+                "claim/10"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "seek-return"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/14",
+              "body": {
+                "alternative": null,
+                "object": "vary-direction",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/14",
+              "body": {
+                "contradicts": "claim/14"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/12",
+              "claim": "claim/14",
+              "premises": [
+                "claim/8"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "seek-mobility"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/15",
+              "body": {
+                "alternative": null,
+                "object": "prefer-source",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/15",
+              "body": {
+                "contradicts": "claim/15"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/16",
+              "body": {
+                "alternative": null,
+                "object": "shared-motion",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/16",
+              "body": {
+                "contradicts": "claim/16"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/17",
+              "body": {
+                "alternative": null,
+                "object": "moves-alone",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/17",
+              "body": {
+                "contradicts": "claim/17"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/18",
+              "body": {
+                "alternative": null,
+                "object": "covers-responses",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/18",
+              "body": {
+                "contradicts": "claim/18"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/13",
+              "claim": "claim/15",
+              "premises": [
+                "claim/16",
+                "claim/17",
+                "claim/18"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "independent-control"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/19",
+              "body": {
+                "alternative": null,
+                "object": "identical",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/19",
+              "body": {
+                "contradicts": "claim/19"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/14",
+              "claim": "claim/8",
+              "premises": [
+                "claim/19"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "unchanged-image"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/15",
+              "claim": "claim/12",
+              "premises": [
+                "claim/4",
+                "claim/5"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "verified-return"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/20",
+              "body": {
+                "alternative": null,
+                "object": "unlocated",
+                "relation": "has",
+                "scope": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/20",
+              "body": {
+                "contradicts": "claim/20"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/16",
+              "claim": "claim/11",
+              "premises": [
+                "claim/12",
+                "claim/20",
+                "claim/6"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "recover-without-grid"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/17",
+              "claim": "claim/13",
+              "premises": [
+                "claim/20",
+                "claim/6"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "test-new-frame"
+              }
+            }
+          ]
+        },
+        "before": [
+          14,
+          13
+        ],
+        "after": [
+          14,
+          18
+        ],
+        "source": "2cbe9c8ef8d0f21e337e23dccbd49e5fa3cdd3e7d73daf42433c3e40dc288ef0",
+        "destination": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34"
+      },
+      {
+        "action": 2,
+        "offer": {
+          "stage": "transfer",
+          "command": "ACTION2",
+          "prediction": [
+            14,
+            23
+          ],
+          "actor": [
+            14,
+            18
+          ],
+          "options": [
+            {
+              "command": "ACTION2",
+              "match": 25,
+              "total": 25,
+              "target": [
+                14,
+                23
+              ]
+            },
+            {
+              "command": "ACTION3",
+              "match": 25,
+              "total": 25,
+              "target": [
+                9,
+                18
+              ]
+            },
+            {
+              "command": "ACTION4",
+              "match": 25,
+              "total": 25,
+              "target": [
+                19,
+                18
+              ]
+            }
+          ]
+        },
+        "review": {
+          "status": "prediction-supported",
+          "witness": {
+            "centre": [
+              14,
+              18
+            ],
+            "d": 5,
+            "dest": [
+              14,
+              23
+            ],
+            "carried": 20,
+            "area": 20
+          }
+        },
+        "before": [
+          14,
+          18
+        ],
+        "after": [
+          14,
+          23
+        ],
+        "source": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+        "destination": "8597ac68005f3503d9bc6131cb77fe03bc51b0bcc32c9e190e2fafac977bbe63"
+      }
+    ]
+  },
+  {
+    "code": "HDL2",
+    "mode": "investigate",
+    "steps": [
+      {
+        "action": 1,
+        "before": [
+          14,
+          18
+        ],
+        "after": [
+          14,
+          13
+        ],
+        "source": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+        "destination": "2cbe9c8ef8d0f21e337e23dccbd49e5fa3cdd3e7d73daf42433c3e40dc288ef0"
+      },
+      {
+        "action": 1,
+        "before": [
+          14,
+          13
+        ],
+        "after": [
+          14,
+          8
+        ],
+        "source": "2cbe9c8ef8d0f21e337e23dccbd49e5fa3cdd3e7d73daf42433c3e40dc288ef0",
+        "destination": "209c3393a519e6ae92e24e2131fa83b7ea9b6a8d98f3b0f047c96bd1af759bc3"
+      },
+      {
+        "action": 1,
+        "before": [
+          14,
+          8
+        ],
+        "after": [
+          14,
+          8
+        ],
+        "source": "209c3393a519e6ae92e24e2131fa83b7ea9b6a8d98f3b0f047c96bd1af759bc3",
+        "destination": "209c3393a519e6ae92e24e2131fa83b7ea9b6a8d98f3b0f047c96bd1af759bc3"
+      }
+    ]
+  },
+  {
+    "code": "HDDM",
+    "mode": "investigate-identity",
+    "steps": [
+      {
+        "action": 1,
+        "offer": {
+          "stage": "start",
+          "command": "ACTION1"
+        },
+        "review": {
+          "status": "reverse",
+          "diagnosis": {
+            "readings": [
+              {
+                "command": "ACTION1",
+                "state": "unreadable",
+                "motions": [
+                  {
+                    "centre": [
+                      38,
+                      25
+                    ],
+                    "d": 7,
+                    "dest": [
+                      38,
+                      18
+                    ],
+                    "carried": 44,
+                    "area": 44
+                  }
+                ],
+                "stable": true
+              }
+            ],
+            "facts": [
+              [
+                "stable-patch",
+                "ACTION1"
+              ],
+              [
+                "translated",
+                "ACTION1"
+              ],
+              [
+                "separate-source",
+                "ACTION1"
+              ],
+              [
+                "independent-motion",
+                "ACTION1"
+              ]
+            ],
+            "supported": [
+              "stable-patch",
+              "translated",
+              "separate-source",
+              "independent-motion",
+              "mobile",
+              "landmark",
+              "misbound",
+              "test-reversal"
+            ],
+            "fired": [
+              "directional-response",
+              "local-reference",
+              "identity-error",
+              "seek-return"
+            ],
+            "missing": [
+              [
+                "unchanged-response",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-mobility",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "unchanged-image",
+                [
+                  "identical"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ]
+            ],
+            "actor": null,
+            "blocked": [],
+            "conflict": false,
+            "goal": "replicate motion"
+          },
+          "reasoning": {
+            "supported": [
+              "stable-patch",
+              "translated",
+              "separate-source",
+              "independent-motion",
+              "mobile",
+              "landmark",
+              "misbound",
+              "test-reversal"
+            ],
+            "fired": [
+              "directional-response",
+              "local-reference",
+              "identity-error",
+              "seek-return"
+            ],
+            "missing": [
+              [
+                "unchanged-response",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-mobility",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "unchanged-image",
+                [
+                  "identical"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ]
+            ]
+          }
+        },
+        "before": [
+          38,
+          25
+        ],
+        "after": [
+          38,
+          18
+        ],
+        "source": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+        "destination": "c86627ad1cfef3d642a49cdaeda44a0ced3be46eb1289522fcbb8635a9f87e13"
+      },
+      {
+        "action": 2,
+        "offer": {
+          "stage": "reverse",
+          "command": "ACTION2",
+          "question": {
+            "id": "C17",
+            "source": "o1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "o1",
+                "terms": [
+                  "transition",
+                  "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                  "c86627ad1cfef3d642a49cdaeda44a0ced3be46eb1289522fcbb8635a9f87e13",
+                  "ACTION1"
+                ]
+              },
+              {
+                "source": "o1",
+                "terms": [
+                  "opposé",
+                  "ACTION1",
+                  "ACTION2"
+                ]
+              },
+              {
+                "source": "o1",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "étatRestauré",
+                "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f"
+              ]
+            ]
+          },
+          "prediction": [
+            38,
+            25
+          ]
+        },
+        "review": {
+          "status": "rebound",
+          "restored": true,
+          "carried": true,
+          "facts": [
+            [
+              "stable-patch",
+              "ACTION1"
+            ],
+            [
+              "translated",
+              "ACTION1"
+            ],
+            [
+              "separate-source",
+              "ACTION1"
+            ],
+            [
+              "independent-motion",
+              "ACTION1"
+            ],
+            [
+              "restored",
+              "o2"
+            ],
+            [
+              "carried-back",
+              "o2"
+            ]
+          ],
+          "supported": [
+            "stable-patch",
+            "translated",
+            "separate-source",
+            "independent-motion",
+            "restored",
+            "carried-back",
+            "mobile",
+            "landmark",
+            "misbound",
+            "rebind",
+            "replicated",
+            "test-reversal"
+          ],
+          "fired": [
+            "directional-response",
+            "local-reference",
+            "identity-error",
+            "replace",
+            "seek-return",
+            "verified-return"
+          ],
+          "missing": [
+            [
+              "unchanged-response",
+              [
+                "stationary"
+              ]
+            ],
+            [
+              "seek-mobility",
+              [
+                "stationary"
+              ]
+            ],
+            [
+              "independent-control",
+              [
+                "shared-motion",
+                "moves-alone",
+                "covers-responses"
+              ]
+            ],
+            [
+              "unchanged-image",
+              [
+                "identical"
+              ]
+            ]
+          ],
+          "actor": [
+            38,
+            25
+          ],
+          "blocked": [],
+          "journal": [
+            {
+              "kind": "define",
+              "id": "claim/0",
+              "body": {
+                "alternative": null,
+                "object": "stable-patch",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/0",
+              "body": {
+                "contradicts": "claim/0"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/0",
+              "claim": "claim/0",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/1",
+              "body": {
+                "alternative": null,
+                "object": "translated",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/1",
+              "body": {
+                "contradicts": "claim/1"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/1",
+              "claim": "claim/1",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/2",
+              "body": {
+                "alternative": null,
+                "object": "separate-source",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/2",
+              "body": {
+                "contradicts": "claim/2"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/2",
+              "claim": "claim/2",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/3",
+              "body": {
+                "alternative": null,
+                "object": "independent-motion",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/3",
+              "body": {
+                "contradicts": "claim/3"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/3",
+              "claim": "claim/3",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "ACTION1"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/4",
+              "body": {
+                "alternative": null,
+                "object": "restored",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/4",
+              "body": {
+                "contradicts": "claim/4"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/4",
+              "claim": "claim/4",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "o2"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/5",
+              "body": {
+                "alternative": null,
+                "object": "carried-back",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/5",
+              "body": {
+                "contradicts": "claim/5"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/5",
+              "claim": "claim/5",
+              "premises": [],
+              "source": {
+                "kind": "public-response",
+                "ref": "o2"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/6",
+              "body": {
+                "alternative": null,
+                "object": "mobile",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/6",
+              "body": {
+                "contradicts": "claim/6"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/6",
+              "claim": "claim/6",
+              "premises": [
+                "claim/1"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "directional-response"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/7",
+              "body": {
+                "alternative": null,
+                "object": "blocked",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/7",
+              "body": {
+                "contradicts": "claim/7"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/8",
+              "body": {
+                "alternative": null,
+                "object": "stationary",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/8",
+              "body": {
+                "contradicts": "claim/8"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/7",
+              "claim": "claim/7",
+              "premises": [
+                "claim/6",
+                "claim/8"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "unchanged-response"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/9",
+              "body": {
+                "alternative": null,
+                "object": "landmark",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/9",
+              "body": {
+                "contradicts": "claim/9"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/8",
+              "claim": "claim/9",
+              "premises": [
+                "claim/0",
+                "claim/3"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "local-reference"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/10",
+              "body": {
+                "alternative": null,
+                "object": "misbound",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/10",
+              "body": {
+                "contradicts": "claim/10"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/9",
+              "claim": "claim/10",
+              "premises": [
+                "claim/2",
+                "claim/6",
+                "claim/9"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "identity-error"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/11",
+              "body": {
+                "alternative": null,
+                "object": "rebind",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/11",
+              "body": {
+                "contradicts": "claim/11"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/12",
+              "body": {
+                "alternative": null,
+                "object": "replicated",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/12",
+              "body": {
+                "contradicts": "claim/12"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/10",
+              "claim": "claim/11",
+              "premises": [
+                "claim/10",
+                "claim/12"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "replace"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/13",
+              "body": {
+                "alternative": null,
+                "object": "test-reversal",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/13",
+              "body": {
+                "contradicts": "claim/13"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/11",
+              "claim": "claim/13",
+              "premises": [
+                "claim/10"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "seek-return"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/14",
+              "body": {
+                "alternative": null,
+                "object": "vary-direction",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/14",
+              "body": {
+                "contradicts": "claim/14"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/12",
+              "claim": "claim/14",
+              "premises": [
+                "claim/8"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "seek-mobility"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/15",
+              "body": {
+                "alternative": null,
+                "object": "prefer-source",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/15",
+              "body": {
+                "contradicts": "claim/15"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/16",
+              "body": {
+                "alternative": null,
+                "object": "shared-motion",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/16",
+              "body": {
+                "contradicts": "claim/16"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/17",
+              "body": {
+                "alternative": null,
+                "object": "moves-alone",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/17",
+              "body": {
+                "contradicts": "claim/17"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/18",
+              "body": {
+                "alternative": null,
+                "object": "covers-responses",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/18",
+              "body": {
+                "contradicts": "claim/18"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/13",
+              "claim": "claim/15",
+              "premises": [
+                "claim/16",
+                "claim/17",
+                "claim/18"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "independent-control"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/19",
+              "body": {
+                "alternative": null,
+                "object": "identical",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/19",
+              "body": {
+                "contradicts": "claim/19"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/14",
+              "claim": "claim/8",
+              "premises": [
+                "claim/19"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "unchanged-image"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/15",
+              "claim": "claim/12",
+              "premises": [
+                "claim/4",
+                "claim/5"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "verified-return"
+              }
+            },
+            {
+              "kind": "define",
+              "id": "claim/20",
+              "body": {
+                "alternative": null,
+                "object": "unlocated",
+                "relation": "has",
+                "scope": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+                "subject": "binding",
+                "when": {}
+              }
+            },
+            {
+              "kind": "define",
+              "id": "against/claim/20",
+              "body": {
+                "contradicts": "claim/20"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/16",
+              "claim": "claim/11",
+              "premises": [
+                "claim/12",
+                "claim/20",
+                "claim/6"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "recover-without-grid"
+              }
+            },
+            {
+              "kind": "justify",
+              "id": "witness/17",
+              "claim": "claim/13",
+              "premises": [
+                "claim/20",
+                "claim/6"
+              ],
+              "source": {
+                "kind": "rule",
+                "ref": "test-new-frame"
+              }
+            }
+          ]
+        },
+        "before": [
+          38,
+          18
+        ],
+        "after": [
+          38,
+          25
+        ],
+        "source": "c86627ad1cfef3d642a49cdaeda44a0ced3be46eb1289522fcbb8635a9f87e13",
+        "destination": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f"
+      },
+      {
+        "action": 3,
+        "offer": {
+          "stage": "transfer",
+          "command": "ACTION3",
+          "prediction": [
+            31,
+            25
+          ],
+          "actor": [
+            38,
+            25
+          ],
+          "options": [
+            {
+              "command": "ACTION3",
+              "match": 12,
+              "total": 49,
+              "target": [
+                31,
+                25
+              ]
+            },
+            {
+              "command": "ACTION2",
+              "match": 0,
+              "total": 49,
+              "target": [
+                38,
+                32
+              ]
+            },
+            {
+              "command": "ACTION4",
+              "match": 0,
+              "total": 49,
+              "target": [
+                45,
+                25
+              ]
+            }
+          ]
+        },
+        "review": {
+          "status": "blocked",
+          "blocked": [
+            "ACTION3"
+          ],
+          "actor": [
+            38,
+            25
+          ],
+          "withdraw": "support implies passage",
+          "goal": "vary the destination or the contact"
+        },
+        "before": [
+          38,
+          25
+        ],
+        "after": [
+          38,
+          25
+        ],
+        "source": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+        "destination": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f"
+      }
+    ]
+  },
+  {
+    "code": "HDDM",
+    "mode": "investigate",
+    "steps": [
+      {
+        "action": 1,
+        "before": [
+          38,
+          25
+        ],
+        "after": [
+          38,
+          18
+        ],
+        "source": "a1e1eb075b97b8fa678ebb12416ef1109c2cfe9bc82a97521f90e5c6c54fd87f",
+        "destination": "c86627ad1cfef3d642a49cdaeda44a0ced3be46eb1289522fcbb8635a9f87e13"
+      },
+      {
+        "action": 1,
+        "before": [
+          38,
+          18
+        ],
+        "after": [
+          38,
+          18
+        ],
+        "source": "c86627ad1cfef3d642a49cdaeda44a0ced3be46eb1289522fcbb8635a9f87e13",
+        "destination": "c86627ad1cfef3d642a49cdaeda44a0ced3be46eb1289522fcbb8635a9f87e13"
+      },
+      {
+        "action": 1,
+        "before": [
+          38,
+          18
+        ],
+        "after": [
+          38,
+          18
+        ],
+        "source": "c86627ad1cfef3d642a49cdaeda44a0ced3be46eb1289522fcbb8635a9f87e13",
+        "destination": "c86627ad1cfef3d642a49cdaeda44a0ced3be46eb1289522fcbb8635a9f87e13"
+      }
+    ]
+  },
+  {
+    "code": "SS03",
+    "mode": "investigate-identity",
+    "steps": [
+      {
+        "action": 1,
+        "offer": {
+          "stage": "start",
+          "command": "ACTION1"
+        },
+        "review": {
+          "status": "vary",
+          "diagnosis": {
+            "readings": [
+              {
+                "command": "ACTION1",
+                "state": "stay",
+                "motions": [],
+                "stable": false
+              }
+            ],
+            "facts": [
+              [
+                "stationary",
+                "ACTION1"
+              ]
+            ],
+            "supported": [
+              "stationary",
+              "vary-direction"
+            ],
+            "fired": [
+              "seek-mobility"
+            ],
+            "missing": [
+              [
+                "directional-response",
+                [
+                  "translated"
+                ]
+              ],
+              [
+                "unchanged-response",
+                [
+                  "mobile"
+                ]
+              ],
+              [
+                "local-reference",
+                [
+                  "stable-patch",
+                  "independent-motion"
+                ]
+              ],
+              [
+                "identity-error",
+                [
+                  "landmark",
+                  "mobile",
+                  "separate-source"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "misbound",
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-return",
+                [
+                  "misbound"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "mobile",
+                  "replicated"
+                ]
+              ],
+              [
+                "test-new-frame",
+                [
+                  "unlocated",
+                  "mobile"
+                ]
+              ]
+            ],
+            "actor": null,
+            "blocked": [],
+            "conflict": false,
+            "goal": "seek independent displacement"
+          },
+          "reasoning": {
+            "supported": [
+              "stationary",
+              "vary-direction"
+            ],
+            "fired": [
+              "seek-mobility"
+            ],
+            "missing": [
+              [
+                "directional-response",
+                [
+                  "translated"
+                ]
+              ],
+              [
+                "unchanged-response",
+                [
+                  "mobile"
+                ]
+              ],
+              [
+                "local-reference",
+                [
+                  "stable-patch",
+                  "independent-motion"
+                ]
+              ],
+              [
+                "identity-error",
+                [
+                  "landmark",
+                  "mobile",
+                  "separate-source"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "misbound",
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-return",
+                [
+                  "misbound"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "mobile",
+                  "replicated"
+                ]
+              ],
+              [
+                "test-new-frame",
+                [
+                  "unlocated",
+                  "mobile"
+                ]
+              ]
+            ]
+          }
+        },
+        "before": [
+          15,
+          27
+        ],
+        "after": [
+          15,
+          27
+        ],
+        "source": "6f98abeead39c4e050e9d264a0f9eb988070c510dc803fa1b9f60e55c3b2bac8",
+        "destination": "95c88a880a6cb98565e55ca74fe5bacb1452a334a6d00aa715f621b4c3ad1e39"
+      },
+      {
+        "action": 3,
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION3",
+          "question": {
+            "id": "C13",
+            "source": "o1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "o1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION3",
+                  "motion"
+                ]
+              },
+              {
+                "source": "o1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION3",
+                  "still"
+                ]
+              },
+              {
+                "source": "o1",
+                "terms": [
+                  "disponible",
+                  "ACTION3"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION3"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION3"
+              ]
+            ]
+          }
+        },
+        "review": {
+          "status": "end",
+          "diagnosis": {
+            "readings": [
+              {
+                "command": "ACTION3",
+                "state": "step",
+                "motions": [
+                  {
+                    "centre": [
+                      15,
+                      27
+                    ],
+                    "d": 3,
+                    "dest": [
+                      12,
+                      27
+                    ],
+                    "via": "grid"
+                  }
+                ],
+                "stable": false
+              }
+            ],
+            "facts": [
+              [
+                "translated",
+                "ACTION3"
+              ],
+              [
+                "stationary",
+                "o0/ACTION1"
+              ]
+            ],
+            "supported": [
+              "translated",
+              "stationary",
+              "mobile",
+              "blocked",
+              "vary-direction"
+            ],
+            "fired": [
+              "directional-response",
+              "unchanged-response",
+              "seek-mobility"
+            ],
+            "missing": [
+              [
+                "local-reference",
+                [
+                  "stable-patch",
+                  "independent-motion"
+                ]
+              ],
+              [
+                "identity-error",
+                [
+                  "landmark",
+                  "separate-source"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "misbound",
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-return",
+                [
+                  "misbound"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ],
+              [
+                "test-new-frame",
+                [
+                  "unlocated"
+                ]
+              ]
+            ],
+            "actor": {
+              "centre": [
+                15,
+                27
+              ],
+              "d": 3
+            },
+            "blocked": [
+              "ACTION1"
+            ],
+            "conflict": false,
+            "goal": "predict motion",
+            "turns": [
+              {
+                "command": "ACTION1",
+                "centre": [
+                  15,
+                  27
+                ],
+                "d": 3,
+                "ref": "o0/ACTION1"
+              }
+            ]
+          },
+          "reasoning": {
+            "supported": [
+              "translated",
+              "stationary",
+              "mobile",
+              "blocked",
+              "vary-direction"
+            ],
+            "fired": [
+              "directional-response",
+              "unchanged-response",
+              "seek-mobility"
+            ],
+            "missing": [
+              [
+                "local-reference",
+                [
+                  "stable-patch",
+                  "independent-motion"
+                ]
+              ],
+              [
+                "identity-error",
+                [
+                  "landmark",
+                  "separate-source"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "misbound",
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-return",
+                [
+                  "misbound"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ],
+              [
+                "test-new-frame",
+                [
+                  "unlocated"
+                ]
+              ]
+            ]
+          }
+        },
+        "before": [
+          15,
+          27
+        ],
+        "after": [
+          12,
+          27
+        ],
+        "source": "95c88a880a6cb98565e55ca74fe5bacb1452a334a6d00aa715f621b4c3ad1e39",
+        "destination": "f0b161688f7d48052d4ebca29f79abf40a75318db73ea842b96d8c7805444375"
+      }
+    ]
+  },
+  {
+    "code": "SS03",
+    "mode": "investigate",
+    "steps": [
+      {
+        "action": 1,
+        "before": [
+          15,
+          27
+        ],
+        "after": [
+          15,
+          27
+        ],
+        "source": "6f98abeead39c4e050e9d264a0f9eb988070c510dc803fa1b9f60e55c3b2bac8",
+        "destination": "95c88a880a6cb98565e55ca74fe5bacb1452a334a6d00aa715f621b4c3ad1e39"
+      },
+      {
+        "action": 1,
+        "before": [
+          15,
+          27
+        ],
+        "after": [
+          15,
+          27
+        ],
+        "source": "95c88a880a6cb98565e55ca74fe5bacb1452a334a6d00aa715f621b4c3ad1e39",
+        "destination": "95c88a880a6cb98565e55ca74fe5bacb1452a334a6d00aa715f621b4c3ad1e39"
+      }
+    ]
+  },
+  {
+    "code": "SS06",
+    "mode": "investigate-identity",
+    "steps": [
+      {
+        "action": 1,
+        "offer": {
+          "stage": "start",
+          "command": "ACTION1"
+        },
+        "review": {
+          "status": "vary",
+          "diagnosis": {
+            "readings": [
+              {
+                "command": "ACTION1",
+                "state": "stay",
+                "motions": [],
+                "stable": false
+              }
+            ],
+            "facts": [
+              [
+                "stationary",
+                "ACTION1"
+              ]
+            ],
+            "supported": [
+              "stationary",
+              "vary-direction"
+            ],
+            "fired": [
+              "seek-mobility"
+            ],
+            "missing": [
+              [
+                "directional-response",
+                [
+                  "translated"
+                ]
+              ],
+              [
+                "unchanged-response",
+                [
+                  "mobile"
+                ]
+              ],
+              [
+                "local-reference",
+                [
+                  "stable-patch",
+                  "independent-motion"
+                ]
+              ],
+              [
+                "identity-error",
+                [
+                  "landmark",
+                  "mobile",
+                  "separate-source"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "misbound",
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-return",
+                [
+                  "misbound"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "mobile",
+                  "replicated"
+                ]
+              ],
+              [
+                "test-new-frame",
+                [
+                  "unlocated",
+                  "mobile"
+                ]
+              ]
+            ],
+            "actor": null,
+            "blocked": [],
+            "conflict": false,
+            "goal": "seek independent displacement"
+          },
+          "reasoning": {
+            "supported": [
+              "stationary",
+              "vary-direction"
+            ],
+            "fired": [
+              "seek-mobility"
+            ],
+            "missing": [
+              [
+                "directional-response",
+                [
+                  "translated"
+                ]
+              ],
+              [
+                "unchanged-response",
+                [
+                  "mobile"
+                ]
+              ],
+              [
+                "local-reference",
+                [
+                  "stable-patch",
+                  "independent-motion"
+                ]
+              ],
+              [
+                "identity-error",
+                [
+                  "landmark",
+                  "mobile",
+                  "separate-source"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "misbound",
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-return",
+                [
+                  "misbound"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "mobile",
+                  "replicated"
+                ]
+              ],
+              [
+                "test-new-frame",
+                [
+                  "unlocated",
+                  "mobile"
+                ]
+              ]
+            ]
+          }
+        },
+        "before": [
+          9,
+          21
+        ],
+        "after": [
+          9,
+          21
+        ],
+        "source": "4414bbe75f878963fb7e03e2d370ef697b70d13d38a1f077fe3af0130d4d7069",
+        "destination": "a3370169b68c073e540f6bf62ca30e1078063cb01676ce1aeae0ba530e5c23fa"
+      },
+      {
+        "action": 2,
+        "offer": {
+          "stage": "vary",
+          "command": "ACTION2",
+          "question": {
+            "id": "C13",
+            "source": "o1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "o1",
+                "terms": [
+                  "prévoit",
+                  "direction-dependent",
+                  "ACTION2",
+                  "motion"
+                ]
+              },
+              {
+                "source": "o1",
+                "terms": [
+                  "prévoit",
+                  "stationary",
+                  "ACTION2",
+                  "still"
+                ]
+              },
+              {
+                "source": "o1",
+                "terms": [
+                  "disponible",
+                  "ACTION2"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION2"
+            ],
+            "forecasts": [
+              [
+                "départage",
+                "direction-dependent",
+                "stationary",
+                "ACTION2"
+              ]
+            ]
+          }
+        },
+        "review": {
+          "status": "end",
+          "diagnosis": {
+            "readings": [
+              {
+                "command": "ACTION2",
+                "state": "step",
+                "motions": [
+                  {
+                    "centre": [
+                      9,
+                      21
+                    ],
+                    "d": 3,
+                    "dest": [
+                      9,
+                      24
+                    ],
+                    "via": "grid"
+                  }
+                ],
+                "stable": false
+              }
+            ],
+            "facts": [
+              [
+                "translated",
+                "ACTION2"
+              ],
+              [
+                "stationary",
+                "o0/ACTION1"
+              ]
+            ],
+            "supported": [
+              "translated",
+              "stationary",
+              "mobile",
+              "blocked",
+              "vary-direction"
+            ],
+            "fired": [
+              "directional-response",
+              "unchanged-response",
+              "seek-mobility"
+            ],
+            "missing": [
+              [
+                "local-reference",
+                [
+                  "stable-patch",
+                  "independent-motion"
+                ]
+              ],
+              [
+                "identity-error",
+                [
+                  "landmark",
+                  "separate-source"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "misbound",
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-return",
+                [
+                  "misbound"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ],
+              [
+                "test-new-frame",
+                [
+                  "unlocated"
+                ]
+              ]
+            ],
+            "actor": {
+              "centre": [
+                9,
+                21
+              ],
+              "d": 3
+            },
+            "blocked": [
+              "ACTION1"
+            ],
+            "conflict": false,
+            "goal": "predict motion",
+            "turns": [
+              {
+                "command": "ACTION1",
+                "centre": [
+                  9,
+                  21
+                ],
+                "d": 3,
+                "ref": "o0/ACTION1"
+              }
+            ]
+          },
+          "reasoning": {
+            "supported": [
+              "translated",
+              "stationary",
+              "mobile",
+              "blocked",
+              "vary-direction"
+            ],
+            "fired": [
+              "directional-response",
+              "unchanged-response",
+              "seek-mobility"
+            ],
+            "missing": [
+              [
+                "local-reference",
+                [
+                  "stable-patch",
+                  "independent-motion"
+                ]
+              ],
+              [
+                "identity-error",
+                [
+                  "landmark",
+                  "separate-source"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "misbound",
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-return",
+                [
+                  "misbound"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ],
+              [
+                "test-new-frame",
+                [
+                  "unlocated"
+                ]
+              ]
+            ]
+          }
+        },
+        "before": [
+          9,
+          21
+        ],
+        "after": [
+          9,
+          24
+        ],
+        "source": "a3370169b68c073e540f6bf62ca30e1078063cb01676ce1aeae0ba530e5c23fa",
+        "destination": "c6913a0085e227d78d174998ecb183e7b30d02155313208295e8db8f51eb0b48"
+      }
+    ]
+  },
+  {
+    "code": "SS06",
+    "mode": "investigate",
+    "steps": [
+      {
+        "action": 1,
+        "before": [
+          9,
+          21
+        ],
+        "after": [
+          9,
+          21
+        ],
+        "source": "4414bbe75f878963fb7e03e2d370ef697b70d13d38a1f077fe3af0130d4d7069",
+        "destination": "a3370169b68c073e540f6bf62ca30e1078063cb01676ce1aeae0ba530e5c23fa"
+      },
+      {
+        "action": 1,
+        "before": [
+          9,
+          21
+        ],
+        "after": [
+          9,
+          21
+        ],
+        "source": "a3370169b68c073e540f6bf62ca30e1078063cb01676ce1aeae0ba530e5c23fa",
+        "destination": "a3370169b68c073e540f6bf62ca30e1078063cb01676ce1aeae0ba530e5c23fa"
+      }
+    ]
+  },
+  {
+    "code": "SS23",
+    "mode": "investigate-identity",
+    "steps": [
+      {
+        "action": 1,
+        "offer": {
+          "stage": "start",
+          "command": "ACTION1"
+        },
+        "review": {
+          "status": "end",
+          "diagnosis": {
+            "readings": [
+              {
+                "command": "ACTION1",
+                "state": "step",
+                "motions": [
+                  {
+                    "centre": [
+                      12,
+                      9
+                    ],
+                    "d": 3,
+                    "dest": [
+                      12,
+                      6
+                    ],
+                    "via": "grid"
+                  }
+                ],
+                "stable": false
+              }
+            ],
+            "facts": [
+              [
+                "translated",
+                "ACTION1"
+              ]
+            ],
+            "supported": [
+              "translated",
+              "mobile"
+            ],
+            "fired": [
+              "directional-response"
+            ],
+            "missing": [
+              [
+                "unchanged-response",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "local-reference",
+                [
+                  "stable-patch",
+                  "independent-motion"
+                ]
+              ],
+              [
+                "identity-error",
+                [
+                  "landmark",
+                  "separate-source"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "misbound",
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-return",
+                [
+                  "misbound"
+                ]
+              ],
+              [
+                "seek-mobility",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "unchanged-image",
+                [
+                  "identical"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ],
+              [
+                "test-new-frame",
+                [
+                  "unlocated"
+                ]
+              ]
+            ],
+            "actor": {
+              "centre": [
+                12,
+                9
+              ],
+              "d": 3
+            },
+            "blocked": [],
+            "conflict": false,
+            "goal": "predict motion"
+          },
+          "reasoning": {
+            "supported": [
+              "translated",
+              "mobile"
+            ],
+            "fired": [
+              "directional-response"
+            ],
+            "missing": [
+              [
+                "unchanged-response",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "local-reference",
+                [
+                  "stable-patch",
+                  "independent-motion"
+                ]
+              ],
+              [
+                "identity-error",
+                [
+                  "landmark",
+                  "separate-source"
+                ]
+              ],
+              [
+                "replace",
+                [
+                  "misbound",
+                  "replicated"
+                ]
+              ],
+              [
+                "seek-return",
+                [
+                  "misbound"
+                ]
+              ],
+              [
+                "seek-mobility",
+                [
+                  "stationary"
+                ]
+              ],
+              [
+                "independent-control",
+                [
+                  "shared-motion",
+                  "moves-alone",
+                  "covers-responses"
+                ]
+              ],
+              [
+                "unchanged-image",
+                [
+                  "identical"
+                ]
+              ],
+              [
+                "verified-return",
+                [
+                  "restored",
+                  "carried-back"
+                ]
+              ],
+              [
+                "recover-without-grid",
+                [
+                  "unlocated",
+                  "replicated"
+                ]
+              ],
+              [
+                "test-new-frame",
+                [
+                  "unlocated"
+                ]
+              ]
+            ]
+          }
+        },
+        "before": [
+          12,
+          9
+        ],
+        "after": [
+          12,
+          6
+        ],
+        "source": "163b690f028a76f29091a37c82c069e29ee2dc459686123fb2cba723163a932c",
+        "destination": "9af6dc22093f05eed1a028488f8e77bac47915194aafc779cfe46455ac9ba4d6"
+      }
+    ]
+  },
+  {
+    "code": "SS23",
+    "mode": "investigate",
+    "steps": [
+      {
+        "action": 1,
+        "before": [
+          12,
+          9
+        ],
+        "after": [
+          12,
+          6
+        ],
+        "source": "163b690f028a76f29091a37c82c069e29ee2dc459686123fb2cba723163a932c",
+        "destination": "9af6dc22093f05eed1a028488f8e77bac47915194aafc779cfe46455ac9ba4d6"
+      }
+    ]
+  }
+]

@@ -145,7 +145,7 @@ export function compile(q, bindings) {
   };
 }
 export class Inquiry {
-  constructor(gridBook) { this.gridBook = gridBook; }
+  constructor(gridBook, identity) { this.gridBook = gridBook; this.identity = identity; }
   history = new Map();
   tick = 0;
   begin(jobs, b, visual, bindings, log, example, run) {
@@ -183,6 +183,17 @@ export class Inquiry {
     const { log } = this.context;
     const prev = log.at(-1);
     const allowed = new Map(b.inputs.map((c) => [key(c), c]));
+    if (this.identity && !this.next) {
+      const offer = this.identity.suggest(b, [...allowed.keys()], key(p.command));
+      if (offer) {
+        this.context.identity = offer;
+        if (offer.stage !== 'start') return {
+          id: offer.command, rule: offer.question?.id ?? 'support', continuation: false,
+          p: { command: allowed.get(offer.command), rule: 'investigate-contrast', cost: 1,
+            support: 1, operations: offer.question ? [offer.question.id] : [], program: 'identity/' + offer.stage },
+        };
+      }
+    }
     if (this.gridBook && this.tick === 1 && !this.next) {
       const grid = examine(b.rows, [...allowed.keys()], this.gridBook);
       this.context.grid = grid;
@@ -346,6 +357,7 @@ export class Inquiry {
           }
         : undefined;
     const result = { summary, counter, follow, passive, complete };
+    if (this.identity) result.identity = this.identity.review(c.b, c.command, next, effect === 'credit');
     if (c.grid) {
       result.grid = { plan: c.grid, issued: c.command };
       if (c.grid.selected && c.grid.selected === c.command)
