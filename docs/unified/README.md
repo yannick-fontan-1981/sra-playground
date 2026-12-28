@@ -11219,3 +11219,9 @@ Des contrastes séparent l’acte inverse, la compensation physique, la restaura
 Les cent expériences de Q06 portent sur la jonction de deux opérations, le partage de moyens, les relais, les boucles, la projection et le contrôle de conclusions. Une opération peut effacer la cause nécessaire à une lecture ultérieure. Sur une boucle, le crédit ne doit être compté qu’une fois. Q06.100 sépare les obligations réunies des tâches réellement accomplies. Le classement des combinaisons entre questions est une expérience distincte.
 
 [Procédures](../../src/gsa/factors/variations/composition.mjs) et [mesures séparées](evidence/U283a-coding.json.gz). 100 variations sur 100 exécutées, 96 en accord avec la prévision initiale sur tous les réglages et 4 avec au moins un écart. Cumul de 603 sur 1 400. Ces mesures portent sur des expériences construites.
+
+### U284a · Décomposition
+
+On distingue la décomposition des commandes, des corps, des relations, des facteurs, des trajets, des signes, des états, des groupes, des récits et des explications. Les contrôles incluent le recouvrement, la mémoire d’un intermédiaire, l’ordre des arguments et le report d’une obligation. Q07.084 exige qu’un refus élimine réellement une hypothèse. Un refus vide ne fournit aucune réfutation.
+
+[Procédures](../../src/gsa/factors/variations/decomposition.mjs) et [mesures séparées](evidence/U284a-coding.json.gz). 100 variations sur 100 exécutées, 98 en accord avec la prévision initiale sur tous les réglages et 2 avec au moins un écart. Cumul de 703 sur 1 400. Ces mesures portent sur des expériences construites.
