@@ -117,7 +117,10 @@ export async function evaluate(cwd,policy,tag,workers=3){
     const later=arm.rows.map(t=>t.learning.deferred).filter(Boolean);
     const future=later.length?Object.fromEntries(['proposed','established','mismatch','incomplete','atTerm',
       'successor','creditAtTerm','creditEarly','broken'].map(k=>[k,later.reduce((s,t)=>s+t[k],0)])):null;
-    const verdict={source,policy,...activity&&{activity},...future&&{future},cost:{cpuUs:arm.summary.cpuUs,undo:arm.summary.undo,
+    const local=arm.rows.map(t=>t.learning.opportunities).filter(Boolean);
+    const opportunity=local.length?Object.fromEntries(['prepared','established','mismatch','unknown','early','unavailable','interrupted',
+      'followed','reordered','predicted','contradicted','unreadable','credit'].map(k=>[k,local.reduce((s,t)=>s+t[k],0)])):null;
+    const verdict={source,policy,...activity&&{activity},...future&&{future},...opportunity&&{opportunity},cost:{cpuUs:arm.summary.cpuUs,undo:arm.summary.undo,
       reset:arm.summary.reset},recordedAt:new Date().toISOString(),reference:digest(ref),prior:digest(prior),code,
       totals:totals(arm.rows),
       scope:'previously open panel, only completed trajectories returned',

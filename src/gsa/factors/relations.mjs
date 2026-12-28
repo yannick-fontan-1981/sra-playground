@@ -2,6 +2,7 @@
 // are independent operations. A stationary site can be a destination,
 // interaction locus and landmark at the same time.
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
+import {identity as useIdentity} from './possible-uses.mjs';
 import {preferResponse} from './action-evidence.mjs';
 import {propose as assign} from './topology.mjs';
 import {offer} from './insets.mjs';
@@ -225,12 +226,14 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   const sorted=eligibleForChoice(plans,options.withholdProposal).sort((a,b)=>b.utility-a.utility);
   if(!experiment)e.registerExperiments?.(sorted);
   if(!sorted.length)return;
-  if((e.possibleEnds||e.deferred)&&forecaster&&!experiment&&left>1){
+  if((e.possibleEnds||e.deferred||e.opportunities)&&forecaster&&!experiment&&left>0){
     const id=p=>opKey(p.command),tried=p=>!!use(e,p.command);
     const projection=p=>Object.fromEntries(forecaster.slate(p.forecast.b,p.command).map(t=>[t.name,t.probability]));
-    const future=e.deferred?.compare(sorted,left,id,tried,projection);
+    const opening=e.opportunities?.compare(sorted,left,p=>useIdentity(p,opKey),tried,projection);
+    if(opening)return {...opening.choice,opportunity:opening.proof,bodies,options:sorted.length,margin:opening.proof.net};
+    const future=left>1&&e.deferred?.compare(sorted,left,id,tried,projection);
     if(future)return {...future.choice,deferredUse:future.proof,bodies,options:sorted.length,margin:future.proof.net};
-    const test=e.possibleEnds&&discriminateChoice(e.possibleEnds,sorted,sorted[0],id,tried,projection);
+    const test=left>1&&e.possibleEnds&&discriminateChoice(e.possibleEnds,sorted,sorted[0],id,tried,projection);
     if(test)return {...test.choice,possibleEnd:test.proof,bodies,options:sorted.length,
       margin:test.proof.value-test.proof.alternative};
   }
