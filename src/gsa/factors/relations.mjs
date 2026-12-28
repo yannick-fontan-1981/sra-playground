@@ -181,7 +181,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
       utility:.35+(evidence?.yes?.2:0)-use(e,c)});
   }
   suggest(s,menu,options,e,plans);
-  offer(s,menu,options,e,plans);
+  offer(s,menu,options,e,plans,left);
   if(options.completion)proposeValues(e,s,menu,options,plans);
   assign(s,menu,options.transferTests?{...options,horizon:left}:options,e,plans);
   if(space)space.offer(e,s,menu,left,plans,options);

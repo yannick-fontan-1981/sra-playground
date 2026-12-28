@@ -270,6 +270,7 @@ export function configuration(policy){
     testMeanings:checkpoint.testMeanings&&!cut.includes('contradictedinputs'),
     trackContents:checkpoint.trackContents&&!cut.includes('movingset'),
     sparseInputs:checkpoint.sparseInputs&&!cut.includes('coverageinputs'),
+    scopeRevision:checkpoint.scopeRevision&&!cut.includes('broadscope'),
     noKeyRestart:cut.includes('inputrestart'),
     meaningSource:cut.includes('localmeaning')?'checkedLocal':cut.includes('priormeaning')?'checkedPrior':'contrast',
     localDirections:cut.includes('localdirections'),
@@ -824,7 +825,7 @@ export class Reasoner{
     }
     const accord=this.accord?.observe(e,p,n,event,credit,ref);
     const surface=n&&e.surface?.revise(n,ref,p.s,e.surface.groups,event);
-    const interpretation=reflect(e,p,n,credit,ref);
+    const interpretation=reflect(e,p,n,credit,ref,this.options.scopeRevision);
     const inference=this.inferences?.observe(p,n,credit,this.options.noFilmEvidence?undefined:next.film,next.left);
     const itinerary=this.courses?.observe(p.s,n,p.c,credit,ref,p.plan,next.film);
     const inventory=reviseInventory(p,n,credit,ref,o.state==='GAME_OVER');
