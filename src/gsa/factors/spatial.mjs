@@ -3,6 +3,7 @@
 import {learnSpace,orient,pursuit,lit,expectedCount} from './passages.mjs';
 import {groundAfter,counsel,weight} from './purposes.mjs';
 import {indexPairs} from './pair-history.mjs';
+import {Configurations} from './versions.mjs';
 import {absent} from './availability.mjs';
 import {result} from './exchange.mjs';
 import {sites,evaluate} from './site-roles.mjs';
@@ -35,14 +36,16 @@ export class Spatial{
     this.good=0;this.bad=0;
     this.boundary();
   }
-  boundary(){this.tests=new Map();this.page=chart();this.hint=undefined;this.triedSpaces=new Set();this.probe=undefined;this.surveys=new Set()}
-  restore(){this.page.standing=undefined;this.hint=undefined;this.triedSpaces.clear();this.probe=undefined;this.surveys.clear()}
+  boundary(){
+    if(this.options.configurationTests)this.configurations=new Configurations();
+    this.tests=new Map();this.page=chart();this.hint=undefined;this.triedSpaces=new Set();this.probe=undefined;this.surveys=new Set()}
+  restore(){this.configurations?.interrupt();this.page.standing=undefined;this.hint=undefined;this.triedSpaces.clear();this.probe=undefined;this.surveys.clear()}
   offer(e,scene,menu,left,plans,options){
     if(this.hint&&!options.noWalk&&!options.noPlan&&!options.noAxes){
       const h=orient(this.hint,scene,menu,options);
       if(h&&options.versions&&!options.noRedirect){
         h.reading.covered=h.x.source;
-        h.reading.versions=indexPairs(h.reading,scene.observation,this.hint.intervention);
+        h.reading.versions=indexPairs(h.reading,scene.observation,this.hint.intervention,this.configurations);
       }
       if(h)for(const p of destinations(this.memory,this.page,h,left,options)){
         p.field.scene=scene;
@@ -111,6 +114,12 @@ export class Spatial{
         n=>arrival(plan.field,n));
       const {reading}=plan.field.offer;
       if(reading?.versions?.length)receipt.pairs=reading.versions;
+      if(reading?.configuration){
+        receipt.configuration=reading.configuration;
+        const operation={at:x.source,command:plan.command};
+        const projected=this.configurations?.predict(operation);
+        if(projected)receipt.nextConfiguration=projected;
+      }
       if(reading&&!reading.trace.refuted&&reading.trace.obligations.has(key(cell.source))){
         ask('distinct-contacts',cell.t,expectedCount(plan.field.offer,cell,target),
           'the display measures a different property, or only one site responds',n=>lit(reading.trace,n));
@@ -162,7 +171,8 @@ export class Spatial{
       const anchor=reading&&pursuit(reading,n);
       if(anchor){
         this.hint.anchor=anchor;
-        if(this.options.versions)this.hint.intervention={action:p.c,source:p.ref,return:ref};
+        if(this.options.versions)this.hint.intervention={action:p.c,source:p.ref,return:ref,
+          ...this.configurations&&field?.offer?.x&&{operation:{at:field.offer.x.source,command:p.c}}};
       }else this.hint=undefined;
     }
     if(!this.hint&&!credit&&this.triedSpaces.size<4){

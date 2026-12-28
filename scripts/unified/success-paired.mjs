@@ -39,7 +39,8 @@ export const series={
   U212q:['factoredhandoffs','horizonrisk',['FITE']],
   U212r:['factoredprerequisites','supportrecheck',['SKBN']],
   U212s:['factoredtraversals','crosslayer',['COMB']],
-  U212t:['factoreddesignation','pathtarget',['AMZE','ZIPP']]
+  U212t:['factoreddesignation','pathtarget',['AMZE','ZIPP']],
+  U213a:['factoredconfigurations','conditionedrevision',['PORT']]
 };
 function pack(dir,policies,cohort){
   const trials=[];
