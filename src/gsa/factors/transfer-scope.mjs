@@ -33,8 +33,12 @@ export function contingent(spec,state,history,options,earlier){
   // any law, a premium must purchase a discriminating measurement.
   // Changing a selector merely prepares the trial.
   function worth(_candidate,safer){
-    if(!options.warrantTests||available.length<initial.length||
-        inferred.common.length>0&&inferred.common.length<available.length)return true;
+    if(!options.warrantTests||available.length<initial.length)return true;
+    // An observation against the damaging mechanism is not evidence
+    // for paying extra to avoid it. It remains testable locally.
+    const donated=inferred.common;
+    if(donated.length>0&&donated.length<available.length&&
+        (!options.directedEvidence||donated.includes('flood')))return true;
     const {variable}=safer.path.find(t=>t.variable!=null);
     const masks=influences(spec.neighbors,state.values,spec.needs,variable).predictions;
     return new Set(available.map(k=>masks[k].join())).size>1;

@@ -9,7 +9,7 @@ import {recover} from '../../src/gsa/factors/inquiry.mjs';
 import {encoded,sameSequence} from '../../src/gsa/factors/collections.mjs';
 import {read,save,evidence as archive,digest} from './harness.mjs';
 
-export function solve(task,execute,rule,{guard=true,restore=false,deadlines=false,trace,warrantTests=false}={}){
+export function solve(task,execute,rule,{guard=true,restore=false,deadlines=false,trace,warrantTests=false,directedEvidence=false}={}){
   const {spec,state,budget}=task;
   const book=evidence(),log=[],memory=new Map();
   const prior=Array.isArray(rule)?rule:rule?[rule]:undefined;
@@ -17,7 +17,7 @@ export function solve(task,execute,rule,{guard=true,restore=false,deadlines=fals
   const propose=(q,remaining=budget-result.cost)=>{
     const horizon=deadlines?remaining:undefined;
     const key=encoded([q,book.forms.get('assignment'),horizon]);
-    if(!memory.has(key))memory.set(key,contingent(spec,q,book,{relayTrials:true,noGuard:!guard,horizon,warrantTests},prior));
+    if(!memory.has(key))memory.set(key,contingent(spec,q,book,{relayTrials:true,noGuard:!guard,horizon,warrantTests,directedEvidence},prior));
     return memory.get(key);
   };
   let current=state;

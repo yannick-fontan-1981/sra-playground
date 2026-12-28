@@ -201,6 +201,7 @@ export function configuration(policy){
     relayTrials:checkpoint.relayTrials&&!cut.includes('conduitproof'),
     transferTests:checkpoint.transferTests&&!cut.includes('scopepriors'),
     warrantTests:checkpoint.warrantTests&&!cut.includes('warrantproof'),
+    directedEvidence:checkpoint.directedEvidence&&!cut.includes('risksupport'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

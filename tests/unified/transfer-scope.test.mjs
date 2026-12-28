@@ -108,3 +108,16 @@ test('paying for prevention requires either evidence or a discriminating trial',
   const contrary=contingent(spec,state,evidence(),{relayTrials:true,warrantTests:true},['direct']);
   assert.equal(contrary.path[0].select,3);
 });
+
+test('discount a particular hazard only when evidence points away from that hazard',()=>{
+  const {spec,state}=exchange;
+  const choose=prior=>contingent(spec,state,evidence(),{
+    relayTrials:true,warrantTests:true,directedEvidence:true},prior);
+  const contrary=choose(['equivalent','direct']);
+  const supportive=choose(['equivalent','flood']);
+  assert(contrary.transfer.declined);
+  assert(contrary.forms.includes('flood'));
+  assert(contrary.transfer.tried[0].risk);
+  assert(!supportive.transfer.declined);
+  assert.equal(supportive.path[0].select,3);
+});
