@@ -32,6 +32,8 @@ import {connectorEvidence} from './success-connectors.mjs';
 import {auditReuse,auditPrice} from './transfer-connectors.mjs';
 import {routeEvidence,channelEvidence} from './success-designations.mjs';
 import {auditModes} from './transfer-designations.mjs';
+import {configurationEvidence} from './success-configurations.mjs';
+import {auditConfigurations} from './transfer-configurations.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -401,6 +403,15 @@ export function revisions(){
     'Contraster les offres dont le nombre de sorties est identique et le prix de retour au but différent. Le test de chaque successeur est suivi de la meilleure continuation. Cent réserves identifiées et cinq incertaines sont séparées.',q);
   record('AMZE',4,'principle',['inverse-images','continuations','path-options','visits'],
     'La remontée depuis le but existait dans le constructeur de trajets. Son usage a été vérifié, son opérateur de coût partagé avec les autres préimages et les 105 coûts de continuation confrontés aux interventions. Les 16 384 distances synthétiques sont vérifiées indépendamment.',{...q,lab});
+  }
+  {
+  const p=configurationEvidence(),a=auditConfigurations();
+    assert.deepEqual(p.uses.map(t=>t.changed),[0,2,0,2,0,2]);
+    assert.equal(p.controls.length,2);
+    assert(p.controls.every(t=>t.checks===4&&t.shifts===1));
+    assert(a.refutations&&a.ambiguities&&a.consensus);
+    record('PORT',3,'principle',['versions','pair-history','spatial'],
+      'Les configurations complètes restent réactivables après une autre association. Les transitions dépendent des indices visibles et de l’intervention. Une vue partielle autorise seulement une conséquence commune aux versions compatibles, avec précédent indépendant.',{...p,transfer:a});
   }
   return updates;
 }
