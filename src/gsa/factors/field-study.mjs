@@ -209,3 +209,17 @@ export class FieldStudy{
       ...check?.C13&&ok&&{distinguished:check.C13.toggled},...confirmed&&{preservation:confirmed}};
   }
 }
+
+import {separatingTrial} from './opportunity.mjs';
+// Hold other laws fixed. A different internal assignment or a collision
+// warning alone cannot distinguish the two public predictions.
+export function fieldTrial(g,state,law,revision,menu,budget){
+  const pair=[law,{...law,...revision}].map(law=>({state,law}));
+  const choices=menu.filter(d=>axes.includes(d)||d===5);
+  return separatingTrial(pair,()=>choices,(q,d)=>{
+    const future=projectMotion(g,q.state,d,q.law);
+    if(!future)return null;
+    if(complete(g,future))return {credit:true,reading:null};
+    return {credit:false,reading:predictedSurface(g,future),next:{state:future,law:q.law}};
+  },{identify:t=>keyOf(t.state),...budget});
+}

@@ -1,3 +1,4 @@
+import {firstGoal} from './search.mjs';
 // Probability that two live explanations predict different observations.
 // The caller supplies the canonical form of each observable outcome.
 const identity=t=>t;
@@ -126,4 +127,41 @@ export function contingentPlan(worlds,choices,predict,{remaining,cost=()=>1,limi
   const plan=visit(worlds,remaining,0);
   const status=plan?'certified':cut?'limit':unknown||!exhaustive?'unknown':'infeasible';
   return {status,plan,expanded,tested,blocked,unknown};
+}
+
+// A pair of deterministic explanations can agree for a long time.
+// Search their product up to the first *public* disagreement. A hidden
+// distinction remains part of the search state but cannot end the test.
+// A missing transition is not a prediction that the observer sees nothing.
+// Choices may depend on the two current states, not the path to them.
+export function separatingTrial(pair,choices,predict,{identify,remaining,limit=2048}={}){
+  if(!Array.isArray(pair)||pair.length!==2||!Number.isSafeInteger(remaining)||remaining<0||
+     !Number.isSafeInteger(limit)||limit<0||typeof identify!=='function')throw Error('Invalid experiment');
+  let missing=0,unsafe=0,tested=0;
+  const trial=firstGoal(t=>t.split);
+  const operations=({worlds})=>Array.from(choices(worlds),command=>({command,project:()=>{
+    tested++;
+    const predictions=worlds.map(w=>predict(w,command));
+    if(predictions.some(t=>t===null)){unsafe++;return}
+    if(predictions.some(t=>t===undefined)){missing++;return}
+    const readings=predictions.map(t=>{
+      if(typeof t.credit!=='boolean'||!observable(t.reading)||!t.credit&&t.next===undefined)
+        throw Error('Expected a deterministic observation');
+      return [t.credit,t.reading];
+    });
+    const split=partitionBy(readings,t=>JSON.stringify(t)).groups===2;
+    if(!split&&predictions[0].credit)return;
+    return {state:{worlds:predictions.map(t=>t.next),split},readings};
+  }}));
+  const result=trial.search({worlds:pair,split:false},operations,{
+    identify:t=>{
+      if(t.split)return 'separated';
+      const keys=t.worlds.map(w=>identify(w));
+      if(!keys.every(observable))throw Error('Expected comparable state keys');
+      return JSON.stringify(keys);
+    },remaining,limit});
+  const path=result.paths[0]?.path;
+  const status=path?'separated':result.cut?'limit':missing?'unknown':'no-safe-test-within-budget';
+  return {status,tested,missing,unsafe,expanded:result.expanded,
+    ...path&&{commands:path.map(t=>t.command),expected:path.map(t=>t.edge.readings)}};
 }
