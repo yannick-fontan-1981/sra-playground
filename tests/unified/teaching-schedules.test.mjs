@@ -50,3 +50,12 @@ test('independent controlled rehearsal and closed-loop rollout agree on every ac
   assert.equal(reranked.length,30);
   assert.equal(reranked.filter(t=>t.selected).length,10);
 });
+
+import {orderEffect} from '../../scripts/unified/success-order-interaction.mjs';
+test('reacquisition and indirect transformations reduce cost jointly without changing credits',()=>{
+  const p=orderEffect();
+  assert.deepEqual(p,read(evidence+'U213p-contrast.json'));
+  assert.deepEqual(p.perGame[0].actions,[342,342,342,336]);
+  assert.deepEqual(p.perGame[0].interaction,{levels:0,games:0,actions:-6});
+  assert.equal(p.jointWins,0);
+});
