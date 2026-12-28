@@ -4,6 +4,7 @@ import {examples} from './lattice-surface.mjs';
 import {infer,sample,projection} from './lattice-projection.mjs';
 import {radius,readings} from './lattice-sampling.mjs';
 import {visibleFaces,faceColors,faceTests,contour,clearance} from './lattice-faces.mjs';
+import {scaffold} from './lattice-supports.mjs';
 import {compose} from './lattice-growth.mjs';
 
 // Pick a legal seed after simulating the full extent of the build.
@@ -113,6 +114,7 @@ export class LatticeStudy extends RevisableStudy{
       alternatives:result.solutions.length,step:i+1,action:next,remaining:path.length-i,
       role,supportCount:support,predicted:expected.size,visible:spans(expected),
       repeated:path.some((t,j)=>path.slice(0,j).some(u=>key(u.origin)===key(t.origin)))};
+    if(!i&&this.flags.scaffolds)proof.scaffold=scaffold(input,path);
     if(this.flags.faceTests){
       const test=faceTests(input,path.slice(0,i),next);
       if(!test)return;

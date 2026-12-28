@@ -57,7 +57,7 @@ export class Inferences{
     this.occupation=new Occupation({handoverTests:options.handoverTests});
     if(options.syntax)this.sequences=new Sequences(this.lessons);
     this.probes=[];
-    if(options.lattice)this.probes.push(new LatticeStudy({...options.latticeStudy,faceTests:options.faceTests}));
+    if(options.lattice)this.probes.push(new LatticeStudy({...options.latticeStudy,faceTests:options.faceTests,scaffolds:options.scaffolds}));
     if(options.crossing)this.probes.push(new ContactStudy({...options.crossingStudy,focusTests:options.focusTests,
       residualTests:options.residualTests,stationTests:options.stationTests}));
     if(options.registers)this.probes.push(new RegisterStudy(options.registerStudy));

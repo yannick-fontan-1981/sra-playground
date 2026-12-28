@@ -59,7 +59,8 @@ export const series={
   U213t:['factoredrefocus','focustests',['DAME']],
   U213u:['factoredsurvivors','residualtests',['DAME']],
   U213v:['factoredholdchange','stationtests',['DAME']],
-  U213x:['factoredfacetests','facetrials',['ISOS']]
+  U213x:['factoredfacetests','facetrials',['ISOS']],
+  U213y:['factoredscaffold','omitprops',['ISOS']]
 };
 function pack(dir,policies,cohort){
   const trials=[];
