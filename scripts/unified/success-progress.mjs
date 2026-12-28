@@ -24,6 +24,8 @@ import {substitutionEvidence} from './success-reassignments.mjs';
 import {drawingEvidence} from './success-inscriptions.mjs';
 import {memoryEvidence,recallPairs} from './success-recall.mjs';
 import {contrasts as roleContrasts} from './transfer-recall.mjs';
+import {enduranceEvidence} from './success-endurance.mjs';
+import {paths as witnessCases,gaps as timeCases} from './transfer-endurance.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -351,6 +353,17 @@ export function revisions(){
     'Les versions distinguent les éléments visibles, la question antérieure, les ressources et le successeur. Dix-huit reculs restaurent les deux premiers mais pas le futur. La comparaison des ressources reste inconnue si la mesure est trop récente.',m);
   record('MEMO',3,'principle',['symbols-in-use','versions','reentry'],
     'La décision est prise de nouveau, avec chiffrage de la perte à regagner et contrôle de la reproductibilité de l’effet. Dix-huit reprises avancent par relecture contre une avec le clic périmé. Undo et reset sont contrôlés à part.',m);
+  }
+  {
+  const p=enduranceEvidence(),paths=witnessCases(),gaps=timeCases();
+  assert(p.pairs.length===6&&p.pairs.every((q,i)=>q.won===6&&(i%2?
+    q.returns>0&&q.compared===q.compatible&&q.compared>0:!q.uses)));
+  assert(paths.shorter>0&&paths.conflicts===paths.blocked&&p.lengths.length===6);
+  record('FITE',2,'principle',['survival','witness-paths'],
+    'Un itinéraire peut être recomposé par identité des états observés si ses transitions ne se contredisent pas. Les six ouvertures, 42 suites animées et clôtures sont revérifiées physiquement. Le contrôleur évalue les économies possibles sans employer les gestes du témoin.',{...p,paths});
+  assert(p.spans>0&&p.still>0&&p.stationaryWins>0&&gaps.early>0&&gaps.naive>0&&gaps.unresolved>0);
+  record('FITE',3,'principle',['survival','metered','decision-intervals'],
+    'Projeter les gains et charges conjoints jusqu’au retour de la main. Mesurer le minimum et distinguer terminaison immédiate, nouvelle décision et observation tronquée. Les 32 projections compatibles par vue ne donnent pas de victoire supplémentaire.',{...p,gaps});
   }
   return updates;
 }

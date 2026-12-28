@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "code": "FITE",
+  "path": "51380e504921bfa6fa7d8c469e19c8f59b6fad89d91647b4ea6cc21d2d69a0d8",
+  "instrument": "endurance",
+  "world": "Un corps piloté partage le temps avec des acteurs actifs. Les entrées interdites, mouvements forcés, activités stationnaires, pertes et reprises se lisent sur des horloges distinctes.",
+  "principle": "Préserver les issues et un solde positif jusqu’au retour du contrôle. Isoler par rejeu les explorations dont les effets persistants ne sont pas nécessaires.",
+  "limits": "Un masque, une bordure ou une proximité visuelle ne garantit ni la même transition ni le même horizon. Les transferts de capacité restent partiellement observés.",
+  "next": "Dissocier le contexte des faces irrégulières et tester des retours à vues identiques qui conservent un état caché.",
+  "levels": [
+    {
+      "goal": "Repérer la pièce contrôlée et conserver une sortie jusqu’au terme.",
+      "program": "mur mur bord pas trace pas pas danger vie trace fin"
+    },
+    {
+      "goal": "Distinguer un changement de portée de la perte du contrôle après contact.",
+      "program": "danger bord bord bord trace bord bord trace bord bord trace mur bord trace fin"
+    },
+    {
+      "goal": "Sortir de la succession de tentatives et isoler la contribution des préfixes répétés.",
+      "program": "danger reprise trace pas pas danger vie reprise danger trace vie reprise danger duel reprise reprise danger reprise pas trace retour pas trace retour danger vie trace fin"
+    },
+    {
+      "goal": "Mettre à l’épreuve une fin sans translation volontaire après le changement de capacité.",
+      "program": "pas course danger course trace course trace contact bord mur trace contact trace bord contact trace contact"
+    },
+    {
+      "goal": "Surveiller les pertes entre deux décisions et mesurer ce qui reste à accomplir après une suspension.",
+      "program": "danger reprise trace duel reprise contact duel reprise danger reprise danger vie vie vie reprise danger reprise course vie trace duel bord mur duel duel reprise reprise course vie retour attente trace attente attente trace mur trace bord mur bord trace trace ouvrir reprise danger trace trace vie reprise danger trace vie reprise pas danger course trace danger reprise trace danger reprise course trace course trace course vie retour attente attente trace mur duel"
+    },
+    {
+      "goal": "Comparer la conservation des vies à la conservation d’un futur accessible.",
+      "program": "danger vie reprise course trace mur mur bord ouvrir reprise trace danger trace danger trace duel reprise danger reprise vie reprise pas pas trace pas pas vie fin"
+    }
+  ],
+  "rules": {
+    "mur": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        56,
+        63
+      ],
+      "signal": "Une direction vise une masse ou le bord sans corps à portée immédiate.",
+      "model": "La première cellule peut interdire la commande avant le déclenchement des autres activités.",
+      "aim": "Établir le témoin négatif de la ronde.",
+      "rival": "La tentative ferait passer le temps sur place.",
+      "test": "Comparer horloge, déplacement et réserve aux deux contrefactuels.",
+      "principle": "Ne créditer le passage du temps qu’après une conséquence observable.",
+      "transfer": "Tentative de livraison sur un quai fermé.",
+      "exception": "Un contact actif sur le premier emplacement change la question.",
+      "reading": "La lecture distingue obstacle initial et obstacle après départ."
+    },
+    "bord": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        27,
+        31
+      ],
+      "signal": "Le même fond se poursuit au-delà des premiers objets visibles.",
+      "model": "La limite des pièces dessine une enveloppe provisoire du terrain.",
+      "aim": "Distinguer un sol praticable du fond extérieur avec l’essai sur cette face.",
+      "rival": "Tout point de la couleur du sol serait accessible.",
+      "test": "Opposer la prédiction par couleur à celle par face et au retour du dernier essai sur celle-ci.",
+      "principle": "Mémoriser une frontière contestable plutôt qu’interdire définitivement un côté.",
+      "transfer": "Carte au fond uniforme dont certaines marges sont accessibles.",
+      "exception": "Une entrée irrégulière peut alterner passage et refus sur une même face.",
+      "reading": "Les masses et les étranglements suggèrent de relire la géométrie."
+    },
+    "trace": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        62,
+        68
+      ],
+      "signal": "Une empreinte distincte borde la position.",
+      "model": "La mémoire des départs peut condamner une entrée volontaire.",
+      "aim": "Vérifier si ce retour est encore autorisé et s’il coûte une ronde.",
+      "rival": "Le dessin est décoratif ou interdirait aussi tout mouvement subi.",
+      "test": "Lire séparément le trajet volontaire, les déplacements subis et les compteurs.",
+      "principle": "Conserver des droits de passage dépendant de la cause du déplacement.",
+      "transfer": "Piste gelée inaccessible à pied mais traversable par projection.",
+      "exception": "Un objet superposé peut masquer la marque.",
+      "reading": "Les empreintes suivent les départs volontaires."
+    },
+    "pas": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        131,
+        142
+      ],
+      "signal": "Une direction mène vers une cellule distincte sans corps interposé.",
+      "model": "Le déplacement peut offrir du temps utile et une bifurcation.",
+      "aim": "Relier corps, première ouverture et variation de l’horloge.",
+      "rival": "Atteindre le corps voisin serait le seul moyen de progresser.",
+      "test": "Comparer le gain temporel et les marques intermédiaires aux autres directions.",
+      "principle": "Isoler le progrès de la proximité de l’objet le plus saillant.",
+      "transfer": "Conserver un service actif pendant une échéance.",
+      "exception": "Des réactions automatiques peuvent neutraliser le gain.",
+      "reading": "La bifurcation ménage un trajet plus sûr."
+    },
+    "danger": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        70,
+        85
+      ],
+      "signal": "Une voie ouverte expose à des acteurs dont la portée reste incertaine.",
+      "model": "Le déplacement et les réactions constituent un seul intervalle d’exposition.",
+      "aim": "Tester si le coût observé avec une configuration proche autorise la traversée.",
+      "rival": "La seule case d’arrivée déterminerait la sécurité.",
+      "test": "Tracer la réserve minimale et les relocalisations forcées jusqu’à restitution du contrôle.",
+      "principle": "Séparer l’engagement initial des conséquences en cascade.",
+      "transfer": "Processus à plusieurs intervenants concurrents.",
+      "exception": "Un voisin de même aspect peut changer d’état ou de cible.",
+      "reading": "Les capacités peuvent s’enchaîner et modifier le corps contrôlé."
+    },
+    "vie": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        91,
+        97
+      ],
+      "signal": "Une échéance ou l’épuisement est proche.",
+      "model": "Le solde doit rester positif pendant toute la phase non interruptible.",
+      "aim": "Financer le prochain intervalle sans confondre une reprise avec une recharge.",
+      "rival": "Une barre pleine à la fin prouverait la sûreté de la manœuvre.",
+      "test": "Calculer le minimum avant une éventuelle recharge et rapprocher le dernier cran de la validation.",
+      "principle": "Contrôler les préfixes du bilan et le terme indépendamment.",
+      "transfer": "Débit d’un compte avant versement différé.",
+      "exception": "Le seuil est à réapprendre quand une dette temporaire est autorisée.",
+      "reading": "L’horizon doit être atteint avec une réserve vitale."
+    },
+    "fin": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        91,
+        97
+      ],
+      "signal": "Il reste une unité de temps et une voie candidate.",
+      "model": "Une dernière activité viable pourrait suffire indépendamment de la position finale.",
+      "aim": "Vérifier l’acceptation native et comparer aux commandes qui omettent ce progrès.",
+      "rival": "Il faudrait finir sur une destination particulière ou sans dommage.",
+      "test": "Exiger un changement de niveau effectif en plus du décompte.",
+      "principle": "Distinguer la condition de terminaison de la représentation du trajet.",
+      "transfer": "Fin d’une période de garde.",
+      "exception": "Un verrou secondaire maintiendrait l’échéance ouverte.",
+      "reading": "La réserve peut être réduite au moment de la clôture."
+    },
+    "course": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        56,
+        68
+      ],
+      "signal": "Une capacité acquise peut modifier la portée de la direction.",
+      "model": "Une commande peut quitter plusieurs emplacements avant la réaction.",
+      "aim": "Relever les marques et les déplacements successifs avec la même initiative.",
+      "rival": "Le déplacement entier serait une suite de tours choisis.",
+      "test": "Compter les poses volontaires, les ruptures d’initiative et les crans.",
+      "principle": "Séparer la longueur physique d’une action de son coût temporel.",
+      "transfer": "Convoyeur et arrêt automatique à un obstacle.",
+      "exception": "Un déport extérieur n’est pas une continuation choisie.",
+      "reading": "Un arrêt après la première entrée peut encore produire un effet."
+    },
+    "reprise": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        166,
+        181
+      ],
+      "signal": "La configuration offre une nouvelle occasion de départ après un risque.",
+      "model": "Un état public retrouvé pourrait permettre une continuation plus courte.",
+      "aim": "Comparer ce départ et les transitions déjà observées à l’ouverture.",
+      "rival": "Les échecs auraient nécessairement préparé le terrain.",
+      "test": "Mémoriser les effets contradictoires puis rejouer une route candidate sans les excursions.",
+      "principle": "Vérifier depuis la vraie origine ce qui subsiste d’une exploration.",
+      "transfer": "Essais de montage suivis d’un démontage complet.",
+      "exception": "Deux vues identiques peuvent cacher des temporisations différentes.",
+      "reading": "La reprise permet de varier la première branche."
+    },
+    "retour": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        166,
+        184
+      ],
+      "signal": "On veut tester une autre réponse après une tentative peu informative ou coûteuse.",
+      "model": "Une annulation peut rouvrir l’état associé à la dernière commande.",
+      "aim": "Annuler en conservant la connaissance du risque.",
+      "rival": "L’annulation équivaudrait systématiquement au redémarrage.",
+      "test": "Comparer à la signature antérieure et reprendre l’observation après la commande hôte.",
+      "principle": "Dissocier pile de restauration et mémoire explicative.",
+      "transfer": "Annulation d’une affectation incompatible.",
+      "exception": "Une annulation peut être partielle ou absente selon l’interface.",
+      "reading": "Le dossier motive la reprise et ne garantit pas la sémantique de la pile."
+    },
+    "contact": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        56,
+        63
+      ],
+      "signal": "Un autre corps est adjacent dans la direction choisie.",
+      "model": "Une activité orientée peut modifier le monde sans translation volontaire.",
+      "aim": "Déclencher une ronde sans emprunter de nouvelle cellule.",
+      "rival": "Un corps ferait exactement obstacle comme une paroi.",
+      "test": "Tester zéro déplacement choisi, le décompte et les réactions.",
+      "principle": "Identifier une action par ses conséquences sur plusieurs acteurs.",
+      "transfer": "Conversation, activation ou échange au seuil d’une porte.",
+      "exception": "Une marque prioritaire peut rendre l’interaction inaccessible.",
+      "reading": "La lecture distingue l’activité dirigée de la course."
+    },
+    "duel": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        70,
+        85
+      ],
+      "signal": "Un voisin est à portée alors que la marge est faible.",
+      "model": "L’action stationnaire peut consommer la dernière unité avant le terme.",
+      "aim": "Évaluer la menace de la réplique avant d’assimiler ce contact à une attente sûre.",
+      "rival": "L’absence de déplacement protégerait de toute perte.",
+      "test": "Comparer activité, épuisement et clôture sur le film en ordre temporel.",
+      "principle": "Appliquer le budget aux interactions stationnaires autant qu’aux mouvements.",
+      "transfer": "Soutenir une charge face à un processus adverse.",
+      "exception": "Le même contact peut aboutir différemment selon les autres acteurs.",
+      "reading": "La santé et le changement de capacité sont distincts."
+    },
+    "attente": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        207,
+        222
+      ],
+      "signal": "Une commande peut déclencher plusieurs activités adverses avant la suivante.",
+      "model": "Les activités sautées par le joueur restent productives pour l’horloge.",
+      "aim": "Actualiser le nombre de tours restant après la reprise d’initiative.",
+      "rival": "Le compteur avancerait toujours d’un seul cran par mouvement.",
+      "test": "Comparer l’intervalle mesuré au budget projeté et aux essais interrompus.",
+      "principle": "Projeter une durée variable entre décisions et comptabiliser chaque charge.",
+      "transfer": "Réseau de files à échéance, transports avec correspondances.",
+      "exception": "Une observation interrompue par une fin ne fixe pas la durée d’une séquence plus longue.",
+      "reading": "Le témoin de gel fournit une hypothèse sur le passage du temps."
+    },
+    "ouvrir": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        234,
+        243
+      ],
+      "signal": "Plusieurs tentatives n’ont apporté aucune progression utile.",
+      "model": "Une restauration globale peut rendre des sorties disponibles.",
+      "aim": "Réinitialiser et comparer aux possibilités du début de la manche.",
+      "rival": "La sécurité apparente garantirait encore une continuation locale.",
+      "test": "Vérifier l’empreinte d’ouverture et reprendre avec les connaissances de l’impasse.",
+      "principle": "Sortir d’une impasse sans effacer l’information négative.",
+      "transfer": "Reconfiguration d’un itinéraire qui a épuisé ses sorties.",
+      "exception": "Un retour déjà automatique rendrait la commande redondante.",
+      "reading": "Le dossier signale les répétitions sans apport et le reset utile."
+    }
+  }
+}

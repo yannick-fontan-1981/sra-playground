@@ -27,7 +27,9 @@ import {recipes} from './teaching-supplies.mjs';
 import {performers} from './teaching-reassignments.mjs';
 import {inscriptions} from './teaching-inscriptions.mjs';
 import {recallStudies} from './teaching-recall.mjs';
+import {endurance} from './teaching-endurance.mjs';
 const instruments={
+  endurance,
   recallStudies,
   inscriptions,
   performers,
