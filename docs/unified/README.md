@@ -11207,3 +11207,9 @@ Pour raisonner sur un seuil, les contrôles distinguent les quantités brutes, l
 Les rôles changent de place sur une même liaison, avec des droits, coûts, délais et géométries propres. Q04.019 calcule de quel côté le mouvement rencontre la paroi et où il revient. Q04.063 retrouve une origine commune même en inversant les places du vérificateur et du vérifié. Les deux différences de prévision restent visibles.
 
 [Procédures](../../src/gsa/factors/variations/reciprocity.mjs) et [mesures séparées](evidence/U281a-coding.json.gz). 100 variations sur 100 exécutées, 98 en accord avec la prévision initiale sur tous les réglages et 2 avec au moins un écart. Cumul de 404 sur 1 400. Ces mesures portent sur des expériences construites.
+
+### U282a · Inversion
+
+Des contrastes séparent l’acte inverse, la compensation physique, la restauration du monde et le redémarrage en gardant la connaissance acquise. Les vérifications portent sur la phase, les autres bénéficiaires, les réserves, la convention spatiale, la mémoire et les prix de reconstruction. Dans Q05.055, la branche engagée est sans issue. Il faut revenir au choix et changer la commande qui a produit l’erreur. Dans Q05.081, l’entrée reconstruite fonctionne aussi lorsque le gain reste inchangé.
+
+[Procédures](../../src/gsa/factors/variations/inversion.mjs) et [mesures séparées](evidence/U282a-coding.json.gz). 100 variations sur 100 exécutées, 93 en accord avec la prévision initiale sur tous les réglages et 7 avec au moins un écart. Cumul de 503 sur 1 400. Ces mesures portent sur des expériences construites.
