@@ -28,6 +28,7 @@ export function run(create,first,s){
     steps.push({command,stage,status:r.status,source:b.o.frame_hash,after,actor,centre:r.centre,
       ...(r.status.startsWith('attribution-')?{audit:r,offer}:{}),
       ...(r.status.startsWith('local-')?{local:r,offer}:{}),
+      ...(offer.principle?{decision:offer.principle,displaced:offer.displaced,comparison:r.principleReview}:{}),
       learned:r.learned,...(r.recall?.matches.length?{recall:r.recall}:{}),
       ...(transfer?{transfer,observed:r.transfer,accurate:equal(transfer.prediction,after)&&equal(transfer.h.dest,steps.at(-1).after)
         &&equal(transfer.prediction,start)}:{})});
