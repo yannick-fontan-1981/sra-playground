@@ -1,4 +1,6 @@
 import {forecastVisit,checkVisit} from './itinerary-feedback.mjs';
+import {Traversals} from './traversals.mjs';
+import {coveragePrice,priceSummary} from './visit-costs.mjs';
 // A candidate course is conditional. A simultaneous hypothesis can
 // borrow an observation without taking control of the gesture. Revoke
 // the unapplied suffix as soon as its local prediction fails.
@@ -29,10 +31,33 @@ export function effect(s,n,step){
   return true;
 }
 
+// A diverted gesture is not necessarily wasted. Accept it only when
+// the independent catalogue, control and acquired set agree on it.
+export function redirect(p,s,n,c,left,ref){
+  const model=p.product,state=p.expected;
+  const row=model.edges[state.path.at(-1)].filter(t=>matches(t.command,c));
+  if(row.length!==1)return;
+  const [step]=row;
+  const forecast=forecastVisit(s,state,step);
+  if(!forecast||!effect(s,n,step))return;
+  const response=checkVisit(n,state,forecast,step,true);
+  if(!response?.compatible)return;
+  const plan=coveragePrice(model,state.path,{remaining:left,limit:5000});
+  if(!plan)return;
+  const proof=priceSummary(plan);
+  if(plan.path?.length){
+    p.repaired={ref,from:step.to,price:proof};
+    p.steps=plan.path;p.demonstration=undefined;
+    p.from=step.to;p.previous=ref;p.confirmed++;
+  }
+  return proof;
+}
+
 export class Courses{
   constructor(options){
     this.options=options;
     this.experience=new Map();
+    if(options.traversalTests)this.traversals=new Traversals();
     this.cases=new Map();
     if(options.prescribedTests)this.prescribed=new Prescribed(options);
     if(options.glyphs||options.exemplar)this.symbols=new Symbols(options);
@@ -57,7 +82,7 @@ export class Courses{
   offer(s,menu,left,plans,counter){
     if(this.options.noPlan)return;
     if(!this.pool){
-      const batch=proposals(s,menu,left,this.options);
+      const batch=proposals(s,menu,left,this.options,this.traversals);
       if(this.options.balance)batch.push(...junctions(s,menu,left,this.options));
       this.pool=batch.map(p=>({...p,confirmed:0,source:s.observation}));
       if(this.options.relative!==false&&!this.options.noNetwork){
@@ -101,8 +126,12 @@ export class Courses{
       // only reinforce a fresh binding that satisfies this observation.
       const strength=Math.log2(1+p.support)+Math.log2(1+p.confirmed)+repetition+(p.proof.belief??0);
       const visit=p.steps.length>1?forecastVisit(s,p.expected,step):undefined;
+      const price=p.product&&p.expected&&coveragePrice(p.product,p.expected.path,
+        {remaining:left,suffix:p.steps,limit:1600});
+      if(price?.feasible===false)continue;
       const course={visit,relation:'itinerary',command,terms:t?[t]:[],route,
         utility:1+strength,course:p,receipt:{...p.proof,
+          ...price&&{price:priceSummary(price),afterInterruption:p.repaired},
           ...p.process&&{flow:p.process.route[0].effect,correction:p.process.correction,
             ...this.options.programTests&&{assembly:planEvidence(p.steps.map(v=>v.command),{
               initial:p.process.route[0].before,advance:(s,k)=>operate(p.process.cfg,s,k),
@@ -136,6 +165,13 @@ export class Courses{
       const p=offer.course,step=p.steps[0],selected=p===plan.course;
       if(p.owner&&p.owner===this.prescribed)continue;
       if(!matches(step.command,c)){
+        if(p.product&&p.expected?.table&&n&&!credit){
+          const fresh=redirect(p,s,n,c,this.residual,ref);
+          if(fresh){
+            readings.push({law:theory(p),selected:false,ref,residual:fresh});
+            if(fresh.feasible&&fresh.cost>0)keep.push(p);
+          }
+        }
         const shared=p.live?.share?.(c,n,credit,ref);
         if(shared)readings.push({law:theory(p),selected:false,ref,shared});
         // A failed probe on the wrong row leaves the competing
@@ -165,7 +201,9 @@ export class Courses{
       const flow=p.process&&observeProcess(p.process,n,credit,this.options.noFilmEvidence?undefined:film,measured);
       const confirmed=flow?.compatible===false?false:credit?(done||!!p.trial):(!done||!!p.trial)&&effect(s,n,step)&&visit?.compatible!==false;
       const networkCheck=checkNetwork(p.net,p.proof.network?.next,n,credit,confirmed,this.options.noFilmEvidence?undefined:film);
-      readings.push({law,selected,done,confirmed,ref,...visit&&{visit},...networkCheck&&{network:networkCheck},...flow&&{flow}});
+      const learned=credit&&done&&confirmed&&p.demonstration&&p.confirmed+1===p.demonstration.length&&
+        this.traversals.accept(p.product.domains,p.demonstration,ref);
+      readings.push({law,selected,done,confirmed,ref,...learned?.length&&{learned},...visit&&{visit},...networkCheck&&{network:networkCheck},...flow&&{flow}});
       if(!this.options.noCourseLearning&&(credit||!confirmed)){
         const h=this.experience.get(law)??{yes:0,no:0};
         if(credit&&confirmed)h.yes++;else h.no++;

@@ -80,8 +80,8 @@ export function describeField(s,g){
   return {edges,start,goal,sites:cells.map(t=>t.p),required:directed?[]:g.indices,box:g.box,step:g.step,
     support:directed?arrows:cells.length,law:directed?'directed':'coverage'};
 }
-export function route(model,left,derive=true){
-  const result=(derive&&(model.law==='directed'?
+export function route(model,left,derive=true,library){
+  const result=(derive&&library?.recall(model,left))||(derive&&(model.law==='directed'?
     descent(model,left):slices(model,left)))||tour({...model,limit:left,propagate:derive});
   if(!result?.path.length)return;
   const {edges,start,goal,required,box,step,support,law}=model;
@@ -90,13 +90,17 @@ export function route(model,left,derive=true){
     ...model.domains&&{domains:model.domains,samples:model.samples},expanded:result.expanded,cuts:result.cuts,
     backward:result.backward,forced:result.forced,eliminations:result.eliminations,construction:result.construction}};
 }
-export function proposals(s,menu,left,options={}){
+export function proposals(s,menu,left,options={},library){
   if(!menu.includes(6))return [];
   const out=[];
   const derive=options.relative!==false;
   const propose=m=>{
-    const p=route(m,left,derive);
+    const p=route(m,left,derive,library);
     if(!p)return;
+    if(library&&m.domains){
+      p.product={edges:m.edges,required:m.required,domains:m.domains};
+      p.demonstration=p.steps.map(t=>t.factor);
+    }
     if(derive)p.expected=expectations(s,m,p.steps.length);
     out.push(p);
   };

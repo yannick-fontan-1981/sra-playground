@@ -218,6 +218,7 @@ export function configuration(policy){
     reentryTests:checkpoint.reentryTests&&!cut.includes('readagain'),
     intervalTests:checkpoint.intervalTests&&!cut.includes('horizonrisk'),
     supportTests:checkpoint.supportTests&&!cut.includes('supportrecheck'),
+    traversalTests:checkpoint.traversalTests&&!cut.includes('crosslayer'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
