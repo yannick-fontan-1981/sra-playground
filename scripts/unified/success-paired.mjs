@@ -8,7 +8,8 @@ import {successes} from './success-contrasts.mjs';
 const views=['native','transpose','combined'];
 export const series={
   U211e:['factoredwindows','revisionhistory',['LS19','LS20','PORT','CAVA']],
-  U211g:['factoredcores','localcores',['DIM6']]
+  U211g:['factoredcores','localcores',['DIM6']],
+  U211i:['factoredhandover','transferstance',['SS07','SS10','SS11','SS18']]
 };
 function pack(dir,policies,cohort){
   const trials=[];
@@ -31,12 +32,18 @@ function pack(dir,policies,cohort){
 const events=a=>Object.fromEntries(Object.entries(Object.groupBy(a,t=>t.event)).map(([k,v])=>[k,v.length]));
 export function readings(a){
   const p=a.map(t=>t.modeling?.question),r=a.map(t=>t.modelReceipt);
+  const shifts=p.flatMap(t=>t?.inference?.handover??[]);
+  const tests=shifts.flatMap(t=>t.trials);
+  const features=r.flatMap(t=>t?.inference?.imagesTest??[]);
   const effects=r.flatMap((t,i)=>p[i]?.calculation?.facets?.locator?[t.accord?.facets?.effect]:[]);
   const targets=p.flatMap(t=>t?.calculation?.facets?.requirement??[]);
   const pairings=p.flatMap(t=>t?.spatial?.pairs??[]);
   const conditions=r.flatMap(t=>t?.accord?.facets?.conditions??[]);
   const views=r.map(t=>t?.inference?.profile).filter(Boolean);
   return {
+    ...tests.length&&{transfers:tests.length,need:tests.filter(t=>t.needed).length,
+      saved:sum(shifts,t=>t.shorter),interrupted:tests.filter(t=>t.free.status==='limit').length},
+    ...features.length&&{maps:features.length,separated:features.filter(t=>t.separated).length},
     ...effects.length&&{effects:effects.length,role:effects.filter(t=>t?.axis).length,
       precise:effects.filter(t=>t?.exact).length},
     ...targets.length&&{demands:targets.length,masked:targets.filter(t=>!t.visible).length,
