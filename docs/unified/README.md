@@ -11189,3 +11189,9 @@ La priorité est l’exécution des 1 400 idées, puis la sélection des 100 c
 - [U278a](evidence/U278a-coding.json.gz) contient 104 variations exécutées, dont les 100 d’abstraction, 1 d’inversion, 1 de conditionnalité et 2 de temporalité. 92 accords et 12 écarts. Exemple Q01.019, les lecteurs et les événements ont des identités distinctes. Un même lecteur avec deux sources indépendantes donne une information supplémentaire. 127 tests de cette suite ont réussi.
 
 Dernier [panel U276z](evidence/U276z-verdict.json) engagé avant la priorité aux variations. 61 jeux, 447 niveaux, 16 031 gestes, empreinte des scores inchangée. 131 examens et aucune inférence de nouvel historique retenue. Le profil U277a attend son évaluation. Le laboratoire des variations reste détaché des décisions natives.
+
+### U279a · Substitution
+
+Les essais remplacent successivement un acteur, un support, une ressource, une commande, un signal, un itinéraire, une preuve, une méthode, un destinataire et une réalisation. Une commande de glissement et un choix d’extrémités rejoignent la même destination, mais le contact intermédiaire peut les départager. L’identité d’une preuve est contrôlée par sa provenance.
+
+[Procédures](../../src/gsa/factors/variations/substitution.mjs) et [mesures séparées](evidence/U279a-coding.json.gz). 100 variations sur 100 exécutées, 97 en accord avec la prévision initiale sur tous les réglages et 3 avec au moins un écart. Cumul de 204 sur 1 400. Ces mesures portent sur des expériences construites.
