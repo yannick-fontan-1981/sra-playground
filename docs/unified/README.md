@@ -9924,3 +9924,18 @@ Le gain de rang de la combinaison sur les simulations ne suffit pas à justifier
 | Dont changement de direction quand l'ancienne est proposée | 1 102 | 27 | 29,0 % | 0,0 % | 30,3 % | 34,6 % | 14,8 % |
 
 La dernière ligne sélectionne les changements après coup pour diagnostiquer une erreur. La poursuite est donc fausse par construction. Le modèle reconnaît bien la persistance d'une action mais généralise mal ses exceptions. Étudier la structure des prochaines bifurcations et les changements observés à l'entrée avant de l'autoriser à infléchir le pilote. Reproduction avec `node scripts/unified/forecast-menus.mjs --run <travail> <cache-U211c> 0 1` puis `--pack <travail>` et `node scripts/unified/teach-motion-order.mjs --check`.
+
+### U223c · Sortir du chemin des démonstrations
+
+[Contrefactuels physiques](evidence/U223c-autonomous.json.gz) et [classements pour chaque réussite concernée](evidence/U223c-results.json.gz). Après le premier niveau, les parcours autonomes figés en U215c comportent des états absents des parcours enseignés dans 30 univers. Exclure en outre toutes les images des branches expérimentales de ces démonstrations, les gestes administratifs, les décisions sans effet et la fin du niveau. Effectuer les interventions uniquement après gel des trajectoires. 1 662 décisions sondées, 3 751 bifurcations natives, 30 798 gestes du contrôle physique dont 18 104 de rejeu. 3 643 annulations validées et 108 reconstructions. Les vérifications initiales des trajectoires de référence restent séparées de ce coût.
+
+2 400 paires exploitables dans 27 jeux. Votes appris en U223a et U223b, sans réajustement. Mesure à poids égal entre jeux, rang moyen favorable, ex æquo partagés.
+
+| Échantillon | Paires | Ailleurs | Dernier niveau | Majorité locale | Cohérence locale | Combinaison |
+|---|---:|---:|---:|---:|---:|---:|
+| Ensemble | 2 400 | 56,1 % | 62,7 % | 64,7 % | 61,8 % | 66,5 % |
+| Avant le dernier geste | 76 | 49,1 % | 74,6 % | 76,2 % | 74,1 % | 65,6 % |
+| Direction choisie | 1 995 | 48,0 % | 59,9 % | 61,4 % | 58,8 % | 60,5 % |
+| Clic choisi | 347 | 65,0 % | 67,6 % | 72,1 % | 66,1 % | 72,8 % |
+
+La combinaison bat la majorité locale sur 7 jeux, la dégrade sur 12 et fait égalité sur 8. Le sens de l'effet change si chaque comparaison pèse autant (55,1 % contre 58,6 %). Dans LS20, 486 comparaisons, 47,1 % contre 51,2 %. Ces observations testent la préférence sur des états distincts de jeux connus. Elles n'établissent aucune victoire supplémentaire par transfert. Vérification sur l'archive complète par `node scripts/unified/autonomous-effects.mjs --check`.
