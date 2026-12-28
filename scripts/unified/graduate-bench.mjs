@@ -80,7 +80,7 @@ export function validate(r,file){
   }
   return file;
 }
-export async function audit(r,source){
+export async function audit(r,source,ask=questions){
   inspect(r,source);
   const h=dispatcher(r.seed);
   const {call,costs,prefix,advance,restore}=bench(h,r);
@@ -92,7 +92,7 @@ export async function audit(r,source){
       assert.equal(signature(current),from);
       assert.equal(pixels(current),source.events[index].frame);
       const before=skim(current),forks=[];
-      const requested=questions(current,step,previous,index);
+      const requested=ask(current,step,previous,index);
       for(const {kind,command}of requested){
         const alt=await call(command),credit=alt.levelsCompleted>before.won;
         const result=skim(alt),frame=pixels(alt);
