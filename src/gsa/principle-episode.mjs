@@ -56,7 +56,12 @@ export class PrincipleEpisode extends ConditionalEpisode {
        this.extra+2>this.search.budget.experiments||!menu.some(c=>/^ACTION[1-4]$/.test(c)&&
        c!==t.h.command&&c!==inverse(t.h.command)&&menu.includes(inverse(c))))return offer;
     const patch=sample(b.rows,t.h.centre,t.h.d,offer.command);
-    const ticket=this.memory.lab.decide(b.o.frame_hash,describe(t,patch));
+    const {lab}=this.memory,facts=describe(t,patch);
+    const ticket=lab.inspect?lab.inspect(b.o.frame_hash,facts,{h:t.h,rows:b.rows,before:this.path.at(-1)?.before,
+      side:menu.find(c=>/^ACTION[1-4]$/.test(c)&&c!==t.h.command&&c!==inverse(t.h.command)&&menu.includes(inverse(c)))}):
+      lab.decide(b.o.frame_hash,facts);
+    if(ticket.strategy==='follow'&&menu.includes(t.h.command)&&menu.includes(inverse(t.h.command)))
+      return this.follow(b,t.h,ticket,offer);
     this.tracking={ticket,refs:[],attempts:[],expected:b.o.frame_hash};
     if(!ticket.experiment){
       offer.principle=ticket;
