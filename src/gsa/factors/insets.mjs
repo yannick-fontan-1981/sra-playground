@@ -3,6 +3,7 @@
 // No colour is designated as foreground, background or marker.
 import {externalScale} from './quantity.mjs';
 import {combine} from './inventory.mjs';
+import {sharedDomains} from './capacity-routes.mjs';
 import {implied} from './regularities.mjs';
 import {inspect} from './autonomy.mjs';
 import {frames} from './lattice.mjs';
@@ -172,10 +173,13 @@ export function mural(s,grid,story,options){
   const domain=options.noVocabulary?{colors:observed}:
     extendDomain(s,observed,sites.concat(grid.miniatures.map(x=>x.bbox)));
   const goals=new Map(story.goals.map(x=>[x.bbox.join(),x]));
-  const allowed=sites.map(box=>{
+  const view={locate:site=>sites.findIndex(b=>b.join()===site.join()),
+    conditions:story.goals.map(t=>({site:t.bbox,accept:t.value==null?null:[t.value],except:t.except}))};
+  const allowed=options.capacityLaws?sharedDomains(sites.map(()=>domain.colors),[view]):sites.map(box=>{
     const t=goals.get(box.join());
     return t?domain.colors.filter(k=>fits(t,k)):null;
   });
+  if(!allowed)return;
   const signals=cells.map((x,origin)=>{
     const {d}=x;
     const marks=d.a%2&&d.b%2&&!options.noMarkLink?offsets(d).filter(t=>t.token!==x.base):[];
@@ -209,7 +213,7 @@ function realization(picture,e,options,implicit=false){
   if(trial&&trial.index!==anticipated.index){
     const i=trial.index;
     anticipated.index=i;anticipated.scope=anticipated.masks[i];
-    anticipated.op=courses(signals)[i];
+    anticipated.op=courses(signals,options)[i];
   }
   const {index,scope}=anticipated;
   const forecast=study.predict(index);
@@ -223,6 +227,7 @@ function proposal(s,grid,e,options){
   const story=interpret(grid,options,rule);
   if(!story)return;
   const picture=mural(s,grid,story,options);
+  if(!picture)return;
   const job=realization(picture,e,options);
   if(!job)return;
   const {sites,values,domain,allowed,cells}=picture;
@@ -286,7 +291,7 @@ function inferred(s,menu,issue,e,options){
 export function offer(s,menu,options,e,plans,left){
   if(!menu.includes(6))return;
   if(options.scopeRevision)options={...options,horizon:left};
-  if(options.tally&&!options.noPlan&&!options.noCoupling)combine(e,s,plans,options);
+  if(options.tally&&!options.noPlan&&!options.noCoupling)combine(e,s,plans,options,left);
   function propose(item,importance){
     const {proof,t}=item;
     const command={d:6,p:midpoint(proof.sites[proof.index])};

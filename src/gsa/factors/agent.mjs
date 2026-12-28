@@ -298,6 +298,7 @@ export function configuration(policy){
     layerLaws:!!checkpoint.layerLaws&&!cut.includes('layerlaws'),
     licenseAccess:!!checkpoint.licenseAccess&&!cut.includes('licensed'),
     phaseLaws:!!checkpoint.phaseLaws&&!cut.includes('drifts'),
+    capacityLaws:!!checkpoint.capacityLaws&&!cut.includes('balances'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -451,6 +452,8 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.capacityLaws)
+      this.world.capacityStudy=this.stats.capacityStudy??={seen:0,retained:0,debits:0,offered:0,selected:0,consistent:0,rejected:0,credit:0};
     if(this.options.phaseLaws)
       this.world.phaseCounts=this.stats.phases??={tried:0,fitted:0,rejected:0,qualified:0,proposals:0,selected:0,confirmed:0,contradicted:0,credit:0};
     if(this.options.networkLaws)

@@ -1,6 +1,7 @@
 import {sameSequence as same,distinct} from './collections.mjs';
 import {prepare,assess,separate} from './temporary-links.mjs';
 import {obligations} from './scope-study.mjs';
+import {changeAmount} from './capacity-routes.mjs';
 // Each action is a column. Omit rows without a required final value.
 // The returned alternatives differ only in their unconstrained choices.
 export function togglePlan(masks,demands){
@@ -36,13 +37,26 @@ export function togglePlan(masks,demands){
 // order we reobserve after a single intervention.
 export const different=(a,b)=>a.flatMap((v,i)=>v!==b[i]?[i]:[]);
 const ascending=list=>distinct(list).sort((a,b)=>a-b);
-export function courses(signals){
+// Relaying and receiving need not have the same extent. A site
+// removed as a receiver can still carry a message to its successors.
+export function relayEffects(links,start,{cut=[],muted=[]}={}){
+  const blocked=new Set(cut),silent=new Set(muted);
+  if(!links[start]||blocked.has(start))return [];
+  return extend(start,links,i=>!blocked.has(i),i=>!silent.has(i));
+}
+export function courses(signals,options={}){
+  const links=options.capacityLaws&&!options.noSpread&&signals.length<=128?
+    signals.map(t=>t.linked):null;
   return signals.map(({linked,origin,sign})=>{
     const predictions={
       direct:origin==null?[]:[origin],
       union:ascending([origin,...linked].filter(x=>x!=null)),
       remote:ascending(linked),
     };
+    if(links&&origin!=null&&linked.length){
+      predictions.chain=relayEffects(links,origin);
+      predictions.relay=predictions.chain.filter(t=>t!==origin);
+    }
     return {sign,predictions};
   });
 }
@@ -53,7 +67,7 @@ export function learnScope(history,op,variable,values,after,ref){
   if(!after||values.length!==after.length||after.some(v=>v==null))return;
   const changed=different(values,after);
   const forms=history.forms.get(op.sign)??Object.keys(op.predictions);
-  const kept=forms.filter(form=>same(changed,op.predictions[form]));
+  const kept=forms.filter(form=>op.predictions[form]&&same(changed,op.predictions[form]));
   history.forms.set(op.sign,kept);
   history.specific.set(variable,changed);
   if(!changed.length)history.failed.add(variable);
@@ -73,9 +87,9 @@ function estimates(op,variable,h,options){
   if(local)return [local];
   const names=options.noSpread?undefined:h.forms.get(op.sign);
   const candidates=new Map();
-  for(const k of names??Object.keys(op.predictions)){
+  for(const k of names??Object.keys(op.predictions).filter(k=>k!=='chain'&&k!=='relay')){
     const a=op.predictions[k];
-    if(a.length)candidates.set(a.join(),a);
+    if(a?.length)candidates.set(a.join(),a);
   }
   return [...candidates.values()].sort((a,b)=>b.length-a.length);
 }
@@ -83,7 +97,7 @@ export function proposeInterventions(values,allowed,signals,history,options={}){
   const demand=obligations(values,allowed);
   if(!demand?.wrong.length)return;
   const {wrong}=demand;
-  const ops=courses(signals);
+  const ops=courses(signals,options);
   const guesses=ops.map((op,i)=>estimates(op,signals[i].variable,history,options));
   const masks=guesses.map(list=>list[0]??[]);
   const domain=distinct([...values,...allowed.flatMap(v=>v??[]),...history.successors.keys(),
@@ -269,10 +283,7 @@ export function assign(spec,state,history,options={}){
 // value beyond capacity may wrap or stop at capacity.
 export function increment(before,amount,capacity,law){
   if(law!=='cycle'&&law!=='clip')throw Error('Unknown successor');
-  return before.map((v,i)=>{
-    const n=v+amount[i];
-    return law==='cycle'?n%(capacity[i]+1):Math.min(capacity[i],n);
-  });
+  return before.map((v,i)=>changeAmount(v,amount[i],capacity[i],law));
 }
 // Use a binary elimination whenever possible. With other capacities,
 // retain only the shortest prefix for a given state and available suffix.

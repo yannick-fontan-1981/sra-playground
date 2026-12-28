@@ -254,7 +254,7 @@ export function reviseIntervention({points,values,allowed,signals,continuation},
     const answer=seeking?undefined:solutions[k];
     const path=answer?[i,...answer.path.toSpliced(answer.path.indexOf(i),1)]:[i];
     best={score,anticipated:{index:i,path,prediction,scope,masks,demand,domain,wrong:demand.wrong,
-      alternatives:worlds.map(t=>t.masks[i]),op:courses(signals)[i],basis:answer?.basis,
+      alternatives:worlds.map(t=>t.masks[i]),op:courses(signals,options)[i],basis:answer?.basis,
       revision:{forms,support,open:worlds[k].unseen[i],unavoidable:censored[i],hypotheses:worlds.length,alternatives:contrast.groups,
         completing:completing.length,purpose:seeking?'investigate':'restore',unknown:missing}}};
   }
