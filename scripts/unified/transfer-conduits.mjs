@@ -61,7 +61,7 @@ export function example(seed,shape){
 
 // A separate execution engine. Reachability is computed by closing a
 // relation, without trusting the planner's projected masks or price.
-function transition(task,q,op,mechanism){
+export function transition(task,q,op,mechanism){
   if(op.select!=null)return {values:q.values,active:op.select};
   const {spec:{neighbors,needs}}=task,{values,active}=q,j=op.variable;
   const set=values.map((_,i)=>i===j);
@@ -79,7 +79,7 @@ function transition(task,q,op,mechanism){
   const result=values.map((old,i)=>set[i]&&(mechanism!=='shared'||needs[i]===needs[j])?active:old);
   return {active,values:result};
 }
-function demonstrate(mechanism){
+export function demonstrate(mechanism){
   // Four possible effects, all separated by the same external trial.
   const donor={spec:{neighbors:[[1,2],[0],[0,3],[2]],needs:[8,8,4,8]}};
   const before={active:8,values:[6,6,6,6]};
@@ -106,7 +106,7 @@ export function runNetwork(task,law,rule,compose,speculative=false){
     allRestored:prep.every(t=>t.restored),interrupted:!!(conduits?.limited||conduits?.schedule.cut),
     shorter:conduits?.price<conduits?.prior};
 }
-const laws=['single','restricted','shared','unfiltered'];
+export const laws=['single','restricted','shared','unfiltered'];
 export function evaluateConduits(n=60,base=6793){
   const rows=[];
   for(const shape of ['mesh','serial','fan'])for(let i=0;i<n;i++){

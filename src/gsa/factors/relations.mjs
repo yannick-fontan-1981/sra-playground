@@ -182,7 +182,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   suggest(s,menu,options,e,plans);
   offer(s,menu,options,e,plans);
   if(options.completion)proposeValues(e,s,menu,options,plans);
-  assign(s,menu,options,e,plans);
+  assign(s,menu,options.transferTests?{...options,horizon:left}:options,e,plans);
   if(space)space.offer(e,s,menu,left,plans,options);
   const field=e.surface?.offer(e,s,menu,left,bodies,plans,options);
   e.accord?.offer(e,s,menu,left,bodies,plans,field);

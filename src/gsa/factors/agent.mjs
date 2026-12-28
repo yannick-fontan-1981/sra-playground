@@ -199,6 +199,7 @@ export function configuration(policy){
     inquiryTests:checkpoint.inquiryTests&&!cut.includes('inquiryproof'),
     returnTests:checkpoint.returnTests&&!cut.includes('returnproof'),
     relayTrials:checkpoint.relayTrials&&!cut.includes('conduitproof'),
+    transferTests:checkpoint.transferTests&&!cut.includes('scopepriors'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
