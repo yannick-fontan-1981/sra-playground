@@ -3,6 +3,7 @@
 // the quantity with the same pigment. A hypothesis has to satisfy both
 // the observed support and a shared system of effect equations.
 import {sorted,sameEncoding as equal} from './collections.mjs';
+import {ResourcePool} from './material-flow.mjs';
 import {EffectBasis} from './effect-basis.mjs';
 
 const unique=xs=>xs.length&&xs.every(Number.isSafeInteger)&&new Set(xs).size===xs.length;
@@ -34,7 +35,7 @@ export function solutions(labels,targets,observations,{limit=128,nodes=8192}={})
     }
   }
   const order=candidates.map((_,i)=>i).sort((a,b)=>candidates[a].size-candidates[b].size);
-  const answers=[],map=new Map(),taken=new Set();
+  const answers=[],map=new Map(),pool=new ResourcePool(targets);
   let truncated=false,examined=0,conflicted=0;
   function visit(j){
     if(++examined>nodes){truncated=true;return}
@@ -52,11 +53,10 @@ export function solutions(labels,targets,observations,{limit=128,nodes=8192}={})
       return;
     }
     const i=order[j];
-    for(const channel of candidates[i]){
-      if(taken.has(channel))continue;
-      map.set(labels[i],channel);taken.add(channel);
+    for(const channel of pool.reservable(candidates[i])){
+      map.set(labels[i],channel);
       visit(j+1);
-      taken.delete(channel);map.delete(labels[i]);
+      map.delete(labels[i]);
       if(truncated)return;
     }
   }

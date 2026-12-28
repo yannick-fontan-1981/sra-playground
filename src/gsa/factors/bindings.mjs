@@ -1,19 +1,13 @@
 // A query is a binding of observed labels to a finite list of places.
 // A label may persist, disappear, or be present with multiplicity. Do
 // not infer consumption solely from the first palette.
+import {allocations} from './material-flow.mjs';
 export function assignments(stock,n,reusable,limit=15000){
-  if(!stock.length||n<1||n>10)return [];
-  const out=[],word=[];
-  function extend(){
-    if(word.length===n){out.push(word.slice());return}
-    for(const x of stock){
-      if(!reusable&&word.includes(x))continue;
-      word.push(x);extend();word.pop();
-      if(out.length>limit)break;
-    }
-  }
-  extend();
-  return out.length<=limit?out:[];
+  const supply=new Set(stock);
+  if(!stock.length||!Number.isInteger(n)||n<1||n>10||!reusable&&supply.size<n)return [];
+  const report={};
+  const out=[...allocations(Array(n).fill(stock),supply,{limit,report,demand:reusable?()=>[]:undefined})];
+  return report.cut?[]:out;
 }
 
 // Injective correspondence. A witness consumed by an exact match

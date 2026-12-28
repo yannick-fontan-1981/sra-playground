@@ -9,6 +9,64 @@ export function multiset(tokens){
   return insert(new Map(),tokens);
 }
 
+// Backtracking on available material. A candidate may reserve several
+// units atomically, even several units of one resource. An empty demand
+// is reusable. Restore the whole reservation on every iterator exit,
+// including early acceptance, cancellation and an exception.
+const one=x=>[x];
+export class ResourcePool{
+  constructor(stock){
+    this.available=multiset(stock);
+    this.remaining=[...this.available.values()].reduce((s,n)=>s+n,0);
+  }
+  *reservable(domain,demand=one,equivalent){
+    const seen=equivalent&&new Set();
+    for(const option of domain){
+      const group=equivalent?.(option);
+      if(seen?.has(group))continue;
+      const required=demand(option);
+      if(!Array.isArray(required))throw TypeError('Expected a list of required units');
+      const tokens=demand===one?required:required.slice();
+      if(tokens.length===1){
+        if(!this.available.get(tokens[0]))continue;
+      }else if(tokens.length&&!covers(this.available,multiset(tokens)))continue;
+      seen?.add(group);
+      insert(this.available,tokens,-1);this.remaining-=tokens.length;
+      try{yield option}finally{
+        insert(this.available,tokens);this.remaining+=tokens.length;
+      }
+    }
+  }
+}
+
+// Lazy ordered product for exact enumeration. For signed constraints,
+// lower bounds and propagation over future domains use balance.solve.
+// Independent caps on work and returned tuples distinguish a truncated
+// search from an exhausted one. The empty tuple counts as a candidate.
+export function* allocations(domains,stock,{demand=one,equivalent,limit=Infinity,
+    nodes=Infinity,report={}}={}){
+  const pool=new ResourcePool(stock),row=[];
+  Object.assign(report,{examined:0,emitted:0,cut:false});
+  function* visit(i){
+    if(report.examined>=nodes){report.cut=true;return}
+    report.examined++;
+    if(i===domains.length){
+      if(report.emitted>=limit){report.cut=true;return}
+      report.emitted++;
+      yield row.slice();return;
+    }
+    for(const choice of pool.reservable(domains[i],demand,equivalent)){
+      row.push(choice);
+      yield* visit(i+1);
+      row.pop();
+      if(report.cut)return;
+    }
+  }
+  let exhausted=false;
+  try{yield* visit(0);exhausted=true}
+  finally{if(!exhausted)report.cut=true}
+}
+
 // Preimage of an upward closed target under a consumptive rule.
 // Required = inputs + max(0,required - outputs). Adding the inputs
 // last prevents a rule from satisfying its own precondition.

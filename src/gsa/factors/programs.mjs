@@ -2,6 +2,7 @@
 // of one program is cheap even if its individual displacements are not.
 // Keep shortcuts through another editable state as separate subproblems.
 import {initialState,issue,responses,stamp,tick,copy,success} from './instructions.mjs';
+import {allocations} from './material-flow.mjs';
 import {backwardSupports} from './backward-supports.mjs';
 
 export function editWord(old,target){
@@ -14,8 +15,7 @@ export function editWord(old,target){
   return edits;
 }
 export function* permutations(list){
-  if(!list.length){yield [];return}
-  for(const i of list)for(const rest of permutations(list.filter(t=>t!==i)))yield [i,...rest];
+  yield* allocations(Array(list.length).fill(list),list,{equivalent:x=>x});
 }
 export function stable(field,stages,limit=120){
   let s=initialState(field),orders=0;

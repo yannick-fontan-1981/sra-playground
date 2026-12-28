@@ -1,6 +1,7 @@
 // Lower bounds come from a relaxed problem: one unit, an operator
 // everywhere, no capacity or contention. Forward planning restores
 // simultaneity, occupancy and the actual number of mobile operators.
+import {allocations} from './material-flow.mjs';
 import {total,distinct} from './collections.mjs';
 import {costGoal,alternatives} from './search.mjs';
 import {actions,order,target,transition,argument,destination} from './setting-pairs.mjs';
@@ -38,26 +39,9 @@ export function estimateEdits(control,op){
   return changes;
 }
 function* parallel(model,state,opportunities,limit){
-  const {places}=state;
-  const used=new Set(),chosen=[];
-  let tested=0;
-  function* assign(i){
-    if(tested>=limit)return;
-    if(i===places.length){
-      tested++;
-      if(chosen.some(t=>t)||state.blocked.length)yield chosen.slice();
-      return;
-    }
-    for(const r of opportunities[i]){
-      if(r?.kind==='use'&&used.has(r.at))continue;
-      if(r?.kind==='use')used.add(r.at);
-      chosen.push(r);
-      yield* assign(i+1);
-      chosen.pop();
-      if(r?.kind==='use')used.delete(r.at);
-    }
-  }
-  yield* assign(0);
+  const demand=r=>r?.kind==='use'?[r.at]:[];
+  for(const commands of allocations(opportunities,model.sites,{demand,limit}))
+    if(commands.some(Boolean)||state.blocked.length)yield commands;
 }
 
 export function program(model,initial,controls,{delay=0,blocked=[],rounds,limit=120,myopic=false,serial=false}={}){
