@@ -28,6 +28,8 @@ import {enduranceEvidence} from './success-endurance.mjs';
 import {paths as witnessCases,gaps as timeCases} from './transfer-endurance.mjs';
 import {recoveryEvidence} from './success-restores.mjs';
 import {alternateSupports} from './transfer-restores.mjs';
+import {connectorEvidence} from './success-connectors.mjs';
+import {auditReuse,auditPrice} from './transfer-connectors.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -374,6 +376,16 @@ export function revisions(){
   assert(lab.length===4&&lab.every(t=>t.valid>0&&t.obstructed>t.rerouted&&t.rerouted>0));
   record('SKBN',2,'principle',['arrangements','companion','future-use','search'],
     'Réexaminer les rôles successifs des emplacements, le budget et chaque condition de la suite au retour. Les 103 annulations puis reprises et les cinq réinitialisations reproduisent la suite. Les 109 omissions échouent à suite fixe. Deux des trois retours autonomes permettent une réutilisation anticipée. Quatre relations de déplacement sont éprouvées sur des configurations distinctes.',{...p,lab});
+  }
+  {
+  const p=connectorEvidence(),reuse=auditReuse(),prices=auditPrice();
+  assert(p.pairs.length===6&&p.pairs.every((t,i)=>t.won===6&&(i%2?t.uses===85&&t.reuse.length===4:!t.uses)));
+  assert(reuse.permuted&&reuse.rejected&&prices.unreachable&&prices.extra);
+  record('COMB',2,'principle',['courses','continuations','traversals','visits'],
+    'Une traversée dont chaque étape est acceptée est décomposée en blocs complets. Le moteur réaffecte les facteurs par cardinalité puis vérifie la chaîne depuis la nouvelle entrée. Sur quatre niveaux les blocs appris participent à la construction, dont un remappage sur les axes 1, 2 et 4.',{...p,reuse});
+  assert(p.tests===94&&p.extra===77&&p.prices.length>1);
+  record('COMB',3,'model',['courses','visit-costs','search','itinerary-feedback'],
+    'Une couverture acquise persiste après changement de commande. Un témoin sans doublon certifie la borne. Après déviation, une recherche sur position et obligations restantes calcule les raccordements. Les 94 reprises sont vérifiées jusqu’au crédit et contre un budget réduit d’une unité, dont 53 nécessitent des revisites.',{...p,prices});
   }
   return updates;
 }

@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "code": "COMB",
+  "path": "c3981a282be5a4373a1bf32bd27848dec9497159a4c2dcc2995af821ccd995c4",
+  "instrument": "connectors",
+  "world": "Une famille de contrôles définit plusieurs coordonnées. Chaque combinaison peut avoir un représentant visible qui mémorise la visite même lorsque le foyer change.",
+  "principle": "Recomposer des parcours de sous-produits après relecture des axes. Après déviation, payer les raccordements nécessaires entre obligations restantes.",
+  "limits": "La cardinalité seule ne garantit ni autonomie des facteurs ni couverture persistante. Un changement de couleur isolé ne confirme pas une visite.",
+  "next": "Réintroduire des facteurs permutés, des changements couplés et des graphes requérant des passages sur des points déjà acquis.",
+  "levels": [
+    {
+      "goal": "Interpréter les commandes comme facteurs indépendants et le catalogue comme mémoire de visite.",
+      "program": "lire croiser fermer"
+    },
+    {
+      "goal": "Retrouver une face connue puis la réutiliser depuis un autre point d’entrée.",
+      "program": "face croiser achever tranche face croiser fermer"
+    },
+    {
+      "goal": "Vérifier une légende de plus grande période et parcourir trois faces.",
+      "program": "face croiser achever tranche face croiser achever troisième face croiser fermer"
+    },
+    {
+      "goal": "Recomposer un cube binaire sur deux couches et contrôler le quatrième facteur.",
+      "program": "face croiser achever tranche face croiser achever étage face croiser achever tranche face croiser fermer"
+    },
+    {
+      "goal": "Balayer trois couches de huit possibilités en conservant les occupations antérieures et le budget.",
+      "program": "face croiser achever tranche face croiser achever étage face croiser achever tranche face croiser achever troisième face croiser achever tranche face croiser fermer"
+    },
+    {
+      "goal": "Discriminer les trois cycles à trois positions et comparer les possibilités restantes au cours d’un balayage irrégulier.",
+      "program": "ligne tour ligne écart boucle tour plan bis ligne boucle boucle marge marge retour bis marge marge boucle boucle marge marge marge marge boucle retour fermer"
+    }
+  ],
+  "rules": {
+    "lire": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        33,
+        45
+      ],
+      "signal": "Des cadres et leurs miniatures présentent des couleurs homologues.",
+      "model": "Un cadre pourrait changer une coordonnée du catalogue.",
+      "aim": "Modifier une seule valeur et retrouver le tuple actif.",
+      "rival": "Les cartes seraient un simple décor ou des commandes elles-mêmes.",
+      "test": "Prédire les configurations admissibles, l’état des autres commandes et la désignation de la carte.",
+      "principle": "Vérifier une correspondance d’attributs à deux échelles.",
+      "transfer": "Légende de configurations d’une machine.",
+      "exception": "La position spatiale ne détermine pas seule le rôle de la carte.",
+      "reading": "La source propose un lien entre domaines locaux et inventaire des combinaisons."
+    },
+    "croiser": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        158,
+        172
+      ],
+      "signal": "Une première valeur a changé et une marque de visite persiste.",
+      "model": "Modifier un autre facteur peut déplacer l’accent sans annuler la première acquisition.",
+      "aim": "Distinguer l’objectif de couverture d’un objectif de mise sous tension.",
+      "rival": "Tous les états activés simultanément suffiraient.",
+      "test": "Contrôler la valeur du vecteur, la persistance des marques et l’absence de crédit prématuré.",
+      "principle": "Dissocier l’état courant de l’ensemble acquis.",
+      "transfer": "Enregistrement de combinaisons d’un tableau de contrôle.",
+      "exception": "Une seule marque active ne spécifie pas ce qui doit persister.",
+      "reading": "La configuration toute allumée ne termine pas la première tâche."
+    },
+    "achever": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        176,
+        190
+      ],
+      "signal": "Le sous-ensemble local n’a plus qu’une lacune.",
+      "model": "Reprendre une valeur d’un seul composant peut produire un tuple neuf.",
+      "aim": "Achever la face sans réinitialiser les coordonnées extérieures.",
+      "rival": "Tout retour à une valeur connue serait un doublon.",
+      "test": "Contrôler nouveauté globale et maintien des autres acquis.",
+      "principle": "Mesurer l’identité au niveau de la combinaison pertinente.",
+      "transfer": "Maillage d’essais sur plusieurs variables.",
+      "exception": "Les effets couplés peuvent invalider ce découpage.",
+      "reading": "Une face comprend aussi son état d’entrée."
+    },
+    "face": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        176,
+        190
+      ],
+      "signal": "Deux axes ont chacun deux possibilités sous un contexte fixé.",
+      "model": "Une traversée apprise pourrait s’appliquer après translation des valeurs de départ.",
+      "aim": "Entrer dans une nouvelle face ou reprendre le bloc sur les deux facteurs homologues.",
+      "rival": "La première instruction d’une tranche devrait repartir du zéro initial.",
+      "test": "Revérifier l’image de l’entrée et la transition sur le facteur correspondant.",
+      "principle": "Identifier un sous-problème par sa structure et réinstancier ses rôles.",
+      "transfer": "Balayage de combinaisons modifié par une nouvelle catégorie.",
+      "exception": "Une légende de cardinalité différente oblige à réexaminer le programme.",
+      "reading": "Le dossier propose la réutilisation d’un bloc binaire."
+    },
+    "tranche": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        176,
+        190
+      ],
+      "signal": "Les états correspondant au contexte actif semblent épuisés.",
+      "model": "Un facteur resté fixe peut ouvrir une autre copie des mêmes possibilités.",
+      "aim": "Changer l’axe extérieur en conservant le point de sortie des autres.",
+      "rival": "Il faudrait refaire à rebours toute la première suite.",
+      "test": "Vérifier l’unique changement et la persistance de la première acquisition.",
+      "principle": "Composer les tâches par compatibilité de sortie et d’entrée.",
+      "transfer": "Itération d’une suite de tests sur différents lots.",
+      "exception": "Un contexte qui remet à zéro le registre interdit cette composition.",
+      "reading": "Un seul changement peut relier deux faces."
+    },
+    "troisième": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        194,
+        204
+      ],
+      "signal": "Une légende contient plus de deux valeurs et son facteur a déjà été modifié.",
+      "model": "La prochaine pression peut donner une valeur supplémentaire.",
+      "aim": "Tester si la période binaire précédente doit être révisée.",
+      "rival": "Le contrôle retournerait déjà à l’état initial.",
+      "test": "Comparer tuple et carte obtenus aux lectures de la légende, puis réévaluer le budget.",
+      "principle": "Transférer une fonction séparément de sa période.",
+      "transfer": "Sélecteur multivalué après apprentissage d’un interrupteur.",
+      "exception": "Observer un troisième état ne fixe pas seul le retour de fin de cycle.",
+      "reading": "Le document signale que la deuxième pression peut ouvrir une nouvelle tranche."
+    },
+    "étage": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        216,
+        224
+      ],
+      "signal": "Trois axes peuvent constituer un programme tandis qu’un quatrième sert de sélecteur.",
+      "model": "La transformation d’une coordonnée extérieure peut permettre une réutilisation de plusieurs blocs imbriqués.",
+      "aim": "Changer de couche sans supprimer les anciennes acquisitions.",
+      "rival": "Le nouveau contrôle réordonnerait ou effacerait les valeurs intérieures.",
+      "test": "Contrôler toutes les anciennes cartes, le tuple suivant et la marge de poursuite.",
+      "principle": "Conserver la hiérarchie des blocs réutilisables et les vérifier après réaffectation.",
+      "transfer": "Essais par lots d’un ensemble de réglages.",
+      "exception": "La solidité du petit bloc ne prouve pas celle de son assemblage.",
+      "reading": "Les étages supérieurs suivent le même raisonnement de composition."
+    },
+    "ligne": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        262,
+        274
+      ],
+      "signal": "Chaque commande est maintenant associée à un domaine plus large.",
+      "model": "Un facteur peut prendre plusieurs nouvelles valeurs consécutives.",
+      "aim": "Vérifier le premier changement sur une nouvelle rangée.",
+      "rival": "Le dernier bloc binaire s’appliquerait directement.",
+      "test": "Exiger une nouvelle carte et conserver l’unité de coût par pression.",
+      "principle": "Réapprendre la longueur du balayage quand le domaine varie.",
+      "transfer": "Énumération des positions d’une vanne.",
+      "exception": "Des transitions asymétriques peuvent rompre la régularité.",
+      "reading": "La source prévoit trois facteurs ternaires."
+    },
+    "tour": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        262,
+        277
+      ],
+      "signal": "Le facteur actif ne semble pas avoir épuisé ses possibilités.",
+      "model": "Deux pressions consécutives peuvent donner deux configurations inédites.",
+      "aim": "Parcourir la valeur suivante du même axe.",
+      "rival": "Une pression répétée annulerait la précédente.",
+      "test": "Vérifier nouvelle valeur, carte et solde.",
+      "principle": "Réemployer un axe tant que la combinaison résultante est informative.",
+      "transfer": "Cadran dont le pas n’est pas une involution.",
+      "exception": "Un cycle local ne restitue pas les ressources consommées.",
+      "reading": "Une ligne ternaire exige deux changements après son entrée."
+    },
+    "écart": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        117,
+        129
+      ],
+      "signal": "La trajectoire d’essai diverge de la traversée régulière proposée.",
+      "model": "Une déviation peut rester productive si la suite couvre les configurations restantes.",
+      "aim": "Examiner l’effet du second mouvement sur le même axe avant de réemployer le plan.",
+      "rival": "Un changement de programme imposerait un redémarrage.",
+      "test": "Comparer nouveauté, pression observée, budget et maintien des acquis.",
+      "principle": "Réviser le plan en conservant les effets compatibles.",
+      "transfer": "Interruption d’un inventaire par un autre opérateur.",
+      "exception": "Une acquisition nouvelle peut conduire dans un résiduel coûteux.",
+      "reading": "Le dossier demande un recalcul après exploration."
+    },
+    "boucle": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        117,
+        129
+      ],
+      "signal": "Le facteur revient à sa valeur d’ouverture dans un contexte différent.",
+      "model": "Le nouveau tuple peut être distinct malgré le retour local.",
+      "aim": "Tester la clôture du cycle sans effacer les autres cartes.",
+      "rival": "Le registre reviendrait à l’état de départ.",
+      "test": "Comparer l’ensemble acquis au nouvel état joint et mesurer le coût.",
+      "principle": "Comparer valeurs, histoire et réserve séparément.",
+      "transfer": "Système cyclique avec mémoire de présence.",
+      "exception": "Un contexte identique sur tous les facteurs pourrait ne rien apporter.",
+      "reading": "Des revisites utiles sont possibles."
+    },
+    "plan": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        262,
+        280
+      ],
+      "signal": "La troisième composante est restée fixe pendant les premiers essais.",
+      "model": "Une modification de ce facteur peut mener hors du sous-ensemble courant.",
+      "aim": "Ouvrir un plan de travail malgré des lacunes dans le précédent.",
+      "rival": "Il faudrait nécessairement terminer une tranche avant de la quitter.",
+      "test": "Comparer les nouvelles occupations aux configurations encore absentes.",
+      "principle": "Traiter les frontières de sous-problèmes comme des hypothèses de méthode.",
+      "transfer": "Parcours d’un ensemble de réglages à plusieurs échelles.",
+      "exception": "Une transition irréversible changerait les conditions de sortie.",
+      "reading": "La source propose une décomposition régulière à comparer à l’autre trajet."
+    },
+    "bis": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        262,
+        278
+      ],
+      "signal": "Le même commutateur extérieur est proposé deux fois de suite.",
+      "model": "Une troisième position du sélecteur pourrait être accessible avant le retour.",
+      "aim": "Départager une commutation binaire d’un cycle étendu.",
+      "rival": "La deuxième pression annulerait le changement de groupe.",
+      "test": "Mesurer période apparente et nouveauté de la carte.",
+      "principle": "Séparer fréquence de changement et cardinalité du rôle.",
+      "transfer": "Commande d’un chariot entre plusieurs stations.",
+      "exception": "Les deux autres axes restent à vérifier après la commande.",
+      "reading": "Le nouveau dispositif comporte plusieurs cycles de même étendue."
+    },
+    "marge": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        131,
+        150
+      ],
+      "signal": "Plusieurs configurations sont encore absentes alors que le compteur diminue.",
+      "model": "Le nombre de lacunes borne inférieurement la consommation future.",
+      "aim": "Préserver le budget nécessaire aux liaisons entre les états manquants.",
+      "rival": "Toute suite de nouveaux états serait réalisable sans surcharge.",
+      "test": "Tester le solde, la persistance des acquis et chaque voisin proposé au point de départ.",
+      "principle": "Calculer une borne puis rechercher le coût des raccordements.",
+      "transfer": "Inspection de postes reliés par des voies à sens unique.",
+      "exception": "Une seule action validant plusieurs obligations changerait la borne.",
+      "reading": "La marge diminue avec les passages déjà acquis."
+    },
+    "retour": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        117,
+        129
+      ],
+      "signal": "Une coordonnée extérieure est sur le point de retrouver une position antérieure.",
+      "model": "Les lacunes d’une tranche précédente peuvent être comblées depuis une autre ligne.",
+      "aim": "Éprouver une rentrée sans recommencer la couche entière.",
+      "rival": "Une rentrée serait toujours improductive.",
+      "test": "Contrôler la carte atteinte, sa nouveauté et la préservation des autres.",
+      "principle": "Mesurer la valeur du raccordement par ce qu’il rend accessible.",
+      "transfer": "Passage entre deux inventaires partiellement complétés.",
+      "exception": "Un raccordement peut coûter un pas pour un gain immédiat nul.",
+      "reading": "Le résiduel commande le prochain geste."
+    },
+    "fermer": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        131,
+        150
+      ],
+      "signal": "Une seule obligation de visite manque et le prochain état semble la satisfaire.",
+      "model": "Le progrès porte sur l’ensemble des tuples, ouverture comprise.",
+      "aim": "Éprouver la dernière visite indépendamment de la valeur finale des facteurs.",
+      "rival": "Une position finale imposée ou une pression de validation serait nécessaire.",
+      "test": "Comparer le crédit natif aux autres commandes depuis le même état.",
+      "principle": "Confirmer une condition terminale par sa réalisation observée.",
+      "transfer": "Clôture d’un catalogue de vérifications.",
+      "exception": "Le tableau final est remplacé par la scène suivante.",
+      "reading": "La borne minimale inclut la combinaison de départ."
+    }
+  }
+}

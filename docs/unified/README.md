@@ -9287,3 +9287,14 @@ Reproduction avec `success-endurance.mjs --capture`, puis `--replay`, le registr
 - Élargissement synthétique en poussée, traction et transport latéral dans les deux sens, 828 configurations dont 638 avec un trajet trouvé. Les 629 fermetures d’un accès intermédiaire font toutes refuser l’ancien trajet malgré acteurs et cibles inchangés. Dans 131 cas un autre trajet passe à budget constant. Ces nombres concernent les modèles testés, pas des jeux découverts.
 
 Rejeu via `success-restores.mjs --replay`. Contrôles dans `future-use.test.mjs`, `teaching-restores.test.mjs`, le registre et les ablations U212r. Suite sur les parcours dont le but dépend de l'historique.
+
+### U212s · Traversées acquises et coût des raccordements
+
+**59/60 parcours, 394/400 niveaux, 10 787/10 888 décisions (99,07 %).** Commun **376/414 (90,82 %)** dont 204 modèles et 172 principes. Dernier panel aveugle U212o.
+
+- COMB, 85 décisions, 255 variantes du registre et 395 prédictions compatibles. Vérification supplémentaire des 290 choix possibles de commande locale, geste retenu compris. Les valeurs initiales et l’ensemble des acquisitions sont traités séparément. Une réponse compatible avec plusieurs ordres de couleur ne détermine pas la direction du cycle.
+- Le constructeur de tranches existait déjà. Le moteur conserve désormais les sous-produits démontrés jusqu'à la clôture dans le même épisode de jeu, sans adresse ni couleur. Il peut réaffecter leurs axes selon les nouveaux domaines, puis vérifie chaque transition. Sur 60b775524 les trois paires avec et sans mémoire terminent les six niveaux en 85 gestes. Quatre reprises d’un sous-produit par vue, dont une sur les axes 1, 2 et 4. Dix-neuf observations diffèrent par vue, sans gain de score.
+- Après un changement de commande, les témoins du catalogue sont relus avant de rechercher le coût minimal sur la position et les obligations restantes. La recherche bornée peut s’abstenir. Sur les six niveaux, les 94 détours admissibles du banc (au plus huit lacunes, compteur identifié, alternative non terminale) se ferment en rejeu natif, soit 4 254 entrées avec les préfixes. Quarante et un n’exigent aucune revisite, 29 en exigent une et 24 en exigent deux. Le modèle refuse toutes les bornes réduites d’un geste. Cela ne signifie pas que les commandes alternatives ont été choisies spontanément.
+- Comparaison aux distances tous couples et à l’énumération des ordres sur les 4 096 graphes orientés simples à quatre sommets. Les 98 304 cas concordent dont 36 897 impossibilités. Pour le réemploi, 192 variations des axes, origines et orientations des cycles, dont 112 avec remappage, ainsi que douze contradictions rejetées. Les contrôles portent sur des mécanismes et des scénarios synthétiques.
+
+Reproduction via `success-connectors.mjs --replay`, `teaching-connectors.test.mjs` et `traversals.test.mjs`. Suite sur la comparaison d’un même lieu désigné par plusieurs commandes et le coût à rebours.
