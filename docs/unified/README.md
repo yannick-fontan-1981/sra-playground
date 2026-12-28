@@ -2,6 +2,75 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
+<!-- codex-questions -->
+<a id="questions-codex"></a>
+## Suivi ouvert de l’élargissement côté Codex
+
+**Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
+
+**Registre U269c** · [Détail des réponses, croisements et fonctions exercées](evidence/U269c-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 83 d’entre eux, dont 76 historiques, les deux tests ont exercé leur fonction annoncée.
+
+| Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Abstraction | 207 | 104 | 0 | 0 | — | 1 / 0 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 8 / 8 / 4 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 26 / 11 / 10 | 2 / 0 |
+| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 9 / 3 / 1 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 1 / 1 / 1 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 15 / 35 / 10 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 28 / 4 / 3 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 29 / 57 / 22 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 25 / 25 / 15 | 4 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 13 / 1 / 1 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 1 / 3 / 1 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 4 / 0 / 0 | 0 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 5 / 8 / 4 | 1 / 0 |
+| Récursivité | 207 | 104 | 0 | 0 | — | 0 / 10 / 0 | 0 / 1 |
+
+Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
+
+M et P indiquent respectivement modèle et principe. Les axes sont attribués à la lecture du test. Une trace V8 confirme l’appel de la fonction. Un essai peut concerner deux questions. Un tiret indique une réfutation non chiffrée. Une réponse égale ne prouve aucune invariance générale.
+
+<details><summary>Hypothèses mises en défaut et expériences croisées</summary>
+
+- **Substitution** — « Tout remplacement préserve la sortie. » 1479 contre-exemples sur 2044 essais interprétables. Un même couple peut en produire plusieurs.
+- **Réciprocité** — « Toute permutation de deux rôles préserve le résultat. » 268 contre-exemples sur 601 essais interprétables. Un même couple peut en produire plusieurs.
+- **Inversion** — « Chaque effet admet une cause unique dans le domaine. » 217 contre-exemples sur 414 essais interprétables. Un même couple peut en produire plusieurs.
+- **Composition** — « Une entrée alternative laisse la sortie du consommateur inchangée. » 52 contre-exemples sur 81 essais interprétables. Un même couple peut en produire plusieurs.
+- **Temporalité** — « Renverser la séquence ne change rien. » 68 contre-exemples sur 92 essais interprétables. Un même couple peut en produire plusieurs.
+- **Contrôlabilité** — « À loi fixe le porteur ne peut jamais influer sur l’effet. » 180 contre-exemples sur 414 essais interprétables. Un même couple peut en produire plusieurs.
+
+Les 6 expériences construites dans [le banc de croisements](../../scripts/unified/codex-crosses.mjs) vérifient aussi un cas qui invalide la solution. Le score est binaire. Pour M0R0, déjà admis et étudié ouvertement, le score est le nombre de niveaux franchis. Les colonnes suivent l’ordre socle, A, B, A et B.
+
+| Expérience | A | B | Résultats | Interaction | Contre-épreuve |
+|---|---|---|---|---:|---|
+| W016, W018 | seuil au lieu de tous les crédits | sortie conditionnée par la provenance | 0 / 0 / 0 / 1 | 1 | arrivée par un autre côté → 0 / 0 / 0 / 0 |
+| W026 | réponse disponible immédiatement | réponses observables séparément | 0 / 0 / 0 / 1 | 1 | l’adversaire a une victoire immédiate → 0 / 0 / 0 / 0 |
+| W030, W031 | réutilisation d’une charge partielle | coproduits disponibles ensemble | 0 / 0 / 0 / 1 | 1 | une unité de coût manque → 0 / 0 / 0 / 0 |
+| W032, W038 | pas oblique appris | effet au passage | 0 / 0 / 0 / 1 | 1 | attribut hors du trajet → 0 / 0 / 0 / 0 |
+| W132 | panoramique spatial | changement de repère temporel | 0 / 0 / 0 / 1 | 1 | contenu discordant sous le bon repère → 0 / 0 / 0 / 0 |
+| W200 | participation facultative | prix par lot | 0 / 0 / 0 / 1 | 1 | quantité supérieure à un lot → 0 / 0 / 0 / 0 |
+| [M0R0](evidence/U257c-comparison.json) | réaffectation du groupe | révision de sa réponse | 2 / 3 / 2 / 6 | 3 | étude ouverte |
+
+</details>
+
+**Évaluation native masquée.** Les pertes sont mesurées face à la référence historique de l’examinateur. Les résultats agrégés ne permettent pas d’attribuer un gain ou une perte à une question précise.
+
+| Vague | Jeux | Niveaux | Gestes | Pertes jeux / niveaux | Nouveaux |
+|---|---:|---:|---:|---:|---:|
+| [U264z](evidence/U264z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
+| [U265z](evidence/U265z-verdict.json) | 60 / 138 | 442 / 931 | 15931 | 1 / 4 | 0 |
+| [U266z](evidence/U266z-verdict.json) | 60 / 138 | 442 / 931 | 15931 | 1 / 4 | 0 |
+| [U269z](evidence/U269z-verdict.json) | 60 / 138 | 443 / 931 | 15983 | 1 / 4 | 0 |
+
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U269c W016` lit un dossier, `--check U269c` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+
+<!-- /codex-questions -->
+
+## Repères de lecture
+
 **Élargissement à l’aveugle.** [Méthode et limites sur M0R0](#lecon-m0r0) · [Contrat initial](#elargissement) · [Diagnostic méthodologique de M0R0](#elargissement-par-blocage) · [Invention avant toute observation](#elargissement-aveugle) · [Composition des 28 cohérences](#invention-coherences) · [Variation des paramètres](#elargissement-parametres) · [Recomposition des savoirs](#invention-separee) · [Contrôle sur copie](#reconstruction-aveugle) · [Mesure sur les 138 jeux](#verdict-elargissement).
 
 **Repère antérieur au lot U220.** Le [contrôle U217f](evidence/U217f-verdict.json) sur le pilote commun `56025939c` conserve 60 jeux sur 138 et 442 niveaux sur 931. Les 15 858 gestes ont été vérifiés. Aucune perte de niveau et aucune inscription supplémentaire sur cette vague. La cohorte de réussites a un [codage spécifique complet](evidence/U215c-lineage.json.gz) pour ses 10 888 décisions et une [traduction commune](evidence/U211-progress.json) pour ses 207 modèles et 207 principes admis. Les 10 journaux guidés et les 50 reconstructions symboliques restent identifiés séparément. Une traduction peut exister avant que sa réutilisation soit observée. [U215c](evidence/U215c-reuse.json.gz) mesure 377 liens sur 414 avec une fonction appelée dans plusieurs jeux, dont 245 avec citation du module des deux côtés. Les 43 inscriptions historiques ne démontrent pas un transfert indépendant. Les séries de classement U216, de disponibilité U218 et d’accès aux clics U220 restent expérimentales. Le contrôle U220d perd un niveau et ne remplace pas la référence. Les mesures U219 qualifient des opérations communes distinctes du simple décompte de citations.
@@ -10932,3 +11001,11 @@ Pour une demande visuelle, une exigence de vide et une valeur non lue ont des co
 **Alerte de régression.** [U266z](evidence/U266z-verdict.json) donne **60 jeux, 442 niveaux et 15 931 gestes**. La variation nette sur U264z est de −1 jeu et −5 niveaux. Le compteur de pertes imprimé porte sur le socle historique et compte 4 niveaux perdus. Ne pas promouvoir cette édition. Les compétences de passage ont pris 420 décisions dont 119 impliquant une offre partagée. La vérification des parades a examiné 27 offres et n’a remplacé aucune décision. Aucun échec individuel consulté.
 
 **Variante U269b.** L’hypothèse de propriété multiple reste disponible dès la perception. Pour intervenir par le mouvement, elle doit maintenant disposer d’un bilan favorable de déplacements effectivement observés vers les cases indiquées. Le pilote peut apprendre à partir des décisions des autres compétences. Les activations d’un site et les changements collectifs restent distincts. [Contrôle](evidence/U269b-expansion.json) de 592 essais. Édition `counted-factoredwitnessed` en attente de qualification masquée. Référence conservée `counted-factoredmarginals`.
+
+### U269c · Remplacer les taux de généralité par un suivi ouvert
+
+La demande de Yannick porte sur la pratique du développeur. [Le tableau en tête](#questions-codex) suit les quatorze questions, y compris celles où le support manque. La portée est finie pour chaque essai et ouverte pour la recherche. Toujours séparer le dénominateur du registre, celui des gestes étudiés, celui des témoins construits et celui du panel. Pour chaque famille, expliciter une restriction, l’invariant qui devrait lui survivre, une alternative, un cas qui la contredit et les restrictions susceptibles d’interagir. Éprouver aussi les interactions négatives. Conserver les cas sans distinction et réexaminer les sorties devenues de possibles entrées. Évaluer le rendement des vagues par la nouveauté des comportements et l’effet mesuré à coût comparable. Ne jamais extrapoler un taux d’achèvement à l’espace des élargissements.
+
+[Premier relevé](evidence/U269c-questions.json.gz). Les 207 cas historiques reproduisent exactement U238b. Le jeu de tests d’élargissement relie 83 couples au code, dont 76 historiques et 7 issus de l’admission suivante. 166 appels nommés vérifiés sur deux exécutions. Six croisements contrôlés sur cas construits et un sur jeu étudié. Les quatre bras M0R0 donnent 2, 3, 2, 6 niveaux. L’interaction de trois niveaux s’applique à ces conditions précises. La qualification « à l’aveugle » ne s’applique pas à ce jeu.
+
+Sur le panel masqué, [U265z](evidence/U265z-verdict.json) et [U266z](evidence/U266z-verdict.json) ont la même empreinte de scores, 60 jeux et 442 niveaux. [U269z](evidence/U269z-verdict.json) élimine les 119 sélections partagées, 60 jeux et 443 niveaux en 15 983 gestes. Il manque toujours un jeu et quatre niveaux nets face à U264z. Ne pas promouvoir ces variantes avant le contrôle sur un même code source.

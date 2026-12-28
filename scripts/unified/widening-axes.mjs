@@ -217,7 +217,7 @@ function revisit(c){
 // A separate question for the specific decision method assigned to the
 // source. If the experiment produced no differential signal, do not
 // issue artificial targets to increase coverage.
-function interrogateMethod(c,d,trials){
+function interrogateMethod(c,d,trials,record){
   const observations=paired(c);
   const changed=t=>t&&[observations[t.branch],t.output];
   const temporal=d.temporality.reversed.find(t=>t.change);
@@ -254,9 +254,12 @@ function interrogateMethod(c,d,trials){
     scores[dimension]=same(answers,[0,1]);
     assert(scores[dimension],c.origin+' '+dimension);
   }
+  // Optional offline receipts. Leave both the scores and the original
+  // artifact unchanged when capturing the alternatives for audit.
+  if(record)record(c,d,q,scores);
   return scores;
 }
-export function interrogate(c,all){
+export function interrogate(c,all,record){
   const {trials,swaps}=domains(c);
   const abstraction=check(c,{orientation:-1,offset:43,unit:2},0);
   assert(abstraction.different);
@@ -268,11 +271,11 @@ export function interrogate(c,all){
     composition:links(c,all),decomposition:parts(c),conditionality:conditional(c),temporality:timing(c),
     variability:{variants:trials.length,changed:substitutionResult.changed},
     controllability:control(c),scale,transposition:variation,recursion:revisit(c)};
-  row.methodChecks=interrogateMethod(c,row,trials);
+  row.methodChecks=interrogateMethod(c,row,trials,record);
   return row;
 }
-export function examine(all=exercises()){
-  const cases=all.map(c=>interrogate(c,all));
+export function examine(all=exercises(),record){
+  const cases=all.map(c=>interrogate(c,all,record));
   const n=f=>cases.filter(f).length;
   const pairs=cases.flatMap(t=>t.composition.compatible.map(b=>[t.origin,b.to]));
   const rejected=k=>sum(cases,t=>t.composition.rejected[k]);
