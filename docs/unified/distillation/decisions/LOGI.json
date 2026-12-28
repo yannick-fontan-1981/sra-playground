@@ -1,0 +1,467 @@
+{
+  "version": 1,
+  "code": "LOGI",
+  "path": "82cfffa0855d0e16e439af8d47437263aa116580e649cf63ddbdcbc6e1be39fb",
+  "instrument": "circuits",
+  "world": "Des commandes binaires persistantes alimentent des composants à ports et des sorties visibles. Plusieurs ports peuvent dépendre d’une seule variable. L’état actuel de chaque entrée fait partie du monde, même si toutes les sorties sont inchangées.",
+  "principle": "Faire varier une entrée à la fois, n’écrire des lignes de table que pour les tuples attribuables et rechercher une réalisation commune. Soustraire les préparations puis en permuter l’ordre. Réviser une association de composant si une table mémorisée est contredite.",
+  "limits": "La série enregistrée explore davantage que nécessaire. Les motifs ne livrent pas les tables. Un état terminal peut cacher le détail des voyants. Les valeurs non identifiables restent ouvertes même après le passage.",
+  "next": "Opposer des composants identiques sous un autre code, des entrées liées ou indépendantes, un seuil à trois conditions, une fonction de parité et une cascade où l’ordre laisse une trace.",
+  "levels": [
+    {
+      "goal": "Discriminer commande, port et sortie, tester le critère collectif.",
+      "program": "panel cost reverse novel chain finish"
+    },
+    {
+      "goal": "Trouver les branches qui partagent une cause et isoler un changement sans effet visible.",
+      "program": "scope alias reverse fork same combine cost fork alias branch prepare finish"
+    },
+    {
+      "goal": "Identifier les conditions d’une réponse à trois entrées et les interférences de l’autre branche.",
+      "program": "scope fork reverse third same branch prepare fork same same reverse chain same alias reverse third same alias reverse chain same alias reverse branch finish"
+    },
+    {
+      "goal": "Distinguer les préparations de la cause terminale dans une cascade.",
+      "program": "scope silent reverse silent same silent reverse fork same silent reverse chain same silent reverse third same silent reverse chain same silent reverse chain same prepare finish"
+    },
+    {
+      "goal": "Départager les règles de comptage compatibles sur les petits ensembles.",
+      "program": "scope count reverse count cost count reverse fork count count reverse parity count count reverse third cost count reverse parity count alias reverse branch finish"
+    },
+    {
+      "goal": "Changer la réalisation d’une égalité et tester une entrée dupliquée.",
+      "program": "scope twin reverse fork twin cost reverse lose twin alias reverse chain same twin reverse restore twin cost finish"
+    }
+  ],
+  "rules": {
+    "panel": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        57,
+        66
+      ],
+      "signal": "Plusieurs témoins sont allumés au départ sans transition.",
+      "model": "Les petits cadres pilotent des sources et les grands témoins évaluent leurs conséquences.",
+      "aim": "Vérifier le premier changement d’entrée et séparer les trois réponses.",
+      "rival": "Tout voyant est une commande et le total allumé suffit.",
+      "test": "Modifier un cadre et relever les états des autres sources et des voyants.",
+      "principle": "Attribuer un rôle à partir de l’effet et de son sens de propagation.",
+      "transfer": "Pupitre et indicateurs indirects.",
+      "exception": "La saillance ne prouve pas la causalité.",
+      "reading": "Les formes fournissent des pistes, puis le changement distingue entrée et sortie.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "scope": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        105,
+        111
+      ],
+      "signal": "Une nouvelle disposition reprend des signatures déjà rencontrées.",
+      "model": "La forme, les ports et le code d’activité autorisent le rappel conditionnel d’une table partielle.",
+      "aim": "Recâbler les causes avant de tester la première source.",
+      "rival": "Une position d’écran conserve sa fonction même après remaniement.",
+      "test": "Comparer les tuples connus et les retours lisibles, retirer localement la table contradictoire.",
+      "principle": "Séparer le rappel d’une relation et la reconstruction de ses arguments.",
+      "transfer": "Petits instruments redisposés entre deux tâches.",
+      "exception": "Une même icône peut changer de sens avec le contexte.",
+      "reading": "Le texte limite explicitement la mémoire aux observations acquises.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "cost": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        51,
+        56
+      ],
+      "signal": "Certaines sorties sont déjà satisfaites.",
+      "model": "Elles peuvent cesser de l’être si une entrée partagée change.",
+      "aim": "Accepter une baisse si elle distingue les dépendances ou conserve un but atteignable.",
+      "rival": "Refuser toute perte de lumière.",
+      "test": "Prédire les sorties déterminées, comparer les pertes et regarder les réalisations encore possibles.",
+      "principle": "Traiter le coût d’un sacrifice séparément de sa réversibilité.",
+      "transfer": "Réglage conjoint de fréquences.",
+      "exception": "Une extinction irréversible exigerait un autre plan.",
+      "reading": "La préparation n’implique pas une croissance monotone.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "reverse": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        82,
+        87
+      ],
+      "signal": "Une commande déjà utilisée est sollicitée dans un autre contexte.",
+      "model": "Le cadre est une bascule persistante.",
+      "aim": "Remettre une seule entrée à l’autre valeur et lire ses consommateurs actuels.",
+      "rival": "Le clic désigne la sélection active uniquement.",
+      "test": "Tester l’inversion de la valeur ciblée à autres sources constantes et les alternatives qui touchent un autre cadre.",
+      "principle": "Réutiliser une intervention réversible pour isoler sa portée conditionnelle.",
+      "transfer": "Inversion de phase d’un automate.",
+      "exception": "Un clic répété peut être idempotent.",
+      "reading": "Le témoin décrit la bascule et son coût.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "novel": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        88,
+        100
+      ],
+      "signal": "Une source expose un tuple encore inconnu.",
+      "model": "La loi locale est sous-déterminée malgré des correspondances partielles.",
+      "aim": "Collecter une ligne exploitable sans remplir par défaut les cases vides.",
+      "rival": "Un premier exemple définit la fonction entière.",
+      "test": "Comparer les prédictions soutenues par des observations et conserver les inconnues.",
+      "principle": "Confronter les hypothèses sur un cas où elles divergent.",
+      "transfer": "Reconnaissance de fonctions discrètes.",
+      "exception": "Des entrées couplées peuvent interdire l’exemple discriminant.",
+      "reading": "La méthode sépare les tuples observés des autres.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "fork": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        90,
+        103
+      ],
+      "signal": "La même variation peut être lue sur plusieurs chemins.",
+      "model": "La connectivité candidate ne garantit pas encore l’origine du signal.",
+      "aim": "Isoler une branche en conservant les autres entrées.",
+      "rival": "Une intersection graphique implique toujours une connexion.",
+      "test": "Examiner les parents compatibles, les valeurs certaines et la réponse à un autre clic.",
+      "principle": "Distinguer voisinage et alimentation par variation contrôlée.",
+      "transfer": "Branches de transport de ressources.",
+      "exception": "Une ambiguïté persiste si les parents ont encore la même valeur.",
+      "reading": "La géométrie suggère les dépendances, les effets les départagent.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "same": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        51,
+        56
+      ],
+      "signal": "La configuration change alors que les réponses connues prévoient peu d’écarts.",
+      "model": "La réponse n’est visible que sous certaines conditions.",
+      "aim": "Écarter une famille de réglages ou préparer le suivant.",
+      "rival": "Une entrée silencieuse est sans effet.",
+      "test": "Vérifier la persistance du bit puis comparer avec sa réponse à contexte différent.",
+      "principle": "Conserver les états préparatoires invisibles sur la sortie.",
+      "transfer": "Action qui arme un futur déclencheur.",
+      "exception": "Une entrée réellement déconnectée reste possible.",
+      "reading": "Le texte justifie de suivre les réglages séparément du progrès visible.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "alias": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        160,
+        175
+      ],
+      "signal": "Plusieurs ports ou branches ont des parents possibles en commun.",
+      "model": "Un branchement répété ne donne pas plusieurs degrés de liberté.",
+      "aim": "Borner les combinaisons accessibles et éprouver la dépendance partagée.",
+      "rival": "Énumérer toutes les valeurs de ports comme si elles étaient indépendantes.",
+      "test": "Changer une source et relire les chemins qui lui sont imputables. Suspendre l’attribution si les câblages divergent.",
+      "principle": "Quantifier les variables indépendantes avant les combinaisons.",
+      "transfer": "Deux alarmes alimentées par le même détecteur.",
+      "exception": "La corrélation seule ne prouve pas un câble unique.",
+      "reading": "Le deuxième étage utilise une duplication qui contraint les tests.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "combine": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        172,
+        180
+      ],
+      "signal": "Deux branches ne doivent pas être satisfaites avec des entrées incompatibles.",
+      "model": "Leur intersection écarte des choix permis par chaque partie.",
+      "aim": "Soumettre la prochaine combinaison au critère collectif.",
+      "rival": "Choisir indépendamment la meilleure entrée de chaque branche.",
+      "test": "Lire les sorties garanties puis le crédit lorsque le vecteur est déterminé.",
+      "principle": "Composer les contraintes sur des variables communes.",
+      "transfer": "Attribution de ressources avec usages concurrents.",
+      "exception": "Une branche redondante peut être impossible à isoler.",
+      "reading": "Une alternance possède deux phases, une contrainte supplémentaire en élimine une.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "branch": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        88,
+        103
+      ],
+      "signal": "Les tables partielles bornent les futures branches de calcul.",
+      "model": "Un même réglage peut supprimer un chemin et en activer un autre.",
+      "aim": "Vérifier le branchement avant de conclure à un gain.",
+      "rival": "Chaque changement de sortie implique une nouvelle commande indépendante.",
+      "test": "Comparer la projection par consommateur et la lecture du réseau.",
+      "principle": "Propager seulement les faits justifiés sur le graphe reconstruit.",
+      "transfer": "Cascade de permissions.",
+      "exception": "Un composant à mémoire peut rendre la table instantanée insuffisante.",
+      "reading": "Le passage des observations aux relations composées est conditionnel.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "third": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        186,
+        198
+      ],
+      "signal": "Un nouveau réglage complète des groupes plus larges que les paires déjà étudiées.",
+      "model": "Plusieurs conditions conjointes peuvent rester inactives sur tous leurs sous-ensembles.",
+      "aim": "Tester l’apport d’une source en tenant les autres fixées.",
+      "rival": "Une cause utile doit apparaître dans un test unitaire ou par paire.",
+      "test": "Prédire les conséquences identifiables et réserver un essai de retrait à contexte complet.",
+      "principle": "Élargir l’arité face aux réponses conditionnelles.",
+      "transfer": "Autorisation exigeant trois clés.",
+      "exception": "Les commandes peuvent être liées ou verrouillées.",
+      "reading": "La conjonction de trois causes peut rester muette longtemps.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "silent": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        213,
+        231
+      ],
+      "signal": "Une sortie unique ne localise pas la cause manquante.",
+      "model": "Les étages intermédiaires peuvent absorber plusieurs réglages sans changement de sortie.",
+      "aim": "Suivre les entrées et les portes avant de requalifier un essai inutile.",
+      "rival": "La dernière commande efficace suffirait seule.",
+      "test": "Comparer l’entrée atteinte et les projections robustes puis retirer un préalable de la combinaison productive.",
+      "principle": "Conserver les préconditions même sans signal immédiat.",
+      "transfer": "Chaîne de fabrication à plusieurs autorisations.",
+      "exception": "Un retard dynamique imite une préparation statique.",
+      "reading": "Le problème à une lampe demande d’examiner trois étages.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "chain": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        88,
+        103
+      ],
+      "signal": "Une seule entrée change devant une composition de dépendances.",
+      "model": "Une incertitude locale peut contaminer une sortie éloignée.",
+      "aim": "Séparer les prédictions robustes des propositions probables.",
+      "rival": "Une valeur la plus plausible suffit à certifier la cascade.",
+      "test": "Exiger l’accord des câblages encore admissibles et comparer les sorties déterminées avec le résultat.",
+      "principle": "Transmettre la provenance de chaque assertion.",
+      "transfer": "Réseau de capteurs masqués.",
+      "exception": "Des effets spontanés ne sont pas encodés par cette table.",
+      "reading": "Une règle locale se compose seulement dans son domaine observé.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "prepare": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        51,
+        56
+      ],
+      "signal": "Une combinaison plus favorable peut exiger un réglage actuellement sans bénéfice global.",
+      "model": "Une entrée conservée prépare un consommateur futur.",
+      "aim": "Préparer la composition tout en testant une alternative.",
+      "rival": "Chaque clic doit produire une amélioration immédiate.",
+      "test": "Mesurer la configuration et les réponses, puis comparer les deux ordres et une suppression au même départ.",
+      "principle": "Distinguer une condition présente d’un ordre causal nécessaire.",
+      "transfer": "Deux ressources à fournir avant assemblage.",
+      "exception": "Une même configuration peut dépendre de son historique.",
+      "reading": "L’analyse attire l’attention sur les actions de préparation.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "count": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        243,
+        260
+      ],
+      "signal": "Plusieurs relations à même arité restent compatibles avec les observations.",
+      "model": "Elles peuvent distinguer une occurrence, un seuil et une parité.",
+      "aim": "Créer des contrastes de cardinalité dans les branches partagées.",
+      "rival": "Le nombre total de sources actives fixe tous les voyants.",
+      "test": "Maintenir les groupes d’arguments par composant et vérifier la réponse attribuable à chaque groupe.",
+      "principle": "Compter dans le bon domaine avant d’induire une règle.",
+      "transfer": "Capacité locale ou quota par ensemble.",
+      "exception": "L’identité peut compter davantage que le nombre.",
+      "reading": "Le texte oppose deux comptages différents malgré des accords partiels.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "parity": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        243,
+        260
+      ],
+      "signal": "De petits nombres d’actifs ne séparent pas encore des règles rivales.",
+      "model": "Une réponse à trois actifs peut discriminer certaines règles.",
+      "aim": "Sonder une autre combinaison sans présumer la table du composant.",
+      "rival": "Un succès pour une entrée prouve la parité.",
+      "test": "Comparer les cardinalités accessibles et garder ouvertes les lignes non mesurées.",
+      "principle": "Rechercher un cas qui sépare les modèles plutôt qu’un accord répété.",
+      "transfer": "Règles de majorité ou de parité.",
+      "exception": "La conjonction des autres contraintes peut empêcher l’expérience décisive.",
+      "reading": "Impair et exactement un peuvent conduire à des conclusions différentes.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "twin": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        274,
+        281
+      ],
+      "signal": "Une relation reçoit potentiellement deux occurrences d’une même source.",
+      "model": "Son comportement hors de la diagonale peut rester inconnu.",
+      "aim": "Vérifier la projection sur les seules combinaisons réalisables.",
+      "rival": "Deux ports garantissent un comportement binaire entièrement testable.",
+      "test": "Comparer le parent de chaque occurrence et la réponse à une inversion de la source.",
+      "principle": "Restreindre l’apprentissage au support des interventions possibles.",
+      "transfer": "Copies corrélées d’un même signal.",
+      "exception": "Des sources distinctes peuvent provisoirement être synchrones.",
+      "reading": "Le doublage de l’entrée borne la table observable.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "lose": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        288,
+        297
+      ],
+      "signal": "L’égalité initiale satisfait une sortie et empêche de satisfaire les autres.",
+      "model": "Viser une autre réalisation de la relation demande de la rompre.",
+      "aim": "Changer l’une des deux sources et prédire la perte.",
+      "rival": "Une égalité vraie doit rester verrouillée.",
+      "test": "Comparer la sortie avant et après, puis tracer les valeurs à réunir.",
+      "principle": "Distinguer une relation cible de son instanciation courante.",
+      "transfer": "Compensations sur deux plateaux.",
+      "exception": "Si le changement détruit le témoin il faut réviser le plan.",
+      "reading": "L’égalité basse et l’égalité haute ont des consommateurs différents.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "restore": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        288,
+        297
+      ],
+      "signal": "La source opposée peut rejoindre la valeur déjà changée.",
+      "model": "Une autre attribution rétablit l’égalité et prépare la conjonction.",
+      "aim": "Retrouver le témoin sans annuler le premier réglage.",
+      "rival": "La seule réparation est le retour à l’état initial.",
+      "test": "Vérifier la projection sur la sortie restaurée et sur la branche encore insatisfaite.",
+      "principle": "Réutiliser un invariant en modifiant conjointement ses arguments.",
+      "transfer": "Transfert d’une charge équilibrée.",
+      "exception": "Une simple égalité de sortie ne garantit pas le même état caché.",
+      "reading": "La restauration avec des causes différentes prépare la dernière composition.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "finish": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        90,
+        103
+      ],
+      "signal": "Le modèle projette une satisfaction simultanée.",
+      "model": "Les sorties terminales sont censées fournir le passage ensemble.",
+      "aim": "Prévoir le crédit sans exploiter la réponse future.",
+      "rival": "Le nombre de bascules ou une seule branche suffirait.",
+      "test": "Comparer le passage et les branches qui ne complètent pas le même état. Laisser ouvertes les valeurs masquées par le changement de scène.",
+      "principle": "Tester le critère collectif indépendamment de la lecture finale de chaque lampe.",
+      "transfer": "Clôture d’un ensemble de contrats.",
+      "exception": "Une transition ne certifie pas le détail d’une scène disparue.",
+      "reading": "Les relations composées portent sur le but conjoint.",
+      "focus": [
+        "localEffect"
+      ]
+    }
+  }
+}

@@ -14,7 +14,9 @@ import {motion} from './teaching-motion.mjs';
 import {flow} from './teaching-flow.mjs';
 import {mending} from './teaching-mending.mjs';
 
+import {circuits,turns,relations} from './teaching-agreements.mjs';
 const instruments={
+  circuits,turns,relations,
   flow,mending,
   'deliberate-jumps':()=>landing,
   'mutable-passages':()=>passages,

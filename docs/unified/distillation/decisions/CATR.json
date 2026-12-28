@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "code": "CATR",
+  "path": "8ff551bb624d1134441c6793bf41d5fc5c832c60e36b7184da9c1c12718540e1",
+  "instrument": "relations",
+  "world": "Les commandes manipulent des relations entre occurrences. Une même variation peut agir sur plusieurs corps et suivant deux axes distincts. Un cadre mesure une coïncidence au repos, avec une zone médiane qui peut résulter d’une compensation.",
+  "principle": "Partir des écarts voulus. Inverser le modèle des contributions locales, réunir les contraintes sur les variables partagées et chercher une suite de commandes réalisable. Garder une voie vers l’accord collectif même si elle quitte une cible acquise.",
+  "limits": "Une position stabilisée ne livre ni les forces séparées ni le déroulement du mouvement. Des suites permutables pour le résultat peuvent produire des indications intermédiaires différentes.",
+  "next": "Comparer des réseaux où la saturation cache des contributions, où des commandes changent plusieurs relations, puis une commande rendue indisponible par la précédente.",
+  "levels": [
+    {
+      "goal": "Distinguer le réglage et ses bénéficiaires, viser les cadres ensemble.",
+      "program": "panel axis settle"
+    },
+    {
+      "goal": "Vérifier la diffusion d’une même commande à plusieurs voisins.",
+      "program": "share share axis settle"
+    },
+    {
+      "goal": "Résoudre également les demandes de milieu.",
+      "program": "share middle axis middle settle"
+    },
+    {
+      "goal": "Quitter un accord initialement exact puis le rétablir autrement.",
+      "program": "share axis leave axis relay repair"
+    },
+    {
+      "goal": "Traiter conjointement deux équilibres couplés.",
+      "program": "share axis middle axis middle leave repair"
+    },
+    {
+      "goal": "Retrouver un accord central dépendant de plusieurs relations.",
+      "program": "share leave relay share axis share return settle"
+    }
+  ],
+  "rules": {
+    "panel": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        64,
+        74
+      ],
+      "signal": "Un petit configurateur et plusieurs grandes pièces se répètent à des échelles différentes.",
+      "model": "Les petites frontières règlent des relations entre voisins des grandes salles.",
+      "aim": "Relier la commande touchée à toutes ses incidences.",
+      "rival": "Chaque panneau est une maquette indépendante.",
+      "test": "Changer une relation et comparer les coordonnées des corps prévus ainsi que celles des témoins sans incidence.",
+      "principle": "Lier les instances par leur rapport local et conserver leur identité propre.",
+      "transfer": "Une vanne peut commander plusieurs conduits.",
+      "exception": "La même couleur ne suffit pas à identifier un circuit commun.",
+      "reading": "La description distingue la dernière commande, les cadres et les corps momentanément superposés.",
+      "focus": [
+        "one-relation",
+        "equilibrium"
+      ]
+    },
+    "axis": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        104,
+        116
+      ],
+      "signal": "Un réglage devrait modifier au moins une projection sans déplacer uniformément le groupe.",
+      "model": "Chaque bénéficiaire lit le signe de la somme dans son propre repère.",
+      "aim": "Corriger les projections manquantes sans confondre horizontal et vertical.",
+      "rival": "Une commande ajoute une même translation partout.",
+      "test": "Mesurer les signes stabilisés et comparer à la contribution d’une autre commande.",
+      "principle": "Composer des vecteurs locaux avant de convertir en déplacement observable.",
+      "transfer": "Pilotage de plusieurs aiguilles à orientations différentes.",
+      "exception": "Une saturation peut cacher l’amplitude réelle.",
+      "reading": "La loi signée proposée se teste sur les deux coordonnées finales.",
+      "focus": [
+        "one-relation",
+        "equilibrium"
+      ]
+    },
+    "settle": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        530,
+        541
+      ],
+      "signal": "Un réglage réalisable devrait satisfaire toutes les projections encore demandées.",
+      "model": "Le crédit concerne la coïncidence des contraintes au repos.",
+      "aim": "Faire la dernière inversion et vérifier le passage.",
+      "rival": "Il suffit d’avoir occupé chaque cadre au moins une fois.",
+      "test": "Comparer le crédit effectif à la prévision commune et vérifier les branches qui omettent cette correction.",
+      "principle": "Distinguer cible atteinte ensemble et inventaire de visites.",
+      "transfer": "Accord d’une rangée de verrous ou de fréquences.",
+      "exception": "Un écran de transition ne mesure plus les axes de la salle précédente.",
+      "reading": "L’unicité de la configuration n’impose pas celle de la suite de gestes.",
+      "focus": [
+        "simultaneous-occupancy"
+      ]
+    },
+    "share": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        262,
+        269
+      ],
+      "signal": "Une variable contribue à plusieurs projections dispersées.",
+      "model": "Les incidences peuvent avoir des signes ou des orientations distinctes.",
+      "aim": "Réduire plusieurs écarts avec la même commande.",
+      "rival": "Une réparation agit uniquement sur la salle la plus proche.",
+      "test": "Projeter l’ensemble des effets puis lire simultanément les axes, y compris ceux déjà satisfaits.",
+      "principle": "Fusionner les demandes par cause avant d’optimiser le nombre de réglages.",
+      "transfer": "Consommateurs distants d’une alimentation commune.",
+      "exception": "Une incidence apparente peut relever d’un indicateur décoratif.",
+      "reading": "La répartition des voisins change et oblige à reconstruire la correspondance.",
+      "focus": [
+        "one-relation",
+        "equilibrium"
+      ]
+    },
+    "middle": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        309,
+        317
+      ],
+      "signal": "La cible admet une position intermédiaire entre deux bords.",
+      "model": "Deux influences opposées peuvent s’annuler.",
+      "aim": "Établir l’équilibre en tenant compte des autres salles.",
+      "rival": "L’absence de déplacement au centre signifie que les deux voisins sont inactifs.",
+      "test": "Comparer la valeur nulle aux signes isolés des incidences et aux alternatives réellement exécutées.",
+      "principle": "Chercher les causes actives qui se compensent.",
+      "transfer": "Contrepoids ou flux contraires.",
+      "exception": "Un axe bloqué resterait immobile même après rupture de la compensation.",
+      "reading": "La demande de milieu fournit une contrainte entre réglages.",
+      "focus": [
+        "equilibrium"
+      ]
+    },
+    "leave": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        549,
+        557
+      ],
+      "signal": "Une coordonnée est satisfaite mais la solution collective implique un autre réglage de ses causes.",
+      "model": "L’accord final est une relation qui admet plusieurs réalisations locales.",
+      "aim": "Accepter un écart provisoire assorti d’une restauration prévue.",
+      "rival": "Une cible correcte est un verrou permanent.",
+      "test": "Prévoir l’axe perdu, mesurer sa sortie puis chercher son retour dans le suffixe.",
+      "principle": "Conserver l’obligation sans figer ses témoins.",
+      "transfer": "Échanger deux poids en les retirant à tour de rôle.",
+      "exception": "Si la perte détruit un acquis irréversible, suspendre cette manœuvre.",
+      "reading": "Les restaurations décrites exigent de rompre des égalités par interventions unitaires.",
+      "focus": [
+        "equilibrium",
+        "simultaneous-occupancy"
+      ]
+    },
+    "relay": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        549,
+        559
+      ],
+      "signal": "Une réparation peut déplacer le désaccord vers une autre coordonnée.",
+      "model": "Une variable partagée impose un relais entre compensations.",
+      "aim": "Rétablir une projection tout en ouvrant l’ajustement suivant.",
+      "rival": "Toute perte simultanée indique une mauvaise commande.",
+      "test": "Comparer séparément les ensembles de projections perdues et rétablies, puis la faisabilité du reste.",
+      "principle": "Conserver la dette de correction à son adresse réelle.",
+      "transfer": "Passage d’une charge entre supports.",
+      "exception": "Une autre commande peut rompre le lien et appeler un nouveau calcul.",
+      "reading": "Une égalité à plusieurs termes ne se réduit pas à une satisfaction binaire permanente.",
+      "focus": [
+        "equilibrium"
+      ]
+    },
+    "return": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        469,
+        476
+      ],
+      "signal": "Il reste une coordonnée sacrifiée lors des inversions précédentes.",
+      "model": "L’alignement est récupérable avec des causes différentes.",
+      "aim": "Restaurer le milieu sans annuler la série.",
+      "rival": "Le seul retour possible est de faire marche arrière.",
+      "test": "Prédire l’axe retrouvé et comparer les nouvelles valeurs de la cause à la configuration antérieure.",
+      "principle": "Tester une réalisation alternative du même résultat.",
+      "transfer": "Recaler une jauge avec un autre couple de débits.",
+      "exception": "Une grandeur cachée peut différencier les deux réalisations.",
+      "reading": "Le centre dépend de plusieurs relations à réunir.",
+      "focus": [
+        "equilibrium"
+      ]
+    },
+    "repair": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        549,
+        557
+      ],
+      "signal": "La dernière dette d’équilibre peut être soldée par une autre incidence.",
+      "model": "Une nouvelle polarité conjointe satisfait l’égalité et les autres cadres.",
+      "aim": "Prévoir la restauration et le passage ensemble.",
+      "rival": "Rétablir un cadre exige de revenir aux réglages initiaux.",
+      "test": "Vérifier la transition attendue et le coût d’une modification omise.",
+      "principle": "Contrôler le terme collectif après un détour prévu.",
+      "transfer": "Reconnecter deux voies sous une autre attribution.",
+      "exception": "La fermeture peut cacher les positions finales et ne certifie pas chaque composant.",
+      "reading": "Les cas décrits séparent explicitement valeur commune et relation rétablie.",
+      "focus": [
+        "equilibrium",
+        "simultaneous-occupancy"
+      ]
+    }
+  }
+}

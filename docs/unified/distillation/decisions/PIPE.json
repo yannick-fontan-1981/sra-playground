@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "code": "PIPE",
+  "path": "011e40366f5e7b0a71179c7bb003e6084dfffb61915890187f0a4f17e4997e93",
+  "instrument": "turns",
+  "world": "La configuration des raccords, la sélection active et la partie alimentée sont trois grandeurs distinctes. Une rotation change les ports d’une pièce et peut modifier le statut d’un ensemble distant sans déplacer ses membres.",
+  "principle": "Construire les arêtes par réciprocité, utiliser le stock de demi-arêtes pour étudier les critères observables, projeter chaque rotation et recalculer la composante de la source. Tester les canaux de commande à destinataire constant puis différent.",
+  "limits": "L’équivalence de deux opérations peut dépendre de la sélection. Le stock des pièces peut rendre des conditions indissociables. La disparition du plateau n’est pas une lecture détaillée du réseau final.",
+  "next": "Changer le nombre de ports, la présence d’un cycle, l’adresse par défaut, le sens de rotation, la source et la topologie au-delà d’une grille orthogonale.",
+  "levels": [
+    {
+      "goal": "Associer le clic à une rotation et observer une propagation distante.",
+      "program": "turn spread join seal"
+    },
+    {
+      "goal": "Tester le deuxième quart de tour et la sélection courante.",
+      "program": "join repeat still still align join join seal"
+    },
+    {
+      "goal": "Distinguer réparation muette et activation visible.",
+      "program": "still repeat join still repeat still align join repeat join seal"
+    },
+    {
+      "goal": "Accepter une augmentation provisoire du nombre de fuites.",
+      "program": "origin grow repeat bridge join join bridge leak repeat join still repeat align seal"
+    },
+    {
+      "goal": "Connecter d’un coup les régions préparées loin de la source.",
+      "program": "align align align align align leak align repeat join still repeat bridge still repeat bridge align spread still seal"
+    },
+    {
+      "goal": "Vérifier la conservation des ports dès les réglages éloignés.",
+      "program": "still align align align still align still align spread still repeat join still leak align align bridge spread still repeat still repeat still seal"
+    }
+  ],
+  "rules": {
+    "turn": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        104,
+        110
+      ],
+      "signal": "Un coude lisible présente des bras dissymétriques.",
+      "model": "Un clic pourrait sélectionner et faire pivoter la même pièce.",
+      "aim": "Déduire le sens du changement et suivre les ports voisins.",
+      "rival": "Le clic agit seulement sur la sélection.",
+      "test": "Comparer masque, focus, alimentation puis la rotation de la sélection sans clic.",
+      "principle": "Isoler adresse, opération et état observable.",
+      "transfer": "Outil appliqué à une sélection persistante.",
+      "exception": "Une pièce symétrique peut masquer le sens du quart de tour.",
+      "reading": "Le texte recommande d’examiner un coude et la portée d’une répétition.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "join": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        140,
+        147
+      ],
+      "signal": "Deux ports opposés peuvent coïncider après rotation.",
+      "model": "Seuls les raccords réciproques propagent l’alimentation.",
+      "aim": "Gagner un raccord utilisable.",
+      "rival": "Le prolongement d’un seul bras suffit.",
+      "test": "Comparer les voisins réciproques puis le nouvel ensemble actif, avec et sans autre rotation.",
+      "principle": "Établir la compatibilité sur les deux extrémités.",
+      "transfer": "Protocoles à ports complémentaires.",
+      "exception": "Une voie orientée exigerait un autre test.",
+      "reading": "La fuite est un demi-raccord sans partenaire.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "spread": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        57,
+        64
+      ],
+      "signal": "L’emplacement visé borde une composante préparée.",
+      "model": "Une modification locale peut rendre tout un groupe accessible.",
+      "aim": "Ouvrir le dernier lien vers une grande zone.",
+      "rival": "Il faut toucher successivement tous les éléments activés.",
+      "test": "Projeter l’ensemble nouvellement actif et contrôler que les masques distants restent stables.",
+      "principle": "Attribuer l’effet distant au raccord et aux réglages antérieurs.",
+      "transfer": "Distribution électrique ou circulation d’une autorisation.",
+      "exception": "Un délai de propagation imposerait plusieurs lectures.",
+      "reading": "Le texte donne un cas où treize cellules s’activent après une préparation étalée.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "repeat": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        161,
+        170
+      ],
+      "signal": "Le destinataire vient d’être sélectionné.",
+      "model": "Une rotation par sélection a le même effet qu’un second clic ici.",
+      "aim": "Atteindre le masque suivant et éprouver une substitution.",
+      "rival": "La touche de rotation cible toujours une case fixe.",
+      "test": "Comparer les deux projections avant et après sélection, puis le masque observé et les branches.",
+      "principle": "Restreindre l’équivalence de commandes aux états qui conservent leur destinataire.",
+      "transfer": "Pivot d’une pièce active ou application répétée d’un outil.",
+      "exception": "Le changement d’adresse peut produire un autre effet.",
+      "reading": "La description distingue la commande positionnelle de l’action sur sélection.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "still": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        901,
+        907
+      ],
+      "signal": "Une orientation peut avancer sans accroître la zone alimentée.",
+      "model": "Le réglage reste disponible pour une composition future.",
+      "aim": "Préparer le raccord suivant ou franchir une orientation intermédiaire.",
+      "rival": "Une tuile grise est forcément mal orientée.",
+      "test": "Contrôler le port changé et les composantes avant de juger le résultat au nombre d’activations.",
+      "principle": "Mesurer les variables sous contrôle même quand la métrique finale stagne.",
+      "transfer": "Préparer une branche de distribution isolée.",
+      "exception": "Une pièce sans aucun consommateur peut ne rien apporter.",
+      "reading": "Le texte relève des rotations sans progrès de l’alimentation.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "align": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        75,
+        82
+      ],
+      "signal": "Une frontière non raccordée change près d’une région encore inaccessible.",
+      "model": "Des bras en attente peuvent être refermés avant leur alimentation.",
+      "aim": "Réduire les fuites et conserver un chemin de connexion possible.",
+      "rival": "L’absence de couleur active impose de repartir de la source.",
+      "test": "Comparer nombre de bouts libres, masque et région alimentée après le clic.",
+      "principle": "Résoudre une contrainte de structure avant sa mise en service.",
+      "transfer": "Assembler une partie de réseau débranchée.",
+      "exception": "Des composantes closes peuvent rester séparées.",
+      "reading": "Le gris n’indique pas à lui seul une orientation erronée.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "origin": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        75,
+        82
+      ],
+      "signal": "Le marqueur spécial coexiste avec les ports de la même case.",
+      "model": "L’indication de source ne bloque pas nécessairement la rotation.",
+      "aim": "Vérifier si la case est adressable et si les autres ports restent stables.",
+      "rival": "Une case distinguée est immuable.",
+      "test": "Projeter séparément la sélection, le masque et le rôle de source puis observer le résultat.",
+      "principle": "Séparer une fonction particulière des opérations autorisées sur le support.",
+      "transfer": "Station fixe avec routage orientable.",
+      "exception": "La position initiale de sélection peut imiter une commande spéciale.",
+      "reading": "Le point de source et le cadre de sélection jouent des rôles différents.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "grow": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        140,
+        147
+      ],
+      "signal": "La zone active peut augmenter à nombre constant de fuites.",
+      "model": "Une coupure et une réunion peuvent se produire dans la même opération.",
+      "aim": "Relier une partie utile malgré la compensation des compteurs.",
+      "rival": "Un nombre de fuites inchangé impose un réseau identique.",
+      "test": "Comparer les deux ensembles de ports et la fermeture depuis la source.",
+      "principle": "Ne pas substituer une mesure agrégée à une structure.",
+      "transfer": "Routage avec nombre de liaisons conservé.",
+      "exception": "Un lien de secours peut aussi masquer la perte.",
+      "reading": "Le test de réciprocité porte sur chaque bord.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "bridge": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        140,
+        155
+      ],
+      "signal": "Plusieurs bras de la pièce ont des partenaires possibles.",
+      "model": "Un réglage unique peut instaurer plusieurs liaisons.",
+      "aim": "Réunir plusieurs fragments ou préparer leur réunion.",
+      "rival": "Chaque quart de tour ne corrige qu’un seul défaut.",
+      "test": "Projeter les paires créées, fuites, composantes et activité puis observer les masques réels.",
+      "principle": "Raisonner sur les incidences conjointes d’une opération.",
+      "transfer": "Aiguillage à plusieurs branches.",
+      "exception": "Le gain de connexité peut aussi fermer un cycle.",
+      "reading": "Le décompte des cycles dépend des arêtes et des composantes.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "leak": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        901,
+        907
+      ],
+      "signal": "L’état intermédiaire présente davantage de bouts libres.",
+      "model": "L’orientation visée exige de traverser une configuration moins favorable.",
+      "aim": "Préparer la correction suivante sans abandonner la destination.",
+      "rival": "Refuser toute hausse momentanée des fuites.",
+      "test": "Mesurer le surcoût intermédiaire puis vérifier la réparation par le quart de tour suivant.",
+      "principle": "Juger une opération composée à son terme en conservant ses conditions d’accès.",
+      "transfer": "Desserrer une fixation avant de la réorienter.",
+      "exception": "Un système qui interdit une fuite transitoire invalide le passage.",
+      "reading": "L’exemple du quatrième niveau contredit une sélection strictement gloutonne.",
+      "focus": [
+        "localEffect"
+      ]
+    },
+    "seal": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        886,
+        899
+      ],
+      "signal": "La dernière rotation devrait réunir les parties restantes.",
+      "model": "Le nombre de ports peut forcer l’absence conjointe de fuites et de cycles sous connexité.",
+      "aim": "Prévoir le crédit et dire ce qu’il ne permet pas d’isoler.",
+      "rival": "Chaque critère est indépendamment démontré par la même victoire.",
+      "test": "Calculer le budget de ports, retirer la dernière intervention et confronter la transition au cas conjoint.",
+      "principle": "Tester la séparabilité des explications avant d’attribuer une nécessité.",
+      "transfer": "Boucles dans un câblage à stock variable.",
+      "exception": "Un autre stock peut autoriser un cycle malgré une connexion complète.",
+      "reading": "La conservation des demi-arêtes vaut pour les rotations, la valeur particulière du stock dépend du réseau.",
+      "focus": [
+        "allObligations",
+        "localEffect"
+      ]
+    }
+  }
+}

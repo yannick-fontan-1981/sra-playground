@@ -8,6 +8,8 @@ import {loadBook,compare} from './teaching-cycle.mjs';
 import {inspect} from './success-handovers.mjs';
 import {review as cycles,scopeEvidence} from './success-cycles.mjs';
 
+import {reviewOrders} from './success-orders.mjs';
+import {inspectPrograms,forecasts} from './success-programs.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -129,6 +131,35 @@ export function revisions(){
   record('SYME',3,'principle',['scope-study','insets'],
     'La comparaison interne simule le suffixe après zéro, une et deux répétitions selon deux hypothèses. Les expériences natives séparées départagent les effets sur la validation et sur le retour visible.',
     {source:'U211q-cycles',loops});
+  const commands=read(evidence+'U211r-paired.json.gz');
+  const orders=reviewOrders(commands,read(evidence+'U211r-orders.json.gz'));
+  const changes=inspectPrograms(commands,read(evidence+'U211r-programs.json.gz'));
+  const priorPlans=forecasts(read(evidence+'U211s-paired.json.gz'),changes);
+  assert(orders.every(t=>t.errors===0&&t.commute===t.effective));
+  const cancel=orders.find(t=>t.code==='CATR');
+  assert(cancel.observed>0&&cancel.observed===cancel.cancelled&&cancel.unchanged===cancel.effective);
+  record('CATR',2,'principle',['superposition','controlled-pairs'],
+    'Le pilote propose un autre réglage qui isole une contribution. Les essais séparés et conjoints dans les deux ordres confirment les compensations projetées.',
+    {source:'U211r-orders',cancel});
+  const receiver=orders.find(t=>t.code==='PIPE');
+  const {channels}=receiver;
+  assert(channels.matched===channels.tested&&channels.different&&channels.inPlace&&channels.second);
+  assert(receiver.equalDespiteFocus===receiver.effective);
+  record('PIPE',1,'principle',['propagation','controlled-pairs'],
+    'Le test de substitution distingue la commande positionnelle de la commande sur sélection. La fermeture et la sélection sont comparées séparément. Le critère a des confirmations et des contre-exemples en rejeu.',
+    {source:'U211r-orders',channels,distinctFocus:receiver.equalDespiteFocus});
+  const ports=commands.find(t=>t.row.code==='PIPE'&&t.row.view==='native'&&!t.row.policy.includes('without'));
+  const budgets=ports.decisions.map(t=>t.modeling.question.course.contrast);
+  for(const {budget:b,proof:q}of budgets){
+    assert(b.connectionForcesTree&&b.surplus===0);
+    for(const t of [q.base,q.left,q.right,q.joint,q.reverse])if(t)
+      assert.equal(t[1]+2*t[3],b.surplus+2*(t[2]-1));
+  }
+  const verification=priorPlans.find(t=>t.code==='PIPE');
+  assert(verification.checked&&!verification.errors);
+  record('PIPE',2,'principle',['junctions','propagation','plan-tests'],
+    'Le bilan des demi-arêtes borne les conditions distinguables. Pour ce stock la connexité impose les autres critères. Les retraits et inversions testent cette prédiction conjointe sans inventer trois validations indépendantes.',
+    {source:'U211r-programs',budgets:budgets.length,verification});
   return updates;
 }
 
