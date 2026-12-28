@@ -96,3 +96,13 @@ export function publicCarrier(projected,observed){
     g.parts.every((t,j)=>!t.assumed&&t.signature===projected.parts[j].signature));
   if(matches.length===1)return matches[0];
 }
+
+// A failed pairwise segmentation can leave a motion unregistered.
+// Reacquire the carrier from fresh public components by type and
+// displacement scale before consulting the predicted position. A
+// memory-only fragment or two compatible carriers leave it unresolved.
+export function relocate(prior,visible){
+  const candidates=visible.filter(g=>g.rate===prior.rate&&key(g.sign)===key(prior.sign)&&
+    g.parts.every(t=>!t.assumed)&&g.parts.some(t=>prior.parts.some(u=>u.kind===t.kind)));
+  if(candidates.length===1)return candidates[0].center;
+}

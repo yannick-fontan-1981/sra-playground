@@ -10,7 +10,7 @@ import {References,Reentries,Resumption} from './references-history.mjs';
 import {Drift} from './drift.mjs';
 import {readings,extend,difference,projectChange,replace} from './variables.mjs';
 import {key,move,taxicab,contains,at,unit} from './scene.mjs';
-import {carriers,atSite,destination,motif,publicCarrier} from './carrier.mjs';
+import {carriers,atSite,destination,motif,publicCarrier,relocate} from './carrier.mjs';
 import {form,sameSlot} from './orbits.mjs';
 import {Rhythm,visible,itineraries,itinerary,atTime,isAt} from './rhythm.mjs';
 import {opKey} from './effects.mjs';
@@ -171,7 +171,7 @@ export class Accord{
     if(this.options.versions)this.references=new References(this.options.windows,this.options.safeViews,this.options.acquisitionTests);
     if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
-    this.positions=new Map();this.scheduleTests=new Set();this.order=undefined;
+    this.positions=new Map();this.scheduleTests=new Set();this.order=this.queued=undefined;
     this.rejected=new Set();this.depots=new Map();
     this.catalog=new Map();this.held=new Map();this.shapes=new Map();this.anchors=new Map();this.reached=new Map();
     this.previous=undefined;this.denied=new Set();this.offers=undefined;
@@ -181,7 +181,7 @@ export class Accord{
     if(this.options.resumeTests)this.resumption=new Resumption();
     if(this.options.reentryTests)this.reentries=new Reentries();
     if(this.options.timed)this.clock=new Rhythm();
-    this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;this.order=undefined;
+    this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;this.order=this.queued=undefined;
   }
   prepare(raw,bodies,s=raw,atlas,live){
     if(!this.options.noAperture){
@@ -250,6 +250,14 @@ export class Accord{
   offer(e,raw,menu,left,original,plans,field){
     const s=field?.scene??raw,bodies=field?.bodies??original;
     const {list,groups:direct}=this.prepare(raw,original,s,e.surface,field?.live);
+    if(this.queued){
+      const {prior,group,proposal,d,amount,seen,ref}=this.queued;
+      this.queued=undefined;
+      const found=relocate(group,direct);
+      this.order=found?retainOrder(prior,proposal,d,t=>key(t.p)===key(found)&&
+        seen.includes(t.property)&&amount===t.amount,ref):undefined;
+      if(this.order)this.order.recovered=(prior?.recovered??0)+1;
+    }
     const groups=field?.groups()??direct;
     if(!list.length||!this.laws.memory.size||!groups.length||!menu.some(move))return;
     const satisfied=list.filter(v=>this.satisfaction(v));
@@ -441,10 +449,22 @@ export class Accord{
     const forecast=p.plan.calculation;
     if(this.options.continuityTests){
       const position=forecast&&destination(p.plan.group,event.delta);
-      const seen=position&&figureAt(n,p.plan.slot).map(identity);
+      const seen=forecast&&figureAt(n,p.plan.slot).map(identity);
       const amount=this.quantity?.read(n);
-      this.order=position?retainOrder(this.order,forecast.schedule,c.d,t=>
+      const prior=this.order;
+      this.order=position?retainOrder(prior,forecast.schedule,c.d,t=>
         key(t.p)===key(position)&&seen.includes(t.property)&&amount===t.amount,ref):undefined;
+      if(this.options.registrationTests&&forecast&&!position&&(prior||forecast.schedule))
+        this.queued={prior,group:p.plan.group,proposal:forecast.schedule,d:c.d,amount,seen,ref};
+      if((prior||forecast?.schedule)&&consumption){
+        const trial=prior?.trial??forecast?.schedule?.results.find(t=>t.commands?.[0]===c.d);
+        const j=prior?.at??0,expected=trial?.forecast?.[j];
+        consumption.order={index:j,agreed:!!this.order,deferred:!!this.queued,observed:amount,
+          recovered:prior?.recovered??0,
+          ...expected&&{command:trial.commands[j]===c.d,
+            pose:!!position&&key(expected.p)===key(position),setting:!!seen?.includes(expected.property),
+            supply:amount===expected.amount}};
+      }
     }
     this.previous=undefined;
     if(this.options.recruit&&!this.options.noCourse&&forecast&&p.plan.route?.length>1){
@@ -727,7 +747,11 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     const page=menu.filter(move).map(d=>({command:{d},project:state=>{
       const t=tail.forecast[state.time];
       if(!t)return;
-      const next=advance(state,d,(marker,x)=>jointEffect(memory,marker,x,[v.target],options));
+      // A useful transformation may operate on the old shape before
+      // changing its family. Check measured laws independently of
+      // immediate compatibility with the last target.
+      const next=advance(state,d,(marker,x)=>options.registrationTests?
+        deriveNext(memory,marker,x,v.target,options,true):jointEffect(memory,marker,x,[v.target],options));
       if(!next?.state.x||next.unseen||key(next.p)!==key(t.p)||identity(next.state.x)!==t.property||
           next.state.amount!==t.amount)return;
       return next;

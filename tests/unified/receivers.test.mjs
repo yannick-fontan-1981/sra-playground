@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {peerWindows} from '../../src/gsa/factors/visible-windows.mjs';
-import {jointEffect,Transformations} from '../../src/gsa/factors/substitution.mjs';
+import {relocate} from '../../src/gsa/factors/carrier.mjs';
+import {deriveNext,jointEffect,Transformations} from '../../src/gsa/factors/substitution.mjs';
 import {form} from '../../src/gsa/factors/orbits.mjs';
 
 test('related windows can contain a different number of marks, tools on other supports are separate',()=>{
@@ -27,4 +28,22 @@ test('an actual effect can be known even if it breaks an existing agreement',()=
   assert.equal(jointEffect(memory,t,a,[a]).x,b);
   operator.observed.get(form(a)).set(form(a),a);
   assert.equal(jointEffect(memory,t,a,[b]),undefined);
+});
+
+test('a new view must identify a single compatible public carrier independently of the desired pose',()=>{
+  const prior={rate:3,sign:[1,1],parts:[{kind:'coat'},{kind:'handle'}]};
+  const live={...prior,center:[9,4],parts:[{kind:'handle'}]};
+  const other={...live,center:[9,7]};
+  assert.deepEqual(relocate(prior,[live,{...other,rate:2}]),live.center);
+  assert(!relocate(prior,[live,other]));
+  assert(!relocate(prior,[{...live,parts:[{kind:'handle',assumed:true}]}]));
+});
+test('a rule can operate before a prerequisite change of family without imagining the result',()=>{
+  const observed=new Map(),x={a:2,b:2,tokens:[3,3,3,-1]},y={...x,tokens:[3,-1,3,3]};
+  const target={a:2,b:2,tokens:[5,-1,-1,5]};
+  const t={role:'orient',operator:{observed}};
+  const memory={predict:()=>[y]};
+  assert.equal(deriveNext(memory,t,x,target),undefined);
+  assert.equal(deriveNext(memory,t,x,target,{},true).x,y);
+  assert.equal(deriveNext({predict:()=>[]},t,x,target,{},true),undefined);
 });

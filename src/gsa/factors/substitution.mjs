@@ -107,11 +107,11 @@ function carrierChange(x,target,mode){
     return template;
   }
 }
-export function deriveNext(memory,marker,x,target,options={}){
+export function deriveNext(memory,marker,x,target,options={},allowDetour=false){
   const {operator:rule,role}=marker;
   if(role==='paint'&&!difference(x,target))return;
-  if(role==='orient'&&!congruent(x,target))return;
-  if(role==='rewrite'&&congruent(x,target)&&marker.complement)return;
+  if(!allowDetour&&role==='orient'&&!congruent(x,target))return;
+  if(!allowDetour&&role==='rewrite'&&congruent(x,target)&&marker.complement)return;
   if(rule){
     const known=rule.observed.get(form(x));
     if(known?.size===1)return {x:[...known.values()][0],choices:[...known.values()],method:'seen'};
@@ -133,6 +133,7 @@ export function deriveNext(memory,marker,x,target,options={}){
         related:[...new Set(result.hypotheses.map(t=>t.first))]};
     }
   }
+  if(allowDetour)return;
   const y=carrierChange(x,target,role);
   if(!y||form(y)===form(x))return;
   return {x:y,choices:[],unseen:true,method:'test'};
