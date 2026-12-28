@@ -61,3 +61,25 @@ test('all occupancy claims and shortest releases agree with exhaustive enumerati
     }
   }
 });
+
+import {preparePlacement} from '../../src/gsa/factors/prepare-placement.mjs';
+test('making room may require clearing an auxiliary shelf first',()=>{
+  const spec={capacity:[1,1,1,1],items:[{}, {admissible:[1,2]}, {admissible:[2,3]}]};
+  const origin=[[0],[1],[2],[]];
+  const plan=preparePlacement(spec,origin,0,1);
+  assert(!plan.allowed);
+  assert.deepEqual(plan.removals.required,[0]);
+  assert.deepEqual(plan.preparation,[[2,3],[1,2]]);
+  assert.deepEqual(origin,[[0],[1],[2],[]]);
+  const blocked=preparePlacement(spec,origin.slice(0,3),0,1);
+  assert(blocked.complete&&!blocked.preparation);
+  const limited=preparePlacement(spec,origin,0,1,{limit:1});
+  assert(!limited.removals.complete&&!limited.preparation);
+  assert.equal(preparePlacement(spec,origin,1,1),undefined);
+});
+test('a usable temporary destination can remove the order obstruction',()=>{
+  const spec={capacity:[3,3,3],items:[{},{},{}],precedence:[[],[0],[]]};
+  const plan=preparePlacement(spec,[[0],[2,1],[]],0,1);
+  assert.equal(plan.obstruction.rule,'order');
+  assert.deepEqual(plan.preparation,[[1,2]]);
+});

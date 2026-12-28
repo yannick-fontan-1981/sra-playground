@@ -9996,3 +9996,15 @@ Empreinte globale de rejeu identique à U222e pour U225d, différente pour U224d
 Le critère de contraste a été introduit après observation sur SEQN d'une avance dans le même sens, quelle que soit la commande. Il exige deux commandes distinctes avec réponses dominantes répétées et différentes. La version retenue minimise les attributions erronées, mais n'obtient que 64,68 % de bonnes touches tous choix confondus au premier niveau. Ce n'est pas une preuve sur une population indépendante.
 
 U225f sur `bfc23e25e` retient pour contrôle les sept sources où la lecture pondérée ou locale avait commis au moins une erreur ou avait reconnu moins de 70 % des touches de manière unique. En natif, axes permutés et transformation combinée, 42 parties, 294 niveaux, 6 378 gestes vérifiés et 21/21 trajectoires inchangées. Sur 2 876 décisions pertinentes, 1 393 attributions, aucun remplacement. Reproduction par `teach-control.mjs --check`, `verify-control.mjs --check` et `success-paired.mjs --check U225f` dans `scripts/unified`.
+
+### U222c — contrôler une précondition en changeant uniquement ce qui la rend fausse
+
+[Branches reproduites](evidence/U222c-placements.json.gz) sur les trois parcours admis où le contrat d'admission était actif. HANO et SB26 offrent respectivement 30 et 58 choix, RSWP aucun dépôt de ce type. À partir de chaque préfixe, essayer chaque autre destinataire de capacité positive. En cas d'obstacle, rechercher une suite qui le libère en préservant le donneur puis un témoin de même longueur qui conserve l'obstacle. Vérifier le retour à l'observation initiale. 5 527 gestes dont 2 562 annulations et 104 répétitions de préfixe, quatre reconstructions. Les branches ne donnent aucun conseil au joueur évalué.
+
+| Prévision avant intervention | Direct avec transport visible ou crédit | Après libération réussie | Témoin de même longueur | Contrastes avec direct et témoin négatifs |
+|---|---:|---:|---:|---:|
+| Admission | 297/297 dont 4 crédits | — | — | — |
+| Obstacle d'ordre | 0/15 | 10/11 | 0/3 | 2 |
+| Capacité atteinte | 181/189 | 189/189 | 181/189 | 8 |
+
+La capacité borne le nombre d'objets simultanément présents. En déduire l'impossibilité d'un transport est réfuté. La lecture exigeant un seul composant par centre reconnaît 27 échanges. Les 162 autres réponses à un site plein nécessitent une lecture des superpositions. Les huit différences de visibilité après libération peuvent aussi correspondre à des objets indiscernables. Ne pas leur attribuer de refus physique. Les résultats sur l'ordre sont limités aux configurations observées. Vérifier avec `node scripts/unified/test-admission.mjs` et reconstruire avec `--run ../u-lab` en présence des reçus natifs U222a.
