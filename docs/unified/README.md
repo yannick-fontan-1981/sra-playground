@@ -11020,3 +11020,20 @@ W043 et W047 à W049. Le plan peut changer de lecteur par pointage, comparer les
 ### U270b · Quand une hypothèse plus large peut-elle changer une décision ?
 
 Le nombre de modèles imaginés ne doit pas, à lui seul, dévaloriser une prévision. La variante `counted-factoredlicensed` maintient les prévisions usuelles et recueille des preuves publiques. Elle ouvre les lois concurrentes en cas de changement observé de la réponse pour une même arête, de levée anticipée d’une condition, de réponse partielle entre homologues ou d’une attribution de commande corroborée. La mémoire locale persiste à travers une restauration, les autorisations cessent à la frontière du niveau. Elles sont des raisons d’examiner une hypothèse, sans en garantir la vérité. 99 tests ciblés réussis.
+
+### U271a · Séparer les deux fiches et examiner chaque composition orientée
+
+**Décisions de Yannick.** Suivre au moins 100 idées par question pour chacun des modèles et chacun des principes. Ne pas compter plusieurs essais d’une idée comme plusieurs variations. Cela donne 289 800 idées de modèle et autant de principe dans le lot historique. En ajoutant sept couples, 599 200 idées au minimum. À ce stade ce sont des objectifs. Pour les compositions de variations, retenir au maximum 360 000 propositions motivées. Examiner d’abord tous les couples de base dans les quatre sens, conserver les incompatibilités et publier la raison de la sélection. Aucun objectif chiffré ne justifie une composition vide.
+
+[Recensement reproductible](evidence/U271a-directions.json.gz) · [Sept contrastes ajoutés](distillation/extension-contrasts.json). Un modèle projette deux prémisses sur des conséquences distinctes. Le principe associé questionne ces conséquences avec sa méthode et restitue les prémisses sélectionnées dans ce domaine fini. Ce sens de circulation explicite ne représente qu’un usage du principe. Des lois différentes peuvent sélectionner les mêmes valeurs. Dans ce cas, leur sortie commune ne distingue pas le second terme.
+
+| Sens | Paires initiales | Paires actuelles | Liaison directe | Réponse différente | Dont entre fiches de couples distincts |
+|---|---:|---:|---:|---:|---:|
+| M → M | 42 849 | 45 796 | 75 | 46 | 46 |
+| M → P | 42 849 | 45 796 | 354 | 98 | 7 |
+| P → M | 42 849 | 45 796 | 365 | 167 | 76 |
+| P → P | 42 849 | 45 796 | 75 | 1 | 1 |
+
+Les 183 184 paires actuelles incluent 428 diagonales. 869 liaisons directes reproduisent un rôle, un format et une entrée non vide, 19 838 autres passent par une chaîne cohérente sur les branches, 162 477 restent sans témoin dans cet encodage. Les transitions d’un même chemin doivent conserver la branche réellement obtenue. 312 liaisons modifient la seconde réponse quand la première varie. Pour 203 d’entre elles, les deux bras sont présents dans les exemples. Les autres font intervenir une évaluation hypothétique de la même loi sur une entrée alternative. Ces coïncidences symboliques nécessitent une revue du sens des valeurs avant toute conclusion. Rejouer avec `node scripts/unified/directed-census.mjs --check U271a`.
+
+[Contrôle U269x](evidence/U269x-verdict.json). Source identique à U269z avec retrait des lois d’accès. Il retrouve l’empreinte complète de U264z, 61 jeux et 447 niveaux en 16 028 gestes, aucune régression face à la référence. Cela isole une interférence négative du bloc d’accès dans ce contexte. La mesure ne désigne aucun échec individuel.
