@@ -1,3 +1,4 @@
+import {backwardCosts} from './inverse-images.mjs';
 // Necessary successor and predecessor relations of an unbroken path.
 // Positive evidence here is not sufficient for a complete continuation.
 // Vertices which may be skipped must not enter these equations.
@@ -52,16 +53,12 @@ export function precedents(edges,goal){
  if(!edges[goal])return;
  const before=edges.map(()=>new Set()),distance=edges.map(()=>Infinity),ways=edges.map(()=>0);
  for(const [i,list] of edges.entries())for(const {to} of list)before[to].add(i);
- const queue=[goal];
- distance[goal]=0;ways[goal]=1;
- for(const i of queue){
-   for(const j of before[i]){
-     const cost=distance[i]+1;
-     if(cost<distance[j]){
-       distance[j]=cost;queue.push(j);
-     }
-     if(distance[j]===cost)ways[j]=Math.min(Number.MAX_SAFE_INTEGER,ways[j]+ways[i]);
-   }
+ const {costs}=backwardCosts([goal],i=>before[i]);
+ ways[goal]=1;
+ for(const [i,cost]of costs){
+   distance[i]=cost;
+   for(const j of before[i])if(costs.get(j)===cost+1)
+     ways[j]=Math.min(Number.MAX_SAFE_INTEGER,ways[j]+ways[i]);
  }
  return {distance,ways};
 }

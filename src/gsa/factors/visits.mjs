@@ -3,7 +3,8 @@
 // between complementary endpoints suggests an obligation to cover it.
 import {products,coupled} from './products.mjs';
 import {meshes} from './mesh.mjs';
-import {unit,by} from './scene.mjs';
+import {unit,by,move} from './scene.mjs';
+import {bindDirections,navigation} from './path-options.mjs';
 import {descent,slices} from './continuations.mjs';
 import {expectations} from './itinerary-feedback.mjs';
 import {tour,bearing} from './itinerary.mjs';
@@ -91,12 +92,22 @@ export function route(model,left,derive=true,library){
     backward:result.backward,forced:result.forced,eliminations:result.eliminations,construction:result.construction}};
 }
 export function proposals(s,menu,left,options={},library){
-  if(!menu.includes(6))return [];
+  const point=menu.includes(6);
+  if(!point&&(!options.channelTests||!menu.some(move)))return [];
   const out=[];
   const derive=options.relative!==false;
   const propose=m=>{
     const p=route(m,left,derive,library);
     if(!p)return;
+    if(options.channelTests&&derive&&m.sites){
+      p.navigation=navigation(m);
+      if(!point){
+        if(m.law!=='coverage')return;
+        const bound=bindDirections(m,p.steps,menu);
+        if(!bound)return;
+        p.steps=bound;
+      }
+    }else if(!point)return;
     if(library&&m.domains){
       p.product={edges:m.edges,required:m.required,domains:m.domains};
       p.demonstration=p.steps.map(t=>t.factor);
@@ -110,6 +121,7 @@ export function proposals(s,menu,left,options={},library){
       propose(m);
     }
   }
+  if(!point)return out;
   if(!options.noProduct&&!options.noCover)for(const m of products(s)){
     propose(m);
   }
