@@ -5,12 +5,12 @@ import {join} from 'node:path';
 import {read,save,digest,evidence,check,matchSet,sum} from './harness.mjs';
 import {successes} from './success-contrasts.mjs';
 import {inspect} from './panel.mjs';
-const policy='counted-factoredresidualtests';
+const baselinePolicy='counted-factoredresidualtests';
 const path=evidence+'U215c-reuse.json.gz';
 const lineage=evidence+'U215c-lineage.json.gz';
 const distinct=values=>[...new Set(values)].sort();
 const moduleOf=key=>key.slice(0,key.indexOf('/'));
-export function packView(dir,view,batch='U215c-60',group=successes){
+export function packView(dir,view,batch='U215c-60',group=successes,policy=baselinePolicy){
   assert(group.every(c=>successes.includes(c)));
   const folder=join(dir,batch,view,policy);
   const {manifest,rows}=read(join(folder,'panel.json.gz'));
@@ -86,9 +86,9 @@ export function measure(block=read(path)){
   assert.deepEqual(views.map(t=>t.manifest.view),['native','combined']);
   const trials=views.map(({manifest:q,receipts:list})=>{
     matchSet(list.map(t=>t.proof),successes);
-    assert.equal(q.source,manifest.source);assert.equal(q.policy,policy);
+    assert.equal(q.source,manifest.source);assert.equal(q.policy,baselinePolicy);
     for(const {proof:p,levels}of list){
-      assert.equal(p.view,q.view);assert.equal(p.policy,policy);
+      assert.equal(p.view,q.view);assert.equal(p.policy,baselinePolicy);
       assert.equal(log.rows.find(t=>t.code===p.code).levels,levels);
       assert.equal(p.reached.length,p.won);
       assert.match(p.physical,/^[a-f0-9]{64}$/);

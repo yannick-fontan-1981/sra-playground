@@ -13,3 +13,10 @@ for(const [tag,games,levels,steps,calls,missing]of [
   assert.deepEqual(summary.notObserved,missing);
   assert(uses.every(t=>t.calls>0));
 });
+
+import {compare} from '../../scripts/unified/success-contingent.mjs';
+test('observational planning serves adversarial replies, uncertain assignments and hidden rates',()=>{
+  const {users,identical,levels,actions}=compare();
+  assert.deepEqual(users.map(u=>[u.code,u.calls,u.replies]),[['CONN',305,305],['MIND',15,0],['REGN',2,0]]);
+  assert.deepEqual([identical,levels,actions],[6,36,296]);
+});
