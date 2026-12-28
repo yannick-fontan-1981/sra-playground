@@ -8,6 +8,8 @@ import {ground,register} from './relative-keys.mjs';
 import {displace,pressure,substrate,winning} from './layers.mjs';
 import {encounter,indication,learnObstruction}from './legend-feedback.mjs';
 import {compose,select} from './cooperation.mjs';
+import {panelAt,centered} from './marked-cores.mjs';
+import {expectProfile,checkProfile} from './profile-view.mjs';
 
 function changed(m,s,n,i){
  const t=m.cells[i];
@@ -22,6 +24,10 @@ function sample(g,n,i){
 }
 function visible(g,s,n,next){
  const i=next.p[next.turn];
+ if(g.cores){
+   const core=centered(g.m,n.rows,g.k.mark,g.roles[next.turn].a);
+   if(core!=null)return i===core&&changed(g.m,s,n,i);
+ }
  return sample(g,n,i)===g.k.mark&&changed(g.m,s,n,i);
 }
 // A support can change the visible colour of a moving object. Require
@@ -69,17 +75,18 @@ function trial(g,s,left,avoid,pads){
  }
  return best;
 }
-function observedLinks(g,s,n,old,next,connections){
+function observedLinks(g,s,n,old,next,connections,profile){
  for(let t of g.conditions){
    if(!t||t.group.gates[0]!==t.i)continue;
    const {pads,gates}=t.group;
    if(gates.some(i=>old.p.includes(i)||next.p.includes(i)||old.v[i]!==next.v[i]))continue;
-   const shift=gates.some(i=>changed(g.m,s,n,i));
+   const shift=profile?gates.some(i=>profile.links.find(x=>x.at===i)?.shift):gates.some(i=>changed(g.m,s,n,i));
    connections.see(pads.length,pressure(g,old,pads),pressure(g,next,pads),shift);
  }
 }
 export class KeyedMotion{
- constructor(memory){
+ constructor(memory,options={}){
+   this.cores=!!options.cores;
    this.foreign=mechanisms(memory.find(x=>x.op==='relative')?.contacts??[])
      .filter(t=>t.axial&&t.translation);
    this.connections=new Connections(memory);
@@ -98,6 +105,7 @@ export class KeyedMotion{
    const g=ground(register(s));
    if(!g||!g.bays.length&&!g.docks.length)return;
    g.direct=menu.includes(6);
+   if(this.cores&&centered(g.m,s.rows,g.k.mark,g.k.selected)===g.start.p[g.start.turn])g.cores=true;
    this.g=g;this.state=g.start;
  }
  bind(g){
@@ -167,7 +175,7 @@ export class KeyedMotion{
    const activation=this.connections.relation();
    const symbol=encounter(g,state,d,future);
    const proof={law:'relative',phase:this.kind,scope:'key',activation,expanded,
-     ...symbol&&{symbol},
+     ...symbol&&{symbol},...g.cores&&{profile:expectProfile(g,state,future,command)},
      prior:g.roles.some(x=>x.rule?.sources>0)||!!(g.plates.length&&activation.sources),
      roles:g.roles.length,targets:g.bays.length+g.docks.length,
      rules:g.roles.map(r=>r.rule?[r.rule.from,r.rule.to]:null),
@@ -190,14 +198,15 @@ export class KeyedMotion{
    let next=test?.future;
    if(!test){
      this.path=undefined;
-     const j=c.p?g.roles.findIndex(t=>t.selectors.some(p=>p.join()===c.p.join())):-1;
+     const j=c.p?g.cores?panelAt(g.roles,c.p):g.roles.findIndex(t=>t.selectors.some(p=>p.join()===c.p.join())):-1;
      this.bind(g);
      next=displace(g,state,j>=0?{d:6,j}:c.d);
    }
    const predicted=test?.proof.symbol??encounter(g,state,c.d,next);
    const signal=indication(g,state,predicted,s.rows,n.rows,film);
+   const profile=next&&g.cores?checkProfile(g,s.rows,n.rows,test?.proof.profile??expectProfile(g,state,next,c)):undefined;
    if(next&&visible(g,s,n,next)){
-      observedLinks(g,s,n,state,next,this.connections);
+      observedLinks(g,s,n,state,next,this.connections,profile);
       const changedRule=g.op!==this.connections.relation().op;
       if(induced||changedRule)this.newInformation=true;
       this.previous=state;
@@ -205,7 +214,7 @@ export class KeyedMotion{
       if(test)this.path.shift();
       if(test?.terminal||changedRule||law&&r.rule&&r.rule.from[0]!==law.from[0])
         this.path=undefined;
-      return {ok:!test?.terminal,observed:next.p,induced,signal};
+      return {ok:!test?.terminal,observed:next.p,induced,signal,...profile&&{profile}};
    }
    this.path=undefined;
    if(move(c.d)&&!changed(g.m,s,n,i)){
@@ -213,7 +222,7 @@ export class KeyedMotion{
      const obstacle=learnObstruction(g,state,signal);
      // The flash names a role, not necessarily the physical pigment.
      // Keep an independent hypothesis for the other actors' viewpoint.
-     const detail=obstacle?{signal,obstruction:[state.turn,signal.at]}:{};
+     const detail={...obstacle&&{signal,obstruction:[state.turn,signal.at]},...profile&&{profile}};
      let j=g.step[c.d][i],k=g.step[c.d][j];
      if(g.homes[j]==null&&g.homes[k]!=null)j=k;
      if(g.homes[j]!=null){
