@@ -72,3 +72,20 @@ test('withdrawing the new experiments restores the old configuration',()=>{
   assert(configuration('factoredhandover').handover);
   assert.deepEqual(configuration('factoredhandoverwithouttransferstance'),configuration('factoredcores'));
 });
+
+test('the first identification probe works with and without optional planning',async()=>{
+  const {read,evidence,game}=await import('../../scripts/unified/harness.mjs');
+  const {decode}=await import('../../scripts/unified/distill-records.mjs');
+  const {Relative}=await import('../../src/gsa/factors/relational-motion.mjs');
+  const {scan}=await import('../../src/gsa/factors/scene.mjs');
+  const {initialMemory}=await import('../../scripts/unified/teaching-motion.mjs');
+  const c='SS07';
+  const t=read(evidence+'U148a-branches.json.gz').cases.find(x=>x.code===c).trace.events[0];
+  const s=scan(decode(t.frame,t.w));
+  for(const handover of [true,false]){
+    const x=new Relative(initialMemory(c),{handover});
+    const opening=x.propose(s,t.menu,game.get(c).budgets[0]);
+    assert.equal(opening.proof.phase,'contrast');
+    assert.equal(opening.proof.handover,undefined);
+  }
+});
