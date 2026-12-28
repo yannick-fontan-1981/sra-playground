@@ -8,7 +8,7 @@ import {successes} from './success-contrasts.mjs';
 import {reference} from './teaching-sources.mjs';
 import {simulate} from './forecast-effects.mjs';
 import {move} from '../../src/gsa/factors/scene.mjs';
-import {receivers,outcome,pair} from '../../src/gsa/factors/motion-order.mjs';
+import {motionTerms} from '../../src/gsa/factors/motion-order.mjs';
 
 const old=read(evidence+'U223d-simulation.json.gz');
 const path=evidence+'U223e-menus.json.gz';
@@ -23,9 +23,7 @@ export function menus(article){
     const t=trace.events[i];
     if(move(t.d))controls++;
     if(ready.length<2)return;
-    const edges=receivers(e,s,bodies);
-    const projected=ready.map(([d,x])=>outcome(e,edges,bodies,d,x,previous));
-    const terms=projected.map((a,j)=>projected.map((b,k)=>j<k?pair(a,b,history):null));
+    const terms=motionTerms(e,s,bodies,ready,history,previous);
     if(!move(t.d))return;
     const target=ready.findIndex(([d])=>d===t.d);
     questions.push({i,terms,target,n:ready.length,directions:ready.map(t=>t[0]),

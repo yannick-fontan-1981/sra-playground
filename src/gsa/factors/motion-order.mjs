@@ -60,6 +60,12 @@ export function pair(a,b,orient){
   return [[...u,...contrast(a.extra,b.extra,extra)],[...v,...contrast(b.extra,a.extra,extra)]];
 }
 
+export function motionTerms(e,s,bodies,ready,history,previous){
+  const edges=receivers(e,s,bodies);
+  const projected=ready.map(([d,x])=>outcome(e,edges,bodies,d,x,previous));
+  return projected.map((a,j)=>projected.map((b,k)=>j<k?pair(a,b,history):null));
+}
+
 // All opponents carry the same weight. A pair contributes equal and
 // opposite support to its two sides. Ties are retained, never broken by
 // a direction or the order in which the controls were presented.

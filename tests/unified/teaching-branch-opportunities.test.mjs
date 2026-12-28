@@ -60,3 +60,42 @@ test('one vote and one decision tree agree under permutation without inventing a
   assert.throws(()=>estimates({tree:leaf(2),votes:[]}));
   assert.throws(()=>estimates({tree:leaf(.5),votes:[['origin',1]]}));
 });
+
+import {BranchChoice} from '../../src/gsa/factors/branch-choice.mjs';
+const menu=[1,2,3,4];
+const plans=()=>[3,4,1,2].map(d=>({command:{d},utility:1,relation:'response'}));
+const hypothesis={tree:{belief:.5,yes:5,no:5},votes:[['route.approach',16]]};
+test('a free choice can be revised and then checked against the next perceived body',()=>{
+  const s=make(),e=episode(),b=subjects(s);
+  const pilot=new BranchChoice(hypothesis);
+  const chosen=pilot.compare(e,s,b,menu,plans());
+  assert.equal(chosen.command.d,4);
+  assert.equal(chosen.branchChoice.incumbent.d,3);
+  const next=scan(forecast(e,s,b)(4).rows);
+  const result=pilot.learn(s,4,next,false,chosen.branchChoice);
+  assert.deepEqual(result,{executed:true,matched:true,credit:false});
+  assert.equal(pilot.compare(e,next,[{...b[0],t:next.objects.find(t=>t.x===3)}],menu,plans()),undefined);
+  pilot.interrupt();
+  assert.equal(pilot.history.length,0);
+  assert.equal(pilot.memory.wins,0);
+  assert.equal(pilot.learn(next,4,undefined,true,chosen.branchChoice).matched,false);
+  assert.equal(pilot.memory.wins,1);
+  assert.equal(pilot.first,undefined);
+});
+test('a purposeful course, no observed motion, an affordable continuation or disagreement preserves the proposal',()=>{
+  const s=make(),e=episode(),b=subjects(s);
+  const pilot=new BranchChoice(hypothesis);
+  const p=plans();
+  p[0].route=['protected'];
+  assert.equal(pilot.compare(e,s,b,menu,p),undefined);
+  assert.equal(pilot.compare(e,s,[],menu,plans()),undefined);
+  pilot.learn(s,1,s,false);
+  assert.equal(pilot.compare(e,s,b,menu,plans()),undefined);
+  pilot.interrupt();
+  const v=plans();v[1].utility=.35;
+  assert.equal(pilot.compare(e,s,b,menu,v).command.d,3);
+  const local=new BranchChoice(null,{localDirections:true});
+  const incumbent=local.compare(e,s,b,menu,plans());
+  assert.equal(incumbent.command.d,3);
+  assert.equal(incumbent.branchChoice.switch,false);
+});

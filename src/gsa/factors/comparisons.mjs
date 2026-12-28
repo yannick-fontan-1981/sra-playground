@@ -202,3 +202,23 @@ export function supportedAlternative(ranked,describe,weight){
   }
   return best;
 }
+
+// Apply one comparative judgement to already ranked, exploratory plans.
+// Scores represent log odds in bits, relative to the current first plan.
+// Keep the same evidence and utility accounting for clicks and movements.
+export function preferRanked(plans,source,read,field,weight=.64){
+  let incumbent,compared=0;
+  const result=supportedAlternative(plans,(p,first)=>{
+    const item=read(p);
+    if(!item||!Number.isFinite(item.score))return;
+    if(first)incumbent=item;
+    compared++;
+    return {values:[1/(1+2**(incumbent.score-item.score))],item};
+  },weight);
+  if(compared<2)return;
+  const selection={source,incumbent,compared,switch:!!result};
+  if(!result)return {...plans[0],[field]:selection,margin:plans[0].utility-plans[1].utility};
+  const {p,loss,gain,increase,target}=result;
+  return {...p,[field]:{...selection,item:target.item,loss,gain,increase},
+    utility:p.utility+increase,margin:increase-loss};
+}
