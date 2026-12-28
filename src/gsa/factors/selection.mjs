@@ -18,12 +18,13 @@ export function replacement(before,current,options,previous,preferred){
   if(!target)return;
   const {control,view,distinct,unique}=target;
   const clear=focusedView(before.core,[]);
+  const restored=unique&&distinct&&sameEncoding(previous,view);
   return {before,current,control,distinct,unique,tests:[
     {method:'direct',actions:[{select:control}],expected:[view]},
     {method:'release',actions:[{select:current},{select:control}],expected:[clear,view]},
-    {method:'undo',actions:[{undo:true},{select:control}],expected:[previous??null,view],
-      unsafe:!previous||!sameEncoding(previous.core,before.core)||sameEncoding(before,previous)||
-        previous.marks.length>0}
+    {method:'undo',actions:restored?[{undo:true}]:[{undo:true},{select:control}],
+      expected:restored?[previous]:[previous??null,view],
+      unsafe:!previous||!sameEncoding(previous.core,before.core)||sameEncoding(before,previous)}
   ]};
 }
 export function checkReplacement(plan,method,observed){

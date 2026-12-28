@@ -9,6 +9,9 @@ test('no untested direct replacement beats a checked alternative',()=>{
   assert.equal(compareReplacements(plan,{direct:[a],release:[z,b]}).preferred,'release');
   assert.equal(compareReplacements(plan,{direct:[b],release:[z,b]}).preferred,'direct');
   assert.equal(compareReplacements(plan,{undo:[z,b]}).preferred,'undo');
+  const back=replacement(a,0,choices,b,1);
+  assert.equal(back.tests[2].actions.length,1);
+  assert.equal(compareReplacements(back,{undo:[b]}).preferred,'undo');
   assert.equal(compareReplacements(plan,{release:[a,b]}).preferred,null);
 });
 test('the visible switch can hide a consumption, alias or undo of a real change',()=>{
