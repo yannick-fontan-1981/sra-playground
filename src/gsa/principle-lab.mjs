@@ -34,12 +34,13 @@ function search(history,banned){
     }
   }
   const rows=[];
+  const positives=history.filter(e=>e.outcome==='restore').length;
   for(const [id,rule] of candidates){
     const evidence=history.filter(e=>applies(rule.when,e.facts));
     const supports=evidence.filter(e=>e.repair.length);
     const opposed=evidence.filter(e=>e.outcome==='restore'||e.outcome==='failed');
     const reason=banned.has(id)?'withdrawn':opposed.length?'counterexample':
-      history.filter(e=>e.outcome==='restore').length<2?'missing positive controls':null;
+      positives<2?'missing positive controls':null;
     rows.push({...rule,reason,support:supports.map(e=>e.source),opposed:opposed.map(e=>e.source)});
   }
   rows.sort((a,b)=>a.when.length-b.when.length||b.support.length-a.support.length);
@@ -85,7 +86,10 @@ export class PrincipleLab {
     const {source,facts}=ticket;
     const e={source,facts:{...facts},outcome,refs:[...refs],repair:[...repair]};
     validate(e);
-    if(this.#frozen||this.#seen.has(source)||this.#history.length>=512)
+    // A repeat cannot promote itself. It can still refute an adopted
+    // strategy, even when a hidden state changes behind the same raster.
+    const contradiction=outcome==='failed'&&ticket.experiment&&this.#phase==='adopted';
+    if(this.#frozen||(this.#seen.has(source)&&!contradiction)||this.#history.length>=512)
       return {stored:false,state:this.state()};
     const approved=this.decide(source,facts);
     if(!equal(ticket,approved)||ticket.experiment!==['verified','failed'].includes(outcome)||

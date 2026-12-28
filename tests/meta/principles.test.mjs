@@ -71,7 +71,7 @@ test('credit, overrides and insufficient budget cannot promote or refute an expe
   }
 });
 
-test('an actual failed intervention rolls back the rule, leaving the method memory intact',async()=>{
+test('an injected null response rolls back the rule, leaving the method memory intact',async()=>{
   const {episode,memory,n}=await proposed();
   const before=memory.checkpoint().methods;
   const o=episode.suggest(n,commands,commands[1]);
@@ -79,4 +79,35 @@ test('an actual failed intervention rolls back the rule, leaving the method memo
   assert.equal(r.principleReview.review.change,'rollback');
   assert.deepEqual(memory.checkpoint().methods,before);
   assert.equal(new PrincipleMemory(memory.checkpoint()).lab.state().phase,'reference');
+});
+
+test('repeat evidence cannot promote, but contrary feedback on a known scene must still retract',()=>{
+  const lab=new PrincipleLab(M33.final.principles);
+  const e=lab.checkpoint().events.find(e=>e.outcome==='verified');
+  const ticket=lab.decide(e.source,e.facts);
+  assert.equal(ticket.repeat,true);
+  assert.equal(lab.observe(ticket,e).stored,false);
+  const change=lab.observe(ticket,{outcome:'failed',refs:[e.source]});
+  assert.equal(change.change,'rollback');
+  assert.equal(new PrincipleLab(lab.checkpoint()).state().phase,'reference');
+});
+
+test('new evidence can replace the failed premise without editing the interpreter',()=>{
+  const lab=new PrincipleLab();
+  record(lab,'a',{},'restore');
+  record(lab,'b',{},'restore');
+  const both={centreUnique:true,previousMiss:true};
+  record(lab,'c',both,'retained');
+  record(lab,'d',both,'retained');
+  record(lab,'e',both,'verified');
+  assert.deepEqual(lab.state().rule.when,[['centreUnique',true]]);
+  record(lab,'f',{centreUnique:true},'failed');
+  record(lab,'g',{centreUnique:true},'restore');
+  assert.equal(lab.state().phase,'shadow');
+  assert.deepEqual(lab.state().rule.when,[['previousMiss',true]]);
+  record(lab,'h',both,'retained');
+  record(lab,'i',both,'verified');
+  assert.equal(lab.state().phase,'adopted');
+  assert.equal(lab.decide('j',features({centreUnique:true})).experiment,false);
+  assert.equal(lab.decide('k',features({previousMiss:true})).experiment,true);
 });

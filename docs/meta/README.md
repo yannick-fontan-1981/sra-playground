@@ -1,6 +1,8 @@
 # GSA — Modélisation explicite et métacognition
 
-[Fiabilité et attribution causale, M25 à M32](reliability.md) · [Mémoire et transfert entre univers, M17 à M24](transfer.md) · [Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction-de-m01-à-m16)
+[Révision des principes, M33 à M40](principles.md) · [Fiabilité et attribution causale, M25 à M32](reliability.md) · [Mémoire et transfert entre univers, M17 à M24](transfer.md) · [Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction-de-m01-à-m16)
+
+**M33 à M40.** GSA a remplacé un critère de choix d'expérience après avoir provoqué une réfutation sur HDL2. La version révisée conserve 356 localisations correctes en 611 gestes contre 624 sur des départs ciblés. Deux contrôles sans intervention sont détaillés dans le [rapport](principles.md). Le [point de reprise](M40-checkpoint.json) permet de réutiliser le principe dans le mode expérimental.
 
 **M25 à M32.** GSA suspend les trois erreurs d'attribution repérées dans les archives M17 et les révise après sept gestes de contrôle. Au niveau 8, la leçon corrigée gagne une localisation sur 56 dans les autres jeux et corrige quatre erreurs sur quatre dans son univers d'origine. Les [contre-épreuves](reliability.md) séparent l'observation d'un retour et l'attribution du contrôle.
 
