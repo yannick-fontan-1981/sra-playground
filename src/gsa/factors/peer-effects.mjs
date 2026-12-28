@@ -57,7 +57,13 @@ export class PeerEffects{
       const describe=plan=>{
         if(plan.relation!=='responseTo'||plan.route)return;
         const q=predict(plan.command);
-        if(q)return {values:[q.respond.value,q.distinct.value],forecast:q};
+        if(!q)return;
+        const values=[];
+        for(const t of [q.respond,q.distinct]){
+          if(!(t.no+t.yes))return;
+          values.push(t.prior,t.yes/(t.no+t.yes),t.value);
+        }
+        return {values,forecast:q};
       };
       // A gain in observable activity alone cannot overrule the incumbent
       // when the alternative tends to reproduce an already known outcome.

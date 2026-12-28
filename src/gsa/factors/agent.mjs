@@ -54,6 +54,7 @@ import {family,vocabulary} from './interaction.mjs';
 import {add,assimilate,episode,opKey} from './effects.mjs';
 import {propose,pointRole,accessPlan} from './relations.mjs';
 import {Access} from './access.mjs';
+import {PeerEffects} from './peer-effects.mjs';
 
 export function configuration(policy){
   const [name]=policy.split('without'),cut=withdrawals(policy);
@@ -258,6 +259,7 @@ export function configuration(policy){
     contingent:checkpoint.contingent&&!cut.includes('replyplans'),
     conditionalTests:checkpoint.conditionalTests&&!cut.includes('antecedenttests'),
     branchAccess:checkpoint.branchAccess&&!cut.includes('pointbranches'),
+    peerEffects:checkpoint.peerEffects&&!cut.includes('peerlessons'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
@@ -322,7 +324,7 @@ export function configuration(policy){
 const lessonFields=[
   'conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout',
   'partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy',
-  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions'
+  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions','peers'
 ];
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
@@ -344,7 +346,8 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers){
+    if(options.peerEffects&&peers)this.peers=new PeerEffects(peers);
     if(classes!==undefined){
       validateBank(classes);
       if(options.targetClasses)this.classes=new ClassEvidence(classes);
@@ -502,6 +505,7 @@ export class Reasoner{
     for(const [i,link] of agreements.entries())link.model=bindMatch(graph,link,i);
     const test=this.study?.next(b);
     if(this.options.branchAccess&&this.access)e.registerExperiments=plans=>this.access.catalogue(o,plans);
+    if(this.peers&&this.access)e.peers=this.peers.trial(s.raw??s,this.access.anchor(o));
     let plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements,this.space,this.sequence,test?.act,this.study,this.delivery,this.revision,this.transactions);
     if(plan?.course?.live?.retry&&!this.options.noRecovery&&this.initial.hash!==o.frame_hash){
       const prior=this.history.at(-1),tried=e.restarts??=new Set();
@@ -640,7 +644,8 @@ export class Reasoner{
     const witnesses=this.options.sharedTrials&&observers(this.inferences?.probes,s,c,test);
     const anticipatedChange=c.p&&e.responseHistory?.forecast(s.raw??s,e.previous,c.p);
     const classForecast=c.p&&e.classes?.forecast(s.raw??s,e.previous,c.p);
-    const question={...classForecast&&{classForecast},...plan.classLesson&&{classLesson:plan.classLesson},...anticipatedChange&&{anticipatedChange},...plan.responseLesson&&{responseLesson:plan.responseLesson},...witnesses&&{externalForecasts:witnesses.map(t=>t.proof)},...continuation&&{continuation},...plan.inference&&{inference:plan.inference},...plan.access&&{access:plan.access},...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const peerForecast=c.p&&e.peers?.predict(c);
+    const question={...peerForecast&&{peerForecast},...plan.peerChoice&&{peerChoice:plan.peerChoice},...classForecast&&{classForecast},...plan.classLesson&&{classLesson:plan.classLesson},...anticipatedChange&&{anticipatedChange},...plan.responseLesson&&{responseLesson:plan.responseLesson},...witnesses&&{externalForecasts:witnesses.map(t=>t.proof)},...continuation&&{continuation},...plan.inference&&{inference:plan.inference},...plan.access&&{access:plan.access},...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -649,7 +654,7 @@ export class Reasoner{
       h.appraisal=evaluation.proof;
       return evaluation;
     });
-    this.pending={ref,c,s,classForecast,anticipatedChange,test,witnesses,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
+    this.pending={ref,c,s,peerForecast,classForecast,anticipatedChange,test,witnesses,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
       snapshot:{competition:plan.receipt?.competition,hash:o.frame_hash,status:o.state,menu:o.available_action_refs.join(','),tracks:new Map(e.tracks),ref}};
     this.stats.made++;
@@ -688,6 +693,11 @@ export class Reasoner{
       return exact?'restored':'changed';
     }
     const credit=o.levels_completed>p.completed;
+    let peerResult;
+    if(p.peerForecast){
+      const reaction=e.peers.anchor.reaction(o);
+      peerResult=this.peers.observe(p.peerForecast,credit||reaction.respond,credit||reaction.distinct,ref);
+    }
     const classResult=p.classForecast&&e.classes.observe(p.classForecast,credit||o.frame_hash!==p.snapshot.hash,ref);
     const inputChanged=p.anticipatedChange&&e.responseHistory.observe(p.anticipatedChange,o.frame_hash!==p.snapshot.hash,ref);
     let n=credit?undefined:this.view(next.rows);
@@ -772,7 +782,7 @@ export class Reasoner{
     const assignment=observeOptions(e,p,n,credit,ref);
     const scopeReadings=observeField(e,p.field?.requests,n,remaining);
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
-    this.last={...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }

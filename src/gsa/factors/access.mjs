@@ -44,15 +44,35 @@ export class Access{
     const edge=current.edges.get(edgeId(plan.command));
     return !!edge&&!edge.inconsistent;
   }
+  anchor(o){
+    if(!(this.options.branchAccess||this.options.peerEffects)||!o.available_action_refs.includes('ACTION6'))return;
+    const node=this.read(snapshot(o)),edge=node.anchor;
+    if(!edge||edge.inconsistent)return;
+    return {ref:edge.ref,p:edge.command.p,active:edge.dest!==node.id,
+      tested:c=>node.pointsTried?.has(edgeId(c)),
+      reaction:after=>{
+        const id=address(snapshot(after)),respond=id!==node.id;
+        return {respond,distinct:respond&&id!==edge.dest};
+      }};
+  }
   learn(before,c,o){
-    if(c.d<1||c.d>5&&!(this.options.branchAccess&&c.d===6&&c.p))return;
+    const points=this.options.branchAccess||this.options.peerEffects;
+    if(c.d<1||c.d>5&&!(points&&c.d===6&&c.p))return;
     if(c.p&&(c.d!==6||!before.menu.split(',').includes('ACTION6')))return;
     const a=this.read(before),b=this.read(snapshot(o));
     const key=edgeId(c);
-    const prior=a.edges.get(key);
+    // Peers can observe an outcome without authorizing a navigation
+    // edge. The latter changes reachability and is separately withdrawn.
+    const trials=c.p?(a.pointsTried??=new Map()):a.edges;
+    const prior=trials.get(key);
     const inconsistent=!!prior&&(prior.inconsistent||prior.dest!==b.id);
-    a.edges.set(key,{dest:b.id,ref:o.observation_ref,inconsistent,mark:o.frame_hash,
-      ...c.p&&{command:{d:c.d,p:c.p.slice()}}});
+    const edge={dest:b.id,ref:o.observation_ref,inconsistent,mark:o.frame_hash,
+      ...c.p&&{command:{d:c.d,p:c.p.slice()}}};
+    trials.set(key,edge);
+    if(c.p){
+      a.anchor=edge;
+      if(this.options.branchAccess)a.edges.set(key,edge);
+    }
   }
   request(b,initial,previous){
     const current=this.read(snapshot(b.o));
