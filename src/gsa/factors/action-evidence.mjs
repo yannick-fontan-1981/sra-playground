@@ -73,3 +73,32 @@ export function expectation(model,mask){
   }
   return readings;
 }
+
+// A transfer may replace an undecided probe by another probe. It cannot
+// displace a plan, a controlled comparison or a live forecast. Its entire
+// influence is bounded by that of the initial addressed-object score.
+export function preferResponse(tree,scene,event,ranked){
+  const base=ranked[0];
+  if(base?.relation!=='responseTo'||!base.command.p)return;
+  const prior=event?.command?.p&&{scene:event.old.raw??event.old,p:event.command.p};
+  const view=perspective(scene,prior);
+  const scores=[];
+  for(const plan of ranked){
+    if(base.utility-plan.utility>.64)break;
+    if(plan.relation!=='responseTo'||!plan.command.p)continue;
+    const mask=address(view,plan.command.p);
+    if(mask===undefined)continue;
+    const proof=[];
+    const belief=predict(tree,mask,proof,predicates);
+    scores.push({plan,belief,proof});
+  }
+  const first=scores[0];
+  if(scores.length<2||first.plan!==base)return;
+  const value=a=>a.plan.utility+.64*(a.belief-first.belief);
+  scores.sort((a,b)=>value(b)-value(a));
+  const chosen=scores[0],alternative=scores[1];
+  const responseLesson={before:first.plan.command.p,prior:first.belief,score:chosen.belief,
+    paths:[first.proof,chosen.proof],cost:base.utility-chosen.plan.utility,compared:scores.length,
+    changed:chosen!==first};
+  return {...chosen.plan,responseLesson,utility:value(chosen),margin:value(chosen)-value(alternative)};
+}

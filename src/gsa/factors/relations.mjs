@@ -2,6 +2,7 @@
 // are independent operations. A stationary site can be a destination,
 // interaction locus and landmark at the same time.
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
+import {preferResponse} from './action-evidence.mjs';
 import {propose as assign} from './topology.mjs';
 import {offer} from './insets.mjs';
 import {proposeValues} from './missing.mjs';
@@ -234,6 +235,10 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
       return {...plan,bodies,options:sorted.length,utility:best.utility,preference,
         margin:preference.gain-preference.loss};
     }
+  }
+  if(e.change&&!experiment&&best.relation==='responseTo'){
+    const revision=preferResponse(e.change,s.raw??s,e.previous,sorted);
+    if(revision)return {...revision,bodies,options:sorted.length};
   }
   return {...best,bodies,options:sorted.length,margin:best.utility-(sorted[1]?.utility??0)};
 }
