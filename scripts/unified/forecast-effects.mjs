@@ -28,7 +28,7 @@ export function grade(before,after,claim){
   }
   return {predicted,observed,matched};
 }
-export function simulate({source,trace,audit}){
+export function simulate({source,trace,audit},predictMenu){
   inspect(source,trace);
   const memory=new ProgressSigns(),cases=[],replies=[];
   let e=episode(),start,s,history=orient(memory),eligible=0,possible=0;
@@ -40,6 +40,7 @@ export function simulate({source,trace,audit}){
     const bodies=t.menu.some(move)?ground(e,s).bodies:[];
     const predict=forecast(e,s,bodies);
     const guessed=new Map(t.menu.filter(move).map(d=>[d,predict?.(d)]));
+    if(predictMenu)predictMenu({i,e,s,bodies,history,guessed});
     const a=audit.rows[i];
     const tested=[{d:t.d,frame:u?.frame,credit:t.credit},
       ...a.forks.map(q=>({d:q.command.action,frame:q.frame,credit:q.result.won>a.before.won}))];

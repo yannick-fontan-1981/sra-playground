@@ -72,9 +72,9 @@ function proximity(s){
 }
 export const describeReply=s=>[field(s),composition(s),proximity(s)];
 export const summarize=rows=>describeReply(scan(rows));
-export function contrast(a,b){
-  const masks=names.map(()=>0);
-  for(const [g,terms]of names.entries()){
+export function contrast(a,b,fields=names){
+  const masks=fields.map(()=>0);
+  for(const [g,terms]of fields.entries()){
     for(let j=0;j<terms.length;j++){
       const x=a[g][j],y=b[g][j];
       if(x!=null&&y!=null&&x>y)masks[g]|=1<<j;
