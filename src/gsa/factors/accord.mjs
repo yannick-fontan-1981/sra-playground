@@ -4,6 +4,7 @@
 import {borderDistance} from './geometry.mjs';
 import {Transformations,deriveNext,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
+import {compareSchedules} from './schedules.mjs';
 import {References,Reentries,Resumption} from './references-history.mjs';
 import {Drift} from './drift.mjs';
 import {readings,extend,difference,projectChange,replace} from './variables.mjs';
@@ -169,7 +170,7 @@ export class Accord{
     if(this.options.versions)this.references=new References(this.options.windows,this.options.safeViews,this.options.acquisitionTests);
     if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
-    this.positions=new Map();
+    this.positions=new Map();this.scheduleTests=new Set();
     this.rejected=new Set();this.depots=new Map();
     this.catalog=new Map();this.held=new Map();this.shapes=new Map();this.anchors=new Map();this.reached=new Map();
     this.previous=undefined;this.denied=new Set();this.offers=undefined;
@@ -322,6 +323,7 @@ export class Accord{
       }
     }
     if(this.options.returnTests)this.references?.weigh(proposals,routePrice);
+    if(this.options.scheduleTests)priceDeliveries(proposals,this.scheduleTests,left);
     // A prediction about which reference will be affected can distinguish
     // competing references. It never selects a direction on its own.
     for(const plan of proposals){
@@ -749,7 +751,13 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     signature:t=>keyOf(t)+'/'+t.amount,position:t=>pose(t.p),menu:menu.filter(move),remaining:left,
     uncertain:!!(first.unseen||first.push||first.deposit)
   }:undefined;
+  const scheduleModel=options.scheduleTests&&!v.alike?{
+    start,advance,arrival,keyOf,commands:menu.filter(move),
+    supplies:[...refills.keys()],
+    rules:[...cells.values()].map(t=>[t.item,t.role,!!t.rhythm]).sort()
+  }:undefined;
   return {command:path[0].command,utility:.86+chosen.value,projection,...excursion&&{excursion},
+    ...scheduleModel&&{scheduleModel},
     relation:'transformation',terms:[s.mapRole?s.mapRole(bodies[group.i].t):bodies[group.i].t,subject,required],route:path.map(t=>t.command.d),
     calculation,slot:v,group,expanded:run.expanded,cut:run.cut,alternatives:run.paths.length};
 }
@@ -812,4 +820,62 @@ export function bindTransformation(plan,graph,ask,e){
     const values=figureAt(n,v);
     if(values.length)return !values.some(x=>same(v.display,x));
   });
+}
+
+// Only compare demands served by the same observable variable, carrier
+// and consumables. The two goal-specific predictions must agree on the
+// effect of each operation. A dissenting transition is left open.
+function priceDeliveries(proposals,checked,left){
+  const blocks=new Map();
+  for(const p of proposals){
+    const d=p.scheduleModel,r=p.calculation;
+    if(!d||r.aligned||p.slot.recalled||!p.slot.reference?.visible)continue;
+    const k=JSON.stringify([p.group.i,r.display,r.before,d.supplies,r.budget?.capacity]);
+    if(!blocks.has(k))blocks.set(k,new Map());
+    const set=blocks.get(k);
+    if(!set.has(r.id))set.set(r.id,[]);
+    set.get(r.id).push(p);
+  }
+  for(const set of blocks.values()){
+    if(set.size<2)continue;
+    const representatives=[...set.values()].map(group=>group[0]);
+    const models=representatives.map(t=>t.scheduleModel);
+    const ids=[...set.keys()];
+    const goals=representatives.map(p=>p.calculation.want);
+    if(new Set(goals).size<2)continue;
+    const first=models[0],bound=representatives[0].calculation.budget;
+    const signature=JSON.stringify([ids,goals,first.supplies,bound?.capacity,models.map(t=>t.rules)]);
+    const available=70000-(checked.expanded??0);
+    if(checked.has(signature)||available<ids.length)continue;
+    checked.add(signature);
+    let conflicts=0;
+    const identify=t=>t.p.map(key).join(';')+'|'+models.map(d=>d.keyOf(t)).join('/');
+    const step=(s,d)=>{
+      const edge=first.advance(s,d);
+      if(!edge?.state.x)return;
+      const state=edge.state;
+      for(const other of models.slice(1)){
+        const v=other.advance(s,d);
+        if(!v?.state.x||v.state.amount!==state.amount||v.state.used!==state.used||
+            identity(v.state.x)!==identity(state.x)||key(v.p)!==key(edge.p)){conflicts++;return}
+      }
+      const settled=models.flatMap((t,i)=>t.arrival(state)?[ids[i]]:[]);
+      if(state.amount===0&&!settled.length)return;
+      return {state,settle:settled,uncertain:!!(edge.push||edge.deposit||edge.unseen)};
+    };
+    const result=compareSchedules(first.start,ids,first.commands,step,{
+      identify,remaining:left,limit:Math.floor(available/ids.length),
+      dominates:(a,b)=>!bound||a.amount>=b.amount
+    });
+    checked.expanded=(checked.expanded??0)+result.expanded;
+    const feasible=result.results.filter(t=>t.cost!=null);
+    for(const [id,plans] of set)for(const plan of plans){
+      const trial=result.results.find(t=>t.first===id);
+      const matches=trial.commands?.[0]===plan.command.d;
+      const gain=result.proved&&matches&&feasible.length>1?
+        routePrice*Math.log2((1+Math.max(...feasible.map(t=>t.cost)))/(1+trial.cost)):0;
+      plan.calculation.schedule={...result,conflicts,shared:ids,conditional:true,first:id,matches,gain};
+      plan.utility+=gain;
+    }
+  }
 }
