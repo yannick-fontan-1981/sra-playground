@@ -1,0 +1,213 @@
+{
+  "source": "8ce154298e419d69603d921ad3b9de401573ef56",
+  "fingerprint": "20f1764c03bf98116baf76f5ee9520fd3729ebbcb110cc38a50d2c33295f3c0a",
+  "policy": "counted-factoredrolesets",
+  "mode": "gsa-only",
+  "authority": 0,
+  "proof": {
+    "runs": [
+      {
+        "code": "M0R0",
+        "view": "native",
+        "hash": "4231f64823b37e201300d4134f36589cee6a8313afa34af80b21327c9795de08",
+        "count": 202,
+        "physical": "88e2bda50faa5f9d83e5a20c3d2d5dc7e2ca666a83c5abc3254678a0b2991f93",
+        "reached": [
+          20,
+          43,
+          98,
+          111,
+          152,
+          202
+        ],
+        "won": 6,
+        "state": "WIN",
+        "policy": "counted-factoredrolesets"
+      }
+    ],
+    "records": 1,
+    "distinct": 1,
+    "steps": 202,
+    "executed": 202
+  },
+  "participants": {
+    "learned": 2,
+    "fields": 4,
+    "attempts": 10,
+    "expanded": 493983,
+    "relaxed": 788452,
+    "cut": 0,
+    "direct": 3,
+    "prepared": 2,
+    "joint": 5,
+    "reused": 149,
+    "selected": 159,
+    "switched": 14,
+    "checked": 149,
+    "contradicted": 6,
+    "revised": 6,
+    "interrupted": 0,
+    "credit": 4
+  },
+  "substitutionsAvoided": 8,
+  "checks": [
+    {
+      "step": 68,
+      "nomination": 3,
+      "sent": 3,
+      "press": 3,
+      "mode": 0,
+      "revision": {
+        "assignments": {
+          "frame": "reverse"
+        },
+        "alternatives": 2,
+        "replayed": 23,
+        "tested": 63,
+        "cut": false
+      }
+    },
+    {
+      "step": 109,
+      "nomination": 4,
+      "sent": 4,
+      "press": 4,
+      "alternative": 3,
+      "mode": 0
+    },
+    {
+      "step": 112,
+      "nomination": 4,
+      "sent": 4,
+      "press": 4,
+      "alternative": 3,
+      "mode": 0
+    },
+    {
+      "step": 113,
+      "nomination": 3,
+      "sent": 3,
+      "press": 3,
+      "alternative": 4,
+      "mode": 0,
+      "revision": {
+        "assignments": {
+          "frame": "reverse"
+        },
+        "alternatives": 2,
+        "replayed": 0,
+        "tested": 17,
+        "cut": false
+      }
+    },
+    {
+      "step": 114,
+      "nomination": 3,
+      "sent": 3,
+      "press": 3,
+      "alternative": 4,
+      "mode": 0
+    },
+    {
+      "step": 115,
+      "nomination": 3,
+      "sent": 3,
+      "press": 3,
+      "alternative": 4,
+      "mode": 0
+    },
+    {
+      "step": 120,
+      "nomination": 3,
+      "sent": 3,
+      "press": 3,
+      "alternative": 4,
+      "mode": 0
+    },
+    {
+      "step": 122,
+      "nomination": 4,
+      "sent": 4,
+      "press": 4,
+      "alternative": 3,
+      "mode": 0
+    },
+    {
+      "step": 123,
+      "nomination": 4,
+      "sent": 4,
+      "press": 4,
+      "alternative": 3,
+      "mode": 0
+    },
+    {
+      "step": 157,
+      "nomination": 1,
+      "sent": 1,
+      "press": 1,
+      "alternative": 1,
+      "mode": 1,
+      "revision": {
+        "assignments": {
+          "r2": "refused"
+        },
+        "alternatives": 1,
+        "replayed": 3,
+        "tested": 5,
+        "cut": false
+      }
+    },
+    {
+      "step": 160,
+      "nomination": 1,
+      "sent": 1,
+      "press": 1,
+      "alternative": 1,
+      "mode": 1,
+      "revision": {
+        "assignments": {
+          "r2": "refused"
+        },
+        "alternatives": 1,
+        "replayed": 6,
+        "tested": 8,
+        "cut": false
+      }
+    },
+    {
+      "step": 179,
+      "nomination": 2,
+      "sent": 2,
+      "press": 2,
+      "alternative": 2,
+      "mode": 0,
+      "revision": {
+        "assignments": {
+          "r0": "reverse"
+        },
+        "alternatives": 12,
+        "replayed": 25,
+        "tested": 404,
+        "cut": true
+      }
+    },
+    {
+      "step": 182,
+      "nomination": [
+        19,
+        27
+      ],
+      "sent": 6,
+      "mode": 0,
+      "revision": {
+        "assignments": {
+          "r1": "reverse"
+        },
+        "alternatives": 3,
+        "replayed": 28,
+        "tested": 127,
+        "cut": false
+      }
+    }
+  ]
+}
