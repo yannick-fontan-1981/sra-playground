@@ -11201,3 +11201,9 @@ Les essais remplacent successivement un acteur, un support, une ressource, une c
 Pour raisonner sur un seuil, les contrôles distinguent les quantités brutes, les dettes, le dénominateur, les droits individuels et la date de clôture. Les liaisons réciproques et la tarification à saturation montrent deux cas où le nombre d’obligations ou la réserve initiale doivent être précisés. Les lectures sont conservées avec leurs unités.
 
 [Procédures](../../src/gsa/factors/variations/quantification.mjs) et [mesures séparées](evidence/U280a-coding.json.gz). 100 variations sur 100 exécutées, 98 en accord avec la prévision initiale sur tous les réglages et 2 avec au moins un écart. Cumul de 304 sur 1 400. Ces mesures portent sur des expériences construites.
+
+### U281a · Réciprocité
+
+Les rôles changent de place sur une même liaison, avec des droits, coûts, délais et géométries propres. Q04.019 calcule de quel côté le mouvement rencontre la paroi et où il revient. Q04.063 retrouve une origine commune même en inversant les places du vérificateur et du vérifié. Les deux différences de prévision restent visibles.
+
+[Procédures](../../src/gsa/factors/variations/reciprocity.mjs) et [mesures séparées](evidence/U281a-coding.json.gz). 100 variations sur 100 exécutées, 98 en accord avec la prévision initiale sur tous les réglages et 2 avec au moins un écart. Cumul de 404 sur 1 400. Ces mesures portent sur des expériences construites.
