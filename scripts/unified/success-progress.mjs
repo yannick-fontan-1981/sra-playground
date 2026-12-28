@@ -52,6 +52,8 @@ import {replyEvidence} from './success-replies.mjs';
 import {branchTrials} from './transfer-replies.mjs';
 import {timingEvidence} from './success-timing.mjs';
 import {timingTrials} from './transfer-timing.mjs';
+import {focusEvidence} from './success-selection.mjs';
+import {testSelections} from './transfer-selection.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -500,6 +502,13 @@ export function revisions(){
     assert(p.known===p.matched&&p.views.every(t=>t.finished)&&a.laws===3&&a.recoveries);
     record('REGN',4,'principle',['checkpoints','horizon','rates','tides'],
       'Comparer le contrôle à chaque effet, en fin de tour ou à échéance globale. Les compensations rejettent le premier et les reprises avant le dernier tour rejettent le troisième. La trajectoire gagnante seule laisse deux possibilités. Le banc rejoue chaque choix depuis la même situation.',{...p,transfer:a});
+  }
+  {
+    const p=focusEvidence(),a=testSelections();
+    assert(p.total===p.preferred&&p.confirmed+p.hazards===p.total&&p.stops&&p.same===p.total);
+    assert(p.views.every(t=>t.finished&&t.active===(t.confirmed>0))&&a.aliases&&a.unsafe&&a.inventories);
+    record('DAME',3,'principle',['selection','contact-study'],
+      'Comparer changement direct, libération explicite et retour sur la décision précédente. Exiger la conservation des ressources et le marquage discriminant. Ne pas répéter le choix si le retour le rétablit déjà.',{...p,transfer:a});
   }
   return updates;
 }
