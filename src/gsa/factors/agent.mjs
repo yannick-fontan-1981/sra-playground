@@ -154,7 +154,7 @@ export function configuration(policy){
       forget:cut.includes('sightmemory'),noRank:cut.includes('exposureplan'),
       noReveal:cut.includes('disambiguation'),positiveOnly:cut.includes('blankevidence')},
     field:checkpoint.field&&!cut.includes('field'),
-    cellField:{...checkpoint.expand&&!cut.includes('dynamicfields')&&{expand:true},intervals:checkpoint.intervals&&!cut.includes('intervalproof'),noSettle:cut.includes('settle'),noRetain:cut.includes('retention'),
+    cellField:{...checkpoint.prospectiveFields&&!cut.includes('preflight')&&{preflight:true},...checkpoint.expand&&!cut.includes('dynamicfields')&&{expand:true},intervals:checkpoint.intervals&&!cut.includes('intervalproof'),noSettle:cut.includes('settle'),noRetain:cut.includes('retention'),
       noWrap:cut.includes('seamspace'),noClock:cut.includes('driftclock'),
       noTransmission:cut.includes('crossing'),noRelease:cut.includes('releaseforce'),noRecall:cut.includes('fieldrecall')},
     indication:checkpoint.indication&&!cut.includes('indication'),noDiagnosis:cut.includes('diagnosis'),
@@ -285,6 +285,7 @@ export function configuration(policy){
     functionInquiry:checkpoint.functionInquiry&&!cut.includes('functionquestion'),
     turnInquiry:checkpoint.turnInquiry&&!cut.includes('turnquestion'),
     possibleEnds:checkpoint.possibleEnds&&!cut.includes('goalgrammar'),
+    offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
     fixedResponses:!!checkpoint.fixedResponses&&!cut.includes('adaptivegroups'),
@@ -505,7 +506,7 @@ export class Reasoner{
     this.history=[];this.alternatives=new Map();this.pending=undefined;this.recover=undefined;
     this.initial=undefined;this.known=undefined;this.cached=undefined;this.stats.scenes++;
   }
-  report(){return {factored:{...this.stats,...this.inferences?.fieldStudy?.counts&&{fieldExpansion:this.inferences.fieldStudy.counts},prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,delivery:this.delivery?.counts,rewrite:this.revision?.counts,transactions:this.transactions?.counters,forecasts:this.predictor.totals,observations:this.predictor.detail,recurrence:this.predictor.repetition?.totals}}}
+  report(){return {factored:{...this.stats,...this.inferences?.fieldStudy?.screened&&{fieldReview:this.inferences.fieldStudy.screened},...this.inferences?.fieldStudy?.counts&&{fieldExpansion:this.inferences.fieldStudy.counts},prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,delivery:this.delivery?.counts,rewrite:this.revision?.counts,transactions:this.transactions?.counters,forecasts:this.predictor.totals,observations:this.predictor.detail,recurrence:this.predictor.repetition?.totals}}}
   modelReceipt(){return this.last}
   view(rows){
     const scene=scan(rows);
@@ -531,8 +532,12 @@ export class Reasoner{
     if(!this.meanings||!decision?.action||!move(this.pending?.c?.d)||
        !axes.every(d=>b.o.available_action_refs.includes('ACTION'+d)))return decision;
     const advice=(this.keyStudy??this.meanings).advise(this.pending.c.d);
-    const pressed=advice.key??advice.intent;
-    const meaning={...advice,pressed,revised:pressed!==advice.intent};
+    // A relation expressed in input coordinates already incorporates the
+    // calibration of its receivers. Translating that key a second time
+    // would test a different law from the one we record in the history.
+    const input=this.pending.plan?.inputProjection;
+    const pressed=input?.control??advice.key??advice.intent;
+    const meaning={...advice,pressed,revised:pressed!==advice.intent,...input&&{input}};
     this.pending.meaning=meaning;
     decision.modeling.question.meaning=meaning;
     if(meaning.revised)decision.action={...decision.action,action_ref:'ACTION'+pressed};

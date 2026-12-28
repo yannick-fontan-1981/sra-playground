@@ -40,7 +40,7 @@ export function controls(cells,near){
   return result;
 }
 const atCell=(origin,k,stride)=>origin+k*stride;
-export function regularField(scene,subjects,stride,substrate,menu){
+export function regularField(scene,subjects,stride,substrate,menu,targets=[]){
   if(!Number.isSafeInteger(stride)||stride<1||!subjects.length||substrate==null)return;
   const pad=Math.floor((stride-1)/2),origin=subjects[0].p.map(v=>modulo(v-pad,stride));
   const cells=[],positions=new Map(),centres=subjects.map(t=>key(t.p));
@@ -58,10 +58,11 @@ export function regularField(scene,subjects,stride,substrate,menu){
         if(pixel===substrate)support=true;
         if(pixel!==substrate&&scene.label([a,b])?.i!==component.i)background=false;
       }
-      const secondary=subject<0&&!solid&&background&&colour!==substrate&&
+      const terminal=targets.some(t=>key(t.p)===key(center));
+      const secondary=!terminal&&subject<0&&!solid&&background&&colour!==substrate&&
         component.bounded&&component.x>=x&&component.y>=y&&component.r<x+stride&&component.s<y+stride&&
         key(component.p)===key(center);
-      const pass=subject>=0||secondary||solid&&colour===substrate;
+      const pass=terminal||subject>=0||secondary||solid&&colour===substrate;
       // Treat an unfamiliar composite on exposed support as a
       // possible consequence of entry, never as a reliable backstop.
       const risk=!pass&&!solid&&support;

@@ -1,45 +1,15 @@
 // A successful predicted outcome supplies a relation, a scale ratio,
 // orientations and support evidence. Rebind the terms from the new
 // picture. Do not transfer positions, action sequences or destinations.
-import {mode,unit,key,move} from './scene.mjs';
-import {frequent} from './effects.mjs';
-import {regularField,compileField} from './role-field.mjs';
+import {unit} from './scene.mjs';
+import {repairMotion} from './participant-revision.mjs';
+import {compileField} from './role-field.mjs';
+import {outcomeFrom,sceneBinding} from './participant-outcomes.mjs';
 import {composeMotion} from './participant-plans.mjs';
 
 export const motionCounts=()=>({learned:0,fields:0,attempts:0,expanded:0,relaxed:0,cut:0,
   direct:0,prepared:0,joint:0,reused:0,selected:0,switched:0,checked:0,contradicted:0,
   revised:0,interrupted:0,credit:0});
-const order=(a,b)=>a.p[0]-b.p[0]||a.p[1]-b.p[1];
-function describe(plan){
-  if(plan.route?.length!==1||!plan.outcome||!plan.terms.length)return;
-  const terms=plan.terms.slice().sort(order),first=terms[0];
-  if(!terms.every(t=>t.kind===first.kind))return;
-  const roles=terms.map(t=>plan.bodies.find(b=>b.t.i===t.i));
-  if(roles.some(r=>!r?.observation?.moves||!r.rate))return;
-  const substrate=mode(roles.map(r=>frequent(r.observation.floor)).filter(v=>v!=null));
-  if(substrate==null||substrate===first.color)return;
-  const stride=mode(roles.map(r=>r.rate/first.scale));
-  const signs=roles.map(r=>r.sign.slice());
-  return {outcome:plan.outcome,signs,substrate,stride,rectangular:first.rectangular,
-    aspect:first.a/first.b,colour:first.color};
-}
-function recognise(s,menu,prior){
-  if(!menu.some(move))return;
-  const candidates=[...s.kinds.values()].filter(rows=>rows.length===prior.signs.length&&
-    rows.every(t=>t.rectangular===prior.rectangular&&t.a/t.b===prior.aspect&&t.color!==prior.substrate));
-  const same=candidates.filter(rows=>rows[0].color===prior.colour);
-  const choices=same.length?same:candidates;
-  if(choices.length!==1)return;
-  const subjects=choices[0].slice().sort(order);
-  const field=regularField(s,subjects,prior.stride*subjects[0].scale,prior.substrate,menu);
-  if(!field||(!field.linked.length&&field.groups.length===1))return;
-  const lead=field.groups[0];
-  const signs=field.places.map((_,i)=>prior.signs[i]?.slice()??[1,1]);
-  const state={mode:0,places:field.places};
-  const goals=prior.outcome==='common'?[{common:[lead]}]:[];
-  if(!goals.length)return;
-  return {state,signs,field,goals,colours:field.colours,merge:[lead],forbidden:new Set(),repairs:0};
-}
 const sample=(s,f,i)=>s.label(f.points[i])?.color;
 function colours(s,ctx,state){
   return state.places.map(i=>sample(s,ctx.field,i));
@@ -69,7 +39,8 @@ function command(field,from,op){
 }
 
 export class VariableControls{
-  constructor(stats=motionCounts(),directOnly=false,fixedResponses=directOnly){
+  constructor(stats=motionCounts(),directOnly=false,fixedResponses=directOnly,extend=false){
+    this.extend=extend;
     this.stats=stats;this.directOnly=directOnly;this.fixedResponses=fixedResponses;
     this.support=0;
     this.reset();
@@ -79,7 +50,7 @@ export class VariableControls{
     if(!this.open||!this.prior||!Number.isSafeInteger(remaining)||remaining<1)return;
     const s=scene.raw??scene;
     if(!this.context){
-      this.context=recognise(s,menu,this.prior);
+      this.context=sceneBinding(s,menu,this.prior,this.extend);
       if(!this.context){this.open=false;return}
       this.stats.fields++;
     }
@@ -108,19 +79,21 @@ export class VariableControls{
       const i=state.places.indexOf(field.site(r.t.p));
       return i<0?undefined:field.points[steps[0].state.places[i]];
     });
-    const proof={method,roles:state.places.length,groups:field.groups.length,
+    const proof={method,...this.extend&&{criterion:this.prior.outcome,...ctx.cost&&ctx.revision&&{revision:ctx.revision}},roles:state.places.length,groups:field.groups.length,
       conditions:field.linked.length,mode:state.mode,remaining:route.length,
       selection:steps[0].op.select,cost:ctx.cost,corrections:ctx.repairs,verified:ctx.confirmed??0,
       predicted:steps[0].state.places.map(x=>field.points[x])};
     ctx.cost=0;
     return {command:action,terms,projection,route,relation:'participantPlan',participantPlan:proof,
+      ...this.extend&&steps[0].op.input!=null&&{inputProjection:{control:steps[0].op.input,
+        responses:field.groups[state.mode].map(i=>ctx.signs[i]),checked:ctx.confirmed??0}},
       utility:2+Math.log1p(this.support)+Math.log1p(ctx.confirmed??0)-.12*Math.log2(1+steps.length)};
   }
   observe(plan,scene,credit){
     const ctx=this.context;
     if(!plan.participantPlan){
       if(credit){
-        const prior=describe(plan);
+        const prior=outcomeFrom(plan,this.extend);
         if(prior){this.prior=prior;this.support++;this.stats.learned++}
       }
       if(this.open&&ctx){this.open=false;this.stats.interrupted++}
@@ -149,12 +122,15 @@ export class VariableControls{
       ctx.colours=next;
     }else if(!matches(s,ctx,state)){
       this.stats.contradicted++;
-      const update=!this.fixedResponses&&ctx.repairs<ctx.signs.length*2&&correction(ctx,op.input,s);
+      const update=!this.fixedResponses&&ctx.repairs<ctx.signs.length*2&&(this.extend?
+        repairMotion(ctx,op.input,next=>matches(s,ctx,next)):correction(ctx,op.input,s));
       if(!update){this.open=false;return}
+      if(this.extend)(ctx.history??=[]).push({from:ctx.state,op,to:update.state});
       Object.assign(ctx,update,{steps:undefined,repairs:ctx.repairs+1});
       this.stats.revised++;return;
     }
     this.stats.checked++;
+    if(this.extend)(ctx.history??=[]).push({from:ctx.state,op,to:state});
     ctx.confirmed=(ctx.confirmed??0)+1;
     ctx.state=state;
   }

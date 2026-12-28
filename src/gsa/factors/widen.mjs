@@ -30,6 +30,9 @@ export function* variations(seeds,alternatives,options={}){
   while(live.size)for(const i of live){
     const step=iterators[i].next();
     if(step.done){live.delete(i);continue}
+    // Count raw tuples before filtering. Repeated values, collisions
+    // under a quotient, or inadmissible candidates also cost work.
+    if(options.charge&&!options.charge())return;
     const patch=step.value,model={...seeds[i],...patch},id=identify(model);
     if(seen.has(id))continue;
     seen.add(id);
@@ -38,12 +41,19 @@ export function* variations(seeds,alternatives,options={}){
 }
 
 export function reviewModels({seeds,alternatives,initial,history,transition,compare,
-  admissible=()=>true,depth=2,limit=64,work=1024,keep=8,identify}){
-  if(![limit,work,keep,depth].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid review budget');
-  const stats={tried:0,tested:0,refuted:0,unknown:0,excluded:0,cut:false};
+  admissible=()=>true,depth=2,limit=64,work=1024,keep=8,identify,generate=4*limit}){
+  if(![limit,work,keep,depth,generate].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid review budget');
+  const stats={generated:0,tried:0,tested:0,refuted:0,unknown:0,excluded:0,cut:false};
   const accepted=[];
-  for(const {model,patch,origin} of variations(seeds,alternatives,{depth,identify})){
-    if(stats.tried>=limit||accepted.length>=keep){stats.cut=true;break}
+  function charge(){
+    if(stats.generated>=generate||stats.tried>=limit||accepted.length>=keep){
+      stats.cut=true;
+      return false;
+    }
+    stats.generated++;
+    return true;
+  }
+  for(const {model,patch,origin} of variations(seeds,alternatives,{depth,identify,charge})){
     stats.tried++;
     if(!admissible(model)){stats.excluded++;continue}
     let state=initial(model),observed=0,refuted=false;

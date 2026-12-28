@@ -176,17 +176,63 @@ export function compareFields(g,programs,menu,left,budget=12000){
     paths:paths.size,models:models.length,success:best.success,safe:best.valid,distinction:best.info}};
 }
 
+// Before a costly commitment, test variants against the very same
+// prospective trajectory. A different path can replace the incumbent
+// only if it also succeeds under that incumbent's own assumptions.
+export function preflight(g,p,menu,left,history,options={},limit=3600){
+  if(!p.path?.length||p.path.length<2||history.length>128||limit<1)return;
+  const rival=reopenField(g,[p],menu,history,options,{depth:1,limit:32,keep:16,work:512});
+  if(!rival?.programs.length)return;
+  const candidates=[p,...rival.programs];
+  const commands=p.path.map(t=>t.command);
+  const models=candidates.map(q=>({state:q.state,
+    advance:(s,d)=>projectMotion(g,s,d,q.law),complete:s=>complete(g,s),
+    visible:s=>complete(g,s)?true:predictedSurface(g,s)}));
+  const [existing]=deliberate(models,[commands],{remaining:left});
+  if(!existing)return;
+  const proof={models:models.length,agreed:existing.success,valid:existing.valid,
+    variants:0,expanded:0,replaced:false};
+  if(existing.success===models.length)return {proof};
+  const question=rival.programs.filter((_,j)=>!existing.reports[j+1].success);
+  const paths=[];
+  for(const [i,q] of question.entries()){
+    const budget=Math.floor((limit-proof.expanded)/(question.length-i));
+    if(budget<=0)break;
+    const trial=fieldRoute(g,q,menu,left,budget);
+    proof.expanded+=trial.expanded;
+    if(trial.path?.length)paths.push(trial.path.map(t=>t.command));
+  }
+  const comparisons=deliberate(models,paths,{remaining:left});
+  proof.variants=comparisons.length;
+  const better=comparisons.find(t=>t.reports[0].success&&t.success>existing.success&&
+    t.valid>=existing.valid&&t.score>existing.score);
+  if(!better)return {proof};
+  const path=[];
+  let state=p.state;
+  for(const command of better.path){
+    state=projectMotion(g,state,command,p.law);
+    if(!state)return {proof};
+    path.push({command,edge:{state}});
+    if(complete(g,state))break;
+  }
+  // Price the exact suffix actually offered, including early completion.
+  const [chosen]=deliberate(models,[path.map(t=>t.command)],{remaining:left});
+  if(!chosen||chosen.success<=existing.success||chosen.valid<existing.valid||chosen.score<=existing.score)return {proof};
+  return {path,proof:{...proof,replaced:true,instead:chosen.success,old:commands}};
+}
+
 export class FieldStudy{
   constructor(options={}){
     this.options=options;
     if(options.expand)this.counts={models:0,reviews:0,tried:0,checked:0,refuted:0,cut:0,offered:0,used:0,verified:0,credit:0};
+    if(options.preflight)this.screened={runs:0,models:0,disagreement:0,variants:0,expanded:0,replaced:0,issued:0,verified:0};
     this.learned={};
     this.boundary();
   }
   boundary(){
     this.checked=false;this.g=undefined;this.programs=[];this.focus=undefined;
     this.verifications=0;this.errors=0;
-    this.history=[];this.revisions=0;this.review=undefined;
+    this.history=[];this.revisions=0;this.review=undefined;this.challenged=false;
   }
   reopen(cause){
     if(!this.options.expand||this.revisions>=3||this.history.length>128)return;
@@ -229,6 +275,18 @@ export class FieldStudy{
         p.path=result.path;
         if(!p.path?.length){p.exhausted=true;p.cut=!!result.cut;continue}
       }
+      let preview;
+      if(this.screened&&!this.challenged&&!p.patch&&p.path.length>1){
+        this.challenged=true;
+        const scan=preflight(g,p,menu,left,this.history,this.options,Math.min(budget,3600));
+        if(scan){
+          preview=scan.proof;
+          const m=this.screened;
+          m.runs++;m.models+=preview.models;m.disagreement+=Number(preview.agreed<preview.models);
+          m.variants+=preview.variants;m.expanded+=preview.expanded;
+          if(scan.path){p.path=scan.path;m.replaced++}
+        }
+      }
       const protection=this.options.intervals&&guardField(g,p,menu);
       if(protection)p.path=protection.path;
       const {command:d,edge:{state:future}}=p.path[0];
@@ -237,7 +295,7 @@ export class FieldStudy{
       if(this.counts&&p.patch)this.counts.offered++;
       const proof={law:'field',phase:'projection',shape:[g.w,g.h],scale:g.scale,
         conditions:g.goals.filter(t=>t.length).length,sites:g.pockets.length,
-        tests:dispute(g,this.programs,p,d,future),...protection&&{protection:protection.proof},
+        ...preview&&{preview},tests:dispute(g,this.programs,p,d,future),...protection&&{protection:protection.proof},
         ...p.patch&&{revision:{...this.review,axes:p.patch,verified:p.observed,comparison:decision?.proof}},
         hypothesis:p.law,hypotheses:this.programs.length,learned:{...this.learned},
         observed:p.state.objects.map(identity),projection:future.objects.map(identity),
@@ -292,6 +350,9 @@ export class FieldStudy{
     }
     this.programs=survivors;
     const ok=!!test&&survivors.includes(this.focus)&&credit===test.terminal;
+    if(test?.proof?.preview&&this.screened){
+      this.screened.issued++;this.screened.verified+=Number(ok);
+    }
     if(test?.proof?.revision&&this.counts){
       this.counts.used++;this.counts.verified+=Number(ok);this.counts.credit+=Number(!!credit&&ok);
     }

@@ -3,7 +3,7 @@ import test from 'node:test';
 import {configuration} from '../../src/gsa/factors/agent.mjs';
 import {reviewModels,substitutions,divergence} from '../../src/gsa/factors/widen.mjs';
 import {projectMotion,complete,keyOf} from '../../src/gsa/factors/motion-field.mjs';
-import {fieldRoute,reopenField,predictedSurface,compareFields,FieldStudy} from '../../src/gsa/factors/field-study.mjs';
+import {fieldRoute,reopenField,predictedSurface,compareFields,FieldStudy,preflight} from '../../src/gsa/factors/field-study.mjs';
 
 const piece=(i,type=3)=>({i,type});
 function surface(w,h,objects,hazards=[]){
@@ -177,4 +177,16 @@ test('W060 P · a later credit separates continuity of site from identity',()=>{
   assert(programs.length);
   assert(programs.every(p=>p.law.retention.unit==='actor'&&complete(g,p.state)));
   assert(!programs.some(p=>p.law.retention.span===2));
+});
+
+test('a robust path may take longer but must preserve the incumbent and fit the allowance',()=>{
+  const g=surface(3,3,[piece(0)]);g.goals[5]=[3];
+  const p=program(g,{...released,wrap:true});
+  p.path=fieldRoute(g,p,menu,17).path;
+  const r=preflight(g,p,menu,17,[]);
+  assert.deepEqual(r.proof.old,[2,3]);assert.equal(r.proof.agreed,3);
+  assert.equal(r.proof.instead,7);assert.deepEqual(r.path.map(t=>t.command),[2,4,4]);
+  assert(complete(g,r.path.at(-1).edge.state));
+  assert(!preflight(g,p,menu,2,[]).path);
+  assert(!preflight(g,p,menu,2,[],{},0));
 });

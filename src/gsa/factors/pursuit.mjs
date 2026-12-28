@@ -25,7 +25,7 @@ export function grounds(facts,observed){
 export class Pursuit{
   constructor(options={},stats={}){
     if(options.variableControls)this.controls=new VariableControls(stats.participants??=motionCounts(),
-      options.staticControls||options.fixedRoles,options.staticControls||options.fixedResponses);
+      options.staticControls||options.fixedRoles,options.staticControls||options.fixedResponses,options.offerTargets);
     this.opts=options;
     this.credit=new Map();
   }

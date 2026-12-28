@@ -72,10 +72,14 @@ export function buildMotion({count,groups,actions,steps,goals,rules=[],selectabl
     }
     if(!next)return;
     // An unresolved race cancels just the conflicting motions.
+    // Decide races on one snapshot. Eagerly cancelling the first pair
+    // would let the last participant in an odd-sized race pass through.
+    let cancelled;
     for(let a=0;a<members.length;a++)for(let b=a+1;b<members.length;b++){
       const i=members[a],j=members[b];
-      if(next[i]===next[j]&&!meet(i,j)){next[i]=places[i];next[j]=places[j]}
+      if(next[i]===next[j]&&!meet(i,j))(cancelled??=new Set()).add(i).add(j);
     }
+    if(cancelled)for(const i of cancelled)next[i]=places[i];
     if(members.every(i=>next[i]===places[i]))return;
     return {places:next,mode};
   }
