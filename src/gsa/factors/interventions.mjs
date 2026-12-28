@@ -1,4 +1,5 @@
 import {sameSequence as same,distinct} from './collections.mjs';
+import {prepare,assess,separate} from './temporary-links.mjs';
 // Each action is a column. Omit rows without a required final value.
 // The returned alternatives differ only in their unconstrained choices.
 export function togglePlan(masks,demands){
@@ -147,8 +148,8 @@ function applyTask(spec,state,variable,value,form,path){
 // Group changes which demand one setting. Consider the orders in which
 // to make these changes. Already connected recipients can lower the
 // cost. Reject actions that undo a completed group in this search.
-function schedule(spec,start,form,stats,limit){
-  const {needs,alphabet}=spec,cache=new Map();
+function schedule(spec,start,form,stats,limit,cache=new Map()){
+  const {needs,alphabet}=spec;
   function visit(q){
     if(success(needs,q.values))return [];
     const key=q.active+'/'+q.values.join();
@@ -227,10 +228,40 @@ export function assign(spec,state,history,options={}){
       }
     }
   }
+  if(!best&&options.relayTrials&&forms.length===1&&forms[0]==='flood'&&!options.noBridge){
+    const staging=separate(spec,state,(s,i,v,path)=>applyTask(spec,s,i,v,'flood',path),success);
+    if(staging.path){
+      const {path,...test}=staging;
+      best={form:'flood',path,borrowed:[],staging:test};
+    }
+  }
   if(!best)return;
+  let audit;
+  if(options.relayTrials&&forms.includes('filtered')&&!options.noBridge){
+    const trial={states:0,cut:false},cache=new Map();
+    const finish=q=>schedule(spec,q,'filtered',trial,options.relayBudget??6000,cache);
+    const direct=finish(state);
+    if(direct){
+      const old=best.path.length;
+      const {best:path,selected,attempts,visits,limited}=prepare(spec,state,best.path,{
+        apply:(s,i,v,path)=>applyTask(spec,s,i,v,'filtered',path),finish,
+        targets:s=>bridges(spec,s,'filtered')
+      },options.preparations);
+      const conditional=!!selected&&forms.length>1;
+      const proposal=selected?{form:'filtered',path,borrowed:selected}:best;
+      const proof=proposal.form==='filtered'?assess(spec,state,proposal.form,path,influences,extend):undefined;
+      if(proof?.missing.length)throw Error('Inconsistent propagation');
+      // Until other mechanisms have been excluded, keep the previously
+      // qualified proposal in control. The new branch is only a forecast.
+      if(!conditional||options.speculative)best=proposal;
+      audit={direct:direct.length,prior:old,price:best.path.length,conditional,
+        ...conditional&&{forecast:path},visits,attempts,limited,
+        schedule:trial,proof};
+    }
+  }
   const first=best.path[0],next=first.select!=null?{...state,active:first.select}:assigned(state,first,first.mask);
   const op=first.select==null?influences(neighbors,state.values,needs,first.variable):undefined;
-  return {...best,next,op,forms,stats,done:success(needs,next.values)};
+  return {...best,next,op,forms,stats,...audit&&{conduits:audit},done:success(needs,next.values)};
 }
 // An intervention can supply several units of each attribute. Two
 // hypotheses survive until an overflow distinguishes them. Carrying a
