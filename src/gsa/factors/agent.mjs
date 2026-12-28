@@ -240,6 +240,7 @@ export function configuration(policy){
     focusTests:checkpoint.focusTests&&!cut.includes('focustests'),
     residualTests:checkpoint.residualTests&&!cut.includes('residualtests'),
     stationTests:checkpoint.stationTests&&!cut.includes('stationtests'),
+    faceTests:checkpoint.faceTests&&!cut.includes('facetrials'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

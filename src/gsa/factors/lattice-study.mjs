@@ -3,6 +3,7 @@ import {at,grain,key,vector} from './scene.mjs';
 import {examples} from './lattice-surface.mjs';
 import {infer,sample,projection} from './lattice-projection.mjs';
 import {radius,readings} from './lattice-sampling.mjs';
+import {visibleFaces,faceColors,faceTests} from './lattice-faces.mjs';
 import {compose} from './lattice-growth.mjs';
 
 // Pick a legal seed after simulating the full extent of the build.
@@ -35,15 +36,7 @@ export function plan(input,chart,state){
   return placed;
 }
 export function predict(input,layers){
-  const colors=new Map();
-  for(const {origin:[u,v]}of layers.slice().sort((a,b)=>a.depth-b.depth)){
-    for(const [id,[x,y]]of colors)if(input.sample(x-u,y-v)!=null)colors.delete(id);
-    for(const t of input.model.sides)for(const [x,y]of t.cells){
-      const p=[x+u,y+v];
-      colors.set(key(p),[...p,t.ink]);
-    }
-  }
-  return colors;
+  return faceColors(visibleFaces(input,layers));
 }
 export function matches(s,input,colors){
   const {board:[l,u,r,b],palette,zoom}=input.model;
@@ -121,6 +114,11 @@ export class LatticeStudy extends RevisableStudy{
       alternatives:result.solutions.length,step:i+1,action:next,remaining:path.length-i,
       role,supportCount:support,predicted:expected.size,visible:spans(expected),
       repeated:path.some((t,j)=>path.slice(0,j).some(u=>key(u.origin)===key(t.origin)))};
+    if(this.flags.faceTests){
+      const test=faceTests(input,path.slice(0,i),next);
+      if(!test)return;
+      proof.faces=test;
+    }
     const command={d:6,p};
     return {command,proof,terminal,expected,future:path.slice(i+1),utility:2+Math.log2(1+i)+Math.log2(1+support)};
   }
