@@ -1,6 +1,8 @@
 # GSA — Modélisation explicite et métacognition
 
-[Révision des observations, M49 à M62](observations.md) · [Critères de sélection et de composition, M41 à M48](criteria.md) · [Révision des principes, M33 à M40](principles.md) · [Fiabilité et attribution causale, M25 à M32](reliability.md) · [Mémoire et transfert entre univers, M17 à M24](transfer.md) · [Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction-de-m01-à-m16)
+[Conception des méthodes d’observation, M63 à M76](observer-methods.md) · [Révision des observations, M49 à M62](observations.md) · [Critères de sélection et de composition, M41 à M48](criteria.md) · [Révision des principes, M33 à M40](principles.md) · [Fiabilité et attribution causale, M25 à M32](reliability.md) · [Mémoire et transfert entre univers, M17 à M24](transfer.md) · [Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction-de-m01-à-m16)
+
+**M63 à M76.** GSA construit une méthode qui choisit quand effectuer une seconde lecture. Sur 68 départs ciblés avec mémoire persistante, elle obtient 67 localisations contre 62 pour M62, en quatre gestes supplémentaires. Le [rapport](observer-methods.md) détaille les contrôles et le rôle de la suspension. Le [journal M72](M72-checkpoint.json) est réutilisable dans le contrôleur.
 
 **M49 à M62.** GSA identifie une ambiguïté qui subsiste après 96 mesures, demande de nouveaux points de mesure et révise l’usage d’un indice après une perte sur SS03. Sur les 45 derniers départs ciblés, il passe de 40 à 41 localisations pour un geste supplémentaire. Le gain disparaît quand le point choisi est masqué. Voir les [expériences et limites](observations.md) et le [journal M61](M61-checkpoint.json).
 

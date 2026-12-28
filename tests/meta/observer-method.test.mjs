@@ -2,10 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {capture,execute,replay} from '../../src/gsa/observer-program.mjs';
 import {design,evidence,choose} from '../../src/gsa/observer-study.mjs';
-import {ObserverMemory,review} from '../../src/gsa/observer-method.mjs';
+import {ObserverMemory,ObserverMethod,review} from '../../src/gsa/observer-method.mjs';
 import M63 from '../../docs/meta/M63.json' with {type:'json'};
 import M64 from '../../docs/meta/M64.json' with {type:'json'};
 import M65 from '../../docs/meta/M65-checkpoint.json' with {type:'json'};
+
+import M69 from '../../docs/meta/M69-checkpoint.json' with {type:'json'};
+import M72 from '../../docs/meta/M72-checkpoint.json' with {type:'json'};
+import {inverse} from '../../src/gsa/identity-inquiry.mjs';
 
 test('only conflicting readings trigger synthesis, without game or judge data',()=>{
   assert.equal(design(M63.events.filter(e=>!e.loss)).search,undefined);
@@ -48,4 +52,40 @@ test('replay derives the program, ignoring claimed winners, and prioritizes disa
   const choice=choose(M65.observer.events,options);
   assert.ok(choice.split>0);
   assert.deepEqual(new ObserverMemory(M65).checkpoint(),M65);
+});
+
+test('only a reproduced shared failure narrows the suspension',async()=>{
+  const {audits,...seed}=M69.observer;
+  const {failure,event,refs}=audits[0];
+  const lab=new ObserverMethod({...seed,failure});
+  assert.equal(lab.state().phase,'suspended');
+  const start={source:'initial',command:'ACTION4',status:'end'};
+  const pair={row:event,refs,usual:[start,...event.usual],alternative:[start,...event.alternative]};
+  await assert.rejects(lab.auditFailure(async()=>({...pair,refs:['other']})),/unmatched/);
+  const result=await lab.auditFailure(async()=>pair);
+  assert.equal(result.status,'both-unverified');
+  assert.equal(lab.state().phase,'adopted');
+  assert.deepEqual(lab.checkpoint(),M69.observer);
+  const changed=structuredClone(M69.observer);
+  changed.audits[0].failure.trace[0].threshold++;
+  assert.throws(()=>new ObserverMethod(changed),/unissued/);
+  const control=new ObserverMethod({...seed,failure});
+  const test=event.usual[0];
+  const usual=[start,{...test,status:'local-testing'},
+    {command:inverse(test.command),status:'local-response-supported',source:'another'}];
+  assert.equal((await control.auditFailure(async()=>({...pair,usual}))).status,'harm');
+  const restored=new ObserverMethod(control.checkpoint());
+  assert.equal(restored.state().phase,'suspended');
+  assert.equal(await restored.auditFailure(async()=>pair),undefined);
+});
+test('a second induction changes the measurement and gates additional reads',()=>{
+  const memory=new ObserverMemory(M72);
+  const state=memory.lab.state();
+  assert.equal(state.phase,'adopted');
+  assert.equal(state.selected,'winner');
+  assert.notDeepEqual(state.program.yes.measure,M64.search.winner.program.yes.measure);
+  const trials=M72.observer.events.map(e=>execute(state.program,replay(e.tape)));
+  assert.equal(trials.filter(t=>t.trace.length===2).length,3);
+  assert.equal(trials.filter(t=>t.switchRoute).length,1);
+  assert.deepEqual(memory.checkpoint(),M72);
 });

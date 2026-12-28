@@ -87,6 +87,8 @@ export class ObserverMethod {
   #mode;
   #omit;
   #failure;
+  #harm;
+  #audits=[];
   constructor(snapshot,{mode='live',omit=-1}={}){
     if(snapshot?.version!==1||!Array.isArray(snapshot.seed)||!Array.isArray(snapshot.events)||
       snapshot.seed.length>384||snapshot.events.length>256||
@@ -102,35 +104,70 @@ export class ObserverMethod {
     this.#review=review(this.#search,this.#events);
     this.#mode=mode;
     this.#omit=omit;
-    if(snapshot.failure){
-      const {source,refs,trace}=snapshot.failure;
-      if(!this.#review.selected||!ref(source)||!Array.isArray(refs)||!refs.length||refs.length>2||
-        !refs.every(ref)||!Array.isArray(trace)||!trace.length||trace.length>2)throw Error('invalid suspension');
-      let node=this.#search[this.#review.selected].program;
-      for(const step of trace){
-        if(!node.measure||!same(step.measure,node.measure)||step.threshold!==node.threshold||
-           !Number.isInteger(step.value)||step.value<0||step.value>9)throw Error('unissued measurement');
-        node=step.value>=node.threshold?node.yes:node.no;
+    if(snapshot.audits){
+      if(!Array.isArray(snapshot.audits)||snapshot.audits.length>64)throw Error('invalid observer audits');
+      for(const audit of snapshot.audits){
+        this.#suspend(audit.failure);
+        if(this.#resolve(audit.event,audit.refs).status!=='both-unverified')throw Error('invalid release');
       }
-      if(node!=='switch')throw Error('inconsistent suspension');
-      this.#failure=structuredClone({source,refs,trace});
     }
+    if(snapshot.failure)this.#suspend(snapshot.failure);
+    if(snapshot.harm&&(!snapshot.failure||this.#resolve(snapshot.harm,snapshot.failure.refs).status!=='harm'))
+      throw Error('unmatched negative transfer');
+  }
+  #suspend({source,refs,trace}){
+    if(this.#failure||this.#audits.some(a=>a.event.source===source))throw Error('stale suspension');
+    if(!this.#review.selected||!ref(source)||!Array.isArray(refs)||!refs.length||refs.length>2||
+      !refs.every(ref)||!Array.isArray(trace)||!trace.length||trace.length>2)throw Error('invalid suspension');
+    let node=this.#search[this.#review.selected].program;
+    for(const step of trace){
+      if(!node.measure||!same(step.measure,node.measure)||step.threshold!==node.threshold||
+         !Number.isInteger(step.value)||step.value<0||step.value>9)throw Error('unissued measurement');
+      node=step.value>=node.threshold?node.yes:node.no;
+    }
+    if(node!=='switch')throw Error('inconsistent suspension');
+    this.#failure=structuredClone({source,refs,trace});
+  }
+  // A live failure alone does not identify a faulty sensor. Both branches
+  // must be rerun and the failed branch must reproduce its observations.
+  async auditFailure(reset){
+    if(this.#harm||!this.#failure||this.#audits.length>=64)return;
+    const {source}=this.#failure;
+    const {row,usual,alternative,refs}=await reset(source);
+    if(!same(compact(usual[0]),compact(alternative[0])))throw Error('different reset');
+    return this.#resolve({...row,usual:usual.slice(1),alternative:alternative.slice(1)},refs);
+  }
+  #resolve(input,refs){
+    const event=evidence(input);
+    const result=execute(this.#search[this.#review.selected].program,replay(event.tape));
+    const failure=this.#failure;
+    if(event.source!==failure.source||!same(result.trace,failure.trace)||!same(refs,failure.refs)||
+       event.alternative.at(-1).status!=='follow-unverified'||event.alternative.length!==refs.length||
+       event.alternative.slice(1).some((s,i)=>s.source!==refs[i]))throw Error('unmatched observer failure');
+    if(event.loss){
+      this.#harm=event;
+      return {status:'harm',source:event.source};
+    }
+    this.#audits.push({failure,event,refs:[...refs]});
+    this.#failure=undefined;
+    return {status:'both-unverified',source:event.source};
   }
   state(){
     const selected=this.#review.selected;
-    return structuredClone({...this.#review,phase:this.#failure?'suspended':this.#review.phase,
+    return structuredClone({...this.#review,exceptions:this.#audits.map(a=>a.event.source),phase:this.#failure?'suspended':this.#review.phase,
       program:selected&&this.#search[selected].program});
   }
   checkpoint(){
     return structuredClone({version:1,parent:this.#base.checkpoint(),seed:this.#initial,events:this.#events,
-      ...(this.#failure?{failure:this.#failure}:{})});
+      ...(this.#audits.length?{audits:this.#audits}:{}),
+      ...(this.#harm?{harm:this.#harm}:{}),...(this.#failure?{failure:this.#failure}:{})});
   }
   inspect(source,facts,context){
     const base=this.#base.inspect(source,facts,context);
     if(base.strategy!=='usual'||this.#mode==='base')return base;
     const selected=['live','frozen'].includes(this.#mode)?this.#review.selected:this.#mode;
     const program=this.#search[selected]?.program;
-    if(!selected||this.#failure)return base;
+    if(!selected||this.#failure||this.#audits.some(a=>a.event.source===source))return base;
     const decision=execute(program,reader(context),{omit:this.#omit});
     const follow=selected==='alternative'||decision.switchRoute;
     const method={selected,...decision};
@@ -138,13 +175,13 @@ export class ObserverMethod {
       plan:['follow-contrast','follow-return']}: {})};
   }
   observe(ticket,result){
-    if(this.#mode!=='live')return {stored:false};
+    if(this.#mode!=='live')return {stored:false,refs:result.refs};
     if(!ticket.method?.switchRoute)return this.#base.observe(ticket,result);
     if(result.outcome!=='failed')return {stored:false};
     const failure={source:ticket.source,trace:ticket.method.trace,refs:result.refs};
     if(this.#failure||!this.#review.selected||ticket.method.selected!==this.#review.selected)
       throw Error('stale observer decision');
-    this.#failure=new ObserverMethod({...this.checkpoint(),failure}).#failure;
+    this.#suspend(failure);
     return {stored:true,change:'suspend',state:this.state()};
   }
 }
