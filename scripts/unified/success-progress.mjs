@@ -58,6 +58,8 @@ import {allocationsEvidence} from './success-relays.mjs';
 import {relayTrials} from './transfer-relays.mjs';
 import {siteEvidence} from './success-sites.mjs';
 import {siteTrials} from './transfer-sites.mjs';
+import {faceEvidence} from './success-faces.mjs';
+import {alternateSpaces,screenTrials} from './transfer-faces.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -531,6 +533,17 @@ export function revisions(){
     assert(a.separated&&a.missing&&a.unknown&&a.permanent);
     record('DAME',7,'principle',['site-effects','contact-phases','contact-study','phase-board'],
       'Tester le changement au contact, le survol et le transport hors du support. La reprise automatique requiert une lecture stable du film. Les survols réels concernent un site occupé et le site libre est une épreuve indépendante.',{...p,transfer:a});
+  }
+  {
+    const p=faceEvidence(),a=alternateSpaces(),b=screenTrials();
+    assert(p.views.every(t=>t.finished&&t.active===(t.count>0)));
+    assert(p.repeat.matched===p.checked&&p.orientations.matched+p.orientations.prior===p.orientations.attempted);
+    assert(p.axes===p.checked&&p.covered===p.screens&&p.distinguishable&&p.restored&&p.other.empty===p.checked);
+    assert(a.disappeared&&b.ambiguous&&b.changed&&b.unseen);
+    record('ISOS',2,'principle',['lattice-faces','lattice-study','lattice-growth'],
+      'Recalculer la face accessible au même point après chaque pose et éprouver chaque axe sur le même appui. Un contour mesuré sur les supports et la place disponible peuvent changer la réponse.',{...p,transfer:a});
+    record('ISOS',5,'principle',['opaque-layers','lattice-faces','lattice-study'],
+      'Conserver les unités à des profondeurs distinctes malgré une projection commune. Retirer le premier plan et comparer toute la scène. Séparer le retour d’une pose et le vidage général de la construction.',{...p,transfer:b});
   }
   return updates;
 }
