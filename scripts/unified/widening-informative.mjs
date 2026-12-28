@@ -76,19 +76,24 @@ function contexts({model,effects,select},candidate,branches){
   return all;
 }
 const nonoverlap=positions=>distinct(positions).length===positions.length;
+export function designComparison(data,i,branches,setting){
+  const {model}=data,{initial,commands}=model;
+  const variants=contexts(data,i,branches);
+  const design=enableContrast(variants,context=>{
+    const moves=branches.map(t=>responseRule(model,setting,context.other.with(i,t.to)));
+    return {initial:[initial,initial],inputs:[...commands.keys()],
+      transition:(s,action,k)=>moves[k](s,action),observe:unordered,allowed:nonoverlap};
+  });
+  return {variants,design};
+}
 export function propose(data){
   const {select,model,resume,source,observations}=data;
-  const {former,initial,commands}=model;
+  const {former}=model;
   const questions=[],trials=[];
   for(const [i,options] of observations.entries())for(const [j,a] of options.entries())for(const b of options.slice(j+1)){
     if(a.shift===b.shift)continue;
     const branches=[a,b].map(t=>({...t,to:former[i]+t.shift}));
-    const variants=contexts(data,i,branches);
-    const design=enableContrast(variants,context=>{
-      const moves=branches.map(t=>responseRule(model,local(now),context.other.with(i,t.to)));
-      return {initial:[initial,initial],inputs:[...commands.keys()],
-        transition:(s,action,k)=>moves[k](s,action),observe:unordered,allowed:nonoverlap};
-    });
+    const {variants,design}=designComparison(data,i,branches,local(now));
     const {visited,work,cut,cost,ranked}=design;
     const q={i,branches,contexts:variants.length,visited,work,cut,cost,ties:ranked.length};
     questions.push(q);
