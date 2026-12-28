@@ -54,7 +54,7 @@ export class Inferences{
     this.lessons=checkInferences(received);
     this.options=options;
     this.attendance=new Attendance();
-    this.occupation=new Occupation();
+    this.occupation=new Occupation({handoverTests:options.handoverTests});
     if(options.syntax)this.sequences=new Sequences(this.lessons);
     this.probes=[];
     if(options.lattice)this.probes.push(new LatticeStudy(options.latticeStudy));
@@ -192,7 +192,7 @@ export class Inferences{
     }
     if(binding)return edited;
     if(!trial)return;
-    const feedback=this.occupation.observe(trial,n,credit);
+    const feedback=this.occupation.observe(trial,n,credit,film);
     if(feedback.ok)this.count++;
     return feedback;
   }

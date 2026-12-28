@@ -53,7 +53,8 @@ export const series={
   U213l:['factoredcontinuedsupply','repriceorder',['LS19','LS20']],
   U213m:['factoredregistersupply','reregister',['LS19','LS20']],
   U213n:['factoredallchannels','commonprobe',['ONDE']],
-  U213q:['factoreddetailcuts','rivaldetail',['REWI','MEMO']]
+  U213q:['factoreddetailcuts','rivaldetail',['REWI','MEMO']],
+  U213r:['factoredhandoverchecks','reactiontime',['CONN']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

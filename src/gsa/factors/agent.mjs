@@ -235,6 +235,7 @@ export function configuration(policy){
     indirectOrderTests:checkpoint.registrationTests&&!cut.includes('reregister')&&!cut.includes('indirectorder'),
     channelTests:checkpoint.channelTests&&!cut.includes('commonprobe'),
     detailTests:checkpoint.detailTests&&!cut.includes('rivaldetail'),
+    handoverTests:checkpoint.handoverTests&&!cut.includes('reactiontime'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
