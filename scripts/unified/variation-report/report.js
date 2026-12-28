@@ -25,6 +25,10 @@ const state={view:'read',w:15,s:'M',a:8,i:0,z:72,b:'M'};
 const address=()=>ident(state.w,state.s).replace(/([MP])$/,'.$1')+'.'+variants[state.a][state.i].id;
 const current=()=>bindings[state.w];
 const readLabel=(c,i)=>c[i?'hit':'miss'];
+const predicate=v=>data.criteria[v.id];
+const met=v=>v?'Critère satisfait':'Critère non satisfait';
+const linkNote=(v,c)=>'<p><b>Critère de cette variation</b> · '+escapeHtml(cap(predicate(v)))+'.</p>'+
+  '<p class="hint"><b>Lien à vérifier.</b> Quand ce critère est satisfait, observe-t-on aussi « '+escapeHtml(c.hit)+' » ? Quand il ne l’est pas, observe-t-on « '+escapeHtml(c.miss)+' » ? Si ces lectures divergent, la variation seule ne permet pas de conclure sur la situation.</p>';
 const slot=(v,i)=>[v.a[i%2],v.b[i>>1]];
 const qr=r=>'<span class="mono">'+escapeHtml(r)+'</span>';
 function register(){
@@ -53,13 +57,14 @@ function choices(){
 function renderCard(){
   const {w,s,a,i}=state,row=current(),v=variants[a][i],c=row.c;
   const spec=structures[v.bits],other=s==='M'?'P':'M';
-  const model=s==='M',consequence=output=>pill(output?'Issue 1':'Issue 2',output)+' '+escapeHtml(readLabel(c,output))+'.';
+  const model=s==='M',consequence=output=>pill(met(output),output);
   const first=spec.effects[0][0],second=spec.effects[1][0];
   const text='<div class="barline"><span class="eyebrow">'+escapeHtml(origin(row))+' · '+sides[s]+' · '+questions[a][1]+'</span><span class="badge">'+address()+'</span></div>'+
     '<h1>'+escapeHtml(v.name)+'</h1><p class="hint">'+escapeHtml(questions[a][2])+'</p>'+
     '<section class="card"><div class="eyebrow">Point de départ · '+escapeHtml(row.title)+'</div><p>'+escapeHtml(textOf(row,s))+'</p>'+
     '<div class="callout"><h3>'+(model?'Hypothèse à éprouver':'Expérience proposée')+'</h3><p class="primary">'+escapeHtml(model?v.model:v.principle)+'</p></div>'+
-    blocks([['Intervention',cap(c.action)+'.'],['Lecture décisive',cap(c.readout)+'.']])+
+    blocks([['Intervention',cap(c.action)+'.'],['Lecture dans la situation',cap(c.readout)+'.']])+
+    linkNote(v,c)+
     '<p class="hint">Témoin de référence · '+escapeHtml(c.constant)+'. Si un facteur modifie le témoin, il faut un autre contrôle.</p></section>'+
     '<div class="barline"><h2>Quatre essais de la même idée</h2><span class="badge">Prévisions à tester</span></div>'+
     table(['Essai','A · '+escapeHtml(v.group),'B · Condition associée','Ce que la règle prévoit'],[0,1,2,3].map(k=>['E'+(k+1),...slot(v,k).map(escapeHtml),consequence(spec.values[k])]),'trials')+
@@ -67,8 +72,11 @@ function renderCard(){
     box(sides[other]+' associé à cette variation','<p>'+escapeHtml(textOf(row,other))+'</p><p>'+escapeHtml(model?v.principle:v.model)+'</p><div class="tools"><button id="alternate">Lire la fiche '+sides[other].toLowerCase()+'</button></div>')+
     box('Essayer des réponses et examiner les hypothèses restantes',
       '<p>Simulations locales, sans modifier le moteur. Le raisonnement part des 16 règles binaires possibles avant de lire les essais.</p>'+
-      '<div class="tools">'+[0,1,2,3].map(k=>'<label>E'+(k+1)+' <select id="measure'+k+'"><option value="?">Inconnu</option><option value="1">Issue 1</option><option value="0">Issue 2</option></select></label>').join('')+'</div>'+
-      '<div class="tools"><button id="fill">Reprendre les prévisions</button><button id="reset">Effacer les essais</button></div><p id="verdict" aria-live="polite"></p>')+
+      '<div class="tools">'+[0,1,2,3].map(k=>'<label>E'+(k+1)+' <select id="measure'+k+'"><option value="?">Inconnu</option><option value="1">Critère satisfait</option><option value="0">Critère non satisfait</option></select></label>').join('')+'</div>'+
+      '<div class="tools"><button id="fill">Reprendre les prévisions</button><button id="reset">Effacer les essais</button></div><p id="verdict" aria-live="polite"></p>'+
+      '<h3 class="subhead">Lecture indépendante dans la situation</h3><p>1 · '+escapeHtml(cap(c.hit))+'.<br>2 · '+escapeHtml(cap(c.miss))+'.</p>'+
+      '<div class="tools">'+[0,1,2,3].map(k=>'<label>E'+(k+1)+' <select id="world'+k+'"><option value="?">Non lu</option><option value="1">Issue 1</option><option value="0">Issue 2</option></select></label>').join('')+'</div>'+
+      '<p id="mapped" aria-live="polite"></p>')+
     box('Origine et portée du contrôle','<p>Cette fiche applique une idée commune à '+escapeHtml(c.carrier)+'. Sa faisabilité dans cet univers reste à établir. Les programmes symboliques contrôlent séparément la distinction des réponses et le choix entre deux exemples historiques. Ils ne vérifient aucune partie de jeu pour cette variation.</p>'+
       '<p>Méthode du couple · '+qr(row.contract.method)+' · Relation · '+qr(row.contract.formula)+'.</p>'+
       '<p>Pour chaque essai omis à tour de rôle, deux règles restent compatibles. Une réponse contradictoire au même essai invalide l’hypothèse d’un résultat déterministe pour ce contexte.</p>'+
@@ -77,17 +85,27 @@ function renderCard(){
   $('content').innerHTML=text;
   $('alternate').onclick=()=>go({s:other});
   $('viewLinks').onclick=()=>openMatching();
-  const fields=[0,1,2,3].map(k=>$('measure'+k));
+  const fields=[0,1,2,3].map(k=>$('measure'+k)),actual=[0,1,2,3].map(k=>$('world'+k));
   function verdict(){
     const values=fields.map(t=>t.value);
     const conflict=values.flatMap((value,i)=>value!=='?'&&value!==v.bits[i]?['E'+(i+1)]:[]);
     const possible=Array.from({length:16},(_,n)=>n.toString(2).padStart(4,'0')).filter(code=>values.every((x,j)=>x==='?'||x===code[j]));
     $('verdict').textContent=(conflict.length?'Prévision contredite sur '+conflict.join(', ')+'. ':'Aucune contradiction enregistrée. ')+
       possible.length+(possible.length>1?' règles possibles.':' règle possible pour ces quatre essais.');
+    const toNumber=t=>t.value==='?'?null:+t.value;
+    const result=measureCorrespondence(fields.map((f,i)=>({local:toNumber(f),world:toNumber(actual[i])})));
+    const notes={
+      open:'Le lien reste ouvert. Il faut une lecture indépendante pour chaque valeur du critère.',
+      aligned:'Le lien direct est compatible avec ces lectures. Vérifier sur un nouvel essai qui n’a pas servi à la proposition.',
+      opposite:'Les lectures vont dans le sens inverse du lien proposé. Tester une relation inversée avant de la retenir.',
+      constant:'Les deux valeurs du critère donnent la même issue. Le critère ne distingue rien ici.',
+      ambiguous:'La même valeur du critère donne deux issues différentes. Chercher une condition manquante.'
+    };
+    $('mapped').textContent=result.paired+' / 4 lectures associées. '+notes[result.status];
   }
-  fields.forEach(t=>t.onchange=verdict);
+  [...fields,...actual].forEach(t=>t.onchange=verdict);
   $('fill').onclick=()=>{fields.forEach((t,k)=>t.value=v.bits[k]);verdict()};
-  $('reset').onclick=()=>{fields.forEach(t=>t.value='?');verdict()};
+  $('reset').onclick=()=>{[...fields,...actual].forEach(t=>t.value='?');verdict()};
   verdict();
 }
 function pathBetween(from,to){
@@ -138,7 +156,7 @@ function renderTotals(){
     '<h1>Ce que mesure le rapport</h1>'+
     '<p>Chaque couple donne deux fiches. Les 207 couples historiques sont issus de 60 jeux. Sept couples ont été ajoutés avec M0R0. Une même idée est appliquée à différentes situations et tient en quatre essais comparables.</p>'+
     '<div class="metric">'+metrics.map(([label,v])=>'<div><span>'+fmt(v)+'</span>'+label+'</div>').join('')+'</div>'+
-    '<h2>Élargissement par question</h2><p>Une proposition est une piste conditionnelle. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
+    '<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
     table(['Question','Idées de modèle','Protocoles','Applications','Essais prévus'],questions.map((t,i)=>{
       const count=variants[i].length;
       return [count?'<button data-q="'+i+'">'+t[1]+'</button>':t[1],count||'En attente',count||'En attente',fmt(2*n*count),fmt(8*n*count)];

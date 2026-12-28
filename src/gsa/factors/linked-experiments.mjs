@@ -58,3 +58,24 @@ export function linkedExperiment(proof,experiment={}){
   }
   return verdict('consistent','boundary');
 }
+
+// A local experimental criterion cannot be substituted for an outcome
+// in the receiving domain without an independent measurement of both.
+// A deterministic relation may agree, reverse, or contain no information.
+// A collision is evidence against a single unconditional mapping.
+export function measureCorrespondence(readings){
+  const pairs=[new Set(),new Set()];
+  let paired=0,missing=0;
+  for(const {local,world} of readings){
+    if([local,world].some(x=>x!=null&&x!==0&&x!==1))throw Error('Invalid paired reading');
+    if(local==null||world==null){missing++;continue}
+    paired++;
+    pairs[local].add(world);
+  }
+  const conflict=pairs.findIndex(t=>t.size>1);
+  if(conflict>=0)return {paired,missing,status:'ambiguous',conflict};
+  if(pairs.some(t=>t.size===0))return {paired,missing,status:'open'};
+  const [off,on]=pairs.map(t=>[...t][0]);
+  if(off===on)return {paired,missing,status:'constant',value:off};
+  return {paired,missing,status:on?'aligned':'opposite'};
+}

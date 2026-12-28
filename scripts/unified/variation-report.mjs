@@ -7,9 +7,9 @@ import {createHash} from 'node:crypto';
 import {subjects,questions,patterns,lawTest} from './variation-book.mjs';
 import {census} from './directed-census.mjs';
 import {catalogue,shortlist} from './variation-selection.mjs';
-import {axes} from './variation-book.mjs';
+import {axes,criteria} from './variation-book.mjs';
 import {requirements} from './variation-feasibility.mjs';
-import {linkedExperiment} from '../../src/gsa/factors/linked-experiments.mjs';
+import {linkedExperiment,measureCorrespondence} from '../../src/gsa/factors/linked-experiments.mjs';
 
 const here=name=>readFileSync(new URL('./variation-report/'+name,import.meta.url),'utf8').replaceAll('\r\n','\n');
 const evidence=(tag,kind='verdict')=>{
@@ -31,14 +31,16 @@ export function packet(){
     return {tag,source,policy,...totals,lostGames,lostLevels,new:candidates.length};
   });
   const selection=shortlist({catalog:catalogue({book,ideas})});
-  const data={bindings,questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
-  const version=createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0,12);
+  const data={bindings,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const files=['report.html','report.css','report.js','selection.js'].map(here);
+  const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
+  const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);
   return {...data,version};
 }
 export function render(data=packet()){
   const inline=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
   return here('report.html').replace('/*sheet*/',()=>here('report.css'))
-    .replace('/*records*/',()=>inline).replace('/*logic*/',()=>here('report.js').replace('/*selected*/',()=>linkedExperiment.toString().replaceAll('\r\n','\n')+'\n'+here('selection.js')));
+    .replace('/*records*/',()=>inline).replace('/*logic*/',()=>here('report.js').replace('/*selected*/',()=>[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n')).join('\n')+'\n'+here('selection.js')));
 }
 if(import.meta.main){
   const target=process.argv[2];

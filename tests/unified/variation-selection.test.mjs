@@ -102,7 +102,7 @@ test('every retained composition has a matching channel, an independent contrast
     }
     const sample=describePair(catalog,result,start);
     assert.equal(sample.role,role);
-    assert.notEqual(sample.arms[0].prediction,sample.arms[1].prediction);
+    assert.notEqual(sample.arms[0].expectedTargetCriterion,sample.arms[1].expectedTargetCriterion);
   }
   for(const [role,{source,target,cells}] of Object.entries(sets)){
     assert.equal(source.size,1400);

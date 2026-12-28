@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
-import {subjects,patterns,axes} from './variation-book.mjs';
+import {subjects,patterns,axes,criterion} from './variation-book.mjs';
 import {demonstrate} from '../../src/gsa/factors/variation-links.mjs';
 
 export const LIMIT=360000;
@@ -345,12 +345,12 @@ export function describePair(catalog,result,position){
   const from=transmission.bindings[before.id],to=destination(transmission.bindings[after.id],b);
   const proof=proofs[proofKey(first.bits,second.bits,from.neg,role)];
   const cite=(r,p,s)=>({id:r.id+'.'+s+'.'+p.id,origin:r.origin,condition:r.context,
-    premise:s==='M'?r.model:r.principle,variation:p.name,proposition:s==='M'?p.model:p.principle});
+    premise:s==='M'?r.model:r.principle,variation:p.name,criterion:criterion(p),linkStatus:'unverified',proposition:s==='M'?p.model:p.principle});
   const arms=proof.runs.map(t=>({
     source:[first.a[t.input%2],first.b[proof.left]],
-    reading:before.context[t.value?'hit':'miss'],
+    expectedSourceCriterion:Boolean(t.value),projectedSourceIfLinked:before.context[t.value?'hit':'miss'],
     condition:t.condition,target:[second.a[t.condition],second.b[proof.right]],
-    prediction:after.context[t.forecast?'hit':'miss'],
+    expectedTargetCriterion:Boolean(t.forecast),projectedTargetIfLinked:after.context[t.forecast?'hit':'miss'],
     ...t.test&&{next:'E'+(t.test.input+1),hypotheses:[t.test.possible,t.test.worst]}}));
   return {id:'C'+String(position+1).padStart(6,'0'),status:'constructed',role,
     source: cite(before,first,role[0]),target: cite(after,second,role[1]),

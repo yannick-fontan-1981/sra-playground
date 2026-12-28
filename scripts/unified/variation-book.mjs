@@ -76,6 +76,23 @@ export function patterns(keys=axes.filter(k=>existsSync(base+k+'.json'))){
   return rows;
 }
 
+// The local predicate of an experiment and the actual consequence
+// sought in an environment are two different readings. The link
+// between them is itself a proposal to test or reject independently.
+const definitions=read('criteria');
+export function criterion(proposal){
+  const key=proposal.id+'~'+digest(proposal).slice(0,16);
+  const value=definitions[key];
+  assert(typeof value==='string'&&value.length>=12,'Missing or stale predicate '+proposal.id);
+  return value;
+}
+export function criteria(ideas=patterns()){
+  const items=ideas.map(t=>[t.id,criterion(t)]);
+  assert.equal(items.length,Object.keys(definitions).length);
+  assert.equal(new Set(items.map(t=>t[1])).size,items.length);
+  return Object.fromEntries(items);
+}
+
 export function methodTest(row){
   const {method,formula}=row.contract;
   const answers=row.samples.map(t=>derive(formula,t.values,t.law));
@@ -118,13 +135,13 @@ export function detail(row,variation,side){
   const tests=cells.map(([a,b],i)=>{
     const yes=response(p.bits,a,b);
     const match=study.record.find(t=>t.input===i);
-    return {id:id+'.E'+(i+1),left:p.a[a],right:p.b[b],prediction:yes?c.hit:c.miss,
-      wouldRefute:yes?c.miss:c.hit,unknown:'Garder les deux hypothèses si la lecture manque.',
+    return {id:id+'.E'+(i+1),left:p.a[a],right:p.b[b],expectedCriterion:Boolean(yes),
+      wouldRefute:!yes,projectedIfLinked:yes?c.hit:c.miss,unknown:'Garder les deux hypothèses si la lecture manque.',
       ...side==='P'&&{before:match.before,after:match.worst},
       status:'symbolic-only'};
   });
   return {id,subject:row.origin,side,question:questions[p.axis][2],premise:side==='M'?row.model:row.principle,
-    relation:c.carrier,change:p.name,claim:side==='M'?p.model:p.principle,operation:c.action,
+    criterion:criterion(p),linkStatus:'unverified',relation:c.carrier,change:p.name,claim:side==='M'?p.model:p.principle,operation:c.action,
     constant:c.constant,measure:c.readout,tests,study,binding,observedInPlay:null};
 }
 

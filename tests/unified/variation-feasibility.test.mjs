@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {linkedExperiment} from '../../src/gsa/factors/linked-experiments.mjs';
+import {linkedExperiment,measureCorrespondence} from '../../src/gsa/factors/linked-experiments.mjs';
 import {demonstrate} from '../../src/gsa/factors/variation-links.mjs';
 import {loadTransmission,roles} from '../../scripts/unified/variation-selection.mjs';
 import {requirements,specimen} from '../../scripts/unified/variation-feasibility.mjs';
@@ -64,4 +64,17 @@ test('non-binary readings, unrecognized arms and invalid forecasts are refused',
     trial.arms[0].source=bad;
     assert.throws(()=>linkedExperiment(proof,trial));
   }
+});
+
+test('the receiving domain is measured separately and cannot be inferred from a criterion alone',()=>{
+  const pair=(local,world)=>({local,world});
+  const status=pairs=>measureCorrespondence(pairs).status;
+  assert.equal(status([]),'open');
+  assert.equal(status([pair(null,1),pair(0,0),pair(1,null)]),'open');
+  assert.equal(status([pair(0,0),pair(0,0)]),'open');
+  assert.equal(status([pair(0,1),pair(1,1)]),'constant');
+  assert.equal(status([pair(1,0),pair(0,1)]),'opposite');
+  assert.equal(status([pair(1,1),pair(0,0)]),'aligned');
+  assert.equal(status([pair(0,0),pair(0,1),pair(1,1)]),'ambiguous');
+  assert.throws(()=>measureCorrespondence([pair(-1,1)]));
 });

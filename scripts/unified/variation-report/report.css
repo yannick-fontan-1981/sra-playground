@@ -80,3 +80,4 @@ select,input{font-size:16px}.trials td:nth-child(2):before{content:"A · "}.tria
 .access td:nth-child(2)::before{content:"Branche 1"}.access td:nth-child(3)::before{content:"Branche 2"}
 .access td::before{color:var(--muted);font-size:.88em}
 }
+.subhead{margin-top:18px}#mapped{color:var(--accent)}

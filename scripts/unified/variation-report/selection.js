@@ -117,7 +117,7 @@ function instructions(out,proof,c1,c2,left,right){
     const name=stage+i;
     return '<label for="'+name+'"><b>E'+(step+1)+'</b> · '+escapeHtml(slot(stage==='source'?left:right,step).join(' · '))+'</label>'+
       '<select id="'+name+'"><option value="?">Inconnu</option><option value="blocked">Essai impossible</option><option value="different">Autre intervention</option>'+
-      [0,1].map(x=>'<option value="'+x+'">'+escapeHtml(cap(readLabel(context,x)))+'</option>').join('')+'</select>';
+      [0,1].map(x=>'<option value="'+x+'">'+met(x)+'</option>').join('')+'</select>';
   };
   const rows=['source','primary','fixed','boundary'].map((stage,j)=>{
     const labels=['Premier effet','Suite proposée','Transmission figée','Autre contexte'];
@@ -196,13 +196,14 @@ function selectedPanel(){
   const c1=bindings[w].c,c2=bindings[z].c,show=(p,id,kind,context)=>{
     const label=bindings[id].id+'.'+kind+'.'+p.id;
     return '<div class="card"><span class="eyebrow">'+sides[kind]+' · '+label+'</span><h2>'+escapeHtml(p.name)+'</h2><p>'+escapeHtml(cap(context.action))+'.</p><p>'+escapeHtml(kind==='M'?p.model:p.principle)+'</p>'+
+      linkNote(p,context)+
       '<div class="tools"><button data-fiche="'+label+'">Voir les quatre essais</button></div></div>';
   };
   const controls=proof.runs.map((q,j)=>[
     'E'+(1+q.input)+' · '+escapeHtml(left.a[j]),
-    escapeHtml(readLabel(c1,q.value)),
+    pill(met(q.value),q.value),
     '<b>E'+(1+q.condition+2*proof.right)+'</b> · '+escapeHtml(right.a[q.condition]),
-    escapeHtml(readLabel(c2,q.forecast))]);
+    pill(met(q.forecast),q.forecast)]);
   sidebar.insertAdjacentHTML('beforeend','<label for="pairlist">Paire dans ce raccord</label><select id="pairlist"></select>'+
     '<div class="stepper"><button id="earlier" aria-label="Paire précédente">←</button><span>'+fmt(serial-block.start+1)+' sur '+fmt(block.codes.length)+'</span><button id="later" aria-label="Paire suivante">→</button></div>');
   $('pairlist').replaceChildren(...block.codes.map((n,j)=>{
@@ -219,7 +220,8 @@ function selectedPanel(){
     '<p class="hint">'+serialName(serial)+' sur '+fmt(selected.stats.retained)+' · Sélection '+qr(selected.selection.slice(0,12))+' · Essais construits</p>'+
     '<p class="hint">Recherche entre éditions · '+qr(pairName(serial))+'</p>'+
     '<div class="block bridge">'+show(left,w,s,c1)+show(right,z,b,c2)+'</div>'+
-    '<div class="callout"><h3>Ce qui passe d’une fiche à l’autre</h3><p class="primary">'+escapeHtml(cap(producer))+'. '+escapeHtml(receiver.reason)+'</p>'+
+    '<div class="callout"><h3>Hypothèse qui relie ces deux fiches</h3><p class="primary">'+escapeHtml(cap(producer))+'. '+escapeHtml(receiver.reason)+'</p>'+
+    '<p>Vérifier que « '+escapeHtml(readLabel(c1,from.neg?0:1))+' » donne bien accès à « '+escapeHtml(right.a[1])+' ». Dans l’autre cas, il faut pouvoir éprouver « '+escapeHtml(right.a[0])+' ».</p>'+
     '<p>'+escapeHtml(sourceKind)+' '+escapeHtml(targetKind)+'</p></div>'+
     instructions(from.out,proof,c1,c2,left,right)+
     '<h2>Quel changement attend-on ?</h2>'+
