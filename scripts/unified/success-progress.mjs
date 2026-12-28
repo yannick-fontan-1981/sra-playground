@@ -44,6 +44,8 @@ import {acquisitionEvidence} from './success-acquisitions.mjs';
 import {auditSharing} from './transfer-acquisitions.mjs';
 import {scheduleEvidence} from './success-schedules.mjs';
 import {auditSchedules} from './transfer-schedules.mjs';
+import {channelEvidence as allChannelEvidence} from './success-channels.mjs';
+import {scopeTrials} from './transfer-channels.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -460,6 +462,15 @@ export function revisions(){
     assert(p.views.every(t=>t.finished)&&a.limited===a.samples&&a.revoked&&a.different&&a.ties);
     record('LS19',5,'principle',['accord','schedules','substitution','inverse-images','visible-windows'],
       'Comparer les ordres complets sous contrainte de réserve et de maintien. Les deux ordres ex æquo aboutissent aux coûts annoncés depuis le même état. Les erreurs sur un autre parcours restent comptées. L’optimalité est conditionnelle au modèle des transitions.',{...p,transfer:a});
+  }
+  {
+    const p=allChannelEvidence(),a=scopeTrials();
+    assert(p.matched===p.trials&&p.idle&&p.individual&&p.select&&p.decline&&a.collective&&a.local);
+    assert(p.splits===p.probes&&p.latent&&a.unsplit&&a.delayed&&p.views.every(t=>t.finished));
+    record('ONDE',2,'principle',['controlled-pairs','superposition','reference-frame'],
+      'Comparer depuis un état commun les changements, invariants et gains de toutes les commandes identifiées. Les 154 prédictions sont éprouvées par restauration du même préfixe. Des commandes individuelles et collectives coexistent aussi dans des systèmes indépendants.',{...p,transfer:a});
+    record('ONDE',5,'principle',['controlled-pairs','superposition','search'],
+      'Quand la lecture locale reste égale, chercher une suite minimale de commandes communes qui sépare les deux états. 63 séparations vérifiées sur les deux branches, dont huit avec déplacement du motif. Une absence de témoin à horizon fini reste ouverte.',{...p,transfer:a});
   }
   return updates;
 }
