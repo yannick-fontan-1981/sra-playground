@@ -4,7 +4,7 @@ import {forecastVisit,checkVisit} from './itinerary-feedback.mjs';
 // the unapplied suffix as soon as its local prediction fails.
 import {proposals,changed} from './visits.mjs';
 import {proposals as junctions,measured} from './junctions.mjs';
-import {observeProcess,resume} from './propagation.mjs';
+import {observeProcess,resume,operationTest} from './propagation.mjs';
 import {locus,sameCommand as matches} from './scene.mjs';
 import {token} from './pursuit.mjs';
 import {Symbols} from './symbols-in-use.mjs';
@@ -95,7 +95,8 @@ export class Courses{
       const visit=p.steps.length>1?forecastVisit(s,p.expected,step):undefined;
       const course={visit,relation:'itinerary',command,terms:t?[t]:[],route,
         utility:1+strength,course:p,receipt:{...p.proof,
-          ...p.process&&{flow:p.process.route[0].effect,correction:p.process.correction},source:p.source,previous:p.previous,
+          ...p.process&&{flow:p.process.route[0].effect,correction:p.process.correction,
+            ...this.options.comparisons&&{contrast:operationTest(p.process,step,menu)}},source:p.source,previous:p.previous,
           from:p.from??p.proof.start,to:step.to,scope:step.box,...visit&&{visit},fixed:step.stable,into:step.into,ports:step.ports,sites:step.sites,
           confirmed:p.confirmed,prior:prior&&{...prior},support:p.support}};
       this.offers.push(course);plans.push(course);

@@ -191,6 +191,7 @@ export function configuration(policy){
     noSharing:cut.includes('sharing'),literalOnly:cut.includes('orbit'),noSynthesis:cut.includes('synthesis'),noCompose:cut.includes('composition'),
     noInverse:cut.includes('inverse'),noReciprocity:cut.includes('reciprocity'),noTurns:cut.includes('turns'),
     noMapping:cut.includes('mapping'),noFactor:cut.includes('factor'),noCarrySymbols:cut.includes('operators'),
+    comparisons:checkpoint.comparisons&&!cut.includes('pairedcauses'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

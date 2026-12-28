@@ -4,6 +4,7 @@ import {indicators} from './linked-indicators.mjs';
 // contributes a vector. One command can change multiple coordinates,
 // including ones whose outputs already agree with the current objective.
 import {firstGoal} from './search.mjs';
+import {informativePair} from './controlled-pairs.mjs';
 import {allChoices} from './balance.mjs';
 import {contours} from './sampled-contours.mjs';
 
@@ -79,7 +80,7 @@ export function arrange(model,initial,goal,left,effects=new Map(),refused=new Se
  return {path,expanded:out.expanded};
 }
 export class Contributions{
- constructor(){this.boundary()}
+ constructor(options={}){this.comparisons=options.comparisons;this.boundary()}
  boundary(){
    this.model=this.current=undefined;this.tested=false;this.effects=new Map();
    this.refused=new Set();this.goals=[];this.confirmed=0;this.errors=0;
@@ -97,6 +98,15 @@ export class Contributions{
    if(!g||!this.goals.length)return;
    const before=this.current=g.read(s);
    if(!before)return;
+   const control=(p,relation)=>{
+     const candidates=g.controls.filter(t=>t!==p);
+     const choice=informativePair(before,p,candidates,{
+       apply:(s,t)=>operation(g,s,t,this.effects),
+       identify:t=>[t.selected,t.values],view:t=>readout(g.table,t.values,relation),
+       terminal:t=>satisfied(g.target,readout(g.table,t.values,relation))
+     });
+     if(choice)return {a:p.command,b:choice.b.command,proof:choice.proof};
+   };
    for(const hypothesis of this.goals){
      const route=arrange(g,before,hypothesis,left,this.effects,this.refused);
      if(!route)continue;
@@ -108,6 +118,7 @@ export class Contributions{
        target:g.target,observed:before.measures,values:before.values,selected:before.selected,
        goals:hypothesis.result.size,inspected,expanded,remaining:path.length,
        projection:next,projected:future.values,select:future.selected,
+       ...this.comparisons&&{contrast:control(op,relation)},
        revised:this.errors,verified:this.confirmed};
      return {command:op.command,op,proof,future,terminal:path.length===1,
        utility:2+Math.log2(1+g.table.length+g.target.filter(v=>v!=null).length+this.confirmed)};

@@ -4,6 +4,7 @@
 import {total as dose} from './collections.mjs';
 import {links,wiring,evidence} from './signals.mjs';
 import {witness} from './witness.mjs';
+import {informativePair} from './controlled-pairs.mjs';
 import {compromise} from './consensus.mjs';
 import {relation,propagate} from './cardinality.mjs';
 
@@ -122,7 +123,24 @@ function score(v){
  const prospects=v.outputs.reduce((u,p)=>u+p,0)/v.outputs.length;
  return (v.impossible?0:1)+v.joint+prospects/2+information/(2*v.gates.length);
 }
-function choose(m,seen,left,share){
+function comparison(m,all,path){
+ const a=path[0].factor;
+ const alternatives=bits(0,m.g.inputs.length).flatMap((_,i)=>i===a?[]:[i]);
+ const stable=i=>{
+   const t=all[i];
+   return t.outputs.map((v,j)=>t.invariant[j]&&t.supported[j]?v:null);
+ };
+ const choice=informativePair(m.current,a,alternatives,{
+   apply:(i,j)=>i^(1<<j),identify:i=>i,view:stable,
+   terminal:i=>stable(i).every(v=>v===1)
+ });
+ if(!choice)return;
+ const {b,proof}=choice;
+ const pathOf=j=>({d:6,p:m.g.inputs[j]});
+ return {a:pathOf(a),b:pathOf(b),proof,indices:[a,b],
+   partial:[proof.left,proof.right,proof.joint,proof.reverse].some(t=>!t||t.some(v=>v==null))};
+}
+function choose(m,seen,left,share,comparisons){
  const count=2**m.g.inputs.length;
  const all=Array.from({length:count},(_,i)=>predict(m,i));
  const distance=t=>dose(bits(t,m.g.inputs.length));
@@ -142,11 +160,11 @@ function choose(m,seen,left,share){
    path.push({factor,state:step.state,ordinal:(step.state>>factor)&1});
    i=step.state;
  }
- return {path,proof:{...trace(m,all[path[0].state],t,all),...guide?.first&&{convergence:{overlap:guide.overlap,information:guide.information}}}};
+ return {path,proof:{...trace(m,all[path[0].state],t,all),...comparisons&&{contrast:comparison(m,all,path)},...guide?.first&&{convergence:{overlap:guide.overlap,information:guide.information}}}};
 }
 export class Network{
  constructor(g,memory,options={}){
-   this.share=!options.noSignalAgreement;
+   this.share=!options.noSignalAgreement;this.comparisons=options.comparisons;
    this.g=g;this.memory=memory;this.history=[];this.visited=new Set();
  }
  learn(s){
@@ -168,7 +186,7 @@ export class Network{
    return this.model=m;
  }
  plan(left){
-   return this.model&&choose(this.model,this.visited,left,this.share);
+   return this.model&&choose(this.model,this.visited,left,this.share,this.comparisons);
  }
  finish(){
    const m=this.model;
