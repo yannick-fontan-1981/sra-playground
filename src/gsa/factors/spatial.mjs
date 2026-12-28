@@ -4,11 +4,11 @@ import {learnSpace,orient,pursuit,lit,expectedCount} from './passages.mjs';
 import {groundAfter,counsel,weight} from './purposes.mjs';
 import {indexPairs} from './pair-history.mjs';
 import {Configurations} from './versions.mjs';
-import {ledger} from './passage-context.mjs';
-import {absent} from './availability.mjs';
+import {ledger,addressed,observeOwnership} from './passage-context.mjs';
+import {absent,continuation} from './availability.mjs';
 import {result} from './exchange.mjs';
 import {sites,evaluate} from './site-roles.mjs';
-import {travel,chart,possibilities,destinations,arrival,revise,completionReading} from './transport.mjs';
+import {travel,chart,mark,bears,possibilities,destinations,arrival,revise,completionReading} from './transport.mjs';
 import {contains,key} from './scene.mjs';
 
 export function still(x,scene,next){
@@ -35,12 +35,15 @@ export class Spatial{
     this.purposes=purposes;this.options=options;
     this.prior=prior;this.memory=travel();
     this.good=0;this.bad=0;
+    if(options.scopedOffers)this.ownership={observed:0,moved:0,other:0};
     if(options.visitLaws)this.access={selected:0,tested:0,models:0,shared:0,scoped:0,returned:0,conditional:0,credit:0};
     this.boundary();
   }
   boundary(){
     if(this.options.configurationTests)this.configurations=new Configurations();
-    this.tests=new Map();this.page=chart();if(this.access)this.page.context=ledger();this.hint=undefined;this.triedSpaces=new Set();this.probe=undefined;this.surveys=new Set()}
+    this.tests=new Map();this.page=chart();
+    if(this.access)this.page.context={...ledger(),observedOnly:!!this.ownership};
+    this.hint=undefined;this.triedSpaces=new Set();this.probe=undefined;this.surveys=new Set()}
   restore(){this.page.context?.links.interrupt();this.configurations?.interrupt();this.page.standing=undefined;this.hint=undefined;this.triedSpaces.clear();this.probe=undefined;this.surveys.clear()}
   offer(e,scene,menu,left,plans,options){
     if(this.hint&&!options.noWalk&&!options.noPlan&&!options.noAxes){
@@ -207,6 +210,19 @@ export class Spatial{
     }
     const revision=field?.offer?.reading&&!credit&&this.options.purpose&&!this.options.noRevision?
       this.reconsider(field,n):undefined;
+    if(this.ownership&&this.page.context&&!credit&&n&&p.c.d===6&&p.c.p){
+      for(const area of sites(p.s)){
+        const cell=area.hit(p.c.p);
+        if(!cell?.contrast)continue;
+        const offers=addressed(area,x=>mark(x)?.form);
+        if(!offers.length)continue;
+        const receipts=observeOwnership(this.page.context,offers,cell,continuation(area,n),bears);
+        for(const r of receipts??[]){
+          this.ownership.observed++;
+          this.ownership[r.directed?'moved':'other']++;
+        }
+      }
+    }
     if(!field)return;
     const spatial=field.offer&&revise(this.memory,this.page,field,n,credit);
     if(this.access&&spatial?.version)this.access.scoped++;

@@ -241,3 +241,21 @@ test('scoped decisions are opt-in, isolated at boundaries and reversible',()=>{
   const old=agent.page.context;agent.restore();assert.equal(agent.page.context,old);
   agent.boundary();assert.notEqual(agent.page.context,old);
 });
+
+import {observeOwnership,proposedOwner} from '../../src/gsa/factors/passage-context.mjs';
+test('the same geometric invitation can trigger a site effect or a real displacement',()=>{
+  const a=grid([0,2,4],[1,3,5]),h=offered(a),cell=a.cells[1];
+  const track={...ledger(),observedOnly:true},bears=(t,f)=>t.pattern===f;
+  const owners=()=>possibilities(travel(),a,track).filter(t=>t.owners);
+  assert(!owners().length);
+  observeOwnership(track,[h,h],cell,grid([0,2,4],[3]),bears);
+  assert(!proposedOwner(track,h));
+  observeOwnership(track,[h,h],cell,grid([1,2,4],[0,3]),bears);
+  assert(!proposedOwner(track,h));
+  observeOwnership(track,[h],cell,grid([1,2,4],[0,3]),bears);
+  assert(proposedOwner(track,h));
+  assert(owners().length>0);
+  observeOwnership(track,[h],cell,grid([1,3,4],[0,2]),bears);
+  assert(!proposedOwner(track,h));
+  assert.deepEqual(configuration('factoredwitnessedwithoutwitnessed'),configuration('factoredsurveys'));
+});

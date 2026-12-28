@@ -127,3 +127,30 @@ export function projection(initial,path,laws){
   }
   return {valid:true,state:s,steps,cost:steps.reduce((n,t)=>n+t.cost,0)};
 }
+
+// Geometric coverage is a prediction, not evidence that clicking is a
+// displacement. Observe other decisions before promoting a shared offer.
+const signature=h=>JSON.stringify([h.origin,h.shape,h.list[0].base]);
+export function observeOwnership(history,offers,cell,after,bears){
+ if(!after||!cell)return;
+ const seen=new Set(),receipts=[];
+ for(const h of offers){
+   const k=signature(h);
+   if(seen.has(k)||!h.owners.has(cell))continue;
+   seen.add(k);
+   const reading=attribute(h,cell,after,bears);
+   if(!reading||reading.kind==='ambiguous')continue;
+   const v=history.issuers.get(k)??{yes:0,no:0};
+   const directed=reading.kind==='single'&&key(reading.arrival)===key(cell.source);
+   if(directed)v.yes++;
+   else v.no++;
+   history.issuers.set(k,v);
+   receipts.push({kind:reading.kind,directed});
+ }
+ return receipts;
+}
+export function proposedOwner(history,h){
+ if(!history.observedOnly)return true;
+ const v=history.issuers.get(signature(h));
+ return !!v&&v.yes>v.no;
+}

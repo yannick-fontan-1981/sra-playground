@@ -7,7 +7,7 @@ import {alignments,orbit,sites} from './site-roles.mjs';
 import {key,at} from './scene.mjs';
 import {departure,continuation,restrict} from './availability.mjs';
 import {learnLink,bindings} from './links.mjs';
-import {addressed,attribute,noteStep,edgesFor,situation,releaseTests,projection,checkAccess} from './passage-context.mjs';
+import {addressed,attribute,proposedOwner,noteStep,edgesFor,situation,releaseTests,projection,checkAccess} from './passage-context.mjs';
 import {exchanges,install,result,observePartition,selective} from './exchange.mjs';
 import {deliberate} from './inquiry.mjs';
 import {avoidUse} from './exclusions.mjs';
@@ -59,6 +59,7 @@ export function possibilities(memory,area,history){
     if(options.length)add(x,options,belief.shape,options.length/moves.length,belief.origin);
   }
   if(history)for(const a of addressed(area,x=>mark(x)?.form)){
+    if(!proposedOwner(history,a))continue;
     const {x,list,origin,shape,coverage}=a,id=key(x.p)+'/'+tag(origin,shape);
     if(!candidates.has(id))add(x,list,shape,coverage,origin);
     const h=candidates.get(id);
