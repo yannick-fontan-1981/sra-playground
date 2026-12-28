@@ -76,3 +76,14 @@ test('a new eligibility bonus changes two trajectories without buying any credit
   assert.deepEqual(['observed','confirmed','tested','reopened','dependent'].map(k=>
     result.results.reduce((n,r)=>n+(r.active.availability?.[k]??0),0)),[420,414,148,0,0]);
 });
+
+test('click access is available but not selected on nine separate withdrawals',()=>{
+  const {rows,scores}=stress(undefined,'U220a');
+  assert.equal(scores[0].source,scores[1].source);
+  assert.deepEqual(scores.map(t=>[t.finished,t.levels,t.steps]),[[1,12,1012],[1,12,1012]]);
+  assert(rows.every(t=>t.tests.every(u=>u.identical&&!u.access)));
+  const result=read(evidence+'U220a-paired.json');
+  assert.deepEqual(evaluate(read(evidence+'U220a-paired.json.gz'),result.policies,series.U220a[2]),result);
+  assert.equal(result.source,scores[0].source);
+  assert.equal(result.finishes,24);assert.equal(result.different,0);
+});

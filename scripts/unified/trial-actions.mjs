@@ -15,7 +15,8 @@ const files={
 const alternatives={
   U216c:files,
   U216f:{baseline:['U216f','targetclasses','classlessons'],combined:['U216f','targetclasses','']},
-  U218d:{baseline:['U218d','conditionaltests','antecedenttests'],conditioned:['U218d','conditionaltests','']}
+  U218d:{baseline:['U218d','conditionaltests','antecedenttests'],conditioned:['U218d','conditionaltests','']},
+  U220a:{baseline:['U220a','observedbranches','pointbranches'],extended:['U220a','observedbranches','']}
 };
 const group=['AMZE','COMB','GLOB','LOGI','MEMO','PIPE','REWI','THER','ZIPP'];
 function pack(folder,arm,files){
@@ -56,12 +57,15 @@ export function stress(block,tag='U216c'){
       // For U218d this counts proposals reopened for consideration, even
       // when the selected action would have been the same without a bonus.
       const conditional=tag==='U218d';
+      const visits=tag==='U220a'&&decisions.flatMap(t=>t.modeling?.question?.access??(t.restoration?.question?.relation==='access'?t.restoration.question:[]));
       const changes=decisions.filter(t=>conditional?t.modeling?.question?.sequence?.condition?.reopen:
         t.modeling?.question?.responseLesson?.changed||t.modeling?.question?.classLesson);
       const observed=decisions.flatMap(t=>conditional?t.modelReceipt?.sequence?.condition??[]:
         t.modelReceipt?.inputChanged??t.modelReceipt?.classResult??[]);
       if(tag!=='U216c')assert.equal(r.source,control.row.source);
-      return {arm,levels:r.won,steps:proof.count,cpuUs:r.cpuUs,compared:decisions.filter(t=>conditional?t.modeling?.question?.sequence?.condition:
+      return {arm,levels:r.won,steps:proof.count,cpuUs:r.cpuUs,
+        ...visits&&{access:visits.length,routes:visits.filter(t=>t.cost>1).length},
+        compared:decisions.filter(t=>conditional?t.modeling?.question?.sequence?.condition:
         t.modeling?.question?.responseLesson||t.modeling?.question?.classLesson).length,changes:changes.length,observed:observed.length,
         supported:observed.filter(t=>t.matched).length,identical:r.hash===control.row.hash};
     });
