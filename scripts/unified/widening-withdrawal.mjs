@@ -15,7 +15,7 @@ const point=(t,w)=>t.p[0]+t.p[1]*w;
 const order=a=>a.slice().sort((a,b)=>a-b);
 const screen=t=>scan(decode(t.frame,t.w));
 const command=({action,point})=>({action,...point&&{point}});
-function response(t,{grid,form}){
+export function response(t,{grid,form}){
   const s=screen(t),set=grid.scenes.map(([k])=>k);
   const sites=(shape,kind)=>order(s.objects.filter(r=>r.shape===shape&&(!kind||r.kind===kind)).map(r=>point(r,s.w)).filter(i=>set.includes(i)));
   return {actors:sites(form.actors,form.active),marks:sites(form.marks)};
@@ -73,12 +73,12 @@ function schedule(p,m){
     word:[...entries,p.neutral,...p.suffix]}));
 }
 
-export async function collect(p,m){
+export async function collect(p,m,configs=schedule(p,m)){
   const h=dispatcher(m.seed),b=bench(h,m),rows=[];
   try{
     const base=await b.prefix(p.base),branch=laboratory(b,m,p.base,base);
     const observe=s=>({w:s.frame[0].length,frame:pixels(s),state:s.state,available:s.availableActionIds});
-    for(const {method,ref,word} of schedule(p,m)){
+    for(const {method,ref,word} of configs){
       const r=await branch(word,observe,(t,i)=>t.state!=='NOT_FINISHED'||i<word.length&&!t.available.includes(word[i].action));
       assert.equal(r.restored,signature(base));assert.equal(r.history.length,word.length);
       rows.push({method,ref,...r});
