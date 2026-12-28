@@ -70,7 +70,8 @@ export const series={
   U214h:['factoredlastconditions','prefixcredits',['STCK']],
   U215a:['factoredresidualtests','additionalinputs',['RSWP','DNOI','FT09']],
   U216b:['factoredactionlessons','learnedinputs',['HANO','LP85','MIND','SB26']],
-  U216c:['factoredtestedlessons','testedinputs',['HANO','LP85','MIND','SB26']]
+  U216c:['factoredtestedlessons','testedinputs',['HANO','LP85','MIND','SB26']],
+  U216f:['factoredtargetclasses','classlessons',['HANO','LP85','MIND','SB26']]
 };
 export function pack(dir,policies,cohort){
   const trials=[];
@@ -109,6 +110,9 @@ export function readings(a){
   const conditions=r.flatMap(t=>t?.accord?.facets?.conditions??[]);
   const views=r.map(t=>t?.inference?.profile).filter(Boolean);
   return {
+    ...p.some(t=>t?.classForecast)&&{classForecasts:p.filter(t=>t?.classForecast).length,
+      classRevisions:p.filter(t=>t?.classLesson).length,
+      classTested:r.filter(t=>t?.classResult).length,classSupported:r.filter(t=>t?.classResult?.matched).length},
     ...gaps.length&&{gaps},
     ...tests.length&&{transfers:tests.length,need:tests.filter(t=>t.needed).length,
       saved:sum(shifts,t=>t.shorter),interrupted:tests.filter(t=>t.free.status==='limit').length},

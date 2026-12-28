@@ -236,6 +236,10 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
         margin:preference.gain-preference.loss};
     }
   }
+  if(e.classes&&!experiment&&best.relation==='responseTo'){
+    const plan=e.classes.compare(s.raw??s,e.previous,sorted);
+    if(plan)return {...plan,bodies,options:sorted.length};
+  }
   if(e.change&&!experiment&&best.relation==='responseTo'){
     const revision=preferResponse(e.change,s.raw??s,e.previous,sorted,e.responseHistory);
     if(revision)return {...revision,bodies,options:sorted.length};
