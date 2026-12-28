@@ -40,11 +40,20 @@ export function chosen(scene,model=rulesOf(scene)){
       (r.kind==='use'||argument(r)===t.target))??null;
   });
 }
-export const target=state=>state.bags.every(t=>!t.length);
-export function transition(model,state,commands,unavailable=[]){
+export const target=state=>!state.pending?.length&&state.bags.every(t=>!t.length);
+export function transition(model,state,commands,unavailable=[],delay){
   const {places,bags}=state;
   if(commands.length!==places.length)return;
   const next=places.slice(),out=bags.map(()=>[]),add=bags.map(()=>[]),used=[];
+  // Withdrawals use the balances of the opening. A deposit due at
+  // this boundary can occupy a just released slot, never pay for it.
+  const pending=[];
+  for(const event of state.pending??[]){
+    const {site,item,left}=event;
+    if(!Number.isSafeInteger(site)||!add[site]||!Number.isSafeInteger(left)||left<1||item==null)return;
+    if(left===1)add[site].push(item);
+    else pending.push({...event,left:left-1});
+  }
   for(const [i,c]of commands.entries()){
     if(!c)continue;
     const a=model.sites.indexOf(c.at),b=model.sites.indexOf(destination(c));
@@ -57,14 +66,17 @@ export function transition(model,state,commands,unavailable=[]){
       used.push(c.at);
     }else{
       next[i]=destination(c);
-      add[b].push(c.yields??c.item);
+      const left=delay?.(c,i)??0,item=c.yields??c.item;
+      if(!Number.isSafeInteger(left)||left<0)return;
+      if(left)pending.push({site:b,item,left});
+      else add[b].push(item);
     }
   }
   const balances=batch(bags.map((_,i)=>({site:i,from:out[i],to:add[i]})),
     i=>bags[i],i=>model.capacity[i]);
   if(!balances)return;
   const after=bags.map((_,i)=>order(balances.get(i)));
-  return {state:{places:next,bags:after},used};
+  return {state:{places:next,bags:after,...pending.length&&{pending}},used};
 }
 
 export function forecast(scene){
@@ -99,4 +111,21 @@ export function repeatedInput(model,state,batch,i,blocked=[],remaining=Infinity)
     satisfied:s=>same(s.state,base.state),
     identify:s=>({active:!!s.batch[i],credit:target(s.state),state:s.state}),remaining
   });
+}
+
+// Compare the default settlement with delayed arrivals from the exact
+// same observed stock. Only alternatives with a different first image
+// can be tested on this observation. No presumed delivery is booked.
+export function compareSettlement(model,state,commands,blocked,expected,after){
+  if(!expected||!after||commands.every(t=>!t||t.kind==='use'))return;
+  const alternatives=[];
+  for(const kind of ['convert','carry','both']){
+    const r=transition(model,state,commands,blocked,c=>+(kind==='both'||c.kind===kind));
+    if(!r?.state.pending?.length)continue;
+    const {pending,...visible}=r.state;
+    if(same(visible,expected)||alternatives.some(t=>same(t.visible,visible)))continue;
+    alternatives.push({visible,pending,agrees:same(visible,after)});
+  }
+  if(!alternatives.length)return;
+  return {ordinary:same(expected,after),alternatives};
 }

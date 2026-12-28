@@ -136,3 +136,24 @@ export function expandGroup(patterns,places,{from,to,size},apply,{budget=10000,m
   const answer=visit(places,from,to,places[from].slice(-size));
   return {answer,stats};
 }
+
+// Find a transferable subroutine even when the complete history also
+// contains unrelated work. Short witnesses are examined first. Exclude
+// any segment which changes a support outside its alleged interface.
+export function fragments(history,{limit=640,span=32}={}){
+  const found=new Map();
+  let tried=0;
+  for(let width=3;width<=Math.min(span,history.length-2);width++){
+    for(let a=0;a+width<history.length;a++){
+      if(tried>=limit)return {tried,parts:[...found.values()],cut:true};
+      tried++;
+      const ref=relocation(history[a],history[a+width]);
+      if(!ref||ref.members.length<2||ref.members.length>width)continue;
+      for(const rule of distill(history.slice(a,a+width+1))){
+        const key=encoded(rule);
+        if(!found.has(key))found.set(key,{begin:a,end:a+width,rule});
+      }
+    }
+  }
+  return {tried,parts:[...found.values()],cut:history.length-2>span};
+}

@@ -51,3 +51,53 @@ export function substitutes(schedule,{opening,cost,simulate,equivalent,complete,
   }
   return {path,proof:{steps:schedule.length,trials,cut,choice,price}};
 }
+
+// A single permutation for the whole script loses handovers between
+// rounds. Minimize a declared price on sequentially feasible assignments.
+// The equivalence is checked after every round, so a cheaper local edit
+// cannot justify sacrificing the suffix. The original survives a cutoff.
+export function priceHandovers(schedule,{opening,advance,equivalent,complete,cost,limit=2400}){
+  if(!schedule?.length||!Number.isSafeInteger(limit)||limit<1)return;
+  const n=schedule[0].length;
+  if(!n||n>6||schedule.some(t=>t.length!==n))return;
+  const {orders,cut}=ordersOf(n,limit);
+  const reference=[];
+  let prior=opening,before=null,price=0;
+  for(const commands of schedule){
+    const next=advance(prior,commands,reference.length);
+    if(!next)return;
+    const edit=cost(before,commands,reference.length);
+    if(!Number.isFinite(edit)||edit<0)return;
+    price+=edit;
+    reference.push(next);prior=next;before=commands;
+  }
+  if(!complete(prior))return;
+  const original={path:schedule,price,initial:cost(null,schedule[0],0),original:price,changed:false};
+  let trials=0;
+  let rows=[{state:opening,path:[],price:0}];
+  for(const [i,batch]of schedule.entries()){
+    const best=new Map(),batches=new Map();
+    for(const order of orders){
+      const commands=order.map(k=>batch[k]);
+      batches.set(JSON.stringify(commands),commands);
+    }
+    for(const row of rows)for(const [key,commands]of batches){
+      if(++trials>limit)return {...original,cut:true,trials:limit};
+      const edit=cost(row.path.at(-1)??null,commands,i);
+      if(!Number.isFinite(edit)||edit<0)continue;
+      const total=row.price+edit;
+      if(total>price)continue;
+      const state=advance(row.state,commands,i);
+      if(!state||!equivalent(state,reference[i]))continue;
+      const identity=JSON.stringify([state,key]);
+      if(best.has(identity)&&best.get(identity).price<=total)continue;
+      best.set(identity,{state,path:row.path.concat([commands]),price:total});
+    }
+    rows=[...best.values()];
+  }
+  const winner=rows.filter(t=>complete(t.state)&&t.price<price)
+    .sort((a,b)=>a.price-b.price)[0];
+  if(!winner)return {...original,cut,trials};
+  return {path:winner.path,price:winner.price,initial:cost(null,winner.path[0],0),
+    original:price,changed:true,trials,cut};
+}

@@ -8,26 +8,26 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U276a** · [Détail des réponses, croisements et fonctions exercées](evidence/U276a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U277a** · [Détail des réponses, croisements et fonctions exercées](evidence/U277a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 106 d’entre eux, dont 99 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 113 d’entre eux, dont 106 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Abstraction | 207 | 104 | 0 | 0 | — | 2 / 0 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 8 / 9 / 4 | 0 / 1 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 10 / 10 / 4 | 0 / 1 |
 | Quantification | 207 | 118 | 0 | 0 | — | 32 / 12 / 10 | 3 / 0 |
 | Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 12 / 4 / 1 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 2 / 5 / 2 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 20 / 44 / 11 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 31 / 5 / 3 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 31 / 67 / 22 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 35 / 32 / 20 | 5 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 18 / 1 / 1 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 4 / 15 / 2 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 2 / 6 / 2 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 21 / 47 / 11 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 33 / 5 / 3 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 33 / 70 / 23 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 38 / 34 / 21 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 20 / 1 / 1 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 5 / 18 / 2 | 0 / 0 |
 | Échelle | 82 | 54 | 0 | 125 | — | 6 / 1 / 0 | 0 / 0 |
 | Transposition | 207 | 104 | 0 | 0 | — | 9 / 8 / 4 | 1 / 0 |
-| Récursivité | 207 | 104 | 0 | 0 | — | 1 / 11 / 0 | 0 / 1 |
+| Récursivité | 207 | 104 | 0 | 0 | — | 2 / 12 / 1 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
 
@@ -68,8 +68,9 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U270x](evidence/U270x-verdict.json) | 60 / 138 | 443 / 931 | 15983 | 1 / 4 | 0 |
 | [U270z](evidence/U270z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 | [U274z](evidence/U274z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U275z](evidence/U275z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U276a W016` lit un dossier, `--check U276a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U277a W016` lit un dossier, `--check U277a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11160,3 +11161,15 @@ Les couples W054–W056 et W084–W087 mettent en défaut l’assimilation entre
 - [Essais](../../tests/unified/expansion-precursors.test.mjs) incluant 864 comparaisons avec une énumération directe de couples. Un témoin imposait arbitrairement un ordre alors qu’une compensation avait rendu les deux ordres possibles. Chacun des deux plans est désormais vérifié isolément.
 
 764 tests réussis. [Registre](evidence/U276a-expansion.json) et [traces](evidence/U276a-questions.json.gz) pour les deux faces de 99 couples historiques et des 7 ajouts. Le profil `counted-factoredprecursors` conserve le profil précédent via `withoutprecursors`. Les bornes d’historique et les vérifications finies laissent ouverts les délais longs, les événements non observés et les identités ambiguës.
+
+### U277a · Engagements, disponibilité et réaffectation
+
+W064–W066 et W138–W141 portent sur la durée des engagements. Il est possible de libérer une place avant de rendre le produit disponible, de bloquer une récupération en choisissant un entrepôt vide ou de consommer ce qui permettra le prochain accès.
+
+- La [comparaison des destinations](../../src/gsa/factors/commitments.mjs) part de la même sélection déjà payée et tarife jusqu’à la libération des accès. Deux places vides et une même borne initiale donnent, dans le contrôle, des fins en 7 et 9 gestes. La [décomposition](../../src/gsa/factors/subdivision.mjs) peut maintenant apprendre une procédure interne à un historique victorieux. Son contrat de conservation s’applique à tous les supports extérieurs. La subdivision précédente impose toujours une diminution stricte.
+- Le [bilan des échanges](../../src/gsa/factors/setting-pairs.mjs) accepte des délais de dépôt. Une entrée attendue ne finance pas de sortie dans le même tour. La [recherche](../../src/gsa/factors/setting-plans.mjs) simule des délais fournis y compris des attentes réellement nécessaires. Dans le pilote, l’essai compare le règlement immédiat et les dépôts différés d’un tour sur la lecture suivante. Un accord de lecture ne suffit pas à apprendre une durée.
+- La [réaffectation](../../src/gsa/factors/reassignments.mjs) peut différer d’une étape à la suivante. Les coûts futurs supposent la persistance des réglages et sont recalculés aux nouvelles observations. Le choix est vérifié sur tout le parcours. Un dépassement de budget préserve l’ordre initial.
+
+[Essais](../../tests/unified/expansion-reservations.test.mjs), 126 prix comparés à une exploration exhaustive et 24 tarifs d’affectation confrontés aux ordres réalisables. 810 tests réussis. [Registre](evidence/U277a-expansion.json) et [traces](evidence/U277a-questions.json.gz) sur les deux faces de 106 couples historiques et des 7 ajouts. Profil expérimental `counted-factoredreservations`, désactivable avec `withoutreservations`.
+
+[U275z](evidence/U275z-verdict.json) conserve exactement les scores des 138 univers, 61 terminés et 447 niveaux franchis en 16 031 gestes. 23 examens, aucun débit retenu ni décision nouvelle de ce mécanisme. Le cumul de calcul varie entre campagnes concomitantes et ne permet pas à lui seul de mesurer une accélération.

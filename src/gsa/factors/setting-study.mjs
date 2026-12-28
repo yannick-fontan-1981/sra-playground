@@ -6,10 +6,10 @@ import {sameEncoding as same} from './collections.mjs';
 import {ground} from './setting-grounding.mjs';
 import {hit} from './setting-panels.mjs';
 import {stateOf,rulesOf,forecast,testForecast,chosen,transition,target} from './setting-pairs.mjs';
-import {program,estimateEdits} from './setting-plans.mjs';
-import {order,repeatedInput} from './setting-pairs.mjs';
+import {program,estimateEdits,settingPrice} from './setting-plans.mjs';
+import {order,repeatedInput,compareSettlement} from './setting-pairs.mjs';
 import {obligations} from './scope-study.mjs';
-import {substitutes} from './reassignments.mjs';
+import {substitutes,priceHandovers} from './reassignments.mjs';
 import {Effects} from './setting-effects.mjs';
 
 
@@ -136,6 +136,30 @@ export class SettingStudy extends RevisableStudy{
         }
       }
     }
+    if(this.options.reservations&&plan.path.length>1&&!plan.handovers){
+      const quote=priceHandovers(plan.path,{
+        opening:{...state,blocked:this.blocked},
+        advance(s,batch){
+          const r=transition(model,s,batch,s.blocked);
+          if(r)return {...r.state,blocked:plan.delay?r.used:[]};
+        },
+        equivalent:(a,b)=>same(a.bags,b.bags)&&same(order(a.places),order(b.places))&&
+          same(order(a.blocked),order(b.blocked)),
+        complete:target,cost:(before,commands)=>settingPrice(z.controls,before,commands)
+      });
+      if(quote){
+        const {path,...proof}=quote;
+        plan.handovers=proof;
+        const counts=this.options.reservations;
+        counts.assignments++;counts.trials+=proof.trials;
+        if(proof.changed){
+          const next=checkPath(model,state,path,this.blocked,plan.delay);
+          if(next&&target(next.at(-1))){
+            plan.path=path;worlds=next;counts.reassigned++;
+          }
+        }
+      }
+    }
     const batch=plan.path[0];
     const demand=obligations(chosen(z,model),batch.map(op=>[op]),same);
     if(!demand)return;
@@ -153,6 +177,7 @@ export class SettingStudy extends RevisableStudy{
       ...z.memory.reading&&{dictionary:z.memory.reading},
       ...contributions?.length&&{contributions},
       ...plan.substitution&&{substitution:plan.substitution},
+      ...plan.handovers&&{handovers:plan.handovers},
       tested:plan.tested,expanded:plan.expanded,effect:next&&{i:next.i,what:next.what,value:next.value},
       outcome:worlds.at(-1),complete:target(worlds.at(-1))};
     if(this.options.correctionTests){
@@ -167,6 +192,7 @@ export class SettingStudy extends RevisableStudy{
       });
     }
     return {command,proof,terminal,future:plan.path.slice(1),expected,edit:next,state,
+      ...commit&&this.options.reservations&&{priorModel:model},
       utility:2+Math.log2(1+batch.filter(Boolean).length)+Math.log2(1+this.confirmed)};
   }
   test(q,n,credit){
@@ -178,6 +204,17 @@ export class SettingStudy extends RevisableStudy{
   observe(s,n,cmd,credit,q){
     if(!q){this.plan=undefined;return}
     const {ok,z}=this.test(q,n,credit);
+    let timing;
+    if(this.options.reservations&&!q.edit&&!credit&&q.expected&&q.priorModel&&z){
+      const counts=this.options.reservations;
+      timing=compareSettlement(q.priorModel,q.state,q.expected.commands,this.blocked,q.expected.after,stateOf(z));
+      if(timing){
+        counts.compared++;
+        const changed=timing.alternatives.some(t=>t.agrees);
+        counts.delayed+=+changed;
+        counts.decisive+=+(changed||timing.ordinary);
+      }
+    }
     if(z)this.memory=z.memory;
     if(ok){
       this.confirmed++;
@@ -187,6 +224,7 @@ export class SettingStudy extends RevisableStudy{
           this.support.set(t.form,1+(this.support.get(t.form)??0));
         this.plan.path.shift();
         this.plan.substitution=undefined;
+        this.plan.handovers=undefined;
         this.plan.untouched=undefined;
         this.blocked=[];
         for(const site of q.expected.used){
@@ -206,6 +244,6 @@ export class SettingStudy extends RevisableStudy{
       if(!q.edit&&this.effects)this.effects=undefined;
       if(!credit&&z&&!same(stateOf(z),q.state))this.resume={rejected:cmd};
     }
-    return {ok,actual:z&&stateOf(z),commit:!q.edit,withheld:this.blocked};
+    return {ok,actual:z&&stateOf(z),commit:!q.edit,withheld:this.blocked,...timing&&{timing}};
   }
 }

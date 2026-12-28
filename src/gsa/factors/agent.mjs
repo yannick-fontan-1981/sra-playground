@@ -300,6 +300,7 @@ export function configuration(policy){
     phaseLaws:!!checkpoint.phaseLaws&&!cut.includes('drifts'),
     capacityLaws:!!checkpoint.capacityLaws&&!cut.includes('balances'),
     eventLaws:!!checkpoint.eventLaws&&!cut.includes('precursors'),
+    reservationLaws:!!checkpoint.reservationLaws&&!cut.includes('reservations'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -405,6 +406,9 @@ function justification(models,t){
 }
 export class Reasoner{
   constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings){
+    if(options.reservationLaws)options={...options,reservations:{
+      examined:0,alternatives:0,replaced:0,fragments:0,assignments:0,trials:0,reassigned:0,
+      delayed:0,compared:0,decisive:0}};
     if(options.meanings&&meanings)this.meanings=new Meanings(meanings,options.meaningSource,{partial:options.sparseInputs});
     if(options.testMeanings&&this.meanings)
       this.keyStudy=new ControlStudy(this.meanings,{restart:!options.noKeyRestart,functions:options.functionInquiry,
@@ -531,7 +535,7 @@ export class Reasoner{
     this.history=[];this.alternatives=new Map();this.pending=undefined;this.recover=undefined;
     this.initial=undefined;this.known=undefined;this.cached=undefined;this.stats.scenes++;
   }
-  report(){return {factored:{...this.stats,...this.space?.permission&&{permission:this.space.permission},...this.inferences?.layerCounts&&{layers:this.inferences.layerCounts},...this.space?.ownership&&{ownership:this.space.ownership},...this.inferences?.surveyCounts&&{surveys:this.inferences.surveyCounts},...this.inferences?.contactStudy?.tallies&&{contacts:this.inferences.contactStudy.tallies},...this.inferences?.stockCounts&&{stocks:this.inferences.stockCounts},...this.inferences?.occupation?.rounds&&{rounds:this.inferences.occupation.rounds},...this.space?.access&&{visitLaws:this.space.access},...this.inferences?.contributions?.counts&&{vectors:this.inferences.contributions.counts},...this.courses?.journeys&&{journeys:this.courses.journeys},...this.inferences?.fieldStudy?.screened&&{fieldReview:this.inferences.fieldStudy.screened},...this.inferences?.fieldStudy?.counts&&{fieldExpansion:this.inferences.fieldStudy.counts},prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,delivery:this.delivery?.counts,rewrite:this.revision?.counts,transactions:this.transactions?.counters,forecasts:this.predictor.totals,observations:this.predictor.detail,recurrence:this.predictor.repetition?.totals}}}
+  report(){return {factored:{...this.stats,...this.options.reservations&&{reservations:this.options.reservations},...this.space?.permission&&{permission:this.space.permission},...this.inferences?.layerCounts&&{layers:this.inferences.layerCounts},...this.space?.ownership&&{ownership:this.space.ownership},...this.inferences?.surveyCounts&&{surveys:this.inferences.surveyCounts},...this.inferences?.contactStudy?.tallies&&{contacts:this.inferences.contactStudy.tallies},...this.inferences?.stockCounts&&{stocks:this.inferences.stockCounts},...this.inferences?.occupation?.rounds&&{rounds:this.inferences.occupation.rounds},...this.space?.access&&{visitLaws:this.space.access},...this.inferences?.contributions?.counts&&{vectors:this.inferences.contributions.counts},...this.courses?.journeys&&{journeys:this.courses.journeys},...this.inferences?.fieldStudy?.screened&&{fieldReview:this.inferences.fieldStudy.screened},...this.inferences?.fieldStudy?.counts&&{fieldExpansion:this.inferences.fieldStudy.counts},prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,delivery:this.delivery?.counts,rewrite:this.revision?.counts,transactions:this.transactions?.counters,forecasts:this.predictor.totals,observations:this.predictor.detail,recurrence:this.predictor.repetition?.totals}}}
   modelReceipt(){return this.last}
   view(rows){
     const scene=scan(rows);

@@ -6,7 +6,7 @@ import {imprint,inferReferences,previews} from './references.mjs';
 import {distributions} from './populations.mjs';
 import {locus,taxicab,key} from './scene.mjs';
 import {contours} from './carriage.mjs';
-import {distill,expandGroup} from './subdivision.mjs';
+import {distill,expandGroup,fragments} from './subdivision.mjs';
 import {stockSignature,Stock,matchesStock} from './residual-stock.mjs';
 import {encoded} from './collections.mjs';
 import {bindStock,evidence} from './observed-stock.mjs';
@@ -89,7 +89,7 @@ export function invest(spec,places,left,focus,patterns,max,scope=true){
     compose(spec,places,stop,focus,undefined,max+1,visit,lifting):undefined;
   return {answer:plain??group,paid,spent,upper:group?.cost};
 }
-function nominate(spec,places,focus,left,verify,patterns,estimate,scope,stock){
+function nominate(spec,places,focus,left,verify,patterns,estimate,scope,stock,counts){
   const budgeted=estimate&&patterns?.length?invest(spec,places,left,focus,patterns,6400,!!scope):undefined;
   // Keep the independent historical fallback if a restricted search
   // cannot build a complete route. Report the two prices separately.
@@ -97,7 +97,20 @@ function nominate(spec,places,focus,left,verify,patterns,estimate,scope,stock){
   // of the same allocation. Keep other methods for genuinely layered
   // assignments and for an exchange not yet justified by observation.
   const residual=stock?.residual(focus);
-  const trail=residual??budgeted?.answer??grouped(spec,places,left,focus,patterns,compose(spec,places,left,focus));
+  let trail=residual??budgeted?.answer??grouped(spec,places,left,focus,patterns,compose(spec,places,left,focus));
+  let recipientsProof;
+  if(counts&&focus!=null&&!stock&&!complete(spec,places)){
+    counts.examined++;
+    const result=recipients(spec,places,focus,left-Number(!!(verify&&spec.approval)));
+    if(result){
+      const {best,...proof}=result;
+      counts.alternatives+=proof.trials.length;
+      if(best&&(!trail||best.cost<trail.cost)){
+        trail={...best,cut:proof.cut};counts.replaced++;
+      }
+      recipientsProof=proof;
+    }
+  }
   if(!trail)return;
   const path=trail.moves.flatMap(move=>move.map(i=>spec.sites[i].p));
   if(focus!=null)path.shift();
@@ -109,7 +122,7 @@ function nominate(spec,places,focus,left,verify,patterns,estimate,scope,stock){
   if(path.length>left)return;
   const phase=trail.moves.length?(focus==null?'select':'apply'):'confirm';
   const [from,to]=trail.moves[0]??[];
-  return {phase,path,from,to,object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded??0,cut:trail.cut??false,subdivision:trail.subdivision,
+  return {phase,path,from,to,...recipientsProof&&{recipientsProof},object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded??0,cut:trail.cut??false,subdivision:trail.subdivision,
     ...residual&&{residual:{projection:residual.projection,observed:residual.observed,
       remaining:residual.remaining,next:residual.moves.length?stock.expect(from,to):null}},
     ...(budgeted&&{pricing:{paid:budgeted.paid,procedure:budgeted.spent,upper:budgeted.upper,
@@ -170,7 +183,7 @@ export class Commitments{
     const h=this.current;
     if(!h)return;
     const {spec,places,focus}=h;
-    const v=nominate(spec,places,focus,left,menu.includes(5),patterns,this.options.liftTests,this.options.scopeTests,h.stock);
+    const v=nominate(spec,places,focus,left,menu.includes(5),patterns,this.options.liftTests,this.options.scopeTests,h.stock,this.options.reservations);
     if(!v){this.abandon();return}
     const phase=v.phase;
     if(phase==='apply'&&!q?.mark){this.abandon();return}
@@ -181,6 +194,7 @@ export class Commitments{
     const prior=h.observed+Number(!!h.spec.explanation);
     const predicted=prior/(prior+1);
     const application={phase,from:v.from,to:v.to,object:v.object,proposal:h.claim,
+      ...v.recipientsProof&&{recipients:v.recipientsProof},
       ledger:identity(places),observed:h.observed,...v.residual&&{residual:v.residual},...v.pricing&&{pricing:v.pricing},...v.subdivision&&{subdivision:v.subdivision}};
     plans.push({command,terms:t,relation:'distribute',route:v.path,allocation:application,
       expanded:v.expanded,cut:v.cut,utility:1+predicted});
@@ -242,6 +256,11 @@ export class Commitments{
         if(end&&complete(h.spec,end)){
           if(t.phase==='apply')h.effects.push(end);
           const rules=distill(h.effects);
+          if(this.options.reservations){
+            const novel=fragments(h.effects).parts.filter(t=>!rules.some(r=>encoded(r)===encoded(t.rule)));
+            this.options.reservations.fragments+=novel.length;
+            for(const part of novel)rules.push(part.rule);
+          }
           for(const rule of rules)this.learned.set(encoded(rule),rule);
           learned={precedingVerified:h.observed,finalOnCredit:t.phase==='apply',rules};
         }
@@ -271,4 +290,37 @@ export class Commitments{
     if(!this.confirmed)this.abandon();
     return result;
   }
+}
+
+// The origin is paid for and selected, not debited. Reprice whole
+// continuations from that same origin, including any later extraction.
+// A truncated suffix is inconclusive. The caller can keep its incumbent.
+export function recipients(spec,places,focus,left,{limit=2400,avoid=new Set()}={}){
+  if(!Number.isSafeInteger(focus)||!places[focus]?.length||left<1||limit<1)return;
+  const item=places[focus].at(-1);
+  const trials=[];
+  let best,spent=0,cut=false;
+  for(const [to,stock]of places.entries()){
+    if(to===focus||avoid.has(to))continue;
+    const moved=transfer(spec,places,focus,to);
+    if(!moved)continue;
+    const need=lifting(spec,moved);
+    trials.push({to,need,stock:stock.length,complete:complete(spec,moved),moved});
+  }
+  trials.sort((a,b)=>a.need-b.need||a.stock-b.stock||a.to-b.to);
+  for(const q of trials){
+    const remaining=Math.min(left-1,best?best.cost-1:left-1);
+    if(q.need*2>remaining){q.deferred=true;continue}
+    if(spent>=limit){cut=true;break}
+    const rest=compose(spec,q.moved,remaining,undefined,new Set(),limit-spent,()=>{
+      if(spent>=limit){cut=true;return false}
+      spent++;return true;
+    },lifting);
+    if(!rest)continue;
+    q.cost=1+rest.cost;
+    q.reopen=rest.moves.findIndex(([from])=>from===q.to);
+    const moves=[[focus,q.to],...rest.moves];
+    if(!best||q.cost<best.cost)best={moves,cost:q.cost,expanded:rest.expanded};
+  }
+  return {item,trials:trials.map(({moved,...trial})=>trial),best,spent,cut};
 }
