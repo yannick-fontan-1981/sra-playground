@@ -10420,6 +10420,8 @@ Pour l’instant, les pourcentages de gain et de couverture opérationnelle de c
 | Référence U233f | 60 | 442 | 15 852 | 0 | 0 | 0 et 0 |
 | U239d, révision de commandes | 58 | 429 | 15 696 | 0 | 0 | 2 et 13 |
 | U244b, conditions de fin | 59 | 438 | 15 765 | 0 | 0 | 1 et 4 |
+| U245b, préparation différée | 60 | 442 | 15 852 | 0 | 0 | 0 et 0 |
+| U246b, condition d’une autre action | 60 | 442 | 15 834 | 0 | 0 | 0 et 0 |
 
 **U244b est écarté.** Référence maintenue à 60 jeux et 442 niveaux. Coût cumulé du pilote U244b de 2 539,979 secondes CPU, 31 annulations et 5 remises à zéro. Un arrêt plus tôt peut réduire la consommation d’entrées. Les 24 essais sélectionnés par le mécanisme comprennent 22 conditions temporelles. Dans 19 cas, les exigences ont été réalisées sans crédit, contredisant leur suffisance immédiate. Dans 4 autres, la combinaison prévue ne s’est pas vérifiée. Une transition a donné un crédit avec effet intermédiaire inconnu. Elle ne démontre aucune nécessité de l’intervention. Le gain de nouveaux jeux par effet de bord reste nul.
 
@@ -10477,3 +10479,9 @@ Les 207 couples sont considérés. 123 peuvent intervenir dans un pont à une lo
 [Archive des constructions](evidence/U247a-composition.json.gz) et [contrôles indépendants](../../tests/unified/composed-questions.test.mjs). Reproduire avec `node scripts/unified/widening-composition.mjs --check` et `node scripts/unified/widening-isolation.mjs --composition`. Dans le processus isolé, les 11 fichiers autorisés sont neuf fichiers de logique, les signatures anonymes et les cohérences. Empreinte reproduite `a84816d1182166b274ecc430531dc1df3987e950692d5501f81f506773d9c9f2`. Les deux reproductions U243 gardent également leurs empreintes. La suite ciblée passe 81 contrôles. Un contrôle séparé de SIC, `npm run test:sic-continuity`, s’est arrêté sur une campagne à 5/6. Aucun changement de ces vagues dans les sources SIC, les jeux ou son vérificateur. Signalement transmis à SIC SYNC sans demander de détails de résolution.
 
 **Suite.** Écarter les rapprochements qui ne prédisent aucune différence, expliciter ce qui ferait varier la conséquence et ce qui devrait rester invariant. Rechercher des prévisions opposées dans la théorie, indépendamment de tout cas concret. Toute interprétation en jeu relève d’un essai distinct après gel du moteur.
+
+### U246b · Enchaînements proposés sans exiger de premier succès
+
+[Verdict masqué](evidence/U246b-verdict.json). U246a, commit `ff26a47e2`. Les 138 jeux ont été évalués. 60 jeux finis, 442 niveaux sur 931, 15 834 gestes vérifiés en rejeu natif, dont 32 annulations et 5 remises à zéro. Coût cumulé de 3 259,716 secondes CPU. Aucun des 359 modules chargés n’est signalé par le contrôle des noms littéraux. Pas de nouvelle réussite, de récupération ou de perte de niveau ou de jeu.
+
+Sur 7 préparations, 5 ont bien produit la condition proposée et 2 l’ont contredite. Dans 1 cas une autre opération a ensuite été utilisée. Les 4 autres ont permis d’examiner la réponse de l’opération envisagée, dont 3 après un changement de priorité. Une seule réponse concorde et 3 démentent l’hypothèse. Aucun crédit dans ces essais. L’absence d’exigence de premier succès n’établit pas à quel moment précis ils ont eu lieu. L’essai a consommé 18 gestes de moins que la référence. Les coûts CPU sont cumulés dans des conditions de charge différentes. **Référence U233f conservée**. Cette évaluation porte seulement sur U246a. Elle ne peut attribuer de résultat aux constructions ultérieures U247a.
