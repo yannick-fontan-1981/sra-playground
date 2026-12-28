@@ -69,8 +69,8 @@ function command(field,from,op){
 }
 
 export class VariableControls{
-  constructor(stats=motionCounts(),fixed=false){
-    this.stats=stats;this.fixed=fixed;
+  constructor(stats=motionCounts(),directOnly=false,fixedResponses=directOnly){
+    this.stats=stats;this.directOnly=directOnly;this.fixedResponses=fixedResponses;
     this.support=0;
     this.reset();
   }
@@ -87,7 +87,7 @@ export class VariableControls{
     if(!matches(s,ctx,state)){this.open=false;this.stats.interrupted++;return}
     if(!ctx.steps){
       const domain=compile(ctx);
-      const {steps,method,meter}=composeMotion(domain,state,{remaining,directOnly:this.fixed});
+      const {steps,method,meter}=composeMotion(domain,state,{remaining,directOnly:this.directOnly});
       this.stats.attempts++;
       this.stats.expanded+=meter.expanded;this.stats.relaxed+=meter.work;
       this.stats.cut+=Number(meter.cut);
@@ -149,7 +149,7 @@ export class VariableControls{
       ctx.colours=next;
     }else if(!matches(s,ctx,state)){
       this.stats.contradicted++;
-      const update=!this.fixed&&ctx.repairs<ctx.signs.length*2&&correction(ctx,op.input,s);
+      const update=!this.fixedResponses&&ctx.repairs<ctx.signs.length*2&&correction(ctx,op.input,s);
       if(!update){this.open=false;return}
       Object.assign(ctx,update,{steps:undefined,repairs:ctx.repairs+1});
       this.stats.revised++;return;

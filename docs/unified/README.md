@@ -10815,3 +10815,17 @@ Le laboratoire ouvert M0R0 est un ancien professeur et un cas de mise au point. 
 **Méthode de travail pour les familles suivantes.** Partir des fonctions effectives du modèle et du principe. Repérer ce qui y est tenu pour fixe, rendre chaque hypothèse paramétrable en gardant le cas d’origine, puis construire les opérations qui choisissent, combinent, testent, corrigent ou abandonnent ces hypothèses. Mesurer séparément la disponibilité du code, le déclenchement sur entrée publique, la décision modifiée, l’utilité vérifiée et le coût. Consigner par couple les fonctions et les situations additionnelles exécutées, les contre-exemples et les limites. Le recensement précédent des 207 couples reste une liste de travail.
 
 **Calcul.** La recherche essaie d’abord les participants déjà actifs, puis une préparation séparée si les conditions le permettent, puis un plan conjoint. Pour un résultat commun, une version relâchée autorise gratuitement l’immobilisation de chaque corps. Sa distance minimale borne le coût restant du problème réel. Un budget épuisé laisse la question ouverte. Les cas anciens gardent leur chemin. Tests de non-régression ciblés et de recherche, **139/139**. Les essais suivants reprennent la source figée sur les politiques `counted-factoredrivalgoals`, `counted-factoredstaticcontrols` et `counted-factoredvariablecontrols`. Le premier chronométrage mesure le délai depuis la réception de l’image jusqu’à l’envoi de la commande, avec la révision du geste précédent et hors attente du jeu.
+
+#### U256b et U257 · Preuve sur source figée et jonction avec la métacognition
+
+[Comparaison des trois calculs](evidence/U256b-comparison.json) sur `5f3d8484b`, même mémoire anonyme et même budget public par niveau. [Parcours publics rejouables](evidence/U256b-comparison.json.gz) avec `node scripts/unified/replay.mjs docs/unified/evidence/U256b-comparison.json.gz controle.json.gz`. Le rejeu recalcule les empreintes des images, transitions et commandes. Le contrôle des 372 modules n’a trouvé aucun identifiant littéral du panel. Cette vérification complète la revue du code et ne rend pas ce diagnostic indépendant de la conception.
+
+| Calcul | Niveaux | Gestes | Médiane sur les 45 décisions identiques | P95 du parcours | Maximum |
+|---|---:|---:|---:|---:|---:|
+| Référence | 2/6 | 114 | 54,97 ms | 92,58 ms | 495,41 ms |
+| Rôles et réponses fixes | 2/6 | 114 | 51,47 ms | 97,14 ms | 470,75 ms |
+| Composition dynamique et révision | **6/6** | 202 | 51,45 ms | 102,64 ms | 479,33 ms |
+
+Une exécution par variante. Au-delà du préfixe les situations diffèrent. Dans la variante dynamique, la médiane des 11 décisions avec recherche est de 99,9 ms et celle des 146 réutilisations de 39,6 ms. Sept contradictions ont provoqué sept révisions. Le niveau le plus coûteux nécessite trois recherches conjointes. Ces relevés justifient de borner les calculs, de transmettre les résultats intermédiaires et de mesurer le coût sur les usages étendus.
+
+**Convergence.** Les sources de la branche de métacognition au SHA `42b4ebd54` ont été intégrées dans `5cac8c725`. La nouvelle configuration `counted-factoredadaptive` associe le choix des mesures de M99 et la composition de U256. Les variantes `rebindonly` et `revisiononly` isolent les deux facteurs. Le pilote historique et le mode masqué restent disponibles. Les résultats de ces configurations exigent un nouvel essai.

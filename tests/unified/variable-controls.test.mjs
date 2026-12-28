@@ -131,3 +131,13 @@ test('only a realized, anticipated relation can be transmitted between scenes',(
   f.reset();assert(f.prior);assert(!f.context);
   assert(!JSON.stringify(f.prior).includes('[4,4]'));
 });
+
+test('independent nomination of groups, online correction and choice of measurement',()=>{
+  const full=configuration('factoredvariablecontrols');
+  assert.deepEqual(configuration('factoredrebindonly'),{...full,fixedResponses:true});
+  assert.deepEqual(configuration('factoredrevisiononly'),{...full,fixedRoles:true});
+  const other=configuration('factoredselfauditwithoutreadhistory');
+  assert.deepEqual(configuration('factoredadaptive'),{...other,variableControls:true});
+  assert.deepEqual(configuration('factoredadaptivewithoutadaptivegroups'),other);
+  assert(supportedPolicy('counted-factoredadaptive'));
+});
