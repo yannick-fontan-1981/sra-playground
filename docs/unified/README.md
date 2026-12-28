@@ -9133,3 +9133,32 @@ Après les [720 cas de développement](evidence/U211x-transmission.json), le cod
 | Préparations combinées avec contrôle | 1 564 | 2 208 |
 
 L’interaction vaut +29 réussites et on compte 29 cas où les deux apports sont nécessaires parmi ces quatre bras. Aucun recul dans le bras combiné. Avec la bonne loi, 2 506 plans atteignent la cible et 374 contradictions irréversibles sont isolées. Sans contrôle, la spéculation seule gagne 16 cas et en perd 42. Une transmission trompeuse tombe à 1 343 réussites, soit 865 de moins que le transfert compatible. Ces situations artificielles mesurent l’usage d’une loi proposée. Elles ne démontrent ni la sélection autonome du bon enseignant ni la résolution de nouveaux jeux. Pour reproduire, utiliser `transfer-conduits.mjs --check` avec puis sans `--validate` et `success-conduits.mjs --check`. Les 16 tests ciblés passent. Prochaine question expérimentale, comment réfuter une analogie trompeuse et en limiter le coût avant une intervention irréversible.
+
+### U211y à U211yb · Apprendre la portée et réfuter un transfert
+
+La [qualification de U211x](evidence/U211x-60.json) conserve 60 réussites et 400 niveaux en 10 816 gestes rejoués, contre 10 829 au point de départ U209n. Sur le même corpus de développement, le [nouveau contrôle du transfert](../../src/gsa/factors/transfer-scope.mjs) conserve les lois compatibles avec les **observations locales**. Un souvenir dirige la recherche et ne supprime aucun concurrent. Les observations qui n’entrent dans aucune hypothèse suspendent le plan. Le pilote de jeu conserve la portée d’une scène à l’autre dans sa session. Le transfert d’une partie à la suivante est évalué séparément dans le laboratoire synthétique.
+
+Après [720 situations de développement](evidence/U211y-contradictions.json), les [1 920 situations suivantes](evidence/U211y-contradictions-validation.json) comparent les mêmes coûts et lois sous plusieurs politiques. Dans cette expérience, le laboratoire choisit encore le donneur. Une prudence absolue arbitre contre la fusion irréversible tant que le modèle de propagation intégrale reste plausible. La version sous délai admet un risque si toutes les voies sûres trouvées dépassent le temps restant.
+
+| Démonstration | Plan figé | Révision locale sans précaution | Précaution stricte | Précaution sous délai |
+|---|---:|---:|---:|---:|
+| Absente | 1 016 | 1 236 | 1 367 | 1 399 |
+| Compatible | 1 451 | 1 453 avec reprises autorisées | 1 407 | 1 452 |
+| Incompatible | 854 | 1 299 | 1 380 | 1 414 |
+
+La dernière colonne, rapportée au plan figé avec le même donneur, compte 562 gains et 2 pertes avec un donneur incompatible, 3 gains et 2 pertes avec un donneur compatible. La version sous délai sans mémoire fournit un témoin plus exigeant. Le transfert compatible apporte alors 53 gains sans perte. Le transfert incompatible apporte 20 gains et 5 pertes, car il modifie aussi l’ordre des essais. Sans prudence ni souvenir, permettre les reprises ajoute trois succès sans perte avec trois annulations et deux réinitialisations payées. Les bras avec précaution stricte et donneur incompatible ne bénéficient pas de la reprise.
+
+[U211y](evidence/U211y-paired.json) coûte trois gestes de plus sur HOLE dans chacune des trois vues. [U211ya](evidence/U211ya-paired.json) exige qu’un surcoût achète une information quand aucune loi ne s’est distinguée. [U211yb](evidence/U211yb-paired.json) corrige une erreur de sens. Une observation antérieure défavorable à la fusion ne justifie pas de payer davantage pour l’éviter. Les trois vues reviennent à 70 gestes, tous vérifiés. Les trois versions ont les mêmes crédits. Les 30 tests ciblés passent.
+
+Le [second banc](../../scripts/unified/transfer-episodes.mjs) ne fournit aucun enseignant. Chaque bras constitue sa mémoire à partir de ses propres observations, sans résultat du geste terminal. Chaque séquence de huit mondes change la topologie et les valeurs, parmi des chaînes, des anneaux avec cordes, des îlots disjoints et des maillages. La loi est constante, remplacée à mi-parcours ou tirée à chaque épisode. Les trois régimes partagent les mêmes agencements. Ne pas traiter les épisodes comme indépendants.
+
+| Série | Précaution stricte sous délai sans puis avec mémoire | Précaution sélective sans puis avec mémoire | Gains et pertes de la mémoire avec sélection |
+|---|---:|---:|---:|
+| [U211ya, 576 épisodes](evidence/U211ya-episodes.json) | 378 → 379 | 375 → 379 | 4 et 0 |
+| [U211ya, 5 760 autres épisodes](evidence/U211ya-episodes-validation.json) | 3 727 → 3 733 | 3 713 → 3 725 | 16 et 4 |
+| [U211yb sur les mêmes épisodes](evidence/U211yb-episodes.json) | 3 727 → 3 733 | 3 713 → 3 725 | 14 et 2 |
+| [U211yb, 5 760 nouveaux épisodes](evidence/U211yb-episodes-validation.json) | 3 594 → 3 596 | 3 583 → 3 591 | 8 et 0 |
+
+La dernière interaction vaut +6, mais la politique sélective avec mémoire perd sept cas et en gagne deux par rapport à la prudence stricte avec mémoire. Elle consomme 35 053 commandes contre 35 100. Les 3 375 applications d’une suggestion ne changent la suite que 78 fois par rapport au témoin sélectif sans mémoire. La sélection ne domine donc pas la précaution stricte. Les quatre lois sont connues de la bibliothèque. Ces résultats ne prouvent ni l’invention d’une nouvelle loi ni une victoire supplémentaire sur un jeu réservé.
+
+Reproduire avec `transfer-contradictions.mjs --check` et `transfer-episodes.mjs --check`, chacun avec ou sans `--validate`. Ajouter `--direction` en dernier pour les deux séries U211yb du second banc. Les résultats HID restent à 89,15 % et 84,78 %. La prochaine étude dissocie l’acquisition d’une périodicité et le coût d’accès à plusieurs réglages.
