@@ -78,7 +78,9 @@ export function complete(data,domains,options={}){
           proof.answers.every(t=>JSON.stringify(t.word)===JSON.stringify(read(index)));
         const reciprocal=consistent(converse,from);
         if(!reciprocal&&best?.reciprocal)return;
-        const cost=assignments.reduce((n,t)=>n+t.cost,0);
+        const edits=assignments.reduce((n,t)=>n+t.cost,0);
+        const travel=options.price?.(assignments)??0;
+        const cost=edits+travel;
         if(!Number.isFinite(cost)||(cost>score&&!!best?.reciprocal===reciprocal))return;
         // Check competing parses, including rules unused in this proof.
         const proof=transduce(read(from),route,read);
@@ -87,7 +89,7 @@ export function complete(data,domains,options={}){
         stats.feasible++;
         if(cost>=score&&!!best?.reciprocal===reciprocal)return;
         score=cost;
-        best={assignments,visits,cost,reciprocal};
+        best={assignments,visits,cost,reciprocal,...options.price&&{edits,travel}};
       });
     };
     const r=transduce(slots[from],route,read,{initial:{domains,constraints:[]},match:constrain,accept,limit:stats.limit-stats.work});

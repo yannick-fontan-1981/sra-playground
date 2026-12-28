@@ -2,6 +2,7 @@
 // conjectured inverse have different status, even if they agree.
 import {sameSequence as same} from './collections.mjs';
 import {unit} from './scene.mjs';
+import {recurrence,phase,trim} from './cyclic-controls.mjs';
 import {evidence,learnScope} from './interventions.mjs';
 export function opposite(d){
   if(!unit[d])return;
@@ -50,4 +51,34 @@ export function change(space,wanted){
   if(solved)return solved.path[0];
   const trial=space.open[0];
   if(trial)return trial.item.path[0]??{d:trial.d,probe:true};
+}
+
+// A periodic law needs measured successors all the way back to a
+// previous word. An assumed inverse is useful to plan but cannot
+// certify the length of the cycle.
+export function measuredCycle(store,d,start,limit=128){
+  const seen=store.get(d);
+  if(!seen||!start.length)return;
+  return recurrence(start,values=>{
+    const refs=[];
+    const next=[];
+    for(const value of values){
+      const found=successor(store,d,value,{noInverse:true});
+      if(!found)return;
+      const ref=seen.samples.find(t=>t.before.some((v,j)=>v===value&&t.after[j]===found.v));
+      if(!ref)return;
+      next.push(found.v);refs.push(ref.ref);
+    }
+    return {next,witness:refs};
+  },{limit});
+}
+export function adjustments(store,menu,current,wanted){
+  return menu.flatMap(d=>{
+    const cycle=measuredCycle(store,d,current);
+    if(!cycle)return [];
+    const {transient,period,states,samples}=cycle;
+    const stop=wanted?states.findIndex(q=>same(q,wanted)):undefined;
+    const shorter=stop>=transient?trim([cycle],stop+period):undefined;
+    return [{d,transient,period,samples,phase:phase(cycle),stop,shorter}];
+  });
 }

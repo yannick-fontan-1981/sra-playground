@@ -35,6 +35,8 @@ function selected(s,menu,state,history,options){
     ambiguity:task.proof?.explanations,work:task.proof?.work??task.proof?.stats?.work,
     reciprocal:task.proof?.reciprocal,missing:goals.length,
     change:abstract(edit?.word),probe:edit?.probe,assumed:edit?.assumed,
+    ...options.calendarTests&&{periods:item.periods,tour:shift?.tour,
+      price:task.proof?.travel!=null?{edits:task.proof.edits,travel:task.proof.travel}:undefined},
     shift:shift&&[shift.next.word,shift.next.affected],done:!!done};
   const checks=task.visits?.flat().length??z.links.length;
   return {item,t:s.all[z.words[f.word].index],proof,checks,command:{d}};
