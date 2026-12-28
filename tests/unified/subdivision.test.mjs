@@ -94,3 +94,17 @@ test('a speculative upper bound and an independent search share one budget',()=>
     if(q.answer)assert(complete(s,q.answer.moves.reduce((p,[a,b])=>transfer(s,p,a,b),state)));
   }
 });
+
+test('a partial group must not preempt the joint assignment of dependent destinations',()=>{
+  const q=job(3,4),p=[[1,2],[],[0],[]];
+  q.items[0].where=[3];
+  const plan=invest(q,p,20,undefined,learn(),700);
+  assert.equal(plan.spent,0);
+  assert(complete(q,plan.answer.moves.reduce((v,[a,b])=>transfer(q,v,a,b),p)));
+  const spec=job(3,4),start=opening(3,4);
+  spec.items[2].where=[1,3];
+  const joint=invest(spec,start,20,undefined,learn(),700);
+  assert(joint.answer);
+  assert.equal(joint.spent,0);
+  assert.equal(joint.answer.cost,compose(spec,start,20).cost);
+});

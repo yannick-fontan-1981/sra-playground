@@ -61,21 +61,32 @@ export function grouped(spec,places,left,focus,patterns,flat,permit){
 // reduction gives an upper bound for further search. Failure leaves the
 // entire outstanding contract to the finite planner. A reduction is
 // retained if both independent plans have the same price.
-export function invest(spec,places,left,focus,patterns,max){
+export function invest(spec,places,left,focus,patterns,max,scope=true){
   let paid=0;
   const visit=()=>{
     if(paid>=max)return false;
     paid++;
     return true;
   };
-  const group=grouped(spec,places,left,focus,patterns,undefined,visit);
+  // A partial move followed by an unrestricted tail can exhaust the
+  // allowance before independent goals are considered. Invest in the
+  // procedure first when all unsettled items, including their covers,
+  // have one common required destination and one source. Otherwise
+  // select destinations and coordinate all their dependencies jointly.
+  const pending=places.map((v,j)=>{
+    const first=v.findIndex(i=>!spec.items[i].where.includes(j));
+    return first<0?[]:v.slice(first).map(i=>spec.items[i].where);
+  }).filter(a=>a.length);
+  const cover=pending.length===1&&pending[0].length>=2&&
+    pending[0].every(goal=>goal.length===1&&goal[0]===pending[0][0][0]);
+  const group=(!scope||cover)?grouped(spec,places,left,focus,patterns,undefined,visit):undefined;
   const spent=paid,stop=group?group.cost-2:left;
   const plain=stop>=0&&paid<max&&lifting(spec,places)*2-Number(focus!=null)<=stop?
     compose(spec,places,stop,focus,undefined,max+1,visit,lifting):undefined;
   return {answer:plain??group,paid,spent,upper:group?.cost};
 }
-function nominate(spec,places,focus,left,verify,patterns,estimate){
-  const budgeted=estimate&&patterns?.length?invest(spec,places,left,focus,patterns,6400):undefined;
+function nominate(spec,places,focus,left,verify,patterns,estimate,scope){
+  const budgeted=estimate&&patterns?.length?invest(spec,places,left,focus,patterns,6400,!!scope):undefined;
   // Keep the independent historical fallback if a restricted search
   // cannot build a complete route. Report the two prices separately.
   const trail=budgeted?.answer??grouped(spec,places,left,focus,patterns,compose(spec,places,left,focus));
@@ -127,7 +138,7 @@ export class Commitments{
         const claim=proposition(context,spec);
         const id=JSON.stringify([claim.sites,claim.desired]);
         if(this.rejected.has(id))continue;
-        const trial=nominate(spec,spec.places,spec.focus,left,menu.includes(5),patterns,this.options.liftTests);
+        const trial=nominate(spec,spec.places,spec.focus,left,menu.includes(5),patterns,this.options.liftTests,this.options.scopeTests);
         if(!trial)continue;
         possible.push({identity:id,claim,spec,memorize:this.options.reference&&imprint(context.old,spec),places:spec.places,focus:spec.focus,observed:0});
       }
@@ -145,7 +156,7 @@ export class Commitments{
     const h=this.current;
     if(!h)return;
     const {spec,places,focus}=h;
-    const v=nominate(spec,places,focus,left,menu.includes(5),patterns,this.options.liftTests);
+    const v=nominate(spec,places,focus,left,menu.includes(5),patterns,this.options.liftTests,this.options.scopeTests);
     if(!v){this.abandon();return}
     const phase=v.phase;
     if(phase==='apply'&&!q?.mark){this.abandon();return}
