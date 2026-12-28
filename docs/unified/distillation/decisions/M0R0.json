@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "code": "M0R0",
+  "path": "c4243c1761c8801b926c79b6df373669ab2fc7f237f41691b807667374199d17",
+  "world": "Les positions, les identités des mobiles et le destinataire de la commande sont distincts. Une occupation peut fournir un appui, libérer un futur passage ou maintenir un droit ailleurs. Le terrain visible et le terrain caché sous une empreinte sont des hypothèses révisables.",
+  "principle": "Partir de plusieurs résultats imaginables. Simuler le groupe actuel, rechercher les conditions qui manquent, puis modifier les participants, les réponses ou leur ordre. Vérifier les prédictions au prochain arrêt et la réunion physique lors du crédit.",
+  "limits": "Le succès donne une preuve de suffisance sur les parcours rejoués. Les effets de toutes les surfaces, la nécessité de chaque stationnement, la portée des refus et l’ordre interne des contacts restent ouverts. La consultation écrite ne contient aucun trajet du dernier niveau.",
+  "next": "Varier les destinataires, les autorisations de maintien et la durée de leur effet, puis comparer avec une situation où ces rôles sont interchangeables. Examiner le transfert sur un panel qui reste masqué.",
+  "levels": [
+    {
+      "goal": "Départager la sélection et le mouvement, puis rechercher une rencontre par commande commune.",
+      "program": "choix axe ancre axe revision ancre ancre ancre paire detour detour detour detour ancre paire paire paire ancre paire fin"
+    },
+    {
+      "goal": "Recalibrer le pas, contourner les surfaces incertaines et rétablir un alignement avant la contraction.",
+      "program": "axe axe revision revision detour detour risque risque risque paire paire ancre ancre ancre risque risque risque detour detour detour ancre ancre ancre paire fin"
+    },
+    {
+      "goal": "Choisir plusieurs porteurs successifs, préserver leurs stationnements et rejoindre l’espace commun.",
+      "program": "relais degager degager degager relais degager degager degager relais degager degager degager degager degager degager degager degager degager degager degager degager reprendre paire revision revision detour detour detour ancre ancre ancre ancre ancre paire paire detour detour detour detour detour detour detour ancre ancre ancre detour detour detour detour detour detour paire paire paire fin"
+    },
+    {
+      "goal": "Déplacer une contrainte pour rendre un contrôle relatif possible sans perdre le premier aménagement.",
+      "program": "relais degager butée butée reprendre risque ancre ancre ancre paire revision revision ancre paire fin"
+    },
+    {
+      "goal": "Tester le sens des mouvements et faire tenir les droits distants jusqu’au franchissement correspondant.",
+      "program": "revision revision pression pression maintien maintien maintien maintien pression detour detour detour detour revision revision pression pression maintien pression paire paire paire ancre ancre ancre pression pression maintien maintien maintien maintien maintien pression pression maintien pression ancre ancre ancre ancre paire paire fin"
+    },
+    {
+      "goal": "Combiner les changements de groupe, les refus de passage et les maintiens. Vérifier l’arrivée absente du témoin écrit.",
+      "program": "relais composition composition refus composition refus refus composition reprendre pression pression relais composition composition composition composition reprendre maintien maintien maintien relais composition composition reprendre composition revision revision composition composition composition composition detour detour detour detour detour detour composition composition composition ancre ancre ancre fin-ouverte"
+    }
+  ],
+  "rules": {
+    "choix": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        32,
+        41
+      ],
+      "signal": "Deux empreintes homologues occupent des couloirs différents. Aucune arrivée indépendante ne se détache.",
+      "model": "Chaque forme peut être le terme de l’autre. Le clic peut désigner un groupe ou n’avoir aucun effet.",
+      "aim": "Séparer le choix du destinataire de la direction appliquée ensuite.",
+      "rival": "Une seule forme est mobile et il faut la sélectionner.",
+      "test": "Comparer l’effet du pointage sur chaque empreinte, puis le déplacement commun.",
+      "principle": "Conserver plusieurs attributions quand le signal est insuffisant.",
+      "transfer": "Deux poignées et un contrôle partagé.",
+      "exception": "Le pointage est enregistré silencieusement sans changement visible.",
+      "reading": "La fiche propose la rencontre à partir des deux formes et demande un contact suivi de progression.",
+      "focus": [
+        "mode",
+        "position",
+        "credit"
+      ]
+    },
+    "axe": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        114,
+        127
+      ],
+      "signal": "Une direction est disponible et plusieurs participants demeurent visibles.",
+      "model": "Chaque destinataire peut appliquer sa propre transformation à une même commande.",
+      "aim": "Mesurer le signe et la longueur sur cet axe en séparant mouvements et refus.",
+      "rival": "Tout le plateau se déplace à l’identique, ou un seul participant est contrôlé.",
+      "test": "Comparer les positions de départ et d’arrivée sur un trajet libre. Garder un signe inconnu si le corps n’a pas bougé.",
+      "principle": "Calibrer par acteur et par axe, puis recontrôler après une transition.",
+      "transfer": "Deux aiguilles couplées avec des démultiplications différentes.",
+      "exception": "Une butée empêche de mesurer le signe sur ce geste.",
+      "reading": "Le sens horizontal peut changer à la transition. Chaque mouvement est contraint séparément.",
+      "focus": [
+        "sign",
+        "quantum",
+        "blocked"
+      ]
+    },
+    "paire": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        94,
+        109
+      ],
+      "signal": "Les deux positions répondent ou peuvent être arrêtées indépendamment.",
+      "model": "Le futur est un couple de positions et de lois rattachées aux identités.",
+      "aim": "Conserver une suite de mouvements compatible avec les deux couloirs.",
+      "rival": "Seul l’écart relatif est nécessaire pour prévoir la suite.",
+      "test": "Suivre les deux empreintes après la même commande et comparer une autre direction depuis le même départ.",
+      "principle": "Mémoriser les positions conjointes. Réviser un seul terme quand il dévie.",
+      "transfer": "Deux outils synchronisés de part et d’autre d’une cloison.",
+      "exception": "Une occultation ne permet pas de trancher une permutation.",
+      "reading": "L’identité survit au changement d’ordre visuel. Il faut suivre aussi la géométrie et le mode.",
+      "focus": [
+        "identity",
+        "pair",
+        "direction"
+      ]
+    },
+    "ancre": {
+      "unit": [
+        2,
+        4
+      ],
+      "lines": [
+        36,
+        43
+      ],
+      "signal": "Le prochain déplacement est géométriquement possible pour une partie seulement des mobiles, ou le deviendra au pas suivant.",
+      "model": "Un obstacle peut servir de point fixe sans retirer le contrôle de l’acteur retenu.",
+      "aim": "Changer un alignement en préservant l’autre position utile.",
+      "rival": "Le blocage s’applique à tout le groupe.",
+      "test": "Simuler les deux réponses et tester si le mobile retenu repart dans une direction libre.",
+      "principle": "Distinguer blocage local, désélection et rigidité du groupe.",
+      "transfer": "Deux coulisseaux sous une même commande, dont un arrive en butée.",
+      "exception": "La réponse peut être atomique et interdire toute libération partielle.",
+      "reading": "La fiche retient l’arrêt d’un participant comme moyen de contrôle relatif.",
+      "focus": [
+        "pair",
+        "blocked",
+        "rights"
+      ]
+    },
+    "detour": {
+      "unit": [
+        2,
+        7
+      ],
+      "lines": [
+        220,
+        230
+      ],
+      "signal": "Une jonction est accessible après un décalage, parfois au prix d’un écart accru.",
+      "model": "Les distances individuelles ne représentent pas le coût des commandes compatibles.",
+      "aim": "Préparer une entrée commune et préserver une issue pour le second participant.",
+      "rival": "Rapprocher immédiatement les silhouettes suffit.",
+      "test": "Comparer les positions après chaque option et la possibilité de maintenir la correction au pas suivant.",
+      "principle": "Évaluer un détour sur la configuration future qu’il rend possible.",
+      "transfer": "Un convoi prépare un passage étroit avant de s’y engager.",
+      "exception": "Le détour consomme la dernière occasion de sortir.",
+      "reading": "Le second parcours illustre plusieurs corrections avant un passage étroit. Les choix enregistrés ici ont leur propre chronologie.",
+      "focus": [
+        "pair",
+        "distance",
+        "remaining"
+      ]
+    },
+    "relais": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        120,
+        127
+      ],
+      "signal": "Une petite empreinte occupe un emplacement compatible avec le pas de la paire.",
+      "model": "Le destinataire d’une direction peut être modifié par un pointage, indépendamment de l’occupation.",
+      "aim": "Désigner le corps à déplacer sans désorganiser les autres positions.",
+      "rival": "Le pointage déplace directement le mobile ou ne modifie que le décor.",
+      "test": "Vérifier la stabilité des positions pendant la sélection, puis le déplacement exclusif à la prochaine commande.",
+      "principle": "Ne conclure au changement de contrôle qu’après une différence causale de réponse.",
+      "transfer": "Choix d’un outil suivi d’une commande commune.",
+      "exception": "La couleur peut indiquer une simple prévisualisation.",
+      "reading": "La fiche sépare apparence de sélection, contrôle de l’auxiliaire et empreinte bloquante.",
+      "focus": [
+        "mode",
+        "signature",
+        "authority"
+      ]
+    },
+    "degager": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        249,
+        258
+      ],
+      "signal": "Une petite occupation coupe une trajectoire possible et dispose d’une voie latérale.",
+      "model": "Le même objet peut être une contrainte pour une action et le moyen d’en préparer une autre.",
+      "aim": "Libérer le passage en laissant le nouveau lieu de stationnement compatible avec la suite.",
+      "rival": "Toute première position libre convient.",
+      "test": "Mesurer le pas du porteur et vérifier la nouvelle occupation de tous les couloirs traversés.",
+      "principle": "Simuler le dégagement, le stationnement et le retour au groupe initial dans le même état.",
+      "transfer": "Réorganiser un atelier avant de déplacer une pièce large.",
+      "exception": "Un point libre peut être requis plus tard par un autre mobile.",
+      "reading": "Les stationnements observés dans le témoin servent plusieurs déplacements ultérieurs. Leur utilité dépend de la suite.",
+      "focus": [
+        "authority",
+        "occupied",
+        "pair"
+      ]
+    },
+    "butée": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        300,
+        309
+      ],
+      "signal": "L’auxiliaire peut se placer à proximité d’une trajectoire future.",
+      "model": "Une collision construite localement peut fournir une correction dont la géométrie seule est incapable.",
+      "aim": "Comparer un emplacement qui dégage et un emplacement qui permet aussi un arrêt différentiel.",
+      "rival": "Il suffit de sortir du couloir visible.",
+      "test": "Conserver la position du petit corps après le changement de mode et vérifier quels déplacements sont empêchés.",
+      "principle": "Raisonner sur l’empreinte logique du corps déplacé et sur les commandes accessibles après son départ.",
+      "transfer": "Installer une cale pour aligner deux charges liées.",
+      "exception": "Une zone marquée peut remettre la scène à zéro au lieu de retenir le corps.",
+      "reading": "Le quatrième niveau propose une butée créée par l’auxiliaire. Il faut vérifier cet usage sur le trajet étudié.",
+      "focus": [
+        "station",
+        "blocked",
+        "sign"
+      ]
+    },
+    "reprendre": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        123,
+        127
+      ],
+      "signal": "Le porteur déplacé occupe son nouvel emplacement et le groupe initial reste visible.",
+      "model": "Rendre la commande au premier groupe doit préserver le terrain transformé.",
+      "aim": "Retrouver le contrôle initial sans annuler la préparation.",
+      "rival": "Le changement de contrôle restaure aussi la position d’origine.",
+      "test": "Vérifier le changement de mode et l’absence de déplacement sur le geste de désignation, puis la prochaine réponse.",
+      "principle": "Distinguer la mémoire de l’intervention de la mémoire du contrôle.",
+      "transfer": "Changer de bras dans une opération d’assemblage.",
+      "exception": "Un changement de mode peut avoir un coût irréversible.",
+      "reading": "Les deux commandes ont des destinataires distincts. La reprise du contrôle doit être testée.",
+      "focus": [
+        "mode",
+        "signature",
+        "persistence"
+      ]
+    },
+    "risque": {
+      "unit": [
+        4,
+        7
+      ],
+      "lines": [
+        36,
+        47
+      ],
+      "signal": "Un motif irrégulier apparaît sur le support de déplacement.",
+      "model": "Un contact peut produire un événement discontinu, même si une masse homogène voisine fournit un arrêt fiable.",
+      "aim": "Préserver le déplacement conjoint sans prendre une zone incertaine pour un appui.",
+      "rival": "Toute zone qui diffère du sol est un mur ordinaire.",
+      "test": "Comparer l’état public de la branche divergente, les positions initiales et le coût de récupération.",
+      "principle": "En cas de perte d’une préparation, conserver ce qui a été appris avant de relancer la recherche.",
+      "transfer": "Une surface qui réinitialise un mécanisme lors d’une superposition.",
+      "exception": "Certains motifs indiquent simplement la destination ou une variation du sol.",
+      "reading": "L’oracle laisse le danger ouvert. La branche observée dans le diagnostic permet de tester le retour au départ.",
+      "focus": [
+        "reset",
+        "risk",
+        "pair"
+      ]
+    },
+    "pression": {
+      "unit": [
+        5
+      ],
+      "lines": [
+        158,
+        175
+      ],
+      "signal": "Une petite zone et plusieurs segments distants partagent un signal.",
+      "model": "L’occupation d’un élément peut maintenir plusieurs droits à distance.",
+      "aim": "Faire varier une occupation candidate et prévoir les changements des segments de même famille.",
+      "rival": "La bande est permanente ou conserve une impulsion passée.",
+      "test": "Lire les segments non occultés séparément à l’entrée et au départ.",
+      "principle": "Tester activation et extinction avec les positions correspondantes, sans déduire une causalité de la seule couleur.",
+      "transfer": "Une alimentation commune à plusieurs accès.",
+      "exception": "Les formes semblables peuvent répondre à des conditions indépendantes.",
+      "reading": "L’oracle documente la réversibilité et plusieurs liaisons de la même famille.",
+      "focus": [
+        "rights",
+        "occupancy",
+        "remote"
+      ]
+    },
+    "maintien": {
+      "unit": [
+        2,
+        5,
+        7
+      ],
+      "lines": [
+        171,
+        177
+      ],
+      "signal": "Un porteur peut rester sur une condition tandis que l’autre progresse.",
+      "model": "Le droit utile est réévalué au cours du trajet. Une contrainte locale peut le préserver.",
+      "aim": "Traverser une zone dépendante sans libérer trop tôt le porteur du droit.",
+      "rival": "La première activation suffit pour le reste de la scène.",
+      "test": "Prévoir le déplacement des deux et la réponse des accès après chaque geste.",
+      "principle": "Séparer la possibilité d’entrer, celle de sortir et la persistance du support.",
+      "transfer": "Un équipier assure un passage pendant que l’autre se déplace.",
+      "exception": "Une fermeture peut dépendre du dernier occupant de la zone de passage.",
+      "reading": "La fiche réserve le cas de fermeture sur une occupation et distingue maintien et désélection.",
+      "focus": [
+        "rights",
+        "held",
+        "crossing"
+      ]
+    },
+    "revision": {
+      "unit": [
+        2,
+        6
+      ],
+      "lines": [
+        114,
+        127
+      ],
+      "signal": "Une réponse s’écarte de la projection ou son sens local reste incertain.",
+      "model": "Une transformation de commande dépend du contexte. Une erreur de sens et un refus d’accès appellent des révisions différentes.",
+      "aim": "Corriger le plus petit ensemble de réponses contredites et recalculer le trajet.",
+      "rival": "Inverser le sens de toutes les commandes ou conserver le plan intact.",
+      "test": "Comparer les deux signes à terrain constant. Si aucun déplacement ne se produit, chercher une cause liée au site.",
+      "principle": "Réviser le lien estimé, garder les prédictions indépendantes et vérifier la suite recalculée.",
+      "transfer": "Changement de convention d’un mécanisme à deux manettes.",
+      "exception": "Une bordure ou une horloge peut masquer la vraie orientation.",
+      "reading": "Le témoin met en garde contre la transmission du signe horizontal comme une constante.",
+      "focus": [
+        "sign",
+        "refusal",
+        "replan"
+      ]
+    },
+    "composition": {
+      "unit": [
+        3,
+        5,
+        7
+      ],
+      "lines": [
+        374,
+        380
+      ],
+      "signal": "Sélection, supports conditionnels et couloirs séparés coexistent.",
+      "model": "Une préparation peut changer de destinataire et dépendre d’un maintien créé par un autre groupe.",
+      "aim": "Comparer un passage direct et une préparation qui préserve l’accès utilisé à l’étape suivante.",
+      "rival": "Les solutions indépendantes se concatènent librement.",
+      "test": "Réévaluer les occupations, les droits et le groupe qui reçoit la commande après chaque action.",
+      "principle": "Explorer conjointement les états lorsque les effets d’une aptitude changent les préconditions des autres.",
+      "transfer": "Une opération de montage avec verrouillage temporaire et transport alterné.",
+      "exception": "Les mécanismes familiers peuvent changer de relation ou ne plus être contrôlables.",
+      "reading": "Pour cette scène, l’oracle ne donne que les indices initiaux et des questions. Le trajet provient du moteur autonome.",
+      "focus": [
+        "mode",
+        "remote",
+        "pair",
+        "remaining"
+      ],
+      "stance": "open"
+    },
+    "refus": {
+      "unit": [
+        5,
+        6
+      ],
+      "lines": [
+        374,
+        380
+      ],
+      "signal": "Un auxiliaire s’approche d’un support associé à plusieurs passages.",
+      "model": "Une position utilisable par un porteur peut refuser un autre rôle, même quand l’approche est praticable.",
+      "aim": "Distinguer une limite d’orientation d’une limite d’admissibilité.",
+      "rival": "Le site est une case ordinaire et toute entité peut l’occuper.",
+      "test": "Comparer deux approches, puis vérifier ce qui change lorsque le rôle actif est différent.",
+      "principle": "Conserver les conditions exactes du refus. Proposer un remplacement du porteur sans prohiber tout le site.",
+      "transfer": "Un droit accessible à une personne et non à un véhicule.",
+      "exception": "Deux échecs peuvent refléter un même état fermé plutôt qu’une propriété permanente du rôle.",
+      "reading": "La fiche de la dernière image ouverte ne détermine pas si l’auxiliaire peut servir de gardien.",
+      "focus": [
+        "refusal",
+        "role",
+        "occupancy"
+      ],
+      "stance": "open"
+    },
+    "fin": {
+      "unit": [
+        1,
+        7
+      ],
+      "lines": [
+        142,
+        156
+      ],
+      "signal": "Un geste de rapprochement pourrait produire un contact effectif.",
+      "model": "Une position commune est un résultat possible de la commande. L’adjacence, le croisement et la coïncidence ont des signatures distinctes.",
+      "aim": "Prédire le crédit et l’emplacement de la rencontre avant de voir le changement de scène.",
+      "rival": "Une proximité suffit, ou une entrée supplémentaire doit confirmer le contact.",
+      "test": "Comparer le premier retour du paquet au contact prévu et le dernier au crédit officiel.",
+      "principle": "Séparer l’événement physique final, le changement de scène et l’attribution de la réussite.",
+      "transfer": "Deux flux qui doivent se rejoindre avant de déclencher une transformation.",
+      "exception": "L’ordre de mise à jour peut valider un croisement avant l’égalité des positions de repos.",
+      "reading": "La fiche demande de distinguer les images du paquet terminal et ne tranche pas l’ordre interne de mise à jour.",
+      "focus": [
+        "meeting",
+        "credit",
+        "transition"
+      ]
+    },
+    "fin-ouverte": {
+      "unit": [
+        1,
+        5,
+        7
+      ],
+      "lines": [
+        374,
+        380
+      ],
+      "signal": "L’accès commun et l’alignement préparés rendent une dernière rencontre testable.",
+      "model": "Le résultat de la composition peut reproduire la fonction d’arrivée malgré les changements de rôles.",
+      "aim": "Prédire la réunion et la victoire sur l’image finale disponible.",
+      "rival": "Il faut maintenir simultanément un autre droit ou effectuer une activation supplémentaire.",
+      "test": "Comparer les centres émis par le pilote, le contact visible et le crédit terminal.",
+      "principle": "Ne transférer que les relations dont les retours ont donné une preuve. Séparer la suffisance de la nécessité.",
+      "transfer": "Réunion de deux éléments après synchronisation de plusieurs dispositifs.",
+      "exception": "Un signal terminal absent ou opaque ne prouve pas l’état physique intermédiaire.",
+      "reading": "Aucune fin de niveau n’est fournie pour cette scène. Le témoin gagnant et ses variantes sont nouveaux par rapport à la fiche.",
+      "focus": [
+        "meeting",
+        "credit",
+        "rights"
+      ],
+      "stance": "open"
+    }
+  }
+}

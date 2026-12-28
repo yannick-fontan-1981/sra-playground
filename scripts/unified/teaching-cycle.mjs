@@ -85,7 +85,8 @@ function open(test,i){
   const credit=after.won>before.won;
   assert.equal(credit,current.credit);
   return recorded({after:after.hash,state:after.state,level:after.version,won:after.won,credit,
-    changed:current.changed,film:step.film,images:step.images,
+    changed:current.changed,film:step.film,images:step.images??test.packets?.[i].length,
+    ...test.packets&&{packet:test.packets[i].map(t=>decode(t,current.w))},
     frame:!credit&&next?decode(next.frame,next.w):undefined,
     alternatives:forks.map(t=>({kind:t.kind,command:action(t.command),state:t.result.state,
       same:t.result.hash===after.hash,idle:t.result.hash===before.hash,credit:t.result.won>before.won,

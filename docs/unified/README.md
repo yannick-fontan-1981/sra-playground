@@ -10843,3 +10843,24 @@ Le [panel U256z](evidence/U256z-verdict.json), masqué pendant le développement
 La [combinaison avec M99](evidence/U257z-verdict.json) ferme le carré des comparaisons. Socle 60/442, M99 seul 60/443, U256 seul 61/446, réunion 61/447. **Interaction agrégée nulle** sur les jeux et les niveaux, avec conservation des deux gains. Les 15 989 gestes comprennent 32 annulations et 5 réinitialisations. Aucune perte par rapport au socle et aucune nouvelle réussite hors professeurs. La mesure agrégée ne permet pas d’attribuer le niveau supplémentaire à une trajectoire particulière.
 
 **Premier groupe des 207 couples.** Les contrats 5 à 8 et 57 à 60 passent par les calculs de `cell-field`, `field-roles`, `motion-field`, `field-study` et `admission`. Le moteur peut désormais envisager des bords orientés, plusieurs rythmes et phases, des échanges de propriétés, des appuis à durée variable, des départs collectifs et des immobilisations sélectives. Après rejet ou épuisement démontré des chemins simples, il produit les variantes à la demande, vérifie tout le préfixe accessible et compare les trajets dans les explications survivantes. Les limites en variantes, transitions et états restent indépendantes. L’opérateur générique est dans [widen.mjs](../../src/gsa/factors/widen.mjs). [Tests du groupe](../../tests/unified/expansion-fields.test.mjs), 8 extensions de modèle et 8 extensions de principe exercées séparément. Le programme d’essais ciblé passe 181 contrôles, après précision du contrôle historique des sept retraits qui confondait leur polarité avec l’activation des intervalles. Les vérifications portent sur le calcul. La mobilisation native et les gains restent à mesurer séparément.
+
+#### U259a–b · Entrée de M0R0 dans le HID continu
+
+Le [registre actif](distillation/active-hid.json) conserve l’instantané U215c de 60 titres et ajoute le [professeur regagné](distillation/admissions/M0R0.json) une seule fois. **61 titres, 18 professeurs initiaux et 43 autres réussites, 406 niveaux, 11 090 décisions.** Les sept couples du nouveau dossier portent le total à 214 modélisations et 214 principes documentés. Les références aux modèles antérieurs rendent le recouvrement explicite. Le lien d’un couple avec des fonctions du moteur commun mesure sa traçabilité. Il ne démontre pas son transfert.
+
+**HID spécifique de M0R0, 202/202 décisions, six niveaux sur six.** Relecture rétrospective déléguée du parcours de 202 gestes de U256b. La fiche de raisonnement de 547 lignes a été consultée après chaque auto-proposition et avant la validation du test. Elle ne fournit aucun trajet de niveau 6. Le [cahier des 17 règles](distillation/decisions/M0R0.json) distingue objectif, modèle, explication rivale, prédiction, principe, transfert et exception. Le [journal de décisions](evidence/U211c/decisions/M0R0.json.gz) conserve les désaccords et renvoie aux [retours publics et aux variantes](evidence/admissions/M0R0.json.gz). Les consultations et les corrections sont postérieures à la partie autonome.
+
+| Niveau | Gestes | Dernier geste | Enseignement |
+|---|---:|---:|---|
+| 1 | 20 | 20 | Imaginer une fin réciproque et tester le contrôle partagé |
+| 2 | 25 | 45 | Recalibrer le pas et prévoir la correction avant une jonction |
+| 3 | 55 | 100 | Dégager un passage, choisir le stationnement et rendre la commande |
+| 4 | 15 | 115 | Utiliser une contrainte mobile comme butée sans compter sur une texture incertaine |
+| 5 | 43 | 158 | Maintenir des conditions distantes et corriger les réponses directionnelles |
+| 6 | 44 | 202 | Combiner maintien, sélections et refus locaux avant la réunion |
+
+Les 207 images de retour comprennent cinq changements de scène suivant la rencontre. Les six rencontres et les six crédits annoncés sont retrouvés. Sur les 157 gestes du nouveau calcul, les sept erreurs de position aux gestes 69, 111, 116, 129, 162, 165 et 184 restent traçables. Les refus 162 et 165 concernent une même position approchée par deux directions. La restriction d’un type de porteur reste à distinguer d’une fermeture momentanée.
+
+**Épreuve contradictoire.** Les 417 variantes lancées depuis les 202 préfixes sont revenues exactement à leur point de départ par 411 annulations et six réinitialisations. Parmi les 2 311 prévisions issues du contrôle de la trajectoire et de ses embranchements, 2 261 sont soutenues, 31 contredites et 19 ouvertes. 169 décisions sont entièrement soutenues, 33 partiellement. Une validation du test accepte aussi un verdict de réfutation.
+
+**Reprise.** `node scripts/unified/teaching-register.mjs --check` contrôle les chaînes, les pixels, les contrats et les décisions. Ajouter le chemin local du répertoire des oracles pour vérifier à nouveau les extraits. Le banc d’élargissement accepte maintenant les admissions supplémentaires sans modifier l’archive historique. Vingt couples de gestes sont éligibles pour le croisement des interventions.

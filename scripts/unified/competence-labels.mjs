@@ -1,6 +1,7 @@
 // The labels interpret the pilot's public action selections. They are
 // independent of the identities and outcomes of the evaluation titles.
 export const operations={
+  participantPlan:['Interactions','Préparer une rencontre en modifiant le groupe actif et les accès','participant-plans'],
   responseTo:['Enquête','Tester le rôle d’un site par un clic','relations'],
   response:['Enquête','Tester la réponse à une commande de déplacement','relations'],
   activation:['Enquête','Essayer une activation sans déplacement','relations'],

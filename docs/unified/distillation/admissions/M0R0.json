@@ -1,0 +1,163 @@
+{
+  "code": "M0R0",
+  "source": "c4243c1761c8801b926c79b6df373669ab2fc7f237f41691b807667374199d17",
+  "session": "20c6dafaf44cb18bbb3586131f44ede148a25da765cf2c26b80d9a912b30d089",
+  "exposure": "open-diagnostic",
+  "type": "recovered",
+  "operator": "coupled",
+  "links": [
+    {
+      "index": 1,
+      "relation": "finalité réciproque",
+      "related": [
+        99,
+        15
+      ],
+      "model": "Deux participants peuvent être l’un pour l’autre une destination. La rencontre peut s’exprimer par une relation commune à un groupe et entrer en concurrence avec des affectations ou des séparations.",
+      "principle": "Conserver l’événement de réunion dans la première image de retour et rechercher le crédit. Réappliquer cette relation à d’autres participants après leur identification.",
+      "modelFiles": [
+        "participant-motion",
+        "relations"
+      ],
+      "principleFiles": [
+        "variable-controls",
+        "participant-plans"
+      ],
+      "modelEntry": "meets",
+      "principleEntry": "VariableControls",
+      "limit": "Le croisement entre deux positions n’est pas identifié par le test de coïncidence finale."
+    },
+    {
+      "index": 2,
+      "relation": "commande décomposée",
+      "related": [
+        57,
+        67,
+        149
+      ],
+      "model": "Une commande agit sur plusieurs participants avec des lois de réponse et des obstacles propres.",
+      "principle": "Calculer les conséquences depuis une même origine, puis séparer le déplacement opposé de l’absence de déplacement. Recalibrer l’axe contredit.",
+      "modelFiles": [
+        "participant-motion",
+        "role-field"
+      ],
+      "principleFiles": [
+        "variable-controls"
+      ],
+      "modelEntry": "buildMotion",
+      "principleEntry": "VariableControls",
+      "limit": "La révision en ligne propose des signes par axe. Une rotation arbitraire du contrôle reste ouverte."
+    },
+    {
+      "index": 3,
+      "relation": "autorité réaffectable",
+      "related": [
+        15,
+        88,
+        97
+      ],
+      "model": "Une action peut changer le destinataire des actions suivantes sans déplacer les porteurs. Le choix du groupe fait partie de l’état.",
+      "principle": "Comparer l’offre directe à une succession de prises de contrôle. Vérifier la sélection visible et la persistance des autres positions.",
+      "modelFiles": [
+        "participant-motion"
+      ],
+      "principleFiles": [
+        "participant-plans",
+        "variable-controls"
+      ],
+      "modelEntry": "buildMotion",
+      "principleEntry": "composeMotion",
+      "limit": "Un sélecteur invisible n’est pas confirmé par ce contrôle."
+    },
+    {
+      "index": 4,
+      "relation": "obstacle transformable",
+      "related": [
+        58,
+        165,
+        179
+      ],
+      "model": "Une occupation mobile peut être contrainte, objet à déplacer puis butée utile. Un sol à motif incertain ne fournit pas le même appui qu’un obstacle sûr.",
+      "principle": "Modifier une occupation qui coupe l’accès, vérifier le stationnement et recalculer le trajet de sortie. Écarter les solutions qui exigent la sécurité d’une surface inconnue.",
+      "modelFiles": [
+        "role-field",
+        "participant-motion"
+      ],
+      "principleFiles": [
+        "participant-plans",
+        "conditional-relation"
+      ],
+      "modelEntry": "regularField",
+      "principleEntry": "composeMotion",
+      "limit": "Le risque est conservateur. Le comportement de chaque texture n’est pas identifié."
+    },
+    {
+      "index": 5,
+      "relation": "autorisation conditionnelle",
+      "related": [
+        16,
+        174,
+        176,
+        177
+      ],
+      "model": "Une condition d’occupation par un groupe éligible peut ouvrir ou fermer plusieurs destinations. Divers seuils et leur négation peuvent coexister.",
+      "principle": "Comparer activation, maintien, franchissement et relâchement avec le même état des autres conditions. Vérifier les effets distants directement quand ils sont lisibles.",
+      "modelFiles": [
+        "cohorts",
+        "participant-motion",
+        "processes"
+      ],
+      "principleFiles": [
+        "participant-plans",
+        "role-field"
+      ],
+      "modelEntry": "satisfied",
+      "principleEntry": "compileField",
+      "limit": "L’appariement visuel n’établit aucune causalité à lui seul. La politique de départ suppose au moins une source."
+    },
+    {
+      "index": 6,
+      "relation": "révision locale",
+      "related": [
+        17,
+        47,
+        128
+      ],
+      "model": "L’échec d’un déplacement peut tenir au signe de réponse, au rôle admis ou à une condition locale du site.",
+      "principle": "Essayer des explications de portée différente, comparer toutes les positions prédites et réviser le moins possible de la loi. Conserver comme local un refus sans cause unique.",
+      "modelFiles": [
+        "role-field",
+        "participant-motion"
+      ],
+      "principleFiles": [
+        "variable-controls"
+      ],
+      "modelEntry": "compileField",
+      "principleEntry": "VariableControls",
+      "limit": "La cause propre à un type de porteur reste une hypothèse après un refus."
+    },
+    {
+      "index": 7,
+      "relation": "composition sous contraintes",
+      "related": [
+        128,
+        175,
+        178,
+        199
+      ],
+      "model": "L’état intermédiaire doit simultanément préserver des droits et rendre possibles les opérations qui suivent. Une solution sous un groupe unique peut ne pas exister.",
+      "principle": "Essayer d’abord le problème réduit. Construire les préparations encore accessibles, puis rechercher les états conjoints si les actions sont interdépendantes. Limiter la recherche et vérifier le suffixe.",
+      "modelFiles": [
+        "participant-motion",
+        "participant-plans"
+      ],
+      "principleFiles": [
+        "participant-plans",
+        "omission"
+      ],
+      "modelEntry": "buildMotion",
+      "principleEntry": "composeMotion",
+      "limit": "Une limite de calcul ne démontre pas l’impossibilité et le premier trajet préparé n’est pas forcément minimal."
+    }
+  ]
+}

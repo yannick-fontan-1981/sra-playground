@@ -9,6 +9,7 @@ import {teacherEvidence,successes,initial,outside} from './success-contrasts.mjs
 import {allCases} from './graduate-extensions.mjs';
 import {loadRegister} from './graduate-register.mjs';
 import {consult} from '../hid/paper.mjs';
+import {additionalReference,admission} from './teaching-admissions.mjs';
 
 export const archive=evidence+'U211c/';
 export const course='docs/unified/distillation/decisions/';
@@ -32,7 +33,10 @@ export function encode(cases,dir){
 }
 let a,b,legacy;
 export function reference(code){
-  assert(successes.includes(code));
+  if(!successes.includes(code)){
+    const {source,trace,audit,decisions,packets}=additionalReference(code);
+    return {source,trace,audit,decisions,packets,kind:'common',paper:papers[code]?.main};
+  }
   const teacher=initial.some(t=>t.code===code);
   const group=teacher?(a??=teacherEvidence()):(b??=allCases(loadRegister().filter(t=>outside.includes(t.code))));
   const test=group.find(t=>t.code===code);
@@ -69,7 +73,7 @@ export function reference(code){
   return {source:r,trace,audit,decisions,kind,paper:papers[code]?.main};
 }
 export function citation(code,range,root){
-  assert(successes.includes(code));
+  assert(successes.includes(code)||/^[A-Z0-9]{4}$/.test(code)&&existsSync(admission(code)));
   const file=code+'_description_raisonnement.md',ref=papers[code]?.main;
   if(!ref){
     assert(!range?.length,code);

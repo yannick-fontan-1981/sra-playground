@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {digest,evidence,read,save,sum} from './harness.mjs';
 import {readJournal,journal} from './hid-review.mjs';
 import {archive,reference} from './teaching-sources.mjs';
+import {descriptors,addition} from './teaching-register.mjs';
 import {decode,inspect} from './distill-records.mjs';
 import {runPath} from './branch-tests.mjs';
 import {pixels} from './interventions.mjs';
@@ -15,8 +16,10 @@ import {sameEncoding as same} from '../../src/gsa/factors/collections.mjs';
 
 const cohort=read(evidence+'U215c-lineage.json.gz').rows;
 const names=new Map(cohort.map(r=>[r.code,r]));
+const extensions=new Map(descriptors().map(d=>[d.code,d]));
+const admitted=code=>names.get(code)??(extensions.has(code)&&addition(extensions.get(code)));
 export function decisionsOf(code){
-  const row=names.get(code);
+  const row=admitted(code);
   assert(row);
   let events;
   if(row.guided){
@@ -37,7 +40,7 @@ function trialSource(dir,code){
   const record=decisionsOf(code);
   const {source,trace}=dir==='-'?reference(code):read(join(dir,code+'.json.gz'));
   assert.equal(source.code,code);
-  assert.equal(source.levels,names.get(code).levels);assert(trace.events.at(-1).credit);
+  assert.equal(source.levels,admitted(code).levels);assert(trace.events.at(-1).credit);
   if(source.state!=null)assert.equal(source.state,'WIN');
   if(source.won!=null)assert.equal(source.won,source.levels);
   inspect(source,trace);
@@ -124,7 +127,11 @@ export async function intervene(dir,code){
   return {code,reference:source.hash,records:digest(corpus.record),...run};
 }
 export function checkTrials(t){
-  assert(names.has(t.code));
+  assert(names.has(t.code)||extensions.has(t.code));
+  if(extensions.has(t.code)){
+    assert.equal(t.reference,extensions.get(t.code).source);
+    assert.equal(t.records,digest(decisionsOf(t.code)));
+  }
   for(const c of t.cases){
     assert(c.trials.length);
     for(const p of c.trials){
@@ -146,8 +153,9 @@ export function statistics(cases){
 }
 if(import.meta.main){
   const [op,dir,folder,subset]=process.argv.slice(2);
-  const codes=subset?subset.split(','):[...names.keys()];
-  assert(codes.every(c=>names.has(c)));
+  const frozen=['--verify','--pack'].includes(op);
+  const codes=subset?subset.split(','):[...names.keys(),...frozen?[]:extensions.keys()];
+  assert(codes.every(c=>names.has(c)||!frozen&&extensions.has(c)));
   if(op==='--verify'){
     const {cases,proof,stats}=read(evidence+'U240a-interactions.json.gz');
     assert.equal(proof,digest(cases));assert.deepEqual(stats,statistics(cases));
