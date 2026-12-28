@@ -52,6 +52,11 @@ export function checkInferences(inferences){
 export class Inferences{
   constructor(received,options){
     this.lessons=checkInferences(received);
+    if(options.surveyLaws){
+      this.surveyCounts={asked:0,commits:0,restored:0,transient:0,rebound:0,returned:0,attested:0,informed:0,rejected:0,credit:0};
+      options={...options,surveyCounts:this.surveyCounts,
+        sight:{...options.sight,surveyLaws:true,surveyCounts:this.surveyCounts}};
+    }
     if(options.stockLaws){
       this.stockCounts={attempted:0,resumed:0,recyclable:0,immediate:0,delayed:0,reductions:0,reversed:0,removed:0,credit:0};
       options={...options,stockCounts:this.stockCounts,

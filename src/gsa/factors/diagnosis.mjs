@@ -104,6 +104,7 @@ const location=(line,p)=>line.findIndex(t=>contains(t.bbox,p));
 export class Diagnosis{
  constructor(reference,options={}){this.reference=reference;this.options=options;this.roles=new Map();this.boundary()}
  boundary(){
+   this.recalled=undefined;this.frameReadings=new Map();
    this.investigations=this.options.inquiryTests?[]:undefined;
    this.index=undefined;this.tests=0;this.confirmed=0;this.retired=false;
    this.belief=undefined;this.resetReason=this.resume=undefined;
@@ -119,7 +120,21 @@ export class Diagnosis{
    this.index=choices.sort((a,b)=>b.advantage-a.advantage)[0];
    if(!this.index)return;
    this.belief=this.index.points.map((_,i)=>i);
+   if(this.recalled){
+     const ids=transplant(this.recalled,this.index.points);
+     if(ids){
+       this.belief=ids;
+       this.tests=this.recalled.tests;
+       if(this.options.surveyCounts)this.options.surveyCounts.restored++;
+     }
+     this.recalled=undefined;
+   }
  }
+ memoryForReset(){
+   if(!this.options.surveyLaws||!this.index||!this.tests||!this.belief.length||this.retired)return;
+   return {points:this.index.points,belief:this.belief.slice(),tests:this.tests};
+ }
+ restoreRecords(snapshot){this.recalled=snapshot}
  recovery(b,initial){
    if(!this.resetReason||!b.canReset||b.left<=1)return;
    this.resume={item:this.resetReason};
@@ -134,7 +149,7 @@ export class Diagnosis{
    const item=this.index;
    if(!item||this.retired||!menu.includes(6))return;
    const sets=current(s,item);
-   const choice=sets&&nextQuestion(this.belief,sets);
+   const choice=sets&&(this.options.surveyLaws?paidDecision(this.belief,sets,left):nextQuestion(this.belief,sets));
    if(!choice)return;
    const {index,focus,gain}=choice;
    const query=sets[index];
@@ -145,6 +160,11 @@ export class Diagnosis{
    const proof={law:'diagnosis',phase:focus?'refine':'intervene',candidates:this.belief.slice(),
      partition:sets,query,gain,channel:item.learned,alternative:item.rival,support:this.confirmed,roleEvidence:item.observed,
      terminal,remaining:left};
+   if(this.options.surveyLaws){
+     proof.minimum=choice.remaining;
+     proof.attempt=choice.ready;
+     proof.scope=calibrated(sets,index,item.points);
+   }
    if(this.investigations){
      const ids=item.points.map((_,i)=>i);
      proof.knowledge=account(ids,this.investigations);
@@ -165,12 +185,33 @@ export class Diagnosis{
    if(!sets||!separate(sets))return;
    const i=location(item.q.line,c.p),j=location(item.other.line,c.p);
    if(i<0&&j<0)return;
+   if(this.options.surveyCounts&&trial){
+     const counts=this.options.surveyCounts;
+     counts.asked++;
+     if(trial.proof.attempt)counts.commits++;
+     if(credit)counts.credit++;
+     const k=i>=0?i:item.q.colors.indexOf(item.other.colors[j]);
+     const seen=calibrated(sets,k,item.points),before=this.frameReadings.get(k);
+     if(seen){
+       const id=JSON.stringify(seen);
+       if(before&&before.current!==id){
+         counts.rebound++;
+         if(before.all.has(id))counts.returned++;
+       }
+       const all=before?.all??new Set();
+       all.add(id);this.frameReadings.set(k,{current:id,all});
+     }
+   }
    if(credit)return {ok:i>=0,terminal:true,isolated:i>=0&&sets[i].length===1};
    if(!n)return;
    const after=current(n,item);
    let observation,revision;
    if(i>=0){
      observation=spreadEvidence(item.points,sets[i],s.rows,film);
+     if(!observation&&this.options.surveyLaws){
+       observation=transient(item.points,sets[i],s.rows,film);
+       if(observation&&this.options.surveyCounts)this.options.surveyCounts.transient++;
+     }
      if(observation){
        revision=narrow(this.belief,sets[i],observation.spread);
        this.tests++;
@@ -198,4 +239,55 @@ export class Diagnosis{
    else if(trial)this.retired=true;
    return {ok,focused:!!focused,refined:!!refined,observation,revision};
  }
+}
+
+// Follow a short-lived wave across spatially disjoint readings. A final
+// identical image, an empty recording or a partial sweep is inconclusive.
+export function transient(points,query,before,film){
+ if(!film?.length||!query.length||query.length>=points.length)return;
+ const touched=new Set();
+ let first,last,segments=0,peak=0;
+ for(const [j,rows] of film.entries()){
+   if(points.some(([x,y])=>rows?.[y]?.[x]==null||before?.[y]?.[x]==null))return;
+   const moved=points.flatMap(([x,y],i)=>rows[y][x]!==before[y][x]?[i]:[]);
+   if(first==null){
+     if(!same(moved,query))continue;
+     first=j;
+   }
+   if(!moved.length)continue;
+   if(last!=null&&j>last+1)return;
+   last=j;
+   const n=touched.size;
+   for(const i of moved)touched.add(i);
+   if(n<touched.size)segments++;
+   peak=Math.max(peak,moved.length);
+   if(touched.size===points.length&&segments>1)return {first,last,segments,peak,spread:true,transient:true};
+ }
+}
+export function calibrated(view,index,points){
+ if(!view?.[index]?.length)return;
+ const p=view[index].map(i=>points[i]);
+ if(p.some(t=>!t))return;
+ const [x,y,r,b]=box(p);
+ return {extent:[r-x,b-y],origin:[x,y],members:p.map(t=>t.join(',')).sort()};
+}
+export function reusable(old,now){
+ if(!old?.length||!now?.length)return;
+ const id=t=>JSON.stringify(t);
+ const known=new Set(old.map(id)),next=new Map(now.map((t,i)=>[id(t),i]));
+ if(known.size!==old.length||next.size!==now.length||known.size!==next.size||![...known].every(k=>next.has(k)))return;
+ return old.map(t=>next.get(id(t)));
+}
+export function transplant(snapshot,points){
+ const reindex=reusable(snapshot.points,points);
+ if(!reindex||!snapshot.belief.length||snapshot.belief.some(i=>reindex[i]==null))return;
+ return snapshot.belief.map(i=>reindex[i]);
+}
+export function paidDecision(belief,sets,left,{change=0,commit=1,probe=1}={}){
+ const next=nextQuestion(belief,sets);
+ if(!next)return;
+ const known=belief.length===1,leaf=sets[next.index].length===1;
+ const remaining=commit+change+Number(!known||!leaf)*probe;
+ if(remaining>left)return;
+ return {...next,remaining,commit,change,known,ready:known&&leaf};
 }

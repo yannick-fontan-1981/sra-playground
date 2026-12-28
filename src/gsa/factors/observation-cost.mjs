@@ -172,3 +172,62 @@ export function reopen(log,keys){
   }
   return pending;
 }
+
+// Replay the same declaration with different exposure histories. Knowing
+// the right answer and being required to reveal it are distinct claims.
+export function exposureCost(samples,answer,{commit=1,probe=1}={}){
+ const rows=samples.filter(t=>same(t.answer,answer)&&typeof t.credit==='boolean');
+ const direct=rows.filter(t=>!t.revealed),seen=rows.filter(t=>t.revealed);
+ const positive=x=>x.some(t=>t.credit),negative=x=>x.some(t=>!t.credit);
+ const necessary=positive(direct)?false:positive(seen)&&negative(direct)?true:undefined;
+ const useful=rows.some(t=>t.before>t.after);
+ return {necessary,useful,material:commit+(necessary?probe:0),
+   justified:commit+(necessary||useful?probe:0),conflict:[direct,seen].some(a=>positive(a)&&negative(a))};
+}
+
+// A lost collective verdict is one negative tuple. Generate the first
+// and second neighbours lazily, keeping the proposed evidence separate
+// from a genuine completed comparison.
+export function contrastAssignments(domains,answers,observations=[],limit=128){
+ if(domains.length!==answers.length||domains.some((a,i)=>!a.includes(answers[i])))return;
+ const evidence=observations.filter(t=>t.answers?.length===domains.length&&
+   t.answers.every((a,i)=>domains[i].includes(a))&&typeof t.credit==='boolean');
+ const rejected=evidence.filter(t=>!t.credit).map(t=>t.answers);
+ const surviving=afterVerdict(domains,rejected);
+ const singles=[],pairs=[],contrasts=[];
+ const tested=a=>evidence.filter(t=>same(t.answers,a));
+ const initial=tested(answers);
+ const measured=a=>{
+   const rows=tested(a);
+   return rows.length&&rows.every(t=>t.credit===rows[0].credit)?rows[0].credit:undefined;
+ };
+ let count=0,cut=false;
+ const propose=(altered,indices)=>{
+   if(++count>limit){cut=true;return}
+   const credit=measured(altered),prior=measured(answers);
+   const record={indices,answers:altered,credit};
+   (indices.length===1?singles:pairs).push(record);
+   if(credit==null||prior==null||credit===prior)return;
+   if(indices.length===1)contrasts.push({indices,credit});
+   else if(indices.every(i=>measured(answers.with(i,altered[i]))===prior))contrasts.push({indices,credit});
+ };
+ for(const [i,domain] of domains.entries())for(const x of domain){
+   if(x!==answers[i])propose(answers.with(i,x),[i]);
+   if(cut)return {singles,pairs,contrasts,cut,surviving};
+ }
+ outer:for(const t of singles){
+   const i=t.indices[0];
+   for(let j=i+1;j<domains.length;j++)for(const x of domains[j]){
+     if(x!==answers[j])propose(t.answers.with(j,x),[i,j]);
+     if(cut)break outer;
+   }
+ }
+ return {singles,pairs,contrasts,cut,surviving,observed:initial.length};
+}
+export function rebind(row,current){
+ if(!row?.entry||!current?.length||new Set(current).size!==current.length)return;
+ const ids=row.names.map(s=>current.indexOf(s));
+ if(ids.length!==current.length||new Set(ids).size!==current.length||ids.includes(-1))return;
+ const translate=a=>a.map(i=>ids[i]);
+ return {domain:translate(row.entry.domain),initial:translate(row.entry.initial),restored:ids.every((v,j)=>v===j)};
+}

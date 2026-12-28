@@ -4,7 +4,7 @@ import {by,unit,contains} from './scene.mjs';
 import {hollow} from './readouts.mjs';
 import {decompose} from './glyph-parts.mjs';
 import {stencil,candidates,exposure,survey} from './glyph-sight.mjs';
-import {SurveyLog,repairRegister,reopen} from './observation-cost.mjs';
+import {SurveyLog,repairRegister,reopen,exposureCost,contrastAssignments,rebind} from './observation-cost.mjs';
 import {sameEncoding as same} from './collections.mjs';
 
 function proposal(t){
@@ -72,6 +72,7 @@ export class MaskedChoice{
  constructor(options={}){this.options=options;this.boundary()}
  boundary(){
    this.origin=this.returning=this.replacing=undefined;
+   this.verdicts=[];
    if(this.options.inquiryTests)this.survey=new SurveyLog();
    this.keys=new Map();this.visits=new Map();this.stop=false;this.inactive=false;
    this.measures=new Map();this.previous=undefined;this.pending=undefined;
@@ -79,7 +80,8 @@ export class MaskedChoice{
  memoryForReset(){
    if(!this.options.returnTests||!this.origin||!this.survey||this.stop)return;
    const keys=reopen(this.survey,this.keys);
-   if(keys)return {keys,log:this.survey,origin:this.origin,stride:new Map(this.measures)};
+   if(keys)return {keys,log:this.survey,origin:this.origin,stride:new Map(this.measures),
+     ...this.options.surveyLaws&&{verdicts:this.verdicts.slice()}};
  }
  restoreRecords(snapshot){
    this.returning=snapshot;
@@ -96,8 +98,16 @@ export class MaskedChoice{
      if(!contract?.ready)return;
      const i=contract.keys.indexOf(g.ink);
      if(i<0)return;
-     const disputed=contract.answers.with(i,key);
+     const mapped=this.options.surveyLaws?this.survey.rows.get(g.ink)?.names.indexOf(g.choices[key].glyph.shape):key;
+     if(mapped==null||mapped<0)return;
+     const disputed=contract.answers.with(i,mapped);
      const review=repairRegister(contract,disputed,{restored:true});
+     if(this.options.surveyLaws&&review){
+       this.verdicts.push({answers:disputed,credit:false});
+       const domains=contract.controls.map(t=>this.survey.rows.get(contract.keys[t.j]).entry.options);
+       review.contrasts=contrastAssignments(domains,disputed,this.verdicts);
+       if(this.options.surveyCounts)this.options.surveyCounts.rejected++;
+     }
      if(!review||review.conflict){
        this.stop=true;
        return {phase:'reassess',ok:false,review};
@@ -130,6 +140,7 @@ export class MaskedChoice{
        const {keys,log,origin,stride}=this.returning;
        if(same(origin,s.rows)){
          this.keys=keys;this.survey=log;this.measures=stride;
+         if(this.returning.verdicts)this.verdicts=this.returning.verdicts;
        }
        this.returning=undefined;
      }
@@ -158,6 +169,11 @@ export class MaskedChoice{
      surviving:[...possible],pending:remaining.length,last:this.previous};
    if(this.survey)proof.evidence=this.survey.measure(g,current,possible);
    if(prior?.recalled)proof.recalled=true;
+   if(this.options.surveyLaws&&this.survey){
+     proof.positions=rebind(this.survey.rows.get(ink),names);
+     proof.price=remaining.length+Math.max(0,remaining.length-1)+Number(tracked.answered);
+     if(left<proof.price)return;
+   }
    let command,terminal=false,mode;
    if(possible.size===1&&!tracked.answered){
      const target=choices[poses[0].id];
@@ -170,7 +186,7 @@ export class MaskedChoice{
      const locations=this.options.noReveal?[]:this.options.noRank?
        dirs.filter(d=>!skip.has(d)).map(d=>({d,n:1})):
        exposure(view,poses,dirs,{skip,stride:this.measures,branches:!!this.survey&&!this.options.noTree});
-     let best=locations.find(p=>p.n+remaining.length<=left);
+     let best=locations.find(p=>p.n+(proof.price??remaining.length)<=left);
      if(this.survey&&!this.options.noRank&&!this.options.noTree){
        const fees=remaining.length+Math.max(0,remaining.length-1);
        const choice=survey(poses,locations,left-fees,dirs);
@@ -222,7 +238,17 @@ export class MaskedChoice{
    if(!old||!test||test!==old.task)return;
    const {g,poses,signature,skip}=old,{phase,focus}=test.proof;
    const changed=credit||n&&s.rows.some((row,y)=>row.some((v,x)=>n.rows[y]?.[x]!==v));
-   if(credit)return {ok:test.terminal,complete:true};
+   let exposure;
+   if(this.options.surveyCounts&&phase==='identify'&&test.terminal){
+     const stats=this.options.surveyCounts;
+     stats.attested++;
+     const before=test.proof.evidence?.opening.length,after=test.proof.surviving.length;
+     const answer=test.proof.chosen,revealed=!!this.survey?.steps;
+     exposure=exposureCost([{answer,credit:!!credit,revealed,before,after}],answer);
+     if(exposure.useful)stats.informed++;
+     if(credit)stats.credit++;
+   }
+   if(credit)return {ok:test.terminal,complete:true,...exposure&&{exposure}};
    const a=n&&displays(n),next=a?.length===1?a[0]:undefined;
    const ok=!!changed&&!!next&&this.effect(n,test);
    if(phase==='identify'){
