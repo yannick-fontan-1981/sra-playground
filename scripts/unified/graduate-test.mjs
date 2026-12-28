@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['selfAudit','selfAudit','portfolios branches losses absent attempted expensive revised bypassed noAlternative recovered sameQuestion otherQuestion unavailableEvidence learned reranked redirected restored worsened abstained'],
   ['accessChanges','accessChanges','initiated rerouted immediate interrupted unavailable continued reordered credit unreadable measured unchanged sequence consequences reused'],
   ['activity','conjectures','chosen temporal realized refuted credit unknown'],
   ['future','deferred','proposed established mismatch incomplete atTerm successor creditAtTerm creditEarly broken'],
@@ -96,7 +97,7 @@ function quiet(cwd,args){
 }
 export async function evaluate(cwd,policy,tag,workers=3){
   cwd=resolve(cwd);
-  assert(/^U\d+[a-z]+$/.test(tag)&&supportedPolicy(policy));
+  assert((/^U\d+[a-z]+$/.test(tag)||policy==='counted-factoredselfaudit'&&/^M\d+$/.test(tag))&&supportedPolicy(policy));
   assert(Number.isInteger(workers)&&workers>=1&&workers<=16);
   const source=git(cwd,'rev-parse','HEAD');
   const frozen=()=>assert.equal(git(cwd,'status','--porcelain','--untracked-files=all'),'');
