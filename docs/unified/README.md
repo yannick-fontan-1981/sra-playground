@@ -9739,3 +9739,20 @@ Pilote `1a9a726ce`. Le graphe d'accès conserve les points proposés par les obj
 ### U220d — Douzième contrôle masqué sur les 138 jeux
 
 [Verdict](evidence/U220d-verdict.json) du pilote `1a9a726ce` avec accès étendu aux clics. **Régression d'un niveau**. 60 réussites, 441 niveaux sur 931, 15 863 gestes confirmés, 2 641,777 s de durée cumulée. Aucune admission ni perte de jeu complet. Aucun identifiant littéral dans les 332 fichiers chargés. Conserver la référence à 442 niveaux. Relancer le même arbre de sources avec la politique `counted-factoredcontingent` pour retirer l'extension U220a. Aucun examen des cas échoués du panel.
+
+### U220b–c — Peut-on transporter l'effet entre objets d'une même image ?
+
+[Première comparaison](evidence/U220b-neighbors.json.gz) sur les 33 jeux de U218b, à situation fixe. 13 182 paires ordonnées de points différents issus des sondages, sans imposer la réponse des démonstrations. Après un point actif, le premier choix parmi des réponses contrastées réagit dans 61,74 % des cas, contre 49,78 % en sélection uniforme. La calibration globale du modèle détaillé reste moins bonne que celle d'une fréquence apprise selon l'activité du premier point. Erreur quadratique de 0,26884 contre 0,24853. Les paires se recouvrent et ne sont pas des essais indépendants.
+
+[Nouvelles interventions](evidence/U220c-neighbors.json.gz) en U220c. Les 60 démonstrations sont parcourues pour rechercher des menus de pointage. 47 jeux présentent des situations admissibles. À la première situation publique distincte de chaque niveau puis aux rangs doublés, choisir un objet offrant le plus de comparaisons possibles à l'image. Tenter un représentant de chaque classe présente depuis le même départ. Vérifier le retour après chaque essai, y compris après victoire. 1 365 situations, 6 743 clics, 532 319 gestes avec les reconstitutions dont 510 775 gestes de préfixe et 7 064 tentatives de retour. 3 913 annulations confirmées, 158 réinitialisations et 2 672 reconstructions.
+
+| Ressemblance avec le premier objet | Actif après une réponse sur les 265 départs concernés | Actif après un refus sur les 1 019 autres | Même effet actif | Franchissements |
+|---|---:|---:|---:|---:|
+| Aucune des deux | 105 | 216 | 24 | 3 |
+| Forme seule | 167 | 140 | 20 | 6 |
+| Couleur seule | 131 | 148 | 52 | 1 |
+| Les deux | 233 | 51 | 99 | 0 |
+
+Table limitée aux 1 284 cas où les quatre comparaisons existent. L'accord des deux statuts d'activité présente une interaction descriptive de +4,75 points, ou +4,06 points à poids égal par jeu, positive sur 22 jeux et négative sur 18. La ressemblance est observée. Le protocole ne transforme pas le même objet en lui imposant une couleur ou une forme différente.
+
+[Apprentissage](evidence/U220c-peers.json.gz) dans les cinq séparations existantes. Un jeu pèse une unité par combinaison. Les donneurs n'incluent aucun jeu du groupe testé. La connaissance exportée contient seulement des fréquences et des nombres de sources pour huit relations. Erreur sur la réaction de 0,22115 avec une fréquence globale, 0,17989 avec le seul constat du premier geste et 0,17176 avec les deux ressemblances. Pour un effet différent de la réaction initiale, les erreurs passent de 0,19767 à 0,18211 puis 0,17718. À poids égal par jeu, le premier choix sur les groupes complets provoque un effet distinct dans 36,36 % des cas contre 25,11 % en moyenne uniforme. Le franchissement immédiat passe de 0,34 % à 0,23 %. La pertinence stratégique est donc à mesurer séparément. Contrôler par `node scripts/unified/test-neighbors.mjs`, `node scripts/unified/teach-neighbors.mjs` et `node scripts/unified/teach-peer-effects.mjs`.
