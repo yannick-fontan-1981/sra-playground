@@ -10,11 +10,12 @@ const path=evidence+'U215c-reuse.json.gz';
 const lineage=evidence+'U215c-lineage.json.gz';
 const distinct=values=>[...new Set(values)].sort();
 const moduleOf=key=>key.slice(0,key.indexOf('/'));
-export function packView(dir,view){
-  const folder=join(dir,'U215c-60',view,policy);
+export function packView(dir,view,batch='U215c-60',group=successes){
+  assert(group.every(c=>successes.includes(c)));
+  const folder=join(dir,batch,view,policy);
   const {manifest,rows}=read(join(folder,'panel.json.gz'));
   const {runs}=read(join(folder,'checked.json.gz'));
-  matchSet(rows,successes);matchSet(runs,successes);
+  matchSet(rows,group);matchSet(runs,group);
   assert.equal(manifest.view,view);
   assert.equal(manifest.policy,policy);
   const receipts=rows.map(t=>{
@@ -67,6 +68,17 @@ function audit(data,links){
   return {modules:scope(modules),functions:scope(functions),cited:scope(cited),
     links:units.length,active:count('active'),shared:count('shared'),common:count('common'),rows};
 }
+export function validateProfiles({manifest,receipts},profiles){
+  for(const t of profiles){
+    const trial=receipts.find(r=>r.proof.code===t.code);
+    assert.equal(t.source,manifest.source);assert.equal(t.path,trial.proof.hash);
+    assert.equal(t.decisions,trial.audit);
+    assert(t.calls['agent/decide']>0);
+    for(const [k,n]of Object.entries(t.calls)){
+      assert(moduleOf(k));assert(Number.isSafeInteger(n)&&n>0);
+    }
+  }
+}
 export function measure(block=read(path)){
   const {views,profiles,lessons}=block;
   const {manifest,receipts}=views[0],log=read(lineage);
@@ -84,15 +96,7 @@ export function measure(block=read(path)){
     return {view:q.view,finished:list.filter(t=>t.proof.won===t.levels).length,
       won:sum(list,t=>t.proof.won),steps:sum(list,t=>t.proof.count),cpuMs:Math.round(sum(list,t=>t.cpuUs)/1000)};
   });
-  for(const t of profiles){
-    const trial=receipts.find(r=>r.proof.code===t.code);
-    assert.equal(t.source,manifest.source);assert.equal(t.path,trial.proof.hash);
-    assert.equal(t.decisions,trial.audit);
-    assert(t.calls['agent/decide']>0);
-    for(const [k,n]of Object.entries(t.calls)){
-      assert(moduleOf(k));assert(Number.isSafeInteger(n)&&n>0);
-    }
-  }
+  validateProfiles({manifest,receipts},profiles);
   return {source:manifest.source,trials,...audit(profiles,log.rows)};
 }
 if(import.meta.main){
