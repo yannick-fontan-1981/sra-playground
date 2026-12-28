@@ -6,6 +6,7 @@ import {sameSlot,form,distinctForms as unique} from './orbits.mjs';
 import {atSite,destination} from './carrier.mjs';
 import {Activations} from './contact-phases.mjs';
 import {Deferred} from './deferred.mjs';
+import {considerSharing,checkAcquisition} from './acquisitions.mjs';
 import {key} from './scene.mjs';
 
 const descriptor=x=>[x.p,x.a,x.b,x.scale];
@@ -16,7 +17,8 @@ const unchanged=(a,b)=>form(a)===form(b);
 // Keep the history of a reference separate from the history of a variable
 // being changed to agree with it. Neither one certifies a local delivery.
 export class References{
-  constructor(windows,safeViews){
+  constructor(windows,safeViews,acquisitions){
+    this.acquisitions=acquisitions;
     this.safeViews=safeViews;
     if(windows)this.vistas=new Vistas();
   }
@@ -25,10 +27,11 @@ export class References{
   visible=new Map();
   axis=new Map();
   accepted=new Map();
+  reopened=new Map();
   interrupt(){
     this.versions.interrupt();
     if(this.vistas)this.vistas=new Vistas();
-    this.accepted.clear();
+    this.accepted.clear();this.reopened.clear();
     this.visible.clear();this.paths=new ReturnPaths();
   }
   inspect(s,v,groups){
@@ -71,6 +74,28 @@ export class References{
       }
       r.detour=tested.get(plan.excursion);
       plan.utility+=r.detour.gain;
+    }
+  }
+  share(plan,s,price,mask){
+    const {slot:v,calculation:r}=plan;
+    if(!r||!v)return;
+    const again=this.reopened.get(r.id);
+    if(again&&v.reference?.visible&&r.want===again.value){
+      r.reopened=again;
+      plan.utility+=price;
+    }
+    const choices=[];
+    for(const [id,item] of this.accepted){
+      if(id===r.id||!sameSlot(v.display,item.display))continue;
+      const visible=appearance(s,item.target,mask)==='uniform';
+      const modifies=r.contacts[0]?.after===1&&r.expected.length>0&&r.expected.every(x=>x!==item.value);
+      const q=considerSharing(item,{visible,modifies,retarget:r.want!==item.value,
+        observable:!!calibration(s,v.display)});
+      choices.push({id,...q});
+    }
+    if(choices.length){
+      r.sharing=choices;
+      plan.utility+=price*choices.reduce((n,t)=>n+t.gain,0)/choices.length;
     }
   }
   before(plan,left,s){
@@ -133,6 +158,21 @@ export class References{
     for(const [id,old]of this.accepted){
       const exposed=local(n,old.target);
       const at=local(n,old.display);
+      if(this.acquisitions){
+        const vacant=appearance(n,old.target,mask)==='uniform';
+        const requested=exposed.length===1&&form(exposed[0])===old.value;
+        const display=consistent(n,old.display);
+        const changed=display.length===1?form(display[0])!==old.value:undefined;
+        const report=checkAcquisition(old,ref,{vacant,requested,changed});
+        if(report){
+          conditions.push({id,...report});
+          if(report.event==='returned'){
+            this.accepted.delete(id);
+            this.reopened.set(id,{ref,value:old.value,contact:old.contact});
+          }
+        }
+        continue;
+      }
       if(appearance(n,old.target,mask)==='uniform'){
         const changed=at.length>0&&at.every(t=>form(t)!==old.value);
         if(!old.proof||changed&&!old.verified)
@@ -146,6 +186,7 @@ export class References{
       }
     }
     if(arrival&&r.aligned){
+      this.reopened.delete(r.id);
       this.accepted.set(r.id,{contact:ref,value:r.want,display:v.display,target:v.target});
       conditions.push({id:r.id,event:'entered',contact:ref});
     }

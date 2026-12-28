@@ -166,7 +166,7 @@ export class Accord{
     }
     if(this.options.reentryTests)this.reentries=new Reentries();
     if(this.options.resumeTests)this.resumption=new Resumption();
-    if(this.options.versions)this.references=new References(this.options.windows,this.options.safeViews);
+    if(this.options.versions)this.references=new References(this.options.windows,this.options.safeViews,this.options.acquisitionTests);
     if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
     this.positions=new Map();
@@ -326,6 +326,7 @@ export class Accord{
     // competing references. It never selects a direction on its own.
     for(const plan of proposals){
       this.resumption?.weigh(plan,routePrice);
+      if(this.options.acquisitionTests)this.references?.share(plan,raw,routePrice,e.surface?.active?e.surface.shade:undefined);
       if(this.ranker){
         const m=plan.calculation.comparison;
         const votes=proposals.reduce((n,t)=>n+Math.sign(m.score-t.calculation.comparison.score),0);

@@ -225,6 +225,7 @@ export function configuration(policy){
     reentryTests:checkpoint.reentryTests&&!cut.includes('uncovered'),
     resumeTests:checkpoint.resumeTests&&!cut.includes('suspended'),
     correspondenceTests:checkpoint.correspondenceTests&&!cut.includes('rolegrounding'),
+    acquisitionTests:checkpoint.acquisitionTests&&!cut.includes('independentdelivery'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

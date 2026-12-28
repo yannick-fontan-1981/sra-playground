@@ -44,7 +44,8 @@ export const series={
   U213b:['factoreddetours','afterdetour',['LS19','LS20']],
   U213c:['factoredreentries','uncovered',['LS19','LS20']],
   U213d:['factoredresumption','suspended',['LS19','LS20']],
-  U213e:['factoredtrackedroles','rolegrounding',['LS19','LS20']]
+  U213e:['factoredtrackedroles','rolegrounding',['LS19','LS20']],
+  U213f:['factoredacquisitions','independentdelivery',['LS19','LS20']]
 };
 function pack(dir,policies,cohort){
   const trials=[];
