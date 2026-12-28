@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {distill,expandGroup} from '../../src/gsa/factors/subdivision.mjs';
+import {grouped} from '../../src/gsa/factors/commitments.mjs';
+import {compose,transfer,complete} from '../../src/gsa/factors/allocation.mjs';
+import {indices} from '../../src/gsa/factors/collections.mjs';
+function job(n,p){
+  return {capacity:Array(p).fill(n),items:indices(n).map(()=>({where:[1]})),
+    precedence:indices(n).map(i=>indices(i))};
+}
+const opening=(n,p)=>indices(p).map(i=>i?[]:indices(n));
+function learn(){
+  const spec=job(2,3),places=opening(2,3),changes=[places];
+  for(const [i,j]of compose(spec,places,8).moves)changes.push(transfer(spec,changes.at(-1),i,j));
+  return distill(changes);
+}
+test('infer a smaller repeated operation from observed successive displacements',()=>{
+  assert.deepEqual(learn(),[{arity:3,program:[[1,0,2],[0,0,1],[1,2,1]]}]);
+  assert.deepEqual(distill([[[2,1],[],[]],[[2],[],[1]],[[],[2],[1]],[[],[2,1],[]]]),learn());
+  assert.deepEqual(distill([[[1,0],[],[]],[[1],[],[0]],[[],[1],[0]],[[],[0,1],[]]]),[]);
+  assert.deepEqual(distill([[[1,0],[],[]],[[],[],[1,0]],[[],[1,0],[]]]),[]);
+});
+
+test('learned subdivision and independent shortest search agree after changing resources',()=>{
+  for(let p=3;p<=5;p++)for(let n=2;n<=5;n++){
+    const state=opening(n,p),spec=job(n,p);
+    const flat=compose(spec,state,1024,undefined,new Set(),10000);
+    const result=grouped(spec,state,1024,undefined,learn());
+    assert.equal(flat.moves.length,result.moves.length);
+    assert(result.subdivision.binding.depth<n);
+    const last=result.moves.reduce((q,[a,b])=>transfer(spec,q,a,b),state);
+    assert(complete(spec,last));
+    assert.equal(grouped(spec,state,result.cost-1,undefined,learn()),undefined);
+    assert.equal(grouped(spec,state,result.cost-1,0,learn()).cost,result.cost-1);
+  }
+});
+
+test('an occupied or forbidden staging role cannot be reused just because it is present',()=>{
+  const spec=job(3,3),places=[[0,1],[],[2]];
+  spec.items[2]={where:[2],admissible:[2]};
+  assert(!grouped(spec,places,100,undefined,learn()));
+  spec.capacity.push(3);places.push([]);
+  const saved=grouped(spec,places,100,undefined,learn());
+  assert.equal(saved.moves[0][1],3);
+  spec.items[1].admissible=[0,1,2];
+  assert(!grouped(spec,places,100,undefined,learn()));
+  spec.items[1].admissible.push(3);spec.capacity[3]=0;
+  assert(!grouped(spec,places,100,undefined,learn()));
+});
+
+test('identical effective permissions permit renaming while hidden restrictions still veto a use',()=>{
+  const p=5,n=7,spec=job(n,p),places=opening(n,p);
+  const plan=grouped(spec,places,38,undefined,learn());
+  assert.equal(plan.moves.length,19);
+  assert(plan.subdivision.stats.renamed>0);
+  assert.equal(plan.subdivision.stats.cut,false);
+  const {answer,stats}=expandGroup(learn(),places,{from:0,to:1,size:n},
+    (q,i,j)=>transfer(spec,q,i,j),{budget:10});
+  assert(!answer&&stats.cut);
+  assert.equal(grouped(spec,places,100,1,learn()),undefined);
+  assert.equal(grouped(spec,places,100,0,[]),undefined);
+});
+
+test('a successful group transfer may still require an independent suffix',()=>{
+  const spec=job(3,4),places=[[1,2],[],[0],[]];
+  spec.items[0].where=[3];
+  const proposal=grouped(spec,places,30,0,learn());
+  assert.equal(proposal.subdivision.tail,1);
+  const last=proposal.moves.reduce((q,[a,b])=>transfer(spec,q,a,b),places);
+  assert(complete(spec,last));
+});

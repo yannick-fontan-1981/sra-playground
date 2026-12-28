@@ -6,6 +6,8 @@ import {imprint,inferReferences,previews} from './references.mjs';
 import {distributions} from './populations.mjs';
 import {locus,taxicab} from './scene.mjs';
 import {contours} from './carriage.mjs';
+import {distill,expandGroup} from './subdivision.mjs';
+import {encoded} from './collections.mjs';
 
 function terms(s,p){
   const t=locus(s,p);
@@ -13,8 +15,50 @@ function terms(s,p){
   const choices=s.objects.slice().sort((a,b)=>taxicab(a.p,p)-taxicab(b.p,p));
   return choices.slice(0,1);
 }
-function nominate(spec,places,focus,left,verify){
-  const trail=compose(spec,places,left,focus);
+// Offer compiled calls alongside the ordinary finite search. Each
+// application is checked on the current state, including the source
+// already selected by the player. Keep a cheaper independent plan.
+export function grouped(spec,places,left,focus,patterns,flat){
+  if(!patterns?.length)return flat;
+  const cap=Math.floor((left+Number(focus!=null))/2);
+  let best=flat;
+  for(const [from,v]of places.entries()){
+    if(focus!=null&&focus!==from||v.length<2)continue;
+    for(const to of spec.items[v.at(-1)].where){
+      if(from===to||to==null||!places[to])continue;
+      let size=0;
+      while(size<v.length&&spec.items[v.at(-1-size)].where.includes(to))size++;
+      if(size<2||places[to].length+size>spec.capacity[to])continue;
+      // Only members of the requested group may move in a recursive
+      // call. Its other contacts are the exposed resident and the number
+      // of spare slots. Compare permissions for every resident in transit.
+      const equivalence=(state,members,origin)=>({
+        inside:members.map(i=>members.map(k=>!!spec.precedence?.[i]?.includes(k))),
+        classes:state.map((station,j)=>{
+          const base=station.length-(j===origin?members.length:0);
+          return encoded([Math.min(members.length,spec.capacity[j]-base),
+            members.map(i=>[!spec.items[i].admissible||spec.items[i].admissible.includes(j),
+              base>0&&!!spec.precedence?.[station[base-1]]?.includes(i)])]);
+        })
+      });
+      const {answer,stats}=expandGroup(patterns,places,{from,to,size},
+        (q,i,j)=>transfer(spec,q,i,j),{maxSteps:cap,equivalence});
+      if(!answer||answer.moves.length>cap)continue;
+      const {moves,next,...binding}=answer;
+      const rest=complete(spec,next)?[]:compose(spec,next,2*(cap-moves.length))?.moves;
+      if(!rest)continue;
+      const route=moves.concat(rest);
+      if(best&&(best.moves.length<route.length||best.subdivision&&best.moves.length===route.length))continue;
+      const cost=2*route.length-Number(focus!=null);
+      const subdivision={binding,stats,request:[from,to,size],tail:rest.length,
+        primitive:flat?.moves.length,rule:patterns[binding.index]};
+      best={moves:route,expanded:stats.expanded,cut:stats.cut,cost,subdivision};
+    }
+  }
+  return best;
+}
+function nominate(spec,places,focus,left,verify,patterns){
+  const trail=grouped(spec,places,left,focus,patterns,compose(spec,places,left,focus));
   if(!trail)return;
   const path=trail.moves.flatMap(move=>move.map(i=>spec.sites[i].p));
   if(focus!=null)path.shift();
@@ -26,7 +70,7 @@ function nominate(spec,places,focus,left,verify){
   if(path.length>left)return;
   const phase=trail.moves.length?(focus==null?'select':'apply'):'confirm';
   const [from,to]=trail.moves[0]??[];
-  return {phase,path,from,to,object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded,cut:trail.cut};
+  return {phase,path,from,to,object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded,cut:trail.cut,subdivision:trail.subdivision};
 }
 function proposition(q,spec){
   const {facts}=spec;
@@ -37,6 +81,7 @@ function proposition(q,spec){
 export class Commitments{
   constructor(options,counts){
     this.options=options;this.counts=counts;
+    if(options.nestTests)this.learned=new Map();
     Object.assign(counts,{formulated:0,decisions:0,supported:0,discarded:0,acquired:0,fulfilled:0,encoded:0,substitutions:0,cycles:0,ambiguous:0});
     this.boundary();
   }
@@ -47,6 +92,7 @@ export class Commitments{
   }
   offer(q,scene,menu,left,plans){
     if(this.options.noAllocation||!menu.includes(6))return;
+    const patterns=this.learned&&Array.from(this.learned.values());
     const preview=this.initial&&this.template&&!this.options.noPreview&&!this.options.noSubstitution;
     this.initial=false;
     if(!this.current&&(q?.mark||preview)){
@@ -59,12 +105,13 @@ export class Commitments{
         const claim=proposition(context,spec);
         const id=JSON.stringify([claim.sites,claim.desired]);
         if(this.rejected.has(id))continue;
-        const trial=nominate(spec,spec.places,spec.focus,left,menu.includes(5));
+        const trial=nominate(spec,spec.places,spec.focus,left,menu.includes(5),patterns);
         if(!trial)continue;
         possible.push({identity:id,claim,spec,memorize:this.options.reference&&imprint(context.old,spec),places:spec.places,focus:spec.focus,observed:0});
       }
       if(possible.length===1){
         this.current=possible[0];
+        if(this.learned)this.current.effects=[this.current.places];
         if(this.current.spec.explanation){
           const x=this.current.spec.explanation;
           this.counts.substitutions++;this.counts.cycles+=+x.cycle;
@@ -76,7 +123,7 @@ export class Commitments{
     const h=this.current;
     if(!h)return;
     const {spec,places,focus}=h;
-    const v=nominate(spec,places,focus,left,menu.includes(5));
+    const v=nominate(spec,places,focus,left,menu.includes(5),patterns);
     if(!v){this.abandon();return}
     const phase=v.phase;
     if(phase==='apply'&&!q?.mark){this.abandon();return}
@@ -87,7 +134,7 @@ export class Commitments{
     const prior=h.observed+Number(!!h.spec.explanation);
     const predicted=prior/(prior+1);
     const application={phase,from:v.from,to:v.to,object:v.object,proposal:h.claim,
-      ledger:identity(places),observed:h.observed};
+      ledger:identity(places),observed:h.observed,...v.subdivision&&{subdivision:v.subdivision}};
     plans.push({command,terms:t,relation:'distribute',route:v.path,allocation:application,
       expanded:v.expanded,cut:v.cut,utility:1+predicted});
   }
@@ -116,7 +163,17 @@ export class Commitments{
         this.counts.encoded++;
       }
       this.counts.fulfilled++;
-      this.current=undefined;return {credit:true,phase:t.phase,...h.memorize&&{timing:this.template?.timing}};
+      let learned;
+      if(this.learned&&h.observed){
+        const end=t.phase==='apply'?transfer(h.spec,h.places,t.from,t.to):h.places;
+        if(end&&complete(h.spec,end)){
+          if(t.phase==='apply')h.effects.push(end);
+          const rules=distill(h.effects);
+          for(const rule of rules)this.learned.set(encoded(rule),rule);
+          learned={precedingVerified:h.observed,finalOnCredit:t.phase==='apply',rules};
+        }
+      }
+      this.current=undefined;return {credit:true,phase:t.phase,...learned&&{learned},...h.memorize&&{timing:this.template?.timing}};
     }
     const {spec,places}=h;
     if(t.phase==='select'){
@@ -132,6 +189,7 @@ export class Commitments{
       if(this.confirmed){
         this.counts.supported++;h.observed++;
         h.places=transfer(spec,places,t.from,t.to);
+        h.effects?.push(h.places);
         h.focus=undefined;
       }
     }else this.confirmed=false;
