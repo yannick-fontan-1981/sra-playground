@@ -1,6 +1,7 @@
 // A command addresses an exposed face of a particular lattice cell.
 // A second use of the same screen coordinates can mean something else.
 import {at,key} from './scene.mjs';
+import {refusal,projected} from './admission.mjs';
 import {paintLayers,diffLayers} from './opaque-layers.mjs';
 import {radius} from './lattice-sampling.mjs';
 import {sameSequence} from './collections.mjs';
@@ -59,15 +60,15 @@ export function faceColors(visible){
   for(const [k,{point,c}]of visible)colors.set(k,[...point,c]);
   return colors;
 }
+const layered=projected(t=>t.cell,t=>t.origin);
 export function extension(input,layers,hit){
   if(!hit)return;
   const from=layers.findIndex(t=>sameSequence(t.cell,hit.owner));
   if(from<0)return;
   const parent=layers[from],{axis,point:p}=hit;
   const cell=input.space.step(parent.cell,axis);
-  if(layers.some(t=>sameSequence(t.cell,cell)))return;
   const origin=at(parent.origin,input.axes[axis]),depth=parent.depth+1;
-  if(layers.some(t=>sameSequence(t.origin,origin)&&t.depth>=depth))return;
+  if(refusal(layers,{cell,origin,depth},layered))return;
   const fits=clearance(origin,input.model.board,radius(input.axes))>0;
   return {cell,origin,p,depth,from,axis,ink:hit.c,fits};
 }

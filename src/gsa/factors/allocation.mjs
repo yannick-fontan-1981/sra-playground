@@ -3,6 +3,7 @@
 // every resource. Search has no access to the screen, layout or gestures.
 import {demands,recovery,obligations,rememberCosts} from './collective-goals.mjs';
 import {costGoal,uniform,alternatives,reconsider} from './search.mjs';
+import {refusal} from './admission.mjs';
 import {batch} from './material-flow.mjs';
 import {Alternatives,information,entailed,jointLaw} from './contexts.mjs';
 
@@ -11,11 +12,13 @@ export function complete(spec,places){
 }
 export function eligible(spec,places,i,j){
   const a=places[i],b=places[j];
-  if(i===j||!a?.length||!b||b.length>=spec.capacity[j])return false;
-  const token=spec.items[a.at(-1)];
-  if(token.admissible&&!token.admissible.includes(j))return false;
-  if(b.length&&spec.precedence?.[b.at(-1)]?.includes(a.at(-1)))return false;
-  return true;
+  if(i===j||!a?.length||!b)return false;
+  return !refusal(b,a.at(-1),station(spec,j));
+}
+export function station(spec,j){
+  return {limit:spec.capacity[j],
+    allowed:i=>!spec.items[i].admissible||spec.items[i].admissible.includes(j),
+    top:(base,item)=>spec.precedence?.[base]?.includes(item)};
 }
 export function transfer(spec,places,i,j){
   if(!eligible(spec,places,i,j))return;

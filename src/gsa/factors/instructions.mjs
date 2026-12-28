@@ -1,3 +1,4 @@
+import {refusal,exclusive} from './admission.mjs';
 import {at,key} from './scene.mjs';
 import {footprints} from './lattice-controls.mjs';
 import {cards} from './actor-registers.mjs';
@@ -12,7 +13,7 @@ export function stamp(s){return s.p.join(',')+'/'+s.h.join(',')}
 export const copy=s=>({p:s.p.slice(),h:s.h.slice(),word:s.word});
 export const success=s=>s.p[0]>=0&&s.p.slice(1).every(p=>p<0);
 export function move(field,s,i,k){
-  if(k<0||s.p.includes(k))return;
+  if(k<0||refusal(s.p,k,exclusive))return;
   if(field.risks.has(k)){
     s.p[i]=-1;s.h[i]=0;
   }else s.p[i]=k;

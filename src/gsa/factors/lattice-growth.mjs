@@ -1,8 +1,10 @@
 // Search on lattice addresses, with only exposed extensions available.
 // Distinct vertices can have the same projection on the screen.
+import {refusal,projected} from './admission.mjs';
 import {masks} from './lattice-faces.mjs';
 import {radius} from './lattice-sampling.mjs';
 const key3=t=>t.join(',');
+const layered=projected(t=>t.address,t=>t.site,(a,b)=>a===b);
 
 function reachable(chart,first,goal){
   const group=new Set([first]),observed=new Set();
@@ -32,8 +34,7 @@ function extend(state,chart,parent,axis,input,flags){
   if(site==null)return;
   const depth=from.depth+1;
   const address=input.space.step(from.address,axis);
-  if(state.some(t=>key3(t.address)===key3(address)))return;
-  if(state.some(t=>t.site===site&&(flags.unique||t.depth>=depth)))return;
+  if(refusal(state,{address,site,depth,exclusiveView:flags.unique},layered))return;
   const p=chart.list[from.site].p;
   const over=state.filter(t=>t.depth>from.depth);
   const cells=input.model.sides[axis].cells;
