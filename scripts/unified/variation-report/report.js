@@ -1,0 +1,204 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('dataset').textContent);
+const {bindings,questions,variants,structures,stats,rows,releases,nodes}=data;
+const unitIndex=new Map(nodes.map((t,i)=>[t.id,i]));
+const line=new Map(rows.map(t=>[t.from+t.to,t]));
+const byId=new Map(bindings.map((q,i)=>[q.id,i]));
+const axes=questions.map((t,i)=>variants[i].length?i:null).filter(v=>v!=null);
+const fmt=n=>n.toLocaleString('fr-FR');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const escapeHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const option=(v,label)=>new Option(label,String(v));
+const marker=(s,text)=>{s.setAttribute('aria-pressed',String(text))};
+const blocks=items=>'<div class="block">'+items.map(([k,t])=>'<div><h3>'+k+'</h3><p>'+escapeHtml(t)+'</p></div>').join('')+'</div>';
+const pill=(text,on)=>'<span class="'+(on?'signal':'counter')+'">'+text+'</span>';
+const box=(name,text)=>'<details><summary>'+name+'</summary>'+text+'</details>';
+const table=(header,lines,key='')=>'<div class="table"><table class="'+key+'"><thead><tr>'+header.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+lines.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const sides={M:'Modèle',P:'Principe'};
+const ident=(w,s)=>bindings[w].id+s;
+const origin=q=>q.origin.split('/').join(' · couple ');
+const title=t=>t.id+' · '+t.origin.split('/')[0]+' · '+t.title;
+const textOf=(t,s)=>s==='M'?t.m:t.p;
+const state={view:'read',w:15,s:'M',a:8,i:0,z:72,b:'M'};
+const address=()=>ident(state.w,state.s).replace(/([MP])$/,'.$1')+'.'+variants[state.a][state.i].id;
+const current=()=>bindings[state.w];
+const readLabel=(c,i)=>c[i?'hit':'miss'];
+const slot=(v,i)=>[v.a[i%2],v.b[i>>1]];
+const qr=r=>'<span class="mono">'+escapeHtml(r)+'</span>';
+function register(){
+  const list=$('subject'),lookup=plain($('lookup').value.trim());
+  const found=bindings.flatMap((q,i)=>plain([title(q),q.origin,q.m,q.p,q.c.carrier].join(' ')).includes(lookup)?[i]:[]);
+  list.replaceChildren(...found.map(i=>option(i,title(bindings[i]))));
+  $('found').textContent=found.length?fmt(found.length)+' situation'+(found.length>1?'s':'')+' · '+fmt(new Set(found.map(i=>bindings[i].origin.split('/')[0])).size)+' jeu'+(new Set(found.map(i=>bindings[i].origin.split('/')[0])).size>1?'x':''):'Aucune correspondance. Fiche précédente conservée.';
+  list.disabled=!found.length;
+  if(found.length&&!found.includes(state.w))state.w=found[0];
+  list.value=String(state.w);
+}
+function choices(){
+  const v=variants[state.a];
+  const select=$('variation');select.replaceChildren();
+  let g;
+  v.forEach((p,i)=>{
+    if(!g||g.label!==p.group){
+      g=document.createElement('optgroup');g.label=p.group;select.add(g);
+    }
+    g.append(option(i,p.id.slice(-3)+' · '+p.name));
+  });
+  select.value=String(state.i);
+  $('pos').textContent=fmt(state.i+1)+' sur '+fmt(v.length);
+  $('next').disabled=state.i===v.length-1;$('prev').disabled=state.i===0;
+}
+function renderCard(){
+  const {w,s,a,i}=state,row=current(),v=variants[a][i],c=row.c;
+  const spec=structures[v.bits],other=s==='M'?'P':'M';
+  const model=s==='M',consequence=output=>pill(output?'Issue 1':'Issue 2',output)+' '+escapeHtml(readLabel(c,output))+'.';
+  const first=spec.effects[0][0],second=spec.effects[1][0];
+  const text='<div class="barline"><span class="eyebrow">'+escapeHtml(origin(row))+' · '+sides[s]+' · '+questions[a][1]+'</span><span class="badge">'+address()+'</span></div>'+
+    '<h1>'+escapeHtml(v.name)+'</h1><p class="hint">'+escapeHtml(questions[a][2])+'</p>'+
+    '<section class="card"><div class="eyebrow">Point de départ · '+escapeHtml(row.title)+'</div><p>'+escapeHtml(textOf(row,s))+'</p>'+
+    '<div class="callout"><h3>'+(model?'Hypothèse à éprouver':'Expérience proposée')+'</h3><p class="primary">'+escapeHtml(model?v.model:v.principle)+'</p></div>'+
+    blocks([['Intervention',cap(c.action)+'.'],['Lecture décisive',cap(c.readout)+'.']])+
+    '<p class="hint">Témoin de référence · '+escapeHtml(c.constant)+'. Si un facteur modifie le témoin, il faut un autre contrôle.</p></section>'+
+    '<div class="barline"><h2>Quatre essais de la même idée</h2><span class="badge">Prévisions à tester</span></div>'+
+    table(['Essai','A · '+escapeHtml(v.group),'B · Condition associée','Ce que la règle prévoit'],[0,1,2,3].map(k=>['E'+(k+1),...slot(v,k).map(escapeHtml),consequence(spec.values[k])]),'trials')+
+    '<p style="margin-block:13px"><b>Ce qui départage les hypothèses.</b> Comparer E'+(first[0]+1)+' et E'+(first[1]+1)+' en ne changeant que A, puis E'+(second[0]+1)+' et E'+(second[1]+1)+' en ne changeant que B. Une observation contraire réfute la prévision. Une lecture manquante laisse le verdict ouvert.</p>'+
+    box(sides[other]+' associé à cette variation','<p>'+escapeHtml(textOf(row,other))+'</p><p>'+escapeHtml(model?v.principle:v.model)+'</p><div class="tools"><button id="alternate">Lire la fiche '+sides[other].toLowerCase()+'</button></div>')+
+    box('Essayer des réponses et examiner les hypothèses restantes',
+      '<p>Simulations locales, sans modifier le moteur. Le raisonnement part des 16 règles binaires possibles avant de lire les essais.</p>'+
+      '<div class="tools">'+[0,1,2,3].map(k=>'<label>E'+(k+1)+' <select id="measure'+k+'"><option value="?">Inconnu</option><option value="1">Issue 1</option><option value="0">Issue 2</option></select></label>').join('')+'</div>'+
+      '<div class="tools"><button id="fill">Reprendre les prévisions</button><button id="reset">Effacer les essais</button></div><p id="verdict" aria-live="polite"></p>')+
+    box('Origine et portée du contrôle','<p>Cette fiche applique une idée commune à '+escapeHtml(c.carrier)+'. Sa faisabilité dans cet univers reste à établir. Les programmes symboliques contrôlent séparément la distinction des réponses et le choix entre deux exemples historiques. Ils ne vérifient aucune partie de jeu pour cette variation.</p>'+
+      '<p>Méthode du couple · '+qr(row.contract.method)+' · Relation · '+qr(row.contract.formula)+'.</p>'+
+      '<p>Pour chaque essai omis à tour de rôle, deux règles restent compatibles. Une réponse contradictoire au même essai invalide l’hypothèse d’un résultat déterministe pour ce contexte.</p>'+
+      '<p>Fichiers de la filiation · '+[...new Set(row.source.flat())].map(k=>qr(k+'.mjs')).join(', ')+'</p>')+
+    '<div class="tools"><button id="viewLinks">Examiner les compositions de cette fiche →</button></div>';
+  $('content').innerHTML=text;
+  $('alternate').onclick=()=>go({s:other});
+  $('viewLinks').onclick=()=>go({view:'join'});
+  const fields=[0,1,2,3].map(k=>$('measure'+k));
+  function verdict(){
+    const values=fields.map(t=>t.value);
+    const conflict=values.flatMap((value,i)=>value!=='?'&&value!==v.bits[i]?['E'+(i+1)]:[]);
+    const possible=Array.from({length:16},(_,n)=>n.toString(2).padStart(4,'0')).filter(code=>values.every((x,j)=>x==='?'||x===code[j]));
+    $('verdict').textContent=(conflict.length?'Prévision contredite sur '+conflict.join(', ')+'. ':'Aucune contradiction enregistrée. ')+
+      possible.length+(possible.length>1?' règles possibles.':' règle possible pour ces quatre essais.');
+  }
+  fields.forEach(t=>t.onchange=verdict);
+  $('fill').onclick=()=>{fields.forEach((t,k)=>t.value=v.bits[k]);verdict()};
+  $('reset').onclick=()=>{fields.forEach(t=>t.value='?');verdict()};
+  verdict();
+}
+function pathBetween(from,to){
+  const queue=[[from,0,[]],[from,1,[]]],seen=new Set([from+0,from+1]);
+  for(const [node,slot,path] of queue)for(const r of rows)if(r.from===node){
+    for(const j of [0,1])if(r.mask&(1<<(2*slot+j))){
+      const route=path.concat({name:r.to,slot:j,at:slot});
+      if(r.to===to)return route;
+      if(!seen.has(r.to+j)){queue.push([r.to,j,route]);seen.add(r.to+j)}
+    }
+  }
+}
+function jumpTo(to){
+  const n=unitIndex.get(to);
+  go({z:n>>1,b:n%2?'P':'M'});
+}
+function renderJoin(){
+  const {w,s,z,b}=state,from=ident(w,s),to=ident(z,b),u=current(),v=bindings[z];
+  const x=nodes[unitIndex.get(from)],y=nodes[unitIndex.get(to)],item=line.get(from+to);
+  const matches=rows.filter(t=>t.from===from);
+  const route=item?null:pathBetween(from,to);
+  const reason=item?item.trials.some(t=>t.changed)?'La deuxième réponse change lors du contrôle symbolique.':'Le raccord est possible, mais aucun changement de la réponse suivante n’est démontré.':
+    x.to!==y.from?'Les rôles diffèrent. Il faut établir ce que la première sortie permet réellement de faire dans la seconde situation.':
+    x.output!==y.input?'Le rôle est commun mais les deux représentations diffèrent. Une conversion vérifiable manque.':
+      'Les valeurs proposées ne reproduisent aucune entrée non vide du destinataire.';
+  const show=(q,k)=>'<p><b>'+escapeHtml(origin(q))+' · '+sides[k]+'</b></p><p>'+escapeHtml(textOf(q,k))+'</p>';
+  $('content').innerHTML='<div class="barline"><span class="eyebrow">Composition orientée · '+s+' → '+b+'</span><span class="badge">'+(item?'Directe':route?'Avec intermédiaire':'Sans témoin')+'</span></div>'+
+    '<h1>'+escapeHtml(origin(u))+' → '+escapeHtml(origin(v))+'</h1>'+
+    '<section class="card">'+show(u,s)+'<div class="callout">Sortie · '+qr(x.to+' / '+x.output)+' → Entrée · '+qr(y.from+' / '+y.input)+'</div>'+show(v,b)+'</section>'+
+    '<p class="primary">'+reason+'</p>'+
+    (item?table(['Sortie fournie','Réponse suivante','Avec l’autre sortie','Bilan'],item.trials.map(q=>[qr(JSON.stringify(x.steps[q.i].write)),qr(JSON.stringify(q.original)),q.known?qr(JSON.stringify(q.alternative)):'Inconnue',q.changed===null?'Ouvert':q.changed?q.witnessed?'Deux valeurs connues':'Autre valeur hypothétique':'Identique'])):'')+
+    (route?'<p>Chaîne de valeurs possible par '+route.map(t=>qr(t.name)).join(' → ')+'.</p>':'')+
+    '<p class="hint">Le modèle projette une prémisse vers son effet. Dans ce contrôle, le principe retrouve une prémisse compatible avec un effet demandé. Un accord de valeurs ne suffit pas à prouver une relation de sens.</p>'+
+    '<section id="retained"></section><h2>Raccords directs depuis '+from+'</h2>'+
+    (matches.length?'<div class="links">'+matches.map(t=>'<button data-target="'+t.to+'">'+escapeHtml(bindings[unitIndex.get(t.to)>>1].origin)+' · '+t.to+(t.trials.some(r=>r.changed)?' · écart':'')+'</button>').join('')+'</div>':'<p>Aucune entrée compatible dans les deux exemples actuels.</p>')+
+    '<div class="tools"><button id="first">Lire la première fiche</button><button id="second">Lire la seconde</button></div>';
+  $('content').querySelectorAll('[data-target]').forEach(el=>el.onclick=()=>jumpTo(el.dataset.target));
+  $('first').onclick=()=>go({view:'read'});
+  $('second').onclick=()=>go({view:'read',w:z,s:b});
+}
+function renderTotals(){
+  const n=bindings.length,q=data.fields.length,m=Object.values(variants).flat().length;
+  const metrics=[['situations de référence',n],['idées de modèle réutilisables',m],['protocoles réutilisables',m],['applications proposées',2*n*m]];
+  const summary=stats.all;
+  $('content').innerHTML='<span class="eyebrow">État du travail · '+q+' questions sur '+questions.length+' dans ce relevé</span>'+
+    '<h1>Ce que mesure le rapport</h1>'+
+    '<p>Chaque couple donne deux fiches. Les 207 couples historiques sont issus de 60 jeux. Sept couples ont été ajoutés avec M0R0. Une même idée est appliquée à différentes situations et tient en quatre essais comparables.</p>'+
+    '<div class="metric">'+metrics.map(([label,v])=>'<div><span>'+fmt(v)+'</span>'+label+'</div>').join('')+'</div>'+
+    '<h2>Élargissement par question</h2><p>Une proposition est une piste conditionnelle. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
+    table(['Question','Idées de modèle','Protocoles','Applications','Essais prévus'],questions.map((t,i)=>{
+      const count=variants[i].length;
+      return [count?'<button data-q="'+i+'">'+t[1]+'</button>':t[1],count||'En attente',count||'En attente',fmt(2*n*count),fmt(8*n*count)];
+    }))+
+    '<h2>Compositions de base</h2><p>'+fmt(summary.pairings)+' paires orientées, dont '+fmt(summary.direct)+' directes, '+fmt(summary.indirect)+' avec intermédiaires et '+fmt(summary.unlinked)+' sans raccord numérique démontré. Les essais des variantes restent comptés séparément.</p>'+
+    table(['Sens','Examinées','Directes','Écart de réponse','Entre couples distincts'],Object.entries(summary.oriented).map(([k,t])=>[k.split('').join(' → '),fmt(t.tested),fmt(t.direct),fmt(t.materialChange),fmt(t.changeAcrossCards)]))+
+    '<h2>Panel masqué · 138 jeux et 931 niveaux</h2>'+
+    '<p>Résultats indépendants du générateur de propositions. Les pertes sont mesurées face à la référence historique de l’examinateur.</p>'+
+    table(['Vague','Jeux','Niveaux','Gestes','Pertes de niveaux','Admissions'],releases.map(t=>[qr(t.tag),t.finished,t.won,fmt(t.gestures),t.lostLevels,t.new]))+
+    '<p class="hint">M0R0 a été étudié ouvertement. Ces vagues ne donnent aucune nouvelle preuve de transfert à un jeu inconnu.</p>';
+  document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>go({view:'read',a:+btn.dataset.q,i:0}));
+}
+function go(props={}){
+  Object.assign(state,props);
+  if('w' in props){$('lookup').value='';register()}
+  $('problem').textContent='';
+  for(const v of ['read','join','totals'])marker($(v),v===state.view);
+  marker($('model'),state.s==='M');marker($('principle'),state.s==='P');
+  marker($('toM'),state.b==='M');marker($('toP'),state.b==='P');
+  $('filters').hidden=state.view==='totals';
+  $('filters').parentElement.classList.toggle('wide',state.view==='totals');
+  $('ideafilters').hidden=state.view!=='read';$('edgefilters').hidden=state.view!=='join';
+  $('subject').value=String(state.w);$('destination').value=String(state.z);
+  $('axis').value=String(state.a);$('address').value=address();
+  if(state.view==='read'){choices();renderCard()}
+  else if(state.view==='join')renderJoin();
+  else renderTotals();
+  const link=state.view==='join'?ident(state.w,state.s)+'-'+ident(state.z,state.b):state.view==='totals'?'bilan':address();
+  try{history.replaceState(null,'','#'+link)}catch{}
+  if('view' in props)window.scrollTo(0,0);
+}
+function jump(entry){
+  const id=entry.trim().toUpperCase();
+  if(id==='BILAN'){go({view:'totals'});return}
+  const pair=id.split('-');
+  if(pair.length===2&&pair.every(part=>unitIndex.has(part))){
+    const [a,b]=pair.map(id=>unitIndex.get(id));go({w:a>>1,s:nodes[a].kind,z:b>>1,b:nodes[b].kind,view:'join'});return;
+  }
+  const m=/^(W\d{3})\.?([MP])(?:\.(Q\d{2}\.\d{3})(?:\.E[1-4])?)?$/.exec(id);
+  if(m&&byId.has(m[1])){
+    const a=m[3]?+m[3].slice(1,3)-1:state.a,i=m[3]?+m[3].slice(-3)-1:state.i;
+    if(variants[a]?.[i]){go({view:'read',a,i,w:byId.get(m[1]),s:m[2]});return}
+  }
+  $('problem').textContent='Fiche indisponible dans ce relevé.';
+}
+$('footer').textContent='HID × GSA · '+data.fields.length+' / '+questions.length+' questions rédigées · Révision du rapport '+data.version;
+$('axis').replaceChildren(...questions.map((t,i)=>{
+  const entry=option(i,(i+1)+' · '+t[1]+(variants[i].length?'':' · à rédiger'));
+  entry.disabled=!variants[i].length;return entry;
+}));
+$('destination').replaceChildren(...bindings.map((q,i)=>option(i,title(q))));
+$('lookup').oninput=()=>{register();go()};
+$('subject').onchange=()=>{state.w=+$('subject').value;go()};
+$('axis').onchange=()=>go({a:+$('axis').value,i:0});
+$('variation').onchange=()=>go({i:+$('variation').value});
+$('model').onclick=()=>go({s:'M'});$('principle').onclick=()=>go({s:'P'});
+$('toM').onclick=()=>go({b:'M'});$('toP').onclick=()=>go({b:'P'});
+$('next').onclick=()=>go({i:state.i+1});$('prev').onclick=()=>go({i:state.i-1});
+$('swap').onclick=()=>go({w:state.z,z:state.w,s:state.b,b:state.s});
+$('destination').onchange=()=>go({z:+$('destination').value});
+for(const view of ['read','join','totals'])$(view).onclick=()=>go({view});
+$('jump').onsubmit=e=>{e.preventDefault();jump($('address').value)};
+$('print').onclick=()=>window.print();
+register();
+const initialHash=location.hash.slice(1);go();if(initialHash)jump(initialHash);

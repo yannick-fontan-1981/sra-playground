@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>HID × GSA · Cahier des variations</title>
+<style>/*sheet*/</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar"><div class="brand"><svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M10 10H30V30H10ZM10 10L30 30" stroke="currentColor" stroke-width="2"/><circle fill="currentColor" cx="10" cy="10" r="6"/><circle fill="currentColor" cx="30" cy="30" r="6"/><circle fill="currentColor" cx="30" cy="10" r="4"/><circle fill="currentColor" cx="10" cy="30" r="4"/></svg>HID × GSA <span>Cahier des variations</span></div>
+    <nav aria-label="Vues du rapport"><button id="read">Fiches et essais</button><button id="join">Compositions</button><button id="totals">Bilan</button></nav>
+  </div>
+</header>
+<div class="wrap page">
+  <aside id="filters" aria-label="Choix de la fiche">
+    <label for="lookup">Jeu ou situation</label>
+    <input id="lookup" type="search" placeholder="CAVA, W016, ouverture…" autocomplete="off">
+    <select id="subject" aria-label="Situation"></select>
+    <div id="found" class="hint" aria-live="polite"></div>
+    <div class="toggle"><button id="model">Modèle</button><button id="principle">Principe</button></div>
+    <section id="ideafilters">
+      <label for="axis">Question systématique</label>
+      <select id="axis"></select>
+      <label for="variation">Idée de variation</label>
+      <select id="variation"></select>
+      <div class="stepper"><button id="prev" aria-label="Idée précédente">←</button><span id="pos"></span><button id="next" aria-label="Idée suivante">→</button></div>
+    </section>
+    <section id="edgefilters" hidden>
+      <label for="destination">Deuxième fiche</label><select id="destination"></select>
+      <div class="toggle"><button id="toM">Modèle</button><button id="toP">Principe</button></div>
+      <button id="swap">Inverser la direction</button>
+      <div id="selection"></div>
+    </section>
+    <label for="address">Aller à un identifiant</label>
+    <form id="jump"><input id="address" placeholder="W016.M.Q09.001" autocomplete="off" spellcheck="false"><button>Lire</button></form>
+    <div id="problem" role="alert"></div>
+    <button id="print">Imprimer la vue</button>
+  </aside>
+  <main>
+    <div id="content"></div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script id="dataset" type="application/json">/*records*/</script>
+<script>/*logic*/</script>
+</body></html>
