@@ -25,7 +25,9 @@ import {launches} from './teaching-launches.mjs';
 import {collections} from './teaching-collective.mjs';
 import {recipes} from './teaching-supplies.mjs';
 import {performers} from './teaching-reassignments.mjs';
+import {inscriptions} from './teaching-inscriptions.mjs';
 const instruments={
+  inscriptions,
   performers,
   recipes,
   collections,

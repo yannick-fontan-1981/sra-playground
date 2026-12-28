@@ -21,6 +21,7 @@ import {activeInputs} from './success-inputs.mjs';
 import {jointEvidence,interventionEvidence} from './success-exchanges.mjs';
 import {supplies} from './success-supplies.mjs';
 import {substitutionEvidence} from './success-reassignments.mjs';
+import {drawingEvidence} from './success-inscriptions.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -317,6 +318,22 @@ export function revisions(){
   assert(p.measures.every((v,i)=>v.won===6&&(!(i%2)||v.cheaper&&v.continued&&v.gestures<p.measures[i-1].gestures)));
   record('RSWP',5,'principle',['reassignments','setting-study','setting-pairs'],
     'À chaque tour prévu, le moteur compare les exécutants sur le lot seul puis avec renommage de toute la suite. Le stock et la population par lieu doivent rester équivalents à chaque date. Les prix initiaux viennent des réglages visibles. Les clics inchangés peuvent commander des services locaux différents.',p);
+  }
+  {
+  const p=drawingEvidence();
+  const active=p.summaries.filter(v=>!v.off);
+  const trials=active.filter(v=>v.kind==='U212n');
+  assert.equal(p.full,216);assert.equal(p.missing,60);
+  assert(active.length===6&&active.every(v=>v.contrast===15&&v.won===6));
+  record('SC25',1,'principle',['input-orders','plan-tests','reassignments','writing'],
+    'Le pilote déplace les occurrences au sein d’une recette déjà reçue et suit la révision. Le contrôle physique indépendant permute toutes les occurrences de chacune des 18 saisies et retire séparément chaque position. La portée est locale.',{...p,summaries:active.slice(0,3)});
+  assert(trials.every(t=>t.generated&&t.gains.some(([count])=>count===1)&&t.forecasts));
+  assert(p.pairs.filter(([,a,b,x,y])=>a<b&&!x&&y).length===3);
+  const witness={source:p.source,proof:p.proof,trials,comparisons:p.pairs};
+  record('SC25',3,'model',['budget-observer','allowance','supplies','diagram-effects'],
+    'Une source révélée près du lieu d’une intervention reste distincte de l’ouverture. Une variation de la jauge consécutive à son inclusion dans la nouvelle empreinte qualifie son usage. Les gains sans contact identifiable restent sans auteur.',witness);
+  record('SC25',3,'principle',['budget-observer','diagram-plan','route-finance','search'],
+    'La projection porte sur chaque préfixe, avec capacité, frais avant contact et épuisement des sources. Les routes qui atteignent la même pose avec des avoirs différents sont comparables. Les hausses plafonnées ne donnent qu’un minimum, les budgets projetés restent des estimations.',witness);
   }
   return updates;
 }
