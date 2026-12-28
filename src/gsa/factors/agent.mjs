@@ -135,7 +135,7 @@ export function configuration(policy){
     sight:{forget:cut.includes('sightmemory'),noRank:cut.includes('exposureplan'),
       noReveal:cut.includes('disambiguation'),positiveOnly:cut.includes('blankevidence')},
     field:checkpoint.field&&!cut.includes('field'),
-    cellField:{noSettle:cut.includes('settle'),noRetain:cut.includes('retention'),
+    cellField:{intervals:checkpoint.intervals&&!cut.includes('intervalproof'),noSettle:cut.includes('settle'),noRetain:cut.includes('retention'),
       noWrap:cut.includes('seamspace'),noClock:cut.includes('driftclock'),
       noTransmission:cut.includes('crossing'),noRelease:cut.includes('releaseforce'),noRecall:cut.includes('fieldrecall')},
     indication:checkpoint.indication&&!cut.includes('indication'),noDiagnosis:cut.includes('diagnosis'),
