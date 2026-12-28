@@ -5,6 +5,7 @@ import {meters,figuresOn} from './glyphs.mjs';
 import {GlyphResponses} from './glyph-responses.mjs';
 import {ResponsiveLetters} from './glyph-commands.mjs';
 import {phrases,advance,completed,assignments,finish} from './prefixes.mjs';
+import {explainPlan} from './sequence-conditions.mjs';
 import {compare,predict,checkProgress,inverse} from './joint-tasks.mjs';
 import {alternatives} from './counterparts.mjs';
 import {externalScale} from './quantity.mjs';
@@ -209,6 +210,10 @@ export class Symbols{
     const expected=effect?.next??intended;
     const proof={law:'sharedPrefix',...remap&&{remap},start:at,to:expected,places:words.map(w=>w.length),
       joint:path.map(k=>alphabet.indexOf(k)),choices,binding:bindings.get(letter)?.ref,
+      ...this.options.componentTests&&{ordering:explainPlan(path,{
+        initial:at,advance:(a,x)=>advance(words,a,x,interrupt),
+        accept:a=>a.every((v,i)=>v===words[i].length),terminal:a=>a.every((v,i)=>v===words[i].length)
+      })},
       ...bindings.get(letter)?.basis&&{activation:bindings.get(letter)},
       interference:this.interference,alternative:!same(rival,intended)?rival:undefined,
       ...joint&&{competition:joint.report,effect}};

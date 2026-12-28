@@ -193,6 +193,7 @@ export function configuration(policy){
     noMapping:cut.includes('mapping'),noFactor:cut.includes('factor'),noCarrySymbols:cut.includes('operators'),
     comparisons:checkpoint.comparisons&&!cut.includes('pairedcauses'),
     programTests:checkpoint.programTests&&!cut.includes('programproof'),
+    componentTests:checkpoint.componentTests&&!cut.includes('componentproof'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
