@@ -9002,3 +9002,26 @@ Le [banc indépendant](../../scripts/unified/transfer-networks.mjs) étudie 2 04
 | Autorisées | 327 | 538 |
 
 Le contraste sur le nombre de scénarios avec une solution valide vaut 538 − 327 − 173 + 137 = +175. Les 175 interactions positives et aucune négative concernent cette distribution artificielle et ces deux retraits. Les scores ne sont pas des victoires supplémentaires au panel ARC. Les [tests](../../tests/unified/relays.test.mjs) contrôlent aussi la conservation de possibilités plus sûres, l’arrêt sur ambiguïté et un cas où réinitialiser donne un trajet plus court qu’annuler ou continuer. Lancer `node scripts/unified/transfer-networks.mjs --check` pour reconstruire l’ensemble.
+
+Les [exécutions natives sur 60 jeux](evidence/U211n-60.json) de `51211060f` et les rejeux confirment 400 niveaux et 10 817 gestes. Les ouvertures et actions restent identiques à U211m. Les journaux diffèrent pour les neuf jeux où le calcul supplémentaire s’exécute. Il examine 23 356 états lors de 58 consultations, s’arrête 21 fois à sa limite, restitue 43 options et ne remplace aucune remise existante. Il consomme des ressources sans gain de jeu mesuré. Temps processeur cumulé du pilote complet de 1 425,047 s. Conserver la possibilité de retirer cet examen.
+
+### U211o · Transmettre les dimensions d’une question
+
+La [relation conditionnelle](../../src/gsa/factors/conditional-effects.mjs) cherche séparément, pour chaque conséquence, les plus petits ensembles de propriétés qui expliquent les observations répétées. Elle conserve les témoins qui réfutent les versions plus simples. En cas de modèles minimaux concurrents, de terme manquant, d’exploration interrompue ou de prédictions incompatibles, l’abstention est possible. Une description compacte reste une hypothèse.
+
+Le [banc](../../scripts/unified/transfer-induction.mjs) donne au modèle 96 interventions isolées entre deux points par système de signes. L’ordre des propriétés et le sens de chaque signe sont permutés dans 24 systèmes. Le planificateur reçoit les relations visibles, le rôle mentionné, les contraintes et la destination. Le simulateur garde les règles de passage, d’effet, d’attribution, de coût et de risque. Les sept plans sont arrêtés avant le calcul indépendant des résultats. Les [preuves](evidence/U211o-induction.json.gz) sont recalculées par `node scripts/unified/transfer-induction.mjs --check`.
+
+Sur 3 072 réseaux de quatre à sept points, 831 sont réalisables. La mémorisation des situations entières en traite 14. Les relations limitées à une seule variable ne suffisent jamais à prévoir toutes les conditions. L’induction factorisée atteint les 953 destinataires possibles à coût pondéré optimal. 939 chemins emploient une combinaison jamais montrée. Face à des symboles entièrement nouveaux le système s’abstient. Si des symboles familiers changent de sens sans avertissement, la réutilisation immédiate n’obtient que quatre réseaux et produit 284 chemins invalides. Un nouvel apprentissage local de 96 interventions rétablit les 831.
+
+Une autre expérience mesure la valeur de la structure transférée. Sur 1 152 réseaux différents, le système de signes peut rester stable, changer sur un seul attribut ou changer intégralement. Les méthodes reçoivent le même préfixe local d’interventions. Le transfert conditionné vérifie les conclusions et révise séparément les effets contredits. Le transfert de structure conserve seulement les variables explicatives et exige deux mesures locales par valeur projetée, sans recopier les réponses anciennes.
+
+| Mesures locales | Apprentissage seul | Transfert conditionné | Structure seule | Chemins invalides avec la structure |
+|---:|---:|---:|---:|---:|
+| 4 | 0 | 6 | 1 | 0 |
+| 8 | 0 | 26 | 10 | 0 |
+| 16 | 0 | 104 | 70 | 0 |
+| 32 | 147 | 238 | 254 | 0 |
+| 64 | 313 | 313 | 314 | 0 |
+| 96 | 313 | 313 | 314 | 0 |
+
+Le plafond est de 314. Au budget 32, le transfert de structure gagne 109 cas et perd deux cas par rapport à l’apprentissage seul. Le transfert conditionné gagne 91 cas sans perte à ce budget mais produit deux trajets invalides à quatre mesures et un à huit. Dans ces expériences, les signes et leurs dépendances sont déjà segmentés en attributs observables. Les tables peuvent changer, la structure des dépendances reste stable. Les [contrôles](../../tests/unified/conditional-effects.test.mjs) incluent un changement de variable explicative qui doit suspendre la réutilisation. Ce module est évalué avec le planificateur commun en laboratoire. Sa contribution aux victoires ARC reste à établir.

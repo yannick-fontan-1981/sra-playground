@@ -6,7 +6,7 @@ import {relays} from '../../src/gsa/factors/relays.mjs';
 import {recoverable} from '../../src/gsa/factors/revisable-study.mjs';
 import {read,save,evidence,digest,sum} from './harness.mjs';
 
-function stream(seed){
+export function stream(seed){
   let x=seed;
   return n=>{
     x=(x+0x6d2b79f5)>>>0;
@@ -62,7 +62,7 @@ function policy(task,mode,opening,spent){
   assert.equal(plan.cut,false);
   return plan;
 }
-function ledger(task,source,j){
+export function ledger(task,source,j){
   const a=task.arcs[j];
   if(a.from!==source.site)return;
   if(a.need!==-1&&a.need!==source.access)return;
@@ -74,7 +74,7 @@ function qualifies(task,s){
   return s&&s.site===task.goal&&task.recipients.includes(s.owner)&&
     (task.required===-1||s.access===task.required);
 }
-function judge(task,root,plans){
+export function judge(task,root,plans){
   const exact=new Map();
   const value=s=>s.cost+task.weight*s.risk;
   function walk(s){
