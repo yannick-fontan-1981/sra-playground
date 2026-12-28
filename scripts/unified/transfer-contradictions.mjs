@@ -9,15 +9,15 @@ import {recover} from '../../src/gsa/factors/inquiry.mjs';
 import {encoded,sameSequence} from '../../src/gsa/factors/collections.mjs';
 import {read,save,evidence as archive,digest} from './harness.mjs';
 
-export function solve(task,execute,rule,{guard=true,restore=false,deadlines=false,trace}={}){
+export function solve(task,execute,rule,{guard=true,restore=false,deadlines=false,trace,warrantTests=false}={}){
   const {spec,state,budget}=task;
   const book=evidence(),log=[],memory=new Map();
-  const prior=rule?[rule]:undefined;
+  const prior=Array.isArray(rule)?rule:rule?[rule]:undefined;
   const result={served:false,cost:0,revisions:0,suspicions:0,blocked:0,undo:0,reset:0,unknown:false};
   const propose=(q,remaining=budget-result.cost)=>{
     const horizon=deadlines?remaining:undefined;
     const key=encoded([q,book.forms.get('assignment'),horizon]);
-    if(!memory.has(key))memory.set(key,contingent(spec,q,book,{relayTrials:true,noGuard:!guard,horizon},prior));
+    if(!memory.has(key))memory.set(key,contingent(spec,q,book,{relayTrials:true,noGuard:!guard,horizon,warrantTests},prior));
     return memory.get(key);
   };
   let current=state;
@@ -60,7 +60,7 @@ export function solve(task,execute,rule,{guard=true,restore=false,deadlines=fals
     }
   }
   result.served=success(spec.needs,current.values);
-  result.refuted=!!prior&&!!book.forms.has('assignment')&&!book.forms.get('assignment').includes(rule);
+  result.refuted=!!prior&&!!book.forms.has('assignment')&&!prior.some(t=>book.forms.get('assignment').includes(t));
   result.isolated=book.forms.get('assignment')?.length===1;
   return result;
 }

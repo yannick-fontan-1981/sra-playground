@@ -20,7 +20,7 @@ export function accumulate(earlier,observed){
 // Test the next transaction, including any preparatory input, up to
 // the first observable effect. An option that destroys a still-open
 // solution requires a reason to reject all safer options.
-export function exposure(alternatives,propose,judge,remaining=Infinity){
+export function exposure(alternatives,propose,judge,remaining=Infinity,worth=()=>true){
   const tried=[];
   let urgent,protectedRoute;
   for(const hypothesis of alternatives){
@@ -28,7 +28,11 @@ export function exposure(alternatives,propose,judge,remaining=Infinity){
     if(!plan){tried.push({hypothesis,absent:true});continue}
     const risk=judge(plan);
     tried.push({hypothesis,length:plan.path.length,risk});
-    if(!risk&&plan.path.length<=remaining)return {plan,tried};
+    if(!risk&&plan.path.length<=remaining){
+      if(urgent&&plan.path.length>urgent.path.length&&!worth(urgent,plan))
+        return {plan:urgent,tried,declined:plan.path.length-urgent.path.length};
+      return {plan,tried};
+    }
     if(risk&&plan.path.length<=remaining)urgent??=plan;
     if(!risk)protectedRoute??=plan;
   }

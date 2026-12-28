@@ -19,7 +19,8 @@ export const series={
   U211v:['factoredinquiries','inquiryproof',['GRIL','DICO']],
   U211w:['factoredrestorations','returnproof',['GRIL']],
   U211x:['factoredconduits','conduitproof',['HOLE']],
-  U211y:['factoredportability','scopepriors',['HOLE']]
+  U211y:['factoredportability','scopepriors',['HOLE']],
+  U211ya:['factoredprecautions','warrantproof',['HOLE']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

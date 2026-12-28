@@ -7,8 +7,8 @@ import {analogy,exposure} from './portability.mjs';
 // that was already impossible. Keep that causal law as an explanation.
 export function contingent(spec,state,history,options,earlier){
   if(!spec.needs.length||spec.needs.length!==state.values.length)return;
-  const available=history.forms.get('assignment')??
-    Object.keys(influences(spec.neighbors,state.values,spec.needs,0).predictions);
+  const initial=Object.keys(influences(spec.neighbors,state.values,spec.needs,0).predictions);
+  const available=history.forms.get('assignment')??initial;
   if(!available.length)return;
   const inferred=analogy(available,earlier);
   const {suggested,confirmed}=inferred;
@@ -29,7 +29,17 @@ export function contingent(spec,state,history,options,earlier){
   // never enter the learner's observation log.
   const generate=law=>assign(spec,state,law==='any'?history:{
     forms:new Map([['assignment',[law]]])},options);
-  const {plan,tried,urgent}=exposure(groups,generate,judge,options.horizon);
+  // When neither the donor nor a local observation has distinguished
+  // any law, a premium must purchase a discriminating measurement.
+  // Changing a selector merely prepares the trial.
+  function worth(_candidate,safer){
+    if(!options.warrantTests||available.length<initial.length||
+        inferred.common.length>0&&inferred.common.length<available.length)return true;
+    const {variable}=safer.path.find(t=>t.variable!=null);
+    const masks=influences(spec.neighbors,state.values,spec.needs,variable).predictions;
+    return new Set(available.map(k=>masks[k].join())).size>1;
+  }
+  const {plan,tried,urgent,declined}=exposure(groups,generate,judge,options.horizon,worth);
   if(!plan)return;
-  return {...plan,transfer:{...inferred,tried,...urgent&&{urgent}},forms:available};
+  return {...plan,transfer:{...inferred,tried,...urgent&&{urgent},...declined&&{declined}},forms:available};
 }

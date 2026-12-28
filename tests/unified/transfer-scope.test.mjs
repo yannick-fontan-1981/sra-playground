@@ -97,3 +97,14 @@ test('a paid retraction keeps the footprint that refuted the previous route',()=
     assert(trace.slice(0,k).some(t=>t.counter));
   }
 });
+
+test('paying for prevention requires either evidence or a discriminating trial',()=>{
+  const {spec,state}=exchange;
+  const q=contingent(spec,state,evidence(),{relayTrials:true,warrantTests:true});
+  assert.equal(q.transfer.declined,3);
+  assert.equal(q.path[0].variable,0);
+  const learned=contingent(spec,state,evidence(),{relayTrials:true,warrantTests:true},['flood']);
+  assert.equal(learned.path[0].select,3);
+  const contrary=contingent(spec,state,evidence(),{relayTrials:true,warrantTests:true},['direct']);
+  assert.equal(contrary.path[0].select,3);
+});
