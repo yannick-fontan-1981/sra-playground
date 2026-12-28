@@ -16,12 +16,22 @@ import {aperture} from '../../src/gsa/factors/aperture.mjs';
 
 const cohort=['LS19','LS20'];
 const same=(a,b)=>digest(a)===digest(b);
-function pose(m,b){
+export async function displayPrefix(b,row,index){
+  let state=await b.prefix(0),m=readDisplay(state.frame)?.m;
+  for(let i=0;i<index;i++){
+    state=await b.advance(i);
+    b.costs.repeated++;
+    if(row.steps[i+1]?.level!==row.steps[i].level)m=readDisplay(state.frame,m)?.m;
+  }
+  assert(m);
+  return {state,m};
+}
+export function pose(m,b){
   const a=b&&seeBoard(m,b.frame);
   if(a?.pos==null)return;
   return m.point(a.pos).map(x=>x+Math.floor((m.n-1)/2));
 }
-function observation(b,r){
+export function observation(b,r){
   const s=scan(b.frame),target=readings(s).filter(x=>same(x.p,r.target)&&aperture(s,x));
   return [...new Set(target.map(form))];
 }

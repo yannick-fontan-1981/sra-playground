@@ -38,6 +38,8 @@ import {detourEvidence} from './success-detours.mjs';
 import {auditDetours} from './transfer-detours.mjs';
 import {reentryEvidence} from './success-reentries.mjs';
 import {auditReentries} from './transfer-reentries.mjs';
+import {resumptionEvidence} from './success-resumption.mjs';
+import {scopeResumption} from './transfer-resumption.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -430,6 +432,14 @@ export function revisions(){
     assert(r.uses.filter(t=>t.initial).length===3&&a.ambiguous>0&&a.identified>0);
     record('LS19',4,'principle',['contact-phases','references-history','accord','opportunity'],
       'Le moteur teste sortie, rentrée, sortie et réapparition de la même marque. Un changement sur la rentrée seul laisse en concurrence les causes qu’il faudrait maintenir ou traverser pour les départager. L’état initial ne certifie aucun geste antérieur.',{...r,transfer:a});
+  }
+  {
+  const p=resumptionEvidence(),a=scopeResumption();
+    const q=p.report.find(t=>t.code==='LS20');
+    assert(q.direct<q.tests&&q.direct+q.linked===q.tests&&q.shared===1);
+    assert(p.comparison.every(t=>t.finished)&&a.rebound&&a.versions);
+    record('LS20',8,'principle',['deferred','visible-windows','references-history','accord','carrier'],
+      'Le coût du retour entre dans le choix. Le moteur conserve l’exigence et son origine au-delà d’un détour interrompu et reprend l’opération après révision. Deux prévisions initiales réfutées correspondent à une même reprise vérifiée par intervention.',{...p,transfer:a});
   }
   return updates;
 }
