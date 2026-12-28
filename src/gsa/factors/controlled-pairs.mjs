@@ -106,3 +106,34 @@ export function compareChannels(origin,{options,identify,step,read,coordinates,
   }
   return effects;
 }
+
+// Summarize one actually observed diamond. A word may be shorter
+// after deleting a repetition. An unperformed move is not a negative.
+// Equality applies only to the given observation key and shared suffix.
+export function compareWords(reference,challenge,agree=Object.is){
+  const length=Math.min(reference.length,challenge.length);
+  let first=null,returned=null,after=null,matched=0;
+  for(let i=0;i<length;i++){
+    const a=reference[i],b=challenge[i];
+    if(a==null||b==null)break;
+    const equal=agree(a,b);
+    if(equal==null)break;
+    if(i===0)first=equal;
+    else if(first&&!equal&&after===null)after=i;
+    else if(!first&&equal&&returned===null)returned=i;
+    matched++;
+  }
+  return {first,matched,after,returned};
+}
+export function orderEffects(base,a,b,ab,ba){
+  const same=(x,y)=>x==null||y==null?null:Object.is(x,y);
+  const changed=(x,y)=>x==null||y==null?null:!same(x,y);
+  const gain=(x,u,v)=>x&&u!=null&&v!=null?!same(u,v):x===false?false:null;
+  return {
+    a:changed(base,a),b:changed(base,b),
+    bGivenA:changed(a,ab),aGivenB:changed(b,ba),
+    enables:gain(same(base,b),a,ab),unlocks:gain(same(base,a),b,ba),
+    onlyJoint:base!=null&&a!=null&&b!=null&&ab!=null?same(base,a)&&same(base,b)&&changed(base,ab):null,
+    commute:same(ab,ba),cancel:same(ab,base),skipFirst:same(ab,b),skipLast:same(ab,a)
+  };
+}
