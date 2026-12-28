@@ -5,6 +5,7 @@ import {key,at,vector} from './scene.mjs';
 import {indexLattice} from './lattice.mjs';
 import {wireLattices} from './lattice-wires.mjs';
 import {phases} from './lattice-phases.mjs';
+import {follow,closed} from './directed-access.mjs';
 
 const inverse=v=>v.map(x=>-x||0);
 export function chart(points,basis){
@@ -20,7 +21,7 @@ export function chart(points,basis){
   function ray(site,d){
     const list=[];
     if((!d[0]&&!d[1])||!m.has(site))return list;
-    for(let p=at(site,d);m.has(p);p=at(p,d))list.push(p);
+    follow(site,d,m.sites.size,(p,v)=>at(p,v),p=>m.has(p)?undefined:closed,p=>list.push(p));
     return list;
   }
   return {...m,base:origin,axes,neighbours,difference,ray};

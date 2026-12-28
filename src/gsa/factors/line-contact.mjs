@@ -2,6 +2,7 @@
 // perception paths supply finite public sites, identities and accessible
 // destinations. Planning never reads the image or the host engine.
 import { plan } from '../skill-planning.mjs';
+import {follow,contact,closed} from './directed-access.mjs';
 import { matchesPopulation } from './framed-counts.mjs';
 const key = JSON.stringify;
 export const sign = (bodies) =>
@@ -15,21 +16,18 @@ export function* crossings(s,h,bodies,origin) {
   const v=bodies.get(origin);
   if(!v)return;
   const here=JSON.parse(origin), extended=!h.shortOnly&&v[1]!==h.rank;
+  const next=(_,d,cost)=>shift(here,d,cost);
+  const read=p=>!s.cells.has(p)?closed:bodies.has(p)?contact:undefined;
+  const options=[];
+  function record(click,victim){
+    const end=h.paired.get(click)??click;
+    if(end!==origin&&end!==victim&&bodies.has(end))return;
+    options.push({origin,click,victim,end,extended});
+  }
   for(const d of h.dirs){
-    let victim;
-    for(let a=1;extended||a<=2;a++){
-      const click=shift(here,d,a);
-      if(!s.cells.has(click))break;
-      if(bodies.has(click)){
-        if(victim)break;
-        victim=click;
-        continue;
-      }
-      if(!victim)continue;
-      const end=h.paired.get(click)??click;
-      if(end!==origin&&end!==victim&&bodies.has(end))continue;
-      yield {origin,click,victim,end,extended};
-    }
+    follow(origin,d,extended?s.cells.size:2,next,read,record,1);
+    yield* options;
+    options.length=0;
   }
 }
 export function contactGoal(h,bodies){

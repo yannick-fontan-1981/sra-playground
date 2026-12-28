@@ -3,6 +3,7 @@
 // occupancy tests. No input from the environment other than the image
 // and its public command vocabulary is used here.
 import {applies} from './cohorts.mjs';
+import {follow,contact,closed as stop} from './directed-access.mjs';
 
 const groups=['agents','crates','mirrors','threats'];
 const reverse=[0,2,1,4,3];
@@ -163,16 +164,15 @@ function turn(g,s,t,d){
   return g.axis.findIndex(([u,v])=>u===incline*y&&v===incline*x);
 }
 export function ray(g,s,p,d,limit=Infinity){
-  for(let r=1;r<=Math.min(limit,g.count);r++){
-    p=g.step[d][p];
-    if(p<0||g.wall[p])return;
-    if(s.agents.includes(p))return p===s.agents[s.turn]?undefined:p;
-    if(s.crates.includes(p)||s.threats.includes(p))return p;
-    const reflection=turn(g,s,p,d);
-    if(reflection===-1)return;
-    if(reflection)d=reflection;
-    else if(!g.barrier[p]?.submerged&&blocked(g,s,p))return;
-  }
+  return follow(p,d,Math.min(limit,g.count),(i,k)=>g.step[k][i],(site,dir)=>{
+    if(site<0||g.wall[site])return stop;
+    if(s.agents.includes(site))return site===s.agents[s.turn]?stop:contact;
+    if(s.crates.includes(site)||s.threats.includes(site))return contact;
+    const reflection=turn(g,s,site,dir);
+    if(reflection===-1)return stop;
+    if(reflection)return reflection;
+    if(!g.barrier[site]?.submerged&&blocked(g,s,site))return stop;
+  });
 }
 
 function shift(g,s,d,op){

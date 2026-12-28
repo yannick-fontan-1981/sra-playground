@@ -2,6 +2,7 @@
 // responses and the number of roles come from the examples. Empty
 // sites may become accessible only after another site is occupied.
 import {orbit} from './constellations.mjs';
+import {follow} from './directed-access.mjs';
 
 function extend(form){
   const [p,q]=form,dx=q[0]-p[0],dy=q[1]-p[1];
@@ -30,12 +31,11 @@ export function opportunities(grid,gravity){
     return grid.index([x+gravity[0],y+gravity[1]])==null;
   });
   return start.map(({i})=>{
-    const path=[];
-    while(i!=null){
-      path.push(i);
-      const [x,y]=grid.p(i);
-      i=grid.index([x-gravity[0],y-gravity[1]]);
-    }
+    const path=[i];
+    follow(i,gravity,grid.items.length,(site,[dx,dy])=>{
+      const [x,y]=grid.p(site);
+      return grid.index([x-dx,y-dy]);
+    },null,site=>path.push(site));
     return path;
   });
 }
