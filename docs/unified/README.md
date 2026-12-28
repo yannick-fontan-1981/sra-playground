@@ -11081,3 +11081,9 @@ Le cahier couvre désormais six questions, soit 600 hypothèses réutilisables e
 ### U272e · Inversion et décomposition
 
 Les huit questions rédigées donnent 342 400 applications et 1 369 600 conditions à instruire. L’inversion distingue la recherche d’un antécédent, la compensation, l’annulation et la reprise informée. Pour un redémarrage, vérifier de nouveau le repère et la conservation des indices avant de transférer la conclusion. La décomposition distingue les composants d’un geste, d’un objet, d’un signe, d’un trajet ou d’un récit. Une coupure est contestable si le contrôle manque à la jonction, si une ressource est comptée deux fois ou si une réaction s’intercale. La lecture des constituants d’un signe reste distincte de la topologie d’un réseau. Rejouer avec `node scripts/unified/variation-book.mjs --check U272e`.
+
+### U272f · Conditionnalité et variabilité
+
+Dix questions, 1 000 idées de modèle et 1 000 protocoles donnent 428 000 applications. Une condition peut être locale, dispensée, vérifiée ponctuellement ou requise seulement lors d’une transition. Comparer l’absence initiale à la disparition après une présence établie. Faire varier les valeurs supposées fixes du coût, de la portée, du rôle et du rythme et contrôler une nouvelle répétition avant de créer une exception.
+
+Vérification par `node scripts/unified/variation-book.mjs --check U272f`. Le champ de recherche du rapport et les liens locaux acceptent désormais la paire exacte sous la forme `W016.M.Q06.020~W073.P.Q06.064`. En cas de remplacement lors d’une nouvelle sélection, le rapport signale l’absence de la paire. L’adresse ne doit pas rediriger vers un rapprochement différent qui aurait hérité du rang numérique.

@@ -8,6 +8,24 @@ const atBlock=(block,serial)=>{
   return {left:atIndex(Math.floor(n/1400)),right:atIndex(n%1400)};
 };
 const atSerial=n=>connections.find(t=>t.start<=n&&t.start+t.codes.length>n);
+function pairName(serial){
+  const block=atSerial(serial),{left,right}=atBlock(block,serial);
+  return bindings[block.w].id+'.'+block.role[0]+'.'+left.id+'~'+bindings[block.z].id+'.'+block.role[1]+'.'+right.id;
+}
+function jumpPair(id){
+  const parts=id.split('~');
+  const parse=s=>{
+    const m=/^(W\d{3})\.([MP])\.Q(\d{2})\.(\d{3})$/.exec(s);
+    if(!m||!byId.has(m[1])||!variants[+m[3]-1]?.[+m[4]-1])return;
+    return {w:byId.get(m[1]),s:m[2],index:100*(+m[3]-1)+(+m[4]-1)};
+  };
+  const [a,b]=parts.map(parse);
+  if(!a||!b||parts.length!==2){$('problem').textContent='Indiquer deux codes de variation séparés par ~.';return}
+  const block=connections.find(t=>t.w===a.w&&t.z===b.w&&t.role===a.s+b.s);
+  const slot=block?.codes.indexOf(a.index*1400+b.index)??-1;
+  if(slot>=0){openSerial(block.start+slot);return}
+  $('problem').textContent='Paire absente de cette sélection. Les deux fiches restent consultables séparément.';
+}
 function openSerial(serial){
   const {w,z,role}=atSerial(serial);
   go({view:'join',serial,w,z,s:role[0],b:role[1]});
@@ -88,6 +106,7 @@ function selectedPanel(){
   $('retained').innerHTML=heading+
     (state.notice?'<p class="counter">'+escapeHtml(state.notice)+'</p>':'')+
     '<p class="hint">'+serialName(serial)+' sur '+fmt(selected.stats.retained)+' · Sélection '+qr(selected.selection.slice(0,12))+' · Essais construits</p>'+
+    '<p class="hint">Recherche entre éditions · '+qr(pairName(serial))+'</p>'+
     '<div class="block bridge">'+show(left,w,s,c1)+show(right,z,b,c2)+'</div>'+
     '<div class="callout"><h3>Ce qui passe d’une fiche à l’autre</h3><p class="primary">'+escapeHtml(cap(producer))+'. '+escapeHtml(to.reason)+'</p>'+
     '<p>'+escapeHtml(sourceKind)+' '+escapeHtml(targetKind)+'</p></div>'+

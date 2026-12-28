@@ -172,11 +172,13 @@ function go(props={}){
   else renderTotals();
   const link=state.view==='join'?(state.serial!=null?serialName(state.serial):ident(state.w,state.s)+'-'+ident(state.z,state.b)):state.view==='totals'?'bilan':address();
   if(state.view==='join')$('address').value=link;
-  try{history.replaceState(null,'','#'+link)}catch{}
+  const anchor=state.view==='join'&&state.serial!=null?pairName(state.serial):link;
+  try{history.replaceState(null,'','#'+anchor)}catch{}
   if('view' in props)window.scrollTo(0,0);
 }
 function jump(entry){
   const id=entry.trim().toUpperCase();
+  if(id.includes('~')){jumpPair(id);return}
   if(/^C\d{1,6}$/.test(id)&&+id.slice(1)>0&&+id.slice(1)<=selected.stats.retained){openSerial(+id.slice(1)-1);return}
   if(id==='BILAN'){go({view:'totals'});return}
   const pair=id.split('-');
@@ -209,4 +211,4 @@ for(const view of ['read','join','totals'])$(view).onclick=()=>go({view});
 $('jump').onsubmit=e=>{e.preventDefault();jump($('address').value)};
 $('print').onclick=()=>window.print();
 register();
-const initialHash=location.hash.slice(1);go();if(initialHash)jump(initialHash);
+const initialHash=location.hash.slice(1);go();if(initialHash){jump(initialHash);if($('problem').textContent)$('address').value=initialHash}
