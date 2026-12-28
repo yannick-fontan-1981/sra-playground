@@ -3,17 +3,15 @@ import {at,grain,key,vector} from './scene.mjs';
 import {examples} from './lattice-surface.mjs';
 import {infer,sample,projection} from './lattice-projection.mjs';
 import {radius,readings} from './lattice-sampling.mjs';
-import {visibleFaces,faceColors,faceTests} from './lattice-faces.mjs';
+import {visibleFaces,faceColors,faceTests,contour,clearance} from './lattice-faces.mjs';
 import {compose} from './lattice-growth.mjs';
 
 // Pick a legal seed after simulating the full extent of the build.
 function anchor(board,anchors,positions,bounds){
-  const [w,h]=bounds,[x,y,r,b]=board;
   const room=point=>{
     let margin=Infinity;
     for(const p of positions){
-      const [a,c]=at(point,p);
-      margin=Math.min(margin,a-w-x,c-h-y,r-a-w,b-c-h);
+      margin=Math.min(margin,clearance(at(point,p),board,bounds));
     }
     return margin;
   };
@@ -59,6 +57,7 @@ export function build(s,left,flags={}){
   if(!axes)return;
   const input={axes,model,target,space:projection(axes),colors:sides.map(t=>t.ink),sample:sample(axes)};
   if(!matches(s,input,new Map()))return;
+  if(flags.faceTests)input.contour=contour(input,s);
   for(const chart of readings(input,flags.sizes)){
     const result=compose(input,chart,{max:Math.min(left,12),...flags});
     if(result.incomplete)return;

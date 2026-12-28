@@ -2,12 +2,35 @@
 // A second use of the same screen coordinates can mean something else.
 import {at,key} from './scene.mjs';
 import {paintLayers,diffLayers} from './opaque-layers.mjs';
+import {radius} from './lattice-sampling.mjs';
 import {sameSequence} from './collections.mjs';
+
+// The continuous projection omits some rasterised border pixels. Use
+// repeated supports, not the target drawing, to identify those samples.
+export function contour(input,s){
+  const {anchors,zoom,board,paper,sides}=input.model;
+  const [l,u,r,b]=board,seen=new Set();
+  for(const side of sides)for(const cell of side.cells){
+    for(const dir of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const p=at(cell,dir);
+      if(input.sample(...p)!=null)continue;
+      const samples=anchors.map(a=>at(a,p)).filter(([x,y])=>x>l&&x<r&&y>u&&y<b)
+        .map(([x,y])=>s.rows[y*zoom]?.[x*zoom]);
+      if(samples.length>=2&&samples[0]!=null&&samples[0]!==paper&&samples.every(c=>c===samples[0]))
+        seen.add(key(p));
+    }
+  }
+  return seen;
+}
+export const masks=(input,x,y)=>input.sample(x,y)!=null||!!input.contour?.has(key([x,y]));
+export function clearance([x,y],[l,u,r,b],[w,h]){
+  return Math.min(x-w-l,y-h-u,r-x-w,b-y-h);
+}
 
 export function visibleFaces(input,layers){
   return paintLayers(layers,{
     depth:t=>t.depth,
-    covers:({origin:[u,v]},[x,y])=>input.sample(x-u,y-v)!=null,
+    covers:({origin:[u,v]},[x,y])=>masks(input,x-u,y-v),
     *paint({origin,cell}){
       for(const [axis,side]of input.model.sides.entries())
         for(const delta of side.cells)yield {point:at(origin,delta),axis,c:side.ink,owner:cell};
@@ -28,7 +51,8 @@ export function extension(input,layers,hit){
   if(layers.some(t=>sameSequence(t.cell,cell)))return;
   const origin=at(parent.origin,input.axes[axis]),depth=parent.depth+1;
   if(layers.some(t=>sameSequence(t.origin,origin)&&t.depth>=depth))return;
-  return {cell,origin,p,depth,from,axis,ink:hit.c};
+  const fits=clearance(origin,input.model.board,radius(input.axes))>0;
+  return {cell,origin,p,depth,from,axis,ink:hit.c,fits};
 }
 function accessible(input,layers,seen){
   const t=layers.at(-1);

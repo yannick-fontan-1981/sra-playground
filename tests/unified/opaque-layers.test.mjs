@@ -17,3 +17,13 @@ test('clipping never deletes an underlying sample from the construction',()=>{
   assert.equal(clipped.outside.length,2);
   assert.equal(paintLayers([far],options).visible.size,4);
 });
+
+import {contour,clearance} from '../../src/gsa/factors/lattice-faces.mjs';
+test('only repeated contour samples outside a continuous footprint can extend it',()=>{
+  const input={sample:(x,y)=>!x&&!y?0:null,model:{anchors:[[2,2],[6,2]],board:[0,0,8,4],
+    sides:[{cells:[[0,0]]}],zoom:1,paper:0}};
+  const rows=Array.from({length:5},()=>Array(9).fill(0));
+  rows[1][2]=rows[1][6]=7;rows[3][6]=9;
+  assert.deepEqual([...contour(input,{rows})],['0,-1']);
+  assert.equal(clearance([2,2],input.model.board,[1,2]),0);
+});
