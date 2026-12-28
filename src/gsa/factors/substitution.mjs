@@ -137,3 +137,21 @@ export function deriveNext(memory,marker,x,target,options={}){
   if(!y||form(y)===form(x))return;
   return {x:y,choices:[],unseen:true,method:'test'};
 }
+
+// A useful operation for one demand can be a necessary detour for a
+// different demand. Consult measured consequences before filtering by
+// relevance. When only target-conditioned conjectures exist, do not
+// choose between distinct predictions by looking at the desired answer.
+export function jointEffect(memory,marker,x,targets,options={}){
+  const known=marker.operator?.observed?.get(form(x));
+  if(known?.size){
+    if(known.size>1)return;
+    const [current]=known.values();
+    return {x:current,choices:[current],method:'seen'};
+  }
+  const results=targets.map(target=>deriveNext(memory,marker,x,target,options)).filter(t=>t?.x);
+  const certain=results.filter(t=>!t.unseen);
+  const viable=certain.length?certain:results;
+  if(!viable.length||new Set(viable.map(t=>form(t.x))).size!==1)return;
+  return viable[0];
+}

@@ -2,7 +2,8 @@
 // in another. Learn which local operations affect the variable. A repeated
 // change can refine the hypothesis or refute all its proposed symmetries.
 import {borderDistance} from './geometry.mjs';
-import {Transformations,deriveNext,congruent,sameGeometry,inferRole} from './substitution.mjs';
+import {peerWindows} from './visible-windows.mjs';
+import {Transformations,deriveNext,jointEffect,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
 import {compareSchedules} from './schedules.mjs';
 import {References,Reentries,Resumption} from './references-history.mjs';
@@ -323,7 +324,7 @@ export class Accord{
       }
     }
     if(this.options.returnTests)this.references?.weigh(proposals,routePrice);
-    if(this.options.scheduleTests)priceDeliveries(proposals,this.scheduleTests,left);
+    if(this.options.scheduleTests)priceDeliveries(proposals,this.scheduleTests,left,this.options.receiverTests);
     // A prediction about which reference will be affected can distinguish
     // competing references. It never selects a direction on its own.
     for(const plan of proposals){
@@ -607,7 +608,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     }
     return {edge,p,push};
   };
-  const advance=(state,d)=>{
+  const advance=(state,d,apply=step)=>{
     if(!state.x&&!budget||state.amount===0)return;
     const motion=project(state.p,d);
     if(!motion)return;
@@ -619,7 +620,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     if(marker){
       if(!x||v.alike)return;
       if(options.recruit){
-        const r=step(marker,x);
+        const r=apply(marker,x);
         if(!r?.x)return;
         ({x,choices,unseen,method,related}=r);
       }else{
@@ -756,6 +757,8 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     supplies:[...refills.keys()],
     rules:[...cells.values()].map(t=>[t.item,t.role,!!t.rhythm]).sort()
   }:undefined;
+  if(scheduleModel&&options.receiverTests)
+    scheduleModel.services=serviceSet(s,v,group,scheduleModel,memory,options);
   return {command:path[0].command,utility:.86+chosen.value,projection,...excursion&&{excursion},
     ...scheduleModel&&{scheduleModel},
     relation:'transformation',terms:[s.mapRole?s.mapRole(bodies[group.i].t):bodies[group.i].t,subject,required],route:path.map(t=>t.command.d),
@@ -825,23 +828,25 @@ export function bindTransformation(plan,graph,ask,e){
 // Only compare demands served by the same observable variable, carrier
 // and consumables. The two goal-specific predictions must agree on the
 // effect of each operation. A dissenting transition is left open.
-function priceDeliveries(proposals,checked,left){
+function priceDeliveries(proposals,checked,left,usePeers){
   const blocks=new Map();
   for(const p of proposals){
     const d=p.scheduleModel,r=p.calculation;
     if(!d||r.aligned||p.slot.recalled||!p.slot.reference?.visible)continue;
-    const k=JSON.stringify([p.group.i,r.display,r.before,d.supplies,r.budget?.capacity]);
+    if(usePeers&&!d.services)continue;
+    const k=JSON.stringify([p.group.i,r.display,r.before,d.supplies,r.budget?.capacity,d.services?.ids]);
     if(!blocks.has(k))blocks.set(k,new Map());
     const set=blocks.get(k);
     if(!set.has(r.id))set.set(r.id,[]);
     set.get(r.id).push(p);
   }
   for(const set of blocks.values()){
-    if(set.size<2)continue;
+    if(set.size<2&&!usePeers)continue;
     const representatives=[...set.values()].map(group=>group[0]);
     const models=representatives.map(t=>t.scheduleModel);
-    const ids=[...set.keys()];
-    const goals=representatives.map(p=>p.calculation.want);
+    const peers=models[0].services;
+    const ids=peers?.ids??[...set.keys()];
+    const goals=peers?.values??representatives.map(p=>p.calculation.want);
     if(new Set(goals).size<2)continue;
     const first=models[0],bound=representatives[0].calculation.budget;
     const signature=JSON.stringify([ids,goals,first.supplies,bound?.capacity,models.map(t=>t.rules)]);
@@ -851,15 +856,15 @@ function priceDeliveries(proposals,checked,left){
     let conflicts=0;
     const identify=t=>t.p.map(key).join(';')+'|'+models.map(d=>d.keyOf(t)).join('/');
     const step=(s,d)=>{
-      const edge=first.advance(s,d);
+      const edge=(peers??first).advance(s,d);
       if(!edge?.state.x)return;
       const state=edge.state;
       for(const other of models.slice(1)){
-        const v=other.advance(s,d);
+        const v=(other.services??other).advance(s,d);
         if(!v?.state.x||v.state.amount!==state.amount||v.state.used!==state.used||
             identity(v.state.x)!==identity(state.x)||key(v.p)!==key(edge.p)){conflicts++;return}
       }
-      const settled=models.flatMap((t,i)=>t.arrival(state)?[ids[i]]:[]);
+      const settled=peers?.settled(state)??models.flatMap((t,i)=>t.arrival(state)?[ids[i]]:[]);
       if(state.amount===0&&!settled.length)return;
       return {state,settle:settled,uncertain:!!(edge.push||edge.deposit||edge.unseen)};
     };
@@ -871,6 +876,7 @@ function priceDeliveries(proposals,checked,left){
     const feasible=result.results.filter(t=>t.cost!=null);
     for(const [id,plans] of set)for(const plan of plans){
       const trial=result.results.find(t=>t.first===id);
+      if(!trial)continue;
       const matches=trial.commands?.[0]===plan.command.d;
       const gain=result.proved&&matches&&feasible.length>1?
         routePrice*Math.log2((1+Math.max(...feasible.map(t=>t.cost)))/(1+trial.cost)):0;
@@ -878,4 +884,25 @@ function priceDeliveries(proposals,checked,left){
       plan.utility+=gain;
     }
   }
+}
+
+function serviceSet(s,v,group,model,memory,options){
+  const targets=peerWindows(s,v.display,v.target,readings(s));
+  if(targets.length<2||!targets.some(t=>same(v.target,t)))return;
+  const {center,rate}=group;
+  const atGoal=targets.map(t=>at(center,centerOf(s,t).map((x,j)=>Math.round((x-center[j])/rate)),rate));
+  const ids=targets.map(target=>address({display:v.display,target}));
+  if(new Set(atGoal.map(key)).size!==targets.length)return;
+  const values=targets.map(identity);
+  const settled=t=>{
+    const p=key(group.pose(t.p)),token=identity(t.x);
+    return ids.filter((id,i)=>key(atGoal[i])===p&&values[i]===token);
+  };
+  const cache=new Map();
+  const transform=(marker,x)=>{
+    const id=marker.item+'/'+identity(x);
+    if(!cache.has(id))cache.set(id,jointEffect(memory,marker,x,targets,options));
+    return cache.get(id);
+  };
+  return {ids,values,settled,advance:(state,d)=>model.advance(state,d,transform)};
 }

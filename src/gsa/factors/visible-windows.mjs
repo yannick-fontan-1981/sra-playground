@@ -104,3 +104,25 @@ export function examineDetour(projection,origins,through,reference,price){
   const gain=price*(value-0.5);
   return {through,provenance:provenance||null,witness:witness??null,extra,trust,gain};
 }
+
+// The framing of a demand is independent of the mass and colour of
+// its contents. Require an unambiguous calibration at every location.
+// No recalled fragments or overlapping parts of the instrument count.
+export function peerWindows(s,variable,target,items){
+  const window=aperture(s,target);
+  if(!window)return [];
+  const {background}=window;
+  const groups=new Map();
+  const overlaps=(a,b)=>a[0]<=b[2]&&b[0]<=a[2]&&a[1]<=b[3]&&b[1]<=a[3];
+  for(const t of items){
+    if(t.scale!==target.scale||t.a!==target.a||t.b!==target.b||
+       overlaps(variable.bbox,t.bbox)||s.remembered?.(t))continue;
+    if(aperture(s,t)?.background!==background)continue;
+    const k=key(t.p);
+    if(!groups.has(k))groups.set(k,new Map());
+    groups.get(k).set(form(t),t);
+  }
+  const unique=[...groups.values()].filter(t=>t.size===1).map(t=>t.values().next().value);
+  return unique.filter(t=>!unique.some(x=>x!==t&&overlaps(t.bbox,x.bbox)))
+    .sort((a,b)=>a.p[0]-b.p[0]||a.p[1]-b.p[1]);
+}

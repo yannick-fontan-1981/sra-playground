@@ -227,6 +227,7 @@ export function configuration(policy){
     correspondenceTests:checkpoint.correspondenceTests&&!cut.includes('rolegrounding'),
     acquisitionTests:checkpoint.acquisitionTests&&!cut.includes('independentdelivery'),
     scheduleTests:checkpoint.scheduleTests&&!cut.includes('wholeorder'),
+    receiverTests:checkpoint.receiverTests&&!cut.includes('aperturegroup'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
