@@ -4,7 +4,7 @@
 import {borderDistance} from './geometry.mjs';
 import {Transformations,deriveNext,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
-import {References,Reentries} from './references-history.mjs';
+import {References,Reentries,Resumption} from './references-history.mjs';
 import {Drift} from './drift.mjs';
 import {readings,extend,difference,projectChange,replace} from './variables.mjs';
 import {key,move,taxicab,contains,at,unit} from './scene.mjs';
@@ -165,6 +165,7 @@ export class Accord{
       this.drift=new Drift();
     }
     if(this.options.reentryTests)this.reentries=new Reentries();
+    if(this.options.resumeTests)this.resumption=new Resumption();
     if(this.options.versions)this.references=new References(this.options.windows,this.options.safeViews);
     if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
@@ -175,6 +176,7 @@ export class Accord{
   }
   restore(){
     this.references?.interrupt();
+    if(this.options.resumeTests)this.resumption=new Resumption();
     if(this.options.reentryTests)this.reentries=new Reentries();
     if(this.options.timed)this.clock=new Rhythm();
     this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;
@@ -316,6 +318,7 @@ export class Accord{
     // A prediction about which reference will be affected can distinguish
     // competing references. It never selects a direction on its own.
     for(const plan of proposals){
+      this.resumption?.weigh(plan,routePrice);
       if(this.ranker){
         const m=plan.calculation.comparison;
         const votes=proposals.reduce((n,t)=>n+Math.sign(m.score-t.calculation.comparison.score),0);
@@ -422,6 +425,7 @@ export class Accord{
       }
       learned.push({id:k,law,ref,...v.recalled&&{recalled:v.recalled,conditional:!observed},op:[...rule.possible.keys()],agrees:x.acquired,from:x.was.identity,to:x.after.identity});
     }
+    const resumption=this.resumption?.observe(p,event,ref,facets);
     const activation=this.reentries?.observe(p,n,event,ref);
     const forecast=p.plan.calculation;
     this.previous=undefined;
@@ -445,7 +449,7 @@ export class Accord{
         this.denied.add(forecast.contact+'@'+key(forecast.p));
       }
     }
-    return activation||attained||learned.length||consumption||push.length||facets?{...activation&&{activation},...facets&&{facets},...attained&&{attained},...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
+    return resumption||activation||attained||learned.length||consumption||push.length||facets?{...resumption&&{resumption},...activation&&{activation},...facets&&{facets},...attained&&{attained},...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
   }
 }
 

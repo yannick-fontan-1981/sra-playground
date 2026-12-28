@@ -5,6 +5,7 @@ import {variation,readings} from './variables.mjs';
 import {sameSlot,form,distinctForms as unique} from './orbits.mjs';
 import {atSite,destination} from './carrier.mjs';
 import {Activations} from './contact-phases.mjs';
+import {Deferred} from './deferred.mjs';
 import {key} from './scene.mjs';
 
 const descriptor=x=>[x.p,x.a,x.b,x.scale];
@@ -221,5 +222,43 @@ export class Reentries{
     const cycle=pending.book.cycle({start:pending.uncovered,arrival:pending.contact,end:ref,
       initial:pending.marker,exposed});
     return {phase:proposal.phase,effect,test,cycle,exposed};
+  }
+}
+
+// The request and the evidence for its target must both survive a change
+// of strategy. A fresh path to the same operation can then be preferred
+// over one whose objective is unsupported.
+function taskOf(plan){
+  const r=plan?.calculation,q=plan?.slot?.reference;
+  if(!r||!q||!q.compatible)return;
+  const call=r.contacts[0];
+  return {target:r.id,value:r.want,version:q.evidence?.first,proof:q.evidence?.last,
+    visible:q.visible,request:!!r.detour?.provenance,
+    operation:r.station&&call?[r.station,call.law,call.role]:undefined};
+}
+export class Resumption{
+  book=new Deferred();
+  weigh(plan,price){
+    const task=taskOf(plan);
+    const old=task&&this.book.inspect(task);
+    if(!old)return;
+    const r=plan.calculation;
+    const fresh=r.detour?.trust??Number(task.visible);
+    const gain=old.diverted?price*fresh/(1+old.wait):0;
+    r.commitment={...old,gain};
+    plan.utility+=gain;
+  }
+  observe(p,event,ref,facets){
+    const plan=p.plan,task=taskOf(plan);
+    const engaged=this.book.execute(task,p.ref);
+    if(!engaged)return;
+    const r=plan.calculation;
+    if(!task?.operation||r.contacts[0].after!==1)return {engaged};
+    const pose=destination(plan.group,event.delta);
+    const change=facets?.effect;
+    if(!pose||change?.axis==null||!change.axes?.length)return {engaged};
+    const effect=key(pose)===key(r.station)&&change.axis&&!change.axes.includes('fixed');
+    const result=this.book.result(task,effect,ref);
+    return {engaged,result};
   }
 }

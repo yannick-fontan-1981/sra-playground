@@ -223,6 +223,7 @@ export function configuration(policy){
     configurationTests:checkpoint.configurationTests&&!cut.includes('conditionedrevision'),
     returnTests:checkpoint.returnTests&&!cut.includes('afterdetour'),
     reentryTests:checkpoint.reentryTests&&!cut.includes('uncovered'),
+    resumeTests:checkpoint.resumeTests&&!cut.includes('suspended'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
