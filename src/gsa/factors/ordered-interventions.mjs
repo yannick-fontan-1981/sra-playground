@@ -47,3 +47,31 @@ export function durationContrast(base,changed){
     Number.isSafeInteger(a.frames)&&Number.isSafeInteger(changed[i].frames)))return;
   return base.map((a,i)=>a.frames-changed[i].frames);
 }
+
+// From a state that already satisfies a goal, search for a pair of
+// continuations differing only in the very last operation. This is
+// a test of the time at which a condition is checked.
+export function fragileSuffix(start,{accepted,controls,step,key},length,limit=2048){
+  if(!accepted(start)||length<1)return;
+  const queue=[{state:start,word:[]}],known=new Set([key(start)]);
+  for(const {state,word}of queue){
+    if(word.length>=length)continue;
+    let safe,unsafe;
+    for(const action of controls(state)){
+      if(--limit<0)return;
+      const after=step(state,action);
+      if(after==null)continue;
+      if(!accepted(after)){
+        unsafe??=action;
+      }else{
+        safe??=action;
+        const k=key(after);
+        if(!known.has(k)){
+          queue.push({state:after,word:[...word,action]});
+          known.add(k);
+        }
+      }
+    }
+    if(safe!=null&&unsafe!=null)return {word,safe,unsafe};
+  }
+}

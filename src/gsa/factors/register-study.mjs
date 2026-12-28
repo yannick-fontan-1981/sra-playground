@@ -2,6 +2,7 @@ import {RevisableStudy} from './revisable-study.mjs';
 import {instructionFields,cards} from './actor-registers.mjs';
 import {copy,initialState,tick,agreement,success,readout,stamp} from './instructions.mjs';
 import {synthesize} from './programs.mjs';
+import {obstructionTest,closingTest} from './response-timing.mjs';
 import {extensions,reserveTests,reserveForecast,checkVisibility} from './visible-reserves.mjs';
 import {turnVariants,programmeControls,announcedMotion,readMotion,landingTests} from './register-contrasts.mjs';
 
@@ -136,6 +137,10 @@ export class RegisterStudy extends RevisableStudy{
         while(actions[this.index+horizon]?.execute)horizon++;
         proof.controls=programmeControls(field,this.current,horizon);
       }
+    }
+    if(this.flags.suffixTests&&input.execute&&!actions[this.index-1]?.execute&&field.pads.has(this.current.p[0])){
+      proof.obstruction=obstructionTest(field,this.current);
+      proof.closing=closingTest(field,this.current);
     }
     let reserves;
     if(input.execute&&this.flags.occlusionTests){
