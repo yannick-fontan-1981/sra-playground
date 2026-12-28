@@ -48,3 +48,31 @@ export class Intervals{
       completes:cases.every(t=>t.complete),returnMayDiffer:cases.some(t=>t.early!==t.complete)};
   }
 }
+
+// The subject can be stationary while other parties act. Losing the
+// readout changes the epistemic state, it never certifies a free wait.
+export function stillness(before,after,action){
+  if(!before?.self||!after?.self)return;
+  const id=p=>p.join(',');
+  const groups=v=>v.peers?.map(t=>[t.rim,id(t.p)].join(':')).sort();
+  const old=groups(before),now=groups(after);
+  const shifted=id(before.self)!==id(after.self);
+  const moved=shifted||!!(action?.moves?.length||action?.forced?.length);
+  const remote=old&&now?JSON.stringify(old)!==JSON.stringify(now):undefined;
+  const elapsed=before.time&&after.time?after.time.used-before.time.used:undefined;
+  const spent=before.stock&&after.stock?before.stock.left-after.stock.left:undefined;
+  if(moved)return {kind:shifted?'moved':'returned',remote,elapsed,spent};
+  if(elapsed<0||spent<0)return {kind:'restored',remote,elapsed,spent};
+  const forced=!!(action?.modes?.length||action?.ticks?.length||action?.charges?.length);
+  const kind=remote||forced||spent>0||elapsed>0?'other':
+    action&&remote===false&&spent===0&&elapsed===0?'unchanged':'unmeasured';
+  return {kind,remote,elapsed,spent};
+}
+export function handover(needed,reserve,events,at){
+  if(at==null)return;
+  const active=events.filter(t=>t.at<=at);
+  const paid=interval(needed,reserve,active);
+  const threshold=interval(needed,reserve,active,{untilReturn:false});
+  if(!paid||!threshold)return;
+  return {...paid,at,early:threshold.complete,delayedLoss:threshold.complete&&!paid.complete};
+}

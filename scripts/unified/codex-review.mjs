@@ -244,7 +244,7 @@ export function table(snapshot,name){
     'M et P indiquent respectivement modèle et principe. Les axes sont attribués à la lecture du test. Une trace V8 confirme l’appel de la fonction. Un essai peut concerner deux questions. Un tiret indique une réfutation non chiffrée. Une réponse égale ne prouve aucune invariance générale.','',
     '<details><summary>Hypothèses mises en défaut et expériences croisées</summary>','',
     ...rows.filter(t=>t.challenge).map(t=>'- **'+t.label+'** — « '+t.challenge.claim+' » '+t.challenge.counterexamples+' contre-exemples sur '+t.challenge.tests+' essais interprétables. Un même couple peut en produire plusieurs.'),'',
-    'Les '+matrixCount+' expériences construites dans [le banc de croisements](../../scripts/unified/codex-crosses.mjs) vérifient aussi un cas qui invalide la solution. Le score est binaire. Pour M0R0, déjà admis et étudié ouvertement, le score est le nombre de niveaux franchis. Les colonnes suivent l’ordre socle, A, B, A et B.','',
+    'Les '+matrixCount+' expériences construites dans [le banc de croisements](../../scripts/unified/codex-crosses.mjs) éprouvent aussi une modification des conditions de validité. Le score est binaire. Pour M0R0, déjà admis et étudié ouvertement, le score est le nombre de niveaux franchis. Les colonnes suivent l’ordre socle, A, B, A et B.','',
     '| Expérience | A | B | Résultats | Interaction | Contre-épreuve |','|---|---|---|---|---:|---|',
     ...matrices.map(t=>'| '+[t.kind==='fixture'?t.ids.join(', '):'[M0R0](evidence/'+t.artifact+')',t.a,t.b,t.observed.join(' / '),t.interaction,
       t.control?t.decoy+' → '+t.control.join(' / '):'étude ouverte'].join(' | ')+' |'),

@@ -4,8 +4,8 @@
 import {move} from './scene.mjs';
 import {mechanisms} from './relativity.mjs';
 import {Connections} from './cohorts.mjs';
-import {ground,register} from './relative-keys.mjs';
-import {displace,pressure,substrate,winning} from './layers.mjs';
+import {ground,register,localKeys} from './relative-keys.mjs';
+import {displace,pressure,substrate,winning,uncovered,perspectives} from './layers.mjs';
 import {encounter,indication,learnObstruction}from './legend-feedback.mjs';
 import {compose,select} from './cooperation.mjs';
 import {panelAt,centered} from './marked-cores.mjs';
@@ -87,6 +87,7 @@ function observedLinks(g,s,n,old,next,connections,profile){
 export class KeyedMotion{
  constructor(memory,options={}){
    this.cores=!!options.cores;
+   this.metrics=options.layerCounts;
    this.foreign=mechanisms(memory.find(x=>x.op==='relative')?.contacts??[])
      .filter(t=>t.axial&&t.translation);
    this.connections=new Connections(memory);
@@ -101,10 +102,15 @@ export class KeyedMotion{
  init(s,menu){
    if(this.started)return;
    this.started=true;
-   if(![1,2,3,4,5].every(d=>menu.includes(d)))return;
-   const g=ground(register(s));
+   if(![1,2,3,4].every(d=>menu.includes(d))||!menu.includes(5)&&!(this.metrics&&menu.includes(6)))return;
+   let g=ground(register(s));
+   if(this.metrics&&!g){
+     const key=localKeys(s);
+     if(key)g=ground(register(s,key));
+   }
    if(!g||!g.bays.length&&!g.docks.length)return;
    g.direct=menu.includes(6);
+   if(!menu.includes(5))g.directOnly=true;
    if(this.cores&&centered(g.m,s.rows,g.k.mark,g.k.selected)===g.start.p[g.start.turn])g.cores=true;
    this.g=g;this.state=g.start;
  }
@@ -166,6 +172,10 @@ export class KeyedMotion{
      }
      if(!this.path?.length){this.halted=true;return}
    }
+   if(g.directOnly&&this.path[0]===5){
+     const j=(state.turn+1)%g.roles.length;
+     this.path[0]=select(g,state,j)[0];
+   }
    const d=this.path[0],r=g.roles[state.turn];
    const model=!r.rule&&this.kind==='contact'
      ?{...g,roles:g.roles.map(t=>t===r?{...t,push:t.cue>0}:t)}:g;
@@ -177,6 +187,8 @@ export class KeyedMotion{
    const proof={law:'relative',phase:this.kind,scope:'key',activation,expanded,
      ...symbol&&{symbol},...g.cores&&{profile:expectProfile(g,state,future,command)},
      prior:g.roles.some(x=>x.rule?.sources>0)||!!(g.plates.length&&activation.sources),
+     ...this.metrics&&{viewpoint:{independent:!!g.k.independent,onlyPoint:!!g.directOnly,
+       interpretations:perspectives(g,state,future.p[future.turn]),exposed:uncovered(g,state,future)}},
      roles:g.roles.length,targets:g.bays.length+g.docks.length,
      rules:g.roles.map(r=>r.rule?[r.rule.from,r.rule.to]:null),
      local:g.roles.map(r=>this.local.has(r.cue)),visible:g.plates.length,
@@ -187,6 +199,14 @@ export class KeyedMotion{
  observe(s,n,c,credit,test,film){
    const {g,state}=this;
    if(!g||this.halted)return;
+   if(test?.proof?.viewpoint){
+     const t=test.proof.viewpoint;
+     this.metrics.steps++;
+     if(t.independent)this.metrics.mixed++;
+     if(t.onlyPoint)this.metrics.onlyPoint++;
+     if(new Set(t.interpretations.map(x=>[x.supports,x.moves,x.wall].join())).size>1)this.metrics.contrast++;
+     if(credit)this.metrics.credit++;
+   }
    if(credit)return {ok:!!test?.terminal,credit};
    if(!n){this.halted=true;return {ok:false}}
    const r=g.roles[state.turn],i=state.p[state.turn];
@@ -207,6 +227,11 @@ export class KeyedMotion{
    const profile=next&&g.cores?checkProfile(g,s.rows,n.rows,test?.proof.profile??expectProfile(g,state,next,c)):undefined;
    if(next&&visible(g,s,n,next)){
       observedLinks(g,s,n,state,next,this.connections,profile);
+      if(this.metrics)for(const t of uncovered(g,state,next)){
+        if(g.homes[t.i]!=null||g.conditions[t.i]||g.portals[t.i]!=null)continue;
+        const seen=sample(g,n,t.i);
+        this.metrics[seen===t.actual?'exposed':'uncertain']++;
+      }
       const changedRule=g.op!==this.connections.relation().op;
       if(induced||changedRule)this.newInformation=true;
       this.previous=state;

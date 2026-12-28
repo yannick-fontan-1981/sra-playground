@@ -117,7 +117,8 @@ export function register(s,k=readKey(s)){
  if(!k)return;
  const {cards,horizontal}=k;
  const b=cards[0].box;
- const outside=p=>horizontal?p[0]<b.l||p[0]>b.r:p[1]<b.u||p[1]>b.b;
+ const outside=p=>k.independent?cards.every(({box:t})=>p[0]<t.l||p[0]>t.r||p[1]<t.u||p[1]>t.b):
+   horizontal?p[0]<b.l||p[0]>b.r:p[1]<b.u||p[1]>b.b;
  const actor=s.objects.filter(o=>o.a===o.b&&o.a>=3&&o.color===k.selected&&outside(o.p)&&
    s.rows[o.p[1]][o.p[0]]===k.mark);
  if(actor.length!==1)return;
@@ -170,4 +171,26 @@ export function ground(q){
    for(let t of gates){t.group=group;conditions[t.i]=t}
  }
  return {q,k,w,h,m,roles,start,bays,docks,step,homes,portals,conditions,plates,op:'constant'};
+}
+
+// Each legend is an independent local view. Neither the direction of its
+// floor nor the scale of a drawing has to agree with any other legend.
+export function localKeys(s){
+ const {w,h,rows}=s;
+ const background=peak([rows[0][0],rows[0][w-1],rows[h-1][0],rows[h-1][w-1]]);
+ const cards=[];
+ for(const box of panels(s,background)){
+   const choices=new Map();
+   for(const horizontal of [true,false])for(const sx of [1,-1])for(const sy of [1,-1]){
+     const card=readPanel(s,box,horizontal,sx,sy);
+     if(!card)continue;
+     const id=JSON.stringify([card.pair,card.walls,card.walk,card.selectors]);
+     choices.set(id,{...card,frame:{horizontal,sx,sy}});
+   }
+   if(choices.size===1)cards.push([...choices.values()][0]);
+ }
+ if(cards.length<2||cards.length>12||cards.filter(c=>c.selected!=null).length!==1)return;
+ const turn=cards.findIndex(c=>c.selected!=null);
+ const {mark,pair,selected}=cards[turn];
+ return {cards,turn,mark,selected:pair[selected],background,independent:true};
 }

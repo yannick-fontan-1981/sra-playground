@@ -45,7 +45,7 @@ export function traces(g,v,moves,film){
  }
  return marks;
 }
-export function duration(g,v,d,film){
+export function duration(g,v,d,film,{untilReturn=false}={}){
  if(!film?.length||!v.time)return;
  const moves=[],modes=[],forced=[],ticks=[],charges=[];
  const old=v.time.used,initial=v.stock?.left;
@@ -56,7 +56,17 @@ export function duration(g,v,d,film){
    if([rows[y]?.[x],rows[b]?.[x],rows[y]?.[u],rows[b]?.[u]].every(t=>t!==g.panel.color))continue;
    if(max===v.time.size||min===0){
      const resupply=g.store&&tally(g.store,rows);
-     if(min===0&&resupply?.used===0&&tally(g.time,rows)?.used===0)returned=true;
+     const current=tally(g.time,rows);
+     if(min===0&&resupply?.used===0&&current?.used===0)returned=true;
+     // Continue charging an active gauge after the apparent time goal.
+     // A reset of either gauge starts a different episode.
+     if(untilReturn&&min>0){
+       if(current?.used<max||resupply?.left>min)break;
+       if(current?.used===max&&resupply?.left<min){
+         charges.push({j,lost:min-resupply.left});
+         min=resupply.left;
+       }
+     }
      continue;
    }
    const shown=announced(g,rows);

@@ -52,6 +52,10 @@ export function checkInferences(inferences){
 export class Inferences{
   constructor(received,options){
     this.lessons=checkInferences(received);
+    if(options.layerLaws){
+      this.layerCounts={steps:0,mixed:0,onlyPoint:0,contrast:0,exposed:0,uncertain:0,endurance:0,remote:0,rechecked:0,delayed:0,exhausted:0,credit:0};
+      options={...options,layerCounts:this.layerCounts};
+    }
     if(options.surveyLaws){
       this.surveyCounts={asked:0,commits:0,restored:0,transient:0,rebound:0,returned:0,attested:0,informed:0,rejected:0,credit:0};
       options={...options,surveyCounts:this.surveyCounts,
@@ -88,7 +92,7 @@ export class Inferences{
     if(options.relative){
       const Reader=options.lexicon&&options.glyphStudy?.links?LinkedReserves:Reserves;
       this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons,options),
-        new Formation(this.lessons),new Reader({...options.glyphStudy,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests}));
+        new Formation(this.lessons),new Reader({...options.glyphStudy,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
     }
     this.boundary();
   }

@@ -2,8 +2,8 @@
 // separate account of voluntary departures and later relocations.
 import {arena,field} from './arena.mjs';
 import {duration} from './metered.mjs';
-import {Intervals,changes,interval} from './decision-intervals.mjs';
-import {WitnessPaths} from './witness-paths.mjs';
+import {Intervals,changes,interval,stillness,handover} from './decision-intervals.mjs';
+import {WitnessPaths,afterRestore} from './witness-paths.mjs';
 export function exposureKey(g,v,p,contact){
  const hazards=v.peers.map(t=>[t.rim,taxicab(p,t.p),Number(p[0]===t.p[0]||p[1]===t.p[1])])
     .filter(t=>t[1]<=2).sort((a,b)=>a[1]-b[1]||b[2]-a[2]||a[0]-b[0]);
@@ -81,12 +81,14 @@ export function continueFrom(g,v,span,avoid,risk,options={}){
 export class Survival{
  constructor(options={}){
    this.options=options;
+   this.metrics=options.layerCounts;
    this.motion=new Map();this.risk=new Map();this.success=0;
    if(options.intervalTests){this.intervals=new Intervals();this.sequence=0}
    this.boundary();
  }
  boundary(){
    this.started=false;this.g=undefined;this.active=undefined;
+   this.opening=undefined;this.returned=false;
    this.seen=new Map();this.retry=undefined;this.resume=undefined;
    if(this.intervals)this.routes=new WitnessPaths();
  }
@@ -110,6 +112,7 @@ export class Survival{
    if(!g)return;
    const v=field(g,s);
    if(!v?.time?.left||!v.stock?.left)return;
+   if(this.metrics)this.opening??=s.rows;
    const stampHere=stamp(v,g.hidden);
    if(!this.seen.has(stampHere))this.seen.set(stampHere,new Set());
    const avoid=this.seen.get(stampHere),span=this.motion.get(v.mode)??1;
@@ -121,11 +124,17 @@ export class Survival{
      const projection=this.intervals.project(condition,v.time.left,v.stock.left);
      return {d:t.d,condition,projection};
    });
-   const guarded=predictions?.[0]?.projection?.unsafe?predictions.findIndex(t=>t.projection?.supported):-1;
+   let guarded=predictions?.[0]?.projection?.unsafe?predictions.findIndex(t=>t.projection?.supported):-1;
+   if(this.metrics&&predictions?.length){
+     const finishing=predictions.findIndex(t=>t.projection?.completes&&t.projection.cases.every(v=>v.count>=2&&!v.cut));
+     if(finishing>=0)guarded=finishing;
+   }
    const best=choices[guarded>0?guarded:0];
    const terminal=v.time.left===1&&this.success>0;
    const prefix=this.routes?.route(this.routes.identify(s.rows));
-   const proof={law:'endurance',...predictions&&{predictions,prefix,substituted:guarded>0},occluded:g.hidden?[...g.hidden]:[],axes:g.axes,mode:v.mode,span,remaining:v.time.left,reserve:v.stock?.left,
+   const prior=this.metrics&&this.returned&&this.routes&&this.opening?
+     afterRestore(this.routes,this.opening,s.rows,best.path):undefined;
+   const proof={law:'endurance',...prior&&{restoration:prior},...predictions&&{predictions,prefix,substituted:guarded>0},occluded:g.hidden?[...g.hidden]:[],axes:g.axes,mode:v.mode,span,remaining:v.time.left,reserve:v.stock?.left,
      route:best.path,projection:best.p,contact:!!best.contact,alternatives:choices.map(t=>({
        d:t.d,path:t.path.length,hazard:t.hazard,exits:t.options,score:t.value
      })),nodes,verified:this.success};
@@ -144,7 +153,15 @@ export class Survival{
    const next=n&&field(g,n);
    const accepted=credit||!!next?.time&&next.time.used>v.time.used;
    const elapsed=credit?v.time.left:accepted?next.time.used-v.time.used:0;
-   const action=duration(g,v,c.d,film);
+   const action=duration(g,v,c.d,film,{untilReturn:!!this.metrics});
+   const motion=this.metrics&&stillness(v,next,action);
+   if(this.metrics&&test){
+     this.metrics.endurance++;
+     if(motion?.kind==='other')this.metrics.remote++;
+     if(test.proof?.restoration?.same!=null)this.metrics.rechecked++;
+     if(credit)this.metrics.credit++;
+   }
+   this.returned=false;
    this.previousHidden=g.hidden;
    if(next){
      const known=new Set([...g.hidden??[],...v.other.filter(t=>!t.enclosed).map(t=>key(t.p)),
@@ -181,7 +198,10 @@ export class Survival{
      if(action&&v.stock&&v.time){
        const events=changes(action);
        const selected=choices.find(t=>t.d===c.d);
-       const tested=interval(v.time.left,v.stock.left,events);
+       const tested=this.metrics?handover(v.time.left,v.stock.left,events,film.length-1):
+         interval(v.time.left,v.stock.left,events);
+       if(this.metrics&&tested?.delayedLoss)this.metrics.delayed++;
+       if(this.metrics&&tested?.reserve===0)this.metrics.exhausted++;
        const pose=selected?.p??v.self;
        const condition=exposureKey(g,v,pose,!!selected?.contact);
        // Reactions to an unobserved action or to the wrong stop are
@@ -195,18 +215,19 @@ export class Survival{
            t.complete===tested.complete&&t.elapsed===tested.elapsed),edge};
      }
    }
-   return {accepted,elapsed,action,matched:test&&accepted&&action?.progress===elapsed,...audit&&{audit}};
+   return {accepted,elapsed,action,...motion&&{motion},matched:test&&accepted&&action?.progress===elapsed,...audit&&{audit}};
  }
  recovery(b,initial,previous){
    const requested=this.retry;this.retry=undefined;
    if(!requested||b.left<2||!this.g)return;
    for(const [host,before]of [[requested==='undo'&&b.canUndo&&'undo',previous],[b.canReset&&'reset',initial]]){
      if(!host||!before||b.o.frame_hash===before.hash)continue;
-     this.resume={g:{...this.g,hidden:host==='undo'?this.previousHidden:undefined},seen:this.seen,routes:this.routes};
+     this.resume={g:{...this.g,hidden:host==='undo'?this.previousHidden:undefined},seen:this.seen,routes:this.routes,...this.metrics&&{opening:this.opening}};
      return {host,before,rationale:'avoid a measured loss or a position without a productive continuation'};
    }
  }
- restored({g,seen,routes}){
+ restored({g,seen,routes,opening}){
+   if(this.metrics){this.opening=opening;this.returned=true}
    this.g=g;this.seen=seen;this.started=true;
    if(routes)this.routes=routes;
  }

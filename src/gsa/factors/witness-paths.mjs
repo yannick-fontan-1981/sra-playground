@@ -52,3 +52,24 @@ export class WitnessPaths{
     });
   }
 }
+
+// Validate the suffix again after restoration. Stable observations can
+// persist while permissions and effects from a discarded prefix cannot.
+export function resumeEvidence(history,before,actions){
+ let at=history.states.get(encoded(before));
+ const path=[];
+ for(const action of actions){
+   if(at==null)return {path,open:true};
+   const edge=history.effects.get(encoded([at,action]));
+   if(!edge||edge.conflict)return {path,open:true};
+   path.push(edge.to);at=edge.to;
+ }
+ return {path,open:false};
+}
+export function afterRestore(history,opening,before,actions){
+ const a=resumeEvidence(history,opening,actions),b=resumeEvidence(history,before,actions);
+ for(let i=0;i<Math.min(a.path.length,b.path.length);i++)if(a.path[i]!==b.path[i])
+   return {same:false,different:i};
+ if(a.open||b.open||!actions.length)return {open:true};
+ return {same:true,verified:actions.length};
+}

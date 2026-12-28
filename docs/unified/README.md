@@ -8,26 +8,26 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U269c** · [Détail des réponses, croisements et fonctions exercées](evidence/U269c-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U270a** · [Détail des réponses, croisements et fonctions exercées](evidence/U270a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 83 d’entre eux, dont 76 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 87 d’entre eux, dont 80 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Abstraction | 207 | 104 | 0 | 0 | — | 1 / 0 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 8 / 8 / 4 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 26 / 11 / 10 | 2 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 8 / 9 / 4 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 26 / 12 / 10 | 3 / 0 |
 | Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 9 / 3 / 1 | 0 / 0 |
 | Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 1 / 1 / 1 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 15 / 35 / 10 | 1 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 15 / 36 / 10 | 1 / 0 |
 | Décomposition | 207 | 37 | 0 | 0 | — | 28 / 4 / 3 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 29 / 57 / 22 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 25 / 25 / 15 | 4 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 13 / 1 / 1 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 1 / 3 / 1 | 0 / 0 |
-| Échelle | 82 | 54 | 0 | 125 | — | 4 / 0 / 0 | 0 / 0 |
-| Transposition | 207 | 104 | 0 | 0 | — | 5 / 8 / 4 | 1 / 0 |
-| Récursivité | 207 | 104 | 0 | 0 | — | 0 / 10 / 0 | 0 / 1 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 29 / 61 / 22 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 28 / 26 / 16 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 14 / 1 / 1 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 2 / 5 / 2 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 5 / 0 / 0 | 0 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 6 / 8 / 4 | 1 / 0 |
+| Récursivité | 207 | 104 | 0 | 0 | — | 1 / 10 / 0 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
 
@@ -42,7 +42,7 @@ M et P indiquent respectivement modèle et principe. Les axes sont attribués à
 - **Temporalité** — « Renverser la séquence ne change rien. » 68 contre-exemples sur 92 essais interprétables. Un même couple peut en produire plusieurs.
 - **Contrôlabilité** — « À loi fixe le porteur ne peut jamais influer sur l’effet. » 180 contre-exemples sur 414 essais interprétables. Un même couple peut en produire plusieurs.
 
-Les 6 expériences construites dans [le banc de croisements](../../scripts/unified/codex-crosses.mjs) vérifient aussi un cas qui invalide la solution. Le score est binaire. Pour M0R0, déjà admis et étudié ouvertement, le score est le nombre de niveaux franchis. Les colonnes suivent l’ordre socle, A, B, A et B.
+Les 7 expériences construites dans [le banc de croisements](../../scripts/unified/codex-crosses.mjs) éprouvent aussi une modification des conditions de validité. Le score est binaire. Pour M0R0, déjà admis et étudié ouvertement, le score est le nombre de niveaux franchis. Les colonnes suivent l’ordre socle, A, B, A et B.
 
 | Expérience | A | B | Résultats | Interaction | Contre-épreuve |
 |---|---|---|---|---:|---|
@@ -51,6 +51,7 @@ Les 6 expériences construites dans [le banc de croisements](../../scripts/unifi
 | W030, W031 | réutilisation d’une charge partielle | coproduits disponibles ensemble | 0 / 0 / 0 / 1 | 1 | une unité de coût manque → 0 / 0 / 0 / 0 |
 | W032, W038 | pas oblique appris | effet au passage | 0 / 0 / 0 / 1 | 1 | attribut hors du trajet → 0 / 0 / 0 / 0 |
 | W132 | panoramique spatial | changement de repère temporel | 0 / 0 / 0 / 1 | 1 | contenu discordant sous le bon repère → 0 / 0 / 0 / 0 |
+| W049 | une unité de réserve supplémentaire | débit après le seuil | 0 / 1 / 0 / 0 | -1 | contrôle rendu avant le débit → 0 / 1 / 0 / 1 |
 | W200 | participation facultative | prix par lot | 0 / 0 / 0 / 1 | 1 | quantité supérieure à un lot → 0 / 0 / 0 / 0 |
 | [M0R0](evidence/U257c-comparison.json) | réaffectation du groupe | révision de sa réponse | 2 / 3 / 2 / 6 | 3 | étude ouverte |
 
@@ -65,7 +66,7 @@ Les 6 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U266z](evidence/U266z-verdict.json) | 60 / 138 | 442 / 931 | 15931 | 1 / 4 | 0 |
 | [U269z](evidence/U269z-verdict.json) | 60 / 138 | 443 / 931 | 15983 | 1 / 4 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U269c W016` lit un dossier, `--check U269c` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U270a W016` lit un dossier, `--check U270a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11009,3 +11010,9 @@ La demande de Yannick porte sur la pratique du développeur. [Le tableau en têt
 [Premier relevé](evidence/U269c-questions.json.gz). Les 207 cas historiques reproduisent exactement U238b. Le jeu de tests d’élargissement relie 83 couples au code, dont 76 historiques et 7 issus de l’admission suivante. 166 appels nommés vérifiés sur deux exécutions. Six croisements contrôlés sur cas construits et un sur jeu étudié. Les quatre bras M0R0 donnent 2, 3, 2, 6 niveaux. L’interaction de trois niveaux s’applique à ces conditions précises. La qualification « à l’aveugle » ne s’applique pas à ce jeu.
 
 Sur le panel masqué, [U265z](evidence/U265z-verdict.json) et [U266z](evidence/U266z-verdict.json) ont la même empreinte de scores, 60 jeux et 442 niveaux. [U269z](evidence/U269z-verdict.json) élimine les 119 sélections partagées, 60 jeux et 443 niveaux en 15 983 gestes. Il manque toujours un jeu et quatre niveaux nets face à U264z. Ne pas promouvoir ces variantes avant le contrôle sur un même code source.
+
+### U270a · Repères locaux et effet différé
+
+W043 et W047 à W049. Le plan peut changer de lecteur par pointage, comparer les fonctions d’un matériau sous les différentes légendes et relire le sol dégagé. Chaque légende possède ses propres axes et sa propre taille. Deux sélections concurrentes laissent l’identification ouverte. Une pose identique peut masquer un changement distant, une dépense ou un retour. Après restauration, vérifier les suites par leurs transitions témoins, en conservant les conflits. Continuer à décompter les débits au-delà du seuil apparent, jusqu’au retour de commande ou à la rupture d’épisode.
+
+[Registre](evidence/U270a-questions.json.gz) et [tests](evidence/U270a-expansion.json). 623 tests réussis. Quatre couples supplémentaires reliés aux fonctions des tests, soit 80 du lot initial et les 7 admis ensuite. L’expérience de réserve donne 0, 1, 0, 0. Le débit tardif annule l’effet d’une unité de plus, interaction −1. Si la main revient avant ce débit, l’interaction est nulle. Cette contre-épreuve construite ne mesure aucune victoire en jeu. Variante réversible `counted-factoredlayerlaws`. L’évaluateur accepte aussi le témoin `counted-factoredwitnessedwithoutaccesslaws` sur le même code U269b.

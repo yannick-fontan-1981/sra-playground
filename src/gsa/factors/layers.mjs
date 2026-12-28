@@ -85,3 +85,18 @@ export function substrate(g,s,i,who){
   const possible=g.roles.flatMap(c=>c===r?[]:c.walk.slice(0,1).filter(v=>!r.walk.includes(v)).map(v=>({v,prior:Number(r.walk.includes(c.a))+score(v)})));
   return possible.sort((a,b)=>b.prior-a.prior)[0]?.v;
 }
+
+export function perspectives(g,s,i){
+ const surface=substance(g,s,i);
+ return g.roles.map((r,j)=>({actor:r.a,surface,
+   supports:supports(r,s,i),moves:surface===r.b&&!s.p.includes(i),
+   wall:r.walls?.includes(surface)??false,selected:j===s.turn}));
+}
+// Clearing the actor and clearing the transported object are distinct
+// events. An underlying material can only be measured after both leave.
+export function uncovered(g,before,after){
+ const covered=(q,i)=>q.p.includes(i)||q.layer?.[i]!=null||q.under?.[i]!=null;
+ const a=new Set(before.p.concat(Object.keys(before.layer??{}).map(Number),Object.keys(before.under??{}).map(Number)));
+ return [...a].filter(i=>!covered(after,i)).map(i=>({i,
+   prior:before.under?.[i]??before.v[i],actual:after.v[i],views:perspectives(g,after,i)}));
+}

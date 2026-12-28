@@ -8,7 +8,7 @@ import {displace,pressure,winning,supports} from './layers.mjs';
 
 export function select(g,s,j){
  const step=(j+g.roles.length-s.turn)%g.roles.length,r=g.roles[j];
- return step>1&&g.direct?[{d:6,p:r.selectors[r.pair.indexOf(r.a)],j}]:Array(step).fill(5);
+ return (step>1||step&&g.directOnly)&&g.direct?[{d:6,p:r.selectors[r.pair.indexOf(r.a)],j}]:Array(step).fill(5);
 }
 function standAt(g,s,j,target){
  const r=g.roles[j],start=select(g,s,j);

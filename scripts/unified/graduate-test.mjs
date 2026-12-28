@@ -65,6 +65,7 @@ export function codeAudit(cwd,sha,modules){
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
   ['ownership','ownership','observed moved other'],
+  ['layers','layers','steps mixed onlyPoint contrast exposed uncertain endurance remote rechecked delayed exhausted credit'],
   ['surveys','surveys','asked commits restored transient rebound returned attested informed rejected credit'],
   ['contacts','contacts','selected extended partial revised offers lost gained credit'],
   ['stocks','stocks','attempted resumed recyclable immediate delayed reductions reversed removed credit'],

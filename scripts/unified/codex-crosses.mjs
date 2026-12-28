@@ -10,6 +10,7 @@ import {applyContact,contactGoal,crossings,spans} from '../../src/gsa/factors/li
 import {responses} from '../../src/gsa/factors/contests.mjs';
 import {viewpoint,changeView,verifyRecall} from '../../src/gsa/factors/view-address.mjs';
 import {outlier} from '../../src/gsa/factors/exemplars.mjs';
+import {handover} from '../../src/gsa/factors/decision-intervals.mjs';
 import {prefixDomain,marginalPlan} from '../../src/gsa/factors/marginal-plan.mjs';
 
 export const arms=[[false,false],[true,false],[false,true],[true,true]];
@@ -79,6 +80,14 @@ export const fixtures=[
       const start=viewpoint(row,[0,0,1,0],1);
       const pose=changeView(start,row,{pan:a?[2,3]:[0,0],delta:b?2:0}).next;
       return verifyRecall(rows,row,pose,outlier);
+    }
+  },{
+    key:'reserve-handover',ids:['W049'],axes:['quantification','temporality'],
+    a:'une unité de réserve supplémentaire',b:'débit après le seuil',decoy:'contrôle rendu avant le débit',
+    expected:[0,1,0,0],negative:[0,1,0,1],
+    run(a,b,early){
+      const events=[{at:1,spent:2,progress:2},{at:2,spent:b?1:0,progress:0}];
+      return handover(2,a?3:2,events,early?1:2).complete;
     }
   },{
     key:'optional-price',ids:['W200'],axes:['quantification','variability'],
