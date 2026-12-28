@@ -38,3 +38,13 @@ export class ProgressSigns{
     return [positive,negative];
   }
 }
+
+export const progressFields=[...names,...signNames('recent'),...signNames('consistent'),...signNames('usual')];
+export const evenVotes=key=>signNames(key).flat().map(t=>[t,1]);
+export function orient(memory){
+  const directions=[memory.recent,memory.agreement(2,true),memory.agreement()];
+  return terms=>{
+    const row=[terms,...directions.map(d=>align(terms,d))];
+    return [0,1].map(k=>row.flatMap(t=>t[k]));
+  };
+}

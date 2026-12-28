@@ -9895,3 +9895,18 @@ Une loi distincte par famille d'actions donne 49,57 % pour les directions, 55,99
 | Interprétation des constats apprise ailleurs | 59,86 % | +0,0421 | 64,39 % |
 
 La dernière condition améliore le classement du témoin majoritaire dans 23 jeux et le réduit dans 24. L'expérience locale explique l'essentiel du gain. La combinaison améliore le score de confiance sur la majorité, mais n'atteint pas celui des constats répétés sans contradiction. Les trajectoires de niveaux antérieurs sont encore des démonstrations. Il reste à vérifier la qualité de ces indices sur les parcours autonomes. Reproduire avec `node scripts/unified/teach-progress-signs.mjs --check <cache-U223a>`.
+
+### U223d · Avant de jouer, quelles images le simulateur sait-il prévoir ?
+
+[Prévisions sur les trajectoires admises](evidence/U223d-simulation.json.gz). Rôles initiaux neutres. L'identification des mobiles, des sols et du sens de déplacement utilise uniquement le préfixe. Les deux modèles de passage doivent s'accorder. Seuls les sols majoritaires sont réutilisés. Le rendu libère tous les emplacements de départ avant d'effectuer les arrivées, et s'abstient en cas d'ambiguïté ou de collision. Les prévisions sont calculées pour le menu entier avant lecture des conséquences.
+
+Sur 24 471 gestes directionnels étudiés, 12 540 ont une prévision, dont 109 franchissements pour lesquels la prochaine image appartient à un autre niveau. Dans les 12 431 autres cas, 175 551 pixels changent exactement comme prévu sur 245 566 annoncés (71,5 %) et 571 464 réellement modifiés (30,7 %). L'image entière est exacte 478 fois. Le modèle peut restituer le mouvement principal tout en ignorant d'autres effets.
+
+Sur les 11 554 paires de directions de U223b, deux prévisions existent dans 5 090 cas sur 29 jeux. Même classement avec trois sources d'apprentissage, à égalité de poids par univers.
+
+| Images à comparer | Ailleurs | Majorité locale | Combinaison |
+|---|---:|---:|---:|
+| Observées | 52,1 % | 59,1 % | 57,3 % |
+| Simulées | 52,5 % | 53,7 % | 55,8 % |
+
+Le gain de rang de la combinaison sur les simulations ne suffit pas à justifier sa confiance. Son score relatif au hasard est de −0,023 bit. De plus, ces paires ont été retenues après vérification que les deux gestes avaient produit des effets distincts. Avant d'agir, l'agent ignore ce critère. Le prochain contrôle porte donc sur l'ensemble des actions qu'il peut comparer avant de les exécuter. Recalcul par `node scripts/unified/forecast-effects.mjs --run <travail> <cache-U211c> 0 1` puis `--pack <travail>`. Lecture du résultat sans argument.
