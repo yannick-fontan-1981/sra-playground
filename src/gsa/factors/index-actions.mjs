@@ -3,11 +3,11 @@
 // would do, independently of which command the planner recommends.
 import {contains,inside,midpoint,key,unit} from './scene.mjs';
 
-function frame(t){
+export function frame(t){
   return !t.rectangular&&t.mask.length===2*(t.a+t.b-2)&&
     t.mask.every(([x,y])=>!x||!y||x===t.a-1||y===t.b-1);
 }
-function arrow(t,d){
+export function arrow(t,d,plateaus=false){
   const height=d?t.a:t.b,width=d?t.b:t.a;
   if(t.rectangular||height<=width||width<2)return;
   const density=new Array(width).fill(0);
@@ -15,11 +15,12 @@ function arrow(t,d){
   // A widening central stroke suggests a direction. Anchor the
   // unframed control at the widest end, then test the inferred
   // common pitch and the surrounding hit box by intervention.
-  const k=density.indexOf(height);
+  const k=plateaus&&density.at(-1)===height?width-1:density.indexOf(height);
+  if(plateaus&&density[0]===density.at(-1))return;
   if(k!==0&&k!==width-1)return;
   const slope=k===0?1:-1;
   for(let j=k;j+slope>=0&&j+slope<width;j+=slope)
-    if(density[j+slope]>=density[j])return;
+    if(density[j+slope]>density[j]||!plateaus&&density[j+slope]===density[j])return;
   return {anchor:t.bbox[d]+k,dir:slope};
 }
 export function controls(s,m,marks){

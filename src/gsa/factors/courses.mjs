@@ -8,6 +8,7 @@ import {planEvidence} from './plan-tests.mjs';
 import {observeProcess,resume,operationTest,operate} from './propagation.mjs';
 import {locus,sameCommand as matches} from './scene.mjs';
 import {token} from './pursuit.mjs';
+import {Prescribed} from './prescribed.mjs';
 import {Symbols} from './symbols-in-use.mjs';
 import {network,reroute,checkNetwork} from './network.mjs';
 
@@ -33,14 +34,16 @@ export class Courses{
     this.options=options;
     this.experience=new Map();
     this.cases=new Map();
+    if(options.prescribedTests)this.prescribed=new Prescribed();
     if(options.glyphs||options.exemplar)this.symbols=new Symbols(options);
     this.boundary();
   }
-  boundary(){this.pool=undefined;this.offers=[];this.symbols?.boundary()}
+  boundary(){this.pool=undefined;this.offers=[];this.symbols?.boundary();this.prescribed?.boundary()}
   progressing(left){
-    return this.symbols?.streak>0||this.pool?.some(p=>p.confirmed>0&&p.steps.length>0&&p.steps.length<=left);
+    return this.prescribed?.streak>0||this.symbols?.streak>0||this.pool?.some(p=>p.confirmed>0&&p.steps.length>0&&p.steps.length<=left);
   }
   revoke(preserve=false,remember){
+    this.prescribed?.boundary();
     const active=preserve&&this.symbols?.active;
     this.pool=[];this.offers=[];
     if(remember&&this.symbols?.active?.scale){
@@ -71,11 +74,15 @@ export class Courses{
     const candidates=this.pool.slice();
     // Open-loop routes have a stored suffix. An interactive course
     // carries only its next binding and replans from new evidence.
-    const live=this.symbols?.propose(s,menu,left,counter);
-    if(live)candidates.push({live,steps:[{command:live.command,to:live.proof.to,box:live.box}],
-      source:s.observation,from:live.proof.from,previous:live.proof.previous,
-      confirmed:this.symbols.streak,support:live.support,
-      proof:{...live.proof,remaining:live.remaining}});
+    const interactive=(owner,live)=>{
+      if(!live)return;
+      candidates.push({live,owner,steps:[{command:live.command,to:live.proof.to,box:live.box}],
+        source:s.observation,from:live.proof.from,previous:live.proof.previous,
+        confirmed:owner.streak,support:live.support,
+        proof:{...live.proof,remaining:live.remaining}});
+    };
+    interactive(this.symbols,this.symbols?.propose(s,menu,left,counter));
+    interactive(this.prescribed,this.prescribed?.plan(s,menu,left));
     for(const p of candidates){
       if(!p.steps.length||p.steps.length>left)continue;
       const step=p.steps[0],{command}=step;
@@ -123,8 +130,11 @@ export class Courses{
     if(!this.offers.length&&!this.pool?.length)return;
     const readings=[];
     const keep=[];
+    const experiment=this.prescribed?.observe(c,n,credit,this.options.noFilmEvidence?undefined:film);
+    if(experiment)readings.push({law:'prescribed',selected:plan.course?.owner===this.prescribed,ref,experiment});
     for(const offer of this.offers){
       const p=offer.course,step=p.steps[0],selected=p===plan.course;
+      if(p.owner&&p.owner===this.prescribed)continue;
       if(!matches(step.command,c)){
         const shared=p.live?.share?.(c,n,credit,ref);
         if(shared)readings.push({law:theory(p),selected:false,ref,shared});
