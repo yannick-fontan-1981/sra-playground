@@ -32,8 +32,10 @@ function explain(rows,keys){
 export function induceResponse(rows,{width=3,repeats=2,limit=512,constant=false}={}){
   if(![width,repeats,limit].every(Number.isSafeInteger)||width<0||repeats<1||limit<1)
     throw Error('Invalid induction budget');
-  const refs=new Set();
-  for(const {facts,value,ref} of rows){
+  const refs=new Set(),experiments=new Map();
+  for(const {facts,value,ref,experiment=ref} of rows){
+    if(!atom(experiment))throw Error('Invalid experiment');
+    experiments.set(ref,experiment);
     if(!atom(ref)||!atom(value)||!facts||refs.has(ref))throw Error('Expected independent labelled observations');
     refs.add(ref);
   }
@@ -47,20 +49,21 @@ export function induceResponse(rows,{width=3,repeats=2,limit=512,constant=false}
         if(attempts>=limit){cut=true;break outer}
         attempts++;
         const {cells}=table(rows,keys);
-        if(cells&&[...cells.values()].every(t=>t.refs.length>=repeats))
+        if(cells&&[...cells.values()].every(t=>t.refs.length>=repeats&&
+          distinct(t.refs.map(ref=>experiments.get(ref))).length>=repeats))
           rivals.push({keys,cells,contrasts:explain(rows,keys)});
       }
       if(rivals.length)break;
     }
   }
   const rules=rivals.map(({keys,contrasts,cells})=>({keys,contrasts,groups:cells.size}));
-  function forecast(facts){
+  function forecast(facts,trace=true){
     if(cut)return {status:'unfinished'};
     if(!rivals.length)return {status:'insufficient'};
     const answers=rivals.map(({keys,cells})=>{
       if(!keys.every(k=>present(facts,k)))return;
       const cell=cells.get(project(keys,facts));
-      if(cell)return {value:cell.value,refs:cell.refs.slice()};
+      if(cell)return {value:cell.value,...trace&&{refs:cell.refs.slice()}};
     });
     if(answers.some(t=>!t))return {status:'unknown'};
     const values=distinct(answers.map(t=>t.value));
@@ -82,7 +85,7 @@ function predictKnown(names,read){
 export function inferConsequences(samples,options){
   const names=distinct(samples.flatMap(t=>Object.keys(t.effects))).sort();
   const models=new Map(names.map(name=>[name,induceResponse(
-    samples.filter(t=>present(t.effects,name)).map(({ref,facts,effects})=>({ref,facts,value:effects[name]})),options
+    samples.filter(t=>present(t.effects,name)).map(({ref,experiment,facts,effects})=>({ref,experiment,facts,value:effects[name]})),options
   )]));
   const read=(facts,name)=>models.get(name)?.forecast(facts)??{status:'insufficient'};
   const forecast=predictKnown(names,read);
@@ -95,6 +98,7 @@ export function inferConsequences(samples,options){
 // A single conflicting measurement is not itself an alternative law.
 export function reviewConsequences(prior,samples,options){
   const local=inferConsequences(samples,options);
+  const experiments=new Map(samples.map(t=>[t.ref,t.experiment??t.ref]));
   const reviews=new Map();
   for(const [name,model] of prior.models){
     const seen=samples.filter(t=>present(t.effects,name));
@@ -141,7 +145,7 @@ export function reviewConsequences(prior,samples,options){
       return {status:'unidentified',source:'scope'};
     const witnesses=r.tests.map(t=>t.keys.every(k=>present(facts,k))?
       t.measured.cells.get(project(t.keys,facts)):undefined);
-    if(witnesses.some(c=>!c||c.refs.length<(options?.repeats??2)))
+    if(witnesses.some(c=>!c||distinct(c.refs.map(ref=>experiments.get(ref))).length<(options?.repeats??2)))
       return {status:'unknown',source:'scope'};
     if(distinct(witnesses.map(c=>c.value)).length!==1)return {status:'disputed',source:'scope'};
     return {status:'supported',value:witnesses[0].value,source:'scope',

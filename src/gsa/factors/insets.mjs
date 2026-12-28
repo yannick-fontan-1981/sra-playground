@@ -10,7 +10,9 @@ import {by,key,midpoint,contains,period} from './scene.mjs';
 import {orient} from './orbits.mjs';
 import {vocabulary} from './symbols.mjs';
 import {contrastGroups,apply} from './cases.mjs';
-import {proposeInterventions,evidence,learnScope,different} from './interventions.mjs';
+import {proposeInterventions,evidence,learnScope,different,courses} from './interventions.mjs';
+import {responseScope,diagnosticEdit,measureScope,repeatTest} from './scope-study.mjs';
+import {sameSequence} from './collections.mjs';
 
 export function detail(s,bbox){
   const [x,y,r,v]=bbox;
@@ -186,12 +188,27 @@ function mural(s,grid,story,options){
 }
 // Explicit examples and inferred regularities end in the same question.
 // Which command changes the still unsatisfied variables, and only those?
-function realization(picture,e,options){
+function realization(picture,e,options,implicit=false){
   const {sites,values,signals,allowed}=picture;
   const id=JSON.stringify(sites),history=e.records?.get(id)??evidence();
   const anticipated=proposeInterventions(values,allowed,signals,history,options);
   if(!anticipated)return;
-  return {id,history,anticipated};
+  if(!options.scopeInquiry)return {id,history,anticipated};
+  const study=responseScope(history.experiments??[],values,allowed,signals);
+  const {wrong}=anticipated;
+  const trial=implicit&&!study.rules.length&&diagnosticEdit(study,wrong.filter(i=>
+    anticipated.masks[i].length===1&&anticipated.masks[i][0]===i));
+  if(trial&&trial.index!==anticipated.index){
+    const i=trial.index;
+    anticipated.index=i;anticipated.scope=anticipated.masks[i];
+    anticipated.op=courses(signals)[i];
+  }
+  const {index,scope}=anticipated;
+  const forecast=study.predict(index);
+  const facts=study.describe(index);
+  const experiment={interventions:study.interventions,origins:study.origins,
+    rules:study.rules,...trial&&{probe:trial},...forecast&&{forecast,agrees:sameSequence(scope,forecast)}};
+  return {id,history,anticipated,experiment,facts};
 }
 function proposal(s,grid,e,options){
   const rule=e.transmitted?.association;
@@ -206,9 +223,9 @@ function proposal(s,grid,e,options){
   const t=cells[index].t;
   const proof={model:story.model,transferred:!!story.transferred,rows:story.rows,
     predicted:story.predicted,goals:story.goals,domain,sites,values,allowed,
-    index,scope,prediction,alternatives,wrong,path,basis,other,masks,
+    index,scope,prediction,alternatives,wrong,path,basis,other,masks,...job.experiment&&{experiment:job.experiment},
     evidence:history.samples.map(t=>t.ref)};
-  return {proof,history,id,t,op};
+  return {proof,history,id,t,op,facts:job.facts};
 }
 function inferred(s,menu,issue,e,options){
   if(issue.stop)return;
@@ -216,7 +233,7 @@ function inferred(s,menu,issue,e,options){
   const values=remaining(s,sites);
   if(values.some(v=>v==null))return;
   const signals=sites.map((_,origin)=>({variable:origin,origin,linked:[],sign:''}));
-  const job=realization({sites,values,signals,allowed},e,options);
+  const job=realization({sites,values,signals,allowed},e,options,true);
   if(!job)return;
   const {id,history,anticipated}=job;
   const {index,scope,op,wrong}=anticipated;
@@ -230,14 +247,24 @@ function inferred(s,menu,issue,e,options){
   const confident=evidence.length>0||estimate.confidence>.5;
   const prediction=values.slice();
   prediction[index]=allowed[index][0];
-  const path=wrong;
+  let path=wrong;
+  const experiment=job.experiment;
+  if(experiment){
+    if(experiment.agrees===false)return;
+    const suffix=[index,...wrong.filter(i=>i!==index)];
+    // A single response is evidence only for that intervention. Offer
+    // one experiment; extrapolate after independent contrasting trials.
+    path=experiment.agrees&&experiment.origins.length>1?suffix:[index];
+    const repeat=repeatTest(values,allowed,history.samples.at(-1),suffix);
+    if(repeat)experiment.repeat=repeat;
+  }
   const proof={model,sites,values,allowed,index,scope,prediction,path,wrong,estimate,evidence,
-    provisional:!confident};
+    ...experiment&&{experiment},provisional:!confident};
   // A shrinking gauge might track the number of unresolved sites.
   // Its progress alone cannot distinguish this from a gesture budget.
   const scale=!options.noCounterLimit&&externalScale(e.accord?.quantity,s,sites);
   const residual=scale&&scale.remaining===wrong.length?scale:undefined;
-  return {proof,history,id,t,op,issue,residual};
+  return {proof,history,id,t,op,issue,residual,facts:job.facts};
 }
 export function offer(s,menu,options,e,plans){
   if(!menu.includes(6))return;
@@ -315,6 +342,7 @@ export function reflect(e,p,n,credit,ref){
   e.records??=new Map();
   e.records.set(id,history);
   const effect=learnScope(history,op,proof.index,proof.values,remaining(n,proof.sites),ref);
+  if(item.facts&&effect)measureScope(history.experiments??=[],item.facts,effect.changed,ref);
   if(!issue)return effect;
   const local=effect&&effect.changed.length===1&&effect.changed[0]===proof.index;
   const restored=local&&effect.after[0]===proof.prediction[proof.index];
