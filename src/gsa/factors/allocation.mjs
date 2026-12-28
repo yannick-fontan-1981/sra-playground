@@ -233,7 +233,8 @@ export class Permutations{
         context:options.conditionalEffects?new Alternatives(options):undefined};
     });
   }
-  restore(kind,exact){
+  restore(kind,exact,reconsider){
+    this.reconsider=exact?reconsider:undefined;
     for(const f of this.fields){f.context?.restore(kind,exact);f.suffix=undefined;f.probe=undefined}
   }
   observe(c,s,n,plan,ref){
@@ -273,6 +274,8 @@ export class Permutations{
     }
   }
   offer(e,s,menu,left,plans){
+    const resume=this.reconsider;
+    this.reconsider=undefined;
     if(!menu.includes(6)&&!this.options.generalChannels||this.options.noArrange)return;
     for(const f of this.fields){
       if(this.options.generalChannels&&f.roles.length){
@@ -293,7 +296,12 @@ export class Permutations{
       const ready=t=>t?.action?menu.includes(t.action.d):t&&menu.includes(6)&&s.label(t.point)?.signature===t.signature;
       const controls=this.options.generalChannels?f.controls.filter(ready).length:f.controls.length;
       const legal=candidates.filter(t=>ready(f.controls.find(a=>opKey(input(a))===opKey(t.command))));
-      const tried=op=>e.tried.has(opKey(op.command));
+      // An exploratory command can become the first step of a newly
+      // justified plan. Grant just that one exception after exact
+      // restoration, only if its learned permutation is still usable.
+      const retry=resume&&identity(resume.state)===identity(current)&&
+        legal.find(t=>!t.guessed&&opKey(t.command)===opKey(resume.commands[0]));
+      const tried=op=>op!==retry&&e.tried.has(opKey(op.command));
       const answer=arrange(current,legal,target,left,tried,18000,schedule?.period,f.suffix);
       const comparison=this.options.jointTests&&!schedule&&f.probe&&legal.length&&left>=2?
         recovery(current,target,legal,answer,[f.probe,f.opening],left,arrange):undefined;

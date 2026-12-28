@@ -597,7 +597,7 @@ export class Reasoner{
       this.inferences?.restore(restored,p.host);
       this.pursuit?.reset();
       this.accord?.restore();
-      e.permutations?.restore(p.host,exact);
+      e.permutations?.restore(p.host,exact,restored?p.reconsiderDistribution:undefined);
       e.companion?.restore(restored);
       e.surface=undefined;
       if(e.trend){e.trend=[];e.attention=undefined}

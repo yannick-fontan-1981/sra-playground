@@ -103,12 +103,14 @@ export function recovery(current,target,operators,answer,alternatives,remaining,
   return {continue:answer?.path?.length??null,choices:choices.sort((a,b)=>a.steps-b.steps)};
 }
 export function cheaper(proof,b,previous,initial){
-  if(!proof||b.left<2)return;
+  // An incomplete search is not a proof of impossibility. The two
+  // prices have to be comparable before changing physical state.
+  if(!Number.isFinite(proof?.continue)||b.left<2)return;
   for(const v of proof.choices){
     const undo=v.host==='undo',state=undo?previous:initial;
-    if(v.unknown||v.steps>b.left||v.steps>=(proof.continue??Infinity)||
+    if(v.unknown||v.steps>b.left||v.steps>=proof.continue||
       !(undo?b.canUndo:b.canReset)||!state||state.ref!==v.ref)continue;
-    return {host:v.host,before:state,question:proof,
+    return {host:v.host,before:state,question:proof,reconsiderDistribution:v,
       rationale:'retain measured transitions and restore the less costly starting distribution'};
   }
 }

@@ -34,6 +34,7 @@ test('compare direct continuation with undo and reset including their charge, au
   assert.equal(cheaper(prices,{...menu,canReset:false},old,start).host,'undo');
   assert.equal(cheaper(prices,menu,{},{}),undefined);
   assert.equal(cheaper({...prices,continue:2},menu,old,start),undefined);
+  assert.equal(cheaper({...prices,continue:null},menu,old,start),undefined);
   assert.equal(cheaper(prices,{...menu,left:1},old,start),undefined);
 });
 test('one witnessed channel motivates a test of another and a later counterexample revises the comparison',()=>{
