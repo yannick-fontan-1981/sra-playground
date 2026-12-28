@@ -21,11 +21,12 @@ export function run(create,first,s){
     const next=board(out.frame,out.frames,i+1);
     const r=s.review(b,command,next,!!out.levelsCompleted);
     const after=game.position();
-    if(['role-suspended','method-supported'].includes(r.status))claims.length=0;
+    if(['role-suspended','method-supported','attribution-suspended'].includes(r.status))claims.length=0;
     const actor=r.diagnosis?.actor?.centre??r.actor;
     if(actor)claims.push(equal(actor,start));
     if(r.centre)claims.push(equal(r.centre,after)&&equal(r.origin??r.centre,start));
     steps.push({command,stage,status:r.status,source:b.o.frame_hash,after,actor,centre:r.centre,
+      ...(r.status.startsWith('attribution-')?{audit:r,offer}:{}),
       learned:r.learned,...(r.recall?.matches.length?{recall:r.recall}:{}),
       ...(transfer?{transfer,observed:r.transfer,accurate:equal(transfer.prediction,after)&&equal(transfer.h.dest,steps.at(-1).after)
         &&equal(transfer.prediction,start)}:{})});

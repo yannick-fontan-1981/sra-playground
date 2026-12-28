@@ -41,15 +41,40 @@ export class ReliabilityMemory extends MethodMemory {
     }
     return this.rating({layout,refs});
   }
+  #primary(e){
+    if(!e||e.refs[1]===e.witness[1])return;
+    for(const rows of this.#events.values()){
+      if(rows.some(t=>['retained','replaced'].includes(t.state)&&
+        t.refs.every((v,i)=>v===e.witness[i])&&t.witness.every((v,i)=>v===e.refs[i])))return rows;
+    }
+  }
   rating(record){
     const events=this.#events.get(identity(record))??[];
     const has=status=>events.some(e=>e.state===status);
     const positive=has('retained')||has('confirmed');
-    const role=has('replaced')?(positive?'conflict':'withdrawn'):
+    const contrast=events.find(e=>e.state==='confirmed');
+    const linked=this.#primary(contrast);
+    const broken=contrast&&contrast.refs[1]!==contrast.witness[1]&&(!linked||
+      (linked.some(t=>t.state==='replaced')&&linked.some(t=>['retained','confirmed'].includes(t.state))));
+    const role=broken?'dependency-open':has('replaced')?(positive?'conflict':'withdrawn'):
       positive?'contrasted':has('competing')?'suspended':has('isolated')?'provisional':
       has('incomplete')?'incomplete':'unexamined';
     return {role,eligible:role==='contrasted'||role==='provisional',
       evidence:structuredClone(events)};
+  }
+  mayAdapt(source,seeds){
+    if(super.mayAdapt(source,seeds))return true;
+    // One episode, one vote. A verified second axis can license a new
+    // experiment without counting a second independent source.
+    for(const entries of this.#events.values()){
+      const e=entries.find(t=>t.layout===source.layout&&t.state==='confirmed');
+      if(!e||this.rating(e).role!=='contrasted'||e.refs[1]===e.witness[1])continue;
+      if(this.#primary(e)){
+        source.license={kind:'two-axis',primary:[...e.witness],contrast:[...e.refs]};
+        return true;
+      }
+    }
+    return false;
   }
   usable(record){
     // A negative local test is still evidence against this use.

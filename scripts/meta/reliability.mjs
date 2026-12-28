@@ -18,7 +18,7 @@ for(const probe of [false,true]){
   const original=memory.checkpoint().records;
   assert(!memory.rules('no-source').length);
   for(const {code,level,first,checkpoint} of source.filter(s=>s.checkpoint.records.length)){
-    const g=(await fixture(code,level-1))(),s=new ReliableEpisode(memory,{recall:false,probe});
+    const g=(await fixture(code,level-1))(),s=new ReliableEpisode(memory,{recall:false,probe,link:false});
     const seen=new Set(),steps=[];
     let b=board(g.frame,null,0);
     for(let i=0;i<10;i++){

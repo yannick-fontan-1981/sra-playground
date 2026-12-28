@@ -54,9 +54,10 @@ function contrasts(audit,b,menu){
 // Compare commitments made before intervention. A missing signature is
 // not proof of immobility. Resolve only after a unique complete round trip.
 export class ReliableEpisode extends MemoryEpisode {
-  constructor(memory=new ReliabilityMemory(),{recall=true,adapt=true,probe=true}={}){
+  constructor(memory=new ReliabilityMemory(),{recall=true,adapt=true,probe=true,link=true}={}){
     super(memory,recall,adapt);
     this.probe=probe;
+    this.link=link;
   }
   suggest(b,menu,prior){
     const a=this.audit;
@@ -149,7 +150,7 @@ export class ReliableEpisode extends MemoryEpisode {
     const proof=this.memory.learn(path,revised);
     if(!proof||pattern(winner.carried)!==proof.layout)return {status:'attribution-open',checks};
     const rating=this.memory.assess({...a.record,state:index?'replaced':'retained',witness,rivals:1});
-    const confirmation=this.memory.assess({...proof,state:'confirmed',witness,rivals:1});
+    const confirmation=this.memory.assess({...proof,state:'confirmed',witness:this.link?a.record.refs:witness,rivals:1});
     if(rating.role==='conflict'||!confirmation.eligible)return {status:'attribution-open',checks,rating,confirmation};
     this.representation={centre:winner.centre,scope:'unique reversible response on second axis'};
     return {...this.representation,status:index?'attribution-revised':'attribution-retained',

@@ -104,3 +104,18 @@ test('two complete responses on both axes keep both hypotheses open',async()=>{
   assert.equal(end.status,'attribution-open');
   assert.equal(lab.memory.rules('no-source').length,0);
 });
+test('a contradiction reopens the dependent decision, not unrelated transport',async()=>{
+  const {r,memory,step}=await start();
+  step();
+  const final=step().r;
+  const rules=memory.rules('no-source',true);
+  assert.equal(rules.find(x=>x.layout==='01000').license.kind,'two-axis');
+  assert.equal(rules.find(x=>x.layout==='01111').adapted.from,'01000');
+  const before=memory.checkpoint();
+  memory.assess({...r.learned,state:'retained',rivals:1,witness:['a','b','c']});
+  const resumed=new ReliabilityMemory(memory.checkpoint());
+  assert.equal(resumed.rating(r.learned).role,'conflict');
+  assert.equal(resumed.rating(final.proof).role,'dependency-open');
+  assert.deepEqual(resumed.rules('no-source',true),[]);
+  assert.deepEqual(resumed.checkpoint().records,before.records);
+});

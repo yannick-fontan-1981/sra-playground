@@ -75,6 +75,7 @@ export class MethodMemory {
     if(valid(r)&&this.record(r))return r;
   }
   usable(){return true;}
+  mayAdapt(source,seeds){return seeds>=2;}
   rules(gap,adapt=false){
     const groups=new Map();
     for(const r of this.#records.values()){
@@ -91,7 +92,7 @@ export class MethodMemory {
     // partition sizes, without telling the learner which slot is a marker.
     if(adapt)for(const source of [...groups.values()]){
       const seeds=Object.values(source.sources).reduce((a,b)=>a+b,0);
-      if(seeds<2||seeds<=source.misses)continue;
+      if(seeds<=source.misses||!this.mayAdapt(source,seeds))continue;
       for(let i=0;i<5;i++)for(let j=0;j<i;j++){
         const a=[...source.layout];
         [a[i],a[j]]=[a[j],a[i]];
@@ -110,6 +111,7 @@ export class MethodMemory {
     const rules=this.rules(gap,adapt);
     const active=new Map(rules.filter(r=>r.active).map(r=>[r.layout,r.min]));
     if(!active.size)return {rules,matches:[]};
+    // Allow one occluded sample but require a moving majority.
     return {rules,...enumerate(event,before,after,budget,h=>
       active.has(h.layout)&&h.support>=Math.max(3,active.get(h.layout)-1))};
   }
@@ -117,21 +119,21 @@ export class MethodMemory {
 
 // Auditing a source must also find competitors outside the learned vocabulary.
 export function enumerate(event,before,after,budget,accept){
-    const matches=[];
-    if(event.changes.length>budget.maxDelta)return {matches,limit:'delta'};
-    // At least one of the five outgoing samples must have changed.
-    for(let d=3;d<=budget.maxStride;d+=2){
-      const seen=new Set();
-      for(const {p} of event.changes)for(const v of unit){
-        const centre=at(p,v,(d-1)/2),k=centre.join();
-        if(seen.has(k))continue;
-        seen.add(k);
-        const h=transition(before,after,centre,d,event.command);
-        if(!h)continue;
-        h.layout=pattern(h.carried);
-        if(accept(h))matches.push(h);
-        if(matches.length>budget.candidates)return {matches:[],limit:'candidates'};
-      }
+  const matches=[];
+  if(event.changes.length>budget.maxDelta)return {matches,limit:'delta'};
+  // At least one of the five outgoing samples must have changed.
+  for(let d=3;d<=budget.maxStride;d+=2){
+    const seen=new Set();
+    for(const {p} of event.changes)for(const v of unit){
+      const centre=at(p,v,(d-1)/2),k=centre.join();
+      if(seen.has(k))continue;
+      seen.add(k);
+      const h=transition(before,after,centre,d,event.command);
+      if(!h)continue;
+      h.layout=pattern(h.carried);
+      if(accept(h))matches.push(h);
+      if(matches.length>budget.candidates)return {matches:[],limit:'candidates'};
     }
-    return {matches};
+  }
+  return {matches};
 }
