@@ -9622,3 +9622,22 @@ Les applications sont les affectations de valeurs, les permutations d'acteurs, l
 ### U217b — Contrôle général de la factorisation des affectations
 
 Le [neuvième contrôle masqué](evidence/U217b-verdict.json) démarre à la première image des 138 jeux avec le pilote du lot U217a, puis vérifie les 15 858 gestes en rejeu. Résultat inchangé, 60 jeux terminés, 442 niveaux et zéro perte de niveau par jeu par rapport à U209n. Le temps mural cumulé des parcours vaut 1 905,506 s, les parcours étant parallélisés. Le contrôle des 329 fichiers chargés ne rencontre aucun identifiant de jeu sous forme littérale. Cette vérification n'exclut pas une influence historique de la conception. Pas de nouveau dossier à distiller.
+
+### U216d–e — Apprendre à reconnaître une intervention à partir de ses effets
+
+L'[apprentissage des enchaînements](evidence/U216d-chains.json.gz) décrit le lien entre le point précédent, son changement et chaque composant actuel. Pour les 1 624 enchaînements avec changement visible, rajouter la réponse et ses équivalents à la liste de choix donne un taux de premier rang de 60,87 %. Le même classement sur les seuls points disponibles donne 6,85 %. Le point de référence ou un équivalent connu manque souvent à cette liste. Ce contrôle motive l'essai direct des effets physiques.
+
+[Rejeux avec bifurcations](evidence/U216d-physical.json.gz) sur 33 jeux déjà réussis, 1 922 clics dont 1 641 après un clic, changements ou non. 11 318 observations distinctes dont 8 286 nouveaux essais, 40 496 gestes facturés en comptant 21 648 gestes de reconstruction et 8 152 tentatives de restauration. Trois répétitions indépendantes sur SB26, STCK et ZIPP retrouvent exactement les mêmes observations, coûts et retours. Le taux ci-dessous donne le même retour public que la démonstration ou un niveau franchi. Chaque jeu pèse autant, le départage des ex æquo est déterministe.
+
+| Choix après un clic | Retour recherché | Changement observé |
+|---|---:|---:|
+| Point témoin | 6,40 % | 38,21 % |
+| Classement des rôles | 8,40 % | 39,08 % |
+| Effet isolé | 5,05 % | 39,09 % |
+| Imitation du choix | 7,34 % | 41,55 % |
+| Même adresse | 10,31 % | 70,62 % |
+| Relation au geste précédent | 11,73 % | 55,68 % |
+
+En donnant **après coup** le composant visé pour les 1 610 cas où il est repéré, son point représentatif reproduit 98,34 % des effets. Ce témoin de couverture n'est pas disponible au décideur. D'où le passage à la reconnaissance de la classe du composant.
+
+[Modèles U216e](evidence/U216e-classes.json.gz) sur cinq partitions séparant le receveur de ses donneurs. Les données d'apprentissage proviennent des démonstrations, des bifurcations de départ et de quatre sondes indépendantes du classement appris. Les sondes des autres classements sont écartées car leurs donneurs pourraient inclure le futur receveur. Les trois questions distinctes concernent le choix, la reproduction de l'effet et la présence d'un changement. Elles utilisent les mêmes descriptions de forme, de structure, de point et d'enchaînement. Sur 1 900 décisions avec changement, retour connu au premier rang dans 12,28 % des cas en moyenne contre 1,43 % à égalité, positions non vérifiées comptées à zéro, égalités partagées. Les deux mesures diffèrent par le dénominateur, le départage et le test des positions inconnues. Une correspondance sur un clic reste une mesure locale. Vérifier avec `node scripts/unified/teach-action-chains.mjs --verify`, `node scripts/unified/test-natural-actions.mjs` et `node scripts/unified/teach-target-classes.mjs --verify`.

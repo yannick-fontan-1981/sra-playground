@@ -68,16 +68,16 @@ export function examples({trace,source,audit}){
   }
   return {visits,controls,aliases,positive,inert,access,choice,compared};
 }
-export function collect(fn=reference){
+export function collect(fn=reference,extract=examples){
   const samples=[];
   for(const code of successes){
     const q=fn(code);
     assert.equal(q.source.code,code);
-    samples.push({code,proof:q.trace.proof,source:q.source.hash,...examples(q)});
+    samples.push({code,proof:q.trace.proof,source:q.source.hash,...extract(q)});
   }
   return samples;
 }
-function overview(scores,labels=tasks){
+export function overview(scores,labels=tasks){
   const out={};
   for(const task of labels){
     const rows=scores.filter(t=>t[task].length);
@@ -88,6 +88,10 @@ function overview(scores,labels=tasks){
   return out;
 }
 const order=(a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en');
+export function learnComparisons(samples,task,vocabulary,settings={}){
+  const baskets=samples.filter(t=>t[task].length).map(t=>balanced(t[task])).sort(order);
+  return induce(baskets,{depth:5,sources:3,vocabulary,...settings});
+}
 export function fit(samples){
   assert.deepEqual(samples.map(r=>r.code).sort(),successes);
   const bank=read(evidence+'U28-bank.json.gz'),scores=[];
@@ -96,8 +100,7 @@ export function fit(samples){
     const donors=outside.map(t=>t.code);
     assert(donors.every(c=>!test.includes(c)));
     const model=validateEvidence(Object.fromEntries(tasks.map(task=>{
-      const baskets=outside.filter(t=>t[task].length).map(t=>balanced(t[task])).sort(order);
-      return [task,induce(baskets,{depth:5,sources:3,vocabulary:predicates})];
+      return [task,learnComparisons(outside,task,predicates)];
     })));
     for(const t of samples.filter(t=>test.includes(t.code)&&t.visits)){
       const exact=(score,select)=>t.compared.flatMap(({yes,no})=>{

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {continuation,linkMask,links} from '../../src/gsa/factors/action-chains.mjs';
 import {scan} from '../../src/gsa/factors/scene.mjs';
 import {validateEvidence,perspective,address,predicates,expectation} from '../../src/gsa/factors/action-evidence.mjs';
 import {read,evidence,digest} from '../../scripts/unified/harness.mjs';
@@ -31,14 +32,21 @@ test('access guards preserve holes, irregular regions, margins and the previous 
   const previous=[2,6],base=perspective(scan(board),{scene:scan(old),p:previous});
   assert.equal(new Set(predicates).size,predicates.length);
   assert(predicates.length<=30);
+  assert.equal(new Set(links).size,links.length);
+  assert(links.length<=30);
+  const chain=continuation(scan(old),previous,scan(board));
   for(let i=0;i<8;i++)for(let k=1;k<=3;k++){
     const {f,scene}=transform(board,i,k);
-    const view=perspective(scene,{scene:transform(old,i,k).scene,p:f(previous)});
+    const before=transform(old,i,k).scene;
+    const view=perspective(scene,{scene:before,p:f(previous)});
+    const passage=continuation(before,f(previous),scene);
     for(const [y,row]of board.entries())for(const x of row.keys()){
       const m=address(base,[x,y]),[u,v]=f([x,y]);
       assert(Number.isSafeInteger(m));
-      for(let a=0;a<k;a++)for(let b=0;b<k;b++)
+      for(let a=0;a<k;a++)for(let b=0;b<k;b++){
         assert.equal(address(view,[u+a,v+b]),m,JSON.stringify({x,y,i,k,a,b}));
+        assert.equal(linkMask(passage,[u+a,v+b]),linkMask(chain,[x,y]),JSON.stringify({x,y,i,k,a,b}));
+      }
     }
   }
 });
