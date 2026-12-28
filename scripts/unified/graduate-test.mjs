@@ -60,6 +60,36 @@ export function codeAudit(cwd,sha,modules){
   assert.equal(bytes.length,cursor);
   return {files:names.length,manifest:digest(files),literalMatches:[...identifiers].sort()};
 }
+// Explicit projection of a complete arm, never a prefix, cohort or
+// per-case trace. Names, nested values and vector counters cannot be
+// smuggled into a verdict through diagnostic fields.
+const measurements=[
+  ['activity','conjectures','chosen temporal realized refuted credit unknown'],
+  ['future','deferred','proposed established mismatch incomplete atTerm successor creditAtTerm creditEarly broken'],
+  ['opportunity','opportunities','prepared established mismatch unknown early unavailable interrupted followed reordered predicted contradicted unreadable credit'],
+  ['interaction','interaction','selected matched missed unknown early interrupted changed followed reordered verified refuted missing credit']
+];
+export function aggregateOnly(rows,expected){
+  assert(Number.isSafeInteger(expected)&&expected>1&&rows.length===expected);
+  const answer={};
+  for(const [target,source,names] of measurements){
+    const raw=rows.map(t=>t.learning[source]).filter(Boolean);
+    if(!raw.length)continue;
+    const totals={};
+    for(const name of names.split(' ')){
+      let sum=0;
+      for(const record of raw){
+        const v=record[name];
+        assert(Number.isSafeInteger(v)&&v>=0);
+        sum+=v;
+      }
+      assert(Number.isSafeInteger(sum));
+      totals[name]=sum;
+    }
+    answer[target]=totals;
+  }
+  return answer;
+}
 function quiet(cwd,args){
   execFileSync(process.execPath,args,{cwd,windowsHide:true,stdio:'ignore'});
 }
@@ -97,6 +127,8 @@ export async function evaluate(cwd,policy,tag,workers=3){
     }
     stage='sources';
     const code=codeAudit(cwd,source,Object.values(arm.modules).flat());
+    assert.equal(code.literalMatches.length,0);
+    const diagnostics=aggregateOnly(arm.rows,ref.rows.length);
     const result=outcomes(ref.rows,arm.rows,prior);
     assert.equal(digest(loadRegister()),digest(prior));
     stage='registration';
@@ -109,22 +141,7 @@ export async function evaluate(cwd,policy,tag,workers=3){
       const q=register(file,archive);
       assert.deepEqual(q.added.sort(),result.enrolled);
     }
-    // Only pooled, outcome-independent counters leave an unsuccessful
-    // episode. Do not expose per-game activations or diagnostic traces.
-    const questions=arm.rows.map(t=>t.learning.conjectures).filter(Boolean);
-    const activity=questions.length?Object.fromEntries(
-      ['chosen','temporal','realized','refuted','credit','unknown'].map(k=>[k,questions.reduce((s,t)=>s+t[k],0)])):null;
-    const later=arm.rows.map(t=>t.learning.deferred).filter(Boolean);
-    const future=later.length?Object.fromEntries(['proposed','established','mismatch','incomplete','atTerm',
-      'successor','creditAtTerm','creditEarly','broken'].map(k=>[k,later.reduce((s,t)=>s+t[k],0)])):null;
-    const local=arm.rows.map(t=>t.learning.opportunities).filter(Boolean);
-    const opportunity=local.length?Object.fromEntries(['prepared','established','mismatch','unknown','early','unavailable','interrupted',
-      'followed','reordered','predicted','contradicted','unreadable','credit'].map(k=>[k,local.reduce((s,t)=>s+t[k],0)])):null;
-    const decisions=arm.rows.map(t=>t.learning.interaction).filter(Boolean);
-    const interaction=decisions.length?Object.fromEntries(['selected','matched','missed','unknown','early','interrupted','changed',
-      'followed','reordered','verified','refuted','missing','credit'].map(k=>[k,decisions.reduce((s,t)=>s+t[k],0)])):null;
-    const verdict={source,policy,...activity&&{activity},...future&&{future},...opportunity&&{opportunity},
-      ...interaction&&{interaction},cost:{cpuUs:arm.summary.cpuUs,undo:arm.summary.undo,
+    const verdict={source,policy,...diagnostics,cost:{cpuUs:arm.summary.cpuUs,undo:arm.summary.undo,
       reset:arm.summary.reset},recordedAt:new Date().toISOString(),reference:digest(ref),prior:digest(prior),code,
       totals:totals(arm.rows),
       scope:'previously open panel, only completed trajectories returned',

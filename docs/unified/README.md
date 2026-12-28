@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Élargissement à l’aveugle.** [Contrat initial](#elargissement) · [Diagnostic méthodologique de M0R0](#elargissement-par-blocage) · [Invention avant toute observation](#elargissement-aveugle) · [Composition des 28 cohérences](#invention-coherences) · [Variation des paramètres](#elargissement-parametres) · [Mesure sur les 138 jeux](#verdict-elargissement).
+**Élargissement à l’aveugle.** [Contrat initial](#elargissement) · [Diagnostic méthodologique de M0R0](#elargissement-par-blocage) · [Invention avant toute observation](#elargissement-aveugle) · [Composition des 28 cohérences](#invention-coherences) · [Variation des paramètres](#elargissement-parametres) · [Contrôle par retrait](#reconstruction-aveugle) · [Mesure sur les 138 jeux](#verdict-elargissement).
 
 **Repère antérieur au lot U220.** Le [contrôle U217f](evidence/U217f-verdict.json) sur le pilote commun `56025939c` conserve 60 jeux sur 138 et 442 niveaux sur 931. Les 15 858 gestes ont été vérifiés. Aucune perte de niveau et aucune inscription supplémentaire sur cette vague. La cohorte de réussites a un [codage spécifique complet](evidence/U215c-lineage.json.gz) pour ses 10 888 décisions et une [traduction commune](evidence/U211-progress.json) pour ses 207 modèles et 207 principes admis. Les 10 journaux guidés et les 50 reconstructions symboliques restent identifiés séparément. Une traduction peut exister avant que sa réutilisation soit observée. [U215c](evidence/U215c-reuse.json.gz) mesure 377 liens sur 414 avec une fonction appelée dans plusieurs jeux, dont 245 avec citation du module des deux côtés. Les 43 inscriptions historiques ne démontrent pas un transfert indépendant. Les séries de classement U216, de disponibilité U218 et d’accès aux clics U220 restent expérimentales. Le contrôle U220d perd un niveau et ne remplace pas la référence. Les mesures U219 qualifient des opérations communes distinctes du simple décompte de citations.
 
@@ -10533,3 +10533,27 @@ L’accessibilité presque universelle du graphe de U247a peut être obtenue ave
 Avant génération, ne conserver que le rôle d’entrée, le rôle de sortie, l’opérateur et la méthode. L’accès à tout autre champ et l’énumération des métadonnées sont interdits par une garde. Un [test](../../tests/unified/widening-holdout.test.mjs) fait échouer toute tentative de lecture des noms ou des résultats. Les 207 entrées se ramènent à 204 signatures distinctes. Pour chacun des 123 couples non orientés de rôles, retirer ensemble toutes les signatures de ce couple, y compris la direction inverse. L’[examinateur](../../scripts/unified/widening-holdout.mjs) donne au générateur uniquement les signatures restantes. Le générateur émet ses propositions dans les deux directions sans recevoir ni cible, ni index de ligne masquée. Ensuite seulement, comparer à ce qui avait été retiré.
 
 Mesure principale fixée avant l’expérience, le nombre de signatures restituées exactement parmi les 204. Mesures secondaires, rôles seuls, rôles avec représentations directement compatibles, même opérateur, même méthode, unicité, indépendance de deux dérivations. Une proposition absente du catalogue reste inconnue. Elle ne constitue pas un faux positif établi. Comparer à 64 mélanges déterministes conservant le graphe typé et la fréquence de chaque association opérateur et méthode. Mélanges par échanges sans création de doublons, sans hypothèse d’échantillonnage uniforme. Refaire le test en retirant les rôles de but explicites. La mesure ne porte ni sur une victoire ni sur la validité sémantique d’une proposition hors du catalogue.
+
+### U250b · Une analogie peut retrouver le sujet et manquer le raisonnement
+
+[Mesure après gel du protocole en 18e3b88bd](evidence/U250a-holdout.json.gz). Sur les 204 signatures distinctes, après retrait de chaque famille dans les deux directions, une chaîne de types peut encore relier 132 couples d’extrémités demandés. La proposition par analogie U243b est évaluée séparément.
+
+| Récupération de l’entrée retirée | Sur 204 signatures | Sans but explicite, sur 176 |
+|---|---:|---:|
+| Les deux rôles | 104 | 80 |
+| Les deux rôles avec les bonnes représentations | 50 | 36 |
+| Ces représentations et l’opération | 16 | 12 |
+| Ces représentations et la méthode | 10 | 8 |
+| Les quatre champs exacts | 4 | 4 |
+| Proposition exacte et seule sur les deux rôles | 0 | 0 |
+| Proposition exacte avec deux dérivations disjointes | 0 | 0 |
+
+Ces résultats concernent la récupération parmi **toutes** les hypothèses, pas un premier choix. Les 123 retraits cumulent 31 844 propositions, dont beaucoup reviennent à plusieurs reprises. L’opérateur et la méthode peuvent être retrouvés par deux propositions différentes. Une méthode sans sa bonne opération ne compte jamais comme une récupération exacte.
+
+Le contrôle permuté atteint une médiane de 29 signatures aux bons types et atteint ou dépasse 50 dans 1 des 64 mélanges. Pour la signature exacte, la médiane est nulle mais 17 des 64 mélanges atteignent ou dépassent 4. On ne dispose pas d’une séparation convaincante sur le critère principal. La procédure n’est pas un échantillonnage uniforme et ne fournit pas de probabilité calculée de généralisation.
+
+**Limite de construction.** U243b exige qu’un même couple opération et méthode existe déjà avec au moins une extrémité correcte. Cette condition, nécessaire mais insuffisante, est possible dans seulement 55 cas sur 204. Les 149 autres échappent à ce type de reproduction avant même de considérer la force des analogies. La prochaine hypothèse consiste à transmettre séparément l’opération et la méthode, en contrôlant le nombre de propositions émises. Cette analyse ne repose sur aucun récit, échec ou action individuelle du panel natif.
+
+Vérification isolée avec `node scripts/unified/widening-isolation.mjs --holdout`, neuf fichiers autorisés, empreinte `86119aeb9d98a06e9a9e5cca20ad30940079cdf9322df244b60d688077f0340d`. Les contrôles des 64 mélanges maintiennent le graphe typé et la fréquence de chaque couple de fonctions. Le test interdit l’accès aux métadonnées, y compris aux noms et aux résultats. La protection vaut pour le calcul à partir des signatures. L’origine historique des connaissances reste connue.
+
+Pour les prochaines évaluations natives, l’[examinateur](../../scripts/unified/graduate-test.mjs) centralise les seuls compteurs globaux admis. Il rejette une campagne incomplète, un diagnostic textuel, un tableau transmis à la place d’un compteur ou une correspondance littérale entre une constante du code chargé et un nom du panel. Les [tests](../../tests/unified/aggregate-only.test.mjs) contrôlent aussi l’indépendance vis-à-vis de l’ordre. Cette précaution ne garantit pas l’absence de biais humain antérieur.
