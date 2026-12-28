@@ -4,9 +4,10 @@ import {compose,transfer,complete,identity,lifting} from './allocation.mjs';
 import {chronology} from './timing.mjs';
 import {imprint,inferReferences,previews} from './references.mjs';
 import {distributions} from './populations.mjs';
-import {locus,taxicab} from './scene.mjs';
+import {locus,taxicab,key} from './scene.mjs';
 import {contours} from './carriage.mjs';
 import {distill,expandGroup} from './subdivision.mjs';
+import {stockSignature,Stock,matchesStock} from './residual-stock.mjs';
 import {encoded} from './collections.mjs';
 
 function terms(s,p){
@@ -87,11 +88,15 @@ export function invest(spec,places,left,focus,patterns,max,scope=true){
     compose(spec,places,stop,focus,undefined,max+1,visit,lifting):undefined;
   return {answer:plain??group,paid,spent,upper:group?.cost};
 }
-function nominate(spec,places,focus,left,verify,patterns,estimate,scope){
+function nominate(spec,places,focus,left,verify,patterns,estimate,scope,stock){
   const budgeted=estimate&&patterns?.length?invest(spec,places,left,focus,patterns,6400,!!scope):undefined;
   // Keep the independent historical fallback if a restricted search
   // cannot build a complete route. Report the two prices separately.
-  const trail=budgeted?.answer??grouped(spec,places,left,focus,patterns,compose(spec,places,left,focus));
+  // A verifiable residual avoids enumerating independent orderings
+  // of the same allocation. Keep other methods for genuinely layered
+  // assignments and for an exchange not yet justified by observation.
+  const residual=stock?.residual(focus);
+  const trail=residual??budgeted?.answer??grouped(spec,places,left,focus,patterns,compose(spec,places,left,focus));
   if(!trail)return;
   const path=trail.moves.flatMap(move=>move.map(i=>spec.sites[i].p));
   if(focus!=null)path.shift();
@@ -103,7 +108,9 @@ function nominate(spec,places,focus,left,verify,patterns,estimate,scope){
   if(path.length>left)return;
   const phase=trail.moves.length?(focus==null?'select':'apply'):'confirm';
   const [from,to]=trail.moves[0]??[];
-  return {phase,path,from,to,object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded,cut:trail.cut,subdivision:trail.subdivision,
+  return {phase,path,from,to,object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded??0,cut:trail.cut??false,subdivision:trail.subdivision,
+    ...residual&&{residual:{projection:residual.projection,observed:residual.observed,
+      remaining:residual.remaining,next:residual.moves.length?stock.expect(from,to):null}},
     ...(budgeted&&{pricing:{paid:budgeted.paid,procedure:budgeted.spent,upper:budgeted.upper,
       fallback:!budgeted.answer,chosen:trail.cost}})};
 }
@@ -147,6 +154,8 @@ export class Commitments{
       if(possible.length===1){
         this.current=possible[0];
         if(this.learned)this.current.effects=[this.current.places];
+        const manifest=this.options.exchangeTests&&stockSignature(this.current.spec,context.old);
+        if(manifest)this.current.stock=new Stock(manifest);
         if(this.current.spec.explanation){
           const x=this.current.spec.explanation;
           this.counts.substitutions++;this.counts.cycles+=+x.cycle;
@@ -158,7 +167,7 @@ export class Commitments{
     const h=this.current;
     if(!h)return;
     const {spec,places,focus}=h;
-    const v=nominate(spec,places,focus,left,menu.includes(5),patterns,this.options.liftTests,this.options.scopeTests);
+    const v=nominate(spec,places,focus,left,menu.includes(5),patterns,this.options.liftTests,this.options.scopeTests,h.stock);
     if(!v){this.abandon();return}
     const phase=v.phase;
     if(phase==='apply'&&!q?.mark){this.abandon();return}
@@ -169,7 +178,7 @@ export class Commitments{
     const prior=h.observed+Number(!!h.spec.explanation);
     const predicted=prior/(prior+1);
     const application={phase,from:v.from,to:v.to,object:v.object,proposal:h.claim,
-      ledger:identity(places),observed:h.observed,...v.pricing&&{pricing:v.pricing},...v.subdivision&&{subdivision:v.subdivision}};
+      ledger:identity(places),observed:h.observed,...v.residual&&{residual:v.residual},...v.pricing&&{pricing:v.pricing},...v.subdivision&&{subdivision:v.subdivision}};
     plans.push({command,terms:t,relation:'distribute',route:v.path,allocation:application,
       expanded:v.expanded,cut:v.cut,utility:1+predicted});
   }
@@ -190,7 +199,18 @@ export class Commitments{
     const h=this.current;
     if(!h)return;
     const t=p.plan.allocation;
-    if(!t){this.current=undefined;return}
+    if(!t){
+      if(h.stock&&next&&h.focus!=null&&p.c.p){
+        const to=h.spec.sites.findIndex(z=>key(z.p)===key(p.c.p));
+        const changed=to>=0&&h.stock.record(h.focus,to,next);
+        if(changed){
+          h.observed++;h.focus=undefined;
+          h.places=h.stock.state.map(i=>i==null?[]:[i]);
+          return {participated:false,exchange:changed};
+        }
+      }
+      this.current=undefined;return;
+    }
     if(credit){
       if(h.memorize&&h.observed){
         const timing=!this.options.noTiming&&chronology(p.s.rows,film,h.spec.reference,h.memorize.axis);
@@ -213,17 +233,18 @@ export class Commitments{
     const {spec,places}=h;
     if(t.phase==='select'){
       const r=contours(p.s.rows,next.rows,p.c.p);
-      this.confirmed=!!r.length;
+      this.confirmed=!!r.length&&(!h.stock||matchesStock(next,h.stock.contract,h.stock.state));
       if(this.confirmed){this.counts.acquired++;h.focus=t.from}
     }else if(t.phase==='apply'){
       const item=spec.items[t.object];
       const site=spec.sites[t.to],size=Math.max(...[0,1].map(j=>site.box[j+2]-site.box[j]+1));
       const qualified=effect?.packets.some(a=>a.tone===item.tone&&
         a.count===item.mass&&taxicab(a.to,site.p)<=size);
-      this.confirmed=!!qualified;
+      const received=h.stock?.record(t.from,t.to,next);
+      this.confirmed=h.stock?!!received:!!qualified;
       if(this.confirmed){
         this.counts.supported++;h.observed++;
-        h.places=transfer(spec,places,t.from,t.to);
+        h.places=received?received.positions.map(i=>i==null?[]:[i]):transfer(spec,places,t.from,t.to);
         h.effects?.push(h.places);
         h.focus=undefined;
       }
