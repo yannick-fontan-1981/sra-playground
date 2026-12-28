@@ -36,6 +36,16 @@ function affinity(h,command,exposed,rows){
   }
   return match/(h.d*h.d);
 }
+// Missing visibility is not negative evidence. Require the competitor to
+// remain at its origin, or a majority of its predicted samples to newly
+// appear at the destination. Neither outcome proves physical agency.
+function visibility(model,command,before,after){
+  const site=move(model,command);
+  const old=sample(before,site,model.d,command),now=sample(after,site,model.d,command);
+  const stationary=congruent(model.carried,sample(after,model.centre,model.d,command));
+  const gained=now.filter((v,i)=>v===model.carried[i]&&v!==old[i]).length;
+  return {site,stationary,gained,observed:stationary||2*gained>now.length};
+}
 function contrasts(audit,b,menu){
   const choices=[];
   for(const command of menu){
@@ -54,10 +64,11 @@ function contrasts(audit,b,menu){
 // Compare commitments made before intervention. A missing signature is
 // not proof of immobility. Resolve only after a unique complete round trip.
 export class ReliableEpisode extends MemoryEpisode {
-  constructor(memory=new ReliabilityMemory(),{recall=true,adapt=true,probe=true,link=true}={}){
+  constructor(memory=new ReliabilityMemory(),{recall=true,adapt=true,probe=true,link=true,requireVisible=true}={}){
     super(memory,recall,adapt);
     this.probe=probe;
     this.link=link;
+    this.requireVisible=requireVisible;
   }
   suggest(b,menu,prior){
     const a=this.audit;
@@ -145,6 +156,9 @@ export class ReliableEpisode extends MemoryEpisode {
       return {status:'attribution-open',checks,continueSearch:!!this.audit};
     }
     const index=verified[0].index,winner=a.bodies[index],witness=[out.from,out.to,to];
+    const rival=visibility(a.bodies[1-index],out.command,out.before,out.after);
+    if(this.requireVisible&&!rival.observed)
+      return {status:'attribution-open',reason:'unobserved-rival',checks,rival};
     const path=[out,{command,from,to,before:b.rows,after:next.rows}];
     const revised={status:'role-revised',centre:winner.centre,displaced:move(winner,out.command)};
     const proof=this.memory.learn(path,revised);
@@ -154,6 +168,6 @@ export class ReliableEpisode extends MemoryEpisode {
     if(rating.role==='conflict'||!confirmation.eligible)return {status:'attribution-open',checks,rating,confirmation};
     this.representation={centre:winner.centre,scope:'unique reversible response on second axis'};
     return {...this.representation,status:index?'attribution-revised':'attribution-retained',
-      previous:a.bodies[0].centre,checks,proof,rating,confirmation};
+      previous:a.bodies[0].centre,checks,proof,rating,confirmation,...(this.requireVisible?{rival}:{})};
   }
 }

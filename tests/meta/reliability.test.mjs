@@ -1,9 +1,10 @@
+import {ConditionalEpisode,ConditionalMemory} from '../../src/gsa/conditional-episode.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ReliableEpisode} from '../../src/gsa/reliable-episode.mjs';
 import {ReliabilityMemory} from '../../src/gsa/reliability-memory.mjs';
 import {fixture,commands} from '../../scripts/meta/native-judge.mjs';
-import {board} from '../../scripts/meta/method-trials.mjs';
+import {board,run} from '../../scripts/meta/method-trials.mjs';
 
 async function start({code='SS05',first=0,level=1,memory=new ReliabilityMemory()}={}){
   const game=(await fixture(code,level-1))(),episode=new ReliableEpisode(memory,{recall:false});
@@ -120,8 +121,6 @@ test('a contradiction reopens the dependent decision, not unrelated transport',a
   assert.deepEqual(resumed.checkpoint().records,before.records);
 });
 
-import {ConditionalEpisode,ConditionalMemory} from '../../src/gsa/conditional-episode.mjs';
-import {run} from '../../scripts/meta/method-trials.mjs';
 
 test('a missed return only qualifies the relevant patch and never counts as a successful prediction',async()=>{
   const {step,memory}=await start();

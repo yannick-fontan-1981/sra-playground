@@ -1,6 +1,8 @@
 # GSA — Modélisation explicite et métacognition
 
-[Mémoire et transfert entre univers, M17 à M24](transfer.md) · [Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction)
+[Fiabilité et attribution causale, M25 à M32](reliability.md) · [Mémoire et transfert entre univers, M17 à M24](transfer.md) · [Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction-de-m01-à-m16)
+
+**M25 à M32.** GSA suspend les trois erreurs d'attribution repérées dans les archives M17 et les révise après sept gestes de contrôle. Au niveau 8, la leçon corrigée gagne une localisation sur 56 dans les autres jeux et corrige quatre erreurs sur quatre dans son univers d'origine. Les [contre-épreuves](reliability.md) séparent l'observation d'un retour et l'attribution du contrôle.
 
 **M22.** Sur le niveau 7, le transfert entre les groupes SS et HD avec adaptation porte les localisations correctes de 110 à 112 sur 112 à nombre de gestes égal. Le rappel exact seul provoque une erreur sur HDL2. Les [contrôles réduits dans le moteur](transfer.md#m21-à-m23--transférer-entre-groupes) isolent les gains dans les deux sens. Ces modes sont expérimentaux.
 

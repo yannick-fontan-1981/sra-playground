@@ -78,7 +78,18 @@ export class ReliabilityMemory extends MethodMemory {
   }
   usable(record){
     // A negative local test is still evidence against this use.
-    return record.method==='recall'||this.rating(record).eligible;
+    if(record.method==='recall')return true;
+    const rating=this.rating(record);
+    if(!rating.eligible)return false;
+    // When the old role survives, its two linked transports describe
+    // one source. Keep both receipts, count the verified contrast once.
+    const retained=rating.evidence.find(e=>e.state==='retained');
+    if(retained){
+      const other={layout:record.layout,refs:retained.witness};
+      const pair=this.rating(other);
+      if(pair.eligible&&pair.evidence.some(e=>e.state==='confirmed'))return false;
+    }
+    return true;
   }
   checkpoint(){
     return {...super.checkpoint(),version:2,events:structuredClone([...this.#events.values()].flat())};

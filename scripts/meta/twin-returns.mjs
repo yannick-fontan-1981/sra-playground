@@ -7,6 +7,7 @@ import {at,unit} from '../../src/gsa/factors/scene.mjs';
 import {writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const modes=['original','other','both','neither','hidden','broken'];
+const requireVisible=process.argv.includes('--guard');
 const rows=[];
 for(const d of [3,5,7])for(const side of [0,1])for(const first of commands){
   const [background,base,centre,arms,tip]=side?[5,2,12,6,14]:[1,9,4,7,0];
@@ -29,7 +30,7 @@ for(const d of [3,5,7])for(const side of [0,1])for(const first of commands){
       });
       return z;
     }
-    const s=new ReliableEpisode(),steps=[];
+    const s=new ReliableEpisode(undefined,{requireVisible}),steps=[];
     let b=board(frame(1,[]),null,0);
     for(let i=0;i<6;i++){
       const o=s.suggest(b,commands,first);
@@ -43,7 +44,7 @@ for(const d of [3,5,7])for(const side of [0,1])for(const first of commands){
       const next=board(pixels,null,i+1);
       const r=s.review(b,o.command,next,false);
       steps.push({command:o.command,status:r.status,source:b.o.frame_hash,withdraw:r.withdraw,
-        hits:r.hits?.map(h=>h.index),centre:r.centre,checks:r.checks});
+        hits:r.hits?.map(h=>h.index),centre:r.centre,checks:r.checks,reason:r.reason,rival:r.rival});
       b=next;
     }
     assert.equal(steps[1].status,'attribution-suspended');
@@ -52,6 +53,16 @@ for(const d of [3,5,7])for(const side of [0,1])for(const first of commands){
     const truth=mode==='original'||mode==='hidden'?origins[side]:mode==='other'?origins[1-side]:null;
     const answer=steps.at(-1).centre;
     const status=!answer?'open':answer.join()===truth?.join()?'correct':'wrong';
+    if(requireVisible){
+      assert.equal(status,['original','other'].includes(mode)?'correct':'open');
+      if(status==='correct'){
+        const rules=s.memory.rules('no-source');
+        assert.equal(rules.length,1);
+        assert.equal(Object.values(rules[0].sources).reduce((a,b)=>a+b,0),1);
+      }
+      if(status==='open')assert.equal(s.memory.rules('no-source').length,0);
+      if(mode==='hidden')assert.equal(steps.at(-1).reason,'unobserved-rival');
+    }
     rows.push({d,side,first,mode,truth,status,steps});
   }
   assert.equal(prefix.size,1);
@@ -60,4 +71,4 @@ const totals={};
 for(const mode of modes)totals[mode]=Object.fromEntries(['correct','wrong','open'].map(k=>
   [k,rows.filter(r=>r.mode===mode&&r.status===k).length]));
 console.table(totals);
-writeFileSync('docs/meta/M31.json',JSON.stringify({totals,rows})+'\n');
+writeFileSync(requireVisible?'docs/meta/M32.json':'docs/meta/M31.json',JSON.stringify({totals,rows})+'\n');
