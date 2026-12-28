@@ -3,16 +3,8 @@
 // insufficient. Require a witness for the actual current value as well.
 import {sameEncoding as same} from './collections.mjs';
 import {derive} from './finite-relations.mjs';
-export function convention(formula){
-  let input='set',output='set';
-  if(['balance','projection','phase'].includes(formula))input=output='quantity';
-  if(['occupancy','exchange','update','visible'].includes(formula))input=output='tuple';
-  if(['partition','path','cover','count'].includes(formula)){
-    input={partition:'tuple',path:'tuple',count:'bag',cover:'bag'}[formula];
-    output=formula==='partition'?'partition':'quantity';
-  }
-  return {input,output};
-}
+import {convention} from './relation-signatures.mjs';
+export {convention};
 export function applyRule({contract,sample},receipt,now=0){
   const {from,to,formula}=contract;
   const {input,output}=convention(formula);

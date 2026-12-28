@@ -10326,3 +10326,55 @@ Le test le plus sévère raccourcit B d’un geste. Les trois anciennes places s
 - Vérification autonome des archives avec `node --test tests/unified/widening-diagnosis.test.mjs`. Les retraits établissent une contribution à des événements locaux bien définis. Ni les sondes, ni le graphe, ni l’histoire de démonstration n’inventent le but pour le joueur autonome.
 
 **Correction du protocole.** Un modèle qui part du but fourni et déroule ses conditions traite seulement la fin du problème. La prochaine étape doit commencer hors situation, avant toute observation du nouvel univers. Une possibilité imaginée pourra elle-même être élargie. On conservera sa dérivation, un monde témoin où elle importe, un rival qui exige une autre expérience et les circonstances qui permettraient de la rejeter.
+
+<a id="elargissement-aveugle"></a>
+
+### U243a · Imaginer avant toute situation cible
+
+**Règle de travail décidée avec Yannick.** L’élargissement se fait à l’aveugle. Il peut puiser dans les modélisations et principes déjà distillés, dans les cohérences supposées et dans les possibilités qu’il vient lui-même d’inventer. Il n’a besoin d’aucune situation cible, d’aucun niveau synthétique et d’aucune définition préalable du but. Une idée sans exemple reste disponible si elle est cohérente. Une idée plausible ne devient jamais un fait par sa seule construction.
+
+Les moments de travail sont séparés.
+
+1. **Avant tout nouveau jeu**, produire les possibilités et ce qu’elles impliqueraient. Rendre les inconnues explicites. L’opération doit pouvoir s’exécuter hors du banc de jeux.
+2. **Après gel de la version**, le pilote peut utiliser ce qu’un joueur voit pendant sa propre partie. À lui de choisir entre ses hypothèses, de les contredire, de les combiner et, si nécessaire, de rouvrir sa recherche. Le développeur ne consulte aucun épisode d’échec pour décider quoi ajouter.
+3. **Après la mesure native**, ne rapporter que les agrégats, les régressions et les réussites complètes vérifiées. Séparer les récupérations des découvertes. Si aucun jeu inédit ne passe, reprendre les opérations générales de création et de composition. Une nouvelle victoire vérifiée est admise pour la vague suivante après mesure de contribution et historique des expositions. Les trajectoires des échecs restent fermées.
+
+#### Comment systématiser l’imagination
+
+Les quatorze questions historiques restent utiles. La correction consiste à les appliquer aussi aux **résultats imaginés**, aux conditions d’une opération et à la fonction que pourrait avoir un raisonnement. Une règle déjà admise a des entrées, une opération, un résultat, des hypothèses implicites et un principe pour la mettre à l’épreuve. Chacun de ces termes peut devenir une nouvelle question.
+
+- **Changer le statut**. Pour toute relation R, envisager que son résultat puisse constituer une fin, une étape, la condition d’une seconde relation, un empêchement ou un effet sans utilité. La possibilité d’appliquer R peut elle-même être obtenue, perdue ou rétablie.
+- **Faire varier la portée**. Remplacer l’identité fixe d’un porteur par un rôle, puis poser les variantes avec un, plusieurs ou tous les porteurs. Distinguer ce qui vaut localement, en permanence, par phase, selon l’ordre, ou seulement tant qu’un autre effet subsiste.
+- **Composer dans les deux sens**. Partir d’un effet pour imaginer ses usages. Partir aussi d’un usage hypothétique pour inventer les conditions qui lui manqueraient. Plusieurs effets peuvent se substituer, se contrarier ou ne devenir utiles qu’ensemble. L’absence de gain de chaque geste isolé ne justifie pas l’élimination de la composition.
+- **Rendre variable la loi elle-même**. Une intervention peut changer le destinataire, la portée ou le droit d’exécuter une autre intervention. Une condition a au moins trois rivales possibles dans le premier prototype, nécessaire, inhibitrice et indépendante. Le maintien ou le rétablissement d’une capacité peut devenir un but intermédiaire.
+- **Déduire un principe de la construction**. Une fois une fin possible inventée, en extraire des alternatives minimales, les obligations à préserver, les interdictions et les instants qui les séparent. Déduire aussi ce qui invaliderait la proposition. Chaque variante doit conserver son origine, ses inconnues et le moyen d’être mise en défaut.
+- **Répéter sur les inventions** par coût et par profondeur croissants. Partager les expressions équivalentes sans fusionner des preuves qui diffèrent sur un passé inconnu. Arrêter explicitement au budget retenu. Une limite de coût ne prouve pas l’impossibilité. La croissance du nombre de possibilités ne mesure aucune victoire.
+
+#### Partie effectivement exécutable
+
+[Calcul indépendant de tout jeu](../../scripts/unified/widening-prior.mjs), [composition des rôles](../../src/gsa/factors/prior-possibilities.mjs), [logique et déduction des obligations](../../src/gsa/factors/possibilities.mjs), [registre par signature](evidence/U243a-prior.json.gz), [tests](../../tests/unified/widening-prior.test.mjs).
+
+Le lecteur extrait du catalogue les quatre seuls champs `from`, `to`, `formula`, `method` et trie ces signatures. Le constructeur rejette tout champ supplémentaire. Les documents libres, noms et preuves de partie ne lui sont pas transmis. Il lit aussi les 28 schémas de cohérence comme des questions dont les prémisses sont ouvertes. La branche de calcul n’importe ni évaluateur, ni exécuteur de jeu, ni trajectoire, ni fichier d’exemples. Les tables logiques internes vérifient l’équivalence de formules. Elles ne simulent aucune partie.
+
+Le premier passage utilise **207 couples**, 204 signatures distinctes, 22 opérateurs et 16 méthodes. Il conserve 170 liaisons directes entre rôles munis d’un format. Jusqu’à cinq relations successives, 788 couples de départ et d’arrivée sont envisageables. La deuxième étape ajoute 251 couples, la troisième 192, la quatrième 120, la cinquième 55. Ces résultats sont des possibilités de branchement. Il reste à justifier ultérieurement l’identité des variables et la compatibilité des valeurs. Un ensemble de choix et un ensemble de personnes ne sont pas interchangeables par leur seule forme.
+
+Pour 49 des 207 couples, aucune suite typée directe n’existe dans ce vocabulaire. Le changement de statut reste défini pour tous, y compris dans ces cas. Il permet de questionner le fait courant, l’existence d’une possibilité, sa présence pour toutes les options, ou sa dépendance au choix. Les réponses inconnues restent ouvertes. L’extension de l’usage d’un résultat ne demande donc pas qu’une autre règle ait déjà su le consommer.
+
+**Contrôle sans but explicite.** Les 7 entrées et les 21 sorties portant le rôle `goal` sont retirées. Les 179 couples restants permettent 149 liaisons directes et 645 couples atteints au total. Les deux constructions ont la même grammaire d’objectifs possibles, prévue indépendamment des noms de rôles. Cela montre qu’on peut formuler une fin abstraite sans recevoir la définition de la victoire. Les acquis de départ proviennent toujours d’un travail humain sur des jeux réussis. La suppression du mot `goal` ne supprime pas l’histoire de ce travail.
+
+**Exemple retrouvé après génération.** Deux propriétés anonymes P et Q peuvent être reliées à l’un quelconque des chemins compatibles du catalogue. La grammaire applique aux termes déjà composés la négation, l’exigence conjointe, l’alternative et le décalage dans le passé. Elle produit, entre autres, cette forme.
+
+| Propriété | Deux instants avant | Instant précédent | Maintenant |
+|---|---|---|---|
+| P | vraie | fausse | vraie |
+| Q | libre | vraie | vraie |
+
+Le calcul déduit cinq exigences. La valeur initiale de Q est libre. Selon le sens ultérieur de P et Q, on peut imaginer qu’il faille céder provisoirement un droit, conserver un acquis pendant cette perte et retrouver ce droit sans perdre l’acquis. Le même schéma s’appliquerait à une ressource, une identité de rôle ou un régime de transformation. L’exemple a été **choisi pour l’explication après génération**. Il n’a pas été spontanément classé premier ni sélectionné comme le but d’un jeu.
+
+Les règles de cohérence jouent ici un rôle différent de leur déclenchement sur des faits. C21 et C28 fournissent des questions sur les préconditions des liaisons. C14 et C23 peuvent porter sur des exigences simultanées inventées. C27 demande si une correction préserverait une autre propriété. Toutes restent conjecturales. Les autres cohérences sont disponibles sous forme ouverte. Elles ne disposent pas encore toutes d’une déduction spécialisée de leurs conséquences.
+
+**Limites du calcul.** Deux propriétés libres, deux instants de passé, coût syntaxique maximal de douze, et cinq liaisons au plus. La factorisation garde 19 544 expressions variables, ramenées à 17 392 fonctions différentes si tout le passé est connu. Pour chaque expression les voies d’établissement et de réfutation sont calculées et leurs clauses contrôlées par une vérification logique indépendante. Ce dénombrement ne mesure ni un nombre de nouvelles compétences, ni la couverture du sens complet des 414 textes. Cette étape porte sur leurs signatures et la logique de leurs conditions. Le choix des propriétés pertinentes et leur utilisation par une décision native exigent une vérification séparée.
+
+Reproduire avec `node scripts/unified/widening-prior.mjs --check` et `node --test tests/unified/widening-prior.test.mjs`. Le programme est conçu pour pouvoir fonctionner sans fichiers de jeu. Les contrôles ne donnent aucun droit de publier une nouvelle réussite. La référence native reste U233f.
+
+**Reproduction isolée.** La première inspection des imports a trouvé une dépendance transitive à la segmentation d’images, inutilisée mais évitable. Les types ont été extraits dans [un vocabulaire indépendant](../../src/gsa/factors/relation-signatures.mjs). Avec Node 24.22.3, `node scripts/unified/widening-isolation.mjs` recalcule la construction dans un processus neuf autorisé à lire sept fichiers, cinq modules de logique, les 207 signatures anonymes et les 28 cohérences. L’archive de référence reste à l’extérieur. Sans accès en lecture au dépôt ni aux traces, le processus a produit la même empreinte SHA-256 `1267b6aff2ba59fed1c9cbe9ce42dcf048b7dd6732bebd25abcc24bc5dd0f475`. Cette reproduction établit l’indépendance des entrées du calcul. Le choix humain de la grammaire intervient après le diagnostic de M0R0 et demeure exposé à ce cas.

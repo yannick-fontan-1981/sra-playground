@@ -3,8 +3,7 @@
 // is a different task. Cardinalities, ordinals and identifiers have
 // distinct transformation laws.
 import {sorted} from './collections.mjs';
-const setOutputs=['reach','order','retention','intersection','product','difference','chain','collection',
-  'shield','selection','closure'];
+import {setOutputs} from './relation-signatures.mjs';
 const mapItems=(x,f)=>Array.isArray(x)?x.map(t=>mapItems(t,f)):Number.isSafeInteger(x)?f(x):x;
 const convert=(src,keys,f)=>Object.fromEntries(Object.entries(src).map(([k,v])=>
   [k,keys.includes(k)?mapItems(v,f):v]));

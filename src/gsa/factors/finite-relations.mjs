@@ -5,8 +5,7 @@ import {indices,distinct,sorted,modulo,total,intern,sameEncoding} from './collec
 import {backwardCosts} from './inverse-images.mjs';
 import {injections} from './permutation.mjs';
 
-export const ports=['pose','command','signal','goal','order','occupancy','group','evidence','effect',
-  'role','mode','access','phase','progress','offer','threat','resource','attribute','support','cost','plan'];
+export {ports} from './relation-signatures.mjs';
 const set=a=>sorted(distinct(a));
 const one=x=>[x];
 const linear=(weights,values)=>total(weights.map((w,j)=>w*values[j]));
