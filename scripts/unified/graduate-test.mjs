@@ -120,7 +120,11 @@ export async function evaluate(cwd,policy,tag,workers=3){
     const local=arm.rows.map(t=>t.learning.opportunities).filter(Boolean);
     const opportunity=local.length?Object.fromEntries(['prepared','established','mismatch','unknown','early','unavailable','interrupted',
       'followed','reordered','predicted','contradicted','unreadable','credit'].map(k=>[k,local.reduce((s,t)=>s+t[k],0)])):null;
-    const verdict={source,policy,...activity&&{activity},...future&&{future},...opportunity&&{opportunity},cost:{cpuUs:arm.summary.cpuUs,undo:arm.summary.undo,
+    const decisions=arm.rows.map(t=>t.learning.interaction).filter(Boolean);
+    const interaction=decisions.length?Object.fromEntries(['selected','matched','missed','unknown','early','interrupted','changed',
+      'followed','reordered','verified','refuted','missing','credit'].map(k=>[k,decisions.reduce((s,t)=>s+t[k],0)])):null;
+    const verdict={source,policy,...activity&&{activity},...future&&{future},...opportunity&&{opportunity},
+      ...interaction&&{interaction},cost:{cpuUs:arm.summary.cpuUs,undo:arm.summary.undo,
       reset:arm.summary.reset},recordedAt:new Date().toISOString(),reference:digest(ref),prior:digest(prior),code,
       totals:totals(arm.rows),
       scope:'previously open panel, only completed trajectories returned',
