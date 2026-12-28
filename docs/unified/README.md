@@ -10176,3 +10176,13 @@ Avant l'évaluation, le lot de réserve est fixé à six autres formes de porté
 ### U234 · Contre-exemple conservé avant U235
 
 Les [exemples](evidence/U234a-destinations.json.gz) de 20 jeux déjà terminés permettent de supposer 73 destinations sur cinq familles. Les proches sont exclus par cohorte. [L’apparence](evidence/U234a-priors.json.gz) fait dix choix uniques, tous erronés. [Les propriétés du couple mobile–destination](evidence/U234b-pairs.json.gz) en font onze, également erronés, puis seize dont un juste en retirant le mobile de la concurrence. Les coordonnées extrapolées peuvent elles-mêmes être erronées en présence d’une condition à distance. Ces propositions restent hors du pilote. Refaire les calculs avec `node scripts/unified/teach-destinations.mjs --check` et `--pair-check`.
+
+### U236 · Première application aux 414 éléments
+
+[207 propositions sur le monde et 207 principes pour les éprouver](distillation/widening.json), chacun rédigé en repartant de l’observation, de son alternative et de la portée de la revue. [La vérification](../../scripts/unified/widening-sources.mjs) joint le journal guidé, la revue de cas ou la synthèse d’admission au registre de filiation, y compris les corrections de U211. Une empreinte absente ou échangée interrompt l’audit. Les unités exclues lors des revues ne réapparaissent pas.
+
+Pour chacun des 207 couples, les champs `from` et `to` indiquent les deux grandeurs mises en relation, `formula` la famille de relations et `method` l’opération à exercer. Ces 22 familles et 16 opérations forment 125 associations, ou 204 signatures si on conserve le type des entrées et des sorties. Les variations manuelles et les tests proposés restent distincts, y compris lorsque deux signatures sont identiques.
+
+Exemples de distinction à préserver. Rendre les prescriptions communes d’un objet transportables ne doit pas confondre la lecture d’un signe et la projection d’un réseau spatial. Comparer des configurations qui montrent les mêmes quantités impose de tenir compte de la suite des effets. Un lien entre deux attributions reste à éprouver même si son origine est commune.
+
+Ce jalon couvre 414/414 propositions et compte **zéro validation nouvelle** au niveau des 138 jeux. Contrôle par `node --test tests/unified/widening-sources.test.mjs`. Suite prévue, réalisation des relations et des méthodes sur des cas contradictoires puis sur des recombinaisons réservées, essais du pilote sur les admissions et mesure à l’aveugle.
