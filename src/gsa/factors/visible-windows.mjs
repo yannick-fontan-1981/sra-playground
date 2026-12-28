@@ -48,12 +48,24 @@ export class Vistas{
 // All candidate routes below are simulations under the planner's current
 // dynamics. A prior observation establishes a vantage, not a reversible
 // edge. The first proposed step is compulsory when assessing an excursion.
-export function homeward(projection,origins,limit=2400){
+export function homeward(projection,origins,limit=2400,through){
   if(!origins?.size||!projection)return;
   const {first,command,step,signature,position,menu,remaining}=projection;
-  if(!first||remaining<1)return;
-  const seen=new Set([signature(first)]);
-  const queue=[{state:first,route:[command],path:[position(first)],uncertain:projection.uncertain}];
+  const prefix=through??[command];
+  if(!first||remaining<1||!prefix.length||prefix[0]!==command)return;
+  if(prefix.length>remaining)return {status:'insufficient',expanded:0};
+  let start=first,risk=!!projection.uncertain;
+  const approach=[position(first)];
+  for(const op of prefix.slice(1)){
+    if(!menu.includes(op)||projection.margin&&start.amount===0)return {status:'interrupted',expanded:0};
+    const e=step(start,op);
+    if(!e)return {status:'interrupted',expanded:0};
+    start=e.state;
+    risk||=!!(e.unseen||e.push||e.deposit);
+    approach.push(position(start));
+  }
+  const seen=new Set([signature(start)]);
+  const queue=[{state:start,route:prefix.slice(),path:approach,uncertain:risk}];
   for(let i=0;i<queue.length&&i<limit;i++){
     const {state,route,path,uncertain}=queue[i];
     // Reaching the boundary with no remaining action may cause an
@@ -73,4 +85,22 @@ export function homeward(projection,origins,limit=2400){
     }
   }
   return {status:queue.length>limit?'limit':'no witness',expanded:Math.min(limit,queue.length)};
+}
+
+// Require both a previous observation of the property and an affordable
+// return AFTER the proposed intervention. An immediate retreat is not a
+// substitute. Weight is in the same log-cost units as the route planner.
+// A missing witness expresses uncertainty, never a proof of impossibility.
+export function examineDetour(projection,origins,through,reference,price){
+  const provenance=reference?.compatible===true&&reference.evidence?.last;
+  const witness=homeward(projection,origins,2400,through);
+  const reliable=!!(provenance&&witness?.proof&&witness.status==='projected');
+  const steps=reliable?witness.commands.length:undefined;
+  // The approach is already paid for in the plan. Only the extra cost
+  // of the return is charged. A risky path is discounted, not certified.
+  const extra=reliable?steps-through.length:undefined;
+  const trust=reliable?1/(1+Number(!!witness.uncertain)):0;
+  const value=trust/(1+Math.log2(1+(extra??0)));
+  const gain=price*(value-0.5);
+  return {through,provenance:provenance||null,witness:witness??null,extra,trust,gain};
 }

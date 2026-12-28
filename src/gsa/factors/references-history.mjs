@@ -1,4 +1,4 @@
-import {Vistas,calibration,consistent,homeward} from './visible-windows.mjs';
+import {Vistas,calibration,consistent,homeward,examineDetour} from './visible-windows.mjs';
 import {Versions,compareEffect} from './versions.mjs';
 import {ReturnPaths} from './return-paths.mjs';
 import {variation,readings} from './variables.mjs';
@@ -49,6 +49,27 @@ export class References{
     }
     return {key:k,visible,value:form(v.target),evidence:t,prior:prior?.number,
       event:visible?current?.event:'masked',compatible:t?form(v.target)===t.value:undefined};
+  }
+  // One simulation may support several independent arguments. Store a
+  // shared projection in the current round only. The witnesses come from
+  // the actual visible target and the agenda comes from the current plan.
+  weigh(plans,price){
+    if(!this.vistas)return;
+    const tested=new Map();
+    for(const plan of plans){
+      const v=plan.slot,r=plan.calculation;
+      if(!plan.excursion||!v?.reference||v.reference.visible)continue;
+      if(!tested.has(plan.excursion)){
+        // Stop at the first prospective change of state. If entering the
+        // terminal would end the episode, ask for the last vantage before it.
+        const last=r.kind==='arrival'?Math.max(1,r.length-1):r.length;
+        const n=Math.min(last,r.contacts[0]?.after??Infinity,r.provisions[0]?.after??Infinity);
+        const q=examineDetour(plan.excursion,this.vistas.origins(v.target),plan.route.slice(0,n),v.reference,price);
+        tested.set(plan.excursion,q);
+      }
+      r.detour=tested.get(plan.excursion);
+      plan.utility+=r.detour.gain;
+    }
   }
   before(plan,left,s){
     const {calculation:r,slot:v,group}=plan;

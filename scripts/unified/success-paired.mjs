@@ -40,7 +40,8 @@ export const series={
   U212r:['factoredprerequisites','supportrecheck',['SKBN']],
   U212s:['factoredtraversals','crosslayer',['COMB']],
   U212t:['factoreddesignation','pathtarget',['AMZE','ZIPP']],
-  U213a:['factoredconfigurations','conditionedrevision',['PORT']]
+  U213a:['factoredconfigurations','conditionedrevision',['PORT']],
+  U213b:['factoreddetours','afterdetour',['LS19','LS20']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

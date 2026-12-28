@@ -221,6 +221,7 @@ export function configuration(policy){
     traversalTests:checkpoint.traversalTests&&!cut.includes('crosslayer'),
     channelTests:checkpoint.channelTests&&!cut.includes('pathtarget'),
     configurationTests:checkpoint.configurationTests&&!cut.includes('conditionedrevision'),
+    returnTests:checkpoint.returnTests&&!cut.includes('afterdetour'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

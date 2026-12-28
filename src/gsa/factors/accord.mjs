@@ -145,6 +145,7 @@ function localStimulus(s,c,groups,event,catalog){
 const atSlot=(t,r)=>contains(t.bbox,r.p)||taxicab(t.p,r.p)<=r.scale;
 const kind=(a,r)=>atSlot(a.display,r)?'direct':atSlot(a.target,r)?'opposite':'remote';
 
+const routePrice=.12;
 export class Accord{
   laws=new Transformations();
   certified=new Map();
@@ -308,6 +309,7 @@ export class Accord{
         }
       }
     }
+    if(this.options.returnTests)this.references?.weigh(proposals,routePrice);
     // A prediction about which reference will be affected can distinguish
     // competing references. It never selects a direction on its own.
     for(const plan of proposals){
@@ -663,7 +665,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     {holds:t=>t.x&&identity(t.x)===want&&t.hits,worth:()=>2.8},
     {holds:t=>t.hits>0,worth:()=>2.2},
     {holds:t=>t.used,worth:()=>2.4}
-  ].map((g,i)=>({...g,i,charge:(cost,risk)=>.12*Math.log2(1+cost)+.12*risk}));
+  ].map((g,i)=>({...g,i,charge:(cost,risk)=>routePrice*Math.log2(1+cost)+routePrice*risk}));
   const operations=menu.filter(move).map(d=>({command:{d},project:state=>advance(state,d)}));
   const directed=options.recruit&&!options.noGuide;
   const estimate=()=>guide(v.display,[...cells.values()],step,want,q,pose,rate);
