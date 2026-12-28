@@ -4,7 +4,7 @@
 import {borderDistance} from './geometry.mjs';
 import {Transformations,deriveNext,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
-import {References} from './references-history.mjs';
+import {References,Reentries} from './references-history.mjs';
 import {Drift} from './drift.mjs';
 import {readings,extend,difference,projectChange,replace} from './variables.mjs';
 import {key,move,taxicab,contains,at,unit} from './scene.mjs';
@@ -164,6 +164,7 @@ export class Accord{
       this.contributors.clear();
       this.drift=new Drift();
     }
+    if(this.options.reentryTests)this.reentries=new Reentries();
     if(this.options.versions)this.references=new References(this.options.windows,this.options.safeViews);
     if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
@@ -174,6 +175,7 @@ export class Accord{
   }
   restore(){
     this.references?.interrupt();
+    if(this.options.reentryTests)this.reentries=new Reentries();
     if(this.options.timed)this.clock=new Rhythm();
     this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;
   }
@@ -305,6 +307,7 @@ export class Accord{
             else if(best.calculation.kind==='quantity'&&reading?.remaining<reading?.capacity/2)
               best.utility+=1.3;
           }
+          this.reentries?.add(best,s,routePrice);
           proposals.push(best);
         }
       }
@@ -419,6 +422,7 @@ export class Accord{
       }
       learned.push({id:k,law,ref,...v.recalled&&{recalled:v.recalled,conditional:!observed},op:[...rule.possible.keys()],agrees:x.acquired,from:x.was.identity,to:x.after.identity});
     }
+    const activation=this.reentries?.observe(p,n,event,ref);
     const forecast=p.plan.calculation;
     this.previous=undefined;
     if(this.options.recruit&&!this.options.noCourse&&forecast&&p.plan.route?.length>1){
@@ -441,7 +445,7 @@ export class Accord{
         this.denied.add(forecast.contact+'@'+key(forecast.p));
       }
     }
-    return attained||learned.length||consumption||push.length||facets?{...facets&&{facets},...attained&&{attained},...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
+    return activation||attained||learned.length||consumption||push.length||facets?{...activation&&{activation},...facets&&{facets},...attained&&{attained},...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
   }
 }
 

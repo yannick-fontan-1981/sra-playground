@@ -3,7 +3,8 @@ import {Versions,compareEffect} from './versions.mjs';
 import {ReturnPaths} from './return-paths.mjs';
 import {variation,readings} from './variables.mjs';
 import {sameSlot,form,distinctForms as unique} from './orbits.mjs';
-import {destination} from './carrier.mjs';
+import {atSite,destination} from './carrier.mjs';
+import {Activations} from './contact-phases.mjs';
 import {key} from './scene.mjs';
 
 const descriptor=x=>[x.p,x.a,x.b,x.scale];
@@ -156,4 +157,69 @@ function appearance(n,t,mask){
   if(color===mask)return;
   for(let j=y;j<=v;j++)for(let i=x;i<=u;i++)if(n.rows[j][i]!==color)return;
   return 'uniform';
+}
+
+// Compare an uncovering with a re-entry without assuming a value for
+// the formerly hidden support. A second uncovering is an independent
+// witness. Only movements of the tracked assembly qualify.
+const samePoint=(a,b)=>a&&b&&key(a)===key(b);
+function differenceAt(scene,display){
+  const values=consistent(scene,display);
+  if(values.length===1)return form(values[0])!==form(display);
+}
+function former(group,delta){
+  const places=[];
+  for(const [j,t] of group.parts.entries()){
+    const pair=delta.pairs.find(v=>v.now.signature===t.signature);
+    if(!pair)return;
+    places[group.members[j]]=pair.old.p;
+  }
+  if(group.consistent(places))return group.pose(places);
+}
+export class Reentries{
+  add(plan,s,price){
+    const {group:g,slot:v,calculation:r}=plan;
+    const {previous:prior,pending}=this;
+    if(!g||!v||!prior||samePoint(r.heading,r.next))return;
+    if(pending&&samePoint(pending.at,g.center)&&sameSlot(pending.display,v.display)){
+      r.testContact={phase:'release',site:pending.at,contact:pending.contact,
+        expected:pending.marker,question:pending.book.ask({before:true,after:false})};
+      return;
+    }
+    if(r.contacts[0]?.after!==1||!samePoint(former(g,prior.delta),r.next))return;
+    const marker=atSite(s,g,r.next)?.structure;
+    if(!marker||differenceAt(prior.s,v.display)!==false||differenceAt(s,v.display)!==false)return;
+    const book=new Activations();
+    book.observe({before:true,after:false,effect:false,ref:prior.ref});
+    const question=book.ask({before:false,after:true});
+    r.testContact={phase:'entry',site:r.next,marker,initial:prior.first,
+      origin:prior.source,uncovered:prior.ref,question};
+    // If a plan already needs this step, the contrast has no extra
+    // command cost. Charge no bonus to an unplanned exploratory detour.
+    plan.utility+=price*question.separation;
+  }
+  observe(p,n,event,ref){
+    const {group:g,slot:v,calculation:r}=p.plan;
+    const proposal=r?.testContact;
+    const pending=this.pending;
+    this.previous={s:p.s,delta:event.delta,source:p.ref,ref,first:!this.previous};
+    this.pending=undefined;
+    if(!proposal||!samePoint(destination(g,event.delta),r.next))return;
+    const effect=differenceAt(n,v.display);
+    if(effect==null)return;
+    if(proposal.phase==='entry'){
+      const {site:at,marker,uncovered,initial}=proposal;
+      const book=new Activations();
+      book.observe({before:true,after:false,effect:false,ref:uncovered});
+      const test=book.observe({before:false,after:true,effect,ref});
+      this.pending={at,display:v.display,uncovered,contact:ref,marker,book};
+      return {phase:proposal.phase,initial,effect,test};
+    }
+    if(!pending)return;
+    const exposed=atSite(n,g,pending.at)?.structure;
+    const test=pending.book.observe({before:true,after:false,effect,ref});
+    const cycle=pending.book.cycle({start:pending.uncovered,arrival:pending.contact,end:ref,
+      initial:pending.marker,exposed});
+    return {phase:proposal.phase,effect,test,cycle,exposed};
+  }
 }
