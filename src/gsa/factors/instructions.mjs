@@ -31,22 +31,26 @@ export function issue(field,s,i,c){
     if(a.role==='shorten'&&--s.h[j]<=0){s.h[j]=0;s.p[j]=-1}
   }
 }
-export function play(field,s,i){
+export function play(field,s,i,observe){
   if(s.p[i]<0)return;
   const word=i===0?s.word:field.records[i],length=s.h[i];
-  for(let j=0;j<length&&s.p[i]>=0;j++)issue(field,s,i,word[j]);
+  for(let j=0;j<length&&s.p[i]>=0;j++){
+    const before=observe&&copy(s);
+    issue(field,s,i,word[j]);
+    if(observe)observe({actor:i,index:j,value:word[j],before,after:copy(s)});
+  }
 }
-export function responses(field,s,order){
+export function responses(field,s,order,observe){
   if(field.silent)return;
   if(order){
-    for(const i of order)if(s.p[0]>=0)play(field,s,i);
-  }else for(let i=1;i<s.p.length&&s.p[0]>=0;i++)play(field,s,i);
+    for(const i of order)if(s.p[0]>=0)play(field,s,i,observe);
+  }else for(let i=1;i<s.p.length&&s.p[0]>=0;i++)play(field,s,i,observe);
 }
-export function tick(field,state,order){
+export function tick(field,state,order,observe){
   const s=copy(state);
   if(s.h[0]&&s.p[0]>=0){
-    play(field,s,0);
-    responses(field,s,order);
+    play(field,s,0,observe);
+    responses(field,s,order,observe);
   }
   return s;
 }
