@@ -8847,3 +8847,35 @@ La [mesure initiale par titre](evidence/U210c-coverage.json) sépare le retour c
 **Point de départ sur les 60 victoires.** Le sous-ensemble des 17 professeurs gagnés compte 1 888 gestes sur 110 niveaux. Les 43 autres victoires comptent 9 000 gestes sur 290 niveaux. Sur ce périmètre, 328 des 414 éléments recensés sont estimés complets et 86 partiels. Ce chiffre est un repère historique figé. Une nouvelle découverte étend l’inventaire. Conserver le décompte initial et publier séparément les liens établis, corrections, lacunes et tests d’usage actif.
 
 Recalcul avec `node scripts/unified/hid-coverage.mjs --check`. Les [tests](../../tests/unified/hid-coverage.test.mjs) vérifient les sources et empêchent de transformer une réfutation en confirmation. Pour reproduire le relevé passif, `node scripts/unified/hid-calls.mjs <copie-propre-U209n> <sortie> 4`. Les décisions et les parcours du relevé ont été comparés aux reçus U209n avant conservation.
+
+## U211 · Priorité aux parties déjà gagnées
+
+Les 60 succès de U209n fixent le périmètre avant développement. Il comprend 17 professeurs de départ et 43 réussites ajoutées. Pour étudier la distillation, prendre les premières trajectoires conservées, soit 1 888 décisions sur 110 niveaux et 9 000 sur 290. Pour mesurer une régression, comparer le pilote à la version commune U209n sur ces mêmes titres. Celle-ci dépense 10 829 gestes. Réserver les autres univers pour la suite. Un titre entré dans cette étude ne peut plus servir de test inconnu.
+
+### U211a · Retours comparatifs sur la trajectoire enseignée
+
+Les [contre-essais des 17 professeurs gagnants](evidence/U211a-contrasts.json.gz) couvrent les 1 888 décisions. Le [lecteur](../../scripts/unified/success-contrasts.mjs) reconstitue la scène avant le geste, les commandes concurrentes et le retour après restauration. Sur 4 393 essais physiques, 1 203 ont le même retour que le geste de référence. Des 4 393 restaurations, 4 218 passent par une annulation, 110 par un redémarrage et 65 par une reconstruction depuis la source. Avec les 19 552 essais déjà archivés pour les 43 titres ajoutés, on dispose de 23 945 comparaisons. Une seule décision reste sans autre geste au menu, le redémarrage de RSRV après un échec au niveau 5. Ces données servent à l’examen des hypothèses. Elles ne répondent pas à la place du relecteur.
+
+### U211b · Vérifier si une classe de passages peut être évitée
+
+Le [moteur commun](../../src/gsa/factors/exclusions.mjs) retire une classe entière des trajets candidats, y compris les entrées et les sorties décalées. Après avoir vérifié la trajectoire de référence, il cherche une autre suite depuis le même état. Il garde la mémoire des contacts et consommations. Un arrêt faute de calcul ou une transition ambiguë laissent la nécessité ouverte. Une obligation déduite par épuisement du graphe dépend encore de l’exactitude du modèle.
+
+| Épreuve | CAVA | PORT |
+|---|---:|---:|
+| Niveaux natifs, axes échangés, transformation combinée | 6, 6, 6 | 6, 6, 6 |
+| Questions natives | 202 | 129 |
+| Passage évitable, nécessaire dans le modèle, indécis | 85, 106, 11 | 55, 74, 0 |
+| CPU natif témoin et candidat en secondes | 7,02 et 11,47 | 11,55 et 19,24 |
+
+Les [essais physiques](evidence/U211b-passages.json) retiennent la première déviation annoncée par niveau, rôle et vue, en fusionnant les suites identiques. Sur CAVA, les neuf déviations finissent au geste prévu. Cinq tiennent le budget. Au niveau 6 natif, une même suite en 30 gestes évite téléportation et consommation de sol, pour 25 gestes disponibles. Le programme retenu en utilise 20. Sur PORT, aucune recherche ne produit de déviation distincte admissible au test. Cette comparaison complète le principe de nécessité du quatrième couple de la fiche CAVA. Les cinq couples historiques ont donc désormais une traduction exécutable, soit dix éléments sur dix. Conserver à part les propositions plus fines du journal HID-02.
+
+[Qualification](evidence/U211b-60.json) du moteur `e2d0ca0da` et [contrôle](../../scripts/unified/success-results.mjs) des 60 rejeux. Les 60 victoires, 400 niveaux et 10 829 gestes sont conservés à l’identique. Les deux seuls utilisateurs de cette recherche posent 331 questions à 172 décisions. Il s’agit d’une capacité d’explication coûteuse. Aucun gain de score ni effet sur le choix final n’est établi. Les temps cumulés de U209n et U211b concernent des campagnes séparées, soumises à des charges différentes.
+
+Pour vérifier les preuves, exécuter les commandes suivantes avec Node 24. La première vérifie les retours archivés. Les deux suivantes rejouent les commandes sur le moteur natif. Pour régénérer le premier lot, utiliser `--collect <répertoire> <liste-séparée-par-virgules>` puis `--assemble <répertoire>`.
+
+```sh
+node scripts/unified/success-contrasts.mjs --check
+node scripts/unified/success-passages.mjs --replay
+node scripts/unified/success-results.mjs --replay U211b
+node --test tests/unified/success-results.test.mjs tests/unified/exclusions.test.mjs
+```
