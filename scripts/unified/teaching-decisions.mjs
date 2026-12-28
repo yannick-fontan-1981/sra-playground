@@ -20,7 +20,9 @@ import {materials,queues,scopes} from './teaching-finances.mjs';
 import {screens} from './teaching-surveys.mjs';
 import {distribution} from './teaching-transmission.mjs';
 import {alphabets} from './teaching-alphabets.mjs';
+import {piles} from './teaching-piles.mjs';
 const instruments={
+  piles,
   alphabets,distribution,
   screens,
   materials,queues,scopes,

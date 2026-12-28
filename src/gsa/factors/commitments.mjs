@@ -57,6 +57,19 @@ export function grouped(spec,places,left,focus,patterns,flat,permit){
   }
   return best;
 }
+export function singleCommitment(spec,places){
+  // A partial move followed by an unrestricted tail can exhaust the
+  // allowance before independent goals are considered. Invest in the
+  // procedure first when all unsettled items, including their covers,
+  // have one common required destination and one source. Otherwise
+  // select destinations and coordinate all their dependencies jointly.
+  const pending=places.map((v,j)=>{
+    const first=v.findIndex(i=>!spec.items[i].where.includes(j));
+    return first<0?[]:v.slice(first).map(i=>spec.items[i].where);
+  }).filter(a=>a.length);
+  return pending.length===1&&pending[0].length>=2&&
+    pending[0].every(goal=>goal.length===1&&goal[0]===pending[0][0][0]);
+}
 // Spend a fixed number of primitive transition queries. A successful
 // reduction gives an upper bound for further search. Failure leaves the
 // entire outstanding contract to the finite planner. A reduction is
@@ -68,18 +81,7 @@ export function invest(spec,places,left,focus,patterns,max,scope=true){
     paid++;
     return true;
   };
-  // A partial move followed by an unrestricted tail can exhaust the
-  // allowance before independent goals are considered. Invest in the
-  // procedure first when all unsettled items, including their covers,
-  // have one common required destination and one source. Otherwise
-  // select destinations and coordinate all their dependencies jointly.
-  const pending=places.map((v,j)=>{
-    const first=v.findIndex(i=>!spec.items[i].where.includes(j));
-    return first<0?[]:v.slice(first).map(i=>spec.items[i].where);
-  }).filter(a=>a.length);
-  const cover=pending.length===1&&pending[0].length>=2&&
-    pending[0].every(goal=>goal.length===1&&goal[0]===pending[0][0][0]);
-  const group=(!scope||cover)?grouped(spec,places,left,focus,patterns,undefined,visit):undefined;
+  const group=(!scope||singleCommitment(spec,places))?grouped(spec,places,left,focus,patterns,undefined,visit):undefined;
   const spent=paid,stop=group?group.cost-2:left;
   const plain=stop>=0&&paid<max&&lifting(spec,places)*2-Number(focus!=null)<=stop?
     compose(spec,places,stop,focus,undefined,max+1,visit,lifting):undefined;

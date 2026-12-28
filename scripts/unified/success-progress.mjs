@@ -16,6 +16,7 @@ import {observations} from './success-surveys.mjs';
 import {repairs} from './success-repairs.mjs';
 import {links as transmissionChecks} from './success-conduits.mjs';
 import {dialChecks} from './success-dials.mjs';
+import {groupEvidence} from './success-groups.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -240,6 +241,15 @@ export function revisions(){
     record('TR87',2,'principle',['operators','cyclic-controls','reconstruction','synthesis'],
       'Le moteur sépare les transitions exercées des inverses conjecturés et chiffre les visites. Les omissions de tours complets et le retrait supplémentaire d’une mutation ont été mesurés sur chaque niveau avec le même suffixe.',
       {source,witness,repeats,controls:results.map(t=>[t.period,t.accepted,t.affordable,t.rejected])});
+  }
+  {
+  const witness=groupEvidence();
+  record('HANO',3,'model',['subdivision','commitments','allocation'],
+    'Les changements observés identifient un groupe, ses membres, ses rôles temporaires et la diminution de taille. Après crédit le schéma se détache des adresses et des identités initiales.',
+    {source:witness.induced,calls:witness.calls});
+  record('HANO',3,'principle',['subdivision','commitments','allocation','search'],
+    'Le programme appris est instancié sur des ressources différentes. Chaque étape est revalidée avec le budget et les contraintes courantes. Les obligations indépendantes ou à choix multiples relèvent de la recherche conjointe.',
+    {source:witness.arbitration,priced:witness.priced,external:witness.external,stats:witness.stats});
   }
   return updates;
 }
