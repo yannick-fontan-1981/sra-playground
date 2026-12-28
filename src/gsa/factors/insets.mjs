@@ -195,7 +195,7 @@ function realization(picture,e,options,implicit=false){
   const id=JSON.stringify(sites),history=e.records?.get(id)??evidence();
   const ordinary=proposeInterventions(values,allowed,signals,history,options);
   if(options.scopeRevision&&!options.noCoupling&&!options.noPlan&&(!ordinary||implicit&&history.revise)){
-    const anticipated=reviseIntervention(picture,history,options.horizon);
+    const anticipated=reviseIntervention(picture,history,options.horizon,options.rivalGoals);
     if(anticipated)return {id,history,anticipated};
     if(implicit&&history.revise)return;
   }
@@ -242,7 +242,7 @@ function inferred(s,menu,issue,e,options){
   const values=remaining(s,sites);
   if(values.some(v=>v==null))return;
   const signals=plainSignals(sites);
-  const job=realization({sites,values,signals,allowed,points:model.points},e,options,true);
+  const job=realization({sites,values,signals,allowed,points:model.points,continuation:issue.continuation},e,options,true);
   if(!job)return;
   const {id,history,anticipated}=job;
   const {index,scope,op,wrong}=anticipated;
@@ -300,8 +300,13 @@ export function offer(s,menu,options,e,plans,left){
   }
   if(!options.regular)return;
   const restored=options.noCarry?undefined:e.transmitted?.regularity;
-  e.implicit??=implied(s,{...options,restored});
+  const earlierGoal=!options.noCarry&&e.transmitted?.goalStructure;
+  e.implicit??=implied(s,{...options,restored,earlierGoal});
+  const proposed=new Set(),pending=new Map();
   for(const issue of e.implicit){
+    // Keep corroborating explanations from bidding against themselves.
+    // Reopen competing objectives once a prediction becomes impossible.
+    if(options.rivalGoals&&proposed.has(issue.sites))continue;
     const item=inferred(s,menu,issue,e,options);
     if(!item)continue;
     const {model,estimate,evidence}=item.proof;
@@ -315,8 +320,15 @@ export function offer(s,menu,options,e,plans,left){
     const locality=revision?revision.support.length/(revision.support.length+revision.alternatives):
       estimate.confidence*(model.tentative&&!evidence.length?.5:1);
     const agreement=item.residual?Math.log2(1+item.residual.seen):0;
-    propose(item,Math.log2(1+model.chosen.bits)*locality+agreement);
+    const importance=Math.log2(1+model.chosen.bits)*locality+agreement;
+    if(options.rivalGoals&&revision?.purpose==='investigate'){
+      if(!pending.has(issue.sites))pending.set(issue.sites,{item,importance});
+      continue;
+    }
+    propose(item,importance);
+    proposed.add(issue.sites);
   }
+  for(const [sites,{item,importance}]of pending)if(!proposed.has(sites))propose(item,importance);
 }
 export function remaining(s,sites){
   return sites.map(box=>{
@@ -376,7 +388,10 @@ export function reflect(e,p,n,credit,ref,revision=false){
   const {proof,op,history,id,issue}=item;
   if(issue&&credit){
     const closed=revision?proof.allowed.every((a,i)=>!a||a.includes(proof.prediction[i])):proof.wrong.length===1;
-    if(closed)e.transmitted.regularity=ref;
+    if(closed){
+      e.transmitted.regularity=ref;
+      if(proof.model.candidates)e.transmitted.goalStructure={ref,operation:proof.model.chosen.operation};
+    }
     return {credited:true,closed};
   }
   if(credit){
@@ -389,6 +404,10 @@ export function reflect(e,p,n,credit,ref,revision=false){
   const effect=remember(e,id,history,op,proof.index,proof.values,remaining(n,proof.sites),ref,issue,revision);
   if(item.facts&&effect)measureScope(history.experiments??=[],item.facts,effect.changed,ref);
   if(!issue)return effect;
+  if(proof.model.candidates){
+    issue.continuation=proof.revision?.purpose==='restore'&&effect&&
+      sameSequence(proof.prediction,remaining(n,proof.sites))?proof.path.slice(1):undefined;
+  }
   const local=effect&&effect.changed.length===1&&effect.changed[0]===proof.index;
   const restored=local&&effect.after[0]===proof.prediction[proof.index];
   // A full restoration without credit refutes sufficiency too.

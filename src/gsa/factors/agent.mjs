@@ -272,6 +272,7 @@ export function configuration(policy){
     trackContents:checkpoint.trackContents&&!cut.includes('movingset'),
     sparseInputs:checkpoint.sparseInputs&&!cut.includes('coverageinputs'),
     scopeRevision:checkpoint.scopeRevision&&!cut.includes('broadscope'),
+    rivalGoals:checkpoint.rivalGoals&&!cut.includes('singlegoal'),
     noKeyRestart:cut.includes('inputrestart'),
     meaningSource:cut.includes('localmeaning')?'checkedLocal':cut.includes('priormeaning')?'checkedPrior':'contrast',
     localDirections:cut.includes('localdirections'),

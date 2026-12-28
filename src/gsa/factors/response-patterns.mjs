@@ -3,7 +3,8 @@
 // censors a relation only where there was no address to observe.
 import {distinct,encoded,sameSequence} from './collections.mjs';
 import {partitionBy} from './opportunity.mjs';
-import {firstGoal} from './search.mjs';
+import {firstGoal,costGoal,reconsider} from './search.mjs';
+import {recurrence,trim} from './cyclic-controls.mjs';
 import {obligations} from './scope-study.mjs';
 import {courses,togglePlan} from './interventions.mjs';
 
@@ -71,7 +72,97 @@ function evolve(values,scope,next){
   for(const i of scope)z[i]=next.get(z[i])??null;
   return z;
 }
-function moves(masks,values,allowed,next,binary,left,seen){
+// A value only evolves on commands whose support contains its site.
+// Under this hypothesis the effects commute. Every successful suffix
+// must include some command addressing each unsatisfied position, even
+// when it must break an already established condition in the process.
+export function valueDistance(value,targets,next){
+  if(targets==null)return 0;
+  const visited=new Set();
+  while(!targets.includes(value)){
+    if(visited.has(value))return Infinity;
+    if(!next.has(value))return;
+    visited.add(value);
+    value=next.get(value);
+  }
+  return visited.size;
+}
+export function shortenCycles(path,masks,values,next,seen=new Set()){
+  // Only applicable to commuting, unconditional powers of the same
+  // transition. Retain transients and use a common return for all sites.
+  const cycles=new Map();
+  const project=v=>{
+    if(!cycles.has(v))cycles.set(v,recurrence(v,x=>next.has(x)?{next:next.get(x)}:undefined));
+    return cycles.get(v);
+  };
+  let answer=path;
+  for(const i of distinct(path)){
+    const n=answer.filter(k=>k===i).length;
+    if(n<2)continue;
+    const cut=trim(masks[i].map(j=>project(values[j])),n);
+    if(!cut?.removed)continue;
+    let count=cut.removed;
+    const alt=answer.filter(j=>j!==i||count--<=0);
+    if(alt.length&&!seen.has(alt[0]))answer=alt;
+  }
+  return answer;
+}
+export function coupledPath(masks,values,allowed,next,left,seen=new Set(),continuation){
+  const addresses=values.map(()=>[]);
+  const actions=[];
+  const unique=new Set();
+  let width=0;
+  for(const [i,mask]of masks.entries()){
+    if(!mask.length)continue;
+    const id=encoded(mask);
+    if(unique.has(id)&&!seen.size)continue;
+    unique.add(id);
+    width=Math.max(width,mask.length);
+    const op={command:i,project(state){
+      const after=evolve(state,mask,next);
+      if(!after.includes(null))return {state:after};
+    }};
+    actions.push(op);
+    for(const j of mask)addresses[j].push(op);
+  }
+  if(!width)return;
+  const costs=new WeakMap();
+  function bounds(state){
+    if(costs.has(state))return costs.get(state);
+    let sum=0,largest=0,focus;
+    for(const [i,v]of state.entries()){
+      const d=valueDistance(v,allowed[i],next);
+      if(d===0)continue;
+      if(!Number.isFinite(d)||!addresses[i].length){largest=Infinity;break}
+      sum+=d;
+      largest=Math.max(largest,d);
+      if(!focus||focus.length>addresses[i].length)focus=addresses[i];
+    }
+    const data={sum,lower:Math.max(largest,Math.ceil(sum/width)),focus};
+    costs.set(state,data);
+    return data;
+  }
+  if(!Number.isFinite(bounds(values).lower)||bounds(values).lower>left)return;
+  const target=firstGoal(v=>satisfies(v,allowed));
+  const expand=(state,remaining,root)=>{
+    const {lower,focus}=bounds(state);
+    if(!Number.isFinite(lower)||lower>remaining)return [];
+    if(root&&seen.size&&focus?.every(op=>seen.has(op.command)))return actions;
+    return focus??[];
+  };
+  const result=target.search(values,expand,{identify:encoded,remaining:left,
+    limit:Math.max(64,Math.floor(12000/masks.length)),avoid:t=>seen.has(t.command),
+    estimate:[v=>bounds(v).lower,v=>bounds(v).sum]});
+  const goal=result.paths[0]?.goal??costGoal(v=>satisfies(v,allowed));
+  const review=reconsider(result,values,actions,goal,continuation,
+    {remaining:left,avoid:op=>seen.has(op.command)});
+  if(!result.paths.length)return;
+  const raw=result.paths[0].path.map(t=>t.command);
+  const path=shortenCycles(raw,masks,values,next,seen);
+  return {path,order:[path[0]],basis:{expanded:result.expanded,lower:bounds(values).lower,
+    removed:raw.length-path.length,continued:review.selected}};
+}
+function moves(masks,values,allowed,next,binary,left,seen,focus,continuation){
   if(binary){
     const targets=allowed.map((a,i)=>a?.length===1?Number(!a.includes(values[i])):null);
     // Equivalent interventions have identical parity. Keep one real
@@ -90,6 +181,7 @@ function moves(masks,values,allowed,next,binary,left,seen){
     if(!order.length)return;
     return {path,order,basis:{...basis,distinctEffects:indices.length}};
   }
+  if(focus)return coupledPath(masks,values,allowed,next,left,seen,continuation);
   // Forward search cannot pass through an unobserved successor.
   const actions=masks.flatMap((mask,i)=>mask.length?[{command:i,project(state){
     const after=evolve(state,mask,next);
@@ -104,7 +196,7 @@ function moves(masks,values,allowed,next,binary,left,seen){
   return {path,order:[path[0]],basis:{expanded:result.expanded}};
 }
 
-export function reviseIntervention({points,values,allowed,signals},history,left=Infinity){
+export function reviseIntervention({points,values,allowed,signals,continuation},history,left=Infinity,focus=false){
   const demand=obligations(values,allowed);
   if(!demand?.wrong.length||left<1||values.length!==points?.length||values.length>128)return;
   const {samples,successors}=history;
@@ -121,7 +213,7 @@ export function reviseIntervention({points,values,allowed,signals},history,left=
   const worlds=scopeFamilies(points,samples);
   if(!worlds.length)return;
   const support=distinct(samples.map(t=>t.variable));
-  const solutions=worlds.map(t=>moves(t.masks,values,allowed,next,binary,left,seen));
+  const solutions=worlds.map(t=>moves(t.masks,values,allowed,next,binary,left,seen,focus,continuation));
   const candidates=distinct(solutions.flatMap(t=>t?.order??[]));
   const seeking=!candidates.length;
   if(seeking)for(const i of points.keys()){
@@ -141,7 +233,8 @@ export function reviseIntervention({points,values,allowed,signals},history,left=
     const missing=scope.filter(j=>prediction[j]==null);
     if(seeking&&!missing.length&&!contrast.separated&&!censored[i])continue;
     const gain=demand.wrong.length-obligations(prediction,allowed).wrong.length;
-    const score=(completing.length+contrast.separation)*2+
+    const useful=focus&&seeking&&missing.some(j=>demand.wrong.includes(j));
+    const score=(completing.length+contrast.separation+Number(useful))*2+
       Number(!support.includes(i))+gain/values.length+Number(!!missing.length);
     if(best&&best.score>=score)continue;
     const answer=seeking?undefined:solutions[k];
