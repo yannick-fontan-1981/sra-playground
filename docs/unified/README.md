@@ -10692,3 +10692,24 @@ Pour chaque intervention ayant deux effets distincts sur le même petit mobile, 
 **Prédiction.** Deux variantes du changement de B devraient se distinguer à la 11e réponse commune. Pour C, à la 7e. Pour A, l’examen des 441 états conjoints accessibles et de 1 764 transitions se termine sans distinction possible dans la disposition initiale sous cette loi. Le calcul propose de modifier d’abord B, puis de comparer deux variantes de A. Divergence prédite à la 23e réponse commune. Sans cette préparation, aucune divergence prédite avec les mêmes commandes. Les coûts comparés comprennent la préparation du tiers et la séquence de sonde. Ajouter à chacun trois gestes fixes pour sélectionner le sujet, le déplacer et reprendre le contrôle. Exécuter huit branches, dont deux témoins.
 
 Empreinte `3bdcad91aafdbe67af3028d2b2fa6adecde99630738d3d33ab0d85232ad1d34a`. Reproduire par `node scripts/unified/widening-informative.mjs --plan` et utiliser cette empreinte en dernier argument de `--collect` pour refaire les essais.
+
+<a id="experience-qui-rend-visible"></a>
+
+#### U253f · Une préparation qui permet de faire la différence
+
+[Prévisions publiées avant exécution](https://github.com/yannick-fontan-1981/sra-playground/blob/717e607b610782e5c3de09a818b959ea27f355db/docs/unified/evidence/U253e-probes.json.gz) et [huit observations natives appariées](evidence/U253f-probes.json.gz). À durée égale, seule la position finale du petit mobile change au sein de chaque paire. Dans toutes les branches il a bien quitté son ancienne place. On compare ensuite les deux **grands** mobiles. La différence entre les positions des petits mobiles est volontairement exclue de ce qu’il s’agit de prédire.
+
+| Variantes de la même préparation | Première différence prédite | Première différence native |
+|---|---|---|
+| A sans modification de B | Aucune sur 23 | Aucune sur 23 |
+| A avec modification préalable de B | 23 | 23 |
+| B | 11 | 11 |
+| C | 7 | 7 |
+
+Les 128 positions conjointes ont été prédites, contre 125 par le rival. Pour les premières différences, l’explication concurrente qui ne suit que les anciennes places n’en prévoit aucune. Trois erreurs suffisent à réfuter cette explication sur les trois paires informatives. La différence d’effet de la variante de A entre les deux conditions de B vaut **+1** pour la présence à l’une des deux positions finales qui les distinguent (orientation de l’indicateur vers la variante qui l’atteint). Plus simplement, le changement de A devient lisible dans la réponse du groupe grâce à B. L’expérience sans B comporte 23 commandes. Le constat sur les 441 états provient du calcul exhaustif dans le modèle, pas de 441 observations natives.
+
+Coût natif de 374 entrées dont 38 d’accès au préfixe, 168 d’expérience et 168 annulations confirmées. Le concepteur a évalué 218 790 transitions de paires sous hypothèse, sans épuiser la limite de recherche. Deux contextes de coût minimal trouvés pour A, le premier contrôlé en natif. Une généralisation entre les petits mobiles a été nécessaire pour prédire une direction de B qui n’avait pas provoqué de mouvement de B dans la sonde initiale. Les préparations prévues et leur maintien ont été vérifiés au moment de la reprise et pendant les commandes suivantes.
+
+**Lien logique d’élargissement.** Une modélisation qui regroupe deux situations au motif qu’elles ont le même effet immédiat peut détruire une différence dont une autre action dépend. Avant de les confondre, imaginer leurs suites possibles. Si une même suite peut les distinguer, conserver la variable qui explique la différence. Si rien ne les distingue dans un contexte, élargir aussi le contexte qui rend l’essai possible. Ce raisonnement s’applique au pouvoir **d’agir**, au pouvoir **de savoir** et à la possibilité de **conserver** un résultat pour une composition ultérieure. La préparation de B sert ici à apprendre quelque chose sur A. Son utilité n’exige pas de connaître une destination.
+
+**Portée.** L’invention des questions précède tout prochain jeu. Le choix des commandes de sonde a été calculé avec les données initiales du seul diagnostic. Le groupe à comparer, la famille de lois candidate et les sélections initiales sont des hypothèses de laboratoire. Ces résultats ne démontrent ni l’activation spontanée de ce raisonnement par le pilote, ni un transfert inter-jeux, ni une victoire. Reproduire par `node scripts/unified/widening-informative.mjs --check` et `node --test tests/unified/separating-experiments.test.mjs`.
