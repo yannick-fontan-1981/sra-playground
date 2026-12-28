@@ -9493,3 +9493,12 @@ Le moteur estime séparément durée et phase par propriété. Il distingue une 
 
 - [Comparaisons SERI](evidence/U214b-paired.json) dans les trois repères. 6/6, mêmes 24 gestes. Sur chaque vue, quatre prévisions après regroupement dont trois compatibles. Les trois cellules donnant la même fausse cadence sont comptées comme une seule contradiction. Les cinq autres distributions de même somme et la proposition concurrente de cadence échouent lors des [interventions](evidence/U214a-repairs.json.gz) dont l’identité des trajectoires est vérifiée. La perturbation d’un stock isolé reste inaccessible dans cette tâche de choix.
 - [Élargissement](../../scripts/unified/transfer-trends.mjs) à 972 prévisions de durée et phase, dont 324 changements de groupe et 324 trous intérieurs. 224 flux à quantités, vitesses et sens variables, avec rejet des 224 fuites et des 224 changements de débit à somme constante. Les 448 interventions de disponibilité ont des effets différents selon l’explication retenue.
+
+### U214c — Séparer le croisement, l’échange et la fusion
+
+**405/414 (97,83 %)** dont 206 modèles et 199 principes. 59/60 jeux couverts sur les deux axes, dont 42/43 admissions historiques. Les neuf unités ouvertes concernent STCK. Les taux portent sur les interprétations des succès archivés.
+
+Deux positions successives permettent de prévoir les trajectoires après un contact mixte. Avant de lire la suite, le moteur construit cinq hypothèses, traversée, échange des vitesses, fusion immobile ou entraînée par l’un des deux mobiles. Il ne leur attribue que les observations qui les distinguent.
+
+- [SERI dans les trois vues](evidence/U214c-paired.json), 6/6 en 24 gestes avec et sans cette analyse. Première réapparition compatible avec la seule traversée, puis vérification sur une autre observation. Les deux choix proposés qui correspondent à ces explications ont déjà été testés sur le même préfixe dans [U214a](evidence/U214a-repairs.json.gz). La traversée gagne et la fusion stationnaire échoue. Aucun choix ne teste directement l’échange.
+- [Élargissement](../../scripts/unified/transfer-crossings.mjs) à 2 412 rencontres dont 1 728 asymétriques. Dans 459 cas, les identités manquent et plusieurs hypothèses subsistent. Les 2 412 observations contradictoires sont rejetées. Une absence de mesure ne vaut pas une disparition.

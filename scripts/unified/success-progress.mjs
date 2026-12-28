@@ -66,6 +66,8 @@ import {optionEvidence} from './success-series.mjs';
 import {siteSeries,equivalentRules} from './transfer-series.mjs';
 import {trendsEvidence} from './success-trends.mjs';
 import {holdingTrials,flowTrials} from './transfer-trends.mjs';
+import {crossingEvidence} from './success-crossings.mjs';
+import {crossingTrials} from './transfer-crossings.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -583,6 +585,14 @@ export function revisions(){
       'Relier deux stocks par le total, le sens du flux, sa vitesse et la disponibilité de la source. Une production indépendante synchronisée reste compatible tant que la source ne peut pas être perturbée.',{...p,transfer:b});
     record('SERI',10,'principle',['trends','material-flow','phrases'],
       'Comparer à somme égale des débits ou distributions différents, puis isoler un stock dans une situation où le transfert serait impossible. Les cinq concurrents natifs échouent, la causalité est éprouvée séparément.',{...p,transfer:b});
+  }
+  {
+    const p=crossingEvidence(),a=crossingTrials();
+    assert(p.views.every(t=>t.finished&&t.active===!!t.trials.length));
+    assert(p.views.filter(t=>t.active).every(t=>t.trials[0].live.join()==='pass'&&t.trials[0].checks));
+    assert(p.alternatives.length>1&&a.nonidentifiable&&a.rejected===a.cases&&a.moving&&a.around);
+    record('SERI',12,'principle',['crossing-laws','phrases','opportunity'],
+      'Planifier une lecture discriminante à partir du contact et des deux positions antérieures. Conserver les identités et comparer traversée, rebond ou fusion fixe ou mobile. Une observation sans identité peut laisser deux lois indiscernables.',{...p,transfer:a});
   }
   return updates;
 }
