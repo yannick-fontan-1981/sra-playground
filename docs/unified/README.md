@@ -9782,3 +9782,22 @@ Sur les 582 adresses remplacées, 544 ont le même résultat. Parmi les 38 écar
 ### U220f — Treizième contrôle masqué, retrait de la navigation ajoutée
 
 [Verdict](evidence/U220f-verdict.json) au même commit `1a9a726ce` que U220d et avec le même registre. La politique `counted-factoredcontingent` retire les trajets par clics mémorisés. 60 jeux terminés, 442 niveaux, 15 858 gestes, 2 132,127 s cumulées, aucune perte de niveau ni admission. L'empreinte du rejeu est identique à celle de U217f. Le contrôle U220d donne donc un coût de cinq gestes supplémentaires et un niveau de moins pour la navigation U220a, toutes les autres options étant identiques. La version suivante sépare le fait de conserver un témoin de la décision de réemprunter un trajet. Poursuivre sans promotion de cette navigation.
+
+### U220g · Transfert de prédictions entre objets comparables
+
+[Contrôle masqué](evidence/U220g-verdict.json) de U220e à `7371835328bb84ac87d203f95d526053172f6e50`. **60/138 jeux, 442/931 niveaux**. Aucune perte de jeu ou de niveau, aucune admission. 15 859 gestes vérifiés (+1 sur U217f), 1 799 s cumulées. La transmission de ces prédictions reste expérimentale.
+
+### U221b · Que transmet-on lorsqu'on apprend à choisir un objet ?
+
+[Votes et apprentissage par groupe](evidence/U221b-priorities.json.gz). Partir des 2 442 clics publics dans 46 réussites, avec 259 938 alternatives. Les 38 effets non reproduits en U221a restent au dénominateur. Cinq partitions de U28, jeu évalué exclu des exemples. Construire les termes avant de lire la cible. Comparer, à poids égal par univers, les probabilités relatives des candidats. Chaque vote multiplie ou divise par deux le poids d'une possibilité. Au plus 32 votes cumulés, amélioration du score logarithmique moyen et au moins trois univers bénéficiaires à chaque ajout. Aucun transfert de couleur, de position ou de séquence brute.
+
+| Informations | Premier | Dans les cinq premiers | Premier sur les 156 fins de niveau |
+|---|---:|---:|---:|
+| Tirage uniforme | 1,35 % | 6,76 % | 1,15 % |
+| Image seule | 18,93 % | 39,41 % | 16,27 % |
+| Image et dernier changement | 18,48 % | 46,32 % | 16,66 % |
+| Avec effets observés depuis le début de l'univers | 34,24 % | 67,59 % | 22,02 % |
+
+Les ex æquo se partagent le rang. L'expérience améliore le premier rang face à l'image dans 43 jeux sur 46. Une interruption coupe la chaîne causale et un changement de disposition efface les adresses. L'évaluation porte sur des décisions prises après le préfixe de la démonstration. Il reste à mesurer le comportement sur le chemin de l'agent lui-même et les effets réellement produits par ces choix.
+
+Reproduction avec `node scripts/unified/choice-scenes.mjs <cache>` puis `node scripts/unified/teach-choice-history.mjs --check <cache>`. Les cinq tests de `teaching-priority-votes` et le réapprentissage intégral reproduisent le résultat.
