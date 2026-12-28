@@ -9709,3 +9709,17 @@ Les deux bras terminent les 26 niveaux dans les trois vues, avec 2 184 gestes au
 ### U218e — Onzième contrôle masqué sur les 138 jeux
 
 [Verdict natif](evidence/U218e-verdict.json) du pilote `806de5a59` avec l'estimation de disponibilité U218d. 60 jeux réussis sur 138, 442 niveaux sur 931. Aucun jeu ni niveau perdu, aucune admission. Rejeu des 15 858 gestes. 2 440,820 s de durée cumulée dans les conditions de cette série. Aucun identifiant littéral dans les 331 fichiers chargés. Le panel avait déjà servi à des mesures historiques et le contrôle est agrégé. On n'en déduit aucune nouvelle preuve de généralisation indépendante. Les 43 réussites historiques hors professeurs restent incluses dans les 60. Cible de transfert supplémentaire à 0/10.
+
+### U219a–b — Distinguer l'opération commune de son usage local
+
+L'audit U215c laissait 37 éléments sans appel partagé constaté dans leur module sur CONN, DAME, ISOS, MIND, REGN, RSWP, SB26 et STCK. Une sous-opération commune n'autorise pas à les reclasser intégralement. Sélection des consommateurs d'après le profil antérieur et vérification par `node --test tests/unified/teaching-access-proof.test.mjs`.
+
+| Opération | Sous-ensemble admis | Niveaux par vue | Gestes des deux vues | Décisions, parcours et états inchangés | CPU cumulé avant et après |
+|---|---:|---:|---:|---:|---:|
+| [Accès orienté U219a](evidence/U219a-access.json.gz) | 17 | 132 | 13 792 | 34/34 | 2 112,071 et 2 554,266 s |
+| [Transformations de ressources U219b](evidence/U219b-access.json.gz) | 4 | 24 | 694 | 8/8 | 66,031 et 76,673 s |
+
+Les effectifs se recouvrent. Profils V8 natifs séparés du rejeu, durées sous charges concurrentes différentes. Aucun gain de vitesse revendiqué.
+
+- U219a (`b3697ab9f`) reçoit un successeur, les éventuelles réorientations, une limite et le nombre de contacts à franchir. Les piles accessibles, les captures et les rayons réfléchis partagent le parcours, avec 3 475 532 appels. Le rayon du repère de réseau est raccordé et testé, sans appel natif observé sur ces jeux. Vérification indépendante sur 14 580 cas et une boucle à deux contacts avec changement de direction. La structure des réseaux conserve son propre modèle géométrique, indépendant des glyphes.
+- U219b (`b48918ade`) représente chaque groupe d'opérations comme des retraits et apports par emplacement. Les consommations précèdent les apports, la capacité s'applique à la fin. Possibilité de combiner un sac sans ordre et une pile avec ordre. 49 350 appels répartis sur DAME, HANO, RSWP et SB26. Comprend les arrivées sur site libéré et la transformation d'un attribut. Le choix d'une défense, l'interprétation d'un signe et les décisions d'ordre ne sont pas réductibles à cette opération.
