@@ -64,7 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
-  ['readability','readability','observed silent changes unknown frequency discounted persistence alternation'],
+  ['readability','readability','observed silent changes unknown frequency discounted persistence alternation phase'],
   ['selfAudit','selfAudit','portfolios branches losses absent attempted expensive revised bypassed noAlternative recovered sameQuestion otherQuestion unavailableEvidence learned reranked redirected restored worsened abstained'],
   ['accessChanges','accessChanges','initiated rerouted immediate interrupted unavailable continued reordered credit unreadable measured unchanged sequence consequences reused'],
   ['activity','conjectures','chosen temporal realized refuted credit unknown'],

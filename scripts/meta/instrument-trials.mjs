@@ -33,6 +33,9 @@ const conditions={
   restored:i=>i<6?{absent:0}:{},
   alternating:i=>({silent:i%2}),
   brief:i=>({silent:i===0?0:1}),
+  offset:i=>({silent:(i+1)%2}),
+  blocks:i=>({silent:Math.floor(i/2)%2}),
+  sparse:i=>({silent:i%3?0:1}),
   neither:()=>({silent:'both'})
 };
 function episode(Agent,condition,roles,cost,truth){
@@ -83,4 +86,4 @@ export function study(){
 const groups=study();
 for(const {name,totals} of groups)
   console.log(name,...Object.values(totals).map(t=>t.measured+'/'+t.secondHalf));
-writeFileSync('docs/meta/M95.json',JSON.stringify({episodesPerCell:4,stepsPerEpisode:12,groups})+'\n');
+writeFileSync('docs/meta/M96.json',JSON.stringify({episodesPerCell:4,stepsPerEpisode:12,groups})+'\n');
