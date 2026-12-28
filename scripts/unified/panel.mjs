@@ -139,9 +139,11 @@ export function checkPacket(r){
       assert.equal(digest(f.models),f.hash);
       return field?f.models[field]:f.models;
     };
-    const memory=base.endsWith('raw')?[]:[{
-      ...!base.endsWith('verbs')&&{roles:fold.models},
-      ...!base.endsWith('roles')&&{methods:method.methods},
+    // Only the three historical controls omit these inputs. A suffix
+    // of another edition's name must never alter the independent audit.
+    const memory=base==='factoredraw'?[]:[{
+      ...base!=='factoredverbs'&&{roles:fold.models},
+      ...base!=='factoredroles'&&{methods:method.methods},
       ...space&&{sites:space.models},
       ...roles&&{purposes:roles.models},
       ...precedence&&{precedence},
