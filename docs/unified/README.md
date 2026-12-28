@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U235.** [Protocole permanent d’élargissement des modèles et des principes](#elargissement) puis résultats et suite des vagues en fin de document.
+**Élargissement à l’aveugle.** [Contrat initial](#elargissement) · [Diagnostic méthodologique de M0R0](#elargissement-par-blocage) · [Invention avant toute observation](#elargissement-aveugle) · [Mesure sur les 138 jeux](#verdict-elargissement).
 
 **Repère antérieur au lot U220.** Le [contrôle U217f](evidence/U217f-verdict.json) sur le pilote commun `56025939c` conserve 60 jeux sur 138 et 442 niveaux sur 931. Les 15 858 gestes ont été vérifiés. Aucune perte de niveau et aucune inscription supplémentaire sur cette vague. La cohorte de réussites a un [codage spécifique complet](evidence/U215c-lineage.json.gz) pour ses 10 888 décisions et une [traduction commune](evidence/U211-progress.json) pour ses 207 modèles et 207 principes admis. Les 10 journaux guidés et les 50 reconstructions symboliques restent identifiés séparément. Une traduction peut exister avant que sa réutilisation soit observée. [U215c](evidence/U215c-reuse.json.gz) mesure 377 liens sur 414 avec une fonction appelée dans plusieurs jeux, dont 245 avec citation du module des deux côtés. Les 43 inscriptions historiques ne démontrent pas un transfert indépendant. Les séries de classement U216, de disponibilité U218 et d’accès aux clics U220 restent expérimentales. Le contrôle U220d perd un niveau et ne remplace pas la référence. Les mesures U219 qualifient des opérations communes distinctes du simple décompte de citations.
 
@@ -10408,3 +10408,19 @@ Une proposition comporte les deux rôles, l’opérateur et la méthode. Plusieu
 Deux propositions sans règle directe disposent en revanche de deux dérivations sans signature commune, sur des couples qui pouvaient déjà être reliés indirectement. L’une suggère de former et vérifier une progression à partir d’un ensemble de propriétés. Elle provient à la fois de la similitude entre groupe et attribut dans la composition de plans et de la similitude entre pose et attribut dans la recherche à rebours des conditions d’accès. L’autre suggère de composer un plan à partir de relations de pose. L’indépendance des signatures n’implique ni des jeux sources indépendants ni des mécanismes causalement vérifiés.
 
 Pour l’instant, les pourcentages de gain et de couverture opérationnelle de cette extension sont **inconnus**. Vérification par `node scripts/unified/widening-analogies.mjs --check`, `node scripts/unified/widening-isolation.mjs --analogy` et `node --test tests/unified/possible-analogies.test.mjs`. La reproduction isolée ne peut lire que sept modules et deux fichiers anonymes. L’empreinte obtenue est `b44b0d363b6c199a3f63e5005795f9f408b231e449c1f509e3b0f0fa6ea1b63c`. La fermeture complète a été contrôlée par une deuxième méthode, sur la matrice des rôles.
+
+<a id="verdict-elargissement"></a>
+
+### U244b · Verdict natif sans consultation des échecs individuels
+
+[Verdict masqué](evidence/U244b-verdict.json). Politique U244a gelée en `9d843cd90`, 138 jeux, 931 niveaux, aucune aide en partie. L’évaluateur a vérifié les 15 765 gestes en rejeu natif et contrôlé les banques anonymes chargées. Aucune chaîne littérale d’identifiant de jeu parmi les 357 fichiers chargés selon le contrôle automatique. Ce contrôle ne permet pas de qualifier un ancien panel déjà étudié d’échantillon vierge.
+
+| Variante | Jeux finis | Niveaux | Entrées | Premières victoires | Récupérations | Pertes de jeux et de niveaux |
+|---|---:|---:|---:|---:|---:|---:|
+| Référence U233f | 60 | 442 | 15 852 | 0 | 0 | 0 et 0 |
+| U239d, révision de commandes | 58 | 429 | 15 696 | 0 | 0 | 2 et 13 |
+| U244b, conditions de fin | 59 | 438 | 15 765 | 0 | 0 | 1 et 4 |
+
+**U244b est écarté.** Référence maintenue à 60 jeux et 442 niveaux. Coût cumulé du pilote U244b de 2 539,979 secondes CPU, 31 annulations et 5 remises à zéro. Un arrêt plus tôt peut réduire la consommation d’entrées. Les 24 essais sélectionnés par le mécanisme comprennent 22 conditions temporelles. Dans 19 cas, les exigences ont été réalisées sans crédit, contredisant leur suffisance immédiate. Dans 4 autres, la combinaison prévue ne s’est pas vérifiée. Une transition a donné un crédit avec effet intermédiaire inconnu. Elle ne démontre aucune nécessité de l’intervention. Le gain de nouveaux jeux par effet de bord reste nul.
+
+**Suite méthodologique.** Conserver un effet comme moyen possible même quand il est réfuté comme fin suffisante. Tester séparément ce qui pourrait devenir possible grâce à lui et le maintien d’une conséquence au travers d’une autre intervention. Prévoir l’ablation au niveau de la décision. Conserver la mesure commune et l’exclusion des épisodes individuels d’échec. La raison de la nouvelle recherche est l’absence de nouvelle victoire. Aucun titre en échec, diagramme, compte rendu de partie ou geste du panel réservé n’est utilisé pour orienter ses règles.
