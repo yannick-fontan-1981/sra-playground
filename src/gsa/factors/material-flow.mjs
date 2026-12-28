@@ -242,3 +242,105 @@ export function predictBalance(scene,state,act){
   next.stock=[...counts];
   return next;
 }
+
+// Reserve identities independently of interchangeable types. A matching
+// assigns a physical unit only once, regardless of the names of its uses.
+export function reserveRoles(units,roles,match=(x,y)=>x===y,limit=2048){
+  const domains=roles.map((role,i)=>({i,choices:units.flatMap((u,j)=>match(u,role)?[j]:[])}));
+  domains.sort((a,b)=>a.choices.length-b.choices.length);
+  const report={};
+  const [witness]=allocations(domains.map(t=>t.choices),units.map((_,i)=>i),{limit:1,nodes:limit,report});
+  if(!witness)return {status:report.cut?'unknown':'infeasible',examined:report.examined};
+  const assigned=Array(roles.length);
+  for(const [i,d] of domains.entries())assigned[d.i]=witness[i];
+  return {status:'reserved',assigned,order:domains.map(t=>t.i),examined:report.examined};
+}
+
+// Is the balance debited at selection, on transfer, or at consumption?
+// Preserve origin through intermediate custody, including a cancellation.
+export function custody(state,action,{debit='select'}={}){
+  if(!['select','transfer','consume'].includes(debit))return;
+  const {account,kind,owner}=action;
+  const stock=state.stock.map(t=>({...t}));
+  let held=state.held&&{...state.held};
+  if(action.op==='select'){
+    if(held||!stock.some(t=>t.owner===account&&t.kind===kind&&t.count>0))return;
+    held={origin:account,owner:account,kind,debited:false};
+  }else if(!held)return;
+  const row=stock.find(t=>t.owner===held.origin&&t.kind===held.kind);
+  if(!row)return;
+  if(action.op==='return'){
+    if(held.debited)row.count++;
+    return {stock,held:null};
+  }
+  if(action.op==='transfer'){
+    if(owner==null)return;
+    held.owner=owner;
+  }else if(action.op!=='select'&&action.op!=='consume')return;
+  if(!held.debited&&(action.op===debit||action.op==='consume')){
+    if(!row.count)return;
+    row.count--;held.debited=true;
+  }
+  return {stock,held:action.op==='consume'?null:held};
+}
+
+export function netProducts(initial,route,rules,goals,follow=[]){
+  let after=new Map(initial),cost=0;
+  const stages=[];
+  for(const id of route){
+    const rule=rules[id];
+    if(!rule||!(after=applyRule(after,rule)))return;
+    cost+=rule.price;
+    stages.push([...after]);
+  }
+  const remaining=applyRule(after,{from:goals,to:[]});
+  if(!remaining)return;
+  return {cost,stages,remaining:[...remaining],usable:follow.map(t=>!!applyRule(remaining,t))};
+}
+
+// Finish a transaction seen halfway through. Only the unfilled seats
+// may be assigned. Then delegate to the ordinary backwards producer.
+export function resumeBatch(g,state,left,complete,limit=1200){
+  let best,count=0,cut=false;
+  const seen=new Map(),prefix=[];
+  function visit(s){
+    if(count>=limit){cut=true;return}
+    const remaining=Math.min(left,best?best.path.length-1:Infinity)-prefix.length;
+    if(remaining<0)return;
+    const code=JSON.stringify(s);
+    if((seen.get(code)??Infinity)<=prefix.length)return;
+    seen.set(code,prefix.length);
+    count++;
+    if(empty(s)){
+      const suffix=s.given.every(Boolean)?{path:[],search:{route:[],expanded:0}}:complete(g,s,remaining);
+      if(suffix&&suffix.path.length<=remaining){
+        const path=prefix.concat(suffix.path);
+        best={path,search:{...suffix.search,route:path.filter(t=>t.action.op==='operate').map(t=>t.action.rule),
+          resumed:prefix.length}};
+      }
+      return;
+    }
+    function tryAction(action){
+      const expected=predictBalance(g,s,action);
+      if(!expected)return;
+      prefix.push({action,state:s,expected});
+      visit(expected);
+      prefix.pop();
+    }
+    if(s.hand!==null)for(const [i,{c}] of g.goals.entries())if(c===s.hand&&!s.given[i])tryAction({op:'deliver',c,i});
+    for(const [rule,r] of g.rules.entries()){
+      const seats=s.loads[r.slots];
+      if(seats.length!==r.from.length||seats.some((x,j)=>x!=null&&x!==r.from[j]))continue;
+      if(s.hand===null&&seats.every(x=>x===null))continue;
+      const missing=seats.flatMap((x,j)=>x==null?[j]:[]);
+      if(!missing.length&&s.hand===null)tryAction({op:'operate',rule});
+      else if(s.hand!==null){
+        for(const seat of missing)if(r.from[seat]===s.hand)tryAction({op:'place',c:s.hand,rule,seat});
+      }else tryAction({op:'take',c:r.from[missing[0]]});
+      if(cut)break;
+    }
+  }
+  visit(state);
+  if(best)Object.assign(best.search,{cut,resumeStates:count});
+  return best;
+}

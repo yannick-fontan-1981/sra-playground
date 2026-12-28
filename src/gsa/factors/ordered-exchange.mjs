@@ -1,6 +1,6 @@
 import {sameSequence as same} from './collections.mjs';
 import {comparisons,inventories} from './precedence-table.mjs';
-import {reduceFront,provision,optimizeQueues} from './ordered-resources.mjs';
+import {reduceFront,provision,optimizeQueues,addUnit,examineSuffix} from './ordered-resources.mjs';
 import {predictVerb} from './syntax.mjs';
 import {contains} from './scene.mjs';
 
@@ -20,13 +20,14 @@ function compose(model,budget,surviving,improve){
      const terminal=i===stages.length-1;
      path.push({phase:'reduce',command:{d:5},i,before:{left:queue,right},after:{left:survivors,right:[]},next:i,terminal});
      for(const [j,k]of add.entries()){
-       const a=survivors.concat(add.slice(0,j));
+       const a=addUnit(survivors,add.slice(0,j),mode);
        const next=i+Number(j===add.length-1);
        path.push({phase:'supply',command:{d:6,p:controls[k].point},i,before:{left:a,right:[]},
-         after:{left:a.concat(k),right:next===i?[]:stages[next].right},next,terminal:false});
+         after:{left:addUnit(a,[k],mode),right:next===i?[]:stages[next].right},next,terminal:false});
      }
    }
-   return {path,mode,tried:result.tried,analysis:optimum?.analysis};
+   const comparisons=model.audit?examineSuffix(optimum?.plan??result.plan,rel,mode):undefined;
+   return {path,mode,tried:result.tried,analysis:optimum?.analysis,comparisons};
  }
 }
 const match=(a,b)=>same(a.left,b.left)&&same(a.right,b.right);
@@ -34,7 +35,14 @@ export class OrderedExchange{
  constructor(reference,memory,abilities={}){
    this.improve=abilities.residualTests;
    this.reference=reference;this.memory=memory;
-   this.modes=options.slice();this.boundary();
+   this.modes=options.slice();
+   if(abilities.stockLaws){
+     for(const variant of [{tail:true},{otherTail:true},{tail:true,otherTail:true},{supplyFirst:true}]){
+       for(const m of options)this.modes.push({...variant,...m});
+     }
+     this.metrics=abilities.stockCounts;
+   }
+   this.boundary();
  }
  boundary(){
    this.previous=undefined;
@@ -49,7 +57,7 @@ export class OrderedExchange{
    for(const legend of views){
      const display=inventories(s,legend);
      if(!display||display.stages.slice(0,-1).some(t=>!t.supply))continue;
-     const model={display,legend};
+     const model={display,legend,audit:!!this.metrics};
      const route=compose(model,left,this.modes,this.improve);
      if(!route)continue;
      this.model=model;this.route=route;return;
@@ -70,6 +78,7 @@ export class OrderedExchange{
    const proof={law:'order',phase,stage:i,relation:rel,channel,expected:after,before,next,
      mode:this.route.mode,tried:this.route.tried,terminal,remaining:this.route.path.length,
      ...!this.hits&&this.route.analysis&&{residuals:this.route.analysis},
+     ...!this.hits&&this.route.comparisons&&{reordering:this.route.comparisons},
      compatible:this.modes.length,verb,confirmed:this.hits};
    return {command,proof,terminal,utility};
  }
@@ -108,6 +117,11 @@ export class OrderedExchange{
        return result.left.length?match(result,after):match(after,display.stages[0]);
      });
      if(valid.length){removed=this.modes.length-valid.length;this.modes=valid}
+     if(this.metrics&&trial){
+       this.metrics.reductions++;
+       this.metrics.removed+=removed;
+       if(t.phase==='reduce'&&(this.route.mode.tail||this.route.mode.otherTail||this.route.mode.supplyFirst))this.metrics.reversed++;
+     }
    }
    if(ok){this.route.path.shift();this.hits++}
    else{

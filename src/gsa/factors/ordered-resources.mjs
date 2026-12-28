@@ -1,7 +1,19 @@
 // The head of one ordered collection can remove a competing head,
 // both can be consumed, or neither ordering may be justified.
 // A set or histogram would lose the identities that survive a round.
+import {reserveRoles} from './material-flow.mjs';
+export function eligible(left,stage){
+ if(left.length<(stage.minimum??1))return false;
+ if(!stage.roles?.length)return true;
+ const r=reserveRoles(left,stage.roles,(unit,role)=>Array.isArray(role)?role.includes(unit):role===unit);
+ return r.status==='reserved'?true:r.status==='unknown'?undefined:false;
+}
+export function addUnit(left,add,mode){
+ return mode?.supplyFirst?add.slice().reverse().concat(left):left.concat(add);
+}
 export function reduceFront(left,right,rel,mode={}){
+ if(mode.tail)left=left.slice().reverse();
+ if(mode.otherTail)right=right.slice().reverse();
  let i=0,j=0;
  const beats=(a,b)=>rel.some(([x,y])=>mode.reverse?y===a&&x===b:x===a&&y===b);
  while(i<left.length&&j<right.length){
@@ -16,7 +28,8 @@ export function reduceFront(left,right,rel,mode={}){
      if(mode.consume){if(u)i++;else j++}
    }
  }
- return {left:left.slice(i),right:right.slice(j)};
+ return {left:mode.tail?left.slice(i).reverse():left.slice(i),
+   right:mode.otherTail?right.slice(j).reverse():right.slice(j)};
 }
 // Backtrack over typed replenishments. Cache a failed continuation
 // only by the pending suffix and the stage of the observed chain.
@@ -27,17 +40,17 @@ export function provision(stages,rel,choices,mode={},limit=60000){
  let tried=0;
  function visit(i,queue){
    if(++tried>limit)return;
-   const key=i+'/'+queue.join(',');
+   const key=JSON.stringify([i,queue]);
    if(seen.has(key))return;
    const {right,supply}=stages[i];
    const out=reduceFront(queue,right,rel,mode);
-   if(!out?.left.length||out.right.length)return;
+   if(!out||out.right.length||!eligible(out.left,stages[i]))return;
    const prefix={i,queue,right,survivors:out.left};
    if(i===stages.length-1)return [{...prefix,add:[]}];
    const add=[];
    function augment(){
      if(add.length===supply){
-       const tail=visit(i+1,out.left.concat(add));
+       const tail=visit(i+1,addUnit(out.left,add,mode));
        if(tail)return [{...prefix,add:add.slice()},...tail];
        return;
      }
@@ -70,10 +83,12 @@ export function optimizeQueues(stages,rel,choices,mode,prior,options){
    choices:t=>t.pending?choices:['reduce'],
    step(t,op){
      const {i,left,pending}=t;
-     if(pending)return {i:i+Number(pending===1),left:[...left,op],pending:pending-1};
+     if(pending)return {i:i+Number(pending===1),left:addUnit(left,[op],mode),pending:pending-1};
      const {right,supply}=stages[i],v=reduceFront(left,right,rel,mode);
      if(!v)return;
-     if(!v.left.length)return {end:{won:false}};
+     const admitted=eligible(v.left,stages[i]);
+     if(admitted==null)return;
+     if(!admitted)return {end:{won:false}};
      if(i===stages.length-1)return {end:{won:true,value:v.left.length}};
      return {i:i+Number(!supply),left:v.left,pending:supply};
    }
@@ -107,4 +122,43 @@ export function optimizeQueues(stages,rel,choices,mode,prior,options){
    variants.push({k,other,omit:deleted.blocked,swap});
  }
  return {plan,analysis:{...dag.report,changed,previous:before.end.value,original,moves,variants}};
+}
+
+// Compare two equal-length histories through a common, specified suffix.
+// A common count is not an equivalence. Rejoining has to be exact unless
+// all remaining dependencies are known to have expired.
+export function separation(a,b,suffix,rel,mode={}){
+ const trace=[];
+ for(const [i,t] of suffix.entries()){
+   if(JSON.stringify(a)===JSON.stringify(b))return {trace,rejoined:i};
+   const compare=left=>{
+     const r=reduceFront(left,t.right,rel,mode);
+     if(!r)return;
+     const valid=eligible(r.left,t);
+     if(valid==null)return;
+     return {valid:valid&&!r.right.length,next:addUnit(r.left,t.add??[],mode)};
+   };
+   const u=compare(a),v=compare(b);
+   if(!u||!v)return {trace,unknown:i};
+   trace.push([u,v]);
+   if(u.valid!==v.valid)return {trace,different:i};
+   if(!u.valid)return {trace,bothBlocked:i};
+   a=u.next;b=v.next;
+ }
+ return JSON.stringify(a)===JSON.stringify(b)?{trace,rejoined:suffix.length}:
+   {trace,open:true};
+}
+export function examineSuffix(plan,rel,mode,limit=64){
+ const tests=[];
+ for(const [i,step]of plan.entries()){
+   const a=step.queue;
+   for(let j=1;j<a.length;j++){
+     if(a[j-1]===a[j])continue;
+     if(tests.length>=limit)return {tests,cut:true};
+     const b=a.slice();[b[j-1],b[j]]=[b[j],b[j-1]];
+     const {trace,...status}=separation(a,b,plan.slice(i),rel,mode);
+     tests.push({i,j,...status,compared:trace.length});
+   }
+ }
+ return {tests,cut:false};
 }

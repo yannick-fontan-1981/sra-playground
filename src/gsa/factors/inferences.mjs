@@ -52,6 +52,11 @@ export function checkInferences(inferences){
 export class Inferences{
   constructor(received,options){
     this.lessons=checkInferences(received);
+    if(options.stockLaws){
+      this.stockCounts={attempted:0,resumed:0,recyclable:0,immediate:0,delayed:0,reductions:0,reversed:0,removed:0,credit:0};
+      options={...options,stockCounts:this.stockCounts,
+        flowStudy:{...options.flowStudy,stockLaws:true,stockCounts:this.stockCounts}};
+    }
     this.options=options;
     this.attendance=new Attendance(options);
     this.occupation=new Occupation({handoverTests:options.handoverTests,roundLaws:options.roundLaws});

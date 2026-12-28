@@ -6,7 +6,7 @@ import {RevisableStudy} from './revisable-study.mjs';
 import {sameEncoding as same} from './collections.mjs';
 import {OrderMemory,difference,agrees} from './glyph-order.mjs';
 import {costGoal,alternatives} from './search.mjs';
-import {allocate,predictBalance,schedule,empty} from './material-flow.mjs';
+import {allocate,predictBalance,schedule,empty,netProducts,resumeBatch,custody} from './material-flow.mjs';
 import {readLedger,balances} from './glyph-inventory.mjs';
 
 const id=JSON.stringify;
@@ -24,9 +24,18 @@ export function provision(stock,goal,rules,budget,options={}){
   return schedule(back,stock,goal,rules,budget,options);
 }
 export function obligations(g,state,left,options={}){
-  if(!empty(state))return;
+  if(!empty(state)){
+    if(options.stockLaws)return resumeBatch(g,state,left,(g,q,budget)=>obligations(g,q,budget,options));
+    return;
+  }
   const plan=allocate(provision,g,state,left,options);
   if(!plan)return;
+  if(options.stockLaws){
+    const required=g.goals.flatMap(({c},i)=>state.given[i]?[]:[c]);
+    const net=netProducts(state.stock,plan.search.route,g.rules,required,g.rules);
+    if(!net)return;
+    plan.search.balance={remaining:net.remaining,usable:net.usable};
+  }
   const path=[];
   for(const action of plan.actions){
     const expected=predictBalance(g,state,action);
@@ -114,6 +123,7 @@ export class MaterialStudy extends RevisableStudy{
       ...this.options.residualTests&&{reservation:selectionTest(g,path),
         ...!this.confirmed&&{withdrawals:allocationTests(g,path)}},
       ...mark&&{mark,verifiedEarlier:this.results.get(id(mark))??0},
+      ...search.resumed&&{resumed:search.resumed},...search.balance&&{net:search.balance},
       binding:target.binding,relocated:target.relocated,
       confirmed:this.confirmed,expanded:search.expanded,operations:search.route,remaining:path.length};
     return this.pending={command,proof,terminal,future:path.slice(1).map(t=>t.action),
@@ -133,6 +143,21 @@ export class MaterialStudy extends RevisableStudy{
     const {action,state,expected,mark,exchange}=tried.proof;
     const actual=!credit&&n?balances(n,this.g)?.state:undefined;
     const ok=credit?tried.terminal:!tried.terminal&&same(actual,expected);
+    const counts=this.options.stockCounts;
+    if(counts&&test){
+      counts.attempted++;
+      if(tried.proof.resumed)counts.resumed++;
+      if(tried.proof.net?.usable.some(Boolean))counts.recyclable++;
+      if(credit)counts.credit++;
+      if(actual&&action.op==='take'&&actual.hand===action.c){
+        const ledger={stock:state.stock.map(([kind,count])=>({owner:'source',kind,count})),held:null};
+        const op={op:'select',kind:action.c,account:'source'};
+        for(const debit of ['select','transfer']){
+          const q=custody(ledger,op,{debit});
+          if(q&&same(q.stock.map(t=>[t.kind,t.count]),actual.stock))counts[debit==='select'?'immediate':'delayed']++;
+        }
+      }
+    }
     if(ok){
       this.confirmed++;
       this.plan.path.shift();
