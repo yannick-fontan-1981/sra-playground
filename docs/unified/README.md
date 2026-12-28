@@ -9276,3 +9276,14 @@ L’édition `8af4dc1d8` examine les 60 décisions et fournit 50 choix confirmé
 - Pour élargir le principe au-delà des traces, 24 864 séquences synthétiques incluent attente, échéance partielle, débit simultané, recharge et saut temporel. 924 faux verdicts avec le seul solde final, 2 229 cas sensibles au moment où le contrôle revient et 6 951 budgets encore ouverts après une observation interrompue. Sur 720 chaînes d'opérations, 504 admettent un raccourci et 443 contradictions de transition invalident effectivement l'ancien témoin. Ces contrôles ne mesurent pas un transfert aveugle entre jeux.
 
 Reproduction avec `success-endurance.mjs --capture`, puis `--replay`, le registre HID, `teaching-endurance.test.mjs` et `success-progress.mjs --check`. Suite sur les préconditions de reprise, la composition de parcours et la visite exhaustive.
+
+### U212r · Reprendre une suite de services
+
+**58/60 parcours, 388/400 niveaux, 10 702/10 888 décisions (98,29 %).** Commun **374/414 (90,34 %)** dont 203 modèles et 171 principes. Aucun nouveau test du panel depuis U212o.
+
+- SKBN, 114 décisions dont une annulation et 228 variantes. Sur les 218 prédictions la toute première est réfutée. Au premier contact la géométrie des deux déplacements est inférée puis éprouvée aussi sur 218 gestes alternatifs postérieurs. Les 68 marches et les 41 transferts du parcours après acquisition ont chacun été omis séparément. Aucune des 109 suites ainsi amputées ne finit le niveau. Cela n’exclut pas une solution différente.
+- 103 retours par annulation et 5 par réinitialisation après occupation partielle, soit 108 restaurations vérifiées jusqu’à la fin de la manche avec chaque empreinte intermédiaire. Le banc a exécuté 15 547 commandes, préfixes compris. Les compteurs d’appel du raccourci interne de restauration du banc restent à zéro car les gestes hôtes sont exécutés directement.
+- Le module commun conserve la date du prochain usage de chaque ressource et ses rôles simultanés. Le planificateur revalide le lieu d’action, les acteurs, les objectifs, le budget, puis régénère chaque transition. Avec et sans le mécanisme sur 947f3fbe6, les trois vues terminent en 114, 116 et 113 gestes respectivement. La reprise anticipée passe en natif et en vue combinée (120 expansions économisées chacune), la vue transposée maintient la recherche complète. Aucun gain en victoires.
+- Élargissement synthétique en poussée, traction et transport latéral dans les deux sens, 828 configurations dont 638 avec un trajet trouvé. Les 629 fermetures d’un accès intermédiaire font toutes refuser l’ancien trajet malgré acteurs et cibles inchangés. Dans 131 cas un autre trajet passe à budget constant. Ces nombres concernent les modèles testés, pas des jeux découverts.
+
+Rejeu via `success-restores.mjs --replay`. Contrôles dans `future-use.test.mjs`, `teaching-restores.test.mjs`, le registre et les ablations U212r. Suite sur les parcours dont le but dépend de l'historique.

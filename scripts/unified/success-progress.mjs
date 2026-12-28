@@ -26,6 +26,8 @@ import {memoryEvidence,recallPairs} from './success-recall.mjs';
 import {contrasts as roleContrasts} from './transfer-recall.mjs';
 import {enduranceEvidence} from './success-endurance.mjs';
 import {paths as witnessCases,gaps as timeCases} from './transfer-endurance.mjs';
+import {recoveryEvidence} from './success-restores.mjs';
+import {alternateSupports} from './transfer-restores.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -364,6 +366,14 @@ export function revisions(){
   assert(p.spans>0&&p.still>0&&p.stationaryWins>0&&gaps.early>0&&gaps.naive>0&&gaps.unresolved>0);
   record('FITE',3,'principle',['survival','metered','decision-intervals'],
     'Projeter les gains et charges conjoints jusqu’au retour de la main. Mesurer le minimum et distinguer terminaison immédiate, nouvelle décision et observation tronquée. Les 32 projections compatibles par vue ne donnent pas de victoire supplémentaire.',{...p,gaps});
+  }
+  {
+  const p=recoveryEvidence(),lab=alternateSupports();
+  assert(p.physical===218&&p.undo===103&&p.reset===5&&!p.omitted);
+  assert(p.pairs.filter(t=>t.accepted).length===2&&p.pairs.every(t=>t.won===6));
+  assert(lab.length===4&&lab.every(t=>t.valid>0&&t.obstructed>t.rerouted&&t.rerouted>0));
+  record('SKBN',2,'principle',['arrangements','companion','future-use','search'],
+    'Réexaminer les rôles successifs des emplacements, le budget et chaque condition de la suite au retour. Les 103 annulations puis reprises et les cinq réinitialisations reproduisent la suite. Les 109 omissions échouent à suite fixe. Deux des trois retours autonomes permettent une réutilisation anticipée. Quatre relations de déplacement sont éprouvées sur des configurations distinctes.',{...p,lab});
   }
   return updates;
 }

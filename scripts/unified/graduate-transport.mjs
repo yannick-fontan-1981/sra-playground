@@ -17,7 +17,7 @@ import {read,save,digest,evidence,game} from './harness.mjs';
 const sort=items=>items.sort((a,b)=>a-b);
 const same=(a,b)=>a.actor===b.actor&&String(a.places)===String(b.places);
 const directions=unit.slice(1);
-function topology(a){
+export function topology(a){
   assert.deepEqual(a.contract.h,[1,0]);
   assert.deepEqual(a.contract.k,[2,0]);
   assert(!a.contract.entry&&!a.contract.relay&&!a.requirement);
@@ -116,7 +116,7 @@ export function graph(a){
     unviable,detected:missed.filter(n=>n.blocked).length,misleading:danger.length,proof:digest(encode),witnesses,
     floor:open,targets:target};
 }
-function compare(x,s,d,q,credit){
+export function compare(x,s,d,q,credit){
   const a=contextOf(x,s),b=!credit&&contextOf(x,q);
   if(!a||!credit&&!b||!move(d))return;
   const g=topology(a);

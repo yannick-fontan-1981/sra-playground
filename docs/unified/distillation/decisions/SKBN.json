@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "code": "SKBN",
+  "path": "d3529146e54a2aee44c4e32724e6dc279ea4fe1ddae22d8c9d0e8205519d664d",
+  "instrument": "restoredRoutes",
+  "world": "Une relation de contact associe le corps piloté, les places à servir, les occupants transportés et les côtés praticables. Une occupation valide peut barrer une préparation future.",
+  "principle": "Réserver successivement les appuis et les récepteurs. Distinguer marche préparatoire, transfert et livraison. Après annulation réévaluer opérateurs, coût et trajectoire complète.",
+  "limits": "Les ressources visibles peuvent cacher un changement de règle. La relation de poussée isolée et la clôture conjointe sont des hypothèses révisables.",
+  "next": "Tester des systèmes à traction, décalage latéral et prise différée avec des inverses partiels.",
+  "levels": [
+    {
+      "goal": "Déterminer qui se déplace, corriger le contact hasardeux et rejoindre la cible après une mise à distance.",
+      "program": "sonde mobile inverse toucher annuler revoir contour contour appui recul recul contour contour contour contour contour appui aligner aligner contour appui aligner aligner aligner contour appui fermer"
+    },
+    {
+      "goal": "Faire circuler deux charges sans emprisonner l’une derrière sa voisine.",
+      "program": "appui garer contour appui poser contour garer contour appui fermer"
+    },
+    {
+      "goal": "Décaler un occupant pour dégager l’accès à une autre tâche puis l’employer de nouveau.",
+      "program": "garer appui poser détour détour détour détour appui aligner aligner détour détour appui garer détour appui aligner poser fermer"
+    },
+    {
+      "goal": "Changer de bras de manœuvre et préserver le centre pour les tâches restantes.",
+      "program": "croix détour appui poser centre centre croix détour appui poser centre appui aligner poser centre appui aligner fermer"
+    },
+    {
+      "goal": "Tester la portée d’une file et réserver les accès aux trois récepteurs.",
+      "program": "détour détour appui isoler détour détour détour détour détour appui poser détour détour détour détour détour appui aligner poser appui fermer"
+    },
+    {
+      "goal": "Accepter un coin utile, réaffecter les passages libérés et reprendre la dernière charge.",
+      "program": "détour appui aligner coin ouvrir ouvrir appui poser garer centre centre centre appui poser centre centre appui aligner fermer"
+    }
+  ],
+  "rules": {
+    "sonde": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        43,
+        55
+      ],
+      "signal": "Plusieurs silhouettes pourraient être mobiles.",
+      "model": "Une direction pourrait donner un premier indice de contrôle.",
+      "aim": "Éprouver le lien entre direction et changement de scène.",
+      "rival": "La direction peut être refusée par un obstacle.",
+      "test": "Comparer les signatures publiques et les directions contrefactuelles.",
+      "principle": "Un essai inchangé ne suffit pas à exclure une commande.",
+      "transfer": "Commande bloquée par une frontière invisible.",
+      "exception": "La couleur seule ne suffit pas à désigner le contrôlé.",
+      "reading": "Le premier pas peut être une sonde réversible."
+    },
+    "mobile": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        43,
+        55
+      ],
+      "signal": "Un premier essai n’a pas identifié le mobile.",
+      "model": "Une autre direction peut provoquer un déplacement observable.",
+      "aim": "Identifier le candidat dont la variation suit la commande.",
+      "rival": "Toute l’image serait insensible aux directions.",
+      "test": "Comparer la nouvelle observation aux deux autres commandes possibles.",
+      "principle": "Varier l’axe avant de déclarer le contrôle absent.",
+      "transfer": "Une porte dont un seul côté est libre.",
+      "exception": "Un changement global ne prouve pas la position de l’agent.",
+      "reading": "Le dossier invite à chercher une singularité mobile."
+    },
+    "inverse": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        59,
+        71
+      ],
+      "signal": "Une direction vient de produire un changement.",
+      "model": "Le mouvement opposé pourrait restaurer la situation visible.",
+      "aim": "Séparer marche simple et transport solidaire d’un tiers.",
+      "rival": "L’aller laisse un effet permanent ou attire un objet au retour.",
+      "test": "Tester la signature de l’état précédant l’aller.",
+      "principle": "Vérifier l’inverse sur tout l’état observable.",
+      "transfer": "Retour à un embranchement après exploration.",
+      "exception": "Un état caché peut différer malgré la même image.",
+      "reading": "La marche et la poussée ont des conséquences différentes."
+    },
+    "toucher": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        70,
+        86
+      ],
+      "signal": "Un autre motif est dans le prolongement du geste.",
+      "model": "Le contact pourrait déplacer un objet en même temps que le contrôlé.",
+      "aim": "Identifier la règle relative et diagnostiquer une perte d’issue.",
+      "rival": "Le voisin est fixe ou la file entière se déplace.",
+      "test": "Relever le changement, inférer le déplacement composé et chercher une distribution encore viable.",
+      "principle": "Séparer légalité immédiate et faisabilité ultérieure.",
+      "transfer": "Déplacement de matériel dans une zone d’assemblage.",
+      "exception": "Une recherche interrompue ne prouve pas une impasse.",
+      "reading": "Le premier essai pourrait perdre l’accès à une cible."
+    },
+    "annuler": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        115,
+        123
+      ],
+      "signal": "Un contact est suivi d’une distribution apparemment insoluble.",
+      "model": "Le retour d’un pas pourrait rétablir la marge de manœuvre.",
+      "aim": "Annuler le mouvement en gardant l’apprentissage sur la relation de contact.",
+      "rival": "La totalité de l’essai devrait être abandonnée.",
+      "test": "Comparer l’empreinte antérieure puis les étapes d’une autre proposition.",
+      "principle": "Séparer restauration de l’état et maintien de la connaissance.",
+      "transfer": "Modifier une seule affectation erronée dans une chaîne de tâches.",
+      "exception": "Une restauration de l’image ne prouve pas la faisabilité de la suite.",
+      "reading": "Le document propose d’éviter cette impasse. Le parcours autonome la rencontre et en sort."
+    },
+    "revoir": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        289,
+        301
+      ],
+      "signal": "Le parcours retrouve son départ après annulation.",
+      "model": "Une solution envisagée au départ peut redevenir exécutable.",
+      "aim": "Revérifier le contrôle, les places, les rôles, le coût et toutes les transitions.",
+      "rival": "Une image identique autoriserait à rejouer aveuglément.",
+      "test": "Projeter chaque pas avec les opérateurs actuels puis comparer les deux positions observées.",
+      "principle": "Revalider la totalité d’une proposition mise en réserve.",
+      "transfer": "Commande différée dont les ressources ont pu expirer.",
+      "exception": "Une première action rétablie ne certifie pas la dernière.",
+      "reading": "La relaxation spatiale ne donne pas un trajet."
+    },
+    "contour": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        126,
+        134
+      ],
+      "signal": "La charge garde sa position pendant la marche.",
+      "model": "Le passage autour de l’objet sert à inverser un côté de service.",
+      "aim": "Rejoindre un autre côté de la charge en la laissant en place.",
+      "rival": "Tout pas sans transport est évitable.",
+      "test": "Vérifier la trajectoire de l’acteur et l’invariance des autres participants.",
+      "principle": "Évaluer la marche par l’accès créé.",
+      "transfer": "Relocaliser une grue pour servir une autre face.",
+      "exception": "Un déplacement involontaire change l’affectation.",
+      "reading": "Les appuis sont dépendants de la direction de transport."
+    },
+    "appui": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        79,
+        87
+      ],
+      "signal": "Une position donne accès au prochain déplacement utile.",
+      "model": "Le contrôlé doit pouvoir en repartir dans le bon sens.",
+      "aim": "Occuper la dernière position de préparation.",
+      "rival": "La proximité de la cible suffirait à autoriser l’opération.",
+      "test": "Tester séparément l’approche, l’accès au récepteur et la place du corps contrôlé.",
+      "principle": "Distinguer la ressource qui opère de celle qui reçoit.",
+      "transfer": "Outil nécessitant un espace de manœuvre.",
+      "exception": "Une règle de traction ferait changer le côté requis.",
+      "reading": "Le modèle inverse fournit le lieu exigé pour le départ."
+    },
+    "recul": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        126,
+        133
+      ],
+      "signal": "Le mouvement va à l’opposé du haut de la scène où se situe la destination.",
+      "model": "L’éloignement pourrait préparer un changement d’axe incontournable.",
+      "aim": "Déplacer la charge vers une rangée permettant le contournement.",
+      "rival": "Seuls les déplacements qui réduisent la distance seraient utiles.",
+      "test": "Comparer les placements projetés et l’accès aux côtés dans le plan restant.",
+      "principle": "Admettre un détour si sa continuation est vérifiable.",
+      "transfer": "Desserrer un assemblage pour pouvoir le tourner.",
+      "exception": "Le signe de la distance seul ne justifie jamais le détour.",
+      "reading": "Le trajet de mise à distance rend accessible un côté utile."
+    },
+    "aligner": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        79,
+        87
+      ],
+      "signal": "L’axe et le récepteur semblent compatibles.",
+      "model": "Un transfert peut conserver le prochain point d’appui.",
+      "aim": "Progresser le long de l’axe en maintenant l’accès nécessaire pour la suite.",
+      "rival": "La série de contacts échouerait même si le premier réussit.",
+      "test": "À chaque déplacement, comparer toutes les positions et le coût du prochain appui.",
+      "principle": "Recalculer la continuité des transferts après chaque effet.",
+      "transfer": "Portage en plusieurs déplacements sans relâchement.",
+      "exception": "Un poste utilisé deux fois peut changer de rôle entre les deux actions.",
+      "reading": "La direction répétée reste soumise à la disponibilité du récepteur."
+    },
+    "garer": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        179,
+        187
+      ],
+      "signal": "Plusieurs objets utilisent la même voie ou des approches incompatibles.",
+      "model": "Une position provisoire peut libérer un autre accès.",
+      "aim": "Écarter une charge en conservant une obligation pour sa reprise.",
+      "rival": "Tout dépôt provisoire constituerait un échec.",
+      "test": "Évaluer l’ensemble des positions et la dette de transport après le geste.",
+      "principle": "Garder les objectifs différés dans la même simulation.",
+      "transfer": "Matériel stocké hors de sa destination pour libérer un quai.",
+      "exception": "Un rangement irréversible doit satisfaire sa demande finale.",
+      "reading": "Le décalage n’est validé que par les possibilités qui subsistent."
+    },
+    "poser": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        142,
+        159
+      ],
+      "signal": "Une destination est sur le prochain axe de transfert.",
+      "model": "La mise en place d’un occupant peut laisser d’autres demandes ouvertes.",
+      "aim": "Obtenir une occupation correcte sans confondre le premier accord avec le terme.",
+      "rival": "Une seule correspondance clôturerait la tâche.",
+      "test": "Vérifier la nouvelle configuration et l’absence de changement de niveau prématuré.",
+      "principle": "Suivre simultanément obligations restantes et lieux occupés.",
+      "transfer": "Livraison partielle sur plusieurs postes.",
+      "exception": "Une occupation antérieure peut devoir être défaite.",
+      "reading": "Des emplacements distincts exigent un plan d’ensemble."
+    },
+    "détour": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        304,
+        310
+      ],
+      "signal": "Les charges ne changent pas alors que le contrôlé change de composante locale ou de côté.",
+      "model": "Une même affectation peut correspondre à des coûts d’accès très différents.",
+      "aim": "Décider en tenant compte du nombre de commandes avant le prochain transfert.",
+      "rival": "Réduire le nombre de transferts minimiserait automatiquement la longueur du trajet.",
+      "test": "Compter les marches de préparation et les confrontations avec les places déjà occupées.",
+      "principle": "Préserver l’identité de la position à l’intérieur d’une région accessible dès que le coût varie.",
+      "transfer": "Agent de maintenance se déplaçant entre machines.",
+      "exception": "Pour le seul nombre de transferts une abstraction plus grossière peut suffire.",
+      "reading": "Deux objectifs d’optimisation distincts demandent deux représentations."
+    },
+    "croix": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        203,
+        214
+      ],
+      "signal": "Un bras de circulation comporte une charge, un accès latéral est encore libre.",
+      "model": "Décaler le premier occupant peut autoriser la traversée transversale.",
+      "aim": "Dégager la ligne sans condamner la prochaine opération.",
+      "rival": "Le plus court chemin vers une cible isolée conviendrait à tout ordre de placement.",
+      "test": "Vérifier la réception et les prochains usages des cases traversées.",
+      "principle": "Réserver une suite de services sur une ressource commune.",
+      "transfer": "Traversées décalées d’une intersection.",
+      "exception": "Une destination au centre imposerait une autre priorité.",
+      "reading": "Les traversées alternent plusieurs zones de service."
+    },
+    "centre": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        203,
+        214
+      ],
+      "signal": "Un passage est utilisé par plusieurs trajets.",
+      "model": "La marche provisoire laisse une place réutilisable à un autre moment.",
+      "aim": "Réemployer la voie libérée avant le prochain contact.",
+      "rival": "Une case déjà utilisée devrait rester définitivement indisponible.",
+      "test": "Mesurer le prochain rôle de chaque point et tester l’accès effectif.",
+      "principle": "Réserver les intervalles de service plutôt que le lieu à perpétuité.",
+      "transfer": "Sas partagé entre plusieurs opérations.",
+      "exception": "Une empreinte permanente interdirait le retour.",
+      "reading": "Chaque branche a besoin d’un axe d’approche."
+    },
+    "isoler": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        222,
+        236
+      ],
+      "signal": "Trois emplacements contigus portent le même type de charge.",
+      "model": "Une occupation intermédiaire peut être déplacée indépendamment des voisines.",
+      "aim": "Désassembler la file par une direction transversale.",
+      "rival": "Il faudrait déplacer l’ensemble de la chaîne.",
+      "test": "Comparer la variation individuelle aux prédictions d’entraînement sur les alternatives alignées.",
+      "principle": "Ne pas inférer la solidarité physique du seul voisinage.",
+      "transfer": "Un élément d’une rangée de palettes peut sortir par un autre côté.",
+      "exception": "Un mouvement transverse seul ne suffit pas à exclure tous les relais.",
+      "reading": "Le document privilégie une sortie perpendiculaire de la rangée."
+    },
+    "coin": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        247,
+        260
+      ],
+      "signal": "Un récepteur est situé à une frontière où le retour est difficile.",
+      "model": "L’occupation irréversible peut être correcte si aucune autre tâche ne requiert le lieu.",
+      "aim": "Engager la charge en vérifiant les obligations restantes.",
+      "rival": "Toute extrémité serait une impasse interdite.",
+      "test": "Comparer occupation de la cible, assignation restante et trajets d’appui.",
+      "principle": "Relativiser l’immobilité à la tâche à accomplir.",
+      "transfer": "Pièce définitive dans une opération d’assemblage.",
+      "exception": "Une cible servant encore de couloir ne doit pas être condamnée.",
+      "reading": "La destination en coin est un cas d’immobilité acceptable."
+    },
+    "ouvrir": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        259,
+        266
+      ],
+      "signal": "Une occupation correcte coexiste avec une obstruction centrale.",
+      "model": "Un transfert local peut servir d’abord à rendre un chemin utile.",
+      "aim": "Réutiliser le couloir et préparer le service latéral.",
+      "rival": "Il faudrait terminer chaque objet avant de passer au suivant.",
+      "test": "Projeter séparément les positions et les transferts à reprendre.",
+      "principle": "Planifier une séquence de libérations et de réaffectations.",
+      "transfer": "Réordonnancement de flux de production.",
+      "exception": "Une ouverture isolée ne garantit pas tous les services ultérieurs.",
+      "reading": "La libération du centre précède une série de services hauts et bas."
+    },
+    "fermer": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        70,
+        85
+      ],
+      "signal": "Une commande semble pouvoir satisfaire la dernière place distincte.",
+      "model": "L’occupation simultanée de l’ensemble pourrait être la condition finale.",
+      "aim": "Vérifier que le monde valide réellement le terme prévu.",
+      "rival": "Un autre critère comme la position du contrôlé resterait à satisfaire.",
+      "test": "Prédire la clôture avec la configuration simulée et exiger la transition publique.",
+      "principle": "Distinguer un objectif atteint en simulation de son acceptation native.",
+      "transfer": "Tous les postes d’une équipe doivent être servis à la fois.",
+      "exception": "La scène suivante ne révèle pas la dernière configuration cachée.",
+      "reading": "Le dossier formule la coïncidence de l’ensemble des occupations et de l’ensemble des places."
+    }
+  }
+}
