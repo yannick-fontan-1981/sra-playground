@@ -19,6 +19,7 @@ import {dialChecks} from './success-dials.mjs';
 import {groupEvidence} from './success-groups.mjs';
 import {activeInputs} from './success-inputs.mjs';
 import {jointEvidence,interventionEvidence} from './success-exchanges.mjs';
+import {supplies} from './success-supplies.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -298,6 +299,15 @@ export function revisions(){
   record('LP85',4,'principle',['collective-goals','inverse-images','allocation'],
     'Le calcul inverse estime les exigences simultanées et compare la commutation de deux préparations localement ou sur la transformation entière. Le moteur réutilise le calcul sous les mêmes lois et objectifs.',
     {source:c.proof,exchanges:applied(c).map(t=>[t.independent,t.dependent,t.reused]),...claim});
+  }
+  {
+  const p=supplies();
+  assert.deepEqual(p.uses,[0,123,0,123,0,123]);
+  assert.equal(p.recoveries.length,3);
+  assert(p.recoveries.every(([,n,win])=>win&&n<=p.costs.exchange));
+  assert(p.costs.direct<p.costs.exchange&&p.removed.length&&p.stale.length);
+  record('SB26',3,'principle',['residual-stock','commitments'],
+    'La révision reconstruit une affectation selon les adresses constatées, repère les lectures périmées et propose une construction depuis le stock initial. Les réparations sont exécutées au milieu de trois perturbations, avec contrôle du raccourci par suppression brute, adresse périmée et annulation.',p);
   }
   return updates;
 }

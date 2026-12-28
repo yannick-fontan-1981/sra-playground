@@ -23,7 +23,9 @@ import {alphabets} from './teaching-alphabets.mjs';
 import {piles} from './teaching-piles.mjs';
 import {launches} from './teaching-launches.mjs';
 import {collections} from './teaching-collective.mjs';
+import {recipes} from './teaching-supplies.mjs';
 const instruments={
+  recipes,
   collections,
   launches,
   piles,
