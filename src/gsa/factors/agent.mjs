@@ -242,6 +242,7 @@ export function configuration(policy){
     stationTests:checkpoint.stationTests&&!cut.includes('stationtests'),
     faceTests:checkpoint.faceTests&&!cut.includes('facetrials'),
     scaffolds:checkpoint.scaffolds&&!cut.includes('omitprops'),
+    fieldTests:checkpoint.fieldTests&&!cut.includes('fieldcontrasts'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

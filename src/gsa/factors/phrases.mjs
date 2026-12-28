@@ -2,6 +2,7 @@
 // the symbol reader. All object identities are local to the series.
 import {indices as index,total as sum} from './collections.mjs';
 import {form,orient} from './orbits.mjs';
+import {rankedGrowth} from './field-tests.mjs';
 import {extend} from './interventions.mjs';
 import {forecasts} from './credence.mjs';
 export const value=t=>form(t.patch)+'@'+t.colors.join();
@@ -182,6 +183,10 @@ export function continuations(data,choices,options={}){
     if(!allowed.length||allowed.length===choices.length)continue;
     const strength=q.checks-q.cost/xs.length+(q.confidence-.5);
     answers.push({...q,meta,strength,allowed});
+  }
+  if(options.fieldTests&&!options.noFactor&&!options.noCardinality){
+    const fill=rankedGrowth(xs,choices);
+    if(fill)answers.push(fill);
   }
   const relation=options.relative===false||options.noFactor?undefined:superposition(xs,choices);
   if(relation?.allowed.length&&relation.allowed.length<choices.length)answers.push(relation);

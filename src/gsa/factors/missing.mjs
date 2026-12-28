@@ -2,7 +2,8 @@
 // under a moving focus are two ways to realize a predicted value.
 import {reading} from './ribbons.mjs';
 import {ink} from './notation.mjs';
-import {value} from './phrases.mjs';
+import {value,combineFields} from './phrases.mjs';
+import {fieldContrasts} from './field-tests.mjs';
 import {midpoint} from './scene.mjs';
 import {intent,tablet,focusHistory,resolve,viewpoint} from './reconstruction.mjs';
 import {same} from './operators.mjs';
@@ -15,6 +16,7 @@ function direct(s,options){
   const proof={box:g.target.box,axis:g.axis,interior:g.gap<g.xs.length,gap:g.gap,
     observed:g.xs.filter(Boolean).length,choices:g.options.map(t=>t.t.bbox),index,
     answers,opposed:rivals.length,score,done:g.remaining===1};
+  if(options.fieldTests)proof.fields=fieldContrasts(g.xs,g.options,g.answer,combineFields);
   const support=answers.filter(t=>t.allowed.includes(index));
   const checks=Math.max(...support.map(t=>t.checks));
   return {direct:g,t,proof,checks,command:{d:6,p},expected:value(g.options[index])};
