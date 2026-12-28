@@ -81,3 +81,22 @@ export function recognize(known,next,from,to){
   const back=kind==='exchange'&&connects(to,from);
   return {kind,forward,back,after,other:other.length,mode:sensor.mode};
 }
+
+export function evidence(binding,next,from,to,expectReturn,item){
+  const change=recognize(binding,next,from,to);
+  if(!change)return;
+  const {kind,mode,forward,back,other,after}=change;
+  const known=kind==='move'||kind==='exchange';
+  let confirms;
+  if(known){
+    confirms=forward&&back===expectReturn;
+    if(confirms&&item&&mode==='aligned'){
+      const name=encoded([item.tone,item.mass]);
+      const count=(row,i)=>row[i].filter(k=>k===name).length;
+      confirms=count(binding.before,from)-count(after,from)===1&&
+        count(after,to)-count(binding.before,to)===1;
+    }
+  }
+  const receipt={kind,mode,forward,back,other,confirms};
+  return {receipt,advance:confirms?{sensor:binding.sensor,before:after}:undefined};
+}

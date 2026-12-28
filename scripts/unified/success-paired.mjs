@@ -79,7 +79,8 @@ export const series={
   U221d:['factoredobjectvotes','orderlessons',['AMZE','GLOB','PIPE','REWI']],
   U224c:['factoredbranchchoices','routevotes',['LS19','LS20','PORT','SKBN','SS09']],
   U225f:['factoredmeanings','inputmeaning',['AS66','FITE','PORT','SEQN','SS08','SS11','TR87']],
-  U226a:['factoredretestmeaning','contradictedinputs',['AS66','FITE','PORT','SEQN','SS08','SS11','TR87']]
+  U226a:['factoredretestmeaning','contradictedinputs',['AS66','FITE','PORT','SEQN','SS08','SS11','TR87']],
+  U227b:['factoredcontents','movingset',['HANO','RSWP','SB26']]
 };
 export function pack(dir,policies,cohort){
   const trials=[];

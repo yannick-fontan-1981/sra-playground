@@ -268,6 +268,7 @@ export function configuration(policy){
     branchChoices:checkpoint.branchChoices&&!cut.includes('routevotes'),
     meanings:checkpoint.meanings&&!cut.includes('inputmeaning'),
     testMeanings:checkpoint.testMeanings&&!cut.includes('contradictedinputs'),
+    trackContents:checkpoint.trackContents&&!cut.includes('movingset'),
     noKeyRestart:cut.includes('inputrestart'),
     meaningSource:cut.includes('localmeaning')?'checkedLocal':cut.includes('priormeaning')?'checkedPrior':'contrast',
     localDirections:cut.includes('localdirections'),

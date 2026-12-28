@@ -121,3 +121,44 @@ test('equal visible residents are not evidence that a substitution was made',()=
   assert.equal(result.kind,'silent');
   assert.equal(bindStock(held,sites,[[],[0],[1],[]]),undefined);
 });
+
+import {Commitments} from '../../src/gsa/factors/commitments.mjs';
+import {Stock} from '../../src/gsa/factors/residual-stock.mjs';
+function arrangement(layout,withStock=true){
+  const empty='free';
+  const a=layout.map((t,i)=>t?i:null);
+  const contract={initial:a,goals:[2,3],empty,points:sites.map(p=>p.join(',')),kinds:layout.slice(0,2).map(t=>t[0])};
+  const places=a.map(t=>t==null?[]:[t]);
+  const spec={items:[{tone:1,mass:4,where:[2]},{tone:2,mass:4,where:[3]}],capacity:[0,0,1,1],
+    sites:sites.map(p=>({p,box:[...p,...p]}))};
+  const c=new Commitments({trackContents:true},{});
+  c.current={observed:0,spec,places,focus:0,stock:withStock?new Stock(contract):undefined,
+    census:bindStock(scene(layout),sites,places)};
+  return c;
+}
+test('the census can confirm a transport not attributed by the pixel detector and reject a false positive',()=>{
+  const a=['x'],b=['y'];
+  const p={plan:{allocation:{phase:'apply',from:0,to:2,object:0}}};
+  const c=arrangement([a,b,null,null],false);
+  assert(c.observe(p,scene([null,b,a,null]),false,{packets:[]}).confirmed);
+  assert.deepEqual(c.current.places,[[],[1],[0],[]]);
+  const d=arrangement([a,b,null,null],false);
+  const r=d.observe(p,scene([null,b,null,a]),false,{packets:[{tone:1,count:4,to:sites[2]}]});
+  assert.equal(r.confirmed,false);
+  assert.equal(r.witness.kind,'move');
+  assert.equal(d.current,undefined);
+});
+test('a second reasoning process must also show both legs of a substitution',()=>{
+  const c=arrangement([['x'],['y'],null,null]);
+  const p={plan:{},c:{p:sites[1]}};
+  const r=c.observe(p,scene([['y'],['x'],null,null]),false);
+  assert.equal(r.participated,false);
+  assert.equal(r.witness.kind,'exchange');
+  assert.equal(c.current.stock.swaps,true);
+  assert.deepEqual(c.current.places,[[1],[0],[],[]]);
+  const d=arrangement([['x'],['x'],null,null]);
+  const h=d.current.stock;
+  assert.equal(d.observe(p,scene([['x'],['x'],null,null]),false),undefined);
+  assert.equal(h.events.length,0);
+  assert(!h.swaps);
+});

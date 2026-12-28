@@ -9,6 +9,7 @@ import {contours} from './carriage.mjs';
 import {distill,expandGroup} from './subdivision.mjs';
 import {stockSignature,Stock,matchesStock} from './residual-stock.mjs';
 import {encoded} from './collections.mjs';
+import {bindStock,evidence} from './observed-stock.mjs';
 
 function terms(s,p){
   const t=locus(s,p);
@@ -156,6 +157,8 @@ export class Commitments{
         if(this.learned)this.current.effects=[this.current.places];
         const manifest=this.options.exchangeTests&&stockSignature(this.current.spec,context.old);
         if(manifest)this.current.stock=new Stock(manifest);
+        if(this.options.trackContents)
+          this.current.census=bindStock(context.old,this.current.claim.sites,this.current.places);
         if(this.current.spec.explanation){
           const x=this.current.spec.explanation;
           this.counts.substitutions++;this.counts.cycles+=+x.cycle;
@@ -199,14 +202,29 @@ export class Commitments{
     const h=this.current;
     if(!h)return;
     const t=p.plan.allocation;
+    // Check a sibling's intervention and a planned delivery against
+    // the very same register, independently of the local pixel packet.
+    let witness;
+    const delivery=(from,to,item,packet)=>{
+      const back=!!h.stock&&h.stock.state[to]!=null;
+      const test=evidence(h.census,next,from,to,back,item);
+      witness=test?.receipt;
+      if(witness&&(witness.confirms===false||witness.kind==='silent'||back&&!witness.confirms))
+        return {accepted:false};
+      const observed=h.stock?.record(from,to,next);
+      if(h.stock&&!observed)return {accepted:false};
+      const accepted=!!observed||!!packet||!!witness?.confirms;
+      if(accepted)h.census=test?.advance;
+      return {accepted,observed};
+    };
     if(!t){
       if(h.stock&&next&&h.focus!=null&&p.c.p){
         const to=h.spec.sites.findIndex(z=>key(z.p)===key(p.c.p));
-        const changed=to>=0&&h.stock.record(h.focus,to,next);
+        const changed=to>=0&&delivery(h.focus,to).observed;
         if(changed){
           h.observed++;h.focus=undefined;
           h.places=h.stock.state.map(i=>i==null?[]:[i]);
-          return {participated:false,exchange:changed};
+          return {participated:false,exchange:changed,...witness&&{witness}};
         }
       }
       this.current=undefined;return;
@@ -240,8 +258,8 @@ export class Commitments{
       const site=spec.sites[t.to],size=Math.max(...[0,1].map(j=>site.box[j+2]-site.box[j]+1));
       const qualified=effect?.packets.some(a=>a.tone===item.tone&&
         a.count===item.mass&&taxicab(a.to,site.p)<=size);
-      const received=h.stock?.record(t.from,t.to,next);
-      this.confirmed=h.stock?!!received:!!qualified;
+      const {accepted,observed:received}=delivery(t.from,t.to,item,qualified);
+      this.confirmed=witness?.kind==='silent'?undefined:accepted;
       if(this.confirmed){
         this.counts.supported++;h.observed++;
         h.places=received?received.positions.map(i=>i==null?[]:[i]):transfer(spec,places,t.from,t.to);
@@ -249,7 +267,7 @@ export class Commitments{
         h.focus=undefined;
       }
     }else this.confirmed=false;
-    const result={phase:t.phase,confirmed:this.confirmed,complete:complete(h.spec,h.places)};
+    const result={phase:t.phase,confirmed:this.confirmed,complete:complete(h.spec,h.places),...witness&&{witness}};
     if(!this.confirmed)this.abandon();
     return result;
   }
