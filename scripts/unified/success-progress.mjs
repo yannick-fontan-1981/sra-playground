@@ -74,6 +74,8 @@ import {layerEvidence as registerLayers} from './success-layers.mjs';
 import {layerTrials as otherLayers} from './transfer-layers.mjs';
 import {landingEvidence as supportLandings} from './success-landings.mjs';
 import {supportTrials as backwardTrials} from './transfer-landings.mjs';
+import {timingEvidence as terminalChecks} from './success-termini.mjs';
+import {deadlineTrials as otherTermini} from './transfer-termini.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -633,6 +635,16 @@ export function revisions(){
       'Construire le graphe des positions accessibles et remonter des états terminaux aux appuis de contact. Rechercher un nouvel appui après chaque transformation avant de répéter une opération.',{...p,transfer:a});
     record('STCK',11,'principle',['backward-supports','register-contrasts','register-study'],
       'Comparer la même opération sur la même cible en contrôlant position relative et support d’arrivée. Vérifier le devenir de la cible après une répétition sans reprise d’appui et tester le retrait de la propriété de terrain.',{...p,transfer:a});
+  }
+  {
+    const p=terminalChecks(),a=otherTermini();
+    assert(p.views.every(t=>t.finished&&t.active===!!t.blocks&&t.active===!!t.tails));
+    assert(p.replies.length&&p.replies.every(t=>t.observed[0].credited&&!t.observed[1].credited));
+    assert(p.credit.length&&a.obstructions&&a.obstructions===a.harmless&&a.matched===a.insufficient&&a.stock===a.early);
+    record('STCK',12,'principle',['response-timing','register-contrasts','register-study'],
+      'Maintenir le programme de l’autre corps et changer une seule translation. Observer l’occupation et la position de fin de tour dans les deux cas, puis prévoir et vérifier le tour suivant depuis chacune des observations.',{...p,transfer:a});
+    record('STCK',14,'principle',['response-timing','ordered-interventions','register-study'],
+      'Prolonger une situation satisfaisant déjà un objectif. Chercher deux suffixes de même coût qui divergent au dernier geste et comparer le crédit officiel des deux exécutions.',{...p,transfer:a});
   }
   return updates;
 }
