@@ -1,0 +1,94 @@
+// Paired comparisons on successes only. The treatment and withdrawal must
+// receive the same initial observation, command budget and transferred bank.
+import assert from 'node:assert/strict';
+import {join} from 'node:path';
+import {read,save,evidence,check,digest,matchSet,sum} from './harness.mjs';
+import {inspect} from './panel.mjs';
+import {successes} from './success-contrasts.mjs';
+const views=['native','transpose','combined'];
+export const series={
+  U211e:['factoredwindows','revisionhistory',['LS19','LS20','PORT','CAVA']],
+  U211g:['factoredcores','localcores',['DIM6']]
+};
+function pack(dir,policies,cohort){
+  const trials=[];
+  for(const view of views)for(const policy of policies){
+    const base=join(dir,view,policy);
+    const {manifest,rows}=read(join(base,'panel.json.gz'));
+    const {runs}=read(join(base,'checked.json.gz'));
+    matchSet(rows,cohort);
+    for(const row of rows){
+      assert(successes.includes(row.code));
+      const packet=read(join(base,row.code+'.json.gz'));
+      assert.deepEqual(inspect(packet,manifest),row);
+      const r=packet.receipt;
+      trials.push({row,proof:runs.find(t=>t.code===row.code),memory:r.memoryDigest,
+        decisions:r.unified.decisions});
+    }
+  }
+  return trials;
+}
+const events=a=>Object.fromEntries(Object.entries(Object.groupBy(a,t=>t.event)).map(([k,v])=>[k,v.length]));
+export function readings(a){
+  const p=a.map(t=>t.modeling?.question),r=a.map(t=>t.modelReceipt);
+  const effects=r.flatMap((t,i)=>p[i]?.calculation?.facets?.locator?[t.accord?.facets?.effect]:[]);
+  const targets=p.flatMap(t=>t?.calculation?.facets?.requirement??[]);
+  const pairings=p.flatMap(t=>t?.spatial?.pairs??[]);
+  const conditions=r.flatMap(t=>t?.accord?.facets?.conditions??[]);
+  const views=r.map(t=>t?.inference?.profile).filter(Boolean);
+  return {
+    ...effects.length&&{effects:effects.length,role:effects.filter(t=>t?.axis).length,
+      precise:effects.filter(t=>t?.exact).length},
+    ...targets.length&&{demands:targets.length,masked:targets.filter(t=>!t.visible).length,
+      fromPath:targets.filter(t=>t.returnToView).length},
+    ...pairings.length&&{pairings:events(pairings)},
+    ...conditions.length&&{conditions:events(conditions)},
+    ...views.length&&{positions:views.length,located:views.filter(t=>t.core!=null).length,
+      core:views.filter(t=>t.confirmed).length,transfers:views.filter(t=>t.transfer).length,
+      transferred:views.filter(t=>t.transfer?.matched).length,
+      gate:views.filter(t=>t.links.some(l=>l.shift)).length,
+      appearance:views.filter(t=>t.links.some(l=>l.visible&&!l.shift)).length,
+      contradiction:views.filter(t=>t.links.some(l=>l.shift!==l.want)).length}
+  };
+}
+export function evaluate(data,policies,cohort){
+  assert.equal(data.length,policies.length*views.length*cohort.length);
+  const results=[];
+  for(const code of cohort)for(const view of views){
+    const [a,b]=policies.map(p=>data.find(t=>t.row.code===code&&t.row.view===view&&t.row.policy===p));
+    assert(a&&b&&a.memory&&a.row.source);
+    for(const t of [a,b]){
+      check(t.row);
+      assert.equal(t.row.audit,digest(t.decisions));
+      assert.equal(t.proof.hash,t.row.hash);
+      assert.equal(t.proof.count,t.row.steps.length);
+      assert.equal(t.proof.won,t.row.won);
+    }
+    assert.equal(a.memory,b.memory);
+    assert.equal(a.row.opening,b.row.opening);
+    assert.equal(a.row.source,b.row.source);
+    results.push({code,view,levels:b.row.levels,won:[a.row.won,b.row.won],
+      steps:[a.row.steps.length,b.row.steps.length],cpuUs:[a.row.cpuUs,b.row.cpuUs],
+      same:a.row.hash===b.row.hash,prior:readings(a.decisions),active:readings(b.decisions)});
+  }
+  return {source:data[0].row.source,policies,tests:data.length,
+    finishes:data.filter(t=>t.row.won===t.row.levels).length,
+    credits:sum(data,t=>t.row.won),gestures:sum(data,t=>t.proof.count),
+    different:results.filter(t=>!t.same).length,results,chain:digest(data)};
+}
+if(import.meta.main){
+  const [op,tag,dir]=process.argv.slice(2);
+  const [name,disable,games]=series[tag];
+  const path=evidence+tag+'-paired.json';
+  const v='counted-'+name,policies=[v+'without'+disable,v];
+  const data=op==='--write'?pack(dir,policies,games):read(path+'.gz');
+  const report=evaluate(data,policies,games);
+  if(op==='--write'){
+    save(path+'.gz',data);save(path,report);
+  }else{
+    assert.equal(op,'--check');
+    assert.deepEqual(report,read(path));
+  }
+  const {results,...counts}=report;
+  console.log(counts);
+}
