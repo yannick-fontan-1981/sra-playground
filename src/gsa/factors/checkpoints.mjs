@@ -54,3 +54,45 @@ export function handover(states,valid){
   return {arrival:first.at,response:reply?.at,indicator:indicator?.at,last:last.at,order,
     ...typeof valid==='boolean'&&{beforeReply:valid&&order==='no visible reply'}};
 }
+
+// Keep contrary observations instead of promoting the first rule that
+// fits a successful turn. Only claims with a known, divergent outcome
+// can discriminate timing. The caller scopes the record to a domain.
+export class TimingStudy{
+  constructor(){this.tests=[]}
+  observe(events,settings){
+    const r=checkpoints(events,settings);
+    if(r.refutes.length||r.supports.length){
+      this.tests.push(r);
+      if(this.tests.length>128)this.tests.shift();
+    }
+    return r;
+  }
+  assessment(){
+    const alternatives=['immediate','close','final'].map(when=>({
+      when,confirmed:this.tests.filter(q=>q.supports.includes(when)).length,
+      contradicted:this.tests.filter(q=>q.refutes.includes(when)).length
+    }));
+    const surviving=alternatives.filter(t=>!t.contradicted);
+    return {alternatives,...surviving.length===1&&surviving[0].confirmed&&{supported:surviving[0].when}};
+  }
+}
+
+// For a rectangular set of acceptable values, each contribution can
+// occur once, but the event order need not be
+// known. Extreme prefixes bound every permutation, even with opposite
+// effects on multiple quantities. Crossing this bound is a possibility,
+// not evidence that the excursion has actually occurred.
+export function envelope(initial,changes,accept){
+  const bounds=initial.map(x=>[x,x]),end=initial.slice();
+  for(const delta of changes){
+    if(delta.length!==initial.length||!delta.every(Number.isFinite))return;
+    for(const [j,x]of delta.entries()){
+      end[j]+=x;
+      bounds[j][Number(x>0)]+=x;
+    }
+  }
+  const close=accept(end);
+  const all=accept(bounds.map(t=>t[0]))&&accept(bounds.map(t=>t[1]));
+  return {end,bounds,close,all};
+}

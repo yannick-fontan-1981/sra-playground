@@ -75,7 +75,7 @@ export class Inferences{
     if(options.relative){
       const Reader=options.lexicon&&options.glyphStudy?.links?LinkedReserves:Reserves;
       this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons,options),
-        new Formation(this.lessons),new Reader({...options.glyphStudy,enabled:options.lexicon}),new Survival({intervalTests:options.intervalTests}));
+        new Formation(this.lessons),new Reader({...options.glyphStudy,enabled:options.lexicon,checkpointTests:options.checkpointTests}),new Survival({intervalTests:options.intervalTests}));
     }
     this.boundary();
   }

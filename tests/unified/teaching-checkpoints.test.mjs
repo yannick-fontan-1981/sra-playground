@@ -28,3 +28,19 @@ test('a common first observation does not establish an order of events',()=>{
   assert.equal(handover([{at:2,arrived:true},{at:4,arrived:true,consequence:true}]).order,'successive');
   assert.equal(handover([{at:2,consequence:true}]),undefined);
 });
+
+import {TimingStudy,envelope} from '../../src/gsa/factors/checkpoints.mjs';
+test('opposite effects can compensate prior to validation, including on an intermediate handover',()=>{
+  const ok=xs=>xs.every(t=>t>=0&&t<=4);
+  const p=envelope([2,2],[[3,0],[-2,-1]],ok);
+  assert.deepEqual(p,{end:[3,1],bounds:[[0,5],[1,2]],close:true,all:false});
+  assert.equal(envelope([2],[[1,1]],ok),undefined);
+  const t=new TimingStudy();
+  assert.equal(t.assessment().supported,undefined);
+  t.observe([{at:0,holds:false},{at:1,holds:true}],{observed:true,end:false});
+  assert.equal(t.assessment().supported,undefined);
+  t.observe([{at:0,holds:false}],{observed:false,end:false});
+  assert.equal(t.assessment().supported,'close');
+  t.observe([{at:0,holds:true}],{observed:false,end:false});
+  assert.equal(t.assessment().supported,undefined);
+});

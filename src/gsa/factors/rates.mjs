@@ -7,6 +7,7 @@ import {PhraseReading} from './compound-signs.mjs';
 import {separation,separate} from './emergent-units.mjs';
 import {pulses,admissible} from './tides.mjs';
 import {horizon} from './horizon.mjs';
+import {TimingStudy,envelope} from './checkpoints.mjs';
 import {GlyphDynamics,explanation} from './glyph-dynamics.mjs';
 const identity=t=>[t.form,...t.roles].join(':');
 const stamp=a=>a.map(identity).sort().join('|');
@@ -15,6 +16,7 @@ const same=(a,b)=>a.length===b?.length&&a.every((v,i)=>v===b[i]);
 export class Rates{
  constructor(options={}){
    this.observations=new Map();
+   if(options.checkpointTests)this.timing=new TimingStudy();
    if(options.enabled)this.study=new GlyphDynamics(options);
    this.stableOnly=options.stableOnly;
    this.discrimination=options.discrimination&&options.unitCue&&this.study?.factor;
@@ -25,17 +27,28 @@ export class Rates{
    const records=this.observations.get(t.form);
    if(records?.size===1)return records.values().next().value;
  }
- see(g,selected,film,next){
+ see(g,selected,film,next,credit){
    const {evidence,other,final,peak}=pulses(g,this.stableOnly?undefined:film);
    const incoming=g.choices[0][selected],expected=incoming.concat(g.stock);
    const complete=!other.length&&!!final&&stamp(expected)===stamp(evidence);
    let learned=0,opposed=0,repeated=0;
+   let timing;
+   if(this.timing&&credit!=null&&film?.length){
+     const continued=next?.choices.length===g.choices.length-1;
+     const observed=credit||continued?true:next&&next.choices.length>=g.choices.length?false:undefined;
+     const events=evidence.map(t=>({at:t.index,holds:admissible(t.value,g.limits)}));
+     if(final&&(!events.length||events.at(-1).at<film.length))
+       events.push({at:film.length,holds:admissible(final,g.limits)});
+     const reliable=!!final&&!other.length&&(!continued||same(next.values,final));
+     const result=this.timing.observe(events,{end:g.choices.length===1,observed,complete:reliable});
+     timing={...result,complete:reliable,samples:events.length,after:this.timing.assessment()};
+   }
    if(this.study){
      const initial=new Set(expected.filter(t=>!this.study.forecast(t)).map(t=>this.study.key(t)));
      const analysis=this.study.observe(g,selected,next,complete?evidence:undefined);
      const acquired=new Set(expected.filter(t=>initial.has(this.study.key(t))&&this.study.forecast(t)).map(t=>this.study.key(t)));
      return {complete:complete||analysis.paired,learned:acquired.size,changes:evidence.length,
-       final:final??(analysis.paired?next.values:undefined),peak,analysis};
+       final:final??(analysis.paired?next.values:undefined),peak,analysis,...timing&&{timing}};
    }
    if(complete){
      for(const t of evidence){
@@ -49,7 +62,7 @@ export class Rates{
        records.set(key,fact);
      }
    }
-   return {complete,learned,opposed,repeated,changes:evidence.length,final,peak};
+   return {complete,learned,opposed,repeated,changes:evidence.length,final,peak,...timing&&{timing}};
  }
  combined(g,marks,{once=false,onlyDirect=false,resolve}={}){
    const impulse=g.values.map(()=>0),rate=g.values.map(()=>0);
@@ -80,6 +93,31 @@ export function signsForChoice(g,i,book){
    return {roles:t.roles,form:t.form,...exchange&&{exchange},...rival&&{unidentified:rival.unresolved},...t.origin&&{origin:t.origin},...book.study?.factor&&{reading:explanation(t,law)},...law&&{effect:law.effect,retained:law.kept,
      observations:law.n,reactivations:law.replays}};
  });
+}
+
+
+// Test the same proposal against a limit on every intermediate effect,
+// a joint check at handover, and a goal only at the last horizon. A
+// missing law stays unknown. The evaluation at handover remains the
+// default until evidence distinguishes the alternatives.
+function compareTimes(g,book,problem){
+  const choices=g.choices[0].map((group,i)=>{
+    const changes=[];
+    for(const t of g.stock.concat(group)){
+      const law=book.law(t);
+      if(!law||law.effect?.length!==t.roles.length)return {i,unknown:true};
+      const v=g.values.map(()=>0);
+      t.roles.forEach((j,k)=>v[j]+=law.effect[k]);
+      changes.push(v);
+    }
+    const measurement=envelope(g.values,changes,t=>admissible(t,g.limits));
+    if(!measurement)return {i,unknown:true};
+    const option=problem?.sequence[0].find(t=>t.i===i);
+    const path=option&&horizon(problem.state,[[option],...problem.sequence.slice(1)],{finalOnly:true});
+    return {i,...measurement,...path&&{deferred:path.predictions.map(t=>t.values),
+      violates:path.predictions.flatMap(({values},j)=>admissible(values,g.limits)?[]:[j])}};
+  });
+  return {prior:book.timing.assessment(),choices};
 }
 
 function select(g,book,left,avoid){
@@ -128,6 +166,7 @@ function select(g,book,left,avoid){
  const projection=plan?.predictions[0].values;
  const used=signsForChoice(g,i,book);
  const proof={used,...questions&&{questions,active:g.stock.length,selection:i},law:'viability',phase:plan?'projection':'contrast',values:g.values,limits:g.limits,
+   ...book.timing&&count<=32&&{timing:compareTimes(g,book,problem)},
    recurring:problem?.state.rate,remaining:count,novelty:novelty[i],viable:plans.map(p=>g.directions[p.choice[0].i]),
    ...opening&&{opening},...experiment&&{experiment},projection,winning:!!plan,forecast:plan?.predictions.map(t=>t.values),nodes:plan?.nodes,reductions:plan?.reductions};
  return {command,proof,projection,terminal:!!plan&&count===1,
@@ -178,7 +217,7 @@ export class Reserves{
    if(i<0)return;
    g.avoid.add(i);
    const next=!credit&&n?this.screen(n,g.directions):undefined;
-   let result=this.book.see(g,i,film,next);
+   let result=this.book.see(g,i,film,next,credit);
    const continued=next?.choices.length===g.choices.length-1;
    const measured=result.final??(continued?next.values:undefined);
    const verification=this.reading?.check(test,measured,continued?next.stock:undefined);
@@ -191,7 +230,7 @@ export class Reserves{
        // Learn the rival from resegmented observations, never from
        // predictions. Keep its equations separate so it can be discarded.
        const {rule,book}=this.derived;
-       const study=book.see(separate(g,rule),i,film,separate(next,rule));
+       const study=book.see(separate(g,rule),i,film,separate(next,rule),credit);
        const chosen=!!test?.proof.writingUnit;
        const conflict=chosen&&test.projection&&(verification?.values===false||
          verification?.retained===false||!credit&&n&&!continued);
