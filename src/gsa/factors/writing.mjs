@@ -2,6 +2,7 @@
 // outcomes. Partial entries, acceptance and effects are distinct facts.
 import {perception,Interpretations,consequence,samePose} from './diagram-effects.mjs';
 import {strategy,actionKey} from './diagram-plan.mjs';
+import {InputOrders} from './input-orders.mjs';
 
 const index=g=>JSON.stringify([g.actor,g.links.map(t=>t.at),g.locations.map(t=>[t.center,t.active]),g.panel.cards.map(c=>c.id)]);
 const surface=g=>g.panel.keys.map(c=>c.base).join();
@@ -26,6 +27,7 @@ export class Writing{
   constructor(options={}){
     this.memory=new Interpretations(options);
     this.options=options;
+    if(options.strokeTests)this.orders=new InputOrders();
     this.boundary();
   }
   boundary(){
@@ -54,14 +56,19 @@ export class Writing{
     const plan=this.stroke?.plan??strategy(g,this.memory,menu,left,this.options);
     if(!plan)return;
     const {issue}=plan,{card,kind}=issue;
-    if(card&&!this.stroke)this.stroke={plan,filled:[],retries:0,state,surface:surface(g)};
-    const tile=card?.keys.find(i=>!this.stroke.filled.includes(i));
+    if(card&&!this.stroke){
+      const order=this.orders?.propose(card.id,card.keys,{vary:!!this.memory.type(card)});
+      this.stroke={plan,filled:[],retries:0,state,surface:surface(g),order};
+    }
+    const ordering=this.stroke?.order;
+    const tile=(ordering?.ordered??card?.keys)?.find(i=>!this.stroke.filled.includes(i));
     if(card&&(tile==null||left<card.keys.length-this.stroke.filled.length))return;
     const last=!!card&&this.stroke.filled.length+1===card.keys.length;
     const command=card?{d:6,p:g.panel.keys[tile].source}:{d:issue.d};
     const steps=plan.path?.map(p=>p.command.kind??p.command.d);
     const proof={law:'diagram',phase:tile==null?'move':last?'apply':'write',
       effect:kind,form:card?.id,entry:tile,prior:issue.ref,at:issue.at??issue.aim,
+      ...ordering&&{ordering},
       continued:!!this.stroke?.filled.length,registered:this.stroke?.filled.slice(),
       from:g.actor,expected:plan.expected,expanded:plan.expanded,cut:plan.cut,
       arrives:plan.arrives,steps,assumptions:plan.assumptions,last:this.last};
@@ -85,6 +92,8 @@ export class Writing{
     else if(last&&response.cleared){
       const result=this.memory.learn(g,after,c,plan.issue.card);
       response.learned=result;
+      const order=this.orders?.record(this.stroke.order,response.ok);
+      if(order)response.order=order;
       this.stroke=undefined;
       if(result?.effect==='location'||result?.effect==='extent')this.context.origin=[after.actor.x,after.actor.y];
     }else if(response.ok){

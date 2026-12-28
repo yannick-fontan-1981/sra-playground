@@ -32,7 +32,8 @@ export const series={
   U212i:['factoredpriorcosts','dualestimate',['LP85']],
   U212j:['factoredrepricing','recompute',['LP85']],
   U212k:['factoredredirection','vacancies',['SB26']],
-  U212l:['factoredperformers','performerproof',['RSWP']]
+  U212l:['factoredperformers','performerproof',['RSWP']],
+  U212m:['factoredstrokes','orderproof',['SC25']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

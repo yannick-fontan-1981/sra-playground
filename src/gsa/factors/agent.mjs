@@ -213,6 +213,7 @@ export function configuration(policy){
     reuseCosts:checkpoint.reuseCosts&&!cut.includes('recompute'),
     exchangeTests:checkpoint.exchangeTests&&!cut.includes('vacancies'),
     performerTests:checkpoint.performerTests&&!cut.includes('performerproof'),
+    strokeTests:checkpoint.strokeTests&&!cut.includes('orderproof'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
