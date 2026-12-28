@@ -46,6 +46,8 @@ import {scheduleEvidence} from './success-schedules.mjs';
 import {auditSchedules} from './transfer-schedules.mjs';
 import {channelEvidence as allChannelEvidence} from './success-channels.mjs';
 import {scopeTrials} from './transfer-channels.mjs';
+import {detailEvidence} from './success-details.mjs';
+import {detailTrials} from './transfer-details.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -471,6 +473,13 @@ export function revisions(){
       'Comparer depuis un état commun les changements, invariants et gains de toutes les commandes identifiées. Les 154 prédictions sont éprouvées par restauration du même préfixe. Des commandes individuelles et collectives coexistent aussi dans des systèmes indépendants.',{...p,transfer:a});
     record('ONDE',5,'principle',['controlled-pairs','superposition','search'],
       'Quand la lecture locale reste égale, chercher une suite minimale de commandes communes qui sépare les deux états. 63 séparations vérifiées sur les deux branches, dont huit avec déplacement du motif. Une absence de témoin à horizon fini reste ouverte.',{...p,transfer:a});
+  }
+  {
+    const p=detailEvidence(),a=detailTrials();
+    assert(p.tests.every(t=>!t.counterexamples)&&p.tests.some(t=>t.isolated>1)&&p.tests.some(t=>!t.isolated));
+    assert(p.views.every(t=>t.finished)&&a.critical&&a.unchanged&&a.ties&&a.absent);
+    record('REWI',4,'principle',['counterparts','exemplars','symbols-in-use'],
+      'Recalculer les correspondances après retrait de chaque composant. Préserver les égalités et nommer chaque concurrent nouvellement compatible. Les sept concurrents différant par un seul détail sont essayés séparément et refusés. Même calcul sur des comparaisons immédiates sans nouveau concurrent.',{...p,transfer:a});
   }
   return updates;
 }

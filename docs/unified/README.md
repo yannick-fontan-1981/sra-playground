@@ -9386,3 +9386,17 @@ Le calcul commun compare toutes les commandes identifiées depuis un état ident
 ### U213p — Décomposition du gain de coût de U213m
 
 [Quatre essais natifs](evidence/U213p-contrast.json) de LS19 sur le même code et la même mémoire, avec rejeu des 1 362 gestes du carré expérimental. Socle 342, réidentification seule 342, réévaluation des opérations indirectes seule 342, ensemble 336. L’interaction vaut −6 gestes, 0 niveau et 0 victoire. Les deux modifications sont nécessaires à cette économie dans l’expérience. Le jeu était déjà gagné sans elles. Contrôler par `success-order-interaction.mjs --check`.
+
+### U213o — Cinquième mesure masquée
+
+[Verdict du panel](evidence/U213o-verdict.json) sur `16bc59e13`. 60/138 jeux, 442/931 niveaux, 15 858 gestes en rejeu natif. L’économie de six gestes du plan partagé persiste à l’échelle du panel. Aucun jeu ou niveau perdu, aucun nouveau jeu à admettre. Aucun gain indépendant de victoire n’est établi. Aucun cas resté ouvert n'est examiné.
+
+### U213q — Retrait de chaque détail avant identification
+
+**388/414 (93,72 %)**, 204 modèles et 184 principes. 54/60 parcours complets sur les deux axes, dont 37/43 admis historiques. Restent CONN, DAME, ISOS, REGN, SERI et STCK.
+
+Le comparateur recalcule toutes les correspondances en retirant chaque attribut successivement. Pour chaque rival, seuls les désaccords réduits à un attribut ajoutent une adresse au retrait de celui-ci. Les égalités initiales restent des égalités. Le calcul est partagé entre l’identification d’une fenêtre dans une série d’images et la comparaison de descriptions d’objets directement visibles. Les coordonnées d’un indice et la position à soumettre restent distinctes.
+
+- [Contrôle sur trois vues](evidence/U213q-paired.json) avec et sans retrait, 12/12 niveaux en 78 gestes par paire de jeux. Sur chaque vue, REWI donne 384 retraits pour six décisions finales. Deux attributs sont déterminants. Sur MEMO, 3 140 retraits dans 126 comparaisons n’ajoutent aucun candidat.
+- [Contrôle indépendant](evidence/U213q-repairs.json.gz) en réénumérant les fenêtres à chaque retrait dans les retours visibles de REWI. Deux concurrents à un détail près puis cinq autres sont proposés, soumis et refusés. Quatre témoins plus éloignés sont aussi refusés. Les six références sont acceptées après restauration du bon état. 172 gestes de contrôle. Le succès dépend du contexte de l’observation, aucune cause intrinsèque n’est attribuée à un pixel.
+- [Élargissement](../../scripts/unified/transfer-details.mjs) à 336 collections de fiches, dont 84 ambiguës et 84 sans correspondance. Les 7 152 retraits donnent exactement les ensembles attendus par recalcul individuel. 684 détails décisifs, 5 787 retraits sans changement. Refaire avec `success-details.mjs --replay <dossier U213q>` et `teaching-details.test.mjs`.
