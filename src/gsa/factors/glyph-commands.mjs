@@ -1,6 +1,7 @@
 // An action can identify one letter, or rule out every letter
 // currently requested. The meanings are names, never magnitudes.
 import {sameEncoding as same} from './collections.mjs';
+import {partitionBy} from './opportunity.mjs';
 import {ContextReadings} from './glyph-contexts.mjs';
 import {advance} from './prefixes.mjs';
 
@@ -49,13 +50,11 @@ export class ResponsiveLetters{
     const scores=this.menu.flatMap(d=>{
       const favor=readings.filter(m=>m.get(required)===d).length;
       if(!favor)return [];
-      const outcomes=new Map();
-      for(const m of readings){
+      const {groups:outcomes,worst}=partitionBy(readings,m=>{
         const x=this.names.find((t,i)=>m.get(i)===d);
-        const code=id(advance(words,at,x,interrupt));
-        outcomes.set(code,(outcomes.get(code)??0)+1);
-      }
-      return [{d,favor,outcomes:outcomes.size,worst:Math.max(...outcomes.values())}];
+        return id(advance(words,at,x,interrupt));
+      });
+      return [{d,favor,outcomes,worst}];
     });
     scores.sort((a,b)=>b.favor-a.favor||a.worst-b.worst||b.outcomes-a.outcomes);
     if(!scores.length)return;

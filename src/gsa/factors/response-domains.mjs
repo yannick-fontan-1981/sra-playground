@@ -2,7 +2,8 @@
 // need not be controlled by both neighbours. Enumerate both orientations
 // per axis and let events choose a convention. Never infer an effect
 // just because a component has a rectangular bounding box.
-import {contains,by,key,taxicab} from './scene.mjs';
+import {partitionBy} from './opportunity.mjs';
+import {contains,key,taxicab} from './scene.mjs';
 import {frames} from './lattice.mjs';
 
 // Find actual closed contours through the component. A stem or a wire
@@ -66,11 +67,8 @@ export function consensus(candidates,point){
  return votes===candidates.length?'same':votes===0?'different':'uncertain';
 }
 export function division(scenarios,valueOf){
- const groups=by(scenarios,valueOf);
- const total=scenarios.length;
- if(!total)return {groups,worst:0,gain:0};
- const counts=Array.from(groups.values(),group=>group.length);
- return {groups,worst:Math.max(...counts),gain:total-counts.reduce((n,x)=>n+x*x,0)/total};
+ const {buckets:groups,worst,gain}=partitionBy(scenarios,valueOf,{members:true});
+ return {groups,worst,gain};
 }
 export function domains(s,p){
  const hypotheses=[];

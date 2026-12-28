@@ -3,6 +3,7 @@
 // sample of competing meanings. The sample is not a probability model.
 import {sameSequence as equal} from './collections.mjs';
 import {roleStock as stock} from './glyph-keys.mjs';
+import {partitionBy} from './opportunity.mjs';
 import {expression,glyph} from './glyph-effects.mjs';
 import {advance,horizon} from './horizon.mjs';
 import {admissible} from './tides.mjs';
@@ -90,16 +91,8 @@ export function meanings(book,g,{limit=64,noEquations=false}={}){
 // Stable screens do not reveal the endpoint of a rejected action.
 // Two hidden failures therefore cannot count as a separated pair.
 export function partition(outcomes){
-  const groups=new Map();
-  for(const t of outcomes){
-    const k=JSON.stringify(t.observation);
-    if(!groups.has(k))groups.set(k,[]);
-    groups.get(k).push(t.id);
-  }
-  const sizes=[...groups.values()].map(t=>t.length);
-  const pairs=outcomes.length*(outcomes.length-1)/2;
-  const separated=pairs-sizes.reduce((n,k)=>n+k*(k-1)/2,0);
-  return {groups:groups.size,pairs,separated,worst:Math.max(...sizes)};
+  const {groups,pairs,separated,worst}=partitionBy(outcomes,t=>JSON.stringify(t.observation));
+  return {groups,pairs,separated,worst};
 }
 function simulate(g,i,model,resolve,id,left){
   const first=model.sequence[0].find(t=>t.i===i);

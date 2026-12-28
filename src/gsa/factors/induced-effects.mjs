@@ -2,6 +2,7 @@
 // assignments to observable kinds. The evaluator also works for non-
 // spatial inputs when supplied with a different step function.
 import {indices,distinct,encoded,total} from './collections.mjs';
+import {weightedSeparation} from './opportunity.mjs';
 import {actionTable,cascade,origins,executeWord} from './inverse-images.mjs';
 
 const opposite=[0,2,1,4,3];
@@ -89,7 +90,7 @@ export function consider({colors,target,word,options,ports,models,open}){
   }
   return ranked.map(q=>{
     const votes=[...q.votes.values()].sort((a,b)=>Number(b.success)-Number(a.success)||b.weight-a.weight);
-    const information=1-total(votes.map(t=>(t.weight/mass)**2));
+    const information=weightedSeparation(votes.map(t=>t.weight),mass);
     return {start:q.start,vote:votes[0],coverage:q.support/mass,risk:q.danger/mass,information,
       utility:(q.support-q.danger/2)/mass+information/(word.length+1)};
   }).sort((a,b)=>b.utility-a.utility||a.start-b.start);

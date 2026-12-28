@@ -1,6 +1,7 @@
 // A query is a binding of observed labels to a finite list of places.
 // A label may persist, disappear, or be present with multiplicity. Do
 // not infer consumption solely from the first palette.
+import {partitionBy} from './opportunity.mjs';
 import {allocations} from './material-flow.mjs';
 export function assignments(stock,n,reusable,limit=15000){
   const supply=new Set(stock);
@@ -51,22 +52,17 @@ export function separate(domain,history=[]){
   for(const h of history)for(const x of h.guess)used.set(x,(used.get(x)??0)+1);
   const stride=Math.max(1,Math.ceil(domain.length**2/180000));
   for(let i=0;i<domain.length;i+=stride){
-    const query=domain[i],parts=new Map();
-    let largest=0,sum=0;
+    const query=domain[i];
     tried++;
-    for(const target of domain){
-      const k=bucket(target,query),n=(parts.get(k)??0)+1;
-      parts.set(k,n);
-      sum+=2*n-1;
-      largest=Math.max(largest,n);
-      if(best&&largest>best.largest)break;
-    }
+    const partition=partitionBy(domain,target=>bucket(target,query),{ceiling:best?.largest});
+    if(!partition)continue;
+    const {worst:largest,squares:sum,groups}=partition;
     // For equal information, distribute experiments over labels
     // without prior evidence instead of retesting the same material.
     const novelty=[...new Set(query)].reduce((v,x)=>v+1/(1+(used.get(x)??0)),0);
     if(!best||largest<best.largest||largest===best.largest&&
         (sum<best.sum||sum===best.sum&&novelty>best.novelty))
-      best={query,largest,sum,novelty,groups:parts.size};
+      best={query,largest,sum,novelty,groups};
   }
   return {...best,tried};
 }
