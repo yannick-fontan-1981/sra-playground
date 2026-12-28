@@ -60,6 +60,8 @@ import {siteEvidence} from './success-sites.mjs';
 import {siteTrials} from './transfer-sites.mjs';
 import {faceEvidence} from './success-faces.mjs';
 import {alternateSpaces,screenTrials} from './transfer-faces.mjs';
+import {supportEvidence} from './success-supports.mjs';
+import {supportTrials} from './transfer-supports.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -544,6 +546,15 @@ export function revisions(){
       'Recalculer la face accessible au même point après chaque pose et éprouver chaque axe sur le même appui. Un contour mesuré sur les supports et la place disponible peuvent changer la réponse.',{...p,transfer:a});
     record('ISOS',5,'principle',['opaque-layers','lattice-faces','lattice-study'],
       'Conserver les unités à des profondeurs distinctes malgré une projection commune. Retirer le premier plan et comparer toute la scène. Séparer le retour d’une pose et le vidage général de la construction.',{...p,transfer:b});
+  }
+  {
+    const p=supportEvidence(),a=supportTrials();
+    assert(p.omitted===p.prevented&&p.different&&p.different===p.verified&&p.intermediate===p.matched);
+    assert(p.calibrated===p.studied&&p.local<p.studied&&p.laws.length===1&&p.learned<p.roots);
+    assert(p.latent.some(t=>t.unchanged&&t.first===t.blocked&&!t.won)&&a.substitution&&a.rebinding);
+    assert(p.views.every(t=>t.finished&&t.active===(t.unobservable>0)));
+    record('ISOS',6,'principle',['support-orders','closing-graph','lattice-supports','lattice-faces'],
+      'Tester le retrait d’une prise même masquée et recalculer la cible effective du geste. Comparer les autres ordres et rattachements possibles dans le stock proposé. Une égalité de projection ne prouve pas une égalité de profondeur.',{...p,transfer:a});
   }
   return updates;
 }

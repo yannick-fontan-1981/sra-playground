@@ -9464,3 +9464,13 @@ Le calcul d’occultation conserve l’identité des propriétaires sous les poi
 ### U213w — Sixième mesure masquée avant la nouvelle projection
 
 [Verdict](evidence/U213w-verdict.json) du pilote figé à `2cde5a29f` après U213v. 60/138 jeux et 442/931 niveaux, 15 858 gestes contrôlés en rejeu, aucun jeu ou niveau perdu. Aucun nouveau dossier à inscrire. Ce résultat maintient les 43 anciennes admissions et ne démontre toujours pas une nouvelle victoire par transfert indépendant. Les cas non terminés restent masqués.
+
+### U213y — Appuis nécessaires et conditions provisoires
+
+**398/414 (96,14 %)** dont 204 modèles et 194 principes. ISOS porte les doubles couvertures à 58/60 dont 41/43 anciennes admissions. Restent 16 unités pour SERI et STCK. Spécifique complet sur les parcours de référence.
+
+L’analyse des supports utilise le même graphe de décisions et le même calcul d’exclusion que l’attribution des relais. Elle mesure séparément la possibilité de retirer un élément, le déplacer dans le temps ou changer son support. La nécessité vaut dans le stock de positions analysé. Un appui retiré peut laisser apparaître un autre point d’ancrage au sol, capable de produire une projection identique à une profondeur différente.
+
+- [Comparaison ISOS](evidence/U213y-paired.json) sur trois vues, 6/6 en 33 actions. Dix poses acceptent un autre rang. Au niveau 5, retirer la quatrième unité du résultat n’en change aucun échantillon visible, mais omettre cette pose bloque la suivante.
+- [Contre-épreuves](evidence/U213y-repairs.json.gz) depuis le premier niveau. Les 33 omissions empêchent la victoire avec le suffixe initial. Les sept autres ordres proposés gagnent et leurs 33 images concordent. Dans deux cas sur 24, le blocage d’un appui ne produit pas immédiatement une différence visible au premier geste dépendant. La profondeur locale seule explique 143/172 images. Donner la priorité à la construction la plus ancienne corrige les 29 écarts, mais échoue sur 60 des 120 croisements contrôlés. Trois épreuves du banc isolent une direction de priorité entre les ancrages sur neuf hypothèses. Elle satisfait les 117 autres et les 172 images des omissions. Ces 29 écarts ont servi au développement. Cette enquête reste séparée du parcours autonome à une seule origine. 1 181 gestes, 532 annulations et sept reconstructions. Refaire avec `success-supports.mjs --replay <dossier U213y-verified>`.
+- [Élargissement](../../scripts/unified/transfer-supports.mjs) à 3 500 processus indépendants, dont 1 036 avec révocation d’un accès. L’énumération intégrale recense notamment 1 361 échecs d’omission qui admettent une alternative. Aucun des 3 500 essais de recherche tronquée ne conclut à la nécessité.
