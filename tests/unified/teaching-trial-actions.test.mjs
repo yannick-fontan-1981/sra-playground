@@ -87,3 +87,18 @@ test('click access is available but not selected on nine separate withdrawals',(
   assert.equal(result.source,scores[0].source);
   assert.equal(result.finishes,24);assert.equal(result.different,0);
 });
+
+test('local and transferred responses must agree before an experiment changes',()=>{
+  const {rows,scores}=stress(undefined,'U220e');
+  assert.equal(scores[0].source,scores[1].source);
+  assert.deepEqual(scores.map(t=>[t.finished,t.levels,t.steps]),[[1,12,1012],[1,12,1017]]);
+  assert.deepEqual(rows.filter(t=>!t.tests[1].identical).map(t=>t.code),['GLOB','LOGI','REWI','ZIPP']);
+  assert.deepEqual(['compared','changes','observed','supported','reacted','fresh'].map(k=>
+    rows.reduce((n,r)=>n+r.tests[1][k],0)),[542,66,542,477,182,163]);
+  const result=read(evidence+'U220e-paired.json');
+  assert.deepEqual(evaluate(read(evidence+'U220e-paired.json.gz'),result.policies,series.U220e[2]),result);
+  assert.equal(result.source,scores[0].source);
+  assert.equal(result.finishes,24);assert.equal(result.different,0);
+  assert.deepEqual(['forecasts','revised','checked','confirmed','novelConfirmed'].map(k=>
+    result.results.reduce((n,r)=>n+(r.active.siblings?.[k]??0),0)),[3,0,3,3,0]);
+});
