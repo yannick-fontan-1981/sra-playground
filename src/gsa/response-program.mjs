@@ -123,3 +123,28 @@ export function derive(rows){
   const phase=programs.size>1?'conflict':!program?'explore':proofs.length<2?'trial':'adopted';
   return {phase,program,blocked,proofs};
 }
+
+// Compose another ordering of the same diagnostic operations. Simulate
+// the planned observations, then select the earliest possible disagreement
+// with a clock replaying the original sequence.
+export function challengeOrder(history,policy){
+  if(!policy.program||history.length!==2)return;
+  const schedules=[];
+  function explore(trace,path){
+    if(trace.length===5){
+      if(complete(trace))schedules.push(path);
+      return;
+    }
+    for(const option of agenda(trace,roles,policy.blocked)){
+      const role=option.role;
+      if(role==='advance')continue; // no test at this site in that direction
+      const patch=predict(policy.program,trace,role);
+      explore([...trace,{role,patch}],[...path,role]);
+    }
+  }
+  explore(history,[]);
+  const [original,...others]=schedules;
+  const divergence=path=>path.findIndex((r,i)=>r!==original[i]);
+  const alternate=others.sort((a,b)=>divergence(a)-divergence(b))[0];
+  return {original,alternate,options:schedules};
+}

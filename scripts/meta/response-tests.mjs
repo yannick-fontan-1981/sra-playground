@@ -26,6 +26,8 @@ export async function evaluate(cases,snap=snapshot){
     const live=fresh();
     live.policy=()=>memory.policy();
     live.learnResponse=()=>{};
+    live.registration=()=>memory.registration();
+    live.register=()=>{};
     const active=play(create,t,live);
     assert.equal(base.steps[1].source,t.source);
     const i=active.steps.findIndex(s=>s.response);
@@ -33,7 +35,7 @@ export async function evaluate(cases,snap=snapshot){
     else{
       assert.deepEqual(path(active).slice(0,i),path(base).slice(0,i));
       assert.equal(base.steps[i].command,active.steps[i].command);
-      assert.equal(base.steps[i].status,'local-unverified');
+      assert.ok(['local-unverified','follow-unverified'].includes(base.steps[i].status));
       totals.offered++;
       changes.push({t,base:compact(base),active:compact(active)});
     }
@@ -59,6 +61,7 @@ export async function check(changes,snap=snapshot){
     assert.deepEqual(path(trace),expected.path);
     assert.deepEqual(trace.steps.map(s=>s.after),expected.positions);
     const last=trace.steps.at(-1);
+    if(last.status==='registration-supported')assert.deepEqual(last.centre,last.after);
     if(last.status==='response-supported'){
       assert.deepEqual(last.centre,last.after);
       for(const step of trace.steps.slice(2))assert.deepEqual(step.offer.response.forecast,step.response.observed.patch);
@@ -76,10 +79,11 @@ if(process.argv.includes('--archive-responses')){
 }
 if(process.argv.includes('--response-pool')){
   const n=Number(process.argv.at(-1));
-  if(![80,83,86].includes(n))throw Error('unknown pool');
+  if(![80,83,86,87].includes(n))throw Error('unknown pool');
   const {cases}=await import('../../docs/meta/M'+n+'-pool.json',{with:{type:'json'}}).then(m=>m.default);
   const known=new Set(snapshot.response.rows.map(e=>e.source));
   assert.ok(cases.every(e=>!known.has(e.source)));
-  const data=await evaluate(cases);
-  save('M'+n,{...data,checks:await check(data.changes)});
+  const snap=n===80?snapshot:(await import('../../docs/meta/M81-checkpoint.json',{with:{type:'json'}})).default;
+  const data=await evaluate(cases,snap);
+  save('M'+n,{...data,checks:await check(data.changes,snap)});
 }
