@@ -9968,3 +9968,31 @@ La comparaison des causes d'un signal incluait parfois toute une composante d'é
 - Comparaison à l'énumération indépendante de toutes les injections, 5 050 matrices d'admissibilité de tailles 1 à 3 par 1 à 4 et 1 080 matrices pondérées jusqu'à six colonnes. Un test à 18 commandes impose l'exclusion d'un sous-ensemble saturé sans énumération. Le contrôle inclut les coûts négatifs, l'absence de solution, les ex æquo, les observations masquées et une contradiction conjointe. 136 tests ciblés passent, dont six nouveaux [tests de portée](../../tests/unified/teaching-injections.test.mjs).
 - Dans [les huit sources sélectionnées par les appels antérieurs](evidence/U225a-access.json.gz), en natif puis avec transformation combinée, 16/16 parcours, 98/98 niveaux, 1 596 gestes rejoués, décisions et trajectoires identiques à U215c. 91 appels natifs au calcul de correspondance (LOGI 22, REGN 2, SEQN 67), dont 22 par énumération conjointe des dictionnaires. Le chemin des permutations d'inventaire n'a pas été observé dans ces huit jeux. Reproduction par `node scripts/unified/success-access.mjs U225a`.
 - L'attribution d'un numéro local à chaque observation distincte est partagée dans dix modules. Les étiquettes restent indépendantes entre domaines, y compris entre les réseaux géométriques et les signes décomposables. 592 537 appels cumulés au renommage. Ce service technique ne permet pas de reclasser un principe de raisonnement comme transféré. Le nombre d'appels ne mesure pas une contribution aux victoires.
+
+### U224d et U225d · Deux contrôles masqués séparés
+
+| Pilote gelé, évalué sur les 138 | Jeux | Niveaux | Gestes | Durée cumulée des essais | Nouveaux | Jeux ou niveaux perdus |
+|---|---:|---:|---:|---:|---:|---:|
+| [U224d](evidence/U224d-verdict.json) arbitrage directionnel sur `a57e610a2` | 60 | 442 | 15 858 | 2 801,197 s | 0 | 0 |
+| [U225d](evidence/U225d-verdict.json) correspondances communes sur `48239f08f`, sans cet arbitrage | 60 | 442 | 15 858 | 2 046,416 s | 0 | 0 |
+
+Empreinte globale de rejeu identique à U222e pour U225d, différente pour U224d. Aucun diagnostic de partie non résolue. Exécutions sous des charges concurrentes différentes. Aucun gain de vitesse établi. Conserver la factorisation et laisser l'arbitrage de U224c en expérience.
+
+### U225c, U225e–f · Inférer le sens des commandes
+
+[Lectures des mouvements](evidence/U225c-readings.json.gz), [apprentissage par groupes exclus](evidence/U225c-control.json.gz), [24 permutations](evidence/U225e-labels.json.gz), [retraits appariés](evidence/U225f-paired.json). Une translation sans ambiguïté de forme propose un sens, une population entière compte pour une seule voix par direction et par essai. L'arbre transféré estime quels déplacements se sont avérés compatibles avec le sens d'une commande dans les autres sources, sur des indices de forme, d'échelle et de cohérence. Une animation spontanée peut rester trompeuse. Les noms des directions et des couleurs ne figurent pas dans l'arbre.
+
+7 937 décisions avec quatre directions sur 26 jeux. Les 23 changements d'alphabet donnent 182 551 questions, par réétiquetage des mêmes transitions. Proposer la touche avant la lecture du résultat, puis assimiler le résultat de la commande historique même si la réponse suggérée était différente. Cette expérience passive n'est pas un parcours autonome. L'étiquette initiale reste en place lors d'une abstention. Sa précision sans apprentissage est 21,74 % sur ces permutations.
+
+| Version | Erreurs sûres, natif | Erreurs parmi les attributions sous permutation | Abstentions sous permutation | Correct, choix par défaut compris | À poids égal entre jeux |
+|---|---:|---:|---:|---:|---:|
+| Locale | 27 | 621 | 11 339 | 94,80 % | 87,41 % |
+| Ailleurs | 23 | 529 | 14 007 | 93,71 % | 84,05 % |
+| Accord | 1 | 23 | 16 169 | 93,06 % | 82,75 % |
+| Locale avec contraste | 5 | 115 | 14 651 | 93,66 % | 84,75 % |
+| Ailleurs avec contraste | 20 | 460 | 16 882 | 92,51 % | 82,01 % |
+| Accord avec contraste | 0 | 0 | 18 860 | 91,91 % | 80,86 % |
+
+Le critère de contraste a été introduit après observation sur SEQN d'une avance dans le même sens, quelle que soit la commande. Il exige deux commandes distinctes avec réponses dominantes répétées et différentes. La version retenue minimise les attributions erronées, mais n'obtient que 64,68 % de bonnes touches tous choix confondus au premier niveau. Ce n'est pas une preuve sur une population indépendante.
+
+U225f sur `bfc23e25e` retient pour contrôle les sept sources où la lecture pondérée ou locale avait commis au moins une erreur ou avait reconnu moins de 70 % des touches de manière unique. En natif, axes permutés et transformation combinée, 42 parties, 294 niveaux, 6 378 gestes vérifiés et 21/21 trajectoires inchangées. Sur 2 876 décisions pertinentes, 1 393 attributions, aucun remplacement. Reproduction par `teach-control.mjs --check`, `verify-control.mjs --check` et `success-paired.mjs --check U225f` dans `scripts/unified`.
