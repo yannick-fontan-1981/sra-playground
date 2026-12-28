@@ -1,4 +1,5 @@
 import {ConditionalEpisode,ConditionalMemory} from './conditional-episode.mjs';
+import {CriterionLab} from './criterion-lab.mjs';
 import {PrincipleLab} from './principle-lab.mjs';
 import {pattern,sample} from './method-memory.mjs';
 import {inverse} from './identity-inquiry.mjs';
@@ -9,6 +10,17 @@ export class PrincipleMemory extends ConditionalMemory {
     this.lab=lab??new PrincipleLab(snapshot?.version===4?snapshot.principles:undefined);
   }
   checkpoint(){return {version:4,methods:super.checkpoint(),principles:this.lab.checkpoint()};}
+}
+
+export class CriterionMemory extends PrincipleMemory {
+  constructor(snapshot){
+    if(snapshot?.version!==5)throw Error('expected version 5 criterion checkpoint');
+    super(snapshot.methods,new CriterionLab(snapshot.criteria));
+  }
+  checkpoint(){
+    const {methods,principles:criteria}=super.checkpoint();
+    return {version:5,methods,criteria};
+  }
 }
 
 // Everything in this description is known before the return is attempted.

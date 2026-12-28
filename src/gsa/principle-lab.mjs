@@ -65,6 +65,8 @@ export class PrincipleLab {
     }
     this.#frozen=frozen;
   }
+  // Reopen the full search space, including longer admissible guards.
+  candidates(){return structuredClone(search(this.#history,this.#banned));}
   alternatives(){return structuredClone(this.#alternatives);}
   checkpoint(){return {version:1,events:structuredClone(this.#history)};}
   state(){
