@@ -9162,3 +9162,21 @@ Le [second banc](../../scripts/unified/transfer-episodes.mjs) ne fournit aucun e
 La dernière interaction vaut +6, mais la politique sélective avec mémoire perd sept cas et en gagne deux par rapport à la prudence stricte avec mémoire. Elle consomme 35 053 commandes contre 35 100. Les 3 375 applications d’une suggestion ne changent la suite que 78 fois par rapport au témoin sélectif sans mémoire. La sélection ne domine donc pas la précaution stricte. Les quatre lois sont connues de la bibliothèque. Ces résultats ne prouvent ni l’invention d’une nouvelle loi ni une victoire supplémentaire sur un jeu réservé.
 
 Reproduire avec `transfer-contradictions.mjs --check` et `transfer-episodes.mjs --check`, chacun avec ou sans `--validate`. Ajouter `--direction` en dernier pour les deux séries U211yb du second banc. Les résultats HID restent à 89,15 % et 84,78 %. La prochaine étude dissocie l’acquisition d’une périodicité et le coût d’accès à plusieurs réglages.
+
+### U212a · Historique des inscriptions et examen des nouvelles réussites
+
+Conserver le périmètre U209n pour mesurer la progression des 60 dossiers. Exécuter [success-history.mjs](../../scripts/unified/success-history.mjs) avec `--verify` pour vérifier la provenance de chaque inscription, afficher la chronologie, les effectifs à 100 % et les nouvelles vagues, même celles sans gain. Avec `--json`, le détail contient le premier commit attesté, le reçu, le niveau de reprise des modèles et des principes et les dossiers restant à instruire. Une absence de dossier garde un taux indéterminé. Les dates du [registre](distillation/graduate-register.json) sont les dates d’inscription en UTC.
+
+| Vague | Inscrits hors des 50 professeurs | Cumul |
+|---|---|---:|
+| U146s | AMZE, COMB, CONN, DIM6, DNOI, FITE, LOGI, MEMO, MIND, PIPE, REGN, REWI, RLAI, RSRV, SEQN, SERI, SKBN, SS02 à SS08, SYME, THER, ZIPP | 27 |
+| U149a | HDL2, HDLE | 29 |
+| U156b, U157b, U160k | SS11, SS12, SS15, SS09 | 33 |
+| U161j, U162b, U164b, U165f, U166f | DICO, RECR, SS10, SS18, ONDE | 38 |
+| U180g, U189g, U199g, U202g, U203g | GRIL, CRAF, ISOS, DAME, STCK | 43 |
+
+Ces 43 réussites historiques sont vérifiées. L’antériorité des développements sur plusieurs jeux exclut une attribution collective à un effet de bord indépendant. À l’ouverture de l’examen, 38 dossiers ont tous leurs gestes traités et 29 les deux mesures complètes au niveau des unités historiques.
+
+L’[examinateur](../../scripts/unified/graduate-test.mjs) exécute les 138 jeux depuis le premier niveau dans un dépôt de travail propre à révision figée. Il rejoue intégralement le panel, contrôle la séparation des familles d’apprentissage et les empreintes des paquets, puis ne restitue que les agrégats et l’identité des nouvelles réussites. Il conserve le premier parcours vérifié des nouvelles réussites hors professeurs, qui entrent au registre comme dossiers à instruire. Une réussite d’un professeur ou d’un ancien pilote est distinguée d’un candidat inédit. Les dossiers incomplets du test ne sont jamais fournis au développement.
+
+Pour chaque nouvelle inscription, vérifier séparément l’absence de code ciblé, les expositions antérieures et les éventuels donneurs apparentés, puis opposer le mécanisme à son retrait à départ identique. La recherche de noms littéraux dans les modules ne suffit pas à établir l’indépendance. Les résultats du panel déjà exposé ne peuvent devenir un test vierge par simple changement de protocole. Rendre compte des gains, des exclusions et des intégrations au bilan de chaque vague.
