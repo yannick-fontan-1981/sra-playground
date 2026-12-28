@@ -2,6 +2,7 @@
 // the symbol reader. All object identities are local to the series.
 import {indices as index,total as sum} from './collections.mjs';
 import {form,orient} from './orbits.mjs';
+import {trendClaims} from './trends.mjs';
 import {rankedGrowth} from './field-tests.mjs';
 import {extend} from './interventions.mjs';
 import {forecasts} from './credence.mjs';
@@ -163,9 +164,10 @@ export function continuations(data,choices,options={}){
   const answers=[];
   const xs=data.includes(undefined)?data:[...data,undefined],gap=xs.indexOf(undefined);
   if(xs.filter(Boolean).length!==xs.length-1||xs.length<4||choices.length<2)return [];
-  const estimates=[];
+  const estimates=[],parts=[];
   measurements(xs,choices,options,(field,read,meta={})=>{
     const values=xs.map(t=>t?read(t):undefined);
+    if(options.trendTests)parts.push({field,read,meta,values});
     const series=values.filter(v=>v!=null);
     const represented=new Set(series).size>=2&&series.length===values.length-1&&series.length<=7&&gap===values.length-1;
     const lesson=represented?options.credence:undefined;
@@ -184,6 +186,7 @@ export function continuations(data,choices,options={}){
     const strength=q.checks-q.cost/xs.length+(q.confidence-.5);
     answers.push({...q,meta,strength,allowed});
   }
+  if(parts.length)answers.push(...trendClaims(parts,choices,gap,options));
   if(options.fieldTests&&!options.noFactor&&!options.noCardinality){
     const fill=rankedGrowth(xs,choices);
     if(fill)answers.push(fill);
