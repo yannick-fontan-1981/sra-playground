@@ -4,6 +4,7 @@ import {learnSpace,orient,pursuit,lit,expectedCount} from './passages.mjs';
 import {groundAfter,counsel,weight} from './purposes.mjs';
 import {indexPairs} from './pair-history.mjs';
 import {Configurations} from './versions.mjs';
+import {ledger} from './passage-context.mjs';
 import {absent} from './availability.mjs';
 import {result} from './exchange.mjs';
 import {sites,evaluate} from './site-roles.mjs';
@@ -34,12 +35,13 @@ export class Spatial{
     this.purposes=purposes;this.options=options;
     this.prior=prior;this.memory=travel();
     this.good=0;this.bad=0;
+    if(options.visitLaws)this.access={selected:0,tested:0,models:0,shared:0,scoped:0,returned:0,conditional:0,credit:0};
     this.boundary();
   }
   boundary(){
     if(this.options.configurationTests)this.configurations=new Configurations();
-    this.tests=new Map();this.page=chart();this.hint=undefined;this.triedSpaces=new Set();this.probe=undefined;this.surveys=new Set()}
-  restore(){this.configurations?.interrupt();this.page.standing=undefined;this.hint=undefined;this.triedSpaces.clear();this.probe=undefined;this.surveys.clear()}
+    this.tests=new Map();this.page=chart();if(this.access)this.page.context=ledger();this.hint=undefined;this.triedSpaces=new Set();this.probe=undefined;this.surveys=new Set()}
+  restore(){this.page.context?.links.interrupt();this.configurations?.interrupt();this.page.standing=undefined;this.hint=undefined;this.triedSpaces.clear();this.probe=undefined;this.surveys.clear()}
   offer(e,scene,menu,left,plans,options){
     if(this.hint&&!options.noWalk&&!options.noPlan&&!options.noAxes){
       const h=orient(this.hint,scene,menu,options);
@@ -56,7 +58,7 @@ export class Spatial{
     const {grouped,associations}=join(scene,this.prior);
     if(!grouped.length)return;
     if(!options.noWalk&&!options.noPlan){
-      for(const area of grouped)for(const h of possibilities(this.memory,area)){
+      for(const area of grouped)for(const h of possibilities(this.memory,area,this.page.context)){
         for(const p of destinations(this.memory,this.page,h,left,options)){
           p.field.scene=scene;
           plans.push(p);
@@ -96,6 +98,18 @@ export class Spatial{
   }
   bind(plan,graph,ask){
     const {cell,receipt}=plan.field;
+    if(this.access&&plan.field.offer){
+      this.access.selected++;
+      if(plan.field.offer.owners)this.access.shared++;
+      if(plan.field.recalled)this.access.returned++;
+      if(plan.field.review){
+        const report=plan.field.review();
+        receipt.access=report;
+        this.access.tested++;
+        this.access.models+=plan.tested?.models??1;
+        if(report.checks.length||report.changes.some(t=>t.opened||t.closed))this.access.conditional++;
+      }
+    }
     if(plan.field.investigate){
       const tests=plan.field.investigate();
       if(tests.length)receipt.exclusions=tests;
@@ -195,6 +209,8 @@ export class Spatial{
       this.reconsider(field,n):undefined;
     if(!field)return;
     const spatial=field.offer&&revise(this.memory,this.page,field,n,credit);
+    if(this.access&&spatial?.version)this.access.scoped++;
+    if(this.access&&credit&&field.offer)this.access.credit++;
     if(credit)return spatial;
     const {cell,receipt}=field;
     if(field.offer?.reading)return revision?{...spatial,revision}:spatial;

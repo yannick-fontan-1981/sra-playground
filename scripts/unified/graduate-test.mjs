@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['visitLaws','visitLaws','selected tested models shared scoped returned conditional credit'],
   ['marginals','marginals','paths orientations indirect credit'],
   ['vectors','vectors','models reopened aligned tested revisions scoped offers checked credit'],
   ['samples','samples','classified extended distinguished visual jump selected credited'],

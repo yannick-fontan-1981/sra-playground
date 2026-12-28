@@ -2,7 +2,7 @@
 // Store absence only when other sites still anchor the coordinate system.
 import {key} from './scene.mjs';
 import {sites} from './site-roles.mjs';
-import {contract,siteId} from './completion.mjs';
+import {contract,siteId,useLimit} from './completion.mjs';
 
 export function continuation(area,next){
   if(!next)return;
@@ -28,6 +28,13 @@ export function restrict(memory,page,h,pool,laws,unexplained){
     const hidden=x===h.x&&key(x.source)===page.standing?.address;
     const form=hidden?page.standing.form:x.pattern;
     if(!limited(memory,form)&&!unexplained?.has(x))continue;
+    if(page.context){
+      const when=memory.get(form)?.when??'enter';
+      const {exhausted}=useLimit(pool,laws,siteId(x),{when,uses:memory.get(form)?.uses??1});
+      if(hidden&&when==='enter')flags|=exhausted;
+      selected.push(x);
+      continue;
+    }
     const bit=pool.bit('occupied/'+siteId(x));
     const condition=contract(laws,siteId(x));
     condition.exclude|=bit;
@@ -49,6 +56,8 @@ export function departure(memory,page,field,next,actual){
   const lost=absent(h,next);
   if(lost==null)return;
   const r=memory.get(prior.form)??{yes:0,no:0};
-  r[lost?'yes':'no']++;memory.set(prior.form,r);
+  r[lost?'yes':'no']++;
+  if(page.context&&lost)r.when='leave';
+  memory.set(prior.form,r);
   return {origin:h.x.source,lost,verified:r.yes,contradicted:r.no};
 }

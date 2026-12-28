@@ -7,10 +7,11 @@ import {alignments,orbit,sites} from './site-roles.mjs';
 import {key,at} from './scene.mjs';
 import {departure,continuation,restrict} from './availability.mjs';
 import {learnLink,bindings} from './links.mjs';
-import {exchanges,install,result} from './exchange.mjs';
+import {addressed,attribute,noteStep,edgesFor,situation,releaseTests,projection,checkAccess} from './passage-context.mjs';
+import {exchanges,install,result,observePartition,selective} from './exchange.mjs';
 import {deliberate} from './inquiry.mjs';
 import {avoidUse} from './exclusions.mjs';
-import {assemble,fluents,complete,transition,siteId} from './completion.mjs';
+import {assemble,fluents,complete,transition,siteId,quota} from './completion.mjs';
 
 export function mark(x){
   return x.parts.filter(p=>p.color!==x.base).sort((a,b)=>b.size-a.size)[0];
@@ -33,7 +34,7 @@ export const travel=()=>({laws:new Map(),limited:new Map(),relays:new Map(),land
 export const chart=()=>({refuted:new Set(),occluded:new Map(),contradictions:new Set(),visits:new Map(),chosen:new Map()});
 const tag=(form,shape)=>form+'/'+key(shape);
 const choice=(x,y)=>key(x.source)+'>'+key(y.source);
-export function possibilities(memory,area){
+export function possibilities(memory,area,history){
   const candidates=new Map();
   function add(x,list,shape,coverage,known){
     const token=mark(x);
@@ -56,6 +57,12 @@ export function possibilities(memory,area){
     const highlighted=moves.filter(t=>belief.cues.has(t.base));
     const options=highlighted.length?highlighted:moves.filter(t=>t.contrast);
     if(options.length)add(x,options,belief.shape,options.length/moves.length,belief.origin);
+  }
+  if(history)for(const a of addressed(area,x=>mark(x)?.form)){
+    const {x,list,origin,shape,coverage}=a,id=key(x.p)+'/'+tag(origin,shape);
+    if(!candidates.has(id))add(x,list,shape,coverage,origin);
+    const h=candidates.get(id);
+    if(h)Object.assign(h,{group:a.group,owners:a.owners});
   }
   const all=[...candidates.values()];
   return all.some(t=>t.supported)?all.filter(t=>t.supported):all;
@@ -90,16 +97,27 @@ export function requirements(memory,h,page){
   }
   return attachments;
 }
-function construct(memory,page,h,left,settings,unexplained){
+function construct(memory,page,h,left,settings,unexplained,alternative){
   const {area,x,list,shape}=h;
   const entries=new Set(list),pool=fluents(),laws=new Map();
   const obligations=settings.noJoint?[]:requirements(memory,h,page);
-  for(const {landmark,sources} of obligations)
-    complete(pool,laws,sources.map(t=>siteId(t)),siteId(landmark));
+  const batches=[];
+  if(page.context)laws.distinguishStart=true;
+  for(const {landmark,sources} of obligations){
+    if(!page.context)complete(pool,laws,sources.map(siteId),siteId(landmark));
+    else{
+      const ids=sources.map(siteId),target=siteId(landmark);
+      const grant=quota(pool,laws,ids,target,alternative);
+      batches.push({...grant,target,ids});
+    }
+  }
   const exchangesHere=settings.noExchange?[]:
-    exchanges(area,new Set(h.list.map(t=>t.base)),page.contradictions);
-  for(const change of exchangesHere)install(pool,laws,change);
+    exchanges(area,new Set(h.list.map(t=>t.base)),page.contradictions).map(r=>selective(r,page.context?.parts));
+  let mask=0n;
+  for(const change of exchangesHere)mask|=install(pool,laws,change);
   const relays=settings.noRedirect?new Map():bindings(memory.relays,page.occluded,h,laws);
+  const mode=page.context&&situation(h,exchangesHere);
+  const observed=!settings.noRedirect&&edgesFor(page.context,h,mode,laws,relays,mask);
   const explained=new Set(laws.keys());
   const limits=settings.noDepletion?{flags:0n,selected:[]}:restrict(memory.limited,page,h,pool,laws,unexplained);
   const candidates=h.reading?.targets??area.cells.filter(t=>t!==x&&t.pattern&&!bears(t,h.origin));
@@ -112,6 +130,8 @@ function construct(memory,page,h,left,settings,unexplained){
     const t=area.get(at(current.p,offset));
     if(!t||s.initial&&!entries.has(t))return;
     if(page.refuted.has(choice(current,t)))return;
+    const prior=observed?.get?.(choice(current,t));
+    if(prior?.blocked&&prior.guard(s.flags))return;
     const encounters=new Set([t,settings.noExposure?undefined:relays.get(t)].filter(Boolean));
     let risk=0;
     for(const contact of encounters)
@@ -142,7 +162,7 @@ function construct(memory,page,h,left,settings,unexplained){
     const form=t===x?(page.standing?.address===key(x.source)&&page.standing.form):t.pattern;
     return form&&!memory.limited.has(form)&&!memory.landmarks.has(form)&&!laws.has(siteId(t));
   }));
-  return {search,obligations,exchangesHere,relays,limits,unknown,makeModel,options,laws};
+  return {search,obligations,exchangesHere,relays,limits,unknown,makeModel,options,laws,batches,mode,observed};
 }
 // Translate sites into roles in the current model. Keep the entry and
 // the resulting position: a redirection can consume either endpoint.
@@ -211,6 +231,12 @@ function roadmap(memory,page,h,left,settings){
   const a=construct(memory,page,h,left,settings),models=[a];
   if(!settings.noDepletion&&!settings.noCaution&&a.unknown.size)
     models.push(construct(memory,page,h,left,settings,a.unknown));
+  if(page.context&&a.batches.length&&a.search.expanded<=1200&&!a.search.cut){
+    // Test an earlier opening and a non-monotone one on the same search.
+    // Use the stricter reading first if the alternatives do not discriminate.
+    if(a.batches.some(g=>g.ids.length>1))models.push(construct(memory,page,h,left,settings,null,{op:'some'}));
+    models.push(construct(memory,page,h,left,settings,null,{mode:h.group?'present':'toggle'}));
+  }
   const paths=[],all=models.flatMap(t=>t.search.paths);
   const search={expanded:models.reduce((n,t)=>n+t.search.expanded,0),cut:models.some(t=>t.search.cut)};
   for(const goal of new Set(all.map(t=>t.goal.t))){
@@ -223,23 +249,27 @@ function roadmap(memory,page,h,left,settings){
     const tested={models:models.length,agreement:pick.success,legal:pick.valid,distinction:pick.info};
     const investigate=settings.exclusions&&!best.goal.precursor?
       ()=>exclusions(h,models.find(m=>m.search.paths.includes(best)),best,left):undefined;
-    paths.push({commands,investigate,precursor:best.goal.precursor,steps:best.path.map(c=>c.edge.edge.t),value:best.value-.25*(models.length-pick.success),goal,tested});
+    const chosen=models.find(m=>m.search.paths.includes(best));
+    const review=page.context?()=>verifyRoute(h,chosen,best,left):undefined;
+    paths.push({commands,review,investigate,precursor:best.goal.precursor,steps:best.path.map(c=>c.edge.edge.t),value:best.value-.25*(models.length-pick.success),goal,tested});
   }
   return {...a,search,paths};
 }
 export function destinations(memory,page,h,left,settings={}){
   const {area,x,list,shape}=h;
-  const {paths:proposals,search,obligations,exchangesHere,relays,limits}=roadmap(memory,page,h,left,settings);
+  const {paths:proposals,search,obligations,exchangesHere,relays,limits,mode,observed}=roadmap(memory,page,h,left,settings);
   // A discriminating click is still available when there is as yet no
   // plausible destination. Retain an alternative under each origin.
   const explore=!h.supported||!proposals.length;
-  for(const t of list)if(explore&&!page.refuted.has(choice(x,t))){
+  for(const t of list)if(explore&&!page.refuted.has(choice(x,t))&&!observed?.get?.(choice(x,t))?.blocked){
     const input=h.actions?.find(o=>area.get(at(x.p,o.offset))===t);
     proposals.push({commands:input&&[input.d],steps:[t],value:0});
   }
   return proposals.map(p=>{
     const t=p.steps[0],visits=page.chosen.get(choice(x,t))??0;
-    const score=h.strength+Number(h.supported)*.4+.25*t.belief.point+.15*x.belief.source+
+    const owners=h.owners?.get(t);
+    const distinguish=owners?.length===1?.15:0;
+    const score=distinguish+h.strength+Number(h.supported)*.4+.25*t.belief.point+.15*x.belief.source+
       p.value-.28*Math.log2(1+visits);
     const route=p.commands??p.steps.map(a=>a.source),terminal=p.goal&&p.steps.length===1;
     const redirect=relays.get(t);
@@ -248,7 +278,7 @@ export function destinations(memory,page,h,left,settings={}){
       origin:x.source,confirmed:!!h.supported,possible:list.map(z=>z.source),target:p.goal?.source};
     return {command:p.commands?{d:p.commands[0]}:{d:6,p:t.source},tested:p.tested,utility:.35+score,terms:[x.t,(p.goal??t).t],
       relation:p.precursor?'precondition':p.goal?'contact':'responseTo',expanded:search.expanded,cut:search.cut,route,
-      field:{area,cell:t,receipt,offer:h,...p.investigate&&{investigate:p.investigate},corroborated:!!(p.goal&&memory.landmarks.has(p.goal.pattern)),terminal,obligations,exchangesHere,redirect,limits}};
+      field:{area,cell:t,receipt,offer:h,...page.context&&{mode,review:p.review,recalled:observed?.has?.(choice(x,t))},...p.investigate&&{investigate:p.investigate},corroborated:!!(p.goal&&memory.landmarks.has(p.goal.pattern)),terminal,obligations,exchangesHere,redirect,limits}};
   });
 }
 export function arrival(field,next){
@@ -260,6 +290,11 @@ export function arrival(field,next){
   }
   const match=continuation(area,next);
   if(!match)return;
+  if(h.owners){
+    const response=attribute(h,field.cell,match,bears);
+    if(response?.kind==='single'&&key(response.owner)===key(h.x.source))return response.arrival;
+    return;
+  }
   const matches=match.cells.filter(t=>bears(t,h.origin));
   if(matches.length===1)return matches[0].source;
 }
@@ -276,6 +311,8 @@ export function revise(memory,page,field,next,credit){
     return {terminal:!!terminal};
   }
   const actual=arrival(field,next);
+  const response=h.owners&&attribute(h,cell,continuation(h.area,next),bears);
+  const change=page.context&&noteStep(page.context,h,cell,field.mode,actual);
   const refused=[];
   for(const r of field.obligations??[]){
     if(r.matching||!r.sources.includes(cell))continue;
@@ -287,6 +324,7 @@ export function revise(memory,page,field,next,credit){
   const didArrive=actual&&key(actual)===key(cell.source);
   for(const r of field.exchangesHere??[]){
     if(!r.control.includes(cell))continue;
+    if(page.context&&didArrive&&observePartition(r.whole??r,next,page.context.parts))continue;
     if(result(r,next)===false&&actual&&key(actual)===key(cell.source)){
       page.contradictions.add(r.id);refused.push(cell.p);
     }
@@ -295,11 +333,25 @@ export function revise(memory,page,field,next,credit){
   page.chosen.set(id,(page.chosen.get(id)??0)+1);
   if(actual){
     if(h.reading)recordVisits(h,cell,field.redirect,actual);
-    else if(didArrive||key(actual)===key(h.x.source))learn(memory,h,cell,didArrive);
+    else if(didArrive||!page.context&&key(actual)===key(h.x.source))learn(memory,h,cell,didArrive);
     if(didArrive)page.visits.set(key(actual),1+(page.visits.get(key(actual))??0));
-    else if(key(actual)===key(h.x.source))page.refuted.add(id);
+    else if(!page.context&&key(actual)===key(h.x.source))page.refuted.add(id);
   }
   const support=!h.reading&&departure(memory.limited,page,field,next,actual);
-  const relay=learnLink(memory.relays,page.occluded,field,actual);
-  return {arrived:didArrive??null,refused,relay,support};
+  const relay=learnLink(memory.relays,page.occluded,field,actual,!!page.context);
+  return {arrived:didArrive??null,refused,relay,support,...response&&{response},...change&&{version:change.event}};
+}
+
+export function verifyRoute(h,model,best,left){
+  const {laws,limits,batches}=model;
+  const initial={at:siteId(h.x),flags:limits.flags,initial:true};
+  const path=best.path.map(p=>p.edge.edge);
+  const trace=projection(initial,path,laws);
+  const changes=trace.steps.map(s=>({opened:s.changes.gained.length,closed:s.changes.lost.length}));
+  const checks=batches.map(({target,bits})=>{
+    const counterfactuals=releaseTests(laws,trace.state.flags,target,bits);
+    const status=checkAccess(laws,trace.state.flags,target,null,null);
+    return {open:status.open,credited:counterfactuals.length,relocked:counterfactuals.filter(t=>!t.open).length};
+  });
+  return {valid:trace.valid&&trace.cost<=left&&best.goal.holds(trace.state),changes,checks,cost:trace.cost};
 }

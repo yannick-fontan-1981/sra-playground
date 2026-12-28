@@ -5,7 +5,7 @@
 import {key,at} from './scene.mjs';
 import {contract,siteId} from './completion.mjs';
 
-export function learnLink(memory,page,field,actual){
+export function learnLink(memory,page,field,actual,scoped=false){
   const {offer:h,cell,redirect}=field;
   if(!cell.pattern||!actual||h.reading)return;
   const seen=key(actual),to=key(cell.source);
@@ -19,7 +19,7 @@ export function learnLink(memory,page,field,actual){
   }
   if(redirect&&seen!==key(redirect.source)){
     const record=memory.get(cell.pattern);
-    if(record)record.no++;
+    if(record&&!scoped)record.no++;
     return {evidence:'refused counterpart',from:cell.source,to:actual};
   }
 }
