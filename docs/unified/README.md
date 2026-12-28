@@ -10643,3 +10643,42 @@ Sur 206 hypothèses préparées, la première action est toujours celle que l’
 **Préenregistrement.** Les trois préparations peuvent être absentes, raccourcies de deux mouvements, raccourcies d’un mouvement ou exécutées en entier. Temps fixé par compensation. Sur 64 dispositions, 11 existent dans les archives. Les [53 autres prévisions](evidence/U253b-forecast.json.gz) sont figées avant collecte. D’abord les 16 recombinaisons à trois modalités, puis les 37 avec interruption de deux mouvements. Le modèle et son rival divergent sur 49 des 53 dispositions. Métrique principale sur toutes les dispositions, même si les préparations interfèrent. Les marques observées et leur maintien sont vérifiés à part. Arrêt avant la fin de la démonstration, contrôle public de chaque retour au point de départ. Les positions successives d’un même essai sont corrélées. Ni 53 jeux ni 1 378 situations indépendantes.
 
 Reproduire le plan avec `node scripts/unified/widening-combinations.mjs --plan`. Empreinte du plan `5910d164534796d181a6edcd0622daf2649de555e5dc52b095d630790dfb398b`. La collecte exige cette empreinte en argument de `--collect`.
+
+#### U253c · Vérification native des prévisions
+
+Le [plan U253b figé avant les essais](https://github.com/yannick-fontan-1981/sra-playground/blob/1d26d14969c57cb7a986518a8f629aa77728b350/docs/unified/evidence/U253b-forecast.json.gz) précède les [observations U253c](evidence/U253c-outcome.json.gz). Les 53 préparations produisent les occupations prévues et ces occupations persistent pendant la suite des commandes. Le score porte sur toutes les branches.
+
+| Dispositions supplémentaires | Deux positions prédites par l’occupation actuelle | Deux positions prédites par le rival | Suites intégralement prédites |
+|---|---:|---:|---:|
+| 16 recombinaisons | 416/416 | 196/416 | 16 contre 2 |
+| 37 avec interruption de deux déplacements | 962/962 | 381/962 | 37 contre 2 |
+| 53 au total | **1 378/1 378** | **577/1 378** | **53 contre 4** |
+
+Un seul des 96 modèles décrit exactement les deux groupes d’essais. Les 5 126 entrées comprennent 38 entrées de préfixe, 2 544 d’expérience et 2 544 annulations confirmées. Aucune reconstruction nécessaire. Les deux positions sont comparées en ignorant l’identité des deux porteurs. Aucun niveau franchi pendant les essais. Le modèle explique la dynamique des positions dans une famille précise d’interventions. La géométrie, les commandes de préparation et les 26 commandes de comparaison étaient fournies. Reste à inventer l’expérience, à identifier sa pertinence et à décider sous incertitude.
+
+Vérifier le plan et la lecture des pixels avec `node scripts/unified/widening-combinations.mjs --check`. Contrôler la famille de modèles avec `node --test tests/unified/conditional-motion.test.mjs`.
+
+#### U253d · Ce que l’on peut déduire sans donner de destination au calcul
+
+[Calcul contrôlé](../../scripts/unified/widening-structure.mjs) et [résultats](evidence/U253d-structure.json.gz). Hypothèse spatiale héritée d’U242. 76 positions, 91 liaisons non orientées. Sur chacune des 23 images de la préparation, les permissions conditionnelles redonnent exactement les résultats de l’ancien opérateur `reach` en appelant celui-ci pour chaque départ et chaque sous-ensemble de permissions. 13 984 comparaisons de lignes. C’est un test de calcul sous hypothèses. Le terrain et les réponses observées restent des données du seul diagnostic.
+
+**Mesure sans destination.** Comparer toutes les paires de positions libres dans les deux états successifs. Compter une paire une seule fois si elle passe de séparée à reliée ou l’inverse, sans inclure les places dont l’occupation change. Ensuite seulement, examiner deux bénéficiaires éventuels et toutes les valeurs qui pourraient devenir communes. A, B, C désignent les préparations dans l’ordre de la démonstration. La colonne « reste » donne les permissions qui manquent encore dans le graphe courant pour qu’existe une valeur accessible aux deux. Elle suppose que la levée d’une restriction n’en crée pas une autre. D’où le recalcul après chaque déplacement.
+
+| Geste de préparation | Paires gagnées | Paires perdues | Tailles accessibles | Intersection | Reste |
+|---|---:|---:|---|---:|---|
+| 0 | — | — | 22 et 23 | 0 | A, B, C |
+| 12 | 0 | 4 | 22 et 23 | 0 | A, B, C |
+| 13 | 92 | 0 | 22 et 23 | 0 | B, C |
+| 16 | 0 | 25 | 24 et 23 | 0 | B, C |
+| 17 | 600 | 0 | 50 et 23 | 0 | C |
+| 19 | 0 | 0 | 51 et 22 | 0 | C |
+| 20 | 0 | 0 | 52 et 21 | 0 | C |
+| 21 | 1 040 | 0 | 73 et 73 | 73 | Aucune |
+
+Au geste 13, 23 positions sont reliées à 4 autres, d’où 92. Les deux régions des grands mobiles restent à l’écart. Au geste 19, toutes les anciennes places sont dégagées et une coupure subsiste. Un même déplacement produit une libération **et** une occupation. Au geste 21, une intersection devient possible. Une paire de trajets séparés peut encore être incompatible avec une même suite de commandes. Le geste 22 rend le contrôle au groupe de départ.
+
+**Pourquoi chercher au-delà du prochain geste.** Évaluer, pour chaque mobile supposé déplaçable, toutes ses positions alternatives accessibles sur le graphe, les autres mobiles restant fixes. On suppose les déplacements cardinaux possibles si le passage existe. On ne cherche ni la victoire ni la suite de commandes. Dès le départ, sur 28 emplacements alternatifs pour A, quatre ouvrent des relations sans en perdre sur le domaine stable. Aucun des quatre n’augmente l’accès des deux grands mobiles. Leur distance minimale vaut 11 déplacements. La préparation archivée en utilise 12, hors clic de sélection. Pour B et C dès le départ, 13 sur 33 et 19 sur 38 ont cette propriété d’ouverture sans perte, à partir de trois déplacements. Après les préparations antérieures, les deux fractions deviennent 13 sur 49 et 28 sur 71. Il ne faut donc figer ni le rayon des recherches, ni le répertoire des options, ni la valeur d’une préparation. D’autres déplacements échangent une ouverture contre une fermeture. Les deux contributions doivent rester distinctes.
+
+Les trois préparations observées ajoutent respectivement 180, 594 et 1 100 paires en comparant directement les extrémités de chaque bloc. Ce sont des comparaisons sur d’autres domaines stables que les différences entre deux gestes successifs. Elles ne s’additionnent pas. La taille du gain topologique ne définit pas l’utilité. Le plus large accroissement disponible lors de la troisième préparation vaut 1 127, davantage que le choix historique. Aucun droit de conclure qu’il serait préférable.
+
+Reproduire avec `node scripts/unified/widening-structure.mjs --check`.

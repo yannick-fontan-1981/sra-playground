@@ -23,15 +23,13 @@ export function incidence({vertices,edges,initial,former,commands}){
     d.length!==initial.length||!d.every(Number.isSafeInteger)))throw Error('Incomplete effects');
   return {vertices,next,initial,former,commands,laws:timeLaws()};
 }
-export function project(model,setting,marks,input){
+export function responseRule(model,setting,marks){
   const {vertices,next,initial,former,commands,laws}=model;
   const {copy,scope,law}=setting;
   if(!['whole','local'].includes(scope)||copy!==null&&(!Number.isSafeInteger(copy)||copy<0||copy>=initial.length))
     throw Error('Unknown response');
   const closed=new Set(projectedDomain(vertices,former,marks,laws[law]));
-  let points=initial;
-  const positions=[];
-  for(const action of input){
+  return (points,action)=>{
     if(!commands.has(action))throw Error('Unsupported input');
     const delta=commands.get(action);
     let inhibited=false;
@@ -41,10 +39,13 @@ export function project(model,setting,marks,input){
       inhibited=true;
       return x;
     });
-    if(!inhibited||scope==='local')points=moved;
-    positions.push(points);
-  }
-  return positions;
+    return !inhibited||scope==='local'?moved:points;
+  };
+}
+export function project(model,setting,marks,input){
+  const move=responseRule(model,setting,marks);
+  let points=model.initial;
+  return input.map(action=>points=move(points,action));
 }
 export const unordered=values=>values.slice().sort((a,b)=>a-b);
 export function comparePositions(expected,seen){
