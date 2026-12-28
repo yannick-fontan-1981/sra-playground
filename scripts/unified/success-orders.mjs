@@ -21,7 +21,7 @@ export function geometry(q,o){
   const m=frame&&coordinates(frame,o.frame[0].length,o.frame.length);
   const scene=o=>scan(m?m.raster(o.frame):o.frame);
   const act=c=>{
-    if(c.d!==6)return {action:m?m.toPublic[c.d]:c.d};
+    if(c.d!==6)return {action:m?.toPublic[c.d]??c.d};
     const [x,y]=m?m.publicPoint(c.p):c.p;
     return {action:6,point:{x,y}};
   };

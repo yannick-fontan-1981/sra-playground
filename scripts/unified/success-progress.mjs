@@ -68,6 +68,8 @@ import {trendsEvidence} from './success-trends.mjs';
 import {holdingTrials,flowTrials} from './transfer-trends.mjs';
 import {crossingEvidence} from './success-crossings.mjs';
 import {crossingTrials} from './transfer-crossings.mjs';
+import {registerEvidence} from './success-registers.mjs';
+import {timingTrials as registerTiming} from './transfer-registers.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -593,6 +595,16 @@ export function revisions(){
     assert(p.alternatives.length>1&&a.nonidentifiable&&a.rejected===a.cases&&a.moving&&a.around);
     record('SERI',12,'principle',['crossing-laws','phrases','opportunity'],
       'Planifier une lecture discriminante à partir du contact et des deux positions antérieures. Conserver les identités et comparer traversée, rebond ou fusion fixe ou mobile. Une observation sans identité peut laisser deux lois indiscernables.',{...p,transfer:a});
+  }
+  {
+    const p=registerEvidence(),a=registerTiming();
+    assert(p.views.every(t=>t.finished&&t.active===!!t.blocks&&t.changes===t.observed));
+    assert(p.views.filter(t=>t.active).every(t=>t.changes&&t.silent)&&p.held&&a.blocked&&a.changing);
+    assert(!p.unconfirmed&&p.omissions>p.essential&&p.essential&&p.exchanges>p.displaced&&p.displaced&&a.tooSoon&&a.withHeld);
+    record('STCK',3,'principle',['ordered-interventions','register-contrasts','actor-registers'],
+      'Conserver les adresses séparées. Dater chaque effet distinguable et ne pas assimiler deux images identiques à deux effets. Évaluer séparément le temps consommé par retrait d’une occurrence à état extérieur égal.',{...p,transfer:a});
+    record('STCK',4,'principle',['ordered-interventions','register-contrasts','programs'],
+      'Croiser omissions et échanges à inventaire fixe. Mesurer déplacement, atteinte de la cible et crédit dans le même horizon, en tenant compte des ordres de réponse possibles.',{...p,transfer:a});
   }
   return updates;
 }

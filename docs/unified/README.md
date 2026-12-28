@@ -9506,3 +9506,13 @@ Deux positions successives permettent de prévoir les trajectoires après un con
 ### U214d — Septième mesure masquée
 
 [Verdict du pilote figé](evidence/U214d-verdict.json) à `e94b0a9f7` après les travaux sur le réseau projeté et les suites de figures. 60/138 jeux et 442/931 niveaux, 15 858 gestes en rejeu, zéro perte de jeu ou de niveau et zéro nouvelle admission. Les 43 succès extérieurs historiques restent distincts des nouvelles victoires recherchées. Les échecs restent masqués.
+
+### U214e — Distinguer occurrence, durée et conséquence
+
+**407/414 (98,31 %)** dont 206 modèles et 201 principes. Il reste sept unités sur STCK. Spécifique à 100 % sur les parcours retenus.
+
+Le moteur conserve les adresses des occurrences identiques. Il cherche une observation distincte pour chaque changement prédit et produit, avant exécution, toutes les omissions simples et tous les échanges de deux instructions différentes. Il tient compte des ordres possibles des réponses autonomes. La reconstruction hors ligne de ces essais respecte les commandes sans direction quelle que soit la vue.
+
+- [STCK, trois vues](evidence/U214e-paired.json), 6/6 en 41 gestes avec et sans analyse. Dans chaque vue, 81 instructions actives dont 24 paires identiques. 28/28 changements prédits au sein des paires ont une image distinctive. Les dix paires sans changement prédit restent sans preuve visuelle directe de deux effets.
+- [Interventions natives](evidence/U214e-repairs.json.gz) depuis les six programmes de référence. 196 tours observés compatibles sur 196. Dans le même horizon, 24/25 suppressions et 28/36 échanges empêchent la victoire. Quatre suppressions économisent quatre images au premier tour sans modification des positions ni des réserves des autres corps. Cet effet temporel ne prouve pas que les deux occurrences sont nécessaires à la victoire. 1 023 gestes, 327 annulations et 15 reconstructions contrôlées. Refaire avec `success-registers.mjs --replay <dossier U214e>`.
+- [Élargissement](../../scripts/unified/transfer-registers.mjs) à 324 suites de production, saturation, conversion et débit. 738 changements et 720 opérations bloquées. 3 123 échanges sur 3 240 modifient le résultat. Sur 144 dispositions spatiales, 270 contacts prématurés échouent et 72 retraits d’un geste superflu gardent le crédit.
