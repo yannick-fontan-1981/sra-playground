@@ -9910,3 +9910,17 @@ Sur les 11 554 paires de directions de U223b, deux prévisions existent dans 5 0
 | Simulées | 52,5 % | 53,7 % | 55,8 % |
 
 Le gain de rang de la combinaison sur les simulations ne suffit pas à justifier sa confiance. Son score relatif au hasard est de −0,023 bit. De plus, ces paires ont été retenues après vérification que les deux gestes avaient produit des effets distincts. Avant d'agir, l'agent ignore ce critère. Le prochain contrôle porte donc sur l'ensemble des actions qu'il peut comparer avant de les exécuter. Recalcul par `node scripts/unified/forecast-effects.mjs --run <travail> <cache-U211c> 0 1` puis `--pack <travail>`. Lecture du résultat sans argument.
+
+### U223e–f · Contrôle avant de connaître la conséquence
+
+[Menus simulés](evidence/U223e-menus.json.gz), [votes et résultats exclusifs par groupe](evidence/U223f-movement.json.gz). Toutes les prévisions U223d sont reproduites. Sur 8 062 décisions directionnelles, au moins deux gestes ont une prévision dans 4 939 cas. Parmi ceux-ci, 724 ne contiennent pas la direction démontrée. Ces absences valent zéro dans la première ligne. Aucun geste retiré en raison d'une absence d'effet observée ou de la fin du niveau. L'ordre des candidats ne favorise aucun axe. Chaque paire vote dans les deux sens. Un ex æquo se partage le premier rang.
+
+| Évaluation | Choix | Jeux | Uniforme | Poursuite de la direction | Signes locaux | Propriétés de l'image projetée, réapprises | Avec relations aux objets et au mouvement |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Deux prévisions ou plus | 4 939 | 29 | 30,7 % | 47,8 % | 33,4 % | 35,4 % | 46,6 % |
+| Choix attendu parmi les prévisions | 4 215 | 29 | 35,8 % | 56,1 % | 38,7 % | 41,2 % | 54,8 % |
+| Dont premier niveau | 396 | 26 | 35,3 % | 60,7 % | 35,3 % | 35,3 % | 62,0 % |
+| Dont geste terminal | 94 | 28 | 36,2 % | 61,7 % | 58,0 % | 39,2 % | 64,5 % |
+| Dont changement de direction quand l'ancienne est proposée | 1 102 | 27 | 29,0 % | 0,0 % | 30,3 % | 34,6 % | 14,8 % |
+
+La dernière ligne sélectionne les changements après coup pour diagnostiquer une erreur. La poursuite est donc fausse par construction. Le modèle reconnaît bien la persistance d'une action mais généralise mal ses exceptions. Étudier la structure des prochaines bifurcations et les changements observés à l'entrée avant de l'autoriser à infléchir le pilote. Reproduction avec `node scripts/unified/forecast-menus.mjs --run <travail> <cache-U211c> 0 1` puis `--pack <travail>` et `node scripts/unified/teach-motion-order.mjs --check`.
