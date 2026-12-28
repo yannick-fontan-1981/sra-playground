@@ -8979,3 +8979,26 @@ Les [journaux](distillation/decisions/) de RLAI et RSRV couvrent 73 décisions r
 - À la décision 35 de RSRV, une unité du compteur extérieur subsiste avant le geste perdant historique. Les deux hypothèses encore compatibles prédisent l’épuisement. Le retour au départ préserve les observations et la borne de quatre. Les quatre gestes suivants consomment le budget et donnent le crédit. C’est une vérification rétrospective. Le compteur n’a été identifié que progressivement.
 
 Les [contrôles](../../tests/unified/teaching-counters.test.mjs) reproduisent les lectures indépendantes, l’expérience plus longue et la limite visible avant échec. Les 32 dossiers sur 60 couvrent 227 niveaux et 8 636 décisions (79,32 %). Les deux synthèses ayant déjà été attribuées au moteur commun, la revue stable demeure à 333/414 (80,43 %).
+
+### U211m · Factorisation transversale
+
+L’[inventaire avant modification](evidence/U211i-overlap.json) porte sur le pilote factorisé. Pour 264 modules et 3 077 définitions, l’analyse syntaxique trouve 39 groupes de fonctions dont les paramètres et les corps ont les mêmes jetons dans plusieurs fichiers. L’observation passive de V8 retrouve les noms des fonctions dans au moins deux fichiers pour 36 groupes. Les 60 parcours instrumentés reproduisent les mêmes actions et les mêmes journaux de décision. La correspondance par module et nom ne désambiguïse pas tous les homonymes internes. En remplaçant les noms par leur ordre d’apparition, l’outil signale au total 62 rapprochements, dont 55 avec plusieurs noms observés.
+
+La révision partage le coût d’un objectif, la règle d’arrêt après une première réussite en fin d’expansion, les variantes de reprise après expérimentation, les comparaisons de séquences et de collections, les opérations de repérage et l’identité de forme avec liaison des rôles. Les cinq familles d’études qui dupliquaient le choix entre annulation et réinitialisation partagent désormais la décision de reprise. Le coût par défaut favorise l’annulation à égalité. Les classes de perception et les prédicats de victoire restent indépendants. Les glyphes et les réseaux géométriques demeurent des concepts distincts.
+
+Après révision, l’[analyse](evidence/U211m-overlap.json) relève 2 905 définitions dans 268 modules. Elle ne retrouve plus d’égalité exacte entre les définitions nommées inter-fichiers dans ce périmètre. Les 18 voisins syntaxiques restants incluent de simples projections, des fonctions de rappel et des rôles différents de mêmes formes. Cette analyse ne détecte pas toute redondance sémantique, les blocs internes ou les anciennes implémentations extérieures au pilote. Elle n’augmente pas le pourcentage de généralisation.
+
+Les [60 contrôles natifs](evidence/U211m-60.json) de la révision `69c72a3f7` reproduisent U211i à l’identique sur les ouvertures, les actions et les empreintes complètes des décisions. Les 10 817 gestes sont vérifiés en rejeu sur les 400 niveaux. Les temps processeur bruts passent de 1 535,686 à 1 386,989 secondes entre les deux séries. Le contexte de charge interdit d’attribuer cet écart au seul regroupement.
+
+### U211n · Étendre la notion de remise
+
+Le [calcul partagé](../../src/gsa/factors/relays.mjs) peut examiner des destinataires concurrents, une chaîne d’intervenants, des dépôts intermédiaires et des permissions changeantes. Il garde des parcours qui présentent un compromis entre risque et coût. L’identité de la ressource doit rester lisible. Le pilote ne peut raccourcir la remise en place que si toute la postcondition est rétablie. `factoredrelayswithoutcustodians` conserve la configuration précédente, vérifiée champ par champ.
+
+Le [banc indépendant](../../scripts/unified/transfer-networks.mjs) étudie 2 048 réseaux dirigés abstraits, de deux à cinq rôles et de quatre à sept sites. Les règles locales sont fournies. Les chemins sont vérifiés par une autre procédure qui énumère les séquences admissibles, y compris quand le planificateur ne propose rien. La simulation complète trouve les 538 instances réalisables, les 620 destinataires possibles avec leur coût pondéré minimal, et aucun chemin invalide. 74 instances admettent plusieurs destinataires et 193 résultats impliquent plusieurs changements d’intervenant.
+
+| Étapes intermédiaires | Permissions figées | Permissions mises à jour |
+|---|---:|---:|
+| Interdites | 137 | 173 |
+| Autorisées | 327 | 538 |
+
+Le contraste sur le nombre de scénarios avec une solution valide vaut 538 − 327 − 173 + 137 = +175. Les 175 interactions positives et aucune négative concernent cette distribution artificielle et ces deux retraits. Les scores ne sont pas des victoires supplémentaires au panel ARC. Les [tests](../../tests/unified/relays.test.mjs) contrôlent aussi la conservation de possibilités plus sûres, l’arrêt sur ambiguïté et un cas où réinitialiser donne un trajet plus court qu’annuler ou continuer. Lancer `node scripts/unified/transfer-networks.mjs --check` pour reconstruire l’ensemble.

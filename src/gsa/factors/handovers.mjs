@@ -2,6 +2,7 @@
 // supplier to get clear. A state search verifies the interval between
 // deliveries. Never give individual identities to members of a uniform file.
 import {difference as toward} from './collections.mjs';
+import {relays} from './relays.mjs';
 import {identify,images,transition} from './processes.mjs';
 
 const groups=['crates','mirrors','threats','bridges'];
@@ -111,7 +112,42 @@ function describe(g,s,result){
   return {status:result.exact?'equivalent':'possible',at:w.at,clear:w.clear,
     mode:w.mode,commands,examined:result.examined};
 }
-export function handovers(g,s,path,rules,menu){
+// Relax precisely the assumptions that the first experiment fixed.
+// A different receiver, intermediate depot, assisting actor or change of
+// access is admissible. The original suffix still requires the exact state.
+export function network(g,first,rules,menu,task,target,{limit=850}={}){
+  const {kind,order,take,at}=task;
+  const horizon=at;
+  const recipients=first.agents.map((_,i)=>i);
+  const commands=menu.filter(d=>d>=1&&d<=5);
+  if(menu.includes(6))commands.push(...recipients.map(i=>-i-1));
+  const ops=commands.map(command=>({command,project(state){
+    const next=transition(g,state,command,rules);
+    return next&&{state:next};
+  }}));
+  const name=identify(target);
+  const result=relays(first,{from:order.actor,site:order.to,recipients,remaining:horizon,limit,
+    operators:()=>ops,identify,accept:(s,site)=>site===take.to&&identify(s)===name,
+    advance(s,p,d,{state:n}){
+      if(!s[kind].includes(p))return;
+      if(s[kind].join()===n[kind].join()){
+        // A change of turn is not a transfer. A common displacement of
+        // indistinguishable objects can leave their support unchanged.
+        if(d===5&&images(g,s).some(t=>t.from===p))return;
+        return {site:p};
+      }
+      const change=movement(g,s,n,d,kind);
+      if(!change||change.from!==p)return;
+      return {site:change.to,by:change.actor};
+    }});
+  const best=result.plans[0];
+  return {expanded:result.expanded,cut:result.cut,best,options:result.plans.map(p=>({
+    receiver:p.receiver,chain:p.chain,cost:p.cost,
+    commands:describe(g,first,{exact:p}).commands
+  }))};
+}
+
+export function handovers(g,s,path,rules,menu,{expand=false}={}){
   const tasks=successive(g,s,path);
   if(!tasks.length)return;
   const first=path[0].edge.state;
@@ -122,14 +158,21 @@ export function handovers(g,s,path,rules,menu){
     const fixed=interval(g,first,rules,menu,task,target,{fix:true});
     const open=interval(g,first,rules,menu,task,target);
     const stable=describe(g,first,fixed),free=describe(g,first,open);
-    const candidate=open.exact?.path;
+    const broader=expand?network(g,first,rules,menu,task,target):undefined;
+    const candidate=broader?.best&&broader.best.cost<(open.exact?.path.length??Infinity)?
+      broader.best.path:open.exact?.path;
     const drop=task.order.to;
     const needed=!!open.witness&&!fixed.witness&&fixed.complete;
     if(candidate&&candidate.length<task.at){
       const revised=[path[0],...candidate,...path.slice(task.at+1)];
       if(revised.length<plan.length)plan=revised;
     }
-    trials.push({...task,drop,stable,free,needed});
+    const trial={...task,drop,stable,free,needed};
+    if(broader){
+      const {best,...search}=broader;
+      trial.network={...search,chosen:!!best&&best.path===candidate&&candidate.length<task.at};
+    }
+    trials.push(trial);
   }
   return {plan,report:{trials,shorter:path.length-plan.length}};
 }

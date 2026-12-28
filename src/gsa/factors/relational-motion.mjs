@@ -302,7 +302,7 @@ export class Relative{
       if(this.path?.length){d=this.path[0].command;phase='projection'}
     }
     const exchange=this.options.handover&&phase==='projection'
-      ?handovers(g,state,this.path,model,menu):undefined;
+      ?handovers(g,state,this.path,model,menu,{expand:this.options.relays}):undefined;
     if(exchange?.report.shorter)this.path=exchange.plan;
     const comparison=this.options.handover&&d===5?compareImages(g,state,model):undefined;
     const future=phase==='projection'?this.path[0].edge.state:(d<0||rules[state.turn])&&transition(g,state,d,model);
