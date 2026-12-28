@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "code": "PORT",
+  "path": "ca3a12e33b49d585c23347ccd42395f706989d3ec1fe50d2872e2adab9eed544",
+  "world": "Un même repère fixe peut changer de partenaire. Je représente séparément les lieux, les accès ordinaires, la table des relations courantes, l’orientation de l’issue, les visites créditées et l’accès au récepteur.",
+  "principle": "Simuler jusqu’au prochain arrêt où la commande redevient possible. Un changement de réseau modifie les actions futures sans réécrire les visites déjà effectuées. Conserver les accès qui rendent la suite possible, même sans nouveau crédit immédiat.",
+  "limits": "Une configuration observée une seule fois n’établit pas sa périodicité. Un second passage utile n’est pas forcément indispensable. Le caractère symétrique d’une paire ne rend pas le geste réversible.",
+  "next": "Changer l’ordre des contacts à vue initiale égale, retirer un passage déjà crédité, puis refaire l’expérience après la réouverture d’un ancien réseau.",
+  "levels": [
+    {
+      "goal": "Éprouver le contrôle, les deux appariements possibles et le moment de déverrouillage.",
+      "program": "A . . . P . . C l l l l l l l G"
+    },
+    {
+      "goal": "Revenir sur une liaison sans nouveau crédit pour poursuivre la couverture.",
+      "program": "a . . . . . . . . P B . C l l l l G"
+    },
+    {
+      "goal": "Composer les quatre acquisitions et prévoir l’accès à la sortie finale.",
+      "program": "a . . . . . . . . P . . . P . . . . . P . . . C l G"
+    },
+    {
+      "goal": "Conserver la table de départ jusqu’au transfert puis relire la nouvelle association.",
+      "program": "Q Q Q Q X R . . C l l l l l l l G"
+    },
+    {
+      "goal": "Composer trois groupes d’accès et assurer le retour du bon côté.",
+      "program": "a . . P . P . . . C l l l l l l G"
+    },
+    {
+      "goal": "Réviser la première région, rejoindre une autre région puis utiliser une paire déjà créditée.",
+      "program": "Q Q Q X R . P . . P B . C l l G"
+    }
+  ],
+  "rules": {
+    "A": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        72,
+        79
+      ],
+      "signal": "Une zone libre est accessible près d’un acteur possible et plusieurs formes sont remarquables.",
+      "model": "Une translation locale mesurable donne le sens d’une commande et la portée du geste.",
+      "aim": "Recueillir une preuve de contrôle tout en se dirigeant vers une liaison probable.",
+      "rival": "Le panneau est interactif ou une commande traverse plusieurs cases libres.",
+      "test": "Mesurer l’origine qui se vide, l’arrêt et le maintien des signes distants.",
+      "principle": "Privilégier une action informative qui laisse ouvertes les stratégies concurrentes.",
+      "transfer": "Une poussée d’essai indique la taille des cases.",
+      "exception": "Une impulsion active au départ fausse le pas élémentaire.",
+      "reading": "La fiche privilégie un espace dégagé qui distingue les acteurs et la géométrie.",
+      "focus": [
+        "pose-after-entry",
+        "actual-pair",
+        "distinct-visits",
+        "version-change",
+        "official-arrival",
+        "current-associations",
+        "lit-glyphs",
+        "available-receiver",
+        "active-marker",
+        "reconciled-legend"
+      ]
+    },
+    "a": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        98,
+        111
+      ],
+      "signal": "Un nouvel arrangement conserve des signes déjà rencontrés mais déplace les obstacles.",
+      "model": "Les lois apprises peuvent se transporter, les coordonnées doivent être reconstruites.",
+      "aim": "Rééprouver l’unité locale et les candidats d’accès avec le nouveau point de départ.",
+      "rival": "Un trajet ancien se transpose directement en une suite de commandes.",
+      "test": "Prévoir le prochain arrêt et vérifier les relations du nouveau réseau.",
+      "principle": "Transférer une loi indépendamment de l’identité de ses arguments.",
+      "transfer": "Des plateaux analogues avec des relais déplacés.",
+      "exception": "Une rotation de l’interface change aussi le référentiel de commande.",
+      "reading": "La géométrie du sol et la relation de transport constituent deux graphes à rétablir.",
+      "focus": [
+        "pose-after-entry",
+        "actual-pair",
+        "distinct-visits",
+        "version-change",
+        "official-arrival",
+        "current-associations",
+        "lit-glyphs",
+        "available-receiver",
+        "active-marker",
+        "reconciled-legend"
+      ]
+    },
+    ".": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        98,
+        111
+      ],
+      "signal": "Le prochain point de contact reste éloigné ou exige une approche particulière.",
+      "model": "L’accès au déclencheur se paie et doit laisser le mobile au bon endroit pour agir.",
+      "aim": "Rejoindre le côté d’entrée utile sans déclencher une relation prématurée.",
+      "rival": "Le prochain repère peut être atteint par sa liaison depuis n’importe quel côté.",
+      "test": "Prédire une translation ordinaire sans changer les associations ou le crédit.",
+      "principle": "Inclure les coûts d’approche dans l’optimisation d’une intervention.",
+      "transfer": "Accéder au bon côté d’un convoyeur.",
+      "exception": "Une traversée involontaire interrompt l’approche.",
+      "reading": "La fiche sépare le graphe d’adjacence du graphe des actions composées.",
+      "focus": [
+        "pose-after-entry",
+        "actual-pair",
+        "distinct-visits",
+        "version-change",
+        "official-arrival",
+        "current-associations",
+        "lit-glyphs",
+        "available-receiver",
+        "active-marker",
+        "reconciled-legend"
+      ]
+    },
+    "P": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        116,
+        124
+      ],
+      "signal": "Une entrée dont le motif se retrouve à distance est accessible.",
+      "model": "La paire courante transporte le mobile au bord indiqué et peut créditer deux extrémités.",
+      "aim": "Obtenir le prochain accès et comparer le changement de légende avec les lieux touchés.",
+      "rival": "Une entrée génère une seule validation ou le mobile s’arrête au centre du voisin distant.",
+      "test": "Mesurer la paire traversée, l’arrêt, le nombre de lieux distincts et les indicateurs.",
+      "principle": "Suivre chaque effet d’une intervention sur plusieurs entités distinctes.",
+      "transfer": "Un trajet valide à la fois un guichet de départ et un guichet d’arrivée.",
+      "exception": "Les visites peuvent être comptées par usage ou dans un seul sens.",
+      "reading": "La fiche propose de rechercher le partenaire avant de calculer la cellule de sortie.",
+      "focus": [
+        "pose-after-entry",
+        "actual-pair",
+        "distinct-visits",
+        "version-change",
+        "official-arrival",
+        "current-associations",
+        "lit-glyphs",
+        "available-receiver",
+        "active-marker",
+        "reconciled-legend"
+      ]
+    },
+    "C": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        44,
+        53
+      ],
+      "signal": "La prochaine liaison est supposée couvrir les derniers sites manquants.",
+      "model": "L’ensemble des visites commande un changement d’accès indépendant de la fin officielle.",
+      "aim": "Tester le passage du voyant de couverture à l’autorisation d’entrer.",
+      "rival": "Le dernier transfert termine directement ou un site déjà validé est recompté.",
+      "test": "Comparer l’ensemble acquis, l’ouverture du récepteur et l’absence de crédit terminal.",
+      "principle": "Distinguer le dernier prérequis du geste qui l’exploite.",
+      "transfer": "Tous les relais sont actifs avant la mise en route d’un appareil.",
+      "exception": "La complétude peut conclure immédiatement une tâche.",
+      "reading": "Le texte distingue association, traversée, acquisition et entrée finale.",
+      "focus": [
+        "pose-after-entry",
+        "actual-pair",
+        "distinct-visits",
+        "version-change",
+        "official-arrival",
+        "current-associations",
+        "lit-glyphs",
+        "available-receiver",
+        "active-marker",
+        "reconciled-legend"
+      ]
+    },
+    "l": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        25,
+        37
+      ],
+      "signal": "La couverture prévue est complète et il reste un trajet vers le récepteur.",
+      "model": "Les acquis restent vrais pendant l’approche finale.",
+      "aim": "Maintenir l’ouverture jusqu’au dernier contact.",
+      "rival": "Le passage s’éteint avec le départ ou à l’expiration d’un délai.",
+      "test": "Prédire les indicateurs inchangés et vérifier la position après chaque geste.",
+      "principle": "Calculer le chemin d’exploitation d’une ressource débloquée.",
+      "transfer": "Une serrure conserve la combinaison jusqu’à l’entrée.",
+      "exception": "Une porte temporisée impose un budget local.",
+      "reading": "La couverture donne accès au récepteur. Sa consommation reste une opération distincte.",
+      "focus": [
+        "pose-after-entry",
+        "actual-pair",
+        "distinct-visits",
+        "version-change",
+        "official-arrival",
+        "current-associations",
+        "lit-glyphs",
+        "available-receiver",
+        "active-marker",
+        "reconciled-legend"
+      ]
+    },
+    "G": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        113,
+        127
+      ],
+      "signal": "Le mobile peut entrer dans le récepteur supposé libéré.",
+      "model": "La dernière translation déclenche la validation si le registre est complet.",
+      "aim": "Tester l’achèvement au geste annoncé.",
+      "rival": "Une autre condition est requise ou l’accès doit être activé autrement.",
+      "test": "Vérifier la dernière position, le registre et l’incrément officiel.",
+      "principle": "Établir le crédit sur l’action qui quitte la scène précédente.",
+      "transfer": "Une serrure est ouverte puis la porte est franchie.",
+      "exception": "L’écran final peut masquer les derniers témoins.",
+      "reading": "La réponse officielle doit être lue après la transition composée.",
+      "focus": [
+        "pose-after-entry",
+        "actual-pair",
+        "distinct-visits",
+        "version-change",
+        "official-arrival",
+        "current-associations",
+        "lit-glyphs",
+        "available-receiver",
+        "active-marker",
+        "reconciled-legend"
+      ]
+    },
+    "B": {
+      "unit": [
+        2,
+        4
+      ],
+      "lines": [
+        98,
+        111
+      ],
+      "signal": "Une paire déjà traversée offre un accès vers une autre composante.",
+      "model": "La traversée de retour peut changer les possibilités futures sans accroître le registre.",
+      "aim": "Rejoindre l’autre zone tout en évitant un double compte.",
+      "rival": "Le trajet peut être supprimé puisqu’il ne donne aucun nouveau crédit.",
+      "test": "Prédire un registre constant et un changement d’arrêt. Tester aussi ce que rétablit réellement l’ordre opposé.",
+      "principle": "Garder les changements de position utiles aux autres opérations, même sans progrès local.",
+      "transfer": "Un camion retourne à vide chercher une autre charge.",
+      "exception": "Un lien à sens unique ne donne pas un retour.",
+      "reading": "Le réseau des actions est dirigé et comprend le coût du nouvel abord.",
+      "focus": [
+        "pose-after-entry",
+        "actual-pair",
+        "distinct-visits",
+        "version-change",
+        "official-arrival",
+        "current-associations",
+        "lit-glyphs",
+        "available-receiver",
+        "active-marker",
+        "reconciled-legend"
+      ]
+    },
+    "Q": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        132,
+        143
+      ],
+      "signal": "Une marque inconnue voisine du trajet peut modifier l’interprétation des paires.",
+      "model": "Une intervention serait informative si elle révèle quelles associations sont variables.",
+      "aim": "Rejoindre un essai qui sépare passage ordinaire et changement de configuration.",
+      "rival": "Toutes les associations sont stables et le marqueur ne concerne que la décoration.",
+      "test": "Surveiller les paires pendant l’approche et délimiter le premier événement qui les change.",
+      "principle": "Suspendre le plan complet au premier événement qui pourrait en invalider les prémisses.",
+      "transfer": "Un levier inconnu pourrait inverser les relations entre voies.",
+      "exception": "L’effet peut dépendre d’un compteur distant plutôt que du levier.",
+      "reading": "La fiche recommande une expérience de commutation qui révèle toutes les relations affectées.",
+      "focus": [
+        "pose-after-entry",
+        "actual-pair",
+        "distinct-visits",
+        "version-change",
+        "official-arrival",
+        "current-associations",
+        "lit-glyphs",
+        "available-receiver",
+        "active-marker",
+        "reconciled-legend"
+      ]
+    },
+    "X": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        118,
+        126
+      ],
+      "signal": "Le prochain transfert est prévu jusqu’à un marquage susceptible de réécrire le réseau.",
+      "model": "L’ancienne relation détermine l’arrêt avant que la nouvelle ne régisse les visites futures.",
+      "aim": "Tester l’ordre des effets et distinguer réécriture de l’accès et perte des acquis.",
+      "rival": "La nouvelle table détermine déjà le transport entrant ou la légende est remise à zéro.",
+      "test": "Comparer la paire effectivement traversée, l’arrêt, le témoin de version et le registre.",
+      "principle": "Associer chaque prévision à la configuration valide au moment du déclenchement.",
+      "transfer": "Un aiguillage se commute au passage du premier wagon.",
+      "exception": "La nouvelle configuration peut être appliquée avant la sortie.",
+      "reading": "Le texte suggère de lire la paire avant transfert puis de mettre à jour les relations.",
+      "focus": [
+        "pose-after-entry",
+        "actual-pair",
+        "distinct-visits",
+        "version-change",
+        "official-arrival",
+        "current-associations",
+        "lit-glyphs",
+        "available-receiver",
+        "active-marker",
+        "reconciled-legend"
+      ]
+    },
+    "R": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        80,
+        87
+      ],
+      "signal": "L’action précédente a changé les relations tout en conservant certaines positions.",
+      "model": "Une même extrémité peut maintenant conduire à un nouveau partenaire et garder son crédit.",
+      "aim": "Vérifier la première liaison sous la nouvelle configuration.",
+      "rival": "Le changement d’apparence n’affecte pas le transfert ou il restitue toutes les validations.",
+      "test": "Tester le nouveau couple et le nouveau nombre de lieux distincts sans compter deux fois l’entrée.",
+      "principle": "Séparer l’identité d’un lieu de sa fonction conditionnelle et archiver l’ancien contexte.",
+      "transfer": "Un connecteur reconfigurable sert plusieurs destinataires.",
+      "exception": "Deux repères proches peuvent être indiscernables après occultation.",
+      "reading": "Le motif partagé décrit le partenariat courant. L’identité de l’extrémité demeure spatiale.",
+      "focus": [
+        "pose-after-entry",
+        "actual-pair",
+        "distinct-visits",
+        "version-change",
+        "official-arrival",
+        "current-associations",
+        "lit-glyphs",
+        "available-receiver",
+        "active-marker",
+        "reconciled-legend"
+      ]
+    }
+  }
+}

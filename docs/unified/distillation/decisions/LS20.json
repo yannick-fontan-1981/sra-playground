@@ -1,0 +1,551 @@
+{
+  "version": 1,
+  "code": "LS20",
+  "path": "08003e899af2b5d467e7a0eaeca8a43262cf6acd2eba98cc445944c3a38409be",
+  "world": "Les propriétés du motif distant, les points d’entrée, les impulsions et les rencontres mobiles forment un état conjoint. La position actuelle d’un outil ne suffit pas à prédire le prochain contact.",
+  "principle": "Établir la différence à corriger, puis trouver une opération et sa condition de disponibilité. Simuler les autres changements pendant le trajet et le départ. Revenir vers une obligation masquée en conservant ses lectures successives.",
+  "limits": "La scène visible ne prouve pas la cause d’un changement caché. L’absence de relecture conserve une attente ouverte. Les alternatives partent du même état et ne garantissent pas la viabilité de toute leur suite.",
+  "next": "Séparer opération et successeur exact. Inverser le sens d’approche d’une patrouille au même lieu, puis vérifier si le premier crédit reste acquis après modification du motif.",
+  "levels": [
+    {
+      "goal": "Distinguer une famille de formes d’un accord d’orientation et provoquer un changement par entrée.",
+      "program": ". . . . . T X L L L L L G"
+    },
+    {
+      "goal": "Prévoir trois réentrées et deux renouvellements, y compris l’accès final.",
+      "program": ". . . . . . . . . . . A A A A A T X A B . . T X T X A A A A A A A A A A A A A B L L L L G"
+    },
+    {
+      "goal": "Dissocier transport imposé, coût et acceptation après les réglages de couleur et de pose.",
+      "program": ". . . . . . . I A A A B . . . . . . P X A A A B . . . . . . . . . . . T X T X I G"
+    },
+    {
+      "goal": "Trouver un changement de silhouette hors de la famille des rotations et tracer les arrêts imposés.",
+      "program": ". . . . . . I . . . . I P X P X P X I . I I . . . I I S X I A A A A A A B L L L L L G"
+    },
+    {
+      "goal": "Intercepter le réglage mobile, puis préserver la configuration jusqu’au récepteur.",
+      "program": ". . . . I I P X I . . . . . . S X B . S X . I . . . M M A B . . . . . . . . . . I B . I P X P X I L L L I L I G"
+    },
+    {
+      "goal": "Aller chercher des contacts mobiles successifs et réutiliser l’instrument commun après la première lecture.",
+      "program": ". M M . . M M M . M M M A B . . . . . . . M . . . . . . . I L L J V . . I . . . . . . . Q Q . . . . . Q Q A A B . . Q Q Q . . . . . . . . . Q Q Q L L L L L L L L L L I L L L V L G"
+    },
+    {
+      "goal": "Explorer au service des réglages manquants puis confronter la cible retrouvée à ses anciennes lectures.",
+      "program": "F F F F F F F F P F P K P F S K S K B K S K S K S F F F F F F F F F B F I F I F F F F F F F I F B R R R R I . . . R R R R R B R R R M M R R R R R R . I L L L G"
+    }
+  ],
+  "rules": {
+    ".": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        126,
+        144
+      ],
+      "signal": "Séparer le mobile, sa position et un échantillon distant dont la taille diffère de celle du destinataire.",
+      "model": "Le corps amène une propriété portée ailleurs. Le dessin distant conserve l’état à présenter.",
+      "aim": "Avancer vers un moyen de réduire l’écart encore mesuré.",
+      "rival": "Il suffit de rejoindre le dessin local en déplaçant le corps.",
+      "test": "Prédire position et absence de changement du motif hors d’un contact.",
+      "principle": "Identifier séparément le lieu de commande, le support de l’attribut et le vérificateur.",
+      "transfer": "Un cadran commande la valeur acceptée par un autre appareil.",
+      "exception": "Un dessin immobile peut indiquer la valeur recherchée et non la valeur active.",
+      "reading": "Les échelles diffèrent. Un repère interne et l’orientation restent nécessaires après normalisation.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "A": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        201,
+        216
+      ],
+      "signal": "Le coût de la prochaine boucle ou de l’accès au but pèse sur la jauge.",
+      "model": "L’autonomie se mesure en transitions acceptées, avec un coût éventuellement encore incertain.",
+      "aim": "Préserver une marge jusqu’à une ressource ou une validation.",
+      "rival": "Chaque pixel de jauge est exactement un geste.",
+      "test": "Comparer le mouvement, le débit et le mouvement concurrent qui laisse le mobile en place.",
+      "principle": "Calibrer les unités avant d’optimiser les trajets.",
+      "transfer": "Une batterie alimente un déplacement composé.",
+      "exception": "La durée réelle et le nombre d’actions peuvent avoir des coûts différents.",
+      "reading": "Une borne de coût doit suivre la dernière mesure au lieu de figer la première estimation.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "B": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        585,
+        594
+      ],
+      "signal": "La jauge baisse et une source apparente se trouve à portée.",
+      "model": "Une source visitée change la portée disponible et peut disparaître du stock futur.",
+      "aim": "Financer la prochaine portion sans consommer une réserve supposée inépuisable.",
+      "rival": "La marque est une simple balise ou augmente le score au lieu du budget.",
+      "test": "Comparer débit attendu, nouvelle quantité et possibilité de reprendre le trajet après contact.",
+      "principle": "Planifier les échéances jusqu’à chaque renouvellement et refaire le bilan jusqu’au but.",
+      "transfer": "Une borne consommée est inutilisable pour le retour.",
+      "exception": "Une recharge peut réapparaître ou arriver trop tard après épuisement.",
+      "reading": "La largeur affichée et le coût d’un geste doivent être calibrés. La dernière unité pose une question d’ordre.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "G": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        126,
+        144
+      ],
+      "signal": "Un destinataire restant et l’échantillon semblent accordés.",
+      "model": "Le récepteur exige simultanément les bons attributs et l’arrivée de l’acteur.",
+      "aim": "Tester une condition terminale précise et attribuer le crédit au geste précédent.",
+      "rival": "L’égalité visuelle suffit à distance ou un autre destinataire attend encore.",
+      "test": "Comparer le crédit et l’apparition du niveau suivant. Conserver ouvertes les propriétés de la scène disparue.",
+      "principle": "Isoler la transition victorieuse de l’observation suivante avant d’en déduire une cause.",
+      "transfer": "Un portique doit lire une clef déjà réglée.",
+      "exception": "Un contrôle global peut se déclencher à distance.",
+      "reading": "L’arrivée et la satisfaction des attributs sont deux conditions distinctes. Une réussite seule ne prouve pas leur nécessité.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "L": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        126,
+        144
+      ],
+      "signal": "La propriété réglée doit traverser un chemin où d’autres contacts sont possibles.",
+      "model": "Le maintien du réglage et l’accès physique au destinataire constituent deux contraintes.",
+      "aim": "Terminer la livraison avec les bons attributs et une réserve suffisante.",
+      "rival": "Une correction réussie suffit sans simulation du trajet restant.",
+      "test": "Prédire à chaque pas ce qui doit rester invariant, la position et le débit.",
+      "principle": "Raisonner depuis la condition d’entrée jusqu’à la dernière transformation nécessaire.",
+      "transfer": "Livrer un état fragile après avoir quitté son fabricant.",
+      "exception": "Une station mobile peut rejoindre la route qui semblait neutre.",
+      "reading": "Le réglage reste une précondition jusqu’à la lecture par le destinataire.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "S": {
+      "unit": [
+        5
+      ],
+      "lines": [
+        149,
+        165
+      ],
+      "signal": "Une signature de station et un écart de silhouette subsistent malgré les rotations envisagées.",
+      "model": "Une opération peut changer de famille de contour tout en conservant la couleur.",
+      "aim": "Tester la transformation de forme et mesurer la nouvelle orientation nécessaire.",
+      "rival": "Seules la couleur et l’orientation varient.",
+      "test": "Comparer à toutes les rotations du masque précédent, puis éprouver le pigment séparément.",
+      "principle": "Inventer une dimension de transformation quand les opérations connues laissent un écart irréductible.",
+      "transfer": "Un outillage change le profil d’une pièce sans la repeindre.",
+      "exception": "Un repère masqué fait prendre une rotation pour un changement de famille.",
+      "reading": "L’oracle invite à séparer changement de forme et rotation. La valeur exacte du successeur reste à apprendre.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "P": {
+      "unit": [
+        5
+      ],
+      "lines": [
+        149,
+        165
+      ],
+      "signal": "La station pressentie peut agir sur la teinte affichée sans déplacement du destinataire.",
+      "model": "Le pigment est un axe de variation distinct de la forme et de la pose.",
+      "aim": "Mesurer le successeur de couleur et l’intégrité du masque.",
+      "rival": "Un contact transforme l’ensemble du symbole ou agit sur son orientation seule.",
+      "test": "Vérifier la silhouette pixel par pixel après normalisation et comparer la teinte avant et après.",
+      "principle": "Apprendre chaque cycle sur les dimensions effectivement modifiées.",
+      "transfer": "Un sélecteur fait défiler les propriétés d’un outil.",
+      "exception": "Une transition change simultanément matériau et géométrie.",
+      "reading": "Les signatures des stations suggèrent une opération. Elles ne fixent pas à elles seules le successeur de teinte.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "T": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        126,
+        144
+      ],
+      "signal": "Le masque et son modèle sont comparables à une rotation près ou un instrument de rotation est à éprouver.",
+      "model": "Le quart de tour est une opération sur l’orientation. Son sens et son ordre se vérifient séparément.",
+      "aim": "Prévoir le prochain motif orienté et s’arrêter dès la bonne pose.",
+      "rival": "L’invariance utilisée pour reconnaître la famille supprime aussi la contrainte d’orientation.",
+      "test": "Comparer le masque entier avec l’image transportée, sans modifier sa couleur attendue.",
+      "principle": "Restituer les différences ôtées lors de la reconnaissance pour tester la satisfaction exacte.",
+      "transfer": "Un connecteur présente le même profil après rotation mais un seul branchement fonctionne.",
+      "exception": "Une symétrie rend certaines rotations indiscernables.",
+      "reading": "L’orientation absolue fait partie de la comparaison. La reconnaissance par rotation ne certifie pas une égalité.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "X": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        149,
+        165
+      ],
+      "signal": "L’acteur recouvre une station qui vient d’être activée.",
+      "model": "La station peut survivre à son usage et redevenir disponible après sortie.",
+      "aim": "Trouver un dégagement qui permette de réarmer sans modifier le symbole une fois de trop.",
+      "rival": "Le simple maintien du contact déclenche une transformation à chaque tour.",
+      "test": "Vérifier le motif redécouvert, l’attribut conservé et l’accès à une réentrée.",
+      "principle": "Inclure la sortie et son éventuel effet secondaire dans le coût d’une répétition.",
+      "transfer": "Un bouton déclenché sur front montant.",
+      "exception": "Un mécanisme périodique agit même sans nouvel appui.",
+      "reading": "La fiche sépare contact, départ et nouvelle entrée. Une position commune à deux instants ne suffit pas.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "I": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        171,
+        189
+      ],
+      "signal": "La cellule d’entrée jouxte un motif orienté et une arrivée peut se produire plus loin.",
+      "model": "La trajectoire comporte une portion imposée avant de rendre la main.",
+      "aim": "Projeter l’arrêt au lieu de lancer la commande suivante depuis le premier contact.",
+      "rival": "Une commande avance toujours d’une seule unité ou l’animation consomme plusieurs commandes.",
+      "test": "Comparer site de contact prévu, arrêt stabilisé, coût et éventuel crédit.",
+      "principle": "Inclure l’impulsion dans la même transition jusqu’à la reprise du contrôle.",
+      "transfer": "Un tapis roulant continue le déplacement jusqu’à un obstacle.",
+      "exception": "La décision peut être rendue pendant le glissement.",
+      "reading": "La fiche dissocie l’entrée, les images animées et la position finale.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "M": {
+      "unit": [
+        6
+      ],
+      "lines": [
+        229,
+        245
+      ],
+      "signal": "Un opérateur modifie sa position indépendamment du porteur.",
+      "model": "Le contact dépend du croisement futur des trajectoires et de leur phase.",
+      "aim": "Régler le moment de l’intervention, puis prévoir le dégagement.",
+      "rival": "Atteindre la dernière position connue suffit ou le mouvement n’est qu’une animation.",
+      "test": "Comparer les positions prévues des opérateurs et l’effet distant sur l’attribut visé.",
+      "principle": "Planifier dans le produit des positions et des phases, sortie comprise.",
+      "transfer": "Un convoyeur croise un appareil mobile une fois par période.",
+      "exception": "Deux trajets identiques en sens contraires peuvent donner des rendez-vous différents.",
+      "reading": "Le sens de poursuite aide à désambiguïser deux observations de la station au même endroit.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "J": {
+      "unit": [
+        7
+      ],
+      "lines": [
+        442,
+        448
+      ],
+      "signal": "Deux demandes peuvent être traitées avec un seul affichage modifiable.",
+      "model": "Une acceptation locale peut précéder le succès global.",
+      "aim": "Vérifier qu’un premier dépôt valide un destinataire sans terminer.",
+      "rival": "Toute arrivée accordée termine ou les deux doivent être simultanées.",
+      "test": "Tester le crédit global, puis le sol sous la première demande après le départ.",
+      "principle": "Ne réaffecter un moyen partagé qu’en suivant l’acquis qu’il pourrait défaire.",
+      "transfer": "Un guichet accepte plusieurs livraisons successives.",
+      "exception": "Les deux contacts doivent rester fermés ensemble.",
+      "reading": "Les destinataires utilisent le même instrument. Il faut vérifier que la première condition peut survivre au retrait.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "V": {
+      "unit": [
+        7
+      ],
+      "lines": [
+        442,
+        448
+      ],
+      "signal": "La première demande est supposée réglée et le corps va la quitter ou la traverser de nouveau.",
+      "model": "Le site accepté devient un emplacement ordinaire pendant la poursuite de l’autre tâche.",
+      "aim": "Éprouver la permanence après désengagement.",
+      "rival": "L’ancienne exigence réapparaît dès le départ.",
+      "test": "Rechercher une marque de demande au site antérieur, en distinguant sol visible et absence de lecture.",
+      "principle": "Vérifier l’acquis une première fois avant de réutiliser l’opérateur.",
+      "transfer": "Un support libre conserve un état mémorisé.",
+      "exception": "Une occultation peut masquer la réapparition.",
+      "reading": "La persistance doit être vérifiée après déplacement puis après modification effective de l’affichage.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "Q": {
+      "unit": [
+        7
+      ],
+      "lines": [
+        442,
+        448
+      ],
+      "signal": "Après la première validation, le même instrument doit changer de valeur.",
+      "model": "La marque d’acceptation est locale et peut survivre à une modification distante.",
+      "aim": "Réutiliser l’instrument tout en surveillant le site acquis.",
+      "rival": "Changer l’affichage remet le premier site en attente.",
+      "test": "Mesurer ensemble le nouvel attribut et la disparition persistante de l’exigence précédente.",
+      "principle": "Tester la conservation dans les conditions exactes du futur partage.",
+      "transfer": "Deux commandes sont validées tour à tour par un outil unique.",
+      "exception": "Des contacts en parallèle exigent le maintien simultané de tous les attributs.",
+      "reading": "La première disparition ne suffit pas. Il faut la contrôler au moment d’un réglage incompatible avec la première demande.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "K": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        149,
+        165
+      ],
+      "signal": "Une partie du réglage est utile alors que le reste du trajet peut encore la modifier.",
+      "model": "Un accès sans effet parasite préserve l’avantage déjà acquis.",
+      "aim": "Se replacer pour le prochain réglage et éviter une station qui annulerait le précédent.",
+      "rival": "Chaque chemin vers la station conserve le même résultat intermédiaire.",
+      "test": "Vérifier le motif, le coût et ce que le départ dévoile.",
+      "principle": "Comparer le chemin de préparation et celui de dégagement comme une opération complète.",
+      "transfer": "Rebrancher un outil sans toucher à un réglage voisin.",
+      "exception": "Les commandes sont mécaniquement couplées.",
+      "reading": "La répétition exige parfois un détour par un voisin neutre pour ne pas défaire une autre correction.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "F": {
+      "unit": [
+        8
+      ],
+      "lines": [
+        483,
+        488
+      ],
+      "signal": "Une opération requise, ou son destinataire, manque à la liste des objets visibles.",
+      "model": "La position peut gouverner la visibilité. Une cible absente de la vue peut rester en attente.",
+      "aim": "Chercher une information pertinente tout en conservant la possibilité de revenir.",
+      "rival": "Un élément non visible a été supprimé ou le niveau est dépourvu de ce moyen.",
+      "test": "Prévoir le déplacement, l’attribut conservé et la réapparition éventuelle de la demande mémorisée.",
+      "principle": "Orienter l’exploration par l’opération manquante, en conservant les chemins de retour connus.",
+      "transfer": "Un atelier se trouve dans une zone encore hors champ.",
+      "exception": "Un terrain change en dehors du champ de vision.",
+      "reading": "La fiche relie visibilité et position. Une zone non lue ne doit pas être confondue avec un sol vide.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    },
+    "R": {
+      "unit": [
+        8
+      ],
+      "lines": [
+        510,
+        516
+      ],
+      "signal": "La demande a été lue puis a quitté le champ utile.",
+      "model": "Une lecture ancienne demeure une hypothèse sur la valeur requise. Son origine et ses corrections doivent être conservées.",
+      "aim": "Revenir vers le site en contrôlant l’accord dès que la vue le permet.",
+      "rival": "La première lecture reste exacte quels que soient le masquage et les changements locaux.",
+      "test": "Comparer l’apparition à la version mémorisée. Une lecture absente suspend le verdict.",
+      "principle": "Garder séparément la dernière lecture et la représentation courante, puis réviser sur observation.",
+      "transfer": "Une consigne locale est retrouvée après un détour.",
+      "exception": "Une lecture partielle du motif ne vaut pas réapparition complète.",
+      "reading": "La mémoire guide la recherche sans garantir l’identité d’un contour incomplet.",
+      "focus": [
+        "arrival",
+        "reserve",
+        "remote-persistence",
+        "device-effect",
+        "uncovered-device",
+        "uncovered-instrument",
+        "joint-acceptance",
+        "cleared-demand",
+        "reappearing-demand",
+        "patrol"
+      ]
+    }
+  }
+}
