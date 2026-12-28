@@ -58,10 +58,15 @@ export class PossibleEnds{
       receipt={credit,realized,refuted:!credit&&realized===true};
     }
     if(!facts||credit){this.interrupt();return receipt}
+    const now={values,ref};
+    this.record([now,...this.past],ref);
+    this.past.unshift(now);this.past.length=Math.min(this.lag,this.past.length);
+    return receipt;
+  }
+  record(history,ref){
     const bit=1n<<BigInt(this.cases.length);
     this.cases.push(ref);
-    const now={values,ref};
-    for(const [ago,t] of [now,...this.past].entries()){
+    for(const [ago,t] of history.entries()){
       for(const [i,v] of t.values.entries()){
         if(!valid(v))continue;
         const k=token(i,ago);
@@ -69,21 +74,19 @@ export class PossibleEnds{
         this.masks.get(k)[+v]|=bit;
       }
     }
-    this.past.unshift(now);this.past.length=Math.min(this.lag,this.past.length);
-    return receipt;
   }
   // Any observed non-credit with all literals true falsifies sufficiency.
   // Every one-literal relaxation must have failed at least once. Demand an
   // actual contrary value for the omitted literal, never a missing sensor.
-  frontier(){
+  frontier(context=this.past){
     const applicable=[];
     const n=this.names.length;
     for(const r of this.rules){
-      if(r.lag>this.past.length)continue;
+      if(r.lag>context.length)continue;
       for(let a=0;a<n;a++)for(let b=0;b<n;b++){
         if(a===b)continue;
         const terms=r.letters.map(({letter,ago,holds})=>({i:letter?b:a,ago,holds}));
-        if(terms.some(({i,ago,holds})=>ago&&this.past[ago-1].values[i]!==holds))continue;
+        if(terms.some(({i,ago,holds})=>ago&&context[ago-1].values[i]!==holds))continue;
         const masks=terms.map(({i,ago,holds})=>pastEntry(this.masks,token(i,ago),holds));
         if(masks.some(t=>!t)||masks.reduce((u,v)=>u&v))continue;
         const witnesses=[];
@@ -99,7 +102,7 @@ export class PossibleEnds{
     }
     return applicable;
   }
-  question(frontier,probabilities){
+  question(frontier,probabilities,context=this.past){
     let best;
     for(const {terms,witnesses,condition,variables} of frontier){
       let risk=0;
@@ -115,7 +118,7 @@ export class PossibleEnds{
       const value=(1-risk)/terms.length;
       if(best&&best.value>=value)continue;
       best={condition,variables,requirements:terms.map(({i,ago,holds})=>({feature:this.names[i],ago,holds})),
-        witnesses,history:this.past.map(t=>t.ref),risk,value};
+        witnesses,history:context.map(t=>t.ref),risk,value};
     }
     return best;
   }
