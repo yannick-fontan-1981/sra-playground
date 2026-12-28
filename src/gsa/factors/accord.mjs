@@ -750,7 +750,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
       // A useful transformation may operate on the old shape before
       // changing its family. Check measured laws independently of
       // immediate compatibility with the last target.
-      const next=advance(state,d,(marker,x)=>options.registrationTests?
+      const next=advance(state,d,(marker,x)=>options.indirectOrderTests?
         deriveNext(memory,marker,x,v.target,options,true):jointEffect(memory,marker,x,[v.target],options));
       if(!next?.state.x||next.unseen||key(next.p)!==key(t.p)||identity(next.state.x)!==t.property||
           next.state.amount!==t.amount)return;
