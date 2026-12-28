@@ -226,9 +226,12 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   const sorted=eligibleForChoice(plans,options.withholdProposal).sort((a,b)=>b.utility-a.utility);
   if(!experiment)e.registerExperiments?.(sorted);
   if(!sorted.length)return;
-  if((e.possibleEnds||e.deferred||e.opportunities)&&forecaster&&!experiment&&left>0){
+  if((e.possibleEnds||e.deferred||e.opportunities||e.futureChoice)&&forecaster&&!experiment&&left>0){
     const id=p=>opKey(p.command),tried=p=>!!use(e,p.command);
-    const projection=p=>Object.fromEntries(forecaster.slate(p.forecast.b,p.command).map(t=>[t.name,t.probability]));
+    const projection=(p,context)=>Object.fromEntries(forecaster.slate(context??p.forecast.b,p.command)
+      .map(t=>[t.name,t.probability]));
+    const trial=e.futureChoice?.compare(sorted,left,p=>useIdentity(p,opKey),tried,projection);
+    if(trial)return {...trial.choice,futureChoice:trial.proof,bodies,options:sorted.length,margin:trial.proof.net};
     const opening=e.opportunities?.compare(sorted,left,p=>useIdentity(p,opKey),tried,projection);
     if(opening)return {...opening.choice,opportunity:opening.proof,bodies,options:sorted.length,margin:opening.proof.net};
     const future=left>1&&e.deferred?.compare(sorted,left,id,tried,projection);

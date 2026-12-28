@@ -33,11 +33,20 @@ export function binding(h,s,c){
   const operands=subject?mask(subject):outward||f;
   const place=subject?key(c.p):sources.map(t=>key(t.p)).sort().join('/');
   const pre=v?.f??'start',earlier=u?.f??'start';
-  const shared=['*',f,String(c.d),f===pre?'continue':'different',pre+'>'+f,
-    f+'/'+operands,String(c.d)+'/'+operands,
+  return contextual({f,d:c.d,operands,place,pre,earlier,last,older:u?.facts??{}});
+}
+function contextual({f,d,operands,place,pre,earlier,last,older}){
+  const shared=['*',f,String(d),f===pre?'continue':'different',pre+'>'+f,
+    f+'/'+operands,String(d)+'/'+operands,
     f+sym(last.shifted),f+sym(last.pointEffect),f+sym(last.region),f+sym(last.group),
     f+sym(last.recolor),f+sym(last.replacement),f+sym(last.periphery)];
-  return {shared,f,d:c.d,operands,place,pre,earlier,last,older:u?.facts??{}};
+  return {shared,f,d,operands,place,pre,earlier,last,older};
+}
+// Project one changed aspect of history. The offered roles are
+// conditional assumptions. Never reuse a judgment made on a real
+// image as if it had been issued for this hypothetical continuation.
+export function nextContext(present,pre,last){
+  return contextual({...present,pre,last,older:present.last,earlier:present.pre});
 }
 function values(b,name){
   const a=sym(b.last[name]),z=sym(b.older[name]);
@@ -49,10 +58,10 @@ function bank(h,name){
   return h.records.get(name);
 }
 export function votes(h,b,name){
-  const records=bank(h,name);
+  const records=h.records.get(name);
   return values(b,name).map((key,i)=>{
     if(terms[i]==='persistence')return b.last[name]==null?0:b.last[name]?1:-1;
-    const pair=records[i].get(key);
+    const pair=records?.[i].get(key);
     return pair?(pair.yes-pair.no)/(pair.yes+pair.no+2):0;
   });
 }

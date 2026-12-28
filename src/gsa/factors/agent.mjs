@@ -3,6 +3,7 @@
 import {reference,inFrame,release} from './reference-frame.mjs';
 import {readings as measurableEffects} from './conditions.mjs';
 import {PossibleEnds} from './possible-ends.mjs';
+import {FutureChoice,decisionCounts} from './future-choice.mjs';
 import {Opportunities,identity as useIdentity,opportunityCounts} from './possible-uses.mjs';
 import {DeferredUses} from './deferred-uses.mjs';
 import {ClassEvidence,validateBank} from './target-classes.mjs';
@@ -280,6 +281,7 @@ export function configuration(policy){
     functionInquiry:checkpoint.functionInquiry&&!cut.includes('functionquestion'),
     turnInquiry:checkpoint.turnInquiry&&!cut.includes('turnquestion'),
     possibleEnds:checkpoint.possibleEnds&&!cut.includes('goalgrammar'),
+    futureChoice:checkpoint.futureChoice&&!cut.includes('projectiontrial'),
     possibleUses:checkpoint.possibleUses&&!cut.includes('futureuses'),
     deferredUses:checkpoint.deferredUses&&!cut.includes('delayedends'),
     allowPose:!cut.includes('motionpose'),allowChallenge:!cut.includes('inquiryguard'),
@@ -422,6 +424,10 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.futureChoice){
+      this.stats.interaction??=decisionCounts();
+      this.world.futureChoice=new FutureChoice(this.stats.interaction);
+    }
     if(this.options.possibleUses){
       this.stats.opportunities??=opportunityCounts();
       this.world.opportunities=new Opportunities(measurableEffects,this.stats.opportunities);
@@ -711,7 +717,7 @@ export class Reasoner{
     const anticipatedChange=c.p&&e.responseHistory?.forecast(s.raw??s,e.previous,c.p);
     const classForecast=c.p&&e.classes?.forecast(s.raw??s,e.previous,c.p);
     const peerForecast=c.p&&e.peers?.predict(c);
-    const question={...plan.opportunity&&{opportunity:plan.opportunity},...plan.deferredUse&&{deferredUse:plan.deferredUse},...plan.possibleEnd&&{possibleEnd:plan.possibleEnd},...plan.branchChoice&&{branchChoice:plan.branchChoice},...plan.selection&&{selection:plan.selection},...peerForecast&&{peerForecast},...plan.peerChoice&&{peerChoice:plan.peerChoice},...classForecast&&{classForecast},...plan.classLesson&&{classLesson:plan.classLesson},...anticipatedChange&&{anticipatedChange},...plan.responseLesson&&{responseLesson:plan.responseLesson},...witnesses&&{externalForecasts:witnesses.map(t=>t.proof)},...continuation&&{continuation},...plan.inference&&{inference:plan.inference},...plan.access&&{access:plan.access},...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={...plan.futureChoice&&{futureChoice:plan.futureChoice},...plan.opportunity&&{opportunity:plan.opportunity},...plan.deferredUse&&{deferredUse:plan.deferredUse},...plan.possibleEnd&&{possibleEnd:plan.possibleEnd},...plan.branchChoice&&{branchChoice:plan.branchChoice},...plan.selection&&{selection:plan.selection},...peerForecast&&{peerForecast},...plan.peerChoice&&{peerChoice:plan.peerChoice},...classForecast&&{classForecast},...plan.classLesson&&{classLesson:plan.classLesson},...anticipatedChange&&{anticipatedChange},...plan.responseLesson&&{responseLesson:plan.responseLesson},...witnesses&&{externalForecasts:witnesses.map(t=>t.proof)},...continuation&&{continuation},...plan.inference&&{inference:plan.inference},...plan.access&&{access:plan.access},...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -750,6 +756,7 @@ export class Reasoner{
       if(p.proof?.relation==='access'&&!restored)this.access?.unreliable.add(p.host);
       this.courses?.revoke(restored&&p.reuseWords,restored&&p.restoreSight);
       this.inferences?.restore(restored,p.host);
+      this.world.futureChoice?.interrupt();
       this.world.opportunities?.interrupt();
       this.world.possibleEnds?.interrupt();
       this.deferred?.interrupt();
@@ -799,9 +806,10 @@ export class Reasoner{
     e.permutations?.observe(p.c,p.s.raw??p.s,n?.raw??n,p.plan,p.ref);
     const event=transition(p.s,p.c,n,p.ref);
     let criterion;
-    let deferred,opportunity;
-    if(e.possibleEnds||e.deferred||e.opportunities){
+    let deferred,opportunity,futureChoice;
+    if(e.possibleEnds||e.deferred||e.opportunities||e.futureChoice){
       const facts=event&&Object.fromEntries(p.forecasts.map(t=>[t.name,event.public.facts[t.name]]));
+      futureChoice=e.futureChoice?.observe(useIdentity(p.plan,opKey),facts,credit,ref,p.plan.futureChoice);
       opportunity=e.opportunities?.observe(useIdentity(p.plan,opKey),facts,credit,ref,p.plan.opportunity);
       deferred=e.deferred?.observe(family(p.c.d),facts,credit,ref,p.plan.deferredUse);
       criterion=e.possibleEnds?.observe(facts,ref,p.plan.possibleEnd,credit);
@@ -881,7 +889,7 @@ export class Reasoner{
     const assignment=observeOptions(e,p,n,credit,ref);
     const scopeReadings=observeField(e,p.field?.requests,n,remaining);
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
-    this.last={...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }
