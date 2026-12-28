@@ -9,7 +9,8 @@ const views=['native','transpose','combined'];
 export const series={
   U211e:['factoredwindows','revisionhistory',['LS19','LS20','PORT','CAVA']],
   U211g:['factoredcores','localcores',['DIM6']],
-  U211i:['factoredhandover','transferstance',['SS07','SS10','SS11','SS18']]
+  U211i:['factoredhandover','transferstance',['SS07','SS10','SS11','SS18']],
+  U211p:['factoredintervals','intervalproof',['AS66','GRAV']]
 };
 function pack(dir,policies,cohort){
   const trials=[];
@@ -34,6 +35,13 @@ export function readings(a){
   const p=a.map(t=>t.modeling?.question),r=a.map(t=>t.modelReceipt);
   const shifts=p.flatMap(t=>t?.inference?.handover??[]);
   const tests=shifts.flatMap(t=>t.trials);
+  const gaps=p.flatMap((t,i)=>{
+    const issue=t?.inference?.protection;
+    if(!issue)return [];
+    return issue.tested.map(q=>({i,kind:q.kind,before:q.proof.before.peak,possible:q.proof.upper,
+      lower:q.proof.lower,proven:q.proof.proven,changed:issue.replaced,
+      verified:r[i]?.inference?.ok,expanded:q.proof.expanded}));
+  });
   const features=r.flatMap(t=>t?.inference?.imagesTest??[]);
   const effects=r.flatMap((t,i)=>p[i]?.calculation?.facets?.locator?[t.accord?.facets?.effect]:[]);
   const targets=p.flatMap(t=>t?.calculation?.facets?.requirement??[]);
@@ -41,6 +49,7 @@ export function readings(a){
   const conditions=r.flatMap(t=>t?.accord?.facets?.conditions??[]);
   const views=r.map(t=>t?.inference?.profile).filter(Boolean);
   return {
+    ...gaps.length&&{gaps},
     ...tests.length&&{transfers:tests.length,need:tests.filter(t=>t.needed).length,
       saved:sum(shifts,t=>t.shorter),interrupted:tests.filter(t=>t.free.status==='limit').length},
     ...features.length&&{maps:features.length,separated:features.filter(t=>t.separated).length},

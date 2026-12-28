@@ -103,6 +103,17 @@ export function revisions(){
   record('SS07',1,'principle',['handovers','relational-motion','image-tests'],
     'Le calcul teste dépôt, dégagement et position de réception. Il vérifie la postcondition avant substitution et produit des économies dans plusieurs univers. Deux variantes sont réfutées sur les autres parcours.',
     {source:'U211i-transfers',trials:trials2});
+  const gaps=proof('U211p-paired');
+  assert.equal(gaps.tests,gaps.finishes);
+  const cases=gaps.results.filter(t=>t.code==='GRAV');
+  assert.equal(cases.length,3);
+  assert(cases.every(t=>!t.same&&!t.prior.gaps&&t.steps[0]===t.steps[1]&&
+    t.active.gaps.every(s=>s.verified&&s.proven)&&
+    t.active.gaps.some(s=>s.kind==='enabled'&&s.changed&&s.possible<s.before)));
+  assert(gaps.results.filter(t=>t.code==='AS66').every(t=>t.active.gaps.some(v=>v.proven&&!v.changed)));
+  record('GRAV',4,'principle',['interruption','field-study','search'],
+    'Le pilote borne la plus longue suspension continue du mode et des placements. Il change effectivement de trajectoire à coût égal. La minimalité est relative au modèle et au budget du suffixe.',
+    {source:'U211p-paired',cases:cases.map(t=>({view:t.view,proof:t.active.gaps}))});
   return updates;
 }
 

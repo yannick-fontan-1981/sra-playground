@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "code": "GRAV",
+  "path": "130252f4152d94973ff6eda6c9ec6495bee3487403b34ae429c9aba1107f7cfe",
+  "instrument": "flow",
+  "world": "Les objets sont soumis à une même force mais leurs libertés sont conditionnelles. Un contact compatible peut fixer directement un objet. La suspension de la fixation peut réactiver une force restée en mémoire.",
+  "principle": "Prévoir ensemble les chaînes d’appui, la durée de libération et la restauration des obligations. Comparer la perte d’une position à la perte du mécanisme qui la maintient.",
+  "limits": "Une immobilité seule ne distingue pas un obstacle, une fixation, une saturation et une absence de force. Les durées minimales concernent un préfixe, un modèle et un budget.",
+  "next": "Tester la même analyse sur un processus sans espace, des attaches indépendantes et une règle d’acquisition de contact différée.",
+  "levels": [
+    {
+      "goal": "Départager une impulsion locale et un entraînement collectif.",
+      "program": "drive finish"
+    },
+    {
+      "goal": "Construire quatre appuis sans défaire les précédents.",
+      "program": "drive hold chain finish"
+    },
+    {
+      "goal": "Conserver les identités et préparer un détour sans nouvelle fixation.",
+      "program": "duplicates hold chain bypass prop finish"
+    },
+    {
+      "goal": "Changer de couloir en utilisant les faces d’un obstacle large.",
+      "program": "drive chain pillar pillar chain hold bypass finish"
+    },
+    {
+      "goal": "Libérer une voie sous la force préparée puis restaurer les attaches.",
+      "program": "prepare toggle latch bypass restore bypass hold chain finish"
+    },
+    {
+      "goal": "Comparer les durées de suspension avant de choisir la séquence de redistribution.",
+      "program": "anchor anchor prepare window free free latch restore chain finish"
+    }
+  ],
+  "rules": {
+    "drive": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        148,
+        156
+      ],
+      "signal": "Les objets internes portent des signes apparentés à ceux des bords.",
+      "model": "La direction peut agir sur plusieurs corps jusqu’à leur immobilisation.",
+      "aim": "Observer simultanément les corps mobiles et les premiers arrêts.",
+      "rival": "La flèche ne sélectionne qu’une pièce ou ne produit qu’un pas.",
+      "test": "Mesurer les positions et les appuis après toute la réponse.",
+      "principle": "Inférer l’étendue d’un contrôle à partir du mouvement collectif.",
+      "transfer": "Tapis, force commune ou transport par courant.",
+      "exception": "Une commande sélective peut épargner des objets libres.",
+      "reading": "Une même impulsion peut entraîner plusieurs déplacements élémentaires.",
+      "focus": [
+        "falling-positions",
+        "final-field"
+      ]
+    },
+    "hold": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        116,
+        124
+      ],
+      "signal": "Au moins un corps touche déjà une destination compatible.",
+      "model": "Une attache est différente d’un simple arrêt.",
+      "aim": "Éprouver la permanence sous changement d’axe.",
+      "rival": "Les corps se déplacent ensemble dès qu’un passage est libre.",
+      "test": "Comparer les contacts conservés et l’arrêt de chaque autre corps.",
+      "principle": "Utiliser une sollicitation non parallèle pour tester une contrainte.",
+      "transfer": "Frein, ancrage temporaire ou occupation protégée.",
+      "exception": "Une butée dans les deux sens laisse le rôle indécidable.",
+      "reading": "Le contact, le soutien et la commande ont des causes distinctes.",
+      "focus": [
+        "direct-adhesion",
+        "final-field"
+      ]
+    },
+    "chain": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        148,
+        156
+      ],
+      "signal": "Plusieurs corps partagent un axe ou une file.",
+      "model": "Une place peut être libérée pendant le même tour par son occupant.",
+      "aim": "Permettre aux suivants d’avancer sans traverser une attache.",
+      "rival": "Seule une place vide au début du tour est accessible.",
+      "test": "Comparer les vagues de mouvement et l’ordre final des corps.",
+      "principle": "Résoudre les dépendances de départ avant de figer les positions.",
+      "transfer": "Files de production et transferts simultanés.",
+      "exception": "Une dépendance cyclique sans place libre ne constitue pas une autorisation.",
+      "reading": "La mobilité d’un corps dépend aussi de celle du corps situé devant lui.",
+      "focus": [
+        "falling-positions",
+        "direct-adhesion"
+      ]
+    },
+    "duplicates": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        350,
+        357
+      ],
+      "signal": "Plusieurs occurrences de même type visent un même côté.",
+      "model": "Chacune doit atteindre directement une place distincte.",
+      "aim": "Distinguer acquisition simultanée et propagation à travers un voisin.",
+      "rival": "Un seul succès par catégorie suffit.",
+      "test": "Lire les positions fixes individuellement et tester le crédit.",
+      "principle": "Distinguer type, occurrence et capacité d’accueil.",
+      "transfer": "Affectation de ressources interchangeables.",
+      "exception": "Une destination à quota global change la condition.",
+      "reading": "Les deux objets similaires imposent deux contacts séparés.",
+      "focus": [
+        "direct-adhesion",
+        "final-field",
+        "joint-credit"
+      ]
+    },
+    "bypass": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        228,
+        243
+      ],
+      "signal": "La visée directe ne donne aucune nouvelle place utile.",
+      "model": "Un détour crée un autre couloir de déplacement.",
+      "aim": "Trouver une pose intermédiaire qui rende l’approche possible.",
+      "rival": "Il faut à chaque geste s’approcher du bord requis.",
+      "test": "Comparer la future ligne d’action et les attaches conservées.",
+      "principle": "Chercher les préimages d’un geste efficace.",
+      "transfer": "Ordonnancement avec préparation et accès indirect.",
+      "exception": "Le coût du détour doit rester dans la réserve.",
+      "reading": "Les routes des objets ne s’optimisent pas isolément.",
+      "focus": [
+        "falling-positions",
+        "final-field"
+      ]
+    },
+    "prop": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        353,
+        357
+      ],
+      "signal": "Une pièce déjà fixée borde le trajet du dernier mobile.",
+      "model": "L’élément fixé peut servir à la fois de contrainte et de butée.",
+      "aim": "Préparer l’accès au bon bord en prenant appui sur une pièce.",
+      "rival": "Toute présence devant le mobile est nuisible.",
+      "test": "Tester l’arrêt avant le support et la prochaine rangée dégagée.",
+      "principle": "Conserver une contrainte si elle fournit un arrêt nécessaire.",
+      "transfer": "Calage, appui et blocage sélectif.",
+      "exception": "Une suppression automatique de la pièce détruirait l’appui.",
+      "reading": "Une attache acquise ajuste la hauteur d’un passage.",
+      "focus": [
+        "direct-adhesion",
+        "falling-positions"
+      ]
+    },
+    "pillar": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        358,
+        366
+      ],
+      "signal": "Une forme massive sans destination correspondante coupe la zone libre.",
+      "model": "Ses différentes faces interdisent certains alignements et en fournissent d’autres.",
+      "aim": "Changer de voie avant la prochaine poussée.",
+      "rival": "Le massif est un autre mobile à transporter.",
+      "test": "Comparer les positions arrêtées contre les deux faces et la silhouette restante.",
+      "principle": "Modéliser une emprise complète et exploiter ses limites.",
+      "transfer": "Séparation d’un flux autour d’une zone rigide.",
+      "exception": "Un élément mobile demande de réviser les accès après chaque geste.",
+      "reading": "Le pilier peut fournir un appui au cours d’une préparation longue.",
+      "focus": [
+        "falling-positions",
+        "final-field"
+      ]
+    },
+    "prepare": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        177,
+        183
+      ],
+      "signal": "Des attaches obstruent des passages et une autre commande existe.",
+      "model": "Un champ mémorisé peut s’appliquer sitôt les retenues supprimées.",
+      "aim": "Orienter le champ avant la libération.",
+      "rival": "La bascule annule la direction ou agit toujours de la même façon.",
+      "test": "Comparer l’axe après la préparation et le débouché prédit lors de la bascule.",
+      "principle": "Inclure les variables latentes laissées par la dernière intervention.",
+      "transfer": "Alimentation, mode de transport ou opération en attente.",
+      "exception": "Une remise à zéro explicite retire l’effet latent.",
+      "reading": "Deux bascules consécutives dépendent de la force sélectionnée avant elles.",
+      "focus": [
+        "retained-axis",
+        "falling-positions"
+      ]
+    },
+    "toggle": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        391,
+        397
+      ],
+      "signal": "Les appuis présents au départ empêchent une pièce de sortir.",
+      "model": "Désactiver temporairement une contrainte libère les pièces, puis la force poursuit son effet.",
+      "aim": "Créer du passage au prix d’un état incomplet.",
+      "rival": "La commande est visuelle ou reportée au prochain mouvement.",
+      "test": "Comparer immédiatement déplacements et appuis puis rechercher une fin sans suspension.",
+      "principle": "Comparer la nécessité d’une perte à la possibilité de la restaurer.",
+      "transfer": "Ressource verrouillée ou mécanisme d’exclusion.",
+      "exception": "Une entrée indisponible ou terminale ne permet pas cette intervention.",
+      "reading": "L’épreuve sans bascule distingue la simple préférence de la nécessité dans le modèle.",
+      "focus": [
+        "direct-adhesion",
+        "retained-axis",
+        "falling-positions"
+      ]
+    },
+    "latch": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        158,
+        173
+      ],
+      "signal": "Des contacts sont possibles alors que la fixation est suspendue.",
+      "model": "Le mode peut acquérir une contrainte même sans translation.",
+      "aim": "Rétablir les retenues dès que la suite reste possible.",
+      "rival": "Une remise en service sans déplacement est sans effet.",
+      "test": "Prédire les contacts directs et leur tenue à la commande suivante.",
+      "principle": "Ne pas confondre permanence visuelle et inertie causale.",
+      "transfer": "Validation d’un état préparé ou engagement différé.",
+      "exception": "Si le contact est consommé, la preuve doit être recherchée autrement.",
+      "reading": "Une bascule peut fixer des positions préexistantes avant le tassement.",
+      "focus": [
+        "direct-adhesion",
+        "retained-axis",
+        "final-field"
+      ]
+    },
+    "restore": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        411,
+        420
+      ],
+      "signal": "Certains membres n’ont pas retrouvé une place après la bascule.",
+      "model": "La réactivation de la règle ne restaure pas mécaniquement les résultats antérieurs.",
+      "aim": "Réacquérir les obligations perdues sur une autre géométrie.",
+      "rival": "Réactiver suffit à ramener la scène antérieure.",
+      "test": "Comparer les contacts requis et les contacts réellement retrouvés.",
+      "principle": "Fermer séparément chaque obligation issue de la préparation.",
+      "transfer": "Reprise après éviction ou réattribution de tâches.",
+      "exception": "Le rôle peut désormais être rempli par un équivalent.",
+      "reading": "La reconstruction passe par de nouvelles voies, même une fois le collage rétabli.",
+      "focus": [
+        "direct-adhesion",
+        "final-field"
+      ]
+    },
+    "anchor": {
+      "unit": [
+        2,
+        4
+      ],
+      "lines": [
+        444,
+        449
+      ],
+      "signal": "Des appuis deviennent accessibles avant une libération programmée.",
+      "model": "Une fixation provisoire peut préparer la disposition future malgré sa brève durée.",
+      "aim": "Orienter les hauteurs de départ de plusieurs objets.",
+      "rival": "Une attache bientôt perdue n’a aucune utilité.",
+      "test": "Comparer l’ordre des immobilisations et la disposition avant libération.",
+      "principle": "Évaluer un effet intermédiaire par les futurs qu’il rend possibles.",
+      "transfer": "Stockage provisoire ou ordonnancement intermédiaire.",
+      "exception": "Ne pas sacrifier le budget si la même préparation est déjà atteinte.",
+      "reading": "Des attaches nouvellement acquises font partie de la préparation de la redistribution.",
+      "focus": [
+        "direct-adhesion",
+        "falling-positions"
+      ]
+    },
+    "window": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        421,
+        429
+      ],
+      "signal": "Plusieurs appuis sont menacés lors d’une libération d’ensemble.",
+      "model": "Il peut exister des fins de coût égal et de durée de risque distincte.",
+      "aim": "Borner séparément la suspension du mode et celle des positions utiles.",
+      "rival": "Tout le transport sans attache décrit dans la démonstration est indispensable.",
+      "test": "Imposer des durées continues plus courtes et simuler jusqu’au crédit puis rejouer le témoin concurrent.",
+      "principle": "Minimiser l’exposition sans allonger la solution et conserver une borne en cas de coupure.",
+      "transfer": "Maintenance temporaire, débrayage ou prêt de capacité.",
+      "exception": "La borne dépend du préfixe choisi et des hypothèses de transition.",
+      "reading": "La démonstration garde la liberté pendant deux directions. La simulation doit tester une reprise plus précoce.",
+      "focus": [
+        "direct-adhesion",
+        "retained-axis"
+      ]
+    },
+    "free": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        446,
+        452
+      ],
+      "signal": "Le mode reste suspendu pendant un transport.",
+      "model": "Un contact direct peut être traversé sans créer d’attache.",
+      "aim": "Amener les objets vers des positions compatibles avant réactivation.",
+      "rival": "Tout contact utile est immédiatement définitif.",
+      "test": "Mesurer les déplacements et distinguer la présence physique du maintien.",
+      "principle": "Distinguer condition géométrique et condition d’engagement.",
+      "transfer": "Traversée sous dérogation ou geste de prépositionnement.",
+      "exception": "Vérifier que la dérogation persiste bien plusieurs commandes.",
+      "reading": "Le chemin de référence conserve la liberté pendant le repositionnement.",
+      "focus": [
+        "direct-adhesion",
+        "retained-axis",
+        "falling-positions"
+      ]
+    },
+    "finish": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        299,
+        305
+      ],
+      "signal": "Les appuis manquants peuvent être acquis par une poussée partagée.",
+      "model": "La condition porte sur tous les membres et un mécanisme de maintien actif.",
+      "aim": "Obtenir le dernier contact sans perdre les précédents.",
+      "rival": "La seule présence au voisinage du bord suffit.",
+      "test": "Prédire tous les appuis puis comparer au crédit réel.",
+      "principle": "Juger l’état terminal après stabilisation de l’ensemble.",
+      "transfer": "Répartition simultanée et conservation des acquis.",
+      "exception": "La première image du niveau suivant ne prouve pas la dernière pose exacte.",
+      "reading": "Le premier appui est conservé pendant l’acquisition du second.",
+      "focus": [
+        "direct-adhesion",
+        "joint-credit"
+      ]
+    }
+  }
+}

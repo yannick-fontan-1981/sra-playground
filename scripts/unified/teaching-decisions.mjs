@@ -11,7 +11,10 @@ import {counters} from './teaching-counters.mjs';
 import {formation} from './teaching-formation.mjs';
 import {motion} from './teaching-motion.mjs';
 
+import {flow} from './teaching-flow.mjs';
+
 const instruments={
+  flow,
   'deliberate-jumps':()=>landing,
   'mutable-passages':()=>passages,
   'remote-display':distant,
