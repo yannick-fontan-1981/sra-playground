@@ -15,7 +15,9 @@ import {flow} from './teaching-flow.mjs';
 import {mending} from './teaching-mending.mjs';
 
 import {circuits,turns,relations} from './teaching-agreements.mjs';
+import {samples,prefixes,submissions} from './teaching-discrimination.mjs';
 const instruments={
+  samples,prefixes,submissions,
   circuits,turns,relations,
   flow,mending,
   'deliberate-jumps':()=>landing,

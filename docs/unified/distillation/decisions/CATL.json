@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "code": "CATL",
+  "path": "b5bab3c786aee0133881f39aeb69dda3f5bb124a33c12be3d5c674ff5a819e71",
+  "instrument": "samples",
+  "world": "Des collections étiquetées et une série extérieure peuvent constituer des exemples et une question. Une séquence possède simultanément des valeurs, des positions, des multiplicités et des blocs. L’étiquette d’un groupe n’est pas forcément l’une de ses valeurs.",
+  "principle": "Reconstruire les exemples sans lire la réponse, opposer plusieurs règles compatibles, retirer un exemple à la fois et interroger la prédiction hors apprentissage. Lors d’une composition, isoler chaque condition puis chercher une configuration où toutes échouent.",
+  "limits": "Le retrait d’un exemple et le succès des classements n’épuisent pas les règles possibles. Un raccourci descriptif n’a de sens que si l’unité, les paramètres et les contre-exemples sont conservés.",
+  "next": "Varier alphabet, sens de lecture, longueur et granularité. Opposer des règles de cardinalité à des relations d’ordre et des compositions qui concordent sur tout le tableau visible.",
+  "levels": [
+    {
+      "goal": "Associer les commandes aux étiquettes et tester l’existence d’un membre.",
+      "program": "teach absence doubt inside presence presence absence absence"
+    },
+    {
+      "goal": "Définir le couple d’extrémités sans confondre avec une symétrie complète.",
+      "program": "ends asym ends doubt ends constant ends ends"
+    },
+    {
+      "goal": "Séparer nombre, minimum, parité et contiguïté.",
+      "program": "count apart excess apart count deficit absentCount absentCount"
+    },
+    {
+      "goal": "Vérifier une relation sur chaque paire de voisins.",
+      "program": "pair pair revisit pair all all all short"
+    },
+    {
+      "goal": "Regrouper les répétitions avant d’examiner une réapparition.",
+      "program": "block split split block alone alone split split"
+    },
+    {
+      "goal": "Rassembler deux règles en les reparamétrant et tester le cas doublement faux.",
+      "program": "missingEnds both both neither both both missingCount neither"
+    }
+  ],
+  "rules": {
+    "teach": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        77,
+        89
+      ],
+      "signal": "Deux collections avec des cadres différents côtoient une série extérieure et des touches associables.",
+      "model": "Les cadres sont des étiquettes candidates et les séries internes des exemples.",
+      "aim": "Choisir une règle compatible et vérifier l’étiquette proposée.",
+      "rival": "La position ou la taille de la série détermine la touche.",
+      "test": "Relever les deux catégories, enlever chaque exemple à tour de rôle et vérifier le changement après réponse.",
+      "principle": "Séparer les observations d’apprentissage de la question.",
+      "transfer": "Tri de signaux ou de fichiers par exemples.",
+      "exception": "Une catégorie peut être dissimulée ou une touche décorative.",
+      "reading": "La lecture proposée distingue corps du message et cadre de classe.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "presence": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        169,
+        178
+      ],
+      "signal": "Un membre de la classe recherchée figure dans la suite.",
+      "model": "Un témoin suffit quelle que soit la longueur.",
+      "aim": "Accepter malgré la variation de contexte.",
+      "rival": "Exiger un effectif ou une position fixe.",
+      "test": "Comparer les réponses pour les exemples contenant ce membre et pour les questions courtes.",
+      "principle": "Tester l’existence séparément du nombre.",
+      "transfer": "Vérification d’une pièce justificative.",
+      "exception": "La présence peut être une condition nécessaire parmi plusieurs.",
+      "reading": "Le premier niveau se prête à une propriété existentielle.",
+      "focus": [
+        "assignment-progress",
+        "conjunction-credit"
+      ]
+    },
+    "absence": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        119,
+        123
+      ],
+      "signal": "Aucun des membres testés n’appartient à la classe témoin.",
+      "model": "L’absence à toutes les positions entraîne l’autre attribution.",
+      "aim": "Refuser sans s’arrêter au premier élément.",
+      "rival": "Une répétition ou le dernier membre porterait l’étiquette.",
+      "test": "Examiner la totalité de la suite et vérifier l’avancement de la collection.",
+      "principle": "Prouver une absence dans un domaine délimité.",
+      "transfer": "Contrôle d’inventaire.",
+      "exception": "Un fragment masqué laisse l’absence indécidable.",
+      "reading": "La lecture distingue absence et position particulière.",
+      "focus": [
+        "assignment-progress",
+        "conjunction-credit"
+      ]
+    },
+    "doubt": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        321,
+        332
+      ],
+      "signal": "Plusieurs règles gardent des réponses différentes hors du tableau.",
+      "model": "Les hypothèses sont compatibles sur les exemples et distinctes sur la requête ou un autre cas.",
+      "aim": "Engager le choix le plus économique et conserver le désaccord.",
+      "rival": "Un candidat reproduisant les exemples serait unique.",
+      "test": "Comparer les prédictions du groupe de tête, les rivaux et le retour natif de la décision.",
+      "principle": "Distinguer classement opérationnel et identification de la loi.",
+      "transfer": "Reconnaissance d’un protocole par observations limitées.",
+      "exception": "Une réponse acceptée ne tranche pas les cas non présentés.",
+      "reading": "La compatibilité est relative à la grammaire déclarée.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "inside": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        169,
+        177
+      ],
+      "signal": "Le témoin apparaît à l’intérieur, loin des extrémités.",
+      "model": "La présence peut suffire indépendamment du rang.",
+      "aim": "Départager appartenance et effet de bord.",
+      "rival": "Le témoin doit ouvrir ou fermer la suite.",
+      "test": "Comparer première place, dernière place et appartenance, puis vérifier la classe retenue.",
+      "principle": "Dissocier contenu et emplacement.",
+      "transfer": "Étiquette portée par un élément central.",
+      "exception": "Un ordre imposé ailleurs peut la rendre insuffisante.",
+      "reading": "Le premier critère n’impose pas de bord particulier.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "ends": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        194,
+        202
+      ],
+      "signal": "La relation entre les deux extrémités varie.",
+      "model": "Une même valeur aux deux bornes suffit.",
+      "aim": "Vérifier l’égalité malgré une longueur ou un contenu différents.",
+      "rival": "Il faut une valeur particulière ou une symétrie totale.",
+      "test": "Conserver chaque extrémité puis tester l’attribution indépendamment des multiplicités.",
+      "principle": "Désigner les arguments par leur rôle relatif.",
+      "transfer": "Fermer une séquence sur son signal de départ.",
+      "exception": "Un mot vide n’a pas d’extrémités.",
+      "reading": "Le deuxième critère porte sur deux places désignées.",
+      "focus": [
+        "assignment-progress",
+        "conjunction-credit"
+      ]
+    },
+    "asym": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        119,
+        125
+      ],
+      "signal": "Les deux bouts coïncident et l’intérieur ne se reflète pas.",
+      "model": "Une égalité locale ne demande pas de palindrome.",
+      "aim": "Trancher entre les deux relations.",
+      "rival": "Toute la série doit être symétrique.",
+      "test": "Comparer l’égalité des deux bornes et le renversement total au verdict natif.",
+      "principle": "Choisir un exemple qui sépare deux portées d’une même comparaison.",
+      "transfer": "En-tête et pied de page.",
+      "exception": "Si l’intérieur est symétrique le test est peu informatif.",
+      "reading": "La comparaison complète ajoute une exigence absente de la règle décrite.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "constant": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        194,
+        201
+      ],
+      "signal": "Toutes les observations de la suite sont semblables.",
+      "model": "Deux places peuvent être comparées même si leurs valeurs sont identiques partout.",
+      "aim": "Vérifier l’égalité aux bords.",
+      "rival": "Il faut deux catégories distinctes pour établir une relation.",
+      "test": "Distinguer nombre d’occurrences et nombre de valeurs.",
+      "principle": "Indexation d’instances répétées.",
+      "transfer": "Positions de synchronisation.",
+      "exception": "Une collection sans ordre ne désigne pas de bords.",
+      "reading": "Les deux places sont définies par la géométrie.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "count": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        219,
+        226
+      ],
+      "signal": "Une catégorie possède l’effectif suggéré par les exemples.",
+      "model": "Il s’agit d’un compte exact.",
+      "aim": "Vérifier la réponse à l’effectif recherché.",
+      "rival": "Le total ou le premier membre suffit.",
+      "test": "Compter les occurrences puis vérifier l’étiquette et le changement de question.",
+      "principle": "Calculer la quantité dans la classe pertinente.",
+      "transfer": "Quorum exact par type.",
+      "exception": "Une classe rare peut être corrélée à un autre critère.",
+      "reading": "Le texte oppose effectif exact et seuil inférieur.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "apart": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        119,
+        126
+      ],
+      "signal": "Les occurrences comptées sont séparées.",
+      "model": "Le groupe logique ne requiert pas de voisinage.",
+      "aim": "Tester une quantité identique sous redistribution.",
+      "rival": "Une paire doit être adjacente.",
+      "test": "Comparer le compte et la présence d’un bloc de cette taille avec la réponse.",
+      "principle": "Séparer multiplicité et contiguïté.",
+      "transfer": "Ressources dispersées.",
+      "exception": "Un autre mécanisme peut compter les blocs.",
+      "reading": "La règle de fréquence autorise la dispersion.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "excess": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        219,
+        228
+      ],
+      "signal": "La classe dépasse la quantité proposée.",
+      "model": "La condition est bornée aussi par le haut.",
+      "aim": "Éliminer le seuil simple.",
+      "rival": "Une occurrence de plus est toujours acceptable.",
+      "test": "Vérifier l’étiquette obtenue au-dessus de l’effectif critique.",
+      "principle": "Construire les tests de part et d’autre d’une limite.",
+      "transfer": "Dosage exact.",
+      "exception": "Un seuil supérieur différent reste à vérifier hors échantillon.",
+      "reading": "L’excès distingue le compte du minimum.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "deficit": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        219,
+        228
+      ],
+      "signal": "Une seule occurrence est présente.",
+      "model": "L’existence n’est plus suffisante.",
+      "aim": "Isoler le manque d’une unité.",
+      "rival": "Réappliquer la présence simple.",
+      "test": "Comparer la catégorie de cette suite minimale au compte demandé.",
+      "principle": "Réapprendre le paramètre du quantificateur.",
+      "transfer": "Lot incomplet.",
+      "exception": "Une absence de seconde place peut aussi empêcher une paire.",
+      "reading": "La présence et le compte sont deux questions différentes.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "absentCount": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        119,
+        126
+      ],
+      "signal": "Le compte est nul.",
+      "model": "Zéro ne remplit pas une demande exacte positive.",
+      "aim": "Écarter la seule parité.",
+      "rival": "Tout nombre pair serait accepté.",
+      "test": "Vérifier la classe prédite pour zéro et le crédit éventuel.",
+      "principle": "Inclure la borne vide parmi les témoins.",
+      "transfer": "Décompte sous quota.",
+      "exception": "Un champ illisible est différent d’un zéro observé.",
+      "reading": "L’effectif exact ne se confond pas avec la parité.",
+      "focus": [
+        "assignment-progress",
+        "conjunction-credit"
+      ]
+    },
+    "pair": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        244,
+        251
+      ],
+      "signal": "Au moins deux voisins consécutifs coïncident.",
+      "model": "Une seule violation réfute la propriété universelle.",
+      "aim": "Refuser après localisation du témoin.",
+      "rival": "La majorité des paires doit différer.",
+      "test": "Comparer nombre de blocs et longueur puis observer la catégorie.",
+      "principle": "Tester une condition universelle par son contre-exemple.",
+      "transfer": "Régularité d’un trajet.",
+      "exception": "Une frontière peut séparer deux groupes indépendants.",
+      "reading": "Le quatrième critère s’applique à toutes les paires voisines.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "revisit": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        244,
+        251
+      ],
+      "signal": "Une valeur revient après une interruption.",
+      "model": "La règle ne regarde que les voisins immédiats.",
+      "aim": "Accepter le retour distant.",
+      "rival": "Toute répétition est interdite.",
+      "test": "Comparer la répétition globale et l’absence de paire locale.",
+      "principle": "Délimiter la portée d’une interdiction.",
+      "transfer": "Répétition de ressources avec délai de réemploi.",
+      "exception": "Une mémoire longue invaliderait le voisinage immédiat.",
+      "reading": "Le retour après séparation sert de contraste.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "all": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        244,
+        251
+      ],
+      "signal": "Les deux éléments voisins diffèrent.",
+      "model": "Cette série contient une seule paire à examiner.",
+      "aim": "Tester le cas minimal positif.",
+      "rival": "Une suite plus longue serait nécessaire.",
+      "test": "Comparer la longueur et le nombre de groupes au verdict.",
+      "principle": "Contrôler les unités minimales de la relation.",
+      "transfer": "Validation d’un lien.",
+      "exception": "Un singleton ne teste aucune paire.",
+      "reading": "La distinction s’observe déjà sur un seul voisinage.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "short": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        244,
+        251
+      ],
+      "signal": "La seule paire enfreint la contrainte.",
+      "model": "Un seul bloc répété constitue un contre-exemple suffisant.",
+      "aim": "Vérifier le refus et le passage de niveau.",
+      "rival": "Une violation doit se répéter pour compter.",
+      "test": "Comparer la prévision sur la paire et le crédit collectif.",
+      "principle": "Tester la frontière d’un quantificateur.",
+      "transfer": "Signal doublé.",
+      "exception": "Une suite fragmentée peut perdre la notion de voisinage.",
+      "reading": "Le texte permet d’isoler un unique défaut.",
+      "focus": [
+        "assignment-progress",
+        "conjunction-credit"
+      ]
+    },
+    "block": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        269,
+        277
+      ],
+      "signal": "Une catégorie se prolonge sur plusieurs positions voisines.",
+      "model": "Les blocs maximaux forment les unités à examiner.",
+      "aim": "Accepter les répétitions internes sans réapparition.",
+      "rival": "La règle précédente interdisant deux voisins demeure.",
+      "test": "Comparer le nombre de changements et la diversité après compression.",
+      "principle": "Changer d’unité avant de transférer une comparaison.",
+      "transfer": "Plages de travail contiguës.",
+      "exception": "Une coupure masquée crée un bloc artificiel.",
+      "reading": "Les voisins définissent désormais les limites du bloc.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "split": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        269,
+        277
+      ],
+      "signal": "La même catégorie apparaît dans plusieurs blocs.",
+      "model": "Le retour après coupure viole l’unicité de bloc.",
+      "aim": "Refuser même si des voisins sont distincts.",
+      "rival": "L’histogramme suffit à classer la suite.",
+      "test": "Vérifier les réapparitions sur la suite des blocs, puis le retour du classement.",
+      "principle": "Distinguer continuité et quantité.",
+      "transfer": "Lots entrelacés.",
+      "exception": "L’ordre de lecture doit être établi.",
+      "reading": "Les noms des blocs maximaux ne doivent pas revenir.",
+      "focus": [
+        "assignment-progress",
+        "conjunction-credit"
+      ]
+    },
+    "alone": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        269,
+        277
+      ],
+      "signal": "La suite contient un seul élément.",
+      "model": "Un bloc suffit à réaliser l’unicité.",
+      "aim": "Vérifier le cas dégénéré.",
+      "rival": "Il faut observer au moins une transition.",
+      "test": "Comparer les comptes de blocs et de catégories.",
+      "principle": "Inclure les petits domaines qui n’exercent pas toutes les règles.",
+      "transfer": "Un processus à phase unique.",
+      "exception": "Ce témoin ne distingue pas les règles d’adjacence.",
+      "reading": "Une seule plage n’introduit pas de réapparition.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "missingEnds": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        294,
+        302
+      ],
+      "signal": "Le nombre convient et les deux bornes divergent.",
+      "model": "Le décompte seul ne suffit pas.",
+      "aim": "Isoler la nécessité du premier rapport.",
+      "rival": "Le compte commandait la classe à lui seul.",
+      "test": "Chercher deux exemples opposés qui gardent le décompte et ne changent que l’égalité dans la règle.",
+      "principle": "Retirer séparément chaque clause d’un produit.",
+      "transfer": "Droit d’accès avec identité et quota.",
+      "exception": "Une équivalence des vérités donne ici la même réponse.",
+      "reading": "Le texte fournit un témoin qui passe le compte seul.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "both": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        294,
+        302
+      ],
+      "signal": "Les bornes coïncident et le compte convenu est atteint.",
+      "model": "Les deux clauses ensemble permettent l’attribution.",
+      "aim": "Vérifier leur coexistence et chaque exception d’exemple.",
+      "rival": "Une seule clause suffirait.",
+      "test": "Confronter la question aux deux paires de témoins et au verdict natif.",
+      "principle": "Composer les relations en réestimant leurs paramètres.",
+      "transfer": "Contrôle conjoint d’une séquence et d’une quantité.",
+      "exception": "Une troisième dépendance cachée peut reproduire les exemples.",
+      "reading": "La composition reprend les extrémités et un autre compte.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "missingCount": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        294,
+        302
+      ],
+      "signal": "Les deux bornes concordent et la valeur nécessaire manque.",
+      "model": "L’égalité seule est insuffisante.",
+      "aim": "Éprouver la condition de quantité à égalité vraie.",
+      "rival": "L’égalité serait devenue la seule règle.",
+      "test": "Choisir des cas qui conservent l’égalité tout en opposant le compte puis vérifier la catégorie.",
+      "principle": "Faire varier un seul opérande logique.",
+      "transfer": "Validations à contraintes indépendantes.",
+      "exception": "L’équivalence et la conjonction restent ici indistinguables.",
+      "reading": "Les exemples permettent un contre-exemple par composante.",
+      "focus": [
+        "assignment-progress"
+      ]
+    },
+    "neither": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        363,
+        369
+      ],
+      "signal": "Les deux clauses sont fausses.",
+      "model": "La conjonction et l’équivalence des valeurs logiques divergent ici.",
+      "aim": "Tester le choix laissé ouvert par les exemples.",
+      "rival": "Échouer simultanément aux deux exigences devrait suffire à les faire concorder.",
+      "test": "Conserver le désaccord entre les opérateurs et vérifier la catégorie produite par l’action.",
+      "principle": "Rechercher aussi les absences conjointes après les exclusions unitaires.",
+      "transfer": "Interverrouillage où tous les signaux peuvent être éteints.",
+      "exception": "Les vingt exemples seuls ne garantissent pas la distinction.",
+      "reading": "Le document montre précisément le rival qui accepte le double échec.",
+      "focus": [
+        "assignment-progress",
+        "conjunction-credit"
+      ]
+    }
+  }
+}

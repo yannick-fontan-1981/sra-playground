@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "code": "SEQN",
+  "path": "cf98d8d408daad5ec7bdf7c4230571f4cc2d58bc0d0819fe1523faec310c81c4",
+  "instrument": "prefixes",
+  "world": "Une action peut émettre un signe auquel plusieurs destinataires répondent en même temps. Chacun a sa propre suite, un préfixe provisoire ou une acquisition stable. Le coût, le nombre de destinataires et les positions atteintes sont des variables séparées.",
+  "principle": "Apprendre la correspondance entre gestes et signes par effets mesurés, puis chercher le plus court mot dans le produit des positions. Réévaluer le trajet et le coût en préservant ou en sacrifiant les avancées locales.",
+  "limits": "Une touche sans réponse apparente peut avoir un coût ou agir sur un destinataire hors champ. Les correspondances sont révisables. L’inaccessibilité d’une fin sans perte est relative au graphe construit.",
+  "next": "Présenter le même signe à des groupes de longueurs différentes, des accepteurs réversibles, une progression avec expiration et des commandes qui émettent plusieurs événements.",
+  "levels": [
+    {
+      "goal": "Identifier la fonction symbolique des directions et corriger un refus.",
+      "program": "probe silence retry learn close"
+    },
+    {
+      "goal": "Réemployer les associations et terminer un groupe en ouvrant le suivant.",
+      "program": "recall prepare prepare handover fixed fixed close"
+    },
+    {
+      "goal": "Préserver la coïncidence sur plusieurs gestes successifs.",
+      "program": "recall prepare prepare share handover fixed close"
+    },
+    {
+      "goal": "Consentir à perdre un rang provisoire pour atteindre le terme commun.",
+      "program": "recall prepare share sacrifice handover fixed share fixed close"
+    },
+    {
+      "goal": "Distinguer répétition réelle, effacement et progression commune.",
+      "program": "recall share sacrifice share handover share repeat repeat fixed close"
+    },
+    {
+      "goal": "Enchaîner deux relais autour d’une progression simultanée des trois groupes.",
+      "program": "recall prepare repeat share triple share handover fixed close"
+    }
+  ],
+  "rules": {
+    "probe": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        131,
+        139
+      ],
+      "signal": "Une rangée de formes et un repère se distinguent sans mobile évident.",
+      "model": "La commande peut produire un symbole plutôt que déplacer un corps.",
+      "aim": "Associer une première touche au signe attendu.",
+      "rival": "La touche déplace une position dans le sens indiqué.",
+      "test": "Comparer l’avance du foyer aux gestes orthogonaux et opposés.",
+      "principle": "Découvrir le canal par son effet sur le récepteur.",
+      "transfer": "Touches qui codent des états plutôt que des directions.",
+      "exception": "La première réussite peut encore être fortuite.",
+      "reading": "La première rangée permet de sonder la correspondance.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "silence": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        299,
+        305
+      ],
+      "signal": "Le premier appariement laisse plusieurs touches candidates pour le rang suivant.",
+      "model": "La nouvelle commande devrait avancer si son signe est celui du foyer.",
+      "aim": "Mettre en danger cette association et surveiller le rang déjà acquis.",
+      "rival": "Un essai inadéquat efface systématiquement toute avance.",
+      "test": "Comparer la position prédite à l’observation et exclure les signes demandés si le vecteur reste identique.",
+      "principle": "Conserver comme preuve une réponse nulle observée à contexte fixé.",
+      "transfer": "Commande non reconnue par un ensemble de lecteurs.",
+      "exception": "L’absence d’avance ne garantit pas la gratuité.",
+      "reading": "Le contraste décrit distingue absence de destinataire et concurrence.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "retry": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        250,
+        261
+      ],
+      "signal": "Un essai a laissé le foyer sur le même signe.",
+      "model": "La touche précédente devient improbable pour ce type à cette position.",
+      "aim": "Changer le candidat sans recommencer le mot.",
+      "rival": "Une nouvelle pression identique finira nécessairement par fonctionner.",
+      "test": "Comparer le résultat de l’alternative et celui de la tentative précédente au même départ.",
+      "principle": "Transformer une réfutation ciblée en nouvelle expérience.",
+      "transfer": "Réessai d’un protocole à symboles inconnus.",
+      "exception": "Un délai pourrait masquer l’effet précédent.",
+      "reading": "La découverte du code se fait en réconciliant les changements.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "learn": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        270,
+        277
+      ],
+      "signal": "La plupart des couples sont établis et il reste des ambiguïtés.",
+      "model": "La bijection est une hypothèse provisoire pour limiter les essais.",
+      "aim": "Acquérir un autre couplage.",
+      "rival": "Toute répétition de touche est interdite indépendamment du signe.",
+      "test": "Mesurer le déplacement attendu du foyer et les réponses alternatives.",
+      "principle": "Séparer identité de type et répétition d’occurrences.",
+      "transfer": "Clavier à signaux récurrents.",
+      "exception": "Un même signe pourrait admettre plusieurs touches.",
+      "reading": "La bijection supposée concerne les types de signes.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "close": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        100,
+        107
+      ],
+      "signal": "Le dernier foyer devrait valider le dernier groupe ouvert.",
+      "model": "La satisfaction est collective et le dernier geste compte avant un éventuel épuisement.",
+      "aim": "Obtenir et contrôler la transition.",
+      "rival": "Un changement de compteur suffit à prouver la fin.",
+      "test": "Comparer le crédit attendu, le passage observé et les alternatives non terminales.",
+      "principle": "Vérifier les priorités des conditions de clôture.",
+      "transfer": "Fin d’un contrat à échéance.",
+      "exception": "La transition cache parfois l’état graphique antérieur.",
+      "reading": "Le cas de la dernière unité demande de distinguer clôture et épuisement.",
+      "focus": [
+        "allObligations"
+      ]
+    },
+    "recall": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        250,
+        262
+      ],
+      "signal": "Les formes reviennent dans des groupes nouvellement agencés.",
+      "model": "Une relation entre commande et type peut se conserver alors que l’ordre change.",
+      "aim": "Réutiliser une correspondance et relire tous les foyers.",
+      "rival": "Rejouer l’ordre du niveau précédent.",
+      "test": "Construire les mots actuels, choisir un premier signe du chemin commun et contrôler toutes les positions.",
+      "principle": "Transférer le lexique puis recomposer l’énoncé.",
+      "transfer": "Même langage avec de nouvelles obligations.",
+      "exception": "Un remappage peut invalider une partie du lexique.",
+      "reading": "La stratégie de découverte inclut la réutilisation des associations testées.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "prepare": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        108,
+        114
+      ],
+      "signal": "Un groupe peut avancer vers une jonction dont un autre aura besoin.",
+      "model": "Le coût restant dépend des positions individuelles.",
+      "aim": "Préparer un prochain signe partagé.",
+      "rival": "Viser uniquement le plus grand nombre immédiat de réponses.",
+      "test": "Comparer les distances résiduelles après chaque signe actuellement attendu.",
+      "principle": "Évaluer la continuation dans l’état joint.",
+      "transfer": "Assemblage de plusieurs processus synchronisés.",
+      "exception": "Une recherche bornée peut omettre un raccourci.",
+      "reading": "La distance se calcule sur le produit des préfixes.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "handover": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        150,
+        161
+      ],
+      "signal": "Le signe final d’un groupe coïncide avec l’attente d’un autre.",
+      "model": "Le même événement peut clôturer et faire avancer ailleurs.",
+      "aim": "Transmettre la progression sans coût supplémentaire.",
+      "rival": "Chaque destinataire exige une émission propre.",
+      "test": "Simuler toutes les acceptations sur le même état initial puis vérifier chaque rang.",
+      "principle": "Chercher des transitions à plusieurs effets compatibles.",
+      "transfer": "Un document satisfait plusieurs étapes d’une procédure.",
+      "exception": "Une consommation exclusive exclurait cet usage commun.",
+      "reading": "Le premier relais donne une expérience de partage.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "fixed": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        100,
+        106
+      ],
+      "signal": "Un groupe déjà complet reçoit des signaux destinés à d’autres.",
+      "model": "Un acquis peut survivre alors qu’un préfixe non clos serait perdu.",
+      "aim": "Progresser sur le reste tout en surveillant les groupes terminés.",
+      "rival": "Toute nouvelle émission peut défaire la validation.",
+      "test": "Comparer les rangs des bénéficiaires et la stabilité de chaque groupe fermé.",
+      "principle": "Séparer état acquis et intention provisoire.",
+      "transfer": "Verrouillage d’une étape de production.",
+      "exception": "Une validation à durée limitée doit rester surveillée.",
+      "reading": "Le texte distingue remise à zéro et groupe verrouillé.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "share": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        73,
+        90
+      ],
+      "signal": "Plusieurs foyers attendent le même signe.",
+      "model": "Les réponses sont simultanées et ne se consomment pas mutuellement.",
+      "aim": "Avancer plusieurs groupes et anticiper la réaction des autres.",
+      "rival": "Seul le premier foyer rencontré reçoit la commande.",
+      "test": "Vérifier toutes les composantes du vecteur et les branches alternatives.",
+      "principle": "Calculer les bénéficiaires depuis un instant commun.",
+      "transfer": "Diffusion à plusieurs récepteurs.",
+      "exception": "Une chaîne à propagation séquentielle donnerait un autre résultat.",
+      "reading": "La transaction compare tous les foyers avant le changement.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "sacrifice": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        299,
+        307
+      ],
+      "signal": "Un préfixe est en conflit avec une suite plus prometteuse.",
+      "model": "Une émission acceptée ailleurs peut remettre à zéro les autres groupes ouverts.",
+      "aim": "Réduire la distance à la fin malgré la perte d’une avancée.",
+      "rival": "Toute avancée reste acquise, ou bien sa perte interdit ce choix.",
+      "test": "Comparer les deux prévisions de persistance et d’interruption et la faisabilité d’un parcours sans perte.",
+      "principle": "Accepter un coût local justifié par l’accessibilité de l’objectif conjoint.",
+      "transfer": "Réorganisation d’une file interrompue.",
+      "exception": "Une perte irréversible imposerait une autre stratégie.",
+      "reading": "La description cite deux dispositions où tout préserver rend la fin inaccessible.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "repeat": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        207,
+        214
+      ],
+      "signal": "Un signe déjà employé apparaît de nouveau dans les positions à servir.",
+      "model": "La même association est disponible à plusieurs rangs.",
+      "aim": "Réutiliser la touche sans inventer un nouveau symbole.",
+      "rival": "Une répétition est automatiquement un cycle improductif.",
+      "test": "Comparer la progression réelle et les rangs résiduels après le signe répété.",
+      "principle": "Distinguer répétition d’action et répétition d’état.",
+      "transfer": "Code à occurrences multiples.",
+      "exception": "Une touche à recharge pourrait demander un intervalle.",
+      "reading": "La suite du cinquième niveau contient des répétitions consécutives utiles.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "triple": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        230,
+        237
+      ],
+      "signal": "Trois foyers convergent sur un type commun.",
+      "model": "Une émission peut fermer le groupe médian et faire avancer les deux autres.",
+      "aim": "Maintenir la chaîne de relais.",
+      "rival": "Le partage serait réservé à une paire.",
+      "test": "Prévoir chaque coordonnée et comparer l’ordre des événements possibles depuis le même état.",
+      "principle": "Faire dépendre le nombre de bénéficiaires de l’observation locale.",
+      "transfer": "Synchronisation d’un nombre variable d’agents.",
+      "exception": "Des priorités d’accès peuvent limiter la diffusion.",
+      "reading": "La triple correspondance est un cas de la règle collective.",
+      "focus": [
+        "symbolProgress"
+      ]
+    }
+  }
+}

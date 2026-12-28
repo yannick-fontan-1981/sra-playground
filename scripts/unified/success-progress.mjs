@@ -10,6 +10,7 @@ import {review as cycles,scopeEvidence} from './success-cycles.mjs';
 
 import {reviewOrders} from './success-orders.mjs';
 import {inspectPrograms,forecasts} from './success-programs.mjs';
+import {inspectComponents} from './success-components.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -160,6 +161,20 @@ export function revisions(){
   record('PIPE',2,'principle',['junctions','propagation','plan-tests'],
     'Le bilan des demi-arêtes borne les conditions distinguables. Pour ce stock la connexité impose les autres critères. Les retraits et inversions testent cette prédiction conjointe sans inventer trois validations indépendantes.',
     {source:'U211r-programs',budgets:budgets.length,verification});
+  const components=inspectComponents(read(evidence+'U211t-paired.json.gz'),read(evidence+'U211t-programs.json.gz'));
+  const {signals,panels,phrases}=components;
+  assert.equal(panels.length,3);
+  assert(panels.every(t=>t.readings>0&&t.two>0&&t.exceptions===2*t.two&&t.rivals>0));
+  record('CATL',3,'principle',['requirements','cases','examples'],
+    'Le pilote recherche des couples d’exemples qui inversent exactement une condition à la fois dans la règle proposée. Les réponses à deux cas de double échec départagent l’équivalence et la conjonction dans les trois vues.',
+    {source:'U211t-paired',panels});
+  assert(signals.orders&&signals.robust&&signals.modeled>0&&signals.missing>0);
+  assert.equal(signals.physical,signals.unknown+signals.supported);
+  assert.equal(signals.withdrawals,signals.locallyNecessary);
+  assert(phrases.tested.some(t=>t.reverse===false)&&phrases.supported>0&&phrases.errors===0);
+  record('LOGI',2,'principle',['sequence-conditions','plan-tests','network','symbols-in-use'],
+    'La préparation fait l’objet de retraits et de permutations. La rétrospection distingue état final et chemin exécutable. Elle suspend une conclusion sur les préfixes indéterminés. Le rejeu complet des combinaisons et un second univers sensible à l’ordre servent de témoins.',
+    {source:'U211t-programs',signals,phrases});
   return updates;
 }
 

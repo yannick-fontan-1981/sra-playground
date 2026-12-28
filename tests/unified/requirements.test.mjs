@@ -71,3 +71,28 @@ test('a new policy must preserve the meaning of all earlier names',()=>{
   assert.deepEqual({...newer,componentTests:false},edition('factoredprograms'));
   assert.deepEqual(withdrawals('factoredclauseswithoutcomponentproof'),['componentproof']);
 });
+
+import {alternativesFor,testAlternatives} from '../../src/gsa/factors/requirements.mjs';
+import {induceOrders} from '../../src/gsa/factors/sequence-conditions.mjs';
+
+test('a split can uncover two mechanisms without requiring the separator itself',()=>{
+  const rows=examples(4,([a,b,c,d])=>a&&b||c&&d);
+  assert.equal(requirements(rows).status,'unexplained');
+  const m=alternativesFor(rows);
+  assert.equal(m.status,'proposed');
+  assert.equal(m.cost,4);
+  for(const t of rows)assert.equal(testAlternatives(m,t.facts),t.accepted);
+  assert.equal(testAlternatives(m,[null,true,true,true]),true);
+  assert.equal(testAlternatives(m,[false,true,true,null]),undefined);
+  assert(!alternativesFor(rows,{minSupport:15}).variants);
+});
+
+test('a temporal constraint can be incompatible with a static partial order',()=>{
+  const seen=perturbations(4,{exhaustive:4}).map(seq=>({seq,
+    value:seq.includes(0)&&seq.indexOf(2)===seq.indexOf(0)+1}));
+  const m=induceOrders(4,seen,{minSupport:3});
+  assert.equal(m.span,1);
+  for(const t of seen)assert.equal(m.predict(t.seq),t.value);
+  assert.equal(m.predict([1,0,3,2]),false);
+  assert.equal(m.predict([1,0,2,3]),true);
+});

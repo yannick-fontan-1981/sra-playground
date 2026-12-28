@@ -92,3 +92,65 @@ export function separate(rows,targets){
   }
   return tests;
 }
+
+// Try disjunctive alternatives only after a single conjunction has failed.
+// A separating observation partitions the successes. Each resulting
+// explanation must independently exclude *all* known failures. The split
+// itself does not become a new mandatory condition.
+export function alternativesFor(rows,{minSupport=2,...options}={}){
+  const single=requirements(rows,options);
+  if(single.status==='proposed')return {status:'proposed',variants:[[single]],cost:single.width};
+  if(single.status==='unfinished'||single.status==='insufficient')return single;
+  const yes=rows.filter(t=>t.accepted===true),no=rows.filter(t=>t.accepted===false);
+  if(yes.length<2*minSupport)return single;
+  let cost=Infinity,variants=[];
+  const seen=new Set(),n=indices(yes[0].facts.length);
+  // Collapse tests only for allocating the examples. Keep the original
+  // columns when explaining a bin so aliases and rivals remain visible.
+  let cut=false;
+  function split(side){
+    if(cut)return;
+    const first=side(yes[0]);
+    const signature=yes.map(t=>+(side(t)===first)).join('');
+    if(seen.has(signature))return;
+    const bins=[yes.filter(side),yes.filter(t=>!side(t))];
+    if(bins.some(t=>t.length<minSupport))return;
+    if(seen.size>=(options.limit??4096)){cut=true;return}
+    seen.add(signature);
+    const pair=bins.map(t=>requirements([...t,...no],options));
+    if(pair.some(v=>v.status==='unfinished')){cut=true;return}
+    if(!pair.every(t=>t.status==='proposed'))return;
+    const price=pair[0].width+pair[1].width;
+    if(price>cost)return;
+    if(price<cost){cost=price;variants=[]}
+    variants.push(pair);
+  }
+  const vary=new Map();
+  for(const j of n){
+    if(!yes.every(t=>known(t.facts[j])))continue;
+    const pivot=yes[0].facts[j];
+    const code=yes.map(t=>+(t.facts[j]===pivot)).join('');
+    if(code.includes('0'))vary.set(code,j);
+  }
+  for(const j of vary.values())split(t=>t.facts[j]);
+  // Two valid pathways may overlap and lack a separating literal.
+  // Try a two-measurement boundary if no single split suffices.
+  if(!variants.length&&!cut){
+    const columns=[...vary.values()];
+    for(const [index,j]of columns.entries())for(const k of columns.slice(0,index)){
+      for(const x of [false,true])for(const y of [false,true])
+        split(t=>t.facts[j]===x&&t.facts[k]===y);
+    }
+  }
+  if(cut)return {status:'unfinished'};
+  return variants.length?{status:'proposed',cost,variants}:single;
+}
+export function testAlternatives(model,facts){
+  if(!model.variants?.length)return;
+  const values=model.variants.map(path=>{
+    const readings=path.map(t=>testRequirements(t,facts));
+    if(readings.includes(true))return true;
+    if(readings.every(x=>x===false))return false;
+  });
+  if(values.every(x=>x===values[0]))return values[0];
+}
