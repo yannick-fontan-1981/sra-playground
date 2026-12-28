@@ -15,6 +15,7 @@ const variants={
   analogy:{script:'analogies',entry:'compareAnalogy',deps:['possible-analogies'],file:'U243b-analogies'},
   composition:{script:'composition',entry:'compareComposition',
     deps:['coherence-roles','composed-questions','possible-analogies'],file:'U247a-composition'},
+  holdout:{script:'holdout',entry:'holdout',deps:['possible-analogies'],file:'U250a-holdout'},
   views:{script:'views',entry:'readings',
     deps:['contrast-laws','contrast-views','variable-arguments','possible-analogies'],file:'U248b-views'},
   arguments:{script:'arguments',entry:'variations',
