@@ -3,11 +3,10 @@
 // screen dependencies. The evidence adapter checks every site.
 import {sameSequence,distinct} from './collections.mjs';
 import {key} from './scene.mjs';
+import {routeHoldings} from './relocation.mjs';
 export function exchange(state,from,to){
   if(from===to||state[from]==null||to<0||to>=state.length)return;
-  const next=state.slice();
-  [next[from],next[to]]=[state[to],state[from]];
-  return next;
+  return routeHoldings(state,state[to]==null?[[from,to]]:[[from,to],[to,from]]);
 }
 export function locations(places){
   if(places.some(t=>t.length>1))return;

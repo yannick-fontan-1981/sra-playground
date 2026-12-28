@@ -3,17 +3,14 @@
 // every resource. Search has no access to the screen, layout or gestures.
 import {demands,recovery,obligations,rememberCosts} from './collective-goals.mjs';
 import {costGoal,uniform,alternatives,reconsider} from './search.mjs';
-import {refusal} from './admission.mjs';
-import {batch} from './material-flow.mjs';
+import {relocate} from './relocation.mjs';
 import {Alternatives,information,entailed,jointLaw} from './contexts.mjs';
 
 export function complete(spec,places){
   return places.every((items,j)=>items.every(i=>spec.items[i].where.includes(j)));
 }
 export function eligible(spec,places,i,j){
-  const a=places[i],b=places[j];
-  if(i===j||!a?.length||!b)return false;
-  return !refusal(b,a.at(-1),station(spec,j));
+  return !!transfer(spec,places,i,j);
 }
 export function station(spec,j){
   return {limit:spec.capacity[j],
@@ -21,14 +18,7 @@ export function station(spec,j){
     top:(base,item)=>spec.precedence?.[base]?.includes(item)};
 }
 export function transfer(spec,places,i,j){
-  if(!eligible(spec,places,i,j))return;
-  const cargo=[places[i].at(-1)];
-  const changed=batch([{site:i,from:cargo},{site:j,to:cargo}],
-    k=>places[k],k=>spec.capacity[k],()=>true);
-  if(!changed)return;
-  const next=places.slice();
-  for(const [site,items]of changed)next[site]=items;
-  return next;
+  return relocate(places,[[i,j]],k=>station(spec,k));
 }
 export const identity=p=>p.map(a=>a.join(',')).join('/');
 // A member that is already well placed but covers a necessary
