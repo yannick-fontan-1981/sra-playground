@@ -288,6 +288,7 @@ export function configuration(policy){
     journeys:!!checkpoint.journeys&&!cut.includes('journeys'),
     sampleLaws:!!checkpoint.sampleLaws&&!cut.includes('samples'),
     vectorLaws:!!checkpoint.vectorLaws&&!cut.includes('vectors'),
+    networkLaws:!!checkpoint.networkLaws&&!cut.includes('compoundlimits'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -441,6 +442,8 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.networkLaws)
+      this.stats.marginals??={paths:0,orientations:0,indirect:0,credit:0};
     if(this.options.sampleLaws)
       this.stats.samples??={classified:0,extended:0,distinguished:0,visual:0,jump:0,selected:0,credited:0};
     if(this.options.continuationTests){
@@ -645,6 +648,12 @@ export class Reasoner{
       if(access)plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
     }
     const c=plan.command,a=action(c);
+    if(this.stats.marginals&&plan.course){
+      const proof=plan.course.proof;
+      if(proof.law==='marginals')this.stats.marginals.paths++;
+      if(proof.law==='reciprocity')this.stats.marginals.orientations++;
+      if(proof.selectionCost!=null)this.stats.marginals.indirect++;
+    }
     if(this.stats.samples){
       const counts=this.stats.samples,rule=plan.classification?.claim;
       const link=plan.course?.live?.proof;
@@ -896,6 +905,8 @@ export class Reasoner{
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
     if(naming&&!p.meaning.key)this.keyStudy?.consider(p.meaning.intent,observed.some(t=>t.matched===false));
+    if(this.stats.marginals&&credit&&['reciprocity','marginals'].includes(p.plan.course?.proof?.law))
+      this.stats.marginals.credit++;
     if(this.stats.samples&&credit&&(p.plan.classification||p.plan.course?.live?.proof?.law==='exemplar'))
       this.stats.samples.credited++;
     this.pursuit?.controls?.observe(p.plan,n,credit);

@@ -82,3 +82,54 @@ function visit(domains,limits,accept,limit){
   const first=search(domains.map(a=>a.map((_,i)=>i)));
   return {first,nodes,reductions,cut};
 }
+
+// Include a charged resource as a constraint, not a sorting heuristic.
+// The first feasible assignment is a witness. Only a completed lower
+// search can certify that no cheaper assignment exists.
+export function minimize(domains,limits,{price,limit=8192,ceiling=Infinity,accept=()=>true}={}){
+  if(!Number.isSafeInteger(limit)||limit<1||!(ceiling>=0))throw Error('Invalid limit');
+  const costs=domains.map((row,i)=>row.map(t=>price(t,i)));
+  if(costs.some(r=>r.some(x=>!Number.isSafeInteger(x)||x<0)))throw Error('Invalid contribution price');
+  if(!domains.length||domains.some(r=>!r.length))return {unsatisfied:true,nodes:0};
+  const tag=limits.length;
+  const priced=domains.map((row,i)=>row.map((t,j)=>({item:t,amount:costs[i][j],
+    terms:[...t.terms,[tag,costs[i][j]]]})).sort((a,b)=>a.amount-b.amount));
+  let lower=costs.reduce((a,row)=>a+Math.min(...row),0);
+  let upper=Math.min(ceiling,costs.reduce((a,row)=>a+Math.max(...row),0));
+  let best,nodes=0,reductions=0,trials=0,cut=false;
+  while(lower<=upper){
+    if(nodes>=limit){cut=true;break}
+    const cap=best?Math.floor((lower+upper)/2):upper;
+    const result=visit(priced,[...limits,[0,cap]],a=>accept(a.map(t=>t.item)),limit-nodes);
+    trials++;nodes+=result.nodes;reductions+=result.reductions;
+    if(result.cut){cut=true;break}
+    if(!result.first){lower=cap+1;continue}
+    const found=result.first.choice;
+    const cost=found.reduce((n,t)=>n+t.amount,0);
+    best={cost,choice:found.map(t=>t.item)};
+    upper=cost-1;
+  }
+  return {...best,nodes,reductions,trials,balances:limits.length,lower,cut,
+    optimal:!cut&&!!best,unsatisfied:!cut&&!best};
+}
+
+// Find values that lack any global extension. A cut retains all the
+// remaining values. Local interval consistency alone is insufficient.
+export function support(domains,limits,{limit=4096,accept=()=>true}={}){
+  const open=domains.map(r=>r.slice()),removed=[],backed=domains.map(()=>new Set());
+  let nodes=0,cut=false;
+  outer:for(const [i,row] of open.entries())for(const term of [...row]){
+    if(backed[i].has(term))continue;
+    if(nodes>=limit){cut=true;break outer}
+    const input=open.slice();input[i]=[term];
+    const q=visit(input,limits,accept,limit-nodes);
+    nodes+=q.nodes;
+    if(q.cut){cut=true;break outer}
+    if(q.first){
+      q.first.choice.forEach((v,k)=>backed[k].add(v));
+    }else{
+      row.splice(row.indexOf(term),1);removed.push([i,domains[i].indexOf(term)]);
+    }
+  }
+  return {open,removed,nodes,cut,unsatisfied:open.some(t=>!t.length)};
+}

@@ -5,7 +5,9 @@
 import {total as full} from './collections.mjs';
 import {meshes} from './mesh.mjs';
 import {by} from './scene.mjs';
-import {solve} from './balance.mjs';
+import {solve,minimize} from './balance.mjs';
+import {prefixDomain,marginalPlan,marginTotals} from './marginal-plan.mjs';
+import {cornerFocus,viaFocus} from './propagation.mjs';
 import {closure,spin,conduit,operate,delta,reading,feedback} from './propagation.mjs';
 export {spin};
 
@@ -53,9 +55,10 @@ export function network(g,exact=false){
   return {bg,ports,sides,mass,leaks,exact};
 }
 
-export function rotations(g,{sides,ports,leaks,bg,exact},left,sense=1,contrasts=false){
+export function rotations(g,{sides,ports,leaks,bg,exact},left,sense=1,contrasts=false,widen=false){
   const n=ports.length,links=full(ports.map(full));
-  if(!leaks||links%2||links<2*(n-1)||!ports.some(a=>full(a)===1))return;
+  if(links%2||links<2*(n-1)||!widen&&(!leaks||!ports.some(a=>full(a)===1)))return;
+  if(!leaks&&closure(sides,ports).groups.length===1)return;
   const rows=[[0,left]];
   const pairs=sides.map((side,i)=>side.map(j=>j>i?rows.push([0])-1:undefined));
   const domains=ports.map((a,i)=>{
@@ -74,8 +77,9 @@ export function rotations(g,{sides,ports,leaks,bg,exact},left,sense=1,contrasts=
     }
     return orbit;
   });
-  const result=solve(domains,rows,{accept:a=>closure(sides,a.map(t=>t.edges)).groups.length===1});
-  if(!result)return;
+  const accept=a=>closure(sides,a.map(t=>t.edges)).groups.length===1;
+  const result=widen?minimize(domains,rows,{price:t=>t.turns,ceiling:left,accept}):solve(domains,rows,{accept});
+  if(!result?.choice)return;
   const {choice,nodes,reductions,balances}=result;
   // Try to separate "sealed" from "connected" without changing the
   // inventory. The same local rotations, port equations and price
@@ -97,7 +101,8 @@ export function rotations(g,{sides,ports,leaks,bg,exact},left,sense=1,contrasts=
     }));
   });
   return {steps,support:links/2,proof:{law:'reciprocity',box:g.box,step:g.step,
-    places:n,links:links/2,leaks,nodes,reductions,balances,sense,...comparison&&{comparison}}};
+    places:n,links:links/2,leaks,nodes,reductions,balances,sense,
+    ...widen&&{cost:result.cost,optimal:result.optimal,cycles:links/2-n+1},...comparison&&{comparison}}};
 }
 
 // Read a unary scale at either margin. An explicit hollow token can
@@ -124,7 +129,7 @@ function margins(s,g,axis){
   return bands;
 }
 
-export function branches(s,g,{sides,ports,leaks,mass},left,observe=false){
+export function branches(s,g,{sides,ports,leaks,mass},left,observe=false,widen=false){
   if(leaks||ports.some(a=>full(a)>2))return;
   const domains=[];
   for(const path of closure(sides,ports).groups){
@@ -132,6 +137,13 @@ export function branches(s,g,{sides,ports,leaks,mass},left,observe=false){
     if(ends.length!==2||mass[ends[0]]===mass[ends[1]])return;
     const seq=[ends[0]];
     for(const i of seq)for(let d=0;d<4;d++)if(ports[i][d]&&!seq.includes(sides[i][d]))seq.push(sides[i][d]);
+    if(widen){
+      domains.push(prefixDomain(seq,i=>{
+        const [x,y]=g.coord(i);
+        return [[x,1],[g.n+y,1]];
+      }));
+      continue;
+    }
     const a=[{terms:[],prefix:[]}];
     const terms=[[g.n+g.m,1]],prefix=[];
     for(const i of seq){
@@ -143,9 +155,10 @@ export function branches(s,g,{sides,ports,leaks,mass},left,observe=false){
   }
   for(const horizontal of margins(s,g,0))for(const vertical of margins(s,g,1)){
     const x=horizontal.quota,y=vertical.quota;
-    if(full(x)!==full(y))continue;
-    const result=solve(domains,[...x.concat(y).map(k=>[k]),[0,left]]);
-    if(!result)continue;
+    if(!marginTotals([x,y]).possible)continue;
+    const limits=x.concat(y).map(k=>[k]);
+    const result=widen?marginalPlan(domains,limits,left):solve(domains,[...limits,[0,left]]);
+    if(!result?.choice)continue;
     const {choice,nodes,reductions,balances}=result;
     const steps=choice.flatMap(({prefix})=>{
       if(!prefix.length)return [];
@@ -155,7 +168,8 @@ export function branches(s,g,{sides,ports,leaks,mass},left,observe=false){
     if(steps.length)return {steps,support:full(x)+domains.length,
       ...observe&&{structure:{x,y,paths:domains.map(a=>a.at(-1).prefix),
         marks:horizontal.points.concat(vertical.points)}},proof:{
-      law:'marginals',box:g.box,step:g.step,x,y,chains:domains.length,nodes,reductions,balances}};
+      law:'marginals',box:g.box,step:g.step,x,y,chains:domains.length,nodes,reductions,balances,
+      ...widen&&{margins:result.proof}}};
   }
 }
 
@@ -175,7 +189,8 @@ export function project(s,g,net,p){
   return {cfg,route,goal:prior};
 }
 export function proposals(s,menu,left,options={}){
-  if(!menu.includes(6))return [];
+  const widen=!!options.networkLaws;
+  if(!menu.includes(6)&&!(widen&&menu.includes(5)))return [];
   const out=[];
   const enabled=options.relative!==false&&!options.noFlow;
   for(const g of meshes(s)){
@@ -183,14 +198,27 @@ export function proposals(s,menu,left,options={}){
     const add=p=>{
       if(!p)return;
       if(enabled)p.process=project(s,g,net,p);
+      if(widen&&p.process)p.process.cfg.scope=[];
+      if(!menu.includes(6)){
+        const cfg=p.process?.cfg;
+        if(!cfg)return;
+        const focus=cornerFocus(g.cells,net.bg,s.rows);
+        if(focus===null)return;
+        cfg.menu=menu.slice();
+        cfg.initial={...cfg.initial,focus};
+        const bound=viaFocus(cfg,cfg.initial,p.steps,menu,left);
+        if(!bound)return;
+        p.proof.selectionCost=bound.steps.length-p.steps.length;
+        p.process={cfg,route:bound.route,goal:bound.goal};p.steps=bound.steps;
+      }
       out.push(p);
     };
     if(!options.noMargins){
-      add(branches(s,g,net,left,enabled));
+      add(branches(s,g,net,left,enabled,widen));
     }
     if(!options.noPortAgreement){
       for(const sense of [1,-1]){
-        add(rotations(g,net,left,sense,options.comparisons));
+        add(rotations(g,net,left,sense,options.comparisons,widen));
       }
     }
   }

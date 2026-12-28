@@ -7,6 +7,7 @@ import {sameSequence as same,total as size,difference as changed,sameEncoding} f
 import {pixel as read} from './geometry.mjs';
 import {unit,contains} from './scene.mjs';
 import {witness} from './witness.mjs';
+import {reachRules} from './marginal-plan.mjs';
 
 export const spin=(a,k)=>a.map((_,i)=>a[(i+4-k%4)%4]);
 
@@ -89,9 +90,10 @@ function sums(g,cfg,extent){
 }
 function distribution(cfg,ports){
  const {reach,links,leaks,cycles,groups}=closure(cfg.sides,ports,cfg.root);
- const active=reach.slice().sort((a,b)=>a-b);
+ const criteria=cfg.spread&&distributionTest(cfg.sides,ports,cfg.spread);
+ const active=criteria?.active??reach.slice().sort((a,b)=>a-b);
  return {links,leaks,cycles,components:groups.length,active,
-   complete:groups.length===1&&!leaks&&(!cfg.tree||!cycles)};
+   complete:criteria?criteria.complete:groups.length===1&&!leaks&&(!cfg.tree||!cycles)};
 }
 function findRoot(s,g,net){
  const centers=g.cells.map(t=>read(s,t.p));
@@ -144,7 +146,10 @@ export function operate(cfg,prior,cmd){
    return {focus,edit,change,extent:change.next,show:sums(g,cfg,change.next)};
  }
  const ports=prior.ports.slice();
- ports[focus]=spin(ports[focus],cfg.sense);
+ const binding=cfg.channels?.[cmd.d];
+ const targets=binding?.group?.[focus]??[focus];
+ if(!targets.length||targets.some(i=>!ports[i]))return;
+ for(const i of new Set(targets))ports[i]=spin(ports[i],binding?.turns??cfg.sense);
  return {focus,edit,ports,show:distribution(cfg,ports)};
 }
 export function delta(a,b){
@@ -271,6 +276,7 @@ export function correctionPath(cfg,state,goal,limit){
    route.push({before:state,after,effect});
    state=after;
  }
+ if(cfg.menu&&!cfg.menu.includes(6))return viaFocus(cfg,route[0].before,steps,cfg.menu,limit);
  return {steps,route};
 }
 // A competing skill can change the board without invalidating the
@@ -295,5 +301,77 @@ export function observeProcess(process,n,credit,film,measure){
  const {actual,...checks}=reconcile(cfg,predicted,n,credit,film,measure);
  const valid=checks.local&&checks.active&&checks.focus&&checks.credit;
  const signs=feedback(predicted.show.compare,actual?.inks,cfg.calibration,valid);
- return {...checks,...signs&&{signs},compatible:checks.missing?undefined:valid};
+ let causes;
+ if(cfg.scope&&actual){
+   if(cfg.paths&&predicted.change&&predicted.edit&&actual.active){
+     const {owner}=predicted.change;
+     const events=cfg.scope[owner]??=[];
+     if(events.length<64){
+       events.push({at:predicted.focus,seen:actual.active});
+       causes={possible:reachRules(cfg.paths[owner],events),verified:events.length};
+     }
+   }else if(actual.ports&&actual.active){
+     const reach=['reciprocal','out','in','either'].map(mode=>{
+       const t=distributionTest(cfg.sides,actual.ports,{sources:[cfg.root],mode,closed:false,connected:false});
+       return {mode,explains:same(t.active,actual.active),covered:t.covered,sealed:t.sealed};
+     });
+     causes={reach};
+   }
+ }
+ return {...checks,...signs&&{signs},...causes&&{causes},compatible:checks.missing?undefined:valid};
+}
+
+// A reciprocal link, a connection to an active source and a legal
+// terminal configuration are independent predicates on a network.
+export function distributionTest(sides,ports,{sources=[0],needed,mode='reciprocal',
+   closed=true,connected=true,cycles}={}){
+ const structural=closure(sides,ports);
+ const active=new Set(sources);
+ if(!sources.length||sources.some(i=>!ports[i])||!['reciprocal','out','in','either'].includes(mode))return;
+ for(const i of active)for(const [d,j] of sides[i].entries()){
+   if(j==null||!ports[j])continue;
+   const out=!!ports[i][d],incoming=!!ports[j][d^2];
+   if(mode==='out'?out:mode==='in'?incoming:mode==='either'?incoming||out:incoming&&out)active.add(j);
+ }
+ const covered=(needed??ports.map((_,i)=>i)).every(i=>active.has(i));
+ const sealed=!structural.leaks;
+ const all=structural.groups.length===1;
+ return {active:[...active].sort((a,b)=>a-b),covered,sealed,connected:all,cycles:structural.cycles,
+   complete:covered&&(!closed||sealed)&&(!connected||all)&&(cycles==null||cycles===structural.cycles)};
+}
+
+// Navigation and activation need not be the same command. A point
+// command binds the recipient directly. Other channels are charged for
+// reaching the right focus and rechecked for each subsequent edit.
+export function focusPath(g,from,to,menu){
+ if(!g.cells[to])return;
+ if(menu.includes(6))return [{d:6,p:g.cells[to].p}];
+ if(!menu.includes(5))return;
+ if(from===to||from==null&&to===0)return [{d:5}];
+ const seen=new Set([from]),queue=[{at:from,steps:[]}];
+ for(const entry of queue)for(const d of menu){
+   if(d<1||d>4)continue;
+   const at=entry.at==null?0:g.neighbor(entry.at,unit[d]);
+   if(at==null||seen.has(at))continue;
+   const steps=entry.steps.concat({d});
+   if(at===to)return steps.concat({d:5});
+   seen.add(at);queue.push({at,steps});
+ }
+}
+export function viaFocus(cfg,prior,steps,menu,limit){
+ const result=[],route=[];
+ let state=prior;
+ for(const [i,step] of steps.entries()){
+   const actions=focusPath(cfg.g,state.focus,step.to,menu);
+   if(!actions||result.length+actions.length>limit)return;
+   for(const command of actions){
+     const next=operate(cfg,state,command);
+     if(!next||next.show.complete!==(i===steps.length-1&&next.edit))return;
+     const effect=delta(state,next);
+     const projection=next.edit?{...step,command}:{command,to:next.focus,box:cfg.g.cells[next.focus].bbox,focus:true};
+     result.push(projection);route.push({before:state,after:next,effect});
+     state=next;
+   }
+ }
+ return {steps:result,route,goal:state};
 }
