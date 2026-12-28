@@ -30,7 +30,9 @@ import {recallStudies} from './teaching-recall.mjs';
 import {endurance} from './teaching-endurance.mjs';
 import {restoredRoutes} from './teaching-restores.mjs';
 import {connectors} from './teaching-connectors.mjs';
+import {designations} from './teaching-designations.mjs';
 const instruments={
+  designations,
   connectors,
   restoredRoutes,
   endurance,

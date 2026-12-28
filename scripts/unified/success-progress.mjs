@@ -30,6 +30,8 @@ import {recoveryEvidence} from './success-restores.mjs';
 import {alternateSupports} from './transfer-restores.mjs';
 import {connectorEvidence} from './success-connectors.mjs';
 import {auditReuse,auditPrice} from './transfer-connectors.mjs';
+import {routeEvidence,channelEvidence} from './success-designations.mjs';
+import {auditModes} from './transfer-designations.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -386,6 +388,19 @@ export function revisions(){
   assert(p.tests===94&&p.extra===77&&p.prices.length>1);
   record('COMB',3,'model',['courses','visit-costs','search','itinerary-feedback'],
     'Une couverture acquise persiste après changement de commande. Un témoin sans doublon certifie la borne. Après déviation, une recherche sur position et obligations restantes calcule les raccordements. Les 94 reprises sont vérifiées jusqu’au crédit et contre un budget réduit d’une unité, dont 53 nécessitent des revisites.',{...p,prices});
+  }
+  {
+  const {channels,...q}=routeEvidence(),m=channelEvidence(),lab=auditModes();
+  assert(m.distinct===18&&m.old===150&&m.controlled.every(t=>t.credits===6)&&lab.different);
+  assert(channels.length===6&&channels.every((t,i)=>t.won===6&&t.options===(i%2?m.pairs:0)));
+  record('ZIPP',1,'principle',['courses','path-options','continuations','visits'],
+    'Comparer une entrée physique et une adresse dans la suite ordonnée. Les 314 comparaisons appariées incluent 18 divergences. Le planificateur recompile le parcours pour des directions seules et confirme aussi des gestes équivalents exécutés par un autre participant.',{...m,channels,lab});
+  assert(q.pairs.length===6&&q.pairs.every((p,i)=>p.won===6&&p.backward===34&&p.options===(i%2?105:0)));
+  assert(q.negative===29&&q.comparable===100&&q.contrasts===30&&lab.unreachable&&lab.multiple);
+  record('AMZE',2,'principle',['path-options','courses','continuations','itinerary-feedback'],
+    'Contraster les offres dont le nombre de sorties est identique et le prix de retour au but différent. Le test de chaque successeur est suivi de la meilleure continuation. Cent réserves identifiées et cinq incertaines sont séparées.',q);
+  record('AMZE',4,'principle',['inverse-images','continuations','path-options','visits'],
+    'La remontée depuis le but existait dans le constructeur de trajets. Son usage a été vérifié, son opérateur de coût partagé avec les autres préimages et les 105 coûts de continuation confrontés aux interventions. Les 16 384 distances synthétiques sont vérifiées indépendamment.',{...q,lab});
   }
   return updates;
 }
