@@ -54,8 +54,8 @@ import {family,vocabulary} from './interaction.mjs';
 import {add,assimilate,episode,opKey} from './effects.mjs';
 import {propose,pointRole,accessPlan} from './relations.mjs';
 import {Access} from './access.mjs';
-import {ControlStudy} from './control-study.mjs';
-import {Meanings,changes as changedHeadings,directions as axes} from './control-alphabet.mjs';
+import {ControlStudy,readCommand} from './control-study.mjs';
+import {Meanings,directions as axes} from './control-alphabet.mjs';
 import {BranchChoice} from './branch-choice.mjs';
 import {ObjectPreference} from './object-preference.mjs';
 import {PeerEffects} from './peer-effects.mjs';
@@ -274,6 +274,8 @@ export function configuration(policy){
     scopeRevision:checkpoint.scopeRevision&&!cut.includes('broadscope'),
     rivalGoals:checkpoint.rivalGoals&&!cut.includes('singlegoal'),
     functionInquiry:checkpoint.functionInquiry&&!cut.includes('functionquestion'),
+    turnInquiry:checkpoint.turnInquiry&&!cut.includes('turnquestion'),
+    allowPose:!cut.includes('motionpose'),allowChallenge:!cut.includes('inquiryguard'),
     noKeyRestart:cut.includes('inputrestart'),
     meaningSource:cut.includes('localmeaning')?'checkedLocal':cut.includes('priormeaning')?'checkedPrior':'contrast',
     localDirections:cut.includes('localdirections'),
@@ -367,7 +369,8 @@ export class Reasoner{
   constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings){
     if(options.meanings&&meanings)this.meanings=new Meanings(meanings,options.meaningSource,{partial:options.sparseInputs});
     if(options.testMeanings&&this.meanings)
-      this.keyStudy=new ControlStudy(this.meanings,{restart:!options.noKeyRestart,functions:options.functionInquiry});
+      this.keyStudy=new ControlStudy(this.meanings,{restart:!options.noKeyRestart,functions:options.functionInquiry,
+        pose:options.turnInquiry&&options.allowPose,challenge:options.turnInquiry&&options.allowChallenge});
     if(options.branchChoices&&directions)this.directions=new BranchChoice(directions,options);
     if(options.priorityVotes&&votes)this.selector=new ObjectPreference(votes,options.orderPrior);
     if(options.peerEffects&&peers)this.peers=new PeerEffects(peers);
@@ -763,9 +766,9 @@ export class Reasoner{
         this.stats.separations=(this.stats.separations??0)+1;
       }
     }
-    const naming=p.meaning&&n&&o.state==='NOT_FINISHED'&&o.frame_hash!==p.snapshot.hash?
-      this.meanings.note(p.meaning.pressed,changedHeadings(p.s.raw??p.s,n.raw??n)):undefined;
-    if(naming&&!p.meaning.key)this.keyStudy?.consider(p.meaning.intent);
+    const commandReading=p.meaning&&n&&o.state==='NOT_FINISHED'&&o.frame_hash!==p.snapshot.hash?
+      readCommand(p.s.raw??p.s,n.raw??n,this.keyStudy?.pose):undefined;
+    const naming=commandReading&&this.meanings.note(p.meaning.pressed,commandReading.reading);
     const branchResult=this.directions?.learn(p.s.raw??p.s,p.c.d,n,credit,p.plan.branchChoice);
     if(n&&!this.options.noAperture)e.surface?.measure(n);
     e.companion?.after(p.s.raw??p.s,n?.raw??n,p.c,p.ref,p.plan,o.available_action_refs.map(x=>Number(x.slice(6))),next.left);
@@ -790,6 +793,7 @@ export class Reasoner{
       this.stats[matched==null?'unknown':matched?'yes':'no']++;
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
+    if(naming&&!p.meaning.key)this.keyStudy?.consider(p.meaning.intent,observed.some(t=>t.matched===false));
     this.pursuit?.observe(p.plan,p.ref,p.facts,observed,credit,p.judgements);
     if(p.judgements)this.appraisal.resolveTogether(p.judgements.map((forecast,i)=>({forecast,truth:observed[i].matched})),ref);
     if(this.mobility&&!this.options.fixedMotion){
@@ -839,7 +843,7 @@ export class Reasoner{
     const assignment=observeOptions(e,p,n,credit,ref);
     const scopeReadings=observeField(e,p.field?.requests,n,remaining);
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
-    this.last={...naming&&{naming},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }

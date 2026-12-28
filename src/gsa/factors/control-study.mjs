@@ -7,6 +7,14 @@ import {partitionBy} from './opportunity.mjs';
 import {Meanings,changes,directions} from './control-alphabet.mjs';
 import {scan} from './scene.mjs';
 import {bindingSpace,inquiry,recall} from './functional-bindings.mjs';
+import {poseChanges} from './turning-motion.mjs';
+
+export function readCommand(before,after,pose){
+  const delta=pose?poseChanges(before,after):undefined;
+  const reading=changes(before,after,delta);
+  const turns=delta?.groups?.map(({a,b,d,turns})=>({from:a.p,to:b.p,parts:a.parts.length,d,turns}));
+  return {reading,turns};
+}
 
 function strongest(row){
   const top=Math.max(...row);
@@ -48,8 +56,8 @@ export function askChannel(charts,tries,unavailable=new Set(),threshold=8){
 const signature=b=>[b.o.frame_hash,b.o.state,b.o.levels_completed,b.o.available_action_refs.join()].join('/');
 const four=b=>directions.every(d=>b.o.available_action_refs.includes('ACTION'+d));
 export class ControlStudy{
-  constructor(meaning,{restart=true,functions=false}={}){
-    this.functions=functions;
+  constructor(meaning,{restart=true,functions=false,pose=false,challenge=false}={}){
+    this.functions=functions;this.pose=pose;this.challenge=challenge;
     if(!(meaning instanceof Meanings))throw Error('Missing interpretations');
     this.meaning=meaning;
     this.restart=restart;
@@ -58,7 +66,7 @@ export class ControlStudy{
   boundary(){this.active=undefined;this.start=undefined;this.trial=undefined;this.review=false;this.replan=false}
   // Feedback has the visual result but may omit host controls. Check the
   // current menu and remaining cost only when a new gesture is requested.
-  consider(intent){this.review=true;this.lastIntent=intent}
+  consider(intent,refuted){this.review=true;this.lastIntent=intent;this.refuted=refuted}
   bindings(){
     return this.functions?bindingSpace(this.charts().map(t=>t.mass)):undefined;
   }
@@ -74,12 +82,15 @@ export class ControlStudy{
         start.level!==b.o.levels_completed||!b.canReset||b.left<=start.price+1)return;
     let initial=contradictions(this.charts().map(t=>t.mass));
     const space=this.bindings();
-    if(!initial.length&&space?.displaced.length&&!this.reconsider&&!space.contested.length){
+    if(!initial.length&&space?.displaced.length&&!this.reconsider&&!space.contested.length&&
+       (!this.challenge||this.refuted)){
       // A first discrepancy warrants a discriminating question, not
       // an immediate transfer. Ask while a recovery is affordable.
       const active=space.displaced.filter(({input:i,observed:j})=>
         this.charts().every(t=>!t.mass[i][i]&&(!t.count[i]||strongest(t.mass[i])===j)));
-      if(active.length)initial=active.map(t=>[t.input,t.observed]);
+      const supported=space.supported||active.some(({input:i})=>
+        this.charts().some(t=>t.count[i]>1)||this.charts().length>1&&this.charts().every(t=>t.count[i]));
+      if(active.length&&(!this.challenge||supported))initial=active.map(t=>[t.input,t.observed]);
     }
     if(!initial.length)return;
     this.spent.add(start.signature);
@@ -162,8 +173,8 @@ export class ControlStudy{
     const {b,pressed,candidate}=t;
     const credit=next.o.levels_completed>b.o.levels_completed;
     const changed=next.o.frame_hash!==b.o.frame_hash;
-    const reading=changed&&!credit&&next.o.state==='NOT_FINISHED'?
-      changes(scan(b.rows),scan(next.rows)):[];
+    const {reading,turns}=changed&&!credit&&next.o.state==='NOT_FINISHED'?
+      readCommand(scan(b.rows),scan(next.rows),this.pose):{reading:[]};
     const naming=this.meaning.note(pressed,reading);
     const {idle,tries}=this.active;
     if(changed&&naming)idle.clear();else idle.add(candidate.i);
@@ -173,6 +184,6 @@ export class ControlStudy{
     else if(changed&&!naming)this.active.reverse={signature:signature(b),i:candidate.i};
     const observed=[...new Set(reading.map(t=>t.heading-1))];
     const matched=observed.length===1?candidate.possible.includes(observed[0]):null;
-    return {pressed,credit,changed,naming,observed,matched};
+    return {pressed,credit,changed,naming,observed,matched,...turns&&{turns}};
   }
 }
