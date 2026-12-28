@@ -65,7 +65,8 @@ export const series={
   U214b:['factoredtrendtests','trendtrials',['SERI']],
   U214c:['factoredcrossmotions','crosstrials',['SERI']],
   U214e:['factoredregistertests','registertrials',['STCK']],
-  U214f:['factoredocclusiontests','occludedparts',['STCK']]
+  U214f:['factoredocclusiontests','occludedparts',['STCK']],
+  U214g:['factoredpushsupports','backwardcontacts',['STCK']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

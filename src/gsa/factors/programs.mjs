@@ -2,6 +2,7 @@
 // of one program is cheap even if its individual displacements are not.
 // Keep shortcuts through another editable state as separate subproblems.
 import {initialState,issue,responses,stamp,tick,copy,success} from './instructions.mjs';
+import {backwardSupports} from './backward-supports.mjs';
 
 export function editWord(old,target){
   const keep=new Set();
@@ -112,6 +113,17 @@ export function synthesize(field,left,options={}){
       }
     }
     visit(state,0,0,false);
+  }
+  // A constructive upper bound may solve a long word even if the
+  // enumeration runs out. Its terminal suffix must pass the same
+  // response-order and editing checks as any enumerated candidate.
+  if(options.backwardPush&&maxStages>=1&&maxCalls>=1){
+    const path=backwardSupports(field,start,field.capacity,options.supportLimit);
+    if(path){
+      const edits=editWord(live(start),path.word);
+      accept([{word:path.word,calls:1,edits}]);
+      if(best)best.supports=path;
+    }
   }
   const quick=Math.min(field.capacity,5);
   explore(initial,quick,todo,true);

@@ -247,6 +247,7 @@ export function configuration(policy){
     crossingTests:checkpoint.crossingTests&&!cut.includes('crosstrials'),
     registerTests:checkpoint.registerTests&&!cut.includes('registertrials'),
     occlusionTests:checkpoint.occlusionTests&&!cut.includes('occludedparts'),
+    backwardPush:checkpoint.backwardPush&&!cut.includes('backwardcontacts'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

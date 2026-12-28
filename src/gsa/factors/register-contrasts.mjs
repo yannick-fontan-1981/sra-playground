@@ -70,3 +70,27 @@ export function readMotion(field,trace,film,credit){
   const frames=credit?film?.slice(0,-1):film;
   return orderWitnesses(trace.events,frames??[],compatible,(a,b)=>stamp(a)===stamp(b));
 }
+
+// Change the programme at a known editable site, never during
+// execution. Share this constructor across distinct investigations.
+export function plannedWord(field,state,word,horizon){
+  const edits=editWord(state.word.slice(0,state.h[0]),word);
+  if(!word.length||word.length>field.capacity||edits.some(t=>t.add!=null&&!field.alphabet.includes(t.add)))return;
+  return {edits,word,...forecastTurns(field,programState(state,word),horizon)};
+}
+export function landingTests(field,state,{word,contacts}){
+  const tests=[];
+  for(const end of contacts){
+    if(!end.absorbed)continue;
+    const first=contacts.find(t=>t.i===end.i&&t.index<end.index&&!t.absorbed&&
+      word[t.index]===word[end.index]&&t.landing===end.p);
+    if(!first)continue;
+    const prefix=plannedWord(field,state,word.slice(0,first.index+1),1);
+    const unchanged=word.map((c,j)=>j>first.index&&j<end.index?word[first.index]:c);
+    const repeated=plannedWord(field,state,unchanged,1);
+    if(!prefix||!repeated||prefix.truncated||repeated.truncated)continue;
+    const without=forecastTurns({...field,risks:new Set()},state,1);
+    tests.push({first,end,prefix,repeated,without});
+  }
+  return tests;
+}

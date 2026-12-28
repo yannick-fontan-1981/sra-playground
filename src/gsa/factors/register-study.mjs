@@ -3,7 +3,7 @@ import {instructionFields,cards} from './actor-registers.mjs';
 import {copy,initialState,tick,agreement,success,readout,stamp} from './instructions.mjs';
 import {synthesize} from './programs.mjs';
 import {extensions,reserveTests,reserveForecast,checkVisibility} from './visible-reserves.mjs';
-import {turnVariants,programmeControls,announcedMotion,readMotion} from './register-contrasts.mjs';
+import {turnVariants,programmeControls,announcedMotion,readMotion,landingTests} from './register-contrasts.mjs';
 
 // Distinct controls can affect different state variables. Do not assign
 // the meaning of a new radial control from its position, ink or shape.
@@ -123,6 +123,10 @@ export class RegisterStudy extends RevisableStudy{
       bindings:[...field.symbols].flatMap(([c,t])=>t.form?[{c,form:t.form,role:t.role,passive:!!t.passive,
         seen:[...this.memory.values()].find(u=>u.form===t.form&&u.role===t.role)?.count??0}]:[]),
       contrasts:tests.map(({c,role,other,states})=>({c,role,other,outcomes:states.map(n=>describe(field,n))}))};
+    if(best.supports){
+      proof.supports=best.supports;
+      if(input.execute)proof.landings=landingTests(field,this.current,best.supports);
+    }
     let motion;
     if(input.execute&&this.flags.registerTests){
       motion=announcedMotion(field,this.current,s);
