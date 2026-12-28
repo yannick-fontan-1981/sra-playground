@@ -164,7 +164,7 @@ function card(item){
     ${prior.map(t=>'<p>'+esc(t.text)+'</p><code>'+esc(t.files.join(' · '))+'</code>').join('')}</details>`:'';
   return `<article data-status="${status}" data-keys=" ${Object.keys(by).join(' ')} " data-old="${teacher?'yes':'no'}">
   <header><h2>${esc(code)}</h2><strong>${won} / ${levels}</strong><small>${teacher?'Professeur initial':'Hors groupe initial'} <i>·</i> ${fmt(gestures)} gestes</small></header>
-  <div class="line"><b style="width:${100*won/levels}%"></b></div>
+  ${item.contrast?item.contrast+'\n  ':''}<div class="line"><b style="width:${100*won/levels}%"></b></div>
 ${item.intro?'  <p><b>'+esc(item.intro)+'</b></p>\n':''}  <div class="cols"><section><h4>Sur les niveaux franchis</h4>${html('passed')}</section>${attempts}</div>
   <details><summary>Geste retenu par niveau</summary>${details}</details>
   ${old}${item.lesson??''}
@@ -237,6 +237,29 @@ export function render({stats,mode,manifest,items},note=''){
   $('clear').onclick=()=>{for(const id of ['state','q','skill'])$(id).value='';filter()};
   </script></body></html>`;
 }
+import {compare} from './nomination-study.mjs';
+export function interventionCard(sheet,study=compare(read(evidence+'U232a-nominations.json.gz'))){
+  assert.equal(sheet.mode,'admitted');
+  const all=study.rows;
+  assert.equal(sheet.items.length,all.length);
+  const table=group=>group.map(t=>`<tr><td><b>${esc(t.code)}</b></td><td>${t.n} / ${t.steps[0]}</td><td>${t.on} → ${t.off}</td><td>${t.steps.join(' → ')}</td></tr>`).join('');
+  for(const item of sheet.items){
+    const t=all.find(r=>r.code===item.code);
+    assert.equal(t.levels,item.levels);
+    item.contrast=`<div class="box"><h4>Test de retrait · U232a</h4><p>${esc(label(t.name))}</p>
+    <p><b>${t.on} → ${t.off} niveaux sur ${t.levels}</b> · ${t.steps.join(' → ')} gestes</p>
+    <p><small>Le raisonnement écarté a choisi ${t.n} gestes sur ${t.steps[0]} dans le parcours témoin. Temps processeur ${t.cpu.map(n=>(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:1})).join(' → ')} s.</small></p></div>`;
+  }
+  const groups=Object.entries(Object.groupBy(all,t=>t.name)).sort((a,b)=>b[1].length-a[1].length);
+  const sumBy=key=>sum(all,t=>t.steps[key]);
+  const rows=groups.map(([k,g])=>`<tr><th colspan="4">${esc(label(k))} · ${g.length} jeu(x)</th></tr>${table(g)}`).join('');
+  return `<h3>Que perd le pilote quand on écarte la proposition la plus fréquente ?</h3>
+  <p>Sur les 60 jeux, la réussite passe de <b>${study.active.complete} à ${study.cut.complete} jeux</b> et de <b>${study.active.won} à ${study.cut.won} niveaux</b>. Le témoin exécute ${fmt(sumBy(0))} gestes. Le pilote avec retrait en exécute ${fmt(sumBy(1))}. Une partie qui échoue tôt peut coûter moins de gestes.</p>
+  <p>La flèche va du témoin au retrait. Sur chaque jeu, les propositions de la relation la plus utilisée sont écartées avant le choix. Les autres raisonnements peuvent encore proposer les mêmes gestes. Même version, même ouverture, mêmes ressources et même mémoire. Ce contraste mesure la contribution à la décision, sans isoler l’origine des connaissances.</p>
+  <small>U232a · ${esc(study.source)} · ${groups.length} relations dominantes · ${study.records} parcours</small>
+  <details open><summary>Les 60 contrastes par compétence</summary><div class="scroll">
+  <table><thead><tr><th>Jeu</th><th>Gestes retenus / témoin</th><th>Niveaux</th><th>Gestes</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+}
 function protect(path){
   assert(isAbsolute(path)&&path.toLowerCase().endsWith('.html'));
   const folder=realpathSync(dirname(path));
@@ -256,9 +279,10 @@ export function checkReport(text,items){
 }
 export function supply(dir,mode,path,check=false){
   protect(path);
-  assert(['private','admitted'].includes(mode));
-  const sheet=inventory(dir,mode);
-  const page=render(sheet,mode==='admitted'?enrich(sheet):'');
+  assert(['private','admitted','causal'].includes(mode));
+  const sheet=inventory(dir,mode==='causal'?'admitted':mode);
+  const notes=mode==='private'?'':enrich(sheet);
+  const page=render(sheet,(mode==='causal'?interventionCard(sheet):'')+notes);
   checkReport(page,sheet.items);
   if(!check)writeFileSync(path,page,{flag:'wx'});
   assert.equal(readFileSync(path,'utf8'),page);

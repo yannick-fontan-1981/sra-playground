@@ -10115,3 +10115,20 @@ Le [banc de motifs](../../scripts/unified/pattern-bench.mjs) soumet à l'organe 
 Les hypothèses de fond uniforme et de régularité utilisent la longueur d'une description du motif et de ses exceptions. Chaque hypothèse distingue les positions encore à changer, les successeurs de valeur inconnus et les cycles impossibles. Pour des effets commutatifs, tout chemin doit toucher chaque position encore incorrecte. Limiter les bifurcations par ce principe, raccourcir les cycles en préservant les transitoires, comparer le suffixe réévalué à la recherche courante et préférer un trajet réalisable pour un autre but à une sonde non décisive.
 
 Avant l'évaluation, le lot de réserve est fixé à six autres formes de portée, mêmes quatre classes d'objectifs, 96 situations générées. Comparer le même code avec et sans `singlegoal`, puis confronter le pilote complet aux trajectoires admises et au panel natif masqué. Aucune situation synthétique ne donne de crédit au panel.
+
+### U232a · Dépendance au raisonnement le plus sollicité
+
+[120 parcours du contrôle](evidence/U232a-nominations.json.gz) reconstitués et vérifiés deux fois, 15 787 gestes. Pilote figé `c94dbb075`, commande `node scripts/unified/nomination-study.mjs --replay`. Les sondes directes d'identification des commandes sont comptées dans le coût et n'ont pas de proposition à retirer. Lors du contrôle, huit de ces sondes sur SEQN ont révélé la différence entre ces deux compteurs.
+
+| Bras | Jeux | Niveaux | Gestes | CPU cumulé |
+|---|---:|---:|---:|---:|
+| Toutes les propositions | 60/60 | 400/400 | 10 557 | 1 278,34 s |
+| Sans la relation dominante de chaque partie | 3/60 | 52/400 | 5 230 | 702,99 s |
+
+27 relations dominantes. Une perte de niveaux dans 57 jeux, dont 38 qui ne franchissent plus le premier niveau. Les trois jeux encore résolus changent de parcours et consomment davantage, FITE 49 → 105, GLOB 14 → 263 et REGN 27 → 70. Les mouvements relatifs concernent treize réussites, ensemble 104 → 1 niveaux. La dépendance à ces propositions dans ce pilote ne suffit pas à démontrer leur origine par transfert. La commande du lecteur U231 avec le mode `causal` donne le détail pour les 60 jeux.
+
+### U233d–f · Le bénéfice sur le lot de réserve ne suffit pas à changer le score natif
+
+[Sans les nouvelles hypothèses](evidence/U233d-pattern.json.gz) puis [avec elles](evidence/U233e-pattern.json.gz) sur 96 situations réservées, 27 → 72 réussites. 45 gains, 0 perte, 24 situations non résolues. 311 → 592 gestes, dont 162 → 156 sur les réussites communes. 249 → 476 prévisions exactes de portée. Contrôle sur un mécanisme isolé, six nouvelles lois de propagation et les mêmes familles de buts. Il ne s'agit pas d'un transfert depuis une mémoire d'un autre jeu.
+
+[Sept jeux admis](evidence/U233b-paired.json) en natif, transposition et transformation combinée. Les 42 parties finissent, 252 niveaux et 2 892 gestes, aucun changement de trajet entre les deux bras. [Panel masqué](evidence/U233f-verdict.json), 60/138, 442/931, 15 852 gestes, 2 268 s cumulées. Aucune admission ni perte de niveau. L'objectif de dix réussites non admises demeure à zéro. Les travaux suivants portent sur les relations entre mobile, destination et effet de l'arrivée.

@@ -15,7 +15,14 @@ const manifest=()=>({...inputs(),policy,view});
 const tally=decisions=>{
   const scores={};
   for(const d of decisions){
-    const k=d.modeling?.question?.relation;
+    const question=d.modeling?.question;
+    if(question?.meaningTest){
+      // Experiments on the controls are issued outside the nomination
+      // stage. They cost a gesture, but have no vote to withdraw.
+      assert.equal(question.relation,'distinguishControls');
+      continue;
+    }
+    const k=question?.relation;
     if(k)scores[k]=(scores[k]??0)+1;
   }
   return scores;
@@ -67,6 +74,19 @@ async function run(folder,cores){
   const proof=await validate(pairs.flatMap(t=>[t.active.row,t.cut.row]),true);
   return {common,pairs,proof};
 }
+export async function assemble(folder){
+  const {manifest:common,rows}=read(join(folder,view,policy,'panel.json.gz'));
+  assert.equal(common.policy,policy);assert.equal(common.view,view);
+  matchSet(rows,successes);
+  const pairs=successes.map(code=>{
+    const active=packet(folder,common,code);
+    assert.deepEqual(active.row,rows.find(r=>r.code===code));
+    const cut=packet(folder,without(common,dominant(active.counts)),code);
+    return {active,cut};
+  });
+  const proof=await validate(pairs.flatMap(t=>[t.active.row,t.cut.row]));
+  return {common,pairs,proof};
+}
 export function compare({common,pairs,proof}){
   matchSet(pairs.map(t=>t.active.row),successes);
   assert.equal(proof.records,2*pairs.length);
@@ -97,9 +117,10 @@ export function compare({common,pairs,proof}){
 }
 if(import.meta.main){
   const [mode,folder,count]=process.argv.slice(2);
-  const bundle=mode==='--run'?await run(folder,Number(count)):read(path);
+  const bundle=mode==='--run'?await run(folder,Number(count)):mode==='--pack'?await assemble(folder):read(path);
   const {rows,...summary}=compare(bundle);
   if(mode==='--run')save(join(folder,'U232a-nominations.json.gz'),bundle);
+  else if(mode==='--pack')save(path,bundle);
   else if(mode==='--replay'){
     const proof=await validate(bundle.pairs.flatMap(t=>[t.active.row,t.cut.row]));
     assert.equal(digest(proof),digest(bundle.proof));
