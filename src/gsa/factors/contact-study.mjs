@@ -1,6 +1,7 @@
 // A selection is an experiment. It must leave every identity in place
 // and reveal exactly the predicted addresses. After a displacement both
 // the new occupancy and the next admissible landings must be observed.
+import {replacement,focusedView,checkReplacement} from './selection.mjs';
 import {RevisableStudy} from './revisable-study.mjs';
 import {captureSearch,crossings,sign} from './line-contact.mjs';
 import {boardHypotheses,occupancy} from './phase-board.mjs';
@@ -17,7 +18,19 @@ function describe(field,state){
   const offered=[...state.offers].map(point);
   return {occupied,offered};
 }
-function explanation(field,obs,focus,left){
+export function selectionView(field,obs){
+  return obs&&focusedView(sign(obs.bodies),[...obs.available].map(k=>field.cells.get(k).p));
+}
+function alternatives(field,obs,focus,previous,preferred){
+  const controls=[];
+  const point=k=>field.cells.get(k).p;
+  for(const k of obs.bodies.keys()){
+    const offers=effects(field,{bodies:obs.bodies,focus:k}).offers;
+    if(offers.size)controls.push({control:point(k),marks:[...offers].map(point)});
+  }
+  return replacement(selectionView(field,obs),point(focus),controls,previous,preferred);
+}
+function explanation(field,obs,focus,left,study){
   const result=captureSearch(field,field.law,{bodies:obs.bodies,focus},obs.available,left);
   const first=result.path?.[0];
   if(!first)return;
@@ -34,16 +47,29 @@ function explanation(field,obs,focus,left){
     objective:field.law.goal??null,...field.law.population&&{population:field.law.population},
     choices:result.alternatives,nodes:result.nodes,
     remaining:result.cost,path,forecast:terminal?null:describe(field,next)};
+  if(study?.flags.focusTests&&focus!=null&&obs.available.size){
+    const test=alternatives(field,obs,focus,study.previous,move?undefined:p);
+    if(test){
+      proof.replacement=test;
+      if(!move&&study.releaseFirst){
+        if(result.cost>=left)return;
+        const clear={bodies:obs.bodies,offers:new Set()};
+        return {command:{d:6,p:point(focus)},proof:{...proof,phase:'release',remaining:result.cost+1,
+          forecast:describe(field,clear)},next:clear,terminal:false,field};
+      }
+    }
+  }
   return {command:{d:6,p},proof,next,terminal,field};
 }
 export class ContactStudy extends RevisableStudy{
   constructor(flags={}){
     super('reconsider an incorrect contact, displacement or invitation');
     this.flags=flags;
-    this.confirmed={selection:0,displacement:0};
+    this.confirmed={selection:0,displacement:0,release:0};
     this.boundary();
   }
   boundary(){
+    this.previous=undefined;this.releaseFirst=false;
     this.field=null;this.focus=undefined;this.paused=false;this.resume=undefined;
   }
   propose(s,menu,left){
@@ -63,7 +89,7 @@ export class ContactStudy extends RevisableStudy{
     }
     const obs=occupancy(s,this.field);
     if(!obs)return;
-    const trial=explanation(this.field,obs,this.focus,left);
+    const trial=explanation(this.field,obs,this.focus,left,this);
     if(trial)return this.offer(trial);
   }
   offer(t){
@@ -86,6 +112,18 @@ export class ContactStudy extends RevisableStudy{
     }
     const {phase}=t.proof;
     const result=credit||t.terminal?{ok:!!credit===t.terminal}:this.measure(n,t);
+    if(this.flags.focusTests){
+      this.previous=selectionView(t.field,occupancy(s.raw??s,t.field));
+      if(t.proof.replacement&&phase==='selection'&&!credit){
+        const seen=n&&selectionView(t.field,occupancy(n.raw??n,t.field));
+        const check=checkReplacement(t.proof.replacement,'direct',[seen]);
+        result.replacement=check;
+        if(check.status==='unchanged'){
+          this.releaseFirst=true;
+          return result;
+        }
+      }
+    }
     if(result.ok){
       this.confirmed[phase]++;
       this.focus=t.next.focus;
