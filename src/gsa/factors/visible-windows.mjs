@@ -56,6 +56,9 @@ export function homeward(projection,origins,limit=2400){
   const queue=[{state:first,route:[command],path:[position(first)],uncertain:projection.uncertain}];
   for(let i=0;i<queue.length&&i<limit;i++){
     const {state,route,path,uncertain}=queue[i];
+    // Reaching the boundary with no remaining action may cause an
+    // immediate reset, which must not substitute for a return.
+    if(projection.margin&&state.amount===0)continue;
     const at=path.at(-1),proof=origins.get(key(at));
     if(proof)return {status:'projected',at,proof,commands:route,path,uncertain,expanded:i+1};
     if(route.length>=remaining)continue;

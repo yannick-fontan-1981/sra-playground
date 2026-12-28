@@ -162,7 +162,7 @@ export class Accord{
       this.contributors.clear();
       this.drift=new Drift();
     }
-    if(this.options.versions)this.references=new References(this.options.windows);
+    if(this.options.versions)this.references=new References(this.options.windows,this.options.safeViews);
     if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
     this.positions=new Map();
@@ -726,7 +726,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
       ...options.recruit&&{ref:t.marker.operator?.last,related:t.related,assumed:!t.marker.operator}}]:[]),
     ...first.marker?{contact:first.marker.item,expected:first.choices.map(identity)}:{expected:[identity(v.display)]}};
   const excursion=options.windows&&v.recalled?{
-    first:first.state,command:path[0].command.d,step:advance,
+    first:first.state,command:path[0].command.d,step:advance,margin:options.safeViews,
     signature:t=>keyOf(t)+'/'+t.amount,position:t=>pose(t.p),menu:menu.filter(move),remaining:left,
     uncertain:!!(first.unseen||first.push||first.deposit)
   }:undefined;

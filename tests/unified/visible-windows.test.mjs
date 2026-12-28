@@ -35,3 +35,17 @@ test('removing only window measurement recovers the earlier policy',()=>{
   assert.deepEqual(configuration('factoredwindowswithoutactivewindows'),configuration('factoredversions'));
   assert.deepEqual(configuration('factoredwindowswithoutrevisionhistory'),configuration('factoredexclusions'));
 });
+test('a reset coinciding with a vantage is not a route for preserving an acquisition',()=>{
+  const first={x:0,amount:1};
+  const v={first,command:1,menu:[1,2],position:t=>[t.x,0],signature:t=>t.x+'/'+t.amount,
+    remaining:4,step:({x,amount},d)=>{
+      if(!amount)return;
+      if(x===0&&d===2)return {state:{x:2,amount:3},deposit:true};
+      if(d===1)return {state:{x:1,amount:amount-1}};
+    }};
+  const seen=new Map([['1,0','source']]);
+  assert.deepEqual(homeward(v,seen).commands,[1,1]);
+  assert.deepEqual(homeward({...v,margin:true},seen).commands,[1,2,1]);
+  assert.equal(homeward({...v,margin:true,menu:[1]},seen).status,'no witness');
+  assert.deepEqual(configuration('factoredsafeviewswithoutviewmargin'),configuration('factoredwindows'));
+});

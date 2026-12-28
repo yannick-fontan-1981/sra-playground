@@ -15,7 +15,8 @@ const unchanged=(a,b)=>form(a)===form(b);
 // Keep the history of a reference separate from the history of a variable
 // being changed to agree with it. Neither one certifies a local delivery.
 export class References{
-  constructor(windows){
+  constructor(windows,safeViews){
+    this.safeViews=safeViews;
     if(windows)this.vistas=new Vistas();
   }
   versions=new Versions();
@@ -66,7 +67,11 @@ export class References{
       if(!support.visible){
         const context=groupOf(group);
         const visible=this.visible.get(k)?.get(JSON.stringify(context));
-        const home=this.paths.plan(context,group.center,visible&&[...visible.values()],left);
+        // A known sequence of displacements may exhaust the current reserve.
+        // Re-use it only with a positive margin. Otherwise try a joint path
+        // that includes an available refill and its consumption.
+        const limit=this.safeViews&&r.budget?Math.min(left,r.budget.remaining-1):left;
+        const home=this.paths.plan(context,group.center,visible&&[...visible.values()],limit);
         support.returnToView=home??null;
         support.sources=v.recalled?.refs;
         if(!home&&this.vistas){
