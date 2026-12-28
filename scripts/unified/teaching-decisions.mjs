@@ -22,7 +22,9 @@ import {distribution} from './teaching-transmission.mjs';
 import {alphabets} from './teaching-alphabets.mjs';
 import {piles} from './teaching-piles.mjs';
 import {launches} from './teaching-launches.mjs';
+import {collections} from './teaching-collective.mjs';
 const instruments={
+  collections,
   launches,
   piles,
   alphabets,distribution,

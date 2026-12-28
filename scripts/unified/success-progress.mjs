@@ -18,6 +18,7 @@ import {links as transmissionChecks} from './success-conduits.mjs';
 import {dialChecks} from './success-dials.mjs';
 import {groupEvidence} from './success-groups.mjs';
 import {activeInputs} from './success-inputs.mjs';
+import {jointEvidence,interventionEvidence} from './success-exchanges.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -263,6 +264,40 @@ export function revisions(){
   record('GLOB',3,'principle',['inverse-images','induced-effects','prescribed','courses'],
     'Les préimages des transitions stabilisées donnent les départs admissibles. Le crédit est testé au terme et la position de départ est révisée après un écart. Une comparaison exhaustive mesure les effets des deux retraits.',
     {source:chain,experiments:words.proof,batch:words.groups.batch});
+  }
+  {
+  const trigger=activeInputs('U212h');
+  const channel=trigger.measurements.map(t=>t.jobs.filter(v=>v.gate==='shared').length);
+  assert(channel.every(n=>n>0));
+  record('GLOB',1,'principle',['prescribed','courses','equivalent-inputs','evidence'],
+    'Le choix actif d’un autre contrôle suit une première activation attestée. Les contrôles acquièrent séparément leur crédibilité dans le contexte préparé. Les essais appariés externes portent sur des origines distinctes et sur le lancement sans préparation.',
+    {source:trigger.chain,channel,controls:trigger.controls,proof:trigger.proof});
+  const a=jointEvidence('U212h'),b=jointEvidence('U212i'),c=jointEvidence('U212j');
+  const tr=interventionEvidence();
+  const {statistics:s}=tr;
+  const applied=t=>t.scores.filter(x=>!x.cut);
+  const claim={witness:tr.witness,tests:s};
+  assert(applied(a).length===3&&applied(a).every(v=>v.won===8&&v.compared>0));
+  assert(s.ignore.won<s.ignore.count&&['compensate','undo','reset'].every(t=>s[t].won===s[t].count));
+  record('LP85',1,'principle',['allocation','collective-goals','agent'],
+    'Le modèle acquis suit l’expérience même si le geste est annulé. À connaissances constantes le moteur chiffre la suite depuis le résultat, le prédécesseur et l’ouverture, compte le coût du retour et vérifie sa provenance. Une recherche inachevée ne tranche pas.',
+    {source:a.proof,prices:applied(a).map(t=>[t.price,t.compared]),...claim});
+  assert(applied(b).every(v=>v.required&&v.storage&&v.independent&&v.dependent&&v.decisive));
+  assert(s.withoutStorage.count>0&&!s.withoutStorage.won);
+  record('LP85',3,'model',['collective-goals','allocation'],
+    'Le modèle distingue le support d’une opération et les occupants mentalement suivis. Les intervalles d’immobilité sont reliés aux actions d’entrée et sortie avec comparaison par retrait.',
+    {source:b.proof,observations:applied(b).map(t=>t.storage),trials:s.withoutStorage});
+  record('LP85',3,'principle',['inverse-images','collective-goals','allocation','search'],
+    'L’orbite des déplacements synchrones exclut certaines destinations conjointes. Le coût inverse pour deux membres tient compte des asymétries nécessaires et oriente effectivement les développements.',
+    {source:b.proof,gaps:applied(b).map(t=>[t.required,t.decisive]),...claim});
+  assert(s.swap.won>0&&s.swap.won<s.swap.count);
+  assert(applied(c).every(t=>t.reused>0));
+  record('LP85',4,'model',['inverse-images','collective-goals','allocation'],
+    'Les antécédents de chaque rôle, jusque dans la dernière action commune, tiennent compte des objets interchangeables. Une image cumulée ne peut confondre deux destinations.',
+    {source:c.proof,calls:applied(c).map(t=>t.procedures)});
+  record('LP85',4,'principle',['collective-goals','inverse-images','allocation'],
+    'Le calcul inverse estime les exigences simultanées et compare la commutation de deux préparations localement ou sur la transformation entière. Le moteur réutilise le calcul sous les mêmes lois et objectifs.',
+    {source:c.proof,exchanges:applied(c).map(t=>[t.independent,t.dependent,t.reused]),...claim});
   }
   return updates;
 }
