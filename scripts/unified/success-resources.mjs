@@ -9,13 +9,15 @@ const path=evidence+'U217a-resources.json.gz';
 const baseline=read(evidence+'U215c-reuse.json.gz');
 const callers=['bindings/assignments','programs/permutations','setting-plans/parallel',
   'glyph-phrase/assignments','expansion/infer','glyph-addresses/solutions'];
-const group=baseline.profiles.filter(t=>callers.some(k=>t.calls[k])).map(t=>t.code);
-function gather(dir){
-  const views=['native','combined'].map(v=>packView(dir,v,'U217a',group));
-  const profiles=group.map(c=>read(join(dir,'U217a-measure',c+'.json.gz')));
+const applicants=names=>baseline.profiles.filter(t=>names.some(k=>t.calls[k])).map(t=>t.code);
+export function gather(dir,tag,names){
+  const group=applicants(names);
+  const views=['native','combined'].map(v=>packView(dir,v,tag,group));
+  const profiles=group.map(c=>read(join(dir,tag+'-measure',c+'.json.gz')));
   return {views,profiles,base:digest(baseline)};
 }
-export function resources(block=read(path)){
+export function compareUse(block,names,usage){
+  const group=applicants(names);
   assert.equal(block.base,digest(baseline));
   const {views,profiles}=block;
   const source=views[0].manifest.source;
@@ -24,11 +26,9 @@ export function resources(block=read(path)){
   validateProfiles(views[0],profiles);
   const uses=profiles.map(t=>{
     const old=baseline.profiles.find(p=>p.code===t.code);
-    const active=callers.filter(k=>old.calls[k]);
+    const active=names.filter(k=>old.calls[k]);
     assert(active.length&&active.every(k=>t.calls[k]));
-    const calls=t.calls['material-flow/reservable'];
-    assert(calls>0);
-    return {code:t.code,active,calls,allocations:t.calls['material-flow/allocations']??0};
+    return {code:t.code,active,...usage(t.calls)};
   });
   const tests=views.flatMap(({manifest,receipts},i)=>{
     const prior=baseline.views[i];
@@ -48,8 +48,15 @@ export function resources(block=read(path)){
     identical:tests.filter(t=>t.path&&t.physics&&t.decision).length,steps:sum(tests,t=>t.steps),
     cpuMs:[0,1].map(i=>Math.round(sum(tests,t=>t.cpu[i])/1000))}};
 }
+export function resources(block=read(path)){
+  return compareUse(block,callers,t=>{
+    const calls=t['material-flow/reservable'];
+    assert(calls>0);
+    return {calls,allocations:t['material-flow/allocations']??0};
+  });
+}
 if(import.meta.main){
-  const dir=process.argv[2],block=dir?gather(dir):read(path);
+  const dir=process.argv[2],block=dir?gather(dir,'U217a',callers):read(path);
   const report=resources(block);
   if(dir)save(path,block);
   console.log(report.uses,report.summary);
