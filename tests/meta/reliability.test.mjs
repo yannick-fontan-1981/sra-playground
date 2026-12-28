@@ -119,3 +119,26 @@ test('a contradiction reopens the dependent decision, not unrelated transport',a
   assert.deepEqual(resumed.rules('no-source',true),[]);
   assert.deepEqual(resumed.checkpoint().records,before.records);
 });
+
+import {ConditionalEpisode,ConditionalMemory} from '../../src/gsa/conditional-episode.mjs';
+import {run} from '../../scripts/meta/method-trials.mjs';
+
+test('a missed return only qualifies the relevant patch and never counts as a successful prediction',async()=>{
+  const {step,memory}=await start();
+  step();step();
+  const state=new ConditionalMemory(memory.checkpoint());
+  const t=run(await fixture('SS03',7),commands[3],new ConditionalEpisode(state));
+  assert.equal(t.score.confirmed,0);
+  assert.equal(t.steps.at(-1).status,'local-response-supported');
+  const saved=state.checkpoint();
+  assert.equal(saved.conditions.length,1);
+  const restored=new ConditionalMemory(JSON.parse(JSON.stringify(saved)));
+  const other=run(await fixture('SS09',7),commands[3],new ConditionalEpisode(restored));
+  assert.equal(other.steps[1].transfer.condition.refs.length,0);
+  assert.equal(other.steps[1].status,'method-supported');
+  const repeated=run(await fixture('SS13',7),commands[1],new ConditionalEpisode(restored));
+  assert.equal(repeated.steps[1].transfer.alternative.question.id,'C13');
+  assert.deepEqual(repeated.steps[1].transfer.alternative.centre,repeated.steps[1].after);
+  assert.equal(repeated.score.confirmed,0);
+  assert.throws(()=>new ConditionalMemory({...saved,conditions:[{key:'missing',patch:'01111'}]}));
+});

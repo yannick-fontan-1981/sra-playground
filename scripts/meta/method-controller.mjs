@@ -23,6 +23,7 @@ export async function replay(agent,{code,level,first},count){
     agent.feedback(b,p,next,!!response.levelsCompleted);
     const review=agent.returned.agenda.experiments.identity;
     steps.push({command,source:b.o.frame_hash,offer,after:game.position(),status:review?.status,
+      ...(review?.status?.startsWith('local-')||review?.scope?.patch?{local:review}:{}),
       ...(review?.status?.startsWith('attribution-')?{audit:review}:{}),
       actor:review?.actor,centre:review?.centre,recall:review?.recall,learned:review?.learned,transfer:review?.transfer});
     if(review?.status==='method-supported')break;

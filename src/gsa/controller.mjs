@@ -1,3 +1,4 @@
+import { ConditionalMemory } from './conditional-episode.mjs';
 import { ReliabilityMemory } from './reliability-memory.mjs';
 import { MethodMemory } from './method-memory.mjs';
 import { induceProbe, signature } from './probe.mjs';
@@ -26,7 +27,8 @@ export function replicatedControls(run, history, mixed = true) {
 }
 import { Expectations } from './expectations.mjs';
 export function controller(active, protect = true, rank = true, mixed = true, mode, fold, checkpoint) {
-  const methods = mode === 'investigate-reliable' ? new ReliabilityMemory(checkpoint)
+  const methods = mode === 'investigate-calibrated' ? new ConditionalMemory(checkpoint)
+    : mode === 'investigate-reliable' ? new ReliabilityMemory(checkpoint)
     : ['investigate-memory', 'investigate-analogy'].includes(mode) ? new MethodMemory(checkpoint) : undefined;
   let focus, shared;
   const semanticMemory = new Map(),
