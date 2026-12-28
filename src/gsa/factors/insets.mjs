@@ -164,7 +164,7 @@ export function extendDomain(s,known,occupied){
   if(possibilities.length===1)return possibilities[0];
   return {colors:known};
 }
-function mural(s,grid,story,options){
+export function mural(s,grid,story,options){
   const cells=[...grid.carriers.values()].sort((x,y)=>x.d.bbox[1]-y.d.bbox[1]||x.d.bbox[0]-y.d.bbox[0]);
   const values=cells.map(t=>t.base),sites=cells.map(t=>t.d.bbox);
   const observed=[...new Set([...values,...story.rows.map(t=>t.base)])];

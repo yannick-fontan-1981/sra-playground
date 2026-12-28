@@ -6,6 +6,7 @@ import {read,save,digest,evidence,sum} from './harness.mjs';
 import {archive} from './teaching-sources.mjs';
 import {loadBook,compare} from './teaching-cycle.mjs';
 import {inspect} from './success-handovers.mjs';
+import {review as cycles,scopeEvidence} from './success-cycles.mjs';
 
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
@@ -114,6 +115,20 @@ export function revisions(){
   record('GRAV',4,'principle',['interruption','field-study','search'],
     'Le pilote borne la plus longue suspension continue du mode et des placements. Il change effectivement de trajectoire à coût égal. La minimalité est relative au modèle et au budget du suffixe.',
     {source:'U211p-paired',cases:cases.map(t=>({view:t.view,proof:t.active.gaps}))});
+  const paired=read(evidence+'U211q-paired.json.gz');
+  const scopes=scopeEvidence(paired);
+  const probes=scopes.filter(t=>t.code==='DNOI');
+  assert.equal(probes.length,3);
+  assert(probes.every(t=>t.trials>0&&t.choice>0&&t.multiple>0&&t.matched>0&&!t.refuted));
+  record('DNOI',1,'principle',['scope-study','conditional-effects','insets'],
+    'Le pilote sélectionne une intervention distinctive, suspend la séquence longue et exige des preuves sur plusieurs sites avant de l’étendre. Les branches d’apprentissage restent locales au parcours.',
+    {source:'U211q-paired',probes});
+  const loops=cycles(paired,read(evidence+'U211q-cycles.json.gz'));
+  assert(loops.length>1&&loops.some(t=>t.code==='SYME'));
+  assert(loops.every(t=>t.tests>0&&!t.one&&t.two===t.tests&&t.same===t.tests&&t.restored===t.tests));
+  record('SYME',3,'principle',['scope-study','insets'],
+    'La comparaison interne simule le suffixe après zéro, une et deux répétitions selon deux hypothèses. Les expériences natives séparées départagent les effets sur la validation et sur le retour visible.',
+    {source:'U211q-cycles',loops});
   return updates;
 }
 

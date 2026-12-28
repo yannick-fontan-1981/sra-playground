@@ -3,6 +3,11 @@
 import assert from 'node:assert/strict';
 import {digest} from './harness.mjs';
 const same=(a,b)=>digest(a)===digest(b);
+export function delta(a,b,command){
+  const indices=[];
+  for(const [y,line]of a.rows.entries())for(const [x,t]of line.entries())if(t!==b.rows[y][x])indices.push([x,y]);
+  return {old:a,next:b,edits:{indices},command:{d:command[0],p:command.slice(1)}};
+}
 const key=k=>'control/'+k;
 export function signed(before,law){
   const q=before.message.questions;

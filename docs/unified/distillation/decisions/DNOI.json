@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "code": "DNOI",
+  "path": "ae106891e5fd3bac23333cb7ab4ba5f59c21eb8d29e9ce7275089b4ba71f921c",
+  "instrument": "mending",
+  "world": "Les valeurs d’un champ peuvent être des observations imparfaites d’un motif latent. La place d’une valeur dans ce motif compte davantage que sa fréquence globale. Un indicateur séparé pourrait suivre les écarts.",
+  "principle": "Proposer une classe d’homologues en excluant la position testée, vérifier l’effet sur une seule occurrence, puis réviser le domaine d’édition. Conserver les témoins qui existaient avant les modifications.",
+  "limits": "Des positions homologues peuvent avoir été modifiées ensemble. Une baisse commune de la barre et du nombre d’actions ne départage pas à elle seule temps restant et travail restant.",
+  "next": "Confronter décalages obliques, échantillons incomplets, masques multiples et commandes qui modifient toute une classe.",
+  "levels": [
+    {
+      "goal": "Identifier le motif à une dimension et tester la portée du clic.",
+      "program": "omit sample close"
+    },
+    {
+      "goal": "Rétablir les différentes phases des deux axes.",
+      "program": "tile sample tile gauge phase close"
+    },
+    {
+      "goal": "Remesurer le pas et distinguer deux valeurs atypiques.",
+      "program": "resize multi multi phase gauge repeat phase close"
+    },
+    {
+      "goal": "Corriger des occurrences sans condamner leur catégorie.",
+      "program": "local phase local phase gauge local repeat phase phase local phase close"
+    },
+    {
+      "goal": "Préserver la variation rare et résoudre les ambiguïtés de position.",
+      "program": "local sample multi phase phase rare local multi gauge phase repeat local phase local multi phase multi close"
+    },
+    {
+      "goal": "Réapprendre le motif et vérifier l’épuisement des écarts.",
+      "program": "remap sample rare phase phase multi gauge repeat multi local rare close"
+    }
+  ],
+  "rules": {
+    "omit": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        70,
+        85
+      ],
+      "signal": "Des lignes récurrentes présentent quelques interruptions.",
+      "model": "Une valeur peut masquer les données d’une trame plus simple.",
+      "aim": "Prédire une valeur en l’absence de la case suspecte.",
+      "rival": "La case indique une nouvelle composante légitime du motif.",
+      "test": "Comparer les périodes avec et sans le symbole puis vérifier une correction unique.",
+      "principle": "Formuler un attendu avant d’appeler une différence une erreur.",
+      "transfer": "Série périodique corrompue ou texture répétée.",
+      "exception": "Plusieurs régularités prédisant des réparations incompatibles imposent une réserve.",
+      "reading": "Plusieurs périodes suffisent si leurs attentes coïncident.",
+      "focus": [
+        "sitesAffected",
+        "nextValues"
+      ]
+    },
+    "sample": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        82,
+        87
+      ],
+      "signal": "Le premier essai vient d’apporter un exemple de réparation.",
+      "model": "Le comportement dépend de la position visée et de son attendu.",
+      "aim": "Rechercher une seconde preuve sur une occurrence distincte.",
+      "rival": "Toute occurrence du ton initial change simultanément ou reçoit la même valeur.",
+      "test": "Comparer les ensembles modifiés et le contenu des témoins restés à distance.",
+      "principle": "Enquêter sur la portée avant de généraliser un procédé d’édition.",
+      "transfer": "Déclencheur local ou effet groupé dans un réseau.",
+      "exception": "Un événement simultané d’une autre cause peut brouiller l’attribution.",
+      "reading": "L’édition est d’abord éprouvée sur un écart observé.",
+      "focus": [
+        "sitesAffected",
+        "nextValues"
+      ]
+    },
+    "tile": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        165,
+        180
+      ],
+      "signal": "Les rangées et les colonnes comportent chacune plusieurs valeurs.",
+      "model": "Les cycles sur les deux axes forment des classes de positions.",
+      "aim": "Reconstruire la valeur de cette phase à partir de ses homologues.",
+      "rival": "Chaque ligne aurait une seule valeur correcte.",
+      "test": "Prédire la cellule depuis les homologues sans changer les autres phases.",
+      "principle": "Utiliser le produit des coordonnées pertinentes.",
+      "transfer": "Périodes entrelacées, tableau de cycles ou calendrier.",
+      "exception": "Une variation progressive ferait disparaître la périodicité exacte.",
+      "reading": "La deuxième trame impose des variations internes au motif répété.",
+      "focus": [
+        "nextValues",
+        "sitesAffected"
+      ]
+    },
+    "phase": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        72,
+        80
+      ],
+      "signal": "Une couleur normale ailleurs paraît incompatible avec cette occurrence.",
+      "model": "La classe de position contraint la valeur.",
+      "aim": "Restaurer une phase sans uniformiser ses voisines.",
+      "rival": "La majorité des voisins immédiats suffit.",
+      "test": "Comparer la nouvelle valeur aux témoins éloignés de même phase et au reste du champ.",
+      "principle": "Séparer analogie relationnelle et proximité physique.",
+      "transfer": "Tout groupe défini par un rôle répété.",
+      "exception": "Une classe trop petite ou partagée à égalité ne justifie pas de correction.",
+      "reading": "Les coordonnées sont comparées à période fixée.",
+      "focus": [
+        "nextValues"
+      ]
+    },
+    "gauge": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        62,
+        66
+      ],
+      "signal": "Des variations successives concernent une marque extérieure au motif.",
+      "model": "Une unité de longueur pourrait correspondre à un écart ouvert.",
+      "aim": "Tester la mesure sur la correction suivante et sur une dégradation.",
+      "rival": "Le signal indique seulement les gestes consommés.",
+      "test": "Comparer sens et amplitude de la variation avec le résidu calculé et la branche de répétition.",
+      "principle": "Séparer dimension physique, unité de compte et grandeur mesurée.",
+      "transfer": "Inventaire, coût restant ou dette de restauration.",
+      "exception": "La saturation et la disparition terminale rendent certaines mesures indécidables.",
+      "reading": "La grandeur affichée peut être plafonnée, l’aire du trait diffère de sa longueur.",
+      "focus": [
+        "nextValues",
+        "sitesAffected"
+      ]
+    },
+    "resize": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        48,
+        53
+      ],
+      "signal": "Les éléments deviennent plus petits tandis que la surface reste bornée.",
+      "model": "L’échantillonnage a changé sans que le principe de réparation ait changé.",
+      "aim": "Rétablir les adresses avant d’utiliser la règle apprise.",
+      "rival": "Les coordonnées de la scène passée restent valables.",
+      "test": "Déduire les rectangles actuels et confronter la région modifiée au clic.",
+      "principle": "Transférer les relations puis mesurer de nouveau les unités.",
+      "transfer": "Zoom et nouvelles dimensions du support.",
+      "exception": "Une nouvelle échelle peut aussi annoncer une autre causalité.",
+      "reading": "Les tailles réellement visibles déterminent le centre utile.",
+      "focus": [
+        "sitesAffected"
+      ]
+    },
+    "multi": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        88,
+        104
+      ],
+      "signal": "Plusieurs teintes brouillent la répétition.",
+      "model": "Une même structure peut être mieux expliquée par plusieurs valeurs omises.",
+      "aim": "Tester les prévisions communes à différents candidats.",
+      "rival": "Il doit exister une couleur unique à retirer partout.",
+      "test": "Confronter les autres instances de chaque phase et vérifier la correction locale.",
+      "principle": "Regrouper les modèles qui imposent la même action avant de trancher leur identité.",
+      "transfer": "Corruptions hétérogènes, absences et symboles ambigus.",
+      "exception": "Si les classes n’ont plus de signal interne, demander une épreuve supplémentaire.",
+      "reading": "Une seule omission ne couvre plus la troisième situation.",
+      "focus": [
+        "nextValues"
+      ]
+    },
+    "local": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        244,
+        259
+      ],
+      "signal": "Une valeur observée dans le motif apparaît à une phase incohérente.",
+      "model": "C’est le couple position et valeur qui peut être fautif.",
+      "aim": "Maintenir les occurrences justifiées du même ton.",
+      "rival": "Un masque global de couleur identifie toutes les erreurs.",
+      "test": "Comparer les témoins ayant le même rôle et tester l’édition d’une seule case.",
+      "principle": "Attribuer une anomalie à une relation locale.",
+      "transfer": "Symétries, notation positionnelle ou affectations selon un contexte.",
+      "exception": "Une majorité erronée dans la même classe contaminerait la référence.",
+      "reading": "Les fautes peuvent emprunter une valeur légitime ailleurs.",
+      "focus": [
+        "sitesAffected",
+        "nextValues"
+      ]
+    },
+    "rare": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        291,
+        307
+      ],
+      "signal": "Une classe discrète a un attendu peu représenté dans le champ.",
+      "model": "Une exception statistique peut être un motif parfaitement régulier.",
+      "aim": "Conserver ou rétablir la différence interne plutôt que la lisser.",
+      "rival": "L’uniformisation offre toujours une meilleure explication.",
+      "test": "Comparer les valeurs de même phase avant le clic puis vérifier l’exception restaurée.",
+      "principle": "Distinguer faible fréquence et faible soutien conditionnel.",
+      "transfer": "Étiquette minoritaire liée à un rôle rare et répété.",
+      "exception": "Une seule occurrence sans analogue n’est pas une classe établie.",
+      "reading": "Une phase de la trame dense porte une variation légitime à préserver.",
+      "focus": [
+        "nextValues"
+      ]
+    },
+    "repeat": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        54,
+        60
+      ],
+      "signal": "Le dernier endroit corrigé reste accessible.",
+      "model": "Un second clic peut recréer l’ancienne valeur, même sans changement de l’attendu.",
+      "aim": "Comparer le choix présent à une répétition du geste précédent.",
+      "rival": "Une case réparée ne peut plus se dégrader.",
+      "test": "Mesurer la variante et comparer les coûts de zéro, un ou deux retours sur le même site.",
+      "principle": "Identifier un cycle par son effet sur le travail restant.",
+      "transfer": "Bascule, surcharge ou inversion conditionnelle.",
+      "exception": "Un processus autonome peut rendre un détour nécessaire même si la pose revient.",
+      "reading": "La référence initiale doit rester indépendante de l’erreur créée par l’action.",
+      "focus": [
+        "sitesAffected"
+      ]
+    },
+    "remap": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        345,
+        361
+      ],
+      "signal": "Les mêmes possibilités d’action apparaissent sur un motif différent.",
+      "model": "Les positions de phase et le domaine des valeurs sont à redéterminer.",
+      "aim": "Tester la nouvelle explication sur un premier écart.",
+      "rival": "Le motif précédent serait mémorisé tel quel.",
+      "test": "Évaluer les nouvelles classes puis observer l’effet isolé.",
+      "principle": "Réutiliser une procédure d’inférence en révisant son contenu.",
+      "transfer": "Transfert entre séries dont les périodes et les symboles changent.",
+      "exception": "Une structure nouvelle peut rendre toute la famille caduque.",
+      "reading": "La dernière trame se reconstruit sur la nouvelle scène.",
+      "focus": [
+        "nextValues",
+        "sitesAffected"
+      ]
+    },
+    "close": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        422,
+        438
+      ],
+      "signal": "Un seul écart reste selon le modèle retenu.",
+      "model": "Une dernière correction pourrait suffire à la validation.",
+      "aim": "Distinguer une attente complète d’un simple résidu nul.",
+      "rival": "Un autre objectif non modélisé reste à satisfaire.",
+      "test": "Prédire le crédit et l’observer indépendamment du contenu du tableau suivant.",
+      "principle": "L’acceptation est une mesure distincte de la cohérence d’une reconstruction.",
+      "transfer": "Clôture de tout problème à conditions multiples.",
+      "exception": "Une mauvaise identification du dernier état rend l’image finale inutilisable.",
+      "reading": "Le niveau franchi est la preuve de clôture, la suite doit être interprétée séparément.",
+      "focus": [
+        "allObligations"
+      ]
+    }
+  }
+}

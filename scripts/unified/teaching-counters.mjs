@@ -2,6 +2,7 @@
 // a live set of explanations over the recorded prefix. A separate lab
 // tests the alternatives and never supplies the surviving law to a plan.
 import assert from 'node:assert/strict';
+import {delta} from './teaching-claims.mjs';
 import {read,evidence,digest} from './harness.mjs';
 import {scan,contains} from '../../src/gsa/factors/scene.mjs';
 import {combine} from '../../src/gsa/factors/inventory.mjs';
@@ -21,11 +22,7 @@ function solution(q,values,active,h){
   assert(same(shadow,q.capacity));
   return {path,future,exhaustive:result.exhaustive};
 }
-function delta(a,b,command){
-  const indices=[];
-  for(const [y,line]of a.rows.entries())for(const [x,t]of line.entries())if(t!==b.rows[y][x])indices.push([x,y]);
-  return {old:a,next:b,edits:{indices},command:{d:command[0],p:command.slice(1)}};
-}
+
 export function inventoryReader(frame){
   const e={};
   const scene=scan(frame);

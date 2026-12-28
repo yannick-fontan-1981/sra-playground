@@ -12,9 +12,10 @@ import {formation} from './teaching-formation.mjs';
 import {motion} from './teaching-motion.mjs';
 
 import {flow} from './teaching-flow.mjs';
+import {mending} from './teaching-mending.mjs';
 
 const instruments={
-  flow,
+  flow,mending,
   'deliberate-jumps':()=>landing,
   'mutable-passages':()=>passages,
   'remote-display':distant,
