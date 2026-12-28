@@ -11087,3 +11087,7 @@ Les huit questions rédigées donnent 342 400 applications et 1 369 600 co
 Dix questions, 1 000 idées de modèle et 1 000 protocoles donnent 428 000 applications. Une condition peut être locale, dispensée, vérifiée ponctuellement ou requise seulement lors d’une transition. Comparer l’absence initiale à la disparition après une présence établie. Faire varier les valeurs supposées fixes du coût, de la portée, du rôle et du rythme et contrôler une nouvelle répétition avant de créer une exception.
 
 Vérification par `node scripts/unified/variation-book.mjs --check U272f`. Le champ de recherche du rapport et les liens locaux acceptent désormais la paire exacte sous la forme `W016.M.Q06.020~W073.P.Q06.064`. En cas de remplacement lors d’une nouvelle sélection, le rapport signale l’absence de la paire. L’adresse ne doit pas rediriger vers un rapprochement différent qui aurait hérité du rang numérique.
+
+### U272g · Contrôlabilité et échelle
+
+Douze questions rédigées, 1 200 hypothèses et autant de propositions de raisonnement. Les 513 600 applications définissent 2 054 400 conditions symboliques. Un ordre d’essai peut faire avancer le temps même si le mobile reste sur place. Pour séparer ces influences, comparer l’attente, un ordre sans effet direct et l’ordre étudié sur le même créneau. Lors du passage au groupe, contrôler la compatibilité du calendrier, des services partagés et des voies de sortie. Reproduire le contrôle des applications via `node scripts/unified/variation-book.mjs --check U272g`.
