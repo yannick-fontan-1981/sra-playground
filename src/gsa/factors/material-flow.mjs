@@ -9,6 +9,22 @@ export function multiset(tokens){
   return insert(new Map(),tokens);
 }
 
+// Cancel common occurrences without losing the original records, their
+// order or repeated labels. Prefer the first equal occurrence in a tie.
+// A visible residual is weaker evidence than physical object identity.
+export function residuals(before,after,name=x=>x){
+  const a=before.map(x=>name(x)),b=after.map(x=>name(x));
+  function remainder(row,names,counts){
+    return row.filter((_,i)=>{
+      const k=names[i],n=counts.get(k);
+      if(!n)return true;
+      counts.set(k,n-1);
+      return false;
+    });
+  }
+  return {removed:remainder(before,a,multiset(b)),added:remainder(after,b,multiset(a))};
+}
+
 // Backtracking on available material. A candidate may reserve several
 // units atomically, even several units of one resource. An empty demand
 // is reusable. Restore the whole reservation on every iterator exit,

@@ -10023,3 +10023,19 @@ La capacité borne le nombre d'objets simultanément présents. En déduire l'im
 Chaque colonne de jeu porte sur 26 jeux et 194 niveaux. L'accord améliore neuf parcours et en dégrade un par rapport aux étiquettes initiales. Par rapport au calcul local, deux améliorations et deux pertes de niveaux, une partie supplémentaire terminée et deux perdues. Les erreurs d'attribution excluent les abstentions suivies du choix par défaut, d'où l'importance du succès de la partie. Les deux estimateurs prennent la même expérience locale comme entrée. L'accord conditionne la décision, ce qui empêche de l'interpréter comme la simple somme de deux interventions. Reproduire par `node scripts/unified/success-control.mjs --replay U225g`.
 
 [Contrôle natif masqué](evidence/U225h-verdict.json) sur la même version. 60/138 jeux, 442/931 niveaux, 15 858 gestes rejoués, 3 269 s cumulées sous charge parallèle, aucune admission ni régression. Empreinte de rejeu différente de U225d, 346 modules examinés sans identifiant littéral de jeu. Les variantes restent des exercices sur sources déjà admises.
+
+### U227a · Séparer le transport de la modification d'apparence
+
+[Réinterprétation vérifiable](evidence/U227a-contents.json.gz) des expériences U222c, mêmes 501 essais directs. Un calcul commun soustrait les occurrences stables en conservant les répétitions, également utilisé lors de la décomposition des glyphes. Pour une étiquette dont N unités changent de site, un donneur de s unités et une demande de d unités contraignent le mouvement entre eux à [max(0, s + d − N), min(s, d)] sous hypothèse de conservation et de liaison libre. Ce sont des bornes marginales. Les marques identiques ne suffisent jamais à démontrer l'échange d'individus. Comparaison à une énumération exhaustive sur 447 distributions, tests de chaînes, cycles, plusieurs donneurs, fusions et pertes de visibilité.
+
+L'interprétation des rôles précède le geste. Deux lectures concurrentes sont proposées à partir de l'occupation supposée, les couches centrées ou les objets disposés le long de supports. Un marqueur commun aux seules places vides sert d'indice de vacance. Un cadre couvrant plusieurs sites reste distinct de l'occupant. Pour un suivi, exiger que tous les membres et leurs multiplicités restent visibles. Sur les traces examinées, 18 observations comportent d'autres marques que cette population ne suffit pas à expliquer.
+
+| Situation | Dépôt | Échange | Indiscernable | Lecture absente | Franchissement |
+|---|---:|---:|---:|---:|---:|
+| Autorisation supposée | 293 | 0 | 0 | 0 | 4 |
+| Ordre contraint | 0 | 0 | 0 | 15 | 0 |
+| Destination pleine | 0 | 181 | 8 | 0 | 0 |
+| Destination pleine ensuite libérée | 189 | 0 | 0 | 0 | 0 |
+| Préparation témoin sans libérer la destination | 0 | 181 | 8 | 0 | 0 |
+
+Sans maintenir la population initiale, la lecture locale reconnaît 286 des 293 dépôts. La projection des emplacements unitaires est compatible avec les 1 192 conséquences observées, dont 16 également compatibles avec l'absence de déplacement. Aucun de ces 16 cas ne confirme un échange. Dans les piles, un onzième déplacement après préparation est visible indépendamment de l'indicateur de livraison U222c. La pièce d'étendue 24 disparaît de son support puis apparaît sur le support libéré. Les 15 essais directs sous contrainte d'ordre restent sans recensement complet des supports. Leurs gestes ne justifient donc aucune mise à jour vers une certitude de refus par ce capteur. Reproduction par `node scripts/unified/test-stock.mjs`. Ces données ont servi à élaborer la lecture et ne constituent pas une épreuve indépendante.

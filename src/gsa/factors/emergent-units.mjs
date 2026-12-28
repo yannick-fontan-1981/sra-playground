@@ -4,17 +4,13 @@
 // the old inventory and the new one before studying this partition.
 import {roleKey as key} from './glyph-keys.mjs';
 import {decompose} from './glyph-parts.mjs';
+import {residuals} from './material-flow.mjs';
 
 const low=(t,i)=>i?t.u:t.l;
 const span=(t,i)=>(i?t.b:t.r)+1-low(t,i);
 function subtract(bag,subset){
-  const rest=bag.slice();
-  for(const t of subset){
-    const k=key(t),i=rest.findIndex(v=>key(v)===k);
-    if(i<0)return;
-    rest.splice(i,1);
-  }
-  return rest;
+  const {removed,added}=residuals(bag,subset,key);
+  if(!added.length)return removed;
 }
 export function partitionMark(t,{axis,pitch}){
   if(![0,1].includes(axis)||!Number.isSafeInteger(pitch)||pitch<1)return;
