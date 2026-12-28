@@ -56,6 +56,8 @@ import {focusEvidence} from './success-selection.mjs';
 import {testSelections} from './transfer-selection.mjs';
 import {allocationsEvidence} from './success-relays.mjs';
 import {relayTrials} from './transfer-relays.mjs';
+import {siteEvidence} from './success-sites.mjs';
+import {siteTrials} from './transfer-sites.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -521,6 +523,14 @@ export function revisions(){
       'Remonter depuis toutes les populations admissibles vers les états possibles. Conserver la provenance individuelle, distinguer survivants nécessaires et catégorie nécessaire et tarifer les décisions en conséquence.',{...p,transfer:a});
     record('DAME',5,'principle',['closing-graph','exclusions','relay-claims'],
       'Interdire une attribution sur la continuation entière. Recalculer les ouvertures créées par son concurrent. Les alternatives annoncées sont gagnantes en rejeu et les nécessités restent relatives au modèle exhaustif.',{...p,transfer:a});
+  }
+  {
+    const p=siteEvidence(),a=siteTrials();
+    assert(p.results.every(t=>t.control&&t.resets===t.prior&&t.enter===t.changed&&t.through===t.unchanged&&t.exit===t.carried));
+    assert(p.views.every(t=>t.finished&&t.active===!!t.last)&&p.results.some(t=>t.through)&&p.results.some(t=>t.later));
+    assert(a.separated&&a.missing&&a.unknown&&a.permanent);
+    record('DAME',7,'principle',['site-effects','contact-phases','contact-study','phase-board'],
+      'Tester le changement au contact, le survol et le transport hors du support. La reprise automatique requiert une lecture stable du film. Les survols réels concernent un site occupé et le site libre est une épreuve indépendante.',{...p,transfer:a});
   }
   return updates;
 }
