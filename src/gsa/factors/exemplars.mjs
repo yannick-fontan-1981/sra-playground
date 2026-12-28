@@ -7,6 +7,7 @@ import {by,midpoint,contains,key} from './scene.mjs';
 import {comparisons} from './counterparts.mjs';
 import {controls,indexEffect} from './index-actions.mjs';
 import {meters} from './glyphs.mjs';
+import {compareMargins,windowHits,viewpoint,changeView,verifyRecall,verifyWindow} from './view-address.mjs';
 
 const crop=(rows,[x,y,r,b])=>rows.slice(y,b+1).map(row=>row.slice(x,r+1));
 const agrees=(rows,[x,y],model)=>model.every((row,i)=>row.every((v,j)=>rows[y+i]?.[x+j]===v));
@@ -47,7 +48,7 @@ export function potential(box,sample){
   for(const a of bins.values())bits+=a.length*Math.log2(h*w/a.length);
   return {bits,address:Math.log2(locations)};
 }
-export function examples(s){
+export function examples(s,options={}){
   const fields=[];
   for(const t of s.all){
     if(t.rectangular)continue;
@@ -68,7 +69,7 @@ export function examples(s){
     const {bits,address}=potential(a.box,b.sample);
     if(bits<=address)continue;
     const {related,hits}=occurrences(s.rows,a.box,b.sample,true);
-    if(!related||hits.length>1)continue;
+    if(!related||hits.length>1&&(!options.sampleLaws||!compareMargins(s.rows,b.box,hits,a.box)?.selected))continue;
     candidates.push({box:a.box,exemplar:b.box,sample:b.sample,axes,
       support:bits-address});
   }
@@ -105,10 +106,16 @@ export class Exemplar{
   propose(s,menu){
     if(this.stopped||!menu.includes(6))return;
     const {box,exemplar,sample,support,axes}=this.model;
-    if(!agrees(s.rows,exemplar,sample))return;
-    const {hits}=occurrences(s.rows,box,sample);
+    const wider=this.options.sampleLaws;
+    if(wider?!verifyWindow(s.rows,exemplar,sample).agrees:!agrees(s.rows,exemplar,sample))return;
+    const analysis=wider&&sample.length*sample[0].length*(1+box[2]-box[0])*(1+box[3]-box[1])<=1000000?
+      windowHits(s.rows,box,sample):occurrences(s.rows,box,sample);
+    if(analysis.uncertain?.length||analysis.cut)return;
+    const context=wider&&compareMargins(s.rows,exemplar,analysis.hits,box);
+    const hits=context?.selected?[context.selected]:analysis.hits;
     const common={support,box,terminal:false};
-    const proof={law:'exemplar',box,exemplar,measured:this.observed,seen:this.maps?.[0]?.slots.size};
+    const proof={law:'exemplar',box,exemplar,measured:this.observed,seen:this.maps?.[0]?.slots.size,
+      ...context&&{context}};
     const projected=this.index;
     let read;
     if(projected){
@@ -159,6 +166,7 @@ export class Exemplar{
         }};
     }
     const row=this.maps?.[0],marks=row?.marks??axes[0];
+    if(!marks?.length)return;
     const selected=outlier(s.rows,marks);
     if(selected)this.examined.add(key(selected));
     const unique=projected?.coordinates.length===1?projected.coordinates[0]:undefined;
@@ -166,11 +174,14 @@ export class Exemplar{
       (!unique||unique[0]===a.i)&&!this.examined.has(key(a.p)));
     const p=found?.p??marks.find(p=>!this.examined.has(key(p)));
     if(!p)return;
+    const origin=wider&&row&&selected&&viewpoint(row,box,marks.findIndex(v=>key(v)===key(selected)));
+    const jump=origin&&changeView(origin,row,{select:marks.findIndex(v=>key(v)===key(p))});
     return {...common,remaining:2,predicate:'indexedRecall',
-      rival:'the marker only reports the picture or a new picture replaces it',command:{d:6,p},proof:{...proof,mode:'recall',
+      rival:'the marker only reports the picture or a new picture replaces it',
+      command:jump?.command??{d:6,p},proof:{...proof,mode:'recall',...jump&&{jump},
         from:selected,to:p,witness:found?.i,expected:found?.hits[0],prediction:read?.({d:6,p})},
       test:n=>String(outlier(n.rows,marks))===key(p)&&agrees(n.rows,exemplar,sample)&&
-        (!found||agrees(n.rows,box,found.display)),
+        (!found||(jump?verifyRecall(n.rows,row,jump.next,outlier)===true:agrees(n.rows,box,found.display))),
       learn:(n,credit,ref,ok)=>{
         this.examined.add(key(p));
         if(!ok){this.maps=[];this.index=undefined}

@@ -3,6 +3,7 @@
 // components, attributes of neighbors or successive events. Missing
 // observations are different from a list observed to be empty.
 import {requirements,testRequirements,separate} from './requirements.mjs';
+import {grouping,descriptors,multiplicity,combineCounts,countAnswer,jointLoss,witness} from './grouping.mjs';
 export function describe(xs){
   const counts=new Map(),adjacent=new Set();
   let groups=0;
@@ -18,6 +19,7 @@ function measure(row,term){
   const {field,op,token}=term;
   if(!Object.hasOwn(row,field))return;
   const a=row[field];
+  if(op==='multiplicity')return a.profile&&multiplicity(a.profile,term);
   if(op==='count')return a.counts.get(token)??0;
   if(op==='adjacent')return a.adjacent.has(token);
   if(op==='includes')return a.counts.has(token);
@@ -29,8 +31,10 @@ function truth(row,atom){
   if(a===undefined||b===undefined)return;
   return atom.test==='equal'?a===b:a>=b;
 }
-const prepare=fields=>Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,describe(v)]));
+const prepare=(fields,groups=false)=>Object.fromEntries(Object.entries(fields).map(([k,v])=>
+  [k,groups?{...describe(v),profile:grouping(v)}:describe(v)]));
 function evaluate(program,read){
+  if(program.join==='count')return countAnswer(program,read);
   if(program.product){
     const v=testRequirements(program.product,program.tests.map(read));
     return v==null?undefined:program.labels[+v];
@@ -43,7 +47,7 @@ function evaluate(program,read){
   return program.labels[+index];
 }
 export function apply(program,fields){
-  const row=prepare(fields);
+  const row=prepare(fields,program.groups);
   return evaluate(program,t=>truth(row,t));
 }
 // Generate candidate measurements from the training set alone. Costs
@@ -86,6 +90,8 @@ function grammar(rows,options){
       nominal.push(...labels);
     }
     if(!options.noAmount){
+      if(options.sampleLaws)for(const term of descriptors(field,rows.map(r=>r[field].profile),ordered))
+        numeric(term,11);
       for(const x of amounts){
         if(!ordered&&x.op==='groups')continue;
         numeric(x,8);
@@ -133,7 +139,7 @@ function products(tests,cases,labels){
 // Removal of a predicate is a new hypothesis, not a new labelled example.
 export function isolateCase(program,cases,query){
   const measure=fields=>{
-    const row=prepare(fields);
+    const row=prepare(fields,program.groups);
     return program.tests.map(t=>truth(row,t));
   };
   const rows=cases.map(({fields,label},ref)=>({ref,facts:measure(fields),accepted:label===program.labels[1]}));
@@ -150,7 +156,7 @@ export function induceCases(cases,options={}){
   if(!cases.length||cases.length>1024)return;
   const labels=[...new Set(cases.map(x=>x.label))];
   if(labels.length!==2||labels.some(x=>x==null))return;
-  const rows=cases.map(x=>prepare(x.fields));
+  const rows=cases.map(x=>prepare(x.fields,options.sampleLaws));
   const all=(1n<<BigInt(rows.length))-1n;
   const target=cases.reduce((n,x,i)=>x.label===labels[1]?n|1n<<BigInt(i):n,0n);
   const complement=all^target;
@@ -174,21 +180,24 @@ export function induceCases(cases,options={}){
   }
   if(!solutions.length&&options.products&&!options.noJoin&&tests.length<=512&&rows.length<=256)
     solutions.push(...products(tests,cases,labels));
+  if(options.sampleLaws&&!options.noJoin&&(!solutions.length||options.all))
+    solutions.push(...combineCounts(tests,target,labels,rows.length));
   if(!solutions.length)return;
+  if(options.sampleLaws)for(const program of solutions)program.groups=true;
   solutions.sort((a,b)=>a.cost-b.cost);
   return {solutions,atoms:tests.length,paired:pairs.length,examples:cases.length};
 }
 export function infer(model,fields){
   if(!model)return;
   let best,rival,total=0,other=0,ties=0,dissent=0;
-  const row=prepare(fields),memo=new Map();
+  const row=prepare(fields,model.solutions.some(t=>t.groups)),memo=new Map();
   const value=t=>{
     if(!memo.has(t))memo.set(t,truth(row,t));
     return memo.get(t);
   };
   for(const program of model.solutions){
     const label=evaluate(program,value);
-    if(label===undefined&&program.product&&(!best||program.cost<=best.program.cost))return;
+    if(label===undefined&&(program.product||program.join==='count')&&(!best||program.cost<=best.program.cost))return;
     if(label===undefined)continue;
     best??={program,label};
     total++;
@@ -205,6 +214,18 @@ export function infer(model,fields){
 // If a population is itself being checked, withhold one whole
 // context at a time. Do not turn a single disputed site into a rule.
 // A tie between incompatible explanations remains a real ambiguity.
+export function caseExperiment(model,query){
+  const answer=infer(model,query);
+  if(!answer||answer.dissent)return;
+  const program=answer.program,probe=witness(model.solutions.filter(t=>t.cost===program.cost),query,apply);
+  const joint=program.tests.length>1&&jointLoss(values=>evaluate(program,t=>{
+    const i=program.tests.indexOf(t);
+    if(i>=0)return values[i];
+    const j=program.alternatives?.findIndex(group=>group.includes(t));
+    if(j>=0)return values[j];
+  }),program.tests.length);
+  return {probe,joint};
+}
 export function contrastGroups(cases,context,options={}){
   const groups=new Map();
   for(const t of cases){

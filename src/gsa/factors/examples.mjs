@@ -2,7 +2,7 @@
 // before considering a particular color as a label. No prescribed
 // direction, side of the image, alphabet, separator or sample count.
 import {by,inside,contains,key} from './scene.mjs';
-import {induceCases,infer,isolateCase} from './cases.mjs';
+import {induceCases,infer,isolateCase,caseExperiment} from './cases.mjs';
 import {tokens} from './symbols.mjs';
 export {tokens};
 
@@ -69,11 +69,17 @@ export function answers(s,options={}){
     // The border and every item can all be made of the very same
     // material. This identity is compatible with grouping alone.
     if(options.nonTrivial&&data.cases.every(x=>x.fields.items.every(v=>v===x.label)))continue;
-    const model=induceCases(data.cases,{...options,products:!!options.componentTests});
-    if(!model)continue;
+    const config={...options,products:!!options.componentTests};
+    const base=induceCases(data.cases,{...config,sampleLaws:false});
+    let extra;
     for(const query of data.queries){
-      const rule=infer(model,query.fields);
+      const first=infer(base,query.fields);
+      const extend=options.sampleLaws&&(!first||first.dissent);
+      if(extend)extra??=induceCases(data.cases,config);
+      const model=extend?extra:base;
+      const rule=extend?infer(model,query.fields):first;
       if(!rule||rule.dissent)continue;
+      if(options.sampleLaws)rule.experiment=caseExperiment(model,query.fields);
       const strength=2*data.balance-rule.program.cost/4;
       for(const choice of data.options){
         const [t]=choice.get(rule.label);

@@ -81,8 +81,8 @@ export class Symbols{
     if(this.options.noFormTransfer){this.beliefs.clear();this.recognized=undefined}
   }
   open(s,menu){
-    if(this.options.exemplar&&menu.includes(6)&&menu.includes(5)){
-      const [m,...others]=examples(s);
+    if(this.options.exemplar&&menu.includes(6)&&(menu.includes(5)||this.options.sampleLaws)){
+      const [m,...others]=examples(s,this.options);
       // Abstain when competing exemplars have at least as much
       // combined visual support as the leading correspondence.
       if(m&&m.support>others.reduce((n,u)=>n+u.support,0))return new Exemplar(m,this.options);

@@ -1,0 +1,663 @@
+{
+  "scope": "paired executable checks, independent of pilot activity or blind transfer",
+  "contracts": "a0c5433090ac9b12f5fd783fee8f76db09ca52f0e0b20ccd6d6b7630ec3bbfd2",
+  "suite": {
+    "expansion-fields.test.mjs": "a6f81770870c2e5ab55b9ed994864b18c5fb17b49ecad7fb68a9574f7363762b",
+    "expansion-journeys.test.mjs": "35153c09f5d4db3225f9b11d63aab2eaa309796005a67e03df6c09e1cfd136bb",
+    "expansion-participants.test.mjs": "91588945b25b95fc94e4372d88438b6a04bd559ee83bf84e91155a6ff96e21db",
+    "expansion-samples.test.mjs": "a59fbd98cf36d2e3f16fdf7ed43c0320cfc15ac6b5a75502fc1a5f7440026e00"
+  },
+  "tests": 72,
+  "initial": {
+    "pairs": 207,
+    "models": 25,
+    "principles": 25,
+    "both": 25
+  },
+  "additional": {
+    "pairs": 7,
+    "models": 7,
+    "principles": 7,
+    "both": 7
+  },
+  "total": {
+    "pairs": 214,
+    "models": 32,
+    "principles": 32,
+    "both": 32
+  },
+  "pending": [
+    "W012",
+    "W013",
+    "W014",
+    "W015",
+    "W016",
+    "W017",
+    "W018",
+    "W019",
+    "W023",
+    "W024",
+    "W025",
+    "W026",
+    "W027",
+    "W028",
+    "W029",
+    "W030",
+    "W031",
+    "W032",
+    "W033",
+    "W034",
+    "W035",
+    "W036",
+    "W037",
+    "W038",
+    "W039",
+    "W040",
+    "W041",
+    "W042",
+    "W043",
+    "W044",
+    "W045",
+    "W046",
+    "W047",
+    "W048",
+    "W049",
+    "W050",
+    "W051",
+    "W052",
+    "W053",
+    "W054",
+    "W055",
+    "W056",
+    "W061",
+    "W062",
+    "W063",
+    "W064",
+    "W065",
+    "W066",
+    "W067",
+    "W068",
+    "W069",
+    "W070",
+    "W071",
+    "W072",
+    "W073",
+    "W074",
+    "W075",
+    "W076",
+    "W077",
+    "W078",
+    "W079",
+    "W080",
+    "W081",
+    "W082",
+    "W083",
+    "W084",
+    "W085",
+    "W086",
+    "W087",
+    "W088",
+    "W089",
+    "W090",
+    "W091",
+    "W092",
+    "W093",
+    "W094",
+    "W095",
+    "W096",
+    "W097",
+    "W098",
+    "W099",
+    "W100",
+    "W101",
+    "W102",
+    "W103",
+    "W104",
+    "W105",
+    "W106",
+    "W107",
+    "W108",
+    "W109",
+    "W110",
+    "W111",
+    "W112",
+    "W113",
+    "W114",
+    "W115",
+    "W116",
+    "W117",
+    "W118",
+    "W119",
+    "W120",
+    "W121",
+    "W122",
+    "W123",
+    "W124",
+    "W125",
+    "W126",
+    "W127",
+    "W128",
+    "W129",
+    "W130",
+    "W131",
+    "W136",
+    "W137",
+    "W138",
+    "W139",
+    "W140",
+    "W141",
+    "W142",
+    "W143",
+    "W144",
+    "W145",
+    "W146",
+    "W147",
+    "W148",
+    "W149",
+    "W150",
+    "W151",
+    "W152",
+    "W153",
+    "W154",
+    "W155",
+    "W156",
+    "W157",
+    "W158",
+    "W159",
+    "W160",
+    "W161",
+    "W162",
+    "W163",
+    "W164",
+    "W165",
+    "W166",
+    "W167",
+    "W168",
+    "W169",
+    "W170",
+    "W171",
+    "W172",
+    "W173",
+    "W174",
+    "W175",
+    "W176",
+    "W177",
+    "W178",
+    "W179",
+    "W180",
+    "W181",
+    "W182",
+    "W183",
+    "W184",
+    "W185",
+    "W186",
+    "W187",
+    "W188",
+    "W189",
+    "W190",
+    "W191",
+    "W192",
+    "W193",
+    "W194",
+    "W195",
+    "W196",
+    "W197",
+    "W198",
+    "W199",
+    "W200",
+    "W201",
+    "W202",
+    "W203",
+    "W204"
+  ],
+  "checked": [
+    {
+      "id": "W001",
+      "origin": "AMZE/1",
+      "initial": true,
+      "contract": "56360e76dd1e1b0f6834dc8150e9edb86182f206a31eac9a9e64327e5f90193e",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "two arrivals at the same site support different continuations"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "infer a relative option using positive and negative prompts on approach"
+      }
+    },
+    {
+      "id": "W002",
+      "origin": "AMZE/2",
+      "initial": true,
+      "contract": "1c992c746cdfd0d7de75cb71113a76fa7e1dae766905c34bbd4921ab083a3622",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "batch fees for effects, distance, time and distinct novelties disagree"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "separate prices with crossed evidence and reserve the last part of a return"
+      }
+    },
+    {
+      "id": "W003",
+      "origin": "AMZE/3",
+      "initial": true,
+      "contract": "4d111f695b99643a69263097a1ed5ea7f1ade9d4fd346f6f4c182a16058cd34f",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "a hidden offer, a genuine absence and an observed refusal remain distinct"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "uncover a matching site before eliminating a putative option"
+      }
+    },
+    {
+      "id": "W004",
+      "origin": "AMZE/4",
+      "initial": true,
+      "contract": "2ead5682858de4e85f4e43e8ba79d679bddbe36ce2df709e6663978cf8d04fa5",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "a one-way edge has a predecessor but no physical inverse"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "price the return on the directed graph with obligations and resources"
+      }
+    },
+    {
+      "id": "W005",
+      "origin": "AS66/1",
+      "initial": true,
+      "contract": "a0b0b0ee84db00d8d6326758feb3b7bef6995023ef0f235955eba7a38df98f6c",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "directed seams may apply to one side only"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a crossing, a refusal and missing feedback have distinct consequences"
+      }
+    },
+    {
+      "id": "W006",
+      "origin": "AS66/2",
+      "initial": true,
+      "contract": "1956eff8fca493cc89a06339dde19fe4b19010f2f7303b072cee4e70a89f0ec4",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a shared command can advance one clock and leave another behind"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "insert safe waits until the predicted passage clears"
+      }
+    },
+    {
+      "id": "W007",
+      "origin": "AS66/3",
+      "initial": true,
+      "contract": "5f6b9356c2997a38d22ce4f5f184f4602990f8bb6f11784d63ab9895657aa058",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "the first encounter, last encounter and exchange differ"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a reverse ordering distinguishes an irreversible prerequisite"
+      }
+    },
+    {
+      "id": "W008",
+      "origin": "AS66/4",
+      "initial": true,
+      "contract": "f5a9e58909b67859e8f0d5cfe2149e482d490ea6ad259ee2df0539b68e0572e1",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "permanent, instantaneous and expiring obligations have different identities"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "retention candidates can restore an otherwise unreachable outcome"
+      }
+    },
+    {
+      "id": "W009",
+      "origin": "CATL/1",
+      "initial": true,
+      "contract": "4b26385adee994a68e1f95b967e877c476ceeb58f4c6ad60f58ebd324f19c30d",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "an interval, a frequency and a recurrent class have different cardinalities"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "equivalent thresholds survive until a repeated observation separates them"
+      }
+    },
+    {
+      "id": "W010",
+      "origin": "CATL/2",
+      "initial": true,
+      "contract": "37f70178e6c782eee6884c661c3ac1571ee9b19e7145c216c6d1cb7ef8674d43",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a repeated run can induce a label independent of the class vocabulary"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "compressing a sequence is rejected if a label depends on length of a run"
+      }
+    },
+    {
+      "id": "W011",
+      "origin": "CATL/3",
+      "initial": true,
+      "contract": "5127e28e8c736c8e15497974b3c4e6aa99b503198f55541eae8203c56f46d383",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a three-part majority is induced and aliases cannot silently vote twice"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a joint loss distinguishes agreement, conjunction and a majority"
+      }
+    },
+    {
+      "id": "W020",
+      "origin": "COMB/1",
+      "initial": true,
+      "contract": "6e754a39f877a31fafc813ccc8dcb27e321d13c2ec13e0c0fb8e85618166c8ed",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "the swept prefix and initial state can independently grant several properties"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "equal lengths can yield different union sizes and preserve prior evidence on a return"
+      }
+    },
+    {
+      "id": "W021",
+      "origin": "COMB/2",
+      "initial": true,
+      "contract": "4e830a33aa00b30b385deab249a04eea3e3aab99bbfcb9020144fc9dde0a39a0",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "two layer transitions need different connectors between identical blocks"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "a transferred word is checked at every new exit before reusing it"
+      }
+    },
+    {
+      "id": "W022",
+      "origin": "COMB/3",
+      "initial": true,
+      "contract": "80afe1410a9bc391c280de2deb90419bd18ee0af46b8bbc744aa80ade71bdfc3",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "producing more than one result per edge lowers the optimistic bound"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "charge a proven connector only once and keep incomplete searches open"
+      }
+    },
+    {
+      "id": "W057",
+      "origin": "GRAV/1",
+      "initial": true,
+      "contract": "cc520d3edc2eca62b50818d549e1dd37bf5135c404a75aa7d5f27b16dc75e4b3",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "occupancy distinguishes initial, released and jointly vacated sites"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "recover a joint vacancy law after a coloured cyclic permutation"
+      }
+    },
+    {
+      "id": "W058",
+      "origin": "GRAV/2",
+      "initial": true,
+      "contract": "a3b1ae9b8c510b53406a4aa55a1b4c3e4ee812d447f0362cba3966d278ee057b",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "acquired adhesion may be selective, even on equal types of sites"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "reopen only laws retaining the observed obstruction and free corridor"
+      }
+    },
+    {
+      "id": "W059",
+      "origin": "GRAV/3",
+      "initial": true,
+      "contract": "e6a41f86483f1c4af0fefa63f54150cded652411579679a940efd90547f17383",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "inverse gestures cancel only the commanded part of a multi-rate process"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a verified cycle refutes incompatible clock periods"
+      }
+    },
+    {
+      "id": "W060",
+      "origin": "GRAV/4",
+      "initial": true,
+      "contract": "80814c6ec7bf2a967ad7fb4748bf04e2cb9b79338f325a8cadb9eac5cbdb1da6",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a replacement can renew a place without keeping the original holder"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a later credit separates continuity of site from identity"
+      }
+    },
+    {
+      "id": "W132",
+      "origin": "REWI/1",
+      "initial": true,
+      "contract": "822e3d4522719b952f75a82afd2b0c2b9927ac149962c5e0b164e9f7b2264ab1",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a spatial offset and a temporal index vary independently and commute"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a restored view must have both the requested mark and the requested window"
+      }
+    },
+    {
+      "id": "W133",
+      "origin": "REWI/2",
+      "initial": true,
+      "contract": "dcd2720bfd962cad89cd700eb34d27a71e1199a0415455b2e8e744f271b8c23f",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a direct jump depends on the current directory size"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a live selector forecasts the display after a non-neighbouring jump"
+      }
+    },
+    {
+      "id": "W134",
+      "origin": "REWI/3",
+      "initial": true,
+      "contract": "f6c620346f476ec90c72f188964c1ec1cad020b3b930356c27cc09c8ccb77e77",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "required emptiness, omitted content and an unmeasured value differ"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "compare windows of identical foreground while withholding hidden competitors"
+      }
+    },
+    {
+      "id": "W135",
+      "origin": "REWI/4",
+      "initial": true,
+      "contract": "0174f60db01cc56d29717896d9939020e8dadd2d9fbe9c3def019bc0fc6172da",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "two identical interiors are distinguished by a relation beyond the immediate border"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "move only the surrounding detail, remove it, then change the competing match"
+      }
+    },
+    {
+      "id": "W205",
+      "origin": "ZIPP/1",
+      "initial": true,
+      "contract": "a1692316a32845e43628ca8b4f2e2c9eabd5b7fd7fa5dbb7262631b5ee8fd95b",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "one address can edit an inaccessible prefix without traversing an edge"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "an addressed return distinguishes editing from traversing an old site"
+      }
+    },
+    {
+      "id": "W206",
+      "origin": "ZIPP/2",
+      "initial": true,
+      "contract": "8cb337c8098054da335961d37d529cf40bf777c7f6f677c930e526ec56698ed9",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "equal counts and equal endpoint need not imply equal retraction"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "a click outside the offer only restores a plan after an independent marker"
+      }
+    },
+    {
+      "id": "W207",
+      "origin": "ZIPP/3",
+      "initial": true,
+      "contract": "bf69b94e3589337c5f63afff89842211df12cc784fb4083d3c5c64e841020b58",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "taking an articulation can remove access to multiple unfinished regions"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "constrained coverage can be reconsidered using a necessary revisit"
+      }
+    },
+    {
+      "id": "W208",
+      "origin": "M0R0/1",
+      "initial": false,
+      "contract": "bbfac8bd917a1ec9d847f4bf55983135b4600aa601a733f5e186678975342165",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "meeting extends to a different multiplicity on a replaced substrate"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "contact can teach arrival with a stationary goal instead of a meeting"
+      }
+    },
+    {
+      "id": "W209",
+      "origin": "M0R0/2",
+      "initial": false,
+      "contract": "ea0ddceb4a03e4d7f64b9135a6910343d08879b1513775d205a5a68d019ae88f",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "the order of three receivers cannot decide a simultaneous contest"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "a new orientation is local to one argument and one axis"
+      }
+    },
+    {
+      "id": "W210",
+      "origin": "M0R0/3",
+      "initial": false,
+      "contract": "0ef501759d78c4de56cf2335a07c7a54bf3d326499b0162faaac2b2c25f88746",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "receivers overlap, selection rights may be directed and location is preserved"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "replay includes switching and excludes a hypothesis that rewrites another group"
+      }
+    },
+    {
+      "id": "W211",
+      "origin": "M0R0/4",
+      "initial": false,
+      "contract": "626d66ebfc01565463e921560987d57cf2a5609b8e0733d4c45b23973c6ee83e",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "a designated endpoint no longer becomes a movable obstacle"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "a parked obstruction blocks the short path, so preserve it and use a bypass"
+      }
+    },
+    {
+      "id": "W212",
+      "origin": "M0R0/5",
+      "initial": false,
+      "contract": "b03ab0d24b77bccfc94debbf094ac68c7c23027fdbc46f3abc1b404a063a99a1",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "entry, release and retention can depend on disjoint holders"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "infer an inverted condition from passage, then test its opposite"
+      }
+    },
+    {
+      "id": "W213",
+      "origin": "M0R0/6",
+      "initial": false,
+      "contract": "a735e75a88b646be48fb6f7939576384cb87ae3205f780a7d737633f20eb86d1",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "a reversible model distinguishes a local refusal from a global reversal"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "changing the whole frame must remain compatible with earlier displacements"
+      }
+    },
+    {
+      "id": "W214",
+      "origin": "M0R0/7",
+      "initial": false,
+      "contract": "c3ee2ba943700773140f10539f4771b6dd95e2f7adb0be173ae0ca64a5ffc338",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "assignment, final control and a negative obligation bind together"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "a verified plan changes control to release an access condition, then returns"
+      }
+    }
+  ]
+}

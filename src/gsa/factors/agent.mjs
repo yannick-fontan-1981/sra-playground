@@ -286,6 +286,7 @@ export function configuration(policy){
     turnInquiry:checkpoint.turnInquiry&&!cut.includes('turnquestion'),
     possibleEnds:checkpoint.possibleEnds&&!cut.includes('goalgrammar'),
     journeys:!!checkpoint.journeys&&!cut.includes('journeys'),
+    sampleLaws:!!checkpoint.sampleLaws&&!cut.includes('samples'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -439,6 +440,8 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.sampleLaws)
+      this.stats.samples??={classified:0,extended:0,distinguished:0,visual:0,jump:0,selected:0,credited:0};
     if(this.options.continuationTests){
       this.stats.continuations??=testCounts();
       this.world.continuations=new ContinuationTests(this.stats.continuations);
@@ -641,6 +644,20 @@ export class Reasoner{
       if(access)plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
     }
     const c=plan.command,a=action(c);
+    if(this.stats.samples){
+      const counts=this.stats.samples,rule=plan.classification?.claim;
+      const link=plan.course?.live?.proof;
+      if(rule){
+        counts.classified++;
+        counts.extended+=Number(!!rule.program?.groups);
+        counts.distinguished+=Number(!!rule.experiment?.probe?.disagreement);
+      }
+      if(link?.law==='exemplar'){
+        counts.visual++;
+        counts.jump+=Number(!!link.jump);
+        counts.selected+=Number(!!link.context?.selected);
+      }
+    }
     if(!menu.includes(c.d))throw Error('Unlicensed initiative');
     const facts=[];
     const repetition=this.predictor.repetition;
@@ -878,6 +895,8 @@ export class Reasoner{
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
     if(naming&&!p.meaning.key)this.keyStudy?.consider(p.meaning.intent,observed.some(t=>t.matched===false));
+    if(this.stats.samples&&credit&&(p.plan.classification||p.plan.course?.live?.proof?.law==='exemplar'))
+      this.stats.samples.credited++;
     this.pursuit?.controls?.observe(p.plan,n,credit);
     this.pursuit?.observe(p.plan,p.ref,p.facts,observed,credit,p.judgements);
     if(p.judgements)this.appraisal.resolveTogether(p.judgements.map((forecast,i)=>({forecast,truth:observed[i].matched})),ref);
