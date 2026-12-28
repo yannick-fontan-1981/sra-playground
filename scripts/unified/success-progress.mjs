@@ -62,6 +62,8 @@ import {faceEvidence} from './success-faces.mjs';
 import {alternateSpaces,screenTrials} from './transfer-faces.mjs';
 import {supportEvidence} from './success-supports.mjs';
 import {supportTrials} from './transfer-supports.mjs';
+import {optionEvidence} from './success-series.mjs';
+import {siteSeries,equivalentRules} from './transfer-series.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -555,6 +557,16 @@ export function revisions(){
     assert(p.views.every(t=>t.finished&&t.active===(t.unobservable>0)));
     record('ISOS',6,'principle',['support-orders','closing-graph','lattice-supports','lattice-faces'],
       'Tester le retrait d’une prise même masquée et recalculer la cible effective du geste. Comparer les autres ordres et rattachements possibles dans le stock proposé. Une égalité de projection ne prouve pas une égalité de profondeur.',{...p,transfer:a});
+  }
+  {
+    const p=optionEvidence(),a=siteSeries(),b=equivalentRules();
+    assert(p.views.every(t=>t.finished&&t.active===!!t.experiment&&t.active===!!t.growth));
+    assert(!p.extra&&p.equal&&p.selected===p.rows.length&&a.improved&&!a.lost&&a.unclear);
+    assert(b.split===b.checked&&!b.failures&&b.pairs);
+    record('SERI',2,'principle',['field-tests','phrases','missing'],
+      'Prédire le lieu du prochain ajout à partir de la persistance et du changement de rangée. Essayer des variations de même quantité. Une phase de changement vue une seule fois sans reprise ne suffit pas.',{...p,transfer:a});
+    record('SERI',8,'principle',['field-tests','opportunity','phrases'],
+      'Isoler une entrée qui sépare une combinaison de deux motifs et une réponse périodique. Le choix du jeu valide leur sortie commune. La loi reste ouverte quand les entrées ne sont pas modifiables.',{...p,transfer:b});
   }
   return updates;
 }

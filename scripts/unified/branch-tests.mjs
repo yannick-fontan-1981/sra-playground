@@ -56,7 +56,7 @@ export async function runPath(row,decisions,attempt){
     for(const [i,d]of decisions.entries()){
       const issue=d.modeling.question,step=row.steps[i];
       const opening=!i||row.steps[i-1].level!==step.level;
-      const result=await attempt({i,issue,d,step,state,opening,branch:laboratory(b,row,i,state)});
+      const result=await attempt({i,issue,d,step,state,opening,row,branch:laboratory(b,row,i,state)});
       if(result)cases.push({i,base:b.expected(i),...result});
       state=await b.advance(i);
     }
