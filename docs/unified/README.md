@@ -10423,6 +10423,7 @@ Pour l’instant, les pourcentages de gain et de couverture opérationnelle de c
 | U245b, préparation différée | 60 | 442 | 15 852 | 0 | 0 | 0 et 0 |
 | U246b, condition d’une autre action | 60 | 442 | 15 834 | 0 | 0 | 0 et 0 |
 | U249b, nouveau choix anticipé | 60 | 442 | 15 852 | 0 | 0 | 0 et 0 |
+| U252b, différence d’accès et séparation | 60 | 442 | 15 850 | 0 | 0 | 0 et 0 |
 
 **U244b est écarté.** Référence maintenue à 60 jeux et 442 niveaux. Coût cumulé du pilote U244b de 2 539,979 secondes CPU, 31 annulations et 5 remises à zéro. Un arrêt plus tôt peut réduire la consommation d’entrées. Les 24 essais sélectionnés par le mécanisme comprennent 22 conditions temporelles. Dans 19 cas, les exigences ont été réalisées sans crédit, contredisant leur suffisance immédiate. Dans 4 autres, la combinaison prévue ne s’est pas vérifiée. Une transition a donné un crédit avec effet intermédiaire inconnu. Elle ne démontre aucune nécessité de l’intervention. Le gain de nouveaux jeux par effet de bord reste nul.
 
@@ -10606,3 +10607,9 @@ Pour chaque effet perceptible, l’accès est l’ensemble des opérations propo
 Le coût et la marge de prévision sont pris en compte sur quatre propositions distinctes au plus. La préparation peut coïncider avec le choix de référence. Une commande future doit être proposée à nouveau. La mémoire de fiabilité des trois hypothèses est locale à la situation en cours. Un retour coupe la séquence. La mesure finale peut réfuter une prévision de réponse, sans établir toute la variation d’accès prédite ni le rôle de la préparation. Cette interprétation ne comporte pas encore d’analyse des changements à plusieurs préparations.
 
 [Tests de projection, de filiation et de retrait](../../tests/unified/access-changes.test.mjs). 107 tests ciblés passent. Politique `counted-factoredaccesschanges`, retrait `accesscontrast`, référence U233f. Même panel natif avec rejeu, sans lecture des échecs individuels. Le cas de diagnostic M0R0 fait déjà partie du patrimoine historique et reste exclu des découvertes indépendantes.
+
+### U252b · Verdict de la recomposition opérationnelle
+
+[Verdict masqué](evidence/U252b-verdict.json). U252a, commit `a6f90ed18`. 60 jeux terminés sur 138, 442 niveaux sur 931, 15 850 entrées vérifiées en rejeu natif, dont 32 annulations et 5 remises à zéro. Coût de 2 378,611 secondes CPU pour le pilote. Aucun nom de jeu détecté par le contrôle des constantes littérales dans 365 modules chargés. Aucune nouvelle réussite, récupération, perte de jeu ou perte de niveau. **La référence reste U233f**.
+
+Sur 206 hypothèses préparées, la première action est toujours celle que l’arbitrage courant aurait retenue. Dans 145 cas, une autre action a ensuite été effectuée à la place de celle envisagée. Il reste 61 réponses mesurées dont 21 après modification de la priorité du geste suivant. Les trois prévisions concordent respectivement 40, 21 et 20 fois avec la réponse. Elles peuvent concorder simultanément. Aucun crédit direct. Les 75 réutilisations de l’historique de fiabilité ne démontrent aucun gain. Cette vague teste uniquement l’utilité d’un essai à un geste de distance. L’étude distincte U253 ne pouvait pas en modifier le code gelé.
