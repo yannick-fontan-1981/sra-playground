@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Élargissement à l’aveugle.** [Contrat initial](#elargissement) · [Diagnostic méthodologique de M0R0](#elargissement-par-blocage) · [Invention avant toute observation](#elargissement-aveugle) · [Mesure sur les 138 jeux](#verdict-elargissement).
+**Élargissement à l’aveugle.** [Contrat initial](#elargissement) · [Diagnostic méthodologique de M0R0](#elargissement-par-blocage) · [Invention avant toute observation](#elargissement-aveugle) · [Composition des 28 cohérences](#invention-coherences) · [Variation des paramètres](#elargissement-parametres) · [Mesure sur les 138 jeux](#verdict-elargissement).
 
 **Repère antérieur au lot U220.** Le [contrôle U217f](evidence/U217f-verdict.json) sur le pilote commun `56025939c` conserve 60 jeux sur 138 et 442 niveaux sur 931. Les 15 858 gestes ont été vérifiés. Aucune perte de niveau et aucune inscription supplémentaire sur cette vague. La cohorte de réussites a un [codage spécifique complet](evidence/U215c-lineage.json.gz) pour ses 10 888 décisions et une [traduction commune](evidence/U211-progress.json) pour ses 207 modèles et 207 principes admis. Les 10 journaux guidés et les 50 reconstructions symboliques restent identifiés séparément. Une traduction peut exister avant que sa réutilisation soit observée. [U215c](evidence/U215c-reuse.json.gz) mesure 377 liens sur 414 avec une fonction appelée dans plusieurs jeux, dont 245 avec citation du module des deux côtés. Les 43 inscriptions historiques ne démontrent pas un transfert indépendant. Les séries de classement U216, de disponibilité U218 et d’accès aux clics U220 restent expérimentales. Le contrôle U220d perd un niveau et ne remplace pas la référence. Les mesures U219 qualifient des opérations communes distinctes du simple décompte de citations.
 
@@ -10420,6 +10420,8 @@ Pour l’instant, les pourcentages de gain et de couverture opérationnelle de c
 | Référence U233f | 60 | 442 | 15 852 | 0 | 0 | 0 et 0 |
 | U239d, révision de commandes | 58 | 429 | 15 696 | 0 | 0 | 2 et 13 |
 | U244b, conditions de fin | 59 | 438 | 15 765 | 0 | 0 | 1 et 4 |
+| U245b, préparation différée | 60 | 442 | 15 852 | 0 | 0 | 0 et 0 |
+| U246b, condition d’une autre action | 60 | 442 | 15 834 | 0 | 0 | 0 et 0 |
 
 **U244b est écarté.** Référence maintenue à 60 jeux et 442 niveaux. Coût cumulé du pilote U244b de 2 539,979 secondes CPU, 31 annulations et 5 remises à zéro. Un arrêt plus tôt peut réduire la consommation d’entrées. Les 24 essais sélectionnés par le mécanisme comprennent 22 conditions temporelles. Dans 19 cas, les exigences ont été réalisées sans crédit, contredisant leur suffisance immédiate. Dans 4 autres, la combinaison prévue ne s’est pas vérifiée. Une transition a donné un crédit avec effet intermédiaire inconnu. Elle ne démontre aucune nécessité de l’intervention. Le gain de nouveaux jeux par effet de bord reste nul.
 
@@ -10450,3 +10452,64 @@ Devant une proposition U déjà essayée dans ce contexte et sans trajet engagé
 [Verdict masqué](evidence/U245b-verdict.json). U245a, commit `2ea5ad153`. Le pilote termine 60 jeux sur 138 et franchit 442 niveaux sur 931. Les 15 852 entrées sont vérifiées en rejeu natif, dont 32 annulations et 5 remises à zéro. Coût cumulé de 2 690,812 secondes CPU. Les 358 modules chargés passent le contrôle des noms littéraux. Ni nouvelle réussite, ni récupération, ni perte d’un niveau ou d’un jeu. Le barème fixe de l’examinateur est U209n. Le contrôle U233f et U245b l’égalent en nombre de niveaux sans aucune perte individuelle dans les deux cas. On peut donc comparer les niveaux jeu par jeu par transitivité, sans ouvrir un seul dossier d’échec.
 
 Sur 7 préparations engagées, 2 s’écartent de la prévision et 5 l’établissent. Dans les 5 cas, l’échéance est atteinte. Dans 2 cas la famille d’opération annoncée est utilisée. Aucun crédit dans ces 2 cas, ni avant l’échéance dans les 5. Le compteur de crédit à terme ne renseigne pas sur le crédit d’une autre famille. L’égalité des totaux ne signifie pas identité des actions. **Aucune promotion**. U246a a été figé avant le verdict de U245b.
+
+<a id="invention-coherences"></a>
+
+### U247a · Imaginer une conséquence à partir d’une autre conséquence imaginée
+
+Pour toute cohérence, on peut considérer chacune des attentes et de ses alternatives comme une propriété potentielle, modifiable par une autre opération. Une interrogation devient ainsi une source possible de nouvelles interrogations. [Le compilateur](../../src/gsa/factors/composed-questions.mjs) construit ces propositions avant toute scène. La sortie d’un programme peut concourir à une prémisse d’un autre programme, en passant par une ou deux relations du savoir antérieur. Entre deux relations, le rôle et la représentation doivent coïncider. Aux deux extrémités, il reste à établir une traduction de sens et de valeur. Le [vocabulaire de rôles](../../src/gsa/factors/coherence-roles.mjs) est une proposition humaine explicite, révisable et indépendante des noms des jeux. Une ressemblance de rôle ne valide jamais une traduction.
+
+La conséquence finale peut être poursuivie, évitée, conservée, ou être la condition d’une autre opération. Chaque proposition conserve la négation et les autres conséquences envisagées, le geste abstrait à examiner et toutes les prémisses encore à établir. On renomme les variables entre questions. Deux lettres identiques dans des règles différentes ne suffisent pas pour identifier un acteur. Une explication circulaire est refusée.
+
+**Exemple choisi après construction.** C08 propose qu’un appui fasse passer une propriété dans un autre état. Imaginer que la différence entre états corresponde à un changement d’accès, puis appliquer C09 à ce qui pourrait être devenu accessible. Imaginer ensuite que cet usage modifie ce qui reste à disposition. C17 conduit à une possibilité supplémentaire, celle qu’une opération de retour devienne disponible. Ainsi, on peut rechercher le moyen de rendre un retour possible avant de savoir si ce retour servirait à quelque chose. Les deux interprétations intermédiaires, l’existence d’une opération opposée et le retour lui-même restent à établir. La même dérivation subsiste après retrait des 28 signatures portant explicitement un but ainsi que de C06 et C14, qui mentionnent une visée, un critère ou un crédit. Elle n’est pas une solution proposée pour un jeu particulier.
+
+**Contrôle critique.** Compter les couples ordonnés de cohérences distinctes. Le raccord mot à mot par nom et arité de prédicat ne donne aucune liaison entre règles différentes. La seule correspondance littérale revient de C16 à elle-même. Le partage du même rôle lexical permet 90 couples. Le tableau donne les possibilités ouvertes par des lois de transformation. Une étape intermédiaire entre deux questions peut elle-même avoir une conséquence imaginée.
+
+| Portée | Sur 756 couples | Sans but explicite, sur 650 | Médiane de 128 permutations sur 756 |
+|---|---:|---:|---:|
+| Une loi par liaison, deux questions | 484 | 401 | 458,5 |
+| Une loi par liaison, jusqu’à trois questions | 725 | 619 | 746 |
+| Jusqu’à deux lois, deux questions | 685 | 578 | 644 |
+| Jusqu’à deux lois, jusqu’à trois questions | 756 | 650 | 756 |
+
+[Contrôle de permutation](../../scripts/unified/widening-composition.mjs). Mélanger les rôles de sortie à représentation constante, en conservant les rôles d’entrée, les opérateurs et les méthodes. Dans **116 permutations sur 128**, on retrouve aussi les 756 couples à portée maximale. Cela écarte la couverture du graphe comme preuve d’intelligence ou de généralisation. Les permutations sont des réarrangements de la théorie, sans scène ni niveau de jeu. Elles n’alimentent aucune règle de décision.
+
+Les 207 couples sont considérés. 123 peuvent intervenir dans un pont à une loi et 149 dans un pont d’au plus deux lois. Les 58 autres n’ont pas cette liaison dans ce vocabulaire et à cette profondeur. Sur les 204 signatures distinctes, les nombres correspondants sont 120 et 146. Les 28 cohérences peuvent chacune émettre et recevoir au moins une proposition. Les 5 320 liaisons détaillées sont contrôlées une par une comme **propositions à conditions ouvertes**. Aucun gain natif n’est imputable à ce calcul hors ligne. Le nombre de liens n’évalue pas la qualité de leur sens.
+
+[Archive des constructions](evidence/U247a-composition.json.gz) et [contrôles indépendants](../../tests/unified/composed-questions.test.mjs). Reproduire avec `node scripts/unified/widening-composition.mjs --check` et `node scripts/unified/widening-isolation.mjs --composition`. Dans le processus isolé, les 11 fichiers autorisés sont neuf fichiers de logique, les signatures anonymes et les cohérences. Empreinte reproduite `a84816d1182166b274ecc430531dc1df3987e950692d5501f81f506773d9c9f2`. Les deux reproductions U243 gardent également leurs empreintes. La suite ciblée passe 81 contrôles. Un contrôle séparé de SIC, `npm run test:sic-continuity`, s’est arrêté sur une campagne à 5/6. Aucun changement de ces vagues dans les sources SIC, les jeux ou son vérificateur. Signalement transmis à SIC SYNC sans demander de détails de résolution.
+
+**Suite.** Écarter les rapprochements qui ne prédisent aucune différence, expliciter ce qui ferait varier la conséquence et ce qui devrait rester invariant. Rechercher des prévisions opposées dans la théorie, indépendamment de tout cas concret. Toute interprétation en jeu relève d’un essai distinct après gel du moteur.
+
+### U246b · Enchaînements proposés sans exiger de premier succès
+
+[Verdict masqué](evidence/U246b-verdict.json). U246a, commit `ff26a47e2`. Les 138 jeux ont été évalués. 60 jeux finis, 442 niveaux sur 931, 15 834 gestes vérifiés en rejeu natif, dont 32 annulations et 5 remises à zéro. Coût cumulé de 3 259,716 secondes CPU. Aucun des 359 modules chargés n’est signalé par le contrôle des noms littéraux. Pas de nouvelle réussite, de récupération ou de perte de niveau ou de jeu.
+
+Sur 7 préparations, 5 ont bien produit la condition proposée et 2 l’ont contredite. Dans 1 cas une autre opération a ensuite été utilisée. Les 4 autres ont permis d’examiner la réponse de l’opération envisagée, dont 3 après un changement de priorité. Une seule réponse concorde et 3 démentent l’hypothèse. Aucun crédit dans ces essais. L’absence d’exigence de premier succès n’établit pas à quel moment précis ils ont eu lieu. L’essai a consommé 18 gestes de moins que la référence. Les coûts CPU sont cumulés dans des conditions de charge différentes. **Référence U233f conservée**. Cette évaluation porte seulement sur U246a. Elle ne peut attribuer de résultat aux constructions ultérieures U247a.
+
+<a id="elargissement-parametres"></a>
+
+### U248a · Faire varier ce que l’on tenait pour fixe
+
+**Règle génératrice.** Pour chaque opération, distinguer l’objet sur lequel elle porte et ce qui définit son fonctionnement. Imaginer que ce second terme puisse lui-même varier, voire être le résultat d’une autre opération. Par exemple, si une opération calcule l’accessibilité à partir d’un départ, on peut changer le départ, changer les relations parcourables, changer les exclusions, ou changer deux termes conjointement. Le nouvel objet d’intérêt peut être la différence entre deux ensembles d’opérations devenues possibles, indépendamment de toute destination nommée. Il reste à montrer que les facteurs ont un sens, sont manipulables et que la différence est utile.
+
+Le [relevé des paramètres](../../src/gsa/factors/variable-arguments.mjs) est confronté aux signatures réelles des 22 opérations et des 16 méthodes dans les [tests](../../tests/unified/variable-arguments.test.mjs). La déclaration humaine des représentations directement compatibles est prudente. Une compatibilité de forme ne fournit ni l’encodage, ni la cause, ni la valeur.
+
+- Les 207 modèles donnent 537 comparaisons à deux facteurs. Les 36 paramètres auxiliaires des 22 opérations occupent 341 places dans les couples. Pour 111 places, réparties sur 75 couples, une autre signature pourrait produire une valeur du rôle et du type déclarés. Les 230 autres places demeurent sans ce raccord.
+- Les 207 principes sont examinés. 187 permettent directement 547 comparaisons à deux facteurs. Les 8 emplois de vérification et les 12 emplois d’isolement d’une cause n’ont pas deux paramètres théoriques libres. Sur 744 arguments, 61 appartiennent au dossier de preuves et 145 aux limites ou aux droits du pilote. Le compilateur ne modifie aucun de ces 206 arguments.
+- En enlevant les rôles explicites de but, il reste 179 modèles et 161 principes pour lesquels ce calcul direct est possible.
+
+**Comment imaginer un effet indéfini.** Écrire quatre termes symboliques pour deux variations X et Y. Garder les autres paramètres identiques. Appeler A la réponse initiale, B la réponse à X, C la réponse à Y, D la réponse à X et Y ensemble. On peut imaginer A = B et C ≠ D. Alors X n’a d’effet que sous la condition Y. On peut aussi imaginer A = D et B = C avec A ≠ B. L’effet est inversé. Ces rapports se déduisent sans connaître la nature de la réponse, ni le résultat souhaité. Aucune valeur n’est tirée d’une scène.
+
+[Calcul des contrastes](../../src/gsa/factors/contrast-laws.mjs). Les quatre termes admettent 15 structures d’égalité, 11 en identifiant les deux ordres des facteurs. Pour chaque propriété, le programme calcule les comparaisons minimales qui la distingueraient des autres. Un troisième facteur peut modifier la relation elle-même. Les 4 140 partitions de huit termes se ramènent à 225 couples de relations avant et après cette variation, dont 210 différents d’un côté à l’autre. C’est un calcul combinatoire exact, sans niveaux synthétiques. Les propriétés ainsi formulées ne sont jamais présentées comme des observations ni comme des équivalences causales.
+
+[Résultats et obligations](evidence/U248a-arguments.json.gz). Rejouer `node scripts/unified/widening-arguments.mjs --check` et `node scripts/unified/widening-isolation.mjs --arguments`. L’empreinte isolée est `59cb317b29e043a40e376eb99929821857c94105dd4bc8dbb1f8f3fb17a251fc`. Les trois vérifications d’isolation antérieures restent identiques. 86 tests ciblés passent. Ce lot n’a pas modifié les choix du pilote.
+
+### U248b · Conserver les faits, élargir le critère de comparaison
+
+Les 20 principes sans deux paramètres modifiables disposent d’une autre voie. La même réponse peut être comparée exactement, à renommage près, à permutation des positions près, ou à renommage et permutation près. Dans ce dernier cas, on compare les multiplicités. Les deux transformations sont appliquées aux deux termes de la comparaison. Pour l’isolement d’une cause les variables contrôlées restent rigoureusement les mêmes. Si plusieurs causes ont changé, aucun effacement de leur nom n’autorise l’isolement.
+
+Le [calcul](../../src/gsa/factors/contrast-views.mjs) réduit a priori les 16 combinaisons de quatre réponses booléennes à six combinaisons compatibles avec les implications entre ces descriptions. La version exacte reste séparée de chaque équivalence plus faible. Des étiquettes identiques à renommage près peuvent exprimer des grandeurs ou des rôles différents. Il faudra prouver l’intérêt de cette abstraction avant de s’en servir. Les données absentes ne sont pas complétées.
+
+Le [registre des 207 principes](evidence/U248b-views.json.gz) distingue **187 examens directs et 20 examens de la comparaison elle-même**. L’opération supplémentaire appelle les méthodes communes de vérification et d’isolement sur des réponses encodables en vecteurs de symboles comparables. Ce décompte ne mesure ni une proportion apprise du contenu des textes, ni leur utilisation dans une partie. Les [contrôles](../../tests/unified/contrast-views.test.mjs) utilisent des mots formels et des relations entre facteurs. Il n’y a ni écran, ni niveau, ni objectif à deviner. Les six combinaisons logiques sont retrouvées par une seconde méthode.
+
+Reproduction isolée par `node scripts/unified/widening-isolation.mjs --views`, empreinte `becc7486e15dccefc824f58f858dd9687f0d87cb2997ff452464938086e9b85d`. Les 90 tests ciblés passent. Aucune nouvelle réussite native ne peut être déduite de ces vérifications.
