@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U235.** [Protocole permanent d’élargissement des modèles et des principes](#elargissement) puis résultats et suite des vagues en fin de document.
+**Élargissement à l’aveugle.** [Contrat initial](#elargissement) · [Diagnostic méthodologique de M0R0](#elargissement-par-blocage) · [Invention avant toute observation](#elargissement-aveugle) · [Mesure sur les 138 jeux](#verdict-elargissement).
 
 **Repère antérieur au lot U220.** Le [contrôle U217f](evidence/U217f-verdict.json) sur le pilote commun `56025939c` conserve 60 jeux sur 138 et 442 niveaux sur 931. Les 15 858 gestes ont été vérifiés. Aucune perte de niveau et aucune inscription supplémentaire sur cette vague. La cohorte de réussites a un [codage spécifique complet](evidence/U215c-lineage.json.gz) pour ses 10 888 décisions et une [traduction commune](evidence/U211-progress.json) pour ses 207 modèles et 207 principes admis. Les 10 journaux guidés et les 50 reconstructions symboliques restent identifiés séparément. Une traduction peut exister avant que sa réutilisation soit observée. [U215c](evidence/U215c-reuse.json.gz) mesure 377 liens sur 414 avec une fonction appelée dans plusieurs jeux, dont 245 avec citation du module des deux côtés. Les 43 inscriptions historiques ne démontrent pas un transfert indépendant. Les séries de classement U216, de disponibilité U218 et d’accès aux clics U220 restent expérimentales. Le contrôle U220d perd un niveau et ne remplace pas la référence. Les mesures U219 qualifient des opérations communes distinctes du simple décompte de citations.
 
@@ -10186,3 +10186,251 @@ Pour chacun des 207 couples, les champs `from` et `to` indiquent les deux grande
 Exemples de distinction à préserver. Rendre les prescriptions communes d’un objet transportables ne doit pas confondre la lecture d’un signe et la projection d’un réseau spatial. Comparer des configurations qui montrent les mêmes quantités impose de tenir compte de la suite des effets. Un lien entre deux attributions reste à éprouver même si son origine est commune.
 
 Ce jalon couvre 414/414 propositions et compte **zéro validation nouvelle** au niveau des 138 jeux. Contrôle par `node --test tests/unified/widening-sources.test.mjs`. Suite prévue, réalisation des relations et des méthodes sur des cas contradictoires puis sur des recombinaisons réservées, essais du pilote sur les admissions et mesure à l’aveugle.
+
+### U237b · Relations finies et premiers contrastes
+
+[22 opérateurs](../../src/gsa/factors/finite-relations.mjs) partagent les fonctions de collections, de parcours inverse et d’affectation déjà présentes. [207 petites expériences chiffrées](distillation/widening-examples.json) fixent la grandeur étudiée, un cas, une intervention et deux retours attendus. Les valeurs représentent des coordonnées, des unités, des indices locaux, des dates ou des relations. Le contrat de calcul reçoit seulement les entrées. Aucun identifiant d’origine ne lui est fourni.
+
+[Contrôle](../../scripts/unified/widening-examples.mjs) par `node scripts/unified/widening-examples.mjs`. Les 414 sorties sont conformes, aucune n’est confondue avec le témoin opposé. Le test de sensibilité permute des attentes et vérifie que les deux erreurs sont bien détectées. Un interprète indépendant vérifie les 1 296 combinaisons de quatre propositions de mouvement vers six places. Les cycles et les refus propagés sont distingués. Tests par `node --test tests/unified/finite-relations.test.mjs`.
+
+Ce sont des tests de conception sur une composante de chaque modélisation. Leur entrée est déjà symbolisée. Ils ne mesurent ni l’inférence des paramètres à partir de pixels ni la correction de la totalité de chaque proposition. Les variantes d’évaluation doivent rester séparées de ces exemples.
+
+### U237a et U238a · Témoins et questions de décision
+
+[Rejeux des admissions avant changement](evidence/U237a-controls.json.gz), pilote `cf75df204`, Node 24.22.3. Le répertoire de travail U237a contient une exécution de chacun des 60 admis dans chaque vue, suivie de son rejeu natif. Vérification par `node scripts/unified/widening-control.mjs U237a ../u-lab/U237a counted-factoredrivalgoals`.
+
+| Interface | Jeux | Niveaux | Gestes rejoués | CPU cumulé du pilote, s |
+|---|---:|---:|---:|---:|
+| Native | 60/60 | 400/400 | 10 557 | 1 376,2 |
+| Rotation et palette | 60/60 | 400/400 | 10 431 | 1 330,5 |
+| Commandes permutées dbac | 41/60 | 279/400 | 7 898 | 851,5 |
+
+Les pertes sous permutation justifient d’examiner l’apprentissage des commandes en séparant leurs noms et leurs effets. Un abandon précoce raccourcit aussi les mesures de coût. Ces contrôles sur les admissions servent au développement.
+
+[Seize opérations communes](../../src/gsa/factors/inquiry-methods.mjs) interrogent la sortie des relations U237b. Pour chaque paire, [l’examinateur](../../scripts/unified/widening-inquiry.mjs) pose le problème de distinguer la variante du témoin et le problème opposé. Selon l’opération, il fournit l’objectif, le contrôle ou les hypothèses à départager. Les 207 opérations attribuées aux principes distinguent les deux branches dans les deux ordres de présentation. Un faux corrigé échoue pour chaque paire. Tests indépendants des observations inconnues, des fausses comparaisons causales, des rôles incompatibles, du budget, des cycles, de la reprise et des ambiguïtés dans [inquiry-methods.test.mjs](../../tests/unified/inquiry-methods.test.mjs). Ces exercices établissent une opération minimale par principe. La génération des hypothèses, la perception et le choix autonome restent à vérifier séparément.
+
+### U238b · Registre des quatorze questions
+
+[Calcul reproductible](../../scripts/unified/widening-axes.mjs) par `node scripts/unified/widening-axes.mjs --write`, [résultats par origine et témoins](evidence/U238b-questions.json.gz). [Tests de recomposition et unités supplémentaires](../../tests/unified/widening-axes.test.mjs). Les 207 paires passent les quatorze interrogations. Pour le modèle, on consigne le résultat y compris quand la propriété est fausse, inapplicable ou indéterminée. Pour le principe, on demande à son opération de distinguer deux réponses dans les deux sens quand la question les produit réellement. Une case vide reste ouverte. Les observations sont déjà symbolisées.
+
+| Question | Constat sur les modèles et leurs expériences | Principes avec deux réponses distinctes et discriminées sur 207 |
+|---|---|---:|
+| Abstraction | 207 changements de repère avec transport des paramètres et des effets | 207 |
+| Substitution | 122 ont un remplacement équivalent, 200 un changement, 118 les deux. Au moins un calcul inconnu pour 27 modèles | 200 |
+| Quantification | Zéro, une et trois instances indépendantes. La concurrence pour une seule ressource ne vaut pas deux usages | 207 |
+| Réciprocité | Sur les entrées, permutations invariantes dans 67 cas, contre-exemple dans 77, aucune permutation distinctive dans 63 | 77 |
+| Inversion | 143 ont au moins une sortie à plusieurs antécédents. Interrogation de la multiplicité et des inconnues | 112 |
+| Composition | 65 liaisons de 72 origines. 39 changent la sortie du consommateur à loi constante, avec 28 producteurs distincts | 28 |
+| Décomposition | 94 ont à la fois une composante stable et une modifiée. Le test isole la partie modifiée | 207 |
+| Conditionnalité | 206 contrastes sur un seul champ. Le dernier exige de séparer gain et retrait | 207 |
+| Temporalité | 50 ordres effectivement inversés, 41 effets distincts. Contrôle indépendant des échéances sur chaque paire | 41 |
+| Variabilité | 2 198 essais de remplacement élémentaire, recherche d’un second contraste distinct | 179 |
+| Contrôlabilité | 90 contrastes sur l’entrée à loi fixe, 117 sur la loi à entrée fixe. L’entrée n’est pas nécessairement une commande du joueur | 90 |
+| Échelle | 82 instances changent avec l’unité ou la multiplicité, 63 changent aussi de sortie | 82 |
+| Transposition | Trois changements de représentation par paire, trois agrandissements supplémentaires hors des paramètres du registre | 207 |
+| Récursivité | Réouverture après contradiction, puis reprise de la question discriminante dans un autre repère | 207 |
+
+En tout 2 051 expériences différentielles sur 2 898 questions de principe possibles, 847 sans contraste exploitable dans cette construction. Ce chiffre ne mesure ni l’exhaustivité HID, ni l’autonomie, ni une capacité d’auto-réécriture.
+
+Sur 41 736 couples dirigés entre jeux distincts, 1 586 raccords de rôles, 559 de formats, 65 de valeurs non vides dans les exemples. Un raccord exige rôle, format, valeur et fenêtre temporelle conformes. Le deuxième calcul est rejoué à loi fixe avec une autre valeur à titre contradictoire. Sur les 39 raccords sensibles, le calcul établit une dépendance symbolique dans la construction. La signification commune des valeurs, la disponibilité réelle de l’intervention et son utilité restent à éprouver. Par exemple la sélection exclusive ou cumulative dans DAME/3 change les droits après l’opération de CAVA/3 dans une des deux conditions et reste sans effet dans l’autre.
+
+**Vagues suivantes.** D’abord dissocier commandes, porteurs et effets, puis composer changement de contrôle, action, maintien d’une condition et reprise. Mesurer les questions déclenchées dans le pilote et retirer les mécanismes sur les mêmes entrées. Ensuite élargir les 847 expériences manquantes par des situations indépendantes, en priorité les compositions et les inversions ambiguës. Garder les témoins U237a et U233f, soumettre une politique gelée au contrôle aveugle de 138 jeux et distinguer les récupérations des premières victoires.
+
+### U239a et U239d · Séparer commande, fonction et effet spontané
+
+[Variante expérimentale](../../src/gsa/factors/functional-bindings.mjs) gelée en `3ed8e5730`. La même fonction peut changer de commande. Maintenir le concurrent « même effet quelle que soit la commande », questionner les correspondances qui prédisent une différence et réutiliser une correspondance seulement si les affectations survivantes l’imposent. Le coût d’une éventuelle reprise est réservé. Les 152 permutations de deux à cinq fonctions passent la [vérification construite](../../tests/unified/functional-bindings.test.mjs), avec un effet spontané, des lectures en désaccord et une fonction absente comme contrôles.
+
+[Contrôle natif masqué](evidence/U239d-verdict.json), 138 parcours depuis la première observation, 15 696 gestes rejoués, 2 755,5 s cumulées, 353 modules vérifiés sans identifiant littéral du panel. 58 jeux et 429 niveaux contre 60 et 442, deux jeux et treize niveaux perdus, aucune victoire ou récupération nouvelle. **Variante refusée comme référence.** Conserver U233f. Pour la suite, examiner uniquement sur les admissions la portée de la contradiction, la distinction entre un mouvement secondaire et le déplacement du bénéficiaire, et la conservation de l’objectif initial après une sonde.
+
+### U240a–b · La réussite d’une préparation établit-elle sa nécessité ?
+
+[Interventions et restaurations](evidence/U240a-interactions.json.gz), [analyse des effets](evidence/U240b-effects.json.gz), [plan des essais](../../scripts/unified/widening-pairs.mjs). Développement limité aux 60 sources admises. Premier et dernier exemple étayé éligible de chaque unité, à défaut un exemple incertain, ainsi que les préparations non directionnelles suivies d’une direction. Les renvois vers une ancienne hypothèse corrigée sont exclus du dénominateur. Cela retire deux paires du premier décompte de 1 089.
+
+Les 207 origines sont représentées dans 1 087 paires. À préfixe commun, croiser le premier geste et son remplaçant avec le suivant et son remplaçant, puis omettre le premier geste. Les alternatives proviennent de la scène et des commandes disponibles. On compte 5 364 essais, 1 051 plans complets à cinq bras, 36 interruptions. Coût total de formation de 330 770 entrées dont 7 959 annulations vérifiées, 10 remises à zéro vérifiées, 1 256 reconstructions de préfixe. Coût indépendant du panel autonome.
+
+- Sur les 95 paires qui clôturent un niveau dans le bras démontré au second geste et admettent les quatre croisements, 15 ont au moins une variante qui clôture aussi, sur 11 jeux. Dix conservent le résultat quand seul le premier geste est remplacé et neuf quand seul le second est remplacé. Les sous-ensembles se recoupent. Pour les 80 autres, aucun des trois remplacements testés ne suffit. La nécessité universelle du geste original reste indéterminée.
+- Parmi 946 suites à image comparable, 857 présentent un effet croisé sur au moins une position de l’image, dont 207 sans interaction dans le bilan des effectifs de couleurs. Une variation d’image peut provenir d’un compteur, d’une occultation ou d’une réorganisation. Elle ne prouve aucune utilité.
+- Sur les 742 lectures comparables d’une préparation suivie d’un déplacement, 580 changent les sites répondants dans l’un des deux contrastes de direction et aussi après omission pour la direction initiale. Le critère plus strict, 575/742 sur 17 jeux, compare la **même** direction sous préparation originale, remplacée et omise. Une commande qui change la disposition des obstacles peut aussi produire ce contraste. L’identité du porteur reste une hypothèse. Une absence de translation reconnue ne prouve pas une immobilité.
+
+Reproduire la vérification de filiation et des retours avec `node scripts/unified/widening-pairs.mjs --verify`. Pour rejouer le banc, `node scripts/unified/widening-pairs.mjs --collect - ../u-lab/recheck` puis `--pack` avec les mêmes arguments de dossiers. Recalculer le diagnostic avec `node scripts/unified/widening-effects.mjs --write`. Les deux vérifications utilisent les groupes déjà admis et les versions archivées des démonstrations. Les rangs d’exécution des premiers et derniers exemples ne forment pas un échantillon aléatoire.
+
+### U239b et U241b · Une amélioration de robustesse peut dégrader l’interprétation native
+
+Rejeux des [contrôles U239b](evidence/U239b-controls.json.gz) et des [contrôles U241b](evidence/U241b-controls.json.gz). U241a, gelé en `8282c36b4`, demande davantage d’indices contraires avant de réviser l’affectation des commandes et confronte translation de parties et rotation rigide. Changement conjoint, donc aucune attribution à un seul des deux mécanismes. Même panel de 60 admissions que U237a, même budget initial par jeu. Chaque entrée physique a été rejouée.
+
+| Variante, vue | Jeux / 60 | Niveaux / 400 | Entrées | CPU cumulé du pilote, s |
+|---|---:|---:|---:|---:|
+| U239b native | 58 | 389 | 10 491 | 1 287,0 |
+| U239b rotation et palette | 58 | 389 | 10 392 | 1 564,7 |
+| U239b commandes permutées | 46 | 313 | 8 936 | 1 695,9 |
+| U241b native | 59 | 394 | 10 435 | 1 881,1 |
+| U241b rotation et palette | 59 | 394 | 10 335 | 1 256,3 |
+| U241b commandes permutées | 49 | 338 | 9 790 | 1 236,4 |
+
+Par rapport à U237a, U239b perd SEQN et TR87 en natif comme sous rotation avec palette. Sous permutation, sept jeux gagnés et deux perdus. U241b perd encore TR87 en natif comme sous rotation avec palette. Sous permutation, huit gains (DIM6, GRAV, SKBN, SS02, SS03, SS06, SS11 et SS18), aucune perte de jeu entier, une baisse de niveaux sur AS66. Ces variations mesurent la robustesse sur des jeux connus. **Aucune promotion** et aucun nouveau titre comptabilisé. Les durées CPU incluent l’effet de la charge concurrente. Un échec anticipé réduit parfois le nombre d’entrées.
+
+Recalculer les tableaux depuis les reçus locaux avec `node scripts/unified/widening-control.mjs U239b ../u-lab/U239b counted-factoredfunctioninquiry U237a` et `node scripts/unified/widening-control.mjs U241b ../u-lab/U241b counted-factoredturninquiry U237a`.
+
+<a id="elargissement-par-blocage"></a>
+
+### U242 · M0R0 comme contre-exemple pour la méthode d’élargissement
+
+**Question de méthode.** Comment inventer une situation, un but et des moyens encore absents du répertoire, avant de les reconnaître dans une image ? Comment constater qu’une telle invention ouvre une possibilité réelle ? M0R0 fait partie des anciens professeurs et le diagnostic est ouvert à la demande de Yannick. Toute réussite ultérieure sur ce cas sera une récupération. Le cas ne peut plus apporter de preuve d’une première découverte aveugle.
+
+**Trois étapes à distinguer.** Inventer un univers possible à partir de la modélisation et des cohérences supposées. Rechercher ensuite si la situation courante en est une réalisation. Enfin départager les interprétations par des actes et par le retour public. L’étude U242 examine surtout la deuxième et la troisième étape. La convergence des deux mobiles est une hypothèse fournie à cette étude. La présence de cette hypothèse dans le pilote préexiste à la mesure. On ne peut en créditer une faculté d’invention.
+
+#### Où le raisonnement perd une possibilité
+
+[Six parcours et décisions avec preuve de rejeu](evidence/U242a-observations.json.gz). Budgets, mémoire et image initiale identiques entre variantes dans chaque vue. La référence `cf75df204` franchit 2/6 niveaux en 114 entrées natives. U241a en franchit 0/6 en 24 entrées. Sous transposition, puis sous rotation et palette, les deux font 2/6 en 111 entrées par essai. Pas de solution autonome démontrée. Deux erreurs opposées sont possibles.
+
+1. **Réviser trop largement.** Au niveau 1, au quatrième geste les deux variantes voient un mobile partir vers la gauche après une commande vers la droite, l’autre restant immobile. U241a ouvre une enquête sur la correspondance globale des commandes au cinquième geste et remet à zéro au sixième. La référence essaie une autre direction. Les interventions montrent qu’une même commande horizontale peut produire des sens opposés sur deux porteurs et que l’un d’eux peut être empêché localement. Conserver à la fois l’hypothèse globale et la portée par porteur, axe et contexte. La différence de trajectoire ne suffit pas à isoler l’unique cause de l’échec de U241a.
+2. **Réviser trop étroitement.** Sur le niveau 3, la référence dépense 69 entrées directionnelles et n’essaie aucune sélection. Elle poursuit 20 fois une coïncidence, 37 fois une réponse, 11 fois une inscription et une fois un contact. Sur 69 décisions, 50 portent le verdict `refuted`. Dès le geste 2, il existe une proposition de convergence sur 31 gestes. Au geste 10 le trajet admet un passage alors que la prévision de franchissement vaut 0,06. L’acteur est effectivement refusé. L’itinéraire proposé passe de 24 à 41 gestes au coup suivant. Au geste 21, même désaccord à un autre endroit avec 0,03, suivi d’un autre refus. Ces valeurs sont des estimations internes. Sur un autre désaccord à 0,462, un passage a réussi et l’autre reste inconnu. Un seuil de rejet automatique perdrait de l’information.
+
+Dans [la recherche de translation](../../src/gsa/factors/relations.mjs), `translation` propose notamment `coincidence` à partir de deux formes semblables. Les états de cette recherche sont les positions des corps, ses transitions sont les seules directions. [Le support](../../src/gsa/factors/supports.mjs) estime le risque et [la révision](../../src/gsa/factors/effects.mjs) apprend des refus. D’autres propositions existent, dont des sondes ponctuelles. Mais noter différemment les plans concurrents ne donne pas à cette recherche la capacité de supposer qu’une action peut changer **qui répond**, **ce qui rendra une autre action possible** et **ce qui doit rester vrai après reprise**. Le désaccord local devrait pouvoir faire rouvrir les hypothèses sur les états, les opérateurs et les fins imaginables.
+
+#### Vérification native des effets et des ambiguïtés
+
+[Plan déclaré](evidence/U242b-design.json), [observations, préfixes et restaurations](evidence/U242b-survey.json.gz), [hypothèses spatiales](evidence/U242b-diagnosis.json.gz). La démonstration historique sert de source de préfixes comparables. Elle est distincte du pilote. Aucune règle interne ne fournit de rôle ou de transition. Les 44 essais courts ont été reproduits deux fois avec le même résultat, 243 entrées par série dont 99 pour rejoindre les préfixes et 72 annulations vérifiées.
+
+- À l’ouverture du niveau 3, les commandes verticales déplacent les deux grands mobiles dans le même sens, les horizontales en sens opposés. Selon la sélection préalable, un petit mobile répond seul sur au moins un axe. Une direction sans mouvement observé ne réfute pas à elle seule la contrôlabilité.
+- Après la préparation, une même commande agit encore sur le dernier petit mobile. Les deux essais de reprise, l’un sur le sol et l’autre sur un grand mobile, produisent la même image publique et les mêmes réponses pour les quatre directions suivantes. La fonction transférable est de retrouver un mode de contrôle. L’adresse particulière du dernier clic reste contingente. Cela n’autorise aucune conclusion sur tous les points vides ou sur la suite complète.
+- Sous l’hypothèse d’un sol uniforme de la classe déjà parcourue et de déplacements d’une maille, 76 positions forment un graphe. Trois positions sont occupées par les petits mobiles. En traitant ces places comme temporairement exclues, on calcule les régions accessibles **indépendamment** depuis chacun des deux grands mobiles. Leur intersection est vide dans sept configurations sur huit et vaut 73 positions dans la huitième. Une intersection non vide laisse encore à prouver la compatibilité des commandes communes, des temps et du budget. Les huit configurations ont ensuite été produites physiquement. Les ensembles accessibles demeurent une déduction du modèle.
+
+Dans la trace, après 13 gestes un premier obstacle n’occupe plus un passage indispensable. Les deux régions restent de tailles 22 et 23, comme au départ. Au geste 19 les trois places initiales sont libres, mais l’un des mobiles occupe encore un autre passage indispensable. Au geste 21 seulement, le modèle autorise une région commune. La reprise du contrôle intervient au geste 22. Une mesure de progrès limitée aux emplacements libérés serait trop optimiste. Une mesure limitée au gain immédiat d’espace aurait supprimé la première préparation.
+
+#### Retrait causal avant toute victoire
+
+[Les 19 essais](evidence/U242c-withdrawal.json.gz) utilisent une suite historique fixe de 26 directions, interrompue avant la fin du niveau. A, B, C désignent trois préparations dans l’ordre observé. Pour les huit sous-ensembles on omet les préparations retirées, puis on recommence en compensant leur durée par des clics de reprise. Dans les huit comparaisons, les positions des grands mobiles sont identiques entre les deux méthodes à chaque instant de la suite. On conserve trois témoins supplémentaires en remplaçant seulement le dernier mouvement de chaque préparation par un clic de reprise. Coût de la série archivée de 1 694 entrées dont 38 pour rejoindre le préfixe, 828 pour les branches et 828 annulations vérifiées. Les 19 essais ont été rejoués avec une identification des grands mobiles tenant compte de leur apparence active. La seule géométrie confondait ponctuellement une pièce et un fragment de sol. Les verdicts de passage restent inchangés.
+
+| Préparations complètes | Anciennes places atteintes à l’échéance observée | Première divergence des grands mobiles par rapport à ABC | Places communes calculées |
+|---|---|---:|---:|
+| Aucune | Aucune | 8 | 0 |
+| A | Aucune | 8 | 0 |
+| B | B | 8 | 0 |
+| A et B | B | 8 | 0 |
+| C | C | 19 | 0 |
+| A et C | A et C | 19 | 0 |
+| B et C | B et C | 26 | 0 |
+| A, B et C | A, B et C | Aucune sur 26 | 73 |
+
+Le passage à l’ancienne place C s’observe à l’action 8 de la suite, B à 19 et A à 26. Dans ce plan, le passage C exige la préparation C, le passage B exige B et le passage A exige **A avec C**. Pour ce dernier événement, l’interaction entre A et C vaut **+1** en indicateur binaire, avec ou sans B. Son interprétation est limitée à ces interventions et à cette suite. Le gain marginal de A est nul avec C absent. Il vaut un avec C présent. Le jugement d’utilité doit donc aussi se faire **depuis une composition possible dont on retire un membre**.
+
+Le test le plus sévère raccourcit B d’un geste. Les trois anciennes places sont visitées aux trois mêmes échéances. Au 21e geste de la suite, un des grands mobiles est pourtant retenu une case plus loin sur son parcours alors qu’il passe avec la préparation complète. Un même indicateur réalisé explique deux futurs distincts. Le critère « avoir visité les trois places » ne suffit même pas à reproduire la dynamique. C’est une raison expérimentale d’inventer un critère plus abstrait et de le remettre à l’épreuve.
+
+[Examen générique de conditions finies](../../src/gsa/factors/assumption-tests.mjs). Les 256 tables binaires à trois variables sont vérifiées indépendamment pour les conditions minimales, les alternatives et les contradictions. Une observation absente ne vaut pas faux, une limite de calcul ne vaut pas impossibilité. Les nécessités déduites portent uniquement sur le domaine effectivement croisé. Le code d’examen ne reçoit aucun titre. Les coordonnées et préfixes de cette étude restent dans le laboratoire.
+
+#### Reprise et limites
+
+- Vérifier les décisions par `node scripts/unified/widening-receipts.mjs --check U242a` et les sondes par `node scripts/unified/widening-witness.mjs --check docs/unified/evidence/U242b-design.json`.
+- Pour reconstruire le témoin dans un dossier neuf, utiliser `node --input-type=module -e "import {replay,mentors} from './scripts/unified/distill-records.mjs'; await replay(mentors.find(t=>t.code==='M0R0'),'../u-lab/U242-mentor')"`. Puis `node scripts/unified/widening-diagnosis.mjs --check U242b ../u-lab/U242-mentor` et `node scripts/unified/widening-withdrawal.mjs --check U242c ../u-lab/U242-mentor`. L’option `--collect` sur les scripts de sondes et de retraits refait les interventions en fournissant ce dossier en dernier argument.
+- Vérification autonome des archives avec `node --test tests/unified/widening-diagnosis.test.mjs`. Les retraits établissent une contribution à des événements locaux bien définis. Ni les sondes, ni le graphe, ni l’histoire de démonstration n’inventent le but pour le joueur autonome.
+
+**Correction du protocole.** Un modèle qui part du but fourni et déroule ses conditions traite seulement la fin du problème. La prochaine étape doit commencer hors situation, avant toute observation du nouvel univers. Une possibilité imaginée pourra elle-même être élargie. On conservera sa dérivation, un monde témoin où elle importe, un rival qui exige une autre expérience et les circonstances qui permettraient de la rejeter.
+
+<a id="elargissement-aveugle"></a>
+
+### U243a · Imaginer avant toute situation cible
+
+**Règle de travail décidée avec Yannick.** L’élargissement se fait à l’aveugle. Il peut puiser dans les modélisations et principes déjà distillés, dans les cohérences supposées et dans les possibilités qu’il vient lui-même d’inventer. Il n’a besoin d’aucune situation cible, d’aucun niveau synthétique et d’aucune définition préalable du but. Une idée sans exemple reste disponible si elle est cohérente. Une idée plausible ne devient jamais un fait par sa seule construction.
+
+Les moments de travail sont séparés.
+
+1. **Avant tout nouveau jeu**, produire les possibilités et ce qu’elles impliqueraient. Rendre les inconnues explicites. L’opération doit pouvoir s’exécuter hors du banc de jeux.
+2. **Après gel de la version**, le pilote peut utiliser ce qu’un joueur voit pendant sa propre partie. À lui de choisir entre ses hypothèses, de les contredire, de les combiner et, si nécessaire, de rouvrir sa recherche. Le développeur ne consulte aucun épisode d’échec pour décider quoi ajouter.
+3. **Après la mesure native**, ne rapporter que les agrégats, les régressions et les réussites complètes vérifiées. Séparer les récupérations des découvertes. Si aucun jeu inédit ne passe, reprendre les opérations générales de création et de composition. Une nouvelle victoire vérifiée est admise pour la vague suivante après mesure de contribution et historique des expositions. Les trajectoires des échecs restent fermées.
+
+#### Comment systématiser l’imagination
+
+Les quatorze questions historiques restent utiles. La correction consiste à les appliquer aussi aux **résultats imaginés**, aux conditions d’une opération et à la fonction que pourrait avoir un raisonnement. Une règle déjà admise a des entrées, une opération, un résultat, des hypothèses implicites et un principe pour la mettre à l’épreuve. Chacun de ces termes peut devenir une nouvelle question.
+
+- **Changer le statut**. Pour toute relation R, envisager que son résultat puisse constituer une fin, une étape, la condition d’une seconde relation, un empêchement ou un effet sans utilité. La possibilité d’appliquer R peut elle-même être obtenue, perdue ou rétablie.
+- **Faire varier la portée**. Remplacer l’identité fixe d’un porteur par un rôle, puis poser les variantes avec un, plusieurs ou tous les porteurs. Distinguer ce qui vaut localement, en permanence, par phase, selon l’ordre, ou seulement tant qu’un autre effet subsiste.
+- **Composer dans les deux sens**. Partir d’un effet pour imaginer ses usages. Partir aussi d’un usage hypothétique pour inventer les conditions qui lui manqueraient. Plusieurs effets peuvent se substituer, se contrarier ou ne devenir utiles qu’ensemble. L’absence de gain de chaque geste isolé ne justifie pas l’élimination de la composition.
+- **Rendre variable la loi elle-même**. Une intervention peut changer le destinataire, la portée ou le droit d’exécuter une autre intervention. Une condition a au moins trois rivales possibles dans le premier prototype, nécessaire, inhibitrice et indépendante. Le maintien ou le rétablissement d’une capacité peut devenir un but intermédiaire.
+- **Déduire un principe de la construction**. Une fois une fin possible inventée, en extraire des alternatives minimales, les obligations à préserver, les interdictions et les instants qui les séparent. Déduire aussi ce qui invaliderait la proposition. Chaque variante doit conserver son origine, ses inconnues et le moyen d’être mise en défaut.
+- **Répéter sur les inventions** par coût et par profondeur croissants. Partager les expressions équivalentes sans fusionner des preuves qui diffèrent sur un passé inconnu. Arrêter explicitement au budget retenu. Une limite de coût ne prouve pas l’impossibilité. La croissance du nombre de possibilités ne mesure aucune victoire.
+
+#### Partie effectivement exécutable
+
+[Calcul indépendant de tout jeu](../../scripts/unified/widening-prior.mjs), [composition des rôles](../../src/gsa/factors/prior-possibilities.mjs), [logique et déduction des obligations](../../src/gsa/factors/possibilities.mjs), [registre par signature](evidence/U243a-prior.json.gz), [tests](../../tests/unified/widening-prior.test.mjs).
+
+Le lecteur extrait du catalogue les quatre seuls champs `from`, `to`, `formula`, `method` et trie ces signatures. Le constructeur rejette tout champ supplémentaire. Les documents libres, noms et preuves de partie ne lui sont pas transmis. Il lit aussi les 28 schémas de cohérence comme des questions dont les prémisses sont ouvertes. La branche de calcul n’importe ni évaluateur, ni exécuteur de jeu, ni trajectoire, ni fichier d’exemples. Les tables logiques internes vérifient l’équivalence de formules. Elles ne simulent aucune partie.
+
+Le premier passage utilise **207 couples**, 204 signatures distinctes, 22 opérateurs et 16 méthodes. Il conserve 170 liaisons directes entre rôles munis d’un format. Jusqu’à cinq relations successives, 788 couples de départ et d’arrivée sont envisageables. La deuxième étape ajoute 251 couples, la troisième 192, la quatrième 120, la cinquième 55. Ces résultats sont des possibilités de branchement. Il reste à justifier ultérieurement l’identité des variables et la compatibilité des valeurs. Un ensemble de choix et un ensemble de personnes ne sont pas interchangeables par leur seule forme.
+
+Pour 49 des 207 couples, aucune suite typée directe n’existe dans ce vocabulaire. Le changement de statut reste défini pour tous, y compris dans ces cas. Il permet de questionner le fait courant, l’existence d’une possibilité, sa présence pour toutes les options, ou sa dépendance au choix. Les réponses inconnues restent ouvertes. L’extension de l’usage d’un résultat ne demande donc pas qu’une autre règle ait déjà su le consommer.
+
+**Contrôle sans but explicite.** Les 7 entrées et les 21 sorties portant le rôle `goal` sont retirées. Les 179 couples restants permettent 149 liaisons directes et 645 couples atteints au total. Les deux constructions ont la même grammaire d’objectifs possibles, prévue indépendamment des noms de rôles. Cela montre qu’on peut formuler une fin abstraite sans recevoir la définition de la victoire. Les acquis de départ proviennent toujours d’un travail humain sur des jeux réussis. La suppression du mot `goal` ne supprime pas l’histoire de ce travail.
+
+**Exemple retrouvé après génération.** Deux propriétés anonymes P et Q peuvent être reliées à l’un quelconque des chemins compatibles du catalogue. La grammaire applique aux termes déjà composés la négation, l’exigence conjointe, l’alternative et le décalage dans le passé. Elle produit, entre autres, cette forme.
+
+| Propriété | Deux instants avant | Instant précédent | Maintenant |
+|---|---|---|---|
+| P | vraie | fausse | vraie |
+| Q | libre | vraie | vraie |
+
+Le calcul déduit cinq exigences. La valeur initiale de Q est libre. Selon le sens ultérieur de P et Q, on peut imaginer qu’il faille céder provisoirement un droit, conserver un acquis pendant cette perte et retrouver ce droit sans perdre l’acquis. Le même schéma s’appliquerait à une ressource, une identité de rôle ou un régime de transformation. L’exemple a été **choisi pour l’explication après génération**. Il n’a pas été spontanément classé premier ni sélectionné comme le but d’un jeu.
+
+Les règles de cohérence jouent ici un rôle différent de leur déclenchement sur des faits. C21 et C28 fournissent des questions sur les préconditions des liaisons. C14 et C23 peuvent porter sur des exigences simultanées inventées. C27 demande si une correction préserverait une autre propriété. Toutes restent conjecturales. Les autres cohérences sont disponibles sous forme ouverte. Elles ne disposent pas encore toutes d’une déduction spécialisée de leurs conséquences.
+
+**Limites du calcul.** Deux propriétés libres, deux instants de passé, coût syntaxique maximal de douze, et cinq liaisons au plus. La factorisation garde 19 544 expressions variables, ramenées à 17 392 fonctions différentes si tout le passé est connu. Pour chaque expression les voies d’établissement et de réfutation sont calculées et leurs clauses contrôlées par une vérification logique indépendante. Ce dénombrement ne mesure ni un nombre de nouvelles compétences, ni la couverture du sens complet des 414 textes. Cette étape porte sur leurs signatures et la logique de leurs conditions. Le choix des propriétés pertinentes et leur utilisation par une décision native exigent une vérification séparée.
+
+Reproduire avec `node scripts/unified/widening-prior.mjs --check` et `node --test tests/unified/widening-prior.test.mjs`. Le programme est conçu pour pouvoir fonctionner sans fichiers de jeu. Les contrôles ne donnent aucun droit de publier une nouvelle réussite. La référence native reste U233f.
+
+**Reproduction isolée.** La première inspection des imports a trouvé une dépendance transitive à la segmentation d’images, inutilisée mais évitable. Les types ont été extraits dans [un vocabulaire indépendant](../../src/gsa/factors/relation-signatures.mjs). Avec Node 24.22.3, `node scripts/unified/widening-isolation.mjs` recalcule la construction dans un processus neuf autorisé à lire sept fichiers, cinq modules de logique, les 207 signatures anonymes et les 28 cohérences. L’archive de référence reste à l’extérieur. Sans accès en lecture au dépôt ni aux traces, le processus a produit la même empreinte SHA-256 `1267b6aff2ba59fed1c9cbe9ce42dcf048b7dd6732bebd25abcc24bc5dd0f475`. Cette reproduction établit l’indépendance des entrées du calcul. Le choix humain de la grammaire intervient après le diagnostic de M0R0 et demeure exposé à ce cas.
+
+### U244a · Protocole gelé avant mesure sur le panel natif
+
+Une seule différence activée par rapport à U233f. La variante `counted-factoredpossibleends` ne reprend ni U239a ni U241a. Retirer `goalgrammar` restaure la configuration de la référence. Ce premier usage sélectionne un sous-ensemble de la grammaire U243a avant la partie. Deux propriétés anonymes, au plus deux instants de passé, coût maximal de sept, une clause suffisante, au moins un terme concernant l’instant courant. Les deux ordres de liaison des propriétés sont admis. Les doublons par permutation sont partagés. On obtient 30 formes dont 11 à deux exigences et 19 à trois.
+
+Le pilote peut les lier aux 28 mesures d’effet existantes lorsque celles-ci sont définies pour l’opération considérée. Ce vocabulaire de mesures se distingue des 28 cohérences du monde. Le signal examiné est l’éventualité d’un crédit immédiat. Une occurrence antérieure complète sans crédit écarte la suffisance de la clause dans cet épisode. Chaque version privée d’une exigence doit avoir un témoin mesuré avec la valeur opposée de l’exigence retirée. L’absence d’une mesure ne compte jamais comme opposition. Les retours coupent le lien temporel. Un changement de niveau n’autorise pas à lire la nouvelle image comme l’effet du dernier geste.
+
+Une intervention n’est proposée que devant une action déjà essayée sur la même représentation du contexte, sans trajet engagé, hors expérience prescrite et avec plus d’une entrée disponible. Le pilote compare jusqu’à douze commandes inédites proposées par les compétences existantes. La somme des risques prévus doit rester inférieure à une demie et la valeur par exigence doit dépasser celle du choix initial. Ce sont des critères de décision expérimentaux. Les prévisions ne sont pas des probabilités calibrées. Ce lot utilise la composition logique des objectifs possibles. Il ne transforme pas les 207 textes en 207 décisions.
+
+Évaluer la politique gelée sur les 138 jeux avec rejeu natif, sorties limitées aux agrégats, aux réussites inédites et aux récupérations. Ne promouvoir qu’en l’absence de recul et sur gain effectif. Ne consulter ni la liste des échecs ni leurs trajectoires. La référence de 60 jeux et 442 niveaux présente zéro recul par rapport au registre U209n. Tout résultat sur M0R0 demeure un diagnostic déjà exposé.
+
+### U243b · Inventer une liaison absente du graphe par analogie
+
+[Opération anonyme](../../src/gsa/factors/possible-analogies.mjs), [calcul et filiation](../../scripts/unified/widening-analogies.mjs), [relations et prémisses](evidence/U243b-analogies.json.gz). Cette recherche se fait sans exemples de partie. Elle a été produite **après le gel U244a**, sans modifier l’essai natif U244b.
+
+Un enchaînement ne peut découvrir que des relations entre des extrémités déjà reliées par au moins un chemin. Dans le vocabulaire des 204 signatures distinctes, même en autorisant tous les détours, il existe seulement 808 couples de rôles typés accessibles l’un depuis l’autre. Les 788 de U243a sont ceux atteints en cinq étapes au plus. Une seconde opération de création peut franchir cette limite structurelle.
+
+Si deux rôles A et B ont déjà une même fonction vers C, avec le même opérateur et le même principe de vérification, et si A offre aussi une autre fonction vers D, imaginer que B pourrait offrir cette deuxième fonction vers D. Transférer ensemble l’opérateur et la manière de le contredire. Appliquer le raisonnement symétrique à la destination. Conserver les formats du rôle commun. Ne pas affirmer qu’une opération physique est réversible. L’hypothèse d’une ressemblance accidentelle reste ouverte.
+
+| Sens de substitution | Propositions distinctes | Couples sans règle directe | Dont couples sans aucun chemin de longueur positive |
+|---|---:|---:|---:|
+| Origine | 201 | 104 | 33 |
+| Destination | 66 | 36 | 23 |
+| Union factorisée | 265 | 131 | 52 |
+
+Une proposition comporte les deux rôles, l’opérateur et la méthode. Plusieurs propositions peuvent donc viser le même couple. Sur les 52 liaisons structurellement inaccessibles auparavant, 42 restent proposées en masquant toute signature dont une extrémité est de type `goal`. Aucune des 52 ne possède une proposition soutenue par deux triplets de prémisses disjoints. Les hypothèses restent disponibles et fragiles. La réutilisation d’une prémisse ne constitue pas une confirmation indépendante.
+
+Deux propositions sans règle directe disposent en revanche de deux dérivations sans signature commune, sur des couples qui pouvaient déjà être reliés indirectement. L’une suggère de former et vérifier une progression à partir d’un ensemble de propriétés. Elle provient à la fois de la similitude entre groupe et attribut dans la composition de plans et de la similitude entre pose et attribut dans la recherche à rebours des conditions d’accès. L’autre suggère de composer un plan à partir de relations de pose. L’indépendance des signatures n’implique ni des jeux sources indépendants ni des mécanismes causalement vérifiés.
+
+Pour l’instant, les pourcentages de gain et de couverture opérationnelle de cette extension sont **inconnus**. Vérification par `node scripts/unified/widening-analogies.mjs --check`, `node scripts/unified/widening-isolation.mjs --analogy` et `node --test tests/unified/possible-analogies.test.mjs`. La reproduction isolée ne peut lire que sept modules et deux fichiers anonymes. L’empreinte obtenue est `b44b0d363b6c199a3f63e5005795f9f408b231e449c1f509e3b0f0fa6ea1b63c`. La fermeture complète a été contrôlée par une deuxième méthode, sur la matrice des rôles.
+
+<a id="verdict-elargissement"></a>
+
+### U244b · Verdict natif sans consultation des échecs individuels
+
+[Verdict masqué](evidence/U244b-verdict.json). Politique U244a gelée en `9d843cd90`, 138 jeux, 931 niveaux, aucune aide en partie. L’évaluateur a vérifié les 15 765 gestes en rejeu natif et contrôlé les banques anonymes chargées. Aucune chaîne littérale d’identifiant de jeu parmi les 357 fichiers chargés selon le contrôle automatique. Ce contrôle ne permet pas de qualifier un ancien panel déjà étudié d’échantillon vierge.
+
+| Variante | Jeux finis | Niveaux | Entrées | Premières victoires | Récupérations | Pertes de jeux et de niveaux |
+|---|---:|---:|---:|---:|---:|---:|
+| Référence U233f | 60 | 442 | 15 852 | 0 | 0 | 0 et 0 |
+| U239d, révision de commandes | 58 | 429 | 15 696 | 0 | 0 | 2 et 13 |
+| U244b, conditions de fin | 59 | 438 | 15 765 | 0 | 0 | 1 et 4 |
+
+**U244b est écarté.** Référence maintenue à 60 jeux et 442 niveaux. Coût cumulé du pilote U244b de 2 539,979 secondes CPU, 31 annulations et 5 remises à zéro. Un arrêt plus tôt peut réduire la consommation d’entrées. Les 24 essais sélectionnés par le mécanisme comprennent 22 conditions temporelles. Dans 19 cas, les exigences ont été réalisées sans crédit, contredisant leur suffisance immédiate. Dans 4 autres, la combinaison prévue ne s’est pas vérifiée. Une transition a donné un crédit avec effet intermédiaire inconnu. Elle ne démontre aucune nécessité de l’intervention. Le gain de nouveaux jeux par effet de bord reste nul.
+
+**Suite méthodologique.** Conserver un effet comme moyen possible même quand il est réfuté comme fin suffisante. Tester séparément ce qui pourrait devenir possible grâce à lui et le maintien d’une conséquence au travers d’une autre intervention. Prévoir l’ablation au niveau de la décision. Conserver la mesure commune et l’exclusion des épisodes individuels d’échec. La raison de la nouvelle recherche est l’absence de nouvelle victoire. Aucun titre en échec, diagramme, compte rendu de partie ou geste du panel réservé n’est utilisé pour orienter ses règles.
+
+### U245a · Hypothèse de préparation à échéance variable
+
+Après U244b, reprendre U233f sans la sélection des fins immédiates ni les variantes de commande. Seul le rôle temporel de la combinaison est remis en chantier. Formuler, avant toute expérience du nouvel univers, qu’une condition de la même grammaire peut précéder un événement d’un, deux ou trois gestes. Le délai et la famille de la future opération sont des variables. Ce sont des horizons de calcul pour cette expérience. Les conclusions ne portent pas au-delà.
+
+Le pilote en partie ne connaît aucun geste de fin. Il peut conserver les **effets déjà mesurés avant** un passage de niveau qu’il a lui-même obtenu. À chaque échéance, il cherche les possibilités communes aux succès connus d’une même famille d’action qui excluent les échecs mesurés de cette famille. Pour enlever chaque terme, il demande un contre-exemple avec valeur opposée. Une contre-indication complète révoque la conjecture. Il s’agit d’une association dans l’univers en cours, à distinguer d’une preuve de nécessité causale. Sans premier succès exploitable, le pilote conserve ses choix existants.
+
+Seules les décisions sans itinéraire engagé et sans expérience obligatoire sont réexaminées. Comparer le coût, les antécédents, l’échéance et l’avantage estimé de chaque nouvelle préparation. Le pilote ne reçoit ni nom, ni consigne de but, ni trajectoire finale. Il ne reproduit pas un geste antérieur. Les résultats ultérieurs sont comptés à la date annoncée. Une interruption ferme les fenêtres temporelles. La connaissance locale demeure disponible dans cette partie. Un processus neuf est lancé à chaque univers par [transfer-run](../../scripts/hid/transfer-run.mjs).
+
+[Déduction des préparations](../../src/gsa/factors/deferred-uses.mjs), [retrait exact et contrôle des ruptures temporelles](../../tests/unified/deferred-uses.test.mjs). Retirer `delayedends` rend la configuration U233f. Essai à l’aveugle de `counted-factoreddeferreduses` sur 138 jeux, même contrôle natif et mêmes critères de promotion.

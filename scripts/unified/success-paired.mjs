@@ -83,7 +83,9 @@ export const series={
   U227b:['factoredcontents','movingset',['HANO','RSWP','SB26']],
   U228a:['factoredsparseinputs','coverageinputs',['AS66','FITE','PORT','SEQN','SS02','SS03','SS04','SS08','SS11','TR87']],
   U230a:['factoredwidescope','broadscope',['DNOI','FT09','SYME','LOGI','GRAV','AS66','HDLE','HDL2']],
-  U233b:['factoredrivalgoals','singlegoal',['SYME','DNOI','FT09','TR87','CAVA','RLAI','RSRV']]
+  U233b:['factoredrivalgoals','singlegoal',['SYME','DNOI','FT09','TR87','CAVA','RLAI','RSRV']],
+  U239a:['factoredfunctioninquiry','functionquestion',['DIM6','SS02','SS08','SS18','SEQN','LS20','SKBN','TR87']],
+  U241a:['factoredturninquiry','turnquestion',['AS66','DIM6','SEQN','SS03','SS04','SS07','SS08','TR87']]
 };
 export function pack(dir,policies,cohort){
   const trials=[];

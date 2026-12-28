@@ -16,6 +16,7 @@ import {family,suitability} from './interaction.mjs';
 import {centerOf,discrepancies} from './figures.mjs';
 import {motionModels} from './supports.mjs';
 import {deliberate} from './inquiry.mjs';
+import {discriminateChoice} from './possible-ends.mjs';
 import {alternatives,atSites} from './search.mjs';
 
 export function ground(e,s){
@@ -224,6 +225,15 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   const sorted=eligibleForChoice(plans,options.withholdProposal).sort((a,b)=>b.utility-a.utility);
   if(!experiment)e.registerExperiments?.(sorted);
   if(!sorted.length)return;
+  if((e.possibleEnds||e.deferred)&&forecaster&&!experiment&&left>1){
+    const id=p=>opKey(p.command),tried=p=>!!use(e,p.command);
+    const projection=p=>Object.fromEntries(forecaster.slate(p.forecast.b,p.command).map(t=>[t.name,t.probability]));
+    const future=e.deferred?.compare(sorted,left,id,tried,projection);
+    if(future)return {...future.choice,deferredUse:future.proof,bodies,options:sorted.length,margin:future.proof.net};
+    const test=e.possibleEnds&&discriminateChoice(e.possibleEnds,sorted,sorted[0],id,tried,projection);
+    if(test)return {...test.choice,possibleEnd:test.proof,bodies,options:sorted.length,
+      margin:test.proof.value-test.proof.alternative};
+  }
   const choice=e.contacts?.compare(s,sorted);
   if(choice){
     const {p,comparison}=choice;

@@ -6,6 +6,15 @@ import {dictionaries} from './permutation.mjs';
 import {partitionBy} from './opportunity.mjs';
 import {Meanings,changes,directions} from './control-alphabet.mjs';
 import {scan} from './scene.mjs';
+import {bindingSpace,inquiry,recall} from './functional-bindings.mjs';
+import {poseChanges} from './turning-motion.mjs';
+
+export function readCommand(before,after,pose){
+  const delta=pose?poseChanges(before,after):undefined;
+  const reading=changes(before,after,delta);
+  const turns=delta?.groups?.map(({a,b,d,turns})=>({from:a.p,to:b.p,parts:a.parts.length,d,turns}));
+  return {reading,turns};
+}
 
 function strongest(row){
   const top=Math.max(...row);
@@ -47,7 +56,8 @@ export function askChannel(charts,tries,unavailable=new Set(),threshold=8){
 const signature=b=>[b.o.frame_hash,b.o.state,b.o.levels_completed,b.o.available_action_refs.join()].join('/');
 const four=b=>directions.every(d=>b.o.available_action_refs.includes('ACTION'+d));
 export class ControlStudy{
-  constructor(meaning,{restart=true}={}){
+  constructor(meaning,{restart=true,functions=false,pose=false,challenge=false}={}){
+    this.functions=functions;this.pose=pose;this.challenge=challenge;
     if(!(meaning instanceof Meanings))throw Error('Missing interpretations');
     this.meaning=meaning;
     this.restart=restart;
@@ -56,7 +66,10 @@ export class ControlStudy{
   boundary(){this.active=undefined;this.start=undefined;this.trial=undefined;this.review=false;this.replan=false}
   // Feedback has the visual result but may omit host controls. Check the
   // current menu and remaining cost only when a new gesture is requested.
-  consider(){this.review=true}
+  consider(intent,refuted){this.review=true;this.lastIntent=intent;this.refuted=refuted}
+  bindings(){
+    return this.functions?bindingSpace(this.charts().map(t=>t.mass)):undefined;
+  }
   initial(b,estimate){
     this.start??={signature:signature(b),price:Math.max(1,estimate??0),level:b.o.levels_completed};
   }
@@ -67,7 +80,18 @@ export class ControlStudy{
     const start=this.start;
     if(!start||this.active||this.spent.has(start.signature)||b.o.state!=='NOT_FINISHED'||!four(b)||
         start.level!==b.o.levels_completed||!b.canReset||b.left<=start.price+1)return;
-    const initial=contradictions(this.charts().map(t=>t.mass));
+    let initial=contradictions(this.charts().map(t=>t.mass));
+    const space=this.bindings();
+    if(!initial.length&&space?.displaced.length&&!this.reconsider&&!space.contested.length&&
+       (!this.challenge||this.refuted)){
+      // A first discrepancy warrants a discriminating question, not
+      // an immediate transfer. Ask while a recovery is affordable.
+      const active=space.displaced.filter(({input:i,observed:j})=>
+        this.charts().every(t=>!t.mass[i][i]&&(!t.count[i]||strongest(t.mass[i])===j)));
+      const supported=space.supported||active.some(({input:i})=>
+        this.charts().some(t=>t.count[i]>1)||this.charts().length>1&&this.charts().every(t=>t.count[i]));
+      if(active.length&&(!this.challenge||supported))initial=active.map(t=>[t.input,t.observed]);
+    }
     if(!initial.length)return;
     this.spent.add(start.signature);
     this.reconsider=true;
@@ -76,6 +100,8 @@ export class ControlStudy{
   advise(intent){
     const q=this.meaning.advise(intent);
     if(!this.reconsider||q.key)return q;
+    const decision=recall(this.bindings(),intent-1);
+    if(decision)return {...q,key:decision.input+1,provisional:true,binding:decision};
     // An existing probe can also test an unresolved input. Never press
     // a known incompatible key just because its label used to match.
     const readings=this.charts().map(chart=>chart.choices(intent).tied);
@@ -105,9 +131,12 @@ export class ControlStudy{
     const confirmed=assigned.filter(Boolean).length;
     const resolved=directions.every(d=>this.charts().every(t=>t.choices(d).key!=null)&&
       new Set(this.charts().map(t=>t.choices(d).key)).size===1);
+    const space=this.bindings();
     const candidate=left>0&&tested<directions.length*2&&confirmed<directions.length&&!resolved&&four(b)&&
-      b.o.state==='NOT_FINISHED'&&askChannel(this.charts(),tries,idle);
-    const evidence={initial,assigned,reserve:start.price,tested};
+      b.o.state==='NOT_FINISHED'&&(space?inquiry(space,{remaining:b.left,reserve:start.price+1,
+        denied:idle,attempts:tries,seek:this.lastIntent-1}):askChannel(this.charts(),tries,idle));
+    const evidence={initial,assigned,reserve:start.price,tested,...space&&{bindings:space.answers.length,
+      constant:space.unknownConstant,contrast:space.supported}};
     if(candidate){
       const pressed=directions[candidate.i];
       this.trial={source,b,candidate,pressed};
@@ -144,8 +173,8 @@ export class ControlStudy{
     const {b,pressed,candidate}=t;
     const credit=next.o.levels_completed>b.o.levels_completed;
     const changed=next.o.frame_hash!==b.o.frame_hash;
-    const reading=changed&&!credit&&next.o.state==='NOT_FINISHED'?
-      changes(scan(b.rows),scan(next.rows)):[];
+    const {reading,turns}=changed&&!credit&&next.o.state==='NOT_FINISHED'?
+      readCommand(scan(b.rows),scan(next.rows),this.pose):{reading:[]};
     const naming=this.meaning.note(pressed,reading);
     const {idle,tries}=this.active;
     if(changed&&naming)idle.clear();else idle.add(candidate.i);
@@ -155,6 +184,6 @@ export class ControlStudy{
     else if(changed&&!naming)this.active.reverse={signature:signature(b),i:candidate.i};
     const observed=[...new Set(reading.map(t=>t.heading-1))];
     const matched=observed.length===1?candidate.possible.includes(observed[0]):null;
-    return {pressed,credit,changed,naming,observed,matched};
+    return {pressed,credit,changed,naming,observed,matched,...turns&&{turns}};
   }
 }
