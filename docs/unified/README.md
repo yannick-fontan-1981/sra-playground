@@ -10186,3 +10186,11 @@ Pour chacun des 207 couples, les champs `from` et `to` indiquent les deux grande
 Exemples de distinction à préserver. Rendre les prescriptions communes d’un objet transportables ne doit pas confondre la lecture d’un signe et la projection d’un réseau spatial. Comparer des configurations qui montrent les mêmes quantités impose de tenir compte de la suite des effets. Un lien entre deux attributions reste à éprouver même si son origine est commune.
 
 Ce jalon couvre 414/414 propositions et compte **zéro validation nouvelle** au niveau des 138 jeux. Contrôle par `node --test tests/unified/widening-sources.test.mjs`. Suite prévue, réalisation des relations et des méthodes sur des cas contradictoires puis sur des recombinaisons réservées, essais du pilote sur les admissions et mesure à l’aveugle.
+
+### U237b · Relations finies et premiers contrastes
+
+[22 opérateurs](../../src/gsa/factors/finite-relations.mjs) partagent les fonctions de collections, de parcours inverse et d’affectation déjà présentes. [207 petites expériences chiffrées](distillation/widening-examples.json) fixent la grandeur étudiée, un cas, une intervention et deux retours attendus. Les valeurs représentent des coordonnées, des unités, des indices locaux, des dates ou des relations. Le contrat de calcul reçoit seulement les entrées. Aucun identifiant d’origine ne lui est fourni.
+
+[Contrôle](../../scripts/unified/widening-examples.mjs) par `node scripts/unified/widening-examples.mjs`. Les 414 sorties sont conformes, aucune n’est confondue avec le témoin opposé. Le test de sensibilité permute des attentes et vérifie que les deux erreurs sont bien détectées. Un interprète indépendant vérifie les 1 296 combinaisons de quatre propositions de mouvement vers six places. Les cycles et les refus propagés sont distingués. Tests par `node --test tests/unified/finite-relations.test.mjs`.
+
+Ce sont des tests de conception sur une composante de chaque modélisation. Leur entrée est déjà symbolisée. Ils ne mesurent ni l’inférence des paramètres à partir de pixels ni la correction de la totalité de chaque proposition. Les variantes d’évaluation doivent rester séparées de ces exemples.
