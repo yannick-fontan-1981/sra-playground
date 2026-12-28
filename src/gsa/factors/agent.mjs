@@ -1,6 +1,8 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
 import {reference,inFrame,release} from './reference-frame.mjs';
+import {readings as measurableEffects} from './conditions.mjs';
+import {PossibleEnds} from './possible-ends.mjs';
 import {ClassEvidence,validateBank} from './target-classes.mjs';
 import {predicates as changePredicates,ResponseHistory} from './action-evidence.mjs';
 import {checkIdentity} from './tracking.mjs';
@@ -275,6 +277,7 @@ export function configuration(policy){
     rivalGoals:checkpoint.rivalGoals&&!cut.includes('singlegoal'),
     functionInquiry:checkpoint.functionInquiry&&!cut.includes('functionquestion'),
     turnInquiry:checkpoint.turnInquiry&&!cut.includes('turnquestion'),
+    possibleEnds:checkpoint.possibleEnds&&!cut.includes('goalgrammar'),
     allowPose:!cut.includes('motionpose'),allowChallenge:!cut.includes('inquiryguard'),
     noKeyRestart:cut.includes('inputrestart'),
     meaningSource:cut.includes('localmeaning')?'checkedLocal':cut.includes('priormeaning')?'checkedPrior':'contrast',
@@ -415,6 +418,10 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.possibleEnds){
+      this.world.possibleEnds=new PossibleEnds(measurableEffects);
+      this.stats.conjectures??={chosen:0,temporal:0,realized:0,refuted:0,credit:0,unknown:0};
+    }
     this.keyStudy?.boundary();
     if(this.directions){this.world.directions=this.directions;this.directions.boundary()}
     if(this.selector){this.world.selector=this.selector;this.selector.boundary()}
@@ -690,7 +697,7 @@ export class Reasoner{
     const anticipatedChange=c.p&&e.responseHistory?.forecast(s.raw??s,e.previous,c.p);
     const classForecast=c.p&&e.classes?.forecast(s.raw??s,e.previous,c.p);
     const peerForecast=c.p&&e.peers?.predict(c);
-    const question={...plan.branchChoice&&{branchChoice:plan.branchChoice},...plan.selection&&{selection:plan.selection},...peerForecast&&{peerForecast},...plan.peerChoice&&{peerChoice:plan.peerChoice},...classForecast&&{classForecast},...plan.classLesson&&{classLesson:plan.classLesson},...anticipatedChange&&{anticipatedChange},...plan.responseLesson&&{responseLesson:plan.responseLesson},...witnesses&&{externalForecasts:witnesses.map(t=>t.proof)},...continuation&&{continuation},...plan.inference&&{inference:plan.inference},...plan.access&&{access:plan.access},...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={...plan.possibleEnd&&{possibleEnd:plan.possibleEnd},...plan.branchChoice&&{branchChoice:plan.branchChoice},...plan.selection&&{selection:plan.selection},...peerForecast&&{peerForecast},...plan.peerChoice&&{peerChoice:plan.peerChoice},...classForecast&&{classForecast},...plan.classLesson&&{classLesson:plan.classLesson},...anticipatedChange&&{anticipatedChange},...plan.responseLesson&&{responseLesson:plan.responseLesson},...witnesses&&{externalForecasts:witnesses.map(t=>t.proof)},...continuation&&{continuation},...plan.inference&&{inference:plan.inference},...plan.access&&{access:plan.access},...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -729,6 +736,7 @@ export class Reasoner{
       if(p.proof?.relation==='access'&&!restored)this.access?.unreliable.add(p.host);
       this.courses?.revoke(restored&&p.reuseWords,restored&&p.restoreSight);
       this.inferences?.restore(restored,p.host);
+      this.world.possibleEnds?.interrupt();
       this.pursuit?.reset();
       this.accord?.restore();
       e.permutations?.restore(p.host,exact,restored?p.reconsiderDistribution:undefined);
@@ -774,6 +782,17 @@ export class Reasoner{
     e.companion?.after(p.s.raw??p.s,n?.raw??n,p.c,p.ref,p.plan,o.available_action_refs.map(x=>Number(x.slice(6))),next.left);
     e.permutations?.observe(p.c,p.s.raw??p.s,n?.raw??n,p.plan,p.ref);
     const event=transition(p.s,p.c,n,p.ref);
+    let criterion;
+    if(e.possibleEnds){
+      const facts=event&&Object.fromEntries(p.forecasts.map(t=>[t.name,event.public.facts[t.name]]));
+      criterion=e.possibleEnds.observe(facts,ref,p.plan.possibleEnd,credit);
+      if(criterion){
+        const counts=this.stats.conjectures;
+        counts.chosen++;counts.temporal+=Number(p.plan.possibleEnd.requirements.some(t=>t.ago));
+        counts.realized+=Number(criterion.realized===true);counts.unknown+=Number(criterion.realized===null);
+        counts.refuted+=Number(criterion.refuted);counts.credit+=Number(credit);
+      }
+    }
     e.previous=event;
     const registration=retained(e,p.plan,p.s,n,this.options);
     const transaction=this.transactions?.observe(p,n,credit,next);
@@ -843,7 +862,7 @@ export class Reasoner{
     const assignment=observeOptions(e,p,n,credit,ref);
     const scopeReadings=observeField(e,p.field?.requests,n,remaining);
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
-    this.last={...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }

@@ -109,7 +109,13 @@ export async function evaluate(cwd,policy,tag,workers=3){
       const q=register(file,archive);
       assert.deepEqual(q.added.sort(),result.enrolled);
     }
-    const verdict={source,policy,recordedAt:new Date().toISOString(),reference:digest(ref),prior:digest(prior),code,
+    // Only pooled, outcome-independent counters leave an unsuccessful
+    // episode. Do not expose per-game activations or diagnostic traces.
+    const questions=arm.rows.map(t=>t.learning.conjectures).filter(Boolean);
+    const activity=questions.length?Object.fromEntries(
+      ['chosen','temporal','realized','refuted','credit','unknown'].map(k=>[k,questions.reduce((s,t)=>s+t[k],0)])):null;
+    const verdict={source,policy,...activity&&{activity},cost:{cpuUs:arm.summary.cpuUs,undo:arm.summary.undo,
+      reset:arm.summary.reset},recordedAt:new Date().toISOString(),reference:digest(ref),prior:digest(prior),code,
       totals:totals(arm.rows),
       scope:'previously open panel, only completed trajectories returned',
       independentGeneralization:'not established',replay:arm.proof,examined:checked.size,...result};
