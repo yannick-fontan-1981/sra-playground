@@ -72,6 +72,8 @@ import {registerEvidence} from './success-registers.mjs';
 import {timingTrials as registerTiming} from './transfer-registers.mjs';
 import {layerEvidence as registerLayers} from './success-layers.mjs';
 import {layerTrials as otherLayers} from './transfer-layers.mjs';
+import {landingEvidence as supportLandings} from './success-landings.mjs';
+import {supportTrials as backwardTrials} from './transfer-landings.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -620,6 +622,17 @@ export function revisions(){
       'Annoncer les positions et propriétés qui devraient redevenir mesurables après un mouvement. Distinguer une réapparition après masque, une sortie de champ et un échantillon manquant.',{...p,transfer:a});
     record('STCK',9,'principle',['instructions','visible-reserves','register-study'],
       'Croiser la résistance au premier contact et la date de lecture du programme. Tester tous les ordres adverses avant de retenir une explication par la disparition, la résistance ou le mouvement.',{...p,transfer:a});
+  }
+  {
+    const p=supportLandings(),a=backwardTrials();
+    assert(p.views.every(t=>t.finished&&t.active===!!t.rows.length));
+    assert(p.views.filter(t=>t.active).every(t=>t.rows.some(r=>r.contacts>=2&&r.credit)));
+    assert(p.variants.length&&p.variants.every(t=>t.unchanged&&t.full));
+    assert(a.lines&&a.simultaneous&&a.lines===a.noFloor&&a.turns&&a.turns===a.border);
+    record('STCK',10,'principle',['backward-supports','closing-graph','programs'],
+      'Construire le graphe des positions accessibles et remonter des états terminaux aux appuis de contact. Rechercher un nouvel appui après chaque transformation avant de répéter une opération.',{...p,transfer:a});
+    record('STCK',11,'principle',['backward-supports','register-contrasts','register-study'],
+      'Comparer la même opération sur la même cible en contrôlant position relative et support d’arrivée. Vérifier le devenir de la cible après une répétition sans reprise d’appui et tester le retrait de la propriété de terrain.',{...p,transfer:a});
   }
   return updates;
 }
