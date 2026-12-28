@@ -68,7 +68,7 @@ function translation(e,s,menu,left,bodies,agreements,options,space){
   for(const [i,a] of bodies.entries()){
     for(const [j,v] of bodies.entries()){
       if(j<=i||!v||v.t.shape!==a.t.shape)continue;
-      goals.push({relation:'coincidence',body:i,actors:[a.t,v.t],holds:p=>key(p[i])===key(p[j]),
+      goals.push({relation:'coincidence',outcome:'common',body:i,actors:[a.t,v.t],holds:p=>key(p[i])===key(p[j]),
         worth:()=>2,charge:fee});
     }
     for(const link of agreements){
@@ -132,7 +132,7 @@ function translation(e,s,menu,left,bodies,agreements,options,space){
   if(!preferred)return;
   const {pick,route,value}=preferred;
   return {command:route.path[0].command,utility:.86+value,
-    purpose:route.goal.purpose,agreement:route.goal.link,relation:route.goal.relation,terms:route.goal.actors,
+    outcome:route.goal.outcome,purpose:route.goal.purpose,agreement:route.goal.link,relation:route.goal.relation,terms:route.goal.actors,
     projection:route.path[0].edge.state,route:pick.path,
     tested:{models:models.length,agreement:pick.success,legal:pick.valid,distinction:pick.info},
     alternatives:searches[0].paths.length,expanded:searches.reduce((n,r)=>n+r.expanded,0),
@@ -179,6 +179,8 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   let plans=[...directProbes(e,s,menu,ranked),...pointProbes(e,s,menu)];
   const route=!options.noPlan&&translation(e,s,menu,left,bodies,agreements,options,space);
   if(route)plans.push(route);
+  const collective=!options.noPlan&&e.pursuit?.controls?.offer(s,menu,left,bodies);
+  if(collective)plans.push(collective);
   if(menu.includes(5)){
     const c={d:5},evidence=e.emissions.get(localKey(s,c));
     plans.push({command:c,terms:[],relation:'activation',

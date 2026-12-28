@@ -222,15 +222,22 @@ async function decide() {
     observations.push({...extent,visible:hash(visible),decoded:hash(rows)});
   });
   const perceive=b=>sensor?sensor.read(b):b;
+  // From public input to command, including feedback for the preceding
+  // action. Exclude environment and IPC waits. Never feed time to the pilot.
+  const decisionUs=[];
+  let received=performance.now();
   const summary=await solo('anonymous',perceive(board),async request=>{
+    if(profiling)decisionUs.push(Math.round((performance.now()-received)*1000));
     process.send({kind:'act',request:sensor?sensor.send(request):request});
-    return perceive(await receive());
+    const after=await receive();
+    received=performance.now();
+    return perceive(after);
   },budgets.length,budgets.map(actions=>({actions})),250,examples);
   assert.equal(summary.mode,'gsa-only');
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
   process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,competitions,revisions,impact:audit?.(),...(simulations.length?{simulations}:{}),
-    ...(telemetry?{unified:{...telemetry.close(),...(operations?operations():{})}}:{}),
+    ...(telemetry?{unified:{...telemetry.close(),...(profiling?{decisionUs}:{}),...(operations?operations():{})}}:{}),
     ...(auditTables?{separation:auditTables()}:{}),...(sensor?{observations}:{}),
     ...(factored?{factorModules:[...modules].sort()}:{}),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});

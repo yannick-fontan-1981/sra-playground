@@ -3,13 +3,17 @@
 // occupancy tests. No input from the environment other than the image
 // and its public command vocabulary is used here.
 import {applies} from './cohorts.mjs';
+import {meets} from './participant-motion.mjs';
 import {follow,contact,closed as stop} from './directed-access.mjs';
 
 const groups=['agents','crates','mirrors','threats'];
 const reverse=[0,2,1,4,3];
 export const holdsMaterial=(s,i)=>s.threats.includes(i)||s.crates.includes(i)||s.mirrors.includes(i);
 const occupied=(s,i)=>s.agents.includes(i)||holdsMaterial(s,i);
-const held=(s,cond)=>cond.plates.reduce((n,p)=>n+Number(occupied(s,p)||s.covered?.includes(p)||false),0);
+const held=(s,cond)=>cond.plates.reduce((n,p)=>{
+  const present=cond.participants?cond.participants.some(k=>s[k]?.includes(p)):occupied(s,p);
+  return n+Number(present||s.covered?.includes(p)||false);
+},0);
 const holds=(s,cond)=>applies(cond.op,held(s,cond),cond.plates.length);
 // Only the newly uncovered barriers are calibrated on the later image.
 // Keep earlier conditions intact when reconstructing the failed prediction.
@@ -27,8 +31,13 @@ export function retrospective(g,before,d,rule,after,added){
   return identify(revised)===identify(after);
 }
 export function configure(g,s,relation){
-  for(const c of g.conditions){
-    c.op=relation.op;
+  for(const [i,c] of g.conditions.entries()){
+    // A global law is the simplest explanation. Evidence may localise
+    // an exception to one condition without invalidating its peers.
+    const local=relation.conditions?.[i];
+    c.op=local?.op??relation.op;
+    if(local?.participants)c.participants=local.participants.slice();
+    else delete c.participants;
     for(const t of c.linked)t.reversed=t.open!==holds(s,c);
   }
   g.relation=relation;
@@ -56,7 +65,8 @@ export function compare(g,before,{map,state},connections){
   }
 }
 export const closed=(s,gate)=>gate.condition?holds(s,gate.condition)===gate.reversed:!gate.open;
-export const wins=(g,s)=>s.agents.every(i=>g.sites.includes(i));
+export const wins=(g,s)=>g.outcomes?g.outcomes.some(goal=>meets({places:goal.participants.flatMap(k=>s[k]),mode:s.turn},goal)):
+  s.agents.every(i=>g.sites.includes(i));
 export const identify=s=>String.fromCharCode(s.turn,...s.agents,-1,...s.crates,-1,
   ...s.mirrors,-1,...s.threats,-1,...s.bridges,-1,...(s.covered??[]));
 export const copy=s=>({turn:s.turn,agents:s.agents.slice(),crates:s.crates.slice(),mirrors:s.mirrors.slice(),

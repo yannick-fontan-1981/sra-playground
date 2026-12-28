@@ -73,7 +73,7 @@ export function footprintKey(t,p){return t.kind+'@'+key(p)}
 // round. Cache the failed transition without naming a fixed material.
 export function assessDisruption(e,plan,s,n,terminal,options){
   if(!plan.projection||!move(plan.command.d))return;
-  const moved=plan.bodies.map((r,i)=>({r,q:plan.projection[i]})).filter(({r,q})=>taxicab(r.t.p,q)>0);
+  const moved=plan.bodies.map((r,i)=>({r,q:plan.projection[i]})).filter(({r,q})=>q&&taxicab(r.t.p,q)>0);
   if(!moved.length)return;
   const positions=new Set(n.objects.map(t=>t.signature));
   const before=moved.map(({r})=>r.t);

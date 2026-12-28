@@ -1,3 +1,4 @@
+import {VariableControls,motionCounts} from './variable-controls.mjs';
 import {sameEncoding as same} from './collections.mjs';
 // A multi-step proposal can be endorsed by a past trajectory. Carry
 // evidence, never a command. The remaining route must be explicitly
@@ -22,11 +23,12 @@ export function grounds(facts,observed){
   return probes;
 }
 export class Pursuit{
-  constructor(options={}){
+  constructor(options={},stats={}){
+    if(options.variableControls)this.controls=new VariableControls(stats.participants??=motionCounts(),options.staticControls);
     this.opts=options;
     this.credit=new Map();
   }
-  reset(){this.live=undefined}
+  reset(){this.live=undefined;this.controls?.reset()}
   observe(plan,ref,facts,observed,won,judgements){
     const old=this.live;
     this.live=undefined;

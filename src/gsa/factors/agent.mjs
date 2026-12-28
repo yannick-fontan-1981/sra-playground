@@ -283,6 +283,8 @@ export function configuration(policy){
     functionInquiry:checkpoint.functionInquiry&&!cut.includes('functionquestion'),
     turnInquiry:checkpoint.turnInquiry&&!cut.includes('turnquestion'),
     possibleEnds:checkpoint.possibleEnds&&!cut.includes('goalgrammar'),
+    variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
+    staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
     continuationTests:checkpoint.continuationTests&&!cut.includes('continuationtrials'),
     accessChanges:checkpoint.accessChanges&&!cut.includes('accesscontrast'),
     futureChoice:checkpoint.futureChoice&&!cut.includes('projectiontrial'),
@@ -469,7 +471,7 @@ export class Reasoner{
       this.courses.boundary();
     }
     if(this.options.pursue){
-      this.world.pursuit=this.pursuit??=new Pursuit(this.options);
+      this.world.pursuit=this.pursuit??=new Pursuit(this.options,this.stats);
       this.pursuit.reset();
     }
     if(this.contacts)this.world.contacts=this.contacts;
@@ -729,7 +731,7 @@ export class Reasoner{
     const anticipatedChange=c.p&&e.responseHistory?.forecast(s.raw??s,e.previous,c.p);
     const classForecast=c.p&&e.classes?.forecast(s.raw??s,e.previous,c.p);
     const peerForecast=c.p&&e.peers?.predict(c);
-    const question={...plan.continuationTest&&{continuationTest:plan.continuationTest},...plan.accessChanges&&{accessChanges:plan.accessChanges},...plan.futureChoice&&{futureChoice:plan.futureChoice},...plan.opportunity&&{opportunity:plan.opportunity},...plan.deferredUse&&{deferredUse:plan.deferredUse},...plan.possibleEnd&&{possibleEnd:plan.possibleEnd},...plan.branchChoice&&{branchChoice:plan.branchChoice},...plan.selection&&{selection:plan.selection},...peerForecast&&{peerForecast},...plan.peerChoice&&{peerChoice:plan.peerChoice},...classForecast&&{classForecast},...plan.classLesson&&{classLesson:plan.classLesson},...anticipatedChange&&{anticipatedChange},...plan.responseLesson&&{responseLesson:plan.responseLesson},...witnesses&&{externalForecasts:witnesses.map(t=>t.proof)},...continuation&&{continuation},...plan.inference&&{inference:plan.inference},...plan.access&&{access:plan.access},...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
+    const question={...plan.participantPlan&&{participantPlan:plan.participantPlan},...plan.continuationTest&&{continuationTest:plan.continuationTest},...plan.accessChanges&&{accessChanges:plan.accessChanges},...plan.futureChoice&&{futureChoice:plan.futureChoice},...plan.opportunity&&{opportunity:plan.opportunity},...plan.deferredUse&&{deferredUse:plan.deferredUse},...plan.possibleEnd&&{possibleEnd:plan.possibleEnd},...plan.branchChoice&&{branchChoice:plan.branchChoice},...plan.selection&&{selection:plan.selection},...peerForecast&&{peerForecast},...plan.peerChoice&&{peerChoice:plan.peerChoice},...classForecast&&{classForecast},...plan.classLesson&&{classLesson:plan.classLesson},...anticipatedChange&&{anticipatedChange},...plan.responseLesson&&{responseLesson:plan.responseLesson},...witnesses&&{externalForecasts:witnesses.map(t=>t.proof)},...continuation&&{continuation},...plan.inference&&{inference:plan.inference},...plan.access&&{access:plan.access},...plan.course&&{course:plan.receipt},...inventory&&{inventory:inventory.receipt},...plan.progress&&{progress:plan.progress},...plan.dependent&&{dependent:plan.dependent},...distribution&&{distribution},...first&&{orientation:e.intentions.proof},...field&&{field:field.proof},...plan.preference&&{preference:plan.preference},...this.options.discrimination&&{distinctions:forecasts.map(x=>[x.name,...x.comparison])},...contact&&{contact},...plan.assignment&&{assignment:plan.assignment.proof},...plan.reconcile&&(plan.reconcile.issue?{regularity:plan.reconcile.proof}:{projection:plan.reconcile.proof}),...plan.classification&&{classification:plan.classification},...prior.b.tests?.length&&{inferences:prior.b.tests},calculation:plan.calculation,...passage.length&&{passage,response:responseTest},restoration,analogy:plan.analogy,reuse:plan.reuse,registration:plan.registration,recurrence:this.predictor.repetition?.bind(c,ask,prior.repeat),
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
@@ -858,6 +860,7 @@ export class Reasoner{
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
     if(naming&&!p.meaning.key)this.keyStudy?.consider(p.meaning.intent,observed.some(t=>t.matched===false));
+    this.pursuit?.controls?.observe(p.plan,n,credit);
     this.pursuit?.observe(p.plan,p.ref,p.facts,observed,credit,p.judgements);
     if(p.judgements)this.appraisal.resolveTogether(p.judgements.map((forecast,i)=>({forecast,truth:observed[i].matched})),ref);
     if(this.mobility&&!this.options.fixedMotion){

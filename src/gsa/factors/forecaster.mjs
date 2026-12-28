@@ -101,7 +101,7 @@ export class Forecaster{
     let targets;
     if(c.p)targets=['pointEffect','remote','arrival','region'];
     else if(move(c.d)){
-      const shifts=plan.projection?.filter((p,i)=>key(p)!==key(plan.bodies[i].t.p)).length;
+      const shifts=plan.projection?.filter((p,i)=>p&&key(p)!==key(plan.bodies[i].t.p)).length;
       targets=shifts>1?['shifted','group']:['shifted','ahead'];
     }else targets=['region','replacement'];
     const proposals=targets.map(t=>this.question(b,t));

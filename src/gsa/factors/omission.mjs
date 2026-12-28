@@ -120,6 +120,11 @@ export class Omission{
     // Defer an exploratory reversal if the same experiment is producing
     // testable effects with a complete continuation within the allowance.
     // A missing or contradicted observation invalidates it immediately.
+    const active=top?.participantPlan;
+    if(active?.verified>0&&active.remaining<=b.left){
+      active.deferred={mask,cost:5};
+      return;
+    }
     const path=top?.continued;
     if(this.options.forecastCost&&path&&path.ref===a.ref&&previous.ref===a.ref&&top.inference&&
        path.remaining>0&&path.remaining<=b.left){

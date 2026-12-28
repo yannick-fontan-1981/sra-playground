@@ -11,7 +11,13 @@ const functions={
   all:(n,k)=>n===k
 };
 export const quantifiers=Object.keys(functions);
-export function applies(op,n,k){return functions[op](n,k)}
+export function applies(op,n,k){
+  if(typeof op==='string')return functions[op](n,k);
+  // An activation may require an interval, a complement or a class of
+  // counts. Counts are over occupied sites, irrespective of identity.
+  const {min=0,max=k,allowed,negated=false}=op;
+  return (min<=n&&n<=max&&(!allowed||allowed.includes(n)))!==negated;
+}
 export function compatible(n,k,response){
   return quantifiers.filter(op=>n.every((x,i)=>applies(op,x,k)===response[i]));
 }
