@@ -69,7 +69,7 @@ export class Inferences{
       if(!options.noContributions)this.probes.push(new Contributions(options));
       if(!options.noCalibration)this.probes.push(new Calibration());
       this.reference=new References(this.lessons);
-      if(!options.noDiagnosis)this.probes.push(new Diagnosis(this.reference));
+      if(!options.noDiagnosis)this.probes.push(new Diagnosis(this.reference,options));
       if(!options.noAssignmentOrder)this.probes.push(new OrderedExchange(this.reference,this.lessons,options));
     }
     if(options.relative){

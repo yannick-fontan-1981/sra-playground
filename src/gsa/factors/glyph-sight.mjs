@@ -3,6 +3,8 @@
 // nothing. A new binding of pigments is allowed, merging two is not.
 import {glyphCells} from './glyph-parts.mjs';
 import {unit} from './scene.mjs';
+import {distinct} from './collections.mjs';
+import {inquiry} from './decision-tree.mjs';
 
 export function stencil(glyph){
   const {a:width,b:height}=glyph.patch;
@@ -70,7 +72,7 @@ function differences(a,b,w){
   for(const k of b.keys())if(!a.has(k))different.push([k%w,Math.floor(k/w)]);
   return different;
 }
-export function exposure(g,poses,directions,{skip=new Set(),stride}={}){
+export function exposure(g,poses,directions,{skip=new Set(),stride,branches=false}={}){
   const {board,ground,inks,choices}=g;
   const h=board.length,w=board[0].length;
   if(poses.length>96||new Set(poses.map(t=>t.id)).size<=1)return [];
@@ -94,13 +96,14 @@ export function exposure(g,poses,directions,{skip=new Set(),stride}={}){
     for(let n=1;n<=Math.max(w,h);n++){
       const u=dx*n*dist,v=dy*n*dist;
       if(variants.some(t=>t.x+u<0||t.r+u>=w||t.y+v<0||t.b+v>=h))break;
-      const detectable=cells=>cells.some(([x,y])=>{
+      const visible=([x,y])=>{
         const c=board[y+v][x+u];
         return inks.has(c)||c===ground;
-      });
+      };
+      const detectable=cells=>cells.some(visible);
       const gain=disagreements.filter(detectable).length;
       if(gain)trials.push({d,n,gain,pairs:disagreements.length,
-        value:gain/disagreements.length/n});
+        value:gain/disagreements.length/n,...branches&&{replies:reports(variants,w,u,v,visible)}});
     }
   }
   return trials.sort((p,q)=>q.value-p.value||q.gain-p.gain||p.n-q.n);
@@ -119,4 +122,47 @@ export function readingUnderCover(previous,cell,visible,foreground,{fresh=false}
   if(readings.length||fresh||!previous||!here(previous)||previous.ink==null)return;
   const cover=foreground.filter(here);
   if(cover.length===1)return {ink:previous.ink,observed:false,by:cover[0].ink};
+}
+
+// Partition possible poses by their predicted, observable footprint.
+// Empty background counts. Occluded sites are never negative evidence.
+// Only compare positions whose pigments are bound in every hypothesis.
+function reports(variants,w,u,v,visible){
+  const names=new Map();
+  return variants.map(t=>{
+    const pixels=[];
+    for(const [k,color]of t.set){
+      if(color==null)return;
+      const x=k%w+u,y=Math.floor(k/w)+v;
+      if(visible([x-u,y-v]))pixels.push([y*w+x,color]);
+    }
+    const key=JSON.stringify(pixels.sort((a,b)=>a[0]-b[0]));
+    if(!names.has(key))names.set(key,names.size);
+    return [names.get(key)];
+  });
+}
+
+// A return to another test location is priced from the branch that
+// leads there. Remaining mandatory actions are reserved by the caller.
+export function survey(poses,offers,remaining,menu){
+  const steps=offers.filter(t=>t.replies&&!t.replies.includes(undefined));
+  if(!steps.length||poses.length>16)return;
+  const at=k=>k<0?[0,0]:unit[steps[k].d].map(v=>v*steps[k].n);
+  const directions=new Set(menu??steps.map(t=>t.d));
+  const travel=(i,j)=>{
+    const a=at(i),b=at(j);
+    const delta=a.map((x,k)=>b[k]-x);
+    for(const [i,x]of delta.entries())if(x&&![...directions].some(d=>unit[d][i]===Math.sign(x)))
+      return Infinity;
+    return Math.abs(delta[0])+Math.abs(delta[1]);
+  };
+  const answer=inquiry({allow:poses.map(t=>[t.id]),tests:steps.map(t=>t.replies),travel,
+    commit:()=>0,priceLimit:remaining},{limit:1024,branches:8192});
+  const {policy,...summary}=answer;
+  if(policy?.test==null)return summary;
+  const {d,n}=steps[policy.test];
+  return {...summary,cost:policy.price,d,n,groups:policy.replies.map(t=>({
+    keep:distinct(t.keep.map(j=>poses[j].id)),nextCost:t.policy.price,
+    next:steps[t.policy.test]&&{d:steps[t.policy.test].d,n:steps[t.policy.test].n}
+  }))};
 }

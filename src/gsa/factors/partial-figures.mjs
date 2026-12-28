@@ -3,7 +3,8 @@
 import {by,unit} from './scene.mjs';
 import {hollow} from './readouts.mjs';
 import {decompose} from './glyph-parts.mjs';
-import {stencil,candidates,exposure} from './glyph-sight.mjs';
+import {stencil,candidates,exposure,survey} from './glyph-sight.mjs';
+import {SurveyLog} from './observation-cost.mjs';
 
 function proposal(t){
   const glyph=decompose(t.mask.map(([i,j])=>[i,j,t.color]));
@@ -69,6 +70,7 @@ function marked(s,n,{axis,choices}){
 export class MaskedChoice{
  constructor(options={}){this.options=options;this.boundary()}
  boundary(){
+   if(this.options.inquiryTests)this.survey=new SurveyLog();
    this.keys=new Map();this.visits=new Map();this.stop=false;this.inactive=false;
    this.measures=new Map();this.previous=undefined;this.pending=undefined;
  }
@@ -80,7 +82,9 @@ export class MaskedChoice{
    const proposals=displays(s);
    if(proposals.length!==1){this.inactive=true;return}
    const g=proposals[0],{tabs,ink,choices}=g;
-   const readings=candidates(g,this.options);
+   const view=this.survey?.depth.normalize(g)??g;
+   let readings=candidates(view,this.options);
+   if(!readings.length&&view!==g)readings=candidates(g,this.options);
    if(!readings.length)return;
    const names=choices.map(v=>v.glyph.shape),current=new Set(readings.map(q=>names[q.id]));
    const prior=this.keys.get(ink),possible=!prior||this.options.forget?current:
@@ -95,18 +99,28 @@ export class MaskedChoice{
    if(!remaining.length||remaining.length>left)return;
    const proof={law:'partialFigure',ink,frame:g.window,offers:names,visual:[...current],
      surviving:[...possible],pending:remaining.length,last:this.previous};
+   if(this.survey)proof.evidence=this.survey.measure(g,current,possible);
    let command,terminal=false,mode;
    if(possible.size===1&&!tracked.answered){
      const target=choices[poses[0].id];
      proof.chosen=target.glyph.shape;
      command={d:6,p:target.p};
      terminal=remaining.length===1;
+     if(terminal&&this.survey)proof.contract=this.survey.closing(g);
      mode='identify';
    }else if(!tracked.answered){
      const locations=this.options.noReveal?[]:this.options.noRank?
        dirs.filter(d=>!skip.has(d)).map(d=>({d,n:1})):
-       exposure(g,poses,dirs,{skip,stride:this.measures});
-     const best=locations.find(p=>p.n+remaining.length<=left);
+       exposure(view,poses,dirs,{skip,stride:this.measures,branches:!!this.survey&&!this.options.noTree});
+     let best=locations.find(p=>p.n+remaining.length<=left);
+     if(this.survey&&!this.options.noRank&&!this.options.noTree){
+       const fees=remaining.length+Math.max(0,remaining.length-1);
+       const choice=survey(poses,locations,left-fees,dirs);
+       if(choice){
+         proof.survey={...choice,prior:best&&[best.d,best.n]};
+         if(choice.within&&choice.d!=null)best=locations.find(t=>t.d===choice.d&&t.n===choice.n);
+       }
+     }
      if(best){
        proof.probe=best;
        command={d:best.d};
@@ -155,6 +169,10 @@ export class MaskedChoice{
    if(phase==='focus')skip.add('to'+focus);
    if(phase==='reveal'){
      skip.add(c.d);
+     if(this.survey){
+       this.survey.steps++;
+       if(ok&&next&&!this.options.ignoreDepth)this.survey.depth.learn(g.board,next.board,g.ink,g.tabs.map(t=>t.color));
+     }
      const after=next&&candidates(next,this.options);
      if(after?.length){
        const axis=unit[c.d][0]?'x':'y';

@@ -1,6 +1,7 @@
 import {sameMembers as same} from './collections.mjs';
 import {contains} from './scene.mjs';
 import {palettes} from './referents.mjs';
+import {account} from './observation-cost.mjs';
 
 const within=(a,b)=>a.filter(i=>b.includes(i));
 const box=points=>[0,1].map(k=>Math.min(...points.map(p=>p[k]))).concat(
@@ -101,8 +102,9 @@ export function current(s,item){
 const address=(q,ink)=>q.line.find(t=>t.color===ink);
 const location=(line,p)=>line.findIndex(t=>contains(t.bbox,p));
 export class Diagnosis{
- constructor(reference){this.reference=reference;this.roles=new Map();this.boundary()}
+ constructor(reference,options={}){this.reference=reference;this.options=options;this.roles=new Map();this.boundary()}
  boundary(){
+   this.investigations=this.options.inquiryTests?[]:undefined;
    this.index=undefined;this.tests=0;this.confirmed=0;this.retired=false;
    this.belief=undefined;this.resetReason=this.resume=undefined;
  }
@@ -143,6 +145,11 @@ export class Diagnosis{
    const proof={law:'diagnosis',phase:focus?'refine':'intervene',candidates:this.belief.slice(),
      partition:sets,query,gain,channel:item.learned,alternative:item.rival,support:this.confirmed,roleEvidence:item.observed,
      terminal,remaining:left};
+   if(this.investigations){
+     const ids=item.points.map((_,i)=>i);
+     proof.knowledge=account(ids,this.investigations);
+     proof.frontier=[true,false].map(spread=>narrow(this.belief,query,spread).keep.length);
+   }
    return {command:{d:6,p:mark.point},proof,terminal,utility};
  }
  effect(n,t){
@@ -179,6 +186,12 @@ export class Diagnosis{
      this.roles.set(item.q.signs.join(''),-evidence);
      this.roles.set(item.other.signs.join(''),evidence);
      if(!this.tests)this.resetReason=sets[i].slice();
+   }
+   if(this.investigations&&after&&(focused||observation)){
+     const ids=item.points.map((_,k)=>k);
+     const allow=focused?ids:narrow(ids,sets[i],observation.spread).keep;
+     if(!this.investigations.length)this.investigations.push({scene:sets,allow:ids});
+     this.investigations.push({scene:after,allow});
    }
    const ok=!!(focused||observation&&!revision.contradiction);
    if(ok)this.confirmed++;

@@ -15,7 +15,8 @@ export const series={
   U211r:['factoredcomparisons','pairedcauses',['CATR','LOGI','PIPE']],
   U211s:['factoredprograms','programproof',['CATR','LOGI','PIPE']],
   U211t:['factoredclauses','componentproof',['CATL','SEQN','MIND','LOGI']],
-  U211u:['factoredsuffixes','suffixproof',['CRAF','RECR','DICO']]
+  U211u:['factoredsuffixes','suffixproof',['CRAF','RECR','DICO']],
+  U211v:['factoredinquiries','inquiryproof',['GRIL','DICO']]
 };
 function pack(dir,policies,cohort){
   const trials=[];
