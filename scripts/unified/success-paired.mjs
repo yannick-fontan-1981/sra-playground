@@ -62,7 +62,8 @@ export const series={
   U213x:['factoredfacetests','facetrials',['ISOS']],
   U213y:['factoredscaffold','omitprops',['ISOS']],
   U214a:['factoredfieldtests','fieldcontrasts',['SERI']],
-  U214b:['factoredtrendtests','trendtrials',['SERI']]
+  U214b:['factoredtrendtests','trendtrials',['SERI']],
+  U214c:['factoredcrossmotions','crosstrials',['SERI']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

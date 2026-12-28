@@ -244,6 +244,7 @@ export function configuration(policy){
     scaffolds:checkpoint.scaffolds&&!cut.includes('omitprops'),
     fieldTests:checkpoint.fieldTests&&!cut.includes('fieldcontrasts'),
     trendTests:checkpoint.trendTests&&!cut.includes('trendtrials'),
+    crossingTests:checkpoint.crossingTests&&!cut.includes('crosstrials'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
