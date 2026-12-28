@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {configuration} from '../../src/gsa/factors/agent.mjs';
+import {supportedPolicy} from '../../scripts/unified/graduate-register.mjs';
+import {AccessChanges,accessTest} from '../../src/gsa/factors/access-changes.mjs';
+import {prior} from '../../scripts/unified/widening-prior.mjs';
+import {nominate} from '../../scripts/unified/widening-nominate.mjs';
+import {proposed} from '../../src/gsa/factors/proposed-operation.mjs';
+
+test('the nomination comes only from the intact catalogue, and the ablation returns to the reference',()=>{
+  const {contracts}=prior();
+  const result=nominate(contracts);
+  assert.equal(result.distinctTop,1);assert.deepEqual(proposed,result.selected.contract);
+  assert.deepEqual(nominate(contracts.toReversed()),result);
+  assert(!contracts.some(t=>t.formula===proposed.formula&&t.method===proposed.method));
+  assert(!contracts.some(t=>t.from===proposed.from&&t.to===proposed.to));
+  const ref=configuration('factoredrivalgoals');
+  assert.deepEqual(configuration('factoredaccesschanges'),{...ref,accessChanges:true});
+  assert.deepEqual(configuration('factoredaccesschangeswithoutaccesscontrast'),ref);
+  assert.deepEqual(configuration('factoredfuturechoice'),{...ref,futureChoice:true});
+  assert(supportedPolicy('counted-factoredaccesschanges'));
+});
+test('set differences separate gains and losses on the same common domain, never a tie',()=>{
+  const weights=[1,1,1];
+  const t=accessTest([[.9,.9,.1],[.1,.8,.8],[.5,.9,.1],[.8,undefined,.1]],weights);
+  assert.deepEqual(t.effects,[{added:[],lost:[]},{added:[1],lost:[]},{added:[1],lost:[0]}]);
+  assert.equal(t.whole.length,3);assert.equal(t.groups.length,2);
+  assert.equal(t.i,0);assert.deepEqual(t.diff,[0,0,-1]);
+  assert.equal(accessTest([[.9,.9,.6],[.5,.9,.2]],weights),undefined);
+  assert.equal(accessTest([[.2,null,.9]],weights),undefined);
+});
+const plans=['a','b'].map((id,i)=>({id,utility:1-i/20,forecast:{b:{f:'u',last:{},pre:'p'}}}));
+const predict=(t,b)=>!b?{x:t.id==='a' ? .1 : .9,y:.1}:{y:b.last.x&&t.id==='a' ? .9 : .1};
+const trial=(l,p=plans,n=2)=>l.compare(p,n,t=>t.id,()=>false,predict);
+test('a preparation is chosen for a later distinction and only the executed response updates the local inquiry',()=>{
+  const l=new AccessChanges(),r=trial(l);
+  assert.equal(r.choice.id,'b');assert.equal(r.proof.recipient,'a');
+  assert.equal(r.proof.feature,'y');assert.equal(r.proof.prior,0);
+  assert.equal(l.reliability.size,0);
+  l.observe('b',{x:true},false,'before',r.proof);
+  assert.equal(l.reliability.size,0);
+  const c=trial(l,plans.toReversed(),1);
+  assert.equal(c.choice.id,'a');
+  assert.deepEqual(l.observe('a',{y:true},false,'after',c.proof).matches,[false,false,true]);
+  assert.equal(l.counts.measured,1);assert.equal(l.counts.consequences,1);
+  assert.equal(trial(l).proof.prior,1);
+  assert.equal(new AccessChanges().reliability.size,0);
+});
+test('plans, interruption, eligibility and the boundary of a new screen are respected',()=>{
+  const l=new AccessChanges(),r=trial(l);
+  assert(!trial(l,plans,1));
+  assert(!trial(l,[{...plans[0],route:[1]},plans[1]]));
+  l.observe('b',{x:true},false,'t',r.proof);l.interrupt();
+  assert(!l.pending);assert.equal(l.counts.interrupted,1);
+  l.observe('b',{x:true},false,'u',r.proof);
+  assert(!trial(l,[plans[1]]));
+  l.observe('b',{},false,'v');assert.equal(l.counts.unavailable,1);
+  l.observe('b',{x:true},false,'w',r.proof);
+  l.observe('a',{y:true},true,'z');assert.equal(l.counts.unreadable,1);
+  assert.equal(l.counts.credit,1);assert.equal(l.reliability.size,0);
+});

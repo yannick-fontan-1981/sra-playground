@@ -172,6 +172,8 @@ function pointProbes(e,s,menu){
   }
   return choices;
 }
+const projections=forecaster=>(p,context)=>Object.fromEntries(forecaster.slate(context??p.forecast.b,p.command)
+  .map(t=>[t.name,t.probability]));
 export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],space,sequence,experiment,study,delivery,revision,transactions){
   const {ranked,bodies}=ground(e,s);
   let plans=[...directProbes(e,s,menu,ranked),...pointProbes(e,s,menu)];
@@ -228,8 +230,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   if(!sorted.length)return;
   if((e.possibleEnds||e.deferred||e.opportunities||e.futureChoice)&&forecaster&&!experiment&&left>0){
     const id=p=>opKey(p.command),tried=p=>!!use(e,p.command);
-    const projection=(p,context)=>Object.fromEntries(forecaster.slate(context??p.forecast.b,p.command)
-      .map(t=>[t.name,t.probability]));
+    const projection=projections(forecaster);
     const trial=e.futureChoice?.compare(sorted,left,p=>useIdentity(p,opKey),tried,projection);
     if(trial)return {...trial.choice,futureChoice:trial.proof,bodies,options:sorted.length,margin:trial.proof.net};
     const opening=e.opportunities?.compare(sorted,left,p=>useIdentity(p,opKey),tried,projection);
@@ -274,6 +275,10 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   if(e.change&&!experiment&&best.relation==='responseTo'){
     const revision=preferResponse(e.change,s.raw??s,e.previous,sorted,e.responseHistory);
     if(revision)return {...revision,bodies,options:sorted.length};
+  }
+  if(e.accessChanges&&forecaster&&!experiment&&left>0){
+    const test=e.accessChanges.compare(sorted,left,p=>useIdentity(p,opKey),p=>!!use(e,p.command),projections(forecaster));
+    if(test)return {...test.choice,accessChanges:test.proof,bodies,options:sorted.length,margin:test.proof.net};
   }
   return {...best,bodies,options:sorted.length,margin:best.utility-(sorted[1]?.utility??0)};
 }
