@@ -1,6 +1,8 @@
 # GSA — Modélisation explicite et métacognition
 
-[Révision des principes, M33 à M40](principles.md) · [Fiabilité et attribution causale, M25 à M32](reliability.md) · [Mémoire et transfert entre univers, M17 à M24](transfer.md) · [Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction-de-m01-à-m16)
+[Critères de sélection et de composition, M41 à M48](criteria.md) · [Révision des principes, M33 à M40](principles.md) · [Fiabilité et attribution causale, M25 à M32](reliability.md) · [Mémoire et transfert entre univers, M17 à M24](transfer.md) · [Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction-de-m01-à-m16)
+
+**M41 à M48.** GSA remet en cause un critère qu’il a adopté, compare douze politiques et révise sa façon de combiner les conditions. Sur 712 départs, il conserve les 709 localisations de M40. Onze économies de geste face au retour direct accompagnent une localisation vérifiée. Deux autres échecs restent sans cause établie. Voir le [rapport et les limites](criteria.md) et le [journal de reprise](M48-checkpoint.json).
 
 **M33 à M40.** GSA a remplacé un critère de choix d'expérience après avoir provoqué une réfutation sur HDL2. La version révisée conserve 356 localisations correctes en 611 gestes contre 624 sur des départs ciblés. Deux contrôles sans intervention sont détaillés dans le [rapport](principles.md). Le [point de reprise](M40-checkpoint.json) permet de réutiliser le principe dans le mode expérimental.
 

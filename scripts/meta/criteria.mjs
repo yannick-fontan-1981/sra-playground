@@ -20,13 +20,13 @@ export function substitute(rule){
     const experiment=applies(rule,facts);
     return {...ticket,experiment,eligible:experiment,rule,plan:experiment?rule.plan:['inverse'],
       forecast:experiment?'independent round trip':'restore'};
-  },observe(){return {stored:false};}};
+  },observe(ticket,{refs}){return {stored:false,refs};}};
 }
 export const path=t=>t.steps.map(({source,command,status})=>({source,command,status}));
 export const runner=cases=>async(source,rule)=>{
   const t=cases.find(r=>r.source===source);
   const trace=execute(await make(t),t,substitute(rule));
-  return trace.steps.map(({source,stage,command,status,decision})=>({source,stage,command,status,
+  return trace.steps.map(({source,stage,command,status,decision,comparison})=>({source,stage,command,status,refs:comparison?.review.refs,
     decision:decision&&{experiment:decision.experiment,facts:decision.facts}}));
 };
 if(process.argv.includes('--discover')){

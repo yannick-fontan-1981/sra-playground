@@ -66,3 +66,32 @@ test('observations alone determine choices and replay ignores externally supplie
   assert.equal(lab.choose(events),undefined);
   assert.equal(/"score"|"after"|"code"|"level"|"centre"/.test(JSON.stringify(lab.checkpoint().events)),false);
 });
+
+import M46 from '../../docs/meta/M46-checkpoint.json' with {type:'json'};
+import M48 from '../../docs/meta/M48-checkpoint.json' with {type:'json'};
+test('the disagreement trial excludes a dangerous tie even if the deployed rule was safe',()=>{
+  const initial=labAt(6);
+  const lab=new CriterionLab(M46.criteria);
+  assert.equal(initial.survivors().length,5);
+  assert.equal(lab.survivors().length,4);
+  assert.deepEqual(initial.state().rule,lab.state().rule);
+});
+test('failed controls are never gains and only a matched audit can narrow withdrawal',()=>{
+  const lab=new CriterionLab(M48.criteria);
+  const {events}=M48.criteria;
+  const event=events.at(-1);
+  assert.equal(contrast(event.audit),'unresolved');
+  assert.equal(lab.decide(event.audit.source,event.audit.facts).experiment,false);
+  assert.equal(lab.decide('other',event.audit.facts).experiment,true);
+  assert.equal(lab.state().exceptions.length,2);
+  assert.deepEqual(lab.survivors(),new CriterionLab(M46.criteria).survivors());
+  assert.equal(labAt(-1,M48.criteria).state().phase,'withdrawn');
+  const altered=structuredClone(M48.criteria);
+  altered.events.at(-1).refs[0]='unrelated-frame';
+  assert.throws(()=>new CriterionLab(altered),/unmatched live failure/);
+  const loss=structuredClone(M48.criteria);
+  const direct=loss.events.at(-1).audit.direct;
+  direct.length=1;
+  direct[0].status='method-supported';
+  assert.equal(new CriterionLab(loss).state().phase,'withdrawn');
+});
