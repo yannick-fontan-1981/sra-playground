@@ -10008,3 +10008,18 @@ U225f sur `bfc23e25e` retient pour contrôle les sept sources où la lecture pon
 | Capacité atteinte | 181/189 | 189/189 | 181/189 | 8 |
 
 La capacité borne le nombre d'objets simultanément présents. En déduire l'impossibilité d'un transport est réfuté. La lecture exigeant un seul composant par centre reconnaît 27 échanges. Les 162 autres réponses à un site plein nécessitent une lecture des superpositions. Les huit différences de visibilité après libération peuvent aussi correspondre à des objets indiscernables. Ne pas leur attribuer de refus physique. Les résultats sur l'ordre sont limités aux configurations observées. Vérifier avec `node scripts/unified/test-admission.mjs` et reconstruire avec `--run ../u-lab` en présence des reçus natifs U222a.
+
+### U225g–h · Jouer effectivement quand les commandes sont renommées
+
+[208 parties et leurs relectures](evidence/U225g-interchanged.json.gz). Pour chaque source admise disposant de quatre commandes, deux permutations fixées avant exécution. La première fait tourner les quatre étiquettes d'un rang, la seconde permute les deux sens de chaque axe. Les images et les opérations hôtes restent inchangées. Le pilote ignore la permutation. Version `0c9b54f567`. Les 23 685 gestes ont aussi été rejoués à partir du paquet publié. Comparer ces conditions entre elles, car les gestes dépendent des effets précédents, à la différence du contrôle passif U225e.
+
+| Version | Cycle, jeux et niveaux | Inversion, jeux et niveaux | Gestes | Annulations / reprises | Erreurs parmi les touches attribuées | CPU cumulé |
+|---|---:|---:|---:|---:|---:|---:|
+| Étiquettes initiales | 1, 9 | 2, 17 | 4 228 | 6 / 73 | aucune attribution | 765 s |
+| Locale | 6, 43 | 7, 49 | 6 239 | 34 / 80 | 64/3 976 | 1 078 s |
+| Pondération transférée | 6, 47 | 6, 46 | 6 609 | 5 / 77 | 6/4 225 | 1 108 s |
+| Accord | 6, 47 | 6, 46 | 6 609 | 5 / 77 | 0/4 218 | 1 125 s |
+
+Chaque colonne de jeu porte sur 26 jeux et 194 niveaux. L'accord améliore neuf parcours et en dégrade un par rapport aux étiquettes initiales. Par rapport au calcul local, deux améliorations et deux pertes de niveaux, une partie supplémentaire terminée et deux perdues. Les erreurs d'attribution excluent les abstentions suivies du choix par défaut, d'où l'importance du succès de la partie. Les deux estimateurs prennent la même expérience locale comme entrée. L'accord conditionne la décision, ce qui empêche de l'interpréter comme la simple somme de deux interventions. Reproduire par `node scripts/unified/success-control.mjs --replay U225g`.
+
+[Contrôle natif masqué](evidence/U225h-verdict.json) sur la même version. 60/138 jeux, 442/931 niveaux, 15 858 gestes rejoués, 3 269 s cumulées sous charge parallèle, aucune admission ni régression. Empreinte de rejeu différente de U225d, 346 modules examinés sans identifiant littéral de jeu. Les variantes restent des exercices sur sources déjà admises.
