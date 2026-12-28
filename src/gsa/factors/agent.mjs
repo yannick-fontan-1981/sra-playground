@@ -229,6 +229,7 @@ export function configuration(policy){
     scheduleTests:checkpoint.scheduleTests&&!cut.includes('wholeorder'),
     receiverTests:checkpoint.receiverTests&&!cut.includes('aperturegroup'),
     reserveTests:checkpoint.reserveTests&&!cut.includes('futurestock'),
+    reverseTests:checkpoint.reverseTests&&!cut.includes('supplybounds'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

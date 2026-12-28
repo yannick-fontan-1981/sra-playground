@@ -5,7 +5,7 @@ import {borderDistance} from './geometry.mjs';
 import {peerWindows} from './visible-windows.mjs';
 import {Transformations,deriveNext,jointEffect,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
-import {compareSchedules,keepsOptions} from './schedules.mjs';
+import {compareSchedules,keepsOptions,relaxedOrders} from './schedules.mjs';
 import {References,Reentries,Resumption} from './references-history.mjs';
 import {Drift} from './drift.mjs';
 import {readings,extend,difference,projectChange,replace} from './variables.mjs';
@@ -324,7 +324,7 @@ export class Accord{
       }
     }
     if(this.options.returnTests)this.references?.weigh(proposals,routePrice);
-    if(this.options.scheduleTests)priceDeliveries(proposals,this.scheduleTests,left,this.options.receiverTests,this.options.reserveTests);
+    if(this.options.scheduleTests)priceDeliveries(proposals,this.scheduleTests,left,this.options.receiverTests,this.options.reserveTests,this.options.reverseTests);
     // A prediction about which reference will be affected can distinguish
     // competing references. It never selects a direction on its own.
     for(const plan of proposals){
@@ -828,7 +828,7 @@ export function bindTransformation(plan,graph,ask,e){
 // Only compare demands served by the same observable variable, carrier
 // and consumables. The two goal-specific predictions must agree on the
 // effect of each operation. A dissenting transition is left open.
-function priceDeliveries(proposals,checked,left,usePeers,conserve){
+function priceDeliveries(proposals,checked,left,usePeers,conserve,reverse){
   const blocks=new Map();
   for(const p of proposals){
     const d=p.scheduleModel,r=p.calculation;
@@ -873,10 +873,15 @@ function priceDeliveries(proposals,checked,left,usePeers,conserve){
       if(state.amount===0&&!settled.length)return;
       return {state,settle:settled,uncertain:!!(edge.push||edge.deposit||edge.unseen)};
     };
+    // Infinite stock removes both expenditure and refill deadlines.
+    // Motion and the entire transformation model remain intact.
+    const relaxation=reverse&&bound&&relaxedOrders(first.start,ids,first.commands,
+      (s,d)=>step({...s,amount:Infinity,used:0},d),identify);
     const result=compareSchedules(first.start,ids,first.commands,step,{
-      identify,remaining:left,limit:Math.floor(available/ids.length),
+      identify,relaxation,remaining:left,limit:Math.floor(available/ids.length),
       dominates:(a,b)=>!bound||(conserve?keepsOptions(a,b):a.amount>=b.amount)
     });
+    if(relaxation)result.relaxation={states:relaxation.states,cut:relaxation.cut};
     checked[pool]=(checked[pool]??0)+result.expanded;
     if(conserve){
       for(const t of result.results){

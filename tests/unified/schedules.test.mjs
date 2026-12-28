@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compareSchedules,keepsOptions} from '../../src/gsa/factors/schedules.mjs';
+import {compareSchedules,keepsOptions,relaxedOrders} from '../../src/gsa/factors/schedules.mjs';
 const graph=[
   [1,3],[4],[0],[2],[5],[6],[7],[8],[9],[3]
 ];
@@ -45,4 +45,16 @@ test('two arrivals at the same time can have incomparable future supplies',()=>{
   assert(!keepsOptions({amount:3,used:1},{amount:2,used:2}));
   assert(keepsOptions({amount:3,used:1},{amount:2,used:3}));
   assert(!keepsOptions({used:0},{used:0,amount:1}));
+});
+
+test('inverse distance permits detours and discards unfinished relaxations',()=>{
+  const use=limit=>relaxedOrders(0,[1,2],[0,1],next,String,limit);
+  const full=use(10),cut=use(4);
+  assert(cut.cut&&!cut.bound);
+  assert.equal(full.bound(0,1,[1,2]),9);
+  assert.equal(full.bound(0,2,[1,2]),4);
+  for(const relaxation of [cut,full]){
+    const q=compareSchedules(0,[1,2],[0,1],next,{...options,relaxation});
+    assert.deepEqual(q.results.map(t=>t.cost),[9,4]);
+  }
 });
