@@ -5,17 +5,17 @@ import {inverse} from './identity-inquiry.mjs';
 // frame. Only a live binding contains colours, positions or distances.
 const vec=c=>unit[Number(c.at(-1))];
 const eq=(a,b)=>a.every((v,i)=>v===b[i]);
-function sample(rows,p,d,command){
+export function sample(rows,p,d,command){
   const [x,y]=vec(command),r=(d-1)/2;
   return [[0,0],[x,y],[-x,-y],[-y,x],[y,-x]].map(v=>{
     const [i,j]=at(p,v,r);
     return rows[j]?.[i];
   });
 }
-const pattern=a=>a.map(v=>a.indexOf(v)).join('');
+export const pattern=a=>a.map(v=>a.indexOf(v)).join('');
 const rotations=[[1,2,3,4],[2,1,4,3],[3,4,2,1],[4,3,1,2]];
-const congruent=(a,b)=>a[0]===b[0]&&rotations.some(order=>order.every((k,i)=>a[k]===b[i+1]));
-const transition=(before,after,centre,d,command)=>{
+export const congruent=(a,b)=>a[0]===b[0]&&rotations.some(order=>order.every((k,i)=>a[k]===b[i+1]));
+export const transition=(before,after,centre,d,command)=>{
   const dest=at(centre,vec(command),d);
   const carried=sample(after,dest,d,command);
   if(carried.includes(undefined)||new Set(carried).size<2)return;
@@ -74,10 +74,11 @@ export class MethodMemory {
     const r={method,gap,support:h.support,layout:pattern(h.carried),refs:[out.from,out.to,back.to],hit:true};
     if(valid(r)&&this.record(r))return r;
   }
+  usable(){return true;}
   rules(gap,adapt=false){
     const groups=new Map();
     for(const r of this.#records.values()){
-      if(r.method==='recall'&&r.gap!==gap)continue;
+      if(!this.usable(r)||r.method==='recall'&&r.gap!==gap)continue;
       if(!groups.has(r.layout))groups.set(r.layout,{layout:r.layout,sources:{},misses:0,min:5});
       const g=groups.get(r.layout);
       if(!r.hit)g.misses++;
@@ -108,8 +109,16 @@ export class MethodMemory {
   seek(event,before,after,gap,budget,adapt=false){
     const rules=this.rules(gap,adapt);
     const active=new Map(rules.filter(r=>r.active).map(r=>[r.layout,r.min]));
+    if(!active.size)return {rules,matches:[]};
+    return {rules,...enumerate(event,before,after,budget,h=>
+      active.has(h.layout)&&h.support>=Math.max(3,active.get(h.layout)-1))};
+  }
+}
+
+// Auditing a source must also find competitors outside the learned vocabulary.
+export function enumerate(event,before,after,budget,accept){
     const matches=[];
-    if(!active.size||event.changes.length>budget.maxDelta)return {rules,matches};
+    if(event.changes.length>budget.maxDelta)return {matches,limit:'delta'};
     // At least one of the five outgoing samples must have changed.
     for(let d=3;d<=budget.maxStride;d+=2){
       const seen=new Set();
@@ -119,12 +128,10 @@ export class MethodMemory {
         seen.add(k);
         const h=transition(before,after,centre,d,event.command);
         if(!h)continue;
-        const layout=pattern(h.carried);
-        // Allow one occluded sample but always require a moving majority.
-        if(active.has(layout)&&h.support>=Math.max(3,active.get(layout)-1))matches.push({...h,layout});
-        if(matches.length>budget.candidates)return {rules,matches:[],limit:'candidates'};
+        h.layout=pattern(h.carried);
+        if(accept(h))matches.push(h);
+        if(matches.length>budget.candidates)return {matches:[],limit:'candidates'};
       }
     }
-    return {rules,matches};
-  }
+    return {matches};
 }

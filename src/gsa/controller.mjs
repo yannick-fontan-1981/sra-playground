@@ -1,3 +1,4 @@
+import { ReliabilityMemory } from './reliability-memory.mjs';
 import { MethodMemory } from './method-memory.mjs';
 import { induceProbe, signature } from './probe.mjs';
 import { session, assess, choose } from './live.mjs';
@@ -25,7 +26,8 @@ export function replicatedControls(run, history, mixed = true) {
 }
 import { Expectations } from './expectations.mjs';
 export function controller(active, protect = true, rank = true, mixed = true, mode, fold, checkpoint) {
-  const methods = ['investigate-memory', 'investigate-analogy'].includes(mode) ? new MethodMemory(checkpoint) : undefined;
+  const methods = mode === 'investigate-reliable' ? new ReliabilityMemory(checkpoint)
+    : ['investigate-memory', 'investigate-analogy'].includes(mode) ? new MethodMemory(checkpoint) : undefined;
   let focus, shared;
   const semanticMemory = new Map(),
     roleMemory = new Map();

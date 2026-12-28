@@ -1,3 +1,4 @@
+import { ReliableEpisode } from './reliable-episode.mjs';
 import { MemoryEpisode } from './memory-episode.mjs';
 import { CriticalEpisode } from './critical-episode.mjs';
 import { TemporalEpisode } from './temporal-episode.mjs';
@@ -84,6 +85,7 @@ const identityModes = new Map([
   ['investigate-reflection', () => new ReflectiveEpisode(composed)],
   ['investigate-temporal', () => new TemporalEpisode(composed)],
   ['investigate-revision', () => new TemporalEpisode(extended)],
+  ['investigate-reliable', (memory) => new ReliableEpisode(memory)],
   ['investigate-analogy', (memory) => new MemoryEpisode(memory, true, true)],
   ['investigate-memory', (memory) => new MemoryEpisode(memory)],
   ['investigate-critical', () => new CriticalEpisode()],
