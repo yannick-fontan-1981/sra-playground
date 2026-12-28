@@ -9502,3 +9502,7 @@ Deux positions successives permettent de prévoir les trajectoires après un con
 
 - [SERI dans les trois vues](evidence/U214c-paired.json), 6/6 en 24 gestes avec et sans cette analyse. Première réapparition compatible avec la seule traversée, puis vérification sur une autre observation. Les deux choix proposés qui correspondent à ces explications ont déjà été testés sur le même préfixe dans [U214a](evidence/U214a-repairs.json.gz). La traversée gagne et la fusion stationnaire échoue. Aucun choix ne teste directement l’échange.
 - [Élargissement](../../scripts/unified/transfer-crossings.mjs) à 2 412 rencontres dont 1 728 asymétriques. Dans 459 cas, les identités manquent et plusieurs hypothèses subsistent. Les 2 412 observations contradictoires sont rejetées. Une absence de mesure ne vaut pas une disparition.
+
+### U214d — Septième mesure masquée
+
+[Verdict du pilote figé](evidence/U214d-verdict.json) à `e94b0a9f7` après les travaux sur le réseau projeté et les suites de figures. 60/138 jeux et 442/931 niveaux, 15 858 gestes en rejeu, zéro perte de jeu ou de niveau et zéro nouvelle admission. Les 43 succès extérieurs historiques restent distincts des nouvelles victoires recherchées. Les échecs restent masqués.
