@@ -155,7 +155,7 @@ export class SettingStudy extends RevisableStudy{
       ...plan.substitution&&{substitution:plan.substitution},
       tested:plan.tested,expanded:plan.expanded,effect:next&&{i:next.i,what:next.what,value:next.value},
       outcome:worlds.at(-1),complete:target(worlds.at(-1))};
-    if(this.options.residualTests){
+    if(this.options.correctionTests){
       plan.untouched??=demand.held.filter(i=>batch[i]);
       plan.untouched=plan.untouched.filter(i=>demand.held.includes(i));
       proof.demand=demand;

@@ -63,7 +63,7 @@ export class Inferences{
     if(options.registers)this.probes.push(new RegisterStudy({...options.registerStudy,registerTests:options.registerTests,
       occlusionTests:options.occlusionTests,backwardPush:options.backwardPush,
       suffixTests:options.suffixTests}));
-    if(options.settings&&options.lexicon)this.probes.push(new SettingStudy({...options.settingsStudy,performerTests:options.performerTests,residualTests:options.residualTests}));
+    if(options.settings&&options.lexicon)this.probes.push(new SettingStudy({...options.settingsStudy,performerTests:options.performerTests,correctionTests:options.correctionTests}));
     if(options.material)this.probes.push(new MaterialStudy(options.flowStudy));
     if(options.inscription)this.probes.push(new Writing({...options.writing,strokeTests:options.strokeTests,financeTests:options.financeTests}));
     if(options.reveal)this.probes.push(new MaskedChoice(options.sight));

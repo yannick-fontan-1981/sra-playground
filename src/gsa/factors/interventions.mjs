@@ -113,7 +113,7 @@ export function proposeInterventions(values,allowed,signals,history,options={}){
     prediction[j]=seen?.size===1?[...seen][0]:domain.length===2?domain.find(v=>v!==before):null;
   }
   return {...solution,index,op:ops[index],scope,alternatives:guesses[index],
-    masks,wrong,domain,prediction,...options.residualTests&&{demand}};
+    masks,wrong,domain,prediction,...options.correctionTests&&{demand}};
 }
 // Take a connected component in the current state. The relation that
 // permits transmission need not be the relation that receives its effect.
