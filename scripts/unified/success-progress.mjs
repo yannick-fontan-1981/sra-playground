@@ -48,6 +48,8 @@ import {channelEvidence as allChannelEvidence} from './success-channels.mjs';
 import {scopeTrials} from './transfer-channels.mjs';
 import {detailEvidence} from './success-details.mjs';
 import {detailTrials} from './transfer-details.mjs';
+import {replyEvidence} from './success-replies.mjs';
+import {branchTrials} from './transfer-replies.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -480,6 +482,15 @@ export function revisions(){
     assert(p.views.every(t=>t.finished)&&a.critical&&a.unchanged&&a.ties&&a.absent);
     record('REWI',4,'principle',['counterparts','exemplars','symbols-in-use'],
       'Recalculer les correspondances après retrait de chaque composant. Préserver les égalités et nommer chaque concurrent nouvellement compatible. Les sept concurrents différant par un seul détail sont essayés séparément et refusés. Même calcul sur des comparaisons immédiates sans nouveau concurrent.',{...p,transfer:a});
+  }
+  {
+    const p=replyEvidence(),a=branchTrials();
+    assert(p.views.every(t=>t.finished)&&p.orders===24&&p.controls&&a.coupled&&a.interference&&a.refuted);
+    assert(p.views.filter(t=>t.active).every(t=>t.forks>0&&t.forks===t.continued&&t.continued===t.reuse));
+    record('CONN',1,'principle',['occupation','checkpoints','trellis','reassignments'],
+      'Tester la validation de chaque groupe séparément, ses témoins et la condition globale. Les 24 permutations confirment les 96 états recomposés, les 24 interventions inactives laissent les témoins inchangés.',{...p,transfer:a});
+    record('CONN',3,'principle',['occupation','checkpoints','contests'],
+      'Reconstituer la pose puis la réaction sur le film. Une validation locale peut interrompre la paire. Chaque réponse déclenche sa suite seulement après vérification de l’état complet, des chemins et des accès.',{...p,transfer:a});
   }
   return updates;
 }
