@@ -58,7 +58,8 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {cores:checkpoint.cores&&!cut.includes('localcores'),
+  return {handover:checkpoint.handover&&!cut.includes('transferstance'),
+    cores:checkpoint.cores&&!cut.includes('localcores'),
     safeViews:checkpoint.safeViews&&!cut.includes('viewmargin')&&!cut.includes('activewindows')&&!cut.includes('revisionhistory'),
     windows:checkpoint.windows&&!cut.includes('activewindows')&&!cut.includes('revisionhistory'),
     versions:checkpoint.versions&&!cut.includes('revisionhistory'),

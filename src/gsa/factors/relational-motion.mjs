@@ -1,3 +1,5 @@
+import {handovers} from './handovers.mjs';
+import {compareImages,assessImages} from './image-tests.mjs';
 import {deliveryExchange} from './delivery-exchange.mjs';
 import {transport} from './transport-cut.mjs';
 import {fragments,evaluateFragments,overlay,coveredSources} from './occluded-links.mjs';
@@ -299,6 +301,10 @@ export class Relative{
       }
       if(this.path?.length){d=this.path[0].command;phase='projection'}
     }
+    const exchange=this.options.handover&&phase==='projection'&&
+      handovers(g,state,this.path,model,menu);
+    if(exchange?.report.shorter)this.path=exchange.plan;
+    const comparison=this.options.handover&&d===5?compareImages(g,state,model):undefined;
     const future=phase==='projection'?this.path[0].edge.state:(d<0||rules[state.turn])&&transition(g,state,d,model);
     const proof={law:'relative',phase,prior:phase==='contrast'&&!!this.foreign.length||!!g.relation.sources||!!lift,weight,
       ...scope&&{area:scope,lift:!!lift},
@@ -314,6 +320,8 @@ export class Relative{
     const command=d<0?{d:6,p:g.cells[state.agents[-1-d]].source}:{d};
     const forecasts=scopeTest(g,state,d,scope);
     const trials=!scope&&anticipate(g,state,d);
+    if(exchange)proof.handover=exchange.report;
+    if(comparison)proof.imagesTest=comparison;
     if(this.via)proof.via=this.via;
     if(this.planTrace)proof.plan=this.planTrace;
     if(this.routeFrame)proof.axisOrder=this.routeFrame;
@@ -469,6 +477,7 @@ export class Relative{
       this.path=q&&wins(g,q)?updated:undefined;
     }else if(!ok||added.length||changed||test?.proof.phase!=='projection')this.path=undefined;
     else this.path?.shift();
-    return {ok,induced,...findings.length&&{findings},...comparison&&{comparison},...repair&&{repair},...reconstruction!=null&&{reconstruction},...contest&&{contest},...contradicted&&{contradicted},revealed:added,observed:next.agents};
+    const imagesTest=test?.proof.imagesTest&&assessImages(test.proof.imagesTest,next);
+    return {ok,induced,...imagesTest&&{imagesTest},...findings.length&&{findings},...comparison&&{comparison},...repair&&{repair},...reconstruction!=null&&{reconstruction},...contest&&{contest},...contradicted&&{contradicted},revealed:added,observed:next.agents};
   }
 }
