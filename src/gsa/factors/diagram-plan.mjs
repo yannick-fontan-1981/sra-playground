@@ -1,4 +1,5 @@
 import {costGoal,uniform,alternatives} from './search.mjs';
+import {fundRoute} from './route-finance.mjs';
 // Compose movements and observed sign effects in the same search.
 // Points inferred beyond an unobserved change are conditional.
 import {contains,move,unit} from './scene.mjs';
@@ -43,7 +44,7 @@ function destinations(g,p){
     return eligible.filter(t=>t.active);
   return eligible;
 }
-export function strategy(g,memory,menu,remaining,flags={}){
+export function strategy(g,memory,menu,remaining,flags={},budget){
   const {actor,subject,panel,links}=g;
   if(links.length>20)return;
   const start={...actor,origin:subject.origin,open:0,jumps:0};
@@ -104,9 +105,12 @@ export function strategy(g,memory,menu,remaining,flags={}){
   const identify=p=>[p.x,p.y,p.a,p.b,p.d,p.open,p.jumps,...residue(p)].join('/');
   const run=alternatives(start,operators,terminals,{identify,remaining,limit:12000,
     avoid:op=>refused(g,op.command),estimate:uniform,complete:p=>arrive(p)});
-  const path=run.paths[0]?.path;
+  const initial=run.paths[0]?.path;
+  const funded=budget&&fundRoute({start,operators,goals:terminals,identify,remaining,
+    avoid:op=>refused(g,op.command),complete:arrive},budget,initial);
+  const path=funded?.path??initial;
   if(!path?.length)return curious&&!related.length?{issue,explore:true}:undefined;
-  return {issue:path[0].command,path,expanded:run.expanded,cut:run.cut,
+  return {issue:path[0].command,path,expanded:run.expanded,cut:run.cut,...funded&&{finance:funded.proof},
     arrives:arrive(path.at(-1).edge.state),expected:path[0].edge.state,
     assumptions:path.flatMap(({edge},i)=>edge.inverse?[{at:i,test:'inverse'}]:edge.uncertain?[{at:i,test:'candidate'}]:[])};
 }

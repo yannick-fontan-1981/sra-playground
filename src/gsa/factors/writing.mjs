@@ -3,6 +3,7 @@
 import {perception,Interpretations,consequence,samePose} from './diagram-effects.mjs';
 import {strategy,actionKey} from './diagram-plan.mjs';
 import {InputOrders} from './input-orders.mjs';
+import {BudgetObserver} from './budget-observer.mjs';
 
 const index=g=>JSON.stringify([g.actor,g.links.map(t=>t.at),g.locations.map(t=>[t.center,t.active]),g.panel.cards.map(c=>c.id)]);
 const surface=g=>g.panel.keys.map(c=>c.base).join();
@@ -28,10 +29,12 @@ export class Writing{
     this.memory=new Interpretations(options);
     this.options=options;
     if(options.strokeTests)this.orders=new InputOrders();
+    if(options.financeTests)this.budget=new BudgetObserver();
     this.boundary();
   }
   boundary(){
     this.context=undefined;
+    this.budget?.boundary();
     this.pending=undefined;
     this.stroke=undefined;
     this.paused=false;
@@ -53,7 +56,7 @@ export class Writing{
       this.stroke=undefined;
       if(g.panel.lit.length)return;
     }
-    const plan=this.stroke?.plan??strategy(g,this.memory,menu,left,this.options);
+    const plan=this.stroke?.plan??strategy(g,this.memory,menu,left,this.options,this.budget?.propose(g));
     if(!plan)return;
     const {issue}=plan,{card,kind}=issue;
     if(card&&!this.stroke){
@@ -68,7 +71,7 @@ export class Writing{
     const steps=plan.path?.map(p=>p.command.kind??p.command.d);
     const proof={law:'diagram',phase:tile==null?'move':last?'apply':'write',
       effect:kind,form:card?.id,entry:tile,prior:issue.ref,at:issue.at??issue.aim,
-      ...ordering&&{ordering},
+      ...ordering&&{ordering},...plan.finance&&{finance:plan.finance},
       continued:!!this.stroke?.filled.length,registered:this.stroke?.filled.slice(),
       from:g.actor,expected:plan.expected,expanded:plan.expanded,cut:plan.cut,
       arrives:plan.arrives,steps,assumptions:plan.assumptions,last:this.last};
@@ -106,6 +109,8 @@ export class Writing{
       if(!this.refused.has(state))this.refused.set(state,new Set());
       this.refused.get(state).add(actionKey(plan.issue));
     }
+    const funds=this.budget?.observe(g,after,response.learned);
+    if(funds)response.funds=funds;
     this.last=response;
     return response;
   }

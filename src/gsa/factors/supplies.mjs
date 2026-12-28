@@ -1,7 +1,7 @@
 // Test a relation between the material that is being depleted and the
 // material at an intervention. The gauge itself is not a supply site.
 import {at,key,unit,contains,move} from './scene.mjs';
-function overlaps(t,reading){
+export function overlaps(t,reading){
   const {first,d,capacity}=reading;
   for(let j=0;j<capacity;j++)if(contains(t.bbox,at(first,d,j)))return true;
   return false;
