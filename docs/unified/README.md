@@ -11213,3 +11213,9 @@ Les rôles changent de place sur une même liaison, avec des droits, coûts, dé
 Des contrastes séparent l’acte inverse, la compensation physique, la restauration du monde et le redémarrage en gardant la connaissance acquise. Les vérifications portent sur la phase, les autres bénéficiaires, les réserves, la convention spatiale, la mémoire et les prix de reconstruction. Dans Q05.055, la branche engagée est sans issue. Il faut revenir au choix et changer la commande qui a produit l’erreur. Dans Q05.081, l’entrée reconstruite fonctionne aussi lorsque le gain reste inchangé.
 
 [Procédures](../../src/gsa/factors/variations/inversion.mjs) et [mesures séparées](evidence/U282a-coding.json.gz). 100 variations sur 100 exécutées, 93 en accord avec la prévision initiale sur tous les réglages et 7 avec au moins un écart. Cumul de 503 sur 1 400. Ces mesures portent sur des expériences construites.
+
+### U283a · Composition
+
+Les cent expériences de Q06 portent sur la jonction de deux opérations, le partage de moyens, les relais, les boucles, la projection et le contrôle de conclusions. Une opération peut effacer la cause nécessaire à une lecture ultérieure. Sur une boucle, le crédit ne doit être compté qu’une fois. Q06.100 sépare les obligations réunies des tâches réellement accomplies. Le classement des combinaisons entre questions est une expérience distincte.
+
+[Procédures](../../src/gsa/factors/variations/composition.mjs) et [mesures séparées](evidence/U283a-coding.json.gz). 100 variations sur 100 exécutées, 96 en accord avec la prévision initiale sur tous les réglages et 4 avec au moins un écart. Cumul de 603 sur 1 400. Ces mesures portent sur des expériences construites.
