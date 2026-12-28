@@ -9546,3 +9546,15 @@ La recherche utilise le graphe de clôture déjà commun à d’autres problème
 - [Élargissement](../../scripts/unified/transfer-termini.mjs). 144 blocages différés avec et sans danger, 72 variantes de suffixe avec ou sans place suffisante, 96 expirations de réserve confrontées à 96 contrôles à crédit immédiat.
 
 Les deux taux décrivent les **parcours figés et les unités acceptées de la revue U210c**. Les trois revues rejetées ne sont pas réintégrées par défaut. Cela ne démontre ni que les 60 univers sont connus exhaustivement, ni que chaque unité change l’issue d’un jeu, ni que les autres jeux bénéficient du transfert. Vérification suivante sur les liens fins et les contre-exemples, dont l’erratum de RSWP.
+
+### U214i — Huitième évaluation masquée
+
+[Verdict](evidence/U214i-verdict.json) du pilote `7d0571458` après STCK. 60/138 jeux, 442/931 niveaux, 15 858 gestes contrôlés en rejeu natif. Aucun niveau perdu par jeu, aucune nouvelle admission. 328 modules chargés sans littéral d’identifiant repéré. La recherche d’une victoire par transfert reste ouverte.
+
+### U215a — Suivre les distinctions qui corrigent une hypothèse rejetée
+
+Dans les 50 reconstructions symboliques, deux des 823 distinctions pointent vers une revue rejetée. Il s’agit de `manque` et `fini` dans RSWP. L’erratum et ses essais restent distincts de la revue initiale. Les deux règles corrigées ont maintenant un témoin dans le pilote pour le même calcul de correction que sur les grilles et pour la même comparaison de détours que dans la recherche d’une loi de réponse. Aucun point ajouté aux 414 unités historiques.
+
+- [RSWP, DNOI et FT09](evidence/U215a-paired.json) dans trois vues avec retrait des questions supplémentaires, toutes les trajectoires gagnantes sont conservées, 18/18. En natif le pilote distingue les valeurs imposées, libres et satisfaites à 103, 59 et 75 décisions respectivement. La première édition d’essai réutilisait le nom interne d’une option. Seule l’édition corrigée `b23c4493c` est retenue.
+- [Vérification après déclenchement](evidence/U215a-repairs.json.gz). Trois réglages déjà actifs, zéro, un ou deux clics avant la même commande collective, neuf bilans ou crédits conformes. Un seul clic désactive l’opération et permet de réfuter l’hypothèse de persistance. Sur le premier lot, les trois résultats sont succès, échec, succès. 143 gestes, 14 annulations, deux reconstructions. Refaire avec `success-repetitions.mjs --replay <dossier U215a>`.
+- [Expériences supplémentaires](../../scripts/unified/transfer-repetitions.mjs). 180 lots dont 120 où le stock restant importe sans crédit immédiat. 120 comparaisons entre champs scalaires et commandes composées et 66 cycles de périodes variées. Une double visite ne garantit pas un retour à l’état initial pour une période supérieure à deux.
