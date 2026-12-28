@@ -9,17 +9,17 @@ import M50 from '../../docs/meta/M50.json' with {type:'json'};
 import M51 from '../../docs/meta/M51-pool.json' with {type:'json'};
 import assert from 'node:assert/strict';
 
-export async function survey(t,data){
+export async function survey(t,data,measure){
   const create=await make(t),g=create(),b=board(g.frame,null,0);
-  const s=new ObservationEpisode(new ObservationMemory(checkpoint(data),{mode:'withdraw'}));
+  const s=new ObservationEpisode(new ObservationMemory(checkpoint(data),{mode:'withdraw',measure}));
   const first=s.suggest(b,commands,t.first).command;
   const o=g.send(+first.at(-1));
   const next=board(o.frame,o.frames,1);
   s.review(b,first,next,false);
-  const {source,facts,view}=s.suggest(next,commands,t.first).principle;
+  const {source,facts,view,detail}=s.suggest(next,commands,t.first).principle;
   assert.equal(source,t.source);
   assert.deepEqual(facts,t.facts);
-  return {source,facts,view};
+  return {source,facts,view,detail};
 }
 
 export async function challenge(pool,seed){

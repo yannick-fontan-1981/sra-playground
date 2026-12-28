@@ -1,6 +1,8 @@
 # GSA — Modélisation explicite et métacognition
 
-[Critères de sélection et de composition, M41 à M48](criteria.md) · [Révision des principes, M33 à M40](principles.md) · [Fiabilité et attribution causale, M25 à M32](reliability.md) · [Mémoire et transfert entre univers, M17 à M24](transfer.md) · [Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction-de-m01-à-m16)
+[Révision des observations, M49 à M62](observations.md) · [Critères de sélection et de composition, M41 à M48](criteria.md) · [Révision des principes, M33 à M40](principles.md) · [Fiabilité et attribution causale, M25 à M32](reliability.md) · [Mémoire et transfert entre univers, M17 à M24](transfer.md) · [Validation prospective au niveau 5](#résultats-m15-avant-correction) · [Révision des rôles](#m16--réexaminer-la-causalité-dun-déplacement-réversible) · [Reproduction](#portée-et-reproduction-de-m01-à-m16)
+
+**M49 à M62.** GSA identifie une ambiguïté qui subsiste après 96 mesures, demande de nouveaux points de mesure et révise l’usage d’un indice après une perte sur SS03. Sur les 45 derniers départs ciblés, il passe de 40 à 41 localisations pour un geste supplémentaire. Le gain disparaît quand le point choisi est masqué. Voir les [expériences et limites](observations.md) et le [journal M61](M61-checkpoint.json).
 
 **M41 à M48.** GSA remet en cause un critère qu’il a adopté, compare douze politiques et révise sa façon de combiner les conditions. Sur 712 départs, il conserve les 709 localisations de M40. Onze économies de geste face au retour direct accompagnent une localisation vérifiée. Deux autres échecs restent sans cause établie. Voir le [rapport et les limites](criteria.md) et le [journal de reprise](M48-checkpoint.json).
 
