@@ -10578,3 +10578,21 @@ On conserve les sources exactes de chaque proposition, les possibilités concurr
 **Contrôle séparé sur copie.** Pour chaque groupe masqué temporairement, émettre la bibliothèque entière. Comparer à budget identique le transfert conjoint historique, la recomposition séparée et la recomposition avec raccourcis. Le soutien structurel retenu pour la recomposition est le plus petit nombre de justifications des deux composantes, augmenté dans la troisième variante du nombre de raccourcis. Les prémisses peuvent être corrélées. Ce décompte n’est pas une probabilité. Vérifier l’identité des propositions conjointes avec U243b sur chacune des 123 copies.
 
 Critère principal annoncé avant le calcul, la restitution exacte parmi **128 propositions au total**, tous couples de rôles confondus, en incluant les raccourcis. Comparer aussi les budgets de une et trois propositions par couple de rôles. Les ex æquo comptent au prorata du nombre de places disponibles. Le nombre de succès garantis quelle que soit la résolution des ex æquo est fourni à côté. Même contrôle avec les 64 mélanges précédents. Le masquage est limité à l’examinateur du savoir abstrait. La bibliothèque complète reste disponible pour les travaux d’élargissement. Le véritable critère d’adoption pour le pilote reste l’amélioration en partie autonome sans régression.
+
+### U251b · Ajouts au savoir et contrôle séparé
+
+**Résultat de la construction complète.** Les 207 couples d’origine sont conservés. Le [registre des hypothèses](evidence/U251a-recombined.json.gz) contient 853 propositions sur 126 paires orientées de rôles absentes auparavant dans les deux sens. Parmi elles, 366 utilisent une association entre opération et méthode jamais présente dans le savoir d’origine. Cela représente **131 associations inédites distinctes**. Elles restent conjecturales. L’inventaire est produit à partir des seuls quatre champs anonymes.
+
+Le plus grand nombre de soutiens parmi ces associations inédites est obtenu par une seule proposition. Elle suggère d’appliquer une différence d’ensembles aux commandes pour raisonner sur l’accès, puis de séparer les explications par leurs conséquences. Par exemple, deux règles portant sur la minimisation du coût permettent de rapprocher la commande et le groupe. Une règle de différence liée au groupe fournit alors une opération candidate, et une autre règle de comparaison des accès fournit une méthode distincte. Deux chemins de composition concourent aussi à cette suggestion. Un même antécédent peut se retrouver dans plusieurs justifications.
+
+**Résultat de l’examen sur copies.** Le protocole de classement a été figé en `349f21f5a`. Pour les 204 signatures, les colonnes de budget donnent l’effectif pondéré par les ex æquo. La dernière colonne donne un effectif entier, quelle que soit la manière de résoudre ces égalités.
+
+| Génération | Récupérables sans limite | 1 par couple | 3 par couple | 128 au total | Garanties parmi 128 |
+|---|---:|---:|---:|---:|---:|
+| Opération et méthode liées | 4 | 1,48 | 3,43 | 4,00 | 4 |
+| Recomposition séparée | 16 | 2,07 | 6,69 | 6,94 | 6 |
+| Avec les raccourcis | 21 | 1,38 | 6,01 | 5,72 | 3 |
+
+La troisième variante produit 103 911 suggestions cumulées sur les copies contre 12 184 pour le témoin. Cet écart explique l’importance du budget. Le résultat principal de 5,72 dépasse de peu le maximum des 64 mélanges, 5,69. Il ne reste que 3 restitutions garanties, contre 4 avec le témoin et 6 avec les seules composantes séparées. Les raccourcis augmentent le nombre de possibilités et compliquent leur sélection. Le choix de privilégier la version séparée sur ce seul contrôle serait rétrospectif. Aucun de ces résultats ne démontre une victoire native ni ne détermine le contenu d’un jeu réservé.
+
+Les tests confirment l’égalité des propositions du témoin avec U243b pour chaque copie, la traçabilité des prémisses et l’invariance à l’ordre des lignes. Reproduction par `node scripts/unified/widening-isolation.mjs --recombined`, 11 fichiers autorisés, empreinte `583c954b5315552dabb7300a726b1c92bdc4a2e004065255ddc814160bc8b9bb`.
