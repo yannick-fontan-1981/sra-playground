@@ -8,8 +8,8 @@ import {mentors,replay} from './distill-records.mjs';
 import {audit} from './graduate-bench.mjs';
 import {reviewCase} from './graduate-archive.mjs';
 
-const frozen=read(evidence+'U209n-milestones.json');
-export const successes=frozen.rows.filter(t=>t.won===t.levels).map(t=>t.code).sort();
+import {successes} from './admitted-games.mjs';
+export {successes};
 export const initial=mentors.filter(t=>successes.includes(t.code));
 export const outside=successes.filter(c=>!initial.some(t=>t.code===c));
 const file=evidence+'U211a-contrasts.json.gz';

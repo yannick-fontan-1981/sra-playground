@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {join} from 'node:path';
-import {successes} from './success-contrasts.mjs';
+import {successes} from './admitted-games.mjs';
 import {execute,inputs,inspect} from './panel.mjs';
 import {validate} from './replay.mjs';
 import {read,save,sum,digest,evidence,check,matchSet} from './harness.mjs';
@@ -99,7 +99,7 @@ if(import.meta.main){
   const [mode,folder,count]=process.argv.slice(2);
   const bundle=mode==='--run'?await run(folder,Number(count)):read(path);
   const {rows,...summary}=compare(bundle);
-  if(mode==='--run')save(path,bundle);
+  if(mode==='--run')save(join(folder,'U232a-nominations.json.gz'),bundle);
   else if(mode==='--replay'){
     const proof=await validate(bundle.pairs.flatMap(t=>[t.active.row,t.cut.row]));
     assert.equal(digest(proof),digest(bundle.proof));

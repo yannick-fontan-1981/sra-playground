@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {read,save,evidence,check,digest,matchSet,sum} from './harness.mjs';
 import {inspect} from './panel.mjs';
-import {successes} from './success-contrasts.mjs';
+import {successes} from './admitted-games.mjs';
 const views=['native','transpose','combined'];
 export const series={
   U211e:['factoredwindows','revisionhistory',['LS19','LS20','PORT','CAVA']],
