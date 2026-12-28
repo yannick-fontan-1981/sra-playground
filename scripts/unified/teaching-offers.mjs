@@ -8,6 +8,8 @@ import {prompt} from './teaching-cycle.mjs';
 import {initialMemory} from './teaching-motion.mjs';
 import {scan} from '../../src/gsa/factors/scene.mjs';
 import {Relative} from '../../src/gsa/factors/relational-motion.mjs';
+import {Formation} from '../../src/gsa/factors/joining.mjs';
+import {goal} from '../../src/gsa/factors/formation.mjs';
 import {wins} from '../../src/gsa/factors/processes.mjs';
 
 const same=(x,y)=>digest(x)===digest(y);
@@ -15,18 +17,20 @@ const normalize=t=>t.d===6?t.p:t.d;
 function forecast(x,b,left){
   const p=x.propose(b.scene,b.menu,left);
   if(!p)return {};
-  const g=x.scene;
+  const joint=x instanceof Formation;
+  const g=joint?x.g.m:x.scene;
   const mode=p.proof.phase;
   let path,terminal=false;
   if(x.path?.length&&mode==='projection'){
     let s=x.state;
     path=x.path.map(({command:d,edge})=>{
-      const cmd=d<0?g.cells[s.agents[-1-d]].source:d;
+      const local=d<0?{d:6,p:g.cells[(joint?s.a:s.agents)[-1-d]].source}:{d};
+      const cmd=normalize(joint&&x.basis?x.basis.command(local):local);
       s=edge.state;
       return cmd;
     });
     assert.deepEqual(path[0],normalize(p.command));
-    terminal=wins(g,s);
+    terminal=joint?goal(x.g,s):wins(g,s);
   }
   return {p,intention:{command:normalize(p.command),path,mode,terminal,expanded:p.proof.expanded??0}};
 }
@@ -34,7 +38,8 @@ const location=c=>archive+'offers/'+c+'.json.gz';
 export function offers(test){
   const c=test.source.code,source=test.source.hash;
   const memory=initialMemory(c);
-  const x=new Relative(memory);
+  const joint=test.source.intents.some(t=>t.inference?.law==='formation');
+  const x=joint?new Formation(memory):new Relative(memory);
   const rows=[],misses=[];
   let last,age=0,requests=0;
   for(let i=0;i<test.trace.events.length;i++){
@@ -52,7 +57,7 @@ export function offers(test){
     }
     // Reopen a search at the start and at observable replans, then
     // at standalone contacts. Reuse the remainder while compatible.
-    const launch=isFirst||x.path?.length||q?.expanded>0||q?.phase==='contrast'||q?.phase==='unexplained'||
+    const launch=joint||isFirst||x.path?.length||q?.expanded>0||q?.phase==='contrast'||q?.phase==='unexplained'||
       !q&&requests<3||q?.remaining===1;
     if(launch&&!x.path?.length)requests++;
     const {p,intention}=launch?forecast(x,{scene,menu:b.menu},left):{};
@@ -86,7 +91,7 @@ if(import.meta.main){
   const [mode,...codes]=process.argv.slice(2);
   for(const c of codes){
     const test=reference(c);
-    assert(test.source.intents.some(t=>t.inference?.law==='relative'&&!t.inference.scope));
+    assert(test.source.intents.some(t=>t.inference?.law==='formation'||t.inference?.law==='relative'&&!t.inference.scope));
     const result=offers(test);
     if(mode==='--write')save(location(c),result);
     else{assert.equal(mode,'--check');assert.deepEqual(read(location(c)),JSON.parse(JSON.stringify(result)))}

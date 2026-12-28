@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "code": "HDL2",
+  "path": "d7da4f7b96cc78790f44257bf3a835e48aee09a72ed52e7cd16a1651a41a879c",
+  "world": "Chaque personne possède une position, une sélection et un ensemble de prises locales. Une liaison momentanée peut entraîner une charge et plusieurs autres personnes. Deux quais couplés, des appuis distants et des dispositifs de rotation modifient cette topologie. Une case peut superposer plusieurs signes.",
+  "principle": "Simuler séparément la constitution de la formation, la faisabilité du déplacement, le soutien des passages et la disponibilité des partenaires après l’arrivée. Tester le même ordre en détachant le pilote puis en déléguant la commande.",
+  "limits": "Une configuration compatible avec le crédit peut contenir une explication erronée des appuis. Les contacts sont vérifiés par des interventions. Un accord de position isolé ne prouve ni la cause du lien ni le caractère obligatoire du trajet.",
+  "next": "Quand deux signatures partagent un site, comparer les couches découvertes après le départ de chaque occupant. Recalculer les passages sur la base de ces nouvelles observations.",
+  "instrument": "formation",
+  "rules": {
+    ".": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "L’axe proposé laisse une place au pilote.",
+      "model": "L’adjacence seule ne suffit pas à transmettre un effort. La direction doit convenir au profil de prise.",
+      "aim": "Trouver une approche utile sans déplacer le bloc ni perdre un appui requis.",
+      "rival": "Chaque contact rendrait la formation rigide.",
+      "test": "Comparer les positions du pilote, des voisins et les centres des accès avant et après. Essayer les autres directions depuis le même état.",
+      "principle": "Chercher une mobilité résiduelle lorsque l’effort collectif est impossible.",
+      "transfer": "Dégagement latéral de deux composants liés.",
+      "exception": "Un crochet qui résiste à la traction peut maintenir le pilote sur place.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "."
+    },
+    "C": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un second individu est désignable.",
+      "model": "L’identité qui reçoit les ordres et l’identité qui maintient une liaison sont indépendantes.",
+      "aim": "Déléguer le prochain mouvement en préservant les contacts déjà utiles.",
+      "rival": "La sélection relâche toutes les prises du précédent acteur.",
+      "test": "Lire le repère du pilote. Comparer aussi une resélection puis un mouvement et une sélection de partenaire après rupture.",
+      "principle": "Manipuler le contrôle comme un état distinct de la géométrie.",
+      "transfer": "Relais entre un guide et un opérateur de mécanisme.",
+      "exception": "Une absence de translation ne prouve pas le maintien du lien.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "C"
+    },
+    "P": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un seul acteur transmettrait la translation locale.",
+      "model": "Le sens de l’effort est rapporté à l’orientation du profil et au côté de la prise.",
+      "aim": "Acheminer une charge tout en réservant l’accès suivant.",
+      "rival": "Le pilote avance seul ou la charge ne se déplace que poussée frontalement.",
+      "test": "Observer la source, la destination et le contrôleur. Réessayer après déliaison.",
+      "principle": "Vérifier une translation par les deux extrémités et par retrait de la cause.",
+      "transfer": "Transport latéral ou par traction.",
+      "exception": "Un autre bloc peut reprendre la place libérée.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "P"
+    },
+    "G": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "La projection déplace plusieurs individus avec le même bloc.",
+      "model": "La compatibilité simultanée des prises borne l’effort collectif. Tous les centres d’arrivée doivent être licites.",
+      "aim": "Préserver la coalition active pendant le transport.",
+      "rival": "Tout voisin suffit ou tous les voisins suivent indépendamment de leur profil.",
+      "test": "Opposer la projection complète à un seuil unitaire et à la désactivation de la transmission, y compris pour les directions non retenues.",
+      "principle": "Simuler les préconditions et les collisions sur l’ensemble des participants.",
+      "transfer": "Déplacement concerté d’une pièce encombrante.",
+      "exception": "Deux seuils différents peuvent produire ici le même déplacement.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "G"
+    },
+    "W": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une charge se trouve sur une des marques jumelles.",
+      "model": "L’échange projette les occupants et leurs liaisons à partir de l’état antérieur.",
+      "aim": "Replacer le groupe en conservant sa capacité de manœuvre.",
+      "rival": "La charge seule traverse ou le pilote entraîne tout le monde.",
+      "test": "Comparer l’empreinte du groupe de départ et de réception après activation, avec et sans liaison.",
+      "principle": "Distinguer la portée de la commande et le groupe effectivement transporté.",
+      "transfer": "Ascenseur ou permutation de contenus solidaires.",
+      "exception": "Des arrivées incompatibles pourraient annuler l’opération entière.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "W"
+    },
+    "S": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une forme orientée jouxte une charge sur une station.",
+      "model": "L’activation agit sur le profil et laisse les centres en place.",
+      "aim": "Rendre la prochaine coalition opérante.",
+      "rival": "La station déplace la charge ou donne un effet momentané au pilote.",
+      "test": "Relire le profil sur l’image puis vérifier les commandes de transport désormais possibles.",
+      "principle": "Inclure les transformations de relations sans déplacement dans les états de recherche.",
+      "transfer": "Un aimant dont la polarité change.",
+      "exception": "Une prise partiellement couverte ne suffit pas à déterminer la rotation.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "S"
+    },
+    "D": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un contour compatible est à portée de la formation.",
+      "model": "Le dépôt correspond au bon occupant sur la bonne famille de supports.",
+      "aim": "Gagner une affectation tout en préparant la sortie des participants.",
+      "rival": "Le bloc est resté à la source et seul le cadre paraît occupé.",
+      "test": "Examiner le remplissage et le départ. Reprojeter ensuite les contrôles disponibles.",
+      "principle": "Protéger l’affectation vérifiée au moment de répartir les ressources.",
+      "transfer": "Livraison séquentielle avec des agents réutilisables.",
+      "exception": "Le nombre de dépôts intermédiaires ne mesure pas la réversibilité de la situation.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "D"
+    },
+    "E": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "La dernière affectation prévue devient réalisable.",
+      "model": "Le crédit est attendu dès la présence simultanée des charges aux supports compatibles.",
+      "aim": "Achever le dernier placement sans perdre un précédent.",
+      "rival": "Un retour du pilote à un point de sortie est aussi requis.",
+      "test": "Vérifier le crédit public et tester les commandes voisines avant la transition.",
+      "principle": "Tester la suffisance d’une conjonction au moment où elle devient vraie.",
+      "transfer": "Achèvement simultané d’un ensemble de contraintes.",
+      "exception": "Le crédit ne donne pas accès à l’image des positions finales.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "E"
+    },
+    "permutation": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Les deux quais ont un contenu.",
+      "model": "Les deux arrivées sont calculées après libération simultanée des deux sources.",
+      "aim": "Échanger deux charges sans exiger un quai vide.",
+      "rival": "La présence d’un second bloc interdit le transport.",
+      "test": "Prédire les deux changements de place et les accompagnateurs. Retirer le lien du pilote puis recommencer.",
+      "principle": "Évaluer une permutation entière avant de déclarer un conflit.",
+      "transfer": "Deux plateaux couplés qui changent simultanément de position.",
+      "exception": "Un échange de deux objets indiscernables n’est pas attesté par deux couleurs inchangées.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "W"
+    },
+    "retour": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le pilote occupe seul une marque de départ.",
+      "model": "La relation de transport n’est pas une propriété durable de l’objet livré.",
+      "aim": "Revenir sans annuler le dépôt.",
+      "rival": "La dernière charge conduite suit automatiquement le pilote.",
+      "test": "Relever la position après retour de toutes les charges et du seul voyageur.",
+      "principle": "Limiter la persistance d’un effet à ses conditions de maintien.",
+      "transfer": "Retour d’un porteur qui a déposé son outil.",
+      "exception": "Une sélection distante ne constitue pas un second transport.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "W"
+    },
+    "isolée": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une charge et une autre station sont mobilisables au même instant.",
+      "model": "Le transfert d’une charge libre et le changement d’orientation d’une autre peuvent coexister.",
+      "aim": "Conserver les centres des contrôleurs et anticiper les deux effets.",
+      "rival": "L’activation n’a qu’un seul bénéficiaire.",
+      "test": "Comparer la liste complète des charges après activation, puis les profils modifiés sans déplacement.",
+      "principle": "Composer les conséquences par type de site actif.",
+      "transfer": "Une impulsion qui transporte et réoriente à distance.",
+      "exception": "Un blocage d’un effet n’implique pas le blocage des autres.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "W"
+    },
+    "ambiguïté": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le troisième participant s’éloigne d’une marque dont les deux moitiés diffèrent.",
+      "model": "La lecture dominante attribue cette marque à un groupe d’appuis. Sa partie visible peut appartenir à un autre groupe.",
+      "aim": "Prédire quels passages se fermeront pour corriger la correspondance.",
+      "rival": "Le relief du voisin recouvre la partie décisive du signe et désigne le mauvais circuit.",
+      "test": "Examiner les deux groupes de portes séparément et conserver le désaccord même si l’acteur parvient à se déplacer.",
+      "principle": "Réviser la relation cause-effet à la levée d’une superposition.",
+      "transfer": "Voyant couvert par un bras amovible.",
+      "exception": "Une marque peut encore être masquée après un premier mouvement.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "."
+    },
+    "libérer": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un groupe vient de finir son travail commun.",
+      "model": "Une seconde sélection réaffecte le contrôle avant de dégager un partenaire.",
+      "aim": "Réutiliser un intervenant sans soustraire la charge au support.",
+      "rival": "Toute sortie du groupe annule le placement.",
+      "test": "Comparer sortie tangentielle, maintien des prises et changement de pilote. Vérifier la position de dépôt après les commandes suivantes.",
+      "principle": "Faire de la libération des ressources une étape du plan.",
+      "transfer": "Rotation de personnel après occupation d’une cible.",
+      "exception": "Le changement de pilote ne réalise pas à lui seul la séparation.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "C"
+    }
+  },
+  "levels": [
+    {
+      "goal": "Maintenir le premier accès tout en faisant transiter la seconde charge avec sa prise. Distinguer une arrivée réelle d’un cadre déjà coloré.",
+      "program": ". C . . . . P P P P P C D . . . . . . . . . . . P W . . P E"
+    },
+    {
+      "goal": "Partager les appuis entre une charge et un individu. Identifier le sous-groupe transportable sans priver le passage de son soutien.",
+      "program": ". . P . . P . . . C . C P P P P W . . P . . D C . . . . . . . . . P P P P P E"
+    },
+    {
+      "goal": "Prévoir le résultat d’un échange entre deux quais pleins dont les groupes exigent des effectifs différents.",
+      "program": "permutation P P D C G G E"
+    },
+    {
+      "goal": "Permettre un retour sans le bloc livré tout en contrôlant les interruptions de passage entre les trois dépôts.",
+      "program": ". . D . C . P P P . . . . . . C . P C . . C P P P P . . P P P W . . P . . D . retour . . . . . . P E"
+    },
+    {
+      "goal": "Transporter à deux, conserver le dépôt et libérer un partenaire pour la dernière charge.",
+      "program": "G G C P P . . . . . . . . C G G G G W G D libérer . . . . . . . . . . P P P . . P E"
+    },
+    {
+      "goal": "Enchaîner orientation, transfert et redistribution de trois acteurs sans confondre les appuis cachés par une prise.",
+      "program": "P . . G G S . . C . . G C P . C G G G W G G G G D C ambiguïté . . D . . . . . . . . . . . P E"
+    },
+    {
+      "goal": "Constituer une formation à trois, en modifier le profil puis séparer les emplois après le transfert.",
+      "program": "P . C P . . . S G G W G G C S . . G G D libérer . . . . retour . . . . . . P D . . . . . . P E"
+    },
+    {
+      "goal": "Affecter successivement des équipes de une, deux et trois personnes. Vérifier si l’échange respecte les liens locaux et si certains blocs peuvent voyager seuls.",
+      "program": "P C P C . . . G G permutation G G isolée . . C . . G G C . . . . C . . C . . . . W G G G D . . . . . . . . . P D C . . . . . P C . . . . . . . . P D . . . . . C . . . . . . E"
+    }
+  ]
+}
