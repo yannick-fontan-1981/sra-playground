@@ -1,0 +1,71 @@
+{
+  "tag": "U242b",
+  "source": "M0R0",
+  "starts": [
+    {
+      "index": 0
+    },
+    {
+      "index": 2
+    },
+    {
+      "index": 38,
+      "selectors": [
+        {
+          "condition": "floor",
+          "at": [
+            24,
+            44
+          ]
+        },
+        {
+          "condition": "primary",
+          "at": [
+            24,
+            48
+          ]
+        },
+        {
+          "condition": "a",
+          "at": [
+            32,
+            16
+          ]
+        },
+        {
+          "condition": "b",
+          "at": [
+            12,
+            20
+          ]
+        },
+        {
+          "condition": "c",
+          "at": [
+            40,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "selectors": [
+        {
+          "condition": "floor",
+          "at": [
+            24,
+            44
+          ]
+        },
+        {
+          "condition": "resume",
+          "at": [
+            24,
+            48
+          ]
+        }
+      ]
+    }
+  ]
+}

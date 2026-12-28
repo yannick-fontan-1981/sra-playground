@@ -10270,3 +10270,59 @@ Rejeux des [contrôles U239b](evidence/U239b-controls.json.gz) et des [contrôle
 Par rapport à U237a, U239b perd SEQN et TR87 en natif comme sous rotation avec palette. Sous permutation, sept jeux gagnés et deux perdus. U241b perd encore TR87 en natif comme sous rotation avec palette. Sous permutation, huit gains (DIM6, GRAV, SKBN, SS02, SS03, SS06, SS11 et SS18), aucune perte de jeu entier, une baisse de niveaux sur AS66. Ces variations mesurent la robustesse sur des jeux connus. **Aucune promotion** et aucun nouveau titre comptabilisé. Les durées CPU incluent l’effet de la charge concurrente. Un échec anticipé réduit parfois le nombre d’entrées.
 
 Recalculer les tableaux depuis les reçus locaux avec `node scripts/unified/widening-control.mjs U239b ../u-lab/U239b counted-factoredfunctioninquiry U237a` et `node scripts/unified/widening-control.mjs U241b ../u-lab/U241b counted-factoredturninquiry U237a`.
+
+<a id="elargissement-par-blocage"></a>
+
+### U242 · M0R0 comme contre-exemple pour la méthode d’élargissement
+
+**Question de méthode.** Comment inventer une situation, un but et des moyens encore absents du répertoire, avant de les reconnaître dans une image ? Comment constater qu’une telle invention ouvre une possibilité réelle ? M0R0 fait partie des anciens professeurs et le diagnostic est ouvert à la demande de Yannick. Toute réussite ultérieure sur ce cas sera une récupération. Le cas ne peut plus apporter de preuve d’une première découverte aveugle.
+
+**Trois étapes à distinguer.** Inventer un univers possible à partir de la modélisation et des cohérences supposées. Rechercher ensuite si la situation courante en est une réalisation. Enfin départager les interprétations par des actes et par le retour public. L’étude U242 examine surtout la deuxième et la troisième étape. La convergence des deux mobiles est une hypothèse fournie à cette étude. La présence de cette hypothèse dans le pilote préexiste à la mesure. On ne peut en créditer une faculté d’invention.
+
+#### Où le raisonnement perd une possibilité
+
+[Six parcours et décisions avec preuve de rejeu](evidence/U242a-observations.json.gz). Budgets, mémoire et image initiale identiques entre variantes dans chaque vue. La référence `cf75df204` franchit 2/6 niveaux en 114 entrées natives. U241a en franchit 0/6 en 24 entrées. Sous transposition, puis sous rotation et palette, les deux font 2/6 en 111 entrées par essai. Pas de solution autonome démontrée. Deux erreurs opposées sont possibles.
+
+1. **Réviser trop largement.** Au niveau 1, au quatrième geste les deux variantes voient un mobile partir vers la gauche après une commande vers la droite, l’autre restant immobile. U241a ouvre une enquête sur la correspondance globale des commandes au cinquième geste et remet à zéro au sixième. La référence essaie une autre direction. Les interventions montrent qu’une même commande horizontale peut produire des sens opposés sur deux porteurs et que l’un d’eux peut être empêché localement. Conserver à la fois l’hypothèse globale et la portée par porteur, axe et contexte. La différence de trajectoire ne suffit pas à isoler l’unique cause de l’échec de U241a.
+2. **Réviser trop étroitement.** Sur le niveau 3, la référence dépense 69 entrées directionnelles et n’essaie aucune sélection. Elle poursuit 20 fois une coïncidence, 37 fois une réponse, 11 fois une inscription et une fois un contact. Sur 69 décisions, 50 portent le verdict `refuted`. Dès le geste 2, il existe une proposition de convergence sur 31 gestes. Au geste 10 le trajet admet un passage alors que la prévision de franchissement vaut 0,06. L’acteur est effectivement refusé. L’itinéraire proposé passe de 24 à 41 gestes au coup suivant. Au geste 21, même désaccord à un autre endroit avec 0,03, suivi d’un autre refus. Ces valeurs sont des estimations internes. Sur un autre désaccord à 0,462, un passage a réussi et l’autre reste inconnu. Un seuil de rejet automatique perdrait de l’information.
+
+Dans [la recherche de translation](../../src/gsa/factors/relations.mjs), `translation` propose notamment `coincidence` à partir de deux formes semblables. Les états de cette recherche sont les positions des corps, ses transitions sont les seules directions. [Le support](../../src/gsa/factors/supports.mjs) estime le risque et [la révision](../../src/gsa/factors/effects.mjs) apprend des refus. D’autres propositions existent, dont des sondes ponctuelles. Mais noter différemment les plans concurrents ne donne pas à cette recherche la capacité de supposer qu’une action peut changer **qui répond**, **ce qui rendra une autre action possible** et **ce qui doit rester vrai après reprise**. Le désaccord local devrait pouvoir faire rouvrir les hypothèses sur les états, les opérateurs et les fins imaginables.
+
+#### Vérification native des effets et des ambiguïtés
+
+[Plan déclaré](evidence/U242b-design.json), [observations, préfixes et restaurations](evidence/U242b-survey.json.gz), [hypothèses spatiales](evidence/U242b-diagnosis.json.gz). La démonstration historique sert de source de préfixes comparables. Elle est distincte du pilote. Aucune règle interne ne fournit de rôle ou de transition. Les 44 essais courts ont été reproduits deux fois avec le même résultat, 243 entrées par série dont 99 pour rejoindre les préfixes et 72 annulations vérifiées.
+
+- À l’ouverture du niveau 3, les commandes verticales déplacent les deux grands mobiles dans le même sens, les horizontales en sens opposés. Selon la sélection préalable, un petit mobile répond seul sur au moins un axe. Une direction sans mouvement observé ne réfute pas à elle seule la contrôlabilité.
+- Après la préparation, une même commande agit encore sur le dernier petit mobile. Les deux essais de reprise, l’un sur le sol et l’autre sur un grand mobile, produisent la même image publique et les mêmes réponses pour les quatre directions suivantes. La fonction transférable est de retrouver un mode de contrôle. L’adresse particulière du dernier clic reste contingente. Cela n’autorise aucune conclusion sur tous les points vides ou sur la suite complète.
+- Sous l’hypothèse d’un sol uniforme de la classe déjà parcourue et de déplacements d’une maille, 76 positions forment un graphe. Trois positions sont occupées par les petits mobiles. En traitant ces places comme temporairement exclues, on calcule les régions accessibles **indépendamment** depuis chacun des deux grands mobiles. Leur intersection est vide dans sept configurations sur huit et vaut 73 positions dans la huitième. Une intersection non vide laisse encore à prouver la compatibilité des commandes communes, des temps et du budget. Les huit configurations ont ensuite été produites physiquement. Les ensembles accessibles demeurent une déduction du modèle.
+
+Dans la trace, après 13 gestes un premier obstacle n’occupe plus un passage indispensable. Les deux régions restent de tailles 22 et 23, comme au départ. Au geste 19 les trois places initiales sont libres, mais l’un des mobiles occupe encore un autre passage indispensable. Au geste 21 seulement, le modèle autorise une région commune. La reprise du contrôle intervient au geste 22. Une mesure de progrès limitée aux emplacements libérés serait trop optimiste. Une mesure limitée au gain immédiat d’espace aurait supprimé la première préparation.
+
+#### Retrait causal avant toute victoire
+
+[Les 19 essais](evidence/U242c-withdrawal.json.gz) utilisent une suite historique fixe de 26 directions, interrompue avant la fin du niveau. A, B, C désignent trois préparations dans l’ordre observé. Pour les huit sous-ensembles on omet les préparations retirées, puis on recommence en compensant leur durée par des clics de reprise. Dans les huit comparaisons, les positions des grands mobiles sont identiques entre les deux méthodes à chaque instant de la suite. On conserve trois témoins supplémentaires en remplaçant seulement le dernier mouvement de chaque préparation par un clic de reprise. Coût de la série archivée de 1 694 entrées dont 38 pour rejoindre le préfixe, 828 pour les branches et 828 annulations vérifiées. Les 19 essais ont été rejoués avec une identification des grands mobiles tenant compte de leur apparence active. La seule géométrie confondait ponctuellement une pièce et un fragment de sol. Les verdicts de passage restent inchangés.
+
+| Préparations complètes | Anciennes places atteintes à l’échéance observée | Première divergence des grands mobiles par rapport à ABC | Places communes calculées |
+|---|---|---:|---:|
+| Aucune | Aucune | 8 | 0 |
+| A | Aucune | 8 | 0 |
+| B | B | 8 | 0 |
+| A et B | B | 8 | 0 |
+| C | C | 19 | 0 |
+| A et C | A et C | 19 | 0 |
+| B et C | B et C | 26 | 0 |
+| A, B et C | A, B et C | Aucune sur 26 | 73 |
+
+Le passage à l’ancienne place C s’observe à l’action 8 de la suite, B à 19 et A à 26. Dans ce plan, le passage C exige la préparation C, le passage B exige B et le passage A exige **A avec C**. Pour ce dernier événement, l’interaction entre A et C vaut **+1** en indicateur binaire, avec ou sans B. Son interprétation est limitée à ces interventions et à cette suite. Le gain marginal de A est nul avec C absent. Il vaut un avec C présent. Le jugement d’utilité doit donc aussi se faire **depuis une composition possible dont on retire un membre**.
+
+Le test le plus sévère raccourcit B d’un geste. Les trois anciennes places sont visitées aux trois mêmes échéances. Au 21e geste de la suite, un des grands mobiles est pourtant retenu une case plus loin sur son parcours alors qu’il passe avec la préparation complète. Un même indicateur réalisé explique deux futurs distincts. Le critère « avoir visité les trois places » ne suffit même pas à reproduire la dynamique. C’est une raison expérimentale d’inventer un critère plus abstrait et de le remettre à l’épreuve.
+
+[Examen générique de conditions finies](../../src/gsa/factors/assumption-tests.mjs). Les 256 tables binaires à trois variables sont vérifiées indépendamment pour les conditions minimales, les alternatives et les contradictions. Une observation absente ne vaut pas faux, une limite de calcul ne vaut pas impossibilité. Les nécessités déduites portent uniquement sur le domaine effectivement croisé. Le code d’examen ne reçoit aucun titre. Les coordonnées et préfixes de cette étude restent dans le laboratoire.
+
+#### Reprise et limites
+
+- Vérifier les décisions par `node scripts/unified/widening-receipts.mjs --check U242a` et les sondes par `node scripts/unified/widening-witness.mjs --check docs/unified/evidence/U242b-design.json`.
+- Pour reconstruire le témoin dans un dossier neuf, utiliser `node --input-type=module -e "import {replay,mentors} from './scripts/unified/distill-records.mjs'; await replay(mentors.find(t=>t.code==='M0R0'),'../u-lab/U242-mentor')"`. Puis `node scripts/unified/widening-diagnosis.mjs --check U242b ../u-lab/U242-mentor` et `node scripts/unified/widening-withdrawal.mjs --check U242c ../u-lab/U242-mentor`. L’option `--collect` sur les scripts de sondes et de retraits refait les interventions en fournissant ce dossier en dernier argument.
+- Vérification autonome des archives avec `node --test tests/unified/widening-diagnosis.test.mjs`. Les retraits établissent une contribution à des événements locaux bien définis. Ni les sondes, ni le graphe, ni l’histoire de démonstration n’inventent le but pour le joueur autonome.
+
+**Correction du protocole.** Un modèle qui part du but fourni et déroule ses conditions traite seulement la fin du problème. La prochaine étape doit commencer hors situation, avant toute observation du nouvel univers. Une possibilité imaginée pourra elle-même être élargie. On conservera sa dérivation, un monde témoin où elle importe, un rival qui exige une autre expérience et les circonstances qui permettraient de la rejeter.
