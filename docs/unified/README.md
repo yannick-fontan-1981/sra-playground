@@ -10253,3 +10253,20 @@ Les 207 origines sont représentées dans 1 087 paires. À préfixe commun, croi
 - Sur les 742 lectures comparables d’une préparation suivie d’un déplacement, 580 changent les sites répondants dans l’un des deux contrastes de direction et aussi après omission pour la direction initiale. Le critère plus strict, 575/742 sur 17 jeux, compare la **même** direction sous préparation originale, remplacée et omise. Une commande qui change la disposition des obstacles peut aussi produire ce contraste. L’identité du porteur reste une hypothèse. Une absence de translation reconnue ne prouve pas une immobilité.
 
 Reproduire la vérification de filiation et des retours avec `node scripts/unified/widening-pairs.mjs --verify`. Pour rejouer le banc, `node scripts/unified/widening-pairs.mjs --collect - ../u-lab/recheck` puis `--pack` avec les mêmes arguments de dossiers. Recalculer le diagnostic avec `node scripts/unified/widening-effects.mjs --write`. Les deux vérifications utilisent les groupes déjà admis et les versions archivées des démonstrations. Les rangs d’exécution des premiers et derniers exemples ne forment pas un échantillon aléatoire.
+
+### U239b et U241b · Une amélioration de robustesse peut dégrader l’interprétation native
+
+Rejeux des [contrôles U239b](evidence/U239b-controls.json.gz) et des [contrôles U241b](evidence/U241b-controls.json.gz). U241a, gelé en `8282c36b4`, demande davantage d’indices contraires avant de réviser l’affectation des commandes et confronte translation de parties et rotation rigide. Changement conjoint, donc aucune attribution à un seul des deux mécanismes. Même panel de 60 admissions que U237a, même budget initial par jeu. Chaque entrée physique a été rejouée.
+
+| Variante, vue | Jeux / 60 | Niveaux / 400 | Entrées | CPU cumulé du pilote, s |
+|---|---:|---:|---:|---:|
+| U239b native | 58 | 389 | 10 491 | 1 287,0 |
+| U239b rotation et palette | 58 | 389 | 10 392 | 1 564,7 |
+| U239b commandes permutées | 46 | 313 | 8 936 | 1 695,9 |
+| U241b native | 59 | 394 | 10 435 | 1 881,1 |
+| U241b rotation et palette | 59 | 394 | 10 335 | 1 256,3 |
+| U241b commandes permutées | 49 | 338 | 9 790 | 1 236,4 |
+
+Par rapport à U237a, U239b perd SEQN et TR87 en natif comme sous rotation avec palette. Sous permutation, sept jeux gagnés et deux perdus. U241b perd encore TR87 en natif comme sous rotation avec palette. Sous permutation, huit gains (DIM6, GRAV, SKBN, SS02, SS03, SS06, SS11 et SS18), aucune perte de jeu entier, une baisse de niveaux sur AS66. Ces variations mesurent la robustesse sur des jeux connus. **Aucune promotion** et aucun nouveau titre comptabilisé. Les durées CPU incluent l’effet de la charge concurrente. Un échec anticipé réduit parfois le nombre d’entrées.
+
+Recalculer les tableaux depuis les reçus locaux avec `node scripts/unified/widening-control.mjs U239b ../u-lab/U239b counted-factoredfunctioninquiry U237a` et `node scripts/unified/widening-control.mjs U241b ../u-lab/U241b counted-factoredturninquiry U237a`.
