@@ -154,7 +154,7 @@ export function configuration(policy){
       forget:cut.includes('sightmemory'),noRank:cut.includes('exposureplan'),
       noReveal:cut.includes('disambiguation'),positiveOnly:cut.includes('blankevidence')},
     field:checkpoint.field&&!cut.includes('field'),
-    cellField:{intervals:checkpoint.intervals&&!cut.includes('intervalproof'),noSettle:cut.includes('settle'),noRetain:cut.includes('retention'),
+    cellField:{...checkpoint.expand&&!cut.includes('dynamicfields')&&{expand:true},intervals:checkpoint.intervals&&!cut.includes('intervalproof'),noSettle:cut.includes('settle'),noRetain:cut.includes('retention'),
       noWrap:cut.includes('seamspace'),noClock:cut.includes('driftclock'),
       noTransmission:cut.includes('crossing'),noRelease:cut.includes('releaseforce'),noRecall:cut.includes('fieldrecall')},
     indication:checkpoint.indication&&!cut.includes('indication'),noDiagnosis:cut.includes('diagnosis'),
@@ -505,7 +505,7 @@ export class Reasoner{
     this.history=[];this.alternatives=new Map();this.pending=undefined;this.recover=undefined;
     this.initial=undefined;this.known=undefined;this.cached=undefined;this.stats.scenes++;
   }
-  report(){return {factored:{...this.stats,prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,delivery:this.delivery?.counts,rewrite:this.revision?.counts,transactions:this.transactions?.counters,forecasts:this.predictor.totals,observations:this.predictor.detail,recurrence:this.predictor.repetition?.totals}}}
+  report(){return {factored:{...this.stats,...this.inferences?.fieldStudy?.counts&&{fieldExpansion:this.inferences.fieldStudy.counts},prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,delivery:this.delivery?.counts,rewrite:this.revision?.counts,transactions:this.transactions?.counters,forecasts:this.predictor.totals,observations:this.predictor.detail,recurrence:this.predictor.repetition?.totals}}}
   modelReceipt(){return this.last}
   view(rows){
     const scene=scan(rows);

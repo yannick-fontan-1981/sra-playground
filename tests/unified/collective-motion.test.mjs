@@ -148,5 +148,8 @@ test('risk flags get no exact credit, controls preserve previous checkpoints',()
  assert(configuration('factoredfield').field);
  assert(!configuration('factoredfieldwithoutfield').field);
  const flags=configuration('factoredfieldwithoutsettleretentionseamspacedriftclockcrossingreleaseforcefieldrecall');
- assert(Object.values(flags.cellField).every(Boolean));
+ // This historical policy predates interval proofs. Check all seven
+ // removals explicitly, as an interval switch has the opposite polarity.
+ assert.deepEqual(flags.cellField,{intervals:false,noSettle:true,noRetain:true,noWrap:true,
+   noClock:true,noTransmission:true,noRelease:true,noRecall:true});
 });

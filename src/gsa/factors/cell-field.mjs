@@ -7,7 +7,7 @@ const same=a=>a.length&&a.every(c=>c===a[0]);
 const fieldSize=g=>g.w*g.h;
 export function neighbor(g,i,d,wrap=false){
   const [dx,dy]=unit[d],x=i%g.w+dx,y=(i/g.w|0)+dy;
-  if(wrap)return (x+g.w)%g.w+g.w*((y+g.h)%g.h);
+  if(wrap===true||Array.isArray(wrap)&&wrap.includes(d))return (x+g.w)%g.w+g.w*((y+g.h)%g.h);
   return x<0||y<0||x>=g.w||y>=g.h?-1:y*g.w+x;
 }
 export function digitize(rows,g){

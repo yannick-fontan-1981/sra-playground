@@ -3,9 +3,11 @@
 // Independent processes have their own clock. The input state is immutable.
 import {neighbor} from './cell-field.mjs';
 import {releases} from './admission.mjs';
+import {remembered,nextClocks,transferAt,retentionKeys} from './field-laws.mjs';
 
 export const placed=(g,o)=>g.goals[o.i].some(role=>role==null||role===o.type);
-export const complete=(g,state)=>state.held&&state.objects.every(o=>placed(g,o));
+export const complete=(g,state)=>state.held&&(state.claims?
+  state.claims.length>=state.objects.length:state.objects.every(o=>placed(g,o)));
 function shield(g,o,m){
   const x=o.i%g.w,y=o.i/g.w|0;
   return x>=m.x&&x<m.x+m.w&&y>=m.y&&y<m.y+m.h;
@@ -29,7 +31,8 @@ export function tick(g,hazards){
 export function keyOf(state){
   const {objects,hazards,force,held}=state;
   return [force,+held,...objects.flatMap(t=>[t.i,t.type]),
-    ...hazards.flatMap(t=>[t.x,t.y,t.dx,t.dy])].join();
+    ...hazards.flatMap(t=>[t.x,t.y,t.dx,t.dy])].join()+
+    (state.phases||state.claims||state.material||objects.some(t=>t.acquired)?'/'+retentionKeys(state):'');
 }
 export function projectMotion(g,state,d,law,record){
   if(!Number.isInteger(d)||d<1||d>5)return;
@@ -39,15 +42,22 @@ export function projectMotion(g,state,d,law,record){
   const held=changeMode?!state.held:state.held;
   const force=d===5?(changeMode?state.force:0):d;
   const objects=state.objects.map(t=>({...t}));
-  const hazards=law.autonomous?tick(g,state.hazards):state.hazards;
+  const clocks=law.autonomous&&law.clocks?nextClocks(g,state,law,drift):undefined;
+  const hazards=clocks?.hazards??(law.autonomous?tick(g,state.hazards):state.hazards);
   const result={objects,hazards,held,force:law.release?force:0};
+  if(clocks)result.phases=clocks.phases;
+  if(law.transfer==='trade'||law.transfer==='spend')result.material={...state.material};
+  const finish=()=>{
+    if(law.retention)result.claims=remembered(state,objects,law.retention,o=>placed(g,o));
+    return result;
+  };
   if(objects.some(t=>collide(g,t,hazards)))return;
-  if(!force)return result;
+  if(!force)return finish();
   const visited=objects.map(t=>new Set([t.i]));
   for(let step=0;step<Math.max(g.w,g.h);step++){
     const at=objects.map(t=>t.i);
     const points=objects.map((o,j)=>{
-      if(held&&law.retain&&placed(g,o))return o.i;
+      if(held&&law.retain&&(law.adhesion==null||law.adhesion===o.type)&&placed(g,o))return o.i;
       const i=neighbor(g,o.i,force,law.wrap);
       if(i<0||g.walls.has(i)||visited[j].has(i))return null;
       return i;
@@ -59,10 +69,10 @@ export function projectMotion(g,state,d,law,record){
       if(!moving[j])continue;
       o.i=points[j];visited[j].add(o.i);
       if(collide(g,o,hazards))return;
-      if(law.transmit&&g.paint.has(o.i))o.type=g.paint.get(o.i);
+      if(law.transmit&&g.paint.size)transferAt(g,o,law,result);
     }
     if(record)record.push(objects.map(t=>({...t})));
     if(!law.settle)break;
   }
-  return result;
+  return finish();
 }

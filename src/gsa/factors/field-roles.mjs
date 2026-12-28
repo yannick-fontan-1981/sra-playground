@@ -39,7 +39,7 @@ function obstacles(g,parts){
   return {hazards,marked};
 }
 
-export function fieldModel(view){
+export function fieldModel(view,{expand=false}={}){
   const {sides,values,ground,marks,outside}=view;
   const pockets=recesses(view),border=new Set(sides.slice(1).filter(c=>c!==outside&&values.includes(c)));
   // A uniform frame by itself has no evidence of a type correspondence.
@@ -66,7 +66,8 @@ export function fieldModel(view){
       for(const p of body)paint.set(p,color);
     }else for(const p of body)walls.add(p);
   }
-  if(!objects.length||objects.length>12||objects.length>goals.filter(c=>c.length).length)return;
+  const seats=goals.filter(c=>c.length).length;
+  if(!objects.length||objects.length>12||!seats||!expand&&objects.length>seats)return;
   const compatible=type=>goals.some(g=>g.includes(type)||g.includes(null));
   if(!objects.every(o=>compatible(o.type)||[...paint.values()].some(compatible)))return;
   if(objects.every(t=>goals[t.i].some(v=>v==null||v===t.type)))return;
@@ -77,9 +78,9 @@ export function fieldModel(view){
   const start={objects,hazards,held:true,force:0};
   return {...view,goals,paint,walls,start,pockets,border};
 }
-export function interpret(s){
+export function interpret(s,options){
   for(const f of fields(s)){
-    const model=fieldModel(f);
+    const model=fieldModel(f,options);
     if(model)return model;
   }
 }

@@ -2,6 +2,9 @@
 // separate them. A single accepted action can change every occupant. The
 // final pose, contacts in transit and the clock are independent variables.
 import {digitize} from './cell-field.mjs';
+import {applicableField,fieldDimensions} from './field-laws.mjs';
+import {reviewModels} from './widen.mjs';
+import {deliberate} from './inquiry.mjs';
 import {interpret} from './field-roles.mjs';
 import {placed,complete,keyOf,projectMotion} from './motion-field.mjs';
 import {costGoal,alternatives} from './search.mjs';
@@ -18,6 +21,7 @@ export function predictedSurface(g,state){
   const v=g.values.slice();
   for(const t of g.start.objects)v[t.i]=g.ground;
   for(const q of g.start.hazards)box(q,(x,y)=>{v[y*g.w+x]=g.ground});
+  if(state.material)for(const [i,c] of Object.entries(state.material))v[i]=c;
   for(const t of state.objects)v[t.i]=t.type;
   for(const q of state.hazards)box(q,(x,y,u,w)=>{
     const sign=2*u===q.w-1+q.offsetX*q.dx&&2*w===q.h-1+q.offsetY*q.dy;
@@ -61,7 +65,9 @@ export function dispute(g,programs,selected,d,future){
   let other;
   for(const rival of programs){
     if(rival===selected)continue;
-    const toggled=keys.filter(k=>rival.law[k]!==selected.law[k]);
+    const dimensions=new Set([...Object.keys(selected.law),...Object.keys(rival.law)]);
+    const toggled=[...dimensions].filter(k=>rival.law[k]!==selected.law[k]&&
+      JSON.stringify(rival.law[k])!==JSON.stringify(selected.law[k]));
     if(other&&toggled.length>=other.toggled.length)continue;
     const v=projectMotion(g,rival.state,d,rival.law);
     if(!v)continue; // a warning is not a different, testable prediction
@@ -77,7 +83,7 @@ export function dispute(g,programs,selected,d,future){
   return {...other&&{C13:other},...partial&&{C27:{kept,preserved}}};
 }
 function operators(g,law,menu){
-  return menu.filter(d=>axes.includes(d)||d===5&&law.release).map(command=>({
+  return menu.filter(d=>axes.includes(d)||d===5&&(law.release||law.wait)).map(command=>({
     command,project:s=>{
       const state=projectMotion(g,s,command,law);
       if(state)return {state};
@@ -121,50 +127,131 @@ export function guardField(g,p,menu,limit=16000){
     original:path.map(t=>t.command),replaced:!!chosen}};
 }
 
+// Replay the entire available prefix. A candidate that explains the
+// latest picture while breaking an earlier observation is inadmissible.
+export function reopenField(g,programs,menu,history,cut={},budget={}){
+  const axes=fieldDimensions(g,menu,cut);
+  if(!axes.length||!programs.length)return;
+  const seeds=programs.slice(0,6).map(p=>p.law);
+  const result=reviewModels({seeds,alternatives:()=>axes,history,
+    initial:()=>g.start,transition:(s,d,law)=>projectMotion(g,s,d,law),
+    compare:(s,t)=>complete(g,s)===t.credit&&(t.credit||agrees(predictedSurface(g,s),t.values)),
+    admissible:applicableField,depth:2,limit:160,work:1536,keep:16,...budget});
+  const trials=result.accepted.map(({model:law,patch,state,origin,observed})=>({
+    law,state,support:programs[origin].support-Object.keys(patch).length,
+    patch:Object.keys(patch),observed
+  }));
+  return {programs:trials,stats:result.stats};
+}
+
+// Select a complete continuation after the state space has been
+// widened. The same command sequence is tested across the surviving
+// explanations. A risky or unaffordable suffix does not count as a plan.
+export function compareFields(g,programs,menu,left,budget=12000){
+  const active=programs.filter(p=>!p.exhausted).slice(0,12);
+  if(!active.length||left<1)return;
+  const paths=new Map();
+  let expanded=0;
+  for(const [i,p] of active.entries()){
+    if(!p.path?.length||p.path.length>left||!menu.includes(p.path[0].command)){
+      const limit=Math.floor((budget-expanded)/(active.length-i));
+      if(limit<1)continue;
+      const trial=fieldRoute(g,p,menu,left,limit);
+      expanded+=trial.expanded;
+      if(!trial.path?.length){p.cut=!!trial.cut;p.exhausted=!trial.cut;continue}
+      p.path=trial.path;
+    }
+    const commands=p.path.map(t=>t.command),id=JSON.stringify(commands);
+    if(!paths.has(id))paths.set(id,{p,commands});
+  }
+  if(!paths.size)return {expanded};
+  const models=active.map(p=>({
+    state:p.state,advance:(s,d)=>projectMotion(g,s,d,p.law),
+    visible:s=>complete(g,s)?true:predictedSurface(g,s),
+    complete:s=>complete(g,s)
+  }));
+  const [best]=deliberate(models,[...paths.values()].map(t=>t.commands),{remaining:left});
+  if(!best)return {expanded};
+  return {expanded,chosen:paths.get(best.key).p,proof:{
+    paths:paths.size,models:models.length,success:best.success,safe:best.valid,distinction:best.info}};
+}
+
 export class FieldStudy{
   constructor(options={}){
     this.options=options;
+    if(options.expand)this.counts={models:0,reviews:0,tried:0,checked:0,refuted:0,cut:0,offered:0,used:0,verified:0,credit:0};
     this.learned={};
     this.boundary();
   }
   boundary(){
     this.checked=false;this.g=undefined;this.programs=[];this.focus=undefined;
     this.verifications=0;this.errors=0;
+    this.history=[];this.revisions=0;this.review=undefined;
   }
-  propose(scene,menu,left){
+  reopen(cause){
+    if(!this.options.expand||this.revisions>=3||this.history.length>128)return;
+    const review=reopenField(this.g,this.programs,this.menu,this.history,this.options);
+    if(!review)return;
+    this.revisions++;
+    const {stats}=review;
+    this.counts.reviews++;this.counts.tried+=stats.tried;this.counts.checked+=stats.tested;
+    this.counts.refuted+=stats.refuted;this.counts.cut+=Number(stats.cut);
+    this.review={cause,depth:this.revisions,...review.stats};
+    if(!review.programs.length)return;
+    return review.programs;
+  }
+  propose(scene,menu,left,budget=30000){
     if(!this.checked){
       this.checked=true;
       if(!axes.some(d=>menu.includes(d)))return;
-      const g=this.g=interpret(scene);
-      if(g)this.programs=candidates(g,menu,this.learned,this.options);
+      const g=this.g=interpret(scene,this.options);
+      if(g){
+        if(this.counts)this.counts.models++;
+        this.menu=menu.slice();
+        this.programs=candidates(g,menu,this.learned,this.options);
+        if(this.options.expand&&g.start.objects.length>g.goals.filter(c=>c.length).length)
+          this.programs=this.programs.map(p=>({...p,law:{...p.law,retain:false,
+            retention:{unit:'actor',span:-1}},patch:['retention'],observed:0}));
+      }
     }
     const g=this.g;
     if(!g||!this.programs.length)return;
-    let budget=30000;
-    for(const p of this.programs){
+    const pending=this.options.expand&&this.programs.some(p=>p.patch);
+    const decision=pending?compareFields(g,this.programs,menu,left,Math.min(12000,budget)):undefined;
+    if(pending&&!decision?.chosen)return;
+    for(const p of decision?[decision.chosen]:this.programs){
       if(p.exhausted)continue;
-      let expanded=0;
+      let expanded=decision?.expanded??0;
       if(!p.path?.length||p.path.length>left||!menu.includes(p.path[0].command)){
         if(budget<=0)break;
         const result=fieldRoute(g,p,menu,left,budget);
         expanded=result.expanded;budget-=expanded;
         p.path=result.path;
-        if(!p.path?.length){p.exhausted=true;continue}
+        if(!p.path?.length){p.exhausted=true;p.cut=!!result.cut;continue}
       }
       const protection=this.options.intervals&&guardField(g,p,menu);
       if(protection)p.path=protection.path;
       const {command:d,edge:{state:future}}=p.path[0];
       this.focus=p;
       const reached=future.objects.filter(o=>placed(g,o)).length;
+      if(this.counts&&p.patch)this.counts.offered++;
       const proof={law:'field',phase:'projection',shape:[g.w,g.h],scale:g.scale,
         conditions:g.goals.filter(t=>t.length).length,sites:g.pockets.length,
         tests:dispute(g,this.programs,p,d,future),...protection&&{protection:protection.proof},
+        ...p.patch&&{revision:{...this.review,axes:p.patch,verified:p.observed,comparison:decision?.proof}},
         hypothesis:p.law,hypotheses:this.programs.length,learned:{...this.learned},
         observed:p.state.objects.map(identity),projection:future.objects.map(identity),
         clocks:future.hazards.map(location),attached:future.held,forcing:future.force,
         expanded,remaining:p.path.length,reached,verified:this.verifications,revised:this.errors};
       return {command:{d},proof,future,terminal:p.path.length===1,
         utility:2+Math.log2(1+g.start.objects.length+g.start.hazards.length+reached+this.verifications)};
+    }
+    if(this.options.expand&&budget>0&&!this.review&&this.programs.every(p=>p.exhausted&&!p.cut)){
+      const reopened=this.reopen('no-route');
+      if(reopened){
+        this.programs=reopened;
+        return this.propose(scene,menu,left,budget);
+      }
     }
   }
   effect(n,test){
@@ -178,7 +265,9 @@ export class FieldStudy{
     const g=this.g,programs=this.programs;
     if(!g||!programs.length)return;
     const changed=n&&digitize(n.rows,g);
-    const survivors=[];
+    let survivors=[];
+    if(this.options.expand&&this.history.length<=128)
+      this.history.push({input:command.d,values:changed?.values,credit:!!credit});
     for(const p of programs){
       const future=projectMotion(g,p.state,command.d,p.law);
       if(!future||complete(g,future)!==credit)continue;
@@ -191,21 +280,27 @@ export class FieldStudy{
     // Log only discriminations: no evidence if both mechanisms survive,
     // or if the opposite hypothesis had already been refuted earlier.
     const learned=[];
-    if(survivors.length&&!this.options.noRecall){
+    const repaired=!survivors.length&&!credit&&changed&&this.reopen('refuted');
+    if(repaired)survivors=repaired;
+    if(!repaired&&survivors.length&&!this.options.noRecall){
       for(const k of keys){
         const value=survivors[0].law[k];
-        if(survivors.every(t=>t.law[k]===value)&&programs.some(t=>t.law[k]!==value)){
+        if(typeof value==='boolean'&&survivors.every(t=>t.law[k]===value)&&programs.some(t=>t.law[k]!==value)){
           this.learned[k]=(this.learned[k]??0)+(value?1:-1);learned.push(k);
         }
       }
     }
     this.programs=survivors;
     const ok=!!test&&survivors.includes(this.focus)&&credit===test.terminal;
+    if(test?.proof?.revision&&this.counts){
+      this.counts.used++;this.counts.verified+=Number(ok);this.counts.credit+=Number(!!credit&&ok);
+    }
     if(ok)this.verifications++;else if(test)this.errors++;
     if(!survivors.includes(this.focus))this.focus=undefined;
     const check=test?.proof.tests;
     const confirmed=check?.C27&&ok?{remaining:check.C27.preserved,prior:check.C27.kept.length}:undefined;
-    return {ok,removed:programs.length-survivors.length,supported:survivors.length,learned,
+    return {ok,removed:programs.length-(repaired?0:survivors.length),supported:survivors.length,learned,
+      ...repaired&&{revision:this.review},
       ...check?.C13&&ok&&{distinguished:check.C13.toggled},...confirmed&&{preservation:confirmed}};
   }
 }

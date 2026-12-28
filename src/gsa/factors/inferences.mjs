@@ -67,7 +67,7 @@ export class Inferences{
     if(options.material)this.probes.push(new MaterialStudy(options.flowStudy));
     if(options.inscription)this.probes.push(new Writing({...options.writing,strokeTests:options.strokeTests,financeTests:options.financeTests}));
     if(options.reveal)this.probes.push(new MaskedChoice(options.sight));
-    if(options.field)this.probes.push(new FieldStudy(options.cellField));
+    if(options.field)this.probes.push(this.fieldStudy=new FieldStudy(options.cellField));
     if(options.indication){
       if(!options.noContributions)this.probes.push(new Contributions(options));
       if(!options.noCalibration)this.probes.push(new Calibration());
