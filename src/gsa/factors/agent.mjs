@@ -273,6 +273,7 @@ export function configuration(policy){
     sparseInputs:checkpoint.sparseInputs&&!cut.includes('coverageinputs'),
     scopeRevision:checkpoint.scopeRevision&&!cut.includes('broadscope'),
     rivalGoals:checkpoint.rivalGoals&&!cut.includes('singlegoal'),
+    functionInquiry:checkpoint.functionInquiry&&!cut.includes('functionquestion'),
     noKeyRestart:cut.includes('inputrestart'),
     meaningSource:cut.includes('localmeaning')?'checkedLocal':cut.includes('priormeaning')?'checkedPrior':'contrast',
     localDirections:cut.includes('localdirections'),
@@ -366,7 +367,7 @@ export class Reasoner{
   constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings){
     if(options.meanings&&meanings)this.meanings=new Meanings(meanings,options.meaningSource,{partial:options.sparseInputs});
     if(options.testMeanings&&this.meanings)
-      this.keyStudy=new ControlStudy(this.meanings,{restart:!options.noKeyRestart});
+      this.keyStudy=new ControlStudy(this.meanings,{restart:!options.noKeyRestart,functions:options.functionInquiry});
     if(options.branchChoices&&directions)this.directions=new BranchChoice(directions,options);
     if(options.priorityVotes&&votes)this.selector=new ObjectPreference(votes,options.orderPrior);
     if(options.peerEffects&&peers)this.peers=new PeerEffects(peers);
@@ -764,7 +765,7 @@ export class Reasoner{
     }
     const naming=p.meaning&&n&&o.state==='NOT_FINISHED'&&o.frame_hash!==p.snapshot.hash?
       this.meanings.note(p.meaning.pressed,changedHeadings(p.s.raw??p.s,n.raw??n)):undefined;
-    if(naming&&!p.meaning.key)this.keyStudy?.consider();
+    if(naming&&!p.meaning.key)this.keyStudy?.consider(p.meaning.intent);
     const branchResult=this.directions?.learn(p.s.raw??p.s,p.c.d,n,credit,p.plan.branchChoice);
     if(n&&!this.options.noAperture)e.surface?.measure(n);
     e.companion?.after(p.s.raw??p.s,n?.raw??n,p.c,p.ref,p.plan,o.available_action_refs.map(x=>Number(x.slice(6))),next.left);
