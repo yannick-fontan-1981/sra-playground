@@ -1,6 +1,7 @@
 // Represent a prospective continuation relative to a witnessed action.
 // Old, changed and still available are distinct relations. A repeated
 // address may be a different physical object after the first action.
+import {editWitness} from './changes.mjs';
 import {grain,contains} from './scene.mjs';
 import {perspective,describePoint} from './action-evidence.mjs';
 import {encode} from './induction.mjs';
@@ -11,18 +12,17 @@ export const links=[
   'oldInk','previousChanged','previousGone','introduced','sharedEffect','nearbyEffect'
 ];
 const compatible=(a,b)=>!!a&&!!b&&a.shape===b.shape;
-export function continuation(before,p,after){
+export function continuation(before,p,after,observation){
   if(!p||before.w!==after.w||before.h!==after.h)return;
   const view=perspective(after,{scene:before,p}),former=view.old,current=after.label(p);
   if(!former||!current)return;
   const changed=new Set(),created=new Set();
-  let effect=false;
-  for(const [y,row]of after.rows.entries())for(const [x,c]of row.entries()){
-    if(before.rows[y][x]===c)continue;
-    effect=true;
-    const t=after.label([x,y]);
+  const {indices}=observation??editWitness(before,after);
+  const effect=!!indices.length;
+  for(const p of indices){
+    const t=after.label(p);
     if(t)changed.add(t.i);
-    created.add(c);
+    created.add(after.rows[p[1]][p[0]]);
   }
   const hit=former.color!==current.color;
   return {view,current,changed,created,effect,hit,grain:grain(after)};

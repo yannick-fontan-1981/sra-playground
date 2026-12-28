@@ -4,6 +4,9 @@
 import {move,unit,at,key,contains,locus,displacements,taxicab} from './scene.mjs';
 import {family} from './interaction.mjs';
 import {editWitness} from './changes.mjs';
+import {links,continuation,linkMask} from './action-chains.mjs';
+import {Evidence} from './evidence.mjs';
+import {opKey as commandKey} from './effects.mjs';
 import {encode,predict,checkTree} from './induction.mjs';
 
 export const predicates=[
@@ -21,6 +24,27 @@ export function validatePrecedence(models){
   return models;
 }
 export {editWitness};
+export function validateConditions(models){
+  if(!models||Object.keys(models).sort().join()!=='active,inactive,unseen')throw Error('Invalid preconditions');
+  for(const tree of Object.values(models))checkTree(tree,links);
+  return models;
+}
+// A reference intervention at this exact starting state can be
+// supplied by any previous skill. Contradictory results suspend the
+// conditional comparison until a representation distinguishes them.
+export function responseEstimate(bank,memory,state,point,observed){
+  if(!state||!point||observed?.live&&observed?.still)return;
+  const mask=linkMask(state,point);
+  if(mask==null)return;
+  const label=observed?.live?'active':observed?.still?'inactive':'unseen';
+  const forecast=k=>{
+    const path=[],prior=predict(bank[k],mask,path,links);
+    return memory.estimate(k+'/'+path.join('/'),prior);
+  };
+  const inactive=forecast('inactive'),unseen=forecast('unseen');
+  const expected=label==='inactive'?inactive:label==='active'?forecast('active'):unseen;
+  return {label,expected,inactive,unseen,...observed&&{ref:observed.ref}};
+}
 // A step can reveal or cover a special material. Compare the two
 // footprints before attempting to assign a role to an object.
 export function traces(pairs,old,next){
@@ -104,11 +128,14 @@ export function opinions(models,mask){
 }
 // Keep omissions apart from ordinary successes. Only another attempt
 // from exactly the same public image and menu provides the comparison.
-const commandKey=c=>c.d+(c.p?'@'+key(c.p):'');
 const stamp=observation=>observation.frame_hash+'/'+observation.available_action_refs.join(',');
 const record=()=>({win:0,miss:0,live:0,still:0,enabled:0,denied:0});
 export class Sequence{
-  constructor(priors,options={}){
+  constructor(priors,options={},preconditions){
+    if(options.conditionalTests&&preconditions){
+      this.preconditions=validateConditions(preconditions);
+      this.evidence=new Evidence();
+    }
     this.priors=priors;this.options=options;this.cache=new Map();this.history=new Map();
     this.rewards=new Map();
     this.diagnostics={read:0,used:0,tested:0,positive:0,negative:0,contradicted:0,restored:0};
@@ -125,6 +152,7 @@ export class Sequence{
     const p=this.previous;
     if(!p?.facts.responded)return;
     const seen=this.trials.get(p.base),tried=this.trials.get(p.post);
+    const context=this.preconditions&&p.command.p&&continuation(p.old.raw??p.old,p.command.p,p.next.raw??p.next,p.edits);
     for(const plan of plans){
       const c=plan.command;
       if(!family(c.d))continue;
@@ -158,12 +186,24 @@ export class Sequence{
         if(untested&&eligible&&learned>0&&novelty>.5)gain=learned*novelty;
         if(accepted&&!tried?.has(commandKey(c)))gain+=local;
       }
+      const condition=context&&c.p&&responseEstimate(this.preconditions,this.evidence,context,c.p,possibility);
+      if(condition){
+        // Only reopen a refused experiment supported by both a
+        // conditional prediction and the unconditional comparison.
+        const lower=Math.min(condition.inactive.value,condition.unseen.value);
+        condition.fresh=!tried?.has(commandKey(c));
+        condition.reopen=eligible&&lower>.5&&!plan.route&&plan.relation==='responseTo';
+        if(condition.reopen){
+          condition.bonus=lower-.5;
+          gain+=condition.bonus;
+        }
+      }
       plan.instrument=identity;
       if(accepted&&gain>0&&!plan.route&&c.p){
         plan.route=[c.p];
         plan.instrumental=true;
       }
-      plan.sequence={mask,tree,observed:{...counts},eligible,verified,accepted,gain,checked:judged,
+      plan.sequence={mask,tree,...condition&&{condition},observed:{...counts},eligible,verified,accepted,gain,checked:judged,
         ...judged&&{reference:possibility.ref},origin:p.ref};
       plan.utility+=gain;
     }
@@ -191,7 +231,8 @@ export class Sequence{
   observe(p,next,credit,after,event){
     const q=p.plan.sequence;
     const current=stamp(p.observation);
-    const active=credit||!!(event?event.edits:editWitness(p.s,next))?.indices.length;
+    const complete=credit||current!==stamp(after)||p.observation.state!==after.state;
+    const active=this.preconditions?complete:credit||!!(event?event.edits:editWitness(p.s,next))?.indices.length;
     if(!this.trials.has(current))this.trials.set(current,new Map());
     const map=this.trials.get(current),k=commandKey(p.c),past=map.get(k)??record();
     past[active?'live':'still']++;
@@ -203,6 +244,14 @@ export class Sequence{
       counts[credit?'win':'miss']++;
       this.history.set(q.mask,counts);
       result={active,credit};
+      if(q.condition){
+        const {expected,unseen,label}=q.condition;
+        const changed=complete;
+        const updates=[{forecast:expected,truth:changed}];
+        if(label!=='unseen')updates.push({forecast:unseen,truth:changed});
+        this.evidence.resolveTogether(updates,p.ref);
+        result.condition={label,changed,matched:(expected.value>.5)===changed};
+      }
       const role=p.plan.instrument;
       if(role&&(credit&&q.checked||q.accepted)){
         const recipe=this.rewards.get(role)??record();

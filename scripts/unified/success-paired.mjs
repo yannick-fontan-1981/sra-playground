@@ -72,7 +72,8 @@ export const series={
   U216b:['factoredactionlessons','learnedinputs',['HANO','LP85','MIND','SB26']],
   U216c:['factoredtestedlessons','testedinputs',['HANO','LP85','MIND','SB26']],
   U216f:['factoredtargetclasses','classlessons',['HANO','LP85','MIND','SB26']],
-  U217e:['factoredcontingent','replyplans',['MIND','REGN']]
+  U217e:['factoredcontingent','replyplans',['MIND','REGN']],
+  U218d:['factoredconditionaltests','antecedenttests',['HANO','LP85','MIND','SB26']]
 };
 export function pack(dir,policies,cohort){
   const trials=[];
@@ -111,6 +112,12 @@ export function readings(a){
   const conditions=r.flatMap(t=>t?.accord?.facets?.conditions??[]);
   const views=r.map(t=>t?.inference?.profile).filter(Boolean);
   return {
+    ...p.some(t=>t?.sequence?.condition)&&{availability:{
+      observed:r.filter(t=>t?.sequence?.condition).length,
+      confirmed:r.filter(t=>t?.sequence?.condition?.matched).length,
+      tested:p.filter(t=>t?.sequence?.condition?.label&&t.sequence.condition.label!=='unseen').length,
+      reopened:p.filter(t=>t?.sequence?.condition?.reopen).length,
+      dependent:p.filter(t=>t?.experiment?.stage==='together'&&t.experiment.question?.point).length}},
     ...p.some(t=>t?.inference?.contingent||t?.inference?.experiment?.contingent)&&{
       contingent:p.flatMap(t=>{
         const q=t?.inference;

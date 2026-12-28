@@ -42,7 +42,7 @@ import {edition,withdrawals} from './editions.mjs';
 import {Dependencies} from './dependencies.mjs';
 import {Omission,response} from './omission.mjs';
 import {observers} from './paired-witness.mjs';
-import {validatePrecedence,Sequence} from './precedence.mjs';
+import {validatePrecedence,validateConditions,Sequence} from './precedence.mjs';
 import {checkPurposes} from './purposes.mjs';
 import {checkSites} from './site-roles.mjs';
 import {Prospects} from './prospects.mjs';
@@ -256,6 +256,7 @@ export function configuration(policy){
     responseTests:checkpoint.responseTests&&!cut.includes('testedinputs'),
     targetClasses:checkpoint.targetClasses&&!cut.includes('classlessons'),
     contingent:checkpoint.contingent&&!cut.includes('replyplans'),
+    conditionalTests:checkpoint.conditionalTests&&!cut.includes('antecedenttests'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
@@ -315,11 +316,20 @@ export function configuration(policy){
     noBlend:cut.includes('blend'),noJoint:cut.includes('joint'),noWalk:cut.includes('walk'),noMaterials:cut.includes('materials'),noMarks:cut.includes('marks'),noForms:cut.includes('forms'),noParts:cut.includes('parts'),
     silent:name==='factoredsilent',noPlan:name==='factoredreactive',noRecovery:name==='factoredforward',fresh:name==='factoredraw'};
 }
+// Use the same allowlist for checking and passing anonymous lessons.
+// Preserve the positional constructor used by existing clients.
+const lessonFields=[
+  'conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout',
+  'partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy',
+  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions'
+];
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
   const packet=examples[0]??{};
-  if(Object.keys(packet).some(k=>!['roles','methods','conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout','partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy','credence','orientation','transport','coupling','entry','identity','inferences','change','classes'].includes(k)))throw Error('Unexpected lesson');
-  return new Reasoner(checkPrior(packet.roles??{}),options,packet.methods&&checkTree(packet.methods,vocabulary),packet.conditions,packet.sites,packet.purposes,packet.precedence,packet.delivery,packet.rewrite,packet.recurrence,packet.pair,packet.layout,packet.partners,packet.mobility,packet.effects,packet.relationship,packet.judges,packet.contacts,packet.discrimination,packet.autonomy,packet.credence,packet.orientation,packet.transport,packet.coupling,packet.entry,packet.identity,packet.inferences,packet.change,packet.classes);
+  if(Object.keys(packet).some(k=>k!=='roles'&&k!=='methods'&&!lessonFields.includes(k)))
+    throw Error('Unexpected lesson');
+  return new Reasoner(checkPrior(packet.roles??{}),options,
+    packet.methods&&checkTree(packet.methods,vocabulary),...lessonFields.map(k=>packet[k]));
 }
 
 const action=c=>({action_ref:'ACTION'+c.d,data:c.p?{x:c.p[0],y:c.p[1]}:{}});
@@ -333,7 +343,7 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions){
     if(classes!==undefined){
       validateBank(classes);
       if(options.targetClasses)this.classes=new ClassEvidence(classes);
@@ -360,7 +370,8 @@ export class Reasoner{
     if(options.transactions&&!options.noProjection)this.transactions=new Transactions(options);
     if(rewrite)this.revision=new Revision(rewrite,options);
     if(delivery)this.delivery=new Delivery(delivery,options);
-    if(precedence)this.sequence=new Sequence(validatePrecedence(precedence),options);
+    if(preconditions!==undefined)validateConditions(preconditions);
+    if(precedence)this.sequence=new Sequence(validatePrecedence(precedence),options,preconditions);
     if(options.probe)this.study=new Omission(options);
     if(prior)checkSites(prior);
     if(purposes)checkPurposes(purposes);
