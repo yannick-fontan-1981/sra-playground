@@ -91,3 +91,32 @@ test('one field offers contrasting forecasts on chains, cycles and a group with 
   assert.deepEqual(project([0,1,2,3],{wrap:true}),[0,1,2,3]);
   assert.deepEqual(project([0,1,2,3],{wrap:true,vacancy:'joint'}),[1,2,3,0]);
 });
+
+import {separatingTrial} from '../../src/gsa/factors/opportunity.mjs';
+const pair=[{delay:2,x:0},{delay:4,x:0}];
+const options={identify:w=>w.x,remaining:5};
+function preview({delay,x},action){
+  if(action==='hazard')return null;
+  if(action==='unknown')return;
+  const q=action==='load'?x+1:x;
+  const credit=action==='use'&&x>=delay;
+  return {next:{delay,x:q},credit,reading:credit?null:'quiet'};
+}
+test('two causal hypotheses can hide a difference until an enabling sequence has been completed',()=>{
+  const menu=()=>['use','load','stay','hazard'];
+  const t=separatingTrial(pair,menu,preview,options);
+  assert.deepEqual(t.commands,['load','load','use']);
+  assert(t.unsafe>0);
+  assert.equal(t.expected[2][0][0],true);
+  assert.equal(t.expected[2][1][0],false);
+  assert.equal(separatingTrial(pair,menu,preview,{...options,remaining:2}).status,'no-safe-test-within-budget');
+  assert.equal(separatingTrial(pair,menu,preview,{...options,limit:1}).status,'limit');
+  assert.equal(separatingTrial(pair,()=>['unknown','hazard'],preview,options).status,'unknown');
+  assert.equal(separatingTrial(pair,()=>['stay'],preview,options).status,'no-safe-test-within-budget');
+  assert.throws(()=>separatingTrial(pair,menu,()=>({credit:false,reading:{}}),options));
+});
+test('common success ends the observable experiment, and the first separating action outranks a longer one',()=>{
+  const end=(w,a)=>a==='use'?{credit:true,reading:null}:{next:w,credit:false,reading:a==='read'?w.delay:0};
+  assert.equal(separatingTrial(pair,()=>['use'],end,options).commands,undefined);
+  assert.deepEqual(separatingTrial(pair,()=>['use','load','read'],end,options).commands,['read']);
+});
