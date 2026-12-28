@@ -19,3 +19,14 @@ test('entry does not demonstrate carriage, passage or a lasting support',()=>{
   const z=study.observe(siteTransition(p,a,b),{previous:0,current:0,attribute:3,ref:2});
   assert(z.removed.includes('contact'));assert(z.live.includes('entry'));
 });
+
+import {siteMeasurement} from '../../src/gsa/factors/site-effects.mjs';
+test('a reset can hide an effect but a single transient cannot establish it',()=>{
+  const patch=[[1,1,1],[1,1,1],[1,1,1]];
+  const field={r:1,mask:[0,1,2,3,4,5],cells:new Map([['s',{p:[1,1]}]]),stationary:new Map(),
+    base:0,inks:new Set([1,2]),law:{paint:{k:'s',ink:2}}};
+  const measure=film=>siteMeasurement(field,new Map([['o',[1,0]]]),{origin:'o',end:'s'},
+    new Map([['s',[2,0]]]),undefined,film,false);
+  assert.equal(measure([patch]),undefined);
+  assert.equal(measure([patch,patch]).current,1);
+});

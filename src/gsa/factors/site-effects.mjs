@@ -72,7 +72,8 @@ export function siteMeasurement(field,before,move,next,screen,film,terminal){
     const exposed=!obs.bodies.has(k)&&exposedMarker(s,field,k);
     return {previous,current,attribute:ink,exposed};
   };
-  if(!terminal)return read(screen);
+  const settled=!terminal&&read(screen);
+  if(settled)return settled;
   // Before the episode changes, require at least two consecutive usable
   // frames of the projected population. A passing animation is insufficient.
   let prior;
