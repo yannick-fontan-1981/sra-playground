@@ -104,11 +104,16 @@ export class Inferences{
       if(action)return action;
     }
   }
-  restore(exact=false){
+  restore(exact=false,host){
+    const observations=exact&&host==='reset'?this.probes.flatMap(study=>{
+      const snapshot=study.memoryForReset?.();
+      return snapshot?[{study,snapshot}]:[];
+    }):[];
     const saved=exact&&this.probes.find(study=>study.resume);
     const context=saved?.resume;
     this.boundary();
     if(context)saved.restored(context);
+    for(const {study,snapshot}of observations)if(study!==saved)study.restoreRecords(snapshot);
   }
   offer(s,menu,left,plans){
     if(left<1||this.options.noPlan)return;

@@ -132,7 +132,7 @@ export function configuration(policy){
       noInverse:cut.includes('diagraminverse'),noAnchor:cut.includes('diagramanchor'),
       noObstruction:cut.includes('diagramobstruction')},
     reveal:checkpoint.reveal&&!cut.includes('partialfigures'),
-    sight:{inquiryTests:checkpoint.inquiryTests&&!cut.includes('inquiryproof'),ignoreDepth:cut.includes('depthstudy'),noTree:cut.includes('querytree'),
+    sight:{returnTests:checkpoint.returnTests&&!cut.includes('returnproof'),inquiryTests:checkpoint.inquiryTests&&!cut.includes('inquiryproof'),ignoreDepth:cut.includes('depthstudy'),noTree:cut.includes('querytree'),
       forget:cut.includes('sightmemory'),noRank:cut.includes('exposureplan'),
       noReveal:cut.includes('disambiguation'),positiveOnly:cut.includes('blankevidence')},
     field:checkpoint.field&&!cut.includes('field'),
@@ -197,6 +197,7 @@ export function configuration(policy){
     componentTests:checkpoint.componentTests&&!cut.includes('componentproof'),
     residualTests:checkpoint.residualTests&&!cut.includes('suffixproof'),
     inquiryTests:checkpoint.inquiryTests&&!cut.includes('inquiryproof'),
+    returnTests:checkpoint.returnTests&&!cut.includes('returnproof'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
@@ -574,7 +575,7 @@ export class Reasoner{
       const restored=exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(',');
       if(p.proof?.relation==='access'&&!restored)this.access?.unreliable.add(p.host);
       this.courses?.revoke(restored&&p.reuseWords,restored&&p.restoreSight);
-      this.inferences?.restore(restored);
+      this.inferences?.restore(restored,p.host);
       this.pursuit?.reset();
       this.accord?.restore();
       e.permutations?.restore(p.host,exact);

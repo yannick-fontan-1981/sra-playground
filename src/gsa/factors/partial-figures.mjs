@@ -1,10 +1,11 @@
 // Infer a comparison task from a choice of referents, several
 // distinct exemplars and a separate surface sharing their backing.
-import {by,unit} from './scene.mjs';
+import {by,unit,contains} from './scene.mjs';
 import {hollow} from './readouts.mjs';
 import {decompose} from './glyph-parts.mjs';
 import {stencil,candidates,exposure,survey} from './glyph-sight.mjs';
-import {SurveyLog} from './observation-cost.mjs';
+import {SurveyLog,repairRegister,reopen} from './observation-cost.mjs';
+import {sameEncoding as same} from './collections.mjs';
 
 function proposal(t){
   const glyph=decompose(t.mask.map(([i,j])=>[i,j,t.color]));
@@ -70,9 +71,50 @@ function marked(s,n,{axis,choices}){
 export class MaskedChoice{
  constructor(options={}){this.options=options;this.boundary()}
  boundary(){
+   this.origin=this.returning=this.replacing=undefined;
    if(this.options.inquiryTests)this.survey=new SurveyLog();
    this.keys=new Map();this.visits=new Map();this.stop=false;this.inactive=false;
    this.measures=new Map();this.previous=undefined;this.pending=undefined;
+ }
+ memoryForReset(){
+   if(!this.options.returnTests||!this.origin||!this.survey||this.stop)return;
+   const keys=reopen(this.survey,this.keys);
+   if(keys)return {keys,log:this.survey,origin:this.origin,stride:new Map(this.measures)};
+ }
+ restoreRecords(snapshot){
+   this.returning=snapshot;
+ }
+ reconcile(s,n,c){
+   const old=this.pending;
+   if(!this.options.returnTests||!old||!n||c.d!==6||!c.p||old.task.proof.phase!=='identify')return;
+   const {g,task}=old;
+   const key=g.choices.findIndex(t=>contains(t.bbox,c.p));
+   if(key<0)return;
+   const restored=task.terminal&&same(n.rows,this.origin);
+   if(restored){
+     const contract=task.proof.contract;
+     if(!contract?.ready)return;
+     const i=contract.keys.indexOf(g.ink);
+     if(i<0)return;
+     const disputed=contract.answers.with(i,key);
+     const review=repairRegister(contract,disputed,{restored:true});
+     if(!review||review.conflict){
+       this.stop=true;
+       return {phase:'reassess',ok:false,review};
+     }
+     const snapshot=this.memoryForReset();
+     if(!snapshot)return;
+     this.boundary();this.restoreRecords(snapshot);
+     return {phase:'restore',ok:false,review};
+   }
+   if(g.choices[key].glyph.shape===task.proof.chosen)return;
+   const [a,...more]=displays(n);
+   if(!a||more.length||a.ink!==g.ink)return;
+   const changed=marked(s,n,a);
+   if(changed.length!==1||changed[0].glyph.shape!==g.choices[key].glyph.shape)return;
+   this.replacing={ink:g.ink,was:g.choices[key].glyph.shape};
+   this.keys.get(g.ink).answered=false;
+   return {phase:'correct',ok:false,key,wanted:task.proof.evidence?.retained};
  }
  propose(s,menu,left){
    this.pending=undefined;
@@ -82,6 +124,21 @@ export class MaskedChoice{
    const proposals=displays(s);
    if(proposals.length!==1){this.inactive=true;return}
    const g=proposals[0],{tabs,ink,choices}=g;
+   if(this.options.returnTests&&this.survey){
+     this.origin??=s.rows;
+     if(this.returning){
+       const {keys,log,origin,stride}=this.returning;
+       if(same(origin,s.rows)){
+         this.keys=keys;this.survey=log;this.measures=stride;
+       }
+       this.returning=undefined;
+     }
+     const names=this.survey.rows.get(ink)?.names;
+     if(this.keys.get(ink)?.recalled&&(!names||choices.length!==names.length||
+         !choices.every(t=>names.includes(t.glyph.shape)))){
+       this.keys.delete(ink);this.survey.rows.delete(ink);
+     }
+   }
    const view=this.survey?.depth.normalize(g)??g;
    let readings=candidates(view,this.options);
    if(!readings.length&&view!==g)readings=candidates(g,this.options);
@@ -100,6 +157,7 @@ export class MaskedChoice{
    const proof={law:'partialFigure',ink,frame:g.window,offers:names,visual:[...current],
      surviving:[...possible],pending:remaining.length,last:this.previous};
    if(this.survey)proof.evidence=this.survey.measure(g,current,possible);
+   if(prior?.recalled)proof.recalled=true;
    let command,terminal=false,mode;
    if(possible.size===1&&!tracked.answered){
      const target=choices[poses[0].id];
@@ -147,7 +205,8 @@ export class MaskedChoice{
    const n=next[0];
    if(phase==='focus')return n.ink===focus;
    if(phase==='identify'){
-     const keys=marked(this.pending.s,s,n);
+     let keys=marked(this.pending.s,s,n);
+     if(this.replacing?.ink===ink)keys=keys.filter(t=>t.glyph.shape!==this.replacing.was);
      return n.ink===ink&&keys.length===1&&keys[0].glyph.shape===t.proof.chosen;
    }
    const [dx,dy]=unit[t.command.d];
@@ -156,6 +215,10 @@ export class MaskedChoice{
  }
  observe(s,n,c,credit,test){
    const old=this.pending;
+   if(!credit){
+     const repair=this.reconcile(s,n,c);
+     if(repair)return repair;
+   }
    if(!old||!test||test!==old.task)return;
    const {g,poses,signature,skip}=old,{phase,focus}=test.proof;
    const changed=credit||n&&s.rows.some((row,y)=>row.some((v,x)=>n.rows[y]?.[x]!==v));
@@ -163,7 +226,7 @@ export class MaskedChoice{
    const a=n&&displays(n),next=a?.length===1?a[0]:undefined;
    const ok=!!changed&&!!next&&this.effect(n,test);
    if(phase==='identify'){
-     if(ok)this.keys.get(g.ink).answered=true;
+     if(ok){this.keys.get(g.ink).answered=true;this.replacing=undefined}
      if(!ok||test.terminal)this.stop=true;
    }
    if(phase==='focus')skip.add('to'+focus);

@@ -140,3 +140,35 @@ export class SurveyLog{
       contested:probe,afterRejection:afterVerdict(set,[probe])};
   }
 }
+
+// If an external action commits another candidate, distinguish an edit
+// that can be repaired in place from a verdict that erased all entries.
+// Exclusions concern tuples, never the last input taken in isolation.
+export function repairRegister(contract,alternative,{restored=false,limit}={}){
+  if(!contract?.ready||!Array.isArray(alternative)||alternative.length!==contract.answers.length)return;
+  const assignments=alternative.filter(a=>a!=null).length;
+  const complete=alternative.every(a=>a!=null);
+  const rejected=complete&&restored?[alternative]:[];
+  const domains=contract.answers.map(a=>[a]);
+  const belief=afterVerdict(domains,rejected,{limit});
+  const neighbors=domains.map(([a],i)=>distinct([a,...alternative[i]!=null?[alternative[i]]:[]]));
+  const independent=afterVerdict(neighbors,rejected,{limit});
+  if(belief.contradiction||belief.incomplete)
+    return {assignments,complete,restored,belief,independent,conflict:true};
+  const revise=contract.answers.flatMap((a,i)=>restored||alternative[i]!==a?[i]:[]);
+  return {assignments,complete,restored,belief,independent,revise,needed:revise.length};
+}
+
+// Revalidate every stored name against the current catalog before
+// restoring a fact. Never transfer a selected tab or a checked box.
+export function reopen(log,keys){
+  if(!log||!keys.size||log.depth.conflict)return;
+  const pending=new Map();
+  for(const [ink,v]of keys){
+    const t=log.rows.get(ink);
+    if(!t?.entry||t.entry.domain.length!==v.possible.size||
+       !t.entry.domain.every(j=>v.possible.has(t.names[j])))return;
+    pending.set(ink,{answered:false,possible:new Set(v.possible),recalled:true});
+  }
+  return pending;
+}
