@@ -10039,3 +10039,23 @@ L'interprétation des rôles précède le geste. Deux lectures concurrentes sont
 | Préparation témoin sans libérer la destination | 0 | 181 | 8 | 0 | 0 |
 
 Sans maintenir la population initiale, la lecture locale reconnaît 286 des 293 dépôts. La projection des emplacements unitaires est compatible avec les 1 192 conséquences observées, dont 16 également compatibles avec l'absence de déplacement. Aucun de ces 16 cas ne confirme un échange. Dans les piles, un onzième déplacement après préparation est visible indépendamment de l'indicateur de livraison U222c. La pièce d'étendue 24 disparaît de son support puis apparaît sur le support libéré. Les 15 essais directs sous contrainte d'ordre restent sans recensement complet des supports. Leurs gestes ne justifient donc aucune mise à jour vers une certitude de refus par ce capteur. Reproduction par `node scripts/unified/test-stock.mjs`. Ces données ont servi à élaborer la lecture et ne constituent pas une épreuve indépendante.
+
+### U226a–c · Tester les commandes, rétablir un état et replanifier
+
+Le premier essai interrogeait les possibilités de reprise dans le retour visuel du geste, qui ne les fournit pas. Cet essai est écarté. La version `5e2a252cb6` demande ces possibilités au moment de décider. Deux lectures contrastées incompatibles avec les commandes présumées peuvent justifier des sondes. Le pilote réserve un coût de résolution, peut annuler une réponse inexpliquée et doit reconstruire le plan, même si un cycle l'a ramené à l'ouverture. Le dictionnaire appris reste dans l'épisode.
+
+[156 parties, 35 045 gestes](evidence/U226b-interchanged.json.gz) sur les 52 variantes U225g, rejouées indépendamment. Classement par nombre de parties terminées.
+
+| Arbitre actif | Terminées | Niveaux | Gestes | Annuler / reprendre | Sondes | Restaurations exactes de l'enquête | Erreurs parmi les attributions confirmées / provisoires | CPU |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Local | 30 | 238 | 13 221 | 86 / 120 | 161 | 128/128 | 120/10 564 et 106/313 | 2 516 s |
+| Accord | 27 | 212 | 11 994 | 97 / 117 | 176 | 138/138 | 0/8 917 et 104/360 | 2 294 s |
+| Accord sans reprise après enquête | 20 | 156 | 9 830 | 107 / 73 | 193 | 103/103 | 0/7 040 et 82/389 | 1 698 s |
+
+Le rétablissement après enquête donne neuf gains et deux pertes de parties par rapport à sa suppression, soit +56 niveaux. Par rapport à l'accord passif U225g, l'enquête avec reprise donne 18 gains et trois pertes de parties, +119 niveaux. L'interaction du transfert avec l'enquête donne 212 − 238 − 93 + 92 = −27 niveaux et 27 − 30 − 12 + 13 = −2 parties. Un seul gain et quatre pertes quand on ajoute le transfert à l'enquête locale. Effet mesuré sur des familles déjà utilisées. La règle d'accord strict empêche parfois une expérience alors que la mémoire est silencieuse. La variante U228a distingue une absence d'observation d'un désaccord. Deux autres permutations réservées à la comparaison suivante, `keysdacb` et `keysbacd`, conservent respectivement une puis deux commandes. Contrôle par `node scripts/unified/success-control.mjs --check U226b`.
+
+[Examen masqué U226c](evidence/U226c-verdict.json). 60/138 jeux, 442/931 niveaux, 15 858 gestes, 3 296 s cumulées, aucune nouvelle réussite ni régression. 347 modules examinés, zéro identifiant littéral de jeu détecté. Empreinte de rejeu différente de U225h.
+
+### U227b · Confronter la population au geste d'une autre compétence
+
+[Comparaison sur trois sources et trois vues](evidence/U227b-paired.json), [reçus](evidence/U227b-paired.json.gz), source `1ed4bc1ac`. 18/18 parties terminées, 108 niveaux, 1 734 gestes, neuf paires identiques. CPU actif 99 s contre 96 s. Pour chaque vue, 58 observations de population centrée sur SB26 et 26 observations de supports alignés sur HANO. Zéro transport retenu par ce mécanisme sur RSWP. Aucun gain de victoire attribuable à ce changement. Dans les expériences construites, une deuxième compétence doit fournir les deux mouvements d'un échange avant de modifier les adresses de travail. Une population visible fournit aussi une seconde lecture possible quand le détecteur de transfert local s'abstient. Recalcul par `node scripts/unified/success-paired.mjs --check U227b`.

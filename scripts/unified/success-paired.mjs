@@ -119,7 +119,13 @@ export function readings(a){
   const pairings=p.flatMap(t=>t?.spatial?.pairs??[]);
   const conditions=r.flatMap(t=>t?.accord?.facets?.conditions??[]);
   const views=r.map(t=>t?.inference?.profile).filter(Boolean);
+  const stock=r.map(t=>t?.delivery?.allocation?.witness).filter(Boolean);
   return {
+    ...stock.length&&{stock:{movements:stock.filter(t=>t.kind==='move').length,
+      exchanges:stock.filter(t=>t.kind==='exchange').length,
+      aligned:stock.filter(t=>t.mode==='aligned').length,centred:stock.filter(t=>t.mode==='centred').length,
+      supported:stock.filter(t=>t.confirms).length,conflicts:stock.filter(t=>t.confirms===false).length,
+      undetermined:stock.filter(t=>t.confirms==null).length}},
     ...r.some(t=>t?.keyStudy)&&{identification:{
       tests:r.filter(t=>t?.keyStudy?.pressed).length,restored:r.filter(t=>t?.keyStudy?.exact).length,
       changes:r.filter(t=>t?.keyStudy?.changed).length,failures:r.filter(t=>t?.keyStudy?.matched===false).length}},

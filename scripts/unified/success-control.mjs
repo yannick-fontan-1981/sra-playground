@@ -17,8 +17,12 @@ export const versions={
   U225g:{base:'meaningswithoutinputmeaning',local:'meaningswithoutlocalmeaning',
     prior:'meaningswithoutpriormeaning',agree:'meanings'},
   U226b:{localTest:'retestmeaningwithoutlocalmeaning',keepState:'retestmeaningwithoutinputrestart',
-    active:'retestmeaning'}
+    active:'retestmeaning'},
+  U228b:{localTest:'sparseinputswithoutlocalmeaning',strict:'sparseinputswithoutcoverageinputs',active:'sparseinputs'},
+  U228d:{localTest:'sparseinputswithoutlocalmeaning',strict:'sparseinputswithoutcoverageinputs',active:'sparseinputs'}
 };
+const rotations=['keysdacb','keysbacd'];
+export const profiles=tag=>tag==='U228d'?rotations:variants;
 const file=tag=>evidence+tag+'-interchanged.json.gz';
 const policy=mode=>'counted-factored'+mode;
 function notes(decisions){
@@ -27,12 +31,12 @@ function notes(decisions){
     const m=q?.meaning,p=q?.meaningTest;
     if(!m&&!p&&!h)return [];
     const frame=q?.referenceFrame;
-    return [{i,...m&&{intent:m.intent,pressed:m.pressed,named:!!m.key,provisional:!!m.provisional,margin:m.margin},
+    return [{i,...m&&{intent:m.intent,pressed:m.pressed,named:!!m.key,provisional:!!m.provisional,...m.filled&&{filled:m.filled,basis:m.basis},margin:m.margin},
       ...p&&{test:p.pressed},...h&&{result:h},...frame&&{frame:{right:frame.right,out:frame.out}},
       ...t.reference?.directions&&{external:t.reference.directions}}];
   });
 }
-export function collect(tag,dir,views=variants){
+export function collect(tag,dir,views=profiles(tag)){
   const data=[];
   for(const view of views)for(const [arm,mode]of Object.entries(versions[tag])){
     const path=join(dir,view,policy(mode));
@@ -65,7 +69,7 @@ function score({arm,row,proof,questions}){
   const out={code:row.code,view:row.view,arm,won:row.won,finished:+row.finished,levels:row.levels,
     steps:row.steps.length,undo:row.steps.filter(t=>t.action==='undo').length,
     reset:row.steps.filter(t=>t.action==='reset').length,cpuUs:row.cpuUs,named:0,wrong:0,tentative:0,tentativeErrors:0,
-    switched:0,tests:0,restores:0,restored:0,testCredit:0};
+    switched:0,filled:0,filledErrors:0,partial:0,tests:0,restores:0,restored:0,testCredit:0};
   for(const t of questions){
     const step=row.steps[t.i];
     if(t.result?.restart||t.result?.undo){
@@ -83,6 +87,11 @@ function score({arm,row,proof,questions}){
     }else if(t.named){
       const wrong=keys[step.action]!==external(t.intent);
       if(t.pressed!==t.intent)out.switched++;
+      if(t.filled){
+        out.filled++;
+        if(t.basis==='partial')out.partial++;
+        if(wrong)out.filledErrors++;
+      }
       if(t.provisional){
         out.tentative++;
         if(wrong)out.tentativeErrors++;
@@ -98,7 +107,7 @@ function total(rows){
   const t=rows[0];
   return Object.fromEntries(Object.keys(t).filter(k=>typeof t[k]==='number').map(k=>[k,sum(rows,r=>r[k])]));
 }
-export function evaluate(tag,data=read(file(tag)),views=variants){
+export function evaluate(tag,data=read(file(tag)),views=profiles(tag)){
   const all=Object.entries(versions[tag]);
   assert.equal(data.length,group.length*views.length*all.length);
   const source=data[0].row.source;
@@ -154,4 +163,8 @@ if(import.meta.main){
   for(const [arm,byView]of Object.entries(report.summary))
     for(const [view,t]of Object.entries(byView))console.log(arm,view,t.finished,t.won,t.steps,t.wrong,t.tests,t.restored);
   if(tag==='U226b')console.log(interaction(evaluate('U225g'),report));
+  if(versions[tag].strict){
+    for(const key of ['localTest','strict'])
+      console.log(key,contrast(report.runs.filter(t=>t.arm===key),report.runs.filter(t=>t.arm==='active')));
+  }
 }
