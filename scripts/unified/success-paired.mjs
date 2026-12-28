@@ -28,7 +28,8 @@ export const series={
   U212d:['factoredobligations','jointdemand',['HANO']],
   U212f:['factoredbackcast','fixedinputs',['GLOB']],
   U212g:['factoredpostconditions','finalrequirements',['GLOB','LP85']],
-  U212h:['factoredpostconditions','finalrequirements',['GLOB','LP85']]
+  U212h:['factoredpostconditions','finalrequirements',['GLOB','LP85']],
+  U212i:['factoredpriorcosts','dualestimate',['LP85']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

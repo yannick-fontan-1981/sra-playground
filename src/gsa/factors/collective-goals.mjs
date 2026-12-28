@@ -1,7 +1,7 @@
 // Joint target constraints for collections of interchangeable tokens.
 // Keep track of individuals only to explain displacements. The required
 // sets remain anonymous, including during counterfactual comparisons.
-import {actionTable,origins} from './inverse-images.mjs';
+import {actionTable,origins,backwardCosts} from './inverse-images.mjs';
 import {indices,distinct,sorted,sameSequence,sameEncoding} from './collections.mjs';
 
 const follows=(q,a)=>q.map(j=>a.p[j]);
@@ -113,4 +113,45 @@ export function cheaper(proof,b,previous,initial){
     return {host:v.host,before:state,question:proof,reconsiderDistribution:v,
       rationale:'retain measured transitions and restore the less costly starting distribution'};
   }
+}
+
+// Relax the joint goal onto individual and paired obligations.
+// A shared move pays once. Taking the maximum (never summing these
+// prices) also works when one physical step can satisfy many goals.
+// Each abstraction must include every legal real transition. Dropping
+// a phase restriction is allowed; dropping a competing operator is not.
+export function obligations(operators,target,order=2,limit=60000){
+  if(!operators.length||!target.length)return;
+  const n=operators[0].p.length,size=target.flat().length;
+  if(!size||n*operators.length>limit||size>n)return;
+  if(operators.some(t=>t.p.length!==n||new Set(t.p).size!==n||
+    t.p.some(x=>!Number.isInteger(x)||x<0||x>=n)))return;
+  const table=actionTable(n,operators,(j,t)=>({end:t.p[j]}));
+  const inverse=Array.from(table.values(),t=>t.incoming.map(g=>g[0]));
+  const singles=target.map(goals=>backwardCosts(goals,u=>inverse.map(p=>p[u])));
+  const pairs=[];
+  const groups=target.length;
+  for(let a=0;a<groups&&order>=2;a++)for(let b=0;b<=a;b++){
+    if(a===b&&target[a].length<2)continue;
+    if((1+pairs.length)*n*n>limit)break;
+    const goals=target[a].flatMap(u=>target[b].filter(v=>v!==u).map(v=>u*n+v));
+    const values=backwardCosts(goals,k=>{
+      const u=Math.floor(k/n),v=k%n;
+      return inverse.map(p=>p[u]*n+p[v]);
+    });
+    pairs.push({a,b,values});
+  }
+  const quote=places=>{
+    if(places.length!==target.length||places.some((p,i)=>p.length!==target[i].length))return;
+    let solo=0,dual=0;
+    for(const [i,list]of places.entries())for(const u of list)
+      solo=Math.max(solo,singles[i].costs.get(u)??Infinity);
+    for(const {a,b,values}of pairs)for(const u of places[a])for(const v of places[b]){
+      if(u!==v)dual=Math.max(dual,values.costs.get(u*n+v)??Infinity);
+    }
+    return {solo,dual,bound:Math.max(solo,dual)};
+  };
+  const tables=singles.concat(pairs.map(t=>t.values));
+  return {quote,variables:size,pairs:pairs.length,
+    states:tables.reduce((n,t)=>n+t.costs.size,0),edges:tables.reduce((n,t)=>n+t.edges,0)};
 }

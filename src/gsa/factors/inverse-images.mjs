@@ -64,3 +64,22 @@ export function cascade(state,input,emit,react,limit){
   }
   return undefined;
 }
+
+// Exhaustive distance to any acceptable state in a unit-cost graph.
+// Keys may be objects or indices. A bounded run must never turn an
+// unreached vertex into a proof of impossibility.
+export function backwardCosts(goals,predecessors,limit=Infinity){
+  const queue=distinct(goals),costs=new Map(queue.map(q=>[q,0]));
+  let examined=0,edges=0;
+  for(const q of queue){
+    if(examined++>=limit)return {costs,complete:false,edges};
+    const price=costs.get(q)+1;
+    for(const p of predecessors(q)){
+      edges++;
+      if(costs.has(p))continue;
+      costs.set(p,price);
+      queue.push(p);
+    }
+  }
+  return {costs,complete:true,edges};
+}

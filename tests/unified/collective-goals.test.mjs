@@ -49,3 +49,17 @@ test('one witnessed channel motivates a test of another and a later counterexamp
   assert.equal(t.relation,'contrast');
   assert.equal(t.priority[0].channel,'press');
 });
+
+import {obligations} from '../../src/gsa/factors/collective-goals.mjs';
+import {backwardCosts} from '../../src/gsa/factors/inverse-images.mjs';
+test('the price of isolating one occupant is invisible to the individual lower bound',()=>{
+  const goal=[[0],[2]],opening=[[0],[1]],q=obligations([a,b],goal);
+  assert.deepEqual(q.quote(opening),{solo:1,dual:3,bound:3});
+  assert.equal(arrange(opening,[a,b],goal,2,undefined,30,1,undefined,q),undefined);
+  assert.equal(arrange(opening,[a,b],goal,3,undefined,30,1,undefined,q).path.length,3);
+  assert.equal(obligations([a],goal).quote(opening).bound,Infinity);
+  const c=op(1,[1,0,3,2]);
+  assert.equal(obligations([c],[[1,3]]).quote([[0,2]]).bound,1);
+  assert.equal(obligations([op(2,[1,1,0])],[[1]]),undefined);
+  assert.equal(backwardCosts([3],x=>x?[x-1]:[],2).complete,false);
+});

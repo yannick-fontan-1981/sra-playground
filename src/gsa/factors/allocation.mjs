@@ -1,7 +1,7 @@
 // Compile competing visual descriptions into the same finite resource
 // problem. Positions are variables. A goal is a relation to satisfy for
 // every resource. Search has no access to the screen, layout or gestures.
-import {demands,recovery} from './collective-goals.mjs';
+import {demands,recovery,obligations} from './collective-goals.mjs';
 import {costGoal,uniform,alternatives,reconsider} from './search.mjs';
 import {Alternatives,information,entailed,jointLaw} from './contexts.mjs';
 
@@ -79,9 +79,10 @@ export function permutePlaces(places,p){
 // A phase is part of the simulated state. Identical placements at two
 // different phases need not have the same successors. A command may only
 // use evidence from the phase in which the projection invokes it.
-export function arrange(initial,operators,target,remaining,avoid,limit=18000,period=1,suffix){
+export function arrange(initial,operators,target,remaining,avoid,limit=18000,period=1,suffix,forecast){
   const goal=identity(target);
   if(identity(initial)===goal||!operators.length)return;
+  if(forecast?.quote(initial)?.bound>remaining)return;
   const moves=operators.map(op=>({command:op,project:s=>{
     if(op.when!=null&&op.when!==s.phase)return;
     const places=permutePlaces(s.places,op.p);
@@ -91,7 +92,8 @@ export function arrange(initial,operators,target,remaining,avoid,limit=18000,per
   const contract=costGoal(holds,{worth:1,risk:1});
   const trial=alternatives({places:initial,phase:0},moves,[contract],{
     identify:s=>s.phase+'@'+identity(s.places),remaining,limit,
-    avoid:t=>avoid?.(t.command),complete:holds,estimate:uniform});
+    avoid:t=>avoid?.(t.command),complete:holds,
+    estimate:forecast?s=>forecast.quote(s.places)?.bound??0:uniform});
   const check=suffix?.length?reconsider(trial,{places:initial,phase:0},moves,contract,suffix,
     {remaining,avoid:t=>avoid?.(t.command),key:op=>opKey(op.command)}):undefined;
   const path=trial.paths[0]?.path;
@@ -302,7 +304,8 @@ export class Permutations{
       const retry=resume&&identity(resume.state)===identity(current)&&
         legal.find(t=>!t.guessed&&opKey(t.command)===opKey(resume.commands[0]));
       const tried=op=>op!==retry&&e.tried.has(opKey(op.command));
-      const answer=arrange(current,legal,target,left,tried,18000,schedule?.period,f.suffix);
+      const costs=this.options.pairCosts?obligations(legal,target):undefined;
+      const answer=arrange(current,legal,target,left,tried,18000,schedule?.period,f.suffix,costs);
       const comparison=this.options.jointTests&&!schedule&&f.probe&&legal.length&&left>=2?
         recovery(current,target,legal,answer,[f.probe,f.opening],left,arrange):undefined;
       const idle=f.controls.filter(t=>!(schedule?.tested??f.table).has(opKey(input(t)))&&!e.tried.has(opKey(input(t)))&&ready(t));
@@ -329,6 +332,10 @@ export class Permutations{
         const action=op.command;
         const contract=this.options.jointTests?demands(current,target,path.map(t=>t.command),legal):undefined;
         if(this.options.jointTests&&!contract)continue;
+        if(costs&&contract){
+          const {quote,...scale}=costs;
+          contract.estimate={...scale,...quote(current)};
+        }
         const evidence=path.reduce((n,t)=>n+1-t.command.risk,0)/path.length;
         const joint=Math.min(1,target.flat().length/2);
         plans.push({command:action,terms:action.p?[locus(s,action.p)]:[],relation:'redistribution',utility:1+joint+evidence,
