@@ -25,7 +25,7 @@ function roles(tests){
   }
   return {actors,other,aliases};
 }
-function partition(scene,tests){
+export function partition(scene,tests){
   const {actors,other,aliases}=roles(tests);
   const locations=Object.fromEntries(scene.objects.map(t=>[key(t.p),t]));
   const travelers=actors.map(k=>locations[k]),marks=other.map(t=>locations[t.site]);
