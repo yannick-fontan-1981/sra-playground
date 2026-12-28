@@ -237,7 +237,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
     }
   }
   if(e.change&&!experiment&&best.relation==='responseTo'){
-    const revision=preferResponse(e.change,s.raw??s,e.previous,sorted);
+    const revision=preferResponse(e.change,s.raw??s,e.previous,sorted,e.responseHistory);
     if(revision)return {...revision,bodies,options:sorted.length};
   }
   return {...best,bodies,options:sorted.length,margin:best.utility-(sorted[1]?.utility??0)};

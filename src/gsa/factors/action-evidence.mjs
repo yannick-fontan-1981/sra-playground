@@ -2,6 +2,7 @@
 // display, a tiled field and a remote control. No absolute colour,
 // axis, coordinate, board size or object identifier survives encoding.
 import {at,grain,taxicab,unit,contains} from './scene.mjs';
+import {Evidence} from './evidence.mjs';
 import {checkTree,encode,predict} from './induction.mjs';
 
 export const predicates=[
@@ -74,31 +75,60 @@ export function expectation(model,mask){
   return readings;
 }
 
+function context(scene,event){
+  const prior=event?.command?.p&&{scene:event.old.raw??event.old,p:event.command.p};
+  return perspective(scene,prior);
+}
+function consequence(tree,view,p){
+  const mask=address(view,p);
+  if(mask===undefined)return;
+  const proof=[];
+  const belief=predict(tree,mask,proof,predicates);
+  return {belief,proof};
+}
+// The same input class may be studied by any skill. Treat the external
+// tree as one provisional observation per path, then pool actual returns
+// through the shared evidence store. An established response or a new
+// opening has the benefit of the doubt until a local trial fails.
+export class ResponseHistory{
+  constructor(tree){this.tree=tree;this.evidence=new Evidence()}
+  forecast(scene,event,p){
+    const fact=consequence(this.tree,context(scene,event),p);
+    if(fact)return this.estimate(fact);
+  }
+  estimate(fact){return this.evidence.estimate(fact.proof.join('/'),fact.belief)}
+  observe(estimate,changed,ref){
+    this.evidence.resolve(estimate,changed,ref);
+    return {changed,expected:estimate.value,matched:(estimate.value>.5)===changed};
+  }
+  challenge(first,event){
+    return first.no>first.yes||!!event?.command?.p&&event.edits?.indices.length===0;
+  }
+}
 // A transfer may replace an undecided probe by another probe. It cannot
 // displace a plan, a controlled comparison or a live forecast. Its entire
 // influence is bounded by that of the initial addressed-object score.
-export function preferResponse(tree,scene,event,ranked){
+export function preferResponse(tree,scene,event,ranked,history){
   const base=ranked[0];
   if(base?.relation!=='responseTo'||!base.command.p)return;
-  const prior=event?.command?.p&&{scene:event.old.raw??event.old,p:event.command.p};
-  const view=perspective(scene,prior);
+  const view=context(scene,event);
   const scores=[];
   for(const plan of ranked){
     if(base.utility-plan.utility>.64)break;
     if(plan.relation!=='responseTo'||!plan.command.p)continue;
-    const mask=address(view,plan.command.p);
-    if(mask===undefined)continue;
-    const proof=[];
-    const belief=predict(tree,mask,proof,predicates);
-    scores.push({plan,belief,proof});
+    const fact=consequence(tree,view,plan.command.p);
+    if(!fact)continue;
+    const estimate=history?.estimate(fact);
+    scores.push({plan,...fact,belief:estimate?.value??fact.belief,estimate});
   }
   const first=scores[0];
   if(scores.length<2||first.plan!==base)return;
-  const value=a=>a.plan.utility+.64*(a.belief-first.belief);
+  const eligible=!history||history.challenge(first.estimate,event);
+  const value=a=>a.plan.utility+(eligible?.64*(a.belief-first.belief):0);
   scores.sort((a,b)=>value(b)-value(a));
   const chosen=scores[0],alternative=scores[1];
   const responseLesson={before:first.plan.command.p,prior:first.belief,score:chosen.belief,
     paths:[first.proof,chosen.proof],cost:base.utility-chosen.plan.utility,compared:scores.length,
-    changed:chosen!==first};
+    changed:chosen!==first,...history&&{eligible,expected:first.estimate,selected:chosen.estimate}};
   return {...chosen.plan,responseLesson,utility:value(chosen),margin:value(chosen)-value(alternative)};
 }

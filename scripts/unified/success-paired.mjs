@@ -69,7 +69,8 @@ export const series={
   U214g:['factoredpushsupports','backwardcontacts',['STCK']],
   U214h:['factoredlastconditions','prefixcredits',['STCK']],
   U215a:['factoredresidualtests','additionalinputs',['RSWP','DNOI','FT09']],
-  U216b:['factoredactionlessons','learnedinputs',['HANO','LP85','MIND','SB26']]
+  U216b:['factoredactionlessons','learnedinputs',['HANO','LP85','MIND','SB26']],
+  U216c:['factoredtestedlessons','testedinputs',['HANO','LP85','MIND','SB26']]
 };
 export function pack(dir,policies,cohort){
   const trials=[];
