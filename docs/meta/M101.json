@@ -1,0 +1,39 @@
+{
+  "source": "8fe2c259ef7c34541bd0ee8c6ba30df9a0e14f97",
+  "manifest": "61313f190308a9c990b8b88b89912efc6a5437e5da2becb888e70d0b2be9e1ce",
+  "versusCommon": {
+    "finished": 0,
+    "won": 1,
+    "gestures": 56
+  },
+  "versusSingleProbe": {
+    "finished": 0,
+    "won": 1,
+    "gestures": 58
+  },
+  "historyEffect": {
+    "finished": 0,
+    "won": 0,
+    "gestures": 7,
+    "measurements": -12,
+    "primaryMisses": -1
+  },
+  "repeat": {
+    "finished": 0,
+    "won": 0,
+    "gestures": 0,
+    "sameAudit": true
+  },
+  "losses": [
+    {
+      "policy": "counted-factoredselfauditwithoutreadhistory",
+      "lostGames": 0,
+      "lostLevels": 0
+    },
+    {
+      "policy": "counted-factoredselfaudit",
+      "lostGames": 0,
+      "lostLevels": 0
+    }
+  ]
+}

@@ -25,7 +25,7 @@ const measure=(list,weight)=>weightedSeparation(list.map(g=>g.reduce((s,j)=>s+we
 // Compute possible gains/losses, then separate hypotheses by those
 // sets. One follow-up action can only test ONE membership of one set.
 // A tie or an unavailable measurement is excluded from *all* versions.
-export function accessTest(versions,weight){
+export function accessTest(versions,weight,inspect){
   if(!versions.length||!Array.isArray(weight)||weight.length!==names.length||
     weight.some(x=>!Number.isFinite(x)||x<=0))return;
   const rows=indices(versions.length).filter(i=>versions[i].length===names.length&&
@@ -44,8 +44,10 @@ export function accessTest(versions,weight){
     const power=measure(fragments,weight);
     const margin=Math.min(...versions[i].map(p=>Math.abs(2*p-1)));
     const value=power*margin;
-    if(!best||value>best.value)best={i,versions:versions[i],diff,groups:fragments,
+    const option={i,versions:versions[i],diff,groups:fragments,
       effects,whole:divided.groups,margin,power,value};
+    inspect?.(option);
+    if(!best||value>best.value)best=option;
   }
   return best;
 }
@@ -108,7 +110,8 @@ export class AccessChanges{
         const evidence=this.reliability.get(key);
         const weights=names.map((_,k)=>evidence?(1+evidence.hits[k])/(2+evidence.n):.5);
         const responses=offers.map((_,i)=>[base[i][feature],time[i][feature],trial[i][feature]]);
-        const test=accessTest(responses,weights);
+        const test=accessTest(responses,weights,this.recordOption&&
+          (t=>this.recordOption(choice,{key,feature,recipient:command[t.i],test:t,weights,gain:t.value})));
         if(!test)continue;
         const gain=test.value,net=gain-loss;
         if(net<=(winner?.proof.net??0))continue;

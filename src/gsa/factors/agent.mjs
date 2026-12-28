@@ -4,6 +4,8 @@ import {reference,inFrame,release} from './reference-frame.mjs';
 import {readings as measurableEffects} from './conditions.mjs';
 import {PossibleEnds} from './possible-ends.mjs';
 import {ContinuationTests,testCounts} from './continuation-tests.mjs';
+import {Readability,readCounts} from './readability.mjs';
+import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
 import {FutureChoice,decisionCounts} from './future-choice.mjs';
 import {Opportunities,identity as useIdentity,opportunityCounts} from './possible-uses.mjs';
@@ -286,6 +288,9 @@ export function configuration(policy){
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
     continuationTests:checkpoint.continuationTests&&!cut.includes('continuationtrials'),
+    readability:!!checkpoint.readability&&!cut.some(k=>['readability','selfaudit','accesscontrast'].includes(k)),
+    forgetCoverage:!!checkpoint.selfAudit&&cut.includes('readhistory'),
+    selfAudit:!!checkpoint.selfAudit&&!cut.includes('selfaudit')&&!cut.includes('accesscontrast'),
     accessChanges:checkpoint.accessChanges&&!cut.includes('accesscontrast'),
     futureChoice:checkpoint.futureChoice&&!cut.includes('projectiontrial'),
     possibleUses:checkpoint.possibleUses&&!cut.includes('futureuses'),
@@ -436,7 +441,12 @@ export class Reasoner{
     }
     if(this.options.accessChanges){
       this.stats.accessChanges??=inquiryCounts();
-      this.world.accessChanges=new AccessChanges(this.stats.accessChanges);
+      this.world.accessChanges=this.options.readability
+        ?new Readability(this.stats.accessChanges,this.stats.selfAudit??=auditCounts(),this.stats.readability??=readCounts())
+        :this.options.selfAudit
+        ?new SelfAudit(this.stats.accessChanges,this.stats.selfAudit??=auditCounts())
+        :new AccessChanges(this.stats.accessChanges);
+      if(this.options.forgetCoverage)this.world.accessChanges.forgetCoverage=true;
     }
     if(this.options.futureChoice){
       this.stats.interaction??=decisionCounts();

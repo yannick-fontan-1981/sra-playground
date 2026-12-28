@@ -66,6 +66,8 @@ export function codeAudit(cwd,sha,modules){
 const measurements=[
   ['participants','participants','learned fields attempts expanded relaxed cut direct prepared joint reused selected switched checked contradicted revised interrupted credit'],
   ['continuations','continuations','states peers edges conflicts repeated offered selected rerouted prepared restored broken cancelled tested different same unknown credit'],
+  ['readability','readability','observed silent changes unknown frequency discounted persistence alternation phase'],
+  ['selfAudit','selfAudit','portfolios branches losses absent attempted expensive revised bypassed noAlternative recovered sameQuestion otherQuestion unavailableEvidence learned reranked redirected restored worsened abstained'],
   ['accessChanges','accessChanges','initiated rerouted immediate interrupted unavailable continued reordered credit unreadable measured unchanged sequence consequences reused'],
   ['activity','conjectures','chosen temporal realized refuted credit unknown'],
   ['future','deferred','proposed established mismatch incomplete atTerm successor creditAtTerm creditEarly broken'],
@@ -98,7 +100,7 @@ function quiet(cwd,args){
 }
 export async function evaluate(cwd,policy,tag,workers=3){
   cwd=resolve(cwd);
-  assert(/^U\d+[a-z]+$/.test(tag)&&supportedPolicy(policy));
+  assert((/^U\d+[a-z]+$/.test(tag)||['counted-factoredselfauditwithoutreadhistory','counted-factoredselfaudit','counted-factoredreadability'].includes(policy)&&/^M\d+$/.test(tag))&&supportedPolicy(policy));
   assert(Number.isInteger(workers)&&workers>=1&&workers<=16);
   const source=git(cwd,'rev-parse','HEAD');
   const frozen=()=>assert.equal(git(cwd,'status','--porcelain','--untracked-files=all'),'');
