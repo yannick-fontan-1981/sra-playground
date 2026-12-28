@@ -51,6 +51,7 @@ export class PrincipleLab {
   #banned=new Set();
   #proposal;
   #revision=0;
+  #alternatives=[];
   #phase='reference';
   #frozen=false;
   constructor(snapshot={version:1,events:[]},{frozen=false}={}){
@@ -63,6 +64,7 @@ export class PrincipleLab {
     }
     this.#frozen=frozen;
   }
+  alternatives(){return structuredClone(this.#alternatives);}
   checkpoint(){return {version:1,events:structuredClone(this.#history)};}
   state(){
     return {phase:this.#phase,revision:this.#revision,rule:structuredClone(this.#proposal??original),
@@ -111,6 +113,7 @@ export class PrincipleLab {
       candidates=search(this.#history,this.#banned);
       const winner=candidates.find(r=>!r.reason);
       if(winner){
+        this.#alternatives=candidates.filter(r=>!r.reason&&r.when.length===winner.when.length);
         this.#revision++;
         this.#phase='shadow';
         this.#proposal={id:original.id,revision:this.#revision,when:winner.when,predict:winner.predict,
