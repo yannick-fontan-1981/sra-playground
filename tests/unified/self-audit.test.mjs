@@ -80,3 +80,18 @@ test('masked diagnostics retain only aggregate counters',()=>{
   assert(!JSON.stringify(result).includes('private'));
   assert.throws(()=>aggregateOnly([r],2));
 });
+
+test('withdrawing the history leaves the precommitted branches and their reliability intact',()=>{
+  assert(supportedPolicy('counted-factoredselfauditwithoutreadhistory'));
+  assert.deepEqual(configuration('factoredselfauditwithoutreadhistory'),
+    {...configuration('factoredselfaudit'),forgetCoverage:true});
+  const a=new SelfAudit();
+  a.forgetCoverage=true;
+  prepare(a,menu.slice(0,2));
+  a.observe('b',{y:false},false,'result');
+  assert.equal(a.audit.recovered,1);
+  assert.equal(a.reliability.get('u/y').n,1);
+  prepare(a,menu.slice(0,2));
+  assert.equal(trial(a,menu.slice(0,2)),undefined);
+  assert(!a.review.learned);
+});

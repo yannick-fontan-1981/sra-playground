@@ -46,7 +46,7 @@ export class SelfAudit extends AccessChanges{
       return {choice,loss,branch,net:branch.gain-loss};
     };
     const primary=inspect(p);
-    const history=this.coverage.get(p.key);
+    const history=this.forgetCoverage?undefined:this.coverage.get(p.key);
     // After a loss, the program compares the observed availability of
     // each instrument. Without prior evidence, keep any viable original.
     let best=primary.choice?primary:undefined;

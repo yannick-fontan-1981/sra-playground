@@ -99,7 +99,7 @@ function quiet(cwd,args){
 }
 export async function evaluate(cwd,policy,tag,workers=3){
   cwd=resolve(cwd);
-  assert((/^U\d+[a-z]+$/.test(tag)||['counted-factoredselfaudit','counted-factoredreadability'].includes(policy)&&/^M\d+$/.test(tag))&&supportedPolicy(policy));
+  assert((/^U\d+[a-z]+$/.test(tag)||['counted-factoredselfauditwithoutreadhistory','counted-factoredselfaudit','counted-factoredreadability'].includes(policy)&&/^M\d+$/.test(tag))&&supportedPolicy(policy));
   assert(Number.isInteger(workers)&&workers>=1&&workers<=16);
   const source=git(cwd,'rev-parse','HEAD');
   const frozen=()=>assert.equal(git(cwd,'status','--porcelain','--untracked-files=all'),'');

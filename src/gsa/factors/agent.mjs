@@ -287,6 +287,7 @@ export function configuration(policy){
     possibleEnds:checkpoint.possibleEnds&&!cut.includes('goalgrammar'),
     continuationTests:checkpoint.continuationTests&&!cut.includes('continuationtrials'),
     readability:!!checkpoint.readability&&!cut.some(k=>['readability','selfaudit','accesscontrast'].includes(k)),
+    forgetCoverage:!!checkpoint.selfAudit&&cut.includes('readhistory'),
     selfAudit:!!checkpoint.selfAudit&&!cut.includes('selfaudit')&&!cut.includes('accesscontrast'),
     accessChanges:checkpoint.accessChanges&&!cut.includes('accesscontrast'),
     futureChoice:checkpoint.futureChoice&&!cut.includes('projectiontrial'),
@@ -443,6 +444,7 @@ export class Reasoner{
         :this.options.selfAudit
         ?new SelfAudit(this.stats.accessChanges,this.stats.selfAudit??=auditCounts())
         :new AccessChanges(this.stats.accessChanges);
+      if(this.options.forgetCoverage)this.world.accessChanges.forgetCoverage=true;
     }
     if(this.options.futureChoice){
       this.stats.interaction??=decisionCounts();
