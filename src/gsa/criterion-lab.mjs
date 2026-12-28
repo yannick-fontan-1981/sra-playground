@@ -65,6 +65,14 @@ export class CriterionLab {
   substitute(criteria){
     return structuredClone(select(this.#pool,criteria,this.#discovery));
   }
+  survivors(){
+    if(!this.#adopted)return [];
+    // Include prospective and later probes even when the deployed winner
+    // is unaffected. No retrospective changes to the original selection.
+    return select(this.#pool,this.#adopted.criteria,this.#events).rankings
+      .filter(r=>!r.rejected.length&&this.#events.every(e=>contrast(e)!=='gain'||applies(r,e.facts)))
+      .map(r=>structuredClone(r.when));
+  }
   state(){
     const active=this.#adopted;
     return structuredClone({phase:this.#withdrawn?'withdrawn':active?'adopted':this.#pending?'trial':'investigate',
@@ -76,12 +84,13 @@ export class CriterionLab {
   choose(available){
     if(this.#withdrawn||this.#events.length>=127)return;
     const choices=[];
+    const rivals=this.#adopted?this.survivors().map(when=>({when})):this.#pool.candidates;
     for(const {source,facts} of available){
       if(!ref(source)||!factsOK(facts)||this.#known(source)||!applies(this.#pool.incumbent,facts))continue;
       const similar=this.#discovery.filter(e=>key(e.facts)===key(facts));
       if(this.#adopted&&this.#events.some(e=>key(e.facts)===key(facts)))continue;
-      const votes=this.#pool.candidates.filter(c=>applies(c,facts)).length;
-      const disagreement=Math.min(votes,this.#pool.candidates.length-votes);
+      const votes=rivals.filter(c=>applies(c,facts)).length;
+      const disagreement=Math.min(votes,rivals.length-votes);
       const priority=similar.some(e=>this.#required.includes(contrast(e)))?2:similar.length?0:1;
       choices.push({source,priority,disagreement});
     }
@@ -112,6 +121,7 @@ export class CriterionLab {
     if(!applies(this.#pool.incumbent,facts))throw Error('outside disputed domain');
     const e={source,facts:{...facts},direct:direct.map(compact),probe:probe.map(compact)};
     const result=contrast(e);
+    const previous=this.survivors();
     const target=this.#adopted??this.#pending;
     const used=target&&applies(target.rule,facts);
     const adverse=target&&(used?['loss','waste'].includes(result):result==='gain');
@@ -153,6 +163,7 @@ export class CriterionLab {
         change='propose';
       }
     }
+    if(!change&&this.#adopted&&this.survivors().length<previous.length)change='prune';
     return {stored:true,result,change,state:this.state()};
   }
   decide(source,facts){
