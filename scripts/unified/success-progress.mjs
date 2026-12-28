@@ -14,6 +14,7 @@ import {inspectComponents} from './success-components.mjs';
 import {suffixes} from './success-suffixes.mjs';
 import {observations} from './success-surveys.mjs';
 import {repairs} from './success-repairs.mjs';
+import {links as transmissionChecks} from './success-conduits.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -213,6 +214,18 @@ export function revisions(){
     for(const dimension of ['model','principle'])record('GRIL',3,dimension,['partial-figures','observation-cost','diagnosis','inferences'],
       'Le bilan de chaque observation distingue les exclusions immédiates, les exclusions encore indispensables, les cycles et les engagements effacés. L’essai de retour isole le coût du déplacement et celui des observations répétées. La connaissance est conservée après remise à zéro exacte si le support et le catalogue concordent. Le gain de réutilisation est mesuré sur les seules réponses visuelles.',
       {source:'U211v-surveys',summary,recovered,measurement});
+  }
+  {
+    const {prices,receivers,selective,tests,omissions,proof}=transmissionChecks();
+    assert(tests.length>1&&selective>0&&receivers>selective&&tests.every(t=>t.lost.length));
+    record('HOLE',3,'principle',['topology','interventions','temporary-links'],
+      'La portée et les bénéficiaires sont projetés séparément. Chaque relais discriminant a été modifié seul avant la même action. La mesure relie la perte de chaque groupe prévu à la modification de son intermédiaire.',
+      {source:'U211x-effects',tests,receivers,selective,proof});
+    assert(prices.some(([direct,prior,candidate])=>candidate<prior&&prior<direct));
+    assert(omissions.length>1&&omissions.every(t=>t.repairs.length&&t.missing.length));
+    for(const dimension of ['model','principle'])record('HOLE',5,dimension,['topology','interventions','temporary-links'],
+      'Le moteur représente plusieurs préparations temporaires avec leur retour obligatoire. Leur coût complet est comparé à la voie directe. Les suppressions unitaires et les suites intégrales ont été rejouées. Une hypothèse encore indécise ne supplante pas la décision éprouvée.',
+      {source:'U211x-effects',prices,omissions,proof});
   }
   return updates;
 }
