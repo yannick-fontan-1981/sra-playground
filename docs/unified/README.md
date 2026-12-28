@@ -10801,3 +10801,9 @@ Reproduire avec `node scripts/unified/widening-law-tree.mjs --check`, `node scri
 6. **Que transmettre ?** Garder la relation fonctionnelle, ses hypothèses rivales, les circonstances qui les départagent et les limites. Les noms A, B, C, les couleurs, les gestes 13 ou 23 et les trajets du diagnostic n’ont aucune place dans la règle commune. [Application aux signatures des 207 couples et aux 28 cohérences](#elargissement-suites).
 
 **Ce qui manque encore à la preuve de résolution.** Relier spontanément perception, attribution du contrôle, génération des fins, révision des accès, conservation des effets, compatibilité des commandes communes et retour de victoire dans un même pilote depuis la première image. Mesurer séparément la capacité à inventer, à reconnaître, à tester, à choisir et à gagner. Aucun des premiers indicateurs ne peut tenir lieu du dernier.
+
+#### U254c · Comparaisons en cours de partie, verdict masqué
+
+Sur [les 138 rejeux](evidence/U254c-verdict.json) de la source `a92f959f`, **60 jeux et 442 niveaux**, 15 849 gestes. Aucune perte, aucune nouvelle réussite. Parmi 290 offres, la politique choisit 22 enquêtes, retrouve 17 préparations sur 17, annule deux enquêtes et obtient 16 différences et quatre accords sur 20 mesures. **Aucun crédit supplémentaire.** On garde cette variante comme témoin de la distinction entre information et capacité à construire une nouvelle action. La prochaine comparaison porte sur les calculs de transition et de recherche qui composent les actions.
+
+La branche parallèle de métacognition signale également [M99](https://github.com/yannick-fontan-1981/sra-playground/blob/42b4ebd54e059708a63a7560883b5c22f9fbafe1/docs/meta/unified-audit.md) avec 60 jeux, 443 niveaux et 15 901 gestes. Le point supplémentaire reste à attribuer. Il ne s’ajoute à aucune autre mesure sans rejeu de la combinaison.
