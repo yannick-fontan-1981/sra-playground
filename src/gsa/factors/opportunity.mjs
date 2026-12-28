@@ -63,3 +63,57 @@ export function opportunity(options,worlds,preview){
   }
   return best;
 }
+
+// A contingent plan is an AND over observable replies and an OR over
+// available interventions. Different latent states with the same reply
+// must share the next command. Prediction returns null for a ruled-out
+// transition and undefined for missing information. Unknown branches
+// never prove failure, and a search limit never certifies feasibility.
+function observable(t){
+  return t===null||['boolean','string'].includes(typeof t)||Number.isFinite(t)||
+    (Array.isArray(t)&&Array.from(t).every(observable));
+}
+export function contingentPlan(worlds,choices,predict,{remaining,cost=()=>1,limit=8192,exhaustive=true}={}){
+  if(!Array.isArray(worlds)||!worlds.length||!Number.isSafeInteger(remaining)||remaining<0||
+     !Number.isSafeInteger(limit)||limit<0)throw Error('Expected finite alternatives and budgets');
+  let expanded=0,tested=0,blocked=0,unknown=0,cut=false;
+  function visit(states,left,depth){
+    if(cut||left<1)return;
+    if(depth>128){cut=true;return}
+    for(const action of choices(states,left)){
+      if(expanded>=limit){cut=true;return}
+      expanded++;
+      const price=cost(action);
+      if(!Number.isSafeInteger(price)||price<=0)throw Error('A probe must have a positive cost');
+      if(price>left)continue;
+      const predicted=[];
+      for(const world of states){
+        if(tested>=limit){cut=true;return}
+        tested++;
+        const step=predict(world,action);
+        if(step===null){blocked++;break}
+        if(step===undefined){unknown++;break}
+        if(typeof step.credit!=='boolean'||!observable(step.reading)||!step.credit&&step.next===undefined)
+          throw Error('Expected a public outcome and a complete successor');
+        predicted.push(step);
+      }
+      if(predicted.length!==states.length)continue;
+      const divided=partitionBy(predicted,t=>JSON.stringify([t.credit,t.reading]),{members:true});
+      const branches=[];
+      let worst=0;
+      for(const group of divided.buckets.values()){
+        const {credit,reading}=group[0];
+        const next=credit?undefined:visit(group.map(t=>t.next),left-price,depth+1);
+        if(cut)return;
+        if(!credit&&!next)break;
+        worst=Math.max(worst,next?.worst??0);
+        branches.push({credit,reading,support:group.length,...next&&{next}});
+      }
+      if(branches.length===divided.groups)
+        return {action,price,worst:price+worst,support:states.length,branches};
+    }
+  }
+  const plan=visit(worlds,remaining,0);
+  const status=plan?'certified':cut?'limit':unknown||!exhaustive?'unknown':'infeasible';
+  return {status,plan,expanded,tested,blocked,unknown};
+}
