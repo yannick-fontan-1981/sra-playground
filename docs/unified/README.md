@@ -10864,3 +10864,9 @@ Les 207 images de retour comprennent cinq changements de scène suivant la renco
 **Épreuve contradictoire.** Les 417 variantes lancées depuis les 202 préfixes sont revenues exactement à leur point de départ par 411 annulations et six réinitialisations. Parmi les 2 311 prévisions issues du contrôle de la trajectoire et de ses embranchements, 2 261 sont soutenues, 31 contredites et 19 ouvertes. 169 décisions sont entièrement soutenues, 33 partiellement. Une validation du test accepte aussi un verdict de réfutation.
 
 **Reprise.** `node scripts/unified/teaching-register.mjs --check` contrôle les chaînes, les pixels, les contrats et les décisions. Ajouter le chemin local du répertoire des oracles pour vérifier à nouveau les extraits. Le banc d’élargissement accepte maintenant les admissions supplémentaires sans modifier l’archive historique. Vingt couples de gestes sont éligibles pour le croisement des interventions.
+
+#### U258z et U259c · Mobilisation et interventions croisées
+
+Le [verdict masqué des champs de mouvement](evidence/U258z-verdict.json) reste à **61/138, 447/931, 15 989 gestes**. Quinze champs sont reconnus, aucune des recherches supplémentaires n’est appelée. La validation sur des exemples nouveaux ne mesure donc encore aucun apport natif pour ces huit couples. La prochaine comparaison mettra les trajectoires longues à l’épreuve de variantes avant la première contradiction.
+
+Les [interventions croisées du professeur récupéré](evidence/U259c/M0R0.json.gz) comparent vingt couples consécutifs avec cinq déroulements chacun. Coût total de 760 gestes, dont 178 annulations, avec une reconstruction de préfixe. Pour le dernier couple, une seule des cinq séquences testées obtient le crédit, celle du parcours initial. La nécessité des deux gestes est relative aux interventions retenues et à ce point de départ. Ces expériences a posteriori restent isolées de la décision autonome.
