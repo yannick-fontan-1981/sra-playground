@@ -12,6 +12,13 @@ import {externalScale} from './quantity.mjs';
 import {move,contains} from './scene.mjs';
 import {examples,Exemplar} from './exemplars.mjs';
 
+import {Reentry,Contrasts} from './reentry.mjs';
+export const memoryField=(items,emphasis=[])=>items.map(t=>[t.identity,t.bbox,emphasis.includes(t)]);
+export function memoryQuestion(past){
+  if(!past)return [];
+  return past.items.map(t=>[t.orbit,t===past.chosen]);
+}
+
 const same=(x,y)=>String(x)===String(y);
 const views=['identity','form','orbit'];
 const relations=['all','spared','selected'];
@@ -57,12 +64,17 @@ export class Symbols{
     this.options=options;
     this.bindings=new Map();this.failed=new Map();
     this.beliefs=new Map();
+    if(options.reentryTests)this.contrasts=new Contrasts();
     if(options.lexicon&&options.glyphStudy?.commandShifts&&!options.noPrefixMemory&&!options.noLetterTransfer)
       this.dispatch=new ResponsiveLetters();
     this.boundary();
   }
   boundary(){
     this.dispatch?.boundary();
+    if(this.contrasts){
+      this.journal=new Reentry();
+      if(this.options.noFormTransfer)this.contrasts=new Contrasts();
+    }
     this.active=undefined;this.past=[];this.rejected=new Set();this.rewind=undefined;this.streak=0;this.last=undefined;
     if(this.options.lexicon&&(!this.responses||this.options.noLetterTransfer))this.responses=new GlyphResponses(this.options.glyphStudy);
     if(this.options.noLetterTransfer){this.bindings.clear();this.failed.clear();this.interference=undefined}
@@ -109,7 +121,11 @@ export class Symbols{
     if(!items.length||at===scale.order.length)return;
     const {votes,comparisons}=recall(past,items,this.beliefs,this.options.strictRecall);
     const discriminate=this.options.relative!==false&&!this.options.noDiscriminants;
-    const label=t=>[at,t.identity,t.bbox].join('/');
+    const investigate=discriminate?this.contrasts:undefined;
+    const distinction=investigate?.compare(items,comparisons);
+    const field=investigate&&memoryField(items,emphasis);
+    const prerequisite=investigate&&memoryQuestion(past);
+    const label=t=>investigate?JSON.stringify([at,field,prerequisite,t.bbox]):[at,t.identity,t.bbox].join('/');
     const usable=t=>!this.rejected.has(label(t));
     const open=items.filter(usable);
     const ordered=[...votes].filter(([t])=>usable(t)).sort((a,b)=>b[1]-a[1]);
@@ -117,7 +133,9 @@ export class Symbols{
     const success=at+1,remaining=scale.order.length-at;
     const meter=discriminate&&!this.options.noCounterLimit?
       externalScale(counter,s,[...scale.area,...items.map(t=>t.bbox)]):undefined;
-    const choice=singled??(ordered.length&&ordered[0][1]!==ordered[1]?.[1]?ordered[0][0]:undefined);
+    const compatible=items[distinction?.winner];
+    const confirmed=compatible&&usable(compatible)?compatible:undefined;
+    const choice=singled??confirmed??(ordered.length&&ordered[0][1]!==ordered[1]?.[1]?ordered[0][0]:undefined);
     // An unresolved tie licenses a paid experiment only with enough
     // evidence of slack for the attempt and its possible reversal.
     const target=choice??(meter&&meter.remaining>=remaining+2?ordered[0]?.[0]:undefined);
@@ -129,7 +147,12 @@ export class Symbols{
     const sources=past?.items.flatMap(t=>t.orbit===target.orbit?[{
       at:t.bbox,selected:t===past.chosen,color:t.ink===target.ink,oriented:t.form===target.form,
       scale:[t.scale,target.scale]}]:[]);
+    const inspect=t=>this.journal.inspect({at,field,prerequisite,command:t.bbox,available:meter?.remaining,remaining});
+    const proposal=investigate&&inspect(target);
     const proof={law:'antecedent',start:at,to:success,places:scale.order.length,
+      ...investigate&&{distinction:{...distinction,confirmed:!!confirmed},
+        reentry:{restored:proposal.restored,tested:proposal.tested,conflicts:proposal.conflicts,
+          reuse:proposal.reuse,repriced:remaining+2}},
       ...discriminate&&{identity:evidence,sources,experiment:!choice,target:items.indexOf(target),
         alternatives:{miss:at,reversal:Math.max(0,at-1),accepted:success},
         ...meter&&{allowance:{remaining:meter.remaining,capacity:meter.capacity,after:meter.remaining-1}}},
@@ -153,6 +176,19 @@ export class Symbols{
         const amount=meter&&!credit&&n?meter.read(n):undefined;
         if(discriminate)task.identity={observed,amount,credit,
           expected:ok,cost:amount!=null?amount===meter.remaining-1:undefined};
+        if(investigate){
+          const corrected=this.contrasts.observe(distinction,items.indexOf(hit),ok?true:
+            observed<at?false:undefined,ref,{exclusive:emphasis.length===1&&hit===emphasis[0]});
+          if(observed!=null){
+            const next=figuresOn(n,scale.area);
+            const current=ok?{items,chosen:hit}:this.past[observed-1];
+            const trace=this.journal.observe(hit===target?proposal:inspect(hit),
+              {ref,at:observed,field:memoryField(next.items,next.emphasis),
+                prerequisite:memoryQuestion(current),available:amount,advanced:ok});
+            task.identity.trace=trace;
+          }
+          task.identity.corrected=corrected;
+        }
         if(!ok){
           if(discriminate&&observed<at){
             this.rejected.add(label(hit));

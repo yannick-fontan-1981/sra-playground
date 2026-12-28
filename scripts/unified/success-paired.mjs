@@ -34,7 +34,8 @@ export const series={
   U212k:['factoredredirection','vacancies',['SB26']],
   U212l:['factoredperformers','performerproof',['RSWP']],
   U212m:['factoredstrokes','orderproof',['SC25']],
-  U212n:['factoredexpenses','availablebalance',['SC25']]
+  U212n:['factoredexpenses','availablebalance',['SC25']],
+  U212p:['factoredreentry','readagain',['MEMO']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

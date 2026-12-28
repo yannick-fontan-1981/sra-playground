@@ -215,6 +215,7 @@ export function configuration(policy){
     performerTests:checkpoint.performerTests&&!cut.includes('performerproof'),
     strokeTests:checkpoint.strokeTests&&!cut.includes('orderproof'),
     financeTests:checkpoint.financeTests&&!cut.includes('availablebalance'),
+    reentryTests:checkpoint.reentryTests&&!cut.includes('readagain'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
