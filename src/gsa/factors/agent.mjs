@@ -217,6 +217,7 @@ export function configuration(policy){
     financeTests:checkpoint.financeTests&&!cut.includes('availablebalance'),
     reentryTests:checkpoint.reentryTests&&!cut.includes('readagain'),
     intervalTests:checkpoint.intervalTests&&!cut.includes('horizonrisk'),
+    supportTests:checkpoint.supportTests&&!cut.includes('supportrecheck'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
@@ -606,7 +607,7 @@ export class Reasoner{
       this.pursuit?.reset();
       this.accord?.restore();
       e.permutations?.restore(p.host,exact,restored?p.reconsiderDistribution:undefined);
-      e.companion?.restore(restored);
+      e.companion?.restore(restored,p.question);
       e.surface=undefined;
       if(e.trend){e.trend=[];e.attention=undefined}
       if(p.experimental)this.study.restored(next);

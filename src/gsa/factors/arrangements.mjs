@@ -11,7 +11,7 @@ import {immobile,accessFrom} from './viability.mjs';
 import {assign} from './permutation.mjs';
 
 export function sign(moves){return moves.join(',')}
-export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassigned=false,release=true}={}){
+export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassigned=false,release=true,resume}={}){
   const {actor,places,target,ids,floors,m,contract}=model;
   const {h,k}=contract,count=places.length;
   const reaching=!!contract.entry;
@@ -119,10 +119,13 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
   if(lb>budget)return {blocked:true,lb,cut:false,expanded:0};
   const contractGoal=costGoal(holds,{worth:1});
   const avoid=op=>attempted?.has(String(op.command));
-  if(reaching&&suffix?.length){
+  const candidate=resume?.commands??(reaching?suffix:undefined);
+  if(candidate?.length){
     const continuation={paths:[]};
-    const checked=reconsider(continuation,initial,operations,contractGoal,suffix,{remaining:budget,avoid});
-    if(checked.selected)return {path:continuation.paths[0].path,expanded:0,cut:false,checked,lb};
+    const checked=reconsider(continuation,initial,operations,contractGoal,candidate,{remaining:budget,avoid});
+    const path=continuation.paths[0]?.path;
+    if(checked.selected&&(!resume||resume.proof(path)))
+      return {path,expanded:0,cut:false,checked,lb,...resume&&{resumed:true}};
   }
   const approaches=contract.search?.approaches??[false,true];
   const prioritiesOf=need&&approaches.length?approaches.map(occupied=>{
