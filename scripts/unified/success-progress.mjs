@@ -17,6 +17,7 @@ import {repairs} from './success-repairs.mjs';
 import {links as transmissionChecks} from './success-conduits.mjs';
 import {dialChecks} from './success-dials.mjs';
 import {groupEvidence} from './success-groups.mjs';
+import {activeInputs} from './success-inputs.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -250,6 +251,18 @@ export function revisions(){
   record('HANO',3,'principle',['subdivision','commitments','allocation','search'],
     'Le programme appris est instancié sur des ressources différentes. Chaque étape est revalidée avec le budget et les contraintes courantes. Les obligations indépendantes ou à choix multiples relèvent de la recherche conjointe.',
     {source:witness.arbitration,priced:witness.priced,external:witness.external,stats:witness.stats});
+  }
+  {
+  const {chain,measurements}=activeInputs('U212f');
+  const words=read(evidence+'U212f-words.json');
+  assert(Object.values(words.groups).every(g=>g.exact.at(-1)===g.n));
+  assert(words.groups.batch.exclusive>0);
+  record('GLOB',3,'model',['marked-graphs','index-actions','induced-effects','prescribed'],
+    'Les états aux frontières du mot sont séparés des segments internes, des effets de voisinage, des impulsions inhibées et des positions stationnaires. La trace réfutée réduit les attributions de rôles possibles.',
+    {source:chain,samples:measurements.map(t=>t.jobs.filter(j=>!j.confirmed).map(j=>[j.prior,j.remaining]))});
+  record('GLOB',3,'principle',['inverse-images','induced-effects','prescribed','courses'],
+    'Les préimages des transitions stabilisées donnent les départs admissibles. Le crédit est testé au terme et la position de départ est révisée après un écart. Une comparaison exhaustive mesure les effets des deux retraits.',
+    {source:chain,experiments:words.proof,batch:words.groups.batch});
   }
   return updates;
 }

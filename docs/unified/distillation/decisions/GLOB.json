@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "code": "GLOB",
+  "path": "7033e3998147c7a3936c9722c6193e09f6f3583c0e528806474790ebdaf11405",
+  "instrument": "launches",
+  "world": "Un ensemble d’emplacements est relié par des passages dirigés. Les signes successifs commandent un programme déjà écrit. Le joueur règle la condition initiale puis déclenche son exécution.",
+  "principle": "Rechercher tous les antécédents du résultat terminal en refermant chaque réaction avant de passer au symbole suivant. Éprouver l’équivalence des moyens d’activation sur plusieurs états.",
+  "limits": "Un point stationnaire ne tranche pas à lui seul entre un port absent, un retour, un blocage et un nouveau segment. Une issue commune sur plusieurs essais ne prouve pas une identité universelle.",
+  "next": "Permuter les étiquettes, ouvrir une chaîne, modifier un champ en cours de route et comparer les préimages au parcours exhaustif. Retenir les mécanismes dont l’omission change une prédiction.",
+  "levels": [
+    {
+      "goal": "Lire la séquence et préparer une origine compatible avec la descente finale.",
+      "program": "source boucle"
+    },
+    {
+      "goal": "Identifier les origines compatibles avec la convergence puis la sortie d’une extrémité.",
+      "program": "convergence passage"
+    },
+    {
+      "goal": "Tester une arrivée prolongée sous une seule commande.",
+      "program": "relai continu"
+    },
+    {
+      "goal": "Réfuter la lecture simple puis recomposer le programme avec les effets de voisinage.",
+      "program": "essai refutation autre cascade"
+    },
+    {
+      "goal": "Comparer stationnarité spatiale et avancement de l’exécution.",
+      "program": "abri attente"
+    },
+    {
+      "goal": "Combiner pas annulés et réactions sans interrompre le programme au premier contact.",
+      "program": "composition verdict"
+    }
+  ],
+  "rules": {
+    "source": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        38,
+        46
+      ],
+      "signal": "Des emplacements reliés, un seul accent et une bande de signes orientés sans mobile initial.",
+      "model": "Le choix de l’origine arme un mot imposé.",
+      "aim": "Faire apparaître un marqueur sans modifier l’ordre des signes.",
+      "rival": "Le clic édite un signe ou fait déjà avancer le mobile.",
+      "test": "Comparer un placement, son déplacement et un lancement sans préparation.",
+      "principle": "Séparer variable de décision, programme et déclencheur.",
+      "transfer": "Initialisation d’un automate avant traitement.",
+      "exception": "Une commande inactive peut simplement attendre un paramètre.",
+      "reading": "La recherche remonte du verdict à l’ensemble des origines possibles.",
+      "focus": [
+        "arm-location",
+        "armed-program"
+      ]
+    },
+    "boucle": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        219,
+        235
+      ],
+      "signal": "Le cadre a changé et la première instruction est mise en évidence.",
+      "model": "La séquence parcourt un cycle latéral avant la sortie.",
+      "aim": "Trancher entre un bord fermé et une arête de retour.",
+      "rival": "Le déplacement s’arrête au dernier site ou le cadre change le programme.",
+      "test": "Comparer les frontières d’instruction, le déclencheur alternatif et le crédit final.",
+      "principle": "Éprouver la fermeture du graphe et l’équivalence de deux interfaces.",
+      "transfer": "Un carrousel et plusieurs boutons de départ.",
+      "exception": "L’équivalence ne vaut que pour les états où elle a été testée.",
+      "reading": "Une révolution complète peut être nécessaire même si le point spatial revient.",
+      "focus": [
+        "program-terminates-on-target",
+        "instruction-endpoints",
+        "internal-arrivals"
+      ]
+    },
+    "convergence": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        247,
+        255
+      ],
+      "signal": "Plusieurs chemins se rejoignent à un sommet peu connecté.",
+      "model": "Des prédécesseurs distincts peuvent partager le même successeur.",
+      "aim": "Choisir un antécédent compatible avec la sortie finale et éviter les pertes.",
+      "rival": "Inverser une direction redonne le point précédent.",
+      "test": "Relever la largeur des ensembles de départ possibles et la stabilité de la séquence.",
+      "principle": "Remonter une relation entière, y compris ses fusions.",
+      "transfer": "Réseau de distribution avec goulot commun.",
+      "exception": "Une ressource interdite peut écarter une origine compatible.",
+      "reading": "Les branches convergent et la sortie n’inverse pas nécessairement l’entrée.",
+      "focus": [
+        "arm-location",
+        "armed-program"
+      ]
+    },
+    "passage": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        247,
+        257
+      ],
+      "signal": "La commande finale quitte le sommet de convergence.",
+      "model": "L’identité de l’entrée peut avoir disparu.",
+      "aim": "Vérifier la sortie choisie à la dernière instruction.",
+      "rival": "La trajectoire revient sur la branche entrante.",
+      "test": "Comparer les arrivées observées et la même exécution par clic.",
+      "principle": "Séparer l’orientation de sortie de la mémoire supposée de l’entrée.",
+      "transfer": "Aiguillage à sortie fixe.",
+      "exception": "Une mémoire de trajectoire cachée invaliderait une règle locale.",
+      "reading": "L’orientation de sortie est un fait à éprouver.",
+      "focus": [
+        "program-terminates-on-target",
+        "instruction-endpoints",
+        "internal-arrivals"
+      ]
+    },
+    "relai": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        275,
+        281
+      ],
+      "signal": "Un nouvel accent se trouve sur un trajet indirect.",
+      "model": "Un seul signe peut déclencher une continuation de mouvement.",
+      "aim": "Préparer une arrivée par ce relais.",
+      "rival": "Une instruction correspond toujours à une seule arête.",
+      "test": "Chercher une origine dont la dernière projection atteint la destination après deux segments.",
+      "principle": "Évaluer les propriétés d’un lieu par leur contribution prévue.",
+      "transfer": "Un convoyeur prolonge un déplacement.",
+      "exception": "Un signal d’arrêt ou un danger change la portée de la commande.",
+      "reading": "La dernière descente est compatible avec une prolongation.",
+      "focus": [
+        "arm-location",
+        "armed-program"
+      ]
+    },
+    "continu": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        123,
+        131
+      ],
+      "signal": "Le programme se termine par une descente vers une surface différenciée.",
+      "model": "Le curseur de lecture ne change qu’après stabilisation.",
+      "aim": "Comparer la longueur de la réaction et le nombre de signes consommés.",
+      "rival": "Le signe suivant explique le segment supplémentaire.",
+      "test": "Mesurer les positions intermédiaires dans le même intervalle éclairé.",
+      "principle": "Délimiter les effets au moyen d’un second signal observable.",
+      "transfer": "Cycles d’une commande automatisée.",
+      "exception": "Des interpolations graphiques ne constituent pas des étapes réelles.",
+      "reading": "Une arrivée peut déclencher plusieurs effets sous une seule instruction.",
+      "focus": [
+        "program-terminates-on-target",
+        "instruction-endpoints",
+        "internal-arrivals"
+      ]
+    },
+    "essai": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        297,
+        304
+      ],
+      "signal": "De nouveaux accents apparaissent près du trajet prévu.",
+      "model": "L’interprétation la plus simple conserve les transitions directes.",
+      "aim": "Tester le trajet qui la départage d’un effet de voisinage.",
+      "rival": "Une réaction hors du site visé dévie la trajectoire.",
+      "test": "Armer le départ prévu et figer les prévisions de chaque segment.",
+      "principle": "Tester une hypothèse sobre contre une influence indirecte.",
+      "transfer": "Passage à proximité d’un système de répulsion.",
+      "exception": "Une cause locale peut être masquée par une autre.",
+      "reading": "Le premier écart localise l’effet à expliquer.",
+      "focus": [
+        "arm-location",
+        "armed-program"
+      ]
+    },
+    "refutation": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        299,
+        305
+      ],
+      "signal": "Quatre signes latéraux forment un trajet apparemment simple.",
+      "model": "En l’absence de réaction, chaque pas a un seul arrêt.",
+      "aim": "Soumettre la prévision directe à un test risqué.",
+      "rival": "Une perturbation agit sans contact direct.",
+      "test": "En cas d’écart, conserver les arrêts, la non-validation et le premier indice divergent.",
+      "principle": "Réfuter le modèle causal sur l’ensemble de la trace même si un seul pas diffère.",
+      "transfer": "Diagnostic d’une erreur d’aiguillage.",
+      "exception": "La restauration matérielle ne rétablit pas la crédibilité de l’ancien modèle.",
+      "reading": "La comparaison des arrivées permet de rechercher le lieu de déviation.",
+      "focus": [
+        "program-terminates-on-target",
+        "instruction-endpoints",
+        "internal-arrivals"
+      ]
+    },
+    "autre": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        303,
+        313
+      ],
+      "signal": "Le lancement précédent a produit des arrêts supplémentaires.",
+      "model": "Une influence voisine peut rendre utile une trajectoire qui dépasse la cible.",
+      "aim": "Recalculer les origines avec les seules hypothèses compatibles.",
+      "rival": "Rejouer le départ échoué après le retour automatique.",
+      "test": "Comparer le nombre de modèles survivants et la nouvelle origine avant de l’armer.",
+      "principle": "Conserver la connaissance acquise après restauration et chercher un autre départ.",
+      "transfer": "Nouvel essai après interruption d’un processus.",
+      "exception": "Un état restauré visuellement peut avoir conservé une mémoire cachée.",
+      "reading": "Le changement de départ exploite une réaction absente du trajet nominal.",
+      "focus": [
+        "arm-location",
+        "armed-program"
+      ]
+    },
+    "cascade": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        309,
+        314
+      ],
+      "signal": "Le but peut être traversé avant le terme.",
+      "model": "Une même destination peut être quittée puis retrouvée lors de réactions successives.",
+      "aim": "Vérifier les segments de la dernière paire de signes.",
+      "rival": "Le premier contact déclenche immédiatement la validation.",
+      "test": "Confronter tous les arrêts au crédit final en conservant les visites à l’intérieur de chaque étape.",
+      "principle": "Inverser la transition composée à la frontière réellement évaluée.",
+      "transfer": "Processus avec rétroaction locale puis stabilisation.",
+      "exception": "Une boucle improductive doit être bornée et signalée.",
+      "reading": "Les deux dernières instructions préparent puis réalisent le retour utile.",
+      "focus": [
+        "program-terminates-on-target",
+        "instruction-endpoints",
+        "internal-arrivals"
+      ]
+    },
+    "abri": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        323,
+        331
+      ],
+      "signal": "Une position terminale se situe à une extrémité.",
+      "model": "Un suffixe stationnaire peut préserver une arrivée précoce.",
+      "aim": "Choisir une origine compatible avec l’ensemble du suffixe.",
+      "rival": "Il faut atteindre le but seulement à la dernière instruction.",
+      "test": "Tester que les préimages conservent une arrivée déjà satisfaite.",
+      "principle": "Exploiter un état absorbant pour les entrées réellement restantes.",
+      "transfer": "Un verrou est stable sous un sous-ensemble des commandes.",
+      "exception": "Un autre symbole peut faire sortir de l’abri.",
+      "reading": "Le pôle est stable pour ce suffixe particulier.",
+      "focus": [
+        "arm-location",
+        "armed-program"
+      ]
+    },
+    "attente": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        325,
+        332
+      ],
+      "signal": "La position peut rester fixe pendant plusieurs signes.",
+      "model": "L’indice actif et le lieu sont deux variables distinctes.",
+      "aim": "Observer la progression et le terme sans confondre immobilité et panne.",
+      "rival": "Le premier maintien arrête le programme.",
+      "test": "Compter les intervalles successifs avec le même point d’arrivée puis le crédit.",
+      "principle": "Vérifier la progression sur plusieurs dimensions d’état.",
+      "transfer": "Un traitement interne s’achève sans déplacement visible.",
+      "exception": "Une image isolée ne montre pas la progression du temps.",
+      "reading": "Les mouvements nuls consomment encore des instructions.",
+      "focus": [
+        "program-terminates-on-target",
+        "instruction-endpoints",
+        "internal-arrivals"
+      ]
+    },
+    "composition": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        349,
+        359
+      ],
+      "signal": "Le nouveau mot combine plusieurs régimes de passage déjà observés.",
+      "model": "Les effets locaux peuvent être réaffectés aux mêmes rôles sous un ordre nouveau.",
+      "aim": "Sélectionner une origine robuste à plusieurs attributions de rôles.",
+      "rival": "Chaque couleur doit avoir une utilité sur le trajet gagnant.",
+      "test": "Confronter les origines admissibles aux divergences des hypothèses restantes.",
+      "principle": "Ne pas imposer une explication unique des effets inutilisés.",
+      "transfer": "Composition de contrôles à portée variable.",
+      "exception": "Une permutation du sens des signes demande une nouvelle calibration.",
+      "reading": "Différentes origines peuvent mobiliser des mécanismes distincts.",
+      "focus": [
+        "arm-location",
+        "armed-program"
+      ]
+    },
+    "verdict": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        351,
+        365
+      ],
+      "signal": "Le programme armé prévoit des pas sans mouvement et des reprises.",
+      "model": "La dernière arrivée dépend de la fermeture des réactions précédentes.",
+      "aim": "Contrôler la trajectoire complète et le crédit avec les deux interfaces.",
+      "rival": "L’orientation du dernier segment définit à elle seule l’origine nécessaire.",
+      "test": "Comparer le film et le verdict sur le départ retenu, une autre origine et sans préparation.",
+      "principle": "Conserver les alternatives compatibles et éprouver leurs conclusions à conditions égales.",
+      "transfer": "Déclencheurs interchangeables d’un automate à rétroactions.",
+      "exception": "Une nouvelle observation peut séparer deux interfaces jusque-là concordantes.",
+      "reading": "Le résultat dépend des annulations et des réactions après les entrées.",
+      "focus": [
+        "program-terminates-on-target",
+        "instruction-endpoints",
+        "internal-arrivals"
+      ]
+    }
+  }
+}

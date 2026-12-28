@@ -21,7 +21,9 @@ import {screens} from './teaching-surveys.mjs';
 import {distribution} from './teaching-transmission.mjs';
 import {alphabets} from './teaching-alphabets.mjs';
 import {piles} from './teaching-piles.mjs';
+import {launches} from './teaching-launches.mjs';
 const instruments={
+  launches,
   piles,
   alphabets,distribution,
   screens,
