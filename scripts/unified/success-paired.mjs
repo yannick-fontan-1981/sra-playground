@@ -26,7 +26,8 @@ export const series={
   U212b:['factorednested','nestproof',['HANO']],
   U212c:['factoredeffort','preparationcost',['HANO']],
   U212d:['factoredobligations','jointdemand',['HANO']],
-  U212f:['factoredbackcast','fixedinputs',['GLOB']]
+  U212f:['factoredbackcast','fixedinputs',['GLOB']],
+  U212g:['factoredpostconditions','finalrequirements',['GLOB','LP85']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

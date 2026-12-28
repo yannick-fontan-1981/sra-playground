@@ -9,6 +9,7 @@ import {Pursuit} from './pursuit.mjs';
 import {checkEntry} from './landings.mjs';
 import {checkCoupling} from './couplings.mjs';
 import {Companions} from './companion.mjs';
+import {cheaper} from './collective-goals.mjs';
 import {Permutations,bindDistribution} from './allocation.mjs';
 import {checkTransport} from './permutation.mjs';
 import {Appraisal} from './appraisal.mjs';
@@ -207,6 +208,7 @@ export function configuration(policy){
     liftTests:checkpoint.liftTests&&!cut.includes('preparationcost'),
     scopeTests:checkpoint.scopeTests&&!cut.includes('jointdemand'),
     prescribedTests:checkpoint.prescribedTests&&!cut.includes('fixedinputs'),
+    jointTests:checkpoint.jointTests&&!cut.includes('finalrequirements'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
@@ -438,6 +440,14 @@ export class Reasoner{
           rationale:'the allowance cannot cover this suffix and an earlier attempt is viable'});
       }
     }
+    if(plan?.movement?.comparison&&!this.options.noRecovery){
+      const seen=e.distributionRetries??=new Set();
+      const retry=cheaper(plan.movement.comparison,b,this.history.at(-1),this.initial);
+      if(retry&&!seen.has(o.frame_hash)&&retry.before.hash!==o.frame_hash){
+        seen.add(o.frame_hash);
+        return returnTo({...retry,ref});
+      }
+    }
     const experiment=this.study?.initiate(this.sequence,b,plan,this.history.at(-1),this.initial,this.history.length);
     if(experiment)return returnTo(experiment);
     let access;
@@ -614,7 +624,7 @@ export class Reasoner{
     }
     if(n&&!this.options.noAperture)e.surface?.measure(n);
     e.companion?.after(p.s.raw??p.s,n?.raw??n,p.c,p.ref,p.plan,o.available_action_refs.map(x=>Number(x.slice(6))),next.left);
-    e.permutations?.observe(p.c,p.s.raw??p.s,n?.raw??n,p.plan);
+    e.permutations?.observe(p.c,p.s.raw??p.s,n?.raw??n,p.plan,p.ref);
     const event=transition(p.s,p.c,n,p.ref);
     e.previous=event;
     const registration=retained(e,p.plan,p.s,n,this.options);

@@ -34,7 +34,7 @@ export class Courses{
     this.options=options;
     this.experience=new Map();
     this.cases=new Map();
-    if(options.prescribedTests)this.prescribed=new Prescribed();
+    if(options.prescribedTests)this.prescribed=new Prescribed(options);
     if(options.glyphs||options.exemplar)this.symbols=new Symbols(options);
     this.boundary();
   }
@@ -130,7 +130,7 @@ export class Courses{
     if(!this.offers.length&&!this.pool?.length)return;
     const readings=[];
     const keep=[];
-    const experiment=this.prescribed?.observe(c,n,credit,this.options.noFilmEvidence?undefined:film);
+    const experiment=this.prescribed?.observe(c,n,credit,this.options.noFilmEvidence?undefined:film,ref);
     if(experiment)readings.push({law:'prescribed',selected:plan.course?.owner===this.prescribed,ref,experiment});
     for(const offer of this.offers){
       const p=offer.course,step=p.steps[0],selected=p===plan.course;

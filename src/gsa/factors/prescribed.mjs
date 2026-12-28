@@ -2,6 +2,7 @@
 // sequence. The same action table supplies the forward forecast and
 // the set of all acceptable starts. Neither the trace nor the source
 // of the word says which on-screen button, if any, executes it.
+import {EquivalentInputs} from './equivalent-inputs.mjs';
 import {diagrams} from './marked-graphs.mjs';
 import {theories,consider,explanation,learnBindings} from './induced-effects.mjs';
 import {distinct,only,encoded,indices} from './collections.mjs';
@@ -68,7 +69,11 @@ function receiver(h,command){
   return command.d===6?h.cells.findIndex(t=>contains(t.bbox,command.p)):-1;
 }
 export class Prescribed{
-  constructor(){this.history=[];this.response=new Map();this.boundary()}
+  constructor(options={}){
+    this.history=[];this.response=new Map();
+    if(options.jointTests)this.access=new EquivalentInputs();
+    this.boundary();
+  }
   boundary(){this.context=undefined;this.examined=false;this.streak=0}
   plan(s,menu,left){
     if(!this.examined){
@@ -95,18 +100,21 @@ export class Prescribed{
     // one after a successful execution. An unchanged marker without
     // any observed execution directs the next test to the other input.
     const price=c=>this.response.get(c.d)??0;
-    const command=active?controls.sort((a,b)=>price(a)-price(b))[0]:{d:6,p:h.cells[start].p};
+    const gate=h.gate=active?this.access?.project('armAndWord',controls.map(c=>c.d)):undefined;
+    const preferred=gate?.priority[0]?.channel;
+    const command=!active?{d:6,p:h.cells[start].p}:preferred!=null?
+      controls.find(t=>t.d===preferred):controls.sort((a,b)=>price(a)-price(b))[0];
     if(!command||active&&!vote||!active&&left<2)return;
     const test=n=>n&&(active?!setting(h,n.rows):setting(h,n.rows)?.p===start);
     const proof={law:'prescribed',role:active?'release':'initialCondition',start,word:h.word,
       layers:h.layers,links:h.links,target:h.target,scope:h.colors.length,
       models:h.models?.length,origins:options.length,channels:controls.map(c=>[c.d,price(c)]),
-      vote,coverage,risk,information,rejected:h.ignored.size};
+      vote,coverage,risk,information,rejected:h.ignored.size,...gate&&{gate}};
     return {command,terminal:active&&vote.success,test,proof,setup:!active,
       predicate:'prepared',rival:'placement edits a command or sets a different origin',
       box:active?h.glyphs[0].f.bbox:h.cells[start].bbox,support:Math.min(h.links,h.cells.length),remaining:active?1:2};
   }
-  observe(c,n,credit,film){
+  observe(c,n,credit,film,ref){
     const h=this.context;
     if(!h)return;
     const selected=receiver(h,c);
@@ -128,8 +136,10 @@ export class Prescribed{
     if(!h.arm||!h.models||!(c.d===5||c.d===6&&h.glyphs.some(t=>contains(t.f.bbox,c.p))))return;
     const trace=itinerary(h,h.arm,film,this.beat);
     const persisted=n&&setting(h,n.rows);
+    const same=!!trace?.ends.length||credit?true:persisted?.p===h.arm.p?false:undefined;
+    const gate=this.access?.watch(h.gate,c.d,same,ref);
     if(!trace&&!credit&&persisted?.p===h.arm.p){
-      h.channels.add(c.d);return {confirmed:false,unresponsive:c.d};
+      h.channels.add(c.d);return {confirmed:false,unresponsive:c.d,...gate&&{gate}};
     }
     const origin=h.arm.p,prior=h.models.length;
     let models=explanation(h,origin,{credit,...trace});
@@ -151,6 +161,6 @@ export class Prescribed{
     const confirmed=!!expected&&expected.success===credit&&
       (!trace?.paths||encoded(trace.paths)===encoded(expected.paths));
     h.arm=persisted;h.channels.clear();h.proposal=undefined;
-    return {confirmed,origin,trace,contradiction,prior,remaining:models.length,interfaces:[...this.response]};
+    return {confirmed,origin,trace,contradiction,prior,remaining:models.length,interfaces:[...this.response],...gate&&{gate}};
   }
 }
