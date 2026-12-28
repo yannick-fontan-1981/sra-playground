@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "code": "SS06",
+  "path": "4b312cd8bc7fd6a5c235b43818a5fab970933e71c4aca0c20b189a18d430e9ac",
+  "instrument": "motion",
+  "world": "Plusieurs porteurs modifient des ensembles de tailles différentes. Leur capacité à pousser une seule charge est insuffisante pour les identifier. Les acteurs, charges et diagonales sont des participants possibles d’une même chaîne. La réflexion peut concerner plusieurs distances à la fois.",
+  "principle": "Maintenir distincts le détenteur de la force, les corps auxquels elle est transmise et le nombre d’interceptions d’un renvoi. Recalculer l’effectif réellement visible à chaque ouverture avant d’attribuer les objectifs.",
+  "limits": "Une poussée commune à deux porteurs ne démontre pas une force égale. Une réflexion de groupe ici ne suffit pas à étendre cette hypothèse aux autres scènes. Une occultation peut priver d’une observation.",
+  "next": "Comparer une même file de deux objets devant les deux acteurs et répéter le test avec un obstacle terminal. Bloquer une seule image pour départager activation indépendante et refus d’ensemble.",
+  "levels": [
+    {
+      "goal": "Identifier les deux contacts puis tester les images à distances trois et quatre d’un même renvoi.",
+      "program": "? ? ? ? ? . . . B C . . . B R B R R S . . double . . S C . . . E"
+    },
+    {
+      "goal": "Propager la poussée de la diagonale à une charge voisine et en reconstituer les positions.",
+      "program": ". . . . . . . M . . . . . G C . . . . . . . pivot . . . . . B . G E"
+    },
+    {
+      "goal": "Consommer l’extrémité d’une file pour établir un appui et préserver le stock nécessaire ailleurs.",
+      "program": ". . . . C p p convert p p p . . p p p . . . . . . . . . . . C . . . . . . . . p p . . p p p p . . p p p p p p E"
+    },
+    {
+      "goal": "Comparer le mouvement du premier et du dernier élément indiscernables d’une longue file.",
+      "program": "S C chain M S p C . . . C M S p S p . . B . . M M M M R S S M . C . C E"
+    },
+    {
+      "goal": "Préparer l’appui après modification des menaces et recalculer les passages.",
+      "program": "p . . . C p C G . . . . . C p convert G . p p B . . . G S . . . C . . . . . . . . . C . . . . . E"
+    },
+    {
+      "goal": "Prévoir la réaction des menaces consécutive à la réflexion des corps.",
+      "program": ". M C . . . . . safety G G . . C M . . . . . . S . . . . E"
+    },
+    {
+      "goal": "Associer un partenaire temporairement passif à la propagation de l’effort et dégager les voies finales.",
+      "program": "R . . . . . C convert p p p . . G G p . G p p . . p B . . . . . p p . . p C . . . . . . . . . . G C p B . . M . . . . C G . . . . S . . . . . . C . . . . S . . . . . . E"
+    },
+    {
+      "goal": "Compter à nouveau les porteurs. Déplacer la diagonale visible avant de choisir ses images sans postuler qu’une poussée isolée établit la force.",
+      "program": "pivot S . . M . . M M . . S . . . . . . . . . . p S . . . . . M M M . . . . . . . . . . . . . M M M M S M M M M M . . . . . . S . . . . E"
+    }
+  ],
+  "rules": {
+    "?": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "La commande est disponible mais aucun couplage stable n’est encore démontré pour au moins un acteur.",
+      "model": "Plusieurs transformations du même voisinage restent possibles. Le rôle expérimenté par un premier acteur reste une hypothèse pour le suivant.",
+      "aim": "Obtenir une observation qui sépare le déplacement libre, la poussée, la traction ou l’échange.",
+      "rival": "Le premier déplacement d’un curseur suffit à identifier son action sur les autres corps.",
+      "test": "Comparer les positions conjointes prévues avant le geste. Conserver les rivaux qui rendent exactement le même état, même si le déplacement est réussi.",
+      "principle": "Chercher une configuration qui départage les lois à coût réduit et limiter la conclusion à l’acteur essayé.",
+      "transfer": "Plusieurs véhicules en apparence similaires dont un seul est attelé.",
+      "exception": "Sans objet voisin, les modèles peuvent donner la même réponse.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents."
+    },
+    ".": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Aucun objet ne nécessite un contact pendant la prochaine translation annoncée.",
+      "model": "L’approche conserve des ressources et peut modifier le point de vue ou la proximité d’un effet.",
+      "aim": "Gagner un alignement favorable sans sacrifier l’objet qui sert déjà de relais.",
+      "rival": "La première direction qui rapproche du but serait toujours utile.",
+      "test": "Comparer le groupe visible après un pas et la position commandée à ceux d’une bifurcation autorisée. Contrôler les objets attendus immobiles.",
+      "principle": "Faire de l’absence d’effet une contrainte de trajet et réévaluer après chaque pas.",
+      "transfer": "Se placer derrière une poignée sans actionner le mécanisme voisin.",
+      "exception": "Une zone d’effet plus large ou un mouvement spontané peut invalider le détour.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents."
+    },
+    "B": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un changement de l’ensemble des appuis est prévu.",
+      "model": "Un corps transporté peut occuper un vide et rendre la case utilisable ou déplacer un appui déjà en place.",
+      "aim": "Rendre franchissable une coupure avant d’engager le porteur.",
+      "rival": "Le corps disparaît définitivement ou demeure une caisse infranchissable.",
+      "test": "Rechercher les pertes de charge et les gains d’appui, puis distinguer occupation présumée et franchissement effectivement observé.",
+      "principle": "Transformer un obstacle en ressource et conserver l’emplacement utilisable parmi les préconditions du plan.",
+      "transfer": "Pose d’un tablier sur une interruption de piste.",
+      "exception": "Des supports visuellement semblables peuvent disparaître après usage.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents."
+    },
+    "C": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Plusieurs porteurs sont visibles, la commande indique la position de l’un d’eux.",
+      "model": "La commande affecte la main et éventuellement le domaine de l’effet. Le reste des corps conserve ses coordonnées.",
+      "aim": "Confier la prochaine opération à l’acteur compatible.",
+      "rival": "Le clic déplace le groupe ou permute deux corps.",
+      "test": "Confronter l’indicateur de sélection et toutes les positions à la projection, puis vérifier au pas suivant l’opération disponible.",
+      "principle": "Séparer l’indice de sélection de la loi physique apprise pour l’acteur.",
+      "transfer": "Choix entre plusieurs pinces autour d’une même pièce.",
+      "exception": "Les corps peuvent être couplés durant une action commune.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents."
+    },
+    "R": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Au moins un acteur non sélectionné changerait de place.",
+      "model": "Le porteur peut intervenir comme ressource pour un autre. Leur identité subsiste lorsqu’ils se déplacent ensemble ou échangent leur position.",
+      "aim": "Déplacer un partenaire en gardant accessibles ses propres obligations.",
+      "rival": "Le système répond uniquement pour le porteur actif.",
+      "test": "Vérifier séparément le mouvement de chaque acteur, l’identité sélectionnée et l’état des appuis. Recalculer leurs possibilités de sortie.",
+      "principle": "Établir les effets sur les autres agents avant d’optimiser le coût d’un seul trajet.",
+      "transfer": "Un remorqueur aligne une embarcation qu’il faudra ensuite piloter.",
+      "exception": "Une caméra mobile donnerait le mouvement apparent de tous les éléments.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents."
+    },
+    "S": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le geste spécial n’est pas une direction et une ou plusieurs diagonales sont visibles.",
+      "model": "Les positions alignées sur les faces accessibles peuvent avoir une image à égale distance sur l’axe opposé.",
+      "aim": "Transférer le bon corps sur un appui compatible et vérifier les autres projections en même temps.",
+      "rival": "Le geste échange systématiquement le curseur et la pièce la plus proche.",
+      "test": "Projeter les couples source et arrivée, l’ordre des interceptions et les occupations. Confronter chaque catégorie d’objet et l’éventuel refus collectif.",
+      "principle": "Distinguer la loi géométrique, son domaine de visibilité et la simultanéité des effets.",
+      "transfer": "Transfert d’une ressource à travers deux renvois orientés.",
+      "exception": "Un premier obstacle, une face inactive ou une arrivée déjà prise peut annuler l’effet.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents."
+    },
+    "double": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Deux corps à des distances différentes ont chacun une image candidate sur la même surface.",
+      "model": "Une seule activation peut projeter plusieurs candidats alignés autour de la même diagonale.",
+      "aim": "Préparer les deux arrivées et déterminer l’ordre de sélection effectif.",
+      "rival": "La première interception annulerait systématiquement la plus lointaine.",
+      "test": "Comparer les projections conjointes et celles des seuls plus proches à la configuration observée. Compter les positions de chaque acteur séparément.",
+      "principle": "Distinguer le nombre de surfaces du nombre de corps pris en charge par surface.",
+      "transfer": "Une activation simultanée d’outils à des portées distinctes.",
+      "exception": "Une arrivée bloquée peut invalider le groupe entier.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents.",
+      "kind": "S"
+    },
+    "E": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le dernier geste devrait placer l’ensemble des acteurs sur des destinations compatibles.",
+      "model": "La satisfaction des emplacements annoncés est une hypothèse de fin. Une projection peut être refusée même si son état d’arrivée est gagnant.",
+      "aim": "Éprouver la victoire avec une commande terminale et distinguer les rôles que jouent les autres objets.",
+      "rival": "Seul l’acteur actif doit arriver, ou bien un autre effet est requis.",
+      "test": "Exiger le crédit public. Si la scène demeure, conserver l’erreur et reprendre depuis l’état effectivement observé.",
+      "principle": "Séparer condition de victoire simulée, possibilité de réaliser le dernier geste et avancement constaté.",
+      "transfer": "Amener tout un groupe sur des emplacements libres.",
+      "exception": "Les objectifs supplémentaires peuvent être invisibles ou des attributions individuelles peuvent exister.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents."
+    },
+    "M": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le plan annonce la translation d’une surface orientée.",
+      "model": "Le déplacement physique de cette pièce modifie les projections possibles depuis les deux axes de sa face.",
+      "aim": "Préparer un futur point d’entrée sans confondre mouvement de la surface et activation.",
+      "rival": "La diagonale reste en place et indique seulement une direction.",
+      "test": "Tester l’ancienne et la nouvelle position du support. Au geste spécial, recalculer l’image par rapport à la position actuelle.",
+      "principle": "Planifier la transformation du repère lui-même lorsqu’une cible paraît inaccessible.",
+      "transfer": "Réglage d’un renvoi optique avant d’injecter un faisceau.",
+      "exception": "Une pièce portant le même motif peut être fixée au décor.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents."
+    },
+    "G": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "La projection modifie les contacts de support et l’état prévu d’un ou plusieurs passages.",
+      "model": "Un ensemble local commande un effet distant dont le sens peut être inversé et dont la fermeture peut déplacer un occupant.",
+      "aim": "Ouvrir au moment du franchissement et tester aussi le relâchement.",
+      "rival": "Le passage change spontanément ou répond au seul voisin immédiat.",
+      "test": "Tenir séparément la pression, l’état projeté des passages et les déplacements concomitants. Comparer les commandes qui laissent les contacts inchangés.",
+      "principle": "Simuler l’influence indirecte avant de choisir entre maintenir une cause et la relâcher.",
+      "transfer": "Des relais électriques commandent un aiguillage inversé.",
+      "exception": "L’objet dans une porte peut empêcher la lecture de l’état de celle-ci.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents."
+    },
+    "pivot": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le porteur et une diagonale sont en position d’interaction mécanique.",
+      "model": "La géométrie du renvoi elle-même peut être transportée, avec conservation de la face utile.",
+      "aim": "Modifier le point par rapport auquel seront calculées les arrivées futures.",
+      "rival": "Le plan de projection serait fixé au décor.",
+      "test": "Mesurer sa nouvelle position séparément du curseur et recalculer les interceptions possibles à partir du nouveau point.",
+      "principle": "Quand un instrument se déplace, simuler aussi les opérations que son déplacement rend accessibles.",
+      "transfer": "Réorienter une pièce en déplaçant son guide.",
+      "exception": "Un déplacement peut masquer une modification simultanée de la face.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents.",
+      "kind": "M"
+    },
+    "p": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "L’acteur aborde un corps sur l’axe du pas.",
+      "model": "L’entrée de l’acteur pousse le corps vers le prolongement de l’axe, si le suivant peut se libérer.",
+      "aim": "Diriger une charge vers la zone de service et conserver une place d’approche pour la prochaine poussée.",
+      "rival": "La charge est un mur, ou elle ne bougera qu’avec un attelage par l’arrière.",
+      "test": "Vérifier le départ de la charge, sa nouvelle position et l’occupation de la case libérée. Comparer poussée unitaire et chaîne.",
+      "principle": "Vérifier la place disponible au-delà du premier contact, puis raisonner à rebours sur les places d’approche.",
+      "transfer": "Placer un wagonnet sur une commande.",
+      "exception": "La même loi peut cesser de s’appliquer devant plusieurs charges.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents.",
+      "kind": "P",
+      "interaction": "push"
+    },
+    "convert": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une file aboutit à une rupture de sol.",
+      "model": "La propagation peut convertir son dernier membre en appui, sans attribuer un saut de plusieurs cases à une pièce unique.",
+      "aim": "Utiliser le groupe comme relais et garder le solde des ressources disponibles.",
+      "rival": "Toute la file serait arrêtée ou la dernière pièce serait perdue sans effet.",
+      "test": "Prédire les positions mobiles et le nouvel appui. Confronter la transmission courte à la transmission en chaîne puis éprouver le passage.",
+      "principle": "Suivre les changements de fonction au point de sortie du groupe.",
+      "transfer": "Des chariots emboîtés alimentent un pont amovible.",
+      "exception": "L’identité du membre extrême peut rester indécidable.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents.",
+      "kind": "B"
+    },
+    "chain": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Les signatures de plusieurs charges alignées se ressemblent. Une charge isolée ne permettait pas de distinguer les deux acteurs.",
+      "model": "La portée de l’effort à partir du premier contact peut dépendre de l’auteur.",
+      "aim": "Transmettre l’effort jusqu’à la place libre sans attribuer aux deux acteurs une capacité non prouvée.",
+      "rival": "Les deux porteurs capables d’une poussée isolée partageraient nécessairement la même portée.",
+      "test": "Opposer la poussée d’une pièce et la poussée de la file. Contrôler l’ensemble des pertes et des gains aux extrémités.",
+      "principle": "Comparer des capacités sur un cas qui dépasse la plus petite portée plausible.",
+      "transfer": "Des engins de levage assurent la même tâche légère mais diffèrent pour un groupe.",
+      "exception": "Une butée en bout de file invalide les deux hypothèses.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents.",
+      "kind": "P"
+    },
+    "safety": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une menace figure parmi les corps directement ou indirectement atteignables.",
+      "model": "Le même geste peut modifier les positions de plusieurs menaces et donc leur interaction mutuelle.",
+      "aim": "Vérifier le passage libre après résolution complète des effets.",
+      "rival": "La menace est un décor fixe ou une simple interdiction de destination.",
+      "test": "Confronter leur nombre et leurs nouvelles positions à ceux prévus, y compris les disparitions. Distinguer conséquence de la projection et collision ultérieure.",
+      "principle": "Évaluer les conditions de sûreté après chaque sous-effet d’une commande.",
+      "transfer": "Deux obstacles mobiles se neutralisent après rapprochement.",
+      "exception": "Une menace masquée n’est pas nécessairement détruite.",
+      "reading": "La description d’oracle manque pour ce jeu. L’hypothèse est celle de la relecture des observations publiques et des essais concurrents.",
+      "kind": "S"
+    }
+  }
+}

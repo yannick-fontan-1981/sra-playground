@@ -1,0 +1,36 @@
+// Dispatch by the measuring instrument authored in the offline course.
+// Never call this catalogue from the online policy.
+import assert from 'node:assert/strict';
+import {readdirSync} from 'node:fs';
+import {reference,course} from './teaching-sources.mjs';
+import {loadBook,certify} from './teaching-cycle.mjs';
+import {landing,passages} from './teaching-claims.mjs';
+import {distant} from './teaching-displays.mjs';
+import {profile} from './teaching-profile.mjs';
+import {motion} from './teaching-motion.mjs';
+
+const instruments={
+  'deliberate-jumps':()=>landing,
+  'mutable-passages':()=>passages,
+  'remote-display':distant,
+  profile,motion
+};
+export const courses=()=>readdirSync(course).filter(t=>t.endsWith('.json')).map(t=>t.slice(0,-5)).sort();
+export function reader(c){
+  const method=loadBook(c).instrument??reference(c).decisions.find(t=>t?.strategy)?.strategy;
+  assert(Object.hasOwn(instruments,method),c+' '+method);
+  return instruments[method](c);
+}
+if(import.meta.main){
+  const [mode,which='all',root]=process.argv.slice(2);
+  assert(['--write','--check'].includes(mode));
+  const names=which==='all'?courses():which.split(',');
+  let levels=0,decisions=0,consultations=0,forks=0;
+  for(const c of names){
+    assert(courses().includes(c),c);
+    const t=certify(c,reader(c),mode,root);
+    console.log(JSON.stringify(t));
+    levels+=t.levels;decisions+=t.decisions;consultations+=t.consultations;forks+=t.forks;
+  }
+  console.log(JSON.stringify({games:names.length,levels,decisions,consultations,forks}));
+}

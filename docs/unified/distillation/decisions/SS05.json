@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "code": "SS05",
+  "path": "321a4367803e0014c886d389ff5a7ddbcea8a77fc5e430e99c15c107b179ca20",
+  "instrument": "motion",
+  "world": "Le contour centré sur le porteur propose un domaine d’influence. Il se déplace avec lui. Les membres sont évalués au départ, dans le repère du porteur. Une charge, un appui, un danger ou un autre acteur peuvent répondre différemment au même pas. Les faces diagonales et les passages commandés constituent des mécanismes supplémentaires.",
+  "principle": "Mesurer la portée en faisant varier une distance à la fois. Un objet qui suit sans contact établit un effet à distance. Pour attribuer la forme précise, comparer un angle, une frontière et une couronne extérieure, à terrain égal. Recalculer les collisions et les effets secondaires avant la décision suivante.",
+  "limits": "Un cadre centré suffit à suggérer un effet mais n’en donne ni le verbe ni la portée exacte. Un mouvement éloigné consécutif à une fermeture peut sembler agrandir la zone. Les commandes cachées ne sont disponibles qu’après dégagement.",
+  "next": "Conserver la forme de la zone en variant le dessin du contour. Essayer aussi une zone immobile, un changement de porteur et deux zones qui se recouvrent. Tester si la forme et la loi restent associées.",
+  "levels": [
+    {
+      "goal": "Éprouver le bord par un décalage transversal et distinguer le premier appui de l’objet transporté. Utiliser la diagonale pour l’arrivée.",
+      "program": "bord a G . . . dehors . . . . B . . . . . . . S . . . E"
+    },
+    {
+      "goal": "Séparer des charges voisines en réglant ce qui entre et sort du cadre lors du retour dans le couloir.",
+      "program": ". . . dehors a a . a a a a a a . a a . . . . . . . . . . . . . . a a a a . coin . . . . . a a a a a . a . . . . . . . . . . E"
+    },
+    {
+      "goal": "Tester un occupant dans l’angle puis déplacer les deux risques sans traverser leurs voisinages.",
+      "program": ". . . . . danger T T T T T T T . . . . . . . . T T T T . . . . . . . . . T T T T . . . . . . . . . . . . E"
+    },
+    {
+      "goal": "Quitter une commande et écarter ensuite la menace voisine du but, en contrôlant l’état du passage.",
+      "program": "G . . . . . . . . . . . . . . . danger T T T T T T T T T T T . . . . . . . . . . . . . . . . . . . . . . . T T T T . . . . . . . . . . . . . . . . . . . . T T G . . . . . . . . E"
+    },
+    {
+      "goal": "Mettre la charge en position pour l’opération diagonale. Contrôler ensuite la pression du relais.",
+      "program": "pression a S . . . S . . a a a a a S a a a a a a G S . . . . . . . . E"
+    },
+    {
+      "goal": "Composer plusieurs couples d’images pour disposer d’une arrivée utilisable de l’autre côté de la coupure.",
+      "program": "a a a a S . S . S a a S . S coin S . S . . . . G S . E"
+    },
+    {
+      "goal": "Dégager les sites incertains et tester les trois étendues et la forme. Traiter séparément les supports dissociés des charges.",
+      "program": "U U U G . . B B B B B . . . . B . . a B B B B a a a . cadre cadre a a a . B B cascade B . . . . . B B B B B B B B . . . . B B . . T B B T E"
+    },
+    {
+      "goal": "Combiner deux plans, deux menaces et quatre charges. Contrôler les fermetures successives avant de conclure à un changement de portée.",
+      "program": "a a . a G . . . . . . . . . . T T T T cascade S . . . . cadreLie a G T B T G . S G . E"
+    }
+  ],
+  "rules": {
+    "bord": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un bloc est au bord horizontal du tracé. Le geste va vers le haut.",
+      "model": "Une zone portée peut translater ce voisin éloigné latéralement.",
+      "aim": "Établir un effet sans aucun contact sur l’axe.",
+      "rival": "Une poussée ou une traction ordinaire laisserait le bloc de côté.",
+      "test": "Comparer le déplacement du bloc et celui de la marque au sol à chacune des projections concurrentes, puis suivre le cadre sur le porteur.",
+      "principle": "Changer l’axe du geste pour exclure les causes nécessitant l’adjacence.",
+      "transfer": "Champ d’entraînement latéral autour d’un outil.",
+      "exception": "Le bord actif ne fixe pas encore les angles, ni le rayon maximal.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver.",
+      "kind": "P"
+    },
+    "a": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une charge appartient à la zone portée par le curseur avant le déplacement.",
+      "model": "L’adhésion transmet le pas même à un objet non contigu. Les objets de tête dégagent leur place en premier.",
+      "aim": "Emporter la bonne charge et laisser une autre hors de portée ou contre une butée utile.",
+      "rival": "Le contour est décoratif ou l’action requiert un contact axial.",
+      "test": "Tester la translation conjointe, les occupants immobiles et la persistance du contour. Comparer les formes concurrentes sur les mêmes obstacles.",
+      "principle": "Dissocier appartenance géométrique, effet exercé et faisabilité locale.",
+      "transfer": "Manipulation d’un groupe par une zone magnétique.",
+      "exception": "Une charge prise dans la zone peut néanmoins être bloquée individuellement.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver.",
+      "kind": "P",
+      "interaction": "area"
+    },
+    "G": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "La projection modifie les contacts de support et l’état prévu d’un ou plusieurs passages.",
+      "model": "Un ensemble local commande un effet distant dont le sens peut être inversé et dont la fermeture peut déplacer un occupant.",
+      "aim": "Ouvrir au moment du franchissement et tester aussi le relâchement.",
+      "rival": "Le passage change spontanément ou répond au seul voisin immédiat.",
+      "test": "Tenir séparément la pression, l’état projeté des passages et les déplacements concomitants. Comparer les commandes qui laissent les contacts inchangés.",
+      "principle": "Simuler l’influence indirecte avant de choisir entre maintenir une cause et la relâcher.",
+      "transfer": "Des relais électriques commandent un aiguillage inversé.",
+      "exception": "L’objet dans une porte peut empêcher la lecture de l’état de celle-ci.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver."
+    },
+    ".": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Aucun objet ne nécessite un contact pendant la prochaine translation annoncée.",
+      "model": "L’approche conserve des ressources et peut modifier le point de vue ou la proximité d’un effet.",
+      "aim": "Gagner un alignement favorable sans sacrifier l’objet qui sert déjà de relais.",
+      "rival": "La première direction qui rapproche du but serait toujours utile.",
+      "test": "Comparer le groupe visible après un pas et la position commandée à ceux d’une bifurcation autorisée. Contrôler les objets attendus immobiles.",
+      "principle": "Faire de l’absence d’effet une contrainte de trajet et réévaluer après chaque pas.",
+      "transfer": "Se placer derrière une poignée sans actionner le mécanisme voisin.",
+      "exception": "Une zone d’effet plus large ou un mouvement spontané peut invalider le détour.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver."
+    },
+    "dehors": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un objet extérieur serait déplacé dans l’hypothèse d’une portée plus grande.",
+      "model": "La limite peut être un seuil d’appartenance pris au départ du pas.",
+      "aim": "Retenir un élément à l’extérieur sans renoncer au déplacement du centre.",
+      "rival": "Le rayon serait supérieur à celui indiqué par les traits.",
+      "test": "Comparer l’objet extérieur et les obstacles à l’état prédit pour le rayon étendu. Conserver le résultat indécidable si les deux s’accordent.",
+      "principle": "Tester la borne supérieure par un cas qui devrait bouger dans le seul modèle élargi.",
+      "transfer": "Limite d’une zone d’attraction.",
+      "exception": "Un obstacle peut masquer l’effet des deux rayons.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver.",
+      "kind": "."
+    },
+    "B": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un changement de l’ensemble des appuis est prévu.",
+      "model": "Un corps transporté peut occuper un vide et rendre la case utilisable ou déplacer un appui déjà en place.",
+      "aim": "Rendre franchissable une coupure avant d’engager le porteur.",
+      "rival": "Le corps disparaît définitivement ou demeure une caisse infranchissable.",
+      "test": "Rechercher les pertes de charge et les gains d’appui, puis distinguer occupation présumée et franchissement effectivement observé.",
+      "principle": "Transformer un obstacle en ressource et conserver l’emplacement utilisable parmi les préconditions du plan.",
+      "transfer": "Pose d’un tablier sur une interruption de piste.",
+      "exception": "Des supports visuellement semblables peuvent disparaître après usage.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver."
+    },
+    "S": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le geste spécial n’est pas une direction et une ou plusieurs diagonales sont visibles.",
+      "model": "Les positions alignées sur les faces accessibles peuvent avoir une image à égale distance sur l’axe opposé.",
+      "aim": "Transférer le bon corps sur un appui compatible et vérifier les autres projections en même temps.",
+      "rival": "Le geste échange systématiquement le curseur et la pièce la plus proche.",
+      "test": "Projeter les couples source et arrivée, l’ordre des interceptions et les occupations. Confronter chaque catégorie d’objet et l’éventuel refus collectif.",
+      "principle": "Distinguer la loi géométrique, son domaine de visibilité et la simultanéité des effets.",
+      "transfer": "Transfert d’une ressource à travers deux renvois orientés.",
+      "exception": "Un premier obstacle, une face inactive ou une arrivée déjà prise peut annuler l’effet.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver."
+    },
+    "E": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le dernier geste devrait placer l’ensemble des acteurs sur des destinations compatibles.",
+      "model": "La satisfaction des emplacements annoncés est une hypothèse de fin. Une projection peut être refusée même si son état d’arrivée est gagnant.",
+      "aim": "Éprouver la victoire avec une commande terminale et distinguer les rôles que jouent les autres objets.",
+      "rival": "Seul l’acteur actif doit arriver, ou bien un autre effet est requis.",
+      "test": "Exiger le crédit public. Si la scène demeure, conserver l’erreur et reprendre depuis l’état effectivement observé.",
+      "principle": "Séparer condition de victoire simulée, possibilité de réaliser le dernier geste et avancement constaté.",
+      "transfer": "Amener tout un groupe sur des emplacements libres.",
+      "exception": "Les objectifs supplémentaires peuvent être invisibles ou des attributions individuelles peuvent exister.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver."
+    },
+    "coin": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une charge appartient au carré du contour mais pas au losange inscrit.",
+      "model": "La portée peut dépendre de l’écart maximal sur les deux axes.",
+      "aim": "Accrocher la charge oblique et départager les géométries.",
+      "rival": "La somme des écarts mesurerait la distance pertinente.",
+      "test": "Opposer les deux projections complètes sur les mêmes appuis. Contrôler la destination après collision.",
+      "principle": "Faire porter le test sur la différence entre deux domaines.",
+      "transfer": "Intervention dans les angles d’une sélection rectangulaire.",
+      "exception": "Un effet indirect peut déplacer un objet hors zone.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver.",
+      "kind": "P"
+    },
+    "danger": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un objet menaçant entre dans un angle de la zone.",
+      "model": "La règle d’entraînement pourrait porter sur un rôle différent de la charge.",
+      "aim": "Éloigner la menace tout en comparant le carré et le losange.",
+      "rival": "Seules les caisses seraient entraînées.",
+      "test": "Mesurer la menace avant et après le pas, et confronter à l’hypothèse où elle reste en place.",
+      "principle": "Transférer un effet à un nouveau rôle comme hypothèse expérimentale.",
+      "transfer": "Un champ entraîne aussi un obstacle mobile.",
+      "exception": "Une menace qui suit sa propre cadence peut mimer un transport.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver.",
+      "kind": "T"
+    },
+    "T": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une entité tenue pour dangereuse devrait changer de place ou disparaître.",
+      "model": "L’effet peut agir sur une menace. Sa proximité doit rester sûre pour chaque acteur, y compris entre deux transformations.",
+      "aim": "Créer un passage sans entrer en contact avec une menace.",
+      "rival": "Le danger serait fixe ou inoffensif dès qu’il se déplace.",
+      "test": "Comparer les positions de menace, le nombre de survivants et les directions concurrentes sans convertir un refus prudentiel du simulateur en mur observé.",
+      "principle": "Évaluer le danger sur les étapes intermédiaires aussi bien que sur la destination.",
+      "transfer": "Éloigner une zone nuisible avant le passage du second véhicule.",
+      "exception": "Une disparition visuelle peut simplement traduire une occultation.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver."
+    },
+    "pression": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le geste concerne à la fois un objet intérieur et une liaison à distance.",
+      "model": "La zone entraîne la charge et la nouvelle occupation agit sur le passage.",
+      "aim": "Préparer la position de transfert tout en gardant le passage praticable.",
+      "rival": "Le passage lui-même subirait une translation.",
+      "test": "Distinguer le nouvel emplacement de la charge de l’effet prévu sur les ouvertures. Vérifier leur dissociation sur une autre commande.",
+      "principle": "Décomposer une réponse en effet direct et effets conditionnels.",
+      "transfer": "Charge déposée sur une plaque éloignée d’un feu.",
+      "exception": "Une plaque de même couleur peut être indépendante.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver.",
+      "kind": "G"
+    },
+    "U": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une relation locale fondamentale manque ou ne produit pas encore un itinéraire complet.",
+      "model": "Un occupant peut cacher une commande ou produire une transformation encore sans modèle.",
+      "aim": "Dégager un emplacement pour observer la matière qui se trouve dessous.",
+      "rival": "La forme actuelle épuiserait le contenu de la case.",
+      "test": "Comparer la prédiction initiale à la scène après dégagement, puis calculer séparément la reconstruction avec les éléments découverts.",
+      "principle": "Déplacer pour voir, puis distinguer l’explication rétrospective du succès de prévision.",
+      "transfer": "Un contrepoids dissimule un bouton ou une piste.",
+      "exception": "Un élément révélé peut avoir été créé par le geste.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver."
+    },
+    "cadre": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Les huit modèles comparés ne donnent au contour annoncé aucun équivalent pour le même pas.",
+      "model": "Bord compris et angles actifs, le groupe entraîné doit former une configuration précise.",
+      "aim": "Tester l’étendue avec un cas qui sépare toutes les familles actuellement proposées.",
+      "rival": "Une portée plus petite ou plus grande, une loi de contact ou un losange pourraient reproduire le pas.",
+      "test": "Comparer l’état de toutes les catégories mobiles aux huit prévisions, y compris les éléments qui restent en place.",
+      "principle": "Préférer un test dont les prédictions concurrentes sont distinctes avant l’essai.",
+      "transfer": "Choisir les points à sonder autour d’un capteur de proximité.",
+      "exception": "Être seul parmi huit modèles n’exclut pas une neuvième explication.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver.",
+      "kind": "P"
+    },
+    "cascade": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le mouvement prévu modifie une relation de passage, des occupants cachent encore des sites.",
+      "model": "L’effet régional peut changer la pression puis déclencher une succession de fermetures.",
+      "aim": "Distinguer une conséquence lointaine de l’agrandissement du cadre.",
+      "rival": "Une aura plus grande suffirait à expliquer tout objet déplacé.",
+      "test": "Consigner les huit prévisions initiales. S’il en manque une, vérifier si les liaisons nouvellement visibles expliquent les écarts sans retoucher la prévision initiale.",
+      "principle": "Réviser le graphe causal avant d’augmenter l’étendue d’une action.",
+      "transfer": "Des glissières se ferment en chaîne après le retrait d’une charge.",
+      "exception": "Une reconstruction rétrospective doit encore être testée sur un nouveau cas.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver.",
+      "kind": "G"
+    },
+    "cadreLie": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le changement d’une dépendance coïncide avec un déplacement groupé dont la position est discriminante pour le rayon et la forme.",
+      "model": "Bord compris et angles actifs, le groupe entraîné doit former une configuration précise.",
+      "aim": "Dissocier les déplacements qui sélectionnent la loi de ceux qui sont causés par la fermeture.",
+      "rival": "Une portée plus petite ou plus grande, une loi de contact ou un losange pourraient reproduire le pas.",
+      "test": "Comparer l’état de toutes les catégories mobiles aux huit prévisions, y compris les éléments qui restent en place.",
+      "principle": "Préférer un test dont les prédictions concurrentes sont distinctes avant l’essai.",
+      "transfer": "Choisir les points à sonder autour d’un capteur de proximité.",
+      "exception": "Être seul parmi huit modèles n’exclut pas une neuvième explication.",
+      "reading": "Aucune description d’oracle répertoriée. L’indice du contour pointillé, continu ou en tirets vient de Yannick. La nature de l’effet reste à éprouver.",
+      "kind": "G"
+    }
+  }
+}
