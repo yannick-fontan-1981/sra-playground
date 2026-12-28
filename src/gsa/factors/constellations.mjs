@@ -43,7 +43,7 @@ export function shapes(points,anchor,limit=5){
 // Cut when the active surface changes. Only infer an unobserved
 // final inscription after repeated visible returns within this run.
 export class Attendance{
-  constructor(){this.samples=[]}
+  constructor({roundLaws=false}={}){this.samples=[];this.maxReply=roundLaws?3:1}
   see(s,point,after,credit,ref){
     const boards=point?trellises(s).filter(t=>t.hit(point)!=null):[];
     const g=boards.length===1?boards[0]:null;
@@ -65,7 +65,7 @@ export class Attendance{
     if(!after||s.w!==after.w||s.h!==after.h)return;
     const next=g.sample(after),mine=next[site];
     const other=g.items.filter(({i})=>i!==site&&a[i]!==next[i]);
-    if(mine===x.empty||other.length>1||other.length&&a[other[0].i]!==x.empty)return;
+    if(mine===x.empty||other.length>this.maxReply||other.some(t=>a[t.i]!==x.empty||next[t.i]!==next[other[0].i]))return;
     const theirs=other.length?next[other[0].i]:undefined;
     if(theirs===mine||x.mine&&(x.mine!==mine||x.theirs!==theirs))return;
     x.responses.push({ref,remote:other.length});

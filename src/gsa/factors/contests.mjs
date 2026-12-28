@@ -163,3 +163,108 @@ export function defend(choice,board,paths,stacks,reply){
   }
   return {...choice,follow};
 }
+
+// Mechanical occupation, membership in a goal and permission to choose
+// the next site are independent. A physical support can be neutral.
+export function admitted(board,stacks,who=1,can=()=>true){
+  const offered=new Set();
+  for(const stack of stacks){
+    const i=stack.find(k=>board[k]===0);
+    if(i!=null&&can(board,i,who))offered.add(i);
+  }
+  return [...offered];
+}
+export function successes(board,paths,who){
+  return paths.filter(t=>t.length&&t.every(i=>board[i]===who));
+}
+export function exchangeRoles(board,a,b){
+  if(!board[a]||!board[b])return;
+  const copy=board.slice();
+  copy[a]=board[b];copy[b]=board[a];
+  return copy;
+}
+const closes=(board,paths,i,who)=>paths.some(p=>p.includes(i)&&p.every(k=>i===k||board[k]===who));
+const wins=(board,paths,stacks,who,can)=>admitted(board,stacks,who,can).filter(i=>closes(board,paths,i,who));
+const place=(board,i,who)=>{const q=board.slice();q[i]=who;return q};
+
+// A trace ends on the first local outcome. Never invent the remaining
+// replies after an early win, a counter-win or exhaustion of commands.
+export function responses(board,paths,stacks,site,{reply=1,can,actors,limit=4096,visible=r=>r.moves}={}){
+  if(!admitted(board,stacks,1,can).includes(site))return;
+  const order=actors??Array.from({length:reply},()=>-1);
+  const initiated=place(board,site,1);
+  if(closes(board,paths,site,1))return {site,immediate:true,safe:true,forced:true,replies:[],expanded:0,cut:false};
+  const before=wins(initiated,paths,stacks,1,can);
+  const replies=[];
+  let expanded=0,cut=false;
+  function branch(b,moves,terminal){
+    if(cut)return;
+    if(++expanded>limit){cut=true;return}
+    if(terminal==null&&moves.length<order.length){
+      const actor=order[moves.length];
+      const legal=admitted(b,stacks,actor,can);
+      if(legal.length){
+        for(const i of legal){
+          const ended=(actor===1||actor===-1)&&closes(b,paths,i,actor);
+          branch(place(b,i,actor),moves.concat(i),ended?actor:undefined);
+          if(cut)break;
+        }
+        return;
+      }
+    }
+    const next=terminal==null?wins(b,paths,stacks,1,can):[];
+    replies.push({i:moves[0],moves,defeated:terminal===-1,cleared:terminal===1,next,
+      enabled:next.filter(q=>!before.includes(q)),removed:before.filter(q=>!next.includes(q))});
+  }
+  branch(initiated,[]);
+  const safe=!cut&&replies.every(t=>!t.defeated);
+  const pending=replies.filter(t=>!t.cleared);
+  const forced=safe&&(!pending.length||replyPlan(site,pending,visible)?.status==='certified');
+  return {site,immediate:false,before,forced,safe,replies,cut,expanded:Math.min(limit,expanded)};
+}
+
+// A single available counter can answer several geometric threats.
+// Conversely a reply can enable a previously inaccessible continuation.
+export function counters(result){
+  if(!result||result.immediate)return;
+  const answers=result.replies.filter(t=>!t.cleared&&(t.defeated||t.next.length===0));
+  const reversed=answers.filter(t=>t.defeated);
+  return {common:answers.map(t=>t.moves),terminal:reversed.map(t=>t.moves),
+    guaranteed:!result.cut&&result.forced,unknown:result.cut};
+}
+export function parries(board,paths,stacks,options={}){
+  const danger=wins(board,paths,stacks,-1,options.can);
+  const results=[];
+  let remaining=options.limit??8192,expanded=0;
+  const pending=admitted(board,stacks,1,options.can);
+  for(const site of pending){
+    if(remaining<=0)break;
+    const proof=responses(board,paths,stacks,site,{...options,limit:remaining-1});
+    results.push(proof);
+    const cost=1+proof.expanded;
+    remaining-=cost;expanded+=cost;
+    if(proof.cut)break;
+  }
+  const safe=results.filter(r=>r.safe);
+  const prepared=safe.filter(r=>r.forced);
+  return {danger,safe,prepared,results,expanded,complete:pending.length===results.length&&!results.some(r=>r.cut)};
+}
+
+export function reconsiderPlay(prior,board,paths,stacks,reply,options={}){
+  const test=parries(board,paths,stacks,{reply,...options});
+  options.report?.(test);
+  const first=test.results.find(t=>t.site===prior?.site);
+  const choose=a=>a.find(t=>t.site===prior?.site)??a[0];
+  const selected=choose(test.prepared.filter(t=>t.immediate))??choose(test.prepared)??
+    (first?.replies.some(t=>t.defeated)?choose(test.safe):first)??choose(test.results);
+  if(!selected||selected.cut||!selected.safe&&prior)return prior;
+  const changed=!!prior&&selected!==first;
+  const guard={checked:test.results.length,expanded:test.expanded,complete:test.complete,
+    safe:test.safe.length,prepared:test.prepared.length,changed,forced:selected.forced,
+    threats:test.danger.length,neutralized:counters(selected)?.common.length??0};
+  if(!changed&&prior)return {...prior,guard};
+  const follow=reply===1?continuations(board,paths,stacks,selected.site,reply):undefined;
+  return {site:selected.site,score:selected.immediate?1e8+1:selected.forced?1e8:0,depth:2,
+    ready:selected.immediate,prevents:test.danger.length>0,expanded:prior?.expanded??0,guard,
+    ...(follow&&{follow}),...(prior&&{displaced:prior.site})};
+}

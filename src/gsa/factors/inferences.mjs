@@ -53,8 +53,8 @@ export class Inferences{
   constructor(received,options){
     this.lessons=checkInferences(received);
     this.options=options;
-    this.attendance=new Attendance();
-    this.occupation=new Occupation({handoverTests:options.handoverTests});
+    this.attendance=new Attendance(options);
+    this.occupation=new Occupation({handoverTests:options.handoverTests,roundLaws:options.roundLaws});
     if(options.syntax)this.sequences=new Sequences(this.lessons,options);
     this.probes=[];
     if(options.lattice)this.probes.push(new LatticeStudy({...options.latticeStudy,faceTests:options.faceTests,scaffolds:options.scaffolds}));

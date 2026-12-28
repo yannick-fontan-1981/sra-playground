@@ -1,0 +1,64 @@
+{
+  "source": "289401c399488484b2cf8a7811d6c242af52eb03",
+  "scope": "previously admitted",
+  "cases": [
+    {
+      "code": "CAVA",
+      "view": "native",
+      "hash": "347ba4afa7f76b3782ad14af5aaccdc3c763812e260695a420b3a26b1ebe9a87",
+      "count": 84,
+      "physical": "4826d85b42f18ea0a1da93e6a2ebf75b4db6c37ff91a0e986f44ccb9ed04132e",
+      "reached": [
+        7,
+        19,
+        36,
+        49,
+        64,
+        84
+      ],
+      "won": 6,
+      "state": "WIN",
+      "policy": "counted-factoredaccesslaws",
+      "cost": [
+        7,
+        12,
+        17,
+        13,
+        15,
+        20
+      ],
+      "executed": 84,
+      "cpuUs": 12751000,
+      "peakKiB": 359440
+    },
+    {
+      "code": "M0R0",
+      "view": "native",
+      "hash": "4231f64823b37e201300d4134f36589cee6a8313afa34af80b21327c9795de08",
+      "count": 202,
+      "physical": "88e2bda50faa5f9d83e5a20c3d2d5dc7e2ca666a83c5abc3254678a0b2991f93",
+      "reached": [
+        20,
+        43,
+        98,
+        111,
+        152,
+        202
+      ],
+      "won": 6,
+      "state": "WIN",
+      "policy": "counted-factoredaccesslaws",
+      "cost": [
+        20,
+        23,
+        55,
+        13,
+        41,
+        50
+      ],
+      "executed": 202,
+      "cpuUs": 39750000,
+      "peakKiB": 454676
+    }
+  ]
+}

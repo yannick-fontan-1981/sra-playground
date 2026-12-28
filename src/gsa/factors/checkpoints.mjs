@@ -96,3 +96,26 @@ export function envelope(initial,changes,accept){
   const all=accept(bounds.map(t=>t[0]))&&accept(bounds.map(t=>t[1]));
   return {end,bounds,close,all};
 }
+
+// Each local relation and the aggregate outcome have different evidence.
+// A positive outcome may end the sequence before the last group is visible.
+export function groupChecks(samples){
+  const possible=new Set(['all','some','odd','once','persistent']);
+  let stored=new Set(),checked=0,last;
+  const events=[];
+  for(const {groups,credit,focus} of samples){
+    if(!groups||!groups.length||groups.some(g=>typeof g.holds!=='boolean'))continue;
+    for(const g of groups)if(g.holds)stored.add(g.id);
+    const k=groups.filter(g=>g.holds).length;
+    const predictions={all:k===groups.length,some:k>0,odd:k%2===1,once:k===1,
+      persistent:groups.every(g=>stored.has(g.id))};
+    if(typeof credit==='boolean'){
+      for(const op of possible)if(predictions[op]!==credit)possible.delete(op);
+      checked++;
+    }
+    const comparison=last&&isolateGroup(last,groups,focus,credit);
+    events.push({k,predictions,comparison,credit});
+    last=groups;
+  }
+  return {possible:[...possible],checked,events};
+}
