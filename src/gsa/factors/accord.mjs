@@ -162,7 +162,7 @@ export class Accord{
       this.contributors.clear();
       this.drift=new Drift();
     }
-    if(this.options.versions)this.references=new References();
+    if(this.options.versions)this.references=new References(this.options.windows);
     if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
     this.positions=new Map();
@@ -185,6 +185,7 @@ export class Accord{
       if(this.clock.tick<0)this.clock.observe(visible(raw),undefined,raw.observation);
       for(const g of groups)g.timed=itineraries(this.clock,g,this.options);
     }
+    if(atlas?.active)this.references?.vistas?.snapshot(raw,groups);
     let pairs=candidates(s);
     if(this.certified.size){
       if(!this.options.noVariants)pairs=extend(s,pairs,this.held);
@@ -724,7 +725,12 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     contacts:trace.flatMap((t,j)=>t.marker?[{after:j+1,effect:t.choices.map(identity),law:t.marker.item,meeting:t.marker.rhythm&&t.p,method:t.method,role:t.marker.role,
       ...options.recruit&&{ref:t.marker.operator?.last,related:t.related,assumed:!t.marker.operator}}]:[]),
     ...first.marker?{contact:first.marker.item,expected:first.choices.map(identity)}:{expected:[identity(v.display)]}};
-  return {command:path[0].command,utility:.86+chosen.value,projection,
+  const excursion=options.windows&&v.recalled?{
+    first:first.state,command:path[0].command.d,step:advance,
+    signature:t=>keyOf(t)+'/'+t.amount,position:t=>pose(t.p),menu:menu.filter(move),remaining:left,
+    uncertain:!!(first.unseen||first.push||first.deposit)
+  }:undefined;
+  return {command:path[0].command,utility:.86+chosen.value,projection,...excursion&&{excursion},
     relation:'transformation',terms:[s.mapRole?s.mapRole(bodies[group.i].t):bodies[group.i].t,subject,required],route:path.map(t=>t.command.d),
     calculation,slot:v,group,expanded:run.expanded,cut:run.cut,alternatives:run.paths.length};
 }

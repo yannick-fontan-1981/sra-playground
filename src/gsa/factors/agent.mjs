@@ -58,7 +58,8 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {versions:checkpoint.versions&&!cut.includes('revisionhistory'),
+  return {windows:checkpoint.windows&&!cut.includes('activewindows')&&!cut.includes('revisionhistory'),
+    versions:checkpoint.versions&&!cut.includes('revisionhistory'),
     exclusions:checkpoint.exclusions&&!cut.includes('pathexclusions'),controls:checkpoint.controls&&!cut.includes('controls'),
     noGridFrames:cut.includes('gridframes'),
     noTileOrigin:cut.includes('tileorigin'),noDepartureOrigin:cut.includes('departureorigin'),
@@ -492,7 +493,7 @@ export class Reasoner{
     if(plan.sample?.length)projection('freshEvidence',plan.terms[0],true,'no new area is observed',n=>
       plan.sample.some(k=>n.rows[Math.floor(k/n.w)][k%n.w]!==e.surface.shade));
     if(plan.calculation&&this.accord?.references){
-      const facets=this.accord.references.before(plan,left);
+      const facets=this.accord.references.before(plan,left,s.raw??s);
       if(facets)plan.calculation.facets=facets;
     }
     bindTransformation(plan,graph,projection,e);

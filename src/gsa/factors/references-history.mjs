@@ -1,3 +1,4 @@
+import {Vistas,calibration,consistent,homeward} from './visible-windows.mjs';
 import {Versions,compareEffect} from './versions.mjs';
 import {ReturnPaths} from './return-paths.mjs';
 import {variation,readings} from './variables.mjs';
@@ -14,6 +15,9 @@ const unchanged=(a,b)=>form(a)===form(b);
 // Keep the history of a reference separate from the history of a variable
 // being changed to agree with it. Neither one certifies a local delivery.
 export class References{
+  constructor(windows){
+    if(windows)this.vistas=new Vistas();
+  }
   versions=new Versions();
   paths=new ReturnPaths();
   visible=new Map();
@@ -21,18 +25,19 @@ export class References{
   accepted=new Map();
   interrupt(){
     this.versions.interrupt();
+    if(this.vistas)this.vistas=new Vistas();
     this.accepted.clear();
     this.visible.clear();this.paths=new ReturnPaths();
   }
   inspect(s,v,groups){
     const slot=descriptor(v.target),scope=descriptor(v.display);
-    const mounted=local(s,v.target);
+    const mounted=this.vistas?consistent(s,v.target):local(s,v.target);
     const visible=!v.recalled&&mounted.length===1&&unchanged(mounted[0],v.target);
     const k=JSON.stringify([slot,scope]);
     const prior=this.versions.read(slot,scope);
     const current=visible?this.versions.observe({slot,context:scope,value:form(v.target),
       ref:s.observation,visible}):undefined;
-    const t=current?.current??prior;
+    const t=current?.current??prior??this.vistas?.forTarget(v.target);
     if(!t&&!v.recalled)return;
     if(visible){
       if(!this.visible.has(k)||current?.event==='revised')this.visible.set(k,new Map());
@@ -45,14 +50,15 @@ export class References{
     return {key:k,visible,value:form(v.target),evidence:t,prior:prior?.number,
       event:visible?current?.event:'masked',compatible:t?form(v.target)===t.value:undefined};
   }
-  before(plan,left){
+  before(plan,left,s){
     const {calculation:r,slot:v,group}=plan;
     if(!r||!v)return;
     const contact=r.contacts?.find(t=>t.after===1);
     const axis=contact?.role??(!contact?'fixed':undefined);
     const locator=contact?.law;
     const counter=locator&&this.axis.get(locator);
-    const expectation={axis,values:r.expected,locator,
+    const window=this.vistas&&calibration(s,v.display);
+    const expectation={axis,values:r.expected,locator,...window&&{window},
       ...counter&&{previous:{...counter}}};
     const ref=v.reference;
     if(ref){
@@ -63,6 +69,11 @@ export class References{
         const home=this.paths.plan(context,group.center,visible&&[...visible.values()],left);
         support.returnToView=home??null;
         support.sources=v.recalled?.refs;
+        if(!home&&this.vistas){
+          const origins=this.vistas.origins(v.target);
+          support.revisit=homeward(plan.excursion,origins);
+          if(!origins)support.originUnknown=true;
+        }
       }
       expectation.requirement=support;
     }
@@ -77,7 +88,8 @@ export class References{
   compare(plan,n,event,ref,credit,mask){
     const {calculation:r,slot:v,group}=plan;
     if(!r?.facets&&!this.accepted.size)return;
-    const expected=r?.facets,observed=credit||!expected?[]:local(n,v.display);
+    const expected=r?.facets,observed=credit||!expected?[]:this.vistas?
+      consistent(n,v.display,expected.window):local(n,v.display);
     const seen=observed.map(t=>({value:form(t),axis:unchanged(v.display,t)?'fixed':variation(v.display,t).mode}));
     const result=expected&&compareEffect(expected,seen);
     if(expected?.locator&&result.axis!=null){
