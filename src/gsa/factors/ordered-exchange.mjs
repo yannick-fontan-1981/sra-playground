@@ -1,11 +1,11 @@
 import {sameSequence as same} from './collections.mjs';
 import {comparisons,inventories} from './precedence-table.mjs';
-import {reduceFront,provision} from './ordered-resources.mjs';
+import {reduceFront,provision,optimizeQueues} from './ordered-resources.mjs';
 import {predictVerb} from './syntax.mjs';
 import {contains} from './scene.mjs';
 
 const options=[{}, {reverse:true}, {consume:true}, {tie:'keep'}, {tie:'yield'}];
-function compose(model,budget,surviving){
+function compose(model,budget,surviving,improve){
  const {stages}=model.display;
  const {rel,names,controls}=model.legend;
  const cost=stages.reduce((k,t)=>k+1+t.supply,0);
@@ -14,8 +14,9 @@ function compose(model,budget,surviving){
  for(const mode of surviving){
    const result=provision(stages,rel,choice,mode);
    if(!result)continue;
+   const optimum=improve&&optimizeQueues(stages,rel,choice,mode,result);
    const path=[];
-   for(const {queue,i,right,survivors,add}of result.plan){
+   for(const {queue,i,right,survivors,add}of optimum?.plan??result.plan){
      const terminal=i===stages.length-1;
      path.push({phase:'reduce',command:{d:5},i,before:{left:queue,right},after:{left:survivors,right:[]},next:i,terminal});
      for(const [j,k]of add.entries()){
@@ -25,12 +26,13 @@ function compose(model,budget,surviving){
          after:{left:a.concat(k),right:next===i?[]:stages[next].right},next,terminal:false});
      }
    }
-   return {path,mode,tried:result.tried};
+   return {path,mode,tried:result.tried,analysis:optimum?.analysis};
  }
 }
 const match=(a,b)=>same(a.left,b.left)&&same(a.right,b.right);
 export class OrderedExchange{
- constructor(reference,memory){
+ constructor(reference,memory,abilities={}){
+   this.improve=abilities.residualTests;
    this.reference=reference;this.memory=memory;
    this.modes=options.slice();this.boundary();
  }
@@ -48,7 +50,7 @@ export class OrderedExchange{
      const display=inventories(s,legend);
      if(!display||display.stages.slice(0,-1).some(t=>!t.supply))continue;
      const model={display,legend};
-     const route=compose(model,left,this.modes);
+     const route=compose(model,left,this.modes,this.improve);
      if(!route)continue;
      this.model=model;this.route=route;return;
    }
@@ -67,6 +69,7 @@ export class OrderedExchange{
    const {i,terminal,command,phase,after,next,before}=current;
    const proof={law:'order',phase,stage:i,relation:rel,channel,expected:after,before,next,
      mode:this.route.mode,tried:this.route.tried,terminal,remaining:this.route.path.length,
+     ...!this.hits&&this.route.analysis&&{residuals:this.route.analysis},
      compatible:this.modes.length,verb,confirmed:this.hits};
    return {command,proof,terminal,utility};
  }
@@ -109,7 +112,7 @@ export class OrderedExchange{
    if(ok){this.route.path.shift();this.hits++}
    else{
      this.retired=true;
-     if(removed&&!this.modes.includes(this.route.mode))this.retry=compose(this.model,Infinity,this.modes);
+     if(removed&&!this.modes.includes(this.route.mode))this.retry=compose(this.model,Infinity,this.modes,this.improve);
    }
    return {ok,removed,after,compatible:this.modes.length};
  }

@@ -1,6 +1,7 @@
 // An inscription is a proposed material transformation, not a command.
 // Compose its preconditions backwards with the common search, check the
 // balances forwards, then bind each operation to the current display.
+import {selectionTest,allocationTests} from './reservations.mjs';
 import {RevisableStudy} from './revisable-study.mjs';
 import {sameEncoding as same} from './collections.mjs';
 import {OrderMemory,difference,agrees} from './glyph-order.mjs';
@@ -110,6 +111,8 @@ export class MaterialStudy extends RevisableStudy{
     const mark=evidence(g,action);
     const proof={law:'materialFlow',phase:'projection',action,state,expected,...exchange&&{exchange},
       ...!this.confirmed&&{inscription:reading(g)},
+      ...this.options.residualTests&&{reservation:selectionTest(g,path),
+        ...!this.confirmed&&{withdrawals:allocationTests(g,path)}},
       ...mark&&{mark,verifiedEarlier:this.results.get(id(mark))??0},
       binding:target.binding,relocated:target.relocated,
       confirmed:this.confirmed,expanded:search.expanded,operations:search.route,remaining:path.length};
