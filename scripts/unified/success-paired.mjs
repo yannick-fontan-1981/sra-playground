@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {read,save,evidence,check,digest,matchSet,sum} from './harness.mjs';
 import {inspect} from './panel.mjs';
-import {successes} from './success-contrasts.mjs';
+import {successes} from './admitted-games.mjs';
 const views=['native','transpose','combined'];
 export const series={
   U211e:['factoredwindows','revisionhistory',['LS19','LS20','PORT','CAVA']],
@@ -82,7 +82,8 @@ export const series={
   U226a:['factoredretestmeaning','contradictedinputs',['AS66','FITE','PORT','SEQN','SS08','SS11','TR87']],
   U227b:['factoredcontents','movingset',['HANO','RSWP','SB26']],
   U228a:['factoredsparseinputs','coverageinputs',['AS66','FITE','PORT','SEQN','SS02','SS03','SS04','SS08','SS11','TR87']],
-  U230a:['factoredwidescope','broadscope',['DNOI','FT09','SYME','LOGI','GRAV','AS66','HDLE','HDL2']]
+  U230a:['factoredwidescope','broadscope',['DNOI','FT09','SYME','LOGI','GRAV','AS66','HDLE','HDL2']],
+  U233b:['factoredrivalgoals','singlegoal',['SYME','DNOI','FT09','TR87','CAVA','RLAI','RSRV']]
 };
 export function pack(dir,policies,cohort){
   const trials=[];

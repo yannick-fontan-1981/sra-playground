@@ -219,7 +219,9 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
     }
   }
   e.pursuit?.assess(plans);
-  const sorted=plans.filter(x=>Number.isFinite(x.utility)).sort((a,b)=>b.utility-a.utility);
+  // Withdraw the right to nominate, preserving the public actions and
+  // observation channels available to the other contributors.
+  const sorted=eligibleForChoice(plans,options.withholdProposal).sort((a,b)=>b.utility-a.utility);
   if(!experiment)e.registerExperiments?.(sorted);
   if(!sorted.length)return;
   const choice=e.contacts?.compare(s,sorted);
@@ -278,6 +280,9 @@ export function compareProposals(sorted,options={}){
     }
   }
   return choice;
+}
+export function eligibleForChoice(plans,withheld){
+  return plans.filter(x=>Number.isFinite(x.utility)&&(!withheld||x.relation?.toLowerCase()!==withheld));
 }
 export function pointRole(s,c){return c.p?locus(s,c.p):undefined}
 // A previously uneconomic action may have acquired a new purpose.

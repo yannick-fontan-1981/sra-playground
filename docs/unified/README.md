@@ -10075,3 +10075,60 @@ Le socle U209n atteint déjà 60/138 jeux et 442/931 niveaux. Les vingt verdicts
 3. Puis les parcours à coûts et transformations. Exemples LS19, LS20 et CAVA. Évaluer quelles transformations rapprochent de la destination et lesquelles rendent une condition de victoire inaccessible.
 
 Pour chaque admission, conserver le premier résultat avant distillation. Contrôler par retraits qu'un élargissement était déterminant et isoler la part du transfert par rapport à l'apprentissage local. Une attribution manquante reste indéterminée. Rendre les admissions et les totaux agrégés. Conserver les erreurs historiques des autres décisions et les confronter aux nouvelles hypothèses sans les réécrire.
+
+### U228b–c · Une commande non renseignée ne garantit pas une commande sûre
+
+Sur les deux permutations déjà étudiées, l'accord strict reproduit les 27/52 parties et 212/388 niveaux de U226b. L'apprentissage local reproduit 30 parties et 238 niveaux. Compléter les cases manquantes de la correspondance par des observations locales donne 28 parties et 225 niveaux en 13 082 gestes, dont 96 annulations et 121 reprises. Au regard de l'accord strict, trois parties gagnées, deux perdues, +13 niveaux. 35 erreurs sur 418 complétions. [Archive contrôlée](evidence/U228b-interchanged.json.gz), commande `node scripts/unified/success-control.mjs --check U228b`.
+
+Le [contrôle natif masqué](evidence/U228c-verdict.json) retrouve 59/138 jeux, 434/931 niveaux, aucune admission, un jeu de moins et une perte totale de huit niveaux. 15 671 gestes, 4 061 s cumulées. Variante maintenue uniquement dans son édition historique pour la reproduction. Les éditions suivantes reprennent l'accord strict.
+
+### U230a · Réviser séparément le but, les sites affectés et le changement des valeurs
+
+[Apprentissage de portée](../../src/gsa/factors/response-patterns.mjs) sur les paires modifiées et inchangées. Les relations entre sites sont apprises à plusieurs résolutions. Les observations censurées par un bord gardent une incertitude explicite. Deux explications qui proposent la même carte d'effets ne votent qu'une fois. Le pilote peut exploiter une intervention choisie pour un autre motif, réutiliser la composition binaire existante et rechercher des chemins passant par des valeurs intermédiaires apprises. Un objectif atteint sans crédit perd sa prétention à suffire. Le retrait `broadscope` rétablit la politique antérieure. 34 tests ciblés, dont le changement de plusieurs sites, l'incomplétude d'une grille, un cycle de valeurs, l'abstention et la reprise d'une observation. Pas de conclusion sur le transfert à partir de ces exemples.
+
+### U231 · Recensement des compétences et séparation des résultats
+
+[Lecteur des décisions](../../scripts/unified/competence-inventory.mjs), [39 relations et deux commandes de retour](../../scripts/unified/competence-labels.mjs), [synthèses des 60 réussites](../../scripts/unified/competence-focus.mjs). Données natives U209n antérieures à la série des examens masqués. Les 138 contrôles de rejeu attestent 16 130 gestes. Les jeux terminés représentent 400 niveaux et 10 829 gestes. Sur les 78 autres, 18 ont franchi au moins un niveau. Neuf en ont franchi un, quatre en ont franchi deux, un en a franchi trois, deux en ont franchi cinq et deux en ont franchi six. 42/531 niveaux, 5 301 gestes. Ces totaux se rapportent au socle conservé.
+
+Les feuilles par jeu distinguent décisions sur un niveau crédité, tentatives, antécédents d'enseignement et résultats de retraits. Les 10 888 décisions HID proviennent de parcours historiques distincts. Les 896 règles sont consultables avec leurs hypothèses alternatives ou leurs limites. Les 207 couples modèle–principe et le partage de code proviennent de U215c. Les 143 comparaisons natives des 73 lots appariés U211–U227 concernent 48 jeux et des options précises. Elles ne retirent pas chaque compétence entière.
+
+Production locale par `node scripts/unified/competence-inventory.mjs <dossier-natif-U209n> admitted <chemin-absolu-hors-git.html>`, puis même commande avec `--verify`. La variante `private` génère le fichier réservé à Yannick. Ne pas afficher ses entrées, les utiliser pour choisir les développements, les republier ou importer le rapport dans le pilote. Les deux fichiers sont hors du dépôt. Validation automatique de chaque geste, des passages de niveau, des compteurs de la politique et des empreintes de rejeu. Tests de sélection sur un exemple fictif, sans lecture nominative des dossiers réservés.
+
+### U228d–e et U230b · Contrôles de non-régression
+
+[Deux autres permutations de commandes](evidence/U228d-interchanged.json.gz) sur les 26 réussites sélectionnées avant le test. La règle locale termine 22/52 parties et 174/388 niveaux. L'accord strict en termine 21 et 168 niveaux. La complétion partielle, 21 et 166 niveaux. Par rapport à l'accord strict, deux parties gagnées, deux perdues. La variante reste écartée. [Rejeu des seules réussites admises](evidence/U228e-solved.json.gz) en U228e sur le pilote de U228c, 59/60 et 394/400 en 10 460 gestes. La régression des réussites antérieures concerne TR87, six niveaux. Le solde des deux autres niveaux est agrégé.
+
+[Comparaison U230a](evidence/U230a-paired.json) sur huit réussites, trois présentations, deux bras. 48/48 parties, 330/330 niveaux, 9 282 gestes, aucun parcours modifié. [Examen intégral U230b](evidence/U230b-verdict.json) après rétablissement de l'accord strict et activation de l'apprentissage des effets liés. 60/138 jeux, 442/931 niveaux en 15 852 gestes, 3 134 s cumulées. Aucun niveau perdu et aucune admission. Cet examen ne prouve pas une contribution du nouveau mécanisme.
+
+### U231b · Pronostic de proximité
+
+[Sélection autonome](../../scripts/unified/competence-forecast.mjs) des quatre plus grandes proportions de niveaux franchis du socle parmi les 18 parcours partiels. À égalité, le nombre de niveaux gagnés puis l'ordre alphabétique départagent les entrées. La parenté avec l'un des trois axes déclarés avant U230b est indiquée séparément si cette famille a choisi plus de la moitié des gestes des seuls niveaux gagnés. Une sentinelle de test échoue dès qu'un choix postérieur serait consulté. Les 60 jeux sans passage de niveau ne sont pas classés. Cette liste remise hors dépôt à Yannick est postérieure à U230b. Elle ne prédit ni une probabilité calibrée ni un nombre de gains.
+
+### U232a · Retrait du droit de proposer une action
+
+Plan d'expérience sur les 60 réussites, fixé avant exécution. Prendre pour chaque jeu la relation ayant choisi le plus de gestes du parcours avec tous les raisonnements. Départager les égalités dans l'ordre lexicographique. Rejouer depuis la même ouverture avec les mêmes budgets, la même mémoire, toutes les compétences actives, en retirant avant arbitrage toutes les propositions de cette relation. Une autre compétence peut encore proposer la même commande. Mesurer le résultat, le trajet, les gestes et le coût. Le contraste concerne la possibilité de choisir par cette relation dans une politique précise. Il n'isole ni toute l'activité du module, ni la nécessité de chaque principe HID. [Protocole exécutable](../../scripts/unified/nomination-study.mjs).
+
+### U233a–c · Comparer des buts concurrents à partir des futurs accessibles
+
+Le [banc de motifs](../../scripts/unified/pattern-bench.mjs) soumet à l'organe de correction seulement l'image publique, le menu et le budget. La validation terminale vient du banc. Six familles d'effets, quatre sortes de buts et quatre configurations de départ, avec des tailles, orientations d'altération et palettes variables. [Version antérieure](evidence/U233a-pattern.json.gz), 58/96, dont 0/24 pour les fonds uniformes. [Version élargie](evidence/U233c-pattern.json.gz), 96/96 en 414 gestes, 334 portées prévues exactement. Le budget est de 16 gestes par situation. Ces mesures de mise au point portent sur un organe isolé sans arbitrage avec le reste du pilote.
+
+Les hypothèses de fond uniforme et de régularité utilisent la longueur d'une description du motif et de ses exceptions. Chaque hypothèse distingue les positions encore à changer, les successeurs de valeur inconnus et les cycles impossibles. Pour des effets commutatifs, tout chemin doit toucher chaque position encore incorrecte. Limiter les bifurcations par ce principe, raccourcir les cycles en préservant les transitoires, comparer le suffixe réévalué à la recherche courante et préférer un trajet réalisable pour un autre but à une sonde non décisive.
+
+Avant l'évaluation, le lot de réserve est fixé à six autres formes de portée, mêmes quatre classes d'objectifs, 96 situations générées. Comparer le même code avec et sans `singlegoal`, puis confronter le pilote complet aux trajectoires admises et au panel natif masqué. Aucune situation synthétique ne donne de crédit au panel.
+
+### U232a · Dépendance au raisonnement le plus sollicité
+
+[120 parcours du contrôle](evidence/U232a-nominations.json.gz) reconstitués et vérifiés deux fois, 15 787 gestes. Pilote figé `c94dbb075`, commande `node scripts/unified/nomination-study.mjs --replay`. Les sondes directes d'identification des commandes sont comptées dans le coût et n'ont pas de proposition à retirer. Lors du contrôle, huit de ces sondes sur SEQN ont révélé la différence entre ces deux compteurs.
+
+| Bras | Jeux | Niveaux | Gestes | CPU cumulé |
+|---|---:|---:|---:|---:|
+| Toutes les propositions | 60/60 | 400/400 | 10 557 | 1 278,34 s |
+| Sans la relation dominante de chaque partie | 3/60 | 52/400 | 5 230 | 702,99 s |
+
+27 relations dominantes. Une perte de niveaux dans 57 jeux, dont 38 qui ne franchissent plus le premier niveau. Les trois jeux encore résolus changent de parcours et consomment davantage, FITE 49 → 105, GLOB 14 → 263 et REGN 27 → 70. Les mouvements relatifs concernent treize réussites, ensemble 104 → 1 niveaux. La dépendance à ces propositions dans ce pilote ne suffit pas à démontrer leur origine par transfert. La commande du lecteur U231 avec le mode `causal` donne le détail pour les 60 jeux.
+
+### U233d–f · Le bénéfice sur le lot de réserve ne suffit pas à changer le score natif
+
+[Sans les nouvelles hypothèses](evidence/U233d-pattern.json.gz) puis [avec elles](evidence/U233e-pattern.json.gz) sur 96 situations réservées, 27 → 72 réussites. 45 gains, 0 perte, 24 situations non résolues. 311 → 592 gestes, dont 162 → 156 sur les réussites communes. 249 → 476 prévisions exactes de portée. Contrôle sur un mécanisme isolé, six nouvelles lois de propagation et les mêmes familles de buts. Il ne s'agit pas d'un transfert depuis une mémoire d'un autre jeu.
+
+[Sept jeux admis](evidence/U233b-paired.json) en natif, transposition et transformation combinée. Les 42 parties finissent, 252 niveaux et 2 892 gestes, aucun changement de trajet entre les deux bras. [Panel masqué](evidence/U233f-verdict.json), 60/138, 442/931, 15 852 gestes, 2 268 s cumulées. Aucune admission ni perte de niveau. L'objectif de dix réussites non admises demeure à zéro. Les travaux suivants portent sur les relations entre mobile, destination et effet de l'arrivée.

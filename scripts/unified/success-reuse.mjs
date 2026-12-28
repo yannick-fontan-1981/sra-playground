@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {read,save,digest,evidence,check,matchSet,sum} from './harness.mjs';
-import {successes} from './success-contrasts.mjs';
+import {successes} from './admitted-games.mjs';
 import {inspect} from './panel.mjs';
 const baselinePolicy='counted-factoredresidualtests';
 const path=evidence+'U215c-reuse.json.gz';

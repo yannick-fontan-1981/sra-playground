@@ -66,7 +66,8 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {relays:checkpoint.relays&&!cut.includes('custodians')&&!cut.includes('transferstance'),
+  const withholdProposal=cut.find(k=>k.startsWith('nomination'))?.slice('nomination'.length);
+  return {...withholdProposal&&{withholdProposal},relays:checkpoint.relays&&!cut.includes('custodians')&&!cut.includes('transferstance'),
     handover:checkpoint.handover&&!cut.includes('transferstance'),
     cores:checkpoint.cores&&!cut.includes('localcores'),
     safeViews:checkpoint.safeViews&&!cut.includes('viewmargin')&&!cut.includes('activewindows')&&!cut.includes('revisionhistory'),
@@ -271,6 +272,7 @@ export function configuration(policy){
     trackContents:checkpoint.trackContents&&!cut.includes('movingset'),
     sparseInputs:checkpoint.sparseInputs&&!cut.includes('coverageinputs'),
     scopeRevision:checkpoint.scopeRevision&&!cut.includes('broadscope'),
+    rivalGoals:checkpoint.rivalGoals&&!cut.includes('singlegoal'),
     noKeyRestart:cut.includes('inputrestart'),
     meaningSource:cut.includes('localmeaning')?'checkedLocal':cut.includes('priormeaning')?'checkedPrior':'contrast',
     localDirections:cut.includes('localdirections'),

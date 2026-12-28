@@ -133,18 +133,74 @@ export function repairable(points,values,options={}){
   if(!targets.some(v=>v!=null)||top.some(t=>t.proposals.some((x,i)=>x!==targets[i])))return;
   return {targets:targets.map((u,i)=>u??values[i]),proof:{chosen,rival:all.find(t=>t.proposals.some((v,i)=>v!==targets[i]))??null,tests:all.length}};
 }
+// Propose a latent regular field and the exceptional edits that would
+// generate the display. In a binary field a discrepancy specifies the
+// other value completely. Do not pay for that symbol a second time.
+// The cost is a relative description length, never a probability.
+export function latentGoals(points,values,options={}){
+  const size=points.length;
+  if(size!==values.length||size<4||size>128||values.some(t=>t==null))return [];
+  const alphabet=new Set(values);
+  if(alphabet.size<2)return [];
+  const plans=partitions(points,options);
+  const targets=new Map();
+  const bitsPerCell=log(alphabet.size);
+  const examples=range(size);
+  function add({groups,operation},tax){
+    const ideal=values.slice();
+    for(const group of groups){
+      const mode=largest(values,group);
+      if(!mode||2*mode[1]<=group.length)return;
+      for(const i of group)ideal[i]=mode[0];
+    }
+    const errors=ideal.reduce((n,t,i)=>n+Number(t!==values[i]),0);
+    if(!errors)return;
+    const mask=cost(size,errors)+log(1+errors)+errors*log(alphabet.size-1);
+    const bits=(size-groups.length)*bitsPerCell-mask-tax;
+    if(bits<=0)return;
+    const id=JSON.stringify(ideal);
+    if((targets.get(id)?.proof.chosen.bits??0)>=bits)return;
+    const proposals=ideal.map((v,i)=>values[i]===v?null:v);
+    const chosen={operation,bits,errors,proposals,exceptionCost:mask,groups:groups.length,except:[],missing:0};
+    targets.set(id,{targets:ideal,proof:{chosen,tests:plans.length+1,tentative:true}});
+  }
+  add({groups:[examples],operation:{constant:true}},log(size+1));
+  for(const p of plans)add(p,log(plans.length+1));
+  return [...targets.values()].sort((a,b)=>b.proof.chosen.bits-a.proof.chosen.bits);
+}
+function rivalFields(points,values,story,options){
+  const unique=new Set(story?[JSON.stringify(story.targets)]:[]);
+  const rivals=latentGoals(points,values,options);
+  const trials=[];
+  for(const r of rivals){
+    const key=JSON.stringify(r.targets);
+    if(unique.has(key))continue;
+    unique.add(key);
+    const previous=options.earlierGoal;
+    const analogous=previous&&JSON.stringify(previous.operation)===JSON.stringify(r.proof.chosen.operation);
+    if(analogous)r.proof.earlier=previous.ref;
+    trials.push(r);
+  }
+  trials.sort((a,b)=>Number(!!b.proof.earlier)-Number(!!a.proof.earlier));
+  return trials.slice(0,3);
+}
 export function implied(s,options={}){
   const items=[];
   for(const z of layouts(s)){
     if(z.byPattern.size>1||z.cells.some(c=>c.pattern)||z.byHue.size<2)continue;
     const points=z.cells.map(c=>c.p),values=z.cells.map(c=>c.base);
     const story=repairable(points,values,options.scopeRevision?{...options,restored:true}:options);
-    if(!story)continue;
+    const trials=story?[story]:[];
+    if(options.rivalGoals)trials.push(...rivalFields(points,values,story,options));
+    if(!trials.length)continue;
     const sites=z.cells.map(c=>c.t.bbox);
-    const allowed=story.targets.map(k=>[k]);
-    const source=story.proof.chosen.errors?options.restored??null:null;
-    const tentative=story.proof.chosen.errors&&!source;
-    items.push({model:{...story.proof,points,values,source,...tentative&&{tentative:true}},sites,allowed});
+    for(const [j,test]of trials.entries()){
+      const allowed=test.targets.map(k=>[k]);
+      const source=story===test&&test.proof.chosen.errors?options.restored??null:null;
+      const tentative=test.proof.chosen.errors&&!source;
+      const ranked=options.rivalGoals?{alternative:j,candidates:trials.length}:{};
+      items.push({model:{...test.proof,points,values,source,...ranked,...tentative&&{tentative:true}},sites,allowed});
+    }
   }
   return items;
 }
