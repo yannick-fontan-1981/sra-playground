@@ -9677,3 +9677,16 @@ Contrôles hors jeu avec `node --test tests/unified/contingent-plan.test.mjs`. U
 Protocole défini sur les 60 démonstrations admises. Inverser deux gestes, ou retirer une occurrence d'un geste répété, puis prolonger par au plus deux gestes de la suite initiale. Tester toutes les paires de clics adjacents et la première occurrence de chaque autre type de paire par niveau. Séparer les déplacements opposés, répétés et obliques. Conserver le départ, le film, les effets publics et la preuve de restauration. Une expérience arrêtée par un succès ou par le menu ne vaut pas mesure du deuxième geste.
 
 La seconde expérience teste un point avant et après le geste intervenu. Choix indépendant du clic démontré parmi quatre groupes de composantes repérées à l'image suivante. Point d'une nouvelle couleur à cet endroit, objet modifié ailleurs, voisin d'une modification, autre objet. Réutilisation des mesures physiques à adresse identique. Les coûts d'annulation et de reconstruction sont facturés. Le changement visible est un premier indicateur de disponibilité, distinct d'un effet utile.
+
+### U218b–c — Un changement de disponibilité peut aller dans les deux sens
+
+[Interventions physiques](evidence/U218b-conditions.json.gz) sur les 1 641 enchaînements à deux clics des 33 jeux concernés. 5 428 comparaisons correspondant à 10 613 interventions distinctes, dont 8 550 nouvelles, et 25 228 gestes facturés. Parmi ceux-ci 5 775 gestes de rejeu de préfixe et 8 493 tentatives de retour. 8 392 annulations et neuf réinitialisations sont confirmées. 149 reconstructions complètes. Les nombres sont des fréquences par point sondé, sans extrapolation aux pixels du plateau.
+
+| Classe au moment du second geste | Points | Inactif → actif | Actif → inactif |
+|---|---:|---:|---:|
+| Nouvelle couleur au point | 1 604 | 160 / 699 | 247 / 905 |
+| Modification ailleurs sur le même objet | 685 | 51 / 499 | 19 / 186 |
+| Voisinage d'une modification | 1 498 | 85 / 822 | 96 / 676 |
+| Ailleurs | 1 641 | 50 / 1 068 | 30 / 573 |
+
+[Transfert de la prévision](evidence/U218c-conditions.json.gz) avec séparation en cinq groupes et poids égal par jeu. Erreur quadratique moyenne de 0,2437 sans connaître le résultat du point avant le geste, de 0,1695 avec la description de la transition et le résultat précédent, de 0,1399 en prévoyant une réponse inchangée, de 0,1243 avec la fréquence par état précédent apprise chez les donneurs. La description détaillée ne bat pas ce dernier témoin. Ce test accorde l'essai antérieur au prédicteur. Le pilote devra l'avoir effectivement réalisé. Vérification par `node scripts/unified/test-conditions.mjs` et `node scripts/unified/teach-preconditions.mjs --verify`.
