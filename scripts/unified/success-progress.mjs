@@ -12,6 +12,8 @@ import {reviewOrders} from './success-orders.mjs';
 import {inspectPrograms,forecasts} from './success-programs.mjs';
 import {inspectComponents} from './success-components.mjs';
 import {suffixes} from './success-suffixes.mjs';
+import {observations} from './success-surveys.mjs';
+import {repairs} from './success-repairs.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -192,6 +194,25 @@ export function revisions(){
     record('RECR',3,'model',['residuals','ordered-resources','ordered-exchange'],
       'Le quota reste distinct de la contribution du rôle à la réduction. Le choix à coût égal optimise la réserve finale. Les mesures sur les deux jeux de films et les suppressions confirment la différence.',
       {source:'U211u-paired',orders,interventions});
+  }
+  {
+    const {summary,arms,measurement}=observations();
+    const recovered=repairs();
+    assert(summary.withdrawn&&summary.withdrawn===summary.success&&summary.reversed>0);
+    assert(arms.every(t=>t.both.moves<t.inquiryproof.moves));
+    record('GRIL',1,'principle',['glyph-sight','partial-figures','decision-tree','observation-cost'],
+      'Une preuve de forme et une réponse enregistrée sont distinctes. Les suppressions unitaires de toutes les sondes avec réponses fixées gardent le crédit. Le retrait des sélections et des entrées fait échouer la saisie.',
+      {source:'U211v-surveys',summary,measurement});
+    assert(summary.rejected===recovered.early+recovered.late&&summary.repaired===recovered.early);
+    assert(recovered.late>0&&recovered.early>0);
+    record('GRIL',2,'principle',['partial-figures','observation-cost'],
+      'Le pilote prévoit les substitutions par destinataire, leur correction et les exclusions de combinaisons. Une substitution erronée se corrige immédiatement avant la dernière réponse. Quand le refus rétablit l’origine, il faut réinscrire les réponses dont les preuves restent valides.',
+      {source:'U211w-repairs',recovered});
+    assert(summary.restored>summary.useful&&summary.useful>0&&summary.repeated===0&&summary.full===0);
+    assert(recovered.reset>0&&recovered.saved>0);
+    for(const dimension of ['model','principle'])record('GRIL',3,dimension,['partial-figures','observation-cost','diagnosis','inferences'],
+      'Le bilan de chaque observation distingue les exclusions immédiates, les exclusions encore indispensables, les cycles et les engagements effacés. L’essai de retour isole le coût du déplacement et celui des observations répétées. La connaissance est conservée après remise à zéro exacte si le support et le catalogue concordent. Le gain de réutilisation est mesuré sur les seules réponses visuelles.',
+      {source:'U211v-surveys',summary,recovered,measurement});
   }
   return updates;
 }
