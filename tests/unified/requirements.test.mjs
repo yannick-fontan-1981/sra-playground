@@ -61,3 +61,13 @@ test('the equality of formal endpoints does not prove the intervening states wer
   assert(result.endpoint.reverse);assert.equal(result.path.proof.reverse,null);
   assert.equal(result.path.proof.reference,true);
 });
+
+import {edition,withdrawals} from '../../src/gsa/factors/editions.mjs';
+test('a new policy must preserve the meaning of all earlier names',()=>{
+  assert(!edition('factoredconditions').componentTests);
+  assert(!edition('factoredprograms').componentTests);
+  const {componentTests,...newer}=edition('factoredclauses');
+  assert(componentTests);
+  assert.deepEqual({...newer,componentTests:false},edition('factoredprograms'));
+  assert.deepEqual(withdrawals('factoredclauseswithoutcomponentproof'),['componentproof']);
+});
