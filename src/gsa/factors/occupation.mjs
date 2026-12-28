@@ -163,7 +163,7 @@ export class Occupation{
     }
     return {command:{d:6,p:cell.p},g:t,board,proposal,open,cell,rule,...experiment&&{experiment},
       proof:{law:rule.op,shapes:rule.forms,examples:rule.n,stretch,gravity,
-        ...experiment&&{handover:{focus:experiment.focus,groups:terms.length,reused:!!choice.reusable,
+        ...experiment&&{reactionPlan:{focus:experiment.focus,groups:terms.length,reused:!!choice.reusable,
           markers:experiment.pins,prior:experiment.before.map(t=>t.holds),
           variants:experiment.branches.map(({response,decision,defeated})=>({response,defeated,
             next:decision?.site,ready:decision?.ready,expanded:decision?.expanded}))}},
