@@ -88,6 +88,7 @@ const identityModes = new Map([
   ['investigate-reflection', () => new ReflectiveEpisode(composed)],
   ['investigate-temporal', () => new TemporalEpisode(composed)],
   ['investigate-revision', () => new TemporalEpisode(extended)],
+  ['investigate-observers', (memory) => new ObservationEpisode(memory)],
   ['investigate-observations', (memory) => new ObservationEpisode(memory)],
   ['investigate-criteria', (memory) => new PrincipleEpisode(memory)],
   ['investigate-principles', (memory) => new PrincipleEpisode(memory)],
