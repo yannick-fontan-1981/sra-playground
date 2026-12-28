@@ -3,6 +3,7 @@
 // change can refine the hypothesis or refute all its proposed symmetries.
 import {Transformations,deriveNext,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
+import {References} from './references-history.mjs';
 import {Drift} from './drift.mjs';
 import {readings,extend,difference,projectChange,replace} from './variables.mjs';
 import {key,move,taxicab,contains,at,unit} from './scene.mjs';
@@ -161,6 +162,7 @@ export class Accord{
       this.contributors.clear();
       this.drift=new Drift();
     }
+    if(this.options.versions)this.references=new References();
     if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
     this.positions=new Map();
@@ -169,6 +171,7 @@ export class Accord{
     this.previous=undefined;this.denied=new Set();this.offers=undefined;
   }
   restore(){
+    this.references?.interrupt();
     if(this.options.timed)this.clock=new Rhythm();
     this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;
   }
@@ -219,6 +222,7 @@ export class Accord{
     }
     for(const t of list){
       t.recalled=s.remembered?.(t.target);
+      if(this.references)t.reference=this.references.inspect(raw,t,groups);
       if(atlas&&this.certified.size&&!s.remembered?.(t.display))atlas.mark(t,raw);
     }
     return this.offers={list,groups};
@@ -229,6 +233,7 @@ export class Accord{
   // only while the current observation still supports the comparison.
   satisfaction(v){
     if(!v.alike)return;
+    if(v.reference?.compatible===false)return;
     const proof=this.reached.get(address(v));
     if(proof?.match&&(proof.match!==identity(v.display)||proof.match!==identity(v.target)))return;
     return proof;
@@ -322,6 +327,8 @@ export class Accord{
     if(!this.offers)return;
     const {list,groups}=this.offers;
     const {s,c}=p;
+    if(!credit)this.references?.move(p,event,ref,groups);
+    const facets=this.references?.compare(p.plan,n,event,ref,credit,e.surface?.active?e.surface.shade:undefined);
     const consumption=this.quantity?.observe(event,ref);
     const uptake=p.plan.calculation?.uptake;
     if(uptake&&consumption){
@@ -353,7 +360,7 @@ export class Accord{
           granted.push(evidence.ref);
         }
       }
-      if(granted.length)return {granted};
+      if(granted.length||facets)return {granted,...facets&&{facets}};
       return;
     }
     if(this.clock){
@@ -430,7 +437,7 @@ export class Accord{
         this.denied.add(forecast.contact+'@'+key(forecast.p));
       }
     }
-    return attained||learned.length||consumption||push.length?{...attained&&{attained},...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
+    return attained||learned.length||consumption||push.length||facets?{...facets&&{facets},...attained&&{attained},...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
   }
 }
 

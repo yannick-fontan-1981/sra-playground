@@ -58,7 +58,8 @@ export function configuration(policy){
   if(!checkpoint.shared&&!['factored','factoredraw','factoredroles','factoredverbs','factoredlocal','factoredteach','factoredbroad',
        'factoredsilent','factoredreactive','factoredforward'].includes(name))
     throw Error('Unknown experiment');
-  return {exclusions:checkpoint.exclusions&&!cut.includes('pathexclusions'),controls:checkpoint.controls&&!cut.includes('controls'),
+  return {versions:checkpoint.versions&&!cut.includes('revisionhistory'),
+    exclusions:checkpoint.exclusions&&!cut.includes('pathexclusions'),controls:checkpoint.controls&&!cut.includes('controls'),
     noGridFrames:cut.includes('gridframes'),
     noTileOrigin:cut.includes('tileorigin'),noDepartureOrigin:cut.includes('departureorigin'),
     frameCut:(cut.includes('primaryframes')?1:0)+(cut.includes('secondaryframes')?2:0),
@@ -490,6 +491,10 @@ export class Reasoner{
     }
     if(plan.sample?.length)projection('freshEvidence',plan.terms[0],true,'no new area is observed',n=>
       plan.sample.some(k=>n.rows[Math.floor(k/n.w)][k%n.w]!==e.surface.shade));
+    if(plan.calculation&&this.accord?.references){
+      const facets=this.accord.references.before(plan,left);
+      if(facets)plan.calculation.facets=facets;
+    }
     bindTransformation(plan,graph,projection,e);
     bindRegistration(plan,s,graph,projection);
     const restoration=bindRepair(plan,graph,projection,e);

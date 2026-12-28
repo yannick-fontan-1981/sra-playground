@@ -2,6 +2,7 @@
 // question at a location is distinct from evidence of a useful answer.
 import {learnSpace,orient,pursuit,lit,expectedCount} from './passages.mjs';
 import {groundAfter,counsel,weight} from './purposes.mjs';
+import {indexPairs} from './pair-history.mjs';
 import {absent} from './availability.mjs';
 import {result} from './exchange.mjs';
 import {sites,evaluate} from './site-roles.mjs';
@@ -39,6 +40,10 @@ export class Spatial{
   offer(e,scene,menu,left,plans,options){
     if(this.hint&&!options.noWalk&&!options.noPlan&&!options.noAxes){
       const h=orient(this.hint,scene,menu,options);
+      if(h&&options.versions&&!options.noRedirect){
+        h.reading.covered=h.x.source;
+        h.reading.versions=indexPairs(h.reading,scene.observation,this.hint.intervention);
+      }
       if(h)for(const p of destinations(this.memory,this.page,h,left,options)){
         p.field.scene=scene;
         plans.push(p);
@@ -105,6 +110,7 @@ export class Spatial{
       ask(target?'link':'arrival',x.t,target?.source??cell.source,'another receiver or a different destination',
         n=>arrival(plan.field,n));
       const {reading}=plan.field.offer;
+      if(reading?.versions?.length)receipt.pairs=reading.versions;
       if(reading&&!reading.trace.refuted&&reading.trace.obligations.has(key(cell.source))){
         ask('distinct-contacts',cell.t,expectedCount(plan.field.offer,cell,target),
           'the display measures a different property, or only one site responds',n=>lit(reading.trace,n));
@@ -154,7 +160,10 @@ export class Spatial{
     if(this.hint&&!credit){
       const reading=field?.offer?.reading??orient(this.hint,p.s,[p.c.d])?.reading;
       const anchor=reading&&pursuit(reading,n);
-      if(anchor)this.hint.anchor=anchor;else this.hint=undefined;
+      if(anchor){
+        this.hint.anchor=anchor;
+        if(this.options.versions)this.hint.intervention={action:p.c,source:p.ref,return:ref};
+      }else this.hint=undefined;
     }
     if(!this.hint&&!credit&&this.triedSpaces.size<4){
       const k=p.c.d;

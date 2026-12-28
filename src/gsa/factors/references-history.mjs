@@ -1,0 +1,122 @@
+import {Versions,compareEffect} from './versions.mjs';
+import {ReturnPaths} from './return-paths.mjs';
+import {variation,readings} from './variables.mjs';
+import {sameSlot,form} from './orbits.mjs';
+import {destination} from './carrier.mjs';
+import {key} from './scene.mjs';
+
+const descriptor=x=>[x.p,x.a,x.b,x.scale];
+const unique=items=>[...new Map(items.map(t=>[form(t),t])).values()];
+const local=(s,t)=>unique(readings(s).filter(r=>sameSlot(r,t)));
+const groupOf=g=>[g.rate,g.parts.map(t=>t.shape)];
+const unchanged=(a,b)=>form(a)===form(b);
+
+// Keep the history of a reference separate from the history of a variable
+// being changed to agree with it. Neither one certifies a local delivery.
+export class References{
+  versions=new Versions();
+  paths=new ReturnPaths();
+  visible=new Map();
+  axis=new Map();
+  accepted=new Map();
+  interrupt(){
+    this.versions.interrupt();
+    this.accepted.clear();
+    this.visible.clear();this.paths=new ReturnPaths();
+  }
+  inspect(s,v,groups){
+    const slot=descriptor(v.target),scope=descriptor(v.display);
+    const mounted=local(s,v.target);
+    const visible=!v.recalled&&mounted.length===1&&unchanged(mounted[0],v.target);
+    const k=JSON.stringify([slot,scope]);
+    const prior=this.versions.read(slot,scope);
+    const current=visible?this.versions.observe({slot,context:scope,value:form(v.target),
+      ref:s.observation,visible}):undefined;
+    const t=current?.current??prior;
+    if(!t&&!v.recalled)return;
+    if(visible){
+      if(!this.visible.has(k)||current?.event==='revised')this.visible.set(k,new Map());
+      for(const g of groups){
+        const context=JSON.stringify(groupOf(g));
+        if(!this.visible.get(k).has(context))this.visible.get(k).set(context,new Map());
+        this.visible.get(k).get(context).set(key(g.center),g.center);
+      }
+    }
+    return {key:k,visible,value:form(v.target),evidence:t,prior:prior?.number,
+      event:visible?current?.event:'masked',compatible:t?form(v.target)===t.value:undefined};
+  }
+  before(plan,left){
+    const {calculation:r,slot:v,group}=plan;
+    if(!r||!v)return;
+    const contact=r.contacts?.find(t=>t.after===1);
+    const axis=contact?.role??(!contact?'fixed':undefined);
+    const locator=contact?.law;
+    const counter=locator&&this.axis.get(locator);
+    const expectation={axis,values:r.expected,locator,
+      ...counter&&{previous:{...counter}}};
+    const ref=v.reference;
+    if(ref){
+      const {key:k,...support}=ref;
+      if(!support.visible){
+        const context=groupOf(group);
+        const visible=this.visible.get(k)?.get(JSON.stringify(context));
+        const home=this.paths.plan(context,group.center,visible&&[...visible.values()],left);
+        support.returnToView=home??null;
+        support.sources=v.recalled?.refs;
+      }
+      expectation.requirement=support;
+    }
+    return expectation;
+  }
+  move(p,event,ref,groups){
+    for(const g of groups){
+      const d=destination(g,event.delta);
+      if(d)this.paths.record(groupOf(g),g.center,p.c,d,ref);
+    }
+  }
+  compare(plan,n,event,ref,credit,mask){
+    const {calculation:r,slot:v,group}=plan;
+    if(!r?.facets&&!this.accepted.size)return;
+    const expected=r?.facets,observed=credit||!expected?[]:local(n,v.display);
+    const seen=observed.map(t=>({value:form(t),axis:unchanged(v.display,t)?'fixed':variation(v.display,t).mode}));
+    const result=expected&&compareEffect(expected,seen);
+    if(expected?.locator&&result.axis!=null){
+      const score=this.axis.get(expected.locator)??{support:0,opposition:0,unknownValue:0,incorrectValue:0};
+      score[result.axis?'support':'opposition']++;
+      if(result.exact===false)score.incorrectValue++;
+      if(result.exact==null)score.unknownValue++;
+      this.axis.set(expected.locator,score);
+    }
+    if(credit)return {effect:result,closed:true};
+    const reached=expected&&destination(group,event.delta);
+    const arrival=reached&&key(reached)===key(r.arrival);
+    const conditions=[];
+    for(const [id,old]of this.accepted){
+      const exposed=local(n,old.target);
+      const at=local(n,old.display);
+      if(appearance(n,old.target,mask)==='uniform'){
+        const changed=at.length>0&&at.every(t=>form(t)!==old.value);
+        if(!old.proof||changed&&!old.verified)
+          conditions.push({id,event:old.proof?'retained':'vacated',contact:old.contact,
+            first:old.proof,afterChange:changed});
+        old.proof??=ref;
+        if(changed)old.verified??=ref;
+      }else if(exposed.length===1&&form(exposed[0])===old.value){
+        conditions.push({id,event:'returned',contact:old.contact,first:old.proof});
+        this.accepted.delete(id);
+      }
+    }
+    if(arrival&&r.aligned){
+      this.accepted.set(r.id,{contact:ref,value:r.want,display:v.display,target:v.target});
+      conditions.push({id:r.id,event:'entered',contact:ref});
+    }
+    return result||conditions.length?{effect:result,...conditions.length&&{conditions}}:undefined;
+  }
+}
+function appearance(n,t,mask){
+  const [x,y,u,v]=t.bbox;
+  const color=n.rows[y][x];
+  if(color===mask)return;
+  for(let j=y;j<=v;j++)for(let i=x;i<=u;i++)if(n.rows[j][i]!==color)return;
+  return 'uniform';
+}
