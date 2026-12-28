@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "code": "MEMO",
+  "path": "66084b99e8b109b1639c54b77a203b61c659ed0ed093e16a2e21ca275f4cad4d",
+  "instrument": "recallStudies",
+  "world": "Une série présente des populations successives et une progression visible. La bonne intervention dépend du contenu précédent, des rôles sélectionnés et de la relation d’équivalence admise.",
+  "principle": "Confronter la référence immédiate, son résidu, le dernier choix et l’historique. Réviser les attributs utiles sans perdre les occurrences. Distinguer restauration de la question et restauration du futur.",
+  "limits": "Les 54 rappels ne distinguent pas la collection précédente entière de son résidu. Les cas discriminants construits séparément vérifient la capacité d’apprendre une exclusion. Les collisions visibles exigent une suspension de choix.",
+  "next": "Contredire l’exclusion par une désignation de l’ancien choix parmi deux antécédents. Provoquer une erreur, réobserver la scène restaurée et comparer la poursuite à un reset.",
+  "levels": [
+    {
+      "goal": "Apprendre sur les désignations puis choisir sans indice.",
+      "program": "amorce singleton guide guide guide guide libre libre memoire fin"
+    },
+    {
+      "goal": "Réutiliser la question dans une population plus grande.",
+      "program": "transfert singleton libre libre memoire libre libre memoire memoire fin"
+    },
+    {
+      "goal": "Ne plus employer la couleur comme identité suffisante.",
+      "program": "transfert monochrome monochrome monochrome monochrome silhouette silhouette monochrome silhouette fin"
+    },
+    {
+      "goal": "Réviser la couleur et l’orientation en gardant la référence immédiate.",
+      "program": "transfert couleur rotation couleur rotation couleur rotation couleur couleur fin"
+    },
+    {
+      "goal": "Comparer les masques après normalisation d’échelle.",
+      "program": "transfert zoom compose zoom compose zoom zoom zoom couleur fin"
+    },
+    {
+      "goal": "Conserver tous les candidats et contrôler les confusions à forte densité.",
+      "program": "transfert couleur rotation couleur couleur zoom rotation foule compose terminal"
+    }
+  ],
+  "rules": {
+    "amorce": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        26,
+        38
+      ],
+      "signal": "Une figure unique est indiquée.",
+      "model": "L’amorçage pourrait fournir le premier antécédent.",
+      "aim": "Enregistrer sa forme complète et mesurer le progrès.",
+      "rival": "Le contour est une décoration sans rôle d’enseignement.",
+      "test": "Comparer l’avancée à la commande et la première collection suivante.",
+      "principle": "Conserver les objets avant l’action qui les remplace.",
+      "transfer": "Tutoriel de choix par exemple.",
+      "exception": "La première réponse n’identifie pas la règle de succession.",
+      "reading": "Le contour motive la recherche d’une relation.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "singleton": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        166,
+        172
+      ],
+      "signal": "La collection précédente était réduite au choix initial.",
+      "model": "L’exclusion stricte laisserait un ensemble vide.",
+      "aim": "Tester le premier rappel sans exclure le seul antécédent.",
+      "rival": "La première figure ne pourrait jamais être rappelée.",
+      "test": "Vérifier que la figure réapparue fait avancer le cran.",
+      "principle": "Traiter explicitement la condition d’amorçage.",
+      "transfer": "Apprentissage d’une relation sans deuxième témoin.",
+      "exception": "Une population initiale multiple exige une autre base.",
+      "reading": "Le premier rappel suit le démarrage solitaire.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "guide": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        166,
+        172
+      ],
+      "signal": "Un contour distingue une figure dans une population multiple.",
+      "model": "Le choix peut provenir de la scène précédente sans être celui du dernier clic.",
+      "aim": "Retenir les autres figures et comparer les explications.",
+      "rival": "Le dernier clic est toujours à reproduire.",
+      "test": "Calculer les correspondances du dernier choix, du résidu et de la collection entière avant de suivre l’indice.",
+      "principle": "Apprendre du contraste entre exemples et concurrents.",
+      "transfer": "Désignation partielle d’objets à mémoriser.",
+      "exception": "Deux règles produisant le même ensemble restent en concurrence.",
+      "reading": "Les six premières désignations permettent de comparer des antécédents.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "libre": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        193,
+        199
+      ],
+      "signal": "Une correspondance survit sans contour.",
+      "model": "Les choix non traités constituent une réserve de références possibles.",
+      "aim": "Désigner la seule occurrence compatible.",
+      "rival": "Sans contour il faut changer de règle.",
+      "test": "Comparer les alternatives puis vérifier la prochaine progression.",
+      "principle": "Transférer une relation apprise plutôt qu’un emplacement.",
+      "transfer": "Réemploi d’une instruction après disparition de l’aide.",
+      "exception": "Une égalité de candidats ne permet pas un choix certain.",
+      "reading": "Les nouveaux niveaux retirent ce marquage.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "memoire": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        193,
+        199
+      ],
+      "signal": "Un souvenir plus ancien peut ressembler à une autre occurrence.",
+      "model": "Le bon antécédent est dans la collection immédiatement antérieure.",
+      "aim": "Écarter les rappels trop anciens.",
+      "rival": "Toute forme déjà vue justifie un choix.",
+      "test": "Comparer le nombre de candidats de la mémoire cumulée et de la fenêtre immédiate.",
+      "principle": "Dater les souvenirs avant leur réutilisation.",
+      "transfer": "Filtre de récence dans une succession d’objets.",
+      "exception": "Une règle portant sur deux étapes demanderait une fenêtre différente.",
+      "reading": "Plusieurs objets simultanés doivent rester disponibles.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "transfert": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        193,
+        199
+      ],
+      "signal": "La série redémarre avec une seule forme sans aide.",
+      "model": "L’hypothèse de relation subsiste, les anciennes occurrences expirent.",
+      "aim": "Réinitialiser la mémoire de scène et garder l’apprentissage de méthode.",
+      "rival": "Le dernier choix du niveau précédent reste la référence.",
+      "test": "Contrôler la remise à zéro et l’avancée sur la nouvelle forme unique.",
+      "principle": "Distinguer mémoire de méthode et contexte temporaire.",
+      "transfer": "Nouvel épisode avec objets différents.",
+      "exception": "Une progression continue exigerait une vérification de frontière.",
+      "reading": "Le rappel sans contour réutilise une loi antérieure.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "monochrome": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        220,
+        226
+      ],
+      "signal": "Plusieurs formes utilisent la même couleur.",
+      "model": "Le masque, y compris ses trous, distingue les occurrences.",
+      "aim": "Rechercher une silhouette déjà présente.",
+      "rival": "La seule teinte suffit à désigner un objet.",
+      "test": "Comparer les masques et contrôler la progression malgré le nombre de formes de même couleur.",
+      "principle": "Réduire le poids d’une propriété devenue commune.",
+      "transfer": "Lexique monochrome.",
+      "exception": "Une différence de texture peut encore être déterminante.",
+      "reading": "Le répertoire augmente sans que la couleur distingue les figures.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "silhouette": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        220,
+        226
+      ],
+      "signal": "La réserve historique contient d’autres formes reconnaissables.",
+      "model": "Le masque doit correspondre à un objet encore pertinent.",
+      "aim": "Tester simultanément forme et fenêtre de rappel.",
+      "rival": "Toute ressemblance historique suffit.",
+      "test": "Mesurer les correspondances cumulées puis les limiter aux références récentes.",
+      "principle": "Combiner des conditions dont chacune isolément admet plusieurs choix.",
+      "transfer": "Reconnaissance avec contexte temporel.",
+      "exception": "Un masque identique pour deux objets laisse un alias.",
+      "reading": "Le changement de couleur collective ne modifie pas la référence attendue.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "couleur": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        247,
+        253
+      ],
+      "signal": "Le masque récurrent change de couleur.",
+      "model": "La géométrie peut conserver l’identité malgré le nouveau pigment.",
+      "aim": "Retrouver la forme sous recoloration.",
+      "rival": "Un changement de couleur crée une nouvelle identité.",
+      "test": "Comparer l’identité colorée, la silhouette et son orbite.",
+      "principle": "N’abandonner que l’attribut contredit par une correspondance utile.",
+      "transfer": "Signal visuel à palette variable.",
+      "exception": "Une couleur fonctionnelle peut au contraire être indispensable.",
+      "reading": "Le quatrième niveau contredit la stabilité des teintes.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "rotation": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        247,
+        253
+      ],
+      "signal": "La forme orientée ne coïncide plus directement.",
+      "model": "Une transformation géométrique peut relier les deux observations.",
+      "aim": "Retrouver une occurrence unique sous les symétries admises.",
+      "rival": "Tout changement d’orientation signifie un autre objet.",
+      "test": "Comparer les correspondances directes et les orbites puis vérifier leur unicité.",
+      "principle": "Tester une invariance en conservant les collisions.",
+      "transfer": "Objet observé sous plusieurs orientations.",
+      "exception": "Deux dessins d’une même orbite ne sont pas nécessairement interchangeables.",
+      "reading": "Les rotations rendent l’identité orientée insuffisante.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "zoom": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        274,
+        280
+      ],
+      "signal": "Des cellules sont représentées par des blocs de tailles différentes.",
+      "model": "Une réduction uniforme peut retrouver la structure exacte.",
+      "aim": "Rapprocher deux résolutions sans supprimer les vides internes.",
+      "rival": "La taille de la boîte identifie la figure.",
+      "test": "Comparer l’échelle des sources et le motif réduit avant le clic.",
+      "principle": "Normaliser uniquement les subdivisions cohérentes.",
+      "transfer": "Comparaison d’icônes agrandies.",
+      "exception": "Un rééchantillonnage irrégulier pourrait effacer un détail décisif.",
+      "reading": "Le niveau présente deux échelles de dessin.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "compose": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        274,
+        280
+      ],
+      "signal": "Échelle et orientation diffèrent simultanément.",
+      "model": "La composition des deux normalisations peut préserver un objet.",
+      "aim": "Rechercher un correspondant unique après les transformations.",
+      "rival": "Une normalisation unique couvre toutes les différences.",
+      "test": "Comparer les formes redressées et les classes de collision des rivaux.",
+      "principle": "Composer les invariances nécessaires sans confondre les adresses.",
+      "transfer": "Symboles vus à différentes tailles et orientations.",
+      "exception": "Une classe trop large doit rester ambiguë.",
+      "reading": "Le rappel sous rotation est réutilisé avec le changement de zoom.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "foule": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        301,
+        309
+      ],
+      "signal": "La population visible s’élargit et les couches peuvent se toucher.",
+      "model": "Les figures restent des occurrences localisées dont la mémoire n’est pas fusionnée.",
+      "aim": "Garder tous les candidats jusqu’à discrimination.",
+      "rival": "Un petit nombre de positions fixes suffit.",
+      "test": "Comparer les boîtes et les formes avec chaque antécédent admissible en gardant la marge de reprise.",
+      "principle": "Augmenter la population mémorisée avec le nombre d’alternatives.",
+      "transfer": "Reconnaissance d’objets denses.",
+      "exception": "Une occultation réelle peut laisser plusieurs partitions des pixels.",
+      "reading": "La population atteint sept formes dans la dernière partie.",
+      "focus": [
+        "symbolProgress"
+      ]
+    },
+    "fin": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        329,
+        348
+      ],
+      "signal": "Une progression manque et la référence reste disponible.",
+      "model": "Un recul coûte son geste et le terrain à regagner.",
+      "aim": "Atteindre le crédit sans réutiliser une réponse périmée.",
+      "rival": "Rétablir un écran garantit la répétition du futur.",
+      "test": "Comparer la réponse attendue à la victoire puis provoquer une erreur en amont et mesurer le nouveau futur.",
+      "principle": "Évaluer le coût d’une reprise et reconstruire la question.",
+      "transfer": "Restauration de problème à successeur variable.",
+      "exception": "Un reset peut avoir d’autres propriétés qu’un recul.",
+      "reading": "Le budget et les scènes restaurées suivent des règles distinctes.",
+      "focus": [
+        "allObligations"
+      ]
+    },
+    "terminal": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        370,
+        385
+      ],
+      "signal": "La population finale peut contenir des silhouettes proches.",
+      "model": "La dernière occurrence doit rester unique sous la relation soutenue.",
+      "aim": "Vérifier le dernier rappel et le crédit terminal.",
+      "rival": "Une représentation canonique prouve toujours une identité unique.",
+      "test": "Comparer les rivaux exacts, la marge restante et l’issue de la dernière commande.",
+      "principle": "Limiter une décision aux cas effectivement discriminables.",
+      "transfer": "Reconnaissance à alias possibles.",
+      "exception": "Un masque identique ne révèle pas un identifiant caché.",
+      "reading": "Le témoin reste discriminable malgré les collisions possibles du répertoire.",
+      "focus": [
+        "allObligations"
+      ]
+    }
+  }
+}

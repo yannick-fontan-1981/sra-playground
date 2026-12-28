@@ -22,6 +22,8 @@ import {jointEvidence,interventionEvidence} from './success-exchanges.mjs';
 import {supplies} from './success-supplies.mjs';
 import {substitutionEvidence} from './success-reassignments.mjs';
 import {drawingEvidence} from './success-inscriptions.mjs';
+import {memoryEvidence,recallPairs} from './success-recall.mjs';
+import {contrasts as roleContrasts} from './transfer-recall.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -334,6 +336,21 @@ export function revisions(){
     'Une source révélée près du lieu d’une intervention reste distincte de l’ouverture. Une variation de la jauge consécutive à son inclusion dans la nouvelle empreinte qualifie son usage. Les gains sans contact identifiable restent sans auteur.',witness);
   record('SC25',3,'principle',['budget-observer','diagram-plan','route-finance','search'],
     'La projection porte sur chaque préfixe, avec capacité, frais avant contact et épuisement des sources. Les routes qui atteignent la même pose avec des avoirs différents sont comparables. Les hausses plafonnées ne donnent qu’un minimum, les budgets projetés restent des estimations.',witness);
+  }
+  {
+  const m=memoryEvidence(),pairs=recallPairs(),lab=roleContrasts();
+  assert(pairs.length===6&&pairs.every((p,i)=>p.won===6&&!p.contrasts&&(i%2?p.matched>0:!p.uses)));
+  assert(lab.agreed===lab.trials&&!lab.without&&lab.ambiguous===lab.trials&&lab.contradictory===lab.trials);
+  const q={source:m.source,proof:m.proof,pairs,lab};
+  record('MEMO',1,'model',['symbols-in-use','reentry','counterparts'],
+    'La collection immédiate, les objets épargnés et le dernier choix sont trois hypothèses concurrentes, avec une exception de démarrage sur singleton. L’accord sur les 54 rappels ne les identifie pas toutes.',q);
+  record('MEMO',1,'principle',['symbols-in-use','reentry','counterparts'],
+    'Le calcul n’apprend une exclusion qu’en présence d’un contraste. Le transfert après une démonstration discriminante des deux règles opposées est testé sur de nouveaux objets synthétiques, ainsi que la suspension sur collision.',q);
+  assert(m.turns.length===18&&m.turns.every(t=>t.newDelta===1)&&m.turns.some(t=>t.delta<0));
+  record('MEMO',3,'model',['symbols-in-use','versions','reentry','quantity'],
+    'Les versions distinguent les éléments visibles, la question antérieure, les ressources et le successeur. Dix-huit reculs restaurent les deux premiers mais pas le futur. La comparaison des ressources reste inconnue si la mesure est trop récente.',m);
+  record('MEMO',3,'principle',['symbols-in-use','versions','reentry'],
+    'La décision est prise de nouveau, avec chiffrage de la perte à regagner et contrôle de la reproductibilité de l’effet. Dix-huit reprises avancent par relecture contre une avec le clic périmé. Undo et reset sont contrôlés à part.',m);
   }
   return updates;
 }
