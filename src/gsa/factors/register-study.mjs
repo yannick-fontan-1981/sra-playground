@@ -1,6 +1,10 @@
+import {RevisableStudy} from './revisable-study.mjs';
 import {instructionFields,cards} from './actor-registers.mjs';
 import {copy,initialState,tick,agreement,success,readout,stamp} from './instructions.mjs';
-import {synthesize,permutations} from './programs.mjs';
+import {synthesize} from './programs.mjs';
+import {obstructionTest,closingTest} from './response-timing.mjs';
+import {extensions,reserveTests,reserveForecast,checkVisibility} from './visible-reserves.mjs';
+import {turnVariants,programmeControls,announcedMotion,readMotion,landingTests} from './register-contrasts.mjs';
 
 // Distinct controls can affect different state variables. Do not assign
 // the meaning of a new radial control from its position, ink or shape.
@@ -48,7 +52,7 @@ function hypotheses(s,left,memory,flags){
   }
   return {...chosen,initial:initialState(chosen.field),actions,examined,trials,alternatives:candidates.length};
 }
-function advance(field,state,input,s){
+export function advance(field,state,input,s){
   if(input.execute)return {command:{d:5},next:tick(field,state),phase:'execute'};
   const next=copy(state);
   const list=state.word.slice(0,state.h[0]);
@@ -68,7 +72,6 @@ function alternatives(field,state){
   // Change one candidate cause at a time, holding the program fixed.
   // A role is only credited if the alternative cannot produce the
   // observation under any admissible response order.
-  const actors=state.p.flatMap((p,i)=>i&&p>=0?[i]:[]);
   const tests=[];
   for(const [c,t]of field.symbols){
     if(!t.form)continue;
@@ -78,8 +81,7 @@ function alternatives(field,state){
       const symbols=new Map(field.symbols);
       symbols.set(c,{...t,role});
       const rival={...field,symbols};
-      for(const order of permutations(actors)){
-        const n=tick(rival,state,order);
+      for(const n of turnVariants(rival,state)){
         variants.set(stamp(n),n);
       }
     }
@@ -91,8 +93,9 @@ function describe(field,n){
   const actors=readout(field,n).map(t=>({...t,p:field.board.field[t.site].p}));
   return {actors,credit:success(n),editable:field.pads.has(n.p[0])};
 }
-export class RegisterStudy{
+export class RegisterStudy extends RevisableStudy{
   constructor(flags={}){
+    super('retract an edit or execution with a contradicted spatial forecast');
     this.flags=flags;this.memory=new Map();this.boundary();
   }
   boundary(){
@@ -121,11 +124,35 @@ export class RegisterStudy{
       bindings:[...field.symbols].flatMap(([c,t])=>t.form?[{c,form:t.form,role:t.role,passive:!!t.passive,
         seen:[...this.memory.values()].find(u=>u.form===t.form&&u.role===t.role)?.count??0}]:[]),
       contrasts:tests.map(({c,role,other,states})=>({c,role,other,outcomes:states.map(n=>describe(field,n))}))};
-    return {command,proof,terminal,field,next,tests,suffix:actions.length-this.index,
+    if(best.supports){
+      proof.supports=best.supports;
+      if(input.execute)proof.landings=landingTests(field,this.current,best.supports);
+    }
+    let motion;
+    if(input.execute&&this.flags.registerTests){
+      motion=announcedMotion(field,this.current,s);
+      proof.entries=motion.points;
+      if(!actions[this.index-1]?.execute&&field.pads.has(this.current.p[0])){
+        let horizon=0;
+        while(actions[this.index+horizon]?.execute)horizon++;
+        proof.controls=programmeControls(field,this.current,horizon);
+      }
+    }
+    if(this.flags.suffixTests&&input.execute&&!actions[this.index-1]?.execute&&field.pads.has(this.current.p[0])){
+      proof.obstruction=obstructionTest(field,this.current);
+      proof.closing=closingTest(field,this.current);
+    }
+    let reserves;
+    if(input.execute&&this.flags.occlusionTests){
+      reserves=reserveTests(field,this.current);
+      proof.projected=extensions(field,this.current,next,s);
+      proof.reserves=reserveForecast(reserves);
+    }
+    return {command,proof,terminal,field,next,tests,motion,reserves,suffix:actions.length-this.index,
       utility:2+Math.log2(1+this.index)+Math.log2(1+best.orders)};
   }
   effect(s,t){return agreement(t.field,t.next,s?.raw??s)}
-  observe(s,n,cmd,credit,t){
+  observe(s,n,cmd,credit,t,film){
     if(!t){if(this.session)this.paused=true;return}
     const ok=credit?t.terminal:!t.terminal&&this.effect(n,t);
     const learned=[];
@@ -152,13 +179,8 @@ export class RegisterStudy{
       this.paused=true;
       if(!credit)this.resume={phase:t.proof.phase};
     }
-    return {ok,learned};
+    const runs=t.motion&&readMotion(t.field,t.motion,film,credit);
+    const visible=t.reserves&&checkVisibility(t.field,t.reserves,t.proof.projected,n?.raw??n,credit);
+    return {ok,learned,...runs&&{runs},...visible&&{visible}};
   }
-  recovery(b,initial,previous){
-    if(!this.resume||!previous||b.left<2||b.o.frame_hash===previous.hash)return;
-    const rationale='retract an edit or execution with a contradicted spatial forecast';
-    if(b.canUndo)return {host:'undo',before:previous,rationale};
-    if(b.canReset&&b.o.frame_hash!==initial.hash)return {host:'reset',before:initial,rationale};
-  }
-  restored(){this.paused=true}
 }

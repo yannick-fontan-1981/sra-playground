@@ -1,29 +1,43 @@
 // Compile competing visual descriptions into the same finite resource
 // problem. Positions are variables. A goal is a relation to satisfy for
 // every resource. Search has no access to the screen, layout or gestures.
-import {alternatives,reconsider} from './search.mjs';
+import {demands,recovery,obligations,rememberCosts} from './collective-goals.mjs';
+import {costGoal,uniform,alternatives,reconsider} from './search.mjs';
+import {relocate} from './relocation.mjs';
 import {Alternatives,information,entailed,jointLaw} from './contexts.mjs';
 
 export function complete(spec,places){
   return places.every((items,j)=>items.every(i=>spec.items[i].where.includes(j)));
 }
 export function eligible(spec,places,i,j){
-  const a=places[i],b=places[j];
-  if(i===j||!a?.length||!b||b.length>=spec.capacity[j])return false;
-  const token=spec.items[a.at(-1)];
-  if(token.admissible&&!token.admissible.includes(j))return false;
-  if(b.length&&spec.precedence?.[b.at(-1)]?.includes(a.at(-1)))return false;
-  return true;
+  return !!transfer(spec,places,i,j);
+}
+export function station(spec,j){
+  return {limit:spec.capacity[j],
+    allowed:i=>!spec.items[i].admissible||spec.items[i].admissible.includes(j),
+    top:(base,item)=>spec.precedence?.[base]?.includes(item)};
 }
 export function transfer(spec,places,i,j){
-  if(!eligible(spec,places,i,j))return;
-  const next=places.slice();
-  next[i]=places[i].slice(0,-1);
-  next[j]=places[j].concat(places[i].at(-1));
-  return next;
+  return relocate(places,[[i,j]],k=>station(spec,k));
 }
 export const identity=p=>p.map(a=>a.join(',')).join('/');
-export function compose(spec,places,remaining,focus,blocked=new Set(),limit=2200){
+// A member that is already well placed but covers a necessary
+// departure must leave and return (or use another allowed home).
+// Any other member above that departure must also be lifted once.
+// Thus each unsettled state has a positive, admissible lower bound.
+export function lifting(spec,places){
+  let work=0;
+  for(const [j,v] of places.entries()){
+    let trapped=false;
+    for(const i of v){
+      const goal=spec.items[i].where;
+      if(!goal.includes(j)){trapped=true;work++}
+      else if(trapped)work+=goal.length===1?2:1;
+    }
+  }
+  return work;
+}
+export function compose(spec,places,remaining,focus,blocked=new Set(),limit=2200,permit,bound){
   if(complete(spec,places))return {moves:[],cost:0,expanded:0,cut:false};
   const budget=Math.floor((remaining+Number(focus!=null))/2);
   const unsettled=places.reduce((n,x,k)=>n+x.filter(i=>!spec.items[i].where.includes(k)).length,0);
@@ -33,13 +47,16 @@ export function compose(spec,places,remaining,focus,blocked=new Set(),limit=2200
     if(i===j||!spec.capacity[j]||!places[i].length&&!spec.capacity[i])continue;
     if(!spec.items.some(t=>!t.admissible||t.admissible.includes(j)))continue;
     operations.push({command:[i,j],project:p=>{
+      if(permit&&!permit())return;
       const state=transfer(spec,p,i,j);
       if(state)return {state,cost:1};
     }});
   }
-  const goal={holds:p=>complete(spec,p),worth:()=>1,charge:n=>n};
+  let done=false;
+  const goal=costGoal(p=>complete(spec,p)&&(done=true),{worth:1});
   const trial=alternatives(places,operations,[goal],{
     identify:identity,remaining:budget,limit,
+    ...(bound&&{estimate:s=>bound(spec,s),complete:()=>done}),
     avoid:op=>focus!=null&&op.command[0]!==focus||blocked.has(op.command.join('/'))
   });
   const first=trial.paths[0];
@@ -59,19 +76,21 @@ export function permutePlaces(places,p){
 // A phase is part of the simulated state. Identical placements at two
 // different phases need not have the same successors. A command may only
 // use evidence from the phase in which the projection invokes it.
-export function arrange(initial,operators,target,remaining,avoid,limit=18000,period=1,suffix){
+export function arrange(initial,operators,target,remaining,avoid,limit=18000,period=1,suffix,forecast){
   const goal=identity(target);
   if(identity(initial)===goal||!operators.length)return;
+  if(forecast?.quote(initial)?.bound>remaining)return;
   const moves=operators.map(op=>({command:op,project:s=>{
     if(op.when!=null&&op.when!==s.phase)return;
     const places=permutePlaces(s.places,op.p);
     return {state:{places,phase:(s.phase+1)%period},risk:op.risk??0};
   }}));
   const holds=s=>identity(s.places)===goal;
-  const contract={holds,worth:()=>1,charge:(n,r)=>n+r};
+  const contract=costGoal(holds,{worth:1,risk:1});
   const trial=alternatives({places:initial,phase:0},moves,[contract],{
     identify:s=>s.phase+'@'+identity(s.places),remaining,limit,
-    avoid:t=>avoid?.(t.command),complete:holds,estimate:()=>0});
+    avoid:t=>avoid?.(t.command),complete:holds,
+    estimate:forecast?s=>forecast.quote(s.places)?.bound??0:uniform});
   const check=suffix?.length?reconsider(trial,{places:initial,phase:0},moves,contract,suffix,
     {remaining,avoid:t=>avoid?.(t.command),key:op=>opKey(op.command)}):undefined;
   const path=trial.paths[0]?.path;
@@ -207,20 +226,24 @@ export class Permutations{
       (continuity.support??0)>(continuity.against??0);
     this.fields=cells(s).map(g=>{
       const roles=objectives(s,g,options);
+      const initial=roles.length&&options.jointTests?readSites(g,s):undefined;
       return {g,roles,prior,controls:tools(s,g,roles,options),table:new Map(),
+        ...initial&&{opening:{host:'reset',ref:s.observation,state:positions(initial,roles)}},
         context:options.conditionalEffects?new Alternatives(options):undefined};
     });
   }
-  restore(kind,exact){
-    for(const f of this.fields){f.context?.restore(kind,exact);f.suffix=undefined}
+  restore(kind,exact,reconsider){
+    this.reconsider=exact?reconsider:undefined;
+    for(const f of this.fields){f.context?.restore(kind,exact);f.suffix=undefined;f.probe=undefined}
   }
-  observe(c,s,n,plan){
+  observe(c,s,n,plan,ref){
     if(!n)return;
     // Evaluate only predictions that could actually have been announced
     // before the new image. No post-hoc choice among compatible models.
     const announced=this.options.demonstratedChange&&!this.options.noFamiliarity?
       predictions(this,s,c,plan):[];
     for(const f of this.fields){
+      f.probe=undefined;
       const before=readSites(f.g,s),after=readSites(f.g,n);
       if(this.options.resimulate){
         const move=plan?.movement;
@@ -239,6 +262,8 @@ export class Permutations{
       const result=study(f.table,name,f.geo??=geometry(f.g.points),before,after);
       if(result.change&&f.roles.length&&f.roles.some(t=>before.some((v,i)=>
         v!==after[i]&&(v===t.value||after[i]===t.value)))){
+        if(this.options.jointTests&&(!plan?.movement?.op||plan.movement.f!==f))
+          f.probe={host:'undo',ref:ref??s.observation,state:positions(before,f.roles)};
         const prior=announced.find(t=>t.g===f.g);
         if(prior){
           const field=same(prior.proof.value,after)?'support':'against';
@@ -248,6 +273,8 @@ export class Permutations{
     }
   }
   offer(e,s,menu,left,plans){
+    const resume=this.reconsider;
+    this.reconsider=undefined;
     if(!menu.includes(6)&&!this.options.generalChannels||this.options.noArrange)return;
     for(const f of this.fields){
       if(this.options.generalChannels&&f.roles.length){
@@ -268,8 +295,17 @@ export class Permutations{
       const ready=t=>t?.action?menu.includes(t.action.d):t&&menu.includes(6)&&s.label(t.point)?.signature===t.signature;
       const controls=this.options.generalChannels?f.controls.filter(ready).length:f.controls.length;
       const legal=candidates.filter(t=>ready(f.controls.find(a=>opKey(input(a))===opKey(t.command))));
-      const tried=op=>e.tried.has(opKey(op.command));
-      const answer=arrange(current,legal,target,left,tried,18000,schedule?.period,f.suffix);
+      // An exploratory command can become the first step of a newly
+      // justified plan. Grant just that one exception after exact
+      // restoration, only if its learned permutation is still usable.
+      const retry=resume&&identity(resume.state)===identity(current)&&
+        legal.find(t=>!t.guessed&&opKey(t.command)===opKey(resume.commands[0]));
+      const tried=op=>op!==retry&&e.tried.has(opKey(op.command));
+      const costs=this.options.pairCosts?
+        (this.options.reuseCosts?rememberCosts(f,legal,target):obligations(legal,target)):undefined;
+      const answer=arrange(current,legal,target,left,tried,18000,schedule?.period,f.suffix,costs);
+      const comparison=this.options.jointTests&&!schedule&&f.probe&&legal.length&&left>=2?
+        recovery(current,target,legal,answer,[f.probe,f.opening],left,arrange):undefined;
       const idle=f.controls.filter(t=>!(schedule?.tested??f.table).has(opKey(input(t)))&&!e.tried.has(opKey(input(t)))&&ready(t));
       const fresh=idle.filter(t=>schedule||!t.otherControl||!f.table.has(opKey(input(t.otherControl))));
       let uncovered=fresh.length?fresh:idle;
@@ -292,18 +328,24 @@ export class Permutations{
       if(answer){
         const {path}=answer,op=path[0].command;
         const action=op.command;
+        const contract=this.options.jointTests?demands(current,target,path.map(t=>t.command),legal):undefined;
+        if(this.options.jointTests&&!contract)continue;
+        if(costs&&contract){
+          const {quote,...scale}=costs;
+          contract.estimate={...scale,...quote(current)};
+        }
         const evidence=path.reduce((n,t)=>n+1-t.command.risk,0)/path.length;
         const joint=Math.min(1,target.flat().length/2);
         plans.push({command:action,terms:action.p?[locus(s,action.p)]:[],relation:'redistribution',utility:1+joint+evidence,
           route:path.map(t=>t.command.command.p??t.command.command.d),
-          movement:{f,path,op,controls,check:answer.check,period:schedule?.period,projected:displace(before,op.p),before,current,target,expanded:answer.expanded}});
+          movement:{f,path,op,controls,contract,comparison,check:answer.check,period:schedule?.period,projected:displace(before,op.p),before,current,target,expanded:answer.expanded}});
       }else if(!this.options.noDiscovery&&(!this.options.demonstratedChange||prior||this.familiar||
         [...f.table.values()].some(record=>record.models.length)))for(const t of uncovered){
         const p=plans.find(a=>opKey(a.command)===opKey(input(t))&&
           (t.action?['response','activation'].includes(a.relation):a.relation==='responseTo'));
         if(!p)continue;
         p.utility+=estimates.has(t)?1.5*estimates.get(t):1.5;
-        p.movement={f,before,current,target,controls,testing:true,...estimates.has(t)&&{information:estimates.get(t)},
+        p.movement={f,before,current,target,controls,comparison,testing:true,...estimates.has(t)&&{information:estimates.get(t)},
           ...this.options.demonstratedChange&&{evidence:prior?'role':this.familiar?'prior':'local'}};
       }
     }
@@ -341,6 +383,7 @@ export function distributionProof(z){
   if(!z)return;
   const {f,path,testing,before,current,target,expanded}=z;
   const base={places:f.g.points,values:before,stock:current,target,
+    ...z.contract&&{contract:z.contract},...z.comparison&&{recovery:z.comparison},
     marks:f.roles.map(r=>r.supports.map(m=>m.center)),controls:z.controls??f.controls.length};
   if(testing)return {...base,trial:true,...z.evidence&&{evidence:z.evidence},
     ...z.information&&{information:z.information}};

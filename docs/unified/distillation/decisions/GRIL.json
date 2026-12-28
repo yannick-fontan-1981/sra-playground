@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "code": "GRIL",
+  "path": "1e89b9849ffd06f4722f518dac0ec246847ed4233513cec6e85484bd9002f242",
+  "instrument": "screens",
+  "world": "Un acteur visuel peut porter une silhouette dont seuls quelques fragments sont mesurables. Les autres formes et les écrans rendent certaines cellules inconnues. Chaque référent garde son catalogue, ses hypothèses et une réponse modifiable. Le verdict porte sur l’ensemble des engagements.",
+  "principle": "Prédire les observations qui devraient séparer les lectures concurrentes. Recaler le motif dans son propre repère après déplacement et croiser les preuves par référent. Distinguer révélation, changement de destinataire et saisie. Retester chaque condition en conservant les autres.",
+  "limits": "La première trajectoire est réexaminée avec ses 61 décisions même si une politique ultérieure l’abrège. Les partitions visuelles envisagées peuvent être réfutées par une couche en mouvement relatif. Les réponses rejouées lors d’une suppression sont des contrôles physiques.",
+  "next": "Tester une exclusion qui ne réapparaît plus dans l’image courante, comparer le retour à la même pose et la remise à zéro complète, puis provoquer un verdict négatif sur chaque emplacement.",
+  "levels": [
+    {
+      "goal": "Isoler une propriété cachée de chaque silhouette puis confirmer les deux choix.",
+      "program": "voir remplir adresse voir verdict"
+    },
+    {
+      "goal": "Différencier de petites variantes en autorisant une réponse identique pour deux sujets.",
+      "program": "detail remplir adresse detail verdict"
+    },
+    {
+      "goal": "Conserver trois domaines indépendants malgré les croisements de plans.",
+      "program": "voir remplir adresse croise remplir adresse croise verdict"
+    },
+    {
+      "goal": "Chercher la petite différence effectivement visible sans se fier au contour global.",
+      "program": "detail remplir adresse detail remplir adresse detail verdict"
+    },
+    {
+      "goal": "Identifier successivement quatre porteurs sans effacer les engagements en changeant de catalogue.",
+      "program": "croise remplir adresse detail remplir adresse voir remplir adresse croise verdict"
+    },
+    {
+      "goal": "Combiner les lectures décalées, distinguer écran et autre sujet puis soumettre cinq réponses.",
+      "program": "croise remplir adresse couche suite marche marche suite memoire memoire cumule adresse couche marche suite marche memoire cumule adresse croise remplir adresse croise verdict"
+    }
+  ],
+  "rules": {
+    "voir": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        98,
+        104
+      ],
+      "signal": "Plusieurs modèles conviennent aux fragments visibles.",
+      "model": "Un déplacement peut révéler une cellule où deux modèles divergent.",
+      "aim": "Choisir une direction qui sépare les possibilités.",
+      "rival": "Déplacer serait une condition du mécanisme de validation.",
+      "test": "Prédire les ensembles restants selon la réponse au déplacement et comparer au geste opposé.",
+      "principle": "Distinguer collecte de preuves et action exigée par l’environnement.",
+      "transfer": "Inspection d’une pièce sous un capot.",
+      "exception": "Une réponse déjà connue dispense éventuellement de l’inspection.",
+      "reading": "Les variantes exigent des mesures qui portent sur leurs différences.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "detail": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        156,
+        170
+      ],
+      "signal": "Un petit écart entre silhouettes est visible près d’une maille.",
+      "model": "Une absence sur fond visible peut réfuter aussi sûrement qu’une présence.",
+      "aim": "Tester les écarts locaux après translation.",
+      "rival": "Un score de ressemblance globale suffirait à conclure.",
+      "test": "Conserver tous les placements compatibles à différentes échelles et mesurer ceux qui persistent.",
+      "principle": "Écarter seulement sur contradiction observable.",
+      "transfer": "Reconnaissance de symboles incomplets.",
+      "exception": "Le masquage empêche une preuve par absence.",
+      "reading": "Distinguer les mesures positives, négatives et inconnues.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "remplir": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        124,
+        133
+      ],
+      "signal": "Le catalogue du sujet actif ne garde qu’une lecture.",
+      "model": "Une réponse lie un choix au sujet sélectionné et demeure modifiable.",
+      "aim": "Engager cette lecture sans conclure pour les autres.",
+      "rival": "Un choix intermédiaire produirait déjà un verdict individuel.",
+      "test": "Vérifier la marque locale et la persistance des autres obligations.",
+      "principle": "Maintenir séparément statut de preuve et statut d’engagement.",
+      "transfer": "Formulaire collectif ou attribution d’une étiquette à plusieurs dossiers.",
+      "exception": "Un mauvais choix peut être remplacé avant clôture.",
+      "reading": "Le dépôt se distingue du mouvement et du choix du destinataire.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "adresse": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        116,
+        132
+      ],
+      "signal": "Une autre couleur demande encore une réponse.",
+      "model": "La commande correspondante réaffecte le catalogue visible.",
+      "aim": "Ouvrir le bon destinataire avant de réutiliser le même rang de réponse.",
+      "rival": "Le rang d’une proposition aurait le même sens partout.",
+      "test": "Vérifier le nouveau référent et les hypothèses du précédent puis supprimer la sélection dans une variante.",
+      "principle": "Indexer les possibilités et les engagements par porteur.",
+      "transfer": "Sélection successive de dossiers ou d’instruments.",
+      "exception": "Des destinataires peuvent accepter le même indice.",
+      "reading": "Trois opérations différentes se partagent le dispositif.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "verdict": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        182,
+        188
+      ],
+      "signal": "Le dernier sujet est identifié et les autres ont déjà une réponse.",
+      "model": "L’engagement final teste toute la combinaison.",
+      "aim": "Obtenir le crédit et conserver un moyen de révision.",
+      "rival": "Un refus localiserait automatiquement la dernière faute.",
+      "test": "Remplacer une réponse à la fois et comparer le résultat avec une correction effectuée avant ou après verdict.",
+      "principle": "Exclure la combinaison rejetée avant d’isoler ses causes.",
+      "transfer": "Tests de compatibilité entre choix interdépendants.",
+      "exception": "Une remise à zéro peut effacer les saisies en conservant la valeur des preuves.",
+      "reading": "Des erreurs différentes peuvent rendre le même résultat.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "croise": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        174,
+        180
+      ],
+      "signal": "Le champ du porteur peut se superposer à un autre.",
+      "model": "Un fragment peut changer de visibilité sans changement d’identité.",
+      "aim": "Recaler la lecture en gardant les preuves déjà acquises.",
+      "rival": "Toute superposition modifierait le modèle à reconnaître.",
+      "test": "Mesurer le déplacement du référent et tester le maintien d’une hypothèse dans le nouveau champ.",
+      "principle": "Conserver les indices dans le repère qui leur donne sens.",
+      "transfer": "Objet vu sur plusieurs fonds.",
+      "exception": "Des déformations réelles peuvent rendre l’ancien repère invalide.",
+      "reading": "La preuve reste liée à son support même si elle disparaît.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "couche": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        619,
+        628
+      ],
+      "signal": "Une différence décisive côtoie une autre silhouette.",
+      "model": "Le geste peut masquer ou dégager un détail sur le sujet actif ou sur un voisin.",
+      "aim": "Tester l’extension de l’effet visuel au-delà de la cible.",
+      "rival": "Les autres couleurs seraient des écrans toujours opaques.",
+      "test": "Comparer les prédictions de visibilité aux couleurs couvertes et découvertes par le changement.",
+      "principle": "Découvrir l’ordre des couches à partir de l’intervention.",
+      "transfer": "Diagnostic sous plusieurs obstacles mobiles.",
+      "exception": "Le premier contact ne fixe pas l’ordre si les deux objets bougent.",
+      "reading": "Le déplacement d’un premier plan peut informer sur un sujet resté en place.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "suite": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        750,
+        756
+      ],
+      "signal": "La dernière translation n’a pas isolé une lecture unique.",
+      "model": "Une autre observation peut rendre utile le déplacement précédent.",
+      "aim": "Réduire le domaine sans gaspiller le coût d’une nouvelle lecture identique.",
+      "rival": "Toute nouvelle image devrait éliminer une variante.",
+      "test": "Confronter les ensembles réellement conservés aux branches attendues.",
+      "principle": "Évaluer le coût de la séquence jusqu’à une décision défendable.",
+      "transfer": "Plusieurs points de contrôle accessibles à des coûts différents.",
+      "exception": "Le futur dépend encore de l’ordre des écrans.",
+      "reading": "Le coût d’une politique dépend aussi des réponses non encore reçues.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "marche": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        778,
+        785
+      ],
+      "signal": "Un décalage supplémentaire peut être nécessaire avant de franchir le masque.",
+      "model": "Une étape sans réduction immédiate peut donner accès à une position informative.",
+      "aim": "Tester l’accès au prochain détail plutôt que répéter une mesure équivalente.",
+      "rival": "Tout déplacement sans gain instantané serait inutile.",
+      "test": "Chercher des groupes de résultats à plusieurs distances et contrôler la position atteinte.",
+      "principle": "Distinguer acheminement et gain d’information.",
+      "transfer": "Déplacement vers une fenêtre d’observation.",
+      "exception": "Le coût comprend les étapes intermédiaires.",
+      "reading": "Les positions conjointes peuvent imposer plus de déplacements que la relaxation.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "memoire": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        174,
+        180
+      ],
+      "signal": "Une nouvelle image peut de nouveau admettre des hypothèses déjà exclues.",
+      "model": "Le croisement des preuves doit conserver l’exclusion tant que le référent est inchangé.",
+      "aim": "Poursuivre l’identification dans un autre repère.",
+      "rival": "La nouvelle lecture remplacerait entièrement la précédente.",
+      "test": "Comparer le domaine brut, l’intersection cumulative et le retour observé après inversion.",
+      "principle": "Conserver un résultat utile même si le geste est annulé.",
+      "transfer": "Examen sous plusieurs angles avec remise en position.",
+      "exception": "Une remise en position ne rembourse pas forcément la dépense.",
+      "reading": "Une preuve doit survivre à une nouvelle occultation.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "cumule": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        801,
+        809
+      ],
+      "signal": "Une seule lecture reste après combinaison alors que la vue actuelle seule peut en admettre plusieurs.",
+      "model": "La réponse s’appuie sur plusieurs moments du même épisode.",
+      "aim": "Engager l’identification obtenue sans confondre réponse exacte et observation complète.",
+      "rival": "Une réussite sans ces mouvements démontrerait leur inutilité pour savoir.",
+      "test": "Retirer les translations avec réponses fixées puis mesurer ce qui resterait justifiable sans les preuves.",
+      "principle": "Séparer démonstration d’une nécessité physique et justification épistémique.",
+      "transfer": "Saisie de résultats après une série de contrôles.",
+      "exception": "La connaissance d’une réponse par le banc ne vaut pas acquisition par le pilote.",
+      "reading": "Le crédit seul ne mesure pas la qualité de l’identification.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    }
+  }
+}

@@ -1,14 +1,13 @@
+import {squareDistance as area} from './geometry.mjs';
 import {orders} from './routes.mjs';
 // Regress an obligatory conjunction into testable intermediate effects.
 // An optimistic cut proposes goals. Each stage contributes real simulated
 // transitions to a single itinerary, under the original move budget.
 import {actions,reach,topology,distances,reflected} from './travel-space.mjs';
 import {assignment} from './diverse-search.mjs';
-import {alternatives} from './search.mjs';
-import {identify,wins,closed} from './processes.mjs';
+import {firstGoal} from './search.mjs';
+import {identify,wins,closed,holdsMaterial as held} from './processes.mjs';
 
-const held=(t,i)=>t.threats.includes(i)||t.crates.includes(i)||t.mirrors.includes(i);
-const area=(g,i,j)=>Math.max(Math.abs(i%g.w-j%g.w),Math.abs(Math.floor(i/g.w)-Math.floor(j/g.w)));
 const fit=(a,b,dist)=>assignment(a.map(p=>b.map(i=>dist(i,p))),b.length);
 function phases(g,start,rules,left,menu,avoid,cost){
  const ops=actions(g,start,menu,rules);
@@ -18,10 +17,9 @@ function phases(g,start,rules,left,menu,avoid,cost){
  let state=start;
  function segment(label,holds,estimate,limit,page=ops){
    if(holds(state))return true;
-   let met=false;
-   const trial={holds:t=>holds(t)&&(met=true),worth:()=>0,charge:v=>v};
-   const out=alternatives(state,page,[trial],{identify,estimate,limit,
-     remaining:left-path.length,complete:()=>met,avoid:op=>!path.length&&avoid?.has(op.command)});
+   const trial=firstGoal(holds);
+   const out=trial.search(state,page,{identify,estimate,limit,
+     remaining:left-path.length,avoid:op=>!path.length&&avoid?.has(op.command)});
    cost.expanded+=out.expanded;
    const steps=out.paths[0]?.path;
    if(!steps?.length)return false;

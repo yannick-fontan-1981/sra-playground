@@ -103,3 +103,21 @@ test('a restoration request expires with the observation and cannot spend the fi
   assert.deepEqual(configuration('factoredrelativewithoutdiscriminants'),
     {...configuration('factoredrelative'),noDiscriminants:true});
 });
+
+test('removing the only cue adds all rival addresses without confusing ties or changing the support',()=>{
+  const rivals=[[1,1,2],[1,1,3],[0,1,2],[2,1,0]].map((vector,id)=>({vector,id}));
+  const check=()=>distinguish([1,1,0],rivals,{omit:{target:4,start:1}}).omissions;
+  assert.deepEqual(check(),{start:1,baseline:[4],counts:[1,3],essential:[2],
+    newMatches:[{feature:2,extra:[0,1]}]});
+  rivals.push({id:5,vector:[1,1,0]});
+  assert.deepEqual(check().essential,[]);
+  assert.deepEqual(check().counts,[2,4]);
+});
+test('an irrelevant feature of a reference can become decisive elsewhere',()=>{
+  const sample=[[1,3]],p=[1,1],model={box:[2,2,3,2],sample};
+  const trials=extra=>comparisons(model,[{i:3,p,display:sample},{i:7,p,display:[extra]}],true).omissions;
+  assert.deepEqual(trials([0,3]).essential,[0]);
+  assert.deepEqual(trials([1,0]).essential,[1]);
+  assert.deepEqual(trials([2,2]).essential,[]);
+  assert.deepEqual(trials([0,3]).newMatches[0].extra[0],{slot:7,selector:p,window:[2,2,3,2]});
+});

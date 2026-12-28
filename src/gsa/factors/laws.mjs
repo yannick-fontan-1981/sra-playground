@@ -1,10 +1,10 @@
 // A series can describe objects laid out in space or successive public
 // states of one object. There is one unobserved position. No proposed
 // completion is available when we form or check the equations.
+import {indices} from './collections.mjs';
 import {coverage} from './regularities.mjs';
 import {transduce} from './equations.mjs';
 
-const indices=n=>Array.from({length:n},(_,i)=>i);
 const mod=(x,n)=>n?(x%n+n)%n:x;
 export function projectSequence(values,gap,options={}){
   const n=values.length,results=[];

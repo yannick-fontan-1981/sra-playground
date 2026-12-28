@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {Versions,compareEffect} from '../../src/gsa/factors/versions.mjs';
+import {ReturnPaths} from '../../src/gsa/factors/return-paths.mjs';
+import {indexPairs} from '../../src/gsa/factors/pair-history.mjs';
+import {configuration} from '../../src/gsa/factors/agent.mjs';
+
+test('role, exact successor, contrary evidence and unreadable returns stay distinct',()=>{
+  const f={axis:'shape',values:['a']},other={axis:'shape',value:'b'};
+  assert(compareEffect(f,[other]).separable);
+  const multiple=compareEffect(f,[other,{axis:'shape',value:'a'}]);
+  assert.equal(multiple.axis,true);
+  assert.equal(multiple.exact,undefined);
+  assert.equal(compareEffect(f,[other,{axis:'rotation',value:'c'}]).axis,undefined);
+  assert.equal(compareEffect(f,[]).axis,undefined);
+  assert.equal(compareEffect({axis:'paint',values:[]},[other]).axis,false);
+});
+test('an occluded value cannot certify itself, a prior context can return',()=>{
+  const book=new Versions(),slot=[4,2];
+  const see=(context,value,ref,visible=true)=>book.observe({context,slot,value,ref,visible});
+  const a=see('first',{to:3},'t0');
+  assert.equal(see('first',{to:3},'t0').current.sightings,1);
+  assert.equal(see('first',{to:1},'t1',false),undefined);
+  assert.equal(book.read(slot,'first').last,'t0');
+  see('second',{to:9},'t2');
+  assert(!book.read(slot,'first').active);
+  const same=see('first',{to:3},'t3');
+  assert.equal(same.event,'reactivated');
+  assert.equal(same.current.number,a.current.number);
+  assert.equal(see('first',{to:0},'t4').event,'revised');
+  const old=book.alternatives(slot,'first');
+  old[0].value.to=22;
+  assert.equal(book.alternatives(slot,'first')[0].value.to,3);
+  assert.throws(()=>see('first',{to:3},'t4'));
+  book.interrupt();
+  assert(!book.read(slot,'first').active);
+  assert.equal(book.read(slot,'second').value.to,9);
+});
+test('a reversible binding retains prior witnesses and requires a unique peer',()=>{
+  const trace={obligations:new Set(['1,2','4,8','9,3'])};
+  const first={source:[1,2],label:'a'},second={source:[4,8],label:'a'};
+  const other={source:[9,3],label:'a'};
+  const see=(related,ref,covered)=>indexPairs({trace,related,covered},ref,{d:3});
+  assert.equal(see([first,second],'o1').length,2);
+  assert.equal(see([first,second,other],'o2').length,0);
+  assert.equal(see([first],'o3',[4,8])[0].event,'recalled');
+  const changed={...first,label:'b'};
+  see([changed,{...other,label:'b'}],'o4');
+  const verified=see([first,second],'o5')[0];
+  assert(verified.matched&&verified.event==='reactivated');
+  assert.equal(verified.previous,'o1');
+  assert.equal(see([first,other],'o6')[0].event,'revised');
+  assert.equal(see([first],'o7',[9,3]).length,0);
+});
+test('a feasible view return needs directed experience, sufficient budget and the right context',()=>{
+  const paths=new ReturnPaths();
+  paths.record('open',1,'r',2,'s1');
+  assert.equal(paths.plan('open',2,[1]),undefined);
+  paths.record('open',2,'d',3,'s2',2);
+  paths.record('open',3,'u',1,'s3');
+  assert.equal(paths.plan('other',2,[1]),undefined);
+  assert.equal(paths.plan('open',2,[1],2),undefined);
+  assert.deepEqual(paths.plan('open',2,[1],3),{at:1,cost:3,commands:['d','u'],sources:['s2','s3']});
+  paths.record('open',3,'u',9,'s4');
+  assert.equal(paths.plan('open',2,[1]),undefined);
+});
+test('the withdrawal leaves the previous common reasoner intact',()=>{
+  assert.deepEqual(configuration('factoredversionswithoutrevisionhistory'),configuration('factoredexclusions'));
+  assert(configuration('factoredversions').versions);
+});

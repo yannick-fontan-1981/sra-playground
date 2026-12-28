@@ -1,8 +1,9 @@
+import {opposite as rev} from './geometry.mjs';
 import {layerSearch,spreadBranches,assignment} from './diverse-search.mjs';
 // A goal can be blocked by a set of equivalent sites. Compute the
 // cuts on the optimistic surface. The estimates only order search.
 // Feasibility is established by the projected transitions themselves.
-import {alternatives} from './search.mjs';
+import {firstGoal,forbidden} from './search.mjs';
 import {identify,wins,closed} from './processes.mjs';
 import {actions,topology,distances,reach} from './travel-space.mjs';
 export {distances,topology};
@@ -322,8 +323,7 @@ function estimateTravel(g,s,rules,weights,factor,latent){
 // remain in the original coordinate system.
 export function* orders(ops){
   if(ops.slice(0,4).map(t=>t.command).join()!=='1,2,3,4')return;
-  const rev=x=>x%2?x+1:x-1;
-  for(const [a,b] of [[4,2],[2,4],[3,1],[4,1],[1,4],[2,3],[3,2]]){
+    for(const [a,b] of [[4,2],[2,4],[3,1],[4,1],[1,4],[2,3],[3,2]]){
     yield [a,rev(a),b,rev(b)].map(d=>ops[d-1]).concat(ops.slice(4));
   }
 }
@@ -357,7 +357,6 @@ export function anchoredOrder(g,s,ops){
 export function route(g,s,rules,left,{limit=50000,avoid,order,regional=true,factor=1.5,investigate=false,unverified=[],menu=[1,2,3,4]}={}){
   const weights=rankRoutes(g,s);
   const ops=actions(g,s,menu,rules);
-  let done=false;
   const latent=investigate?weights.remote.filter(c=>c.plates.length&&c.linked.some(t=>!t.reversed&&closed(s,t))):[];
   const engages=t=>latent.length&&latent.every(c=>c.plates.every(i=>t.crates.includes(i)||
     t.mirrors.includes(i)||t.threats.includes(i)||t.covered?.includes(i)));
@@ -374,11 +373,11 @@ export function route(g,s,rules,left,{limit=50000,avoid,order,regional=true,fact
     ![[1,2],[3,4]].some(([d,e])=>firm(g.step[d][i])&&firm(g.step[e][i]))):[];
   const approach=t=>2*min(explore,d=>min(t.agents,i=>d[i]<0?Infinity:d[i],g.w+g.h))-
     t.crates.reduce((v,i)=>v+(known.has(i)?2:trapped[i]||unverified.includes(i)&&!clear(i)?-g.w:0),0);
-  const goal={holds:t=>(wins(g,t)||engages(t)||target(t))&&(done=true),worth:()=>0,charge:v=>v};
+  const goal=firstGoal(t=>wins(g,t)||engages(t)||target(t));
   const estimate=order?order(weights):explore.length?approach:
     estimateTravel(g,s,rules,weights,factor,latent.length>0);
-  const run=(operators,n)=>alternatives(s,operators,[goal],{identify,remaining:left,limit:n,estimate,
-    complete:()=>done,avoid:op=>avoid?.has(op.command)});
+  const run=(operators,n)=>goal.search(s,operators,{identify,remaining:left,limit:n,estimate,
+    avoid:forbidden(avoid)});
   let expanded=0;
   // Independent banks can hide the first useful exchange. Try to reach
   // distinct places before spending the full budget on equivalent walks.
@@ -458,10 +457,9 @@ export function consensusProbe(g,s,rules,left,menu,avoid,tried,cost){
    const metrics=plates.map(i=>distances(g,i,[],true));
    const rank=u=>2*assignment(metrics.map((d,index)=>u.agents.map(i=>
      u.crates.includes(plates[index])||u.mirrors.includes(plates[index])?0:d[i]<0?g.count:d[i])),u.agents.length);
-   let done=false;
-   const test={holds:u=>(occupied(u)||wins(g,u))&&(done=true),worth:()=>0,charge:v=>v};
-   const result=alternatives(s,ops,[test],{identify,remaining:left,estimate:rank,limit:22000,
-     complete:()=>done,avoid:op=>avoid?.has(op.command)});
+   const test=firstGoal(u=>occupied(u)||wins(g,u));
+   const result=test.search(s,ops,{identify,remaining:left,estimate:rank,limit:22000,
+     avoid:forbidden(avoid)});
    expanded+=result.expanded;
    if(cost)cost.expanded+=result.expanded;
    tried.add(tag);

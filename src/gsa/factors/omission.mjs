@@ -3,6 +3,7 @@
 // Any disagreement aborts the pending continuation. No rollback is silent.
 import {move} from './scene.mjs';
 import {opinions,situation} from './precedence.mjs';
+import {opKey as commandKey} from './effects.mjs';
 import {editWitness} from './changes.mjs';
 import {family} from './interaction.mjs';
 import {isolate,readControl,learnTogether} from './paired-witness.mjs';
@@ -48,6 +49,21 @@ export function stimulus(a){
   return {hit:!!hit,kind:family(a.command.d)+'/'+form.join('/')};
 }
 
+// An untested address is eligible only while the incumbent itself
+// is a free probe. Repeated instances could benefit from the outcome.
+// The class, never an address, identifies a reusable experiment.
+function pointExperiment(a,top,allowed,previous){
+  const q=top?.sequence?.condition;
+  if(!q?.fresh||q.label!=='unseen'||top.relation!=='responseTo'||top.route||
+      !top.command?.p||!a.command?.p||commandKey(top.command)===commandKey(a.command)||
+      !allowed.includes('ACTION6')||!previous.menu.split(',').includes('ACTION6'))return;
+  const t=a.next.label(top.command.p);
+  if(!t?.bounded||t.comparable<2)return;
+  const belief=Math.min(q.inactive.value,q.unseen.value);
+  if(belief<=.5)return;
+  return {kind:q.inactive.key,belief,proof:[q.inactive,q.unseen]};
+}
+
 export class Omission{
   constructor(options={}){
     this.options=options;this.known=new Map();this.methods=new Map();
@@ -84,17 +100,19 @@ export class Omission{
     // an arbitrary direction for a control which is absent.
     const allowed=b.o.available_action_refs;
     const activate=allowed.includes('ACTION5')&&previous.menu.split(',').includes('ACTION5');
-    if(!activate)return;
-    const test={d:5};
-    const tag=operation+'/'+family(test.d)+'/'+(cue.hit?'arrival':'address');
+    const probe=!activate&&pointExperiment(a,top,allowed,previous);
+    if(!activate&&!probe)return;
+    const test=probe?top.command:{d:5};
+    const tag=operation+'/'+family(test.d)+'/'+(cue.hit?'arrival':'address')+(probe?'/'+probe.kind:'');
     const knowledge=this.known.get(tag);
     if(this.tested.has(tag)||knowledge)return;
-    if(sequence.trials.get(a.base)?.has(String(test.d)))return;
+    if(sequence.trials.get(a.base)?.has(commandKey(test)))return;
     const mask=situation(a,test),prior=opinions(sequence.priors,mask);
+    const expected=probe?.belief??prior.enabled.value;
     this.measures.considered++;
     // Spend a pair of reversals only on a positive prior in the
     // comparison model. A failed prediction can still be informative.
-    if(!this.options.noSelect&&prior.enabled.value<=.5){
+    if(!this.options.noSelect&&expected<=.5){
       this.measures.declined++;
       return;
     }
@@ -109,8 +127,9 @@ export class Omission{
       return;
     }
     this.tested.add(tag);
-    this.branch={stage:'withdraw',tag,cue,source,test,from:previous,post:boundary(b),origin:a.old,ref:a.ref,
-      question:{mask,belief:prior.enabled.value,proof:prior.enabled.proof,cost:5}};
+    this.branch={stage:'withdraw',tag,cue:probe?{...cue,kind:cue.kind+'/'+probe.kind}:cue,source,test,
+      from:previous,post:boundary(b),origin:a.old,ref:a.ref,
+      question:{mask,belief:expected,proof:probe?.proof??prior.enabled.proof,cost:5,...probe&&{point:probe.kind}}};
     this.measures.begun++;
     return this.returnTo(b,history);
   }
@@ -139,12 +158,21 @@ export class Omission{
   }
   offer(a,plans){
     if(this.branch||!this.methods.size||this.options.noPractice)return;
-    const cue=stimulus(a),m=cue&&this.methods.get(cue.kind);
-    const prompt=plans.find(p=>p.command.d===5);
-    if(!m||m.works<=m.rejected||!prompt)return;
-    const gain=(1+m.works)/(2+m.works+m.rejected);
-    prompt.utility+=gain;
-    prompt.practice={gain,cue:cue.kind,source:m.ref};
+    const cue=stimulus(a);
+    if(!cue)return;
+    const reinforce=(prompt,kind)=>{
+      const m=this.methods.get(kind);
+      if(!m||m.works<=m.rejected||!prompt)return;
+      const gain=(1+m.works)/(2+m.works+m.rejected);
+      prompt.utility+=gain;
+      prompt.practice={gain,cue:kind,source:m.ref};
+    };
+    reinforce(plans.find(p=>p.command.d===5),cue.kind);
+    for(const p of plans){
+      if(p.relation!=='responseTo'||p.route)continue;
+      const q=p.sequence?.condition;
+      if(q?.fresh&&q.expected.value>.5)reinforce(p,cue.kind+'/'+q.inactive.key);
+    }
   }
   receive(stage,p,b,credit,n){
     if(p.plan.practice){

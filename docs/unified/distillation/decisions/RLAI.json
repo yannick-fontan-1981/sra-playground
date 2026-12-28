@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "code": "RLAI",
+  "path": "b65abfb5893c4004879f00a09735fa6c01873b88783e0a0ed95ea453f04c390a",
+  "world": "Un panneau contient des récepteurs à deux états et des commandes consommables à inscriptions doubles. Les couleurs communes suggèrent une correspondance. La multiplicité des occurrences, le volet opérant et le comportement d’un voyant déjà allumé sont des dimensions séparées.",
+  "principle": "Explorer des effets discriminants réversibles et rechercher un complément parmi les commandes restantes. Autoriser le retour d’une variable à zéro. Recommencer la comparaison des volets au changement de disposition.",
+  "limits": "Les commandes réellement essayées par le pilote n’isolent pas toujours le cycle. Les paires de gestes et les témoins indépendants servent à la qualification rétrospective. L’absence de crédit après une restauration automatique ne constitue pas une observation de quatre extinctions.",
+  "next": "Conserver la loi de composition comme hypothèse et choisir un recouvrement expérimental quand plusieurs lois expliquent les gestes simples.",
+  "instrument": "counters",
+  "rules": {
+    "repérer": {
+      "kind": "background",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une forme extérieure ou un indicateur isolé pourrait répondre au clic.",
+      "model": "Les signes récurrents dans des cadres plus grands délimitent des commandes. Les récepteurs ou les éléments de légende restent candidats concurrents.",
+      "aim": "Localiser ce qui peut être actionné avant de consommer une instruction.",
+      "rival": "La zone visée commande directement l’une des variables.",
+      "test": "Comparer les valeurs et l’ensemble des boutons disponibles après ce clic et après les clics voisins.",
+      "principle": "Éprouver la frontière d’une commande en distinguant signal, sélecteur et récepteur.",
+      "transfer": "Panneau dont certaines formes sont des légendes.",
+      "exception": "Un changement invisible peut se manifester lors d’un second geste.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "annuler": {
+      "kind": "undo",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le premier essai informatif vient de consommer une commande.",
+      "model": "Le retour à l’état public antérieur peut être indépendant du maintien des connaissances sur les effets.",
+      "aim": "Rendre sa disponibilité à une commande sans perdre la discrimination précédente.",
+      "rival": "L’annulation rétablit le compteur mais ne restitue pas toutes les commandes.",
+      "test": "Comparer l’empreinte complète à celle précédant le test et relire séparément les quantités et les commandes disponibles. Conserver la liste des modèles survivants.",
+      "principle": "Faire du coût de retour un élément du calcul de la valeur expérimentale.",
+      "transfer": "Restauration d’un interrupteur ou d’un jeton après essai.",
+      "exception": "L’identité visuelle seule ne garantit pas le retour d’un mécanisme caché.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "volet": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Les deux ensembles de signes d’une commande ne décrivent pas les mêmes changements.",
+      "model": "Une règle de lecture peut choisir un volet par disposition. Le point cliqué identifie la commande entière.",
+      "aim": "Départager les lectures qui guideront tous les choix restants.",
+      "rival": "Le demi-bouton cliqué choisit lui-même le destinataire.",
+      "test": "Prédire la réponse des deux volets, contrôler la liste complète des destinataires et rejouer les deux demi-boutons depuis une même position.",
+      "principle": "Dissocier la règle de sélection et le contenu sélectionné.",
+      "transfer": "Carte dont une face indique un coût et l’autre un effet.",
+      "exception": "Si les contenus donnent le même effet, le volet pertinent reste indéterminé.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "composer": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Plusieurs commandes distinctes sont encore disponibles.",
+      "model": "L’état utile comprend les valeurs et le sous-ensemble restant. Un changement local favorable peut supprimer tous les compléments.",
+      "aim": "Préserver une suite complète sous un maximum de modèles compatibles.",
+      "rival": "Choisir le plus grand gain immédiat suffit.",
+      "test": "Simuler pour chaque hypothèse la consommation puis la meilleure suite restante. Comparer les commandes concurrentes et les récepteurs réellement affectés.",
+      "principle": "Évaluer les conséquences d’un premier choix sur la possibilité de satisfaire toutes les contraintes.",
+      "transfer": "Planification avec des ressources non renouvelables.",
+      "exception": "Une séquence commutative ne doit être extrapolée à une interaction dépendante de l’ordre qu’après vérification.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "fin": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une dernière opération proposée peut atteindre toutes les capacités simultanément.",
+      "model": "L’objectif est la conjonction des valeurs finales. Les autres commandes peuvent rester inutilisées.",
+      "aim": "Tester si le complément achève réellement le niveau.",
+      "rival": "Une exigence additionnelle impose de vider la réserve de commandes.",
+      "test": "Prévoir le vecteur final et contrôler le crédit. Laisser ouvertes les valeurs que l’écran suivant ne montre plus.",
+      "principle": "Séparer la preuve de réussite de la preuve du mécanisme précis.",
+      "transfer": "Validation automatique d’un ensemble de seuils.",
+      "exception": "Des mécanismes distincts peuvent conduire au même crédit.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "simple": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Deux descriptions identiques et un voyant désigné isolément.",
+      "model": "Un signe simple pourrait commuter un seul récepteur tandis que deux occurrences du même signe pourraient se compenser.",
+      "aim": "Obtenir une première correspondance sans confondre la langue des commandes et le choix du volet.",
+      "rival": "Les occurrences répétées seraient lues comme une présence unique.",
+      "test": "Mesurer les récepteurs après le geste, comparer les prédictions de comptage et de présence sur les boutons à répétition.",
+      "principle": "Conserver les causes indiscernables tant qu’un contraste ne les sépare pas.",
+      "transfer": "Échantillon où deux sources donnent le même signal.",
+      "exception": "Un voyant allumé une fois ne suffit pas à prouver l’inversion.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "complément": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une commande peut traiter deux lacunes sans modifier les autres récepteurs dans la lecture courante.",
+      "model": "L’ensemble des signes utiles dépend de la parité des contributions sur chaque récepteur.",
+      "aim": "Réserver le dernier apport en anticipant le résidu exact.",
+      "rival": "Toutes les apparitions de la couleur seraient simplement bénéfiques.",
+      "test": "Comparer le vecteur après l’apport aux vecteurs des compléments disponibles, puis confronter une paire dans les deux ordres.",
+      "principle": "Chercher la correction complémentaire au lieu de maximiser le nombre brut de marques.",
+      "transfer": "Réseau de lampes commutées par des signaux qui se chevauchent.",
+      "exception": "La parité ne s’étend pas sans contrôle au-delà de deux états.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "chevauchement": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un geste sépare les destinataires mais laisse ouvertes deux lois de cumul.",
+      "model": "L’allumage initial est compatible avec la saturation et le cycle. Les lois divergent après recouvrement.",
+      "aim": "Mesurer la portée puis annuler si la commande prive une autre lecture d’une suite.",
+      "rival": "La première réponse établit une fois pour toutes la loi de cumul.",
+      "test": "Simuler les suites après cette commande sous chaque loi. Examiner une paire recouvrante depuis le même départ.",
+      "principle": "Viser séparément les paramètres non identifiables par un seul essai.",
+      "transfer": "Deux commandes de recharge qui atteignent le même stockage.",
+      "exception": "Écarter toute remise à zéro automatique du test de cumul.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "inverser": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le panneau garde sa structure et les inscriptions diffèrent sur le premier choix.",
+      "model": "La règle de lecture peut changer entre deux dispositions alors que la correspondance des couleurs reste exploitable.",
+      "aim": "Réviser l’ancien volet sans abandonner le modèle des valeurs.",
+      "rival": "Le même côté doit rester opérant pendant tout le jeu.",
+      "test": "Prédire les deux réponses avant le clic, retenir les modèles correspondant à la variation de chaque voyant puis recalculer les suites possibles.",
+      "principle": "Rendre les composantes d’une relation transférable révisables séparément.",
+      "transfer": "Alternance entre deux colonnes d’une même table.",
+      "exception": "Une seule réponse ambiguë ne justifie pas une inversion.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    }
+  },
+  "levels": [
+    {
+      "goal": "Distinguer une commande d’un témoin, pouvoir la restituer et allumer les quatre récepteurs avec deux commandes complémentaires.",
+      "program": "repérer repérer simple annuler complément fin"
+    },
+    {
+      "goal": "Isoler le volet qui commande l’effet malgré un clic sur l’autre moitié puis reconstituer une solution en deux commandes.",
+      "program": "volet annuler complément fin"
+    },
+    {
+      "goal": "Étendre la correspondance à cinq témoins. Réserver les deux dernières commandes pour les trois lacunes.",
+      "program": "repérer repérer volet composer fin"
+    },
+    {
+      "goal": "Distinguer l’ajout monotone d’un retour à zéro et protéger les témoins déjà servis.",
+      "program": "repérer chevauchement annuler composer complément fin"
+    },
+    {
+      "goal": "Mettre à l’épreuve la lecture du niveau précédent et reconstruire la séquence depuis les nouveaux destinataires.",
+      "program": "inverser annuler composer complément fin"
+    },
+    {
+      "goal": "Ne pas figer l’inversion récente. Chercher un nouveau geste qui départage les volets et participe à la solution.",
+      "program": "inverser composer fin"
+    }
+  ]
+}

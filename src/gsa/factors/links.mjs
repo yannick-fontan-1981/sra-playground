@@ -30,9 +30,11 @@ export function bindings(memory,page,h,laws){
   if(h.reading){
     for(const x of h.reading.related){
       const peers=h.reading.related.filter(t=>t!==x&&t.label===x.label);
-      if(peers.length!==1)continue;
-      const peer=peers[0];
-      const outlet=peer.core.vector;
+      const recalled=!peers.length&&x.possiblePeer;
+      const peer=recalled?h.area.cells.find(t=>t.occupied&&key(t.source)===key(recalled.other.at)):
+        peers.length===1?peers[0]:undefined;
+      if(!peer)continue;
+      const outlet=recalled?recalled.other.exit:peer.core.vector;
       const target=outlet?h.area.get(at(peer.p,outlet)):peer;
       // A pairing is symmetric, an arrival need not be. An outlet
       // projected beyond accessible support cannot be entered as floor.

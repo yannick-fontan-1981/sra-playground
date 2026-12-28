@@ -1,7 +1,7 @@
 // Recover a grid from an observed stride without fixing its origin.
 // Prefer cuts that leave bounded silhouettes intact. A cut may still
 // be ambiguous; preserve the margin against the next best phase.
-import {by,key,contains,midpoint} from './scene.mjs';
+import {by,key,contains,positionLookup,midpoint} from './scene.mjs';
 import {phaseSignals,separate} from './phase.mjs';
 export function cutCosts(s,d,stride){
   const fit=Array(stride).fill(0);
@@ -153,7 +153,7 @@ export function materialize(scene,map,board,actor){
     if(!normal&&v.coverage>.5&&v.spots.length)item.pattern='inner/'+v.form;
     zones.push(item);
   }
-  const lookup=new Map(zones.map(x=>[key(x.p),x]));
+  const get=positionLookup(zones);
   const all=by(zones,x=>x.pattern);
   const ground=zones.filter(t=>t.plain);
   const byHue=by(zones,x=>x.base);
@@ -166,7 +166,7 @@ export function materialize(scene,map,board,actor){
   const location=zones.find(x=>x.occupied);
   if(!location||!ground.length)return;
   const area={cells:zones,byPattern:all,base:ground[0].base,byHue,
-    hit:p=>lookup.get(key(map.hit(p)?.p??[-1,-1])),get:p=>lookup.get(key(p))};
+    hit:p=>get(map.hit(p)?.p??[-1,-1]),get};
   return {area,location};
 }
 export function correspondences(frame,scene,area){

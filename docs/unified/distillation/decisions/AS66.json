@@ -1,0 +1,404 @@
+{
+  "version": 1,
+  "code": "AS66",
+  "path": "6272ab3fe4b0f9c866fb32020afa624a67e4b37a9d3d3a11f5a9cd1701eaa54f",
+  "instrument": "flow",
+  "world": "Je traite chaque impulsion comme deux échelles de temps. Des obstacles avancent, puis les porteurs se déplacent à travers un terrain qui peut modifier leur type. Une cavité définit un arrêt et une exigence.",
+  "principle": "Construire des prédécesseurs accessibles du but en conservant les attributs, les autres corps et les phases. Accepter de défaire une réussite intermédiaire si elle est récupérable.",
+  "limits": "Une image stable ne révèle ni le nombre des micro-pas ni tous les contacts. Le test commun lit les surfaces publiques, le contrôle historique compare les prévisions du film.",
+  "next": "Faire varier le nombre de porteurs, l’orientation des raccords, le déphasage et la persistance des propriétés entre deux zones.",
+  "levels": [
+    {
+      "goal": "Reconnaître un arrêt utile puis entrer par le côté ouvert.",
+      "program": "slide align fit"
+    },
+    {
+      "goal": "Distinguer un raccord du simple retour de commande.",
+      "program": "wrap align fit"
+    },
+    {
+      "goal": "Se donner une fenêtre de passage en restant à couvert.",
+      "program": "wait wait slide align bounce align cross"
+    },
+    {
+      "goal": "Découpler les arrivées avec la géométrie des obstacles.",
+      "program": "ensemble ensemble partial joint"
+    },
+    {
+      "goal": "Traverser le modificateur avant la fenêtre d’insertion.",
+      "program": "stage wait bounce wait wait wait stage stage tint cross"
+    },
+    {
+      "goal": "Distinguer l’aller-retour utile du retour au même état.",
+      "program": "loop loop align wrap bounce tint align cross"
+    },
+    {
+      "goal": "Enchaîner les raccords des deux axes et conserver le type.",
+      "program": "wrap wrap wrap tint wrap wrap cross"
+    },
+    {
+      "goal": "Naviguer entre plusieurs masques à cadence propre.",
+      "program": "many wait many many many many tint many cross"
+    },
+    {
+      "goal": "Accepter une interruption puis restaurer deux obligations ensemble.",
+      "program": "wait ensemble ensemble tint bounce ensemble partial wait wait brace release wait wait partial joint"
+    }
+  ],
+  "rules": {
+    "slide": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        95,
+        106
+      ],
+      "signal": "Un petit élément est séparé de la cavité par un détour.",
+      "model": "La commande peut produire plusieurs translations puis un arrêt.",
+      "aim": "Identifier la portée en se dégageant.",
+      "rival": "Le mouvement vaut toujours une case.",
+      "test": "Comparer le prochain arrêt et la suite des déplacements à une translation.",
+      "principle": "Raisonner de décision à décision tout en simulant le trajet interne.",
+      "transfer": "Toute commande déclenchant une évolution jusqu’à repos.",
+      "exception": "Un obstacle immédiat ne départage pas les deux durées.",
+      "reading": "La descente initiale distingue l’impulsion de ses effets successifs.",
+      "focus": [
+        "settled-pattern",
+        "round-by-round"
+      ]
+    },
+    "align": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        99,
+        107
+      ],
+      "signal": "L’entrée n’est accessible que depuis une bande alignée.",
+      "model": "La paroi fournit une position de départ pour la commande suivante.",
+      "aim": "Atteindre la ligne de l’ouverture.",
+      "rival": "Minimiser la distance géométrique au fond.",
+      "test": "Prédire la butée et vérifier si un départ depuis elle permet l’insertion.",
+      "principle": "Choisir une précondition atteignable du contact final.",
+      "transfer": "Mécanismes à approche orientée et freinage imposé.",
+      "exception": "Un arrêt en amont peut être improductif si le couloir est coupé.",
+      "reading": "L’alignement précède l’insertion par le seul côté ouvert.",
+      "focus": [
+        "settled-pattern"
+      ]
+    },
+    "fit": {
+      "unit": [
+        1,
+        4
+      ],
+      "lines": [
+        31,
+        36
+      ],
+      "signal": "Un vide bordé accepte le gabarit mobile.",
+      "model": "Le fond stabilise un porteur compatible.",
+      "aim": "Vérifier la condition terminale en rejoignant le fond.",
+      "rival": "Le bord coloré est à toucher comme une cible pleine.",
+      "test": "Confronter la position de repos et le passage de niveau.",
+      "principle": "Séparer forme réceptrice et partie qui empêche d’entrer.",
+      "transfer": "Encoche, station ou gabarit.",
+      "exception": "Un passage sans arrêt ou un mauvais type peut échouer.",
+      "reading": "Les bras et la cavité jouent des rôles distincts.",
+      "focus": [
+        "simultaneous-insertion",
+        "settled-pattern"
+      ]
+    },
+    "wrap": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        111,
+        123
+      ],
+      "signal": "L’axe rencontre une limite extérieure avant un appui intérieur.",
+      "model": "Deux extrémités d’une ligne communiquent.",
+      "aim": "Obtenir une butée inaccessible en trajet borné.",
+      "rival": "La limite bloque le corps ou le terrain défile.",
+      "test": "Suivre l’identité avant et après le bord et comparer la ligne d’arrivée.",
+      "principle": "Tester les voisinages physiques aux frontières avant d’écarter un détour.",
+      "transfer": "Espace périodique sur un ou plusieurs axes.",
+      "exception": "Une animation de bord ne prouve aucune jonction.",
+      "reading": "La réapparition conserve l’autre coordonnée sur une carte fixe.",
+      "focus": [
+        "round-by-round",
+        "settled-pattern"
+      ]
+    },
+    "wait": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        51,
+        67
+      ],
+      "signal": "Le couloir futur est occupé, mais la commande peut être arrêtée immédiatement.",
+      "model": "Le mouvement autonome est cadencé par les commandes acceptées.",
+      "aim": "Décaler les obstacles à pose constante.",
+      "rival": "Seul le mouvement du porteur avance l’horloge.",
+      "test": "Contrôler séparément support et déplacement des obstacles.",
+      "principle": "Une action spatialement neutre peut modifier la faisabilité future.",
+      "transfer": "Cadence, signal mobile et ressource périodique.",
+      "exception": "Sans changement détectable ni compte à rebours, ne pas boucler.",
+      "reading": "Les corps autonomes avancent avant la glissade, une seule fois par impulsion.",
+      "focus": [
+        "prior-pulse",
+        "settled-pattern"
+      ]
+    },
+    "bounce": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        49,
+        60
+      ],
+      "signal": "Une trajectoire de patrouille arrive sur une frontière.",
+      "model": "La direction peut s’inverser dans la même impulsion.",
+      "aim": "Anticiper le retour et éviter l’enveloppe atteinte.",
+      "rival": "La patrouille s’immobilise contre le bord.",
+      "test": "Comparer sens, emprise et prochaine position avant toute traversée.",
+      "principle": "La position sans la vitesse ne suffit pas pour prévoir une rencontre.",
+      "transfer": "Cycle à rebond avec obstacle fixe.",
+      "exception": "Si les deux sens sont bloqués, réévaluer la périodicité.",
+      "reading": "La procédure de retour intervient avant la possibilité de fuir.",
+      "focus": [
+        "prior-pulse"
+      ]
+    },
+    "cross": {
+      "unit": [
+        1,
+        3,
+        4
+      ],
+      "lines": [
+        171,
+        180
+      ],
+      "signal": "La bonne face est accessible au terme d’un long déplacement.",
+      "model": "L’identité et le type persistent par-delà une couture.",
+      "aim": "Clore les conditions après traversée.",
+      "rival": "Un changement de bord annule la modification acquise.",
+      "test": "Prédire les passages intermédiaires puis la validation terminale.",
+      "principle": "Conserver la chaîne complète de causes entre deux appuis.",
+      "transfer": "Transport à travers une jonction ou un tunnel.",
+      "exception": "Une jonction peut elle-même changer le contenu.",
+      "reading": "Un long trajet depuis le côté opposé peut être la seule approche du siège.",
+      "focus": [
+        "round-by-round",
+        "simultaneous-insertion"
+      ]
+    },
+    "ensemble": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        146,
+        159
+      ],
+      "signal": "Deux porteurs réagissent au même ordre avec des dégagements différents.",
+      "model": "Chacun peut s’arrêter indépendamment.",
+      "aim": "Déplacer utilement les deux ou immobiliser seulement l’un.",
+      "rival": "Le groupe est un objet rigide.",
+      "test": "Comparer tous les arrêts et la progression de chaque membre.",
+      "principle": "Exploiter l’environnement comme moyen de contrôle sélectif.",
+      "transfer": "Action commune sur plusieurs mobiles.",
+      "exception": "Un lien mécanique réel interdirait la séparation.",
+      "reading": "Les butées distinctes fournissent le degré de liberté manquant.",
+      "focus": [
+        "settled-pattern",
+        "round-by-round"
+      ]
+    },
+    "partial": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        242,
+        255
+      ],
+      "signal": "Une des conditions d’insertion devient vraie.",
+      "model": "Une place occupée ne suffit pas forcément et peut être reperdue.",
+      "aim": "Insérer un membre et mesurer le reste à faire.",
+      "rival": "La première arrivée suffit ou devient définitive.",
+      "test": "Comparer occupation, gain et prévision de la suite.",
+      "principle": "Ne pas confondre satisfaction provisoire et crédit acquis.",
+      "transfer": "Plusieurs prérequis pouvant être détruits par l’activité suivante.",
+      "exception": "Une validation partielle persistante change le coût du détour.",
+      "reading": "L’occupation géométrique de la première place ne clôt pas la tâche.",
+      "focus": [
+        "simultaneous-insertion",
+        "settled-pattern"
+      ]
+    },
+    "joint": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        252,
+        260
+      ],
+      "signal": "Une place est occupée et l’autre peut être rejointe.",
+      "model": "La seconde insertion est compatible avec un appui qui retient le premier porteur.",
+      "aim": "Fermer la conjonction sans perdre le premier contact.",
+      "rival": "Le dernier ordre chasse le porteur déjà placé.",
+      "test": "Prévoir les deux positions, leurs types et la validation finale.",
+      "principle": "Tester toutes les obligations dans le même état stabilisé.",
+      "transfer": "Synchronisation de prérequis sous commande partagée.",
+      "exception": "Une obligation séquentielle demande une mémoire des arrivées.",
+      "reading": "Le dernier mouvement restaure un appui pendant que le second demeure stable.",
+      "focus": [
+        "settled-pattern",
+        "simultaneous-insertion"
+      ]
+    },
+    "stage": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        164,
+        177
+      ],
+      "signal": "Une bande modifiante est au-delà d’un étranglement surveillé.",
+      "model": "L’accès dépend d’une phase et d’une butée commune à deux trajets.",
+      "aim": "Obtenir la bonne ligne sans entrer trop tôt dans le danger.",
+      "rival": "La bande doit être visée immédiatement.",
+      "test": "Simuler les arrêts et l’évolution de l’obstacle avant l’accès.",
+      "principle": "Préparer la condition d’un changement de propriété avant son exécution.",
+      "transfer": "Accès à une station temporairement indisponible.",
+      "exception": "Une fenêtre imprévisible doit être mesurée à nouveau.",
+      "reading": "La préparation associe une position à une phase de traversée.",
+      "focus": [
+        "prior-pulse",
+        "settled-pattern"
+      ]
+    },
+    "tint": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        35,
+        43
+      ],
+      "signal": "Une bande traversable recoupe la trajectoire.",
+      "model": "Le dernier contact peut réécrire durablement un attribut.",
+      "aim": "Transformer le porteur pour rendre la destination accessible.",
+      "rival": "L’effet s’applique uniquement sur une case d’arrêt.",
+      "test": "Simuler les contacts en ordre et comparer le type au repos.",
+      "principle": "Appliquer les transformations lors des événements, avant de juger l’état final.",
+      "transfer": "Passage par un outil, un filtre ou un changeur de mode.",
+      "exception": "Une modification transitoire ou cumulative exigerait une autre composition.",
+      "reading": "La traversée modifie la valeur du mobile, un bras coloré peut rester bloquant.",
+      "focus": [
+        "round-by-round",
+        "settled-pattern"
+      ]
+    },
+    "loop": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        184,
+        194
+      ],
+      "signal": "Deux directions opposées peuvent ramener la position initiale.",
+      "model": "Le temps autonome ne s’inverse pas avec la commande.",
+      "aim": "Revenir avec une autre fenêtre de franchissement.",
+      "rival": "Le deuxième ordre annule entièrement le premier.",
+      "test": "Comparer la pose et les phases après chacun des deux ordres.",
+      "principle": "Détecter les cycles sur l’état explicatif complet.",
+      "transfer": "Actions inverses avec effets secondaires différés.",
+      "exception": "Sans évolution externe, le détour consomme inutilement le budget.",
+      "reading": "Le préfixe aller-retour modifie la patrouille à pose égale.",
+      "focus": [
+        "prior-pulse",
+        "settled-pattern"
+      ]
+    },
+    "many": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        222,
+        236
+      ],
+      "signal": "Plusieurs masques mobiles ont des directions obliques.",
+      "model": "Les obstacles couvrent des surfaces entières et peuvent rebondir séparément.",
+      "aim": "Passer dans l’intersection des plages sûres.",
+      "rival": "Surveiller seulement le centre ou le voisin le plus proche.",
+      "test": "Prédire l’emprise de chaque obstacle et confronter les positions.",
+      "principle": "Composer les exclusions sur l’ensemble des corps et des instants pertinents.",
+      "transfer": "Convois ou dispositifs périodiques déphasés.",
+      "exception": "Une collision entre obstacles peut les coupler.",
+      "reading": "Les deux corps doivent être suivis séparément à chaque impulsion.",
+      "focus": [
+        "prior-pulse",
+        "round-by-round"
+      ]
+    },
+    "brace": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        252,
+        258
+      ],
+      "signal": "Un premier porteur est en place et le second manque son axe.",
+      "model": "La butée peut momentanément annuler l’effet du mouvement partagé sur le premier.",
+      "aim": "Placer le second en préservant le premier.",
+      "rival": "La commande commune impose de sortir immédiatement.",
+      "test": "Comparer les arrêts et le déplacement relatif.",
+      "principle": "Retarder la perte d’un acquis en exploitant un appui.",
+      "transfer": "Maintien d’un résultat durant une préparation parallèle.",
+      "exception": "L’appui n’est pas une attache permanente.",
+      "reading": "La paroi conserve la première position pendant un déplacement de l’autre élément.",
+      "focus": [
+        "settled-pattern",
+        "simultaneous-insertion"
+      ]
+    },
+    "release": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        244,
+        260
+      ],
+      "signal": "Conserver la première place bloque la préparation de la seconde.",
+      "model": "Une occupation utile peut être interrompue puis rétablie.",
+      "aim": "Mesurer l’interruption minimale compatible avec le budget restant.",
+      "rival": "Une fois en place le porteur ne peut plus ressortir.",
+      "test": "Chercher un suffixe plus protecteur puis vérifier le départ et le retour effectifs.",
+      "principle": "Chiffrer la dette créée et exiger une restauration simulée.",
+      "transfer": "Réaffectation temporaire de position, de ressource ou de rôle.",
+      "exception": "Un engagement irréversible exclut la manœuvre.",
+      "reading": "L’arrivée initiale doit pouvoir être défaite pour obtenir les deux appuis ensemble.",
+      "focus": [
+        "round-by-round",
+        "simultaneous-insertion"
+      ]
+    }
+  }
+}

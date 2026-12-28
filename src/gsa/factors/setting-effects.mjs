@@ -1,10 +1,10 @@
 // Infer the contribution of an isolated operation from two public
 // outcomes. The command's hypothesized kind is deliberately not an input.
 // A one-unit balance can change place, type, both, or disappear.
+import {sameEncoding as same} from './collections.mjs';
 import {multiset,applyRule} from './material-flow.mjs';
 import {order,transition,argument,target} from './setting-pairs.mjs';
 
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function changes(sites,first,last){
   if(sites.length!==first.length||last.length!==first.length)return;
   const lost=[],gained=[];

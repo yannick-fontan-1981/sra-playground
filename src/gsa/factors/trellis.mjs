@@ -1,9 +1,10 @@
 // Detect cells separated by strips, even when an external frame is
 // missing. In that case the longer strokes can be followed through the
 // intersections. Each shorter strip must reach both outermost cells.
+import {indices as seq} from './collections.mjs';
+import {rectangle} from './geometry.mjs';
 import {by,midpoint,contains} from './scene.mjs';
 
-const seq=n=>Array.from({length:n},(_,i)=>i);
 function regular(lines){
   const runs=[];
   for(let i of lines){
@@ -28,8 +29,7 @@ function spaces(start,end,lines){
 
 function layout(x,y,through,strips){
   const n=x.open.length,m=y.open.length,items=[];
-  const p=i=>[i%n,Math.floor(i/n)];
-  const index=([u,v])=>u>=0&&v>=0&&u<n&&v<m?u+n*v:undefined;
+  const {point:p,index}=rectangle(n,m);
   for(const [j,[b,d]] of y.open.entries())for(const [i,[a,c]] of x.open.entries()){
     const bbox=[a,b,c,d],at=midpoint(bbox),label=index([i,j]);
     items.push({bbox,p:at,i:label});

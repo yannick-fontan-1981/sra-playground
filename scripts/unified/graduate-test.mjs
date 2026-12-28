@@ -1,0 +1,137 @@
+// Offline examiner. Compare the entire frozen population. Only a verified
+// complete solution may cross back into the development workspace.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {existsSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,resolve,dirname,basename} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {digest,evidence,read,save,selected,matchSet,totals} from './harness.mjs';
+import {collect,joint} from './factored-results.mjs';
+import {loadRegister,register,supportedPolicy} from './graduate-register.mjs';
+import {verifyArm,roster} from './transfer-score.mjs';
+import {trainingPacket} from './panel.mjs';
+import {validate} from './replay.mjs';
+
+const base=evidence+'U209n-milestones.json';
+const git=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8',windowsHide:true,maxBuffer:32e6}).trim();
+export function outcomes(reference,rows,prior){
+  const history=new Set(prior.map(t=>t.code));
+  const candidates=[],recovered=[],enrolled=[];
+  const old=new Map(reference.map(t=>[t.code,t]));
+  matchSet(rows,[...old.keys()]);
+  assert.equal(reference.length,rows.length);
+  let lostGames=0,lostLevels=0;
+  for(const r of rows){
+    const v=old.get(r.code);
+    assert.equal(r.levels,v.levels);
+    assert.equal(r.finished,r.won===r.levels);
+    assert.equal(r.finished,r.state==='WIN');
+    if(v.won>r.won)lostLevels+=v.won-r.won;
+    if((v.won===v.levels||history.has(v.code))&&!r.finished)lostGames++;
+    if(!r.finished||v.won===v.levels||history.has(v.code))continue;
+    if(!v.teacher)enrolled.push(v.code);
+    const known=v.teacher||[v.AN753,v.U59x,v.U134t,v.U182p].includes(v.levels);
+    (known?recovered:candidates).push(v.code);
+  }
+  return {candidates:candidates.sort(),recovered:recovered.sort(),enrolled:enrolled.sort(),lostGames,lostLevels};
+}
+// No target identity in the loaded policy. A literal scan is a check,
+// never proof that the development was independent of earlier panels.
+export function codeAudit(cwd,sha,modules){
+  assert.match(sha,/^[0-9a-f]{40}$/);
+  const names=[...new Set(modules)].sort();
+  assert(names.includes('gsa/factors/agent.mjs'));
+  assert(names.every(p=>/^(?:gsa|logos-engine)\/[\w./-]+$/.test(p)&&!p.includes('..')));
+  const input=names.map(p=>sha+':src/'+p+'\n').join('');
+  const bytes=execFileSync('git',['cat-file','--batch'],{cwd,input,windowsHide:true,maxBuffer:32e6});
+  let cursor=0;const identifiers=new Set(),files=[];
+  const codes=new Set(selected.all);
+  for(const name of names){
+    const line=bytes.indexOf(10,cursor);
+    assert(line>=0);
+    const [blob,kind,size]=bytes.toString('ascii',cursor,line).split(' ');
+    assert.equal(kind,'blob');files.push([name,blob]);
+    const src=bytes.toString('utf8',line+1,line+1+Number(size));
+    cursor=line+Number(size)+2;
+    for(const [,code] of src.matchAll(/['"`]([a-zA-Z0-9]{4})['"`]/g))
+      if(codes.has(code.toUpperCase()))identifiers.add(code);
+  }
+  assert.equal(bytes.length,cursor);
+  return {files:names.length,manifest:digest(files),literalMatches:[...identifiers].sort()};
+}
+function quiet(cwd,args){
+  execFileSync(process.execPath,args,{cwd,windowsHide:true,stdio:'ignore'});
+}
+export async function evaluate(cwd,policy,tag,workers=3){
+  cwd=resolve(cwd);
+  assert(/^U\d+[a-z]+$/.test(tag)&&supportedPolicy(policy));
+  assert(Number.isInteger(workers)&&workers>=1&&workers<=16);
+  const source=git(cwd,'rev-parse','HEAD');
+  const frozen=()=>assert.equal(git(cwd,'status','--porcelain','--untracked-files=all'),'');
+  frozen();
+  const file=evidence+tag+'-results.json.gz',log=evidence+tag+'-verdict.json';
+  assert(!existsSync(log)&&!existsSync(file));
+  const ref=read(base),prior=loadRegister();
+  const roles=roster(read(evidence+'U60-mentors.json.gz'),read(evidence+'U28-bank.json.gz'),
+    read(evidence+'U83-analogy.json.gz'));
+  for(const r of ref.rows)assert.equal(r.teacher,roles.get(r.code).demonstrated);
+  const scratch=resolve(mkdtempSync(join(tmpdir(),'gsa-outcome-')));
+  assert.equal(dirname(scratch),resolve(tmpdir()));
+  assert.match(basename(scratch),/^gsa-outcome-[a-z0-9]{6}$/i);
+  let stage='execution';
+  try{
+    const folder=join(scratch,'native',policy);
+    quiet(cwd,['scripts/unified/panel.mjs',scratch,policy,'native','all',String(workers)]);
+    stage='replay';
+    quiet(cwd,['scripts/unified/replay.mjs',join(folder,'panel.json.gz'),join(folder,'checked.json.gz')]);
+    frozen();assert.equal(git(cwd,'rev-parse','HEAD'),source);
+    stage='verification';
+    const rec=collect(folder);
+    const [arm]=joint([rec]).arms;
+    assert.equal(arm.manifest.source,source);assert.equal(arm.manifest.policy,policy);
+    const checked=verifyArm(arm);
+    for(const r of checked.values()){
+      assert.equal(digest(await trainingPacket(policy,r.code)),r.memoryDigest);
+      assert.equal(digest(arm.modules[r.modules]),r.modules);
+    }
+    stage='sources';
+    const code=codeAudit(cwd,source,Object.values(arm.modules).flat());
+    const result=outcomes(ref.rows,arm.rows,prior);
+    assert.equal(digest(loadRegister()),digest(prior));
+    stage='registration';
+    const wins=arm.rows.filter(r=>result.enrolled.includes(r.code));
+    if(wins.length){
+      // Recreate a standalone receipt from a second native replay of winners only.
+      const proof=await validate(wins);
+      const archive=joint([{...rec,rows:wins,proof:digest(proof),summary:totals(wins)}]);
+      save(file,archive);
+      const q=register(file,archive);
+      assert.deepEqual(q.added.sort(),result.enrolled);
+    }
+    const verdict={source,policy,recordedAt:new Date().toISOString(),reference:digest(ref),prior:digest(prior),code,
+      totals:totals(arm.rows),
+      scope:'previously open panel, only completed trajectories returned',
+      independentGeneralization:'not established',replay:arm.proof,examined:checked.size,...result};
+    save(log,verdict);
+    return verdict;
+  }catch{
+    console.error('No conclusion at stage '+stage);
+    throw Error('Masked evaluation incomplete');
+  }finally{
+    // This is the unique temporary directory created by this invocation.
+    rmSync(scratch,{recursive:true,force:true,maxRetries:3});
+  }
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+  const [cwd,policy,tag,n]=process.argv.slice(2);
+  try{
+    const v=await evaluate(cwd,policy,tag,n?Number(n):undefined);
+    const {examined,candidates,recovered,enrolled,lostGames,lostLevels,independentGeneralization}=v;
+    console.log({examined,candidates,recovered,enrolled,lostGames,lostLevels,independentGeneralization});
+  }catch{
+    // Errors can contain a code, a partial score or observations.
+    console.error('Incomplete evaluation. No result. Check the runner on solved examples.');
+    process.exitCode=1;
+  }
+}

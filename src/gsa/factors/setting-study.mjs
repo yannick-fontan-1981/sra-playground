@@ -1,20 +1,21 @@
 // A click can edit one argument while another field remains active.
 // First forecast that local change. Commit only after the visible
 // configuration implements the simulated batch, then test its effects.
+import {RevisableStudy} from './revisable-study.mjs';
+import {sameEncoding as same} from './collections.mjs';
 import {ground} from './setting-grounding.mjs';
 import {hit} from './setting-panels.mjs';
 import {stateOf,rulesOf,forecast,testForecast,chosen,transition,target} from './setting-pairs.mjs';
-import {program} from './setting-plans.mjs';
+import {program,estimateEdits} from './setting-plans.mjs';
+import {order,repeatedInput} from './setting-pairs.mjs';
+import {obligations} from './scope-study.mjs';
+import {substitutes} from './reassignments.mjs';
 import {Effects} from './setting-effects.mjs';
 
-const id=JSON.stringify;
-const same=(a,b)=>id(a)===id(b);
 
-function edit(z,batch){
-  const current=chosen(z);
-  for(const [i,c]of z.controls.entries()){
-    const op=batch[i];
-    if(same(op,current[i]))continue;
+function edit(z,batch,demand){
+  for(const i of demand.wrong){
+    const c=z.controls[i],op=batch[i];
     if(!op){
       const t=c.marks.find(t=>t.row===c.mark);
       if(t)return {i,t,what:'pause'};
@@ -68,8 +69,9 @@ function prepare(z,blocked,options){
   return {...chosen,delay:Number(chosen===safe),tested:[safe?.depth,open?.depth]};
 }
 
-export class SettingStudy{
+export class SettingStudy extends RevisableStudy{
   constructor(options={}){
+    super('retract an observed batch that contradicted the predicted balances');
     this.options=options;
     this.confirmed=0;
     this.support=new Map();
@@ -118,8 +120,26 @@ export class SettingStudy{
       if(!worlds?.length)return;
       this.plan=plan;
     }
+    if(this.options.performerTests&&!plan.substitution){
+      const decision=substitutes(plan.path,{
+        opening:state,
+        cost:batch=>batch.reduce((n,t,i)=>n+estimateEdits(z.controls[i],t),0),
+        simulate:(s,p)=>checkPath(model,s,p,this.blocked,plan.delay),
+        equivalent:(a,b)=>same(a.bags,b.bags)&&same(order(a.places),order(b.places)),
+        complete:target
+      });
+      if(decision){
+        plan.substitution=decision.proof;
+        if(decision.proof.choice){
+          plan.path=decision.path;
+          worlds=checkPath(model,state,plan.path,this.blocked,plan.delay);
+        }
+      }
+    }
     const batch=plan.path[0];
-    const next=edit(z,batch);
+    const demand=obligations(chosen(z,model),batch.map(op=>[op]),same);
+    if(!demand)return;
+    const next=edit(z,batch,demand);
     const commit=!next;
     if(next&&!next.t||left<worlds.length+Number(!!next))return;
     const command=next?{d:6,p:hit(next.t.p,z.view.zoom)}:{d:5};
@@ -132,8 +152,20 @@ export class SettingStudy{
       predicted:worlds[0],commit,commands:batch,remaining:worlds.length,mapping,covered:z.covered,
       ...z.memory.reading&&{dictionary:z.memory.reading},
       ...contributions?.length&&{contributions},
+      ...plan.substitution&&{substitution:plan.substitution},
       tested:plan.tested,expanded:plan.expanded,effect:next&&{i:next.i,what:next.what,value:next.value},
       outcome:worlds.at(-1),complete:target(worlds.at(-1))};
+    if(this.options.correctionTests){
+      plan.untouched??=demand.held.filter(i=>batch[i]);
+      plan.untouched=plan.untouched.filter(i=>demand.held.includes(i));
+      proof.demand=demand;
+      proof.untouched=plan.untouched;
+      if(commit)proof.repetitions=plan.untouched.flatMap(i=>{
+        const c=z.controls[i],entry=c.marks.find(t=>t.row===c.mark);
+        const trial=entry&&repeatedInput(model,state,batch,i,this.blocked,left);
+        return trial?[{i,point:hit(entry.p,z.view.zoom),...trial}]:[];
+      });
+    }
     return {command,proof,terminal,future:plan.path.slice(1),expected,edit:next,state,
       utility:2+Math.log2(1+batch.filter(Boolean).length)+Math.log2(1+this.confirmed)};
   }
@@ -154,6 +186,8 @@ export class SettingStudy{
         for(const t of q.proof.mapping)if(signs.has(t.sign))
           this.support.set(t.form,1+(this.support.get(t.form)??0));
         this.plan.path.shift();
+        this.plan.substitution=undefined;
+        this.plan.untouched=undefined;
         this.blocked=[];
         for(const site of q.expected.used){
           const demand=z?.memory.symbols.find(t=>t.arity===1&&signs.has(t.row));
@@ -174,11 +208,4 @@ export class SettingStudy{
     }
     return {ok,actual:z&&stateOf(z),commit:!q.edit,withheld:this.blocked};
   }
-  recovery(b,initial,previous){
-    if(!this.resume||!previous||b.left<2||b.o.frame_hash===previous.hash)return;
-    const rationale='retract an observed batch that contradicted the predicted balances';
-    if(b.canUndo)return {host:'undo',before:previous,rationale};
-    if(b.canReset&&b.o.frame_hash!==initial.hash)return {host:'reset',before:initial,rationale};
-  }
-  restored(){this.paused=true}
 }

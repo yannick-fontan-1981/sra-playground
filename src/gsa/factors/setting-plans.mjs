@@ -1,11 +1,12 @@
 // Lower bounds come from a relaxed problem: one unit, an operator
 // everywhere, no capacity or contention. Forward planning restores
 // simultaneity, occupancy and the actual number of mobile operators.
-import {alternatives} from './search.mjs';
+import {allocations} from './material-flow.mjs';
+import {total,distinct} from './collections.mjs';
+import {costGoal,alternatives} from './search.mjs';
 import {actions,order,target,transition,argument,destination} from './setting-pairs.mjs';
 
 const id=JSON.stringify;
-const distinct=xs=>[...new Set(xs)];
 export function relax(model,bags){
   const kinds=distinct(bags.flat().concat(model.outputs.flatMap(r=>[r.item,r.yields])).filter(x=>x!=null));
   const vertices=model.sites.flatMap(site=>kinds.map(item=>[site,item]));
@@ -38,26 +39,9 @@ export function estimateEdits(control,op){
   return changes;
 }
 function* parallel(model,state,opportunities,limit){
-  const {places}=state;
-  const used=new Set(),chosen=[];
-  let tested=0;
-  function* assign(i){
-    if(tested>=limit)return;
-    if(i===places.length){
-      tested++;
-      if(chosen.some(t=>t)||state.blocked.length)yield chosen.slice();
-      return;
-    }
-    for(const r of opportunities[i]){
-      if(r?.kind==='use'&&used.has(r.at))continue;
-      if(r?.kind==='use')used.add(r.at);
-      chosen.push(r);
-      yield* assign(i+1);
-      chosen.pop();
-      if(r?.kind==='use')used.delete(r.at);
-    }
-  }
-  yield* assign(0);
+  const demand=r=>r?.kind==='use'?[r.at]:[];
+  for(const commands of allocations(opportunities,model.sites,{demand,limit}))
+    if(commands.some(Boolean)||state.blocked.length)yield commands;
 }
 
 export function program(model,initial,controls,{delay=0,blocked=[],rounds,limit=120,myopic=false,serial=false}={}){
@@ -65,11 +49,10 @@ export function program(model,initial,controls,{delay=0,blocked=[],rounds,limit=
   const n=initial.places.length;
   if(!n||!Number.isSafeInteger(limit)||limit<=0||initial.bags.length!==model.sites.length||n>8)return;
   const effort=({bags})=>bags.flatMap((items,i)=>items.map(t=>distance(model.sites[i],t)));
-  const total=costs=>costs.reduce((s,n)=>s+n,0);
   const lower=costs=>Math.max(...costs,Math.ceil(total(costs)/n));
   const first=effort(initial);
   if(!first.length||!Number.isFinite(lower(first)))return;
-  const goal={holds:target,worth:()=>0,charge:(cost,risk)=>cost+risk};
+  const goal=costGoal(target,{risk:1});
   const identify=q=>id([order(q.places),q.bags,order(q.blocked)]);
   const estimate=q=>q.estimate;
   const start={...initial,blocked,estimate:lower(first)};

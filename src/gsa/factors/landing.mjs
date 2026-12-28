@@ -2,8 +2,9 @@
 // otherwise isolated destination can itself be a landing. A reflection
 // has a source at the same distance on the other side of its diagonal.
 // No inferred landmark authorizes a move without a forward projection.
+import {passable} from './geometry.mjs';
 import {reach,actions,reflected} from './travel-space.mjs';
-import {alternatives} from './search.mjs';
+import {firstGoal,forbidden} from './search.mjs';
 import {identify,wins} from './processes.mjs';
 import {assignment} from './diverse-search.mjs';
 
@@ -11,7 +12,8 @@ export function landings(g,s,zone){
  const out=[];
  const goals=new Set(g.sites.map(i=>zone[i]));
  const starts=new Set(s.agents.map(i=>zone[i]));
- const valid=i=>i>=0&&!g.wall[i],metric=reach(g);
+ const valid=passable(g);
+ const metric=reach(g);
  for(const c of g.conditions)for(const t of c.linked){
    if(t.reversed||t.submerged||!goals.has(zone[t.i])||starts.has(zone[t.i]))continue;
    for(const [j,m]of g.reflectors.entries()){
@@ -72,10 +74,9 @@ export function seekLanding(g,s,rules,left,menu,zone,avoid,cost){
  const disclosed=g.conditions.some(c=>c.plates===spec.plates&&c.linked.length>1);
  const prepare=t=>!disclosed&&spec.plates.every(i=>t.crates.includes(i));
  const probing=!disclosed&&!prepare(s);
- let done=false;
- const goal={holds:t=>(wins(g,t)||probing&&prepare(t))&&(done=true),worth:()=>0,charge:v=>v};
- const result=alternatives(s,operators,[goal],{identify,remaining:left,estimate,limit:80000,
-   complete:()=>done,avoid:op=>avoid?.has(op.command)});
+ const goal=firstGoal(t=>wins(g,t)||probing&&prepare(t));
+ const result=goal.search(s,operators,{identify,remaining:left,estimate,limit:80000,
+   avoid:forbidden(avoid)});
  if(cost)cost.expanded+=result.expanded;
  if(result.paths[0])return {expanded:result.expanded,via:probing?'prepareLanding':'landing',
    path:result.paths[0].path,landing:spec};

@@ -1,0 +1,400 @@
+{
+  "version": 1,
+  "code": "FT09",
+  "path": "74f2bbc1af294230e3382333293f5098de1560dd57c46ebe1a79ab676bdde2c9",
+  "instrument": "mending",
+  "world": "Un dessin réduit fournit des contraintes relatives aux centres de référence tandis que les grands supports portent les valeurs modifiables. Un signe d’action peut décrire un voisinage différent du voisinage de lecture.",
+  "principle": "Composer par adresse toutes les permissions de valeur et les effets de commande. Préserver les exemples, distinguer l’absence de support d’une valeur libre et recalculer le résidu après chaque réponse.",
+  "limits": "L’ordre visible des teintes n’est qu’une hypothèse de succession. Une démonstration réussie ne décide pas si d’autres valeurs terminales auraient convenu.",
+  "next": "Tester des fenêtres de tailles différentes, une chaîne inversée, des trous et des interactions entre plusieurs relais. Comparer des commandes à portée identique mais à conditions différentes.",
+  "levels": [
+    {
+      "goal": "Séparer les exemples intacts du panneau à réparer.",
+      "program": "source unit unit finish"
+    },
+    {
+      "goal": "Composer deux fenêtres en ne traitant chaque support qu’une fois.",
+      "program": "move unit unit merge merge unit finish"
+    },
+    {
+      "goal": "Faire dépendre le sens de l’instruction de son ancre locale.",
+      "program": "move unit unit unit exclusion multi exclusion exclusion multi exclusion unit unit unit finish"
+    },
+    {
+      "goal": "Préparer les changements à deux étapes et exploiter les ensembles autorisés.",
+      "program": "step step step step step successor exclusion any exclusion any successor exclusion exclusion successor successor finish"
+    },
+    {
+      "goal": "Composer les effets groupés puis solder leurs dommages sur les supports protégés.",
+      "program": "cross cross clipped debt repair repair debt debt repair debt repair repair debt debt repair repair debt debt debt repair finish"
+    },
+    {
+      "goal": "Résoudre les contributions en chaîne dans le sens imposé par les marques.",
+      "program": "directed chain directed directed directed chain directed repair repair repair repair debt finish"
+    }
+  ],
+  "rules": {
+    "source": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        26,
+        44
+      ],
+      "signal": "Un petit motif répété est inscrit dans plusieurs assemblages dont un diffère.",
+      "model": "Les petites formes peuvent instruire les grandes cases qui les entourent.",
+      "aim": "Identifier le côté modifiable tout en protégeant les exemples.",
+      "rival": "Il faut cliquer sur le dessin central pour le recopier.",
+      "test": "Prédire le changement d’un grand support et la conservation des motifs intérieurs.",
+      "principle": "Distinguer données de référence et variables à réconcilier.",
+      "transfer": "Diagramme, notice et objet observé à deux échelles.",
+      "exception": "Deux structures ressemblantes peuvent être deux objets indépendants.",
+      "reading": "Les exemples cohérents orientent la réparation du quatrième ensemble.",
+      "focus": [
+        "protected-windows",
+        "eligible-edits"
+      ]
+    },
+    "unit": {
+      "unit": [
+        1,
+        4
+      ],
+      "lines": [
+        85,
+        99
+      ],
+      "signal": "Un support contredit une demande relative au centre.",
+      "model": "L’action sur ce support peut changer sa valeur seule.",
+      "aim": "Réduire un écart sans toucher aux autres.",
+      "rival": "Tout le panneau serait réécrit d’un coup.",
+      "test": "Comparer l’ensemble des supports changés et le résidu prévu.",
+      "principle": "Identifier la portée par un site dont les voisins sont observables.",
+      "transfer": "Intervention ponctuelle sur une variable d’un ensemble.",
+      "exception": "Une action marquée peut déroger à cette portée.",
+      "reading": "Les premières retouches isolent la causalité d’un clic ordinaire.",
+      "focus": [
+        "eligible-edits",
+        "successor-values"
+      ]
+    },
+    "move": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        116,
+        124
+      ],
+      "signal": "Les teintes et les ancrages ont changé.",
+      "model": "La relation d’égalité peut être réutilisée en changeant les valeurs concrètes.",
+      "aim": "Revalider une transition locale dans le nouveau domaine.",
+      "rival": "La couleur terminale est mémorisée depuis la scène précédente.",
+      "test": "Redéduire la cible depuis le centre voisin puis mesurer la transition.",
+      "principle": "Transférer la relation et vérifier ses nouveaux arguments.",
+      "transfer": "Code paramétré par un contexte local.",
+      "exception": "N’affirmer aucune transition inverse avant observation.",
+      "reading": "La nouvelle gamme impose une nouvelle validation de la transition ponctuelle.",
+      "focus": [
+        "successor-values",
+        "protected-windows"
+      ]
+    },
+    "merge": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        102,
+        120
+      ],
+      "signal": "Deux références pointent vers une même adresse.",
+      "model": "Il existe une variable unique soumise aux deux exigences.",
+      "aim": "Satisfaire le recouvrement une seule fois.",
+      "rival": "Il faudrait une action par fenêtre.",
+      "test": "Comparer les provenances des contraintes et compter les positions restant en défaut.",
+      "principle": "Identifier la variable commune avant de compter les opérations.",
+      "transfer": "Plannings et contraintes concurrentes sur une ressource.",
+      "exception": "Une intersection vide contredit l’interprétation.",
+      "reading": "La rangée partagée ne doit pas être traitée deux fois.",
+      "focus": [
+        "composed-exceptions",
+        "protected-windows"
+      ]
+    },
+    "exclusion": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        56,
+        68
+      ],
+      "signal": "Une demande exclut la valeur de l’ancre.",
+      "model": "Le domaine restant peut être singleton après intersection.",
+      "aim": "Éliminer les valeurs interdites et conserver un résultat autorisé.",
+      "rival": "Différent signifierait une couleur opposée fixe.",
+      "test": "Reconstruire l’ensemble permis depuis les références applicables et comparer la réponse.",
+      "principle": "Représenter une contrainte négative par élimination relative au domaine.",
+      "transfer": "Affectation de choix avec incompatibilités.",
+      "exception": "Un domaine incomplet rend la solution provisoire.",
+      "reading": "La différence est un ensemble et l’absence de support a un autre sens.",
+      "focus": [
+        "successor-values",
+        "composed-exceptions"
+      ]
+    },
+    "multi": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        128,
+        142
+      ],
+      "signal": "Plusieurs centres donnent des indications de sens différents pour une même position.",
+      "model": "L’égalité relative à une ancre peut satisfaire une exclusion provenant d’une autre.",
+      "aim": "Faire converger les exigences hétérogènes.",
+      "rival": "L’ordre de lecture détermine la contrainte gagnante.",
+      "test": "Vérifier les restrictions indépendamment puis leur intersection.",
+      "principle": "Composer des relations locales hétérogènes avant le choix du geste.",
+      "transfer": "Objectifs partagés entre agents aux conventions différentes.",
+      "exception": "Une règle de priorité explicite imposerait une autre composition.",
+      "reading": "Une même valeur extérieure peut satisfaire des indications différentes.",
+      "focus": [
+        "composed-exceptions",
+        "protected-windows"
+      ]
+    },
+    "step": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        148,
+        162
+      ],
+      "signal": "Le domaine comporte plus de deux valeurs et certaines cibles sont précises.",
+      "model": "La première retouche peut conduire à un état intermédiaire encore interdit.",
+      "aim": "Préparer une deuxième transition sans déclarer la cible atteinte.",
+      "rival": "Une première modification visuelle correspond toujours à une réparation.",
+      "test": "Vérifier la valeur nouvelle et le nombre inchangé de besoins.",
+      "principle": "Distinguer distance à la valeur requise et nombre de contraintes encore ouvertes.",
+      "transfer": "Sélecteur à plusieurs positions ou transformation par étapes.",
+      "exception": "Un ordre de palette ne prouve pas le cycle complet.",
+      "reading": "Les transitions observées ne suffisent pas à établir le retour au début de gamme.",
+      "focus": [
+        "successor-values",
+        "composed-exceptions"
+      ]
+    },
+    "successor": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        166,
+        174
+      ],
+      "signal": "Un site déjà retouché reste incompatible avec une contrainte précise.",
+      "model": "Le geste identique agit sur une valeur différente.",
+      "aim": "Terminer la transition nécessaire et préserver les autres sites.",
+      "rival": "Deux commandes identiques s’annulent toujours.",
+      "test": "Prédire la valeur issue du nouvel état et vérifier la baisse du résidu.",
+      "principle": "Conditionner l’effet à l’état avant la commande.",
+      "transfer": "Réglage à plus de deux états et verrou progressif.",
+      "exception": "Un point d’arrêt sans transition supplémentaire réfute cette suite.",
+      "reading": "Les versions documentées divergent sur la contrainte finale. Le témoin valide une possibilité sans établir son unicité.",
+      "focus": [
+        "successor-values",
+        "composed-exceptions"
+      ]
+    },
+    "any": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        148,
+        156
+      ],
+      "signal": "L’intersection autorise encore plusieurs valeurs.",
+      "model": "La première entrée dans cet ensemble peut suffire.",
+      "aim": "Éviter un geste supplémentaire injustifié.",
+      "rival": "Chaque case vise une valeur exacte unique.",
+      "test": "Éprouver la compatibilité et la clôture sans imposer une seconde modification.",
+      "principle": "Préserver la liberté du choix face aux demandes incomplètes.",
+      "transfer": "Allocation avec plusieurs réponses valables.",
+      "exception": "L’acceptation d’une seule valeur ne prouve pas toutes les autres.",
+      "reading": "Être différent d’une référence ne désigne pas forcément un unique résultat.",
+      "focus": [
+        "composed-exceptions",
+        "successor-values"
+      ]
+    },
+    "cross": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        186,
+        199
+      ],
+      "signal": "Un signe rayonne vers plusieurs voisins présents.",
+      "model": "Le support central et plusieurs voisins changent ensemble.",
+      "aim": "Exercer une contribution groupée nécessaire malgré une hausse du résidu.",
+      "rival": "Seuls les voisins explicitement colorés seraient touchés.",
+      "test": "Comparer le masque complet et simuler les réparations résiduelles.",
+      "principle": "Une commande utile peut augmenter provisoirement le nombre d’erreurs.",
+      "transfer": "Bascule distribuée ou préparation avec dommages collatéraux.",
+      "exception": "Un masque différent impose de réviser toute la combinaison.",
+      "reading": "Le centre peut participer sans porter lui-même la couleur du signe.",
+      "focus": [
+        "eligible-edits",
+        "composed-exceptions"
+      ]
+    },
+    "clipped": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        186,
+        204
+      ],
+      "signal": "Un rayon rencontre une adresse dépourvue de variable modifiable.",
+      "model": "L’emprise se limite aux supports qui peuvent recevoir l’effet.",
+      "aim": "Tester la contribution d’une commande tronquée.",
+      "rival": "Le signe déplacerait son effet sur le premier support disponible plus loin.",
+      "test": "Comparer la liste effective des positions touchées et les ancrages intacts.",
+      "principle": "Intersecter la portée théorique avec les récepteurs admissibles.",
+      "transfer": "Propagation dans un réseau incomplet.",
+      "exception": "Un relais à travers le vide invalide cette limite.",
+      "reading": "Le parcours d’apprentissage proposé et le témoin de la source ne suivent pas le même ordre d’essais.",
+      "focus": [
+        "eligible-edits",
+        "protected-windows"
+      ]
+    },
+    "debt": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        198,
+        215
+      ],
+      "signal": "Un support précédemment conforme a été altéré par une commande groupée.",
+      "model": "Une modification locale peut annuler un dommage sans annuler l’effet utile ailleurs.",
+      "aim": "Restaurer la condition menacée avec une action indépendante.",
+      "rival": "Il faut inverser toute la commande groupée.",
+      "test": "Prédire les effets cumulés, en incluant les positions correctes au départ.",
+      "principle": "Conserver une exigence de parité nulle sur les positions protégées.",
+      "transfer": "Rétablissement sélectif après opération à large portée.",
+      "exception": "Ne pas imposer une valeur à un site vraiment libre.",
+      "reading": "Certains gestes réparent les conséquences des commandes groupées précédentes.",
+      "focus": [
+        "composed-exceptions",
+        "eligible-edits"
+      ]
+    },
+    "repair": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        206,
+        218
+      ],
+      "signal": "Après les changements partagés, des demandes ponctuelles subsistent.",
+      "model": "Les commandes simples peuvent solder le résidu sans rouvrir les autres besoins.",
+      "aim": "Obtenir une contribution manquante.",
+      "rival": "Les seules commandes groupées doivent suffire.",
+      "test": "Comparer le système résiduel au résultat d’une seule commande.",
+      "principle": "Réévaluer les besoins sur l’état changé et conserver les variables libres.",
+      "transfer": "Résolution par contributions superposées.",
+      "exception": "Une liaison cachée invaliderait l’indépendance résiduelle.",
+      "reading": "La contrainte porte sur les supports réellement déterminés, y compris ceux à préserver.",
+      "focus": [
+        "composed-exceptions",
+        "successor-values"
+      ]
+    },
+    "directed": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        231,
+        241
+      ],
+      "signal": "Une marque décentrée indique une direction vers une autre case.",
+      "model": "Le décalage du signe peut désigner le récepteur supplémentaire.",
+      "aim": "Distinguer l’action couplée d’une commande ponctuelle.",
+      "rival": "Toute marque serait une croix complète ou un décor.",
+      "test": "Tester prioritairement un cas avec récepteur visible et comparer les deux changements.",
+      "principle": "La direction est une relation locale entre support, signe et voisin.",
+      "transfer": "Commande orientée sur un graphe tourné ou réfléchi.",
+      "exception": "Un bord dépourvu de récepteur ne suffit pas pour trancher.",
+      "reading": "Le témoin décrit et le premier essai instructif sont distincts. Le parcours relu dispose d’un voisin admissible.",
+      "focus": [
+        "eligible-edits",
+        "protected-windows"
+      ]
+    },
+    "chain": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        253,
+        265
+      ],
+      "signal": "Un support reçoit une contribution de sa propre commande et de sa voisine.",
+      "model": "Deux influences peuvent s’annuler ici tout en modifiant une autre adresse.",
+      "aim": "Propager la demande restante le long d’une dépendance.",
+      "rival": "Cliquer indépendamment tous les supports fautifs résout le problème.",
+      "test": "Tester la somme des contributions et le changement effectif du voisin.",
+      "principle": "Résoudre l’ensemble des dépendances avant d’interpréter une réparation isolée.",
+      "transfer": "Chaînes de commandes à effets superposés.",
+      "exception": "Une boucle de dépendances réclame la résolution simultanée.",
+      "reading": "La contribution aval contraint la décision suivante dans la chaîne.",
+      "focus": [
+        "eligible-edits",
+        "composed-exceptions"
+      ]
+    },
+    "finish": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        41,
+        54
+      ],
+      "signal": "Le résidu proposé peut disparaître en préservant les exemples.",
+      "model": "La satisfaction conjointe de toutes les contraintes connues pourrait suffire.",
+      "aim": "Vérifier l’acceptation d’une configuration admissible.",
+      "rival": "Un emplacement libre ou une autre valeur terminale est encore requis.",
+      "test": "Confronter le dernier changement au crédit sans lire la scène suivante comme résultat.",
+      "principle": "Distinguer une solution validée de la connaissance exhaustive des solutions.",
+      "transfer": "Vérification d’une affectation avec variables libres.",
+      "exception": "Une valeur manquante peut révéler l’incomplétude du domaine.",
+      "reading": "L’objectif combine les demandes localisées et les ancrages protégés.",
+      "focus": [
+        "simultaneous-repair",
+        "protected-windows"
+      ]
+    }
+  }
+}

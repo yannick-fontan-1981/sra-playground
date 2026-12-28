@@ -2,11 +2,11 @@
 // multisets. Treat the intervening drawing as a glyph with a variable
 // binding. Geometry and ink are observations. Which way the relation
 // reads and what it does still need evidence from a transaction.
+import {indices as range} from './collections.mjs';
 import {by,grain} from './scene.mjs';
 import {decompose} from './glyph-parts.mjs';
 import {explanation} from './glyph-dynamics.mjs';
 
-const range=n=>Array.from({length:n},(_,i)=>i);
 export function rim(rows,{x,y,r,b},margin=0){
   const l=x-margin,t=y-margin,w=r+margin,h=b+margin,k=rows[t]?.[l];
   if(k==null)return;

@@ -1,6 +1,7 @@
 // A sign can name a value or the contents of another collection.
 // Solve substitutions against an expected observation, retaining
 // ambiguity. The grammar knows nothing about gestures or geometry.
+import {ResourcePool} from './material-flow.mjs';
 const reference=x=>x?.reference!==undefined;
 const variable=x=>x?.hole!==undefined;
 const identity=t=>JSON.stringify(reference(t)?[1,t.reference]:[0,t.value]);
@@ -14,7 +15,7 @@ export function infer({groups,supply,expected,roots},limit=18000){
   const holes=groups.flatMap(g=>g.body.filter(variable).map(t=>t.hole));
   if(dictionary.size!==groups.length||supply.length!==holes.length||
     new Set(holes).size!==holes.length||!expected.length)return {solutions:[],expanded:0,cut:false};
-  const assigned=new Map(),unused=new Set(supply.map((_,i)=>i));
+  const assigned=new Map(),slots=supply.map((_,i)=>i),unused=new ResourcePool(slots);
   const solutions=new Map();
   const cap=period(expected);
   let expanded=0,cut=false;
@@ -22,7 +23,7 @@ export function infer({groups,supply,expected,roots},limit=18000){
     if(cut)return;
     if(++expanded>limit){cut=true;return}
     if(!todo.length||index===expected.length){
-      if(unused.size||index!==expected.length)return;
+      if(unused.remaining||index!==expected.length)return;
       // A cycle can only project a finite, repeated observation. Do not
       // silently drop a suffix from an acyclic, overlong expression.
       const cycle=visits.some(t=>t.recurrent);
@@ -44,13 +45,13 @@ export function infer({groups,supply,expected,roots},limit=18000){
         solve([supply[assigned.get(first.hole)],...tail],index,root,active,visits);
         return;
       }
-      const seen=new Set();
-      for(const i of [...unused].sort((a,b)=>a-b)){
-        const term=supply[i],id=identity(term);
-        if(seen.has(id)||!reference(term)&&term.value!==expected[index])continue;
-        seen.add(id);unused.delete(i);assigned.set(first.hole,i);
+      for(const i of unused.reservable(slots,undefined,i=>identity(supply[i]))){
+        const term=supply[i];
+        if(!reference(term)&&term.value!==expected[index])continue;
+        assigned.set(first.hole,i);
         solve([term,...tail],index,root,active,visits);
-        assigned.delete(first.hole);unused.add(i);
+        assigned.delete(first.hole);
+        if(cut)break;
       }
       return;
     }

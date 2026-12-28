@@ -2,6 +2,7 @@
 // are independent operations. A stationary site can be a destination,
 // interaction locus and landmark at the same time.
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
+import {preferResponse} from './action-evidence.mjs';
 import {propose as assign} from './topology.mjs';
 import {offer} from './insets.mjs';
 import {proposeValues} from './missing.mjs';
@@ -182,7 +183,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   suggest(s,menu,options,e,plans);
   offer(s,menu,options,e,plans);
   if(options.completion)proposeValues(e,s,menu,options,plans);
-  assign(s,menu,options,e,plans);
+  assign(s,menu,options.transferTests?{...options,horizon:left}:options,e,plans);
   if(space)space.offer(e,s,menu,left,plans,options);
   const field=e.surface?.offer(e,s,menu,left,bodies,plans,options);
   e.accord?.offer(e,s,menu,left,bodies,plans,field);
@@ -219,6 +220,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   }
   e.pursuit?.assess(plans);
   const sorted=plans.filter(x=>Number.isFinite(x.utility)).sort((a,b)=>b.utility-a.utility);
+  if(!experiment)e.registerExperiments?.(sorted);
   if(!sorted.length)return;
   const choice=e.contacts?.compare(s,sorted);
   if(choice){
@@ -234,6 +236,22 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
       return {...plan,bodies,options:sorted.length,utility:best.utility,preference,
         margin:preference.gain-preference.loss};
     }
+  }
+  if(e.selector&&!experiment&&best.relation==='responseTo'&&!best.route){
+    const plan=e.selector.compare(s.raw??s,sorted);
+    if(plan)return {...plan,bodies,options:sorted.length};
+  }
+  if(e.peers&&!experiment&&best.relation==='responseTo'){
+    const plan=e.peers.compare(sorted);
+    if(plan)return {...plan,bodies,options:sorted.length};
+  }
+  if(e.classes&&!experiment&&best.relation==='responseTo'){
+    const plan=e.classes.compare(s.raw??s,e.previous,sorted);
+    if(plan)return {...plan,bodies,options:sorted.length};
+  }
+  if(e.change&&!experiment&&best.relation==='responseTo'){
+    const revision=preferResponse(e.change,s.raw??s,e.previous,sorted,e.responseHistory);
+    if(revision)return {...revision,bodies,options:sorted.length};
   }
   return {...best,bodies,options:sorted.length,margin:best.utility-(sorted[1]?.utility??0)};
 }
@@ -262,8 +280,10 @@ export function pointRole(s,c){return c.p?locus(s,c.p):undefined}
 // Preserve its original evaluation and the directional predictions.
 export function accessPlan(e,s,menu,methods,forecaster,request){
   const {ranked,bodies}=ground(e,s);
+  const command={d:request.d,...request.p&&{p:request.p}};
+  const focus=pointRole(s,command);
   const plan=directProbes(e,s,menu,ranked).find(t=>t.command.d===request.d)??
-    {command:{d:request.d},terms:[],utility:0};
+    {command,terms:focus?[focus]:[],utility:0};
   plan.relation='access';
   plan.bodies=bodies;
   plan.operation=suitability(e.activity,s,menu,methods).get(family(request.d));

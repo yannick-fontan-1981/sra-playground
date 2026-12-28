@@ -1,0 +1,584 @@
+{
+  "version": 1,
+  "code": "HANO",
+  "path": "065b3e042b1a68fbb203ab6b01238fd0c8afe70cd49309a0e8e27da7aa3c54ee",
+  "instrument": "piles",
+  "world": "Le support peut occulter le centre d’un membre. La pile expose un seul sommet sélectionnable. Une destination différenciée montre un ordre à rétablir et la jauge compte les dépôts.",
+  "principle": "Séparer la réservation de la pose puis libérer ensemble le prochain membre nécessaire et son récepteur. Remplacer une préparation récurrente par un transfert plus petit dont tous les rôles ont des successeurs compatibles.",
+  "limits": "La couleur commune ne détermine ni la zone active ni la légalité. Une restauration rend les piles initiales sans effacer les leçons apprises. Un plan court ne mesure pas le coût des essais ayant servi à le découvrir.",
+  "next": "Changer les autorisations, préoccuper une place et autoriser plusieurs destinations. Réexaminer les alignements de rôles et la borne de coût avant toute réutilisation.",
+  "levels": [
+    {
+      "goal": "Différencier sélection, coût et pose puis construire le premier exemple de déplacement composé.",
+      "program": "selection degager prendre assise reprendre terme"
+    },
+    {
+      "goal": "Réserver deux tampons différents, libérer la destination et terminer en cinq dépôts.",
+      "program": "separer tampon separer tampon prendre assise rappeler reunir reprendre terme"
+    },
+    {
+      "goal": "Avec un appui de moins, stocker les deux membres en bloc et libérer le récepteur avant le transfert principal.",
+      "program": "emprunt provisoire interieur enchasser reprendre rassembler prendre assise renommer recycler interieur enchasser reprendre terme"
+    },
+    {
+      "goal": "Transporter les trois membres supérieurs par appels emboîtés, contrôler la double disponibilité et inverser les rôles pour finir.",
+      "program": "abaisser provisoire interieur enchasser reprendre rassembler milieu second renommer recycler interieur enchasser reprendre controle prendre assise renommer provisoire interieur enchasser reprendre rassembler milieu second renommer recycler interieur enchasser reprendre terme"
+    }
+  ],
+  "rules": {
+    "selection": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        58,
+        66
+      ],
+      "signal": "Deux ailes se correspondent de part et d’autre du fût.",
+      "model": "Le membre supérieur traverse le support en arrière-plan et peut être tenu sans bouger.",
+      "aim": "Identifier la source active et les limites du contact.",
+      "rival": "Un membre nouveau apparaît ou la sélection paie déjà un mouvement.",
+      "test": "Comparer les hauteurs, la jauge et un contact voisin de même teinte.",
+      "principle": "Séparer l’objet persistant du contour qui indique sa sélection.",
+      "transfer": "Une pince soulève une pièce visible derrière un guide.",
+      "exception": "La zone de réponse peut dépasser le trait visible, étendre seulement après intervention.",
+      "reading": "Le contour continu pendant la prise ne crée pas un objet.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "degager": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        25,
+        30
+      ],
+      "signal": "La petite pièce tenue recouvre la plus grande.",
+      "model": "Un appui libre hors cible conserve l’accès aux deux autres rôles.",
+      "aim": "Découvrir la base sans bloquer sa pose.",
+      "rival": "Mettre immédiatement le sommet à sa destination apparente.",
+      "test": "Comparer les obstacles au prochain dépôt et la variation du compteur.",
+      "principle": "Réserver la destination autant que la source.",
+      "transfer": "Stockage transitoire de colis à extraire dans l’ordre inverse.",
+      "exception": "Le tampon peut être trop étroit ou interdit.",
+      "reading": "La préparation est déterminée en remontant les préconditions.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "prendre": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        25,
+        30
+      ],
+      "signal": "La pièce de base est exposée, le récepteur aussi.",
+      "model": "La sélection verrouille la provenance sans consommer le dépôt.",
+      "aim": "Saisir le prochain membre nécessaire à la fondation.",
+      "rival": "Une pièce plus proche de la silhouette doit passer en premier.",
+      "test": "Vérifier quel objet est tenu, le contenu du récepteur et les annulations possibles.",
+      "principle": "Exiger simultanément l’accès aux deux extrémités.",
+      "transfer": "Mise en place de la fondation d’une construction.",
+      "exception": "Un outil distinct pourrait être requis pour porter la base.",
+      "reading": "Le but intermédiaire comporte une condition sur le contenu et une autre sur la place.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "assise": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        207,
+        219
+      ],
+      "signal": "Le plus large est tenu et la cible n’a pas de couverture.",
+      "model": "La base est la première contrainte durable de la destination.",
+      "aim": "Fixer un préfixe de la construction et redéfinir le prochain besoin.",
+      "rival": "La base seule suffit à déclencher la fin.",
+      "test": "Vérifier le préfixe effectivement établi et les membres à rappeler.",
+      "principle": "Calculer les besoins sur le nouvel état après engagement.",
+      "transfer": "Préparer la pièce interne avant de fermer un boîtier.",
+      "exception": "Une cible de quantité pourrait accepter une partie seulement.",
+      "reading": "Le dépôt central sépare la préparation du retour.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "reprendre": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        58,
+        68
+      ],
+      "signal": "Un petit sommet est accessible sur son appui provisoire.",
+      "model": "Un objet provisoirement déposé reste récupérable après les transferts voisins.",
+      "aim": "Identifier le dernier sommet à rappeler au sous-but en cours.",
+      "rival": "Un stockage intermédiaire fixe définitivement le membre.",
+      "test": "Comparer la saisie au maintien des autres piles et à une reprise du précédent geste.",
+      "principle": "Réexaminer l’accessibilité après chaque dépôt.",
+      "transfer": "Chargement en plusieurs phases d’une étagère.",
+      "exception": "Une consigne irréversible ne rendrait pas son contenu.",
+      "reading": "Le nouveau sommet est exposé par un dépôt ou un retrait.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "terme": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        295,
+        304
+      ],
+      "signal": "Seule la dernière place reste à remplir dans la silhouette.",
+      "model": "La reconnaissance de l’ordre entier clôt le niveau après un dernier engagement.",
+      "aim": "Vérifier le crédit et le coût, mémoriser la transformation des piles.",
+      "rival": "La jauge pleine seule déclenche le passage.",
+      "test": "Comparer le crédit au contact alternatif et à l’état avant sélection.",
+      "principle": "Distinguer une condition d’achèvement de son coût minimal.",
+      "transfer": "Une commande est livrée quand toutes ses lignes sont satisfaites.",
+      "exception": "Un état final non affiché reste une projection, seule la validation est observée.",
+      "reading": "Les minima des petites instances se vérifient indépendamment par parcours du graphe.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "separer": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        133,
+        139
+      ],
+      "signal": "Plusieurs supports vides peuvent recevoir les deux sommets.",
+      "model": "Les petites pièces peuvent attendre indépendamment.",
+      "aim": "Réserver le premier puis le deuxième accès sans construire de dépendance artificielle.",
+      "rival": "Il faut toujours transférer un bloc entier avant la base.",
+      "test": "Comparer le nombre de reprises futures si les deux se recouvrent.",
+      "principle": "Adapter la taille du groupe à la capacité disponible.",
+      "transfer": "Choix de quais d’attente indépendants.",
+      "exception": "Une autorisation de pose peut manquer même si le support est vide.",
+      "reading": "Un rangement légal peut engendrer une dépense ultérieure inutile.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "tampon": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        133,
+        139
+      ],
+      "signal": "Chaque prochain membre doit pouvoir être rappelé séparément.",
+      "model": "Un tampon vide garde le prochain sommet libre.",
+      "aim": "Stocker sans accroître le nombre de dégagements.",
+      "rival": "Empiler les deux sommets à tout prix économise des actions.",
+      "test": "Comparer les appuis après dépôt et recompter les dégagements nécessaires.",
+      "principle": "Évaluer un rangement à son coût de récupération.",
+      "transfer": "Tampons de production avec priorités inversées.",
+      "exception": "Le nombre brut de places surestime les places accessibles.",
+      "reading": "Le raccourci dépend du quatrième appui.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "rappeler": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        133,
+        139
+      ],
+      "signal": "Deux sommets restent disponibles après la base.",
+      "model": "Le membre intermédiaire doit être fixé avant le plus petit.",
+      "aim": "Saisir le membre nécessaire à la prochaine assise.",
+      "rival": "Le plus petit doit partir le premier parce qu’il est sorti le premier.",
+      "test": "Vérifier le sommet choisi et l’effet de son dépôt hypothétique sur l’accès.",
+      "principle": "Rappeler les composants dans l’ordre de leurs dépendances.",
+      "transfer": "Déchargement après une attente parallèle.",
+      "exception": "Des objets interchangeables n’imposent pas le même ordre.",
+      "reading": "Le rappel prématuré peut imposer une nouvelle extraction.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "reunir": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        133,
+        139
+      ],
+      "signal": "La base est sécurisée, le moyen est tenu.",
+      "model": "Son appui final peut déjà être utilisé sans masquer le prochain besoin.",
+      "aim": "Augmenter le préfixe établi tout en conservant le dernier accès.",
+      "rival": "L’attente sur un autre support est obligatoire.",
+      "test": "Comparer le prochain membre requis avant et après ce dépôt.",
+      "principle": "Supprimer une étape transitoire qui n’a aucune précondition à servir.",
+      "transfer": "Consolidation directe sur une fondation prête.",
+      "exception": "Une protection temporaire pourrait encore interdire la pose.",
+      "reading": "La jauge rend coûteuse chaque reprise évitable.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "emprunt": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        217,
+        223
+      ],
+      "signal": "Deux bloqueurs, un seul tampon durable.",
+      "model": "Un emprunt temporaire de la destination donne accès au lieu de stockage.",
+      "aim": "Transporter d’abord un groupe de taille réduite.",
+      "rival": "Interdire toute utilisation de la cible hors de l’assemblage final.",
+      "test": "Vérifier que le tampon reste libre pour le moyen.",
+      "principle": "Distinguer disponibilité transitoire et disponibilité à une échéance.",
+      "transfer": "Un couloir sert de sas avant la livraison.",
+      "exception": "Un dépôt irréversible interdirait l’emprunt.",
+      "reading": "Le groupe supérieur change de rôle avec les ressources.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "provisoire": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        207,
+        223
+      ],
+      "signal": "La petite pièce attend d’être reprise.",
+      "model": "Le récepteur temporaire devra être libéré avant la prochaine fondation.",
+      "aim": "Déplacer provisoirement la couverture de la base du petit groupe.",
+      "rival": "Une pose sur la cible signifie toujours un progrès définitif.",
+      "test": "Recompter les emplacements restant accessibles.",
+      "principle": "Tester la possibilité de restituer chaque ressource empruntée.",
+      "transfer": "Réservation limitée d’un outil partagé.",
+      "exception": "Une capacité réduite peut empêcher la suite.",
+      "reading": "Le plan composé englobe plusieurs prêts de même structure.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "interieur": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        217,
+        223
+      ],
+      "signal": "Le petit groupe a une base exposée.",
+      "model": "Un même sous-problème a des rôles locaux différents du but principal.",
+      "aim": "Prendre la base du groupe local.",
+      "rival": "Il faut attendre que la plus grande soit accessible.",
+      "test": "Identifier le sommet sélectionné et son récepteur à cet étage.",
+      "principle": "Substituer des rôles dans un sous-objectif strictement réduit.",
+      "transfer": "Assemblage de sous-ensembles indépendants.",
+      "exception": "La similarité visuelle ne suffit pas à préserver les permissions.",
+      "reading": "La récurrence porte sur les dépendances.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "enchasser": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        207,
+        223
+      ],
+      "signal": "Le support désigné pour le sous-groupe est accessible.",
+      "model": "La base locale y soutiendra les pièces plus petites.",
+      "aim": "Réserver l’appui du prochain rappel.",
+      "rival": "Il faut déposer sur toute place libre, indifféremment.",
+      "test": "Vérifier la compatibilité de pose et le prochain sommet.",
+      "principle": "Conserver les contraintes d’ordre pendant un appel imbriqué.",
+      "transfer": "Chargement hiérarchique.",
+      "exception": "Une pièce déjà présente peut bloquer cette pose.",
+      "reading": "Le graphe des configurations contrôle les réductions.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "rassembler": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        217,
+        223
+      ],
+      "signal": "Le plus petit membre peut rejoindre sa base locale.",
+      "model": "Le transfert du sous-groupe libère d’autres rôles.",
+      "aim": "Terminer le premier déplacement groupé.",
+      "rival": "La taille du sous-problème ne décroît pas.",
+      "test": "Vérifier les membres du groupe et la disponibilité simultanée des appuis.",
+      "principle": "Résumer par un effet de groupe en conservant son coût.",
+      "transfer": "Déplacer une charge fractionnée à travers un tampon.",
+      "exception": "Une charge solidaire ne peut pas être fractionnée.",
+      "reading": "La procédure nécessite deux déplacements du groupe supérieur.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "renommer": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        217,
+        223
+      ],
+      "signal": "Le dernier déplacement a changé les fonctions des supports.",
+      "model": "L’ancien récepteur est la nouvelle source d’un sous-objectif.",
+      "aim": "Réinstancier le transfert pour la partie restante.",
+      "rival": "Rejouer les mêmes positions physiques.",
+      "test": "Comparer les préconditions avec les supports permutés.",
+      "principle": "Transférer la structure sans transmettre les adresses.",
+      "transfer": "Logistique sur des quais permutés.",
+      "exception": "Un obstacle propre à un seul rôle rompt cette substitution.",
+      "reading": "Le transfert de retour renverse l’emploi des auxiliaires.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "recycler": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        207,
+        223
+      ],
+      "signal": "Une source libérée peut redevenir auxiliaire.",
+      "model": "Sa fonction dépend des prochains besoins.",
+      "aim": "Y faire patienter le sommet pour exposer le suivant.",
+      "rival": "Il faut laisser toute ancienne source vide.",
+      "test": "Mesurer l’accès créé et vérifier qu’une reprise reste possible.",
+      "principle": "Recycler une ressource dès que son obligation antérieure est satisfaite.",
+      "transfer": "Atelier avec réutilisation des postes.",
+      "exception": "Une pièce verrouillée peut neutraliser cet appui.",
+      "reading": "Une procédure est valide si chaque transfert reste autorisé.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "abaisser": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        176,
+        178
+      ],
+      "signal": "Un groupe plus grand occulte la base finale.",
+      "model": "La préparation des trois bloqueurs contient celle de deux.",
+      "aim": "Ouvrir une séquence de tâches strictement plus petites.",
+      "rival": "Appliquer une durée fixe à tous les groupes.",
+      "test": "Comparer les tailles du groupe à déplacer et du premier appel.",
+      "principle": "Démontrer la terminaison par une quantité décroissante.",
+      "transfer": "Déplacement récursif de lots emboîtés.",
+      "exception": "La diminution ne prouve pas l’existence d’un appui valable.",
+      "reading": "Le point de contrôle impose de regrouper les trois membres.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "milieu": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        207,
+        223
+      ],
+      "signal": "Deux membres ont rejoint une attente commune.",
+      "model": "La prochaine base intermédiaire est exposée.",
+      "aim": "La saisir sans détruire le sous-ensemble.",
+      "rival": "Le sous-ensemble doit déjà être au but final.",
+      "test": "Vérifier les deux sommets en suspens et la disponibilité du récepteur.",
+      "principle": "Raisonner sur les effets nets aux frontières des appels.",
+      "transfer": "Opération composée avec ressources réaffectables.",
+      "exception": "Une activité concurrente peut occuper la destination.",
+      "reading": "Les étapes centrales se répètent à plusieurs échelles.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "second": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        217,
+        223
+      ],
+      "signal": "La base intermédiaire tenue a son propre récepteur.",
+      "model": "Son dépôt conditionne le second déplacement du groupe réduit.",
+      "aim": "Fournir l’assise suivante.",
+      "rival": "Le déplacement précédent a fermé toute la tâche.",
+      "test": "Recompter les besoins et tester la nouvelle source.",
+      "principle": "Réviser les rôles après chaque effet central.",
+      "transfer": "Consolidation d’un stock en plusieurs passes.",
+      "exception": "Une pose irréversible au mauvais endroit exclurait le retour.",
+      "reading": "La seconde réduction dépend du nouvel état.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    },
+    "controle": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        176,
+        178
+      ],
+      "signal": "Le dernier bloqueur peut rejoindre la pile de trois.",
+      "model": "Libérer simultanément la grande base et sa destination est nécessaire.",
+      "aim": "Contrôler ce double accès avant tout transfert central.",
+      "rival": "Dégager uniquement la source suffit.",
+      "test": "Vérifier l’absence d’obstacle au prochain dépôt et le solde de la jauge.",
+      "principle": "Conditionner la suite à l’ensemble des préconditions du pivot.",
+      "transfer": "Chargement à échéance sur un seul quai.",
+      "exception": "Un échec de jauge impose de reconstruire depuis l’état restauré.",
+      "reading": "Une préparation allongée échoue malgré des gestes légaux.",
+      "focus": [
+        "persistent-source",
+        "accessible-surfaces",
+        "ordered-subassemblies",
+        "foundation-requirements",
+        "committed-transfers",
+        "ordered-completion"
+      ]
+    }
+  }
+}

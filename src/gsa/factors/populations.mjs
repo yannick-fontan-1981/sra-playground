@@ -1,14 +1,12 @@
 // Candidate populations and their correspondences. A visible selection
 // gives a scale and a centre. The same evidence can denote a whole object
 // or part of a composite whose support extends across the selected area.
-import {by,contains} from './scene.mjs';
+import {distinct as unique} from './collections.mjs';
+import {by,contains,encloses as between,address as slot} from './scene.mjs';
 
-const unique=members=>[...new Set(members)];
-const between=(box,t)=>contains(box,[t.x,t.y])&&contains(box,[t.r,t.s]);
 const extent=(t,d)=>t.bbox[d+2]+1-t.bbox[d];
 const midpoint=(t,d)=>t.bbox[d]+t.bbox[d+2];
 const sameBag=(a,b)=>a.map(t=>t.color).sort().join()===b.map(t=>t.color).sort().join();
-const slot=t=>({p:t.p,box:t.bbox,kind:t.kind});
 function axis(members){
   if(members.length<2)return;
   for(const d of [0,1])if(unique(members.map(t=>t.p[d])).length===members.length&&

@@ -2,7 +2,8 @@
 // need not be controlled by both neighbours. Enumerate both orientations
 // per axis and let events choose a convention. Never infer an effect
 // just because a component has a rectangular bounding box.
-import {contains,by,key,taxicab} from './scene.mjs';
+import {partitionBy} from './opportunity.mjs';
+import {contains,key,taxicab} from './scene.mjs';
 import {frames} from './lattice.mjs';
 
 // Find actual closed contours through the component. A stem or a wire
@@ -66,11 +67,8 @@ export function consensus(candidates,point){
  return votes===candidates.length?'same':votes===0?'different':'uncertain';
 }
 export function division(scenarios,valueOf){
- const groups=by(scenarios,valueOf);
- const total=scenarios.length;
- if(!total)return {groups,worst:0,gain:0};
- const counts=Array.from(groups.values(),group=>group.length);
- return {groups,worst:Math.max(...counts),gain:total-counts.reduce((n,x)=>n+x*x,0)/total};
+ const {buckets:groups,worst,gain}=partitionBy(scenarios,valueOf,{members:true});
+ return {groups,worst,gain};
 }
 export function domains(s,p){
  const hypotheses=[];
@@ -120,4 +118,58 @@ export function contrast(s,point,bank,used){
      best={p,split,center,distance,votes};
  }
  return best;
+}
+
+// An address can cover a strict subset of its pitch. The sign showing
+// an action and the region which receives it need not have the same
+// extent. Each convention describes the two axes independently.
+// Sparse cells and nonresponding/indistinguishable addresses are allowed.
+const margins=['none','low','high','nearLow','nearHigh'];
+const reach=(gap,side)=>{
+  switch(side){
+    case 'low':return [gap,0];
+    case 'high':return [0,gap];
+    case 'nearLow':return [Math.ceil(gap/2),Math.floor(gap/2)];
+    case 'nearHigh':return [Math.floor(gap/2),Math.ceil(gap/2)];
+    default:return [0,0];
+  }
+};
+export function captureBoxes(boxes){
+  if(!boxes.length)return [];
+  const size=[0,1].map(k=>boxes[0][k+2]-boxes[0][k]+1);
+  const pitch=size.map((width,k)=>{
+    const values=[...new Set(boxes.map(t=>t[k]))].sort((a,b)=>a-b);
+    const diffs=values.slice(1).map((v,i)=>v-values[i]);
+    return diffs.length?Math.min(...diffs):width;
+  });
+  if(size.some((n,k)=>n<=0||pitch[k]<n||boxes.some(t=>
+    t[k+2]-t[k]+1!==n||(t[k]-boxes[0][k])%pitch[k])))return [];
+  const alternatives=[];
+  for(const x of margins)for(const y of margins){
+    const mask=[x,y].map((s,j)=>reach(pitch[j]-size[j],s));
+    const bounds=boxes.map(([x,y,r,b])=>[x-mask[0][0],y-mask[1][0],r+mask[0][1],b+mask[1][1]]);
+    alternatives.push({name:x+'/'+y,bounds,locate:p=>bounds.findIndex(t=>contains(t,p))});
+  }
+  return alternatives;
+}
+export function addressTest(candidates,p,effect=i=>i){
+  const {groups,worst,gain}=division(candidates,t=>effect(t.locate(p)));
+  const outcomes=[...groups.keys()];
+  return {outcomes,worst,gain,...outcomes.length===1&&{prediction:outcomes[0]}};
+}
+export function addressUpdate(candidates,p,observed,effect=i=>i){
+  return candidates.filter(t=>effect(t.locate(p))===observed);
+}
+export function addressProbe(candidates,points,{value,cost=()=>1}={}){
+  let best;
+  for(const p of points){
+    const expense=cost(p);
+    if(!Number.isFinite(expense)||expense<=0)continue;
+    const test=addressTest(candidates,p,value);
+    if(test.outcomes.length<2)continue;
+    const score=test.gain/expense;
+    if(!best||score>best.score||score===best.score&&test.worst<best.worst)
+      best={p,...test,score};
+  }
+  return best;
 }

@@ -2,7 +2,8 @@
 // under a moving focus are two ways to realize a predicted value.
 import {reading} from './ribbons.mjs';
 import {ink} from './notation.mjs';
-import {value} from './phrases.mjs';
+import {value,combineFields} from './phrases.mjs';
+import {fieldContrasts} from './field-tests.mjs';
 import {midpoint} from './scene.mjs';
 import {intent,tablet,focusHistory,resolve,viewpoint} from './reconstruction.mjs';
 import {same} from './operators.mjs';
@@ -15,6 +16,7 @@ function direct(s,options){
   const proof={box:g.target.box,axis:g.axis,interior:g.gap<g.xs.length,gap:g.gap,
     observed:g.xs.filter(Boolean).length,choices:g.options.map(t=>t.t.bbox),index,
     answers,opposed:rivals.length,score,done:g.remaining===1};
+  if(options.fieldTests)proof.fields=fieldContrasts(g.xs,g.options,g.answer,combineFields);
   const support=answers.filter(t=>t.allowed.includes(index));
   const checks=Math.max(...support.map(t=>t.checks));
   return {direct:g,t,proof,checks,command:{d:6,p},expected:value(g.options[index])};
@@ -35,6 +37,8 @@ function selected(s,menu,state,history,options){
     ambiguity:task.proof?.explanations,work:task.proof?.work??task.proof?.stats?.work,
     reciprocal:task.proof?.reciprocal,missing:goals.length,
     change:abstract(edit?.word),probe:edit?.probe,assumed:edit?.assumed,
+    ...options.calendarTests&&{periods:item.periods,tour:shift?.tour,
+      price:task.proof?.travel!=null?{edits:task.proof.edits,travel:task.proof.travel}:undefined},
     shift:shift&&[shift.next.word,shift.next.affected],done:!!done};
   const checks=task.visits?.flat().length??z.links.length;
   return {item,t:s.all[z.words[f.word].index],proof,checks,command:{d}};
@@ -91,6 +95,7 @@ export function report(e,proposal,n,credit,ref,command){
   const focus=e.pendingFocus;
   e.pendingFocus=undefined;
   if(!proposal){
+    e.trendLedger=undefined;
     if(!credit&&focus&&command?.d>=1&&command.d<=4){
       const other={...focus,d:command.d,edit:null,shift:null,donated:true,done:false};
       const observed=resolve(e.alphabet,e.attention,other,n,false,ref);
@@ -98,13 +103,31 @@ export function report(e,proposal,n,credit,ref,command){
     }
     return;
   }
-  if(proposal.item)return resolve(e.alphabet,e.attention,proposal.item,n,credit,ref);
+  if(proposal.item){
+    e.trendLedger=undefined;
+    return resolve(e.alphabet,e.attention,proposal.item,n,credit,ref);
+  }
   const matched=credit?proposal.proof.done:checkEffect(n,proposal);
   if(e.alphabet&&proposal.direct){
     const evidence=e.alphabet.filling??={yes:0,no:0};
     evidence[matched?'yes':'no']++;
   }
-  if(credit)return {credited:true,anticipated:proposal.proof.done};
+  const tests=proposal.proof.answers.filter(t=>['holding','flux'].includes(t.rule));
+  let trends;
+  if(tests.length||e.trendLedger){
+    const left=proposal.direct.remaining;
+    if(!matched)e.trendLedger=undefined;
+    else{
+      // Copying a choice only shows it was placed. A terminal credit
+      // can verify compatibility of the joint answer, not uniqueness.
+      if(e.trendLedger?.left!==left+1)e.trendLedger={items:[]};
+      e.trendLedger.left=left;
+      for(const t of tests)e.trendLedger.items.push({ref,field:t.field,rule:t.rule,
+        sources:t.meta.sources?.length??1,compatible:t.allowed.includes(proposal.proof.index)});
+      if(credit&&left===1)trends=e.trendLedger.items;
+    }
+  }
+  if(credit)return {credited:true,anticipated:proposal.proof.done,...trends&&{trends}};
   if(!matched)(e.blockedValues??=new Set()).add(JSON.stringify([proposal.proof.box,proposal.expected]));
   return {matched};
 }

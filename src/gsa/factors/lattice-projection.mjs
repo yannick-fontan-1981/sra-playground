@@ -2,8 +2,8 @@
 // b-a and c-a. If the sight direction is (1,1,1), then a+b+c=0.
 // Subtracting the triangle centroid recovers the three projected steps.
 // Measure these from the board. Use face interiors to orient the steps.
+import {determinant as det} from './geometry.mjs';
 import {key} from './scene.mjs';
-const det=([a,b],[c,d])=>a*d-b*c;
 
 export function projection(axes){
   if(axes.length!==3||axes.some(v=>v.length!==2||!v.every(Number.isSafeInteger)))return;

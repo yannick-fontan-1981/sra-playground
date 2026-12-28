@@ -1,5 +1,6 @@
 // A unit of intervention is defined by a field, not by all changes in
 // the image. A counter elsewhere can change without coupling two sites.
+import {encoded as fieldKey} from './collections.mjs';
 import {layouts} from './lattice.mjs';
 import {different} from './interventions.mjs';
 import {encode,predict,checkTree} from './induction.mjs';
@@ -35,7 +36,6 @@ export function chance(model,mask){
 export const responseType=(changed,index)=>!changed.length?'none':
   changed.length===1&&changed[0]===index?'alone':'other';
 
-const fieldKey=sites=>JSON.stringify(sites);
 export function inspect(e,s,menu,p,remaining){
   if(!p)return;
   const requests=[];

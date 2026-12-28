@@ -1,11 +1,11 @@
 // Learn which places in an inscription vary together from examples.
 // The unknown inscription is never an input to the induction step.
 // Several pixels that always move together are one unresolved distinction.
+import {sameEncoding as same} from './collections.mjs';
 import {glyph} from './glyph-effects.mjs';
 import {decompose,glyphCells} from './glyph-parts.mjs';
 
 const id=JSON.stringify;
-const same=(a,b)=>id(a)===id(b);
 function raster(sign){
   const {a:w,b:h}=sign.patch;
   if(w*h>4096)return;

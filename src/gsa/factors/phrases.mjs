@@ -1,12 +1,14 @@
 // Primitive measurements come from the same observed supports as
 // the symbol reader. All object identities are local to the series.
+import {indices as index,total as sum} from './collections.mjs';
 import {form,orient} from './orbits.mjs';
+import {crossingClaim} from './crossing-laws.mjs';
+import {trendClaims} from './trends.mjs';
+import {rankedGrowth} from './field-tests.mjs';
 import {extend} from './interventions.mjs';
 import {forecasts} from './credence.mjs';
 export const value=t=>form(t.patch)+'@'+t.colors.join();
 const paint=t=>t.patch.tokens.map(v=>v?t.colors[v-1]:-1);
-const index=n=>Array.from({length:n},(_,i)=>i);
-const sum=xs=>xs.reduce((n,x)=>n+x,0);
 
 function fill(patch){
   const {a,tokens}=patch,size=tokens.length;
@@ -34,7 +36,7 @@ function perimeter(p){
   return sites.map(x=>x.i);
 }
 const signature=p=>form({...p,tokens:p.tokens.map(x=>Number(!!x))});
-function measurements(xs,choices,options,emit){
+function measurements(xs,choices,options,emit,contacts){
   const all=xs.filter(Boolean).concat(choices),observed=xs.filter(Boolean);
   const t=all[0],a=t.patch.a,b=t.patch.b;
   const layers=new Map(all.map(t=>[t,paint(t)]));
@@ -84,6 +86,10 @@ function measurements(xs,choices,options,emit){
   const order=perimeter(mask(t));
   if(order.length<3)return;
   const modulus=order.length;
+  if(options.crossingTests&&contacts){
+    const ring=t=>t&&order.map(i=>layers.get(t)[i]);
+    contacts.push(...crossingClaim(xs.map(ring),choices.map(ring),xs.indexOf(undefined)));
+  }
   for(const c of palette){
     const place=t=>{
       const loc=order.flatMap((k,i)=>layers.get(t)[k]===c?[i]:[]);
@@ -163,9 +169,10 @@ export function continuations(data,choices,options={}){
   const answers=[];
   const xs=data.includes(undefined)?data:[...data,undefined],gap=xs.indexOf(undefined);
   if(xs.filter(Boolean).length!==xs.length-1||xs.length<4||choices.length<2)return [];
-  const estimates=[];
+  const estimates=[],parts=[],contacts=[];
   measurements(xs,choices,options,(field,read,meta={})=>{
     const values=xs.map(t=>t?read(t):undefined);
+    if(options.trendTests)parts.push({field,read,meta,values});
     const series=values.filter(v=>v!=null);
     const represented=new Set(series).size>=2&&series.length===values.length-1&&series.length<=7&&gap===values.length-1;
     const lesson=represented?options.credence:undefined;
@@ -175,14 +182,29 @@ export function continuations(data,choices,options={}){
       if(meta.partial&&proof.rule!=='translation')continue;
       estimates.push({...proof,field,meta,values,read,taught:!!lesson});
     }
-  });
+  },contacts);
   for(const r of estimates){
     const {values,read,meta,...q}=r;
     if(meta.partial&&!justifyOverlap(r,estimates,xs))continue;
+    if(meta.partial&&contacts.some(t=>t.labels.includes(meta.c)&&!t.live.includes('pass')))continue;
     const allowed=choices.flatMap((x,i)=>read(x)===q.wanted?[i]:[]);
     if(!allowed.length||allowed.length===choices.length)continue;
     const strength=q.checks-q.cost/xs.length+(q.confidence-.5);
     answers.push({...q,meta,strength,allowed});
+  }
+  for(const proof of contacts){
+    if(!proof.wanted||!proof.tested.length)continue;
+    const active=proof.options.filter(t=>proof.live.includes(t.law));
+    const allowed=active[0].choices;
+    if(!allowed.length||allowed.length===choices.length)continue;
+    const checks=proof.tested.length+proof.controls.length;
+    answers.push({field:'contact',rule:'reappearance',meta:proof,allowed,checks,cost:3,confidence:.5,
+      strength:checks-3/xs.length});
+  }
+  if(parts.length)answers.push(...trendClaims(parts,choices,gap,options));
+  if(options.fieldTests&&!options.noFactor&&!options.noCardinality){
+    const fill=rankedGrowth(xs,choices);
+    if(fill)answers.push(fill);
   }
   const relation=options.relative===false||options.noFactor?undefined:superposition(xs,choices);
   if(relation?.allowed.length&&relation.allowed.length<choices.length)answers.push(relation);

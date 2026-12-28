@@ -1,12 +1,14 @@
+import {modulo as mod} from './collections.mjs';
 import {indicators} from './linked-indicators.mjs';
 // Learn a common readout from independent finite variables. Each setting
 // contributes a vector. One command can change multiple coordinates,
 // including ones whose outputs already agree with the current objective.
-import {alternatives} from './search.mjs';
+import {firstGoal} from './search.mjs';
+import {planEvidence} from './plan-tests.mjs';
+import {informativePair,compareChannels} from './controlled-pairs.mjs';
 import {allChoices} from './balance.mjs';
 import {contours} from './sampled-contours.mjs';
 
-const mod=(k,n)=>(k%n+n)%n;
 const equal=(u,v)=>v!=null&&u.length===v.length&&u.every((x,i)=>x===v[i]);
 const key=s=>[s.selected,...s.values].join();
 const issue=c=>[c.d,...(c.p??[])].join();
@@ -57,12 +59,12 @@ export function explain(model,state){
  }
  return hypotheses;
 }
-export function operation(model,state,op,effects){
+export function operation(model,state,op,effects,keepFixed=false){
  if(op.when!=null&&op.when!==state.selected)return;
  const selected=op.select??state.selected;
  const delta=effects.get(op)??op.delta;
  const values=delta?state.values.map((v,i)=>mod(v+delta[i],model.table[i].length)):state.values;
- if(selected===state.selected&&equal(values,state.values))return;
+ if(!keepFixed&&selected===state.selected&&equal(values,state.values))return;
  return {values,selected};
 }
 export function arrange(model,initial,goal,left,effects=new Map(),refused=new Set()){
@@ -70,17 +72,32 @@ export function arrange(model,initial,goal,left,effects=new Map(),refused=new Se
    const t=operation(model,s,op,effects);
    if(t&&!refused.has(key(s)+'/'+issue(op.command)))return {state:t};
  }}));
- let met=false;
  const solved=s=>goal.result.has(s.values.join());
  if(solved(initial))return;
- const out=alternatives(initial,commands,[{holds:s=>solved(s)&&(met=true),charge:a=>a,worth:()=>0}],
-   {limit:30000,remaining:left,identify:key,complete:()=>met});
+ const out=firstGoal(solved).search(initial,commands,
+   {limit:30000,remaining:left,identify:key});
  if(!out.paths.length)return;
  const path=out.paths[0].path;
  return {path,expanded:out.expanded};
 }
+// Commands are observable. The phase-dependent operator that realizes
+// one of them can be different on each side of a comparison.
+export function testChannels(model,before,relation,effects,refused,remaining){
+ const applicable=(s,op)=>(op.when==null||op.when===s.selected)&&
+   !refused.has(key(s)+'/'+issue(op.command));
+ const options=s=>model.controls.filter(op=>applicable(s,op)).map(t=>t.command);
+ const step=(s,d)=>{
+   const ops=model.controls.filter(op=>applicable(s,op)&&issue(d)===issue(op.command));
+   if(ops.length!==1)return;
+   return operation(model,s,ops[0],effects,true);
+ };
+ const read=s=>readout(model.table,s.values,relation);
+ return compareChannels(before,{options,step,remaining,read,target:model.target,identify:key,
+   coordinates:s=>[...s.values,...(s.selected!=null?[s.selected]:[])],
+   terminal:s=>satisfied(model.target,read(s))});
+}
 export class Contributions{
- constructor(){this.boundary()}
+ constructor(options={}){this.channelTests=options.sharedChannelTests;this.comparisons=options.comparisons;this.programTests=options.programTests;this.boundary()}
  boundary(){
    this.model=this.current=undefined;this.tested=false;this.effects=new Map();
    this.refused=new Set();this.goals=[];this.confirmed=0;this.errors=0;
@@ -98,6 +115,15 @@ export class Contributions{
    if(!g||!this.goals.length)return;
    const before=this.current=g.read(s);
    if(!before)return;
+   const control=(p,relation)=>{
+     const candidates=g.controls.filter(t=>t!==p);
+     const choice=informativePair(before,p,candidates,{
+       apply:(s,t)=>operation(g,s,t,this.effects),
+       identify:t=>[t.selected,t.values],view:t=>readout(g.table,t.values,relation),
+       terminal:t=>satisfied(g.target,readout(g.table,t.values,relation))
+     });
+     if(choice)return {a:p.command,b:choice.b.command,proof:choice.proof};
+   };
    for(const hypothesis of this.goals){
      const route=arrange(g,before,hypothesis,left,this.effects,this.refused);
      if(!route)continue;
@@ -109,6 +135,13 @@ export class Contributions{
        target:g.target,observed:before.measures,values:before.values,selected:before.selected,
        goals:hypothesis.result.size,inspected,expanded,remaining:path.length,
        projection:next,projected:future.values,select:future.selected,
+       ...this.comparisons&&{contrast:control(op,relation)},
+       ...this.channelTests&&{channels:testChannels(g,before,relation,this.effects,this.refused,left)},
+       ...this.programTests&&{assembly:planEvidence(path.map(t=>t.command),{
+         initial:before,advance:(s,k)=>this.refused.has(key(s)+'/'+issue(k.command))?
+           undefined:operation(g,s,k,this.effects),
+         accept:s=>hypothesis.result.has(s.values.join())
+       })},
        revised:this.errors,verified:this.confirmed};
      return {command:op.command,op,proof,future,terminal:path.length===1,
        utility:2+Math.log2(1+g.table.length+g.target.filter(v=>v!=null).length+this.confirmed)};

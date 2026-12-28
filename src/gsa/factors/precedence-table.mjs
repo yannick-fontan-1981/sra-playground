@@ -1,11 +1,10 @@
 // Read parallel symbolic alphabets from repeated directed comparisons.
 // Colours denote local tokens. Consistent pairing across both sides of
 // the relation, not the hue itself, establishes the proposed alias.
+import {sameSequence as equal,sameMembers as permutation} from './collections.mjs';
 import {by,contains} from './scene.mjs';
 import {palettes} from './referents.mjs';
 
-const equal=(xs,ys)=>xs.length===ys.length&&xs.every((t,j)=>t===ys[j]);
-const permutation=(xs,ys)=>xs.length===ys.length&&xs.every(t=>ys.includes(t));
 const parallel=(a,b)=>a.axis===b.axis&&a.stride===b.stride&&
   a.line.length===b.line.length&&a.line.every((t,i)=>Math.abs(t.p[a.axis]-b.line[i].p[a.axis])*2<a.stride);
 const on=(axis,t,p)=>axis?[p,t]:[t,p];

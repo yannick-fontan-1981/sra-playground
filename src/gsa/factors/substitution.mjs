@@ -1,12 +1,10 @@
 // A single relation can have an exact successor, act on an independent
 // attribute, or extend by a change of coordinates. Do not manufacture a
 // palette value if an example has no corresponding source.
-import {form,changes,shapeChange} from './orbits.mjs';
+import {form,changes,shapeChange,distinctForms as unique,palette as uniqueHues} from './orbits.mjs';
 import {traceChange,difference,replace} from './variables.mjs';
 const minimal=t=>({a:t.a,b:t.b,mass:t.mass,tokens:t.tokens.slice()});
-const unique=a=>[...new Map(a.map(t=>[form(t),t])).values()];
 const rotates=d=>[0,3,5,6].includes(d);
-const uniqueHues=t=>[...new Set(t.tokens.filter(x=>x>=0))];
 export function register(rule,before,after,ref){
   const sources=rule.examples??=new Map();
   const k=form(before)+'>'+form(after);
@@ -109,11 +107,11 @@ function carrierChange(x,target,mode){
     return template;
   }
 }
-export function deriveNext(memory,marker,x,target,options={}){
+export function deriveNext(memory,marker,x,target,options={},allowDetour=false){
   const {operator:rule,role}=marker;
   if(role==='paint'&&!difference(x,target))return;
-  if(role==='orient'&&!congruent(x,target))return;
-  if(role==='rewrite'&&congruent(x,target)&&marker.complement)return;
+  if(!allowDetour&&role==='orient'&&!congruent(x,target))return;
+  if(!allowDetour&&role==='rewrite'&&congruent(x,target)&&marker.complement)return;
   if(rule){
     const known=rule.observed.get(form(x));
     if(known?.size===1)return {x:[...known.values()][0],choices:[...known.values()],method:'seen'};
@@ -135,7 +133,26 @@ export function deriveNext(memory,marker,x,target,options={}){
         related:[...new Set(result.hypotheses.map(t=>t.first))]};
     }
   }
+  if(allowDetour)return;
   const y=carrierChange(x,target,role);
   if(!y||form(y)===form(x))return;
   return {x:y,choices:[],unseen:true,method:'test'};
+}
+
+// A useful operation for one demand can be a necessary detour for a
+// different demand. Consult measured consequences before filtering by
+// relevance. When only target-conditioned conjectures exist, do not
+// choose between distinct predictions by looking at the desired answer.
+export function jointEffect(memory,marker,x,targets,options={}){
+  const known=marker.operator?.observed?.get(form(x));
+  if(known?.size){
+    if(known.size>1)return;
+    const [current]=known.values();
+    return {x:current,choices:[current],method:'seen'};
+  }
+  const results=targets.map(target=>deriveNext(memory,marker,x,target,options)).filter(t=>t?.x);
+  const certain=results.filter(t=>!t.unseen);
+  const viable=certain.length?certain:results;
+  if(!viable.length||new Set(viable.map(t=>form(t.x))).size!==1)return;
+  return viable[0];
 }

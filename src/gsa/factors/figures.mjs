@@ -1,6 +1,7 @@
 // A figure may occupy one component, several fragments on the same
 // support, or a contact group. Reduce only exact integer replications.
 // The resulting relation survives renaming colours and moving both ends.
+import {borderDistance} from './geometry.mjs';
 import {by,key,contains,taxicab,midpoint,period} from './scene.mjs';
 
 export function lattice(parts){
@@ -118,7 +119,7 @@ export function discrepancies(s){
     const [a,b]=items;
     if(a.identity===b.identity)continue;
     if(taxicab(a.p,b.p)<Math.max(a.a,a.b,a.scale,b.scale)*2)continue;
-    const edge=t=>Math.min(t.bbox[0],t.bbox[1],s.w-1-t.bbox[2],s.h-1-t.bbox[3]);
+    const edge=borderDistance(s);
     if(edge(a)===edge(b))continue;
     const [target,display]=edge(a)>edge(b)?[a,b]:[b,a];
     const k=key(target.p);

@@ -1,0 +1,800 @@
+{
+  "registered": 43,
+  "levels": 290,
+  "decisions": 9000,
+  "reviewed": 10,
+  "reviewedLevels": 60,
+  "reviewedDecisions": 382,
+  "pending": [
+    "COMB",
+    "CRAF",
+    "DICO",
+    "DIM6",
+    "DNOI",
+    "FITE",
+    "GRIL",
+    "HDL2",
+    "HDLE",
+    "LOGI",
+    "MEMO",
+    "MIND",
+    "PIPE",
+    "RECR",
+    "RLAI",
+    "RSRV",
+    "SEQN",
+    "SKBN",
+    "SS02",
+    "SS03",
+    "SS04",
+    "SS05",
+    "SS06",
+    "SS07",
+    "SS08",
+    "SS09",
+    "SS10",
+    "SS11",
+    "SS12",
+    "SS15",
+    "SS18",
+    "SYME",
+    "ZIPP"
+  ],
+  "proof": "847a2a0f5bb9407fe89db01818c9246939ed5ce2205825c2fffd01914d19a4a7",
+  "coverage": {
+    "unit": "one complete reviewed winning trajectory per title",
+    "panel": {
+      "games": 138,
+      "levels": 931,
+      "covered": 10,
+      "coveredLevels": 60,
+      "decisions": 382,
+      "codes": [
+        "AMZE",
+        "CONN",
+        "DAME",
+        "ISOS",
+        "ONDE",
+        "REGN",
+        "REWI",
+        "SERI",
+        "STCK",
+        "THER"
+      ]
+    },
+    "teachers": {
+      "games": 50,
+      "levels": 330,
+      "covered": 0,
+      "coveredLevels": 0,
+      "decisions": 0,
+      "codes": []
+    },
+    "graduates": {
+      "games": 43,
+      "levels": 290,
+      "covered": 10,
+      "coveredLevels": 60,
+      "decisions": 382,
+      "codes": [
+        "AMZE",
+        "CONN",
+        "DAME",
+        "ISOS",
+        "ONDE",
+        "REGN",
+        "REWI",
+        "SERI",
+        "STCK",
+        "THER"
+      ]
+    },
+    "remaining": {
+      "games": 45,
+      "levels": 311,
+      "covered": 0,
+      "coveredLevels": 0,
+      "decisions": 0,
+      "codes": []
+    },
+    "withDescription": {
+      "games": 100,
+      "levels": 636,
+      "covered": 10,
+      "coveredLevels": 60,
+      "decisions": 382,
+      "codes": [
+        "AMZE",
+        "CONN",
+        "DAME",
+        "ISOS",
+        "ONDE",
+        "REGN",
+        "REWI",
+        "SERI",
+        "STCK",
+        "THER"
+      ]
+    },
+    "withoutDescription": {
+      "games": 38,
+      "levels": 295,
+      "covered": 0,
+      "coveredLevels": 0,
+      "decisions": 0,
+      "codes": []
+    }
+  },
+  "rows": [
+    {
+      "code": "AMZE",
+      "source": "ecc533ce48b68bd2716050e45ac6b7449e8df445d69e62c85d36650e950ca679",
+      "levels": 6,
+      "steps": 34,
+      "anchors": 6,
+      "oracle": true,
+      "session": {
+        "decisions": 34,
+        "consultations": 34,
+        "images": 182,
+        "disagreements": 0,
+        "partial": 0,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          3,
+          7,
+          12,
+          18,
+          25,
+          34
+        ],
+        "rules": [
+          "rayon-du-départ",
+          "coût-par-choix",
+          "priorité-du-signal",
+          "prédécesseurs-viables"
+        ],
+        "proof": "8b8b835d78bede0a0c41671622cfc8dcfd800ac4b035338aebb1ae87ffe8502e"
+      }
+    },
+    {
+      "code": "COMB",
+      "source": "c3981a282be5a4373a1bf32bd27848dec9497159a4c2dcc2995af821ccd995c4",
+      "levels": 6,
+      "steps": 85,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "CONN",
+      "source": "29f8a460af4b217a76d52aa4182daafbfacbd8f0f0134e5864923864b2794c0e",
+      "levels": 6,
+      "steps": 41,
+      "anchors": 6,
+      "oracle": true,
+      "session": {
+        "decisions": 41,
+        "consultations": 41,
+        "images": 1161,
+        "disagreements": 1,
+        "partial": 3,
+        "refuted": 2,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          4,
+          10,
+          19,
+          23,
+          32,
+          41
+        ],
+        "rules": [
+          "validations-locales",
+          "rôle-relationnel",
+          "ordre-des-effets",
+          "issue-accessible",
+          "défense-qui-prépare",
+          "fourchette-accessible"
+        ],
+        "proof": "8bf1d5cda4683cbca73a8730679eef2b3fa54d6542197837a50de17d707a58e0"
+      }
+    },
+    {
+      "code": "CRAF",
+      "source": "a39d715f09ef9fd5451655987a5ba93d4d3ad0e9cc00029519beb86a153be11f",
+      "levels": 6,
+      "steps": 106,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "DAME",
+      "source": "5f4bcf5829b91607f7836ad63593b54970887e8a6de46861a29d8d263b526c4c",
+      "levels": 6,
+      "steps": 59,
+      "anchors": 6,
+      "oracle": true,
+      "session": {
+        "decisions": 59,
+        "consultations": 59,
+        "images": 354,
+        "disagreements": 2,
+        "partial": 0,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          6,
+          14,
+          24,
+          34,
+          45,
+          59
+        ],
+        "rules": [
+          "parité-et-saut",
+          "contact-consommé",
+          "sélection-révisable",
+          "contrat-résiduel",
+          "attribution-des-relais",
+          "portée-conditionnelle",
+          "production-d-attribut",
+          "ordre-des-effets"
+        ],
+        "proof": "414e74d895cf20101db7f8b4a896f808b25481ecde24ebff0cd4880aa7c8cc0e"
+      }
+    },
+    {
+      "code": "DICO",
+      "source": "84945aabb3201cbd10e5f7213ff0be70dec23b4d5861932999001dcc3e9f2545",
+      "levels": 6,
+      "steps": 62,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "DIM6",
+      "source": "e92b9a99e0a527cdd3a38d2326a3ad8ab35a2f206d6ec2853d523c9b3597e2e5",
+      "levels": 8,
+      "steps": 318,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "DNOI",
+      "source": "ae106891e5fd3bac23333cb7ab4ba5f59c21eb8d29e9ce7275089b4ba71f921c",
+      "levels": 6,
+      "steps": 59,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "FITE",
+      "source": "51380e504921bfa6fa7d8c469e19c8f59b6fad89d91647b4ea6cc21d2d69a0d8",
+      "levels": 6,
+      "steps": 173,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "GRIL",
+      "source": "1e89b9849ffd06f4722f518dac0ec246847ed4233513cec6e85484bd9002f242",
+      "levels": 6,
+      "steps": 61,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "HDL2",
+      "source": "d7da4f7b96cc78790f44257bf3a835e48aee09a72ed52e7cd16a1651a41a879c",
+      "levels": 8,
+      "steps": 329,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "HDLE",
+      "source": "232502a5c951776cc46b87d5d58c3707f4ef41826f4872cf0ce0690a05b01579",
+      "levels": 8,
+      "steps": 888,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "ISOS",
+      "source": "4e8467de5c07b9717014235141e053c30698dd60254f72e1832ab24c789b4d12",
+      "levels": 6,
+      "steps": 33,
+      "anchors": 6,
+      "oracle": true,
+      "session": {
+        "decisions": 33,
+        "consultations": 33,
+        "images": 75,
+        "disagreements": 0,
+        "partial": 3,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          3,
+          7,
+          12,
+          17,
+          24,
+          33
+        ],
+        "rules": [
+          "réseau-projeté",
+          "site-ou-face",
+          "double-rendu",
+          "ancrage",
+          "propriétaire-visible",
+          "appui-temporaire",
+          "permutation-conditionnelle"
+        ],
+        "proof": "b68defdfd452eb0578cf8ba8afdbfb9257cde78c63d4714d57808abc49d5b78a"
+      }
+    },
+    {
+      "code": "LOGI",
+      "source": "82cfffa0855d0e16e439af8d47437263aa116580e649cf63ddbdcbc6e1be39fb",
+      "levels": 6,
+      "steps": 114,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "MEMO",
+      "source": "66084b99e8b109b1639c54b77a203b61c659ed0ed093e16a2e21ca275f4cad4d",
+      "levels": 6,
+      "steps": 60,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "MIND",
+      "source": "01c9b3d143ce89346de3794ac6906aeb482a29990340f08e527be1fdf377e8d6",
+      "levels": 6,
+      "steps": 80,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "ONDE",
+      "source": "f0b2017792e1422b906590a5d432e54d4e65cf3713f7856092d01b8f4d368592",
+      "levels": 6,
+      "steps": 33,
+      "anchors": 6,
+      "oracle": true,
+      "session": {
+        "decisions": 33,
+        "consultations": 33,
+        "images": 237,
+        "disagreements": 5,
+        "partial": 1,
+        "refuted": 1,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          2,
+          6,
+          11,
+          17,
+          24,
+          33
+        ],
+        "rules": [
+          "somme-échantillonnée",
+          "portée-du-contrôle",
+          "complément-commun",
+          "phase-relative",
+          "plateau-observable",
+          "composition-des-commandes"
+        ],
+        "proof": "3506f071b5892dc9e50d3c36a32c2df48cd848ab329a7b9eb82bb58ef7f87b12"
+      }
+    },
+    {
+      "code": "PIPE",
+      "source": "011e40366f5e7b0a71179c7bb003e6084dfffb61915890187f0a4f17e4997e93",
+      "levels": 6,
+      "steps": 80,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "RECR",
+      "source": "921e2fb870e6daf5517556b6c72fb4e6bf0105d91d403e9c5c6632c37fa5a196",
+      "levels": 6,
+      "steps": 53,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "REGN",
+      "source": "9b47b7ad9929ef002dac084fbf7775e13131db27ec7dd61187cbf85a57633035",
+      "levels": 6,
+      "steps": 73,
+      "anchors": 6,
+      "oracle": true,
+      "session": {
+        "decisions": 73,
+        "consultations": 73,
+        "images": 3676,
+        "disagreements": 23,
+        "partial": 1,
+        "refuted": 0,
+        "open": 0,
+        "undo": 4,
+        "reset": 0,
+        "credits": [
+          2,
+          13,
+          22,
+          31,
+          49,
+          73
+        ],
+        "rules": [
+          "option-composée",
+          "durée-du-signe",
+          "décomposition-orientée",
+          "clôture-du-tour",
+          "état-prédictif",
+          "viabilité-du-préfixe",
+          "réparation-locale",
+          "équivalence-à-terme"
+        ],
+        "proof": "cb3b7c10838e5b1c09f1f937baec4cecab0fa34fa86aa186826a5268dbc4e0c7"
+      }
+    },
+    {
+      "code": "REWI",
+      "source": "b43b46f6b030889351ac0365c9dfc33dcae53db7204996eaa94d002ac7849e91",
+      "levels": 6,
+      "steps": 18,
+      "anchors": 6,
+      "oracle": true,
+      "session": {
+        "decisions": 18,
+        "consultations": 18,
+        "images": 120,
+        "disagreements": 0,
+        "partial": 0,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          3,
+          6,
+          9,
+          12,
+          15,
+          18
+        ],
+        "rules": [
+          "mémoire-indexée",
+          "rappel-direct",
+          "référence-et-cible",
+          "preuve-périphérique"
+        ],
+        "proof": "5b4533ab2dd26fcb9671e2cd108ca665d53e394f62abb8bfcea804378b5765b0"
+      }
+    },
+    {
+      "code": "RLAI",
+      "source": "b65abfb5893c4004879f00a09735fa6c01873b88783e0a0ed95ea453f04c390a",
+      "levels": 6,
+      "steps": 29,
+      "anchors": 6,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "RSRV",
+      "source": "5f1702fd42860a171641045aaaa2064291c0f8052f832d54119f9ac7642910d0",
+      "levels": 6,
+      "steps": 44,
+      "anchors": 6,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SEQN",
+      "source": "cf98d8d408daad5ec7bdf7c4230571f4cc2d58bc0d0819fe1523faec310c81c4",
+      "levels": 6,
+      "steps": 47,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "SERI",
+      "source": "16ed65f3a4707bacdf88fd9970460fc6f37b0eb3934d9ca6bae1629d3cacb4ca",
+      "levels": 6,
+      "steps": 25,
+      "anchors": 6,
+      "oracle": true,
+      "session": {
+        "decisions": 25,
+        "consultations": 25,
+        "images": 85,
+        "disagreements": 1,
+        "partial": 0,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          4,
+          8,
+          12,
+          16,
+          21,
+          25
+        ],
+        "rules": [
+          "place-libre",
+          "accroissement",
+          "pas-cyclique",
+          "contraintes-conjointes",
+          "rebond",
+          "séries-entrelacées",
+          "variation-du-pas",
+          "lois-équivalentes",
+          "cadence-par-groupe",
+          "conservation-et-flux",
+          "lacune-intérieure",
+          "occlusion"
+        ],
+        "proof": "d658edb82a49d31ee107ad5fc1ade7bd43cbe756efe5520127770f86a0d00f73"
+      }
+    },
+    {
+      "code": "SKBN",
+      "source": "d3529146e54a2aee44c4e32724e6dc279ea4fe1ddae22d8c9d0e8205519d664d",
+      "levels": 6,
+      "steps": 114,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "SS02",
+      "source": "fc2b46127f4427ff096c02ff0e30542498e19f58b3ef29a7d8a33839dd21de90",
+      "levels": 8,
+      "steps": 446,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS03",
+      "source": "cdabeb218ec2b66e0f3825502d26521f59883c7fd4a1acf0587fd6f6ad3e8394",
+      "levels": 8,
+      "steps": 485,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS04",
+      "source": "03d6af4d612b8be001793b628daf4e94b437387ca629559077606c6ce649485b",
+      "levels": 8,
+      "steps": 403,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS05",
+      "source": "321a4367803e0014c886d389ff5a7ddbcea8a77fc5e430e99c15c107b179ca20",
+      "levels": 8,
+      "steps": 379,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS06",
+      "source": "4b312cd8bc7fd6a5c235b43818a5fab970933e71c4aca0c20b189a18d430e9ac",
+      "levels": 8,
+      "steps": 371,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS07",
+      "source": "b30cc8ecdf9d3ee1b9d2cba84a2b97edb828b7756f8ea2f2a3ac2096199405f8",
+      "levels": 8,
+      "steps": 561,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS08",
+      "source": "1b37324bd9577066c75a1ab508665fc0790a965b7258c116996417f96f067a47",
+      "levels": 8,
+      "steps": 338,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS09",
+      "source": "edb602eca8a8938cd30c8fb5ecffe8d275b4abf489c1724f18821adb9e30c4ab",
+      "levels": 8,
+      "steps": 408,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS10",
+      "source": "4f1b4ebc1304fb3db0360545462ded9de4971ec505a636731013363637682d23",
+      "levels": 8,
+      "steps": 624,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS11",
+      "source": "2cd6ac4db84990505d08ea59003005ba01cde116be4eb99a0977953a751dacb3",
+      "levels": 8,
+      "steps": 397,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS12",
+      "source": "6d1d03952665e1304543daf835d6357551b06df994e1bd175c4ab19decbd98da",
+      "levels": 8,
+      "steps": 450,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS15",
+      "source": "0984d6f186d721300386ecd640ad86fd72830d5f681c06de19a64906abd6c815",
+      "levels": 8,
+      "steps": 447,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "SS18",
+      "source": "66be37b9c0fc979d54cfb91fdb8fee92c71f8a108f05a9ec91bfe41b72be2fbf",
+      "levels": 8,
+      "steps": 428,
+      "anchors": 8,
+      "oracle": false,
+      "session": null
+    },
+    {
+      "code": "STCK",
+      "source": "d89a734602a02f82197b0aeb992d11094e398e7460c42cdde2c69a71cbd39aa0",
+      "levels": 6,
+      "steps": 41,
+      "anchors": 6,
+      "oracle": true,
+      "session": {
+        "decisions": 41,
+        "consultations": 41,
+        "images": 658,
+        "disagreements": 1,
+        "partial": 2,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          3,
+          10,
+          22,
+          27,
+          31,
+          41
+        ],
+        "rules": [
+          "double-affichage",
+          "ordre-portee",
+          "multiplicite",
+          "effet-trop-tot",
+          "butée",
+          "répétition-située",
+          "champ-partiel",
+          "interception",
+          "programme-entamé",
+          "poussée",
+          "danger-indirect",
+          "obstacle-mobile",
+          "incursion",
+          "suffixe-terminal"
+        ],
+        "proof": "1cce3d668b0a6f255c4024245d098287c24d33520270c2226f0685f835302314"
+      }
+    },
+    {
+      "code": "SYME",
+      "source": "857990a7a27a1af00783d2759b1d1412f38f3ffc87c24016905d1b584d0d1f21",
+      "levels": 6,
+      "steps": 78,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    },
+    {
+      "code": "THER",
+      "source": "2f7c3761922bdbdf1c1fe80ee0b0f4fb9d84afcc33d4d6cf2eb09d3eebd6f1af",
+      "levels": 6,
+      "steps": 25,
+      "anchors": 6,
+      "oracle": true,
+      "session": {
+        "decisions": 25,
+        "consultations": 25,
+        "images": 42,
+        "disagreements": 0,
+        "partial": 0,
+        "refuted": 0,
+        "open": 0,
+        "undo": 0,
+        "reset": 0,
+        "credits": [
+          3,
+          6,
+          10,
+          14,
+          19,
+          25
+        ],
+        "rules": [
+          "marges-croisées",
+          "préfixe",
+          "bornes-croisées",
+          "zéro-utile"
+        ],
+        "proof": "3a89513a0d5a76abf2b014094227f72adca7d44b2243f339f0f3ba3ff72bd201"
+      }
+    },
+    {
+      "code": "ZIPP",
+      "source": "b0383a5f677bb09a5315428d5ba4736cd341e526041dffaf8302dfd3cb049cda",
+      "levels": 6,
+      "steps": 101,
+      "anchors": 6,
+      "oracle": true,
+      "session": null
+    }
+  ]
+}

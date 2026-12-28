@@ -2,12 +2,12 @@
 // network, and the local pieces are separate variables. The closure
 // and the counts below also apply to hypothetical, not yet visible,
 // changes to the network.
+import {informativePair} from './controlled-pairs.mjs';
+import {sameSequence as same,total as size,difference as changed,sameEncoding} from './collections.mjs';
+import {pixel as read} from './geometry.mjs';
 import {unit,contains} from './scene.mjs';
 import {witness} from './witness.mjs';
 
-const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
-const read=(s,[x,y])=>s.rows[y]?.[x];
-const size=a=>a.reduce((v,k)=>v+k,0);
 export const spin=(a,k)=>a.map((_,i)=>a[(i+4-k%4)%4]);
 
 // Use both halves of a link. Component size on its own does not
@@ -31,6 +31,40 @@ export function closure(sides,ports,origin){
  const cycles=pairs-ports.length+parts.length;
  return {groups:parts,links:pairs,leaks,cycles,reach:parts[labels[origin]]};
 }
+
+// Sum of exposed ends = 2 * links + leaks. The number of
+// independent cycles equals links - nodes + components. These two
+// identities restrict which criteria can ever be separated by rotation.
+export function portBudget(ports){
+ const ends=size(ports.map(size)),nodes=ports.length;
+ const surplus=ends-2*(nodes-1);
+ return {ends,nodes,surplus,impossibleConnection:surplus<0,
+   impossibleSeal:!!(ends%2),connectionForcesTree:surplus===0,
+   connectedLeakAndCycleBudget:surplus<0?null:surplus};
+}
+export function operationTest(process,step,menu){
+ const {cfg,route}=process,from=route[0].before,next=route[0].after;
+ const a=step.command;
+ if(cfg.paths||a.d!==6)return;
+ const view=s=>[s.show.active.length,s.show.leaks,s.show.components,s.show.cycles];
+ const identity=s=>[s.ports,s.focus];
+ const apply=(s,cmd)=>operate(cfg,s,cmd);
+ const contrast=informativePair(from,a,cfg.g.cells.filter(t=>t.i!==next.focus)
+   .map(t=>({d:6,p:t.p})),{apply,view,identify:identity,terminal:s=>s.show.complete});
+ // The same key may be equivalent at one address only. The automatic
+ // fallback focus is a competing hypothesis until successfully observed.
+ const channel={d:5};
+ const substitute=s=>{
+   if(!menu.includes(channel.d))return;
+   const expected=apply(s,a),trial=apply(s,channel);
+   return {requested:expected.focus,actual:trial.focus,
+     equivalent:sameEncoding(identity(expected),identity(trial)),view:view(trial)};
+ };
+ return {a,...contrast&&{b:contrast.b,proof:contrast.proof},
+   budget:portBudget(from.ports),channel,
+   now:substitute(from),...!next.show.complete&&{again:substitute(next)}};
+}
+
 export function extension(paths,extent,i){
  const owner=paths.findIndex(p=>p.includes(i));
  if(owner<0)return;
@@ -114,7 +148,6 @@ export function operate(cfg,prior,cmd){
  return {focus,edit,ports,show:distribution(cfg,ports)};
 }
 export function delta(a,b){
- const changed=(x,y)=>x.filter(i=>!y.includes(i));
  const {active,complete,...facts}=b.show;
  return {focus:b.focus,edit:b.edit,complete,...facts,
    added:changed(active,a.show.active),removed:changed(a.show.active,active),

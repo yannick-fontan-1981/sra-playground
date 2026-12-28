@@ -3,7 +3,8 @@
 // between complementary endpoints suggests an obligation to cover it.
 import {products,coupled} from './products.mjs';
 import {meshes} from './mesh.mjs';
-import {unit,by} from './scene.mjs';
+import {unit,by,move} from './scene.mjs';
+import {bindDirections,navigation} from './path-options.mjs';
 import {descent,slices} from './continuations.mjs';
 import {expectations} from './itinerary-feedback.mjs';
 import {tour,bearing} from './itinerary.mjs';
@@ -80,8 +81,8 @@ export function describeField(s,g){
   return {edges,start,goal,sites:cells.map(t=>t.p),required:directed?[]:g.indices,box:g.box,step:g.step,
     support:directed?arrows:cells.length,law:directed?'directed':'coverage'};
 }
-export function route(model,left,derive=true){
-  const result=(derive&&(model.law==='directed'?
+export function route(model,left,derive=true,library){
+  const result=(derive&&library?.recall(model,left))||(derive&&(model.law==='directed'?
     descent(model,left):slices(model,left)))||tour({...model,limit:left,propagate:derive});
   if(!result?.path.length)return;
   const {edges,start,goal,required,box,step,support,law}=model;
@@ -90,13 +91,27 @@ export function route(model,left,derive=true){
     ...model.domains&&{domains:model.domains,samples:model.samples},expanded:result.expanded,cuts:result.cuts,
     backward:result.backward,forced:result.forced,eliminations:result.eliminations,construction:result.construction}};
 }
-export function proposals(s,menu,left,options={}){
-  if(!menu.includes(6))return [];
+export function proposals(s,menu,left,options={},library){
+  const point=menu.includes(6);
+  if(!point&&(!options.channelTests||!menu.some(move)))return [];
   const out=[];
   const derive=options.relative!==false;
   const propose=m=>{
-    const p=route(m,left,derive);
+    const p=route(m,left,derive,library);
     if(!p)return;
+    if(options.channelTests&&derive&&m.sites){
+      p.navigation=navigation(m);
+      if(!point){
+        if(m.law!=='coverage')return;
+        const bound=bindDirections(m,p.steps,menu);
+        if(!bound)return;
+        p.steps=bound;
+      }
+    }else if(!point)return;
+    if(library&&m.domains){
+      p.product={edges:m.edges,required:m.required,domains:m.domains};
+      p.demonstration=p.steps.map(t=>t.factor);
+    }
     if(derive)p.expected=expectations(s,m,p.steps.length);
     out.push(p);
   };
@@ -106,6 +121,7 @@ export function proposals(s,menu,left,options={}){
       propose(m);
     }
   }
+  if(!point)return out;
   if(!options.noProduct&&!options.noCover)for(const m of products(s)){
     propose(m);
   }

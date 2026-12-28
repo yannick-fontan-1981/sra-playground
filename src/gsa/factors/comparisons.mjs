@@ -157,19 +157,16 @@ export class Contacts {
     // both on the false premise and on its proposed correction.
     if(!keys.every(k=>baseline[k].probability<.5))return;
     const source=incumbent.terms[0].i;
-    let best,bonus=0;
-    for(const p of plans.slice(1)){
-      if(!p.evaluated)continue;
+    const chosen=supportedAlternative(plans,(p,first)=>{
+      if(!p.evaluated)return;
       const belief=table.get(p.terms[0]);
-      if(!keys.every(k=>belief[k].probability>.5))continue;
-      const gain=Math.min(...keys.map(k=>belief[k].probability-baseline[k].probability));
-      const increase=.14*gain,loss=incumbent.utility-p.utility;
-      if(increase-loss>bonus){
-        bonus=increase-loss;
-        best={p,comparison:{source,baseline,loss,gain,increase}};
-      }
+      if(!first&&!keys.every(k=>belief[k].probability>.5))return;
+      return {values:keys.map(k=>belief[k].probability)};
+    },.14);
+    if(chosen){
+      const {p,loss,gain,increase}=chosen;
+      return {p,comparison:{source,baseline,loss,gain,increase}};
     }
-    return best;
   }
   bind(s,t,ask,probe=false,comparison){
     if(!t)return;
@@ -179,4 +176,29 @@ export class Contacts {
       'the original region gives the opposite response',n=>changed(t,n));
     return {...receipt,id,probe:probe&&!this.options.observationOnly,...comparison&&{comparison}};
   }
+}
+
+// Require a positive net advantage even under the least favourable
+// description. All proposals share the incumbent's utility scale.
+// A missing reading, tie or disagreement protects the incumbent.
+export function supportedAlternative(ranked,describe,weight){
+  const first=ranked[0];
+  if(!first)return;
+  const initial=describe(first,true);
+  if(!initial?.values?.length)return;
+  const {values}=initial;
+  let best,bonus=0;
+  for(const p of ranked.slice(1)){
+    const loss=first.utility-p.utility;
+    if(loss>=weight)continue;
+    const target=describe(p,false);
+    if(!target||target.values.length!==values.length)continue;
+    const gain=Math.min(...values.map((v,i)=>target.values[i]-v));
+    const increase=weight*gain;
+    if(increase-loss>bonus){
+      bonus=increase-loss;
+      best={p,initial,target,loss,gain,increase};
+    }
+  }
+  return best;
 }

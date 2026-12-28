@@ -1,11 +1,11 @@
 // Bindings are observed at the scale of repeated glyphs. Input and
 // echo are interchangeable until an actual address causes a copy.
+import {pixel as ink} from './geometry.mjs';
 import {by,contains} from './scene.mjs';
 import {family} from './interaction.mjs';
 import {predictVerb} from './syntax.mjs';
-import {assignments,consistent,separate} from './bindings.mjs';
+import {assignments,consistent,separate,bindingPlan,checkBinding} from './bindings.mjs';
 
-const ink=(s,[x,y])=>s.rows[y]?.[x];
 const strips=(v,axis)=>[...by(v,t=>t.p[1-axis]).values()].flatMap(line=>{
   line.sort((a,b)=>a.p[axis]-b.p[axis]);
   const out=[];
@@ -92,13 +92,15 @@ function ledger(s,n,draft){
   }
   return hypotheses.length===1?hypotheses[0]:undefined;
 }
-function resolve(draft,feedback){
+function resolve(draft,feedback,left){
   const {stock,history,reusable,guess}=draft;
   const domain=draft.domain??assignments(stock,guess.length,reusable);
   const refined=domain.filter(x=>consistent(x,feedback)&&x.some((v,i)=>v!==guess[i]));
   if(!refined.length)return;
   const selected=separate(refined,[...history,feedback]);
-  return {...draft,history:[...history,feedback],domain:refined,guess:selected.query,k:0,choices:selected};
+  const contingent=left!=null?bindingPlan(refined,selected.query,feedback,left):undefined;
+  return {...draft,history:[...history,feedback],domain:refined,
+    guess:contingent?.plan?.action??selected.query,k:0,choices:selected,contingent};
 }
 
 // A click can revise the expression itself. Keep the constraints on
@@ -127,7 +129,7 @@ function edit(s,n,c,t){
 }
 
 export class Sequences{
-  constructor(lessons){this.lessons=lessons;this.boundary()}
+  constructor(lessons,options={}){this.lessons=lessons;this.contingent=options.contingent;this.boundary()}
   boundary(){this.draft=undefined;this.rejected=false}
   propose(s,menu,left){
     if(this.rejected)return;
@@ -172,6 +174,7 @@ export class Sequences{
     }
     const possible=t.domain?.length;
     const proof={law:'binding',k,guess,possible,full,reusable:t.reusable,
+      ...t.contingent&&!k&&{contingent:t.contingent},
       compared:choices?.tried,residual:choices?.largest,previous:t.history.at(-1),
       prior:full&&!this.accepted&&!!verb,verb:full&&!this.accepted?verb:undefined,accepted:this.accepted};
     return {command,terminal:full&&possible===1,proof};
@@ -191,7 +194,7 @@ export class Sequences{
     if(reverse)a.reverse();
     return a.slice(0,k+1).every((x,i)=>x===guess[i]);
   }
-  observe(s,n,c,credit,applied,ref){
+  observe(s,n,c,credit,applied,ref,left){
     if(this.rejected)return;
     const t=this.draft;
     if(!t){
@@ -228,13 +231,14 @@ export class Sequences{
       return {ok:true};
     }
     const feedback=this.effect(n)&&ledger(s,n,t);
-    const revised=feedback&&resolve(t,feedback);
+    const branch=feedback&&checkBinding(t.contingent,feedback);
+    const revised=feedback&&resolve(t,feedback,this.contingent?left:undefined);
     if(!revised){
       if(applied||feedback)this.rejected=true;
       return {ok:false};
     }
     this.accepted=family(c.d);
     this.draft=revised;
-    return {ok:true,feedback,possible:revised.domain.length};
+    return {ok:true,feedback,possible:revised.domain.length,...branch&&{branch}};
   }
 }

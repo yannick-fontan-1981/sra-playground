@@ -1,11 +1,11 @@
 // A printed pair suggests a local rewrite, a lone input a sink,
 // a choice among locations a transport. All remain predictions until
 // the board, not just the local selector, has changed as expected.
-import {multiset,applyRule} from './material-flow.mjs';
+import {sorted as order,sameEncoding as same} from './collections.mjs';
+import {batch} from './material-flow.mjs';
+import {assessDetour} from './scope-study.mjs';
 
-const id=JSON.stringify;
-const same=(a,b)=>id(a)===id(b);
-export const order=xs=>xs.slice().sort((a,b)=>a-b);
+export {order};
 export function stateOf(scene){
   return {places:scene.controls.map(c=>c.home),bags:scene.stock.map(t=>order(t.items))};
 }
@@ -60,16 +60,10 @@ export function transition(model,state,commands,unavailable=[]){
       add[b].push(c.yields??c.item);
     }
   }
-  const after=[];
-  // No operation may use the output of a concurrent operation. Check
-  // capacity on final balances, so two full bins can exchange units.
-  for(const [i,bag]of bags.entries()){
-    const counts=applyRule(multiset(bag),{from:out[i],to:[]});
-    if(!counts)return;
-    const items=add[i].concat(...[...counts].map(([k,n])=>Array(n).fill(k)));
-    if(items.length>model.capacity[i])return;
-    after.push(order(items));
-  }
+  const balances=batch(bags.map((_,i)=>({site:i,from:out[i],to:add[i]})),
+    i=>bags[i],i=>model.capacity[i]);
+  if(!balances)return;
+  const after=bags.map((_,i)=>order(balances.get(i)));
   return {state:{places:next,bags:after},used};
 }
 
@@ -83,4 +77,26 @@ export function forecast(scene){
 export function testForecast(trial,after,credit){
   if(!trial||credit!==trial.terminal)return false;
   return credit||!!after&&same(trial.after,stateOf(after));
+}
+
+// A batch can already have active inputs before the first edit.
+// Compare a repeated visit with leaving them untouched, including
+// the common trigger. The response of the button is still a hypothesis.
+export function repeatedInput(model,state,batch,i,blocked=[],remaining=Infinity){
+  const command=batch[i],base=transition(model,state,batch,blocked);
+  if(!command||!base)return;
+  const hypotheses=['alternating','persistent'].map(name=>({name,apply(s,op){
+    if(op==='trigger'){
+      const q=transition(model,s.state,s.batch,blocked);
+      if(!q)return;
+      return {state:{state:q.state,batch:s.batch}};
+    }
+    const next=s.batch.slice();
+    if(name==='alternating')next[i]=next[i]?null:command;
+    return {state:{state:s.state,batch:next}};
+  }}));
+  return assessDetour({state,batch},[i,i],['trigger'],hypotheses,{
+    satisfied:s=>same(s.state,base.state),
+    identify:s=>({active:!!s.batch[i],credit:target(s.state),state:s.state}),remaining
+  });
 }

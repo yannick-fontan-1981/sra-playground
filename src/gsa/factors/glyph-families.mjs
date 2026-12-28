@@ -2,11 +2,11 @@
 // suggest D/C. A meaning is conjectured only if each field can be
 // explained by an independently repeated observation and all admissible
 // readings predict the same value. Never teach from a conjecture.
+import {sameEncoding as same} from './collections.mjs';
 import {glyph} from './glyph-effects.mjs';
 import {glyphCells} from './glyph-parts.mjs';
 import {GlyphVariations} from './glyph-covariation.mjs';
 const signature=JSON.stringify;
-const same=(p,q)=>signature(p)===signature(q);
 
 // Read the actual strokes. A terminal section is a whole strip, with
 // empty locations and references to local arguments. A single stroke

@@ -10,7 +10,7 @@ import {verifyBatches} from './transfer-score.mjs';
 
 export const rosterFile='docs/unified/distillation/graduate-register.json';
 const prefix='docs/unified/distillation/graduates/';
-const policies=['counted-factoredregisters','counted-factoredcrossing','counted-factoredlattice','counted-factoredpolysemy','counted-factoredwitnesses','counted-factoredaliases','counted-factoredsettings','counted-factoredcommands','counted-factoredrelabel','counted-factoredaddress','counted-factoredinterchange','counted-factoredmaterial','counted-factoredreadiness','counted-factoredcovariation','counted-factoredattribution','counted-factoredexperiment','counted-factoredmorphology','counted-factoredinscription','counted-factoredgrammar','counted-factoredreveal','counted-factoredlexicon','counted-factoredcompass','counted-factoredfield','counted-factoredindication','counted-factoredrelative'];
+const policies=['counted-factoredobjectvotes','counted-factoredpeereffects','counted-factoredobservedbranches','counted-factoredconditionaltests','counted-factoredcontingent','counted-factoredtargetclasses','counted-factoredtestedlessons','counted-factoredactionlessons','counted-factoredresidualtests','counted-factoredlastconditions','counted-factoredpushsupports','counted-factoredocclusiontests','counted-factoredregistertests','counted-factoredcrossmotions','counted-factoredtrendtests','counted-factoredfieldtests','counted-factoredscaffold','counted-factoredfacetests','counted-factoredholdchange','counted-factoredsurvivors','counted-factoredrefocus','counted-factoredtesttimes','counted-factoredhandoverchecks','counted-factoreddetailcuts','counted-factoredallchannels','counted-factoredregistersupply','counted-factoredcontinuedsupply','counted-factoredbackwardsupply','counted-factoredpricedorders','counted-factoredreceivers','counted-factoredtotalcost','counted-factoredacquisitions','counted-factoredtrackedroles','counted-factoredresumption','counted-factoredreentries','counted-factoreddetours','counted-factoredconfigurations','counted-factoreddesignation','counted-factoredtraversals','counted-factoredprerequisites','counted-factoredhandoffs','counted-factoredreentry','counted-factoredexpenses','counted-factoredstrokes','counted-factoredperformers','counted-factoredredirection','counted-factoredrepricing','counted-factoredpriorcosts','counted-factoredpostconditions','counted-factoredbackcast','counted-factoredobligations','counted-factoredeffort','counted-factorednested','counted-factoreddials','counted-factoredwarrants','counted-factoredprecautions','counted-factoredportability','counted-factoredconduits','counted-factoredrestorations','counted-factoredinquiries','counted-factoredsuffixes','counted-factoredclauses','counted-factoredprograms','counted-factoredcomparisons','counted-factoredscope','counted-factoredintervals','counted-factoredrelays','counted-factoredhandover','counted-factoredcores','counted-factoredsafeviews','counted-factoredwindows','counted-factoredversions','counted-factoredexclusions','counted-factoredcontracts','counted-factoredregisters','counted-factoredcrossing','counted-factoredlattice','counted-factoredpolysemy','counted-factoredwitnesses','counted-factoredaliases','counted-factoredsettings','counted-factoredcommands','counted-factoredrelabel','counted-factoredaddress','counted-factoredinterchange','counted-factoredmaterial','counted-factoredreadiness','counted-factoredcovariation','counted-factoredattribution','counted-factoredexperiment','counted-factoredmorphology','counted-factoredinscription','counted-factoredgrammar','counted-factoredreveal','counted-factoredlexicon','counted-factoredcompass','counted-factoredfield','counted-factoredindication','counted-factoredrelative'];
 export function enrolledPolicy(arms){
  return policies.find(p=>arms.some(a=>a.manifest.view==='native'&&a.manifest.policy===p));
 }
@@ -61,6 +61,11 @@ export function loadRegister(){
  matchSet(entries,entries.map(e=>e.code));
  return entries;
 }
+// pending() tracks the historical single-anchor dossiers only.
+// File presence is triage. The HID ledger validates the ordered entries.
+export function missingJournals(entries) {
+ return entries.filter(t=>!existsSync('docs/unified/distillation/hid/'+t.code+'.jsonl')).map(t=>t.code);
+}
 export function pending(entries){
  return entries.filter(t=>!existsSync(prefix+t.code+'.json')).map(t=>t.code);
 }
@@ -81,7 +86,7 @@ export function register(out,panel,batches,at=new Date().toISOString()){
    const {entries}=next;
    save(rosterFile,{teachers,entries,proof:digest([teachers,entries])});
  }
- return {added:next.added,registered:next.entries.length,awaitingReview:pending(next.entries)};
+ return {added:next.added,registered:next.entries.length,awaitingReview:pending(next.entries),awaitingHIDJournal:missingJournals(next.entries)};
 }
 export function verifiedSources(entries=loadRegister()){
  const records=new Map();
@@ -111,6 +116,6 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
    console.log(result);
  }else{
    const entries=loadRegister(),records=verifiedSources(entries);
-   console.log({registered:records.length,awaitingReview:pending(entries)});
+   console.log({registered:records.length,awaitingReview:pending(entries),awaitingHIDJournal:missingJournals(entries)});
  }
 }

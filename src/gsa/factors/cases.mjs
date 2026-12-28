@@ -2,6 +2,7 @@
 // Each field is a finite list of observations. A list can contain
 // components, attributes of neighbors or successive events. Missing
 // observations are different from a list observed to be empty.
+import {requirements,testRequirements,separate} from './requirements.mjs';
 export function describe(xs){
   const counts=new Map(),adjacent=new Set();
   let groups=0;
@@ -30,6 +31,10 @@ function truth(row,atom){
 }
 const prepare=fields=>Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,describe(v)]));
 function evaluate(program,read){
+  if(program.product){
+    const v=testRequirements(program.product,program.tests.map(read));
+    return v==null?undefined:program.labels[+v];
+  }
   const a=read(program.tests[0]);
   const b=program.join?read(program.tests[1]):false;
   if(a===undefined||b===undefined)return;
@@ -100,6 +105,47 @@ function grammar(rows,options){
   }
   return list.sort((a,b)=>a.cost-b.cost);
 }
+// An induction over all available attributes is only used after no
+// one- or two-term explanation survives. Preserve interchangeable
+// measurements in every tied minimal cover until a new case splits them.
+function products(tests,cases,labels){
+  const facts=cases.map((_,i)=>tests.map(t=>!!(t.bits&(1n<<BigInt(i)))));
+  const solutions=[];
+  for(const [j,label]of labels.entries()){
+    const rows=cases.map((t,i)=>({ref:i,accepted:t.label===label,facts:facts[i]}));
+    const result=requirements(rows);
+    if(result.status!=='proposed')continue;
+    const used=new Map();
+    const local=i=>{
+      if(!used.has(i))used.set(i,used.size);
+      return used.get(i);
+    };
+    const alternatives=result.alternatives.map(a=>a.map(t=>({...t,
+      terms:t.terms.map(({j,expected})=>({j:local(j),expected}))})));
+    const cost=4*(result.width-1)+Math.min(...result.alternatives.map(a=>
+      a.reduce((k,t)=>k+Math.min(...t.terms.map(v=>tests[v.j].cost)),0)));
+    solutions.push({cost,labels:[labels[1-j],label],join:'product',
+      tests:[...used.keys()].map(i=>tests[i].test),product:{...result,alternatives}});
+  }
+  return solutions;
+}
+// Identify counterexamples on the table supplied by the environment.
+// Removal of a predicate is a new hypothesis, not a new labelled example.
+export function isolateCase(program,cases,query){
+  const measure=fields=>{
+    const row=prepare(fields);
+    return program.tests.map(t=>truth(row,t));
+  };
+  const rows=cases.map(({fields,label},ref)=>({ref,facts:measure(fields),accepted:label===program.labels[1]}));
+  const test=measure(query);
+  const tests=program.product?.alternatives??[program.tests.map((_,j)=>({terms:[{j}]}))];
+  const controls=tests.map(alt=>{
+    const representatives=alt.map(t=>t.terms[0].j);
+    return separate(rows,representatives).map((t,i)=>({...t,aliases:alt[i].terms.map(v=>v.j)}));
+  });
+  return {test,controls,complete:controls.every(g=>g.every(t=>t.witness)),
+    competing:program.product?.alternatives.length??1};
+}
 export function induceCases(cases,options={}){
   if(!cases.length||cases.length>1024)return;
   const labels=[...new Set(cases.map(x=>x.label))];
@@ -126,6 +172,8 @@ export function induceCases(cases,options={}){
     attempt(y&(all^x),cost+1,b,'except',a);
     attempt(all^(x^y),cost+2,a,'same',b);
   }
+  if(!solutions.length&&options.products&&!options.noJoin&&tests.length<=512&&rows.length<=256)
+    solutions.push(...products(tests,cases,labels));
   if(!solutions.length)return;
   solutions.sort((a,b)=>a.cost-b.cost);
   return {solutions,atoms:tests.length,paired:pairs.length,examples:cases.length};
@@ -140,6 +188,7 @@ export function infer(model,fields){
   };
   for(const program of model.solutions){
     const label=evaluate(program,value);
+    if(label===undefined&&program.product&&(!best||program.cost<=best.program.cost))return;
     if(label===undefined)continue;
     best??={program,label};
     total++;

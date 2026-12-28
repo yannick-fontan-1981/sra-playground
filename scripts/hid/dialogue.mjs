@@ -4,6 +4,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { digest, source, receipt } from './episode.mjs';
+import { consult } from './paper.mjs';
 import { reviewPrefix, projection, collectionQuestion, legendReview, gateQuestion, trackActor, passageQuestion } from './geometry.mjs';
 import { consolidate, compareTransfer } from './consolidation.mjs';
 import { accessReview } from '../../src/gsa/mode-gates.mjs';
@@ -149,17 +150,10 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       assert(input.id === current && read.has(id), 'Lecture guidée requise');
       assert(input.alreadyConsulted === true || events.some(e=>e.id===id && e.type==='proposal'),
         'Consigner la proposition de Codex avant la consultation');
-      const file = game + '_description_raisonnement.md';
-      const path = oracles && join(oracles,game,file);
-      if (!path || !existsSync(path)) return {id,file,available:false};
-      const data = readFileSync(path);
-      const lines = data.toString('utf8').split(/\r?\n/);
-      const {first,last} = input;
-      assert(Number.isInteger(first) && Number.isInteger(last) && first>=1 &&
-        first<=last && last<=lines.length && last-first<20, 'Extrait de 1 à 20 lignes attendu');
-      const ref = {file,sha256:digest(data),first,last};
+      const {available,excerpt,...ref}=consult(oracles,game,input);
+      if (!available) return {id,...ref,available};
       const seq = record(id,op,{author:'Oracle',...ref,alreadyConsulted:input.alreadyConsulted===true});
-      return {id,seq,...ref,available:true,excerpt:lines.slice(first-1,last).join('\n')};
+      return {id,seq,...ref,available,excerpt};
     }
     if (['note','codex','proposal','skip','correct','agree','autoAgree','unsure','nothing'].includes(op)) {
       assert(input.id === current, 'Vérifier la décision avant d’annoter');

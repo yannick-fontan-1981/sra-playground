@@ -1,8 +1,8 @@
+import {sameEncoding as same} from './collections.mjs';
 // A multi-step proposal can be endorsed by a past trajectory. Carry
 // evidence, never a command. The remaining route must be explicitly
 // recomputed from the new observation by a currently eligible plan.
 export const token=c=>c.p??c.d;
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export const executable=(c,path)=>Array.isArray(path)&&path.length>0&&same(path[0],token(c));
 export function continuation(plan,old){
   return !!old&&executable(plan.command,plan.route)&&same(old.path,plan.route);

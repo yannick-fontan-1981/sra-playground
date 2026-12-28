@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "code": "HOLE",
+  "path": "bd86d595f3c7c3237a830db877050116998354217902dab3a3663060c691117a",
+  "instrument": "distribution",
+  "world": "Une légende met en correspondance des exemples et des propriétés à reproduire. L’objet qui contient les cavités, chaque intérieur et le champ extérieur ont des demandes propres. Deux relations superposées gouvernent le contact qui transmet une opération et les destinataires qui reçoivent le changement.",
+  "principle": "Distinguer le réglage persistant de l’action qui le consomme. Observer les régions affectées en concurrence avec plusieurs hypothèses de propagation. Chercher les préparations temporaires qui relient des destinataires puis rendre chaque intermédiaire conforme.",
+  "limits": "Une limite de recherche ne prouve pas l’optimalité du plan. Le contour d’un exemple invisible reste reconstruit même si ses conséquences sont satisfaisantes. Le crédit peut clore la scène sans image stable supplémentaire.",
+  "next": "Retirer une connexion sans modifier les autres décisions, perturber un médiateur inchangé et comparer le coût total des stratégies directes ou temporaires.",
+  "levels": [
+    {
+      "goal": "Inférer la correspondance par le nombre de cavités puis réutiliser le réglage.",
+      "program": "regle corps partage regle fin"
+    },
+    {
+      "goal": "Changer de liaison selon la nouvelle légende et distinguer trois classes.",
+      "program": "regle corps regle corps regle fin"
+    },
+    {
+      "goal": "Inclure le champ qui entoure les corps et préserver les poches déjà convenables.",
+      "program": "regle fond regle corps regle corps regle corps regle fin"
+    },
+    {
+      "goal": "Vérifier qu’une composante monochrome peut contenir des corps à traiter séparément.",
+      "program": "corps regle corps regle corps regle filtre regle fin"
+    },
+    {
+      "goal": "Satisfaire les poches et les coques sans assimiler la demande intérieure au fond.",
+      "program": "corps regle fond poche poche poche poche poche poche regle filtre regle corps regle corps regle corps regle fin"
+    },
+    {
+      "goal": "Rétablir la légende incertaine, relier les poches par deux intermédiaires puis solder toutes les dettes.",
+      "program": "avance masque emprunt liaison regle corps partage partage traverse partage partage regle traverse liaison regle rembourse traverse regle traverse regle solde"
+    }
+  ],
+  "rules": {
+    "regle": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        64,
+        70
+      ],
+      "signal": "La prochaine demande diffère du réglage courant.",
+      "model": "Le contrôle change une propriété persistante sans modifier le champ.",
+      "aim": "Préparer une ou plusieurs affectations.",
+      "rival": "Le contrôle serait une action de peinture directe.",
+      "test": "Vérifier le réglage actif et l’absence de changement de région.",
+      "principle": "Tester une précondition par la suite qu’elle finance.",
+      "transfer": "Mode ou instrument sélectionné pour plusieurs commandes.",
+      "exception": "La sélection pourrait être consommée au premier usage.",
+      "reading": "Une préparation visible peut rester sans effet sur les objets.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "corps": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        72,
+        76
+      ],
+      "signal": "Un corps et ses régions internes correspondent à un exemple malgré la forme extérieure différente.",
+      "model": "Le nombre de poches identifie une classe de l’exemple.",
+      "aim": "Appliquer la valeur de la classe au bon objet.",
+      "rival": "Les pixels intérieurs formeraient des objets indépendants de même type que les coques pleines.",
+      "test": "Comparer les changements aux besoins de la coque et des régions enfermées.",
+      "principle": "Chercher les relations invariantes derrière le contour.",
+      "transfer": "Classification de structures emboîtées.",
+      "exception": "Une autre légende pourrait utiliser l’aire ou l’adjacence.",
+      "reading": "Une poche appartient au contenant avant toute classification autonome.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "partage": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        204,
+        221
+      ],
+      "signal": "Plusieurs objets ont besoin de la même valeur courante.",
+      "model": "Le réglage reste actif au-delà de la première correction.",
+      "aim": "Réutiliser cette condition sans la sélectionner de nouveau.",
+      "rival": "Chaque application consommerait le réglage.",
+      "test": "Comparer l’emplacement visé et le réglage après l’application précédente.",
+      "principle": "Regrouper les actions qui partagent une préparation.",
+      "transfer": "Traitement de lots par un outil persistant.",
+      "exception": "Changer de support peut modifier le mode actif.",
+      "reading": "Un changement de choix ne se justifie que par le besoin restant.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "fond": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        116,
+        124
+      ],
+      "signal": "Le champ commun et les cavités sont visibles dans des positions distinctes.",
+      "model": "Le champ a sa propre valeur de référence.",
+      "aim": "Corriger le domaine extérieur en préservant les intérieurs.",
+      "rival": "Toutes les régions de fond apparent auraient un besoin identique.",
+      "test": "Lire le vecteur de valeurs sous la nouvelle couleur et conserver les masques d’origine.",
+      "principle": "Distinguer contexte et partie interne.",
+      "transfer": "Plan de bâtiment et surfaces enclavées.",
+      "exception": "Le fond peut aussi n’être qu’un décor.",
+      "reading": "Les règles intérieures varient même si les couleurs coïncident.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "filtre": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        144,
+        152
+      ],
+      "signal": "Une couleur courante traverse plusieurs catégories attendues.",
+      "model": "La propagation peut atteindre un lieu sans l’écrire.",
+      "aim": "Isoler le groupe réellement modifié.",
+      "rival": "Toute la composante de couleur serait écrite.",
+      "test": "Confronter les bénéficiaires au remplissage entier et au voisinage strict des classes.",
+      "principle": "Distinguer accessibilité et admissibilité.",
+      "transfer": "Canal partagé avec destinataires filtrés.",
+      "exception": "Une observation qui ne sépare pas les règles est insuffisante.",
+      "reading": "Les changements visibles peuvent être plus petits que le champ de propagation.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "poche": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        288,
+        294
+      ],
+      "signal": "La surface intérieure est incompatible avec son propre exemple.",
+      "model": "Le besoin d’une poche dépend de sa coque.",
+      "aim": "Satisfaire le besoin sans réécrire le contenant.",
+      "rival": "Une couleur du fond suffirait pour toutes les cavités.",
+      "test": "Vérifier la région interne, sa frontière et les autres poches.",
+      "principle": "Hériter d’une propriété locale à travers une relation de contenance.",
+      "transfer": "Valeur interne d’une cellule ou document rattaché à un dossier.",
+      "exception": "Les poches peuvent demander des valeurs différentes suivant les classes.",
+      "reading": "Une fonction du contenant distingue les demandes internes.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "fin": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        174,
+        181
+      ],
+      "signal": "Une dernière région n’a pas encore sa valeur attendue.",
+      "model": "La validation dépend de toutes les demandes réunies.",
+      "aim": "Tester la suffisance du dernier geste.",
+      "rival": "Une préparation pourrait rester obligatoire.",
+      "test": "Comparer le crédit au bilan conjoint prédit avant le geste.",
+      "principle": "Tester la clôture au niveau de l’ensemble.",
+      "transfer": "Validation collective après modifications indépendantes.",
+      "exception": "Le crédit ne révèle pas chaque détail de la dernière image.",
+      "reading": "Le dernier geste ferme toutes les obligations.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "avance": {
+      "unit": [
+        2,
+        5
+      ],
+      "lines": [
+        351,
+        359
+      ],
+      "signal": "Des lots disjoints se trouvent de part et d’autre de régions intermédiaires.",
+      "model": "Un réglage prépare plusieurs liaisons possibles.",
+      "aim": "Minimiser le coût de la séquence avec réparations.",
+      "rival": "Chaque détour allongerait forcément le programme.",
+      "test": "Comparer les coûts de la correction directe et de la préparation multiple.",
+      "principle": "Tarifer l’ensemble des opérations et des retours.",
+      "transfer": "Ouverture temporaire d’un réseau partagé.",
+      "exception": "Un petit nombre de destinataires peut rendre la préparation inutile.",
+      "reading": "Deux changements temporaires favorisent plusieurs groupes.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "masque": {
+      "unit": [
+        4,
+        5
+      ],
+      "lines": [
+        108,
+        116
+      ],
+      "signal": "Une suite de marques internes survit sans bord visible dans la légende.",
+      "model": "La comparaison avec les exemplaires voisins propose un contenant de la même couleur que son fond.",
+      "aim": "Tester l’hypothèse d’ensemble en préparant le premier relais.",
+      "rival": "La marque manquante signifierait l’absence complète de la classe.",
+      "test": "Reconstituer la proposition par alignement, espacement et marges puis rechercher une conséquence testable.",
+      "principle": "Conserver la provenance des structures non observées.",
+      "transfer": "Cadre confondu avec son support.",
+      "exception": "Aucun contour précis ne découle des seules marques.",
+      "reading": "L’enveloppe est une hypothèse issue des indices restants.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "emprunt": {
+      "unit": [
+        3,
+        5
+      ],
+      "lines": [
+        351,
+        358
+      ],
+      "signal": "Des régions de même besoin sont séparées par une coque qui ne leur ressemble pas.",
+      "model": "Un réglage temporaire étend la composante qui transmet le prochain effet.",
+      "aim": "Préparer un deuxième relais sans effacer la première dette.",
+      "rival": "Seul le nombre d’erreurs immédiates mesurerait le progrès.",
+      "test": "Prévoir quel groupe serait privé de la transmission sans ce geste.",
+      "principle": "Affecter un coût futur à une modification provisoire.",
+      "transfer": "Interconnexion temporaire de deux zones.",
+      "exception": "Il faut encore pouvoir restaurer le relais lui-même.",
+      "reading": "Une préparation peut ne pas réduire le résidu immédiat.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "liaison": {
+      "unit": [
+        3,
+        5
+      ],
+      "lines": [
+        126,
+        141
+      ],
+      "signal": "La coque doit rejoindre la valeur qui donne accès à des destinataires distincts.",
+      "model": "Une opération conforme à la demande locale peut aussi servir de relais.",
+      "aim": "Combiner le besoin propre du support et l’effet indirect.",
+      "rival": "Chaque relais serait une dette à réparer.",
+      "test": "Vérifier la valeur requise, le coût du changement et les prochains groupes joignables.",
+      "principle": "Distinguer effet secondaire utile et détour payé.",
+      "transfer": "Route normale qui donne accès à une nouvelle zone.",
+      "exception": "Le passage peut rester ouvert après l’effet.",
+      "reading": "La connectivité dépend de la valeur courante.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "traverse": {
+      "unit": [
+        3,
+        5
+      ],
+      "lines": [
+        144,
+        152
+      ],
+      "signal": "Des poches de même classe sont séparées par une coque de valeur compatible.",
+      "model": "L’effet traverse la coque mais ne doit pas la modifier.",
+      "aim": "Atteindre toutes les poches liées en un geste.",
+      "rival": "L’effet resterait local ou écrirait le relais avec ses voisins.",
+      "test": "Mesurer les bénéficiaires séparés puis modifier seulement le relais et reproduire le geste.",
+      "principle": "Éprouver le rôle d’un médiateur par son retrait.",
+      "transfer": "Diffusion où seuls les abonnés réagissent.",
+      "exception": "Un second chemin peut rendre le relais dispensable.",
+      "reading": "Une seule commande peut modifier plusieurs fragments disjoints.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "rembourse": {
+      "unit": [
+        4,
+        5
+      ],
+      "lines": [
+        315,
+        325
+      ],
+      "signal": "Le contexte et un relais temporaire sont désormais reliés et appellent le même réglage.",
+      "model": "La correction du champ peut restaurer une coque en même temps.",
+      "aim": "Fermer la première dette sans réouvrir les poches satisfaites.",
+      "rival": "Recolorer le fond imposerait de tout refaire.",
+      "test": "Vérifier l’ensemble exact des bénéficiaires et la persistance des autres obligations.",
+      "principle": "Tirer parti d’une restauration conjointe.",
+      "transfer": "Retour au rôle nominal d’une connexion devenue inutile.",
+      "exception": "Un masque mémorisé reste nécessaire si la frontière disparaît.",
+      "reading": "Le besoin du support peut se confondre avec la valeur du champ.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    },
+    "solde": {
+      "unit": [
+        4,
+        5
+      ],
+      "lines": [
+        353,
+        365
+      ],
+      "signal": "Les derniers bénéficiaires ont été atteints et il reste une dette sur un intermédiaire.",
+      "model": "La réparation de la coque suffit désormais à conclure.",
+      "aim": "Obtenir le crédit sans toucher aux destinataires déjà réglés.",
+      "rival": "L’utilisation d’un relais rendrait sa propre valeur terminale indifférente.",
+      "test": "Comparer le crédit et la dette restante dans la projection.",
+      "principle": "Inclure les obligations différées dans le test de fin.",
+      "transfer": "Restauration d’un moyen emprunté ou d’une permission provisoire.",
+      "exception": "L’image terminale peut ne pas permettre une lecture séparée du support.",
+      "reading": "Le programme court inclut le coût de la restauration.",
+      "focus": [
+        "retained-pigment",
+        "joint-beneficiaries",
+        "legend-completion"
+      ]
+    }
+  }
+}

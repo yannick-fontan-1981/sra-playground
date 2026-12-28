@@ -1,6 +1,7 @@
 // Action families describe a syntax. Learn it on public rounds of
 // arbitrary length. No individual action, click, length or order is
 // transmitted. Antecedent and outcome counts serve different purposes.
+import {total as sum} from './collections.mjs';
 import {family,offers} from './interaction.mjs';
 const kinds=['point','activate','direction'];
 const mode=menu=>offers(menu).reduce((v,k)=>v|(1<<kinds.indexOf(k)),0);
@@ -40,7 +41,6 @@ export function syntax(experiences){
   }
   return [...out.values()].sort((a,b)=>a.which-b.which);
 }
-const sum=a=>a.reduce((x,y)=>x+y,0);
 export function predictVerb(records,menu,previous,closing){
   const row=records.find(t=>t.op==='syntax'&&t.which===mode(menu));
   if(!row)return;

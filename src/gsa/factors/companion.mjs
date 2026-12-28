@@ -8,6 +8,7 @@ import {tiles} from './tiling.mjs';
 import {emblems,unique,id,signature,reuse,transferSubstrates} from './marks.mjs';
 import {MotionEvents,balanced,signal,estimate} from './couplings.mjs';
 import {sign,plan,access} from './arrangements.mjs';
+import {itineraryUses,resumption} from './future-use.mjs';
 
 function fingerprint(m,t){
   const f=t.x.fragments.find(x=>x.tag===t.tag);
@@ -191,7 +192,9 @@ export class Companions extends MotionEvents{
     this.free.clear();this.vacant.clear();
     this.strikes=false;this.success=0;
   }
-  restore(exact){
+  restore(exact,question){
+    this.resumed=this.options.supportTests&&exact&&question?.witness&&
+      Array.isArray(question.objects)&&Array.isArray(question.aim)?question:undefined;
     this.back=this.suffix=this.junctions=undefined;
     if(this.recent)this.recent=[];
     if(!exact)this.reject();
@@ -208,7 +211,7 @@ export class Companions extends MotionEvents{
     }
   }
   after(s,n,c,ref,step,menu,left){
-    this.back=this.suffix=undefined;
+    this.back=this.suffix=this.resumed=undefined;
     if(!n){
       // Another projection may have earned the credit. Require independent
       // evidence in this representation before retaining any of its links.
@@ -290,8 +293,14 @@ export class Companions extends MotionEvents{
     const a=contextOf(this,s);
     if(!a)return;
     const done=!a.contract.entry&&sign(a.places)===sign(a.target);
+    const pending=this.resumed;
+    this.resumed=undefined;
+    const restored=pending&&!done&&!a.requirement&&!a.contract.entry&&
+      resumption(pending,prove(a,[]),left);
+    const resume=restored?.commands&&{commands:restored.commands,
+      proof:path=>restored.verify(prove(a,path).future)};
     const answer=done?access(a,menu,left,e.tried,this.junctions):
-      plan(a,menu,left,e.tried,{suffix:this.suffix,limit:a.requirement?24000:a.contract.entry?65000:30000,unassigned:this.options.relaxAssignment});
+      plan(a,menu,left,e.tried,{resume,suffix:this.suffix,limit:a.requirement?24000:a.contract.entry?65000:30000,unassigned:this.options.relaxAssignment});
     if(!answer?.path){
       if(a.contract.entry){
         this.back=this.suffix=undefined;
@@ -302,6 +311,10 @@ export class Companions extends MotionEvents{
       return;
     }
     const {path}=answer,proof=prove(a,path);
+    if(this.options.supportTests){
+      proof.uses=itineraryUses([proof.actor,proof.objects],proof.future);
+      if(restored)proof.reentry={...restored.review,used:!!answer.resumed};
+    }
     if(answer.effort!=null)proof.crossed=answer.effort;
     if(done)proof.extension=answer.extension;
     else Object.assign(proof,{bound:answer.lb,checked:answer.checked});

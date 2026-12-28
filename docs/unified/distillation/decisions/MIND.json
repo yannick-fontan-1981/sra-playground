@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "code": "MIND",
+  "path": "01c9b3d143ce89346de3794ac6906aeb482a29990340f08e527be1fdf377e8d6",
+  "instrument": "submissions",
+  "world": "Une palette, une expression en construction, un historique et un état inconnu ont des rôles distincts. Une valeur visible peut être momentanément indisponible, réaffectée à une autre adresse ou réutilisable. Les réponses concernent des occurrences dans une proposition complète.",
+  "principle": "Reconstituer le domaine avant la saisie, distinguer les commandes qui écrivent et celle qui soumet, puis contraindre positions et quantités en conservant toutes les lignes utiles. Mesurer la taille du plus grand groupe de réponses avant d’interpréter le succès d’un essai.",
+  "limits": "Une solution encore parmi plusieurs possibilités peut être donnée par chance. Une partition est calculée sous l’hypothèse de réponses par occurrence et de lecture fidèle. Les domaines de départ sont bornés et les historiques peuvent disparaître de l’écran.",
+  "next": "Réordonner les commandes après une consommation, différencier répétition de type et nombre fini d’exemplaires, comparer plusieurs codes de retour et une confirmation indépendante de la dernière découverte.",
+  "levels": [
+    {
+      "goal": "Distinguer la frappe, la soumission et le retour exploitable.",
+      "program": "supply fill fill submit lock rebind finish prove"
+    },
+    {
+      "goal": "Séparer capacité de saisie, population disponible et attribution des places.",
+      "program": "overhang rebind finish full exchange rebind finish probe lock rebind finish prove"
+    },
+    {
+      "goal": "Étendre la longueur et conserver les exclusions de plusieurs lignes.",
+      "program": "length fill fill finish submit exchange rebind rebind finish probe lock rebind rebind finish prove"
+    },
+    {
+      "goal": "Réviser la consommation et autoriser une valeur répétée.",
+      "program": "mode persist fill finish submit lock exchange rebind finish probe lock lock repeat finish chance"
+    },
+    {
+      "goal": "Décider quand une répétition reste possible sans devenir nécessaire.",
+      "program": "length persist fill fill finish submit exchange rebind lock rebind finish probe lock rebind lock rebind finish prove"
+    },
+    {
+      "goal": "Mesurer l’incertitude du dernier choix au moment où on l’engage.",
+      "program": "overhang persist fill fill finish submit lock lock repeat lock finish chance"
+    }
+  ],
+  "rules": {
+    "supply": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        61,
+        76
+      ],
+      "signal": "Une rangée de valeurs distinctes jouxte des emplacements répétés.",
+      "model": "L’une des bandes fournit les arguments de l’autre.",
+      "aim": "Vérifier la copie et son sens de remplissage.",
+      "rival": "Le clic applique un effet global sans construire d’expression.",
+      "test": "Projeter la valeur au premier emplacement et comparer le clic voisin et l’autre commande.",
+      "principle": "Attribuer un rôle de source par transfert mesuré.",
+      "transfer": "Palette de symboles ou magasin de pièces.",
+      "exception": "La ressemblance ne suffit pas à déterminer le sens du transfert.",
+      "reading": "Le texte identifie les bandes par leurs effets et leurs rôles candidats.",
+      "focus": [
+        "rewrite/effect"
+      ]
+    },
+    "fill": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        91,
+        96
+      ],
+      "signal": "Plusieurs emplacements restent incomplets.",
+      "model": "Le clic ajoute une valeur et peut changer l’agencement de la réserve.",
+      "aim": "Composer le préfixe attendu.",
+      "rival": "Le même emplacement physique contient toujours le même argument.",
+      "test": "Comparer le préfixe, la valeur sous le clic et la disponibilité de cette valeur après l’ajout.",
+      "principle": "Réidentifier le contenu après chaque consommation.",
+      "transfer": "Sélection compacte d’objets disponibles.",
+      "exception": "Un contrôle inactif peut encore porter une couleur.",
+      "reading": "La palette peut se réorganiser à partir du préfixe courant.",
+      "focus": [
+        "argumentAccepted"
+      ]
+    },
+    "submit": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        116,
+        129
+      ],
+      "signal": "La proposition est complète et son retour est encore inconnu.",
+      "model": "Une autre commande soumet les arguments ensemble.",
+      "aim": "Obtenir une contrainte sur l’état inconnu.",
+      "rival": "Chaque valeur est corrigée immédiatement ou la dernière saisie suffit.",
+      "test": "Dénombrer les réponses possibles, soumettre et contrôler le domaine restant.",
+      "principle": "Distinguer l’expérience informative du remplissage préparatoire.",
+      "transfer": "Transaction à validation différée.",
+      "exception": "La commande de soumission peut être inaccessible avant satisfaction du format.",
+      "reading": "La procédure forme une proposition compatible puis examine ses retours.",
+      "focus": [
+        "argumentAccepted"
+      ]
+    },
+    "lock": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        140,
+        152
+      ],
+      "signal": "Un retour attribue une valeur exacte à un rang.",
+      "model": "L’occurrence réservée ne peut plus expliquer un autre témoin.",
+      "aim": "Conserver la place confirmée dans une nouvelle proposition.",
+      "rival": "La présence globale autorise toutes les positions.",
+      "test": "Vérifier le rang, l’identité reçue et l’effet sur les disponibilités restantes.",
+      "principle": "Allouer les correspondances exactes avant les correspondances libres.",
+      "transfer": "Affectation de ressources avec réservations prioritaires.",
+      "exception": "L’ordre des réponses pourrait être agrégé dans un autre dispositif.",
+      "reading": "La lecture distingue l’exact du présent déplacé et de l’excédent.",
+      "focus": [
+        "argumentAccepted"
+      ]
+    },
+    "rebind": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        91,
+        96
+      ],
+      "signal": "La valeur à produire doit être retrouvée dans la bande courante.",
+      "model": "Le même endroit peut désormais représenter un autre argument.",
+      "aim": "Atteindre la valeur désirée malgré les changements d’adresse.",
+      "rival": "Toute ancienne adresse d’une valeur utilisée est vide.",
+      "test": "Comparer la nouvelle lecture, la prédiction de vacance et le résultat des clics alternatifs.",
+      "principle": "Séparer l’identité, la place et l’accessibilité après mise à jour.",
+      "transfer": "Boutons redistribués, inventaire compacté.",
+      "exception": "Une position vidée doit parfois être ignorée.",
+      "reading": "Le compactage conserve l’ordre relatif des valeurs encore utilisables.",
+      "focus": [
+        "argumentAccepted"
+      ]
+    },
+    "finish": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        91,
+        96
+      ],
+      "signal": "Une place reste à remplir.",
+      "model": "Le produit est prêt quand tous ses rangs sont occupés.",
+      "aim": "Compléter la saisie sans confondre ce geste avec la validation.",
+      "rival": "Il faut d’abord vider la palette.",
+      "test": "Vérifier le préfixe intégral et l’absence de crédit avant la soumission.",
+      "principle": "Distinguer quantité des arguments et taille du réservoir.",
+      "transfer": "Formulaire à taille fixe avec choix plus nombreux.",
+      "exception": "Une validation automatique modifierait ce découpage.",
+      "reading": "La largeur de la proposition détermine sa complétude.",
+      "focus": [
+        "argumentAccepted"
+      ]
+    },
+    "prove": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        116,
+        126
+      ],
+      "signal": "Une seule proposition subsiste dans le domaine courant.",
+      "model": "Toutes les hypothèses compatibles avec les réponses mesurées convergent.",
+      "aim": "Annoncer le crédit puis le contrôler.",
+      "rival": "Une ligne ancienne aurait été oubliée ou un signal mal attribué.",
+      "test": "Vérifier la taille unitaire du domaine, l’identité saisie et le passage après soumission.",
+      "principle": "Séparer conclusion forcée dans le modèle et confirmation par l’environnement.",
+      "transfer": "Résolution d’une attribution unique.",
+      "exception": "Une contrainte mal lue peut produire une fausse unicité.",
+      "reading": "La prescription traite explicitement le cas d’un candidat unique.",
+      "focus": [
+        "allObligations",
+        "argumentAccepted"
+      ]
+    },
+    "overhang": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        206,
+        213
+      ],
+      "signal": "La palette comporte plus de valeurs que de places disponibles.",
+      "model": "Le domaine des arguments excède l’arité demandée.",
+      "aim": "Éprouver une valeur située au-delà de la largeur alignée.",
+      "rival": "Les boutons hors de la bande de réception sont décoratifs.",
+      "test": "Projeter sa copie et le comportement de la palette puis mesurer le préfixe réel.",
+      "principle": "Déduire séparément domaine et arité.",
+      "transfer": "Choix dans un catalogue plus grand que la commande.",
+      "exception": "Un bouton marginal peut aussi être une commande fonctionnelle.",
+      "reading": "La deuxième disposition révèle que la réserve n’a pas à être épuisée.",
+      "focus": [
+        "argumentAccepted",
+        "rewrite/effect"
+      ]
+    },
+    "full": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        206,
+        213
+      ],
+      "signal": "Le produit est complet alors qu’un autre bouton reste disponible.",
+      "model": "La clôture dépend du nombre de places remplies.",
+      "aim": "Éprouver la soumission malgré la réserve restante.",
+      "rival": "La présence d’un bouton disponible interdit le retour.",
+      "test": "Comparer le nombre de réponses possibles au nouveau domaine après validation.",
+      "principle": "Mesurer l’achèvement par les obligations du produit.",
+      "transfer": "Panier avec limite de taille.",
+      "exception": "Une commande pourrait demander une quantité minimale plutôt qu’un format exact.",
+      "reading": "Une valeur non utilisée subsiste lors d’une proposition complète.",
+      "focus": [
+        "argumentAccepted"
+      ]
+    },
+    "exchange": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        140,
+        154
+      ],
+      "signal": "Les réponses indiquent une présence utile sans accord de position.",
+      "model": "Les exclusions de place sont couplées par la quantité disponible.",
+      "aim": "Choisir une redistribution cohérente et discriminante.",
+      "rival": "Déplacer indépendamment chaque valeur mal placée.",
+      "test": "Vérifier le préfixe choisi puis la partition des réponses à la future soumission.",
+      "principle": "Propager simultanément domaines de places et réservations par type.",
+      "transfer": "Attribution de travailleurs à des postes incompatibles.",
+      "exception": "Un retour non positionnel impose des contraintes plus faibles.",
+      "reading": "Les occurrences doivent être attribuées une à une.",
+      "focus": [
+        "argumentAccepted"
+      ]
+    },
+    "probe": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        177,
+        184
+      ],
+      "signal": "Plusieurs propositions subsistent avec des réponses possibles différentes.",
+      "model": "Un candidat peut diviser l’ensemble sans garantir son propre succès.",
+      "aim": "Minimiser l’incertitude restante sous les retours envisagés.",
+      "rival": "Un essai compatible serait déjà une déduction.",
+      "test": "Calculer les groupes avant envoi et contrôler la borne sur le groupe conservé.",
+      "principle": "Évaluer un test par ses issues concurrentes.",
+      "transfer": "Diagnostic parmi plusieurs configurations possibles.",
+      "exception": "Le coût des essais et la qualité du décodage peuvent modifier l’arbitrage.",
+      "reading": "La stratégie de choix est proposée comme expérience à évaluer.",
+      "focus": [
+        "argumentAccepted"
+      ]
+    },
+    "length": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        225,
+        232
+      ],
+      "signal": "Le format de réception a changé.",
+      "model": "La longueur doit être remesurée avant exploration du domaine.",
+      "aim": "Écrire une première valeur et vérifier l’ensemble des nouveaux rangs.",
+      "rival": "La longueur précédente reste la norme.",
+      "test": "Comparer la taille de la rangée, l’arrivée du premier élément et la disponibilité de la source.",
+      "principle": "Réapprendre les paramètres en conservant les relations d’interface.",
+      "transfer": "Nouvelle taille de lot.",
+      "exception": "Des emplacements facultatifs peuvent être confondus avec la capacité.",
+      "reading": "La troisième disposition change le nombre de valeurs à engager.",
+      "focus": [
+        "argumentAccepted",
+        "rewrite/effect"
+      ]
+    },
+    "mode": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        244,
+        251
+      ],
+      "signal": "La largeur de réception persiste alors que le nombre d’arguments possibles augmente.",
+      "model": "Le droit de répétition peut avoir changé indépendamment du format.",
+      "aim": "Tester la première valeur puis relire sa présence dans la réserve.",
+      "rival": "Le prélèvement est toujours exclusif.",
+      "test": "Comparer l’état de la source après ajout et reconstruire le domaine des essais.",
+      "principle": "Réviser une convention locale sans abandonner le rôle du dispositif.",
+      "transfer": "Pièces consommables et outils réutilisables.",
+      "exception": "La première valeur peut être dupliquée en stock fini.",
+      "reading": "La quatrième disposition autorise un motif avec répétition.",
+      "focus": [
+        "argumentAccepted",
+        "rewrite/effect"
+      ]
+    },
+    "persist": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        173,
+        176
+      ],
+      "signal": "La première valeur reste accessible après le clic.",
+      "model": "Le mode de saisie permet potentiellement une réutilisation.",
+      "aim": "Contrôler la stabilité de la réserve et poursuivre le mot.",
+      "rival": "Tout maintien visuel signifie stock illimité.",
+      "test": "Après une nouvelle saisie, comparer la permanence des sources et le comportement des gestes alternatifs.",
+      "principle": "Séparer autorisation apparente, réemploi effectif et obligation de répéter.",
+      "transfer": "Un catalogue de types à quantité variable.",
+      "exception": "Une limite de deux exemplaires reste possible.",
+      "reading": "La répétition peut être autorisée sans être imposée par la solution.",
+      "focus": [
+        "argumentAccepted"
+      ]
+    },
+    "repeat": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        169,
+        175
+      ],
+      "signal": "Un rang peut recevoir un type déjà écrit ailleurs dans la proposition.",
+      "model": "Deux occurrences d’une même valeur se jugent séparément.",
+      "aim": "Écrire l’exemplaire supplémentaire en conservant le premier.",
+      "rival": "Une première réservation interdit toute réutilisation.",
+      "test": "Vérifier la copie répétée et tenir compte de la multiplicité dans les réponses simulées.",
+      "principle": "Réserver les unités avec leur position avant d’éliminer une classe entière.",
+      "transfer": "Plusieurs usages d’une ressource interchangeable.",
+      "exception": "Un refus sur le deuxième exemplaire ne nie pas forcément la présence du premier.",
+      "reading": "L’exemple décrit un surplus après attribution d’un exact.",
+      "focus": [
+        "argumentAccepted"
+      ]
+    },
+    "chance": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        286,
+        300
+      ],
+      "signal": "Le mot complet est compatible mais son domaine contient encore plusieurs solutions.",
+      "model": "Une victoire éventuelle peut venir d’un bon choix parmi des concurrents réels.",
+      "aim": "Mesurer le doute avant de lire le retour.",
+      "rival": "Un succès prouverait que le raisonnement préalable était entièrement déterminant.",
+      "test": "Enregistrer le nombre de candidats, les groupes de réponses puis la taille effectivement obtenue après soumission.",
+      "principle": "Distinguer réussite contingente et nécessité démontrée.",
+      "transfer": "Diagnostic validé au premier essai parmi plusieurs hypothèses.",
+      "exception": "Une distribution a priori uniforme ne peut pas être présumée.",
+      "reading": "Le texte attire l’attention sur la chance du dernier essai. Son témoin suit une autre séquence, ses effectifs ne sont pas importés.",
+      "focus": [
+        "argumentAccepted",
+        "allObligations"
+      ]
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "code": "HDLE",
+  "path": "232502a5c951776cc46b87d5d58c3707f4ef41826f4872cf0ce0690a05b01579",
+  "world": "Un ensemble de porteurs et de charges présente des profils de liaison orientés. Une même couleur peut désigner une destination et suggérer un seuil de participants. Les stations modifient les prises locales et distantes. Certains emplacements restent cachés au départ.",
+  "principle": "Planifier conjointement le trajet, l’orientation, la force disponible et la libération des partenaires. Une commande d’orientation vaut une expérience causale si on suit les liaisons après transformation. Un réceptacle supposé doit prédire un détail de sa future apparition.",
+  "limits": "La couleur ne suffit pas à fournir le nombre requis. Une compatibilité constatée sur la trajectoire ne prouve pas l’unicité du plan. Au contact d’une autre silhouette, l’identification d’un profil complet peut échouer.",
+  "next": "Comparer le profil isolé après séparation au profil prédit, et distinguer une réorientation réelle du simple dévoilement d’une prise.",
+  "instrument": "formation",
+  "rules": {
+    ".": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le trajet individuel est possible sans transport prévu.",
+      "model": "La prise dépend du côté et de la forme active. Le voisinage ne détermine pas le déplacement.",
+      "aim": "Atteindre une approche disponible sans déplacer un élément déjà attribué.",
+      "rival": "Un individu adjacent reste solidaire de sa charge.",
+      "test": "Contrôler le départ du porteur, l’immobilité des charges et les alternatives qui entraîneraient le bloc.",
+      "principle": "Exploiter les degrés de liberté restants avant de défaire un dépôt.",
+      "transfer": "Retrait d’un outil après une opération collective.",
+      "exception": "Une seule direction de sortie peut rester interdite.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "."
+    },
+    "C": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le repère du pilote doit changer de porteur.",
+      "model": "La commande choisit une initiative locale parmi les partenaires qui restent physiquement en place.",
+      "aim": "Confier le prochain effort au voisin correctement orienté.",
+      "rival": "La nouvelle sélection entraîne le groupe ou efface le désengagement d’une autre paire.",
+      "test": "Observer le centre sélectionné et tester une déliaison suivie du changement de contrôle et d’une impulsion.",
+      "principle": "Séparer identité décisionnelle et état d’engagement de chaque relation.",
+      "transfer": "Télécommande d’un réseau d’unités motrices.",
+      "exception": "Deux commandes successives sans mouvement peuvent changer la prochaine transition.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "C"
+    },
+    "P": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le déplacement prévoit une seule personne et un élément associé.",
+      "model": "Un profil orienté suffit dans cette configuration pour transmettre l’effort.",
+      "aim": "Transporter un élément sans désorganiser les formations distantes.",
+      "rival": "Le bloc se déplace de lui-même ou résiste à la traction.",
+      "test": "Vérifier les positions d’origine et d’arrivée avec la prise puis après resélection du porteur.",
+      "principle": "Éprouver la nécessité de l’accouplement à commande constante.",
+      "transfer": "Traction oblique d’un objet à poignée.",
+      "exception": "Des cases inaccessibles peuvent rendre deux théories indiscernables.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "P"
+    },
+    "G": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le changement de position concerne une coalition.",
+      "model": "Le seuil varie selon la famille et la direction de l’effort. Ne compter que les prises capables de transmettre dans ce sens.",
+      "aim": "Maintenir les partenaires compatibles jusqu’au changement de support.",
+      "rival": "Une seule liaison suffirait pour toutes les familles ou toute la proximité compterait.",
+      "test": "Comparer le seuil estimé à un seuil unitaire pour chaque commande, puis supprimer la transmission de l’effort.",
+      "principle": "Tester la suffisance d’un sous-ensemble avant de rechercher une coalition plus coûteuse.",
+      "transfer": "Action coordonnée de plusieurs leviers.",
+      "exception": "Deux seuils sont indiscernables tant que la coalition est complète.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "G"
+    },
+    "S": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un corps sur une station peut changer de profil à centre fixe.",
+      "model": "Le caractère orienté du dispositif modifie la face accessible pour un prochain effort.",
+      "aim": "Rendre un geste ultérieur réalisable.",
+      "rival": "Un même bouton libère toujours le pilote courant.",
+      "test": "Mesurer la face effectivement modifiée et tester les commandes de déplacement aux positions identiques.",
+      "principle": "Inscrire la transformation du profil dans l’état transmis entre étapes.",
+      "transfer": "Rotation d’une pièce avant emboîtement.",
+      "exception": "Une couleur de contact peut masquer une partie du relief.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "S"
+    },
+    "O": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Plusieurs charges sont posées sur des dispositifs actifs.",
+      "model": "Une commande peut transformer toutes les prises sur des sites éligibles, indépendamment de la distance au pilote.",
+      "aim": "Préparer plusieurs transports en protégeant les orientations déjà utiles.",
+      "rival": "La station la plus proche est la seule active.",
+      "test": "Comparer séparément les signatures prévues de toutes les charges affectées puis les ordres qu’elles autorisent.",
+      "principle": "Déterminer la portée fonctionnelle d’une commande avant d’optimiser une succession de transformations.",
+      "transfer": "Circuit qui commute plusieurs éléments en parallèle.",
+      "exception": "Les signatures symétriques peuvent conserver la même apparence.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "O"
+    },
+    "D": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une nouvelle charge est alignée sur son réceptacle supposé.",
+      "model": "L’utilité cumulée dépend de l’affectation de famille et de la présence simultanée des autres charges.",
+      "aim": "Conserver le dépôt en préparant la libération d’un partenaire.",
+      "rival": "L’occupation d’un support suffit quelle que soit la famille.",
+      "test": "Vérifier l’origine, la présence réelle et les autres affectations, puis confronter le crédit à l’ensemble.",
+      "principle": "Évaluer l’état conjoint après chaque sous-but réalisé.",
+      "transfer": "Chargement ordonné de plusieurs compartiments.",
+      "exception": "Une occupation compatible peut devoir être interrompue pour dégager un autre trajet.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "D"
+    },
+    "E": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "La projection satisfait toutes les affectations.",
+      "model": "La simultanéité des dépôts compatibles suffit à la transition.",
+      "aim": "Achever le dernier effort tout en préservant les supports déjà servis.",
+      "rival": "La séparation de tous les opérateurs serait requise.",
+      "test": "Tester le crédit après l’impulsion finale et les commandes concurrentes au même point.",
+      "principle": "Distinguer l’état suffisant de l’état idéal imaginé.",
+      "transfer": "Sortie automatique après achèvement d’un ensemble de tâches.",
+      "exception": "Un succès terminal ne révèle pas tous les profils à cet instant.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "E"
+    },
+    "détacher": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le pilote quitte une prise occupée au voisinage d’un autre porteur.",
+      "model": "La sortie personnelle et le mouvement de la formation sont deux résultats possibles de la même commande.",
+      "aim": "Rendre l’acteur disponible sans déplacer une charge déjà en position.",
+      "rival": "Une translation refusée immobilise aussi le porteur.",
+      "test": "Vérifier la position du pilote et la stabilité des autres corps. Comparer avec le groupe rigide et le même ordre après séparation.",
+      "principle": "Tester la sortie d’un membre avant d’abandonner le placement.",
+      "transfer": "Relais de deux équipes sur un même outil.",
+      "exception": "Une liaison axiale peut empêcher la séparation latérale.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "."
+    },
+    "succession": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "La même commande peut être envoyée de nouveau sans translation.",
+      "model": "Le profil de la charge distante possède plusieurs orientations successives.",
+      "aim": "Déterminer si deux activations restaurent la signature initiale.",
+      "rival": "L’opération serait un interrupteur à deux états.",
+      "test": "Relever l’empreinte après chaque activation et la comparer à l’empreinte initiale.",
+      "principle": "Mesurer la période d’une transformation avant de l’utiliser comme inverse.",
+      "transfer": "Sélecteur à plusieurs positions.",
+      "exception": "Deux états visuellement identiques peuvent admettre des actions différentes.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "S"
+    },
+    "séquence": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Plusieurs stations peuvent agir en série et le pilote se trouve au contact.",
+      "model": "La réorientation peut retirer puis restituer la liaison alors que les centres restent fixes.",
+      "aim": "Trouver une configuration où l’effort sollicité sera transmis.",
+      "rival": "L’activation agit une fois puis devient sans effet.",
+      "test": "Comparer la signature successive des prises et la liaison du pilote. Prévoir les nouvelles translations concurrentes.",
+      "principle": "Simuler chaque état intermédiaire d’une commande répétée.",
+      "transfer": "Réglage commun de plusieurs engrenages.",
+      "exception": "Deux cycles de périodes différentes peuvent exiger plus d’opérations.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "O"
+    },
+    "portée": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Plusieurs supports sont occupés à grande distance les uns des autres.",
+      "model": "La transformation simultanée peut impliquer trois signatures sur les six.",
+      "aim": "Prévoir les préparatifs lointains qui survivront au prochain changement d’acteur.",
+      "rival": "La station du pilote est privilégiée.",
+      "test": "Mesurer chaque prise changée et vérifier que les positions des six charges ne varient pas.",
+      "principle": "Rechercher les causes communes d’effets distants simultanés.",
+      "transfer": "Transmission d’un signal sur un ensemble de ressources distribuées.",
+      "exception": "Une absence de changement observable ne prouve pas l’inactivité d’un site symétrique.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "O"
+    },
+    "découvrir": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un cadre manque au décompte visible et le bloc qui peut le cacher va se déplacer.",
+      "model": "La position proposée par l’affectation relâchée doit laisser apparaître un cadre de la famille manquante, même sous un porteur.",
+      "aim": "Chercher une preuve de la position et de la couleur avant de se servir de ce support.",
+      "rival": "Un cadre peut recevoir plusieurs charges ou une livraison est facultative.",
+      "test": "Lire les bords du support libéré et comparer sa couleur à la famille attendue indépendamment du futur crédit.",
+      "principle": "Exiger une prédiction perceptive locale pour une entité cachée inférée par conservation.",
+      "transfer": "Place de stockage dissimulée par une marchandise étrangère.",
+      "exception": "Le nouvel occupant peut couvrir entièrement l’indice.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "P"
+    },
+    "affecter": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le cadre sous-jacent a pu être découvert.",
+      "model": "La charge entrante appartient à la famille du cadre précédemment occulté.",
+      "aim": "Assurer le dépôt compatible sur l’emplacement prédit.",
+      "rival": "Le cadre serait un simple motif de sol interchangeable.",
+      "test": "Comparer la famille du nouvel occupant à celle annoncée, vérifier le gain d’affectation puis le maintien jusqu’au crédit.",
+      "principle": "Suivre une hypothèse de position à travers sa révélation et sa mise en usage.",
+      "transfer": "Retour d’une pièce sur un socle découvert après déplacement.",
+      "exception": "Une autre pièce peut masquer de nouveau le support sans satisfaire la condition.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "D"
+    },
+    "lecture": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "La charge réorientée est bordée par un acteur dont la silhouette rejoint la prise.",
+      "model": "Le profil attendu dépend de l’orientation de la prise avant contact.",
+      "aim": "Déterminer si le détail observable permet de lire la nouvelle orientation.",
+      "rival": "La silhouette du voisin complète ou cache une branche du relief.",
+      "test": "Comparer la lecture indépendante des motifs au profil prédit et conserver les désaccords même si le centre est exact.",
+      "principle": "Séparer preuve géométrique, preuve de forme et preuve par l’action.",
+      "transfer": "Lecture d’un signe superposé à une autre forme.",
+      "exception": "Une discordance locale n’invalide pas à elle seule le modèle de déplacement.",
+      "reading": "Aucune fiche de raisonnement disponible dans le fonds vérifié. Comparaison avec les embranchements rejoués depuis le même écran.",
+      "kind": "S"
+    }
+  },
+  "levels": [
+    {
+      "goal": "Distinguer les quatre affectations des deux classes d’effort. Tester une sortie individuelle à partir d’une formation contrainte.",
+      "program": ". . . P P P . . . . . . G D . . . . . . . . . . C . . . . . . . . . . G détacher C . . C . G G G G . C . . C . G D . . . . . . . . . . . . . P P D C . . . . . . . . P P P E"
+    },
+    {
+      "goal": "Préparer une prise sur une station, la transporter hors de la station puis contrôler si sa nouvelle orientation persiste.",
+      "program": "C P P P S . . D C P . . . . . . . . . P P S . . P P P P S . . P D . . . . . . . . . P P S . . P P P P S . . . . . . P P P E"
+    },
+    {
+      "goal": "Réorienter avant de solliciter les trois participants. Éprouver si la présence voisine suffit à constituer une équipe.",
+      "program": "S G C . . . . . . P P D . . . C . . . . G G G D . . . . . . . . C . . . . . . . . . . G G G G S C . . G G G G G S C . . G G G G E"
+    },
+    {
+      "goal": "Réutiliser un membre sans retirer la charge du cadre. Séparer les observations de position et celles du relief.",
+      "program": ". P O . . . . C . . D détacher . . . . . . . C S . G G D . . . . . . . . lecture P P D S . . . . . C . . S . . . C . . . . . . . . G G G G S . . G E"
+    },
+    {
+      "goal": "Faire varier plusieurs fois une prise distante. Recomposer les équipes pour des efforts hétérogènes.",
+      "program": "G G G G O G G G G G O . . . . G D succession succession C P P D . . . . C . . . . . . . . . C . . . . . G G G lecture C . . G S C . . G G G D . . . . . . . . . . P D . . . . . . C . . . . . . G S G G G G G G S . . . . G E"
+    },
+    {
+      "goal": "Anticiper les changements conjoints de plusieurs prises et distribuer trois opérateurs entre six charges.",
+      "program": "C . . . . . . . P P D C . P portée . . P P P P . . . . . C . . . G G G D C . . . . . C . . . . . . . . . . G G D . . . . . . . . C . . . . . C . . . . . . . . . . . . . C . . . G G G G O C . . G G G G G C . . . . . P P P P D C . P O . . D . . . C . . . . . C . . C . G G G E"
+    },
+    {
+      "goal": "Expliquer six charges et cinq cadres explicites par un support masqué. Vérifier le premier dévoilement puis l’occupation compatible.",
+      "program": ". . . . . . . . . . C . . . . . . C . . . . . . . . C . . G G G S C . . D . . . . . . découvrir P P D . . . . . C . . . C . . C . . G S G G G S . . C . . affecter . . . . . . P P . . . . C . . . . G G O . . C . . G G G D . . . . . . . . . . C . . . . . . . . C . . . . . . . . . . C . . G G G S . . G G G G D . . . . . . P P E"
+    },
+    {
+      "goal": "Départager destination provisoire et dépôt compatible sur le cadre caché. Prévoir la suite des changements de liaison à centres fixes.",
+      "program": "P O . . . . G G G . . . . . G G G O G G G G G G G G D C . . . . . . . . . C . . . . . . . . G G . . . . . . . C . . . C . . . . . . . . . . G O O . . C . . G G C . . . . C . . . . . . C . . G G G G G G G G O C découvrir . . . . . C . C G C . . . . P O P P C G G D . . . . . . C . . . . G G O O O C . . G G G G séquence O O C . . G D C . . . . . . découvrir P O . . P P P S P D . . . C . . . . . . . . . . . . G G G G G G G affecter S S C . . . . . . . . . P S . . P P E"
+    }
+  ]
+}

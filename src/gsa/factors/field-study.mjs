@@ -4,7 +4,8 @@
 import {digitize} from './cell-field.mjs';
 import {interpret} from './field-roles.mjs';
 import {placed,complete,keyOf,projectMotion} from './motion-field.mjs';
-import {alternatives} from './search.mjs';
+import {costGoal,alternatives} from './search.mjs';
+import {shortestInterruption,interruption} from './interruption.mjs';
 
 const keys=['settle','retain','wrap','autonomous','transmit','release'];
 const axes=[1,2,3,4];
@@ -84,11 +85,40 @@ function operators(g,law,menu){
   }));
 }
 export function fieldRoute(g,program,menu,left,limit=25000){
-  const goal={holds:t=>complete(g,t),worth:()=>1,charge:n=>n};
+  const goal=costGoal(t=>complete(g,t),{worth:1});
   const {paths,expanded,cut}=alternatives(program.state,operators(g,program.law,menu),[goal],{
     identify:keyOf,remaining:left,limit,complete:goal.holds
   });
   return {path:paths[0]?.path,expanded,cut};
+}
+
+// Test a release immediately before committing to it. A command may
+// suspend adhesion without a displacement, or displace a supported body
+// while the mode is unchanged. The two interruptions have different ends.
+export function guardField(g,p,menu,limit=16000){
+  const path=p.path,next=path[0].edge.state;
+  const protectedRoles=p.state.objects.flatMap((o,j)=>placed(g,o)?[j]:[]);
+  const aims=[
+    {kind:'enabled',holds:s=>s.held},
+    {kind:'placements',roles:protectedRoles,holds:s=>protectedRoles.every(j=>placed(g,s.objects[j]))}
+  ];
+  const questions=aims.filter(a=>a.holds(p.state)&&!a.holds(next));
+  if(!questions.length)return;
+  const goal=t=>complete(g,t),actions=operators(g,p.law,menu);
+  const tests=questions.map(({holds,...a})=>{
+    const r=shortestInterruption(p.state,path,{goal,holds,identify:keyOf,operators:()=>actions,
+      limit:Math.floor(limit/questions.length)});
+    return {...a,...r,commands:r.path.map(t=>t.command)};
+  });
+  const maxima=seq=>aims.map(a=>interruption(seq,a.holds).peak);
+  const limits=maxima(path);
+  const alternatives=tests.filter(t=>{
+    const peaks=maxima(t.path);
+    return peaks.every((v,i)=>v<=limits[i])&&peaks.some((v,i)=>v<limits[i]);
+  });
+  const chosen=alternatives.sort((a,b)=>a.path.length-b.path.length)[0];
+  return {path:chosen?.path??path,proof:{tested:tests.map(({path,...rest})=>rest),
+    original:path.map(t=>t.command),replaced:!!chosen}};
 }
 
 export class FieldStudy{
@@ -121,12 +151,14 @@ export class FieldStudy{
         p.path=result.path;
         if(!p.path?.length){p.exhausted=true;continue}
       }
+      const protection=this.options.intervals&&guardField(g,p,menu);
+      if(protection)p.path=protection.path;
       const {command:d,edge:{state:future}}=p.path[0];
       this.focus=p;
       const reached=future.objects.filter(o=>placed(g,o)).length;
       const proof={law:'field',phase:'projection',shape:[g.w,g.h],scale:g.scale,
         conditions:g.goals.filter(t=>t.length).length,sites:g.pockets.length,
-        tests:dispute(g,this.programs,p,d,future),
+        tests:dispute(g,this.programs,p,d,future),...protection&&{protection:protection.proof},
         hypothesis:p.law,hypotheses:this.programs.length,learned:{...this.learned},
         observed:p.state.objects.map(identity),projection:future.objects.map(identity),
         clocks:future.hazards.map(location),attached:future.held,forcing:future.force,

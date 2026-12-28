@@ -1,0 +1,934 @@
+{
+  "version": 1,
+  "code": "LP85",
+  "path": "e569919cef6df8c9814e1815fea9522969c035c91f37325a239910534cd4a93d",
+  "instrument": "collections",
+  "world": "Les places ont une géométrie fixe et des occupants mobiles. Les petits repères indiquent des destinations qui restent valables quand le contenu change. Une commande peut agir sur plusieurs régions éloignées.",
+  "principle": "Mesurer la permutation, tenir compte de la modification causée par la sonde, puis remonter toutes les obligations depuis leur fermeture commune. Chercher une sortie temporaire si un invariant empêche un déplacement conjoint.",
+  "limits": "Des répétitions de couleur masquent les mouvements individuels. Une symétrie du bouton ne prouve pas son effet inverse. Un renoncement local à une cible est acceptable seulement si le retour est possible dans le budget.",
+  "next": "Varier les périodes, les éléments échangeables et les couplages. Retirer les deux extrémités d’une mise en réserve, permuter les préparations voisines et comparer le prix des suites après sonde, compensation ou restauration.",
+  "levels": [
+    {
+      "goal": "Mesurer la rotation puis fermer l’unique décalage depuis l’état réellement atteint.",
+      "program": "sonde reste reste reste terme"
+    },
+    {
+      "goal": "Préparer deux placements compatibles en gardant l’un des objets hors du support actif.",
+      "program": "couplage transfert transfert ranger ranger garder garder garder terme"
+    },
+    {
+      "goal": "Échanger les prises en charge aux intersections sans perdre la première destination.",
+      "program": "liaison liaison miroir miroir miroir liaison liaison jonction jonction jonction jonction passage jonction proteger proteger proteger proteger terme"
+    },
+    {
+      "goal": "Suivre le transport entre régions éloignées et la conjonction dans la région finale.",
+      "program": "distant distant corridor corridor corridor corridor corridor corridor retour retour retour retour retour terme"
+    },
+    {
+      "goal": "Rompre l’écart conservé par le circuit collectif avant le dernier mouvement simultané.",
+      "program": "invariant invariant invariant verifier verifier verifier decalage decalage decalage decoupler fermeture"
+    },
+    {
+      "goal": "Préparer trois pointes par transport radial et angulaire avant la commande commune.",
+      "program": "axes axes axes axes axes axes axes rayon secteur secteur secteur secteur secteur rayon secteur secteur secteur rayon rayon ensemble"
+    },
+    {
+      "goal": "Libérer temporairement une place correcte, préparer la seconde boucle puis revenir.",
+      "program": "ecart ecart ecart ecart ecart sortir maintenir maintenir phase restituer fermeture"
+    },
+    {
+      "goal": "Préparer séparément les entrées de trois trajets coudés puis fermer leur conjonction.",
+      "program": "multiples multiples multiples multiples multiples amont amont amont independance independance ensemble"
+    }
+  ],
+  "rules": {
+    "sonde": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        142,
+        155
+      ],
+      "signal": "De petits repères entourent une place vide de la valeur recherchée. Deux commandes ont des profils opposés.",
+      "model": "La commande déplace collectivement les contenus, le repère reste fixe.",
+      "aim": "Mesurer le changement de phase en comptant la sonde dans le trajet.",
+      "rival": "Chaque clic déplace le repère ou recolore un seul carré.",
+      "test": "Comparer le stock, les positions et les clics voisins avant de choisir une compensation.",
+      "principle": "Évaluer le coût restant depuis le résultat réel d’une expérience.",
+      "transfer": "Étalonnage d’un sélecteur rotatif chargé.",
+      "exception": "Une transformation visuellement inverse peut affecter une autre région.",
+      "reading": "Après une sonde opposée, la suite d’origine demande une compensation ou une restitution.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "reste": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        142,
+        155
+      ],
+      "signal": "La commande a modifié les contenus sans les consommer.",
+      "model": "Un décalage prévisible réutilise une permutation vérifiée.",
+      "aim": "Réduire la distance à la place requise depuis la nouvelle phase.",
+      "rival": "La sonde était gratuite et le décalage initial reste à faire.",
+      "test": "Vérifier le prochain emplacement et le solde de commandes.",
+      "principle": "Inclure l’effet physique de la mesure dans le plan.",
+      "transfer": "Indexation d’un plateau tournant.",
+      "exception": "Le pas peut changer selon la phase.",
+      "reading": "Le premier décalage utile fait partie du chemin.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "terme": {
+      "unit": [
+        1,
+        4
+      ],
+      "lines": [
+        87,
+        94
+      ],
+      "signal": "Toutes les obligations attendues sont à un pas de leur destination.",
+      "model": "La même opération doit satisfaire chaque place simultanément.",
+      "aim": "Tester le crédit sur la configuration résultante.",
+      "rival": "Une seule valeur correcte ou le simple transport suffit.",
+      "test": "Comparer le contenu aux emplacements requis et au crédit observé.",
+      "principle": "Séparer prévision d’état et reconnaissance du résultat.",
+      "transfer": "Livraison de plusieurs quantités interchangeables.",
+      "exception": "Un autre critère peut rester invisible.",
+      "reading": "La correspondance porte sur des occupants aux places demandées.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "couplage": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        161,
+        170
+      ],
+      "signal": "Deux contenus compatibles et deux emplacements encadrés.",
+      "model": "Les obligations restent distinctes malgré l’interchangeabilité des objets.",
+      "aim": "Mesurer la portée collective sans attribuer une identité fictive aux carrés.",
+      "rival": "Les deux repères demandent le même occupant à des moments successifs.",
+      "test": "Comparer l’ensemble des places occupées et les régions touchées.",
+      "principle": "Conserver la multiplicité des exigences.",
+      "transfer": "Affectation de ressources équivalentes.",
+      "exception": "Une étape de collecte modifierait le stock.",
+      "reading": "Les deux placements ont une préparation distincte.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "transfert": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        161,
+        170
+      ],
+      "signal": "Les régions d’action présentent des intersections.",
+      "model": "Le passage d’un occupant sur une jonction permet une reprise par une autre commande.",
+      "aim": "Déterminer les prises en charge possibles.",
+      "rival": "La commande agit seulement à proximité de son dessin.",
+      "test": "Relever tous les indices modifiés à chaque nouvelle commande.",
+      "principle": "Déduire le domaine fonctionnel par variation conjointe.",
+      "transfer": "Transbordement entre deux circuits.",
+      "exception": "La superposition apparente peut masquer deux couches indépendantes.",
+      "reading": "Une ligne et une boucle partagent une place utile.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "ranger": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        163,
+        170
+      ],
+      "signal": "Un occupant doit attendre pendant le transport du second.",
+      "model": "Le choix de l’appui temporaire préserve le prochain transfert.",
+      "aim": "Préparer la place qui restera protégée.",
+      "rival": "Il faut amener directement chaque objet sur sa cible.",
+      "test": "Contrôler les antécédents du prochain geste et le lieu de réserve.",
+      "principle": "Choisir le stockage en fonction de l’opération à venir.",
+      "transfer": "Une charge attend en marge d’une zone active.",
+      "exception": "La zone de réserve peut être touchée par la prochaine opération.",
+      "reading": "Le dernier décalage est préparé avant la rotation de l’autre groupe.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "garder": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        161,
+        170
+      ],
+      "signal": "Un membre doit traverser la boucle pendant que l’autre attend.",
+      "model": "La place réservée est fixe sous cette commande précise.",
+      "aim": "Transporter le premier sans perdre le second.",
+      "rival": "Tout occupant de même couleur est déplacé.",
+      "test": "Vérifier le point stationnaire et les autres changements.",
+      "principle": "Rattacher la protection à une opération plutôt qu’à un lieu absolu.",
+      "transfer": "Stock protégé contre une seule machine.",
+      "exception": "Une autre opération peut emporter le stock.",
+      "reading": "La rangée d’attente conserve le prochain rappel.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "liaison": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        178,
+        187
+      ],
+      "signal": "Deux circuits se croisent en deux endroits.",
+      "model": "Chaque commande change une partie mesurable du stock.",
+      "aim": "Repérer l’accès à chaque boucle et les prises communes.",
+      "rival": "Les circuits fonctionnent sans transfert possible.",
+      "test": "Observer les occupants et les intersections avant et après chaque essai.",
+      "principle": "Repérer les points de relais par les domaines qui se recoupent.",
+      "transfer": "Réseau d’acheminement à doubles accès.",
+      "exception": "Les couleurs répétées peuvent masquer un déplacement.",
+      "reading": "Les intersections permettent des transports croisés.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "miroir": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        38,
+        46
+      ],
+      "signal": "Deux commandes ont des silhouettes réfléchies.",
+      "model": "La symétrie peut inverser la permutation d’une portée commune.",
+      "aim": "Lever l’incertitude sur l’opérateur utilisable.",
+      "rival": "Le second bouton agit ailleurs ou commute une autre propriété.",
+      "test": "Comparer les déplacements complets à la permutation présumée.",
+      "principle": "Transformer une symétrie en hypothèse réfutable.",
+      "transfer": "Touches opposées d’un variateur.",
+      "exception": "L’aspect seul ne garantit aucun inverse.",
+      "reading": "Les formes latérales sont des candidats à éprouver.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "jonction": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        178,
+        187
+      ],
+      "signal": "Un ou plusieurs contenus approchent d’un point partagé.",
+      "model": "Une opération peut céder un occupant à la suivante.",
+      "aim": "Préparer la reprise sans compromettre la position de l’autre contenu.",
+      "rival": "La cible la plus proche doit être fixée immédiatement.",
+      "test": "Vérifier l’ensemble des emplacements nécessaires au changement de circuit.",
+      "principle": "Anticiper une composition par son interface intermédiaire.",
+      "transfer": "Relais entre chaînes de transformation.",
+      "exception": "Un point partagé peut ne jamais être accessible au bon instant.",
+      "reading": "Un circuit reprend l’occupant préparé dans l’autre.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "passage": {
+      "unit": [
+        2,
+        4
+      ],
+      "lines": [
+        178,
+        187
+      ],
+      "signal": "Le plan change de commande à l’intersection.",
+      "model": "Le lieu courant fixe quelle opération pourra poursuivre.",
+      "aim": "Vérifier l’entrée dans le nouveau domaine.",
+      "rival": "Le changement de commande annule l’avancement acquis.",
+      "test": "Comparer les deux places requises et le nouveau support actif.",
+      "principle": "Composer deux opérateurs par leurs états de raccordement.",
+      "transfer": "Aiguillage entre plusieurs voies.",
+      "exception": "Un lien à sens unique interdit le retour.",
+      "reading": "Chaque circuit a une prise spécifique.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "proteger": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        178,
+        187
+      ],
+      "signal": "Une position utile est sortie de la boucle encore à déplacer.",
+      "model": "Le dernier trajet peut avancer sans la défaire.",
+      "aim": "Fermer l’obligation restante en contrôlant la première.",
+      "rival": "Le dernier mouvement détruit la préparation précédente.",
+      "test": "Comparer les préimages et les positions stationnaires.",
+      "principle": "Tester la non-interférence sur le suffixe entier.",
+      "transfer": "Maintien d’un réglage pendant la finition.",
+      "exception": "Une opération finale commune peut réactiver l’ancienne place.",
+      "reading": "La seconde fermeture conserve la première sous condition de portée.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "distant": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        195,
+        201
+      ],
+      "signal": "Des croix éloignées semblent séparées.",
+      "model": "Une même commande peut agir à distance.",
+      "aim": "Rechercher les portées invisibles à partir du clic.",
+      "rival": "Seule la croix la plus proche réagit.",
+      "test": "Comparer le stock et toutes les places modifiées.",
+      "principle": "Découvrir une liaison par ses effets éloignés.",
+      "transfer": "Transmission mécanique distante.",
+      "exception": "Un changement spontané peut coïncider avec le geste.",
+      "reading": "Les extrémités peuvent rejoindre une autre région.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "corridor": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        195,
+        201
+      ],
+      "signal": "Un contenu change de région pendant que l’autre attend.",
+      "model": "Les extrémités d’un axe servent de passage entre supports.",
+      "aim": "Régler les positions aux frontières du transfert.",
+      "rival": "Une extrémité bloque toujours le mouvement.",
+      "test": "Suivre les décalages et le contenu conservé.",
+      "principle": "Déduire la topologie des successions observées.",
+      "transfer": "Un renvoi transporte une pièce à distance.",
+      "exception": "Une étape invisible peut masquer un délai.",
+      "reading": "Les liaisons dépassent la portée apparente.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "retour": {
+      "unit": [
+        2,
+        4
+      ],
+      "lines": [
+        195,
+        201
+      ],
+      "signal": "Les deux besoins sont dans une même région.",
+      "model": "Une suite de permutations rapproche les contenus de deux places différentes.",
+      "aim": "Préparer les antécédents conjoints.",
+      "rival": "Une seule arrivée suffit.",
+      "test": "Vérifier les deux emplacements à chaque pas.",
+      "principle": "Conserver la conjonction dans les calculs inverses.",
+      "transfer": "Approvisionner une station par deux entrées.",
+      "exception": "Un verrou de phase peut conditionner la fin.",
+      "reading": "Les deux destinations imposent une préparation commune.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "invariant": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        215,
+        219
+      ],
+      "signal": "Deux membres avancent sous une transformation commune.",
+      "model": "Leur écart peut rester constant.",
+      "aim": "Identifier une action asymétrique.",
+      "rival": "Répéter la commande principale peut créer tout écart voulu.",
+      "test": "Comparer les domaines qui agissent sur les deux objets ou sur un seul.",
+      "principle": "Chercher un invariant avant de prolonger une répétition.",
+      "transfer": "Engrenages temporairement découplables.",
+      "exception": "Deux périodes différentes peuvent suffire à rompre la phase.",
+      "reading": "Le mouvement collectif seul préserve un écart inadapté.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "verifier": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        215,
+        227
+      ],
+      "signal": "Des commandes complémentaires apparaissent près du grand circuit.",
+      "model": "Elles peuvent changer l’écart relatif.",
+      "aim": "Éprouver leur sens et leur portée.",
+      "rival": "Elles font seulement tourner le même ensemble.",
+      "test": "Tester les prédictions de permutation et les changements hors de la zone.",
+      "principle": "Rechercher l’opération qui brise une contrainte.",
+      "transfer": "Changer de rapport de transmission.",
+      "exception": "Les symétries peuvent être trompeuses.",
+      "reading": "Un auxiliaire permet la préparation qui manque.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "decalage": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        215,
+        227
+      ],
+      "signal": "Le dernier geste a deux exigences d’entrée.",
+      "model": "Un stockage décale le mouvement d’un seul objet.",
+      "aim": "Atteindre la phase de séparation.",
+      "rival": "L’écart cible apparaît sans changement de domaine.",
+      "test": "Comparer les positions nécessaires à l’entrée de l’auxiliaire.",
+      "principle": "Préparer le changement de portée avant la correction de phase.",
+      "transfer": "Synchronisation de flux.",
+      "exception": "Le mauvais tampon peut bloquer la restitution.",
+      "reading": "Les antécédents finaux sont deux places distinctes.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "decoupler": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        215,
+        227
+      ],
+      "signal": "Un membre est à l’abri de la commande intermédiaire.",
+      "model": "Une étape sélective modifie l’écart.",
+      "aim": "Ajuster la phase d’un seul membre.",
+      "rival": "La commande déplace encore les deux.",
+      "test": "Vérifier quelle position reste fixe.",
+      "principle": "Tester l’asymétrie au moment utile.",
+      "transfer": "Correction d’un axe isolé.",
+      "exception": "Le décalage peut être trop grand pour le solde.",
+      "reading": "La séparation permet une opération auparavant impossible.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "fermeture": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        219,
+        227
+      ],
+      "signal": "Les deux membres sont en amont de leurs places.",
+      "model": "Une permutation collective termine les deux trajets.",
+      "aim": "Fermer les deux obligations.",
+      "rival": "La première destination sera défaite.",
+      "test": "Vérifier les places finales et le passage.",
+      "principle": "Réunir les effets après préparation distincte.",
+      "transfer": "Déchargement synchronisé.",
+      "exception": "Une autre commande globale peut avoir une phase différente.",
+      "reading": "La dernière action agit sur deux contenus.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "axes": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        235,
+        249
+      ],
+      "signal": "Plusieurs familles rayonnantes entourent des places distinctes.",
+      "model": "Le rang et le secteur pourraient varier indépendamment.",
+      "aim": "Découvrir les changements locaux et le transfert commun.",
+      "rival": "Les gestes agissent tous par rotation.",
+      "test": "Comparer le stock et les déplacements de plusieurs rayons.",
+      "principle": "Identifier la coordonnée conservée par chaque opération.",
+      "transfer": "Réglage de l’angle et de la portée.",
+      "exception": "Une distance visuelle ne donne pas forcément le rang.",
+      "reading": "Les opérations radiale et angulaire sont différentes.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "rayon": {
+      "unit": [
+        2,
+        4
+      ],
+      "lines": [
+        235,
+        249
+      ],
+      "signal": "Un point d’entrée exige une position sur la bonne branche.",
+      "model": "Le rang sur une branche contraint le transfert.",
+      "aim": "Préparer la position d’un contributeur.",
+      "rival": "La direction seule suffit.",
+      "test": "Contrôler les emplacements avant et après permutation.",
+      "principle": "Distinguer rang discret et géométrie apparente.",
+      "transfer": "Un chariot change de profondeur.",
+      "exception": "Le saut peut aussi changer le secteur.",
+      "reading": "La distance utile dépend de l’ordre sur le rayon.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "secteur": {
+      "unit": [
+        2,
+        4
+      ],
+      "lines": [
+        255,
+        265
+      ],
+      "signal": "Plusieurs places sont déjà en attente.",
+      "model": "Le trajet peut préparer un autre secteur sans perdre les premiers.",
+      "aim": "Réorienter les prises vers les points d’entrée.",
+      "rival": "La rotation seule valide les destinations.",
+      "test": "Calculer le prochain ensemble de positions simultanées.",
+      "principle": "Préparer séparément les entrées d’une action commune.",
+      "transfer": "Alignement de plusieurs porteurs.",
+      "exception": "Une intersection réintroduit des dépendances.",
+      "reading": "Les pointes sont des entrées candidates au transfert.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "ensemble": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        291,
+        309
+      ],
+      "signal": "Trois occupants sont prêts sur des positions différentes.",
+      "model": "Le dernier geste agit sur les trois.",
+      "aim": "Vérifier leur réception conjointe.",
+      "rival": "Seul le plus proche sera transporté.",
+      "test": "Comparer la distribution finale et le crédit.",
+      "principle": "Remonter toutes les sorties par le même opérateur.",
+      "transfer": "Transfert collectif d’une charge multiple.",
+      "exception": "Un opérateur partiel laisserait une obligation ouverte.",
+      "reading": "La dernière permutation peut fermer trois besoins.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "ecart": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        271,
+        283
+      ],
+      "signal": "Deux circuits de tailles différentes partagent un opérateur.",
+      "model": "Un écart de phase peut exiger de sortir une pièce de sa trajectoire naturelle.",
+      "aim": "Identifier la commande de mise à l’écart.",
+      "rival": "Une rotation globale suffit.",
+      "test": "Relever les portées, les essais répétés et les intersections.",
+      "principle": "Diagnostiquer un blocage relatif avant de répéter.",
+      "transfer": "Synchronisation de cycles couplés.",
+      "exception": "Une période mal estimée invalide la conclusion.",
+      "reading": "Une colonne peut soustraire un occupant à une étape.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "sortir": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        271,
+        281
+      ],
+      "signal": "Une position correcte limite la suite.",
+      "model": "Une sortie temporaire peut être nécessaire.",
+      "aim": "Mettre un membre hors du domaine de l’opération suivante.",
+      "rival": "Une destination atteinte ne doit plus être quittée.",
+      "test": "Examiner sa place ultérieure de restitution.",
+      "principle": "Permettre une perte locale récupérable.",
+      "transfer": "Évacuer un objet pour donner accès à un autre.",
+      "exception": "La sortie doit posséder une voie de retour.",
+      "reading": "La protection temporaire évite le déplacement imposé.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "maintenir": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        273,
+        283
+      ],
+      "signal": "Un membre attend pendant que l’autre se repositionne.",
+      "model": "Le support auxiliaire découple leurs phases.",
+      "aim": "Vérifier les positions protégées.",
+      "rival": "Le membre en réserve subit aussi la commande.",
+      "test": "Comparer le lieu conservé et les autres déplacements.",
+      "principle": "Mesurer chaque protection sur son intervalle.",
+      "transfer": "Mise en attente d’un véhicule.",
+      "exception": "Une nouvelle commande peut changer la protection.",
+      "reading": "L’utilité vient de la phase gagnée pendant l’attente.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "phase": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        277,
+        283
+      ],
+      "signal": "L’instant du retour dépend des mouvements du second membre.",
+      "model": "L’écart devient compatible après une action sélective.",
+      "aim": "Ajuster la phase avant restitution.",
+      "rival": "Le dernier dépôt pourra compenser toute erreur.",
+      "test": "Tester le prochain état requis pour les deux charges.",
+      "principle": "Déterminer le terme d’une attente par sa condition de sortie.",
+      "transfer": "Reprise de deux flux synchronisés.",
+      "exception": "Le retour prématuré peut annuler le gain.",
+      "reading": "Le stockage change l’effet d’une opération commune.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "restituer": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        277,
+        283
+      ],
+      "signal": "Le dernier transfert demande deux entrées compatibles.",
+      "model": "La reprise ramène une charge utilement déphasée.",
+      "aim": "Restituer le membre en vue de la fermeture.",
+      "rival": "Retirer et remettre une pièce est sans effet.",
+      "test": "Supprimer expérimentalement l’aller-retour en gardant le reste.",
+      "principle": "Attribuer la valeur du détour à son action intermédiaire.",
+      "transfer": "Un arrêt modifie une phase relative.",
+      "exception": "Des chemins alternatifs peuvent exister.",
+      "reading": "L’effet dépend de ce qui arrive entre la sortie et le retour.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "multiples": {
+      "unit": [
+        1,
+        4
+      ],
+      "lines": [
+        291,
+        303
+      ],
+      "signal": "Plusieurs marqueurs et parcours coudés coexistent.",
+      "model": "Un geste commun pourrait provoquer plusieurs arrivées.",
+      "aim": "Identifier les contrôles qui préparent les entrées.",
+      "rival": "Chaque trajet impose un dernier bouton distinct.",
+      "test": "Relever les domaines des transformations et les sites de réception.",
+      "principle": "Distinguer les préparations et l’effet terminal.",
+      "transfer": "Routage de lots.",
+      "exception": "Une commande apparemment globale peut ne toucher que deux régions.",
+      "reading": "Trois cycles de longueurs différentes peuvent partager une commande.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "amont": {
+      "unit": [
+        2,
+        4
+      ],
+      "lines": [
+        291,
+        309
+      ],
+      "signal": "Des destinations éloignées ont des entrées accessibles ailleurs.",
+      "model": "La permutation finale relie des points distants.",
+      "aim": "Préparer les places immédiatement en amont.",
+      "rival": "La proximité physique donne le meilleur objectif local.",
+      "test": "Remonter les trois images et contrôler les positions courantes.",
+      "principle": "Chercher des antécédents fonctionnels.",
+      "transfer": "Réseau à connexions longues.",
+      "exception": "Un port non appris peut invalider le calcul.",
+      "reading": "La place terminale peut être voisine topologiquement d’une extrémité distante.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    },
+    "independance": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        301,
+        309
+      ],
+      "signal": "Il reste deux groupes de déplacements avant le même terme.",
+      "model": "Une préparation peut conserver les effets de l’autre.",
+      "aim": "Établir quelles opérations sont permutables.",
+      "rival": "L’ordre observé est le seul possible.",
+      "test": "Permuter les préparations à partir du même préfixe et comparer leurs effets.",
+      "principle": "Séparer commutation locale et indépendance universelle.",
+      "transfer": "Préparation parallèle de sous-ensembles.",
+      "exception": "Un objet secondaire peut subir des effets différents.",
+      "reading": "Les deux réglages latéraux préparent une validation commune.",
+      "focus": [
+        "conserved-occupants",
+        "effective-control",
+        "joint-permutation",
+        "joint-completion",
+        "visible-reserve",
+        "stationary-reserve",
+        "operate-in-reverse"
+      ]
+    }
+  }
+}

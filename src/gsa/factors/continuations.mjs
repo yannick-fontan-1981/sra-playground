@@ -1,3 +1,4 @@
+import {backwardCosts} from './inverse-images.mjs';
 // Necessary successor and predecessor relations of an unbroken path.
 // Positive evidence here is not sufficient for a complete continuation.
 // Vertices which may be skipped must not enter these equations.
@@ -52,16 +53,12 @@ export function precedents(edges,goal){
  if(!edges[goal])return;
  const before=edges.map(()=>new Set()),distance=edges.map(()=>Infinity),ways=edges.map(()=>0);
  for(const [i,list] of edges.entries())for(const {to} of list)before[to].add(i);
- const queue=[goal];
- distance[goal]=0;ways[goal]=1;
- for(const i of queue){
-   for(const j of before[i]){
-     const cost=distance[i]+1;
-     if(cost<distance[j]){
-       distance[j]=cost;queue.push(j);
-     }
-     if(distance[j]===cost)ways[j]=Math.min(Number.MAX_SAFE_INTEGER,ways[j]+ways[i]);
-   }
+ const {costs}=backwardCosts([goal],i=>before[i]);
+ ways[goal]=1;
+ for(const [i,cost]of costs){
+   distance[i]=cost;
+   for(const j of before[i])if(costs.get(j)===cost+1)
+     ways[j]=Math.min(Number.MAX_SAFE_INTEGER,ways[j]+ways[i]);
  }
  return {distance,ways};
 }
@@ -86,12 +83,18 @@ export function descent({edges,start,goal},limit){
 // Carry an acquired subproduct into the next slice without rewinding.
 // Every projected edge is checked in the current graph, and a collision
 // invalidates this construction before any command can be issued.
-export function slices({edges,start,domains,required,goal},limit){
+export function slices({edges,start,domains,required,goal},limit,example){
  if(goal!=null||!edges[start]||!domains?.length||!domains.every(n=>Number.isSafeInteger(n)&&n>=2)||
     domains.reduce((a,b)=>a*b,1)!==edges.length||edges.length-1>limit||
     new Set(required??[]).size!==edges.length)return;
- let word=[];
+ let word=example?.word.slice()??[];
+ if(example){
+   const {axes}=example;
+   if(new Set(axes).size!==axes.length||!axes.every(j=>domains[j])||
+      !word.every(j=>axes.includes(j))||word.length+1!==axes.reduce((n,j)=>n*domains[j],1))return;
+ }
  for(const [j,n] of domains.entries()){
+   if(example?.axes.includes(j))continue;
    const block=word;
    word=block.slice();
    for(let i=1;i<n;i++)word.push(j,...block);
@@ -105,7 +108,9 @@ export function slices({edges,start,domains,required,goal},limit){
    seen.add(step.to);path.push(step);from=step.to;
  }
  if(required.some(i=>!seen.has(i)))return;
- return {path,expanded:0,construction:{layers:domains.length,verified:path.length}};
+ return {path,expanded:0,construction:{layers:domains.length,verified:path.length,
+   ...example&&{reused:{source:example.ref,axes:example.axes,steps:example.word.length,
+     copies:edges.length/(example.word.length+1)}}}};
 }
 
 // A history can record acquired facts, or it can be the path being

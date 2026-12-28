@@ -1,6 +1,7 @@
 // Eligibility for a local change is a separate question from its result.
 // Form the question *before* the next picture. Only the observed intervention
 // can update the record. Hypothetical commands share this read-only view.
+import {distinct as set} from './collections.mjs';
 import {key,move,taxicab,contains,by} from './scene.mjs';
 import {places} from './instruments.mjs';
 import {readings} from './variables.mjs';
@@ -38,7 +39,6 @@ export function cue(s,g,c){
     return 'input/'+c.d;
   };
 }
-const set=a=>[...new Set(a)];
 export function match(rule,a){
   const exact=rule.observed.get(form(a));
   if(exact)return {known:[...exact.keys()]};

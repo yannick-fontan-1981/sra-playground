@@ -2,7 +2,7 @@
 // operator arguments separate from its effects: a changed site may
 // have been acted on, or may have been affected indirectly.
 import {key,at,vector} from './scene.mjs';
-import {alternatives} from './search.mjs';
+import {costGoal,alternatives} from './search.mjs';
 
 const same=(a,b)=>a.length===b.length&&a.every((t,i)=>b[i]===t);
 const count=(words,term)=>words.reduce((n,k)=>n+Number(k===term),0);
@@ -81,8 +81,7 @@ export function reduceSupply(space,schema,content,left,options={}){
   for(const role of schema.roles){
     const amount=count(content,role.symbol),distance=(amount-role.produced)/role.progress;
     if(distance<=0||distance>left/span||!Number.isInteger(distance))continue;
-    goals.push({role,amount,holds:state=>count(state,role.symbol)===role.produced,
-      worth:()=>1,charge:cost=>cost/left});
+    goals.push({role,amount,...costGoal(state=>count(state,role.symbol)===role.produced,{worth:1,unit:left})});
   }
   if(!goals.length)return;
   const identity=words=>words.map(v=>vocabulary.get(v)).join('');

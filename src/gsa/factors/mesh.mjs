@@ -1,6 +1,7 @@
 // A repeated gap can survive even when a mark connects two cells.
 // Estimate pitch and phase from inward-facing corners and the existing
 // component lattice. A missing corner at a bridge is not a missing cell.
+import {rectangle} from './geometry.mjs';
 import {by,midpoint,unit} from './scene.mjs';
 import {frames} from './lattice.mjs';
 
@@ -21,8 +22,7 @@ function corners(s){
 function rect(s,origin,step,n,m,fit){
   const [x,y]=origin,box=[x,y,x+n*step,y+m*step];
   const indices=Array.from({length:n*m},(_,i)=>i);
-  const coord=i=>[i%n,Math.floor(i/n)];
-  const index=([u,v])=>u>=0&&u<n&&v>=0&&v<m?u+n*v:undefined;
+  const {point:coord,index}=rectangle(n,m);
   const neighbor=(i,[u,v],k=1)=>{
     const [a,b]=coord(i);
     return index([a+u*k,b+v*k]);

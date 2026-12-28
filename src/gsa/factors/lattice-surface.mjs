@@ -1,11 +1,10 @@
 // First infer periodic supports in the world, without consulting the
 // legend. A shared displacement of several differently shaped faces
 // gives a unit cell. Only then look elsewhere for an annotated example.
+import {bounds as extent} from './geometry.mjs';
 import {by,grain,inside,key,midpoint,scan,vector,at} from './scene.mjs';
 import {latticeBases} from './lattice.mjs';
 
-const extent=a=>[Math.min(...a.map(t=>t.x)),Math.min(...a.map(t=>t.y)),
-  Math.max(...a.map(t=>t.r)),Math.max(...a.map(t=>t.s))];
 const first=(t,u)=>t.y-u.y||t.x-u.x;
 const framed=t=>!t.rectangular&&t.area===2*(t.a+t.b)-4&&
   t.mask.every(([x,y])=>x===0||y===0||x===t.a-1||y===t.b-1);

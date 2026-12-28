@@ -1,10 +1,10 @@
 // Locate possible centres of a projected unit cell in a smaller view.
 // A gap in the picture is evidence against a placement. A
 // conflicting pigment can still be covered by a more exposed layer.
+import {addVectors as sum} from './geometry.mjs';
 import {gcd,key} from './scene.mjs';
 export const pitch=axes=>[0,1].map(j=>axes.reduce((a,d)=>gcd(a,Math.abs(d[j])),0));
 export const radius=axes=>[0,1].map(j=>Math.max(...axes.map(d=>Math.abs(d[j]))));
-const sum=(u,v)=>u.map((x,i)=>x+v[i]);
 export function positions({target,axes,sample,colors},scale,offset){
   const {a,b,tokens}=target;
   const [w,h]=radius(axes),[du,dv]=pitch(axes);

@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "code": "DIM6",
+  "path": "e92b9a99e0a527cdd3a38d2326a3ad8ab35a2f206d6ec2853d523c9b3597e2e5",
+  "world": "Deux repères coexistent. Dans la légende vue de profil, la base soutient, le côté borne et le voisin peut accompagner. Sur la carte vue du dessus, ces relations dépendent de l’acteur et de l’axe du geste. Le matériau, le support, le passager, la charge et les obligations finales sont distincts.",
+  "principle": "Lire à nouveau la fiche active avant de déplacer. Confronter le clignotement à la matière et au déplacement mesurés. Rechercher une chronologie des relais qui ne condamne ni les livraisons ni la sortie des auxiliaires.",
+  "limits": "Un signal de refus ne révèle pas la matière sous un logement. Le signal d’une charge ne suffit pas non plus à établir où elle finit. Le centre peut rester noir par coïncidence. L’ordre des fiches n’établit pas l’ordre des priorités.",
+  "next": "Comparer sur d’autres légendes les orientations indépendantes de la carte et des fiches. Inverser un seul côté, masquer le signal, puis changer la sélection devant la même matière.",
+  "instrument": "profile",
+  "levels": [
+    {
+      "goal": "Distinguer deux sélections, établir le sens du premier contact puis remplir quatre logements et placer les deux porteurs.",
+      "program": "S . P . . P . . P S . . . S . . . . . S R D . H P . . P . . R D . . . . P P P P . . P S . . . P K . H S G"
+    },
+    {
+      "goal": "Éprouver la traction indiquée par le voisin inversé et conserver les charges à libérer derrière soi.",
+      "program": "P . . P S H . T H H T . K S . . H S K . H R T G"
+    },
+    {
+      "goal": "Relire le côté actif et les nouveaux appuis avant de satisfaire les trois logements et les deux destinations.",
+      "program": ". . . P S . P . . P . S . . . S R D H S . . . R P . G"
+    },
+    {
+      "goal": "Tirer parti du troisième porteur comme support temporaire sans lui attribuer la réciproque.",
+      "program": "S P P . . P C . P P C . . P S . . . . . P C P C . S . . H C R D C . R G"
+    },
+    {
+      "goal": "Coordonner deux salles et deux appuis. Garder les dépendances de passage séparées du sens de traction.",
+      "program": "S . K T S . . P . . . H K S . . . . . . T T . H S H . . . . P . . . . G"
+    },
+    {
+      "goal": "Emboîter les relais des trois acteurs et confronter la poussée à l’hypothèse d’une seconde charge en butée.",
+      "program": "C . . K S . . R D . . . . P . H P S . . C H S R D P . . . P S K . . C . H S R D . P . P . G"
+    },
+    {
+      "goal": "Utiliser quatre profils pour huit livraisons et distinguer les deux destinations effectivement figurées.",
+      "program": "P C . P C P . K H . P S . . S . . H C R P C P P H S . H K C . . . P H . P . H P . . P . G"
+    },
+    {
+      "goal": "Faire coopérer cinq profils. Quand un logement résiste, rechercher un support de remplacement et reprendre avec le porteur destiné à ce logement.",
+      "program": "S P C P . K P C . P C P . . . . P C P . R D . H S K C . P C . H R P R D H S . H C R C C . . . . H C G"
+    }
+  ],
+  "rules": {
+    "S": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Des fiches contiennent chacune deux formes et un indicateur de sélection.",
+      "model": "La commande parcourt les fiches dans l’ordre visuel et change le point de vue effectif.",
+      "aim": "Rendre la main au porteur dont l’accès est dégagé.",
+      "rival": "Le bouton tourne la scène ou agit sur la charge.",
+      "test": "Vérifier le centre du prochain acteur sans déplacer les corps, puis attribuer le prochain clignotement à ce point de vue.",
+      "principle": "Distinguer sélection et translation en maintenant des positions séparées.",
+      "transfer": "Plusieurs outils sélectionnables au clavier.",
+      "exception": "Un outil peut agir dès sa sélection.",
+      "reading": "Aucune description d’oracle répertoriée. Les deux points de vue et le clignotement viennent de la lecture humaine, confrontée ici à la trajectoire et à ses bifurcations."
+    },
+    "C": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un point de la commande correspond à une silhouette de la marge.",
+      "model": "Cliquer sur une fiche la choisit directement. Son voisin décrit la charge compatible.",
+      "aim": "Éviter de faire défiler les autres rôles quand un relais est nécessaire.",
+      "rival": "Le clic désigne une position de la carte ou le prochain porteur par ordre cyclique.",
+      "test": "Comparer le centre marqué à la position de l’acteur de la fiche adressée.",
+      "principle": "Inférer la portée d’une commande par l’identité publique qui en reçoit la marque.",
+      "transfer": "Atelier où un clic sélectionne une pince.",
+      "exception": "Les échantillons peuvent être purement informatifs.",
+      "reading": "Aucune description d’oracle répertoriée. Les deux points de vue et le clignotement viennent de la lecture humaine, confrontée ici à la trajectoire et à ses bifurcations."
+    },
+    ".": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "La fiche active porte une bande sous les deux silhouettes. La carte présente un candidat d’appui.",
+      "model": "L’appui est relatif au lecteur. La direction de la bande dans la vignette ne fixe pas celle du pas.",
+      "aim": "Préparer un axe de transport sans déplacer de charge.",
+      "rival": "Tous les porteurs lisent les teintes de la même manière.",
+      "test": "Comparer le clignotement temporaire, la position du centre et les réponses calculées pour la fiche suivante.",
+      "principle": "Dissocier rôle affiché et pigment en confrontant deux perspectives simultanées.",
+      "transfer": "Couleurs d’un chemin valables seulement pour certains véhicules.",
+      "exception": "Un revêtement ou une commande de porte peut masquer un autre support.",
+      "reading": "Aucune description d’oracle répertoriée. Les deux points de vue et le clignotement viennent de la lecture humaine, confrontée ici à la trajectoire et à ses bifurcations."
+    },
+    "P": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "La charge apparaît devant le porteur dans le référentiel de marche.",
+      "model": "Un appui libre au-delà permet le transport à distance constante. Deux charges peuvent se faire obstruction.",
+      "aim": "Déplacer la ressource et préserver une possibilité de dégagement.",
+      "rival": "Le voisin dessiné serait un simple obstacle, ou suivrait depuis l’arrière.",
+      "test": "Projeter le contact en sens inverse et contrôler sur film ce qui avance. Dans les impasses, comparer la réponse du premier contact à celle de la butée.",
+      "principle": "Examiner l’objet au-delà du contact avant de conclure que la charge est fixe.",
+      "transfer": "Wagonnet poussé sur une voie.",
+      "exception": "Le mouvement du porteur seul ne prouve pas celui du wagon.",
+      "reading": "Aucune description d’oracle répertoriée. Les deux points de vue et le clignotement viennent de la lecture humaine, confrontée ici à la trajectoire et à ses bifurcations."
+    },
+    "T": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le voisin a changé de côté sur la vignette et la matière mobile borde le départ derrière le porteur.",
+      "model": "La charge rejoint l’emplacement que le porteur vient de quitter.",
+      "aim": "La ramener sur un logement sans bloquer le prochain mouvement.",
+      "rival": "Le porteur se déplace sans la charge, ce qui donne la même position finale du seul porteur.",
+      "test": "Vérifier la réponse de charge et la disparition derrière le départ. Opposer le couple de positions à celui d’une simple avancée.",
+      "principle": "Séparer des explications qui concordent sur le mouvement de l’acteur en mesurant aussi la ressource.",
+      "transfer": "Remorque attachée derrière un véhicule.",
+      "exception": "Il peut exister une commande de décrochage.",
+      "reading": "Aucune description d’oracle répertoriée. Les deux points de vue et le clignotement viennent de la lecture humaine, confrontée ici à la trajectoire et à ses bifurcations."
+    },
+    "R": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une teinte de la bande d’appui identifie aussi le corps d’un autre acteur.",
+      "model": "Ce corps peut servir de sol. L’entrant reste au-dessus, sans remplacer l’appui.",
+      "aim": "Créer un relais temporaire sur une case autrement inaccessible.",
+      "rival": "Deux corps ne peuvent jamais partager un lieu ou l’un échange sa position avec l’autre.",
+      "test": "Repérer le noyau intérieur dans la nouvelle image et conserver les deux positions pour la sortie.",
+      "principle": "Construire un graphe orienté des soutiens entre agents.",
+      "transfer": "Passager qui monte sur une embarcation.",
+      "exception": "Le soutien inverse n’est pas acquis et la couche inférieure peut devenir indisponible.",
+      "reading": "Aucune description d’oracle répertoriée. Les deux points de vue et le clignotement viennent de la lecture humaine, confrontée ici à la trajectoire et à ses bifurcations."
+    },
+    "D": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Deux acteurs occupent le même site et le plus haut possède la main.",
+      "model": "Le départ de la couche supérieure laisse la couche inférieure en place.",
+      "aim": "Dégager le relais en vue de l’action suivante.",
+      "rival": "Les deux corps sont fusionnés et voyageront ensemble.",
+      "test": "Comparer le nouvel emplacement actif à la superposition passée et rechercher le support sur la case quittée.",
+      "principle": "Maintenir les identités à travers une occultation et attendre la séparation pour les départager.",
+      "transfer": "Sortie d’un passager de son véhicule.",
+      "exception": "Un attelage peut maintenir une dépendance même après la séparation visible.",
+      "reading": "Aucune description d’oracle répertoriée. Les deux points de vue et le clignotement viennent de la lecture humaine, confrontée ici à la trajectoire et à ses bifurcations."
+    },
+    "H": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un pictogramme recouvre le centre d’une destination et ne donne pas directement le substrat.",
+      "model": "Le sol habituel du rôle est une première hypothèse sous la destination.",
+      "aim": "Emprunter le raccourci ou rejoindre un logement en conservant la possibilité d’un détour.",
+      "rival": "Le fond est réservé à un autre porteur. Le pictogramme n’implique pas le passage.",
+      "test": "Si le centre ne bouge pas et si l’opposition clignote, retirer cet appui pour ce porteur et simuler le retour avec une couche compatible.",
+      "principle": "Limiter la portée d’un refus à la combinaison acteur, site et état observée.",
+      "transfer": "Porte dont l’icône cache un terrain propre à un véhicule.",
+      "exception": "Une immobilité peut aussi venir d’un blocage à distance.",
+      "reading": "Aucune description d’oracle répertoriée. Les deux points de vue et le clignotement viennent de la lecture humaine, confrontée ici à la trajectoire et à ses bifurcations."
+    },
+    "K": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un pas charge ou libère une zone corrélée à plusieurs marques de passage.",
+      "model": "La pression modifie une condition qui peut être distante.",
+      "aim": "Faire servir une charge ou un acteur comme maintien provisoire.",
+      "rival": "Chaque passage varie spontanément ou dépend du seul porteur.",
+      "test": "Comparer l’état des passages quand la pression change et quand un déplacement alternatif la conserve.",
+      "principle": "Séparer la dépendance logique de la géométrie du contact.",
+      "transfer": "Deux commandes actionnant un rideau.",
+      "exception": "Une pression unique ne distingue pas toutes les lois de combinaison.",
+      "reading": "Aucune description d’oracle répertoriée. Les deux points de vue et le clignotement viennent de la lecture humaine, confrontée ici à la trajectoire et à ses bifurcations."
+    },
+    "G": {
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Un dernier pas prédit satisfait simultanément les récepteurs encore visibles.",
+      "model": "Les logements de charge et les destinations de porteur annoncées définissent les obligations du dernier état.",
+      "aim": "Déclencher le changement de niveau sans ajouter de contrainte aux auxiliaires.",
+      "rival": "Tous les acteurs doivent posséder une destination ou une livraison isolée suffit.",
+      "test": "Vérifier l’avancement public et confronter au même instant les autres commandes testées.",
+      "principle": "Séparer une condition suffisante observée de la nécessité de chaque constituant.",
+      "transfer": "Livraisons multiples avec aides sans quai personnel.",
+      "exception": "Si un objectif est invisible, la simultanéité des seuls objectifs vus peut échouer.",
+      "reading": "Aucune description d’oracle répertoriée. Les deux points de vue et le clignotement viennent de la lecture humaine, confrontée ici à la trajectoire et à ses bifurcations."
+    }
+  }
+}

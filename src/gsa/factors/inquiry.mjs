@@ -1,6 +1,7 @@
 // A common interface for competing explanations. Only simulated
 // consequences are visible when a plan is chosen. An observation can
 // eliminate a forecast even after the physical state has been restored.
+import {partitionBy} from './opportunity.mjs';
 function run(model,path){
   let state=model.state;
   const readings=[];
@@ -15,13 +16,7 @@ function run(model,path){
   return {valid:true,success:false,readings};
 }
 function distribution(tokens){
-  const n=tokens.length;
-  if(!n)return 0;
-  let repeated=0;
-  const counts=new Map();
-  for(const token of tokens)counts.set(token,(counts.get(token)??0)+1);
-  for(const count of counts.values())repeated+=count*count;
-  return 1-repeated/(n*n);
+  return partitionBy(tokens).separation;
 }
 // Competing explanations provide candidate routes. Evaluate each route
 // under the other explanations, including the first separating moment.

@@ -1,0 +1,569 @@
+{
+  "version": 1,
+  "code": "SC25",
+  "path": "419c6d0c664cd423f641a534b4f1253d31b1ff58817e0501e590395efe55e955",
+  "instrument": "inscriptions",
+  "world": "Une carte compacte, une grille de commande et un monde navigable ont des rôles distincts. L’effet d’un même opérateur dépend de la pose, de la taille, des marqueurs disponibles et des accès déjà ouverts.",
+  "principle": "Associer une constellation de positions à son effet externe par essais contrôlés. Remonter du but aux poses atteignables et mesurer ensemble dimension, pas, financement et dépendances entre ouvertures.",
+  "limits": "La première entrée peut amorcer la scène sans mouvement. Un ordre accepté ne prouve aucune commutativité hors du motif et du contexte expérimentés. Une recharge visible n’est pas encore acquise.",
+  "next": "Rejouer chaque permutation puis retirer une position. À ressource initiale réduite, comparer deux approches qui se rejoignent après transport avec et sans collecte par agrandissement.",
+  "levels": [
+    {
+      "goal": "Distinguer amorçage, grands pas, réduction et arrivée.",
+      "program": "amorce large large large large trait trait trait reduit etroit etroit etroit sortie"
+    },
+    {
+      "goal": "Identifier le changement distant de lieu puis reprendre la marche.",
+      "program": "saut saut transit approche sortie"
+    },
+    {
+      "goal": "Préparer un effet à distance et vérifier les deux disparitions.",
+      "program": "vise vise vise trace trace impact revient revient revient revient sortie"
+    },
+    {
+      "goal": "Financer une approche fine et ouvrir le passage opposé.",
+      "program": "large large large prise trait trait trait reduit fin fin fin trace trace impact revient revient revient revient revient revient sortie"
+    },
+    {
+      "goal": "Composer deux ouvertures et le retour depuis une zone séparée.",
+      "program": "trait trait trait reduit saut saut transit etroit etroit etroit etroit etroit etroit fin trait trait trait grand trace trace premier autre autre autre trace trace second saut saut retour approche approche approche approche approche sortie"
+    },
+    {
+      "goal": "Ouvrir une liaison, évaluer la recharge apparue et rejoindre la sortie après la seconde ouverture.",
+      "program": "trait trait trait reduit saut saut transit fin fin fin fin trace trace revele pivote trait trait trait empreinte saut saut retour trace trace second saut saut retour approche approche approche approche approche approche sortie"
+    }
+  ],
+  "rules": {
+    "amorce": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        279,
+        296
+      ],
+      "signal": "L’exemple est affiché avant tout mouvement.",
+      "model": "La première entrée peut déclencher une phase transitoire.",
+      "aim": "Distinguer le lancement d’une translation.",
+      "rival": "Chaque direction effectue d’emblée le pas annoncé.",
+      "test": "Comparer la première pose prévue et la pose réellement retrouvée après l’animation.",
+      "principle": "Ne pas identifier un état invisible à partir d’une seule image finale.",
+      "transfer": "Entrée de démonstration ou réveil d’un contrôle.",
+      "exception": "Une prochaine instance peut démarrer prête.",
+      "reading": "Les deux témoins n’utilisent pas le même départ. La première translation prévue est réfutée.",
+      "focus": [
+        "body-and-heading",
+        "selected-cells"
+      ]
+    },
+    "large": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        292,
+        296
+      ],
+      "signal": "Le corps occupe encore une large empreinte.",
+      "model": "Son pas dépend de sa taille et du support disponible.",
+      "aim": "Parcourir le segment large avant une transformation coûteuse.",
+      "rival": "Il faut diminuer la taille immédiatement.",
+      "test": "Comparer l’amplitude du pas mesuré et les poses encore accessibles.",
+      "principle": "Exploiter la transformation au moment utile.",
+      "transfer": "Mobilité à plusieurs échelles.",
+      "exception": "Le pas le plus long peut sauter une position requise.",
+      "reading": "La comparaison des témoins motive une réduction plus tardive.",
+      "focus": [
+        "body-and-heading",
+        "goal-enclosure"
+      ]
+    },
+    "trait": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        123,
+        139
+      ],
+      "signal": "Les repères de la carte ont des homologues dans la grille.",
+      "model": "La saisie décrit un ensemble de positions relatives.",
+      "aim": "Renseigner un seul élément manquant.",
+      "rival": "Chaque clic modifie immédiatement le corps.",
+      "test": "Comparer les marques actives et la pose avant la dernière position.",
+      "principle": "Séparer la représentation d’une opération et sa soumission.",
+      "transfer": "Saisie spatiale à une autre échelle.",
+      "exception": "Un exemple animé peut afficher des cases sans les enregistrer.",
+      "reading": "Les cartes et les zones de saisie utilisent des échelles différentes.",
+      "focus": [
+        "selected-cells",
+        "body-and-heading"
+      ]
+    },
+    "reduit": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        149,
+        160
+      ],
+      "signal": "Le dernier repère complète le motif de taille.",
+      "model": "La surface revient au repos et l’empreinte diminue.",
+      "aim": "Accéder aux positions fines.",
+      "rival": "Une séquence temporelle unique commande l’effet.",
+      "test": "Permuter tous les traits et retirer chacun à tour de rôle. Mesurer aussi la nouvelle empreinte.",
+      "principle": "Distinguer relation spatiale et ordre d’exécution.",
+      "transfer": "Commande par constellation de contacts.",
+      "exception": "Certaines interfaces valident des préfixes avant le dernier trait.",
+      "reading": "Deux ordres sont déjà rapportés pour une même forme.",
+      "focus": [
+        "selected-cells",
+        "body-and-heading"
+      ]
+    },
+    "etroit": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        285,
+        290
+      ],
+      "signal": "L’empreinte est réduite.",
+      "model": "La nouvelle unité d’avance permet de parcourir un couloir fin.",
+      "aim": "Conserver l’accès jusqu’à la prochaine pose.",
+      "rival": "Changer la taille ne modifie que l’apparence.",
+      "test": "Comparer les pas successifs et l’espace occupé au support.",
+      "principle": "Conserver séparément identité, dimension et cinématique.",
+      "transfer": "Passage conditionné par la largeur.",
+      "exception": "Une autre surface peut conserver un pas fixe.",
+      "reading": "La petite forme du témoin parcourt le passage étroit.",
+      "focus": [
+        "body-and-heading",
+        "goal-enclosure"
+      ]
+    },
+    "sortie": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        279,
+        290
+      ],
+      "signal": "L’empreinte projetée entre dans la destination.",
+      "model": "Le crédit officiel est distinct de la proximité visible.",
+      "aim": "Vérifier le terme du trajet complet.",
+      "rival": "L’ouverture ou le simple contact suffisait déjà.",
+      "test": "Prévoir le changement de niveau sur l’entrée et contrôler le crédit.",
+      "principle": "Distinguer accès, contact et validation finale.",
+      "transfer": "Entrée dans une zone de taille minimale.",
+      "exception": "Une autre destination peut exiger une interaction explicite.",
+      "reading": "La fin de l’animation fournit le crédit.",
+      "focus": [
+        "goal-enclosure"
+      ]
+    },
+    "saut": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        302,
+        309
+      ],
+      "signal": "Une marque distante partage une propriété de la carte.",
+      "model": "Une saisie complète peut changer le lieu d’application du corps.",
+      "aim": "Préparer le déplacement entre régions séparées.",
+      "rival": "Les cases saisies indiquent un chemin de marche.",
+      "test": "Vérifier que le corps reste en place pendant la saisie et suivre les balises.",
+      "principle": "Chercher des commandes de relocalisation entre composantes.",
+      "transfer": "Lien entre espaces disjoints.",
+      "exception": "Un symbole ressemblant peut annoncer une cible à modifier.",
+      "reading": "La balise fournit une destination candidate.",
+      "focus": [
+        "selected-cells",
+        "active-destination",
+        "body-and-heading"
+      ]
+    },
+    "transit": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        302,
+        309
+      ],
+      "signal": "La recette de déplacement est complète.",
+      "model": "L’activation sélectionne une balise compatible avec l’empreinte actuelle.",
+      "aim": "Atteindre un nouveau support.",
+      "rival": "Une avance ordinaire suffit à expliquer la distance.",
+      "test": "Comparer la nouvelle pose à la balise et recalculer les accès possibles.",
+      "principle": "Après une discontinuité, reconstruire l’origine des déplacements.",
+      "transfer": "Transport vers une zone éloignée.",
+      "exception": "Le choix entre plusieurs destinations demande une observation supplémentaire.",
+      "reading": "La seconde recette du témoin ouvre un trajet court.",
+      "focus": [
+        "body-and-heading",
+        "selected-cells",
+        "active-destination"
+      ]
+    },
+    "approche": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        357,
+        368
+      ],
+      "signal": "La région d’arrivée contient la suite accessible.",
+      "model": "L’orientation, le pas et la taille régissent encore les déplacements.",
+      "aim": "Exploiter la position obtenue jusqu’à l’entrée.",
+      "rival": "Le transport a déjà rempli le but.",
+      "test": "Vérifier les poses projetées, y compris le franchissement des anciennes barrières.",
+      "principle": "Conserver le but final après satisfaction du sous-but.",
+      "transfer": "Approche après relocalisation.",
+      "exception": "Un changement de région peut révoquer un accès.",
+      "reading": "La taille retrouvée prépare une marche à grand pas.",
+      "focus": [
+        "body-and-heading",
+        "goal-enclosure"
+      ]
+    },
+    "vise": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        317,
+        325
+      ],
+      "signal": "Un objet et un verrou séparé ont un trait commun.",
+      "model": "Un effet dirigé peut agir depuis une pose distincte de la cible.",
+      "aim": "Atteindre une ligne de visée et la bonne orientation.",
+      "rival": "Il faut occuper la cible elle-même.",
+      "test": "Contrôler la pose, la direction et le maintien des deux éléments avant émission.",
+      "principle": "Chercher les conditions d’application à distance.",
+      "transfer": "Interrupteur activé depuis une ligne dégagée.",
+      "exception": "La seule proximité n’établit pas la visibilité.",
+      "reading": "L’objet à atteindre commande un accès éloigné.",
+      "focus": [
+        "body-and-heading",
+        "linked-seals"
+      ]
+    },
+    "trace": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        317,
+        325
+      ],
+      "signal": "Un motif orienté reste à compléter depuis une pose utile.",
+      "model": "La construction peut préserver le point d’émission.",
+      "aim": "Renseigner la recette sans perdre l’alignement.",
+      "rival": "La carte elle-même déclenche l’effet.",
+      "test": "Comparer les cases enregistrées, la pose et la persistance des obstacles.",
+      "principle": "Tester l’état de préparation séparément de son effet.",
+      "transfer": "Commande composée à point d’origine fixe.",
+      "exception": "L’intervention peut faire pivoter l’acteur dans un autre univers.",
+      "reading": "L’émission suit le dernier clic utile.",
+      "focus": [
+        "selected-cells",
+        "body-and-heading",
+        "linked-seals"
+      ]
+    },
+    "impact": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        335,
+        349
+      ],
+      "signal": "Une recette achevée est alignée avec un bloc.",
+      "model": "L’activation doit modifier le bloc et sa dépendance distante.",
+      "aim": "Ouvrir le passage sans franchir la ligne de tir.",
+      "rival": "Seule la surface de saisie se vide.",
+      "test": "Vérifier la disparition des deux supports et le nombre de blocages restants.",
+      "principle": "Identifier les contrôles par leur conséquence externe.",
+      "transfer": "Commande indirecte d’un obstacle.",
+      "exception": "Une barrière identique peut répondre à un autre émetteur.",
+      "reading": "La disparition distante distingue une action d’un simple affichage.",
+      "focus": [
+        "body-and-heading",
+        "selected-cells",
+        "linked-seals"
+      ]
+    },
+    "revient": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        323,
+        329
+      ],
+      "signal": "Le verrou s’est retiré ailleurs.",
+      "model": "La nouvelle accessibilité doit être mesurée par le trajet.",
+      "aim": "Revenir vers la destination et traverser la zone libérée.",
+      "rival": "La disparition est décorative.",
+      "test": "Comparer les poses obtenues sur les nouveaux supports.",
+      "principle": "Tester un changement de relation par un accès ultérieur.",
+      "transfer": "Contournement devenu inutile après ouverture.",
+      "exception": "Une disparition visuelle peut cacher un obstacle persistant.",
+      "reading": "Le trajet exploite une ouverture obtenue depuis une autre colonne.",
+      "focus": [
+        "body-and-heading",
+        "linked-seals"
+      ]
+    },
+    "prise": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        345,
+        349
+      ],
+      "signal": "Une petite marque évoque la matière de la jauge.",
+      "model": "L’inclusion dans l’empreinte pourrait restaurer la réserve.",
+      "aim": "Mesurer le gain avant la réduction.",
+      "rival": "La marque a disparu par occultation sans effet sur la réserve.",
+      "test": "Comparer la jauge avant et après le contact en maintenant les positions prévues.",
+      "principle": "Valider l’usage d’une ressource par un second observable indépendant.",
+      "transfer": "Récupération partielle ou plafonnée.",
+      "exception": "Le plafond masque la quantité exacte fournie.",
+      "reading": "Dans le témoin, la collecte arrive plus tard dans le trajet.",
+      "focus": [
+        "body-and-heading",
+        "replenishment"
+      ]
+    },
+    "fin": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        335,
+        349
+      ],
+      "signal": "Il manque un décalage fin pour viser le bloc.",
+      "model": "La nouvelle taille change les positions atteignables.",
+      "aim": "Ajuster la ligne de tir, puis l’orientation.",
+      "rival": "Toute position sur la même branche suffit.",
+      "test": "Comparer les directions et les intersections avant chaque commande.",
+      "principle": "Séparer possibilité de viser et possibilité de franchir.",
+      "transfer": "Accès géométrique à une commande distante.",
+      "exception": "Un obstacle intermédiaire peut encore arrêter l’effet.",
+      "reading": "La précision du déplacement explique l’intérêt d’une transformation.",
+      "focus": [
+        "body-and-heading",
+        "linked-seals"
+      ]
+    },
+    "grand": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        357,
+        371
+      ],
+      "signal": "La petite forme atteint la zone de transition.",
+      "model": "L’agrandissement peut déplacer l’origine du corps et modifier son pas.",
+      "aim": "Retrouver une grande empreinte utile pour la suite.",
+      "rival": "Le corps grossit autour d’un centre immuable.",
+      "test": "Comparer les quatre limites de la nouvelle pose et la direction conservée.",
+      "principle": "Recalculer le repère après transformation d’échelle.",
+      "transfer": "Agrandissement ancré sur une grille locale.",
+      "exception": "La transformation inverse peut être interdite si l’espace manque.",
+      "reading": "Le trajet de retour tire parti du pas restauré.",
+      "focus": [
+        "body-and-heading",
+        "selected-cells"
+      ]
+    },
+    "premier": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        357,
+        368
+      ],
+      "signal": "Deux obstacles sont associés à des cibles différentes.",
+      "model": "Une activation peut ne satisfaire qu’une partie de la condition de passage.",
+      "aim": "Retirer le premier verrou et conserver le second dans le plan.",
+      "rival": "Une seule activation ouvre tout le passage.",
+      "test": "Contrôler la paire disparue et les conditions restantes.",
+      "principle": "Vérifier chaque effet partiel avant de réviser le but.",
+      "transfer": "Accès soumis à plusieurs conditions.",
+      "exception": "Un commutateur commun pourrait supprimer plusieurs obstacles.",
+      "reading": "Les deux blocs préparent le même trajet de retour.",
+      "focus": [
+        "linked-seals",
+        "selected-cells",
+        "body-and-heading"
+      ]
+    },
+    "autre": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        357,
+        368
+      ],
+      "signal": "Une dépendance demeure hors de la ligne d’émission.",
+      "model": "Le second point d’intervention exige un nouveau trajet local.",
+      "aim": "Quitter la pose devenue inutile sans perdre l’accès requis.",
+      "rival": "Répéter sur place atteint nécessairement la seconde cible.",
+      "test": "Comparer la nouvelle direction et le bloc restant.",
+      "principle": "Renouveler les conditions d’application après une réussite partielle.",
+      "transfer": "Accès à plusieurs commandes distantes.",
+      "exception": "Une commande omnidirectionnelle n’exige pas de déplacement.",
+      "reading": "L’ouverture complète passe par deux poses distinctes.",
+      "focus": [
+        "linked-seals",
+        "body-and-heading"
+      ]
+    },
+    "second": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        389,
+        402
+      ],
+      "signal": "Il reste une liaison verrouillée.",
+      "model": "La seconde conséquence doit ouvrir la voie du retour.",
+      "aim": "Satisfaire le dernier préalable du passage.",
+      "rival": "L’ouverture précédente rend celle-ci superflue.",
+      "test": "Compter les dépendances restantes et vérifier l’accès lors du trajet suivant.",
+      "principle": "Relier une intervention au prochain trajet effectivement possible.",
+      "transfer": "Chaîne d’activations distantes.",
+      "exception": "La disparition d’un marqueur ne prouve pas seule la navigabilité.",
+      "reading": "Le second bloc commande l’accès final.",
+      "focus": [
+        "linked-seals",
+        "selected-cells",
+        "body-and-heading"
+      ]
+    },
+    "retour": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        389,
+        402
+      ],
+      "signal": "Le rôle de la relocalisation se répète avec d’autres conditions.",
+      "model": "Les balises admissibles dépendent du lieu et du corps actuel.",
+      "aim": "Accéder au prochain segment utile.",
+      "rival": "La même commande revient nécessairement à la première balise rencontrée.",
+      "test": "Comparer la balise active et l’empreinte à l’arrivée.",
+      "principle": "Recalculer le récepteur après chaque utilisation.",
+      "transfer": "Transfert entre trois points incompatibles.",
+      "exception": "Un cycle fixe des destinations demande plusieurs utilisations pour être établi.",
+      "reading": "Le changement de taille peut préparer un nouveau transfert.",
+      "focus": [
+        "active-destination",
+        "selected-cells",
+        "body-and-heading"
+      ]
+    },
+    "revele": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        389,
+        402
+      ],
+      "signal": "Le premier bloc peut dissimuler une ressource.",
+      "model": "L’ouverture modifie l’accessibilité et peut produire un moyen de financement distinct.",
+      "aim": "Localiser ce qui apparaît et déterminer si le prochain trajet en bénéficiera.",
+      "rival": "La seule ouverture augmente immédiatement la réserve.",
+      "test": "Comparer l’apparition d’une marque et la variation de jauge au tir puis au contact.",
+      "principle": "Distinguer production d’une ressource et prise de possession.",
+      "transfer": "Récompense créée par l’activation d’un objet.",
+      "exception": "Une marque découverte peut aussi être décorative.",
+      "reading": "Le témoin rapporte une ressource sur le support libéré.",
+      "focus": [
+        "linked-seals",
+        "body-and-heading",
+        "replenishment"
+      ]
+    },
+    "pivote": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        397,
+        402
+      ],
+      "signal": "Le support a changé et la marque reste visible.",
+      "model": "Une direction bloquée peut réorienter l’émission sans translation.",
+      "aim": "Préparer le futur tir sans perdre le point de départ.",
+      "rival": "Un mouvement impossible ne produit aucun effet.",
+      "test": "Comparer séparément orientation, position et réserve après la commande.",
+      "principle": "Conserver les effets utiles d’une action partiellement empêchée.",
+      "transfer": "Contrôle de l’orientation indépendant de la translation.",
+      "exception": "Un acteur sans cap ne peut exploiter ce changement.",
+      "reading": "La trace étudiée oriente plus tôt que le trajet documenté.",
+      "focus": [
+        "body-and-heading",
+        "replenishment"
+      ]
+    },
+    "empreinte": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        397,
+        402
+      ],
+      "signal": "Une marque est proche du bord de la nouvelle empreinte.",
+      "model": "L’agrandissement peut prendre une ressource si la pose l’inclut.",
+      "aim": "Estimer si le détour de collecte finance le trajet.",
+      "rival": "La proximité suffit à recevoir le gain.",
+      "test": "Comparer deux poses avant la même commande puis les réserves et le crédit à plusieurs dates de départ.",
+      "principle": "Composer la production d’une ressource avec son mode de collecte.",
+      "transfer": "Recharge par contact après transformation.",
+      "exception": "Le chemin direct peut rester viable avec une réserve initiale suffisante.",
+      "reading": "Le témoin prend la recharge. Cette trajectoire plus éloignée ne la prend pas.",
+      "focus": [
+        "body-and-heading",
+        "selected-cells",
+        "replenishment"
+      ]
+    }
+  }
+}

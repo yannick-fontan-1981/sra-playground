@@ -64,6 +64,27 @@ class Competing{
     }
   }
 }
+// One terminal can be worth more than another. Effort and risk can have
+// different units, and an estimate of zero preserves uniform-cost order.
+export function costGoal(holds,{worth=0,unit=1,risk=0}={}){
+  return {holds,worth:()=>worth,charge:(n,r=0)=>risk?n/unit+risk*r:n/unit};
+}
+export const uniform=()=>0;
+export const forbidden=commands=>op=>commands?.has(op.command);
+
+// Stop after finishing the expansion that first produces a satisfactory
+// successor. Keep all siblings eligible for the cost comparison. A caller
+// composing several search orders must keep the same completion witness.
+export function firstGoal(accept){
+  let found=false;
+  const goal=costGoal(t=>accept(t)&&(found=true));
+  const complete=()=>found;
+  return {
+    holds:goal.holds,
+    search:(state,actions,options)=>alternatives(state,actions,[goal],{...options,complete})
+  };
+}
+
 export function alternatives(initial,operators,goals,{identify,remaining,limit=1800,avoid,eligible,estimate,complete,dominates}){
   const start={state:initial,cost:0,risk:0},queue=Array.isArray(estimate)?new Competing(estimate):estimate?new Open(estimate):[start],best=new Map(),reached=new Map();
   if(estimate)queue.push(start);

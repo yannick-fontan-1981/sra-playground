@@ -1,0 +1,645 @@
+{
+  "version": 1,
+  "code": "CAVA",
+  "path": "6eb9b6818427ad0a446b74c36dadce79b8c8e33d7931da06c491e7ee5d671e93",
+  "world": "Je conserve le porteur, le graphe des sauts, les invitations visibles et les obligations persistantes. L’état au repos comprend les marques encore présentes, la phase des accès, les appuis perdus, la sortie réelle des liens et la réserve.",
+  "principle": "Suivre une prédiction jusqu’au prochain arrêt, puis jusqu’au crédit. En cas de divergence, identifier le premier événement inattendu avant de réviser la règle d’accès ou le plan.",
+  "limits": "Les variantes de clic testent l’étendue du site et le refus local. Une suite gagnante ne prouve ni l’unicité des rôles ni la nécessité de chaque passage. Le degré de nécessité dépend aussi de la réserve.",
+  "next": "Exclure une famille de sites puis le site individuel. À chemin égal, varier le moment d’une bascule ou d’une consommation et éprouver le suffixe depuis le préfixe commun.",
+  "levels": [
+    {
+      "goal": "Trouver le porteur, reconnaître la loi des sauts et prévoir l’arrivée sur le symbole distinctif.",
+      "program": "acteur appui carte detour survol invite but"
+    },
+    {
+      "goal": "Éprouver les deux correspondances de la légende, puis distinguer accès libre et arrivée.",
+      "program": "legende detour invite collecte revisite persiste complet retour detour retour invite but"
+    },
+    {
+      "goal": "Ouvrir la voie de la marque puis rétablir celle du but sans perdre le crédit acquis.",
+      "program": "sol sol invite inverse controle revisite revisite sol invite complet persiste retour revisite revisite controle retablit but"
+    },
+    {
+      "goal": "Associer l’essai des anneaux à la collecte isolée et prévoir le retour.",
+      "program": "legende collecte revisite sonde lien complet reciproque revisite detour retour invite but"
+    },
+    {
+      "goal": "Conserver le pont utile tant que la seconde marque manque, puis l’emprunter une dernière fois.",
+      "program": "fragile detour detour invite survol detour collecte persiste reserve complet revisite revisite pose quitte but"
+    },
+    {
+      "goal": "Anticiper les effets simultanés de la dernière consommation, du changement de région, de la bascule et du troisième crédit.",
+      "program": "ensemble invite collecte revisite revisite revisite reserve pose compose collecte reciproque persiste lien sol inverse controle retour invite complet but"
+    }
+  ],
+  "rules": {
+    "acteur": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        79,
+        85
+      ],
+      "signal": "Un seul cavalier, un seul récepteur, deux invitations proches et aucune direction.",
+      "model": "Le porteur peut être l’une ou l’autre des deux formes rares. L’ancrage relatif favorise le cavalier.",
+      "aim": "Choisir le saut qui rapproche du but tout en séparant les deux contrôles.",
+      "rival": "Le récepteur se déplace ou le clic sélectionne seulement le cavalier.",
+      "test": "Un seul ancien emplacement se vide. Situer la forme de nouveau et prévoir le déplacement du voisinage lumineux.",
+      "principle": "Garder les deux contrôles jusqu’au test d’un geste informatif.",
+      "transfer": "Deux poignées et un même cran accessible.",
+      "exception": "Le décor entier suit la caméra.",
+      "reading": "L’oracle propose de distinguer la silhouette du sol qu’elle occupe et les extrémités du tracé animé.",
+      "focus": [
+        "actual-anchor",
+        "complete-invitations"
+      ]
+    },
+    "appui": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        112,
+        118
+      ],
+      "signal": "Une nouvelle paire d’invitations succède au premier saut.",
+      "model": "L’écart précédent se transporte par permutation des axes et réflexion.",
+      "aim": "Poursuivre sur l’autre branche plutôt que revenir sans information.",
+      "rival": "Les marques cliquables sont fixes ou leur symétrie ne s’étend pas à cette orientation.",
+      "test": "Prédire l’ensemble suivant et comparer le clic sur l’ancien point avec un voisin du centre choisi.",
+      "principle": "Distinguer la zone admise du pixel de saisie et de la permission de continuer.",
+      "transfer": "Plusieurs points désignent la même destination d’un réseau.",
+      "exception": "Un point voisin commande un autre sous-objet.",
+      "reading": "La fiche suggère de recueillir la seconde preuve en avançant.",
+      "focus": [
+        "accepted-cell",
+        "actual-anchor",
+        "complete-invitations"
+      ]
+    },
+    "carte": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        122,
+        137
+      ],
+      "signal": "Deux couples origine et arrivée sont déjà disponibles et le bord restreint les possibilités.",
+      "model": "Les sites futurs se calculent autour de l’arrivée et non de l’origine.",
+      "aim": "Prévoir les cinq invitations de l’arrêt plus central.",
+      "rival": "Un nombre fixe d’options est proposé à chaque geste.",
+      "test": "Comparer l’ensemble exact des sites offerts, y compris les absences.",
+      "principle": "Éprouver une loi locale là où le bord masque le moins ses conséquences.",
+      "transfer": "Détour dans un réseau à portée variable.",
+      "exception": "Une permission dépend aussi d’un compteur.",
+      "reading": "La position est une composante de l’état. Elle suffit ici pour proposer la prochaine portée.",
+      "focus": [
+        "complete-invitations",
+        "actual-anchor"
+      ]
+    },
+    "detour": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        122,
+        137
+      ],
+      "signal": "Plusieurs invitations donnent des distances apparentes différentes à la cible.",
+      "model": "Les distances en décisions sur le graphe peuvent contredire la proximité visuelle.",
+      "aim": "Préserver une suite atteignant le prochain objectif au moindre coût prévu.",
+      "rival": "Le point le plus proche à vol d’oiseau minimise nécessairement le nombre de gestes.",
+      "test": "Comparer les coûts des continuations, puis relire les accès réels depuis le prochain arrêt.",
+      "principle": "Mesurer la distance par composition de transitions admissibles.",
+      "transfer": "Un couloir dirigé oblige à s’éloigner momentanément.",
+      "exception": "Les coûts varient selon les sites.",
+      "reading": "La fiche sépare le graphe des positions et celui des états atteignables.",
+      "focus": [
+        "actual-anchor",
+        "complete-invitations"
+      ]
+    },
+    "survol": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        81,
+        85
+      ],
+      "signal": "Le tracé graphique du saut comprend un coude absent de la liste des commandes.",
+      "model": "Un survol ne consomme pas un deuxième geste et ne prouve aucun contact intermédiaire.",
+      "aim": "Distinguer entrée et animation sans gaspiller une tentative.",
+      "rival": "Les deux segments sont chacun un déplacement compté.",
+      "test": "Comparer premier arrêt visible, débit de la réserve et lieu stabilisé.",
+      "principle": "Vérifier séparément le coût d’une action et la durée de sa représentation.",
+      "transfer": "Un véhicule animé sur plusieurs unités par commande.",
+      "exception": "Le déplacement peut être interrompu à mi-course.",
+      "reading": "La description attribue le survol à la représentation du saut. L’admission porte sur l’arrivée.",
+      "focus": [
+        "actual-anchor",
+        "first-landing",
+        "remaining-meter",
+        "meter-direction"
+      ]
+    },
+    "invite": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        137,
+        147
+      ],
+      "signal": "Une cible ou un motif distinctif se superpose à une invitation.",
+      "model": "L’invitation peut coexister avec un rôle lié au but.",
+      "aim": "Garder l’accès au prochain site particulier dans le plan.",
+      "rival": "Un symbole remplace la permission de clic.",
+      "test": "Prédire la liste des nouvelles destinations et contrôler séparément le succès.",
+      "principle": "Traiter le support et l’occupant comme deux sources de sens.",
+      "transfer": "Un emplacement de rangement marqué reste accessible.",
+      "exception": "Le symbole condamne effectivement l’emplacement.",
+      "reading": "La fiche distingue admission du prochain geste et possibilité de terminer.",
+      "focus": [
+        "actual-anchor",
+        "complete-invitations",
+        "occupied-after-completion"
+      ]
+    },
+    "but": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        157,
+        170
+      ],
+      "signal": "La destination finale est accessible et aucune marque attendue ne manque.",
+      "model": "Le crédit appartient à la présence du porteur au but après mise à jour des obligations.",
+      "aim": "Éprouver la prévision de victoire sans prendre l’écran suivant pour l’arrivée.",
+      "rival": "L’ouverture de la cible ou son illumination suffit à terminer.",
+      "test": "Distinguer l’atterrissage sur la dernière animation, l’incrément de niveau et le retour stable.",
+      "principle": "Conserver une preuve de transition terminale distincte de la scène suivante.",
+      "transfer": "Une sortie après activation d’une série de leviers.",
+      "exception": "Une victoire passive est accordée dès l’ouverture.",
+      "reading": "La fiche place la vérification du succès après les effets du saut.",
+      "focus": [
+        "actual-anchor",
+        "occupied-after-completion",
+        "disposition"
+      ]
+    },
+    "legende": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        86,
+        92
+      ],
+      "signal": "La cible a changé et plusieurs marques rappellent les emplacements du panneau.",
+      "model": "La légende propose une correspondance de cardinalité et de fonction avec des obligations à remplir.",
+      "aim": "Conserver le graphe appris, en ajoutant l’état des marques et de la porte.",
+      "rival": "Le panneau compte le temps ou les signes sont de simples obstacles.",
+      "test": "Prédire les trois témoins séparément avant tout contact, puis en approchant.",
+      "principle": "Transférer une relation connue sans imposer l’ancienne condition terminale.",
+      "transfer": "Des emplacements vides et des interrupteurs de même famille.",
+      "exception": "La ressemblance ne porte que sur la couleur de l’interface.",
+      "reading": "Les marques, les emplacements et le récepteur ont des fonctions distinctes de la barre de réserve.",
+      "focus": [
+        "remaining-marks",
+        "cumulative-slots",
+        "released-goal"
+      ]
+    },
+    "collecte": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        142,
+        150
+      ],
+      "signal": "Le prochain site porte une marque et d’autres restent présentes.",
+      "model": "Une première visite retire cette marque et remplit une seule place. La sortie demeure conditionnelle.",
+      "aim": "Dissocier le progrès local du déverrouillage final.",
+      "rival": "Tout premier contact suffit ou la marque est un bouton momentané.",
+      "test": "Comparer l’identité retirée, le compte et le centre du récepteur.",
+      "principle": "Attendre une concordance entre signe local et témoin distant avant de lier les deux.",
+      "transfer": "Des ressources collectées dans des régions distinctes.",
+      "exception": "Un déclencheur change le compteur sans retirer la ressource.",
+      "reading": "La description propose d’identifier les marques individuellement pour éviter de compter deux fois.",
+      "focus": [
+        "remaining-marks",
+        "cumulative-slots",
+        "released-goal"
+      ]
+    },
+    "persiste": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        147,
+        153
+      ],
+      "signal": "Le porteur a quitté au moins un site acquis.",
+      "model": "La validation persiste lors d’un départ ou sous l’action d’un autre mécanisme.",
+      "aim": "Chercher une remise à zéro ou un paiement répété.",
+      "rival": "Le panneau dépend de l’occupation instantanée.",
+      "test": "Suivre le contenu résiduel, la porte et le compteur après éloignement.",
+      "principle": "Ne partager une même ressource entre deux buts qu’après contrôle de la persistance du premier.",
+      "transfer": "Un poids peut quitter un contact à mémoire.",
+      "exception": "Le contact doit rester occupé.",
+      "reading": "L’ajout à l’ensemble acquis et la bascule d’une phase sont des opérations distinctes.",
+      "focus": [
+        "remaining-marks",
+        "cumulative-slots",
+        "released-goal"
+      ]
+    },
+    "complet": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        157,
+        169
+      ],
+      "signal": "Il manque une seule acquisition visible avant l’épreuve du récepteur.",
+      "model": "La dernière acquisition peut lever une condition sans procurer le crédit terminal.",
+      "aim": "Vérifier l’association entre ensemble complet, dernier emplacement et accès libéré.",
+      "rival": "La disparition de toutes les marques termine immédiatement le niveau.",
+      "test": "Vérifier la nouvelle apparence, le compte plein et l’absence de crédit avant l’arrivée.",
+      "principle": "Chercher la condition de complétude indépendamment de son moyen de réalisation.",
+      "transfer": "Des contacts simultanés ou des objets tous transformés.",
+      "exception": "Une seule propriété d’un sous-ensemble compte.",
+      "reading": "La fiche distingue l’acquisition du test d’occupation et laisse vérifier la traversée proprement dite.",
+      "focus": [
+        "remaining-marks",
+        "cumulative-slots",
+        "released-goal",
+        "occupied-after-completion"
+      ]
+    },
+    "revisite": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        382,
+        388
+      ],
+      "signal": "L’itinéraire passe de nouveau par un site connu.",
+      "model": "Un même lieu peut être utile dans deux états distincts de collecte, de phase ou de ressources.",
+      "aim": "Éviter de supprimer un retour nécessaire par une détection de boucle trop grossière.",
+      "rival": "Le lieu suffit à déterminer toutes les possibilités futures.",
+      "test": "Confronter la position aux marques, aux portes et aux permissions restantes.",
+      "principle": "Ne fusionner deux états que sur les attributs nécessaires à la suite.",
+      "transfer": "Un même carrefour visité avec des clefs différentes.",
+      "exception": "Un réseau statique sans mémoire permet de fusionner les deux visites.",
+      "reading": "L’analyse recommande de comparer l’état joint avant d’éliminer le détour.",
+      "focus": [
+        "actual-anchor",
+        "complete-invitations",
+        "remaining-marks",
+        "gate-families"
+      ]
+    },
+    "retour": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        137,
+        150
+      ],
+      "signal": "Une obligation a été satisfaite loin de la sortie.",
+      "model": "La route vers le récepteur se calcule depuis le nouvel état, avec les acquis maintenus.",
+      "aim": "Conserver la sortie comme but distinct des tâches intermédiaires.",
+      "rival": "Il suffit de rejouer le trajet aller à l’envers.",
+      "test": "Prédire les invitations et le maintien de l’achèvement pendant le retour.",
+      "principle": "Replanifier depuis les effets réels au lieu d’inverser les commandes.",
+      "transfer": "Retour après un pont à sens unique.",
+      "exception": "Un trajet parfaitement réversible autorise l’inversion.",
+      "reading": "L’oracle invite à réévaluer les accès après chaque changement de condition.",
+      "focus": [
+        "actual-anchor",
+        "complete-invitations",
+        "remaining-marks",
+        "cumulative-slots"
+      ]
+    },
+    "sol": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        81,
+        89
+      ],
+      "signal": "Deux familles de barrières entourent des zones utiles et le sol reste visible dans certains motifs.",
+      "model": "L’aspect du fond peut indiquer la permission courante sans changer la loi de déplacement.",
+      "aim": "Prendre un point de vue d’où les deux prédictions divergent.",
+      "rival": "Les teintes sont décoratives ou définissent des permissions fixes.",
+      "test": "Comparer la liste projetée et l’état de chaque famille avant tout changement de phase.",
+      "principle": "Croiser le motif visuel avec un accès qui aurait dû exister géométriquement.",
+      "transfer": "Des rails ouverts laissent voir la voie.",
+      "exception": "Le sol visible reste infranchissable.",
+      "reading": "Le contraste entre rails et barreau donne un indice indépendant de l’identité chromatique.",
+      "focus": [
+        "gate-families",
+        "complete-invitations"
+      ]
+    },
+    "inverse": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        149,
+        153
+      ],
+      "signal": "Le site visé combine les deux signes des obstacles.",
+      "model": "L’atterrissage y échange les permissions des familles même à distance.",
+      "aim": "Tester le mécanisme sur le chemin de la prochaine marque.",
+      "rival": "Les portes s’ouvrent toutes ou le site change uniquement l’aspect des voisines.",
+      "test": "Observer les deux familles et recalculer les destinations depuis l’arrivée.",
+      "principle": "Vérifier ensemble gains et pertes d’accès après une intervention.",
+      "transfer": "Un répartiteur alimente alternativement deux voies.",
+      "exception": "Un interrupteur à usage unique rend la relation non réversible.",
+      "reading": "La fiche propose une inversion au contact, et non au survol.",
+      "focus": [
+        "gate-families",
+        "actual-anchor",
+        "complete-invitations"
+      ]
+    },
+    "controle": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        137,
+        146
+      ],
+      "signal": "Un nouvel état des portes vient de modifier les passages supposés.",
+      "model": "L’admission dépend de la phase en vigueur au départ du geste.",
+      "aim": "Éprouver le maintien de la phase et un passage conditionnel.",
+      "rival": "Le changement de couleur n’a pas de conséquence sur l’entrée.",
+      "test": "Vérifier l’arrivée et recenser les accès maintenant absents.",
+      "principle": "Distinguer le signal d’une permission de l’effet fonctionnel constaté.",
+      "transfer": "Un pont alimenté reste ouvert lors du passage.",
+      "exception": "Un passage différé attend une commande de plus.",
+      "reading": "La règle d’admission porte sur le groupe dans la phase courante.",
+      "focus": [
+        "gate-families",
+        "actual-anchor",
+        "complete-invitations"
+      ]
+    },
+    "retablit": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        149,
+        153
+      ],
+      "signal": "Le chemin de sortie exige la phase opposée à celle qui a permis l’acquisition.",
+      "model": "Une seconde visite remet les portes dans leur état ancien et conserve les marques obtenues.",
+      "aim": "Éliminer l’hypothèse d’une activation unique.",
+      "rival": "Le commutateur est épuisé ou réinitialise toute la scène.",
+      "test": "Comparer familles, compteur et permission d’entrer sur la cible.",
+      "principle": "Répéter une intervention en conservant une autre variable déjà modifiée.",
+      "transfer": "Inverser un aiguillage sans rendre le chargement.",
+      "exception": "Un interrupteur verrouillé ne commute plus.",
+      "reading": "La fiche dissocie la phase réversible de l’ensemble croissant des acquisitions.",
+      "focus": [
+        "gate-families",
+        "remaining-marks",
+        "complete-invitations"
+      ]
+    },
+    "sonde": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        112,
+        118
+      ],
+      "signal": "Deux motifs homologues et un trajet de collecte possible se présentent.",
+      "model": "Un lien entre régions pourrait rendre l’entrée utile pour la tâche.",
+      "aim": "Organiser un essai sur le chemin de la marque isolée.",
+      "rival": "Le motif est un appui ordinaire ou une menace.",
+      "test": "Vérifier que le premier anneau sera admissible et conserver une possibilité de reprise.",
+      "principle": "Chercher une expérience informative qui reste utile si la première hypothèse échoue.",
+      "transfer": "Tester un passage sur le chemin d’une ressource.",
+      "exception": "Un piège irréversible exige une autre évaluation du risque.",
+      "reading": "La fiche privilégie les tests couplés à une collecte utile.",
+      "focus": [
+        "complete-invitations",
+        "actual-anchor"
+      ]
+    },
+    "lien": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        157,
+        170
+      ],
+      "signal": "L’entrée choisie a un correspondant à distance.",
+      "model": "L’arrêt visible peut différer de l’entrée, puis la portée se recalcule autour de l’arrêt.",
+      "aim": "Vérifier la destination et le débit d’une seule commande.",
+      "rival": "Le cercle est un simple support ou provoque une oscillation entre ses extrémités.",
+      "test": "Comparer l’entrée du film, la position stable, le débit et les invitations.",
+      "principle": "Représenter l’effet intermédiaire et son endroit d’application finale.",
+      "transfer": "Un convoyeur déplace la pièce dès le dépôt.",
+      "exception": "Deux signes identiques ne garantissent aucun appariement.",
+      "reading": "L’ordre proposé ne réalise qu’une redirection par commande.",
+      "focus": [
+        "first-landing",
+        "actual-anchor",
+        "complete-invitations",
+        "remaining-meter",
+        "meter-direction"
+      ]
+    },
+    "reciproque": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        88,
+        93
+      ],
+      "signal": "Une redirection a donné un sens possible à l’autre extrémité.",
+      "model": "Le lien pourrait rester actif dans le sens inverse après acquisition.",
+      "aim": "Prévoir le retour et l’intégrité des acquis.",
+      "rival": "La voie est à sens unique ou les usages alternent.",
+      "test": "Contrôler la paire entrée et arrêt en sens opposé et la persistance de la collecte.",
+      "principle": "Vérifier la réciprocité par une seconde intervention utile.",
+      "transfer": "Un trajet de navette aller-retour.",
+      "exception": "Un transport consommable disparaît au premier usage.",
+      "reading": "L’oracle rappelle que la ressemblance entre anneaux ne suffit pas à conclure.",
+      "focus": [
+        "first-landing",
+        "actual-anchor",
+        "remaining-marks",
+        "cumulative-slots"
+      ]
+    },
+    "fragile": {
+      "unit": [
+        5
+      ],
+      "lines": [
+        90,
+        94
+      ],
+      "signal": "Un appui fissuré apparaît sans mesure directe de son effet.",
+      "model": "Conserver les hypothèses d’un sol ordinaire, d’une menace, d’un transport et d’une consommation différée.",
+      "aim": "Éviter de dépenser un retour utile avant de connaître la loi.",
+      "rival": "La fissure est uniquement décorative.",
+      "test": "Suivre la persistance du support à distance, au contact et au départ.",
+      "principle": "Traiter un signe inédit comme une hypothèse révisable sur le moment de l’effet.",
+      "transfer": "Un sol peut s’effondrer après la traversée.",
+      "exception": "Un risque invisible se déclenche avant l’arrêt.",
+      "reading": "La fiche suggère une perte au départ. La première image ne vérifie aucun déclenchement.",
+      "focus": [
+        "actual-anchor",
+        "departed-supports"
+      ]
+    },
+    "reserve": {
+      "unit": [
+        5
+      ],
+      "lines": [
+        137,
+        147
+      ],
+      "signal": "Les routes projetées exigent encore une traversée depuis la région de collecte.",
+      "model": "Un support admissible maintenant peut devenir indispensable au retour.",
+      "aim": "Protéger une ressource dont la consommation compromettrait la suite.",
+      "rival": "Une permission locale garantit une solution.",
+      "test": "Calculer la faisabilité du suffixe de chaque option et vérifier l’état de l’appui conservé.",
+      "principle": "Réserver les ressources dont la suppression rend le reste inaccessible dans le modèle.",
+      "transfer": "Une clef consommable ouvre deux portes candidates.",
+      "exception": "L’objet se reconstitue après une attente.",
+      "reading": "La fiche distingue le contrôle d’entrée de la viabilité à long terme.",
+      "focus": [
+        "departed-supports",
+        "actual-anchor",
+        "complete-invitations"
+      ]
+    },
+    "pose": {
+      "unit": [
+        5
+      ],
+      "lines": [
+        149,
+        155
+      ],
+      "signal": "Le trajet va poser le porteur sur le support suspect.",
+      "model": "Une dégradation au départ laisse une première occupation stable.",
+      "aim": "Distinguer danger immédiat, redirection et perte différée.",
+      "rival": "La surface détruit ou déplace le mobile dès l’entrée.",
+      "test": "Comparer première arrivée, lieu de repos, disponibilité et surfaces perdues.",
+      "principle": "Ne pas conclure à l’innocuité avant d’avoir vérifié le départ.",
+      "transfer": "Une passerelle se replie derrière le voyageur.",
+      "exception": "Une case létale ne laisse pas de départ à tester.",
+      "reading": "L’hypothèse oracle conserve la dalle à l’instant de la pose.",
+      "focus": [
+        "first-landing",
+        "actual-anchor",
+        "departed-supports",
+        "disposition"
+      ]
+    },
+    "quitte": {
+      "unit": [
+        5
+      ],
+      "lines": [
+        157,
+        169
+      ],
+      "signal": "Le départ a plusieurs destinations proposées mais une seule garde la sortie accessible.",
+      "model": "La perte de l’appui à la première sortie doit être intégrée au choix de l’arrivée.",
+      "aim": "Emprunter le seul successeur dont le suffixe reste viable.",
+      "rival": "Un passage de retour par l’appui restera possible.",
+      "test": "Vérifier le trou apparu, l’absence d’invitation au retour et l’admission du but.",
+      "principle": "Calculer les ressources restantes après la transition, avant de classer les successeurs.",
+      "transfer": "Quitter une plateforme qui retire sa connexion après usage.",
+      "exception": "Le signe persiste sous forme d’un autre appui.",
+      "reading": "La description place la perte avant les effets à destination.",
+      "focus": [
+        "departed-supports",
+        "actual-anchor",
+        "complete-invitations"
+      ]
+    },
+    "ensemble": {
+      "unit": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "lines": [
+        122,
+        131
+      ],
+      "signal": "Les trois marques, la bascule, un appui inédit et un lien potentiel coexistent.",
+      "model": "Plusieurs combinaisons des lois déjà vues peuvent rendre compte de la scène.",
+      "aim": "Établir un trajet complet et choisir les contacts qui départageront les combinaisons.",
+      "rival": "Chaque mécanisme pourrait être résolu en ignorant les autres.",
+      "test": "Prédire dès le premier geste les conditions du crédit final et réexaminer chaque changement.",
+      "principle": "Composer les sous-modèles sur un état partagé et vérifier leurs limites d’application.",
+      "transfer": "Un voyage combine clefs, passages à sens unique et verrou réversible.",
+      "exception": "Le nouvel univers change la loi d’un élément familier.",
+      "reading": "La fiche propose de maintenir ensemble position, acquisitions, phase, appuis et coût.",
+      "focus": [
+        "complete-invitations",
+        "remaining-marks",
+        "gate-families",
+        "departed-supports"
+      ]
+    },
+    "compose": {
+      "unit": [
+        4,
+        5
+      ],
+      "lines": [
+        157,
+        170
+      ],
+      "signal": "Le porteur quitte un support fragile en entrant sur un lien.",
+      "model": "Perte et redirection s’appliquent au même geste, sur des sites distincts.",
+      "aim": "Tester la composition sans double débit et prévoir la nouvelle région.",
+      "rival": "Le transport annule la consommation ou exige un second geste.",
+      "test": "Observer l’ancien support, l’arrêt intermédiaire, le nouvel ancrage et la jauge.",
+      "principle": "Attacher chaque effet à sa phase dans une transition composée.",
+      "transfer": "Un ascenseur referme la porte de l’étage quitté et ouvre celle d’arrivée.",
+      "exception": "Un effet prioritaire annule tous les suivants.",
+      "reading": "L’oracle ordonne retrait de l’appui, entrée et redirection avant le test du but.",
+      "focus": [
+        "departed-supports",
+        "first-landing",
+        "actual-anchor",
+        "remaining-meter",
+        "meter-direction"
+      ]
+    }
+  }
+}

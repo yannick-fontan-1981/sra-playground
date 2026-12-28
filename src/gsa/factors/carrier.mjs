@@ -85,3 +85,24 @@ export function destination(group,delta){
   if(!group.consistent(places))return;
   return group.pose(places);
 }
+
+// Object numbers are local to a segmentation. Restore the public
+// assembly after simulation on a reconstructed surface. A match must
+// include every part. No remembered fragment may certify a movement.
+export function publicCarrier(projected,observed){
+  if(!projected?.parts?.length||projected.parts.some(t=>t.signature==null||t.assumed))return;
+  const matches=observed.filter(g=>g.rate===projected.rate&&key(g.center)===key(projected.center)&&
+    g.parts.length===projected.parts.length&&
+    g.parts.every((t,j)=>!t.assumed&&t.signature===projected.parts[j].signature));
+  if(matches.length===1)return matches[0];
+}
+
+// A failed pairwise segmentation can leave a motion unregistered.
+// Reacquire the carrier from fresh public components by type and
+// displacement scale before consulting the predicted position. A
+// memory-only fragment or two compatible carriers leave it unresolved.
+export function relocate(prior,visible){
+  const candidates=visible.filter(g=>g.rate===prior.rate&&key(g.sign)===key(prior.sign)&&
+    g.parts.every(t=>!t.assumed)&&g.parts.some(t=>prior.parts.some(u=>u.kind===t.kind)));
+  if(candidates.length===1)return candidates[0].center;
+}

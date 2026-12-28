@@ -1,8 +1,8 @@
 // Compare a row of controls with the measured directions of a board.
 // Interpret only the differences between otherwise homologous marks.
 // An all-direction mark is left without a translation prediction.
+import {pixel as sample} from './geometry.mjs';
 import {key,at,by,vector} from './scene.mjs';
-const sample=(s,[x,y])=>s.rows[y]?.[x];
 const multiple=(v,n)=>v.map(x=>x*n||0);
 const unit=v=>v.map(x=>Math.sign(x)||0);
 const limit=(vectors,k)=>Math.max(...vectors.map(p=>Math.abs(p[k])));

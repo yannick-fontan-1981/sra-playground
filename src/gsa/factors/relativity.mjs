@@ -1,11 +1,10 @@
 // Relative positions in the coordinate system of a moving observer.
 // Learn which contact transformations recur. The synthesis keeps
 // alternatives until a public observation can discriminate them.
+import {samePoint as same,norm1 as norm} from './geometry.mjs';
 import {by} from './scene.mjs';
 import {judgments,checks} from './facets.mjs';
-const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 const name=t=>t.from.join()+'>'+t.to.join();
-const norm=p=>Math.abs(p[0])+Math.abs(p[1]);
 function stationary(t){return same(t.from,t.to)}
 export function induction(episodes){
   const roles=judgments(episodes.map(t=>t.rows));

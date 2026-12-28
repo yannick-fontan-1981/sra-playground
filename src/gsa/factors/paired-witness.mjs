@@ -1,8 +1,8 @@
+import {sameEncoding as same} from './collections.mjs';
 // A paid omission trial supplies the same opening, preparation only,
 // trigger only, and preparation followed by trigger. Compare categorical
 // outcomes without subtracting palette indices or counting a mere
 // preservation of the preparation as an interaction.
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function isolate(first,prepared,control,result){
   const scenes=[first,prepared,control,result];
   if(scenes.some(t=>!t||!t.rows?.length||t.h!==first.h||t.w!==first.w))return;

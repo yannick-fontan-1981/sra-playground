@@ -1,17 +1,18 @@
+import {RevisableStudy} from './revisable-study.mjs';
 import {at,grain,key,vector} from './scene.mjs';
 import {examples} from './lattice-surface.mjs';
 import {infer,sample,projection} from './lattice-projection.mjs';
 import {radius,readings} from './lattice-sampling.mjs';
+import {visibleFaces,faceColors,faceTests,contour,clearance} from './lattice-faces.mjs';
+import {scaffold} from './lattice-supports.mjs';
 import {compose} from './lattice-growth.mjs';
 
 // Pick a legal seed after simulating the full extent of the build.
 function anchor(board,anchors,positions,bounds){
-  const [w,h]=bounds,[x,y,r,b]=board;
   const room=point=>{
     let margin=Infinity;
     for(const p of positions){
-      const [a,c]=at(point,p);
-      margin=Math.min(margin,a-w-x,c-h-y,r-a-w,b-c-h);
+      margin=Math.min(margin,clearance(at(point,p),board,bounds));
     }
     return margin;
   };
@@ -33,16 +34,8 @@ export function plan(input,chart,state){
   }
   return placed;
 }
-export function predict(input,layers){
-  const colors=new Map();
-  for(const {origin:[u,v]}of layers.slice().sort((a,b)=>a.depth-b.depth)){
-    for(const [id,[x,y]]of colors)if(input.sample(x-u,y-v)!=null)colors.delete(id);
-    for(const t of input.model.sides)for(const [x,y]of t.cells){
-      const p=[x+u,y+v];
-      colors.set(key(p),[...p,t.ink]);
-    }
-  }
-  return colors;
+export function predict(input,layers,order){
+  return faceColors(visibleFaces(input,layers,order));
 }
 export function matches(s,input,colors){
   const {board:[l,u,r,b],palette,zoom}=input.model;
@@ -65,6 +58,7 @@ export function build(s,left,flags={}){
   if(!axes)return;
   const input={axes,model,target,space:projection(axes),colors:sides.map(t=>t.ink),sample:sample(axes)};
   if(!matches(s,input,new Map()))return;
+  if(flags.faceTests)input.contour=contour(input,s);
   for(const chart of readings(input,flags.sizes)){
     const result=compose(input,chart,{max:Math.min(left,12),...flags});
     if(result.incomplete)return;
@@ -87,8 +81,11 @@ export function spans(colors){
   return out;
 }
 
-export class LatticeStudy{
-  constructor(flags={}){this.flags=flags;this.confirmed=new Map();this.boundary()}
+export class LatticeStudy extends RevisableStudy{
+  constructor(flags={}){
+    super('retract a construction whose visible faces contradict the projected lattice');
+    this.flags=flags;this.confirmed=new Map();this.boundary();
+  }
   boundary(){
     this.path=undefined;this.input=undefined;this.chart=undefined;this.result=undefined;
     this.paused=false;this.i=0;this.resume=undefined;
@@ -117,6 +114,12 @@ export class LatticeStudy{
       alternatives:result.solutions.length,step:i+1,action:next,remaining:path.length-i,
       role,supportCount:support,predicted:expected.size,visible:spans(expected),
       repeated:path.some((t,j)=>path.slice(0,j).some(u=>key(u.origin)===key(t.origin)))};
+    if(!i&&this.flags.scaffolds)proof.scaffold=scaffold(input,path);
+    if(this.flags.faceTests){
+      const test=faceTests(input,path.slice(0,i),next);
+      if(!test)return;
+      proof.faces=test;
+    }
     const command={d:6,p};
     return {command,proof,terminal,expected,future:path.slice(i+1),utility:2+Math.log2(1+i)+Math.log2(1+support)};
   }
@@ -134,11 +137,4 @@ export class LatticeStudy{
     }
     return {ok,correctPaint:!credit&&ok};
   }
-  recovery(b,initial,previous){
-    if(!this.resume||!previous||b.left<2||b.o.frame_hash===previous.hash)return;
-    const rationale='retract a construction whose visible faces contradict the projected lattice';
-    if(b.canUndo)return {host:'undo',before:previous,rationale};
-    if(b.canReset&&b.o.frame_hash!==initial.hash)return {host:'reset',before:initial,rationale};
-  }
-  restored(){this.paused=true}
 }

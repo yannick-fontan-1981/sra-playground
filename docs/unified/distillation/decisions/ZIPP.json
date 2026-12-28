@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "code": "ZIPP",
+  "path": "b0383a5f677bb09a5315428d5ba4736cd341e526041dffaf8302dfd3cb049cda",
+  "instrument": "designations",
+  "world": "Une chaîne ordonnée occupe une partie d’un graphe physique. Le lieu désigné peut être une nouvelle extrémité ou le nom d’une étape à rétablir.",
+  "principle": "Raisonner avec le graphe résiduel pour les extensions et garder la séquence complète pour les corrections. Distinguer adresse d’une occurrence et déplacement conditionné par une liaison.",
+  "limits": "Les restrictions de degré sont nécessaires pour une extension simple. Elles n’excluent pas un futur après correction de l’historique.",
+  "next": "Éprouver les deux représentations sous suppression, changement de canal, graphe irrégulier et orientation variable.",
+  "levels": [
+    {
+      "goal": "Repérer le départ, le cadre d’arrivée et la loi des deux commandes de désignation.",
+      "program": "essai bord bord attendre mur rang préparer fin"
+    },
+    {
+      "goal": "Ressortir du côté de l’origine sans fermer un cycle séparé.",
+      "program": "cycle degré attendre degré rang rang bord bord couloir rang mur rang préparer rang fin"
+    },
+    {
+      "goal": "Garder une entrée utilisable vers une arrivée intérieure et distinguer deux ordres de passage.",
+      "program": "entrée couloir couloir rang bord bord couloir mur bord rang bord rang attendre préparer fin"
+    },
+    {
+      "goal": "Partir au centre, distinguer l’obligation d’accès du choix libre entre plusieurs trajets.",
+      "program": "entrée option degré bord mur rang bord mur attendre mur rang rang bord mur fin"
+    },
+    {
+      "goal": "Traiter les poches avant d’en fermer les derniers passages.",
+      "program": "poche degré bord option rang bord rang bord bord couloir mur bord rang attendre mur poche mur rang rang rang ruban rang rang fin"
+    },
+    {
+      "goal": "Composer les traversées entre zones jusqu’au dernier segment encore continu.",
+      "program": "zone degré bord rang bord attendre couloir mur couloir rang bord rang poche mur rang rang ruban rang mur rang ruban mur rang fin"
+    }
+  ],
+  "rules": {
+    "essai": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        83,
+        96
+      ],
+      "signal": "Un point singulier et un cadre vide sont reliés par une grille.",
+      "model": "Le point peut être l’extrémité d’un tracé et le cadre son dernier emplacement.",
+      "aim": "Essayer une extension courte et confronter les commandes qui visent le même voisin.",
+      "rival": "Le clic déplacerait directement le point vers une destination quelconque.",
+      "test": "Comparer le déplacement de la tête et le résultat des commandes voisines.",
+      "principle": "Déduire l’unité de déplacement avant d’interpréter le rôle d’une cible.",
+      "transfer": "Réseau de postes reliés par étapes locales.",
+      "exception": "Deux canaux équivalents sur un premier ajout peuvent différer lors d’un retour.",
+      "reading": "Le document suggère de séparer le point piloté et le but."
+    },
+    "bord": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        153,
+        164
+      ],
+      "signal": "Une portion du bord a peu de passages vers le reste du réseau.",
+      "model": "Une cellule ordinaire doit pouvoir être entrée et quittée sans réutiliser le préfixe.",
+      "aim": "Visiter une extrémité du détour avant de perdre son raccord.",
+      "rival": "Le nombre d’emplacements encore libres garantirait un parcours suffisant.",
+      "test": "Tester la prochaine tête et les contraintes du graphe restant.",
+      "principle": "Comparer la disponibilité des liens à la simple présence des lieux.",
+      "transfer": "Traitement de ressources reliées par un accès restreint.",
+      "exception": "Une réouverture ou un saut pourrait lever la contrainte.",
+      "reading": "La connectivité résiduelle lie les deux extrémités."
+    },
+    "attendre": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        117,
+        127
+      ],
+      "signal": "La sortie est déjà voisine tandis que des emplacements restent libres.",
+      "model": "Une entrée prématurée dans l’arrivée ne devrait pas clôturer le parcours.",
+      "aim": "Poursuivre par une autre voie en laissant le dernier accès libre.",
+      "rival": "Le but serait un simple point à atteindre au plus tôt.",
+      "test": "Tester l’extension, la conservation du niveau et la réponse des deux commandes dirigées vers le but.",
+      "principle": "Distinguer l’accessibilité d’un lieu de la satisfaction des préconditions de clôture.",
+      "transfer": "Borne de validation après inspection de toutes les stations.",
+      "exception": "L’équivalence de deux refus ne suffit pas à expliquer leur cause.",
+      "reading": "Le document indique un refus local avant couverture complète."
+    },
+    "mur": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        137,
+        151
+      ],
+      "signal": "Un point du tracé côtoie la tête derrière une séparation.",
+      "model": "L’adresse d’une occurrence pourrait permettre l’effacement même sans liaison physique.",
+      "aim": "Conserver une extension et éprouver les deux modes de retour en parallèle sur des copies du préfixe.",
+      "rival": "La barrière empêcherait aussi une modification de l’historique.",
+      "test": "Prédire le maintien par la direction et le retour à l’empreinte antérieure par le clic.",
+      "principle": "Séparer la cible symbolique et le passage matériel dans les gardes d’action.",
+      "transfer": "Sélection directe d’une étape dans un historique inaccessible par le réseau.",
+      "exception": "Une destination non visitée ne dispose d’aucun rang éditable.",
+      "reading": "Les priorités changent selon le mode de désignation."
+    },
+    "rang": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        137,
+        151
+      ],
+      "signal": "Un point ancien distinct du prédécesseur peut être atteint par une liaison directe.",
+      "model": "Les deux modes peuvent retirer plusieurs étapes en une seule commande.",
+      "aim": "Mesurer l’effacement potentiel tout en conservant le préfixe lors du geste choisi.",
+      "rival": "Un retour ne supprimerait qu’une seule étape quelle que soit la position visée.",
+      "test": "Vérifier les deux états obtenus contre l’empreinte du rang visé.",
+      "principle": "Mémoriser un ordre tant que des opérations peuvent en effacer un suffixe.",
+      "transfer": "Révision de versions ou d’une liste ordonnée.",
+      "exception": "Des rangs multiples obligeraient à identifier l’occurrence exacte.",
+      "reading": "Une direction vers une occurrence ancienne peut elle aussi tronquer."
+    },
+    "préparer": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        153,
+        164
+      ],
+      "signal": "Une dernière liaison doit encore rester ouverte vers le cadre.",
+      "model": "L’avant-dernier lieu peut concilier couverture et accès au terme.",
+      "aim": "Atteindre ce support avant la validation.",
+      "rival": "Tout ordre des deux dernières cellules serait admissible.",
+      "test": "Vérifier la pose attendue, les obligations encore insatisfaites et le maintien du niveau.",
+      "principle": "Prévoir le dernier appui depuis le but souhaité.",
+      "transfer": "Retour par un portail unique après inspection.",
+      "exception": "Une liaison indirecte modifierait le dernier appui.",
+      "reading": "L’extrémité de la chaîne doit garder un voisin disponible."
+    },
+    "cycle": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        228,
+        236
+      ],
+      "signal": "Un retour vers le même bord semble possible par plusieurs branches.",
+      "model": "Une branche peut fermer une boucle séparée du reste.",
+      "aim": "Engager l’itinéraire qui maintient une chaîne complète.",
+      "rival": "Toute nouvelle cellule réduisant le reste serait équivalente.",
+      "test": "Examiner les degrés et la propagation des liens forcés après la première décision.",
+      "principle": "Exclure les sous-cycles lorsqu’une traversée continue est exigée.",
+      "transfer": "Tournée sans rupture entre deux postes.",
+      "exception": "Des degrés admissibles ne prouvent pas une solution.",
+      "reading": "Le dossier fournit une branche alternative qui enferme un cycle."
+    },
+    "degré": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        170,
+        176
+      ],
+      "signal": "Une liaison restante semble imposée par un petit nombre de voisins encore libres.",
+      "model": "Les obligations de deux sites peuvent se propager jusqu’à la tête.",
+      "aim": "Préserver le dernier prédécesseur compatible avec une traversée complète.",
+      "rival": "Le plus grand nombre de voisins serait toujours préférable.",
+      "test": "Vérifier les liens forcés et la position résultante.",
+      "principle": "Propager les contraintes d’usage à plusieurs étapes avant d’agir.",
+      "transfer": "Ordonnancement d’éléments avec peu de successeurs valides.",
+      "exception": "Une contrainte locale ne décide pas de la faisabilité globale.",
+      "reading": "La suppression d’un lien peut rendre un autre obligatoire."
+    },
+    "entrée": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        260,
+        272
+      ],
+      "signal": "Une tête initiale permet plusieurs ajouts localement acceptables.",
+      "model": "Une entrée peut couper l’accès à une branche ou relier trop tôt les deux extrémités.",
+      "aim": "Choisir un départ qui laisse un chemin vers les portions voisines.",
+      "rival": "Le premier pas serait sans importance avant la première impasse visible.",
+      "test": "Examiner les options du graphe résiduel et la conformité du premier déplacement.",
+      "principle": "Évaluer la réversibilité d’une décision par les possibilités qu’elle laisse.",
+      "transfer": "Entrée dans un atelier traversable une seule fois.",
+      "exception": "Un mauvais départ peut parfois être réparé par rétraction.",
+      "reading": "Le mouvement proche du terme n’est pas une mesure suffisante."
+    },
+    "couloir": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        153,
+        164
+      ],
+      "signal": "Un couloir relie des portions qui cesseraient de communiquer après occupation.",
+      "model": "Le chemin retenu fixe le moment où ce couloir cesse de servir.",
+      "aim": "Rejoindre le prochain accès sans isoler une portion encore nécessaire.",
+      "rival": "L’occupation des deux côtés dans n’importe quel ordre permettrait le même raccord.",
+      "test": "Suivre la tête et les possibilités de sortie imposées aux lieux voisins.",
+      "principle": "Distinguer l’accès présent de la disponibilité future.",
+      "transfer": "Réseau dont une ressource se ferme après usage.",
+      "exception": "L’extension stricte demeure une hypothèse si une rétraction est autorisée.",
+      "reading": "Le graphe résiduel ne permet que les ajouts."
+    },
+    "option": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        286,
+        298
+      ],
+      "signal": "La propagation laisse subsister plusieurs candidats plausibles.",
+      "model": "Une solution peut exploiter un ordre différent du trajet décrit dans le dossier.",
+      "aim": "Tester la branche retenue sans la considérer comme la seule.",
+      "rival": "Le témoin de lecture serait un ordre obligatoire.",
+      "test": "Comparer les possibilités admises, la tête effectivement obtenue et la suite validée.",
+      "principle": "Distinguer un témoin suffisant d’un ordre nécessaire.",
+      "transfer": "Différentes ordonnances d’une tâche à contraintes partielles.",
+      "exception": "Plusieurs continuations locales peuvent cacher une solution globale unique.",
+      "reading": "La source distingue une première contrainte de la liberté ultérieure."
+    },
+    "poche": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        316,
+        326
+      ],
+      "signal": "Un petit ensemble se raccorde par quelques accès vulnérables.",
+      "model": "Le départ ou la consommation d’une jonction peut condamner cette poche.",
+      "aim": "Desservir l’intérieur pendant qu’une sortie subsiste.",
+      "rival": "On pourrait revenir après épuisement des bords.",
+      "test": "Vérifier les obligations du sous-graphe, la nouvelle tête et les anciens rangs accessibles.",
+      "principle": "Prioriser un détour qui évite une obligation devenue inaccessible.",
+      "transfer": "Visite d’une branche qui dépend d’un dernier passage.",
+      "exception": "Un détour n’est justifié que dans le modèle de passage actuel.",
+      "reading": "La lecture donne deux risques de fermeture dont une poche centrale tardive."
+    },
+    "zone": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        348,
+        358
+      ],
+      "signal": "Le point d’origine est à l’intérieur et des barrières séparent plusieurs régions.",
+      "model": "Le prochain ajout peut imposer un ordre de traversée entre les régions.",
+      "aim": "Éviter la première croissance de couverture qui enfermerait les dernières cellules.",
+      "rival": "La croissance de la jauge suffirait à valider le prochain chemin.",
+      "test": "Comparer la position prévue et la compatibilité des raccords projetés.",
+      "principle": "Évaluer le prochain état par sa capacité à servir les régions restantes.",
+      "transfer": "Organisation de passages interdépendants.",
+      "exception": "Un lien encore invisible peut réviser la séparation des régions.",
+      "reading": "Le dossier décrit l’attrait trompeur d’une extension locale."
+    },
+    "ruban": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        352,
+        366
+      ],
+      "signal": "Les portions intérieures du parcours sont traitées et une liaison subsiste sur le bord.",
+      "model": "Une chaîne de visites forcées peut encore relier la tête et le but.",
+      "aim": "Préserver et suivre le dernier couloir utilisable.",
+      "rival": "Le retour à une occurrence voisine serait équivalent à prolonger la suite.",
+      "test": "Vérifier la tête, les degrés projetés et les conséquences des reprises voisines.",
+      "principle": "Composer les derniers pas à partir des contraintes du sous-graphe encore ouvert.",
+      "transfer": "Séquence finale d’une tournée à usage unique.",
+      "exception": "Une rétraction changerait l’ensemble des opérations encore dues.",
+      "reading": "Le dernier ruban concerne les cellules qui restent après la couverture interne."
+    },
+    "fin": {
+      "unit": [
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        60,
+        79
+      ],
+      "signal": "La sortie seule reste à servir et une liaison y conduit.",
+      "model": "Une couverture intégrale suivie de la bonne extrémité pourrait clôturer la tâche.",
+      "aim": "Essayer le dernier ajout sans confondre retour et nouvelle visite.",
+      "rival": "Un clic de validation séparé serait nécessaire.",
+      "test": "Prédire le crédit public et comparer l’effet de deux commandes vers cette cible.",
+      "principle": "Contrôler réellement la conjonction de la couverture et de l’extrémité.",
+      "transfer": "Livraison terminale après parcours de toutes les stations.",
+      "exception": "La dernière image d’une animation n’est pas un critère de succès suffisant.",
+      "reading": "La source décrit une acceptation après le dernier raccord."
+    }
+  }
+}

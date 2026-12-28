@@ -1,8 +1,8 @@
 // Infer a cell field from the free region and its surrounding strips.
 // Unlike a lattice of repeated pieces, an empty interior can be informative.
 // A tile's border supplies its material. Retain marks inside as attributes.
+import {indices as range} from './collections.mjs';
 import {unit} from './scene.mjs';
-const range=n=>Array.from({length:n},(_,i)=>i);
 const same=a=>a.length&&a.every(c=>c===a[0]);
 const fieldSize=g=>g.w*g.h;
 export function neighbor(g,i,d,wrap=false){

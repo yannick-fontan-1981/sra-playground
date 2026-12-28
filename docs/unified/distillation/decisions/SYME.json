@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "code": "SYME",
+  "path": "857990a7a27a1af00783d2759b1d1412f38f3ffc87c24016905d1b584d0d1f21",
+  "instrument": "mending",
+  "world": "Je cherche une famille de transformations qui prédit une valeur à partir de positions correspondantes. Une relation peut survivre à une erreur, même lorsque cette erreur empêche la clôture.",
+  "principle": "Distinguer les deux termes d’un désaccord, identifier le témoin fiable et conserver la référence de départ. Éprouver l’action par son étendue et son effet sur le résidu.",
+  "limits": "Une symétrie exacte reste insuffisante si plusieurs valeurs cohérentes sont acceptables dans la reconstruction. La règle de correction est à éprouver dans chaque univers.",
+  "next": "Changer les axes, la résolution, les classes de valeurs et les conventions de capture. Comparer une altération symétrique au rétablissement des valeurs de référence.",
+  "levels": [
+    {
+      "goal": "Déterminer la réflexion et conserver l’axe des points fixes.",
+      "program": "axis pair pair pair paired witness pair paired finish"
+    },
+    {
+      "goal": "Retrouver le nouvel axe et dissocier plusieurs marqueurs de rupture.",
+      "program": "turn pair markers pair markers paired markers pair gauge markers pair finish"
+    },
+    {
+      "goal": "Préférer le demi-tour à chaque réflexion isolée.",
+      "program": "centre centre pair markers centre pair paired centre gauge centre pair markers centre pair finish"
+    },
+    {
+      "goal": "Passer du désaccord binaire à une anomalie dans un groupe de quatre.",
+      "program": "orbit majority preserve majority gauge orbit majority finish"
+    },
+    {
+      "goal": "Réparer quatorze écarts en évitant un cycle réversible.",
+      "program": "orbit majority preserve majority orbit preserve majority gauge orbit majority cycle preserve majority finish"
+    },
+    {
+      "goal": "Conserver une même relation malgré l’augmentation de la variété.",
+      "program": "palette orbit majority preserve palette majority orbit majority gauge preserve palette majority orbit majority preserve orbit gauge majority preserve finish"
+    }
+  ],
+  "rules": {
+    "axis": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        154,
+        164
+      ],
+      "signal": "Les paires situées à égale distance d’un axe visible par leurs accords diffèrent rarement.",
+      "model": "La réflexion peut définir des positions homologues.",
+      "aim": "Tester une première réparation en préservant les points fixes.",
+      "rival": "La teinte atypique suffirait à déterminer une couleur de remplacement.",
+      "test": "Prédire la valeur depuis le partenaire puis mesurer quelle cellule réagit.",
+      "principle": "Évaluer une relation par ses accords avant de l’utiliser sur les désaccords.",
+      "transfer": "Reflet entre deux surfaces ou deux moitiés d’une série.",
+      "exception": "Un point fixe ne fournit aucune preuve indépendante.",
+      "reading": "La signature globale suggère l’axe et le premier clic teste la réponse locale.",
+      "focus": [
+        "nextValues",
+        "sitesAffected"
+      ]
+    },
+    "pair": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        118,
+        126
+      ],
+      "signal": "Un partenaire d’une paire porte une valeur suspecte.",
+      "model": "La position atypique peut prendre la valeur de l’autre.",
+      "aim": "Identifier le côté à corriger sans toucher au témoin.",
+      "rival": "Il suffirait d’écraser arbitrairement l’un des deux membres.",
+      "test": "Vérifier simultanément le contenu restitué et l’intégrité du partenaire.",
+      "principle": "Orienter le transfert seulement quand un terme a une meilleure justification.",
+      "transfer": "Correspondances fonctionnelles ou géométriques entre deux rôles.",
+      "exception": "Si les deux valeurs sont aussi fréquentes et plausibles, garder l’ambiguïté.",
+      "reading": "Une valeur extérieure au motif permet de proposer le sens de la correction.",
+      "focus": [
+        "nextValues",
+        "sitesAffected"
+      ]
+    },
+    "paired": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        74,
+        80
+      ],
+      "signal": "La référence est éloignée du site effectivement pressé.",
+      "model": "La comparaison est distante mais l’intervention locale.",
+      "aim": "Départager la modification du site et la modification de toute la paire.",
+      "rival": "Le clic échange les deux valeurs.",
+      "test": "Comparer la portée annoncée au champ complet et à un point voisin du clic.",
+      "principle": "Ne pas confondre dépendance informative et propagation physique.",
+      "transfer": "Jauge, cible ou étiquette éloignée.",
+      "exception": "L’intervalle entre les cases peut appartenir à l’une d’elles.",
+      "reading": "Le geste peut ne modifier qu’un côté, même si deux positions expliquent le choix.",
+      "focus": [
+        "sitesAffected",
+        "nextValues"
+      ]
+    },
+    "witness": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        144,
+        148
+      ],
+      "signal": "Un écart signale deux emplacements en désaccord.",
+      "model": "Le nombre de témoins ne mesure pas le nombre de corrections.",
+      "aim": "Réduire un seul défaut en conservant la référence.",
+      "rival": "Les deux positions doivent toutes deux être corrigées.",
+      "test": "Mesurer l’effet d’une seule modification et le nombre de paires restantes.",
+      "principle": "Compter les obligations indépendantes plutôt que les observations redondantes.",
+      "transfer": "Erreurs relationnelles entre deux copies d’une donnée.",
+      "exception": "Une double altération coordonnée échappe au seul test de symétrie.",
+      "reading": "Le décompte brut des deux extrémités surestime le travail.",
+      "focus": [
+        "sitesAffected",
+        "nextValues"
+      ]
+    },
+    "turn": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        170,
+        181
+      ],
+      "signal": "L’axe auparavant dominant laisse de nombreux désaccords.",
+      "model": "La méthode de comparaison peut rester valable après permutation des axes.",
+      "aim": "Rechercher le nouvel axe sur les positions intactes.",
+      "rival": "L’orientation de la première scène serait une loi permanente.",
+      "test": "Comparer les correspondances puis mesurer un premier effet local.",
+      "principle": "Réinstancier le repère avant de réutiliser une relation.",
+      "transfer": "Vues échangées ou plan retourné.",
+      "exception": "Deux axes de force équivalente peuvent exiger des tests concurrents.",
+      "reading": "Le second champ suggère une autre orientation et plusieurs valeurs étrangères.",
+      "focus": [
+        "sitesAffected",
+        "nextValues"
+      ]
+    },
+    "markers": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        170,
+        184
+      ],
+      "signal": "Deux valeurs distinctes apparaissent aux endroits incompatibles.",
+      "model": "Leur fonction d’exception est commune, pas leur valeur de remplacement.",
+      "aim": "Vérifier une autre famille d’exception sans créer une table de couleurs.",
+      "rival": "Une valeur initiale désigne toujours un seul résultat.",
+      "test": "Comparer les résultats de deux adresses portant initialement le même signe.",
+      "principle": "Séparer nature du défaut et valeur requise par la relation locale.",
+      "transfer": "Erreurs de représentation utilisant plusieurs marqueurs.",
+      "exception": "Un marqueur peut aussi être une valeur correcte ailleurs.",
+      "reading": "Le rôle de l’exception provient de la paire et du contexte.",
+      "focus": [
+        "nextValues"
+      ]
+    },
+    "centre": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        187,
+        199
+      ],
+      "signal": "Les deux réflexions simples n’expliquent pas les paires distantes.",
+      "model": "Le partenaire est opposé à travers le centre.",
+      "aim": "Rétablir les paires du demi-tour tout en préservant les différences axiales.",
+      "rival": "Il faut forcer la symétrie selon les deux axes indépendamment.",
+      "test": "Comparer les images sous les trois transformations puis vérifier le partenaire retenu.",
+      "principle": "Comparer une composition à ses facteurs avant de les imposer séparément.",
+      "transfer": "Trajectoire opposée ou correspondance par rotation.",
+      "exception": "Un centre isolé n’identifie pas sa valeur par rotation.",
+      "reading": "Le troisième champ exige de conserver une structure non symétrique selon chaque axe pris seul.",
+      "focus": [
+        "nextValues",
+        "sitesAffected"
+      ]
+    },
+    "orbit": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        128,
+        142
+      ],
+      "signal": "Plusieurs images de la même position sont accessibles par compositions d’axes.",
+      "model": "Les correspondances définissent un groupe à examiner ensemble.",
+      "aim": "Identifier la minorité de la classe complète.",
+      "rival": "Une seule paire suffirait malgré deux valeurs plausibles.",
+      "test": "Comparer les partenaires distincts, choisir la valeur soutenue et vérifier la retouche.",
+      "principle": "Fermer les relations par composition avant de voter.",
+      "transfer": "Transformations générant des classes de plus de deux objets.",
+      "exception": "Un point atteint par deux chemins ne vaut qu’un témoin.",
+      "reading": "La fermeture des deux réflexions donne jusqu’à quatre positions.",
+      "focus": [
+        "sitesAffected",
+        "nextValues"
+      ]
+    },
+    "majority": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        204,
+        215
+      ],
+      "signal": "Un groupe de positions homologues diverge sur une occurrence.",
+      "model": "Une minorité locale peut utiliser une valeur fréquente dans tout le champ.",
+      "aim": "Réparer l’écart à l’intérieur de sa classe.",
+      "rival": "Chercher une teinte rare à l’échelle du tableau.",
+      "test": "Confronter la valeur finale à toutes les autres positions de la classe.",
+      "principle": "Conditionner le consensus à une relation validée.",
+      "transfer": "Erreurs camouflées dans une série répétée ou une répartition de rôles.",
+      "exception": "Un partage égal ne choisit aucune valeur.",
+      "reading": "Les couleurs ont toutes un emploi régulier dans certaines classes.",
+      "focus": [
+        "sitesAffected",
+        "nextValues"
+      ]
+    },
+    "preserve": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        82,
+        89
+      ],
+      "signal": "Plusieurs reflets appuient un même attendu sur la scène d’origine.",
+      "model": "Une correction peut réduire les désaccords sans rétablir la bonne cible.",
+      "aim": "Conserver les témoins de départ même après les modifications.",
+      "rival": "Tout état parfaitement symétrique est gagnant.",
+      "test": "Vérifier que les valeurs non ciblées sont intactes et que le crédit reste cohérent.",
+      "principle": "La régularité observée est une contrainte, son suffisant doit être testé.",
+      "transfer": "Restauration d’un document ou d’un état antérieur.",
+      "exception": "Des témoins tous corrompus peuvent être cohérents entre eux.",
+      "reading": "Une orbite uniformément altérée peut ne violer aucune symétrie et pourtant échouer.",
+      "focus": [
+        "nextValues",
+        "sitesAffected"
+      ]
+    },
+    "cycle": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        220,
+        232
+      ],
+      "signal": "Un site réparé peut être sollicité de nouveau pendant que d’autres erreurs subsistent.",
+      "model": "Répéter le geste peut annuler la correction puis la rétablir.",
+      "aim": "Comparer zéro, une ou deux répétitions avant la suite requise.",
+      "rival": "Le dernier geste d’une paire de retours serait indispensable même sans le premier.",
+      "test": "Vérifier la dégradation sur un clic et la clôture des suffixes avec ou sans l’aller-retour.",
+      "principle": "Distinguer un gain net d’une récupération d’erreur auto-induite.",
+      "transfer": "Tout geste à effet réversible ou à coût d’information.",
+      "exception": "Le temps, la mémoire acquise ou un tiers modifié peuvent rendre le détour utile.",
+      "reading": "Le témoin comporte deux clics de plus que le trajet de l’agent. Ils sont étudiés comme variante et non insérés dans le trajet.",
+      "focus": [
+        "sitesAffected",
+        "nextValues"
+      ]
+    },
+    "gauge": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        90,
+        102
+      ],
+      "signal": "Une marque indépendante décroît pendant les corrections.",
+      "model": "Le nombre de besoins peut augmenter à nouveau après une dégradation.",
+      "aim": "Distinguer mesure d’erreur et crédit d’action.",
+      "rival": "Le trait est un compte à rebours strict.",
+      "test": "Tester son augmentation quand on défait une réparation et sa baisse quand on la conserve.",
+      "principle": "Interpréter une quantité par la dissociation de deux causes concurrentes.",
+      "transfer": "Reste à livrer, jauge d’erreur ou réserve de matière.",
+      "exception": "Une échelle saturée ou masquée interdit l’interprétation directe.",
+      "reading": "Le nombre d’obligations et le nombre de gestes peuvent diverger.",
+      "focus": [
+        "sitesAffected",
+        "nextValues"
+      ]
+    },
+    "palette": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        247,
+        258
+      ],
+      "signal": "La variété des valeurs augmente et une autre case peut être fautive dans chaque classe.",
+      "model": "L’explication par les témoins locaux survit au changement de vocabulaire.",
+      "aim": "Tester la compression par accord interne sur la nouvelle palette.",
+      "rival": "Un cas inédit exige un nouveau dictionnaire de défauts.",
+      "test": "Mesurer l’accord conditionnel et vérifier la correction sans substitution globale.",
+      "principle": "Transférer le calcul de consensus et réapprendre les valeurs.",
+      "transfer": "Nouveaux matériaux et catégories de même structure.",
+      "exception": "Les accords peuvent devenir trop rares ou ambigus.",
+      "reading": "Le dernier champ change les effectifs et la diversité sans changer le principe de comparaison.",
+      "focus": [
+        "nextValues"
+      ]
+    },
+    "finish": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        82,
+        89
+      ],
+      "signal": "Le résidu explicite peut devenir nul.",
+      "model": "Le crédit devrait suivre la dernière correction si la cible proposée est suffisante.",
+      "aim": "Tester l’acceptation de cette configuration particulière.",
+      "rival": "Le seul retour à la symétrie garantit la victoire dans toutes les circonstances.",
+      "test": "Comparer le crédit à l’attendu, garder le cas d’une autre cible symétrique en réserve.",
+      "principle": "Éprouver la suffisance sans l’étendre aux variantes non examinées.",
+      "transfer": "Conjonction de règles structurelles et d’une cible précise.",
+      "exception": "La transition peut cacher le contenu final exact.",
+      "reading": "Les contre-exemples séparent l’acceptation effective du simple score de symétrie.",
+      "focus": [
+        "allObligations"
+      ]
+    }
+  }
+}

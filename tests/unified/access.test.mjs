@@ -61,3 +61,58 @@ test('an unaffordable first survey may abstain without declaring the graph solve
     linkedaccess:'noLinkedAccess',accesscontrol:'noAccessControl'}))
     assert.deepEqual(configuration('factoredfrontierwithout'+suffix),{...model,[field]:!model[field]});
 });
+
+const point=p=>({d:6,p});
+const basic=(...sites)=>sites.map(p=>({command:point(p),relation:'responseTo'}));
+const clicks=['ACTION6'];
+const stage=(hash,left,opts)=>({o:picture(hash,clicks),left,...opts});
+
+test('two points on the same frame lead to different evidence, including a zero coordinate',()=>{
+  const graph=new Access({branchAccess:true});
+  const a=[0,4],b=[3,0],r=[5,9];
+  graph.catalogue(picture('a',clicks),basic(a,b,b));
+  graph.catalogue(picture('b',clicks),basic(r));
+  graph.learn(before('a',clicks),point(a),picture('a',clicks));
+  graph.learn(before('a',clicks),point(b),picture('b',clicks));
+  assert(!graph.request(stage('a',1)));
+  const test=graph.request(stage('a',2));
+  assert.deepEqual(test.p,b);assert.equal(test.d,6);
+  assert.equal(test.expected,'b');assert.equal(test.proof.cost,2);
+  assert.deepEqual(graph.request(stage('b',1)).p,r);
+  assert(graph.repeated(picture('a',clicks),basic(a)[0]));
+  assert(!graph.repeated(picture('b',clicks),basic(a)[0]));
+  assert(!graph.repeated(picture('a',clicks),{...basic(a)[0],route:[a]}));
+  graph.learn(before('a',clicks),point(b),picture('x',clicks));
+  assert(!graph.request(stage('a',10)));
+  assert(!graph.repeated(picture('a',clicks),basic(b)[0]));
+});
+test('mixed controls use the public menu, the actual price and the state after undo',()=>{
+  const graph=new Access({branchAccess:true});
+  const p=[8,1],q=[2,7];
+  graph.catalogue(picture('b',clicks),basic(p,q));
+  graph.catalogue(picture('a'),basic(p));
+  for(const d of [1,2,3])graph.learn(before('a'),{d},picture(d===3?'b':'a',d===3?clicks:menu));
+  assert.deepEqual(graph.request(board('a',3)).d,3);
+  assert.deepEqual(graph.request(stage('b',1)).p,p);
+  graph.learn(before('b',clicks),point(p),picture('c',clicks));
+  graph.catalogue(picture('c',clicks),basic(q));
+  graph.learn(before('c',clicks),point(q),picture('c',clicks));
+  const r=stage('c',2,{canUndo:true});
+  assert.equal(graph.request(r,null,before('b',clicks)).host,'undo');
+  assert(!graph.request({...r,left:1},null,before('b',clicks)));
+  assert(!graph.request(r,null,before('b',menu)));
+  assert.deepEqual(graph.request(stage('b',1)).p,q);
+  graph.unreliable.add('undo');
+  assert(!graph.request(r,null,before('b',clicks)));
+});
+test('a finite unresolved point list is not the set of all pixels or a mandatory sweep',()=>{
+  const base=new Access(),active=new Access({branchAccess:true});
+  for(const a of [active,base])a.catalogue(picture('x',clicks),basic([9,1],[3,2],[4,7]));
+  assert(!base.request(stage('x',3)));
+  const single=active.request(stage('x',1));
+  assert.deepEqual(single.p,[9,1]);
+  assert.equal(single.proof.outstanding,3);
+  active.catalogue(picture('x',clicks),basic([4,7]));
+  assert.deepEqual(active.request(stage('x',1)).p,[4,7]);
+  assert(!active.request(stage('x',0)));
+});

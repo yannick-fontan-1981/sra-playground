@@ -2,7 +2,8 @@ import {scripts,attention} from './notation.mjs';
 import {inferWord} from './equations.mjs';
 import {complete} from './synthesis.mjs';
 import {unit} from './scene.mjs';
-import {record,orbit,change,same} from './operators.mjs';
+import {record,orbit,change,same,adjustments} from './operators.mjs';
+import {visits} from './cyclic-controls.mjs';
 const symbol=(data,word,letter)=>data.words[word].members.map(t=>t[letter]);
 const equivalent=(a,b)=>a.word===b.word&&same(a.affected,b.affected);
 const actions=(axis,menu)=>menu.filter(i=>unit[i]?.[axis]);
@@ -17,7 +18,7 @@ function location(data,focus){
     return {word:i,affected:w.members.map((_,j)=>j),box:w.bbox};
   }));
 }
-function walk(locations,focus,goals,axis,menu,memory){
+function walk(locations,focus,goals,axis,menu,memory,optimize=false){
   const routes=[];
   const sorted=(dir,across)=>locations.slice().sort((a,b)=>{
     const center=(z,i)=>z.box[i]+z.box[i+2];
@@ -31,6 +32,23 @@ function walk(locations,focus,goals,axis,menu,memory){
   for(const dir of [1,-1])for(const across of [1,-1]){
     const order=sorted(dir,across);
     if(memory.nav.some(({a,b,d})=>!equivalent(prediction(order,a,d),b)))continue;
+    if(optimize){
+      const index=h=>order.findIndex(t=>equivalent(t,h));
+      const best=visits(order.length,index(focus),goals.map(index),{
+        plus:menu.some(d=>unit[d][axis]===1)?1:Infinity,
+        minus:menu.some(d=>unit[d][axis]===-1)?1:Infinity
+      });
+      if(!best)continue;
+      const path=[];
+      let x=focus,first;
+      for(const {sign,length}of best.parts){
+        const d=menu.find(v=>unit[v][axis]===sign);
+        first??=d;
+        for(let i=0;i<length;i++){x=prediction(order,x,d);path.push(x)}
+      }
+      routes.push({d:first,path,next:path[0],tour:best});
+      continue;
+    }
     for(const d of menu){
       let x=focus;
       const path=[];
@@ -109,7 +127,17 @@ export function intent(s,menu,state,memory,options={}){
   const locations=location(z,f);
   if(memory.halted)return;
   if(!locations?.some(t=>equivalent(t,f)))return;
-  const task=objective(z,f,locations,{...options,excluded:memory.negative},state,controls);
+  const fees=new Map();
+  const price=options.calendarTests?assignments=>{
+    const required=locations.filter(t=>assignments[t.word].cost);
+    const key=required.map(t=>t.word).join();
+    if(!fees.has(key)){
+      const route=walk(locations,f,required,z.axis,movement,memory,true);
+      fees.set(key,route?.path.length??Infinity);
+    }
+    return fees.get(key);
+  }:undefined;
+  const task=objective(z,f,locations,{...options,price,excluded:memory.negative},state,controls);
   if(!task)return;
   const {letter,targets,unknown}=task;
   const desired=t=>t.affected.map(i=>targets[t.word][i]);
@@ -122,9 +150,10 @@ export function intent(s,menu,state,memory,options={}){
     if(!space)return;
     const wanted=targets&&desired(f),step=change(space,wanted);
     if(!step)return;
+    if(options.calendarTests)result.periods=adjustments(alphabet(state,result.kind),controls,result.before,wanted);
     return {...result,d:step.d,edit:step,wanted,done:!!(goals.length===1&&step.word&&wanted&&same(step.word,wanted))};
   }
-  const shift=walk(locations,f,goals,z.axis,movement,memory);
+  const shift=walk(locations,f,goals,z.axis,movement,memory,options.calendarTests&&!!targets);
   if(shift)return {...result,d:shift.d,shift};
 }
 function sameLayout(a,b){

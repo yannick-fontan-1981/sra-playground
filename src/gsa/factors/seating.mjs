@@ -1,10 +1,11 @@
 // Transport is projected twice. First relax the presence of other
 // participants to measure where a useful formation could be assembled.
 // A plan is only accepted after composing the full coupled transitions.
+import {passable} from './geometry.mjs';
 import {sides,reverse,slot} from './joints.mjs';
 import {permits,change,moveGroup,name,goal,utility,attachments} from './formation.mjs';
 import {assignment,layerSearch} from './diverse-search.mjs';
-import {alternatives} from './search.mjs';
+import {costGoal,alternatives,firstGoal} from './search.mjs';
 const far=1<<14;
 const min=(a,f,z=far)=>{
  for(let t of a){let x=f(t);if(x<z)z=x}
@@ -22,7 +23,7 @@ function reach(g,poses,shapes,agent,n,gear){
    seen.set(key,v);queue.push(v);return v;
  };
  for(let [j,p]of poses.entries())add(p,shapes[j]);
- const pass=p=>p>=0&&!g.wall[p];
+ const pass=passable(g);
  for(let u of queue){
     const {p,q}=u;
     const link=(v,d,posts)=>{
@@ -233,13 +234,12 @@ export function arrange(g,s,left,opts={}){
  }}));
  const initial=ops.filter(t=>!opts.avoid?.has(t.command));
  const hold=opts.hold??(opts.partial?t=>utility(g,t)>reached:t=>goal(g,t));
- let done=false;
  const rank=opts.order??(t=>data.rank(t,opts));
  const iterate=t=>t===s?initial:ops;
  const limit=opts.limit??60000;
  if(opts.width)return layerSearch(s,iterate,hold,name,data.pattern,rank,left,limit,opts.width);
- const aim={holds:t=>hold(t)&&(done=true),worth:()=>0,charge:v=>v};
- const r=alternatives(s,iterate,[aim],{identify:name,remaining:left,limit,estimate:rank,complete:()=>done});
+ const aim=firstGoal(hold);
+ const r=aim.search(s,iterate,{identify:name,remaining:left,limit,estimate:rank});
  return {expanded:r.expanded,path:r.paths[0]?.path};
 }
 // Try a binding of a supply to a requirement. Penalise changes which
@@ -298,7 +298,7 @@ function variants(g,s,left,opts){
  const eligible=t=>{
    if(!hold(t))return [];
    const id=name(t);
-   if(!targets.has(id))targets.set(id,{holds:()=>true,worth:()=>0,charge:v=>v});
+   if(!targets.has(id))targets.set(id,costGoal(()=>true));
    return [targets.get(id)];
  };
  const iterate=t=>t===s?initial:hold(t)?[]:ops;

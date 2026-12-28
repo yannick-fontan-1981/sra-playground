@@ -1,10 +1,12 @@
 // A region separates two places if deleting its contacts disconnects
 // them. The outside is represented by all visible boundaries. Components
 // inside a cavity can have several colours, sizes and shapes.
-import {by,key,contains,inside,midpoint} from './scene.mjs';
+import {by,key,inside,midpoint,encloses} from './scene.mjs';
 import {assign,evidence,learnScope} from './interventions.mjs';
 import {labels,readChoice} from './symbols.mjs';
 import {matchCases} from './cases.mjs';
+import {accumulate} from './portability.mjs';
+import {contingent} from './transfer-scope.mjs';
 export function cavities(s,t){
   if(t.rectangular||t.neighbors.size<1)return [];
   const seen=new Set([t.i]),result=[];
@@ -27,7 +29,6 @@ export function cavities(s,t){
   }
   return result;
 }
-const encloses=(box,t)=>contains(box,[t.x,t.y])&&contains(box,[t.r,t.s]);
 export function inventory(s,frame){
   const members=s.all.filter(t=>t!==frame&&encloses(frame.bbox,t));
   const parent=new Map(),byPart=new Map();
@@ -190,10 +191,12 @@ export function propose(s,menu,options,e,plans){
     if(candidates.length!==1)return;
     spec=compile(candidates[0],options);
     record=evidence();
+    if(options.transferTests)record.prior=e.transmitted?.assignment;
     state=read(s,spec);
   }
   if(!state)return;
-  const response=assign(spec,state,record,options);
+  const response=options.transferTests&&!options.noSpread?
+    contingent(spec,state,record,options,record.prior):assign(spec,state,record,options);
   if(!response)return;
   const {path,next,op,...study}=response,choice=path[0];
   const from=choice.select!=null?midpoint(spec.controls[spec.alphabet.indexOf(choice.select)]):spec.points[choice.variable];
@@ -223,5 +226,11 @@ export function observe(e,p,n,credit,ref){
   e.assignment={spec,record};
   const audit={before:proof.state,now};
   if(op)audit.consequence=learnScope(record,op,proof.path[0].variable,proof.state.values,now.values,ref);
+  if(proof.transfer&&e.transmitted&&audit.consequence){
+    const {kept}=audit.consequence;
+    const prior=record.prior;
+    e.transmitted.assignment=accumulate(prior,kept);
+    audit.transfer={prior,local:kept,retained:e.transmitted.assignment};
+  }
   return audit;
 }

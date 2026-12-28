@@ -1,17 +1,21 @@
 import {forecastVisit,checkVisit} from './itinerary-feedback.mjs';
+import {Traversals} from './traversals.mjs';
+import {alternativesAt} from './path-options.mjs';
+import {coveragePrice,priceSummary} from './visit-costs.mjs';
 // A candidate course is conditional. A simultaneous hypothesis can
 // borrow an observation without taking control of the gesture. Revoke
 // the unapplied suffix as soon as its local prediction fails.
 import {proposals,changed} from './visits.mjs';
 import {proposals as junctions,measured} from './junctions.mjs';
-import {observeProcess,resume} from './propagation.mjs';
-import {locus} from './scene.mjs';
+import {planEvidence} from './plan-tests.mjs';
+import {observeProcess,resume,operationTest,operate} from './propagation.mjs';
+import {locus,sameCommand as matches} from './scene.mjs';
 import {token} from './pursuit.mjs';
+import {Prescribed} from './prescribed.mjs';
 import {Symbols} from './symbols-in-use.mjs';
 import {network,reroute,checkNetwork} from './network.mjs';
 
 const theory=p=>p.proof.role??(p.proof.sense?p.proof.law+'/'+p.proof.sense:p.proof.law);
-const matches=(a,b)=>a.d===b.d&&String(a.p)===String(b.p);
 export function effect(s,n,step){
   if(!n||s.w!==n.w||s.h!==n.h)return;
   if(!changed(s.rows,n.rows,step.box))return false;
@@ -28,19 +32,44 @@ export function effect(s,n,step){
   return true;
 }
 
+// A diverted gesture is not necessarily wasted. Accept it only when
+// the independent catalogue, control and acquired set agree on it.
+export function redirect(p,s,n,c,left,ref){
+  const model=p.product,state=p.expected;
+  const row=model.edges[state.path.at(-1)].filter(t=>matches(t.command,c));
+  if(row.length!==1)return;
+  const [step]=row;
+  const forecast=forecastVisit(s,state,step);
+  if(!forecast||!effect(s,n,step))return;
+  const response=checkVisit(n,state,forecast,step,true);
+  if(!response?.compatible)return;
+  const plan=coveragePrice(model,state.path,{remaining:left,limit:5000});
+  if(!plan)return;
+  const proof=priceSummary(plan);
+  if(plan.path?.length){
+    p.repaired={ref,from:step.to,price:proof};
+    p.steps=plan.path;p.demonstration=undefined;
+    p.from=step.to;p.previous=ref;p.confirmed++;
+  }
+  return proof;
+}
+
 export class Courses{
   constructor(options){
     this.options=options;
     this.experience=new Map();
+    if(options.traversalTests)this.traversals=new Traversals();
     this.cases=new Map();
+    if(options.prescribedTests)this.prescribed=new Prescribed(options);
     if(options.glyphs||options.exemplar)this.symbols=new Symbols(options);
     this.boundary();
   }
-  boundary(){this.pool=undefined;this.offers=[];this.symbols?.boundary()}
+  boundary(){this.pool=undefined;this.offers=[];this.symbols?.boundary();this.prescribed?.boundary()}
   progressing(left){
-    return this.symbols?.streak>0||this.pool?.some(p=>p.confirmed>0&&p.steps.length>0&&p.steps.length<=left);
+    return this.prescribed?.streak>0||this.symbols?.streak>0||this.pool?.some(p=>p.confirmed>0&&p.steps.length>0&&p.steps.length<=left);
   }
   revoke(preserve=false,remember){
+    this.prescribed?.boundary();
     const active=preserve&&this.symbols?.active;
     this.pool=[];this.offers=[];
     if(remember&&this.symbols?.active?.scale){
@@ -54,7 +83,7 @@ export class Courses{
   offer(s,menu,left,plans,counter){
     if(this.options.noPlan)return;
     if(!this.pool){
-      const batch=proposals(s,menu,left,this.options);
+      const batch=proposals(s,menu,left,this.options,this.traversals);
       if(this.options.balance)batch.push(...junctions(s,menu,left,this.options));
       this.pool=batch.map(p=>({...p,confirmed:0,source:s.observation}));
       if(this.options.relative!==false&&!this.options.noNetwork){
@@ -71,11 +100,15 @@ export class Courses{
     const candidates=this.pool.slice();
     // Open-loop routes have a stored suffix. An interactive course
     // carries only its next binding and replans from new evidence.
-    const live=this.symbols?.propose(s,menu,left,counter);
-    if(live)candidates.push({live,steps:[{command:live.command,to:live.proof.to,box:live.box}],
-      source:s.observation,from:live.proof.from,previous:live.proof.previous,
-      confirmed:this.symbols.streak,support:live.support,
-      proof:{...live.proof,remaining:live.remaining}});
+    const interactive=(owner,live)=>{
+      if(!live)return;
+      candidates.push({live,owner,steps:[{command:live.command,to:live.proof.to,box:live.box}],
+        source:s.observation,from:live.proof.from,previous:live.proof.previous,
+        confirmed:owner.streak,support:live.support,
+        proof:{...live.proof,remaining:live.remaining}});
+    };
+    interactive(this.symbols,this.symbols?.propose(s,menu,left,counter));
+    interactive(this.prescribed,this.prescribed?.plan(s,menu,left));
     for(const p of candidates){
       if(!p.steps.length||p.steps.length>left)continue;
       const step=p.steps[0],{command}=step;
@@ -94,9 +127,19 @@ export class Courses{
       // only reinforce a fresh binding that satisfies this observation.
       const strength=Math.log2(1+p.support)+Math.log2(1+p.confirmed)+repetition+(p.proof.belief??0);
       const visit=p.steps.length>1?forecastVisit(s,p.expected,step):undefined;
-      const course={visit,relation:'itinerary',command,terms:t?[t]:[],route,
+      const price=p.product&&p.expected&&coveragePrice(p.product,p.expected.path,
+        {remaining:left,suffix:p.steps,limit:1600});
+      const access=p.navigation&&alternativesAt(p.navigation,p.expected,menu,step,left);
+      if(price?.feasible===false||access?.viable===false)continue;
+      const course={visit,alternate:access?.alternate,relation:'itinerary',command,terms:t?[t]:[],route,
         utility:1+strength,course:p,receipt:{...p.proof,
-          ...p.process&&{flow:p.process.route[0].effect,correction:p.process.correction},source:p.source,previous:p.previous,
+          ...price&&{price:priceSummary(price),afterInterruption:p.repaired},...access&&{access},
+          ...p.process&&{flow:p.process.route[0].effect,correction:p.process.correction,
+            ...this.options.programTests&&{assembly:planEvidence(p.steps.map(v=>v.command),{
+              initial:p.process.route[0].before,advance:(s,k)=>operate(p.process.cfg,s,k),
+              accept:s=>s.show.complete
+            })},
+            ...this.options.comparisons&&{contrast:operationTest(p.process,step,menu)}},source:p.source,previous:p.previous,
           from:p.from??p.proof.start,to:step.to,scope:step.box,...visit&&{visit},fixed:step.stable,into:step.into,ports:step.ports,sites:step.sites,
           confirmed:p.confirmed,prior:prior&&{...prior},support:p.support}};
       this.offers.push(course);plans.push(course);
@@ -118,9 +161,20 @@ export class Courses{
     if(!this.offers.length&&!this.pool?.length)return;
     const readings=[];
     const keep=[];
+    const experiment=this.prescribed?.observe(c,n,credit,this.options.noFilmEvidence?undefined:film,ref);
+    if(experiment)readings.push({law:'prescribed',selected:plan.course?.owner===this.prescribed,ref,experiment});
     for(const offer of this.offers){
       const p=offer.course,step=p.steps[0],selected=p===plan.course;
-      if(!matches(step.command,c)){
+      if(p.owner&&p.owner===this.prescribed)continue;
+      const equivalent=!!offer.alternate&&matches(offer.alternate,c);
+      if(!matches(step.command,c)&&!equivalent){
+        if(p.product&&p.expected?.table&&n&&!credit){
+          const fresh=redirect(p,s,n,c,this.residual,ref);
+          if(fresh){
+            readings.push({law:theory(p),selected:false,ref,residual:fresh});
+            if(fresh.feasible&&fresh.cost>0)keep.push(p);
+          }
+        }
         const shared=p.live?.share?.(c,n,credit,ref);
         if(shared)readings.push({law:theory(p),selected:false,ref,shared});
         // A failed probe on the wrong row leaves the competing
@@ -150,7 +204,9 @@ export class Courses{
       const flow=p.process&&observeProcess(p.process,n,credit,this.options.noFilmEvidence?undefined:film,measured);
       const confirmed=flow?.compatible===false?false:credit?(done||!!p.trial):(!done||!!p.trial)&&effect(s,n,step)&&visit?.compatible!==false;
       const networkCheck=checkNetwork(p.net,p.proof.network?.next,n,credit,confirmed,this.options.noFilmEvidence?undefined:film);
-      readings.push({law,selected,done,confirmed,ref,...visit&&{visit},...networkCheck&&{network:networkCheck},...flow&&{flow}});
+      const learned=credit&&done&&confirmed&&p.demonstration&&p.confirmed+1===p.demonstration.length&&
+        this.traversals.accept(p.product.domains,p.demonstration,ref);
+      readings.push({law,selected,done,confirmed,ref,...equivalent&&{equivalent},...learned?.length&&{learned},...visit&&{visit},...networkCheck&&{network:networkCheck},...flow&&{flow}});
       if(!this.options.noCourseLearning&&(credit||!confirmed)){
         const h=this.experience.get(law)??{yes:0,no:0};
         if(credit&&confirmed)h.yes++;else h.no++;

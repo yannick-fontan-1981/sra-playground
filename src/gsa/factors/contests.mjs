@@ -2,6 +2,8 @@
 // responses and the number of roles come from the examples. Empty
 // sites may become accessible only after another site is occupied.
 import {orbit} from './constellations.mjs';
+import {follow} from './directed-access.mjs';
+import {contingentPlan} from './opportunity.mjs';
 
 function extend(form){
   const [p,q]=form,dx=q[0]-p[0],dy=q[1]-p[1];
@@ -30,12 +32,11 @@ export function opportunities(grid,gravity){
     return grid.index([x+gravity[0],y+gravity[1]])==null;
   });
   return start.map(({i})=>{
-    const path=[];
-    while(i!=null){
-      path.push(i);
-      const [x,y]=grid.p(i);
-      i=grid.index([x-gravity[0],y-gravity[1]]);
-    }
+    const path=[i];
+    follow(i,gravity,grid.items.length,(site,[dx,dy])=>{
+      const [x,y]=grid.p(site);
+      return grid.index([x-dx,y-dy]);
+    },null,site=>path.push(site));
     return path;
   });
 }
@@ -111,7 +112,7 @@ export function contest(board,paths,stacks,reply=1,{depth=7,budget=125000}={}){
 // Distinguish a continuation that happened to be available from one
 // that survives every admissible reply. A reply can close a line and
 // simultaneously provide the support for another position.
-export function continuations(board,paths,stacks,site,reply=1){
+export function continuations(board,paths,stacks,site,reply=1,visible=r=>r.i){
   const cells=board.slice();
   const free=()=>stacks.map(t=>t.find(i=>!cells[i])).filter(v=>v!=null);
   if(!free().includes(site)||reply!==1)return;
@@ -127,8 +128,22 @@ export function continuations(board,paths,stacks,site,reply=1){
     cells[i]=0;
     return {i,defeated,next,enabled:next.filter(q=>!before.includes(q))};
   });
-  const forced=replies.length>0&&replies.every(r=>r.next.length>0);
+  const forced=replyPlan(site,replies,visible)?.status==='certified';
   return {site,immediate:false,before,forced,replies};
+}
+
+// The relevant quantifier is over observable replies. If distinct
+// answers are indistinguishable, the same continuation must win in all.
+// The first reply in each class bounds the number of candidate actions.
+export function replyPlan(site,replies,visible=r=>r.i){
+  if(!replies.length)return;
+  const first={};
+  const actions=states=>states[0]===first?[site]:states[0].next;
+  const predict=(state,action)=>state===first?
+    replies.map(r=>r.defeated?null:{credit:false,reading:visible(r),next:r}):
+    state.next.includes(action)?{credit:true,reading:null}:null;
+  const limit=1+replies.length*(1+Math.max(...replies.map(t=>t.next.length)));
+  return contingentPlan([first],actions,predict,{remaining:2,limit});
 }
 
 // Under a search cutoff, a fully checked short continuation is

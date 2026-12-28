@@ -3,15 +3,18 @@
 // dot to one occurrence. A whole unseen letter may fit behind a screen.
 // Keep that possibility open until a necessary cell has been inspected.
 // Never turn truncated enumeration into a confident reading.
+import {allocations} from './material-flow.mjs';
 import {stencil} from './glyph-sight.mjs';
 
 function* assignments(roles,inks){
-  const i=roles.indexOf(null);
-  if(i<0){yield roles.slice();return}
-  for(const c of inks)if(!roles.includes(c)){
-    roles[i]=c;
-    yield*assignments(roles,inks);
-    roles[i]=null;
+  const holes=roles.flatMap((v,i)=>v==null?[i]:[]);
+  if(!holes.length){yield roles.slice();return}
+  const available=[...inks].filter(c=>!roles.includes(c));
+  if(available.length<holes.length)return;
+  for(const fill of allocations(holes.map(()=>available),available)){
+    const complete=roles.slice();
+    holes.forEach((i,j)=>complete[i]=fill[j]);
+    yield complete;
   }
 }
 

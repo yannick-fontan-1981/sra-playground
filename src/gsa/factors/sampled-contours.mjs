@@ -1,11 +1,10 @@
 // Detect repeated contours and instruments which sample the same axes.
 // Identify the sampled columns from the flanking marks on each scale.
 // A missing top pixel is tolerated only at an indicated column.
+import {indices as range,modulo as wrapped} from './collections.mjs';
 import {basis} from './basis.mjs';
 import {by} from './scene.mjs';
 
-const range=n=>Array.from({length:n},(_,j)=>j);
-const wrapped=(x,n)=>(x%n+n)%n;
 const mode=a=>[...by(a,t=>t)].sort((u,v)=>v[1].length-u[1].length)[0]?.[0];
 function* scales(s,floor){
  const feet=s.objects.filter(t=>t.y>floor&&t.rectangular&&t.b===1&&t.a>2&&t.a%2);

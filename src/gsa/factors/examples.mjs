@@ -2,7 +2,7 @@
 // before considering a particular color as a label. No prescribed
 // direction, side of the image, alphabet, separator or sample count.
 import {by,inside,contains,key} from './scene.mjs';
-import {induceCases,infer} from './cases.mjs';
+import {induceCases,infer,isolateCase} from './cases.mjs';
 import {tokens} from './symbols.mjs';
 export {tokens};
 
@@ -69,7 +69,7 @@ export function answers(s,options={}){
     // The border and every item can all be made of the very same
     // material. This identity is compatible with grouping alone.
     if(options.nonTrivial&&data.cases.every(x=>x.fields.items.every(v=>v===x.label)))continue;
-    const model=induceCases(data.cases,options);
+    const model=induceCases(data.cases,{...options,products:!!options.componentTests});
     if(!model)continue;
     for(const query of data.queries){
       const rule=infer(model,query.fields);
@@ -103,7 +103,8 @@ export function suggest(s,menu,options,e,plans){
   const tested=e.tried.get('6@'+key(t.p))??0;
   const gap=rule.rival?1-1/(1+rule.rival.program.cost-rule.program.cost):1;
   const utility=Math.log2(1+data.balance)+gap-.03*rule.program.cost-2*tested;
-  const proof={stable:top.stable,claim:rule,axis:data.axis,examples:data.cases,reference:data.reference,
+  const proof={stable:top.stable,claim:rule,
+    ...options.componentTests&&{separation:isolateCase(rule.program,data.cases,query.fields)},axis:data.axis,examples:data.cases,reference:data.reference,
     population:candidates.length,query:{fields:query.fields,sites:query.group.map(t=>t.bbox)},
     identifier:t.color,choice:t.bbox};
   plans.push({command,utility,terms:[t],relation:'induction',classification:proof});

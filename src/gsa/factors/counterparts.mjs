@@ -3,7 +3,39 @@
 // find a short set of observed features that together exclude every other
 // alternative. Ties remain ties. A second address with an identical
 // observation is not a second independent demonstration.
-export function distinguish(reference,rivals){
+// Project the entire set of admissible addresses after hiding one
+// observation. A rival contributes to such a projection iff its only
+// disagreement was the withheld observation. This is an exact batched
+// recomputation of every leave-one-out match, with no privileged pixel.
+// Never collapse existing ties or turn an empty reference into proof.
+export class FeatureRemovals{
+  constructor(length){
+    this.length=length;
+    this.single=new Map();
+    this.matches=[];
+  }
+  add(id,differences){
+    if(!differences.length)this.matches.push(id);
+    if(differences.length!==1)return;
+    const feature=differences[0];
+    if(!this.single.has(feature))this.single.set(feature,[]);
+    this.single.get(feature).push(id);
+  }
+  evaluate(project=id=>id,start=0){
+    const baseline=this.matches.map(project),newMatches=[];
+    const counts=Array.from({length:this.length-start},(_,i)=>{
+      const feature=i+start,other=this.single.get(feature)??[];
+      if(other.length)newMatches.push({feature,extra:other.map(project)});
+      return baseline.length+other.length;
+    });
+    return {start,baseline,counts,newMatches,
+      essential:baseline.length===1?newMatches.map(t=>t.feature):[]};
+  }
+}
+
+export function distinguish(reference,rivals,{omit}={}){
+  const cuts=omit&&new FeatureRemovals(reference.length);
+  cuts?.add(omit.target,[]);
   if(!reference.length)return;
   const counts=new Uint32Array(reference.length),aliases=[],sets=[];
   let nearest,examined=0;
@@ -14,6 +46,7 @@ export function distinguish(reference,rivals){
       differences.push(j);counts[j]++;
     }
     examined++;
+    cuts?.add(id,differences);
     if(!differences.length){aliases.push(id);continue}
     if(!nearest||differences.length<nearest.distance)
       nearest={id,distance:differences.length,first:differences.slice(0,8)};
@@ -32,14 +65,15 @@ export function distinguish(reference,rivals){
     }
     pending=rest;
   }
-  return {examined,aliases,unique:!aliases.length,nearest,test};
+  return {examined,aliases,unique:!aliases.length,nearest,test,
+    ...cuts&&{omissions:cuts.evaluate(undefined,omit.start)}};
 }
 
 const vector=(t,k)=>{
   const [size,cells]=t[k].split('/');
   return [size,...cells.split(',').map(Number)];
 };
-export function alternatives(items,target,comparisons){
+export function alternatives(items,target,comparisons,detail=false){
   const modes=[];
   for(const {key,matching,prior}of comparisons){
     const index=matching.map(t=>items.indexOf(t));
@@ -56,7 +90,8 @@ export function alternatives(items,target,comparisons){
       return [{id:i,vector:current.length===ref.length?current:
         [current[0],...ref.slice(1)]}];
     });
-    return {view:k,...distinguish(ref,rivals)};
+    // An incompatible support cannot be erased as an ordinary feature.
+    return {view:k,...distinguish(ref,rivals,{omit:detail?{target:items.indexOf(target),start:1}:undefined})};
   });
   const supported=modes.filter(t=>t.positive);
   const common=supported.length?[...new Set(supported.flatMap(t=>t.index))]:[];
@@ -66,12 +101,12 @@ export function alternatives(items,target,comparisons){
 // Compare complete windows at every displacement, keeping rival
 // hypotheses about ink, silhouette and background. A correct image
 // from the wrong moment cannot license a submission.
-export function comparisons(model,slots){
+export function comparisons(model,slots,detail=false){
   const sample=model.sample,reference=sample.flat(),w=sample[0].length,h=sample.length;
   // The crop can be dominated by the object it depicts. Infer a
   // background candidate from the surrounding fields and keep exact
   // matching independent of the candidate, including ties.
-  const fields=[...slots],mass=new Map(),single=new Map();
+  const fields=[...slots],mass=new Map(),cuts=new FeatureRemovals(reference.length);
   for(const {display} of fields)for(const row of display)for(const x of row)
     mass.set(x,1+(mass.get(x)??0));
   const order=[...mass].sort((a,b)=>b[1]-a[1]);
@@ -100,16 +135,13 @@ export function comparisons(model,slots){
       const id=[slot.i,x+model.box[0],y+model.box[1]];
       if(diff.length<best){best=diff.length;at=id}
       examined++;
+      cuts.add(id,diff);
       if(!diff.length){coordinates.push(id);continue}
       const sameBag=[...totals.values()].every(v=>v===0);
       if(ground!=null&&silhouette)shape++;
       if(ground!=null&&ink)foreground++;
       if(sameBag)bag++;
       if(ground!=null&&silhouette&&sameBag)both++;
-      if(diff.length===1){
-        const k=diff[0],t=single.get(k)??{pixel:k,count:0,example:id};
-        t.count++;single.set(k,t);
-      }
       if(minimal.some(t=>t.diff.every(k=>diff.includes(k))))continue;
       for(let j=minimal.length-1;j>=0;j--)
         if(diff.every(k=>minimal[j].diff.includes(k)))minimal.splice(j,1);
@@ -121,7 +153,11 @@ export function comparisons(model,slots){
     const v=reference.slice();for(const j of diff)v[j]=null;
     return {id,vector:v};
   });
+  const address=([slot,x,y])=>({slot,selector:fields.find(t=>t.i===slot).p,
+    window:[x,y,x+w-1,y+h-1]});
   return {examined,coordinates,near,ground,bag,
-    ...(ground!=null&&{shape,foreground,both}),necessary:[...single.values()],
+    ...(ground!=null&&{shape,foreground,both}),
+    necessary:[...cuts.single].map(([pixel,ids])=>({pixel,count:ids.length,example:ids[0]})),
+    ...detail&&{omissions:cuts.evaluate(address)},
     evidence:distinguish(reference,rivals)};
 }

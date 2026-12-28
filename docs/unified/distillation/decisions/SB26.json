@@ -1,0 +1,642 @@
+{
+  "version": 1,
+  "code": "SB26",
+  "path": "6bf37521662d7168672d5025bc353da391c7303ad8b055dc89a1c672bcbae843",
+  "instrument": "recipes",
+  "world": "Une inscription peut prescrire une suite dont les occurrences se distinguent des ressources manipulables. Des cadres préservent des données, des variables et des renvois. La scène physique a son propre état, avec prise, échange et validation.",
+  "principle": "Résoudre conjointement les contraintes du stock et du mot attendu. Simuler depuis la racine et conserver les décompositions rivales qui donnent la même observation.",
+  "limits": "Une occurrence répétée ne prouve ni copie physique ni terminaison. La révision se fait sur les images publiques du parcours archivé.",
+  "next": "Déplacer une valeur dans une place occupée puis retrouver le jeton écarté. Retirer un appel productif, essayer une boucle sans émission et comparer les reprises.",
+  "levels": [
+    {
+      "goal": "Établir la relation entre réserve, cases et inscription.",
+      "program": "choix direct choix direct choix direct choix direct lire"
+    },
+    {
+      "goal": "Intercaler une définition fixe et reprendre sur le dernier terme.",
+      "program": "choix bloc choix dehors choix bloc choix dehors choix reprise choix bloc choix bloc lire"
+    },
+    {
+      "goal": "Préserver les deux retours autour du terme médian.",
+      "program": "choix milieu choix frere choix frere choix milieu choix frere choix frere choix milieu lire"
+    },
+    {
+      "goal": "Identifier la place du renvoi grâce à un ancrage littéral.",
+      "program": "choix dehors choix ancre choix dehors choix dehors choix dehors choix ancre lien placer lire"
+    },
+    {
+      "goal": "Produire deux occurrences à partir du même corps et de deux appels.",
+      "program": "choix dehors choix dehors double motif double motif choix dehors choix motif appels bis appels bis partager"
+    },
+    {
+      "goal": "Remplir trois corps puis les ordonner sans déplacer un jeton superflu.",
+      "program": "stock remplir stock remplir stock remplir stock remplir stock remplir stock remplir ordre racine ordre racine ordre racine bilan"
+    },
+    {
+      "goal": "Éliminer les répartitions concurrentes puis contrôler les deux reprises.",
+      "program": "branche bord branche bord branche bord branche centre branche bord branche centre profond imbrique profond imbrique pile"
+    },
+    {
+      "goal": "Remplir une demande répétée avec des réserves limitées.",
+      "program": "unique periode unique periode unique periode unique periode unique periode unique periode rappel retour rappel relance borne"
+    }
+  ],
+  "rules": {
+    "choix": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        39,
+        45
+      ],
+      "signal": "La réserve contient une forme disponible.",
+      "model": "La valeur pleine est transférable et la sélection conserve le stock.",
+      "aim": "Distinguer saisie et consommation.",
+      "rival": "Le clic exécute déjà le programme.",
+      "test": "Contrôler le pourtour, le centre et les autres postes après le clic.",
+      "principle": "Tester l’effet immédiat avant son usage futur.",
+      "transfer": "Choix d’une ressource dans un menu.",
+      "exception": "Une ressource automatique peut partir sans confirmation.",
+      "reading": "Les trois familles n’ont pas le même usage malgré les couleurs communes."
+    },
+    "direct": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        206,
+        216
+      ],
+      "signal": "Un terme de l’inscription et une ressource correspondent.",
+      "model": "Le rang du terme détermine une case.",
+      "aim": "Réaliser la bijection.",
+      "rival": "La réserve impose son propre ordre.",
+      "test": "Vérifier la disparition à la source, la nouvelle position et les rangs encore possibles.",
+      "principle": "Apparier par fonction puis par ordre de lecture.",
+      "transfer": "Assemblage de signes explicites.",
+      "exception": "La présence de liens change les longueurs.",
+      "reading": "Les trois collections ont la même taille ici."
+    },
+    "lire": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        206,
+        216
+      ],
+      "signal": "Le stock a été affecté.",
+      "model": "Le montage demeure éditable jusqu’à l’action de lecture.",
+      "aim": "Obtenir le crédit prédit par développement.",
+      "rival": "La dernière pièce déclenche automatiquement la sortie.",
+      "test": "Comparer le développement simulé au mot demandé avant l’action distincte.",
+      "principle": "Séparer complétude locale et acceptation.",
+      "transfer": "Validation différée d’un assemblage.",
+      "exception": "Une progression spontanée invalide la séparation.",
+      "reading": "Le témoin distingue préparation et exécution."
+    },
+    "bloc": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        233,
+        241
+      ],
+      "signal": "Le support principal est trop court.",
+      "model": "Le lien fixe remplace un segment entier.",
+      "aim": "Fournir les termes du segment interne.",
+      "rival": "Le contour émet une valeur isolée.",
+      "test": "Relire le préfixe et mesurer combien de positions restent à couvrir.",
+      "principle": "Tester une représentation indirecte si la lecture plate manque de capacité.",
+      "transfer": "Sommaire à références développées.",
+      "exception": "Une lecture tronquée rend la longueur ambiguë.",
+      "reading": "Le segment interne s’insère entre deux parties du principal."
+    },
+    "dehors": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        233,
+        241
+      ],
+      "signal": "Une émission directe manque en dehors du bloc.",
+      "model": "Les positions externes entourent un appel.",
+      "aim": "Préserver les rangs avant et après expansion.",
+      "rival": "Le rang physique reste toujours le rang émis.",
+      "test": "Comparer le rang produit à la taille cumulée des corps précédents.",
+      "principle": "Compter les effets des opérations et non les seuls supports.",
+      "transfer": "Macro intercalée dans une liste.",
+      "exception": "Un appel sans retour perd le suffixe.",
+      "reading": "Le terme final suit les quatre émissions appelées."
+    },
+    "reprise": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        233,
+        241
+      ],
+      "signal": "Un terme reste à émettre après le corps.",
+      "model": "La reprise conserve le successeur du site d’appel.",
+      "aim": "Placer le suffixe hors du sous-programme.",
+      "rival": "Le renvoi est un saut définitif.",
+      "test": "Contrôler que la simulation retrouve le cadre appelant au rang attendu.",
+      "principle": "Mémoriser une continuation pour chaque entrée.",
+      "transfer": "Parcours de sous-tâches.",
+      "exception": "Un transfert définitif rend le retour illégal.",
+      "reading": "La dernière valeur ne vient pas de la définition."
+    },
+    "milieu": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        265,
+        273
+      ],
+      "signal": "Deux liens fixes encadrent une case.",
+      "model": "Trois émissions directes séparent des blocs frères.",
+      "aim": "Préserver les extrémités et le centre.",
+      "rival": "Les deux corps se concatènent seuls.",
+      "test": "Permuter les deux extrémités tout en gardant les appels corrects.",
+      "principle": "Reconstituer les intervalles laissés par les expansions.",
+      "transfer": "Séquence de tâches emboîtées.",
+      "exception": "Deux extrémités égales masquent la permutation.",
+      "reading": "La partition des longueurs contraint la case médiane."
+    },
+    "frere": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        265,
+        273
+      ],
+      "signal": "Deux définitions différentes ont chacune deux places.",
+      "model": "Les entrées se font à des rangs distincts.",
+      "aim": "Rattacher chaque paire au bon lien.",
+      "rival": "L’ordre des cadres suffit à fixer la lecture.",
+      "test": "Calculer le rang à l’appel puis vérifier les deux retours.",
+      "principle": "Attribuer les effets au bon appelant.",
+      "transfer": "Deux sous-routines de même longueur.",
+      "exception": "Un corps partagé peut servir plusieurs fois.",
+      "reading": "La référence s’explique par deux insertions."
+    },
+    "ancre": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        297,
+        305
+      ],
+      "signal": "Une valeur est imposée dans un corps.",
+      "model": "Le début du corps contraint les placements restants.",
+      "aim": "Compléter le segment compatible.",
+      "rival": "On peut remplacer la donnée initiale.",
+      "test": "Vérifier que les cases libres expliquent le reste sans modifier l’ancrage.",
+      "principle": "Remonter d’une contrainte invariable vers les choix.",
+      "transfer": "Motif déjà amorcé.",
+      "exception": "Une ancre répétée admet plusieurs segmentations.",
+      "reading": "Le premier terme est fourni par la scène."
+    },
+    "lien": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        297,
+        305
+      ],
+      "signal": "Un jeton creux se trouve en réserve.",
+      "model": "Le contour manipulable peut nommer un autre groupe.",
+      "aim": "Choisir un opérateur et garder son corps intact.",
+      "rival": "Il s’agit d’une valeur ordinaire.",
+      "test": "Comparer la capacité en lecture littérale à la demande.",
+      "principle": "Distinguer opérande et opérateur par l’effet possible.",
+      "transfer": "Invocation d’une recette disponible.",
+      "exception": "La forme seule ne garantit pas un lien.",
+      "reading": "Le renvoi est maintenant mobile."
+    },
+    "placer": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        297,
+        305
+      ],
+      "signal": "L’appel est sélectionné.",
+      "model": "La position doit aligner le premier terme imposé.",
+      "aim": "Insérer le segment entier.",
+      "rival": "Toute place produit la même concaténation.",
+      "test": "Écarter les positions incompatibles avec le préfixe ou le suffixe.",
+      "principle": "Déduire la position d’un opérateur de son effet.",
+      "transfer": "Emplacement d’une sous-tâche.",
+      "exception": "Plusieurs sorties peuvent être équivalentes.",
+      "reading": "La donnée fixe contraint le rang de l’appel."
+    },
+    "double": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        329,
+        336
+      ],
+      "signal": "Deux ressources ont le même aspect.",
+      "model": "Deux places internes distinctes exigent chacune une unité.",
+      "aim": "Sélectionner une unité disponible sans dédoubler sa valeur.",
+      "rival": "Un unique jeton suffit aux deux places.",
+      "test": "Suivre les deux origines et les destinations encore équivalentes.",
+      "principle": "Séparer cardinalité du stock et égalité de valeur.",
+      "transfer": "Unités fongibles.",
+      "exception": "Des ressources de même aspect peuvent cacher des rôles différents.",
+      "reading": "Le doublon appartient à un seul corps."
+    },
+    "motif": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        329,
+        336
+      ],
+      "signal": "Un segment identique revient dans la demande.",
+      "model": "Une seule définition peut produire plusieurs occurrences.",
+      "aim": "Écrire une fois chaque rôle du sous-mot.",
+      "rival": "Chaque sortie nécessite un nouveau jeton.",
+      "test": "Comparer le nombre d’objets engagés au nombre d’émissions attendues.",
+      "principle": "Partager une définition quand les contraintes conjointes le permettent.",
+      "transfer": "Expansion d’un motif répétitif.",
+      "exception": "La répétition seule ne prouve pas le partage.",
+      "reading": "Le stock manque pour une duplication physique."
+    },
+    "appels": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        329,
+        336
+      ],
+      "signal": "Deux liens nomment le même corps.",
+      "model": "Chaque invocation a son site et son coût.",
+      "aim": "Affecter une nouvelle occurrence.",
+      "rival": "Le premier lien se répète spontanément.",
+      "test": "Contrôler qu’une prise ne consomme pas l’autre lien.",
+      "principle": "Compter séparément appel et définition.",
+      "transfer": "Réutilisation d’une fonction.",
+      "exception": "Un générateur cyclique obéit à un autre contrat.",
+      "reading": "Le montage contient deux liens distincts."
+    },
+    "bis": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        329,
+        336
+      ],
+      "signal": "Un appel est prêt et le corps est complet.",
+      "model": "Deux positions adjacentes développent le même contenu.",
+      "aim": "Réserver les deux positions d’appel.",
+      "rival": "Un lien consomme la définition.",
+      "test": "Vérifier que le corps reste intact pour le second passage.",
+      "principle": "Distinguer lecture répétée et prélèvement destructif.",
+      "transfer": "Accès répétés à une ressource.",
+      "exception": "Une lecture destructive demande un renouvellement.",
+      "reading": "Le même sous-mot apparaît deux fois."
+    },
+    "partager": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        329,
+        336
+      ],
+      "signal": "La suite contient deux segments identiques.",
+      "model": "Les deux appels rendent la main à leur propre successeur.",
+      "aim": "Valider la factorisation.",
+      "rival": "Une invocation unique suffit.",
+      "test": "Retirer un appel sans changer le corps puis comparer le crédit.",
+      "principle": "Mettre à l’épreuve le nombre d’utilisations nécessaires.",
+      "transfer": "Sous-plan réutilisable.",
+      "exception": "Une boucle peut remplacer plusieurs appels.",
+      "reading": "Le témoin réemploie une seule définition."
+    },
+    "stock": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        375,
+        390
+      ],
+      "signal": "Une unité existe dans une réserve partiellement vide.",
+      "model": "Sa provenance dépend des échanges passés.",
+      "aim": "Vérifier l’adresse courante avant toute prise.",
+      "rival": "L’origine initiale reste toujours valable.",
+      "test": "Comparer les occupants de tous les sites et retrouver les unités déplacées.",
+      "principle": "Recalculer la source après intervention.",
+      "transfer": "Inventaire réorganisé.",
+      "exception": "Une consommation irréversible exclut la conservation.",
+      "reading": "Le détour déplace une ressource vers une autre case de réserve."
+    },
+    "remplir": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        375,
+        390
+      ],
+      "signal": "Un corps attend deux unités de même valeur.",
+      "model": "Une place libre conserve les jetons déjà rangés.",
+      "aim": "Poser directement la bonne valeur.",
+      "rival": "Un échange peut être supprimé sans recalcul des autres mouvements.",
+      "test": "Comparer le dépôt direct, la réécriture complète et la suppression brute.",
+      "principle": "Retirer les dépendances créées par une correction.",
+      "transfer": "Plan de rangement après erreur.",
+      "exception": "Une permutation forcée peut être indispensable.",
+      "reading": "La source propose un trajet sans détour."
+    },
+    "ordre": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        361,
+        370
+      ],
+      "signal": "Trois appels portent des identités différentes.",
+      "model": "Chaque corps commence par une ancre qui fixe sa position logique.",
+      "aim": "Sélectionner un lien en vérifiant sa provenance.",
+      "rival": "L’ordre de prise doit être celui du résultat.",
+      "test": "Comparer l’ordre des prises et les trois débuts de blocs.",
+      "principle": "Distinguer ordre de construction et ordre d’exécution.",
+      "transfer": "Programmation d’une séquence indépendante.",
+      "exception": "Des dépendances de construction peuvent imposer un ordre.",
+      "reading": "Les débuts sont déjà inscrits dans les cadres."
+    },
+    "racine": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        361,
+        370
+      ],
+      "signal": "Le corps lié est rempli.",
+      "model": "Sa première émission identifie le rang d’entrée dans le programme.",
+      "aim": "Placer l’appel sans écraser un autre opérateur.",
+      "rival": "L’arrivée remplace et détruit toujours l’occupant.",
+      "test": "Suivre l’objet éjecté sur un dépôt concurrent.",
+      "principle": "Vérifier la conservation avant de simuler une permutation.",
+      "transfer": "Échange en inventaire saturé.",
+      "exception": "Un dépôt destructif invalide le modèle.",
+      "reading": "Les trois appels forment toute la rangée principale."
+    },
+    "bilan": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        375,
+        390
+      ],
+      "signal": "Toutes les ressources ont été affectées sans détour.",
+      "model": "Des chemins d’édition différents peuvent atteindre la même sortie.",
+      "aim": "Confirmer le plan direct plus court.",
+      "rival": "La réparation historique fait partie de la solution nécessaire.",
+      "test": "Comparer les crédits après réparation, raccourci et reprise depuis une ancienne adresse.",
+      "principle": "Comparer les résultats et les coûts après réécriture causale.",
+      "transfer": "Compression d’une suite corrective.",
+      "exception": "Une dépendance invisible peut rendre le raccourci invalide.",
+      "reading": "La validation suit neuf dépôts directs."
+    },
+    "branche": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        398,
+        406
+      ],
+      "signal": "Un symbole admet plusieurs emplacements.",
+      "model": "Des arbres différents peuvent satisfaire une même demande.",
+      "aim": "Préserver les affectations encore possibles.",
+      "rival": "La première solution du solveur est la seule.",
+      "test": "Compter les hypothèses avant et après chaque placement.",
+      "principle": "Retarder la fixation des rôles ambigus.",
+      "transfer": "Grammaire ambiguë.",
+      "exception": "Un ordre prescrit peut supprimer l’ambiguïté.",
+      "reading": "La source fournit une construction admissible."
+    },
+    "bord": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        398,
+        406
+      ],
+      "signal": "Une paire encadre un emplacement central.",
+      "model": "Un appel médian peut insérer un bloc entre deux valeurs égales.",
+      "aim": "Fixer une extrémité sous contrainte du résultat total.",
+      "rival": "Toute paire de valeurs égales peut s’échanger librement entre cadres.",
+      "test": "Vérifier les décompositions qui restent compatibles avec le stock exact.",
+      "principle": "Filtrer les interprétations par conséquences communes.",
+      "transfer": "Parenthésage de sous-tâches.",
+      "exception": "Des cadres symétriques laissent des solutions équivalentes.",
+      "reading": "Deux enveloppes entourent le centre."
+    },
+    "centre": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        398,
+        406
+      ],
+      "signal": "Une donnée médiane est installée dans le cadre interne.",
+      "model": "Deux littéraux l’entourent à profondeur maximale.",
+      "aim": "Compléter le cœur avant insertion.",
+      "rival": "Le marqueur central est un renvoi.",
+      "test": "Comparer la sortie développée à la référence et compter les retours nécessaires.",
+      "principle": "Exploiter une contrainte locale pour identifier un sous-plan.",
+      "transfer": "Emboîtement guidé par un invariant.",
+      "exception": "Une même donnée dans plusieurs cadres est ambiguë.",
+      "reading": "La valeur imposée occupe le centre de la sortie."
+    },
+    "profond": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        398,
+        406
+      ],
+      "signal": "Deux opérateurs mobiles doivent entrer en relation.",
+      "model": "Une définition peut elle-même en appeler une autre.",
+      "aim": "Choisir l’opérateur encore disponible.",
+      "rival": "Seule la racine peut appeler.",
+      "test": "Tester les longueurs produites sans imbrication.",
+      "principle": "Autoriser des compositions entre opérations préalablement connues.",
+      "transfer": "Réutilisation d’un sous-plan dans un autre.",
+      "exception": "Un appel sans retour exige une autre simulation.",
+      "reading": "Le témoin exige une profondeur supplémentaire."
+    },
+    "imbrique": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        398,
+        406
+      ],
+      "signal": "L’opérateur a une destination compatible avec le centre.",
+      "model": "La pile doit conserver les deux continuations.",
+      "aim": "Installer le renvoi au degré de profondeur utile.",
+      "rival": "Le second appel efface le retour précédent.",
+      "test": "Simuler les deux reprises puis retirer le lien interne.",
+      "principle": "Tester les dépendances imbriquées par retrait.",
+      "transfer": "Composition de tâches avec reprise.",
+      "exception": "Les continuations inutilisées peuvent rester invisibles.",
+      "reading": "Les deux cadres extérieurs ont un suffixe."
+    },
+    "pile": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        398,
+        406
+      ],
+      "signal": "Le montage forme une chaîne de deux liens.",
+      "model": "La sortie exige un retour dans chaque cadre supérieur.",
+      "aim": "Vérifier les deux continuations.",
+      "rival": "Une unique mémoire de retour suffit.",
+      "test": "Relire les rangs des entrées et des deux reprises avant validation.",
+      "principle": "Distinguer profondeur simultanée et appels successifs.",
+      "transfer": "Interpréteur de plans.",
+      "exception": "Un dernier appel terminal ne requiert pas toujours de pile.",
+      "reading": "La fin est symétrique du début."
+    },
+    "unique": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        430,
+        441
+      ],
+      "signal": "Les valeurs demandées sont plus nombreuses que les exemplaires.",
+      "model": "Chaque terme du motif peut être lu plusieurs fois.",
+      "aim": "Sélectionner une valeur de la période.",
+      "rival": "Chaque émission épuise une unité physique.",
+      "test": "Comparer le stock et la demande répétée.",
+      "principle": "Chercher la règle productrice derrière une pénurie apparente.",
+      "transfer": "Génération périodique.",
+      "exception": "Une demande irrégulière peut nécessiter plusieurs définitions.",
+      "reading": "Les deux lignes ont le même contenu."
+    },
+    "periode": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        444,
+        454
+      ],
+      "signal": "Deux demi-motifs complètent la période.",
+      "model": "L’ordre des émissions traverse une frontière de cadre.",
+      "aim": "Placer un terme à son rang dans un tour.",
+      "rival": "La lecture se limite à la première rangée.",
+      "test": "Simuler le passage entre cadres et la répétition suivante.",
+      "principle": "Mesurer le progrès par production observable.",
+      "transfer": "Flux découpé en plusieurs processus.",
+      "exception": "Une rupture de phase interdit la périodicité.",
+      "reading": "Les six premières émissions sont réparties entre deux cadres."
+    },
+    "rappel": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        430,
+        441
+      ],
+      "signal": "Deux liens permettent de fermer un circuit.",
+      "model": "Une répétition utile requiert une émission entre deux passages.",
+      "aim": "Sélectionner un lien sans le traiter comme littéral.",
+      "rival": "Tout cycle suffit à remplir la demande.",
+      "test": "Comparer le nombre d’émissions entre deux entrées homologues.",
+      "principle": "Rejeter un rappel improductif.",
+      "transfer": "Générateur mutuellement récursif.",
+      "exception": "Une condition de sortie cachée peut modifier le circuit.",
+      "reading": "La pénurie suggère une réutilisation cyclique."
+    },
+    "retour": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        444,
+        454
+      ],
+      "signal": "Un lien désigne le point d’entrée.",
+      "model": "Le renvoi referme la période sous condition de progrès.",
+      "aim": "Préparer un second passage.",
+      "rival": "Le retour doit émettre sa propre couleur.",
+      "test": "Retirer le lien et comparer la longueur atteinte.",
+      "principle": "Isoler l’effet d’une dépendance de retour.",
+      "transfer": "Parcours répétitif.",
+      "exception": "Un corps vide crée une boucle stérile.",
+      "reading": "Le renvoi au début est une opération."
+    },
+    "relance": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        444,
+        454
+      ],
+      "signal": "Le premier cadre doit rejoindre le second.",
+      "model": "Les deux liens composent un cycle productif.",
+      "aim": "Fermer le parcours sans perdre de terme.",
+      "rival": "Une répétition provient automatiquement de la dernière valeur.",
+      "test": "Compter les entrées et les sorties jusqu’à la borne visible.",
+      "principle": "Comparer une période à la demande finie.",
+      "transfer": "Flux récurrent à horizon borné.",
+      "exception": "Un excédent acyclique n’est pas justifié par cette borne.",
+      "reading": "La seconde moitié mène à une nouvelle période."
+    },
+    "borne": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        456,
+        470
+      ],
+      "signal": "La simulation a fourni toutes les valeurs demandées.",
+      "model": "Le récepteur peut accepter un préfixe d’un processus non terminé.",
+      "aim": "Tester la satisfaction finie.",
+      "rival": "Le crédit prouve que le programme termine.",
+      "test": "Comparer le crédit et la présence de rappels encore ouverts.",
+      "principle": "Séparer satisfaction de la demande et terminaison universelle.",
+      "transfer": "Production bornée par un objectif observable.",
+      "exception": "Rien ne prouve une coupure identique pour une autre demande.",
+      "reading": "Le témoin établit deux passages avant la victoire."
+    }
+  }
+}

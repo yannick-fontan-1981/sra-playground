@@ -1,15 +1,18 @@
 // Inference is episode local. Reuse a gate's observed rows only with
 // the same visible stamp, arity and conventions. Revise the wiring on
 // each observation before adding any examples to longer lived memory.
+import {total as dose} from './collections.mjs';
 import {links,wiring,evidence} from './signals.mjs';
 import {witness} from './witness.mjs';
+import {planEvidence} from './plan-tests.mjs';
+import {settingStudy} from './sequence-conditions.mjs';
+import {informativePair} from './controlled-pairs.mjs';
 import {compromise} from './consensus.mjs';
 import {relation,propagate} from './cardinality.mjs';
 
 const key=t=>[t.tuple.join(''),t.result].join('=');
 const bits=(i,n)=>Array.from({length:n},(_,j)=>(i>>j)&1);
 const index=a=>a.reduce((v,k,i)=>v+(k<<i),0);
-const dose=a=>a.reduce((v,k)=>v+k,0);
 function calibrate(g,traces,parents){
  const labels=new Map();
  const paints=new Set(),ends=new Map();
@@ -122,7 +125,60 @@ function score(v){
  const prospects=v.outputs.reduce((u,p)=>u+p,0)/v.outputs.length;
  return (v.impossible?0:1)+v.joint+prospects/2+information/(2*v.gates.length);
 }
-function choose(m,seen,left,share){
+function comparison(m,all,path){
+ const a=path[0].factor;
+ const alternatives=bits(0,m.g.inputs.length).flatMap((_,i)=>i===a?[]:[i]);
+ const stable=i=>{
+   const t=all[i];
+   return t.outputs.map((v,j)=>t.invariant[j]&&t.supported[j]?v:null);
+ };
+ const choice=informativePair(m.current,a,alternatives,{
+   apply:(i,j)=>i^(1<<j),identify:i=>i,view:stable,
+   terminal:i=>stable(i).every(v=>v===1)
+ });
+ if(!choice)return;
+ const {b,proof}=choice;
+ const pathOf=j=>({d:6,p:m.g.inputs[j]});
+ return {a:pathOf(a),b:pathOf(b),proof,indices:[a,b],
+   partial:[proof.left,proof.right,proof.joint,proof.reverse].some(t=>!t||t.some(v=>v==null))};
+}
+// Restrict retrospective predictions to measurements or responses
+// invariant across the surviving wirings. In particular, using a goal
+// reached by the agent does not reveal all shorter combinations.
+function consolidate(net,model){
+ const history=net.settings;
+ if(!history?.length||history.length>12||!model)return;
+ const seen=new Map(),actions=[];
+ for(const [i,t]of history.entries()){
+   const bit=Math.log2(t.from^t.to);
+   if(!Number.isSafeInteger(bit)||bit<0||i&&history[i-1].to!==t.from)return;
+   seen.set(t.from,false);actions.push(bit);
+ }
+ const last=history.at(-1).to;
+ if(seen.has(last))return {inconsistent:true};
+ seen.set(last,true);
+ const estimates=new Map();
+ const read=i=>{
+   if(seen.has(i))return seen.get(i);
+   if(!estimates.has(i))estimates.set(i,entails(predict(model,i)));
+   return estimates.get(i);
+ };
+ const test=settingStudy(history[0].from,actions,read);
+ if(test)return {...test,observed:[...seen.keys()],modeled:[...estimates.keys()]};
+}
+function entails({outputs,invariant,supported}){
+ const known=j=>invariant[j]&&supported[j];
+ if(outputs.some((v,j)=>known(j)&&v===0))return false;
+ if(outputs.every((v,j)=>known(j)&&v===1))return true;
+ return null;
+}
+function composition(here,all,path){
+ const read=i=>entails(all[i]);
+ return planEvidence(path.map(t=>t.factor),{
+   initial:here,advance:(i,j)=>i^(1<<j),accept:read
+ });
+}
+function choose(m,seen,left,share,comparisons,programTests){
  const count=2**m.g.inputs.length;
  const all=Array.from({length:count},(_,i)=>predict(m,i));
  const distance=t=>dose(bits(t,m.g.inputs.length));
@@ -142,12 +198,13 @@ function choose(m,seen,left,share){
    path.push({factor,state:step.state,ordinal:(step.state>>factor)&1});
    i=step.state;
  }
- return {path,proof:{...trace(m,all[path[0].state],t,all),...guide?.first&&{convergence:{overlap:guide.overlap,information:guide.information}}}};
+ return {path,proof:{...trace(m,all[path[0].state],t,all),...comparisons&&{contrast:comparison(m,all,path)},...programTests&&{assembly:composition(here,all,path)},...guide?.first&&{convergence:{overlap:guide.overlap,information:guide.information}}}};
 }
 export class Network{
  constructor(g,memory,options={}){
-   this.share=!options.noSignalAgreement;
+   this.share=!options.noSignalAgreement;this.comparisons=options.comparisons;this.programTests=options.programTests;
    this.g=g;this.memory=memory;this.history=[];this.visited=new Set();
+   if(options.componentTests)this.settings=[];
  }
  learn(s){
    const row=evidence(this.g,s);
@@ -168,7 +225,7 @@ export class Network{
    return this.model=m;
  }
  plan(left){
-   return this.model&&choose(this.model,this.visited,left,this.share);
+   return this.model&&choose(this.model,this.visited,left,this.share,this.comparisons,this.programTests);
  }
  finish(){
    const m=this.model;
@@ -203,7 +260,9 @@ export function closing(net,state,film){
  const {g}=net;
  return witness(film,s=>{
    const row=evidence(g,s);
-   if(!row||index(row.input.map(c=>Number(c!==g.off)))!==state)return;
+   if(!row)return;
+   const at=index(row.input.map(c=>Number(c!==g.off)));
+   if(net.settings?at===net.model?.current:at!==state)return;
    return row;
  },t=>JSON.stringify([t.input,t.inside,t.output.map(c=>c!==g.off),t.source,t.sink]));
 }
@@ -222,8 +281,13 @@ export function checkNetwork(net,prediction,scene,credit,confirmed,film){
    result.frames=end.indices;
    scene=end.scene;
  }
+ const from=net.model?.current;
  const m=net.learn(scene);
  if(!m||m.current!==prediction.state)return {...result,lost:true};
+ if(net.settings&&from!=null){
+   net.settings.push({from,to:m.current});
+   if(credit)result.revision=consolidate(net,m);
+ }
  if(credit)net.finish();
  const actual=m.observed.slice(net.g.inputs.length);
  const old=[...prediction.gates,...prediction.outputs];

@@ -1,12 +1,16 @@
 // A variable is observed in one location and compared with a requirement
 // in another. Learn which local operations affect the variable. A repeated
 // change can refine the hypothesis or refute all its proposed symmetries.
-import {Transformations,deriveNext,congruent,sameGeometry,inferRole} from './substitution.mjs';
+import {borderDistance} from './geometry.mjs';
+import {peerWindows} from './visible-windows.mjs';
+import {Transformations,deriveNext,jointEffect,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
+import {compareSchedules,keepsOptions,relaxedOrders,supportedOrder,retainOrder,lastService} from './schedules.mjs';
+import {References,Reentries,Resumption} from './references-history.mjs';
 import {Drift} from './drift.mjs';
 import {readings,extend,difference,projectChange,replace} from './variables.mjs';
 import {key,move,taxicab,contains,at,unit} from './scene.mjs';
-import {carriers,atSite,destination,motif} from './carrier.mjs';
+import {carriers,atSite,destination,motif,publicCarrier,relocate} from './carrier.mjs';
 import {form,sameSlot} from './orbits.mjs';
 import {Rhythm,visible,itineraries,itinerary,atTime,isAt} from './rhythm.mjs';
 import {opKey} from './effects.mjs';
@@ -100,7 +104,7 @@ function plausible(v,s,memory){
 }
 function profile(v,s,retain){
   const scale=Math.sign(v.display.scale-v.target.scale);
-  const edge=t=>Math.min(t.bbox[0],t.bbox[1],s.w-1-t.bbox[2],s.h-1-t.bbox[3]);
+  const edge=borderDistance(s);
   const side=Math.sign(edge(v.display)-edge(v.target));
   const scope=t=>s.objects.some(u=>u.bounded&&!t.members.includes(u.i)&&
     contains(u.bbox,[t.bbox[0],t.bbox[1]])&&contains(u.bbox,[t.bbox[2],t.bbox[3]]));
@@ -143,6 +147,7 @@ function localStimulus(s,c,groups,event,catalog){
 const atSlot=(t,r)=>contains(t.bbox,r.p)||taxicab(t.p,r.p)<=r.scale;
 const kind=(a,r)=>atSlot(a.display,r)?'direct':atSlot(a.target,r)?'opposite':'remote';
 
+const routePrice=.12;
 export class Accord{
   laws=new Transformations();
   certified=new Map();
@@ -161,16 +166,22 @@ export class Accord{
       this.contributors.clear();
       this.drift=new Drift();
     }
+    if(this.options.uncoverTests)this.reentries=new Reentries();
+    if(this.options.resumeTests)this.resumption=new Resumption();
+    if(this.options.versions)this.references=new References(this.options.windows,this.options.safeViews,this.options.acquisitionTests);
     if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
-    this.positions=new Map();
+    this.positions=new Map();this.scheduleTests=new Set();this.order=this.queued=undefined;
     this.rejected=new Set();this.depots=new Map();
     this.catalog=new Map();this.held=new Map();this.shapes=new Map();this.anchors=new Map();this.reached=new Map();
     this.previous=undefined;this.denied=new Set();this.offers=undefined;
   }
   restore(){
+    this.references?.interrupt();
+    if(this.options.resumeTests)this.resumption=new Resumption();
+    if(this.options.uncoverTests)this.reentries=new Reentries();
     if(this.options.timed)this.clock=new Rhythm();
-    this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;
+    this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;this.order=this.queued=undefined;
   }
   prepare(raw,bodies,s=raw,atlas,live){
     if(!this.options.noAperture){
@@ -182,6 +193,7 @@ export class Accord{
       if(this.clock.tick<0)this.clock.observe(visible(raw),undefined,raw.observation);
       for(const g of groups)g.timed=itineraries(this.clock,g,this.options);
     }
+    if(atlas?.active)this.references?.vistas?.snapshot(raw,groups);
     let pairs=candidates(s);
     if(this.certified.size){
       if(!this.options.noVariants)pairs=extend(s,pairs,this.held);
@@ -219,6 +231,7 @@ export class Accord{
     }
     for(const t of list){
       t.recalled=s.remembered?.(t.target);
+      if(this.references)t.reference=this.references.inspect(raw,t,groups);
       if(atlas&&this.certified.size&&!s.remembered?.(t.display))atlas.mark(t,raw);
     }
     return this.offers={list,groups};
@@ -229,6 +242,7 @@ export class Accord{
   // only while the current observation still supports the comparison.
   satisfaction(v){
     if(!v.alike)return;
+    if(v.reference?.compatible===false)return;
     const proof=this.reached.get(address(v));
     if(proof?.match&&(proof.match!==identity(v.display)||proof.match!==identity(v.target)))return;
     return proof;
@@ -236,6 +250,14 @@ export class Accord{
   offer(e,raw,menu,left,original,plans,field){
     const s=field?.scene??raw,bodies=field?.bodies??original;
     const {list,groups:direct}=this.prepare(raw,original,s,e.surface,field?.live);
+    if(this.queued){
+      const {prior,group,proposal,d,amount,seen,ref}=this.queued;
+      this.queued=undefined;
+      const found=relocate(group,direct);
+      this.order=found?retainOrder(prior,proposal,d,t=>key(t.p)===key(found)&&
+        seen.includes(t.property)&&amount===t.amount,ref):undefined;
+      if(this.order)this.order.recovered=(prior?.recovered??0)+1;
+    }
     const groups=field?.groups()??direct;
     if(!list.length||!this.laws.memory.size||!groups.length||!menu.some(move))return;
     const satisfied=list.filter(v=>this.satisfaction(v));
@@ -274,6 +296,13 @@ export class Accord{
           const raw=shared?projected.get(claim):simulate();
           if(!raw)continue;
           const best={...raw,calculation:{...raw.calculation,law,ref:rule.last}};
+          if(this.options.correspondenceTests&&s.original){
+            const publicGroup=publicCarrier(group,direct);
+            if(!publicGroup)continue;
+            best.group=publicGroup;
+            best.calculation.correspondence={members:group.parts.length,
+              shifted:group.parts.filter((t,i)=>t.i!==publicGroup.parts[i].i).length};
+          }
           if(prior)best.utility+=.45+evidence(this.certified.get(law),profile(v,s,this.retain))*.2;
           if(v.uncertain)best.utility-=.07;
           if(satisfied.length)best.utility+=.6;
@@ -297,13 +326,18 @@ export class Accord{
             else if(best.calculation.kind==='quantity'&&reading?.remaining<reading?.capacity/2)
               best.utility+=1.3;
           }
+          this.reentries?.add(best,s,routePrice);
           proposals.push(best);
         }
       }
     }
+    if(this.options.detourTests)this.references?.weigh(proposals,routePrice);
+    if(this.options.scheduleTests)priceDeliveries(proposals,this.scheduleTests,left,this.options.receiverTests,this.options.reserveTests,this.options.reverseTests,this.options.continuityTests);
     // A prediction about which reference will be affected can distinguish
     // competing references. It never selects a direction on its own.
     for(const plan of proposals){
+      this.resumption?.weigh(plan,routePrice);
+      if(this.options.acquisitionTests)this.references?.share(plan,raw,routePrice,e.surface?.active?e.surface.shade:undefined);
       if(this.ranker){
         const m=plan.calculation.comparison;
         const votes=proposals.reduce((n,t)=>n+Math.sign(m.score-t.calculation.comparison.score),0);
@@ -322,6 +356,8 @@ export class Accord{
     if(!this.offers)return;
     const {list,groups}=this.offers;
     const {s,c}=p;
+    if(!credit)this.references?.move(p,event,ref,groups);
+    const facets=this.references?.compare(p.plan,n,event,ref,credit,e.surface?.active?e.surface.shade:undefined);
     const consumption=this.quantity?.observe(event,ref);
     const uptake=p.plan.calculation?.uptake;
     if(uptake&&consumption){
@@ -353,7 +389,7 @@ export class Accord{
           granted.push(evidence.ref);
         }
       }
-      if(granted.length)return {granted};
+      if(granted.length||facets)return {granted,...facets&&{facets}};
       return;
     }
     if(this.clock){
@@ -408,7 +444,28 @@ export class Accord{
       }
       learned.push({id:k,law,ref,...v.recalled&&{recalled:v.recalled,conditional:!observed},op:[...rule.possible.keys()],agrees:x.acquired,from:x.was.identity,to:x.after.identity});
     }
+    const resumption=this.resumption?.observe(p,event,ref,facets);
+    const activation=this.reentries?.observe(p,n,event,ref);
     const forecast=p.plan.calculation;
+    if(this.options.continuityTests){
+      const position=forecast&&destination(p.plan.group,event.delta);
+      const seen=forecast&&figureAt(n,p.plan.slot).map(identity);
+      const amount=this.quantity?.read(n);
+      const prior=this.order;
+      this.order=position?retainOrder(prior,forecast.schedule,c.d,t=>
+        key(t.p)===key(position)&&seen.includes(t.property)&&amount===t.amount,ref):undefined;
+      if(this.options.registrationTests&&forecast&&!position&&(prior||forecast.schedule))
+        this.queued={prior,group:p.plan.group,proposal:forecast.schedule,d:c.d,amount,seen,ref};
+      if((prior||forecast?.schedule)&&consumption){
+        const trial=prior?.trial??forecast?.schedule?.results.find(t=>t.commands?.[0]===c.d);
+        const j=prior?.at??0,expected=trial?.forecast?.[j];
+        consumption.order={index:j,agreed:!!this.order,deferred:!!this.queued,observed:amount,
+          recovered:prior?.recovered??0,
+          ...expected&&{command:trial.commands[j]===c.d,
+            pose:!!position&&key(expected.p)===key(position),setting:!!seen?.includes(expected.property),
+            supply:amount===expected.amount}};
+      }
+    }
     this.previous=undefined;
     if(this.options.recruit&&!this.options.noCourse&&forecast&&p.plan.route?.length>1){
       const p1=destination(p.plan.group,event.delta);
@@ -430,7 +487,7 @@ export class Accord{
         this.denied.add(forecast.contact+'@'+key(forecast.p));
       }
     }
-    return attained||learned.length||consumption||push.length?{...attained&&{attained},...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
+    return resumption||activation||attained||learned.length||consumption||push.length||facets?{...resumption&&{resumption},...activation&&{activation},...facets&&{facets},...attained&&{attained},...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
   }
 }
 
@@ -578,7 +635,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     }
     return {edge,p,push};
   };
-  const advance=(state,d)=>{
+  const advance=(state,d,apply=step)=>{
     if(!state.x&&!budget||state.amount===0)return;
     const motion=project(state.p,d);
     if(!motion)return;
@@ -590,7 +647,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     if(marker){
       if(!x||v.alike)return;
       if(options.recruit){
-        const r=step(marker,x);
+        const r=apply(marker,x);
         if(!r?.x)return;
         ({x,choices,unseen,method,related}=r);
       }else{
@@ -654,12 +711,12 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     {holds:t=>t.x&&identity(t.x)===want&&t.hits,worth:()=>2.8},
     {holds:t=>t.hits>0,worth:()=>2.2},
     {holds:t=>t.used,worth:()=>2.4}
-  ].map((g,i)=>({...g,i,charge:(cost,risk)=>.12*Math.log2(1+cost)+.12*risk}));
+  ].map((g,i)=>({...g,i,charge:(cost,risk)=>routePrice*Math.log2(1+cost)+routePrice*risk}));
   const operations=menu.filter(move).map(d=>({command:{d},project:state=>advance(state,d)}));
   const directed=options.recruit&&!options.noGuide;
   const estimate=()=>guide(v.display,[...cells.values()],step,want,q,pose,rate);
   const dominates=(a,b)=>a.cost<=b.cost&&a.risk<=b.risk&&
-    (a.state.used&b.state.used)===a.state.used&&(!budget||a.state.amount>=b.state.amount);
+    keepsOptions(a.state,b.state);
   const identify=t=>phase(t.time)+'/'+t.p.map(key).join(';')+'#'+(t.x?identity(t.x):'?');
   const cost={remaining:left,avoid:op=>e.tried.get(String(op.command.d))>0};
   const fast=directed&&changing.length&&!options.noEstimate&&!options.noUrgency;
@@ -681,6 +738,27 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     const trial=reconsider(run,start,operations,goals[0],commands,{...cost,key:t=>t.d});
     check={...trial,ref:past.ref};
   }
+  // Re-evaluate every step after the other demands have disappeared.
+  // Reuse the whole order only if public motion, the setting and
+  // available supply still agree, and the local solver scores it higher.
+  let resumed;
+  const tail=options.continuityTests&&budget&&lastService(e.accord.order,address(v));
+  if(tail){
+    const page=menu.filter(move).map(d=>({command:{d},project:state=>{
+      const t=tail.forecast[state.time];
+      if(!t)return;
+      // A useful transformation may operate on the old shape before
+      // changing its family. Check measured laws independently of
+      // immediate compatibility with the last target.
+      const next=advance(state,d,(marker,x)=>options.indirectOrderTests?
+        deriveNext(memory,marker,x,v.target,options,true):jointEffect(memory,marker,x,[v.target],options));
+      if(!next?.state.x||next.unseen||key(next.p)!==key(t.p)||identity(next.state.x)!==t.property||
+          next.state.amount!==t.amount)return;
+      return next;
+    }}));
+    const trial=reconsider(run,start,page,goals[0],tail.commands.map(d=>({d})),{...cost,key:t=>t.d});
+    resumed={...trial,origin:tail.origin,offset:tail.offset};
+  }
   const take=i=>run.paths.find(x=>x.goal.i===i);
   const stepwise=e.surface?.active&&!options.noPreferAction;
   const short=take(2);
@@ -698,7 +776,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
   if(v.alike&&act)return;
   const projection=first.state.p;
   const subject=site(s,v.display),required=site(s,v.target);
-  const calculation={id:address(v),...check&&{check},...chosen.verifiedPrefix&&{reused:true},
+  const calculation={id:address(v),...check&&{check},...resumed&&{resumed},...chosen.verifiedPrefix&&{reused:true},
     ...trace.some(t=>t.exposed)&&{exposure:trace.findIndex(t=>t.exposed)+1},
     ...run.guided&&{guided:true},ref:rule.last,display:v.display.p,target:v.target.p,
     ...changing.length&&{orbits:changing.map(x=>({law:x.item,locations:x.rhythm.locations,
@@ -717,7 +795,20 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     contacts:trace.flatMap((t,j)=>t.marker?[{after:j+1,effect:t.choices.map(identity),law:t.marker.item,meeting:t.marker.rhythm&&t.p,method:t.method,role:t.marker.role,
       ...options.recruit&&{ref:t.marker.operator?.last,related:t.related,assumed:!t.marker.operator}}]:[]),
     ...first.marker?{contact:first.marker.item,expected:first.choices.map(identity)}:{expected:[identity(v.display)]}};
-  return {command:path[0].command,utility:.86+chosen.value,projection,
+  const excursion=options.windows&&v.recalled?{
+    first:first.state,command:path[0].command.d,step:advance,margin:options.safeViews,
+    signature:t=>keyOf(t)+'/'+t.amount,position:t=>pose(t.p),menu:menu.filter(move),remaining:left,
+    uncertain:!!(first.unseen||first.push||first.deposit)
+  }:undefined;
+  const scheduleModel=options.scheduleTests&&!v.alike?{
+    start,advance,arrival,keyOf,phase,commands:menu.filter(move),
+    supplies:[...refills.keys()],
+    rules:[...cells.values()].map(t=>[t.item,t.role,!!t.rhythm]).sort()
+  }:undefined;
+  if(scheduleModel&&options.receiverTests)
+    scheduleModel.services=serviceSet(s,v,group,scheduleModel,memory,options);
+  return {command:path[0].command,utility:.86+chosen.value,projection,...excursion&&{excursion},
+    ...scheduleModel&&{scheduleModel},
     relation:'transformation',terms:[s.mapRole?s.mapRole(bodies[group.i].t):bodies[group.i].t,subject,required],route:path.map(t=>t.command.d),
     calculation,slot:v,group,expanded:run.expanded,cut:run.cut,alternatives:run.paths.length};
 }
@@ -780,4 +871,111 @@ export function bindTransformation(plan,graph,ask,e){
     const values=figureAt(n,v);
     if(values.length)return !values.some(x=>same(v.display,x));
   });
+}
+
+// Only compare demands served by the same observable variable, carrier
+// and consumables. The two goal-specific predictions must agree on the
+// effect of each operation. A dissenting transition is left open.
+function priceDeliveries(proposals,checked,left,usePeers,conserve,reverse,continuity){
+  const blocks=new Map();
+  for(const p of proposals){
+    const d=p.scheduleModel,r=p.calculation;
+    if(!d||r.aligned||p.slot.recalled||!p.slot.reference?.visible)continue;
+    if(usePeers&&!d.services)continue;
+    const k=JSON.stringify([p.group.i,r.display,r.before,d.supplies,r.budget?.capacity,d.services?.ids]);
+    if(!blocks.has(k))blocks.set(k,new Map());
+    const set=blocks.get(k);
+    if(!set.has(r.id))set.set(r.id,[]);
+    set.get(r.id).push(p);
+  }
+  for(const set of blocks.values()){
+    if(set.size<2&&!usePeers)continue;
+    const representatives=[...set.values()].map(group=>group[0]);
+    const models=representatives.map(t=>t.scheduleModel);
+    const peers=models[0].services;
+    const ids=peers?.ids??[...set.keys()];
+    const goals=peers?.values??representatives.map(p=>p.calculation.want);
+    if(new Set(goals).size<2)continue;
+    const first=models[0],bound=representatives[0].calculation.budget;
+    const signature=JSON.stringify([ids,goals,first.supplies,bound?.capacity,models.map(t=>t.rules)]);
+    // An unmetered calculation is conditional. Keep work available
+    // when observations later establish a binding supply constraint.
+    const pool=!conserve?'expanded':bound?'metered':'tentative';
+    const available=(conserve?(bound?150000:12000):70000)-(checked[pool]??0);
+    if(checked.has(signature)||available<ids.length)continue;
+    checked.add(signature);
+    let conflicts=0;
+    const identify=t=>t.p.map(key).join(';')+'|'+(conserve?
+      models.map(m=>m.phase(t.time)).join('/')+'#'+identity(t.x):
+      models.map(d=>d.keyOf(t)).join('/'));
+    const step=(s,d)=>{
+      const edge=(peers??first).advance(s,d);
+      if(!edge?.state.x)return;
+      const state=edge.state;
+      for(const other of models.slice(1)){
+        const v=(other.services??other).advance(s,d);
+        if(!v?.state.x||v.state.amount!==state.amount||v.state.used!==state.used||
+            identity(v.state.x)!==identity(state.x)||key(v.p)!==key(edge.p)){conflicts++;return}
+      }
+      const settled=peers?.settled(state)??models.flatMap((t,i)=>t.arrival(state)?[ids[i]]:[]);
+      if(state.amount===0&&!settled.length)return;
+      return {state,settle:settled,uncertain:!!(edge.push||edge.deposit||edge.unseen)};
+    };
+    // Infinite stock removes both expenditure and refill deadlines.
+    // Motion and the entire transformation model remain intact.
+    const relaxation=reverse&&bound&&relaxedOrders(first.start,ids,first.commands,
+      (s,d)=>step({...s,amount:Infinity,used:0},d),identify);
+    const result=compareSchedules(first.start,ids,first.commands,step,{
+      identify,relaxation,remaining:left,limit:Math.floor(available/ids.length),
+      dominates:(a,b)=>!bound||(conserve?keepsOptions(a,b):a.amount>=b.amount)
+    });
+    if(relaxation)result.relaxation={states:relaxation.states,cut:relaxation.cut};
+    checked[pool]=(checked[pool]??0)+result.expanded;
+    if(conserve){
+      for(const t of result.results){
+        if(!t.commands)continue;
+        let state=first.start;
+        t.forecast=t.commands.map(d=>{
+          const next=(peers??first).advance(state,d);
+          const old=state;state=next.state;
+          return {p:next.p,amount:state.amount,charged:!!next.deposit,law:next.marker?.item,
+            changed:identity(state.x)!==identity(old.x),property:identity(state.x),via:next.method};
+        });
+      }
+      result.scope=bound?'measured reserve':'actions only';
+      result.proved=result.proved&&!conflicts;
+    }
+    const feasible=result.results.filter(t=>t.cost!=null);
+    for(const [id,plans] of set)for(const plan of plans){
+      const trial=result.results.find(t=>t.first===id);
+      if(!trial)continue;
+      const matches=trial.commands?.[0]===plan.command.d;
+      const gain=result.proved&&matches&&feasible.length>1&&(!conserve||bound)&&
+        (!continuity||supportedOrder({...result,conflicts}))?
+        routePrice*Math.log2((1+Math.max(...feasible.map(t=>t.cost)))/(1+trial.cost)):0;
+      plan.calculation.schedule={...result,conflicts,shared:ids,conditional:true,first:id,matches,gain};
+      plan.utility+=gain;
+    }
+  }
+}
+
+function serviceSet(s,v,group,model,memory,options){
+  const targets=peerWindows(s,v.display,v.target,readings(s));
+  if(targets.length<2||!targets.some(t=>same(v.target,t)))return;
+  const {center,rate}=group;
+  const atGoal=targets.map(t=>at(center,centerOf(s,t).map((x,j)=>Math.round((x-center[j])/rate)),rate));
+  const ids=targets.map(target=>address({display:v.display,target}));
+  if(new Set(atGoal.map(key)).size!==targets.length)return;
+  const values=targets.map(identity);
+  const settled=t=>{
+    const p=key(group.pose(t.p)),token=identity(t.x);
+    return ids.filter((id,i)=>key(atGoal[i])===p&&values[i]===token);
+  };
+  const cache=new Map();
+  const transform=(marker,x)=>{
+    const id=marker.item+'/'+identity(x);
+    if(!cache.has(id))cache.set(id,jointEffect(memory,marker,x,targets,options));
+    return cache.get(id);
+  };
+  return {ids,values,settled,advance:(state,d)=>model.advance(state,d,transform)};
 }

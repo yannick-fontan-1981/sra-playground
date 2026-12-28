@@ -1,11 +1,11 @@
 // A displacement explains a gain in access only after two observations.
 // Something stopped being counted at a boundary, then the actor occupied
 // the changed site. An irreversible loss is otherwise only an alternative.
+import {samePoint as equal} from './geometry.mjs';
 import {at,unit,move} from './scene.mjs';
 import {offset} from './couplings.mjs';
 import {id} from './marks.mjs';
 
-const equal=(u,v)=>u[0]===v[0]&&u[1]===v[1];
 function disappearance(r,z){
   if(!move(r.c.d)||!equal(at(r.a.p,unit[r.c.d]),r.b.p))return;
   const v=unit[r.c.d],m=r.m,q=r.q;

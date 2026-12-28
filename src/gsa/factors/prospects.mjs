@@ -29,7 +29,15 @@ export class Prospects{
     const path=plan.route.map(x=>opKey(Array.isArray(x)?{d:6,p:x}:{d:x}));
     if(path[0]!==opKey(plan.command))throw Error('Proposed action and projected path disagree');
     const subject='o'+plan.terms.at(-1).i;
-    const id=this.knowledge.expect({scope:ref,subject,relation:'satisfaction',object:path.length,when:{path},
+    // A successful reference verifies its own projection only. Necessity
+    // remains conditional on the model, never credited by that success.
+    const omitted=plan.field?.receipt.exclusions;
+    const assumptions=omitted?.filter(t=>t.first!=null).map(t=>({
+      role:t.role,sites:t.sites,first:t.first,conclusion:t.status,
+      ...t.via&&{replacement:t.via.length,within:t.within}
+    }));
+    const id=this.knowledge.expect({scope:ref,subject,relation:'satisfaction',object:path.length,
+      when:{path,...assumptions?.length&&{assumptions}},
       alternative:'the objective is incomplete or another interaction is necessary'});
     this.knowledge.bind(graph,subject,id);
     this.counts.issued++;

@@ -2,6 +2,7 @@
 // agree, read ordered branches and ask how far a process should extend.
 // If a seam is broken, recover an arrangement with mutual contacts.
 // Both are assignments to the same signed conservation constraints.
+import {total as full} from './collections.mjs';
 import {meshes} from './mesh.mjs';
 import {by} from './scene.mjs';
 import {solve} from './balance.mjs';
@@ -9,7 +10,6 @@ import {closure,spin,conduit,operate,delta,reading,feedback} from './propagation
 export {spin};
 
 const cross=[[0,-1],[1,0],[0,1],[-1,0]];
-const full=a=>a.reduce((p,v)=>p+v,0);
 // A Boolean port at the midpoint can account for at most one
 // contiguous contact there. A coarse tiling across a finer lattice
 // can otherwise convert unrelated separators into proposed links.
@@ -53,7 +53,7 @@ export function network(g,exact=false){
   return {bg,ports,sides,mass,leaks,exact};
 }
 
-export function rotations(g,{sides,ports,leaks,bg,exact},left,sense=1){
+export function rotations(g,{sides,ports,leaks,bg,exact},left,sense=1,contrasts=false){
   const n=ports.length,links=full(ports.map(full));
   if(!leaks||links%2||links<2*(n-1)||!ports.some(a=>full(a)===1))return;
   const rows=[[0,left]];
@@ -77,6 +77,18 @@ export function rotations(g,{sides,ports,leaks,bg,exact},left,sense=1){
   const result=solve(domains,rows,{accept:a=>closure(sides,a.map(t=>t.edges)).groups.length===1});
   if(!result)return;
   const {choice,nodes,reductions,balances}=result;
+  // Try to separate "sealed" from "connected" without changing the
+  // inventory. The same local rotations, port equations and price
+  // bound apply. An unsuccessful bounded search proves no implication.
+  let comparison;
+  if(contrasts){
+    const rival=solve(domains,rows,{limit:1024,accept:a=>closure(sides,a.map(t=>t.edges)).groups.length>1});
+    if(rival){
+      const alt=closure(sides,rival.choice.map(t=>t.edges));
+      comparison={turns:rival.choice.map(t=>t.turns),components:alt.groups.length,
+        cycles:alt.cycles,leaks:alt.leaks};
+    }
+  }
   const steps=choice.flatMap(({turns},i)=>{
     const {p,bbox}=g.cells[i];
     return Array.from({length:turns},(_,j)=>({
@@ -85,7 +97,7 @@ export function rotations(g,{sides,ports,leaks,bg,exact},left,sense=1){
     }));
   });
   return {steps,support:links/2,proof:{law:'reciprocity',box:g.box,step:g.step,
-    places:n,links:links/2,leaks,nodes,reductions,balances,sense}};
+    places:n,links:links/2,leaks,nodes,reductions,balances,sense,...comparison&&{comparison}}};
 }
 
 // Read a unary scale at either margin. An explicit hollow token can
@@ -178,7 +190,7 @@ export function proposals(s,menu,left,options={}){
     }
     if(!options.noPortAgreement){
       for(const sense of [1,-1]){
-        add(rotations(g,net,left,sense));
+        add(rotations(g,net,left,sense,options.comparisons));
       }
     }
   }

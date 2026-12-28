@@ -1,9 +1,9 @@
 // A traversal needs an independent readout of the state it claims to
 // visit. A pixel change under a click can also be a timer or a refusal.
+import {pixel as at} from './geometry.mjs';
 import {hollow} from './readouts.mjs';
 import {revisit} from './continuations.mjs';
 
-const at=(s,[x,y])=>s.rows[y]?.[x];
 const uniform=xs=>new Set(xs).size===1?xs[0]:undefined;
 function border(s,t){
  const c=s.rows[t.y][t.x];

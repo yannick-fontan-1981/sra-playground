@@ -1,5 +1,6 @@
 // Operational hypotheses learned from streams in other environments.
 // The proposer has no notion of trial arm, donor, recipient or level.
+import {bounded} from './collections.mjs';
 import {locus} from './scene.mjs';
 import {token} from './pursuit.mjs';
 import {Attendance,arrangements,orbit} from './constellations.mjs';
@@ -29,7 +30,6 @@ import {RegisterStudy} from './register-study.mjs';
 import {MaskedChoice} from './partial-figures.mjs';
 
 const array=(a,n)=>Array.isArray(a)&&a.length>0&&a.length<=n;
-const bounded=(k,n)=>Number.isSafeInteger(k)&&k>=0&&k<=n;
 function shape(form){
   return array(form,5)&&form.length>1&&form.every(p=>Array.isArray(p)&&p.length===2&&
     p.every(v=>bounded(v,form.length-1)))&&new Set(form.map(p=>p.join('.'))).size===form.length&&
@@ -54,28 +54,31 @@ export class Inferences{
     this.lessons=checkInferences(received);
     this.options=options;
     this.attendance=new Attendance();
-    this.occupation=new Occupation();
-    if(options.syntax)this.sequences=new Sequences(this.lessons);
+    this.occupation=new Occupation({handoverTests:options.handoverTests});
+    if(options.syntax)this.sequences=new Sequences(this.lessons,options);
     this.probes=[];
-    if(options.lattice)this.probes.push(new LatticeStudy(options.latticeStudy));
-    if(options.crossing)this.probes.push(new ContactStudy(options.crossingStudy));
-    if(options.registers)this.probes.push(new RegisterStudy(options.registerStudy));
-    if(options.settings&&options.lexicon)this.probes.push(new SettingStudy(options.settingsStudy));
+    if(options.lattice)this.probes.push(new LatticeStudy({...options.latticeStudy,faceTests:options.faceTests,scaffolds:options.scaffolds}));
+    if(options.crossing)this.probes.push(new ContactStudy({...options.crossingStudy,focusTests:options.focusTests,
+      residualTests:options.attritionTests,stationTests:options.stationTests}));
+    if(options.registers)this.probes.push(new RegisterStudy({...options.registerStudy,registerTests:options.registerTests,
+      occlusionTests:options.occlusionTests,backwardPush:options.backwardPush,
+      suffixTests:options.suffixTests}));
+    if(options.settings&&options.lexicon)this.probes.push(new SettingStudy({...options.settingsStudy,performerTests:options.performerTests,correctionTests:options.correctionTests}));
     if(options.material)this.probes.push(new MaterialStudy(options.flowStudy));
-    if(options.inscription)this.probes.push(new Writing(options.writing));
+    if(options.inscription)this.probes.push(new Writing({...options.writing,strokeTests:options.strokeTests,financeTests:options.financeTests}));
     if(options.reveal)this.probes.push(new MaskedChoice(options.sight));
     if(options.field)this.probes.push(new FieldStudy(options.cellField));
     if(options.indication){
-      if(!options.noContributions)this.probes.push(new Contributions());
+      if(!options.noContributions)this.probes.push(new Contributions(options));
       if(!options.noCalibration)this.probes.push(new Calibration());
       this.reference=new References(this.lessons);
-      if(!options.noDiagnosis)this.probes.push(new Diagnosis(this.reference));
-      if(!options.noAssignmentOrder)this.probes.push(new OrderedExchange(this.reference,this.lessons));
+      if(!options.noDiagnosis)this.probes.push(new Diagnosis(this.reference,options));
+      if(!options.noAssignmentOrder)this.probes.push(new OrderedExchange(this.reference,this.lessons,options));
     }
     if(options.relative){
       const Reader=options.lexicon&&options.glyphStudy?.links?LinkedReserves:Reserves;
-      this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons),
-        new Formation(this.lessons),new Reader({...options.glyphStudy,enabled:options.lexicon}),new Survival());
+      this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons,options),
+        new Formation(this.lessons),new Reader({...options.glyphStudy,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests}));
     }
     this.boundary();
   }
@@ -104,11 +107,16 @@ export class Inferences{
       if(action)return action;
     }
   }
-  restore(exact=false){
+  restore(exact=false,host){
+    const observations=exact&&host==='reset'?this.probes.flatMap(study=>{
+      const snapshot=study.memoryForReset?.();
+      return snapshot?[{study,snapshot}]:[];
+    }):[];
     const saved=exact&&this.probes.find(study=>study.resume);
     const context=saved?.resume;
     this.boundary();
     if(context)saved.restored(context);
+    for(const {study,snapshot}of observations)if(study!==saved)study.restoreRecords(snapshot);
   }
   offer(s,menu,left,plans){
     if(left<1||this.options.noPlan)return;
@@ -162,7 +170,7 @@ export class Inferences{
         'the number of concurrent replies differs',n=>this.occupation.effect(trial,n)?.others);
     }
   }
-  observe(p,n,credit,film){
+  observe(p,n,credit,film,left){
     // Use the same inducer locally, including in an empty-bank trial.
     this.attendance.see(p.s,p.c.p,n,credit,p.ref);
     if(credit)this.local=arrangements(this.attendance.samples);
@@ -170,7 +178,7 @@ export class Inferences{
     if(p.c.d===6)this.reference?.see(p.s.raw??p.s,p.c,
       credit||n&&p.s.rows.some((row,y)=>row.some((v,x)=>v!==n.rows[y]?.[x])));
     const binding=trial?.proof.law==='binding';
-    const edited=this.sequences?.observe(p.s,n,p.c,credit,binding,p.ref);
+    const edited=this.sequences?.observe(p.s,n,p.c,credit,binding,p.ref,left);
     let result;
     this.verified=undefined;this.progress=undefined;
     for(const study of this.probes){
@@ -187,7 +195,7 @@ export class Inferences{
     }
     if(binding)return edited;
     if(!trial)return;
-    const feedback=this.occupation.observe(trial,n,credit);
+    const feedback=this.occupation.observe(trial,n,credit,film);
     if(feedback.ok)this.count++;
     return feedback;
   }
