@@ -54,6 +54,7 @@ import {family,vocabulary} from './interaction.mjs';
 import {add,assimilate,episode,opKey} from './effects.mjs';
 import {propose,pointRole,accessPlan} from './relations.mjs';
 import {Access} from './access.mjs';
+import {ControlStudy} from './control-study.mjs';
 import {Meanings,changes as changedHeadings,directions as axes} from './control-alphabet.mjs';
 import {BranchChoice} from './branch-choice.mjs';
 import {ObjectPreference} from './object-preference.mjs';
@@ -266,6 +267,8 @@ export function configuration(policy){
     priorityVotes:checkpoint.priorityVotes&&!cut.includes('orderlessons'),
     branchChoices:checkpoint.branchChoices&&!cut.includes('routevotes'),
     meanings:checkpoint.meanings&&!cut.includes('inputmeaning'),
+    testMeanings:checkpoint.testMeanings&&!cut.includes('contradictedinputs'),
+    noKeyRestart:cut.includes('inputrestart'),
     meaningSource:cut.includes('localmeaning')?'checkedLocal':cut.includes('priormeaning')?'checkedPrior':'contrast',
     localDirections:cut.includes('localdirections'),
     orderPrior:cut.includes('localorders')?'local':cut.includes('imageorders')?'image':cut.includes('previousorders')?'previous':'experience',
@@ -357,6 +360,8 @@ function justification(models,t){
 export class Reasoner{
   constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings){
     if(options.meanings&&meanings)this.meanings=new Meanings(meanings,options.meaningSource);
+    if(options.testMeanings&&this.meanings)
+      this.keyStudy=new ControlStudy(this.meanings,{restart:!options.noKeyRestart});
     if(options.branchChoices&&directions)this.directions=new BranchChoice(directions,options);
     if(options.priorityVotes&&votes)this.selector=new ObjectPreference(votes,options.orderPrior);
     if(options.peerEffects&&peers)this.peers=new PeerEffects(peers);
@@ -401,6 +406,7 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    this.keyStudy?.boundary();
     if(this.directions){this.world.directions=this.directions;this.directions.boundary()}
     if(this.selector){this.world.selector=this.selector;this.selector.boundary()}
     if(this.classes)this.world.classes=this.classes;
@@ -455,7 +461,10 @@ export class Reasoner{
     return release(this.translate(inFrame(b,this.frame)),this.frame,b.rows);
   }
   translate(b){
+    const trial=this.keyStudy?.propose(b);
+    if(trial)return trial;
     const decision=this.choose(b);
+    this.keyStudy?.initial(b,decision?.modeling?.question?.steps?.length);
     if(!this.meanings||!decision?.action||!move(this.pending?.c?.d)||
        !axes.every(d=>b.o.available_action_refs.includes('ACTION'+d)))return decision;
     const advice=this.meanings.advise(this.pending.c.d);
@@ -690,6 +699,14 @@ export class Reasoner{
   }
   feedback(next){
     if(this.frame)next=inFrame(next,this.frame);
+    if(this.keyStudy?.trial){
+      const inquiry=this.keyStudy.learn(next);
+      if(inquiry.restart)this.boundary();
+      this.last={keyStudy:inquiry};
+      if(inquiry.restart||inquiry.undo)return inquiry.exact?'restored':'refuted';
+      if(inquiry.credit)return 'credit';
+      return inquiry.matched==null?'unresolved':inquiry.matched?'confirmed':'refuted';
+    }
     const p=this.pending;
     this.pending=undefined;
     const o=next.o,e=this.world,ref=o.observation_ref;
@@ -741,6 +758,7 @@ export class Reasoner{
     }
     const naming=p.meaning&&n&&o.state==='NOT_FINISHED'&&o.frame_hash!==p.snapshot.hash?
       this.meanings.note(p.meaning.pressed,changedHeadings(p.s.raw??p.s,n.raw??n)):undefined;
+    if(naming&&!p.meaning.key)this.keyStudy?.investigate(next);
     const branchResult=this.directions?.learn(p.s.raw??p.s,p.c.d,n,credit,p.plan.branchChoice);
     if(n&&!this.options.noAperture)e.surface?.measure(n);
     e.companion?.after(p.s.raw??p.s,n?.raw??n,p.c,p.ref,p.plan,o.available_action_refs.map(x=>Number(x.slice(6))),next.left);

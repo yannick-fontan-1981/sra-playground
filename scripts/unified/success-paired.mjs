@@ -78,7 +78,8 @@ export const series={
   U220e:['factoredpeereffects','peerlessons',['AMZE','GLOB','PIPE','REWI']],
   U221d:['factoredobjectvotes','orderlessons',['AMZE','GLOB','PIPE','REWI']],
   U224c:['factoredbranchchoices','routevotes',['LS19','LS20','PORT','SKBN','SS09']],
-  U225f:['factoredmeanings','inputmeaning',['AS66','FITE','PORT','SEQN','SS08','SS11','TR87']]
+  U225f:['factoredmeanings','inputmeaning',['AS66','FITE','PORT','SEQN','SS08','SS11','TR87']],
+  U226a:['factoredretestmeaning','contradictedinputs',['AS66','FITE','PORT','SEQN','SS08','SS11','TR87']]
 };
 export function pack(dir,policies,cohort){
   const trials=[];
@@ -117,6 +118,9 @@ export function readings(a){
   const conditions=r.flatMap(t=>t?.accord?.facets?.conditions??[]);
   const views=r.map(t=>t?.inference?.profile).filter(Boolean);
   return {
+    ...r.some(t=>t?.keyStudy)&&{identification:{
+      tests:r.filter(t=>t?.keyStudy?.pressed).length,restored:r.filter(t=>t?.keyStudy?.exact).length,
+      changes:r.filter(t=>t?.keyStudy?.changed).length,failures:r.filter(t=>t?.keyStudy?.matched===false).length}},
     ...p.some(t=>t?.meaning)&&{meaning:{
       offered:p.filter(t=>t?.meaning).length,named:p.filter(t=>t?.meaning?.key).length,
       revisions:p.filter(t=>t?.meaning?.revised).length,tested:r.filter(t=>t?.naming).length}},
