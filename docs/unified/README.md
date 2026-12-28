@@ -9833,3 +9833,19 @@ Expérience à `5e755c83521be32e1bac0b1eb2363f50ed620fd7`. Le rapport des poids 
 | Effets et votes appris | 492 | 337 | 0 | 4 | 721 | 78,9 s |
 
 Recul sur AMZE, GLOB et THER dans les deux variantes. Le coût inférieur accompagne l'arrêt précoce. Les 337 révisions dues aux votes ne prouvent aucun progrès stratégique. Ne pas retenir cette règle dans la référence ni la tester sur les non-admis à ce stade. L'étude suivante porte sur le partage des contraintes de placement et les conditions qui changent l'issue d'une action.
+
+### U222a · Occupation, superposition et admission
+
+[Cinq utilisateurs du calcul commun](evidence/U222a-admission.json.gz) sélectionnés par le profil U215c antérieur. Le pilote `5bb7465e3bd6705433cb252d20d8395e68435ec1` remplace des tests d'occupation, de position dans une pile et de projection. Une contrainte de site, une capacité, un occupant ou une relation d'ordre peuvent interdire une insertion. Deux positions distinctes d'un réseau peuvent partager une projection. Un conflit conserve son témoin. La lecture de glyphes n'intervient pas dans cette représentation de la lattice.
+
+| Origine | Appels de la même fonction de refus en vue native |
+|---|---:|
+| HANO | 5 484 |
+| ISOS | 88 432 |
+| RSWP | 1 212 |
+| SB26 | 102 832 |
+| STCK | 155 787 |
+
+**5/5 jeux et 30/30 niveaux** sur chacune des deux vues. 365 gestes natifs et 359 sous transformation combinée. Identité des gestes, décisions et effets physiques pour 10/10 parcours par rapport à U215c. CPU cumulé de 95,7 s contre 79,6 s historiquement, charges de machine différentes. Aucune conclusion de gain de vitesse ou d'effet sur le nombre de victoires. Dans RSWP la distribution est examinée mais les commandes retenues relèvent d'autres raisonnements.
+
+L'examen des retraits possibles réemploie le graphe des préconditions. Il distingue une suite la plus courte, les retraits indispensables à toute solution et une exploration interrompue. Aucune invocation de cette recherche supplémentaire pendant ces dix parcours. 65 tests existants et cinq nouveaux passent. Les essais incluent 504 comparaisons exhaustives avec des sous-ensembles d'inventaires, des réservations qui se chevauchent et des colis en file. Revoir avec `node scripts/unified/success-admission.mjs` et `node --test tests/unified/teaching-admission.test.mjs`.
