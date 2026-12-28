@@ -3,6 +3,7 @@
 import {reference,inFrame,release} from './reference-frame.mjs';
 import {readings as measurableEffects} from './conditions.mjs';
 import {PossibleEnds} from './possible-ends.mjs';
+import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
 import {FutureChoice,decisionCounts} from './future-choice.mjs';
@@ -283,6 +284,7 @@ export function configuration(policy){
     functionInquiry:checkpoint.functionInquiry&&!cut.includes('functionquestion'),
     turnInquiry:checkpoint.turnInquiry&&!cut.includes('turnquestion'),
     possibleEnds:checkpoint.possibleEnds&&!cut.includes('goalgrammar'),
+    readability:!!checkpoint.readability&&!cut.some(k=>['readability','selfaudit','accesscontrast'].includes(k)),
     selfAudit:!!checkpoint.selfAudit&&!cut.includes('selfaudit')&&!cut.includes('accesscontrast'),
     accessChanges:checkpoint.accessChanges&&!cut.includes('accesscontrast'),
     futureChoice:checkpoint.futureChoice&&!cut.includes('projectiontrial'),
@@ -430,7 +432,9 @@ export class Reasoner{
     this.world=episode();
     if(this.options.accessChanges){
       this.stats.accessChanges??=inquiryCounts();
-      this.world.accessChanges=this.options.selfAudit
+      this.world.accessChanges=this.options.readability
+        ?new Readability(this.stats.accessChanges,this.stats.selfAudit??=auditCounts(),this.stats.readability??=readCounts())
+        :this.options.selfAudit
         ?new SelfAudit(this.stats.accessChanges,this.stats.selfAudit??=auditCounts())
         :new AccessChanges(this.stats.accessChanges);
     }

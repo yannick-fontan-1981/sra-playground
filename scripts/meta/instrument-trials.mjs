@@ -1,4 +1,5 @@
 import {AccessChanges} from '../../src/gsa/factors/access-changes.mjs';
+import {Readability} from '../../src/gsa/factors/readability.mjs';
 import {SelfAudit} from '../../src/gsa/factors/self-audit.mjs';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
@@ -22,7 +23,7 @@ class NoHistory extends SelfAudit{
     return super.revise(...args);
   }
 }
-const variants={base:AccessChanges,passive:Passive,forget:NoHistory,adaptive:SelfAudit};
+const variants={base:AccessChanges,passive:Passive,forget:NoHistory,adaptive:SelfAudit,readability:Readability};
 const conditions={
   intact:()=>({}),
   absent:()=>({absent:0}),
@@ -30,6 +31,8 @@ const conditions={
   unreadable:()=>({silent:0}),
   reversal:i=>({silent:i<6?0:1}),
   restored:i=>i<6?{absent:0}:{},
+  alternating:i=>({silent:i%2}),
+  brief:i=>({silent:i===0?0:1}),
   neither:()=>({silent:'both'})
 };
 function episode(Agent,condition,roles,cost,truth){
@@ -80,4 +83,4 @@ export function study(){
 const groups=study();
 for(const {name,totals} of groups)
   console.log(name,...Object.values(totals).map(t=>t.measured+'/'+t.secondHalf));
-writeFileSync('docs/meta/M94.json',JSON.stringify({episodesPerCell:4,stepsPerEpisode:12,groups})+'\n');
+writeFileSync('docs/meta/M95.json',JSON.stringify({episodesPerCell:4,stepsPerEpisode:12,groups})+'\n');

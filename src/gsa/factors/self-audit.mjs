@@ -50,8 +50,7 @@ export class SelfAudit extends AccessChanges{
     // After a loss, the program compares the observed availability of
     // each instrument. Without prior evidence, keep any viable original.
     let best=primary.choice?primary:undefined;
-    const score=o=>o.branch.gain*(1+(history?.hits.get(o.branch.recipient)??0))/
-      (2+(history?.n??0))-o.loss;
+    const score=o=>o.branch.gain*this.estimate(history,o.branch).probability-o.loss;
     if(!best||history?.missed){
       for(const other of p.alternatives){
         const alt=inspect(other);
@@ -61,11 +60,22 @@ export class SelfAudit extends AccessChanges{
     }
     const original=primary.choice??first;
     this.review={reason:primary.reason,original:identify(original),
-      selected:identify(best?.choice??first),learned:!!history?.missed};
+      selected:identify(best?.choice??first),learned:!!history?.missed,
+      ...(best&&history?.missed?{estimate:this.estimate(history,best.branch)}:{})};
     if(!best||best.choice===first)return;
     return {choice:best.choice,proof:{stage:'test',source:p.source,feature:best.branch.feature,
       net:best.net,original:p.recipient,selected:best.branch.recipient,
       reason:primary.reason??(best===primary?'original':'coverage')}};
+  }
+  estimate(history,branch){
+    return {probability:(1+(history?.hits.get(branch.recipient)??0))/(2+(history?.n??0))};
+  }
+  updateCoverage(p,alternate,id,measured,lost){
+    const h=this.coverage.get(p.key)??{n:0,missed:0,hits:new Map()};
+    h.n++;
+    if(!measured||lost)h.missed++;
+    if(measured)h.hits.set(id,(h.hits.get(id)??0)+1);
+    this.coverage.set(p.key,h);
   }
   interrupt(){
     this.review=undefined;
@@ -114,13 +124,7 @@ export class SelfAudit extends AccessChanges{
     }
     if(!measured)c.abstained++;
     // Never vote on a missing observation, boundary or level change.
-    if(!credit&&facts){
-      const h=this.coverage.get(p.key)??{n:0,missed:0,hits:new Map()};
-      h.n++;
-      if(!measured||lost)h.missed++;
-      if(measured)h.hits.set(id,(h.hits.get(id)??0)+1);
-      this.coverage.set(p.key,h);
-    }
+    if(!credit&&facts)this.updateCoverage(p,alternate,id,measured,lost);
     return {...result,audit:{reason,primary:p.recipient,executed:id,review,
       measured,feature:measured?(alternate??p).feature:undefined}};
   }
