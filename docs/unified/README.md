@@ -8879,3 +8879,13 @@ node scripts/unified/success-passages.mjs --replay
 node scripts/unified/success-results.mjs --replay U211b
 node --test tests/unified/success-results.test.mjs tests/unified/exclusions.test.mjs
 ```
+
+### U211c · Relecture HID spécialisée par décision
+
+Une [revue symbolique déléguée](../../scripts/unified/teaching-cycle.mjs) reprend les traces historiques. Elle garde sa provenance, distincte des dix journaux de discussion guidée et du dialogue humain initial. Chaque niveau a un but et une suite de choix de questions écrite en amont de sa vérification. Pour chaque décision on conserve le visible, le choix de la règle, la prévision instrumentée, la consultation de la fiche quand elle existe, l’accord délégué sur le test, le retour public et la comparaison par effet. Un accord autorise le test. Il ne garantit pas la vérité de l’hypothèse. Une contradiction sur un canal n’efface pas les résultats des autres. Le format est rétrospectif et les trajectoires étaient connues lors de la rédaction.
+
+Les [sources](../../scripts/unified/teaching-sources.mjs) confrontent les 9 000 décisions des 43 premiers succès hors du groupe d’origine aux empreintes des reçus déjà publiés. Les 1 888 décisions des 17 premiers professeurs gagnants restent liées à leurs enregistrements d’origine. Les fiches consultées restent hors du processus de décision du pilote. Vérifier avec `node scripts/unified/teaching-sources.mjs --check`.
+
+**CAVA** conserve ses 83 décisions sur 83. Les [26 situations de raisonnement](distillation/decisions/CAVA.json) affinent les cinq couples initiaux. Les [revues par geste](evidence/U211c/decisions/CAVA.json.gz) comparent 585 effets attendus dont 243 réponses alternatives. Les prévisions du pilote spécialisé sont examinées dans leur propre contexte et les variantes de pointage sont des contrôles sur la même situation. Ces observations liées ne forment pas 585 preuves indépendantes. Parmi les 83 prévisions jusqu’au crédit, 82 suivent exactement la suite exécutée. À l’ouverture du niveau 4, la seconde destination est remplacée par une autre de même coût. Le [rejeu du plan initial](evidence/U211c/plans/CAVA.json.gz) donne aussi le crédit en 12 gestes. Les 26 distinctions méritent chacune une vérification dans le moteur commun, même si les cinq couples de synthèse y sont traduits.
+
+Reproduire avec `node --test tests/unified/teaching-cycle.test.mjs`, puis `node scripts/unified/teaching-plans.mjs --replay CAVA`.
