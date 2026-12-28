@@ -15,6 +15,8 @@ const variants={
   analogy:{script:'analogies',entry:'compareAnalogy',deps:['possible-analogies'],file:'U243b-analogies'},
   composition:{script:'composition',entry:'compareComposition',
     deps:['coherence-roles','composed-questions','possible-analogies'],file:'U247a-composition'},
+  parameters:{script:'parameters',entry:'possibilities',
+    deps:['mutable-conditions','variable-arguments','possible-analogies'],file:'U253a-parameters'},
   recombined:{script:'recombined',entry:'experiment',extra:['holdout'],
     deps:['separate-roles','possible-analogies'],file:'U251a-recombined'},
   holdout:{script:'holdout',entry:'holdout',deps:['possible-analogies'],file:'U250a-holdout'},
