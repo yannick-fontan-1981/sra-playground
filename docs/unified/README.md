@@ -9580,3 +9580,17 @@ Deux arbres anonymes à 30 prédicats partagent la projection, l'induction et la
 Sur le même test, imiter le choix donne 46,48 % et la combinaison à poids égaux des trois scores donne 83,57 %. L'arbre d'effet sera donc le seul à pondérer les sondages. L'estimation sur signatures distinctes de la première exploration donnait 83,81 %. Le jeu de contrôles est conditionné par les démonstrations. Ni l'effet stratégique ni des victoires nouvelles n'en découlent directement.
 
 Vérification complète depuis les démonstrations par `node scripts/unified/teach-action-evidence.mjs --verify`, [dépôt U216a](evidence/U216a-affordances.json.gz). Les tests synthétiques couvrent en outre des trous, marges, régions irrégulières et cellules modifiées sous huit symétries, une permutation de palette et trois échelles.
+
+### U215c — Du codage par décision à la réutilisation effective
+
+[Chaîne de provenance](evidence/U215c-lineage.json.gz) du groupe fermé. Les 10 journaux guidés fournissent 73 distinctions et les 50 reconstructions symboliques rétrospectives en fournissent 823. Les 896 distinctions employées ont 1 171 renvois, dont deux distinctions et trois décisions qui passent par la correction expérimentale U215a. La correction conserve la réfutation d'origine. Le codage reste à 10 888/10 888 décisions du corpus sur 400 niveaux. Les auto-évaluations en soutiennent 10 088 entièrement, 796 partiellement et en réfutent quatre. Seules 810 distinctions ont au moins une confirmation complète. Les 207 modèles et 207 principes retenus ont une traduction dans le moteur.
+
+[Mesure passive](evidence/U215c-reuse.json.gz) sur le pilote `4c97586db`. Les parcours autonomes, distincts des démonstrations, terminent 60/60 et 400/400 en vue native avec 10 557 gestes, puis 60/60 et 400/400 en vue combinée avec 10 412 gestes. Les deux séries ont été rejouées. La mesure V8 en vue native reproduit pour chaque jeu les empreintes du parcours et des décisions. Sur 312 modules exécutés, 247 sont actifs dans plusieurs jeux. Pour les noms de fonctions qualifiés par module, le rapport est de 2 040/3 214. Les noms identiques dans un même module sont regroupés par cette mesure.
+
+| Question posée à chaque unité de modélisation ou de raisonnement | Unités sur 414 |
+|---|---:|
+| Un module cité contient-il une fonction appelée dans le jeu source ? | 414 |
+| Une de ces fonctions est-elle aussi appelée dans un autre jeu ? | 377 |
+| Cet autre jeu cite-t-il aussi le module dans son propre HID ? | 245 |
+
+Ces contrôles incluent des mécanismes techniques et ne démontrent ni que la fonction réalise à elle seule le principe ni qu'elle cause la victoire. Les dix unités de CAVA satisfont les trois contrôles. Pour 37 unités aucun appel partagé n'a été relevé dans le module cité (CONN 6, DAME 7, ISOS 3, MIND 4, REGN 1, RSWP 7, SB26 6, STCK 3). Prioriser les abstractions effectivement utiles dans de nouvelles circonstances, conserver la distinction entre réseau spatial et décomposition d'un signe. Vérifier avec `node scripts/unified/success-lineage.mjs` et `node scripts/unified/success-reuse.mjs`.
