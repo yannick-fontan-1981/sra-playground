@@ -11077,3 +11077,7 @@ Contrôles locaux de l’ouverture hors ligne, des deux extrémités de la séle
 ### U272d · Quantification et réciprocité
 
 Le cahier couvre désormais six questions, soit 600 hypothèses réutilisables et 600 procédures, 256 800 applications et 1 027 200 conditions proposées pour les 214 situations. À somme égale, distinguer concentration et répartition, bénéficiaires sollicités et effectifs admis, stock mesuré et stock utilisable. Lors de l’échange des rôles, contrôler séparément l’identité, les autorisations, les préconditions et la possibilité de rendre le service. Vérifier avec `node scripts/unified/variation-book.mjs --check U272d`. La sélection intermédiaire reste celle des quatre questions de U272b jusqu’à l’élargissement des raccords.
+
+### U272e · Inversion et décomposition
+
+Les huit questions rédigées donnent 342 400 applications et 1 369 600 conditions à instruire. L’inversion distingue la recherche d’un antécédent, la compensation, l’annulation et la reprise informée. Pour un redémarrage, vérifier de nouveau le repère et la conservation des indices avant de transférer la conclusion. La décomposition distingue les composants d’un geste, d’un objet, d’un signe, d’un trajet ou d’un récit. Une coupure est contestable si le contrôle manque à la jonction, si une ressource est comptée deux fois ou si une réaction s’intercale. La lecture des constituants d’un signe reste distincte de la topologie d’un réseau. Rejouer avec `node scripts/unified/variation-book.mjs --check U272e`.
