@@ -3,6 +3,7 @@
 // censors a relation only where there was no address to observe.
 import {distinct,encoded,sameSequence} from './collections.mjs';
 import {partitionBy} from './opportunity.mjs';
+import {phaseScopes} from './phase-classes.mjs';
 import {firstGoal,costGoal,reconsider} from './search.mjs';
 import {recurrence,trim} from './cyclic-controls.mjs';
 import {obligations} from './scope-study.mjs';
@@ -26,7 +27,7 @@ function relative(points,classify){
 // A previously unobserved offset is an open question, never a negative
 // training example. Equal predictions count once, independent of how
 // many descriptions generated them.
-export function scopeFamilies(points,samples){
+export function scopeFamilies(points,samples,options={}){
   if(!points?.length||!samples.length||new Set(points.map(encoded)).size!==points.length)return [];
   const outcomes=new Map();
   for(const [name,kind]of Object.entries(relations)){
@@ -62,6 +63,19 @@ export function scopeFamilies(points,samples){
       item.unseen=item.unseen.map((n,i)=>Math.max(n,censored[i]));
       item.censored=item.censored.map((n,i)=>Math.min(n,censored[i]));
     }else outcomes.set(id,{masks,censored,unseen:censored,forms:[name]});
+  }
+  if(options.phaseLaws){
+    for(const {masks,operation} of phaseScopes(points,samples,options)){
+      const key=encoded(masks),existing=outcomes.get(key);
+      const form='phase-'+operation.drift.join('-')+'-'+operation.period;
+      if(existing){
+        existing.forms.push(form);
+        existing.censored=points.map(()=>0);
+      }else{
+        const zeros=points.map(()=>0);
+        outcomes.set(key,{masks,censored:zeros,unseen:zeros,forms:[form]});
+      }
+    }
   }
   return [...outcomes.values()];
 }
@@ -196,7 +210,7 @@ function moves(masks,values,allowed,next,binary,left,seen,focus,continuation){
   return {path,order:[path[0]],basis:{expanded:result.expanded}};
 }
 
-export function reviseIntervention({points,values,allowed,signals,continuation},history,left=Infinity,focus=false){
+export function reviseIntervention({points,values,allowed,signals,continuation},history,left=Infinity,focus=false,options={}){
   const demand=obligations(values,allowed);
   if(!demand?.wrong.length||left<1||values.length!==points?.length||values.length>128)return;
   const {samples,successors}=history;
@@ -210,7 +224,7 @@ export function reviseIntervention({points,values,allowed,signals,continuation},
   const binary=domain.length===2;
   if(binary)for(const v of domain)next.set(v,domain.find(k=>k!==v));
   const seen=new Set(samples.flatMap(t=>t.context&&sameSequence(t.context,values)?[t.variable]:[]));
-  const worlds=scopeFamilies(points,samples);
+  const worlds=scopeFamilies(points,samples,options);
   if(!worlds.length)return;
   const support=distinct(samples.map(t=>t.variable));
   const solutions=worlds.map(t=>moves(t.masks,values,allowed,next,binary,left,seen,focus,continuation));

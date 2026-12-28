@@ -5,6 +5,7 @@ import {indices as range,modulo as mod} from './collections.mjs';
 import {by,key} from './scene.mjs';
 import {layouts} from './lattice.mjs';
 import {orient} from './orbits.mjs';
+import {proposeField,checkField} from './phase-classes.mjs';
 const sum=(a,f)=>a.reduce((s,k)=>s+f(k),0);
 const log=Math.log2;
 export function partitions(points,options={}){
@@ -121,8 +122,36 @@ export function regularities(values,programs,options={}){
   }
   return scored.sort((a,b)=>b.bits-a.bits);
 }
+function recoveredField(points,values,options){
+  const counts=options.phaseCounts;
+  if(counts)counts.tried++;
+  const candidate=proposeField(points,values,options);
+  if(!candidate)return;
+  const {best,other,models,attempted}=candidate;
+  if(counts)counts.fitted++;
+  const check=checkField(candidate,values);
+  if(!check.supported){
+    if(counts)counts.rejected++;
+    return;
+  }
+  const {targets,confirmed,operation}=best;
+  const errors=best.disagreements+check.missed.length;
+  const count=values.filter(t=>t!=null).length;
+  const bits=confirmed*log(new Set(targets).size)-cost(count,errors)-log(1+errors)-log(attempted);
+  if(bits<=0||errors&&!options.restored)return;
+  const proposals=targets.map((x,i)=>x===values[i]?null:x);
+  if(!proposals.some(t=>t!=null))return;
+  if(counts)counts.qualified++;
+  const chosen={operation,bits,errors,proposals,except:[],missing:0,confirmed,aliases:best.aliases};
+  return {targets,proof:{chosen,rival:other?.operation??null,tests:attempted,models,check}};
+}
+
 export function repairable(points,values,options={}){
   if(points.length!==values.length)return;
+  if(options.phaseLaws&&!options.noPeriod){
+    const primary=repairable(points,values,{...options,phaseLaws:false});
+    return primary??recoveredField(points,values,options);
+  }
   const programs=partitions(points,options);
   const all=regularities(values,programs,options);
   const chosen=all[0];

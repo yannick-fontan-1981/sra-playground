@@ -59,11 +59,10 @@ export function diagnosticEdit(study,choices){
 // Compare a proposed experiment, the suffix without it and shorter
 // versions of the experiment. Do not erase time, consumables, loss or
 // information if those properties matter to the caller's postcondition.
-export function assessDetour(initial,prefix,suffix,hypotheses,{satisfied,identify,remaining=Infinity}){
+export function assessDetour(initial,prefix,suffix,hypotheses,{satisfied,identify,remaining=Infinity,continuations=[]}){
   if(!prefix.length||!hypotheses.length)throw Error('An intervention and at least one hypothesis are required');
-  const attempts=[];
-  for(let n=0;n<=prefix.length;n++){
-    const steps=prefix.slice(0,n).concat(suffix);
+  const run=(n,tail)=>{
+    const steps=prefix.slice(0,n).concat(suffix,tail);
     const outcomes=hypotheses.map(({name,apply})=>{
       let state=initial,spent=0;
       for(const command of steps){
@@ -75,19 +74,32 @@ export function assessDetour(initial,prefix,suffix,hypotheses,{satisfied,identif
       }
       return {name,spent,fulfilled:satisfied(state),within:spent<=remaining,mark:identify(state)};
     });
-    attempts.push({n,outcomes});
-  }
+    return {n,outcomes};
+  };
+  const attempts=Array.from({length:prefix.length+1},(_,n)=>run(n,[]));
   const skipped=attempts[0].outcomes;
   const full=attempts.at(-1).outcomes;
-  const safe=skipped.every((t,j)=>t.fulfilled&&t.within&&!full[j].unknown&&
-    encoded(t.mark)===encoded(full[j].mark)&&t.spent<full[j].spent);
-  return {attempts,avoidable:safe};
+  const same=(a,b)=>!a.unknown&&!b.unknown&&a.fulfilled===b.fulfilled&&
+    a.mark!==undefined&&encoded(a.mark)===encoded(b.mark);
+  const safe=skipped.every((t,j)=>t.fulfilled&&t.within&&same(t,full[j])&&t.spent<full[j].spent);
+  if(!continuations.length)return {attempts,avoidable:safe};
+  // Identical immediate marks can still hide changes of affordance,
+  // successor state or cost. Compare each extension under the same law.
+  const future=continuations.map(tail=>{
+    const without=run(0,tail).outcomes,withCycle=run(prefix.length,tail).outcomes;
+    const agrees=without.every((a,i)=>{
+      const b=withCycle[i];
+      return same(a,b)&&a.within&&a.spent<=b.spent;
+    });
+    return {tail,without,withCycle,agrees};
+  });
+  return {attempts,future,avoidable:safe&&future.every(v=>v.agrees)};
 }
 
 // A previously corrected site may respond reversibly, once or not at
 // all if revisited. Compare a pair of visits before making the next
 // repair. These alternatives are conjectures until a repeat is tried.
-export function repeatTest(values,allowed,sample,path){
+export function repeatTest(values,allowed,sample,path,probe=false){
   if(!sample||sample.changed.length!==1||sample.changed[0]!==sample.variable)return;
   const j=sample.variable;
   if(!allowed[j]?.includes(values[j])||values[j]!==sample.after[0]||path.includes(j))return;
@@ -100,7 +112,7 @@ export function repeatTest(values,allowed,sample,path){
   }}));
   const result=assessDetour(values,[j,j],path,hypotheses,{
     satisfied:z=>allowed.every((a,k)=>!a||a.includes(z[k])),
-    identify:z=>z[j]
+    identify:z=>z[j],continuations:probe?[[j],[j,j]]:[]
   });
   return {site:j,ref:sample.ref,...result};
 }

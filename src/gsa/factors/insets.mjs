@@ -195,7 +195,7 @@ function realization(picture,e,options,implicit=false){
   const id=JSON.stringify(sites),history=e.records?.get(id)??evidence();
   const ordinary=proposeInterventions(values,allowed,signals,history,options);
   if(options.scopeRevision&&!options.noCoupling&&!options.noPlan&&(!ordinary||implicit&&history.revise)){
-    const anticipated=reviseIntervention(picture,history,options.horizon,options.rivalGoals);
+    const anticipated=reviseIntervention(picture,history,options.horizon,options.rivalGoals,options);
     if(anticipated)return {id,history,anticipated};
     if(implicit&&history.revise)return;
   }
@@ -272,7 +272,7 @@ function inferred(s,menu,issue,e,options){
     // A single response is evidence only for that intervention. Offer
     // one experiment; extrapolate after independent contrasting trials.
     path=experiment.agrees&&experiment.origins.length>1?suffix:[index];
-    const repeat=repeatTest(values,allowed,history.samples.at(-1),suffix);
+    const repeat=repeatTest(values,allowed,history.samples.at(-1),suffix,options.phaseLaws);
     if(repeat)experiment.repeat=repeat;
   }
   const proof={model,sites,values,allowed,index,scope,prediction,path,wrong,estimate,evidence,
@@ -292,6 +292,7 @@ export function offer(s,menu,options,e,plans,left){
     const command={d:6,p:midpoint(proof.sites[proof.index])};
     const trials=e.tried.get('6@'+key(command.p))??0;
     const utility=importance-trials;
+    if(e.phaseCounts&&isPhase(proof))e.phaseCounts.proposals++;
     plans.push({command,utility,terms:[t],relation:'reconciliation',reconcile:item});
   }
   if(options.interpret&&!options.noNeighborhood)for(const grid of granular(s,options)){
@@ -301,7 +302,7 @@ export function offer(s,menu,options,e,plans,left){
   if(!options.regular)return;
   const restored=options.noCarry?undefined:e.transmitted?.regularity;
   const earlierGoal=!options.noCarry&&e.transmitted?.goalStructure;
-  e.implicit??=implied(s,{...options,restored,earlierGoal});
+  e.implicit??=implied(s,{...options,restored,earlierGoal,phaseCounts:e.phaseCounts});
   const proposed=new Set(),pending=new Map();
   for(const issue of e.implicit){
     // Keep corroborating explanations from bidding against themselves.
@@ -371,6 +372,7 @@ function remember(e,id,history,op,index,values,after,ref,issue,revision){
   }
   return effect;
 }
+const isPhase=proof=>proof.model.chosen?.operation?.drift||proof.revision?.forms?.some(k=>k.startsWith('phase-'));
 export function reflect(e,p,n,credit,ref,revision=false){
   const item=p.plan.reconcile;
   if(revision&&!credit&&n&&p.field&&e.implicit?.length){
@@ -386,6 +388,16 @@ export function reflect(e,p,n,credit,ref,revision=false){
   }
   if(!item||item.inventory)return;
   const {proof,op,history,id,issue}=item;
+  if(e.phaseCounts&&isPhase(proof)){
+    const counts=e.phaseCounts;
+    counts.selected++;
+    if(credit)counts.credit++;
+    else if(n){
+      const actual=remaining(n,proof.sites);
+      if(actual.every(v=>v!=null)&&proof.prediction.every(v=>v!=null))
+        counts[sameSequence(actual,proof.prediction)?'confirmed':'contradicted']++;
+    }
+  }
   if(issue&&credit){
     const closed=revision?proof.allowed.every((a,i)=>!a||a.includes(proof.prediction[i])):proof.wrong.length===1;
     if(closed){

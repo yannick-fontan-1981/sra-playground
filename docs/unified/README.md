@@ -8,26 +8,26 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U270a** · [Détail des réponses, croisements et fonctions exercées](evidence/U270a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U274a** · [Détail des réponses, croisements et fonctions exercées](evidence/U274a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 87 d’entre eux, dont 80 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 93 d’entre eux, dont 86 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Abstraction | 207 | 104 | 0 | 0 | — | 1 / 0 / 0 | 0 / 0 |
 | Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 8 / 9 / 4 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 26 / 12 / 10 | 3 / 0 |
+| Quantification | 207 | 118 | 0 | 0 | — | 28 / 12 / 10 | 3 / 0 |
 | Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 9 / 3 / 1 | 0 / 0 |
 | Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 1 / 1 / 1 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 15 / 36 / 10 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 28 / 4 / 3 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 29 / 61 / 22 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 28 / 26 / 16 | 5 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 14 / 1 / 1 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 2 / 5 / 2 | 0 / 0 |
-| Échelle | 82 | 54 | 0 | 125 | — | 5 / 0 / 0 | 0 / 0 |
-| Transposition | 207 | 104 | 0 | 0 | — | 6 / 8 / 4 | 1 / 0 |
-| Récursivité | 207 | 104 | 0 | 0 | — | 1 / 10 / 0 | 0 / 1 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 16 / 38 / 10 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 30 / 4 / 3 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 29 / 64 / 22 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 30 / 27 / 17 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 16 / 1 / 1 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 2 / 10 / 2 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 6 / 0 / 0 | 0 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 8 / 8 / 4 | 1 / 0 |
+| Récursivité | 207 | 104 | 0 | 0 | — | 1 / 11 / 0 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
 
@@ -63,10 +63,12 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 |---|---:|---:|---:|---:|---:|
 | [U264z](evidence/U264z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U265z](evidence/U265z-verdict.json) | 60 / 138 | 442 / 931 | 15931 | 1 / 4 | 0 |
-| [U266z](evidence/U266z-verdict.json) | 60 / 138 | 442 / 931 | 15931 | 1 / 4 | 0 |
+| [U269x](evidence/U269x-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U269z](evidence/U269z-verdict.json) | 60 / 138 | 443 / 931 | 15983 | 1 / 4 | 0 |
+| [U270x](evidence/U270x-verdict.json) | 60 / 138 | 443 / 931 | 15983 | 1 / 4 | 0 |
+| [U270z](evidence/U270z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U270a W016` lit un dossier, `--check U270a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U274a W016` lit un dossier, `--check U274a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11127,3 +11129,13 @@ Les [32 conditions de validité](distillation/variations/feasibility.json) indiq
 Par exemple, `C041997` rapproche la continuité d’un droit lors d’une relève et la conservation des acquis lors d’une correction. S’il n’y a aucun acquis à retenir, corriger le défaut sans perte satisfait le deuxième critère. Cela ne fournit aucune preuve qu’une modification distante a survécu. La fiche ne confond plus ces deux lectures.
 
 Le [contrôle de correspondance](../../src/gsa/factors/linked-experiments.mjs) signale le sens inverse, une réponse constante, des réponses différentes pour la même valeur du critère ou un accord provisoire. Tant qu’une seule valeur du critère est couverte, la relation reste ouverte. Les calculs de U272h, U273a et U273b sont reproduits. Aucun nouveau jeu ne peut être attribué à ce travail de formulation. Le rapport hors ligne porte l’empreinte de son contenu et de son interface.
+
+### U274a · Décalages de phase, portées et suites des cycles
+
+Les couples W044–W046 et W194–W196 posent une même question de représentation. Une régularité ou une correction apparente à une échelle peut appartenir à un autre regroupement quand on déplace la phase, le repère ou la date de lecture. Exemples à rapprocher dans le cahier, Q12.051 pour la continuité des phases, Q13.021 pour le rang, Q01.022 pour le voisinage discret et Q14.023 pour un cycle invisible à la première lecture. Les essais de code portent sur les mécanismes nommés, sans conférer de preuve expérimentale aux compositions de textes.
+
+- En complément des répétitions rectangulaires et des diagonales, le [calcul des classes de phase](../../src/gsa/factors/phase-classes.mjs) énumère des formes linéaires primitives modulo une période. Les regroupements identiques ne votent qu’une fois. Les pas de grille sont mesurés séparément sur les deux axes. La recherche est bornée par les répétitions disponibles, 192 points et une période par défaut de 16.
+- Sur un champ neuf, les valeurs de la bande de droite sont retirées **avant** le choix du modèle. La loi doit y retrouver plusieurs valeurs différentes. Le nouveau calcul ne remplace pas un motif déjà réparable. L’hypothèse de portée est testée séparément sur tous les points modifiés et tous ceux restés stables.
+- La comparaison avec et sans détour examine aussi le coût et les effets des suites proposées. Une instabilité du résultat ou une suite inconnue invalide le raccourci.
+
+[Tests de code](../../tests/unified/expansion-drifts.test.mjs) · [Registre](evidence/U274a-expansion.json) · [Trace des méthodes](evidence/U274a-questions.json.gz). 680 tests réussis, 86 couples historiques plus les 7 ajouts pourvus des deux contrôles exécutables. Le profil `counted-factoreddrifts` active ces extensions. Le témoin `counted-factoreddriftswithoutdrifts` restaure les options de `counted-factoredlicensed`. Le tableau en tête du document distingue les contrôles et les résultats du pilote.
