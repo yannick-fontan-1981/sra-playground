@@ -16,6 +16,13 @@ test('the offline report retains both sides, each distinct proposal and its sepa
   }
   new Script(html.split('<script>')[1].split('</script>')[0]);
   assert(!html.includes('/*records*/'));
+  assert(!html.includes('/*selected*/'));
+  const {blocks,summary}=data.selection;
+  assert.equal(blocks.reduce((n,t)=>n+t.codes.length,0),360000);
+  assert.equal(summary.stats.retained,360000);
+  assert.equal(blocks.at(-1).start+blocks.at(-1).codes.length,360000);
+  assert(html.includes('Transmission figée'));
+  assert(html.includes('Contre-exemple à rechercher'));
   assert(!html.includes('<script src='));
 });
 test('text from a card cannot close the data element in the report',()=>{

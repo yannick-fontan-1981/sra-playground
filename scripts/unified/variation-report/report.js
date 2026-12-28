@@ -76,7 +76,7 @@ function renderCard(){
     '<div class="tools"><button id="viewLinks">Examiner les compositions de cette fiche →</button></div>';
   $('content').innerHTML=text;
   $('alternate').onclick=()=>go({s:other});
-  $('viewLinks').onclick=()=>go({view:'join'});
+  $('viewLinks').onclick=()=>openMatching();
   const fields=[0,1,2,3].map(k=>$('measure'+k));
   function verdict(){
     const values=fields.map(t=>t.value);
@@ -104,6 +104,7 @@ function jumpTo(to){
   const n=unitIndex.get(to);
   go({z:n>>1,b:n%2?'P':'M'});
 }
+/*selected*/
 function renderJoin(){
   const {w,s,z,b}=state,from=ident(w,s),to=ident(z,b),u=current(),v=bindings[z];
   const x=nodes[unitIndex.get(from)],y=nodes[unitIndex.get(to)],item=line.get(from+to);
@@ -114,16 +115,17 @@ function renderJoin(){
     x.output!==y.input?'Le rôle est commun mais les deux représentations diffèrent. Une conversion vérifiable manque.':
       'Les valeurs proposées ne reproduisent aucune entrée non vide du destinataire.';
   const show=(q,k)=>'<p><b>'+escapeHtml(origin(q))+' · '+sides[k]+'</b></p><p>'+escapeHtml(textOf(q,k))+'</p>';
-  $('content').innerHTML='<div class="barline"><span class="eyebrow">Composition orientée · '+s+' → '+b+'</span><span class="badge">'+(item?'Directe':route?'Avec intermédiaire':'Sans témoin')+'</span></div>'+
-    '<h1>'+escapeHtml(origin(u))+' → '+escapeHtml(origin(v))+'</h1>'+
+  $('content').innerHTML='<section id="retained"></section><details><summary>Raccord numérique sur les exemples de départ</summary><div class="barline"><span class="eyebrow">Composition orientée · '+s+' → '+b+'</span><span class="badge">'+(item?'Directe':route?'Avec intermédiaire':'Sans témoin')+'</span></div>'+
+    '<h2>'+escapeHtml(origin(u))+' → '+escapeHtml(origin(v))+'</h2>'+
     '<section class="card">'+show(u,s)+'<div class="callout">Sortie · '+qr(x.to+' / '+x.output)+' → Entrée · '+qr(y.from+' / '+y.input)+'</div>'+show(v,b)+'</section>'+
     '<p class="primary">'+reason+'</p>'+
     (item?table(['Sortie fournie','Réponse suivante','Avec l’autre sortie','Bilan'],item.trials.map(q=>[qr(JSON.stringify(x.steps[q.i].write)),qr(JSON.stringify(q.original)),q.known?qr(JSON.stringify(q.alternative)):'Inconnue',q.changed===null?'Ouvert':q.changed?q.witnessed?'Deux valeurs connues':'Autre valeur hypothétique':'Identique'])):'')+
     (route?'<p>Chaîne de valeurs possible par '+route.map(t=>qr(t.name)).join(' → ')+'.</p>':'')+
     '<p class="hint">Le modèle projette une prémisse vers son effet. Dans ce contrôle, le principe retrouve une prémisse compatible avec un effet demandé. Un accord de valeurs ne suffit pas à prouver une relation de sens.</p>'+
-    '<section id="retained"></section><h2>Raccords directs depuis '+from+'</h2>'+
+    '<h2>Raccords directs depuis '+from+'</h2>'+
     (matches.length?'<div class="links">'+matches.map(t=>'<button data-target="'+t.to+'">'+escapeHtml(bindings[unitIndex.get(t.to)>>1].origin)+' · '+t.to+(t.trials.some(r=>r.changed)?' · écart':'')+'</button>').join('')+'</div>':'<p>Aucune entrée compatible dans les deux exemples actuels.</p>')+
-    '<div class="tools"><button id="first">Lire la première fiche</button><button id="second">Lire la seconde</button></div>';
+    '<div class="tools"><button id="first">Lire la première fiche</button><button id="second">Lire la seconde</button></div></details>';
+  selectedPanel();
   $('content').querySelectorAll('[data-target]').forEach(el=>el.onclick=()=>jumpTo(el.dataset.target));
   $('first').onclick=()=>go({view:'read'});
   $('second').onclick=()=>go({view:'read',w:z,s:b});
@@ -141,15 +143,18 @@ function renderTotals(){
       const count=variants[i].length;
       return [count?'<button data-q="'+i+'">'+t[1]+'</button>':t[1],count||'En attente',count||'En attente',fmt(2*n*count),fmt(8*n*count)];
     }))+
-    '<h2>Compositions de base</h2><p>'+fmt(summary.pairings)+' paires orientées, dont '+fmt(summary.direct)+' directes, '+fmt(summary.indirect)+' avec intermédiaires et '+fmt(summary.unlinked)+' sans raccord numérique démontré. Les essais des variantes restent comptés séparément.</p>'+
+    selectionTotals()+'<h2>Compositions de base</h2><p>'+fmt(summary.pairings)+' paires orientées, dont '+fmt(summary.direct)+' directes, '+fmt(summary.indirect)+' avec intermédiaires et '+fmt(summary.unlinked)+' sans raccord numérique démontré. Les essais des variantes restent comptés séparément.</p>'+
     table(['Sens','Examinées','Directes','Écart de réponse','Entre couples distincts'],Object.entries(summary.oriented).map(([k,t])=>[k.split('').join(' → '),fmt(t.tested),fmt(t.direct),fmt(t.materialChange),fmt(t.changeAcrossCards)]))+
     '<h2>Panel masqué · 138 jeux et 931 niveaux</h2>'+
     '<p>Résultats indépendants du générateur de propositions. Les pertes sont mesurées face à la référence historique de l’examinateur.</p>'+
     table(['Vague','Jeux','Niveaux','Gestes','Pertes de niveaux','Admissions'],releases.map(t=>[qr(t.tag),t.finished,t.won,fmt(t.gestures),t.lostLevels,t.new]))+
     '<p class="hint">M0R0 a été étudié ouvertement. Ces vagues ne donnent aucune nouvelle preuve de transfert à un jeu inconnu.</p>';
+  $('exampleSelection').onclick=()=>openSerial(0);
   document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>go({view:'read',a:+btn.dataset.q,i:0}));
 }
 function go(props={}){
+  if(!('serial' in props))delete state.serial;
+  state.notice=props.notice??'';
   Object.assign(state,props);
   if('w' in props){$('lookup').value='';register()}
   $('problem').textContent='';
@@ -161,15 +166,18 @@ function go(props={}){
   $('ideafilters').hidden=state.view!=='read';$('edgefilters').hidden=state.view!=='join';
   $('subject').value=String(state.w);$('destination').value=String(state.z);
   $('axis').value=String(state.a);$('address').value=address();
+  $('address').placeholder=state.view==='join'?'C000001 ou W016M-W073P':'W016.M.Q09.001';
   if(state.view==='read'){choices();renderCard()}
   else if(state.view==='join')renderJoin();
   else renderTotals();
-  const link=state.view==='join'?ident(state.w,state.s)+'-'+ident(state.z,state.b):state.view==='totals'?'bilan':address();
+  const link=state.view==='join'?(state.serial!=null?serialName(state.serial):ident(state.w,state.s)+'-'+ident(state.z,state.b)):state.view==='totals'?'bilan':address();
+  if(state.view==='join')$('address').value=link;
   try{history.replaceState(null,'','#'+link)}catch{}
   if('view' in props)window.scrollTo(0,0);
 }
 function jump(entry){
   const id=entry.trim().toUpperCase();
+  if(/^C\d{1,6}$/.test(id)&&+id.slice(1)>0&&+id.slice(1)<=selected.stats.retained){openSerial(+id.slice(1)-1);return}
   if(id==='BILAN'){go({view:'totals'});return}
   const pair=id.split('-');
   if(pair.length===2&&pair.every(part=>unitIndex.has(part))){

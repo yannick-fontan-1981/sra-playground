@@ -1,0 +1,108 @@
+const selected=data.selection.summary;
+const {transmission,blocks:connections,proofs}=data.selection;
+const findContract=k=>transmission.bindings[bindings[k].id];
+const serialName=serial=>'C'+String(serial+1).padStart(6,'0');
+const atIndex=n=>variants[Math.floor(n/100)][n%100];
+const atBlock=(block,serial)=>{
+  const n=block.codes[serial-block.start];
+  return {left:atIndex(Math.floor(n/1400)),right:atIndex(n%1400)};
+};
+const atSerial=n=>connections.find(t=>t.start<=n&&t.start+t.codes.length>n);
+function openSerial(serial){
+  const {w,z,role}=atSerial(serial);
+  go({view:'join',serial,w,z,s:role[0],b:role[1]});
+}
+function openMatching(){
+  const {w,s,a,i,z,b}=state;
+  const links=connections.filter(t=>t.w===w&&t.role[0]===s);
+  const variation=a*100+i;
+  const matches=links.flatMap(t=>{
+    const slot=t.codes.findIndex(v=>Math.floor(v/1400)===variation);
+    return slot<0?[]:[{serial:t.start+slot,score:Number(t.z===z)*2+Number(t.role[1]===b)}];
+  }).sort((u,v)=>v.score-u.score);
+  if(matches.length)openSerial(matches[0].serial);
+  else if(links.length){
+    const link=links.find(t=>t.z===z&&t.role[1]===b)??links[0];
+    go({view:'join',serial:link.start,w,z:link.z,s,b:link.role[1],
+      notice:'Aucune sélection ne part de '+address()+'. Voici une autre variation de la même situation.'});
+  }else go({view:'join'});
+}
+function selectionTotals(){
+  const t=selected.stats;
+  return '<h2>Compositions de variations · '+fmt(t.retained)+' retenues</h2>'+
+    '<p>'+fmt(t.linkedPairs)+' raccords possibles entre situations pour '+fmt(Object.keys(transmission.types).length)+' types de conséquences. Après vérification du rôle transmis, '+fmt(t.examined)+' paires sont examinées. On exclut '+fmt(t.aliased)+' paires de même famille et on regroupe '+fmt(t.duplicates)+' redondances. Il reste '+fmt(t.distinct)+' propositions avant le plafond de '+fmt(t.requested)+'.</p>'+
+    '<div class="metric">'+Object.entries(t.directions).map(([k,n])=>'<div><span>'+fmt(n)+'</span>'+sides[k[0]]+' → '+sides[k[1]].toLowerCase()+'</div>').join('')+'</div>'+
+    '<p class="hint">'+fmt(t.rolesAsSource)+' fiches en amont et '+fmt(t.rolesAsTarget)+' en aval. '+fmt(t.betweenGames)+' compositions rapprochent deux jeux différents. Le transfert réel reste à tester. Sélection '+qr(selected.selection.slice(0,12))+'.</p>'+
+    '<div class="tools"><button id="exampleSelection">Parcourir la sélection →</button></div>'+
+    box('Comment les paires sont retenues',
+      '<p>Le raccord porte une hypothèse de sens. Les deux situations doivent pouvoir partager le même accès, moyen, repère ou autre conséquence. Leurs deux modalités doivent être réalisables et les autres facteurs isolables.</p>'+
+      '<p>Chaque paire de situations, famille de variation en amont et couple de lois binaires fournit un représentant. Les familles alternent et les types rares reçoivent plus de place par raccord. On répartit les représentants entre les quatre sens sans recompter le même couple de variations.</p>'+
+      '<p>Quand la transmission est figée, le contraste attendu disparaît. Quand le contexte B du destinataire est inversé, le contraste disparaît pour '+fmt(t.vanishes)+' propositions et s’inverse pour '+fmt(t.reverses)+'. Ces propriétés sont imposées par la construction des règles. '+fmt(t.proofs)+' démonstrations symboliques distinctes sont partagées entre les propositions retenues.</p>'+
+      table(['Question','Départ','Arrivée'],questions.map(([k,name])=>[name,fmt(t.sourceQuestions[k]??0),fmt(t.targetQuestions[k]??0)])));
+}
+function selectedPanel(){
+  const {w,z,s,b}=state,role=s+b,from=findContract(w),to=findContract(z);
+  const links=connections.filter(t=>t.w===w&&t.role===role),block=links.find(t=>t.z===z);
+  const producer=transmission.types[from.out].meaning,requested=transmission.types[to.accept].meaning;
+  const linkList='<label for="usable">Destinations retenues · '+links.length+'</label><select id="usable"></select>';
+  const sidebar=$('selection');
+  sidebar.innerHTML=linkList;
+  $('usable').replaceChildren(option('',block?'Changer de destination':'Voir une paire compatible'),...links.map(t=>option(t.start,bindings[t.z].origin+' · '+t.codes.length+' paires')));
+  if(block)$('usable').value=String(block.start);
+  $('usable').onchange=()=>{if($('usable').value!=='')openSerial(+$('usable').value)};
+  const heading='<div class="barline"><span class="eyebrow">'+sides[s]+' → '+sides[b]+'</span><span class="badge">'+(block?'Hypothèse de composition':'Raccord à établir')+'</span></div>'+
+    '<h1>'+escapeHtml(origin(bindings[w]))+' → '+escapeHtml(origin(bindings[z]))+'</h1>';
+  if(!block){
+    $('retained').innerHTML=heading+
+      '<div class="card">'+blocks([['La première fiche propose',cap(producer)+'.'],['La seconde requiert',cap(requested)+'.']])+
+      '<p class="primary">'+(from.out===to.accept?'Aucune variation de cette paire dans la sélection actuelle.':'Il manque une raison de passer de la première conséquence à la condition requise par la seconde.')+'</p></div>'+
+      '<h2>Autres destinataires dans ce sens</h2><div class="tools">'+links.map(t=>'<button data-serial="'+t.start+'">'+escapeHtml(bindings[t.z].origin)+' · '+t.codes.length+'</button>').join('')+'</div>';
+    $('retained').querySelectorAll('[data-serial]').forEach(el=>el.onclick=()=>openSerial(+el.dataset.serial));
+    return;
+  }
+  const serial=state.serial??block.start;
+  state.serial=serial;
+  const {left,right}=atBlock(block,serial);
+  const proof=proofs[[left.bits,right.bits,+from.neg,role].join('/')];
+  const c1=bindings[w].c,c2=bindings[z].c,show=(p,id,kind,context)=>{
+    const label=bindings[id].id+'.'+kind+'.'+p.id;
+    return '<div class="card"><span class="eyebrow">'+sides[kind]+' · '+label+'</span><h2>'+escapeHtml(p.name)+'</h2><p>'+escapeHtml(cap(context.action))+'.</p><p>'+escapeHtml(kind==='M'?p.model:p.principle)+'</p>'+
+      '<div class="tools"><button data-fiche="'+label+'">Voir les quatre essais</button></div></div>';
+  };
+  const controls=proof.runs.map((q,j)=>[
+    'E'+(1+q.input)+' · '+escapeHtml(left.a[j]),
+    escapeHtml(readLabel(c1,q.value)),
+    '<b>E'+(1+q.condition+2*proof.right)+'</b> · '+escapeHtml(right.a[q.condition]),
+    escapeHtml(readLabel(c2,q.forecast))]);
+  sidebar.insertAdjacentHTML('beforeend','<label for="pairlist">Paire dans ce raccord</label><select id="pairlist"></select>'+
+    '<div class="stepper"><button id="earlier" aria-label="Paire précédente">←</button><span>'+fmt(serial-block.start+1)+' sur '+fmt(block.codes.length)+'</span><button id="later" aria-label="Paire suivante">→</button></div>');
+  $('pairlist').replaceChildren(...block.codes.map((n,j)=>{
+    const {left:l,right:r}=atBlock(block,block.start+j);
+    return option(block.start+j,serialName(block.start+j)+' · '+l.name+' → '+r.name);
+  }));
+  $('pairlist').value=String(serial);$('pairlist').onchange=()=>openSerial(+$('pairlist').value);
+  $('earlier').disabled=serial===block.start;$('later').disabled=serial+1===block.start+block.codes.length;
+  $('earlier').onclick=()=>openSerial(serial-1);$('later').onclick=()=>openSerial(serial+1);
+  const sourceKind=s==='P'?'La première enquête doit départager les règles possibles avant de transmettre une lecture.':'La première hypothèse transmet une prévision conditionnelle.';
+  const targetKind=b==='P'?'Le second raisonnement choisit l’essai accessible qui sépare quatre possibilités en deux groupes de deux.':'La seconde hypothèse prédit une conséquence différente selon la condition reçue.';
+  $('retained').innerHTML=heading+
+    (state.notice?'<p class="counter">'+escapeHtml(state.notice)+'</p>':'')+
+    '<p class="hint">'+serialName(serial)+' sur '+fmt(selected.stats.retained)+' · Sélection '+qr(selected.selection.slice(0,12))+' · Essais construits</p>'+
+    '<div class="block bridge">'+show(left,w,s,c1)+show(right,z,b,c2)+'</div>'+
+    '<div class="callout"><h3>Ce qui passe d’une fiche à l’autre</h3><p class="primary">'+escapeHtml(cap(producer))+'. '+escapeHtml(to.reason)+'</p>'+
+    '<p>'+escapeHtml(sourceKind)+' '+escapeHtml(targetKind)+'</p></div>'+
+    '<h2>Quel changement attend-on ?</h2>'+
+    '<p>Maintenir « '+escapeHtml(left.b[proof.left])+' » au départ et « '+escapeHtml(right.b[proof.right])+' » à l’arrivée. Seule la première intervention change. La lecture transmise en détermine la suite.</p>'+
+    table(['Essai de départ',s==='M'?'Prévision':'Lecture à obtenir',b==='M'?'Situation en aval':'Essai à choisir','Prévision à vérifier'],controls,'mediator')+
+    '<div class="card"><h3>Contre-exemple à rechercher</h3><p>'+escapeHtml(to.challenge)+'</p>'+
+    '<p><b>Transmission figée.</b> Si les deux interventions imposent « '+escapeHtml(right.a[proof.runs[0].condition])+' », le même résultat est attendu dans les deux cas. Un écart résiduel signalerait une autre influence.</p>'+
+    '<p><b>Autre contexte.</b> Avec « '+escapeHtml(right.b[1-proof.right])+' », le contraste '+(proof.conditional==='reverses'?'s’inverse':'disparaît')+'.</p></div>'+
+    box('Vérifier la portée de cette hypothèse','<p>Les deux situations doivent pouvoir partager la même conséquence et offrir les deux modalités en aval. Sinon on écarte ce rapprochement. Une lecture absente ou contradictoire suspend l’enquête.</p>'+
+      '<p>La condition est tenue pour disponible si « '+escapeHtml(readLabel(c1,from.neg?0:1))+' ». L’alternative est « '+escapeHtml(readLabel(c1,from.neg?1:0))+' ». Les prévisions sont calculées sur les lois proposées.</p>'+
+      blocks([['À contrôler en amont',cap(c1.readout)+'.'],['À contrôler en aval',cap(c2.readout)+'.']])+
+      '<p>Les origines indiquent deux expériences de référence. Une liaison testée entre leurs modèles reste à démontrer dans un même environnement. Le numéro C dépend de la sélection. Les deux codes de fiche identifient la paire sans ambiguïté.</p>')+
+    '<div class="tools"><button id="priorLink">← Composition précédente</button><button id="nextLink">Composition suivante →</button></div>';
+  $('priorLink').disabled=!serial;$('nextLink').disabled=serial+1===selected.stats.retained;
+  $('priorLink').onclick=()=>openSerial(serial-1);$('nextLink').onclick=()=>openSerial(serial+1);
+  $('retained').querySelectorAll('[data-fiche]').forEach(t=>t.onclick=()=>jump(t.dataset.fiche));
+}

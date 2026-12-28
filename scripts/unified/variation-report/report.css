@@ -43,3 +43,13 @@ nav{justify-content:center;flex-wrap:wrap}nav button{padding:7px}.block{grid-tem
 .card{padding:14px}.trials,.trials tbody,.trials tr,.trials td{display:block}.trials thead{display:none}.trials td{border:0;padding:2px 0}.trials td:first-child{font-weight:700}.trials tr{border-block-end:1px solid var(--line);padding:10px 0}
 select,input{font-size:16px}.trials td:nth-child(2):before{content:"A · "}.trials td:nth-child(3):before{content:"B · "}}
 @media print{header,aside,.tools,#filters,.links{display:none!important}.wrap,.page{display:block;padding:0}*{color:#000!important;background:#fff!important}.card,tr{break-inside:avoid}body{font-size:11pt}}
+
+.bridge{gap:14px;margin:16px 0}.bridge .card{margin:0}.bridge h2{margin:7px 0}
+.bridge .tools{margin:12px 0 0}.mediator{table-layout:fixed;overflow-wrap:anywhere}
+#retained>h2+p{margin-bottom:12px}#retained{margin-bottom:20px}
+@media(max-width:660px){
+.mediator,.mediator tbody,.mediator tr,.mediator td{display:block}.mediator thead{display:none}.mediator td{border:0;padding:3px 0}.mediator tr{border-bottom:1px solid var(--line);padding:10px 0}
+.mediator td:nth-child(1),.mediator td:nth-child(3){color:var(--accent);font-weight:650}
+.mediator td:nth-child(3){margin-top:6px}.mediator td:nth-child(3):before{content:"→ "}
+}
+@media print{.bridge{display:block}.bridge .card{margin-block:10px}}
