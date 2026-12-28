@@ -10388,3 +10388,23 @@ Le pilote peut les lier aux 28 mesures d’effet existantes lorsque celles-ci so
 Une intervention n’est proposée que devant une action déjà essayée sur la même représentation du contexte, sans trajet engagé, hors expérience prescrite et avec plus d’une entrée disponible. Le pilote compare jusqu’à douze commandes inédites proposées par les compétences existantes. La somme des risques prévus doit rester inférieure à une demie et la valeur par exigence doit dépasser celle du choix initial. Ce sont des critères de décision expérimentaux. Les prévisions ne sont pas des probabilités calibrées. Ce lot utilise la composition logique des objectifs possibles. Il ne transforme pas les 207 textes en 207 décisions.
 
 Évaluer la politique gelée sur les 138 jeux avec rejeu natif, sorties limitées aux agrégats, aux réussites inédites et aux récupérations. Ne promouvoir qu’en l’absence de recul et sur gain effectif. Ne consulter ni la liste des échecs ni leurs trajectoires. La référence de 60 jeux et 442 niveaux présente zéro recul par rapport au registre U209n. Tout résultat sur M0R0 demeure un diagnostic déjà exposé.
+
+### U243b · Inventer une liaison absente du graphe par analogie
+
+[Opération anonyme](../../src/gsa/factors/possible-analogies.mjs), [calcul et filiation](../../scripts/unified/widening-analogies.mjs), [relations et prémisses](evidence/U243b-analogies.json.gz). Cette recherche se fait sans exemples de partie. Elle a été produite **après le gel U244a**, sans modifier l’essai natif U244b.
+
+Un enchaînement ne peut découvrir que des relations entre des extrémités déjà reliées par au moins un chemin. Dans le vocabulaire des 204 signatures distinctes, même en autorisant tous les détours, il existe seulement 808 couples de rôles typés accessibles l’un depuis l’autre. Les 788 de U243a sont ceux atteints en cinq étapes au plus. Une seconde opération de création peut franchir cette limite structurelle.
+
+Si deux rôles A et B ont déjà une même fonction vers C, avec le même opérateur et le même principe de vérification, et si A offre aussi une autre fonction vers D, imaginer que B pourrait offrir cette deuxième fonction vers D. Transférer ensemble l’opérateur et la manière de le contredire. Appliquer le raisonnement symétrique à la destination. Conserver les formats du rôle commun. Ne pas affirmer qu’une opération physique est réversible. L’hypothèse d’une ressemblance accidentelle reste ouverte.
+
+| Sens de substitution | Propositions distinctes | Couples sans règle directe | Dont couples sans aucun chemin de longueur positive |
+|---|---:|---:|---:|
+| Origine | 201 | 104 | 33 |
+| Destination | 66 | 36 | 23 |
+| Union factorisée | 265 | 131 | 52 |
+
+Une proposition comporte les deux rôles, l’opérateur et la méthode. Plusieurs propositions peuvent donc viser le même couple. Sur les 52 liaisons structurellement inaccessibles auparavant, 42 restent proposées en masquant toute signature dont une extrémité est de type `goal`. Aucune des 52 ne possède une proposition soutenue par deux triplets de prémisses disjoints. Les hypothèses restent disponibles et fragiles. La réutilisation d’une prémisse ne constitue pas une confirmation indépendante.
+
+Deux propositions sans règle directe disposent en revanche de deux dérivations sans signature commune, sur des couples qui pouvaient déjà être reliés indirectement. L’une suggère de former et vérifier une progression à partir d’un ensemble de propriétés. Elle provient à la fois de la similitude entre groupe et attribut dans la composition de plans et de la similitude entre pose et attribut dans la recherche à rebours des conditions d’accès. L’autre suggère de composer un plan à partir de relations de pose. L’indépendance des signatures n’implique ni des jeux sources indépendants ni des mécanismes causalement vérifiés.
+
+Pour l’instant, les pourcentages de gain et de couverture opérationnelle de cette extension sont **inconnus**. Vérification par `node scripts/unified/widening-analogies.mjs --check`, `node scripts/unified/widening-isolation.mjs --analogy` et `node --test tests/unified/possible-analogies.test.mjs`. La reproduction isolée ne peut lire que sept modules et deux fichiers anonymes. L’empreinte obtenue est `b44b0d363b6c199a3f63e5005795f9f408b231e449c1f509e3b0f0fa6ea1b63c`. La fermeture complète a été contrôlée par une deuxième méthode, sur la matrice des rôles.
