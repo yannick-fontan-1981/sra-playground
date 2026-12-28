@@ -259,3 +259,35 @@ test('the same geometric invitation can trigger a site effect or a real displace
   assert(!proposedOwner(track,h));
   assert.deepEqual(configuration('factoredwitnessedwithoutwitnessed'),configuration('factoredsurveys'));
 });
+
+import {qualification,recordAccess,permitContext} from '../../src/gsa/factors/passage-context.mjs';
+test('imagined alternatives do not lower an uncontradicted forecast, separate shape and witness',()=>{
+  const area=grid([0,2,4],[1,3,5]),h={...offered(area),area,owners:undefined},cell=area.cells[1];
+  const m={ordinary:0,broader:0,early:0,partial:0,variable:0},q=qualification(m);
+  assert(!permitContext(q,h));
+  recordAccess(q,h,cell,undefined,{early:true});
+  assert(!permitContext(q,h));
+  for(let i=0;i<4;i++)recordAccess(q,h,cell,cell.source);
+  assert(!permitContext(q,h));
+  recordAccess(q,h,area.cells[2],cell.source);
+  assert(!permitContext(q,h));
+  recordAccess(q,h,cell,area.cells[4].source);
+  assert(permitContext(q,h));assert.equal(m.variable,1);
+  assert(!permitContext(q,{...h,shape:[3,5]}));
+  const other={...h,origin:'another'};
+  assert(!permitContext(q,other));
+  recordAccess(q,other,cell,h.x.source,{early:true,partial:true});
+  assert(!permitContext(q,other));
+  recordAccess(q,other,area.cells[2],area.cells[2].source,{partial:true});
+  assert(permitContext(q,other));
+  assert.equal(m.partial,1);assert.equal(m.early,0);
+  assert.deepEqual(configuration('factoredlicensedwithoutlicensed'),configuration('factoredlayerlaws'));
+});
+test('a level boundary clears active licenses, a restored observation keeps them',()=>{
+  const area=grid([0,2,4],[1,3,5]),h={...offered(area),area,owners:undefined},cell=area.cells[1];
+  const agent=new Spatial(null,null,configuration('factoredlicensed'));
+  const q=()=>agent.page.context.qualification;
+  recordAccess(q(),h,cell,cell.source,{early:true});agent.restore();
+  assert(permitContext(q(),h));
+  agent.boundary();assert(!permitContext(q(),h));assert.equal(agent.permission.early,1);
+});

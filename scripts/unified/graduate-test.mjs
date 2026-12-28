@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['permission','permission','ordinary broader early partial variable'],
   ['ownership','ownership','observed moved other'],
   ['layers','layers','steps mixed onlyPoint contrast exposed uncertain endurance remote rechecked delayed exhausted credit'],
   ['surveys','surveys','asked commits restored transient rebound returned attested informed rejected credit'],

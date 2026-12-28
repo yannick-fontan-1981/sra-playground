@@ -154,3 +154,42 @@ export function proposedOwner(history,h){
  const v=history.issuers.get(signature(h));
  return !!v&&v.yes>v.no;
 }
+
+// Do not tax an established plan merely because more laws can be
+// imagined. Promote a broader reading only after a relevant contradiction.
+// The same edge needs two different witnessed outcomes. A missing
+// observation or a single surprise cannot establish a changing link.
+function scopeId(h){
+  return JSON.stringify([h.origin,h.shape,h.area.space?.size,h.area.space?.step,
+    h.reading?.related.map(t=>t.source)]);
+}
+export function qualification(metrics){
+  return {metrics,profile:new Map()};
+}
+function profile(q,h){
+  const key=scopeId(h);
+  if(!q.profile.has(key))q.profile.set(key,{outcomes:new Map(),evidence:new Set()});
+  return q.profile.get(key);
+}
+export function permitContext(q,h){
+  if(!q)return true;
+  const permitted=!!h.owners||profile(q,h).evidence.size>0;
+  q.metrics[permitted?'broader':'ordinary']++;
+  return permitted;
+}
+export function recordAccess(q,h,cell,actual,{early,partial}={}){
+  if(!q||!actual)return;
+  const p=profile(q,h),k=JSON.stringify(slot(h.x,cell)),v=key(actual);
+  const previous=p.outcomes.get(k);
+  const record=reason=>{
+    if(!p.evidence.has(reason))q.metrics[reason]++;
+    p.evidence.add(reason);
+  };
+  if(previous!=null&&previous!==v)record('variable');
+  p.outcomes.set(k,v);
+  if(v===key(cell.source)){
+    if(early)record('early');
+    if(partial)record('partial');
+  }
+  return [...p.evidence];
+}

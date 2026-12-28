@@ -7,7 +7,7 @@ import {alignments,orbit,sites} from './site-roles.mjs';
 import {key,at} from './scene.mjs';
 import {departure,continuation,restrict} from './availability.mjs';
 import {learnLink,bindings} from './links.mjs';
-import {addressed,attribute,proposedOwner,noteStep,edgesFor,situation,releaseTests,projection,checkAccess} from './passage-context.mjs';
+import {addressed,attribute,proposedOwner,permitContext,recordAccess,noteStep,edgesFor,situation,releaseTests,projection,checkAccess} from './passage-context.mjs';
 import {exchanges,install,result,observePartition,selective} from './exchange.mjs';
 import {deliberate} from './inquiry.mjs';
 import {avoidUse} from './exclusions.mjs';
@@ -258,7 +258,9 @@ function roadmap(memory,page,h,left,settings){
 }
 export function destinations(memory,page,h,left,settings={}){
   const {area,x,list,shape}=h;
-  const {paths:proposals,search,obligations,exchangesHere,relays,limits,mode,observed}=roadmap(memory,page,h,left,settings);
+  const ordinary=!permitContext(page.context?.qualification,h);
+  const active=ordinary?{...page,context:undefined}:page;
+  const {paths:proposals,search,obligations,exchangesHere,relays,limits,mode,observed}=roadmap(memory,active,h,left,settings);
   // A discriminating click is still available when there is as yet no
   // plausible destination. Retain an alternative under each origin.
   const explore=!h.supported||!proposals.length;
@@ -279,7 +281,7 @@ export function destinations(memory,page,h,left,settings={}){
       origin:x.source,confirmed:!!h.supported,possible:list.map(z=>z.source),target:p.goal?.source};
     return {command:p.commands?{d:p.commands[0]}:{d:6,p:t.source},tested:p.tested,utility:.35+score,terms:[x.t,(p.goal??t).t],
       relation:p.precursor?'precondition':p.goal?'contact':'responseTo',expanded:search.expanded,cut:search.cut,route,
-      field:{area,cell:t,receipt,offer:h,...page.context&&{mode,review:p.review,recalled:observed?.has?.(choice(x,t))},...p.investigate&&{investigate:p.investigate},corroborated:!!(p.goal&&memory.landmarks.has(p.goal.pattern)),terminal,obligations,exchangesHere,redirect,limits}};
+      field:{area,cell:t,receipt,offer:h,...ordinary&&{ordinary},...active.context&&{mode,review:p.review,recalled:observed?.has?.(choice(x,t))},...p.investigate&&{investigate:p.investigate},corroborated:!!(p.goal&&memory.landmarks.has(p.goal.pattern)),terminal,obligations,exchangesHere,redirect,limits}};
   });
 }
 export function arrival(field,next){
@@ -307,29 +309,42 @@ function learn(memory,h,cell,success){
 }
 export function revise(memory,page,field,next,credit){
   const {cell,offer:h,terminal}=field;
+  const data=page.context,qualify=data?.qualification;
+  if(field.ordinary)page={...page,context:undefined};
   if(credit){
     if(terminal&&cell.pattern)memory.landmarks.set(cell.pattern,{base:cell.base,inks:cell.inks.slice()});
     return {terminal:!!terminal};
   }
   const actual=arrival(field,next);
   const response=h.owners&&attribute(h,cell,continuation(h.area,next),bears);
-  const change=page.context&&noteStep(page.context,h,cell,field.mode,actual);
+  let early=false,partial=false;
+  const mode=field.ordinary?situation(h,field.exchangesHere??[]):field.mode;
+  const change=data&&noteStep(data,h,cell,mode,actual);
   const refused=[];
   for(const r of field.obligations??[]){
     if(r.matching||!r.sources.includes(cell))continue;
     const seen=completionReading(r,next);
     if(seen!=null&&seen!==(r.sources.length===1)&&actual&&key(actual)===key(cell.source)){
-      page.contradictions.add(r.rule);refused.push(r.landmark.p);
+      if(qualify&&seen&&r.sources.length>1)early=true;
+      else page.contradictions.add(r.rule);
+      refused.push(r.landmark.p);
     }
   }
   const didArrive=actual&&key(actual)===key(cell.source);
   for(const r of field.exchangesHere??[]){
     if(!r.control.includes(cell))continue;
-    if(page.context&&didArrive&&observePartition(r.whole??r,next,page.context.parts))continue;
+    if(data&&didArrive){
+      const response=observePartition(r.whole??r,next,data.parts);
+      if(response){
+        if(response.kept.length||response.closed.length)partial=true;
+        if(page.context||partial)continue;
+      }
+    }
     if(result(r,next)===false&&actual&&key(actual)===key(cell.source)){
       page.contradictions.add(r.id);refused.push(cell.p);
     }
   }
+  if(qualify)recordAccess(qualify,h,cell,actual,{early,partial});
   const id=choice(h.x,cell);
   page.chosen.set(id,(page.chosen.get(id)??0)+1);
   if(actual){
