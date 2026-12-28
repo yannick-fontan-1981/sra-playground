@@ -140,7 +140,7 @@ export class Symbols{
     // evidence of slack for the attempt and its possible reversal.
     const target=choice??(meter&&meter.remaining>=remaining+2?ordered[0]?.[0]:undefined);
     if(!target)return;
-    const evidence=discriminate&&alternatives(items,target,comparisons);
+    const evidence=discriminate&&alternatives(items,target,comparisons,this.options.detailTests);
     const test=n=>progress(n,scale)===success;
     // A repeated shape can be a different occurrence. Keep the actual
     // predecessor and its selection status as separate evidence.

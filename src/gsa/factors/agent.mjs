@@ -234,6 +234,7 @@ export function configuration(policy){
     registrationTests:checkpoint.registrationTests&&!cut.includes('reregister')&&!cut.includes('observationlink'),
     indirectOrderTests:checkpoint.registrationTests&&!cut.includes('reregister')&&!cut.includes('indirectorder'),
     channelTests:checkpoint.channelTests&&!cut.includes('commonprobe'),
+    detailTests:checkpoint.detailTests&&!cut.includes('rivaldetail'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

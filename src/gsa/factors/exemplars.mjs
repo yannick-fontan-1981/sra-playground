@@ -150,7 +150,7 @@ export class Exemplar{
           this.maps=correspondences(this.options.noFilmEvidence?[]:film??[],this.model);
           if(this.options.relative!==false&&!this.options.noDiscriminants&&this.maps.length){
             const row=this.maps[0];
-            this.index=comparisons(this.model,row.slots.values());
+            this.index=comparisons(this.model,row.slots.values(),this.options.detailTests);
             const start=outlier(s.rows,row.marks);
             const restored=String(start)===String(outlier(n.rows,row.marks))&&
               agrees(n.rows,box,crop(s.rows,box));
