@@ -1,5 +1,6 @@
 import {sameSequence as same,distinct} from './collections.mjs';
 import {prepare,assess,separate} from './temporary-links.mjs';
+import {obligations} from './scope-study.mjs';
 // Each action is a column. Omit rows without a required final value.
 // The returned alternatives differ only in their unconstrained choices.
 export function togglePlan(masks,demands){
@@ -79,9 +80,9 @@ function estimates(op,variable,h,options){
   return [...candidates.values()].sort((a,b)=>b.length-a.length);
 }
 export function proposeInterventions(values,allowed,signals,history,options={}){
-  if(!values.length||values.length!==allowed.length||allowed.some(a=>a&&!a.length))return;
-  const wrong=values.flatMap((v,i)=>allowed[i]&&!allowed[i].includes(v)?[i]:[]);
-  if(!wrong.length)return;
+  const demand=obligations(values,allowed);
+  if(!demand?.wrong.length)return;
+  const {wrong}=demand;
   const ops=courses(signals);
   const guesses=ops.map((op,i)=>estimates(op,signals[i].variable,history,options));
   const masks=guesses.map(list=>list[0]??[]);
@@ -112,7 +113,7 @@ export function proposeInterventions(values,allowed,signals,history,options={}){
     prediction[j]=seen?.size===1?[...seen][0]:domain.length===2?domain.find(v=>v!==before):null;
   }
   return {...solution,index,op:ops[index],scope,alternatives:guesses[index],
-    masks,wrong,domain,prediction};
+    masks,wrong,domain,prediction,...options.residualTests&&{demand}};
 }
 // Take a connected component in the current state. The relation that
 // permits transmission need not be the relation that receives its effect.

@@ -223,7 +223,7 @@ function proposal(s,grid,e,options){
   const t=cells[index].t;
   const proof={model:story.model,transferred:!!story.transferred,rows:story.rows,
     predicted:story.predicted,goals:story.goals,domain,sites,values,allowed,
-    index,scope,prediction,alternatives,wrong,path,basis,other,masks,...job.experiment&&{experiment:job.experiment},
+    index,scope,prediction,alternatives,wrong,path,basis,other,masks,...anticipated.demand&&{demand:anticipated.demand},...job.experiment&&{experiment:job.experiment},
     evidence:history.samples.map(t=>t.ref)};
   return {proof,history,id,t,op,facts:job.facts};
 }
@@ -259,7 +259,7 @@ function inferred(s,menu,issue,e,options){
     if(repeat)experiment.repeat=repeat;
   }
   const proof={model,sites,values,allowed,index,scope,prediction,path,wrong,estimate,evidence,
-    ...experiment&&{experiment},provisional:!confident};
+    ...job.anticipated.demand&&{demand:job.anticipated.demand},...experiment&&{experiment},provisional:!confident};
   // A shrinking gauge might track the number of unresolved sites.
   // Its progress alone cannot distinguish this from a gesture budget.
   const scale=!options.noCounterLimit&&externalScale(e.accord?.quantity,s,sites);

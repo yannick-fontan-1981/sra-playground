@@ -249,6 +249,7 @@ export function configuration(policy){
     occlusionTests:checkpoint.occlusionTests&&!cut.includes('occludedparts'),
     backwardPush:checkpoint.backwardPush&&!cut.includes('backwardcontacts'),
     suffixTests:checkpoint.suffixTests&&!cut.includes('prefixcredits'),
+    residualTests:checkpoint.residualTests&&!cut.includes('additionalinputs'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

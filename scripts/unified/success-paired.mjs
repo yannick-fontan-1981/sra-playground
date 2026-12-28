@@ -67,7 +67,8 @@ export const series={
   U214e:['factoredregistertests','registertrials',['STCK']],
   U214f:['factoredocclusiontests','occludedparts',['STCK']],
   U214g:['factoredpushsupports','backwardcontacts',['STCK']],
-  U214h:['factoredlastconditions','prefixcredits',['STCK']]
+  U214h:['factoredlastconditions','prefixcredits',['STCK']],
+  U215a:['factoredresidualtests','additionalinputs',['RSWP','DNOI','FT09']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

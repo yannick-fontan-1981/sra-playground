@@ -104,3 +104,17 @@ export function repeatTest(values,allowed,sample,path){
   });
   return {site:j,ref:sample.ref,...result};
 }
+
+// An unconstrained field differs from a field that must be empty.
+// The value can itself be an operation with several arguments.
+export function obligations(values,allowed,same=(x,y)=>x===y){
+  if(values.length!==allowed.length)return;
+  const held=[],wrong=[],free=[];
+  for(const [i,v]of values.entries()){
+    const accepted=allowed[i];
+    if(accepted==null){free.push(i);continue}
+    if(!accepted.length)return;
+    (accepted.some(x=>same(x,v))?held:wrong).push(i);
+  }
+  return {held,wrong,free};
+}

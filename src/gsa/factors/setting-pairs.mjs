@@ -3,6 +3,7 @@
 // the board, not just the local selector, has changed as expected.
 import {sorted as order,sameEncoding as same} from './collections.mjs';
 import {multiset,applyRule} from './material-flow.mjs';
+import {assessDetour} from './scope-study.mjs';
 
 export {order};
 export function stateOf(scene){
@@ -82,4 +83,26 @@ export function forecast(scene){
 export function testForecast(trial,after,credit){
   if(!trial||credit!==trial.terminal)return false;
   return credit||!!after&&same(trial.after,stateOf(after));
+}
+
+// A batch can already have active inputs before the first edit.
+// Compare a repeated visit with leaving them untouched, including
+// the common trigger. The response of the button is still a hypothesis.
+export function repeatedInput(model,state,batch,i,blocked=[],remaining=Infinity){
+  const command=batch[i],base=transition(model,state,batch,blocked);
+  if(!command||!base)return;
+  const hypotheses=['alternating','persistent'].map(name=>({name,apply(s,op){
+    if(op==='trigger'){
+      const q=transition(model,s.state,s.batch,blocked);
+      if(!q)return;
+      return {state:{state:q.state,batch:s.batch}};
+    }
+    const next=s.batch.slice();
+    if(name==='alternating')next[i]=next[i]?null:command;
+    return {state:{state:s.state,batch:next}};
+  }}));
+  return assessDetour({state,batch},[i,i],['trigger'],hypotheses,{
+    satisfied:s=>same(s.state,base.state),
+    identify:s=>({active:!!s.batch[i],credit:target(s.state),state:s.state}),remaining
+  });
 }
