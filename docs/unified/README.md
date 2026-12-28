@@ -10194,3 +10194,17 @@ Ce jalon couvre 414/414 propositions et compte **zéro validation nouvelle** au 
 [Contrôle](../../scripts/unified/widening-examples.mjs) par `node scripts/unified/widening-examples.mjs`. Les 414 sorties sont conformes, aucune n’est confondue avec le témoin opposé. Le test de sensibilité permute des attentes et vérifie que les deux erreurs sont bien détectées. Un interprète indépendant vérifie les 1 296 combinaisons de quatre propositions de mouvement vers six places. Les cycles et les refus propagés sont distingués. Tests par `node --test tests/unified/finite-relations.test.mjs`.
 
 Ce sont des tests de conception sur une composante de chaque modélisation. Leur entrée est déjà symbolisée. Ils ne mesurent ni l’inférence des paramètres à partir de pixels ni la correction de la totalité de chaque proposition. Les variantes d’évaluation doivent rester séparées de ces exemples.
+
+### U237a et U238a · Témoins et questions de décision
+
+[Rejeux des admissions avant changement](evidence/U237a-controls.json.gz), pilote `cf75df204`, Node 24.22.3. Le répertoire de travail U237a contient une exécution de chacun des 60 admis dans chaque vue, suivie de son rejeu natif. Vérification par `node scripts/unified/widening-control.mjs U237a ../u-lab/U237a counted-factoredrivalgoals`.
+
+| Interface | Jeux | Niveaux | Gestes rejoués | CPU cumulé du pilote, s |
+|---|---:|---:|---:|---:|
+| Native | 60/60 | 400/400 | 10 557 | 1 376,2 |
+| Rotation et palette | 60/60 | 400/400 | 10 431 | 1 330,5 |
+| Commandes permutées dbac | 41/60 | 279/400 | 7 898 | 851,5 |
+
+Les pertes sous permutation justifient d’examiner l’apprentissage des commandes en séparant leurs noms et leurs effets. Un abandon précoce raccourcit aussi les mesures de coût. Ces contrôles sur les admissions servent au développement.
+
+[Seize opérations communes](../../src/gsa/factors/inquiry-methods.mjs) interrogent la sortie des relations U237b. Pour chaque paire, [l’examinateur](../../scripts/unified/widening-inquiry.mjs) pose le problème de distinguer la variante du témoin et le problème opposé. Selon l’opération, il fournit l’objectif, le contrôle ou les hypothèses à départager. Les 207 opérations attribuées aux principes distinguent les deux branches dans les deux ordres de présentation. Un faux corrigé échoue pour chaque paire. Tests indépendants des observations inconnues, des fausses comparaisons causales, des rôles incompatibles, du budget, des cycles, de la reprise et des ambiguïtés dans [inquiry-methods.test.mjs](../../tests/unified/inquiry-methods.test.mjs). Ces exercices établissent une opération minimale par principe. La génération des hypothèses, la perception et le choix autonome restent à vérifier séparément.
