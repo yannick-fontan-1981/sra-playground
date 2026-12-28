@@ -74,3 +74,23 @@ test('hidden rates cannot disambiguate a hidden intervention, visible quantities
   assert.equal(viableBranches([scenario(1),incomplete],[1],[2,2],2).status,'unknown');
   assert.equal(viableBranches(models,[0,1],[2,2],2,{limit:2}).status,'limit');
 });
+
+import {read,evidence} from '../../scripts/unified/harness.mjs';
+import {series,evaluate} from '../../scripts/unified/success-paired.mjs';
+
+test('the paired pilot retains public trajectories and never mistakes a sample subset for a sufficient plan',()=>{
+  const tag='U217e',result=read(evidence+tag+'-paired.json');
+  assert.deepEqual(evaluate(read(evidence+tag+'-paired.json.gz'),result.policies,series[tag][2]),result);
+  assert.equal(result.finishes,12);assert.equal(result.different,0);
+  for(const {active,prior}of result.results){
+    assert(!prior.contingent);
+    assert(active.contingent.length>0&&active.contingent.every(t=>!t.change));
+    if(active.contingent[0].law==='viability'){
+      const [{subset,alternatives,status}]=active.contingent;
+      assert.deepEqual([subset,alternatives,status],[3,18,'infeasible']);
+    }else{
+      assert.deepEqual(active.replies,[true,true,true]);
+      assert.equal(active.contingent.filter(t=>t.status==='certified').length,4);
+    }
+  }
+});

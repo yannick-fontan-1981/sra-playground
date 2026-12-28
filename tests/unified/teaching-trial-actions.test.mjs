@@ -24,3 +24,40 @@ test('the complete pilot recovers all twelve original trajectories after revisio
     assert(active.decisions.some(t=>t.modeling?.question?.anticipatedChange));
   }
 });
+
+test('class transfer is measured under both normal planning and independent withdrawal',()=>{
+  const {rows,scores}=stress(undefined,'U216f');
+  assert.equal(scores[0].source,scores[1].source);
+  assert.deepEqual(scores.map(t=>[t.finished,t.levels,t.steps]),[[1,12,1012],[0,7,886]]);
+  assert.equal(rows.reduce((n,t)=>n+t.tests[1].changes,0),131);
+  const result=read(evidence+'U216f-paired.json');
+  assert.deepEqual(evaluate(read(evidence+'U216f-paired.json.gz'),result.policies,series.U216f[2]),result);
+  assert.equal(result.finishes,24);assert.equal(result.different,0);
+  assert.equal(result.results.reduce((n,r)=>n+r.active.classRevisions,0),0);
+  assert.equal(result.results.reduce((n,r)=>n+r.active.classTested,0),1020);
+  assert.equal(result.results.reduce((n,r)=>n+r.active.classSupported,0),960);
+});
+
+test('new interventions agree on every action they share with the original measurement',()=>{
+  const previous=read(evidence+'U216d-physical.json.gz');
+  const data=read(evidence+'U216e-physical.json.gz');
+  let common=0,probes=0,tested=0;
+  assert.deepEqual(data.map(t=>t.code),previous.map(t=>t.code));
+  for(const [i,t]of data.entries()){
+    const old=previous[i];
+    assert.equal(t.source,old.source);assert.equal(t.events.length,old.events.length);
+    for(const [k,r]of t.events.entries()){
+      const parent=old.events[k];
+      for(const key of ['i','original','base','won','prior'])assert.equal(r[key],parent[key]);
+      for(const a of r.controls){
+        const other=parent.controls.find(v=>v.p.join()===a.p.join());
+        probes++;tested+=+(a.result.from==='trial');
+        if(!other)continue;
+        assert.equal(other.result.hash,a.result.hash);
+        assert.equal(other.result.won,a.result.won);
+        common++;
+      }
+    }
+  }
+  assert.deepEqual([common,probes,tested],[1845,4768,4129]);
+});

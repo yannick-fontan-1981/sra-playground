@@ -12,8 +12,12 @@ const files={
   prior:['U216b','actionlessons',''],
   revised:['U216c','testedlessons','']
 };
+const alternatives={
+  U216c:files,
+  U216f:{baseline:['U216f','targetclasses','classlessons'],combined:['U216f','targetclasses','']}
+};
 const group=['AMZE','COMB','GLOB','LOGI','MEMO','PIPE','REWI','THER','ZIPP'];
-function pack(folder,arm){
+function pack(folder,arm,files){
   const [tag,edition,cut]=files[arm];
   const policy='counted-factored'+edition+'withoutitinerary'+cut;
   const dir=join(folder,tag+'-removed','native',policy);
@@ -30,8 +34,10 @@ function pack(folder,arm){
     return {row,proof:runs.find(t=>t.code===row.code),decisions:r.unified.decisions,memory:r.memoryDigest};
   });
 }
-const path=evidence+'U216c-withdrawal.json.gz';
-export function stress(block=read(path)){
+const path=tag=>evidence+tag+'-withdrawal.json.gz';
+export function stress(block,tag='U216c'){
+  const files=alternatives[tag];
+  block??=read(path(tag));
   const arms=Object.keys(files);
   const rows=group.map(code=>{
     const control=block.baseline.find(t=>t.row.code===code);
@@ -46,10 +52,11 @@ export function stress(block=read(path)){
       assert.equal(r.hash,proof.hash);assert.equal(r.won,proof.won);
       assert.equal(proof.count,r.steps.length);
       assert.equal(proof.view,'native');
-      const changes=decisions.filter(t=>t.modeling?.question?.responseLesson?.changed);
-      const observed=decisions.flatMap(t=>t.modelReceipt?.inputChanged??[]);
+      const changes=decisions.filter(t=>t.modeling?.question?.responseLesson?.changed||t.modeling?.question?.classLesson);
+      const observed=decisions.flatMap(t=>t.modelReceipt?.inputChanged??t.modelReceipt?.classResult??[]);
+      if(tag!=='U216c')assert.equal(r.source,control.row.source);
       return {arm,levels:r.won,steps:proof.count,cpuUs:r.cpuUs,compared:decisions.filter(t=>
-        t.modeling?.question?.responseLesson).length,changes:changes.length,observed:observed.length,
+        t.modeling?.question?.responseLesson||t.modeling?.question?.classLesson).length,changes:changes.length,observed:observed.length,
         supported:observed.filter(t=>t.matched).length,identical:r.hash===control.row.hash};
     });
     return {code,levels:control.row.levels,tests};
@@ -68,9 +75,11 @@ export function stress(block=read(path)){
   return {scores,rows};
 }
 if(import.meta.main){
-  if(process.argv[2]){
-    const data=Object.fromEntries(Object.keys(files).map(arm=>[arm,pack(process.argv[2],arm)]));
-    stress(data);save(path,data);
+  const [first,second]=process.argv.slice(2);
+  const tag=second??'U216c',set=alternatives[tag];
+  if(first&&first!=='--check'){
+    const data=Object.fromEntries(Object.keys(set).map(arm=>[arm,pack(first,arm,set)]));
+    stress(data,tag);save(path(tag),data);
   }
-  console.log(stress().scores);
+  console.log(stress(undefined,tag).scores);
 }
