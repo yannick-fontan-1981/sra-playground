@@ -54,6 +54,8 @@ import {timingEvidence} from './success-timing.mjs';
 import {timingTrials} from './transfer-timing.mjs';
 import {focusEvidence} from './success-selection.mjs';
 import {testSelections} from './transfer-selection.mjs';
+import {allocationsEvidence} from './success-relays.mjs';
+import {relayTrials} from './transfer-relays.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -509,6 +511,16 @@ export function revisions(){
     assert(p.views.every(t=>t.finished&&t.active===(t.confirmed>0))&&a.aliases&&a.unsafe&&a.inventories);
     record('DAME',3,'principle',['selection','contact-study'],
       'Comparer changement direct, libération explicite et retour sur la décision précédente. Exiger la conservation des ressources et le marquage discriminant. Ne pas répéter le choix si le retour le rétablit déjà.',{...p,transfer:a});
+  }
+  {
+    const p=allocationsEvidence(),a=relayTrials();
+    assert(p.exclusions&&p.atRisk&&p.winners&&p.matched&&a.opened&&a.rerouted&&a.partial);
+    assert(p.views.every(t=>t.finished&&t.active===(t.actions===t.verified)));
+    assert(p.views.filter(t=>t.active).every(t=>t.necessary&&t.flexible&&t.required&&t.alternate===p.exclusions));
+    record('DAME',4,'principle',['closing-graph','inverse-images','relay-claims','line-contact'],
+      'Remonter depuis toutes les populations admissibles vers les états possibles. Conserver la provenance individuelle, distinguer survivants nécessaires et catégorie nécessaire et tarifer les décisions en conséquence.',{...p,transfer:a});
+    record('DAME',5,'principle',['closing-graph','exclusions','relay-claims'],
+      'Interdire une attribution sur la continuation entière. Recalculer les ouvertures créées par son concurrent. Les alternatives annoncées sont gagnantes en rejeu et les nécessités restent relatives au modèle exhaustif.',{...p,transfer:a});
   }
   return updates;
 }
