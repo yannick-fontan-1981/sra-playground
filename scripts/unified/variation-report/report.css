@@ -68,3 +68,15 @@ select,input{font-size:16px}.trials td:nth-child(2):before{content:"A · "}.tria
 #cellDetail select{flex:1 1 600px;text-overflow:ellipsis}
 @media(max-width:570px){.cross td:first-child,.cross th:first-child{font-size:.76rem;padding-right:4px}.cross button{min-width:39px}}
 @media print{#crossTable .table{max-height:none}.cross button{min-width:0;font-size:8pt}.cross td:first-child,.cross th:first-child{font-size:7pt}.cross td{padding:1px}}
+
+.access{table-layout:fixed;overflow-wrap:anywhere}
+.access th:first-child{width:19%}
+.access select{margin-top:6px;display:block;width:100%;text-overflow:ellipsis}
+.access label{display:block}
+#assessment{color:var(--accent);font-weight:650}
+@media(max-width:660px){
+.access,.access tbody,.access tr,.access td{display:block}.access thead{display:none}
+.access td{padding:4px 0;border:0}.access td:first-child{font-weight:bold;padding-top:14px}
+.access td:nth-child(2)::before{content:"Branche 1"}.access td:nth-child(3)::before{content:"Branche 2"}
+.access td::before{color:var(--muted);font-size:.88em}
+}

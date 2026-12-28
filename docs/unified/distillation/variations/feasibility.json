@@ -1,0 +1,162 @@
+{
+  "axe": {
+    "identity": "Identifier deux repères sur les mêmes points et préciser ce qui change de sens.",
+    "off": "Quand le repère initial ne suffit plus, pouvoir encore viser les mêmes points avec un autre repère.",
+    "on": "Exécuter les deux actions sur les points correspondants, sans modifier les distances."
+  },
+  "marge": {
+    "identity": "Mesurer l’économie dans la même unité que le coût de la suite, réserve de retour comprise.",
+    "off": "Sans économie, garder une branche témoin qui permette encore de mesurer la suite.",
+    "on": "Vérifier que le crédit est utilisable dès cette étape et ne finance aucune autre opération entre les deux."
+  },
+  "commande": {
+    "identity": "Relier l’entrée publique au même acteur et distinguer commande reconnue et déplacement effectif.",
+    "off": "En cas de refus, pouvoir soumettre une autre entrée pertinente au même acteur.",
+    "on": "Dissocier l’exécution de la commande du simple passage du temps."
+  },
+  "retour": {
+    "identity": "Identifier l’état à retrouver, les propriétés à conserver et les gestes nécessaires au retour.",
+    "off": "Si la voie directe est coupée, établir une reprise de référence qui conserve l’acquis ou renoncer à la comparaison.",
+    "on": "Revenir jusqu’à l’état attendu et contrôler ce qui a été dépensé en chemin."
+  },
+  "passage": {
+    "identity": "Repérer la même limite, le même côté à atteindre et la cible en aval.",
+    "off": "Si le passage reste fermé, il faut un autre accès à la cible ou un témoin préparé du bon côté. Sinon la deuxième intervention est impossible.",
+    "on": "Vérifier le franchissement par son effet sur la position avant de commencer la seconde intervention."
+  },
+  "temps": {
+    "identity": "Distinguer le nombre de gestes du temps propre de la transition et garder une même durée totale.",
+    "off": "En l’absence de transition, vérifier que l’état initial autorise encore le second essai.",
+    "on": "Après la transition spontanée, isoler son effet de celui d’une éventuelle action d’attente."
+  },
+  "attribut": {
+    "identity": "Suivre le même porteur avant et après son changement, indépendamment de son apparence.",
+    "off": "Sans l’attribut, disposer d’une mesure comparable sur le porteur qui reste accessible.",
+    "on": "Vérifier que la propriété suit le porteur quand il quitte son ancienne place."
+  },
+  "acquis": {
+    "identity": "Distinguer une contribution enregistrée de la simple présence de son auteur.",
+    "off": "Si le crédit disparaît, rendre la suite exécutable sans le rétablir silencieusement.",
+    "on": "Retirer l’auteur et vérifier que le crédit est encore utilisable au moment de la seconde opération."
+  },
+  "compte": {
+    "identity": "Relever les mêmes unités et définir si l’on compte les occurrences, les porteurs ou les types.",
+    "off": "Conserver un décompte de référence sans regroupement et la possibilité de tenter la suite.",
+    "on": "Reformer les groupes à quantité physique égale et relever la valeur utilisée par la suite."
+  },
+  "critere": {
+    "identity": "Identifier la même proposition et le même point de décision dans les deux essais.",
+    "off": "Quand le critère manque, chercher un verdict accessible sur la même proposition, même s’il est défavorable.",
+    "on": "Introduire seulement le critère étudié et contrôler ce qui est réellement admis."
+  },
+  "indice": {
+    "identity": "Fixer les deux explications rivales et indiquer leur prévision différente avant de lire l’indice.",
+    "off": "Sans lecture discriminante, garder les deux hypothèses et prévoir une autre interrogation possible.",
+    "on": "Vérifier la différence sur une occurrence indépendante de celle qui a suggéré l’indice."
+  },
+  "ordre": {
+    "identity": "Conserver les parties, le nombre de gestes et la durée totale en permutant les opérations.",
+    "off": "Vérifier que l’autre ordre est légal dès le premier geste et que les étapes suivantes restent possibles.",
+    "on": "Relever la première différence puis vérifier qu’elle persiste jusqu’à l’intervention en aval."
+  },
+  "bascule": {
+    "identity": "Suivre les deux bénéficiaires possibles et la propriété dont ils peuvent hériter.",
+    "off": "Sans bascule, donner au premier bénéficiaire l’occasion de manifester l’effet.",
+    "on": "Après la bascule, offrir la même occasion au nouveau bénéficiaire sans changer le signal."
+  },
+  "conclusion": {
+    "identity": "Localiser le premier instant où le verdict est observable et distinguer ce verdict de son animation.",
+    "off": "Si le verdict reste ouvert, soumettre l’intervention susceptible de le modifier.",
+    "on": "Si l’état est terminal, comparer sur une reprise avant la clôture. Aucun geste après la fin ne peut servir de témoin."
+  },
+  "surete": {
+    "identity": "Identifier le danger suivant, son échéance et la propriété qui doit lui survivre.",
+    "off": "En l’absence de suite sûre, ne pas assimiler une interruption forcée au résultat de la seconde action.",
+    "on": "Vérifier la continuation jusqu’au prochain obstacle en conservant une marge pour mesurer son résultat."
+  },
+  "commun": {
+    "identity": "Nommer les bénéficiaires et les besoins qu’une opération pourrait satisfaire ensemble.",
+    "off": "Si l’effet reste local, rendre la mesure de chaque autre besoin possible séparément.",
+    "on": "Après l’action commune, vérifier séparément chaque besoin avant d’attribuer plusieurs bénéfices."
+  },
+  "stock": {
+    "identity": "Définir la réserve, son unité et les usages concurrents jusqu’au prochain prélèvement.",
+    "off": "Si le stock est épuisé, pouvoir tester le même besoin avec une ressource témoin ou suspendre l’essai.",
+    "on": "Prélever réellement sur le reliquat et vérifier qu’il ne s’agit pas d’un réapprovisionnement."
+  },
+  "relais": {
+    "identity": "Identifier le même signal aux deux extrémités et repérer le composant intermédiaire.",
+    "off": "Après coupure du relais, pouvoir encore interroger le destinataire sans recréer la transmission.",
+    "on": "Rétablir ce seul intermédiaire et vérifier le délai de propagation jusqu’à l’intervention suivante."
+  },
+  "support": {
+    "identity": "Identifier le point d’appui et la partie de la manœuvre qui lui confie une charge.",
+    "off": "Si l’appui cède, vérifier qu’un autre moyen permet de commencer l’essai au même endroit.",
+    "on": "Charger l’appui puis vérifier qu’il tient encore au moment utile."
+  },
+  "moment": {
+    "identity": "Définir les deux événements à coordonner et prendre une horloge commune.",
+    "off": "Hors du créneau, les opérations doivent encore pouvoir être tentées avec le même ordre.",
+    "on": "Dans le créneau, relever le recouvrement effectif des durées et la date de la lecture."
+  },
+  "accord": {
+    "identity": "Identifier les contraintes que doit respecter une seule et même réalisation.",
+    "off": "Quand la réalisation commune échoue, rendre observable une réalisation séparée pour chaque contrainte.",
+    "on": "Vérifier les contraintes sur le même candidat avant tout changement de celui-ci."
+  },
+  "cible": {
+    "identity": "Repérer le participant supplémentaire indépendamment du premier et de sa position.",
+    "off": "S’il n’est pas atteint, conserver une façon de le solliciter séparément pour lire son état.",
+    "on": "Vérifier sa réponse propre et éliminer une simple copie visuelle du premier participant."
+  },
+  "cycle": {
+    "identity": "Marquer le départ, les opérations d’un tour et la grandeur susceptible de se cumuler.",
+    "off": "Même si rien ne s’accumule, pouvoir repartir de la même phase pour tenter la seconde intervention.",
+    "on": "Mesurer le reliquat après un tour entier puis après un autre à partir de la même phase."
+  },
+  "trace": {
+    "identity": "Conserver le même état visible à la jonction entre les deux histoires et la suite.",
+    "off": "Préparer un historique témoin qui ne contient pas le changement étudié.",
+    "on": "Répéter exactement la même suite après l’autre histoire et observer la première différence."
+  },
+  "motif": {
+    "identity": "Séparer les occurrences utilisées pour proposer la régularité de celles qui vont la tester.",
+    "off": "En l’absence de régularité établie, garder accessible la même position de contrôle.",
+    "on": "Écrire la prévision avant de dévoiler une occurrence écartée du calcul."
+  },
+  "vue": {
+    "identity": "Identifier un point commun aux deux vues et une transformation entre leurs coordonnées.",
+    "off": "Si la nouvelle vue ne donne rien, garder une lecture de référence sur ce point.",
+    "on": "Vérifier la correspondance sur un autre point indépendant avant d’agir dans le nouveau repère."
+  },
+  "retabli": {
+    "identity": "Lister les propriétés dont dépend réellement la suite et le coût de restauration de chacune.",
+    "off": "Quand la reprise est incomplète, ne comparer que si les propriétés manquantes ne sont pas requises par le second essai.",
+    "on": "Après restauration, vérifier la première conséquence attendue et le budget encore disponible."
+  },
+  "alternative": {
+    "identity": "Décrire le service à rendre et son bénéficiaire indépendamment du moyen employé.",
+    "off": "Quand le remplacement est refusé, garder un essai de référence avec le moyen initial.",
+    "on": "Employer le substitut seul et suivre la suite jusqu’à sa première exigence différente."
+  },
+  "suite": {
+    "identity": "Nommer la sortie du premier acte et l’entrée que le second peut effectivement accepter.",
+    "off": "Si la remise directe échoue, préparer un témoin de la seconde opération avec une entrée valide indépendante.",
+    "on": "Tracer la même sortie jusque dans l’entrée suivante sans remise à zéro ni conversion implicite."
+  },
+  "dependance": {
+    "identity": "Distinguer les deux composantes et identifier la propriété qui pourrait se propager entre elles.",
+    "off": "Si aucune propagation n’est visible, vérifier séparément la sensibilité du destinataire.",
+    "on": "Modifier une seule composante puis vérifier que l’autre répond avec un délai compatible."
+  },
+  "limite": {
+    "identity": "Identifier la quantité qui rencontre la borne et fixer la suite que cette borne pourrait empêcher.",
+    "off": "Du côté libre de la borne, mesurer la suite à une distance comparable de la limite.",
+    "on": "Si la borne interdit entièrement le second acte, chercher un témoin accessible ou suspendre sa prévision."
+  },
+  "forme": {
+    "identity": "Identifier les mêmes constituants indépendamment de leur disposition et définir leurs voisinages.",
+    "off": "Sans la structure proposée, conserver les constituants et un accès comparable au point de mesure.",
+    "on": "Former la structure en changeant seulement les voisinages étudiés et vérifier la réponse au même point fonctionnel."
+  }
+}

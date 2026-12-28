@@ -107,6 +107,67 @@ function selectionTotals(){
       '<p>Quand la transmission est figée, le contraste attendu disparaît. Quand le contexte B du destinataire est inversé, le contraste disparaît pour '+fmt(t.vanishes)+' propositions et s’inverse pour '+fmt(t.reverses)+'. Ces propriétés sont imposées par la construction des règles. '+fmt(t.proofs)+' démonstrations symboliques distinctes sont partagées entre les propositions retenues.</p>'+
       table(['Question','Départ','Arrivée'],questions.map(([k,name])=>[name,fmt(t.sourceQuestions[k]??0),fmt(t.targetQuestions[k]??0)])));
 }
+function instructions(out,proof,c1,c2,left,right){
+  const guidance=data.guards[out];
+  const identity='<p><b>Ce qui doit relier les deux situations.</b> '+escapeHtml(guidance.identity)+'</p>'+
+    '<p><b>Sans la condition transmise.</b> '+escapeHtml(guidance.off)+'</p>'+
+    '<p><b>Avec cette condition.</b> '+escapeHtml(guidance.on)+'</p>';
+  const agreement=(id,text)=>'<label>'+text+' <select id="'+id+'"><option value="?">À vérifier</option><option value="1">Oui</option><option value="0">Non</option></select></label>';
+  const read=(stage,i,step,context)=>{
+    const name=stage+i;
+    return '<label for="'+name+'"><b>E'+(step+1)+'</b> · '+escapeHtml(slot(stage==='source'?left:right,step).join(' · '))+'</label>'+
+      '<select id="'+name+'"><option value="?">Inconnu</option><option value="blocked">Essai impossible</option><option value="different">Autre intervention</option>'+
+      [0,1].map(x=>'<option value="'+x+'">'+escapeHtml(cap(readLabel(context,x)))+'</option>').join('')+'</select>';
+  };
+  const rows=['source','primary','fixed','boundary'].map((stage,j)=>{
+    const labels=['Premier effet','Suite proposée','Transmission figée','Autre contexte'];
+    return [labels[j],...proof.runs.map((step,i)=>{
+      const input=[step.input,step.condition+proof.right*2,proof.fixed[i].condition+proof.right*2,step.condition+2*(1-proof.right)][j];
+      return read(stage,i,input,j?c2:c1);
+    })];
+  });
+  return '<div class="card guard"><h3>Ces deux branches sont-elles réalisables ?</h3>'+identity+
+    '<p class="hint">Une intervention inaccessible suspend la comparaison. Un changement de moyen peut introduire une autre cause. Chaque suite ci-dessous est une prévision sous ces conditions.</p></div>'+
+    box('Éprouver cette composition sur deux branches',
+      '<p>Simule les résultats des essais ou indique une intervention impossible. Les réponses sont temporaires. Elles ne sont ni enregistrées ni envoyées au moteur.</p>'+
+      '<div class="tools">'+agreement('linkShared','Même relation suivie')+agreement('linkHeld','Autres conditions conservées')+'</div>'+
+      table(['Contrôle','Branche 1','Branche 2'],rows,'access')+
+      '<div class="tools"><button id="fillLinked">Simuler les prévisions</button><button id="resetLinked">Effacer</button></div><p id="assessment" aria-live="polite"></p>');
+}
+function assessInputs(proof){
+  const stages=['source','primary','fixed','boundary'];
+  const stageName={identity:'relation commune',invariants:'conditions de comparaison',source:'premier effet',
+    primary:'suite proposée',fixed:'transmission figée',boundary:'autre contexte'};
+  const gate=id=>$(id).value==='?'?null:$(id).value==='1';
+  const refresh=()=>{
+    const arms=proof.runs.map((item,i)=>{
+      const steps=[item.input,item.condition+2*proof.right,proof.fixed[i].condition+2*proof.right,item.condition+2*(1-proof.right)];
+      return Object.fromEntries(stages.map((stage,j)=>{
+        const value=$(stage+i).value;
+        return [stage,{input:value==='different'?steps[j]^1:steps[j],
+          access:value==='?'?null:value!=='blocked',observed:/^[01]$/.test(value)?+value:null}];
+      }));
+    });
+    const answer=linkedExperiment(proof,{shared:gate('linkShared'),held:gate('linkHeld'),arms});
+    const msg={consistent:'Accord sur les huit lectures simulées. Le transfert reste à vérifier en situation.',
+      open:'Conclusion en attente',refuted:'Prévision contredite',blocked:'Essai impossible, comparaison suspendue',
+      incompatible:'Interventions non comparables',conflict:'Lecture incohérente'};
+    $('assessment').textContent=msg[answer.status]+(answer.status==='consistent'?'':' · '+stageName[answer.stage]+(answer.arm==null?'':' · branche '+(answer.arm+1))+'.');
+  };
+  for(const key of ['linkShared','linkHeld',...stages.flatMap(t=>[t+0,t+1])])$(key).onchange=refresh;
+  function apply(fill){
+    $('linkShared').value=$('linkHeld').value=fill?'1':'?';
+    proof.runs.forEach((step,i)=>{
+      const values=[step.value,step.forecast,proof.fixed[i].forecast,proof.boundary[i]];
+      stages.forEach((name,j)=>$(name+i).value=fill?String(values[j]):'?');
+    });
+    refresh();
+  }
+  $('fillLinked').onclick=()=>apply(true);
+  $('resetLinked').onclick=()=>apply(false);
+  refresh();
+}
+
 function selectedPanel(){
   const {w,z,s,b}=state,role=s+b,from=findContract(w),to=findContract(z);
   const links=connections.filter(t=>t.w===w&&t.role===role),block=links.find(t=>t.z===z);
@@ -160,6 +221,7 @@ function selectedPanel(){
     '<div class="block bridge">'+show(left,w,s,c1)+show(right,z,b,c2)+'</div>'+
     '<div class="callout"><h3>Ce qui passe d’une fiche à l’autre</h3><p class="primary">'+escapeHtml(cap(producer))+'. '+escapeHtml(receiver.reason)+'</p>'+
     '<p>'+escapeHtml(sourceKind)+' '+escapeHtml(targetKind)+'</p></div>'+
+    instructions(from.out,proof,c1,c2,left,right)+
     '<h2>Quel changement attend-on ?</h2>'+
     '<p>Maintenir « '+escapeHtml(left.b[proof.left])+' » au départ et « '+escapeHtml(right.b[proof.right])+' » à l’arrivée. Seule la première intervention change. La lecture transmise en détermine la suite.</p>'+
     table(['Essai de départ',s==='M'?'Prévision':'Lecture à obtenir',b==='M'?'Situation en aval':'Essai à choisir','Prévision à vérifier'],controls,'mediator')+
@@ -171,6 +233,7 @@ function selectedPanel(){
       blocks([['À contrôler en amont',cap(c1.readout)+'.'],['À contrôler en aval',cap(c2.readout)+'.']])+
       '<p>Les origines indiquent deux expériences de référence. Une liaison testée entre leurs modèles reste à démontrer dans un même environnement. Le numéro C dépend de la sélection. Les deux codes de fiche identifient la paire sans ambiguïté.</p>')+
     '<div class="tools"><button id="priorLink">← Composition précédente</button><button id="nextLink">Composition suivante →</button></div>';
+  assessInputs(proof);
   $('priorLink').disabled=!serial;$('nextLink').disabled=serial+1===selected.stats.retained;
   $('priorLink').onclick=()=>openSerial(serial-1);$('nextLink').onclick=()=>openSerial(serial+1);
   $('retained').querySelectorAll('[data-fiche]').forEach(t=>t.onclick=()=>jump(t.dataset.fiche));
