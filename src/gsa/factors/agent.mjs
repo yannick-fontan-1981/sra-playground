@@ -238,6 +238,7 @@ export function configuration(policy){
     handoverTests:checkpoint.handoverTests&&!cut.includes('reactiontime'),
     checkpointTests:checkpoint.checkpointTests&&!cut.includes('datetests'),
     focusTests:checkpoint.focusTests&&!cut.includes('focustests'),
+    residualTests:checkpoint.residualTests&&!cut.includes('residualtests'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

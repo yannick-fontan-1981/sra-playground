@@ -1,6 +1,7 @@
 // A selection is an experiment. It must leave every identity in place
 // and reveal exactly the predicted addresses. After a displacement both
 // the new occupancy and the next admissible landings must be observed.
+import {studyRelays} from './relay-claims.mjs';
 import {replacement,focusedView,checkReplacement} from './selection.mjs';
 import {RevisableStudy} from './revisable-study.mjs';
 import {captureSearch,crossings,sign} from './line-contact.mjs';
@@ -31,7 +32,8 @@ function alternatives(field,obs,focus,previous,preferred){
   return replacement(selectionView(field,obs),point(focus),controls,previous,preferred);
 }
 function explanation(field,obs,focus,left,study){
-  const result=captureSearch(field,field.law,{bodies:obs.bodies,focus},obs.available,left);
+  const start={bodies:obs.bodies,focus};
+  const result=captureSearch(field,field.law,start,obs.available,left,undefined,false,study?.distance);
   const first=result.path?.[0];
   if(!first)return;
   const move=first.cost===1;
@@ -47,6 +49,11 @@ function explanation(field,obs,focus,left,study){
     objective:field.law.goal??null,...field.law.population&&{population:field.law.population},
     choices:result.alternatives,nodes:result.nodes,
     remaining:result.cost,path,forecast:terminal?null:describe(field,next)};
+  if(study?.distance){
+    const distance=study.distance(start);
+    if(Number.isFinite(distance))proof.backward=distance;
+    if(study.review)proof.allocations=study.review(result.path,left);
+  }
   if(study?.flags.focusTests&&focus!=null&&obs.available.size){
     const test=alternatives(field,obs,focus,study.previous,move?undefined:p);
     if(test){
@@ -69,7 +76,7 @@ export class ContactStudy extends RevisableStudy{
     this.boundary();
   }
   boundary(){
-    this.previous=undefined;this.releaseFirst=false;
+    this.previous=undefined;this.releaseFirst=false;this.distance=undefined;this.review=undefined;
     this.field=null;this.focus=undefined;this.paused=false;this.resume=undefined;
   }
   propose(s,menu,left){
@@ -79,7 +86,10 @@ export class ContactStudy extends RevisableStudy{
       for(const m of candidates){
         const obs=occupancy(s,m);
         if(!obs||obs.available.size||sign(obs.bodies)!==sign(m.bodies))continue;
-        const trial=explanation(m,obs,undefined,left);
+        const resolution=this.flags.residualTests?studyRelays(m):undefined;
+        this.distance=resolution?.estimate;this.review=resolution?.review;
+        const trial=explanation(m,obs,undefined,left,this);
+        this.review=undefined;
         if(!trial)continue;
         this.field=m;
         return this.offer(trial);

@@ -32,7 +32,19 @@ export function* crossings(s,h,bodies,origin) {
     }
   }
 }
-export function captureSearch(s, h, start, available, left, ignore = new Set(), immediate = false) {
+export function contactGoal(h,bodies){
+  if(h.population)return matchesPopulation(h.population,Array.from(bodies.values(),v=>v[0]));
+  return h.goal==null?bodies.size===1:[...bodies.values()].every(v=>v[0]===h.goal);
+}
+export function applyContact(bodies,h,{origin,victim,end}){
+  const v=bodies.get(origin);
+  const after=new Map(bodies);
+  after.delete(origin);
+  after.delete(victim);
+  after.set(end,h.paint?.k===end?[h.paint.ink,v[1]]:v);
+  return after;
+}
+export function captureSearch(s, h, start, available, left, ignore = new Set(), immediate = false, distance) {
   const initial = sign(start.bodies);
   return plan(start, {
     left,
@@ -40,11 +52,13 @@ export function captureSearch(s, h, start, available, left, ignore = new Set(), 
     id: (t) => sign(t.bodies) + ';' + t.focus,
     goal: ({ bodies }) => {
       if (immediate) return bodies.size < start.bodies.size;
-      if (h.population) return matchesPopulation(h.population,Array.from(bodies.values(),v=>v[0]));
-      return h.goal == null ? bodies.size === 1 : [...bodies.values()].every(v=>v[0]===h.goal);
+      return contactGoal(h,bodies);
     },
-    estimate: ({ bodies }) => {
+    estimate: state => {
       if (immediate) return 0;
+      const {bodies}=state;
+      const d=distance?.(state);
+      if(d!=null)return d;
       if (h.population?.exact) {
         const remaining=bodies.size-h.population.exact.length;
         return remaining<0?Infinity:remaining;
@@ -53,16 +67,13 @@ export function captureSearch(s, h, start, available, left, ignore = new Set(), 
     },
     expand: ({ bodies, focus }, cost) => {
       const arcs = [];
-      for (const [origin, v] of bodies) {
+      for (const origin of bodies.keys()) {
         for(const move of crossings(s,h,bodies,origin)){
-          const {click,victim,end}=move;
+          const {click,end}=move;
           const selected=focus===origin;
           if(!cost&&((selected&&!available.has(click))||ignore.has(initial+':'+(selected?click:origin))))
             continue;
-          const after=new Map(bodies);
-          after.delete(origin);
-          after.delete(victim);
-          after.set(end,h.paint?.k===end?[h.paint.ink,v[1]]:v);
+          const after=applyContact(bodies,h,move);
           arcs.push({...move,cost:selected?1:2,state:{bodies:after,focus:end}});
         }
       }
