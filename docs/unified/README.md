@@ -9861,3 +9861,19 @@ La loi d'admission U222a et la consommation atomique U219b s'appliquent maintena
 [Profils et contrôles](evidence/U222d-relocation.json.gz), pilote `84289b121`. Trois consommateurs déjà observés avant l'extraction. Transferts tentés en simulation et appels de l'opérateur d'échange respectivement 7 094/0 dans HANO, 2 443/16 dans RSWP et 205 668/3 441 dans SB26. Le second opérateur sert aussi à déplacer un occupant vers une place vide. **218 662** appels communs au total en vue native. Les **18 niveaux sur 18** sont rejoués dans chacune des deux vues. 291 et 285 gestes. Pour les six parcours, les empreintes des décisions, des trajectoires et des résultats physiques sont identiques à U215c. CPU cumulé de 61,5 s contre 50,4 s, sans isolation de la charge.
 
 30 tests, dont les 867 permutations non triviales jusqu'à six éléments et leur inverse, des déplacements au sein d'un atelier et plusieurs arrivées ordonnées. Vérifier avec `node scripts/unified/success-admission.mjs --check U222d` et `node --test tests/unified/teaching-relocation.test.mjs`.
+
+### U223a · Comparer les effets observés des actions
+
+[Réapprentissage par groupe exclu](evidence/U223a-replies.json.gz) sur les seules démonstrations admises. Un même point de départ, un seul geste dans chaque bras, même état de jeu non terminal et même menu d'arrivée. Éliminer les images équivalentes, les gestes sans effet et les doublons. 9 373 décisions avaient une autre image modifiée. Après retrait des 58 gestes démontrés sans changement visible, il reste **9 315 décisions, 14 926 comparaisons, 55 univers**, 23 258 images distinctes au sein de leurs univers. La préférence enseignée désigne l'effet du parcours réussi. Les autres effets peuvent aussi mener à la victoire.
+
+Les signes des écarts entre images portent sur 42 grandeurs réparties entre structure de l'image, composition et proximité. Aucun axe, couleur ou emplacement privilégié. Le calcul de proximité s'abstient si plus de 160 objets apparaissent. Le moteur de vote de U221b admet des pas fins de 1/8 de bit. Le réglage antérieur est reproduit à l'identique. Les tests de permutation de couleurs, rotation, réflexion et changement d'échelle vérifient les signes. Les cinq partitions d'exclusion précèdent l'apprentissage. Chaque jeu a le même poids, une égalité vaut un demi-point.
+
+| Comparaisons | Paires | Jeux | Bon rang, loi commune | Gain logarithmique moyen face au hasard |
+|---|---:|---:|---:|---:|
+| Toutes | 14 926 | 55 | 54,00 % | −0,0034 bit |
+| Deux directions | 12 723 | 29 | 51,41 % | −0,0317 bit |
+| Deux clics | 1 140 | 27 | 57,53 % | +0,0348 bit |
+| Ouverture | 368 | 40 | 51,47 % | +0,0020 bit |
+| Juste avant le geste final | 440 | 52 | 53,55 % | −0,0277 bit |
+
+Une loi distincte par famille d'actions donne 49,57 % pour les directions, 55,99 % pour les clics. Les données ne justifient ni cette séparation ni le remplacement d'une prévision de victoire par ces scores. Prochaine comparaison avec ce qu'un agent peut apprendre de ses propres niveaux terminés. Reproduire avec `node scripts/unified/reply-contrasts.mjs <cache>` puis `node scripts/unified/teach-scene-order.mjs --check <cache>`.

@@ -32,7 +32,7 @@ function compress({target,terms},dim){
   fields.push(...active(other));
   return {fields,chosen,bag:[...options.values()].map(({row,n})=>({row,v:n,active:active(row)}))};
 }
-function gains(games,width){
+function gains(games,width,unit){
   const out=new Float64Array(2*width),support=new Int32Array(2*width);
   const prob=new Float64Array(width),local=new Float64Array(2*width);
   for(const {questions,n}of games){
@@ -47,8 +47,8 @@ function gains(games,width){
       for(const k of fields){
         const p=prob[k]/total;
         const value=Number(!!(chosen[k>>>5]&(1<<(k&31))));
-        local[2*k]+=value-Math.log2(1+p);
-        local[2*k+1]+=-value-Math.log2(1-p/2);
+        local[2*k]+=unit*value-Math.log2(1+p*(2**unit-1));
+        local[2*k+1]+=-unit*value-Math.log2(1+p*(2**(-unit)-1));
       }
     }
     for(let j=0;j<local.length;j++){
@@ -58,22 +58,23 @@ function gains(games,width){
   }
   return {out,support};
 }
-export function fitChoices(material,names,{steps=32,minSources=3}={}){
+export function fitChoices(material,names,{steps=32,minSources=3,unit=1}={}){
   language(names);
+  assert(unit>0&&unit<=1);
   assert(Number.isSafeInteger(steps)&&steps>0&&steps<=64);
   const width=32*names.length;
   const games=material.map(cases=>({n:cases.length,questions:cases.map(t=>compress(t,names.length)).filter(Boolean)}))
     .filter(t=>t.questions.length);
   const path=[],units=new Map();
   for(let i=0;i<steps;i++){
-    const {out,support}=gains(games,width);
+    const {out,support}=gains(games,width,unit);
     let best=-1,high=1e-8;
     for(let j=0;j<out.length;j++)if(out[j]>high&&support[j]>=minSources){
       best=j;high=out[j];
     }
     if(best<0)break;
     const index=best>>>1,g=index>>>5,b=index&31,sign=best%2?-1:1;
-    const name=names[g][b],multiplier=2**sign;
+    const name=names[g][b],multiplier=2**(sign*unit);
     units.set(name,(units.get(name)??0)+sign);
     path.push({name,sign,advantage:high/games.length,support:support[best]});
     for(const {questions}of games)for(const t of questions){
