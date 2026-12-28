@@ -20,6 +20,7 @@ import {groupEvidence} from './success-groups.mjs';
 import {activeInputs} from './success-inputs.mjs';
 import {jointEvidence,interventionEvidence} from './success-exchanges.mjs';
 import {supplies} from './success-supplies.mjs';
+import {substitutionEvidence} from './success-reassignments.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -308,6 +309,14 @@ export function revisions(){
   assert(p.costs.direct<p.costs.exchange&&p.removed.length&&p.stale.length);
   record('SB26',3,'principle',['residual-stock','commitments'],
     'La révision reconstruit une affectation selon les adresses constatées, repère les lectures périmées et propose une construction depuis le stock initial. Les réparations sont exécutées au milieu de trois perturbations, avec contrôle du raccourci par suppression brute, adresse périmée et annulation.',p);
+  }
+  {
+  const p=substitutionEvidence();
+  assert.equal(p.runs,20);assert.equal(p.tests.length,5);
+  assert(p.tests.some(t=>t.equivalent&&t.credit)&&p.tests.some(t=>!t.credit));
+  assert(p.measures.every((v,i)=>v.won===6&&(!(i%2)||v.cheaper&&v.continued&&v.gestures<p.measures[i-1].gestures)));
+  record('RSWP',5,'principle',['reassignments','setting-study','setting-pairs'],
+    'À chaque tour prévu, le moteur compare les exécutants sur le lot seul puis avec renommage de toute la suite. Le stock et la population par lieu doivent rester équivalents à chaque date. Les prix initiaux viennent des réglages visibles. Les clics inchangés peuvent commander des services locaux différents.',p);
   }
   return updates;
 }

@@ -1,0 +1,630 @@
+{
+  "version": 1,
+  "code": "RSWP",
+  "path": "90e0d2a4ba6e9c3c4f4cebe87c172939b659f14fdee186dabd62f1a74da46998",
+  "instrument": "performers",
+  "world": "Les postes ont des capacités et des règles locales. L’ouvrier mobile choisit une entrée, un type de travail et parfois une destination. L’édition et la réalisation n’ont pas le même coût.",
+  "principle": "Simuler la disponibilité des unités et des opérateurs ensemble. Après toute substitution, vérifier l’exécutabilité de la suite, les capacités finales et les délais locaux.",
+  "limits": "La rangée active peut basculer. Le premier erratum est conservé, et la disponibilité prévue du troisième poste est contredite lors du premier tour du cinquième niveau. Un crédit ne permet pas de relire les panneaux antérieurs.",
+  "next": "Substituer un autre travailleur présent puis maintenir le reste du plan ou réaffecter les travaux. Comparer les deux trajectoires, y compris les accès que laisse le transport.",
+  "levels": [
+    {
+      "goal": "Préserver la consigne déjà active et soumettre les deux corrections.",
+      "program": "manque manque fini"
+    },
+    {
+      "goal": "Transformer localement puis changer les rôles actifs.",
+      "program": "produit produit produit fabrique service service service solde"
+    },
+    {
+      "goal": "Acheminer les charges vers un destinataire compatible et réinterpréter chaque poste.",
+      "program": "destination destination destination convoi local local local solde"
+    },
+    {
+      "goal": "Concentrer les matières en préparant deux usages successifs d’un même poste.",
+      "program": "produit produit fabrique destination service porteur destination capacite relais concurrence cloture"
+    },
+    {
+      "goal": "Exploiter les temps de chauffe pour redistribuer ressources et travailleurs.",
+      "program": "charge chemin charge porteur chemin charge service fenetre relais service chemin couplage relais charge service alterne chemin chemin pont charge chemin service couplage local local solde"
+    },
+    {
+      "goal": "Approvisionner plusieurs salles avec des exécutants interchangeables et préserver les accès futurs.",
+      "program": "charge produit charge produit charge service equipe persiste chemin service service couplage relais chemin chemin pont service charge service alterne chemin chemin pont service relais service concurrence chemin chemin pont substitut service dernier titulaire cloture"
+    }
+  ],
+  "rules": {
+    "manque": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        214,
+        229
+      ],
+      "signal": "Deux consignes manquent mais une autre est déjà active.",
+      "model": "Un réglage peut inverser l’état courant.",
+      "aim": "Modifier uniquement les champs incompatibles.",
+      "rival": "Répéter une commande active reste sans conséquence.",
+      "test": "Comparer le même départ avec zéro, un puis deux clics ajoutés sur le champ actif.",
+      "principle": "Réduire la correction au résidu visible et vérifier l’idempotence.",
+      "transfer": "Éditeur dont les contrôles basculent.",
+      "exception": "Un sélecteur idempotent accepte la répétition.",
+      "reading": "L’erratum remplace le témoin uniforme par deux réglages et une exécution.",
+      "focus": [
+        "active-fields",
+        "currently-offered",
+        "local-stock-and-personnel"
+      ]
+    },
+    "fini": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        172,
+        180
+      ],
+      "signal": "Les trois opérations sont prêtes sur trois stocks distincts.",
+      "model": "Une commande commune consomme les trois charges.",
+      "aim": "Confirmer la suffisance du résidu corrigé.",
+      "rival": "Il faut cliquer au moins une fois chaque panneau.",
+      "test": "Prédire le crédit avant le tour puis comparer le départ avec bascule supplémentaire.",
+      "principle": "Distinguer préparation et déclenchement collectif.",
+      "transfer": "Exécution d’un lot de travaux locaux.",
+      "exception": "Une validation indépendante par poste change la conclusion.",
+      "reading": "Seul le tour réalise les travaux.",
+      "focus": [
+        "empty-stock"
+      ]
+    },
+    "produit": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        254,
+        264
+      ],
+      "signal": "La matière locale est incompatible mais transformable.",
+      "model": "Une règle relie une entrée locale à un produit utile.",
+      "aim": "Préparer un changement de matière.",
+      "rival": "La seule solution consiste à déplacer la charge.",
+      "test": "Comparer une recette locale et l’acceptation par un autre poste.",
+      "principle": "Construire l’équivalence par une mutation ou une réaffectation.",
+      "transfer": "Transport ou adaptation d’une ressource.",
+      "exception": "La conversion peut détruire une charge nécessaire plus tard.",
+      "reading": "Une transformation locale suffit sur ce premier cas.",
+      "focus": [
+        "active-fields",
+        "currently-offered",
+        "local-stock-and-personnel"
+      ]
+    },
+    "fabrique": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        141,
+        151
+      ],
+      "signal": "Les entrées sont disponibles avant le tour.",
+      "model": "La transformation occupe la place libérée mais son produit sera utilisable ensuite.",
+      "aim": "Fournir les nouvelles entrées en parallèle.",
+      "rival": "Un autre exécutant peut déjà employer les produits pendant ce même tour.",
+      "test": "Comparer les réservations initiales, la sortie et les propositions du tour suivant.",
+      "principle": "Séparer simultanéité des travaux et date de disponibilité.",
+      "transfer": "Chaîne d’assemblage avec délai.",
+      "exception": "Un système de propagation instantanée permet des raccourcis.",
+      "reading": "Les places et les produits ont des dates d’emploi différentes.",
+      "focus": [
+        "local-stock-and-personnel",
+        "reserved-slots",
+        "service-positions",
+        "units-retired"
+      ]
+    },
+    "service": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        125,
+        131
+      ],
+      "signal": "Une unité utilisable et un service compatible sont présents.",
+      "model": "Le rôle actif doit être adapté à la matière et au lieu.",
+      "aim": "Préparer une consommation qui libérera la place.",
+      "rival": "Une entrée correcte active le bon service automatiquement.",
+      "test": "Mesurer le changement de champ et le maintien du stock avant exécution.",
+      "principle": "Vérifier l’activation et la compatibilité séparément.",
+      "transfer": "Déclenchement conditionné par une ressource.",
+      "exception": "Une activation automatique doit se constater.",
+      "reading": "Le service exige une compatibilité locale et une disponibilité.",
+      "focus": [
+        "active-fields",
+        "currently-offered",
+        "release-window"
+      ]
+    },
+    "solde": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        42,
+        56
+      ],
+      "signal": "Les dernières unités ont un service disponible.",
+      "model": "La distribution autorise leur retrait au même tour.",
+      "aim": "Vérifier l’achèvement.",
+      "rival": "Les charges en transit sont déjà retirées.",
+      "test": "Comparer la disparition attendue de toutes les unités et le premier crédit.",
+      "principle": "Exiger une observation terminale indépendante du calcul.",
+      "transfer": "Liquidation d’un stock partagé.",
+      "exception": "Un objectif de livraison conserve les objets.",
+      "reading": "Le dernier tour doit satisfaire la demande globale.",
+      "focus": [
+        "empty-stock"
+      ]
+    },
+    "destination": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        312,
+        320
+      ],
+      "signal": "La charge possède un autre destinataire admissible.",
+      "model": "Le transport déplace aussi le travailleur.",
+      "aim": "Sélectionner le bon site sans créer une nouvelle unité.",
+      "rival": "La destination modifie uniquement la matière.",
+      "test": "Vérifier l’argument et l’immobilité physique avant déclenchement.",
+      "principle": "Comparer les changements de contexte aux changements d’objet.",
+      "transfer": "Routage vers des services différents.",
+      "exception": "Un transporteur automatique peut revenir seul.",
+      "reading": "Après transfert, le four local doit être requalifié.",
+      "focus": [
+        "active-fields",
+        "currently-offered",
+        "local-stock-and-personnel"
+      ]
+    },
+    "convoi": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        135,
+        149
+      ],
+      "signal": "Les trois demandes de transport forment un circuit.",
+      "model": "Chaque départ contribue aux capacités finales.",
+      "aim": "Réaliser les permutations simultanées.",
+      "rival": "Il faut une place libre au début pour chaque arrivée.",
+      "test": "Contrôler les associations personnel, unité et site en sortie de tour.",
+      "principle": "Raisonner conjointement sur les bilans finaux et le stock initial.",
+      "transfer": "Échange simultané de conteneurs.",
+      "exception": "Une règle d’accès séquentiel impose un ordre.",
+      "reading": "Le protocole distingue réservation des charges et capacité de réception.",
+      "focus": [
+        "local-stock-and-personnel",
+        "reserved-slots",
+        "service-positions"
+      ]
+    },
+    "local": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        312,
+        320
+      ],
+      "signal": "Les ouvriers ne sont plus nécessairement dans leur salle d’origine.",
+      "model": "Les services accessibles dépendent du nouveau site.",
+      "aim": "Activer la relation locale observée.",
+      "rival": "Le panneau conserve une spécialité permanente.",
+      "test": "Comparer les offres après transport à celles du point de départ.",
+      "principle": "Recalculer les actions selon l’état d’arrivée.",
+      "transfer": "Personnel affecté à des postes mobiles.",
+      "exception": "Certains outils restent attachés à leur porteur.",
+      "reading": "Le destinataire du transport fournit les nouvelles conditions de service.",
+      "focus": [
+        "active-fields",
+        "currently-offered",
+        "local-stock-and-personnel"
+      ]
+    },
+    "porteur": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        125,
+        131
+      ],
+      "signal": "Un transfert est possible avec une unité locale.",
+      "model": "Mode et cible peuvent être deux champs distincts.",
+      "aim": "Activer le rôle de transport avant d’en fixer l’argument.",
+      "rival": "Choisir un rôle suffit à lancer le mouvement.",
+      "test": "Contrôler l’absence de déplacement et les cibles encore offertes.",
+      "principle": "Décomposer une commande en paramètres effectivement réglés.",
+      "transfer": "Appel de service à plusieurs arguments.",
+      "exception": "Un seul argument peut être choisi automatiquement.",
+      "reading": "Le déplacement exige une charge et une autre salle.",
+      "focus": [
+        "active-fields",
+        "currently-offered",
+        "local-stock-and-personnel"
+      ]
+    },
+    "capacite": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        370,
+        380
+      ],
+      "signal": "Des arrivées et un départ par consommation se combinent.",
+      "model": "Une libération rend disponible une place à la fin du tour.",
+      "aim": "Regrouper les unités auprès d’une règle utile.",
+      "rival": "Arriver sur un site occupé est toujours impossible.",
+      "test": "Mesurer le bilan de chaque salle et la présence des opérateurs après le lot.",
+      "principle": "Imposer les capacités au moment approprié.",
+      "transfer": "Réservation avec départs simultanés.",
+      "exception": "Un entrepôt qui réserve les arrivées avant les départs diffère.",
+      "reading": "Une salle centrale sert de relais de transformation.",
+      "focus": [
+        "reserved-slots",
+        "local-stock-and-personnel",
+        "service-positions"
+      ]
+    },
+    "relais": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        370,
+        380
+      ],
+      "signal": "Une charge intermédiaire est dans une salle de transformation.",
+      "model": "La production est un préalable distinct du service.",
+      "aim": "Préparer la transformation locale suivante.",
+      "rival": "Le dernier transport a déjà produit la matière voulue.",
+      "test": "Comparer la matière visible aux entrées disponibles et à la prochaine sortie simulée.",
+      "principle": "Réviser chaque étape d’une chaîne après observation.",
+      "transfer": "Préparation imbriquée d’une ressource.",
+      "exception": "Un transport réactif peut transformer la charge.",
+      "reading": "Le trajet utile enchaîne plusieurs métiers.",
+      "focus": [
+        "active-fields",
+        "currently-offered",
+        "release-window"
+      ]
+    },
+    "concurrence": {
+      "unit": [
+        3,
+        5
+      ],
+      "lines": [
+        135,
+        143
+      ],
+      "signal": "Des exécutants travaillent dans une même salle.",
+      "model": "La simultanéité exige des unités de départ distinctes.",
+      "aim": "Combiner transformation et retrait sans utiliser deux fois une unité.",
+      "rival": "Un produit du même tour finance la seconde opération.",
+      "test": "Comparer les réservations, les nouvelles unités et la position des exécutants.",
+      "principle": "Suivre les provenances même lorsque la quantité finale suffit.",
+      "transfer": "Atelier avec partage de matières premières.",
+      "exception": "Des lots fongibles peuvent laisser plusieurs provenances possibles.",
+      "reading": "Une unité ne finance qu’une demande simultanée.",
+      "focus": [
+        "reserved-slots",
+        "local-stock-and-personnel",
+        "service-positions",
+        "release-window"
+      ]
+    },
+    "cloture": {
+      "unit": [
+        3,
+        5
+      ],
+      "lines": [
+        877,
+        881
+      ],
+      "signal": "Un seul service supplémentaire suffit.",
+      "model": "Plusieurs opérateurs peuvent assurer la fin si le site et la charge conviennent.",
+      "aim": "Terminer sans réglage redondant.",
+      "rival": "Un unique exécutant est imposé jusqu’au bout.",
+      "test": "Remplacer l’opérateur et vérifier le crédit à horizon complet.",
+      "principle": "Ne lier l’exécution à une identité que lorsque la suite l’exige.",
+      "transfer": "Dernier travail d’un groupe interchangeable.",
+      "exception": "Une compétence privée peut invalider le remplacement.",
+      "reading": "Une variante de fin modifie l’identité de l’opérateur.",
+      "focus": [
+        "empty-stock"
+      ]
+    },
+    "charge": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        470,
+        480
+      ],
+      "signal": "Plusieurs matières sont disponibles.",
+      "model": "Sélectionner une unité détermine une partie des opérations encore offertes.",
+      "aim": "Choisir la matière utile au prochain relais.",
+      "rival": "La couleur de l’exécutant impose son chargement.",
+      "test": "Comparer les offres avant et après la sélection, sans mouvement de stock.",
+      "principle": "Évaluer les choix en fonction des possibilités qu’ils ouvrent.",
+      "transfer": "Inventaire partagé entre plusieurs recettes.",
+      "exception": "Une sélection implicite peut déjà satisfaire la condition.",
+      "reading": "La diversité des stocks oblige à choisir la bonne entrée.",
+      "focus": [
+        "active-fields",
+        "currently-offered",
+        "local-stock-and-personnel"
+      ]
+    },
+    "chemin": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        58,
+        62
+      ],
+      "signal": "Une destination devient disponible pour une charge locale.",
+      "model": "Le transfert change la distribution future du travail.",
+      "aim": "Choisir un site qui gardera un opérateur utile.",
+      "rival": "La valeur du trajet se limite à la charge livrée.",
+      "test": "Comparer la présence du travailleur après transfert aux besoins du prochain lot.",
+      "principle": "Valoriser ensemble la ressource et la capacité déplacée.",
+      "transfer": "Transport servant plusieurs objectifs à des dates différentes.",
+      "exception": "Un retour automatique du porteur supprime cet effet.",
+      "reading": "Le personnel laissé sur place peut justifier une livraison éloignée.",
+      "focus": [
+        "active-fields",
+        "currently-offered",
+        "local-stock-and-personnel"
+      ]
+    },
+    "fenetre": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        470,
+        480
+      ],
+      "signal": "La première consommation accompagne deux transports.",
+      "model": "Le service utilisé pourrait rester indisponible au prochain tour.",
+      "aim": "Vérifier séparément le bilan et le délai.",
+      "rival": "Une utilisation réussie laisse nécessairement le service prêt.",
+      "test": "Comparer le vecteur de disponibilités annoncé avec les trois lectures suivantes.",
+      "principle": "Réviser la disponibilité malgré un bilan matériel correct.",
+      "transfer": "Temps de repos d’un équipement partagé.",
+      "exception": "Une seule observation ne fixe pas la durée pour tous les contextes.",
+      "reading": "Un délai est signalé. La prévision antérieure qui annonçait les trois postes prêts est conservée et réfutée.",
+      "focus": [
+        "release-window",
+        "reserved-slots",
+        "service-positions",
+        "local-stock-and-personnel"
+      ]
+    },
+    "couplage": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        164,
+        170
+      ],
+      "signal": "Plusieurs travailleurs réalisent des opérations hétérogènes.",
+      "model": "Leurs effets s’agrègent en un seul tour.",
+      "aim": "Réapprovisionner tout en exploitant un poste disponible.",
+      "rival": "Chaque activité débite séparément le budget.",
+      "test": "Contrôler les bilans, les positions et la réserve après le déclenchement.",
+      "principle": "Séparer coût calendaire et nombre de travaux.",
+      "transfer": "Production parallèle sous contrainte commune.",
+      "exception": "Une exécution séquentielle peut coûter plusieurs tours.",
+      "reading": "Le déclenchement commun résout l’ensemble des interventions.",
+      "focus": [
+        "release-window",
+        "reserved-slots",
+        "service-positions",
+        "remaining-reserve",
+        "one-debit"
+      ]
+    },
+    "alterne": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        470,
+        480
+      ],
+      "signal": "Un site récemment utilisé est bloqué.",
+      "model": "Une autre salle peut assurer le retrait pendant la préparation suivante.",
+      "aim": "Maintenir la progression pendant le délai.",
+      "rival": "Tous les opérateurs doivent attendre ensemble.",
+      "test": "Comparer les services indisponibles aux travaux effectivement réalisés.",
+      "principle": "Exploiter des fenêtres de disponibilité décalées.",
+      "transfer": "Maintenance alternée d’un réseau.",
+      "exception": "Une inhibition globale impose une attente commune.",
+      "reading": "Les délais sont associés aux services locaux.",
+      "focus": [
+        "release-window",
+        "local-stock-and-personnel",
+        "units-retired"
+      ]
+    },
+    "pont": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        42,
+        51
+      ],
+      "signal": "Une livraison éloigne une ressource d’un usage immédiat.",
+      "model": "La mobilité dépend de l’existence d’une charge transportable.",
+      "aim": "Préserver un accès futur aux transformations.",
+      "rival": "Consommer toute unité utilisable est toujours optimal.",
+      "test": "Rejouer le premier transport avec un autre exécutant et contrôler la suite.",
+      "principle": "Mesurer la valeur instrumentale de la position résiduelle.",
+      "transfer": "Déplacement conditionné par une ressource.",
+      "exception": "Un mouvement à vide disponible change le calcul.",
+      "reading": "Les charges peuvent être requises pour accéder à un site.",
+      "focus": [
+        "local-stock-and-personnel",
+        "reserved-slots",
+        "service-positions",
+        "release-window"
+      ]
+    },
+    "equipe": {
+      "unit": [
+        4,
+        5
+      ],
+      "lines": [
+        616,
+        628
+      ],
+      "signal": "Des matières compatibles peuvent alimenter des chaînes différentes.",
+      "model": "Les postes doivent rester accessibles au-delà du premier lot.",
+      "aim": "Produire deux prérequis tout en retirant une charge.",
+      "rival": "Une bonne production immédiate garantit la fin.",
+      "test": "Conserver les ressources résiduelles et les localisations après le premier tour.",
+      "principle": "Comparer la viabilité d’équipes entières.",
+      "transfer": "Plan de travail à plusieurs ressources.",
+      "exception": "Des capacités individuelles peuvent restreindre les remplacements.",
+      "reading": "Le témoin illustre un partage possible. Le premier lot de la trace apprise est différent.",
+      "focus": [
+        "release-window",
+        "local-stock-and-personnel",
+        "reserved-slots",
+        "service-positions"
+      ]
+    },
+    "persiste": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        164,
+        170
+      ],
+      "signal": "Une partie des réglages reste active après exécution.",
+      "model": "Un nouveau tour peut produire sans rééditer tous les champs.",
+      "aim": "Profiter des réglages encore utiles et du délai local.",
+      "rival": "L’interface se réinitialise nécessairement à chaque tour.",
+      "test": "Vérifier le second lot sans clic intermédiaire et le coût de réserve.",
+      "principle": "Réutiliser uniquement les réglages attestés.",
+      "transfer": "Machine à paramètres persistants.",
+      "exception": "La consommation peut désélectionner un champ devenu impossible.",
+      "reading": "Le délai se mesure en tours, indépendamment des réglages.",
+      "focus": [
+        "active-fields",
+        "release-window",
+        "local-stock-and-personnel",
+        "units-retired"
+      ]
+    },
+    "substitut": {
+      "unit": [
+        5
+      ],
+      "lines": [
+        877,
+        881
+      ],
+      "signal": "Deux exécutants sont réunis auprès du même service.",
+      "model": "Une transformation peut changer d’auteur si la continuation reste finançable.",
+      "aim": "Choisir le moyen compatible avec les réglages disponibles.",
+      "rival": "L’identité du premier transformateur est une condition absolue.",
+      "test": "Permuter les deux exécutants à bilan matériel égal et rejouer le reste.",
+      "principle": "Distinguer identité et capacité nécessaire au but.",
+      "transfer": "Remplacement d’un opérateur au sein d’un poste.",
+      "exception": "La localisation finale peut interdire la suite.",
+      "reading": "La variante sans pause suggère une substitution à qualifier.",
+      "focus": [
+        "active-fields",
+        "currently-offered",
+        "local-stock-and-personnel"
+      ]
+    },
+    "dernier": {
+      "unit": [
+        5
+      ],
+      "lines": [
+        877,
+        881
+      ],
+      "signal": "Une transformation et une consommation sont simultanément possibles.",
+      "model": "La dernière matière à produire peut être fournie par un autre travailleur.",
+      "aim": "Préparer l’ultime service à sa date d’ouverture.",
+      "rival": "Une matière transformée peut être consommée dans le même lot.",
+      "test": "Comparer les commandes, le stock, le délai et les places après changement d’exécutant.",
+      "principle": "Vérifier l’utilité du résultat à sa date de réemploi.",
+      "transfer": "Attribution tardive d’une tâche commune.",
+      "exception": "Une règle d’affectation cachée peut rompre l’équivalence.",
+      "reading": "La variante préserve la réussite en changeant un exécutant.",
+      "focus": [
+        "release-window",
+        "reserved-slots",
+        "local-stock-and-personnel",
+        "service-positions"
+      ]
+    },
+    "titulaire": {
+      "unit": [
+        5
+      ],
+      "lines": [
+        125,
+        131
+      ],
+      "signal": "La dernière matière est accessible à plusieurs opérateurs.",
+      "model": "Le service peut être défini relativement au site où se trouve le porteur.",
+      "aim": "Activer le poste disponible sans déplacement supplémentaire.",
+      "rival": "Le même clic désigne toujours le même site absolu.",
+      "test": "Comparer les destinations effectives quand les mêmes boutons suivent un échange.",
+      "principle": "Distinguer l’ordre physique de son interprétation contextuelle.",
+      "transfer": "Action locale commandée depuis une interface fixe.",
+      "exception": "Une adresse absolue ne suit pas le porteur.",
+      "reading": "Le service se réalise dans la salle actuelle.",
+      "focus": [
+        "active-fields",
+        "currently-offered",
+        "local-stock-and-personnel"
+      ]
+    }
+  }
+}
