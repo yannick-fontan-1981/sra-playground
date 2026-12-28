@@ -149,6 +149,7 @@ function renderTotals(){
     '<p>Résultats indépendants du générateur de propositions. Les pertes sont mesurées face à la référence historique de l’examinateur.</p>'+
     table(['Vague','Jeux','Niveaux','Gestes','Pertes de niveaux','Admissions'],releases.map(t=>[qr(t.tag),t.finished,t.won,fmt(t.gestures),t.lostLevels,t.new]))+
     '<p class="hint">M0R0 a été étudié ouvertement. Ces vagues ne donnent aucune nouvelle preuve de transfert à un jeu inconnu.</p>';
+  bindMatrix();
   $('exampleSelection').onclick=()=>openSerial(0);
   document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>go({view:'read',a:+btn.dataset.q,i:0}));
 }

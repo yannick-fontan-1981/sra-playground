@@ -45,16 +45,65 @@ function openMatching(){
       notice:'Aucune sélection ne part de '+address()+'. Voici une autre variation de la même situation.'});
   }else go({view:'join'});
 }
+const receivingRule=(to,right)=>{
+  const group=String.fromCharCode(65+right.axis)+(1+Math.floor((Number(right.id.slice(-3))-1)/10));
+  return [to,to.second,...to.extra??[]].find(rule=>rule?.group===group);
+};
+const qLabel=k=>'Q'+String(k+1).padStart(2,'0');
+const orientation=k=>sides[k[0]]+' → '+sides[k[1]].toLowerCase();
+let activeRole='MP',activeCell=null;
+function matrix(){
+  const n=questions.length,{counts}=selected.questions[activeRole],max=Math.max(...counts);
+  const cells=questions.map(([,title],i)=>[qLabel(i)+' · '+title,...questions.map(([,name],j)=>{
+    const k=i*n+j,count=counts[k],label=title+' → '+name+' · '+fmt(count)+' paires';
+    return '<button data-cell="'+k+'" title="'+label+'" aria-label="'+label+'" aria-pressed="false" style="--density:'+Math.round(4+32*count/max)+'%">'+fmt(count)+'</button>';
+  })]);
+  $('crossTable').innerHTML=table(['Départ ↓ · Arrivée →',...questions.map(([,name],i)=>'<span title="'+name+'">'+qLabel(i)+'</span>')],cells,'cross');
+  $('cellDetail').replaceChildren();
+  const pick=(cell,scroll=true)=>{
+    activeCell=cell;
+    const i=Math.floor(cell/n),j=cell%n;
+    const serials=[];
+    for(const block of connections)if(block.role===activeRole){
+      for(let z=0;z<block.codes.length;z++){
+        const code=block.codes[z];
+        if(Math.floor(code/140000)===i&&Math.floor(code%1400/100)===j)serials.push(block.start+z);
+      }
+    }
+    const name=questions[i][1]+' → '+questions[j][1];
+    $('cellDetail').innerHTML='<label for="fromCell"><b>'+name+'</b> · '+fmt(serials.length)+' propositions</label><div class="tools"><select id="fromCell"></select><button id="openCell">Lire cette paire</button></div>';
+    $('fromCell').replaceChildren(...serials.map(serial=>{
+      const block=atSerial(serial),{left,right}=atBlock(block,serial);
+      return option(serial,serialName(serial)+' · '+bindings[block.w].origin+' / '+left.name+' → '+bindings[block.z].origin+' / '+right.name);
+    }));
+    $('openCell').disabled=!serials.length;
+    $('openCell').onclick=()=>openSerial(+$('fromCell').value);
+    $('crossTable').querySelectorAll('button').forEach(el=>marker(el,cell===+el.dataset.cell));
+    if(scroll){$('cellDetail').scrollIntoView({block:'nearest'});$('fromCell').focus({preventScroll:true})}
+  };
+  $('crossTable').querySelectorAll('button').forEach(el=>el.onclick=()=>pick(+el.dataset.cell));
+  if(activeCell!=null)pick(activeCell,false);
+}
+function bindMatrix(){
+  $('crossRole').replaceChildren(...Object.keys(selected.questions).map(role=>option(role,orientation(role))));
+  $('crossRole').value=activeRole;
+  $('crossRole').onchange=()=>{activeRole=$('crossRole').value;matrix()};
+  matrix();
+}
+
 function selectionTotals(){
   const t=selected.stats;
   return '<h2>Compositions de variations · '+fmt(t.retained)+' retenues</h2>'+
-    '<p>'+fmt(t.linkedPairs)+' raccords possibles entre situations pour '+fmt(Object.keys(transmission.types).length)+' types de conséquences. Après vérification du rôle transmis, '+fmt(t.examined)+' paires sont examinées. On exclut '+fmt(t.aliased)+' paires de même famille et on regroupe '+fmt(t.duplicates)+' redondances. Il reste '+fmt(t.distinct)+' propositions avant le plafond de '+fmt(t.requested)+'.</p>'+
+    '<p>'+fmt(t.linkedPairs)+' raccords possibles entre situations pour '+fmt(Object.keys(transmission.types).length)+' types de conséquences. Après vérification du rôle transmis, '+fmt(t.examined)+' paires sont examinées. On exclut '+fmt(t.aliased)+' paires de même famille et on regroupe '+fmt(t.duplicates)+' redondances. Cela donne '+fmt(t.distinct)+' possibilités locales. Le filtre global écarte '+fmt(t.saturated)+' possibilités déjà couvertes. Le plafond est atteint avant d’examiner les '+fmt(t.unvisited)+' suivantes.</p>'+
     '<div class="metric">'+Object.entries(t.directions).map(([k,n])=>'<div><span>'+fmt(n)+'</span>'+sides[k[0]]+' → '+sides[k[1]].toLowerCase()+'</div>').join('')+'</div>'+
     '<p class="hint">'+fmt(t.rolesAsSource)+' fiches en amont et '+fmt(t.rolesAsTarget)+' en aval. '+fmt(t.betweenGames)+' compositions rapprochent deux jeux différents. Le transfert réel reste à tester. Sélection '+qr(selected.selection.slice(0,12))+'.</p>'+
     '<div class="tools"><button id="exampleSelection">Parcourir la sélection →</button></div>'+
+    '<h2>Croisement des 14 questions</h2>'+
+    '<p>Choisis un sens puis une case pour lire les paires correspondantes. Chaque ligne désigne la question de départ. Chaque colonne désigne la question d’arrivée. La couleur indique le nombre de propositions retenues.</p>'+
+    '<div class="tools"><label for="crossRole">Sens du raisonnement</label><select id="crossRole"></select></div><div id="crossTable"></div><div id="cellDetail" aria-live="polite"></div>'+
     box('Comment les paires sont retenues',
       '<p>Le raccord porte une hypothèse de sens. Les deux situations doivent pouvoir partager le même accès, moyen, repère ou autre conséquence. Leurs deux modalités doivent être réalisables et les autres facteurs isolables.</p>'+
-      '<p>Chaque paire de situations, famille de variation en amont et couple de lois binaires fournit un représentant. Les familles alternent et les types rares reçoivent plus de place par raccord. On répartit les représentants entre les quatre sens sans recompter le même couple de variations.</p>'+
+      '<p>Pour chaque raccord, un seul représentant peut occuper la même combinaison de familles et de lois binaires. Une même paire ordonnée d’idées est retenue au plus une fois dans tout le rapport, même en changeant de situation ou de rôle. Les quotas privilégient les questions et les types de conséquence peu représentés.</p>'+
       '<p>Quand la transmission est figée, le contraste attendu disparaît. Quand le contexte B du destinataire est inversé, le contraste disparaît pour '+fmt(t.vanishes)+' propositions et s’inverse pour '+fmt(t.reverses)+'. Ces propriétés sont imposées par la construction des règles. '+fmt(t.proofs)+' démonstrations symboliques distinctes sont partagées entre les propositions retenues.</p>'+
       table(['Question','Départ','Arrivée'],questions.map(([k,name])=>[name,fmt(t.sourceQuestions[k]??0),fmt(t.targetQuestions[k]??0)])));
 }
@@ -81,6 +130,7 @@ function selectedPanel(){
   const serial=state.serial??block.start;
   state.serial=serial;
   const {left,right}=atBlock(block,serial);
+  const receiver=receivingRule(to,right);
   const proof=proofs[[left.bits,right.bits,+from.neg,role].join('/')];
   const c1=bindings[w].c,c2=bindings[z].c,show=(p,id,kind,context)=>{
     const label=bindings[id].id+'.'+kind+'.'+p.id;
@@ -108,12 +158,12 @@ function selectedPanel(){
     '<p class="hint">'+serialName(serial)+' sur '+fmt(selected.stats.retained)+' · Sélection '+qr(selected.selection.slice(0,12))+' · Essais construits</p>'+
     '<p class="hint">Recherche entre éditions · '+qr(pairName(serial))+'</p>'+
     '<div class="block bridge">'+show(left,w,s,c1)+show(right,z,b,c2)+'</div>'+
-    '<div class="callout"><h3>Ce qui passe d’une fiche à l’autre</h3><p class="primary">'+escapeHtml(cap(producer))+'. '+escapeHtml(to.reason)+'</p>'+
+    '<div class="callout"><h3>Ce qui passe d’une fiche à l’autre</h3><p class="primary">'+escapeHtml(cap(producer))+'. '+escapeHtml(receiver.reason)+'</p>'+
     '<p>'+escapeHtml(sourceKind)+' '+escapeHtml(targetKind)+'</p></div>'+
     '<h2>Quel changement attend-on ?</h2>'+
     '<p>Maintenir « '+escapeHtml(left.b[proof.left])+' » au départ et « '+escapeHtml(right.b[proof.right])+' » à l’arrivée. Seule la première intervention change. La lecture transmise en détermine la suite.</p>'+
     table(['Essai de départ',s==='M'?'Prévision':'Lecture à obtenir',b==='M'?'Situation en aval':'Essai à choisir','Prévision à vérifier'],controls,'mediator')+
-    '<div class="card"><h3>Contre-exemple à rechercher</h3><p>'+escapeHtml(to.challenge)+'</p>'+
+    '<div class="card"><h3>Contre-exemple à rechercher</h3><p>'+escapeHtml(receiver.challenge)+'</p>'+
     '<p><b>Transmission figée.</b> Si les deux interventions imposent « '+escapeHtml(right.a[proof.runs[0].condition])+' », le même résultat est attendu dans les deux cas. Un écart résiduel signalerait une autre influence.</p>'+
     '<p><b>Autre contexte.</b> Avec « '+escapeHtml(right.b[1-proof.right])+' », le contraste '+(proof.conditional==='reverses'?'s’inverse':'disparaît')+'.</p></div>'+
     box('Vérifier la portée de cette hypothèse','<p>Les deux situations doivent pouvoir partager la même conséquence et offrir les deux modalités en aval. Sinon on écarte ce rapprochement. Une lecture absente ou contradictoire suspend l’enquête.</p>'+

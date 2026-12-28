@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {transfer,evidence,nextLinkedTest,demonstrate} from '../../src/gsa/factors/variation-links.mjs';
 import {mechanisms} from '../../src/gsa/factors/variation-programs.mjs';
-import {catalogue,shortlist,unpack,roles,proofKey,describePair,apportion,LIMIT,loadTransmission} from '../../scripts/unified/variation-selection.mjs';
+import {catalogue,shortlist,unpack,roles,proofKey,describePair,apportion,LIMIT,loadTransmission,destination} from '../../scripts/unified/variation-selection.mjs';
 
 test('absent, contradictory, unusable or over-budget input cannot produce a decision',()=>{
   const read=[0,1,0,1].map((observed,input)=>({input,observed}));
@@ -68,6 +68,12 @@ test('every retained composition has a matching channel, an independent contrast
   assert.equal(stats.rolesAsSource,catalog.book.length*2);
   assert.equal(stats.rolesAsTarget,catalog.book.length*2);
   assert.equal(stats.coveredLinks,stats.linkedPairs);
+  assert.equal(stats.saturated+stats.unvisited,stats.beyondBudget);
+  assert.equal(stats.uniqueVariants,stats.retained);
+  assert.equal(stats.receivingContracts,3020);
+  assert.equal(stats.targetBindings,stats.candidateTargetBindings);
+  const seenGlobal=new Uint8Array(1400**2);
+  const sets=Object.fromEntries(roles.map(role=>[role,{source:new Set(),target:new Set(),cells:Array(196).fill(0)}]));
   const group=t=>t.key+'-'+t.group;
   let pair='',seen=new Set(),total=0;
   for(const block of blocks){
@@ -83,12 +89,26 @@ test('every retained composition has a matching channel, an independent contrast
       assert(aSet.has(a)&&bSet.has(b));
       assert.notEqual(group(left),group(right));
       assert(!seen.has(key));seen.add(key);
+      assert.equal(seenGlobal[code],0);seenGlobal[code]=1;
+      sets[role].source.add(a);sets[role].target.add(b);
+      const k=left.axis*14+right.axis;
+      if(!sets[role].cells[k])assert.equal(result.summary.questions[role].sample[k],total);
+      sets[role].cells[k]++;
+      const rule=destination(to.p,b);
+      assert.equal(rule.group,String.fromCharCode(65+right.axis)+(Math.floor(b%100/10)+1));
+      assert(rule.allowed.includes(String((b+1)%10)));
       assert(proofs[proofKey(left.bits,right.bits,from.p.neg,role)]);
       total++;
     }
     const sample=describePair(catalog,result,start);
     assert.equal(sample.role,role);
     assert.notEqual(sample.arms[0].prediction,sample.arms[1].prediction);
+  }
+  for(const [role,{source,target,cells}] of Object.entries(sets)){
+    assert.equal(source.size,1400);
+    assert.equal(target.size,1400);
+    assert(cells.every(n=>n>0));
+    assert.deepEqual(cells,result.summary.questions[role].counts);
   }
   assert.equal(total,LIMIT);
   assert.throws(()=>describePair(catalog,result,total),/outside/);

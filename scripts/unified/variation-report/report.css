@@ -53,3 +53,18 @@ select,input{font-size:16px}.trials td:nth-child(2):before{content:"A · "}.tria
 .mediator td:nth-child(3){margin-top:6px}.mediator td:nth-child(3):before{content:"→ "}
 }
 @media print{.bridge{display:block}.bridge .card{margin-block:10px}}
+
+#crossTable .table{max-height:73vh;margin:10px 0 16px}
+.cross{border-collapse:separate;border-spacing:0;white-space:nowrap}
+.cross td,.cross th{font-size:.85rem;text-align:center;padding:2px;border:none}
+.cross th,.cross td:first-child{position:sticky;background:var(--paper);z-index:1}
+.cross th{top:0;padding:6px 0}
+.cross th:first-child{z-index:2}
+.cross td:first-child,.cross th:first-child{left:0;text-align:left;padding-right:12px}
+.cross button{display:block;width:100%;padding:6px 3px;min-width:43px;background:color-mix(in srgb,var(--accent) var(--density),var(--surface));color:var(--text);border-color:transparent;border-radius:5px}
+.cross button:hover,.cross button[aria-pressed=true]{background:var(--nav);color:var(--navtext);border-color:var(--accent)}
+#cellDetail:not(:empty){padding:14px;border-radius:9px;background:var(--tint);margin-block:14px}
+#cellDetail .tools{margin:6px 0 0}
+#cellDetail select{flex:1 1 600px;text-overflow:ellipsis}
+@media(max-width:570px){.cross td:first-child,.cross th:first-child{font-size:.76rem;padding-right:4px}.cross button{min-width:39px}}
+@media print{#crossTable .table{max-height:none}.cross button{min-width:0;font-size:8pt}.cross td:first-child,.cross th:first-child{font-size:7pt}.cross td{padding:1px}}
