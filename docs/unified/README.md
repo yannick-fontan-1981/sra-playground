@@ -2,7 +2,9 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise au lot U220.** Le [contrôle U217f](evidence/U217f-verdict.json) sur le pilote commun `56025939c` conserve 60 jeux sur 138 et 442 niveaux sur 931. Les 15 858 gestes ont été vérifiés. Aucune perte de niveau et aucune inscription supplémentaire sur cette vague. La cohorte de réussites a un [codage spécifique complet](evidence/U215c-lineage.json.gz) pour ses 10 888 décisions et une [traduction commune](evidence/U211-progress.json) pour ses 207 modèles et 207 principes admis. Les 10 journaux guidés et les 50 reconstructions symboliques restent identifiés séparément. Une traduction peut exister avant que sa réutilisation soit observée. [U215c](evidence/U215c-reuse.json.gz) mesure 377 liens sur 414 avec une fonction appelée dans plusieurs jeux, dont 245 avec citation du module des deux côtés. Les 43 inscriptions historiques ne démontrent pas un transfert indépendant. Les séries de classement U216, de disponibilité U218 et d’accès aux clics U220 restent expérimentales. Le contrôle U220d perd un niveau et ne remplace pas la référence. Les mesures U219 qualifient des opérations communes distinctes du simple décompte de citations.
+**Reprise U235.** [Protocole permanent d’élargissement des modèles et des principes](#elargissement) puis résultats et suite des vagues en fin de document.
+
+**Repère antérieur au lot U220.** Le [contrôle U217f](evidence/U217f-verdict.json) sur le pilote commun `56025939c` conserve 60 jeux sur 138 et 442 niveaux sur 931. Les 15 858 gestes ont été vérifiés. Aucune perte de niveau et aucune inscription supplémentaire sur cette vague. La cohorte de réussites a un [codage spécifique complet](evidence/U215c-lineage.json.gz) pour ses 10 888 décisions et une [traduction commune](evidence/U211-progress.json) pour ses 207 modèles et 207 principes admis. Les 10 journaux guidés et les 50 reconstructions symboliques restent identifiés séparément. Une traduction peut exister avant que sa réutilisation soit observée. [U215c](evidence/U215c-reuse.json.gz) mesure 377 liens sur 414 avec une fonction appelée dans plusieurs jeux, dont 245 avec citation du module des deux côtés. Les 43 inscriptions historiques ne démontrent pas un transfert indépendant. Les séries de classement U216, de disponibilité U218 et d’accès aux clics U220 restent expérimentales. Le contrôle U220d perd un niveau et ne remplace pas la référence. Les mesures U219 qualifient des opérations communes distinctes du simple décompte de citations.
 
 **Priorité U211.** Les 60 réussites communes de U209n forment le premier lot, soit 17 professeurs et les 43 réussites enregistrées. Le travail porte sur 400 niveaux et 10 888 décisions. Vérifier chaque proposition, sa révision, sa validation et son implémentation, puis éprouver la factorisation sur des situations contrastées. Les 33 autres professeurs sont différés. Garder les 45 autres jeux hors de la mise au point. Dès la reprise des évaluations externes, seules les victoires nouvelles vérifiées, les nombres agrégés et les régressions peuvent revenir vers le développement.
 
@@ -10132,3 +10134,41 @@ Avant l'évaluation, le lot de réserve est fixé à six autres formes de porté
 [Sans les nouvelles hypothèses](evidence/U233d-pattern.json.gz) puis [avec elles](evidence/U233e-pattern.json.gz) sur 96 situations réservées, 27 → 72 réussites. 45 gains, 0 perte, 24 situations non résolues. 311 → 592 gestes, dont 162 → 156 sur les réussites communes. 249 → 476 prévisions exactes de portée. Contrôle sur un mécanisme isolé, six nouvelles lois de propagation et les mêmes familles de buts. Il ne s'agit pas d'un transfert depuis une mémoire d'un autre jeu.
 
 [Sept jeux admis](evidence/U233b-paired.json) en natif, transposition et transformation combinée. Les 42 parties finissent, 252 niveaux et 2 892 gestes, aucun changement de trajet entre les deux bras. [Panel masqué](evidence/U233f-verdict.json), 60/138, 442/931, 15 852 gestes, 2 268 s cumulées. Aucune admission ni perte de niveau. L'objectif de dix réussites non admises demeure à zéro. Les travaux suivants portent sur les relations entre mobile, destination et effet de l'arrivée.
+
+<a id="elargissement"></a>
+## U235 · Protocole permanent d’élargissement HID × GSA
+
+**Décision de Yannick, 28 décembre 2026.** À appliquer à chaque connaissance déjà factorisée et à chaque nouvelle admission. La première population est figée par [la filiation U215c](evidence/U215c-lineage.json.gz), 207 modèles et 207 principes issus de 60 jeux, 400 niveaux, 10 888 gestes. Les identifiants servent à l’audit hors pilote.
+
+**Règle de travail.** Tant qu’une particularité n’a pas démontré sa nécessité, en faire une variable possible. Tant qu’une incompatibilité n’a pas été établie, examiner la composition des savoirs. Cette présomption ouvre une question. Elle ne vaut jamais autorisation d’agir, fait acquis ou promesse de victoire.
+
+1. **Retrouver la filiation.** Relier chaque élément aux faits, hypothèses rivales, codes et retours HID qui le motivent. Séparer ce que le monde pourrait être ou faire (modèle) de ce que l’agent pourrait en conclure, éprouver ou planifier (principe).
+2. **Remonter à l’invariant.** Rendre explicites les rôles, conditions, effets, coûts, observables et causes de réfutation. Réunir les équivalents. Une signature commune n’établit pas à elle seule une équivalence sémantique.
+3. **Varier les circonstances.** Interroger systématiquement les quatorze dimensions ci-dessous. Pour chaque proposition, préciser ce qui varie, ce qui doit être préservé et l’expérience qui permettrait de trancher. Signaler les incompatibilités, inconnues et cas non pertinents.
+4. **Combiner.** Comparer les effets aux besoins d’autres éléments, y compris hors de leur famille initiale. Respecter types, sens, durée, dépendances, disponibilité et budget. Examiner également ce que le détour détruit, le moyen de reprendre l’objectif et les compositions concurrentes.
+5. **Éprouver.** Avant le retour, énoncer l’attente et l’alternative. Produire témoins positifs et négatifs, cas ambigus, compositions inédites et variantes réservées. Une contradiction révise la condition concernée. Après une sonde utile, permettre undo ou reset si disponibles, en compter le coût et vérifier l’état récupéré. Conserver l’information acquise.
+6. **Réintégrer et recommencer.** Garder une seule implémentation paramétrable par invariant vérifié, avec portée explicite, preuves et retrait possible. Réappliquer la même procédure aux résultats. Couper les cycles sans information nouvelle. Écarter les doublons à identité de conditions, de prédictions et d’effets.
+7. **Qualifier.** Mesurer séparément traduction, essai, résultat sur cas réservés, usage effectif en jeu et nécessité causale par retrait. Une transformation correcte sur des faits symboliques ne vérifie ni leur perception ni la résolution autonome du jeu.
+
+| Dimension | Question que le codage doit poser |
+|---|---|
+| Abstraction | Quelle relation subsiste si on oublie l’apparence et l’identité locales ? |
+| Substitution | Quel autre porteur offre la même fonction, et à quelles conditions ? |
+| Quantification | Que devient la règle avec zéro, une ou plusieurs occurrences ? |
+| Réciprocité | Les rôles peuvent-ils réellement s’échanger ? |
+| Inversion | Peut-on remonter d’un effet à ses causes possibles ou exploiter l’effet opposé ? |
+| Composition | Quels effets peuvent satisfaire ou détruire les conditions d’un autre savoir ? |
+| Décomposition | Quelles opérations ou propriétés séparables explique-t-elle ? |
+| Conditionnalité | Quelle variation minimale change le verdict ? |
+| Temporalité | À quel instant, pour quelle durée et dans quel ordre l’effet vaut-il ? |
+| Variabilité | Quelle constante apparente peut devenir une variable révisable ? |
+| Contrôlabilité | Une intervention modifie-t-elle l’effet par rapport au témoin spontané ? |
+| Échelle | Peut-on passer d’une partie au tout, ou l’inverse, sans perdre le sens ? |
+| Transposition | Une autre représentation conserve-t-elle la structure nécessaire ? |
+| Récursivité | Le résultat validé peut-il devenir une prémisse ou une méthode à réexaminer ? |
+
+**Comptage.** Publier le HID spécifique par geste de chaque niveau, la part transposée dans le code commun et l’élargissement par élément et dimension avec son niveau de preuve. Ne jamais additionner ces indicateurs. Les essais de conception et les tests réservés ont des dénominateurs distincts.
+
+**Évaluation aveugle.** Développer sur les admissions, des situations construites indépendamment et leurs témoins. Geler le SHA, la mémoire, le budget et le protocole avant le panel. Utiliser seulement les entrées publiques. Ne consulter ni les images des échecs, ni leurs noms, ni les erreurs individuelles pour choisir la suite. Seules les victoires complètes nouvelles peuvent franchir la séparation après contrôle du rejeu natif. Les professeurs, les anciennes réussites et les titres déjà examinés, dont M0R0, restent des récupérations à distinguer des découvertes. L’admission pour la distillation suivante se fait après mesure du gain avec et sans le mécanisme, en conservant le témoin antérieur. Tout recul demeure visible dans le bilan.
+
+**Base avant élargissement.** [U233f](evidence/U233f-verdict.json) a conservé 60/138 et 442/931 sur le pilote gelé `cf75df204`. Le comparateur [U209n](evidence/U209n-milestones.json) conserve les niveaux par titre et les antécédents. Dix victoires nouvelles attribuables au transfert restent à établir.
