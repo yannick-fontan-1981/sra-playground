@@ -75,7 +75,8 @@ export const series={
   U217e:['factoredcontingent','replyplans',['MIND','REGN']],
   U218d:['factoredconditionaltests','antecedenttests',['HANO','LP85','MIND','SB26']],
   U220a:['factoredobservedbranches','pointbranches',['AMZE','GLOB','PIPE','REWI']],
-  U220e:['factoredpeereffects','peerlessons',['AMZE','GLOB','PIPE','REWI']]
+  U220e:['factoredpeereffects','peerlessons',['AMZE','GLOB','PIPE','REWI']],
+  U221d:['factoredobjectvotes','orderlessons',['AMZE','GLOB','PIPE','REWI']]
 };
 export function pack(dir,policies,cohort){
   const trials=[];
@@ -114,6 +115,10 @@ export function readings(a){
   const conditions=r.flatMap(t=>t?.accord?.facets?.conditions??[]);
   const views=r.map(t=>t?.inference?.profile).filter(Boolean);
   return {
+    ...p.some(t=>t?.selection)&&{orders:{
+      compared:p.filter(t=>t?.selection).length,revisions:p.filter(t=>t?.selection?.switch).length,
+      observed:r.filter(t=>t?.orderResult).length,changed:r.filter(t=>t?.orderResult?.respond).length,
+      credit:r.filter(t=>t?.orderResult?.credit).length}},
     ...p.some(t=>t?.peerForecast)&&{siblings:{
       forecasts:p.filter(t=>t?.peerForecast).length,revised:p.filter(t=>t?.peerChoice).length,
       checked:r.filter(t=>t?.peerResult).length,active:r.filter(t=>t?.peerResult?.respond).length,

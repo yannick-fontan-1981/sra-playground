@@ -30,7 +30,7 @@ test('each registered ablation reconstructs exactly its reference configuration'
   for(const [tag,[policy,cut]]of Object.entries(series)){
     const at=checkpointNames.indexOf(policy);
     assert(at>0,tag);
-    const parents={U211e:'factoredexclusions',U216f:'factoredresidualtests',U217e:'factoredresidualtests',U220a:'factoredcontingent',U220e:'factoredcontingent'};
+    const parents={U211e:'factoredexclusions',U216f:'factoredresidualtests',U217e:'factoredresidualtests',U220a:'factoredcontingent',U220e:'factoredcontingent',U221d:'factoredcontingent'};
     const before=parents[tag]??checkpointNames[at-1];
     assert.deepEqual(configuration(policy+'without'+cut),configuration(before),tag);
     assert.notDeepEqual(configuration(policy),configuration(before),tag);

@@ -17,7 +17,8 @@ const alternatives={
   U216f:{baseline:['U216f','targetclasses','classlessons'],combined:['U216f','targetclasses','']},
   U218d:{baseline:['U218d','conditionaltests','antecedenttests'],conditioned:['U218d','conditionaltests','']},
   U220a:{baseline:['U220a','observedbranches','pointbranches'],extended:['U220a','observedbranches','']},
-  U220e:{baseline:['U220e','peereffects','peerlessons'],peers:['U220e','peereffects','']}
+  U220e:{baseline:['U220e','peereffects','peerlessons'],peers:['U220e','peereffects','']},
+  U221d:{baseline:['U221d','objectvotes','orderlessons'],local:['U221d','objectvotes','localorders'],priority:['U221d','objectvotes','']}
 };
 const group=['AMZE','COMB','GLOB','LOGI','MEMO','PIPE','REWI','THER','ZIPP'];
 function pack(folder,arm,files){
@@ -60,16 +61,17 @@ export function stress(block,tag='U216c'){
       const conditional=tag==='U218d';
       const visits=tag==='U220a'&&decisions.flatMap(t=>t.modeling?.question?.access??(t.restoration?.question?.relation==='access'?t.restoration.question:[]));
       const predictions=decisions.map(t=>t.modeling?.question);
-      const peers=tag==='U220e';
-      const changes=predictions.filter(t=>peers?t?.peerChoice:conditional?t?.sequence?.condition?.reopen:
+      const peers=tag==='U220e',orders=tag==='U221d';
+      const changes=predictions.filter(t=>orders?t?.selection?.switch:peers?t?.peerChoice:conditional?t?.sequence?.condition?.reopen:
         t?.responseLesson?.changed||t?.classLesson);
-      const observed=decisions.flatMap(({modelReceipt:q})=>peers?q?.peerResult??[]:
+      const observed=decisions.flatMap(({modelReceipt:q})=>orders?q?.orderResult??[]:peers?q?.peerResult??[]:
         conditional?q?.sequence?.condition??[]:q?.inputChanged??q?.classResult??[]);
       if(tag!=='U216c')assert.equal(r.source,control.row.source);
       return {arm,levels:r.won,steps:proof.count,cpuUs:r.cpuUs,
         ...visits&&{access:visits.length,routes:visits.filter(t=>t.cost>1).length},
+        ...orders&&{reacted:observed.filter(t=>t.respond).length,credit:observed.filter(t=>t.credit).length},
         ...peers&&{reacted:observed.filter(t=>t.respond).length,fresh:observed.filter(t=>t.distinct).length},
-        compared:predictions.filter(t=>peers?t?.peerForecast:conditional?t?.sequence?.condition:
+        compared:predictions.filter(t=>orders?t?.selection:peers?t?.peerForecast:conditional?t?.sequence?.condition:
           t?.responseLesson||t?.classLesson).length,changes:changes.length,observed:observed.length,
         supported:observed.filter(t=>t.matched).length,identical:r.hash===control.row.hash};
     });
