@@ -11195,3 +11195,9 @@ Dernier [panel U276z](evidence/U276z-verdict.json) engagé avant la priorité au
 Les essais remplacent successivement un acteur, un support, une ressource, une commande, un signal, un itinéraire, une preuve, une méthode, un destinataire et une réalisation. Une commande de glissement et un choix d’extrémités rejoignent la même destination, mais le contact intermédiaire peut les départager. L’identité d’une preuve est contrôlée par sa provenance.
 
 [Procédures](../../src/gsa/factors/variations/substitution.mjs) et [mesures séparées](evidence/U279a-coding.json.gz). 100 variations sur 100 exécutées, 97 en accord avec la prévision initiale sur tous les réglages et 3 avec au moins un écart. Cumul de 204 sur 1 400. Ces mesures portent sur des expériences construites.
+
+### U280a · Quantification
+
+Pour raisonner sur un seuil, les contrôles distinguent les quantités brutes, les dettes, le dénominateur, les droits individuels et la date de clôture. Les liaisons réciproques et la tarification à saturation montrent deux cas où le nombre d’obligations ou la réserve initiale doivent être précisés. Les lectures sont conservées avec leurs unités.
+
+[Procédures](../../src/gsa/factors/variations/quantification.mjs) et [mesures séparées](evidence/U280a-coding.json.gz). 100 variations sur 100 exécutées, 98 en accord avec la prévision initiale sur tous les réglages et 2 avec au moins un écart. Cumul de 304 sur 1 400. Ces mesures portent sur des expériences construites.

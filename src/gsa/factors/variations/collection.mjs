@@ -1,11 +1,13 @@
 import {register} from './index.mjs';
 import {abstraction} from './abstraction.mjs';
 import {substitution} from './substitution.mjs';
+import {quantification} from './quantification.mjs';
 import {inversion} from './inversion.mjs';
 import {conditionality} from './conditionality.mjs';
 import {temporality} from './temporality.mjs';
 register('abstraction',abstraction);
 register('substitution',substitution);
+register('quantification',quantification);
 register('inversion',inversion);
 register('conditionality',conditionality);
 register('temporality',temporality);
