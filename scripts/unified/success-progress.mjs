@@ -34,6 +34,10 @@ import {routeEvidence,channelEvidence} from './success-designations.mjs';
 import {auditModes} from './transfer-designations.mjs';
 import {configurationEvidence} from './success-configurations.mjs';
 import {auditConfigurations} from './transfer-configurations.mjs';
+import {detourEvidence} from './success-detours.mjs';
+import {auditDetours} from './transfer-detours.mjs';
+import {reentryEvidence} from './success-reentries.mjs';
+import {auditReentries} from './transfer-reentries.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -412,6 +416,20 @@ export function revisions(){
     assert(a.refutations&&a.ambiguities&&a.consensus);
     record('PORT',3,'principle',['versions','pair-history','spatial'],
       'Les configurations complètes restent réactivables après une autre association. Les transitions dépendent des indices visibles et de l’intervention. Une vue partielle autorise seulement une conséquence commune aux versions compatibles, avec précédent indépendant.',{...p,transfer:a});
+  }
+  {
+  const [v,w]=detourEvidence(),trials=auditDetours(),r=reentryEvidence(),a=auditReentries();
+    assert.equal(v.code,'LS19');
+    assert(v.controls.confirmation===v.controls.tests&&v.controls.extended>0);
+    assert(v.counts.filter(t=>t.n>0).every(t=>t.complete&&t.n===t.sources&&t.influenced));
+    assert(w.controls.confirmation<w.controls.tests);
+    assert(trials.lostAfterService>0&&trials.neededSupply>0);
+    record('LS19',6,'principle',['accord','references-history','visible-windows'],
+      'Les hypothèses partagent une seule projection du retour après intervention. Le coût supplémentaire influence leur arbitrage avant sélection. Le support et la propriété redeviennent lisibles au point prévu sur toutes les dérivations natives de cette série.',{...v,trials});
+    assert.equal(r.directions,4);assert.equal(r.tests,8);assert.equal(r.confirmed,r.tests);
+    assert(r.uses.filter(t=>t.initial).length===3&&a.ambiguous>0&&a.identified>0);
+    record('LS19',4,'principle',['contact-phases','references-history','accord','opportunity'],
+      'Le moteur teste sortie, rentrée, sortie et réapparition de la même marque. Un changement sur la rentrée seul laisse en concurrence les causes qu’il faudrait maintenir ou traverser pour les départager. L’état initial ne certifie aucun geste antérieur.',{...r,transfer:a});
   }
   return updates;
 }

@@ -32,7 +32,7 @@ function recognize(m,start,end){
     return {paint:'paint',turn:'orient',shape:'rewrite'}[axesOfChange(a,b)]??'joint';
   }
 }
-async function verify(test){
+export async function verify(test,{detour=false}={}){
   const {row,decisions}=test;
   check(row);
   assert(cohort.includes(row.code));
@@ -54,14 +54,23 @@ async function verify(test){
       }
       const r=d.modeling?.question?.calculation,q=r?.facets?.requirement;
       const at=pose(m,current);
-      visible.set(d.source,{i,at});
+      visible.set(d.source,{i,at,...detour&&{frame:current.frame}});
       if(q&&!q.visible){
-        const variant=q.returnToView??q.revisit;
-        const mode=q.returnToView?'observed':'simulated';
+        const proposal=detour&&r.detour;
+        const variant=detour?proposal?.witness:q.returnToView??q.revisit;
+        const mode=detour?'detour':q.returnToView?'observed':'simulated';
         const route=variant?.commands?.map(t=>t.d??t);
         const budget=game.get(row.code).budgets[s.level-1]-(i-first);
         const check={i,mode,budget,target:r.target,want:r.want,at,from:d.source,
           projection:variant?.at,route,prior:q.evidence?.last};
+        if(detour){
+          assert(proposal);
+          check.prefix=proposal.through;
+          check.priorSeen=!!(check.prior&&visible.has(check.prior)&&
+            observation(visible.get(check.prior),r).includes(r.want));
+          if(variant?.proof)check.basisSeen=observation(visible.get(variant.proof),r).includes(r.want);
+          if(route)assert.deepEqual(route.slice(0,check.prefix.length),check.prefix);
+        }
         if(!route)trials.push({...check,missing:true});
         else{
         assert(route.length&&route.length<=budget);
@@ -88,13 +97,25 @@ async function verify(test){
         const found=credit?[]:observation(tmp,r);
         const restoredBy=credit?'rebuild':'undo';
         let restoration=restoredBy;
-        if(!credit){
+        if(!credit&&detour&&count>3){
+          // On some hosts each undo replays the history. A level reset
+          // plus the local prefix is independently checkable step by step.
+          b.costs.attempted++;
+          tmp=await b.call({action:'reset'});
+          if(signature(tmp)===b.expected(first)){
+            restoration='reset';
+            b.costs.reset++;
+            for(let j=first;j<i;j++){tmp=await b.advance(j);b.costs.repeated++}
+          }
+        }else if(!credit){
           for(let j=0;j<count;j++){
             if(!tmp.canUndo)break;
             tmp=await b.call({action:'undo'});
+            if(detour)b.costs.undo++;
           }
         }
         if(signature(tmp)!==b.expected(i)){
+          if(detour)b.costs.rebuild++;
           tmp=await b.prefix(i);restoration='rebuild';
         }
         assert.equal(signature(tmp),signature(current));
