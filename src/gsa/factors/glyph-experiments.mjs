@@ -3,7 +3,7 @@
 // sample of competing meanings. The sample is not a probability model.
 import {sameSequence as equal} from './collections.mjs';
 import {roleStock as stock} from './glyph-keys.mjs';
-import {partitionBy} from './opportunity.mjs';
+import {partitionBy,contingentPlan} from './opportunity.mjs';
 import {expression,glyph} from './glyph-effects.mjs';
 import {advance,horizon} from './horizon.mjs';
 import {admissible} from './tides.mjs';
@@ -108,16 +108,38 @@ function simulate(g,i,model,resolve,id,left){
   return {id,values:next.values,rate:next.rate,safe,observation,
     plan:path?.choice.map(t=>t.i),cut:path?.cut};
 }
+// Only the amounts that can be read at the next decision may
+// disambiguate two rates. Neither the rate nor the identity of a
+// sampled explanation is observable. A final success is public.
+export function viableBranches(models,order,sizes,left,{limit=8192}={}){
+  if(!models.length||!sizes.length||sizes.length>16)return;
+  const initial=models.map(({state,sequence})=>({state,sequence,turn:0}));
+  const options=states=>{
+    const t=states[0].turn;
+    return t?Array.from({length:sizes[t]},(_,i)=>i):order;
+  };
+  const predict=({state,sequence,turn},i)=>{
+    const action=sequence[turn]?.find(t=>t.i===i);
+    if(!action)return;
+    const {values,rate}=advance(state,action);
+    if(!admissible(values,state.limits))return null;
+    const credit=turn+1===sizes.length;
+    return {credit,reading:credit?null:values,next:{
+      state:{values,rate,limits:state.limits},sequence,turn:turn+1}};
+  };
+  return contingentPlan(initial,options,predict,{remaining:Math.min(sizes.length,left),limit});
+}
 export function investigate(book,g,ideas,left,compose,options={}){
   if(!ideas.length)return;
   const domain=meanings(book,g,options);
   if(!domain)return;
-  const trials=ideas.map(t=>({i:t.i,outcomes:[]}));
+  const trials=ideas.map(t=>({i:t.i,outcomes:[]})),models=[];
   for(const [id,effects]of domain.alternatives.entries()){
     const assumed=new Map(effects.map(t=>[t.form,t]));
     const resolve=t=>assumed.get(glyph(t).shape)??book.law(t);
     const model=compose(resolve);
     if(!model)return;
+    if(options.contingent)models.push(model);
     for(const t of trials){
       const outcome=simulate(g,t.i,model,resolve,id,left);
       if(!outcome)return;
@@ -127,6 +149,20 @@ export function investigate(book,g,ideas,left,compose,options={}){
   const choices=trials.map(t=>({...t,...partition(t.outcomes),
     safe:t.outcomes.filter(x=>x.safe).length,possible:t.outcomes.filter(x=>x.plan).length}));
   choices.sort((a,b)=>b.safe-a.safe||a.worst-b.worst||b.separated-a.separated||b.possible-a.possible);
+  if(models.length){
+    const order=choices.map(t=>t.i),sizes=g.choices.map(row=>row.length);
+    const all=viableBranches(models,order,sizes,left);
+    if(all){
+      // A restriction to individually viable explanations is a
+      // diagnostic only. It cannot override the original proposal.
+      const solvable=new Set(choices.flatMap(t=>t.outcomes.filter(r=>r.plan).map(r=>r.id)));
+      const subset=!all.plan&&solvable.size&&solvable.size<models.length?
+        viableBranches(models.filter((_,i)=>solvable.has(i)),order,sizes,left):undefined;
+      const contingent={sample:models.length,prior:order[0],all,
+        ...subset&&{solvable:solvable.size,subset}};
+      return {...domain,choices,preferred:all.plan?.action??order[0],contingent};
+    }
+  }
   return {...domain,choices,preferred:choices[0].i};
 }
 

@@ -71,7 +71,8 @@ export const series={
   U215a:['factoredresidualtests','additionalinputs',['RSWP','DNOI','FT09']],
   U216b:['factoredactionlessons','learnedinputs',['HANO','LP85','MIND','SB26']],
   U216c:['factoredtestedlessons','testedinputs',['HANO','LP85','MIND','SB26']],
-  U216f:['factoredtargetclasses','classlessons',['HANO','LP85','MIND','SB26']]
+  U216f:['factoredtargetclasses','classlessons',['HANO','LP85','MIND','SB26']],
+  U217e:['factoredcontingent','replyplans',['MIND','REGN']]
 };
 export function pack(dir,policies,cohort){
   const trials=[];
@@ -110,6 +111,15 @@ export function readings(a){
   const conditions=r.flatMap(t=>t?.accord?.facets?.conditions??[]);
   const views=r.map(t=>t?.inference?.profile).filter(Boolean);
   return {
+    ...p.some(t=>t?.inference?.contingent||t?.inference?.experiment?.contingent)&&{
+      contingent:p.flatMap(t=>{
+        const q=t?.inference;
+        const c=q?.contingent,g=q?.experiment?.contingent;
+        if(c)return [{law:q.law,alternatives:q.possible,status:c.status,price:c.plan?.worst??null,change:c.changed}];
+        if(g)return [{law:q.law,alternatives:g.sample,status:g.all.status,price:g.all.plan?.worst??null,
+          subset:g.subset?.plan?.support??0,change:q.experiment.preferred!==g.prior}];
+        return [];
+      }),replies:r.flatMap(t=>t?.inference?.branch?.supported??[])},
     ...p.some(t=>t?.classForecast)&&{classForecasts:p.filter(t=>t?.classForecast).length,
       classRevisions:p.filter(t=>t?.classLesson).length,
       classTested:r.filter(t=>t?.classResult).length,classSupported:r.filter(t=>t?.classResult?.matched).length},

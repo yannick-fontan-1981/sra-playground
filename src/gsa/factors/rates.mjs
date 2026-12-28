@@ -20,7 +20,7 @@ export class Rates{
    if(options.enabled)this.study=new GlyphDynamics(options);
    this.stableOnly=options.stableOnly;
    this.discrimination=options.discrimination&&options.unitCue&&this.study?.factor;
-   if(options.experiments)this.experiments={separate:options.separate,noEquations:options.noEquations,observeOnly:options.observeOnly};
+   if(options.experiments)this.experiments={contingent:options.contingent,separate:options.separate,noEquations:options.noEquations,observeOnly:options.observeOnly};
  }
  law(t){
    if(this.study)return this.study.forecast(t)??this.study.hypothesize(t);

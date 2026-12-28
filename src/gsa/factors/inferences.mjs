@@ -55,7 +55,7 @@ export class Inferences{
     this.options=options;
     this.attendance=new Attendance();
     this.occupation=new Occupation({handoverTests:options.handoverTests});
-    if(options.syntax)this.sequences=new Sequences(this.lessons);
+    if(options.syntax)this.sequences=new Sequences(this.lessons,options);
     this.probes=[];
     if(options.lattice)this.probes.push(new LatticeStudy({...options.latticeStudy,faceTests:options.faceTests,scaffolds:options.scaffolds}));
     if(options.crossing)this.probes.push(new ContactStudy({...options.crossingStudy,focusTests:options.focusTests,
@@ -78,7 +78,7 @@ export class Inferences{
     if(options.relative){
       const Reader=options.lexicon&&options.glyphStudy?.links?LinkedReserves:Reserves;
       this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons,options),
-        new Formation(this.lessons),new Reader({...options.glyphStudy,enabled:options.lexicon,checkpointTests:options.checkpointTests}),new Survival({intervalTests:options.intervalTests}));
+        new Formation(this.lessons),new Reader({...options.glyphStudy,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests}));
     }
     this.boundary();
   }
@@ -170,7 +170,7 @@ export class Inferences{
         'the number of concurrent replies differs',n=>this.occupation.effect(trial,n)?.others);
     }
   }
-  observe(p,n,credit,film){
+  observe(p,n,credit,film,left){
     // Use the same inducer locally, including in an empty-bank trial.
     this.attendance.see(p.s,p.c.p,n,credit,p.ref);
     if(credit)this.local=arrangements(this.attendance.samples);
@@ -178,7 +178,7 @@ export class Inferences{
     if(p.c.d===6)this.reference?.see(p.s.raw??p.s,p.c,
       credit||n&&p.s.rows.some((row,y)=>row.some((v,x)=>v!==n.rows[y]?.[x])));
     const binding=trial?.proof.law==='binding';
-    const edited=this.sequences?.observe(p.s,n,p.c,credit,binding,p.ref);
+    const edited=this.sequences?.observe(p.s,n,p.c,credit,binding,p.ref,left);
     let result;
     this.verified=undefined;this.progress=undefined;
     for(const study of this.probes){

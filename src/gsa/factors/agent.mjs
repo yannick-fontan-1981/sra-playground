@@ -255,6 +255,7 @@ export function configuration(policy){
     actionLessons:checkpoint.actionLessons&&!cut.includes('learnedinputs'),
     responseTests:checkpoint.responseTests&&!cut.includes('testedinputs'),
     targetClasses:checkpoint.targetClasses&&!cut.includes('classlessons'),
+    contingent:checkpoint.contingent&&!cut.includes('replyplans'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
@@ -747,7 +748,7 @@ export class Reasoner{
     const accord=this.accord?.observe(e,p,n,event,credit,ref);
     const surface=n&&e.surface?.revise(n,ref,p.s,e.surface.groups,event);
     const interpretation=reflect(e,p,n,credit,ref);
-    const inference=this.inferences?.observe(p,n,credit,this.options.noFilmEvidence?undefined:next.film);
+    const inference=this.inferences?.observe(p,n,credit,this.options.noFilmEvidence?undefined:next.film,next.left);
     const itinerary=this.courses?.observe(p.s,n,p.c,credit,ref,p.plan,next.film);
     const inventory=reviseInventory(p,n,credit,ref,o.state==='GAME_OVER');
     if(inventory&&!this.options.noInventoryReturn){

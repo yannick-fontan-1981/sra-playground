@@ -1,7 +1,7 @@
 // A query is a binding of observed labels to a finite list of places.
 // A label may persist, disappear, or be present with multiplicity. Do
 // not infer consumption solely from the first palette.
-import {partitionBy} from './opportunity.mjs';
+import {partitionBy,contingentPlan} from './opportunity.mjs';
 import {allocations} from './material-flow.mjs';
 export function assignments(stock,n,reusable,limit=15000){
   const supply=new Set(stock);
@@ -65,4 +65,56 @@ export function separate(domain,history=[]){
       best={query,largest,sum,novelty,groups};
   }
   return {...best,tried};
+}
+
+// Distinct marks can be told apart even before their names have a
+// meaning. Only a known empty mark is distinguished in advance.
+// A partially legible channel never acquires additional positions
+// solely because they exist in the hypothesized response.
+export function publicPattern(marks,absent,mask){
+  const ids=new Map();
+  return marks.map((v,i)=>{
+    if(v==null||mask&&!mask[i])return null;
+    if(absent!=null&&v===absent)return 0;
+    if(!ids.has(v))ids.set(v,ids.size+1);
+    return ids.get(v);
+  });
+}
+const sameQuery=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+export function bindingPlan(domain,preferred,feedback,left,{limit=8192,rounds=4}={}){
+  if(domain.length<2||domain.length>32||!Number.isSafeInteger(left)||left<=0)return;
+  const mask=feedback.evidence.map(t=>t!=null);
+  const empty=feedback.absent==null?undefined:0;
+  const price=preferred.length+1;
+  const horizon=Math.min(rounds,Math.floor(left/price));
+  if(horizon<1)return;
+  let tested=0,expanded=0,found;
+  const order=states=>{
+    // Testing a surviving binding is itself a possible termination.
+    // Keep the old minimax choice first when both policies succeed.
+    const best=states===domain?preferred:separate(states).query;
+    return [best,...states.filter(t=>!sameQuery(t,best))];
+  };
+  function predict(target,guess){
+    const credit=sameQuery(target,guess);
+    const reading=credit?null:publicPattern(match(target,guess),empty,mask);
+    return {reading,credit,next:target};
+  }
+  for(let n=1;n<=horizon;n++){
+    const remaining=n*price;
+    found=contingentPlan(domain,order,predict,{remaining,cost:()=>price,
+      limit:Math.max(0,limit-Math.max(tested,expanded)),exhaustive:false});
+    tested+=found.tested;expanded+=found.expanded;
+    if(found.plan||found.status==='limit')break;
+  }
+  return {status:found.status,tested,expanded,horizon,price,mask,prior:preferred,
+    distinguishEmpty:empty!=null,changed:!!found.plan&&!sameQuery(found.plan.action,preferred),plan:found.plan};
+}
+// Check even a losing branch. Incomplete feedback or an unexpected
+// pattern voids the certificate. The inference itself remains revisable.
+export function checkBinding(proof,feedback){
+  if(!proof?.plan)return;
+  const reading=publicPattern(feedback.evidence,proof.distinguishEmpty?feedback.absent:undefined,proof.mask);
+  const branch=proof.plan.branches.find(b=>!b.credit&&sameQuery(b.reading,reading));
+  return {reading,supported:!!branch,remaining:branch?.support,continuation:branch?.next?.action};
 }
