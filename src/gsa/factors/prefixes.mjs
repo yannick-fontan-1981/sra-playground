@@ -4,7 +4,7 @@
 import {framed} from './ribbons.mjs';
 import {inside,taxicab} from './scene.mjs';
 import {componentWords} from './glyphs.mjs';
-import {solve} from './balance.mjs';
+import {injections} from './permutation.mjs';
 
 export function phrases(s){
   const out=[];
@@ -77,9 +77,8 @@ export function assignments(alphabet,moves,required,bindings,failed){
   if(alphabet.length>moves.length)return [];
   const candidates=alphabet.map(sym=>moves.filter(d=>
     (!bindings.has(sym)||bindings.get(sym).d===d)&&!failed.get(sym)?.has(d)));
-  const domains=candidates.map(a=>a.map(d=>({d,terms:[[moves.indexOf(d),1]]})));
   const i=alphabet.indexOf(required);
-  if(i<0)return [];
-  return candidates[i].filter(d=>solve(domains.map((a,j)=>j===i?a.filter(t=>t.d===d):a),
-    moves.map(()=>[0,1])));
+  if(i<0||new Set(moves).size!==moves.length)return [];
+  const fit=injections(candidates.map(row=>moves.map(d=>row.includes(d)?0:Infinity)));
+  return fit?moves.filter((_,j)=>Number.isFinite(fit.extra[i][j])):[];
 }

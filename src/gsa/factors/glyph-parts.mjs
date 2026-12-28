@@ -1,6 +1,7 @@
 // A glyph is an observed relation between strokes and variable pigments.
 // Keep orientation, layout and the local bindings separate. Even two slots
 // with equal areas can be told apart by their positions in this frame.
+import {intern} from './collections.mjs';
 import {by,period,unit,key as xy} from './scene.mjs';
 import {form,orient} from './orbits.mjs';
 
@@ -48,8 +49,7 @@ function bind(patch){
   const slots=new Map();
   const tokens=patch.tokens.map(c=>{
     if(c==null)return -1;
-    if(!slots.has(c))slots.set(c,slots.size);
-    return slots.get(c);
+    return intern(slots,c);
   });
   return {addresses:[...slots.keys()],shape:form({...patch,tokens})};
 }
