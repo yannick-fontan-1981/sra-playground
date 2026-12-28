@@ -14,7 +14,8 @@ const files={
 };
 const alternatives={
   U216c:files,
-  U216f:{baseline:['U216f','targetclasses','classlessons'],combined:['U216f','targetclasses','']}
+  U216f:{baseline:['U216f','targetclasses','classlessons'],combined:['U216f','targetclasses','']},
+  U218d:{baseline:['U218d','conditionaltests','antecedenttests'],conditioned:['U218d','conditionaltests','']}
 };
 const group=['AMZE','COMB','GLOB','LOGI','MEMO','PIPE','REWI','THER','ZIPP'];
 function pack(folder,arm,files){
@@ -52,10 +53,15 @@ export function stress(block,tag='U216c'){
       assert.equal(r.hash,proof.hash);assert.equal(r.won,proof.won);
       assert.equal(proof.count,r.steps.length);
       assert.equal(proof.view,'native');
-      const changes=decisions.filter(t=>t.modeling?.question?.responseLesson?.changed||t.modeling?.question?.classLesson);
-      const observed=decisions.flatMap(t=>t.modelReceipt?.inputChanged??t.modelReceipt?.classResult??[]);
+      // For U218d this counts proposals reopened for consideration, even
+      // when the selected action would have been the same without a bonus.
+      const conditional=tag==='U218d';
+      const changes=decisions.filter(t=>conditional?t.modeling?.question?.sequence?.condition?.reopen:
+        t.modeling?.question?.responseLesson?.changed||t.modeling?.question?.classLesson);
+      const observed=decisions.flatMap(t=>conditional?t.modelReceipt?.sequence?.condition??[]:
+        t.modelReceipt?.inputChanged??t.modelReceipt?.classResult??[]);
       if(tag!=='U216c')assert.equal(r.source,control.row.source);
-      return {arm,levels:r.won,steps:proof.count,cpuUs:r.cpuUs,compared:decisions.filter(t=>
+      return {arm,levels:r.won,steps:proof.count,cpuUs:r.cpuUs,compared:decisions.filter(t=>conditional?t.modeling?.question?.sequence?.condition:
         t.modeling?.question?.responseLesson||t.modeling?.question?.classLesson).length,changes:changes.length,observed:observed.length,
         supported:observed.filter(t=>t.matched).length,identical:r.hash===control.row.hash};
     });

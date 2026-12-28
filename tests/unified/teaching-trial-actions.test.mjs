@@ -61,3 +61,18 @@ test('new interventions agree on every action they share with the original measu
   }
   assert.deepEqual([common,probes,tested],[1845,4768,4129]);
 });
+
+test('a new eligibility bonus changes two trajectories without buying any credit',()=>{
+  const {rows,scores}=stress(undefined,'U218d');
+  assert.equal(scores[0].source,scores[1].source);
+  assert.deepEqual(scores.map(t=>[t.finished,t.levels,t.steps]),[[1,12,1012],[1,12,1034]]);
+  assert.deepEqual(rows.filter(t=>!t.tests[1].identical).map(t=>t.code),['GLOB','REWI']);
+  assert.deepEqual(['compared','changes','observed','supported'].map(k=>
+    rows.reduce((n,t)=>n+t.tests[1][k],0)),[331,39,331,298]);
+  const result=read(evidence+'U218d-paired.json');
+  assert.deepEqual(evaluate(read(evidence+'U218d-paired.json.gz'),result.policies,series.U218d[2]),result);
+  assert.equal(result.source,scores[0].source);
+  assert.equal(result.finishes,24);assert.equal(result.different,0);
+  assert.deepEqual(['observed','confirmed','tested','reopened','dependent'].map(k=>
+    result.results.reduce((n,r)=>n+(r.active.availability?.[k]??0),0)),[420,414,148,0,0]);
+});
