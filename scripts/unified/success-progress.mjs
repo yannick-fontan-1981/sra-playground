@@ -64,6 +64,8 @@ import {supportEvidence} from './success-supports.mjs';
 import {supportTrials} from './transfer-supports.mjs';
 import {optionEvidence} from './success-series.mjs';
 import {siteSeries,equivalentRules} from './transfer-series.mjs';
+import {trendsEvidence} from './success-trends.mjs';
+import {holdingTrials,flowTrials} from './transfer-trends.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -567,6 +569,20 @@ export function revisions(){
       'Prédire le lieu du prochain ajout à partir de la persistance et du changement de rangée. Essayer des variations de même quantité. Une phase de changement vue une seule fois sans reprise ne suffit pas.',{...p,transfer:a});
     record('SERI',8,'principle',['field-tests','opportunity','phrases'],
       'Isoler une entrée qui sépare une combinaison de deux motifs et une réponse périodique. Le choix du jeu valide leur sortie commune. La loi reste ouverte quand les entrées ne sont pas modifiables.',{...p,transfer:b});
+  }
+  {
+    const p=trendsEvidence(),a=holdingTrials(),b=flowTrials();
+    assert(p.views.every(t=>t.finished&&t.active===!!t.tests));
+    assert(p.views.filter(t=>t.active).every(t=>t.conflict&&t.duplicates&&t.duration&&t.rate&&t.open));
+    assert(p.rivals.length&&p.conflict.length&&a.runs===a.checked&&b.flows===b.constantSum&&b.isolated);
+    record('SERI',9,'model',['trends','laws','phrases'],
+      'Conserver des horloges distinctes pour les propriétés, avec une durée de maintien, une phase et une évolution entre groupes. Ne pas imposer le même rythme à la palette et à la forme.',{...p,transfer:a});
+    record('SERI',9,'principle',['trends','missing','phrases'],
+      'Évaluer les groupes observés, les phases incomplètes et les prévisions au changement de groupe. Regrouper les indices redondants, puis confronter leur réponse au crédit final. Une hypothèse locale est contredite.',{...p,transfer:a});
+    record('SERI',10,'model',['trends','material-flow'],
+      'Relier deux stocks par le total, le sens du flux, sa vitesse et la disponibilité de la source. Une production indépendante synchronisée reste compatible tant que la source ne peut pas être perturbée.',{...p,transfer:b});
+    record('SERI',10,'principle',['trends','material-flow','phrases'],
+      'Comparer à somme égale des débits ou distributions différents, puis isoler un stock dans une situation où le transfert serait impossible. Les cinq concurrents natifs échouent, la causalité est éprouvée séparément.',{...p,transfer:b});
   }
   return updates;
 }
