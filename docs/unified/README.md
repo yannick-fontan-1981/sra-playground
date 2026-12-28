@@ -9954,3 +9954,9 @@ Même pondération entre jeux et mêmes exclusions U28. Proportion de premiers r
 | Poursuite démontrée | 2 156 | 34,7 % | 100 % | 85,3 % | 83,8 % | 90,3 % |
 
 Sur l'ensemble des menus, y compris les prévisions manquantes, la combinaison obtient 47,9 % et la poursuite 47,8 %. Sur les 957 départs ou reprises, amélioration face à l'uniforme dans 25 jeux, recul dans 3. Le gain de 0,7 point sur U223f est faible. Les exceptions à la poursuite se dégradent. Tester uniquement l'exploration sans poursuite prévue, avec un témoin local. Cette sélection ne peut pas dépendre de la présence future du geste démontré. Vérification par `node scripts/unified/forecast-branches.mjs --check` et `node scripts/unified/teach-branches.mjs --check`. Pour reconstruire la première archive, mêmes arguments que U223e.
+
+### U224c · Arbitrage commun lors d'une exploration
+
+Le choix d'un objet et celui d'une direction passent par le même [calcul de bénéfice net](../../src/gsa/factors/comparisons.mjs) avec retour à la proposition initiale en cas d'incertitude. Les hypothèses directionnelles ne remplacent pas les plans établis, les tests expérimentaux ou une poursuite simulable. Prédiction sur les supports et contrôle de la présence du mobile à l'arrivée.
+
+[Comparaison](evidence/U224c-paired.json) de cinq réussites avec et sans recours à ces directions sur `a57e610a2`. 30 exécutions terminées, 210 niveaux et 8 270 gestes contrôlés. Les 15 paires suivent la même trajectoire. Une seule occasion par vue sur LS19, déplacement correctement prévu et aucun arbitrage renversé. Le résultat en imitation sur une partie des démonstrations se traduit donc par très peu de décisions réelles. Conserver l'expérience comme témoin.
