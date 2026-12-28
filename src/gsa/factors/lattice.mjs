@@ -1,6 +1,7 @@
 // A frame can offer several coordinate systems. Recover translations by
 // repeated neighbour gaps in each direction, retaining incomplete supports.
 // Every member must be observed. Holes are not automatically empty places.
+import {intern} from './collections.mjs';
 import {bounds,determinant as det} from './geometry.mjs';
 import {by,key,contains,positionLookup} from './scene.mjs';
 
@@ -113,8 +114,7 @@ function figure(scene,t){
     const k=key([x-t.x,y-t.y]);
     if(!shapes.has(u.color))shapes.set(u.color,[]);
     shapes.get(u.color).push(k);
-    if(!ink.has(u.color))ink.set(u.color,ink.size+1);
-    tokens.push(k+'='+ink.get(u.color));
+    tokens.push(k+'='+intern(ink,u.color,1));
   }
   const mask=t.a+'x'+t.b+'/';
   return {pattern:tokens.length?mask+tokens.join(';'):'',inks:[...ink.keys()],

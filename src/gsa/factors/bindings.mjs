@@ -1,6 +1,7 @@
 // A query is a binding of observed labels to a finite list of places.
 // A label may persist, disappear, or be present with multiplicity. Do
 // not infer consumption solely from the first palette.
+import {intern} from './collections.mjs';
 import {partitionBy,contingentPlan} from './opportunity.mjs';
 import {allocations} from './material-flow.mjs';
 export function assignments(stock,n,reusable,limit=15000){
@@ -32,8 +33,7 @@ export function consistent(target,{guess,evidence,locks,absent}){
     const mark=labels[i],signal=evidence[i];
     if(signal==null)continue;
     if(absent!=null&&(signal===absent)!==(mark===0))return false;
-    if(lexicon.has(signal)&&lexicon.get(signal)!==mark||inverse.has(mark)&&inverse.get(mark)!==signal)return false;
-    lexicon.set(signal,mark);inverse.set(mark,signal);
+    if(intern(lexicon,signal)!==intern(inverse,mark))return false;
   }
   return true;
 }
@@ -76,8 +76,7 @@ export function publicPattern(marks,absent,mask){
   return marks.map((v,i)=>{
     if(v==null||mask&&!mask[i])return null;
     if(absent!=null&&v===absent)return 0;
-    if(!ids.has(v))ids.set(v,ids.size+1);
-    return ids.get(v);
+    return intern(ids,v,1);
   });
 }
 const sameQuery=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);

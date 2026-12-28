@@ -3,7 +3,7 @@
 // nothing. A new binding of pigments is allowed, merging two is not.
 import {glyphCells} from './glyph-parts.mjs';
 import {unit} from './scene.mjs';
-import {distinct} from './collections.mjs';
+import {distinct,intern} from './collections.mjs';
 import {inquiry} from './decision-tree.mjs';
 
 export function stencil(glyph){
@@ -137,8 +137,7 @@ function reports(variants,w,u,v,visible){
       if(visible([x-u,y-v]))pixels.push([y*w+x,color]);
     }
     const key=JSON.stringify(pixels.sort((a,b)=>a[0]-b[0]));
-    if(!names.has(key))names.set(key,names.size);
-    return [names.get(key)];
+    return [intern(names,key)];
   });
 }
 

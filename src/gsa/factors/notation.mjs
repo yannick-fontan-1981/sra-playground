@@ -1,6 +1,7 @@
 // Partition a run by a size which is also attested in isolation.
 // Looking inside the whole cell preserves offset and holes. Background
 // identities and identities of the symbols inside them remain separate.
+import {intern} from './collections.mjs';
 import {key,midpoint,contains,period,by} from './scene.mjs';
 import {form,orient} from './orbits.mjs';
 const order=[0,3,5,6,1,2,4,7]; // first the orientation-preserving subgroup
@@ -11,8 +12,7 @@ export function ink(rows,box,remove){
   for(let j=y;j<=v;j+=unit)for(let i=x;i<=r;i+=unit){
     const c=rows[j][i];
     if(c===remove){tokens.push(0);continue}
-    if(!colors.has(c))colors.set(c,colors.size+1);
-    tokens.push(colors.get(c));
+    tokens.push(intern(colors,c,1));
   }
   const patch={a:w/unit,b:h/unit,tokens};
   const views=order.map(d=>form(orient(patch,d)));

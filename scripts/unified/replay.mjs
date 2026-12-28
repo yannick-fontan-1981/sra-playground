@@ -1,7 +1,7 @@
 // Independent replay of a public trajectory. No policy is imported.
 import assert from 'node:assert/strict';
 import { dispatcher } from '../hid/native.mjs';
-import { project, projections } from '../hid/strategy-views.mjs';
+import { project, recognized } from '../hid/strategy-views.mjs';
 import { digest, check, read, save, sum, game } from './harness.mjs';
 import { fileURLToPath } from 'node:url';
 const expose = ({frame,level,levelsCompleted,state,availableActionIds}) =>
@@ -9,7 +9,7 @@ const expose = ({frame,level,levelsCompleted,state,availableActionIds}) =>
 
 export async function replay(row,onStep) {
   check(row);
-  assert(row.view==='native'||projections.includes(row.view),'unknown projection');
+  assert(row.view==='native'||recognized(row.view),'unknown projection');
   const raw=dispatcher(row.seed);
   const engine=row.view==='native'?raw:project(raw,row.view);
   // Convert a projected command back exactly once for auditing the physical path.

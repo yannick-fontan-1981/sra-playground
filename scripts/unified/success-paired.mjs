@@ -77,7 +77,11 @@ export const series={
   U220a:['factoredobservedbranches','pointbranches',['AMZE','GLOB','PIPE','REWI']],
   U220e:['factoredpeereffects','peerlessons',['AMZE','GLOB','PIPE','REWI']],
   U221d:['factoredobjectvotes','orderlessons',['AMZE','GLOB','PIPE','REWI']],
-  U224c:['factoredbranchchoices','routevotes',['LS19','LS20','PORT','SKBN','SS09']]
+  U224c:['factoredbranchchoices','routevotes',['LS19','LS20','PORT','SKBN','SS09']],
+  U225f:['factoredmeanings','inputmeaning',['AS66','FITE','PORT','SEQN','SS08','SS11','TR87']],
+  U226a:['factoredretestmeaning','contradictedinputs',['AS66','FITE','PORT','SEQN','SS08','SS11','TR87']],
+  U227b:['factoredcontents','movingset',['HANO','RSWP','SB26']],
+  U228a:['factoredsparseinputs','coverageinputs',['AS66','FITE','PORT','SEQN','SS02','SS03','SS04','SS08','SS11','TR87']]
 };
 export function pack(dir,policies,cohort){
   const trials=[];
@@ -115,7 +119,19 @@ export function readings(a){
   const pairings=p.flatMap(t=>t?.spatial?.pairs??[]);
   const conditions=r.flatMap(t=>t?.accord?.facets?.conditions??[]);
   const views=r.map(t=>t?.inference?.profile).filter(Boolean);
+  const stock=r.map(t=>t?.delivery?.allocation?.witness).filter(Boolean);
   return {
+    ...stock.length&&{stock:{movements:stock.filter(t=>t.kind==='move').length,
+      exchanges:stock.filter(t=>t.kind==='exchange').length,
+      aligned:stock.filter(t=>t.mode==='aligned').length,centred:stock.filter(t=>t.mode==='centred').length,
+      supported:stock.filter(t=>t.confirms).length,conflicts:stock.filter(t=>t.confirms===false).length,
+      undetermined:stock.filter(t=>t.confirms==null).length}},
+    ...r.some(t=>t?.keyStudy)&&{identification:{
+      tests:r.filter(t=>t?.keyStudy?.pressed).length,restored:r.filter(t=>t?.keyStudy?.exact).length,
+      changes:r.filter(t=>t?.keyStudy?.changed).length,failures:r.filter(t=>t?.keyStudy?.matched===false).length}},
+    ...p.some(t=>t?.meaning)&&{meaning:{
+      offered:p.filter(t=>t?.meaning).length,named:p.filter(t=>t?.meaning?.key).length,
+      revisions:p.filter(t=>t?.meaning?.revised).length,tested:r.filter(t=>t?.naming).length}},
     ...p.some(t=>t?.branchChoice)&&{directions:{
       compared:p.filter(t=>t?.branchChoice).length,revisions:p.filter(t=>t?.branchChoice?.switch).length,
       observed:r.filter(t=>t?.branchResult).length,matched:r.filter(t=>t?.branchResult?.matched).length,

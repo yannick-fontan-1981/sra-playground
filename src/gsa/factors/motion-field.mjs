@@ -2,6 +2,7 @@
 // elementary displacement or repeat the same update to a resting state.
 // Independent processes have their own clock. The input state is immutable.
 import {neighbor} from './cell-field.mjs';
+import {releases} from './admission.mjs';
 
 export const placed=(g,o)=>g.goals[o.i].some(role=>role==null||role===o.type);
 export const complete=(g,state)=>state.held&&state.objects.every(o=>placed(g,o));
@@ -44,25 +45,15 @@ export function projectMotion(g,state,d,law,record){
   if(!force)return result;
   const visited=objects.map(t=>new Set([t.i]));
   for(let step=0;step<Math.max(g.w,g.h);step++){
-    const moving=[],occupants=new Map(objects.map((t,j)=>[t.i,j]));
+    const at=objects.map(t=>t.i);
     const points=objects.map((o,j)=>{
-      if(held&&law.retain&&placed(g,o))return -1;
+      if(held&&law.retain&&placed(g,o))return o.i;
       const i=neighbor(g,o.i,force,law.wrap);
-      if(i<0||g.walls.has(i)||visited[j].has(i))return -1;
+      if(i<0||g.walls.has(i)||visited[j].has(i))return null;
       return i;
     });
-    // A body can enter a place if its occupant can leave in the same
-    // update. Cyclic dependencies do not create an empty place.
-    const permits=j=>{
-      if(moving[j]!=null)return moving[j];
-      moving[j]=false;
-      const i=points[j];
-      if(i<0)return false;
-      const k=occupants.get(i);
-      if(k===undefined||permits(k))moving[j]=true;
-      return moving[j];
-    };
-    for(let j=0;j<objects.length;j++)permits(j);
+    const moving=releases(at,points,law);
+    if(!moving)return;
     if(!moving.some(Boolean))break;
     for(const [j,o]of objects.entries()){
       if(!moving[j])continue;

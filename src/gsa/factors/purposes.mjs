@@ -1,6 +1,7 @@
 // Learn about the role of a visible site before assigning a route.
 // A site may be defined by a recurring support or by bounded objects.
 // The features do not depend on the action vocabulary or absolute palette.
+import {intern} from './collections.mjs';
 import {by,at,key,move,unit,displacements} from './scene.mjs';
 import {frameByDeparture,materialize} from './tiling.mjs';
 import {checkTree,encode,predict} from './induction.mjs';
@@ -14,7 +15,7 @@ export const attributes=[
 const flat=x=>x.flat().join('.');
 const relabel=arr=>{
   const keys=new Map();
-  return arr.map(v=>{if(!keys.has(v))keys.set(v,keys.size);return keys.get(v)}).join('.');
+  return arr.map(v=>intern(keys,v)).join('.');
 };
 function measure(x,s){
   const box=x.bbox??x.t.bbox;

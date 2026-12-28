@@ -6,6 +6,9 @@ import {read,save,evidence,sum} from './harness.mjs';
 import {gather,compareUse} from './success-resources.mjs';
 
 export const uses={
+  U225a:{clients:['signals/links','prefixes/assignments','glyph-addresses/solutions','permutation/consistentMaps',
+    'bindings/consistent','rhythm/shapeCode','residuals/residuals','glyph-sight/stencil','glyph-sight/readingUnderCover'],
+    operation:'collections/intern'},
   U219a:{clients:['contests/opportunities','line-contact/crossings','lattice-chart/ray','processes/ray'],operation:'directed-access/follow'},
   U219b:{clients:['allocation/transfer','setting-pairs/transition','line-contact/applyContact'],operation:'material-flow/batch'}
 };

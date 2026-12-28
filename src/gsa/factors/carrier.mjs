@@ -1,5 +1,6 @@
 // A carrier can have several colours. Merge adjacent parts only when
 // they have a common witnessed translation, through the same event.
+import {intern} from './collections.mjs';
 import {at,key,taxicab,span,midpoint} from './scene.mjs';
 import {lattice} from './figures.mjs';
 import {frequent} from './effects.mjs';
@@ -58,8 +59,7 @@ export function motif(parts){
   for(let y=0;y<h;y+=scale)for(let x=0;x<w;x+=scale){
     const tone=pixels[y*w+x];
     if(tone<0){tokens.push(-1);continue}
-    if(!palette.has(tone))palette.set(tone,palette.size);
-    tokens.push(palette.get(tone));
+    tokens.push(intern(palette,tone));
   }
   if(a*b===1||tokens.every(t=>t===tokens[0]))return;
   return {structure:form({a,b,tokens}),a,b,tones:palette.size,hollow:tokens.includes(-1)};

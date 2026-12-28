@@ -3,7 +3,7 @@
 // the quantity with the same pigment. A hypothesis has to satisfy both
 // the observed support and a shared system of effect equations.
 import {sorted,sameEncoding as equal} from './collections.mjs';
-import {ResourcePool} from './material-flow.mjs';
+import {dictionaries} from './permutation.mjs';
 import {EffectBasis} from './effect-basis.mjs';
 
 const unique=xs=>xs.length&&xs.every(Number.isSafeInteger)&&new Set(xs).size===xs.length;
@@ -34,34 +34,17 @@ export function solutions(labels,targets,observations,{limit=128,nodes=8192}={})
         if(!terms.get(ink)?.length)candidates[i].delete(channel);
     }
   }
-  const order=candidates.map((_,i)=>i).sort((a,b)=>candidates[a].size-candidates[b].size);
-  const answers=[],map=new Map(),pool=new ResourcePool(targets);
-  let truncated=false,examined=0,conflicted=0;
-  function visit(j){
-    if(++examined>nodes){truncated=true;return}
-    if(j===order.length){
-      const basis=new EffectBasis();
-      for(const {terms,delta,source}of observations)for(const [ink,names]of terms??[]){
-        const target=map.get(ink),v=delta.get(target);
-        if(!names.length)continue;
-        if(basis.observe(names,v,{source,ink,target})==='contradiction'){
-          conflicted++;return;
-        }
-      }
-      if(answers.length>=limit){truncated=true;return}
-      answers.push({links:labels.map(k=>[k,map.get(k)]),basis});
-      return;
+  const allowed=candidates.map(domain=>targets.map(t=>domain.has(t)));
+  return dictionaries(allowed,{limit,nodes,accept:image=>{
+    const links=labels.map((k,i)=>[k,targets[image[i]]]),map=new Map(links);
+    const basis=new EffectBasis();
+    for(const {terms,delta,source}of observations)for(const [ink,names]of terms??[]){
+      const target=map.get(ink),v=delta.get(target);
+      if(!names.length)continue;
+      if(basis.observe(names,v,{source,ink,target})==='contradiction')return;
     }
-    const i=order[j];
-    for(const channel of pool.reservable(candidates[i])){
-      map.set(labels[i],channel);
-      visit(j+1);
-      map.delete(labels[i]);
-      if(truncated)return;
-    }
-  }
-  visit(0);
-  return {answers,examined,conflicted,truncated,decided:!truncated&&answers.length===1};
+    return {links,basis};
+  }});
 }
 export class Associations{
   constructor(labels,targets,options){

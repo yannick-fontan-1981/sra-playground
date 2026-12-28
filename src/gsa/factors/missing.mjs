@@ -1,5 +1,6 @@
 // The unknown is an observable value. A pointed choice and an edit
 // under a moving focus are two ways to realize a predicted value.
+import {intern} from './collections.mjs';
 import {reading} from './ribbons.mjs';
 import {ink} from './notation.mjs';
 import {value,combineFields} from './phrases.mjs';
@@ -29,7 +30,7 @@ function selected(s,menu,state,history,options){
   // Number just the observed symbols in this observation. The names
   // do not carry information to a future episode.
   const symbols=new Map();
-  const name=v=>{if(!symbols.has(v))symbols.set(v,symbols.size);return symbols.get(v)};
+  const name=v=>intern(symbols,v);
   const abstract=vs=>vs?.map(name);
   const proof={box:z.words[f.word].bbox,letter:task.letter,focus:[f.word,f.affected],
     axis:z.axis,bands:z.words.map(w=>w.bbox),question:z.question,links:z.links,

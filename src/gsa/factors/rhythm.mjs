@@ -2,6 +2,7 @@
 // Learn the period of a *relation between sightings*. A gap does not
 // count as a confirming observation. A visible contradiction cancels
 // the cycle before any subsequent use.
+import {intern} from './collections.mjs';
 import {key,by,move,unit} from './scene.mjs';
 import {readings} from './variables.mjs';
 import {form} from './orbits.mjs';
@@ -17,8 +18,7 @@ export function shapeCode(t){
   const seen=new Map();
   const tokens=t.tokens.map(k=>{
     if(k<0)return -1;
-    if(!seen.has(k))seen.set(k,seen.size);
-    return seen.get(k);
+    return intern(seen,k);
   });
   return form({...t,tokens});
 }

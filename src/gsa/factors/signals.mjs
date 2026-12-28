@@ -5,7 +5,7 @@ import {pixel as at} from './geometry.mjs';
 import {distinct as values} from './collections.mjs';
 import {basis} from './basis.mjs';
 import {grain,midpoint,taxicab} from './scene.mjs';
-import {assign} from './permutation.mjs';
+import {injections} from './permutation.mjs';
 
 const contains=(g,t)=>g!==t&&g.x<=t.x&&g.r>=t.r&&g.y<=t.y&&g.s>=t.s;
 function ports(v,t,k){
@@ -132,17 +132,11 @@ export function evidence(g,s){
 // Preserve the competing causes admitted by all observations. Alternating
 // cycles of a perfect matching describe the other feasible assignments.
 export function links(g,history){
- const n=g.costs.length;
  const cost=g.costs.map((row,j)=>row.map((c,i)=>history.every(t=>t.source[i]===t.sink[j])?c:Infinity));
- if(cost.some(r=>r.every(t=>!Number.isFinite(t))))return;
- const limit=n*(1+Math.max(...cost.flat().filter(Number.isFinite)));
- const best=assign(cost.map(r=>r.map(t=>Number.isFinite(t)?t:limit)));
- if(best.some((x,i)=>!Number.isFinite(cost[i][x])))return;
- const reach=cost.map(r=>best.map(j=>Number.isFinite(r[j])));
- for(let k=0;k<n;k++)for(let i=0;i<n;i++)if(reach[i][k]){
-   for(let j=0;j<n;j++)if(reach[k][j])reach[i][j]=true;
- }
- const options=reach.map((r,i)=>values(r.flatMap((yes,j)=>yes&&reach[j][i]?[g.sources[best[j]].i]:[])));
+ const fit=injections(cost);
+ if(!fit)return;
+ const {best}=fit;
+ const options=fit.options.map(row=>values(row.map(j=>g.sources[j].i)));
  const parents=g.incoming.map(slots=>slots.map(k=>g.sources[best[k]].i));
  return {parents,options,ambiguous:options.filter(t=>t.length>1).length};
 }

@@ -2,6 +2,7 @@
 // change constrains a bijection of positions. Intersect the constraints
 // of repeated applications before using geometry to compare witnesses.
 import {sameSequence as same} from './collections.mjs';
+import {allocations} from './material-flow.mjs';
 import {by,key,vector} from './scene.mjs';
 
 export {same};
@@ -62,6 +63,44 @@ export function assign(a){
   const p=new Array(n);
   for(let j=1;j<=n;j++)p[owner[j]-1]=j-1;
   return p;
+}
+
+// A row must claim one column. Columns cannot be shared, and unused
+// columns are allowed. Infinity forbids an edge even when the two
+// endpoints belong to the same exchange cycle. For every possible
+// binding, compute the extra cost of requiring it in a complete match.
+export function injections(cost){
+  const count=cost.length,n=cost[0]?.length??0;
+  if(cost.some(r=>r.length!==n||r.some(c=>c!==Infinity&&!Number.isFinite(c))))
+    throw Error('Invalid correspondence');
+  if(count>n||cost.some(row=>row.every(v=>v===Infinity)))return;
+  if(!count)return {best:[],cost:0,extra:[],options:[],decided:true};
+  // Zero-cost anonymous rows take the surplus. Forcing one forbidden
+  // link must cost more than any possible saving on all remaining links.
+  let low=0,high=0;
+  for(const row of cost)for(const v of row)if(v!==Infinity){
+    low=Math.min(low,v);high=Math.max(high,v);
+  }
+  const forbidden=n*(1+high-low);
+  if(!Number.isFinite(forbidden)||forbidden<=n*high-(n-1)*low)throw Error('Unsafe costs');
+  const a=cost.concat(Array.from({length:n-count},()=>Array(n).fill(0)));
+  const p=assign(a.map(row=>row.map(v=>v===Infinity?forbidden:v)));
+  if(p.some((j,i)=>a[i][j]===Infinity))return;
+  const best=p.slice(0,count),value=best.reduce((sum,j,i)=>sum+a[i][j],0);
+  // Relative to the optimum, the least costly reassignment containing
+  // i -> p[j] consists of that direct edge plus the cheapest way back
+  // from j to i. Disjoint cycles cannot lower an optimal matching.
+  const path=a.map((row,i)=>p.map(j=>row[j]-row[p[i]]));
+  for(let k=0;k<n;k++)for(let i=0;i<n;i++)if(path[i][k]!==Infinity){
+    for(let j=0;j<n;j++){
+      const through=path[i][k]+path[k][j];
+      if(through<path[i][j])path[i][j]=through;
+    }
+  }
+  const holder=inverse(p);
+  const extra=cost.map((row,i)=>row.map((v,j)=>Math.max(0,v-row[p[i]]+path[holder[j]][i])));
+  const options=extra.map(row=>p.filter(j=>row[j]!==Infinity));
+  return {best,cost:value,extra,options,decided:options.every(t=>t.length===1)};
 }
 
 const metric=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -227,6 +266,31 @@ export function shifts(g,samples){
   }
   return [...answer.values()];
 }
+// Individual possibilities suffice to answer a question about one
+// binding. Enumerate complete dictionaries only for joint predictions
+// or coupled conditions. An acceptance check may reject a full match.
+export function dictionaries(allowed,{limit=128,nodes=8192,accept=x=>x}={}){
+  const fit=injections(allowed.map(row=>row.map(v=>v?0:Infinity)));
+  const answers=[];
+  let conflicted=0,truncated=false;
+  const report={};
+  if(fit){
+    const order=allowed.map((row,i)=>({i,n:row.filter(Boolean).length})).sort((a,b)=>a.n-b.n);
+    const domains=order.map(({i})=>allowed[i].flatMap((_,j)=>fit.extra[i][j]===Infinity?[]:[j]));
+    const slots=Array.from({length:allowed[0]?.length??0},(_,i)=>i);
+    for(const row of allocations(domains,slots,{nodes,report})){
+      const image=Array(row.length);
+      for(let j=0;j<row.length;j++)image[order[j].i]=row[j];
+      const item=accept(image);
+      if(item===undefined){conflicted++;continue}
+      if(answers.length>=limit){truncated=true;break}
+      answers.push(item);
+    }
+    truncated||=report.cut;
+  }
+  return {answers,examined:report.examined??0,conflicted,truncated,decided:!truncated&&answers.length===1};
+}
+
 // Infer a stable assignment of the input components to output
 // components. Each trial supplies a matrix of still permitted matches.
 // A complete matching is a possible explanation, not proof. Refuse a
@@ -234,27 +298,6 @@ export function shifts(g,samples){
 export function consistentMaps(allowed,limit=128){
   const n=allowed.length;
   if(!n||allowed.some(row=>row.length!==n))throw Error('A square correspondence is required');
-  const impossible=n+1;
-  const fit=assign(allowed.map((row,i)=>row.map((ok,j)=>!ok?impossible:+(i!==j))));
-  if(fit.some((j,i)=>!allowed[i][j]))return [];
-  const order=allowed.map((row,i)=>({i,options:row.flatMap((ok,j)=>ok?[j]:[])}))
-    .sort((a,b)=>a.options.length-b.options.length);
-  const maps=[],next=Array(n),used=new Set();
-  let budget=limit*(n+1),cut=false;
-  function visit(k){
-    if(--budget<0||maps.length>=limit){cut=true;return}
-    if(k===n){maps.push(next.slice());return}
-    const {i,options}=order[k];
-    for(const j of options){
-      if(used.has(j))continue;
-      next[i]=j;
-      used.add(j);
-      visit(k+1);
-      used.delete(j);
-      if(cut)return;
-    }
-  }
-  visit(0);
-  if(cut)return;
-  return maps;
+  const found=dictionaries(allowed,{limit,nodes:limit*(n+1)});
+  if(!found.truncated)return found.answers;
 }

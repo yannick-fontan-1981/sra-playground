@@ -4,6 +4,7 @@ import {slot,put,sides,spin,reverse,turnPorts} from './joints.mjs';
 import {unit} from './scene.mjs';
 import {mechanisms} from './relativity.mjs';
 import {applies,Connections} from './cohorts.mjs';
+import {jointlyAvailable} from './admission.mjs';
 
 const count=(a,f)=>a.reduce((v,x)=>v+Number(f(x)),0);
 export function actuator(stencil,horizontal=true){
@@ -184,7 +185,7 @@ function toggle(g,s){
    }
    for(let [k,p]of s.a.entries())if(g.exits[p]>=0)a[k]=g.exits[p];
    const all=a.concat(b);
-   if(new Set(all).size===all.length&&!all.some(i=>blocked(g,s,i))){
+   if(jointlyAvailable(all)&&!all.some(i=>blocked(g,s,i))){
      r.a=a;r.b=b;
      if(a.some((v,k)=>v!==s.a[k])||b.some((v,k)=>v!==s.b[k]))changed=true;
    }
@@ -271,7 +272,7 @@ export function carry(g,s,u,{j,links}){
    a[l]=g.steps[u][a[l]];
    if(blocked(g,s,a[l]))return;
  }
- if(new Set(a.concat(b)).size!==a.length+b.length)return;
+ if(!jointlyAvailable(a.concat(b)))return;
  return retention(g,compatible(g,{...s,a,b},s,u));
 }
 export const name=s=>String.fromCharCode(s.turn,...s.a,...s.b,...s.grip,...s.hands,...(s.free??[]));

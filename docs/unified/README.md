@@ -9954,3 +9954,108 @@ Même pondération entre jeux et mêmes exclusions U28. Proportion de premiers r
 | Poursuite démontrée | 2 156 | 34,7 % | 100 % | 85,3 % | 83,8 % | 90,3 % |
 
 Sur l'ensemble des menus, y compris les prévisions manquantes, la combinaison obtient 47,9 % et la poursuite 47,8 %. Sur les 957 départs ou reprises, amélioration face à l'uniforme dans 25 jeux, recul dans 3. Le gain de 0,7 point sur U223f est faible. Les exceptions à la poursuite se dégradent. Tester uniquement l'exploration sans poursuite prévue, avec un témoin local. Cette sélection ne peut pas dépendre de la présence future du geste démontré. Vérification par `node scripts/unified/forecast-branches.mjs --check` et `node scripts/unified/teach-branches.mjs --check`. Pour reconstruire la première archive, mêmes arguments que U223e.
+
+### U224c · Arbitrage commun lors d'une exploration
+
+Le choix d'un objet et celui d'une direction passent par le même [calcul de bénéfice net](../../src/gsa/factors/comparisons.mjs) avec retour à la proposition initiale en cas d'incertitude. Les hypothèses directionnelles ne remplacent pas les plans établis, les tests expérimentaux ou une poursuite simulable. Prédiction sur les supports et contrôle de la présence du mobile à l'arrivée.
+
+[Comparaison](evidence/U224c-paired.json) de cinq réussites avec et sans recours à ces directions sur `a57e610a2`. 30 exécutions terminées, 210 niveaux et 8 270 gestes contrôlés. Les 15 paires suivent la même trajectoire. Une seule occasion par vue sur LS19, déplacement correctement prévu et aucun arbitrage renversé. Le résultat en imitation sur une partie des démonstrations se traduit donc par très peu de décisions réelles. Conserver l'expérience comme témoin.
+
+### U225a–b · Une correspondance possible n'est pas une simple ressemblance
+
+La comparaison des causes d'un signal incluait parfois toute une composante d'échanges, même si certains arcs directs étaient interdits. Un cycle de trois paires permet de reproduire l'erreur. Les coûts interdits restent maintenant interdits. Pour une affectation optimale, le coût supplémentaire d'un lien est la somme du coût relatif de ce lien et du retour le moins cher par réaffectation. Les colonnes excédentaires acceptent des lignes neutres. Un coût supplémentaire fini établit la possibilité. Plusieurs coûts nuls indiquent plusieurs optimums. Lorsque des équations couplent les choix, le [calcul des dictionnaires](../../src/gsa/factors/permutation.mjs) utilise les réservations de U217a et vérifie les hypothèses globales. Une exploration tronquée ne tranche pas.
+
+- Comparaison à l'énumération indépendante de toutes les injections, 5 050 matrices d'admissibilité de tailles 1 à 3 par 1 à 4 et 1 080 matrices pondérées jusqu'à six colonnes. Un test à 18 commandes impose l'exclusion d'un sous-ensemble saturé sans énumération. Le contrôle inclut les coûts négatifs, l'absence de solution, les ex æquo, les observations masquées et une contradiction conjointe. 136 tests ciblés passent, dont six nouveaux [tests de portée](../../tests/unified/teaching-injections.test.mjs).
+- Dans [les huit sources sélectionnées par les appels antérieurs](evidence/U225a-access.json.gz), en natif puis avec transformation combinée, 16/16 parcours, 98/98 niveaux, 1 596 gestes rejoués, décisions et trajectoires identiques à U215c. 91 appels natifs au calcul de correspondance (LOGI 22, REGN 2, SEQN 67), dont 22 par énumération conjointe des dictionnaires. Le chemin des permutations d'inventaire n'a pas été observé dans ces huit jeux. Reproduction par `node scripts/unified/success-access.mjs U225a`.
+- L'attribution d'un numéro local à chaque observation distincte est partagée dans dix modules. Les étiquettes restent indépendantes entre domaines, y compris entre les réseaux géométriques et les signes décomposables. 592 537 appels cumulés au renommage. Ce service technique ne permet pas de reclasser un principe de raisonnement comme transféré. Le nombre d'appels ne mesure pas une contribution aux victoires.
+
+### U224d et U225d · Deux contrôles masqués séparés
+
+| Pilote gelé, évalué sur les 138 | Jeux | Niveaux | Gestes | Durée cumulée des essais | Nouveaux | Jeux ou niveaux perdus |
+|---|---:|---:|---:|---:|---:|---:|
+| [U224d](evidence/U224d-verdict.json) arbitrage directionnel sur `a57e610a2` | 60 | 442 | 15 858 | 2 801,197 s | 0 | 0 |
+| [U225d](evidence/U225d-verdict.json) correspondances communes sur `48239f08f`, sans cet arbitrage | 60 | 442 | 15 858 | 2 046,416 s | 0 | 0 |
+
+Empreinte globale de rejeu identique à U222e pour U225d, différente pour U224d. Aucun diagnostic de partie non résolue. Exécutions sous des charges concurrentes différentes. Aucun gain de vitesse établi. Conserver la factorisation et laisser l'arbitrage de U224c en expérience.
+
+### U225c, U225e–f · Inférer le sens des commandes
+
+[Lectures des mouvements](evidence/U225c-readings.json.gz), [apprentissage par groupes exclus](evidence/U225c-control.json.gz), [24 permutations](evidence/U225e-labels.json.gz), [retraits appariés](evidence/U225f-paired.json). Une translation sans ambiguïté de forme propose un sens, une population entière compte pour une seule voix par direction et par essai. L'arbre transféré estime quels déplacements se sont avérés compatibles avec le sens d'une commande dans les autres sources, sur des indices de forme, d'échelle et de cohérence. Une animation spontanée peut rester trompeuse. Les noms des directions et des couleurs ne figurent pas dans l'arbre.
+
+7 937 décisions avec quatre directions sur 26 jeux. Les 23 changements d'alphabet donnent 182 551 questions, par réétiquetage des mêmes transitions. Proposer la touche avant la lecture du résultat, puis assimiler le résultat de la commande historique même si la réponse suggérée était différente. Cette expérience passive n'est pas un parcours autonome. L'étiquette initiale reste en place lors d'une abstention. Sa précision sans apprentissage est 21,74 % sur ces permutations.
+
+| Version | Erreurs sûres, natif | Erreurs parmi les attributions sous permutation | Abstentions sous permutation | Correct, choix par défaut compris | À poids égal entre jeux |
+|---|---:|---:|---:|---:|---:|
+| Locale | 27 | 621 | 11 339 | 94,80 % | 87,41 % |
+| Ailleurs | 23 | 529 | 14 007 | 93,71 % | 84,05 % |
+| Accord | 1 | 23 | 16 169 | 93,06 % | 82,75 % |
+| Locale avec contraste | 5 | 115 | 14 651 | 93,66 % | 84,75 % |
+| Ailleurs avec contraste | 20 | 460 | 16 882 | 92,51 % | 82,01 % |
+| Accord avec contraste | 0 | 0 | 18 860 | 91,91 % | 80,86 % |
+
+Le critère de contraste a été introduit après observation sur SEQN d'une avance dans le même sens, quelle que soit la commande. Il exige deux commandes distinctes avec réponses dominantes répétées et différentes. La version retenue minimise les attributions erronées, mais n'obtient que 64,68 % de bonnes touches tous choix confondus au premier niveau. Ce n'est pas une preuve sur une population indépendante.
+
+U225f sur `bfc23e25e` retient pour contrôle les sept sources où la lecture pondérée ou locale avait commis au moins une erreur ou avait reconnu moins de 70 % des touches de manière unique. En natif, axes permutés et transformation combinée, 42 parties, 294 niveaux, 6 378 gestes vérifiés et 21/21 trajectoires inchangées. Sur 2 876 décisions pertinentes, 1 393 attributions, aucun remplacement. Reproduction par `teach-control.mjs --check`, `verify-control.mjs --check` et `success-paired.mjs --check U225f` dans `scripts/unified`.
+
+### U222c — contrôler une précondition en changeant uniquement ce qui la rend fausse
+
+[Branches reproduites](evidence/U222c-placements.json.gz) sur les trois parcours admis où le contrat d'admission était actif. HANO et SB26 offrent respectivement 30 et 58 choix, RSWP aucun dépôt de ce type. À partir de chaque préfixe, essayer chaque autre destinataire de capacité positive. En cas d'obstacle, rechercher une suite qui le libère en préservant le donneur puis un témoin de même longueur qui conserve l'obstacle. Vérifier le retour à l'observation initiale. 5 527 gestes dont 2 562 annulations et 104 répétitions de préfixe, quatre reconstructions. Les branches ne donnent aucun conseil au joueur évalué.
+
+| Prévision avant intervention | Direct avec transport visible ou crédit | Après libération réussie | Témoin de même longueur | Contrastes avec direct et témoin négatifs |
+|---|---:|---:|---:|---:|
+| Admission | 297/297 dont 4 crédits | — | — | — |
+| Obstacle d'ordre | 0/15 | 10/11 | 0/3 | 2 |
+| Capacité atteinte | 181/189 | 189/189 | 181/189 | 8 |
+
+La capacité borne le nombre d'objets simultanément présents. En déduire l'impossibilité d'un transport est réfuté. La lecture exigeant un seul composant par centre reconnaît 27 échanges. Les 162 autres réponses à un site plein nécessitent une lecture des superpositions. Les huit différences de visibilité après libération peuvent aussi correspondre à des objets indiscernables. Ne pas leur attribuer de refus physique. Les résultats sur l'ordre sont limités aux configurations observées. Vérifier avec `node scripts/unified/test-admission.mjs` et reconstruire avec `--run ../u-lab` en présence des reçus natifs U222a.
+
+### U225g–h · Jouer effectivement quand les commandes sont renommées
+
+[208 parties et leurs relectures](evidence/U225g-interchanged.json.gz). Pour chaque source admise disposant de quatre commandes, deux permutations fixées avant exécution. La première fait tourner les quatre étiquettes d'un rang, la seconde permute les deux sens de chaque axe. Les images et les opérations hôtes restent inchangées. Le pilote ignore la permutation. Version `0c9b54f567`. Les 23 685 gestes ont aussi été rejoués à partir du paquet publié. Comparer ces conditions entre elles, car les gestes dépendent des effets précédents, à la différence du contrôle passif U225e.
+
+| Version | Cycle, jeux et niveaux | Inversion, jeux et niveaux | Gestes | Annulations / reprises | Erreurs parmi les touches attribuées | CPU cumulé |
+|---|---:|---:|---:|---:|---:|---:|
+| Étiquettes initiales | 1, 9 | 2, 17 | 4 228 | 6 / 73 | aucune attribution | 765 s |
+| Locale | 6, 43 | 7, 49 | 6 239 | 34 / 80 | 64/3 976 | 1 078 s |
+| Pondération transférée | 6, 47 | 6, 46 | 6 609 | 5 / 77 | 6/4 225 | 1 108 s |
+| Accord | 6, 47 | 6, 46 | 6 609 | 5 / 77 | 0/4 218 | 1 125 s |
+
+Chaque colonne de jeu porte sur 26 jeux et 194 niveaux. L'accord améliore neuf parcours et en dégrade un par rapport aux étiquettes initiales. Par rapport au calcul local, deux améliorations et deux pertes de niveaux, une partie supplémentaire terminée et deux perdues. Les erreurs d'attribution excluent les abstentions suivies du choix par défaut, d'où l'importance du succès de la partie. Les deux estimateurs prennent la même expérience locale comme entrée. L'accord conditionne la décision, ce qui empêche de l'interpréter comme la simple somme de deux interventions. Reproduire par `node scripts/unified/success-control.mjs --replay U225g`.
+
+[Contrôle natif masqué](evidence/U225h-verdict.json) sur la même version. 60/138 jeux, 442/931 niveaux, 15 858 gestes rejoués, 3 269 s cumulées sous charge parallèle, aucune admission ni régression. Empreinte de rejeu différente de U225d, 346 modules examinés sans identifiant littéral de jeu. Les variantes restent des exercices sur sources déjà admises.
+
+### U227a · Séparer le transport de la modification d'apparence
+
+[Réinterprétation vérifiable](evidence/U227a-contents.json.gz) des expériences U222c, mêmes 501 essais directs. Un calcul commun soustrait les occurrences stables en conservant les répétitions, également utilisé lors de la décomposition des glyphes. Pour une étiquette dont N unités changent de site, un donneur de s unités et une demande de d unités contraignent le mouvement entre eux à [max(0, s + d − N), min(s, d)] sous hypothèse de conservation et de liaison libre. Ce sont des bornes marginales. Les marques identiques ne suffisent jamais à démontrer l'échange d'individus. Comparaison à une énumération exhaustive sur 447 distributions, tests de chaînes, cycles, plusieurs donneurs, fusions et pertes de visibilité.
+
+L'interprétation des rôles précède le geste. Deux lectures concurrentes sont proposées à partir de l'occupation supposée, les couches centrées ou les objets disposés le long de supports. Un marqueur commun aux seules places vides sert d'indice de vacance. Un cadre couvrant plusieurs sites reste distinct de l'occupant. Pour un suivi, exiger que tous les membres et leurs multiplicités restent visibles. Sur les traces examinées, 18 observations comportent d'autres marques que cette population ne suffit pas à expliquer.
+
+| Situation | Dépôt | Échange | Indiscernable | Lecture absente | Franchissement |
+|---|---:|---:|---:|---:|---:|
+| Autorisation supposée | 293 | 0 | 0 | 0 | 4 |
+| Ordre contraint | 0 | 0 | 0 | 15 | 0 |
+| Destination pleine | 0 | 181 | 8 | 0 | 0 |
+| Destination pleine ensuite libérée | 189 | 0 | 0 | 0 | 0 |
+| Préparation témoin sans libérer la destination | 0 | 181 | 8 | 0 | 0 |
+
+Sans maintenir la population initiale, la lecture locale reconnaît 286 des 293 dépôts. La projection des emplacements unitaires est compatible avec les 1 192 conséquences observées, dont 16 également compatibles avec l'absence de déplacement. Aucun de ces 16 cas ne confirme un échange. Dans les piles, un onzième déplacement après préparation est visible indépendamment de l'indicateur de livraison U222c. La pièce d'étendue 24 disparaît de son support puis apparaît sur le support libéré. Les 15 essais directs sous contrainte d'ordre restent sans recensement complet des supports. Leurs gestes ne justifient donc aucune mise à jour vers une certitude de refus par ce capteur. Reproduction par `node scripts/unified/test-stock.mjs`. Ces données ont servi à élaborer la lecture et ne constituent pas une épreuve indépendante.
+
+### U226a–c · Tester les commandes, rétablir un état et replanifier
+
+Le premier essai interrogeait les possibilités de reprise dans le retour visuel du geste, qui ne les fournit pas. Cet essai est écarté. La version `5e2a252cb6` demande ces possibilités au moment de décider. Deux lectures contrastées incompatibles avec les commandes présumées peuvent justifier des sondes. Le pilote réserve un coût de résolution, peut annuler une réponse inexpliquée et doit reconstruire le plan, même si un cycle l'a ramené à l'ouverture. Le dictionnaire appris reste dans l'épisode.
+
+[156 parties, 35 045 gestes](evidence/U226b-interchanged.json.gz) sur les 52 variantes U225g, rejouées indépendamment. Classement par nombre de parties terminées.
+
+| Arbitre actif | Terminées | Niveaux | Gestes | Annuler / reprendre | Sondes | Restaurations exactes de l'enquête | Erreurs parmi les attributions confirmées / provisoires | CPU |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Local | 30 | 238 | 13 221 | 86 / 120 | 161 | 128/128 | 120/10 564 et 106/313 | 2 516 s |
+| Accord | 27 | 212 | 11 994 | 97 / 117 | 176 | 138/138 | 0/8 917 et 104/360 | 2 294 s |
+| Accord sans reprise après enquête | 20 | 156 | 9 830 | 107 / 73 | 193 | 103/103 | 0/7 040 et 82/389 | 1 698 s |
+
+Le rétablissement après enquête donne neuf gains et deux pertes de parties par rapport à sa suppression, soit +56 niveaux. Par rapport à l'accord passif U225g, l'enquête avec reprise donne 18 gains et trois pertes de parties, +119 niveaux. L'interaction du transfert avec l'enquête donne 212 − 238 − 93 + 92 = −27 niveaux et 27 − 30 − 12 + 13 = −2 parties. Un seul gain et quatre pertes quand on ajoute le transfert à l'enquête locale. Effet mesuré sur des familles déjà utilisées. La règle d'accord strict empêche parfois une expérience alors que la mémoire est silencieuse. La variante U228a distingue une absence d'observation d'un désaccord. Deux autres permutations réservées à la comparaison suivante, `keysdacb` et `keysbacd`, conservent respectivement une puis deux commandes. Contrôle par `node scripts/unified/success-control.mjs --check U226b`.
+
+[Examen masqué U226c](evidence/U226c-verdict.json). 60/138 jeux, 442/931 niveaux, 15 858 gestes, 3 296 s cumulées, aucune nouvelle réussite ni régression. 347 modules examinés, zéro identifiant littéral de jeu détecté. Empreinte de rejeu différente de U225h.
+
+### U227b · Confronter la population au geste d'une autre compétence
+
+[Comparaison sur trois sources et trois vues](evidence/U227b-paired.json), [reçus](evidence/U227b-paired.json.gz), source `1ed4bc1ac`. 18/18 parties terminées, 108 niveaux, 1 734 gestes, neuf paires identiques. CPU actif 99 s contre 96 s. Pour chaque vue, 58 observations de population centrée sur SB26 et 26 observations de supports alignés sur HANO. Zéro transport retenu par ce mécanisme sur RSWP. Aucun gain de victoire attribuable à ce changement. Dans les expériences construites, une deuxième compétence doit fournir les deux mouvements d'un échange avant de modifier les adresses de travail. Une population visible fournit aussi une seconde lecture possible quand le détecteur de transfert local s'abstient. Recalcul par `node scripts/unified/success-paired.mjs --check U227b`.

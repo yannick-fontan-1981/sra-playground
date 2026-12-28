@@ -1,13 +1,9 @@
 // Acyclic decision trees can share an entire future even when their
 // current inventories differ. Compute the value of complete continuations
 // before merging. A terminal result includes the measure to conserve.
-import {encoded} from './collections.mjs';
+import {encoded,intern as identify} from './collections.mjs';
 
-function intern(table,value){
-  const key=encoded(value);
-  if(!table.has(key))table.set(key,table.size);
-  return table.get(key);
-}
+const intern=(table,value)=>identify(table,encoded(value));
 export function residuals({initial,key=encoded,terminal,choices,step},{limit=20000,maxDepth=256}={}){
   const states=new Map(),outcomes=new Map(),credits=new Map();
   let stopped,edges=0;
