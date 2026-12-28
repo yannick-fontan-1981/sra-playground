@@ -47,7 +47,8 @@ export const series={
   U213e:['factoredtrackedroles','rolegrounding',['LS19','LS20']],
   U213f:['factoredacquisitions','independentdelivery',['LS19','LS20']],
   U213h:['factoredtotalcost','wholeorder',['LS19','LS20']],
-  U213i:['factoredreceivers','aperturegroup',['LS19','LS20']]
+  U213i:['factoredreceivers','aperturegroup',['LS19','LS20']],
+  U213j:['factoredpricedorders','futurestock',['LS19','LS20']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

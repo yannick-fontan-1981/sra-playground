@@ -1,5 +1,13 @@
 import {firstGoal} from './search.mjs';
 
+// Greater remaining charge is insufficient if it was obtained by
+// spending a supply that the other route can still use. Assumes
+// single-use supplies, identical capacity and monotone spending.
+export function keepsOptions(a,b){
+  return (a.used&b.used)===a.used&&
+    (a.amount==null&&b.amount==null||a.amount!=null&&b.amount!=null&&a.amount>=b.amount);
+}
+
 // Compare complete schedules from the same state. The domain supplies
 // transitions and the obligations they settle or re-open. Do not reset
 // the instrument, supply or clock at the boundary between deliveries.

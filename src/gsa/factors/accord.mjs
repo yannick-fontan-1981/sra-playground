@@ -5,7 +5,7 @@ import {borderDistance} from './geometry.mjs';
 import {peerWindows} from './visible-windows.mjs';
 import {Transformations,deriveNext,jointEffect,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
-import {compareSchedules} from './schedules.mjs';
+import {compareSchedules,keepsOptions} from './schedules.mjs';
 import {References,Reentries,Resumption} from './references-history.mjs';
 import {Drift} from './drift.mjs';
 import {readings,extend,difference,projectChange,replace} from './variables.mjs';
@@ -324,7 +324,7 @@ export class Accord{
       }
     }
     if(this.options.returnTests)this.references?.weigh(proposals,routePrice);
-    if(this.options.scheduleTests)priceDeliveries(proposals,this.scheduleTests,left,this.options.receiverTests);
+    if(this.options.scheduleTests)priceDeliveries(proposals,this.scheduleTests,left,this.options.receiverTests,this.options.reserveTests);
     // A prediction about which reference will be affected can distinguish
     // competing references. It never selects a direction on its own.
     for(const plan of proposals){
@@ -689,7 +689,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
   const directed=options.recruit&&!options.noGuide;
   const estimate=()=>guide(v.display,[...cells.values()],step,want,q,pose,rate);
   const dominates=(a,b)=>a.cost<=b.cost&&a.risk<=b.risk&&
-    (a.state.used&b.state.used)===a.state.used&&(!budget||a.state.amount>=b.state.amount);
+    keepsOptions(a.state,b.state);
   const identify=t=>phase(t.time)+'/'+t.p.map(key).join(';')+'#'+(t.x?identity(t.x):'?');
   const cost={remaining:left,avoid:op=>e.tried.get(String(op.command.d))>0};
   const fast=directed&&changing.length&&!options.noEstimate&&!options.noUrgency;
@@ -753,7 +753,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     uncertain:!!(first.unseen||first.push||first.deposit)
   }:undefined;
   const scheduleModel=options.scheduleTests&&!v.alike?{
-    start,advance,arrival,keyOf,commands:menu.filter(move),
+    start,advance,arrival,keyOf,phase,commands:menu.filter(move),
     supplies:[...refills.keys()],
     rules:[...cells.values()].map(t=>[t.item,t.role,!!t.rhythm]).sort()
   }:undefined;
@@ -828,7 +828,7 @@ export function bindTransformation(plan,graph,ask,e){
 // Only compare demands served by the same observable variable, carrier
 // and consumables. The two goal-specific predictions must agree on the
 // effect of each operation. A dissenting transition is left open.
-function priceDeliveries(proposals,checked,left,usePeers){
+function priceDeliveries(proposals,checked,left,usePeers,conserve){
   const blocks=new Map();
   for(const p of proposals){
     const d=p.scheduleModel,r=p.calculation;
@@ -850,11 +850,16 @@ function priceDeliveries(proposals,checked,left,usePeers){
     if(new Set(goals).size<2)continue;
     const first=models[0],bound=representatives[0].calculation.budget;
     const signature=JSON.stringify([ids,goals,first.supplies,bound?.capacity,models.map(t=>t.rules)]);
-    const available=70000-(checked.expanded??0);
+    // An unmetered calculation is conditional. Keep work available
+    // when observations later establish a binding supply constraint.
+    const pool=!conserve?'expanded':bound?'metered':'tentative';
+    const available=(conserve?(bound?150000:12000):70000)-(checked[pool]??0);
     if(checked.has(signature)||available<ids.length)continue;
     checked.add(signature);
     let conflicts=0;
-    const identify=t=>t.p.map(key).join(';')+'|'+models.map(d=>d.keyOf(t)).join('/');
+    const identify=t=>t.p.map(key).join(';')+'|'+(conserve?
+      models.map(m=>m.phase(t.time)).join('/')+'#'+identity(t.x):
+      models.map(d=>d.keyOf(t)).join('/'));
     const step=(s,d)=>{
       const edge=(peers??first).advance(s,d);
       if(!edge?.state.x)return;
@@ -870,15 +875,29 @@ function priceDeliveries(proposals,checked,left,usePeers){
     };
     const result=compareSchedules(first.start,ids,first.commands,step,{
       identify,remaining:left,limit:Math.floor(available/ids.length),
-      dominates:(a,b)=>!bound||a.amount>=b.amount
+      dominates:(a,b)=>!bound||(conserve?keepsOptions(a,b):a.amount>=b.amount)
     });
-    checked.expanded=(checked.expanded??0)+result.expanded;
+    checked[pool]=(checked[pool]??0)+result.expanded;
+    if(conserve){
+      for(const t of result.results){
+        if(!t.commands)continue;
+        let state=first.start;
+        t.forecast=t.commands.map(d=>{
+          const next=(peers??first).advance(state,d);
+          const old=state;state=next.state;
+          return {p:next.p,amount:state.amount,charged:!!next.deposit,law:next.marker?.item,
+            changed:identity(state.x)!==identity(old.x),property:identity(state.x),via:next.method};
+        });
+      }
+      result.scope=bound?'measured reserve':'actions only';
+      result.proved=result.proved&&!conflicts;
+    }
     const feasible=result.results.filter(t=>t.cost!=null);
     for(const [id,plans] of set)for(const plan of plans){
       const trial=result.results.find(t=>t.first===id);
       if(!trial)continue;
       const matches=trial.commands?.[0]===plan.command.d;
-      const gain=result.proved&&matches&&feasible.length>1?
+      const gain=result.proved&&matches&&feasible.length>1&&(!conserve||bound)?
         routePrice*Math.log2((1+Math.max(...feasible.map(t=>t.cost)))/(1+trial.cost)):0;
       plan.calculation.schedule={...result,conflicts,shared:ids,conditional:true,first:id,matches,gain};
       plan.utility+=gain;

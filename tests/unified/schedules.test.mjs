@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compareSchedules} from '../../src/gsa/factors/schedules.mjs';
+import {compareSchedules,keepsOptions} from '../../src/gsa/factors/schedules.mjs';
 const graph=[
   [1,3],[4],[0],[2],[5],[6],[7],[8],[9],[3]
 ];
@@ -26,4 +26,23 @@ test('a released delivery can rearm before the other delivery',()=>{
   assert.deepEqual(r.preferred,[2]);
   assert.equal(r.results[0].events.filter(e=>e.reopened===1).length,1);
   assert.equal(r.results[0].cost,11);
+});
+
+test('two arrivals at the same time can have incomparable future supplies',()=>{
+  // Either draw early or economise. The last three steps are possible
+  // only if the source can still be tapped after the first delivery.
+  const next=({slot,used,amount},draw)=>{
+    if(!amount||slot===5)return;
+    if(draw&&slot!==0)return;
+    const charge=draw||slot===2&&!used;
+    return {state:{slot:slot+1,used:used|Number(charge),amount:charge?3:amount-1},settle:[slot+1]};
+  };
+  const run=dominates=>compareSchedules({slot:0,used:0,amount:3},[1,5],[true,false],next,
+    {remaining:6,identify:s=>s.slot,dominates});
+  assert.equal(run((a,b)=>a.amount>=b.amount).proved,false);
+  assert.equal(run(keepsOptions).minimum,5);
+  assert.equal(run(keepsOptions).results[0].commands[0],false);
+  assert(!keepsOptions({amount:3,used:1},{amount:2,used:2}));
+  assert(keepsOptions({amount:3,used:1},{amount:2,used:3}));
+  assert(!keepsOptions({used:0},{used:0,amount:1}));
 });
