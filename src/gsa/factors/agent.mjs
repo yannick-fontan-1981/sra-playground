@@ -210,6 +210,7 @@ export function configuration(policy){
     prescribedTests:checkpoint.prescribedTests&&!cut.includes('fixedinputs'),
     jointTests:checkpoint.jointTests&&!cut.includes('finalrequirements'),
     pairCosts:checkpoint.pairCosts&&!cut.includes('dualestimate'),
+    reuseCosts:checkpoint.reuseCosts&&!cut.includes('recompute'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

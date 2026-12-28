@@ -155,3 +155,14 @@ export function obligations(operators,target,order=2,limit=60000){
   return {quote,variables:size,pairs:pairs.length,
     states:tables.reduce((n,t)=>n+t.costs.size,0),edges:tables.reduce((n,t)=>n+t.edges,0)};
 }
+
+// The relaxation ignores visual identities, risk and time restrictions.
+// Retain it exactly while its operator images and role-specific goals
+// agree. Never carry a route or the transitory holders of the roles.
+export function rememberCosts(context,operators,target){
+  const key=JSON.stringify([target,distinct(operators.map(a=>a.p.join(','))).sort()]);
+  if(context.distances?.key===key)return {...context.distances.costs,reused:true};
+  const costs=obligations(operators,target);
+  context.distances=costs?{key,costs}:undefined;
+  return costs&&{...costs,reused:false};
+}

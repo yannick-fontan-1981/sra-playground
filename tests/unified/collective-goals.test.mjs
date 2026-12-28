@@ -50,7 +50,7 @@ test('one witnessed channel motivates a test of another and a later counterexamp
   assert.equal(t.priority[0].channel,'press');
 });
 
-import {obligations} from '../../src/gsa/factors/collective-goals.mjs';
+import {obligations,rememberCosts} from '../../src/gsa/factors/collective-goals.mjs';
 import {backwardCosts} from '../../src/gsa/factors/inverse-images.mjs';
 test('the price of isolating one occupant is invisible to the individual lower bound',()=>{
   const goal=[[0],[2]],opening=[[0],[1]],q=obligations([a,b],goal);
@@ -62,4 +62,16 @@ test('the price of isolating one occupant is invisible to the individual lower b
   assert.equal(obligations([c],[[1,3]]).quote([[0,2]]).bound,1);
   assert.equal(obligations([op(2,[1,1,0])],[[1]]),undefined);
   assert.equal(backwardCosts([3],x=>x?[x-1]:[],2).complete,false);
+});
+
+test('only the relaxed transition system and its goals authorize reuse, never a shared display',()=>{
+  const context={},goals=[[0],[2]];
+  const first=rememberCosts(context,[a,b],goals);
+  assert(!first.reused);
+  const second=rememberCosts(context,[{...b,risk:3},a,a],goals);
+  assert(second.reused);
+  assert.equal(first.quote,second.quote);
+  assert(!rememberCosts(context,[a,b],[[2],[0]]).reused);
+  assert(!rememberCosts(context,[a],[[2],[0]]).reused);
+  assert.equal(rememberCosts(context,[],goals),undefined);
 });

@@ -1,7 +1,7 @@
 // Compile competing visual descriptions into the same finite resource
 // problem. Positions are variables. A goal is a relation to satisfy for
 // every resource. Search has no access to the screen, layout or gestures.
-import {demands,recovery,obligations} from './collective-goals.mjs';
+import {demands,recovery,obligations,rememberCosts} from './collective-goals.mjs';
 import {costGoal,uniform,alternatives,reconsider} from './search.mjs';
 import {Alternatives,information,entailed,jointLaw} from './contexts.mjs';
 
@@ -304,7 +304,8 @@ export class Permutations{
       const retry=resume&&identity(resume.state)===identity(current)&&
         legal.find(t=>!t.guessed&&opKey(t.command)===opKey(resume.commands[0]));
       const tried=op=>op!==retry&&e.tried.has(opKey(op.command));
-      const costs=this.options.pairCosts?obligations(legal,target):undefined;
+      const costs=this.options.pairCosts?
+        (this.options.reuseCosts?rememberCosts(f,legal,target):obligations(legal,target)):undefined;
       const answer=arrange(current,legal,target,left,tried,18000,schedule?.period,f.suffix,costs);
       const comparison=this.options.jointTests&&!schedule&&f.probe&&legal.length&&left>=2?
         recovery(current,target,legal,answer,[f.probe,f.opening],left,arrange):undefined;
