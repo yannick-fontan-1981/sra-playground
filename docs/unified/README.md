@@ -9939,3 +9939,18 @@ La dernière ligne sélectionne les changements après coup pour diagnostiquer u
 | Clic choisi | 347 | 65,0 % | 67,6 % | 72,1 % | 66,1 % | 72,8 % |
 
 La combinaison bat la majorité locale sur 7 jeux, la dégrade sur 12 et fait égalité sur 8. Le sens de l'effet change si chaque comparaison pèse autant (55,1 % contre 58,6 %). Dans LS20, 486 comparaisons, 47,1 % contre 51,2 %. Ces observations testent la préférence sur des états distincts de jeux connus. Elles n'établissent aucune victoire supplémentaire par transfert. Vérification sur l'archive complète par `node scripts/unified/autonomous-effects.mjs --check`.
+
+### U224a–b · Reconnaître une occasion de bifurquer
+
+[Ouvertures avant action](evidence/U224a-openings.json.gz), [arbres et comparaisons par groupe exclu](evidence/U224b-choices.json.gz). Même ensemble que U223e, 15 312 possibilités dans 4 939 menus. L'opérateur `survey` suit des liens orientés pendant un nombre borné d'étapes, au moyen du parcours existant `follow`. Il décrit les options latérales qui disparaissent, apparaissent et redeviennent accessibles. Une ouverture prédite par le modèle peut être fictive. Le contrôle à huit pas ne certifie aucune impossibilité au-delà de son horizon. Les épreuves synthétiques couvrent aussi les transitions irréversibles, les cycles, les changements d'étiquette et une échéance temporelle sans grille.
+
+Même pondération entre jeux et mêmes exclusions U28. Proportion de premiers rangs, égalités partagées.
+
+| Cas | Choix | Uniforme | Poursuite | U223f | Arbre | Arbre et votes |
+|---|---:|---:|---:|---:|---:|---:|
+| Direction attendue simulable | 4 215 | 35,8 % | 56,1 % | 54,8 % | 54,5 % | 56,5 % |
+| Aucune prévision pour la direction précédente ou aucune direction précédente | 957 | 40,6 % | 40,6 % | 53,4 % | 54,4 % | 54,1 % |
+| Poursuite possible, mais changement démontré | 1 102 | 29,0 % | 0 % | 14,8 % | 14,6 % | 11,2 % |
+| Poursuite démontrée | 2 156 | 34,7 % | 100 % | 85,3 % | 83,8 % | 90,3 % |
+
+Sur l'ensemble des menus, y compris les prévisions manquantes, la combinaison obtient 47,9 % et la poursuite 47,8 %. Sur les 957 départs ou reprises, amélioration face à l'uniforme dans 25 jeux, recul dans 3. Le gain de 0,7 point sur U223f est faible. Les exceptions à la poursuite se dégradent. Tester uniquement l'exploration sans poursuite prévue, avec un témoin local. Cette sélection ne peut pas dépendre de la présence future du geste démontré. Vérification par `node scripts/unified/forecast-branches.mjs --check` et `node scripts/unified/teach-branches.mjs --check`. Pour reconstruire la première archive, mêmes arguments que U223e.
