@@ -1,6 +1,6 @@
 // Hypotheses of completed distributions. One state transition and one
 // cost model apply whether the objective is grouping or assignment.
-import {compose,transfer,complete,identity} from './allocation.mjs';
+import {compose,transfer,complete,identity,lifting} from './allocation.mjs';
 import {chronology} from './timing.mjs';
 import {imprint,inferReferences,previews} from './references.mjs';
 import {distributions} from './populations.mjs';
@@ -18,7 +18,7 @@ function terms(s,p){
 // Offer compiled calls alongside the ordinary finite search. Each
 // application is checked on the current state, including the source
 // already selected by the player. Keep a cheaper independent plan.
-export function grouped(spec,places,left,focus,patterns,flat){
+export function grouped(spec,places,left,focus,patterns,flat,permit){
   if(!patterns?.length)return flat;
   const cap=Math.floor((left+Number(focus!=null))/2);
   let best=flat;
@@ -42,10 +42,10 @@ export function grouped(spec,places,left,focus,patterns,flat){
         })
       });
       const {answer,stats}=expandGroup(patterns,places,{from,to,size},
-        (q,i,j)=>transfer(spec,q,i,j),{maxSteps:cap,equivalence});
+        (q,i,j)=>permit&&!permit()?undefined:transfer(spec,q,i,j),{maxSteps:cap,equivalence});
       if(!answer||answer.moves.length>cap)continue;
       const {moves,next,...binding}=answer;
-      const rest=complete(spec,next)?[]:compose(spec,next,2*(cap-moves.length))?.moves;
+      const rest=complete(spec,next)?[]:compose(spec,next,2*(cap-moves.length),undefined,undefined,undefined,permit)?.moves;
       if(!rest)continue;
       const route=moves.concat(rest);
       if(best&&(best.moves.length<route.length||best.subdivision&&best.moves.length===route.length))continue;
@@ -57,8 +57,28 @@ export function grouped(spec,places,left,focus,patterns,flat){
   }
   return best;
 }
-function nominate(spec,places,focus,left,verify,patterns){
-  const trail=grouped(spec,places,left,focus,patterns,compose(spec,places,left,focus));
+// Spend a fixed number of primitive transition queries. A successful
+// reduction gives an upper bound for further search. Failure leaves the
+// entire outstanding contract to the finite planner. A reduction is
+// retained if both independent plans have the same price.
+export function invest(spec,places,left,focus,patterns,max){
+  let paid=0;
+  const visit=()=>{
+    if(paid>=max)return false;
+    paid++;
+    return true;
+  };
+  const group=grouped(spec,places,left,focus,patterns,undefined,visit);
+  const spent=paid,stop=group?group.cost-2:left;
+  const plain=stop>=0&&paid<max&&lifting(spec,places)*2-Number(focus!=null)<=stop?
+    compose(spec,places,stop,focus,undefined,max+1,visit,lifting):undefined;
+  return {answer:plain??group,paid,spent,upper:group?.cost};
+}
+function nominate(spec,places,focus,left,verify,patterns,estimate){
+  const budgeted=estimate&&patterns?.length?invest(spec,places,left,focus,patterns,6400):undefined;
+  // Keep the independent historical fallback if a restricted search
+  // cannot build a complete route. Report the two prices separately.
+  const trail=budgeted?.answer??grouped(spec,places,left,focus,patterns,compose(spec,places,left,focus));
   if(!trail)return;
   const path=trail.moves.flatMap(move=>move.map(i=>spec.sites[i].p));
   if(focus!=null)path.shift();
@@ -70,7 +90,9 @@ function nominate(spec,places,focus,left,verify,patterns){
   if(path.length>left)return;
   const phase=trail.moves.length?(focus==null?'select':'apply'):'confirm';
   const [from,to]=trail.moves[0]??[];
-  return {phase,path,from,to,object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded,cut:trail.cut,subdivision:trail.subdivision};
+  return {phase,path,from,to,object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded,cut:trail.cut,subdivision:trail.subdivision,
+    ...(budgeted&&{pricing:{paid:budgeted.paid,procedure:budgeted.spent,upper:budgeted.upper,
+      fallback:!budgeted.answer,chosen:trail.cost}})};
 }
 function proposition(q,spec){
   const {facts}=spec;
@@ -105,7 +127,7 @@ export class Commitments{
         const claim=proposition(context,spec);
         const id=JSON.stringify([claim.sites,claim.desired]);
         if(this.rejected.has(id))continue;
-        const trial=nominate(spec,spec.places,spec.focus,left,menu.includes(5),patterns);
+        const trial=nominate(spec,spec.places,spec.focus,left,menu.includes(5),patterns,this.options.liftTests);
         if(!trial)continue;
         possible.push({identity:id,claim,spec,memorize:this.options.reference&&imprint(context.old,spec),places:spec.places,focus:spec.focus,observed:0});
       }
@@ -123,7 +145,7 @@ export class Commitments{
     const h=this.current;
     if(!h)return;
     const {spec,places,focus}=h;
-    const v=nominate(spec,places,focus,left,menu.includes(5),patterns);
+    const v=nominate(spec,places,focus,left,menu.includes(5),patterns,this.options.liftTests);
     if(!v){this.abandon();return}
     const phase=v.phase;
     if(phase==='apply'&&!q?.mark){this.abandon();return}
@@ -134,7 +156,7 @@ export class Commitments{
     const prior=h.observed+Number(!!h.spec.explanation);
     const predicted=prior/(prior+1);
     const application={phase,from:v.from,to:v.to,object:v.object,proposal:h.claim,
-      ledger:identity(places),observed:h.observed,...v.subdivision&&{subdivision:v.subdivision}};
+      ledger:identity(places),observed:h.observed,...v.pricing&&{pricing:v.pricing},...v.subdivision&&{subdivision:v.subdivision}};
     plans.push({command,terms:t,relation:'distribute',route:v.path,allocation:application,
       expanded:v.expanded,cut:v.cut,utility:1+predicted});
   }

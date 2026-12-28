@@ -204,6 +204,7 @@ export function configuration(policy){
     directedEvidence:checkpoint.directedEvidence&&!cut.includes('risksupport'),
     calendarTests:checkpoint.calendarTests&&!cut.includes('cycleproof'),
     nestTests:checkpoint.nestTests&&!cut.includes('nestproof'),
+    liftTests:checkpoint.liftTests&&!cut.includes('preparationcost'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {distill,expandGroup} from '../../src/gsa/factors/subdivision.mjs';
-import {grouped} from '../../src/gsa/factors/commitments.mjs';
-import {compose,transfer,complete} from '../../src/gsa/factors/allocation.mjs';
+import {grouped,invest} from '../../src/gsa/factors/commitments.mjs';
+import {compose,transfer,complete,lifting} from '../../src/gsa/factors/allocation.mjs';
 import {indices} from '../../src/gsa/factors/collections.mjs';
 function job(n,p){
   return {capacity:Array(p).fill(n),items:indices(n).map(()=>({where:[1]})),
@@ -68,4 +68,29 @@ test('a successful group transfer may still require an independent suffix',()=>{
   assert.equal(proposal.subdivision.tail,1);
   const last=proposal.moves.reduce((q,[a,b])=>transfer(spec,q,a,b),places);
   assert(complete(spec,last));
+});
+
+test('uncovering a dependent item charges a mandatory return only when its cover has a unique home',()=>{
+  const s=job(3,4),state=opening(3,4);
+  s.items[2].where=[0];s.items[1].where=[0,3];
+  assert.equal(lifting(s,state),4);
+  const trial=invest(s,state,20,undefined,learn(),500);
+  assert.equal(trial.answer.cost,8);
+  assert(trial.paid<=500);
+  assert.equal(invest(s,state,7,undefined,learn(),500).answer,undefined);
+  assert.equal(invest(s,state,7,0,learn(),500).answer.cost,7);
+  assert.equal(invest(s,state,10,1,learn(),500).answer,undefined);
+});
+
+test('a speculative upper bound and an independent search share one budget',()=>{
+  const s=job(3,3),state=opening(3,3);
+  s.precedence=[];
+  const trial=invest(s,state,20,undefined,learn(),500);
+  assert(trial.upper>trial.answer.cost);
+  assert.equal(trial.answer.cost,6);
+  for(const k of [0,1,3,20]){
+    const q=invest(s,state,20,undefined,learn(),k);
+    assert(q.paid<=k);
+    if(q.answer)assert(complete(s,q.answer.moves.reduce((p,[a,b])=>transfer(s,p,a,b),state)));
+  }
 });

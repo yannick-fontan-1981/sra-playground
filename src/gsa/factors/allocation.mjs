@@ -23,7 +23,23 @@ export function transfer(spec,places,i,j){
   return next;
 }
 export const identity=p=>p.map(a=>a.join(',')).join('/');
-export function compose(spec,places,remaining,focus,blocked=new Set(),limit=2200){
+// A member that is already well placed but covers a necessary
+// departure must leave and return (or use another allowed home).
+// Any other member above that departure must also be lifted once.
+// Thus each unsettled state has a positive, admissible lower bound.
+export function lifting(spec,places){
+  let work=0;
+  for(const [j,v] of places.entries()){
+    let trapped=false;
+    for(const i of v){
+      const goal=spec.items[i].where;
+      if(!goal.includes(j)){trapped=true;work++}
+      else if(trapped)work+=goal.length===1?2:1;
+    }
+  }
+  return work;
+}
+export function compose(spec,places,remaining,focus,blocked=new Set(),limit=2200,permit,bound){
   if(complete(spec,places))return {moves:[],cost:0,expanded:0,cut:false};
   const budget=Math.floor((remaining+Number(focus!=null))/2);
   const unsettled=places.reduce((n,x,k)=>n+x.filter(i=>!spec.items[i].where.includes(k)).length,0);
@@ -33,13 +49,16 @@ export function compose(spec,places,remaining,focus,blocked=new Set(),limit=2200
     if(i===j||!spec.capacity[j]||!places[i].length&&!spec.capacity[i])continue;
     if(!spec.items.some(t=>!t.admissible||t.admissible.includes(j)))continue;
     operations.push({command:[i,j],project:p=>{
+      if(permit&&!permit())return;
       const state=transfer(spec,p,i,j);
       if(state)return {state,cost:1};
     }});
   }
-  const goal=costGoal(p=>complete(spec,p),{worth:1});
+  let done=false;
+  const goal=costGoal(p=>complete(spec,p)&&(done=true),{worth:1});
   const trial=alternatives(places,operations,[goal],{
     identify:identity,remaining:budget,limit,
+    ...(bound&&{estimate:s=>bound(spec,s),complete:()=>done}),
     avoid:op=>focus!=null&&op.command[0]!==focus||blocked.has(op.command.join('/'))
   });
   const first=trial.paths[0];
