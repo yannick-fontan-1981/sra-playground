@@ -9849,3 +9849,15 @@ Recul sur AMZE, GLOB et THER dans les deux variantes. Le coût inférieur accomp
 **5/5 jeux et 30/30 niveaux** sur chacune des deux vues. 365 gestes natifs et 359 sous transformation combinée. Identité des gestes, décisions et effets physiques pour 10/10 parcours par rapport à U215c. CPU cumulé de 95,7 s contre 79,6 s historiquement, charges de machine différentes. Aucune conclusion de gain de vitesse ou d'effet sur le nombre de victoires. Dans RSWP la distribution est examinée mais les commandes retenues relèvent d'autres raisonnements.
 
 L'examen des retraits possibles réemploie le graphe des préconditions. Il distingue une suite la plus courte, les retraits indispensables à toute solution et une exploration interrompue. Aucune invocation de cette recherche supplémentaire pendant ces dix parcours. 65 tests existants et cinq nouveaux passent. Les essais incluent 504 comparaisons exhaustives avec des sous-ensembles d'inventaires, des réservations qui se chevauchent et des colis en file. Revoir avec `node scripts/unified/success-admission.mjs` et `node --test tests/unified/teaching-admission.test.mjs`.
+
+### U222b · Contrôle masqué du nouveau test d'occupation
+
+[Verdict sur le panel entier](evidence/U222b-verdict.json). Le pilote U222a à `5bb7465e3` conserve **60/138 jeux et 442/931 niveaux**. 15 858 gestes, 1 759 s cumulées, même empreinte de rejeu que U217f. Aucune régression, aucune admission. Aucun nom de jeu détecté dans les 337 modules inspectés.
+
+### U222d · Déplacements conjoints
+
+La loi d'admission U222a et la consommation atomique U219b s'appliquent maintenant au mouvement entre piles, à l'échange d'emplacements et aux rotations de longueur quelconque. Tous les départs lisent l'état initial. Les arrivées lisent les occupants restants et les arrivées antérieures dans l'ordre annoncé. Une opération qui exige deux fois le même exemplaire échoue sans modification partielle.
+
+[Profils et contrôles](evidence/U222d-relocation.json.gz), pilote `84289b121`. Trois consommateurs déjà observés avant l'extraction. Transferts tentés en simulation et appels de l'opérateur d'échange respectivement 7 094/0 dans HANO, 2 443/16 dans RSWP et 205 668/3 441 dans SB26. Le second opérateur sert aussi à déplacer un occupant vers une place vide. **218 662** appels communs au total en vue native. Les **18 niveaux sur 18** sont rejoués dans chacune des deux vues. 291 et 285 gestes. Pour les six parcours, les empreintes des décisions, des trajectoires et des résultats physiques sont identiques à U215c. CPU cumulé de 61,5 s contre 50,4 s, sans isolation de la charge.
+
+30 tests, dont les 867 permutations non triviales jusqu'à six éléments et leur inverse, des déplacements au sein d'un atelier et plusieurs arrivées ordonnées. Vérifier avec `node scripts/unified/success-admission.mjs --check U222d` et `node --test tests/unified/teaching-relocation.test.mjs`.

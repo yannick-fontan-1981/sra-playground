@@ -13,10 +13,23 @@ export function admission(block=read(file)){
     return {checks,clearance:t['admission/clearance']??0};
   });
 }
+const movements=['allocation/transfer','residual-stock/exchange'];
+const other=evidence+'U222d-relocation.json.gz';
+export function relocation(block=read(other)){
+  return compareUse(block,movements,t=>{
+    const checks=t['relocation/relocate'],assignments=t['allocation/transfer']??0;
+    const exchanges=t['residual-stock/exchange']??0;
+    assert(checks>0);
+    assert.equal(checks,assignments+exchanges);
+    return {checks,assignments,exchanges};
+  });
+}
 if(import.meta.main){
-  const dir=process.argv[2];
-  const input=dir?gather(dir,'U222a',callers):read(file);
-  const {uses,summary}=admission(input);
-  if(dir)save(file,input);
+  const [dir,tag='U222a']=process.argv.slice(2);
+  assert(['U222a','U222d'].includes(tag));
+  const [audit,src,names]=tag==='U222d'?[relocation,other,movements]:[admission,file,callers];
+  const input=dir&&dir!=='--check'?gather(dir,tag,names):undefined;
+  const {uses,summary}=audit(input);
+  if(input)save(src,input);
   console.log(uses,summary);
 }
