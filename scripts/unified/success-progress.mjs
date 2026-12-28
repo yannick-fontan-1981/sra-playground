@@ -70,6 +70,8 @@ import {crossingEvidence} from './success-crossings.mjs';
 import {crossingTrials} from './transfer-crossings.mjs';
 import {registerEvidence} from './success-registers.mjs';
 import {timingTrials as registerTiming} from './transfer-registers.mjs';
+import {layerEvidence as registerLayers} from './success-layers.mjs';
+import {layerTrials as otherLayers} from './transfer-layers.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -605,6 +607,19 @@ export function revisions(){
       'Conserver les adresses séparées. Dater chaque effet distinguable et ne pas assimiler deux images identiques à deux effets. Évaluer séparément le temps consommé par retrait d’une occurrence à état extérieur égal.',{...p,transfer:a});
     record('STCK',4,'principle',['ordered-interventions','register-contrasts','programs'],
       'Croiser omissions et échanges à inventaire fixe. Mesurer déplacement, atteinte de la cible et crédit dans le même horizon, en tenant compte des ordres de réponse possibles.',{...p,transfer:a});
+  }
+  {
+    const p=registerLayers(),a=otherLayers();
+    assert(p.views.every(t=>t.finished&&t.active===!!t.anchors&&t.exact===t.margin+t.covered));
+    assert(p.views.filter(t=>t.active).every(t=>t.margin&&t.covered&&t.distinct));
+    assert(p.survival&&p.motion&&p.decisive&&p.open&&a.independent&&a.blocked);
+    assert(a.occluded&&a.samples&&a.samples+a.occluded===a.missing&&a.missing===a.corrupt);
+    record('STCK',7,'model',['opaque-layers','instructions','visible-reserves'],
+      'Représenter la position d’appui, l’identité de la partie et sa visibilité. Une marge coupe le champ sans supprimer les parties attendues ni garantir leur présence.',{...p,transfer:a});
+    record('STCK',7,'principle',['opaque-layers','visible-reserves','register-study'],
+      'Annoncer les positions et propriétés qui devraient redevenir mesurables après un mouvement. Distinguer une réapparition après masque, une sortie de champ et un échantillon manquant.',{...p,transfer:a});
+    record('STCK',9,'principle',['instructions','visible-reserves','register-study'],
+      'Croiser la résistance au premier contact et la date de lecture du programme. Tester tous les ordres adverses avant de retenir une explication par la disparition, la résistance ou le mouvement.',{...p,transfer:a});
   }
   return updates;
 }

@@ -6,7 +6,7 @@ import {geometry} from './success-orders.mjs';
 import {signature} from './interventions.mjs';
 import {instructionFields} from '../../src/gsa/factors/actor-registers.mjs';
 import {advance} from '../../src/gsa/factors/register-study.mjs';
-import {initialState,tick,copy,agreement,success,stamp} from '../../src/gsa/factors/instructions.mjs';
+import {initialState,tick,copy,agreement,success} from '../../src/gsa/factors/instructions.mjs';
 import {conclusion,turnVariants} from '../../src/gsa/factors/register-contrasts.mjs';
 
 export function ordinary(f,s){
@@ -35,7 +35,7 @@ export function experimenter(visit){
 }
 
 export async function testWord({branch,f,open,view,scene,before},plan,hook){
-  let grid=scene,here=copy(before),edit;
+  let grid=scene,here=copy(before),edit,announced;
   function* commands(){
     for(const input of plan.edits){
       edit=advance(f,here,input,grid);
@@ -44,7 +44,10 @@ export async function testWord({branch,f,open,view,scene,before},plan,hook){
     }
     edit=undefined;
     assert.deepEqual(here.word.slice(0,here.h[0]),plan.word);
-    for(const _ of plan.path)yield view.act({d:5});
+    for(const _ of plan.path){
+      announced=hook?.before?.({f,here,grid});
+      yield view.act({d:5});
+    }
   }
   const result=await branch(commands(),(s,credit,j)=>{
     grid=view.scene(s);
@@ -61,7 +64,7 @@ export async function testWord({branch,f,open,view,scene,before},plan,hook){
       n.p[0]>=0&&!success(n)&&agreement(f,n,grid));
     if(compatible.length!==1)return {ambiguous:compatible.length};
     const [after]=compatible;
-    const extra=hook?.({prior:here,after,grid,credit,dead,j:j-plan.edits.length,state:s});
+    const extra=hook?.after?.({announced,f,prior:here,after,grid,credit,dead,j:j-plan.edits.length,state:s});
     here=after;
     return {frames:s.frames.length,match:conclusion(after),end:ordinary(f,after),dead,...extra};
   },effect=>effect.dead||effect.ambiguous!=null);
