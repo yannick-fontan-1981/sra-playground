@@ -57,3 +57,6 @@ export class ChoiceHistory{
     }
   }
 }
+
+// Forward-only control. No feedback or weights from another world.
+export const localVotes=slots.map(k=>[k,k.endsWith('.inert')?-1:1]);

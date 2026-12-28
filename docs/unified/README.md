@@ -9801,3 +9801,19 @@ Sur les 582 adresses remplacées, 544 ont le même résultat. Parmi les 38 écar
 Les ex æquo se partagent le rang. L'expérience améliore le premier rang face à l'image dans 43 jeux sur 46. Une interruption coupe la chaîne causale et un changement de disposition efface les adresses. L'évaluation porte sur des décisions prises après le préfixe de la démonstration. Il reste à mesurer le comportement sur le chemin de l'agent lui-même et les effets réellement produits par ces choix.
 
 Reproduction avec `node scripts/unified/choice-scenes.mjs <cache>` puis `node scripts/unified/teach-choice-history.mjs --check <cache>`. Les cinq tests de `teaching-priority-votes` et le réapprentissage intégral reproduisent le résultat.
+
+### U221c · Essais physiques à passé commun
+
+[Journal des essais vérifiables](evidence/U221c-history.json.gz). À chacun des 2 442 préfixes, tirer parmi les premiers ex æquo avec le même quantile déterministe, sans consulter le geste suivant. Confronter au moteur natif ou reprendre une observation vérifiée au même préfixe et au même point. 3 620 essais distincts supplémentaires, 226 431 gestes payés dont 211 517 pour rejouer des préfixes. 2 781 retours par annulation, 7 par remise à zéro et 832 reconstructions. Moyennes des taux à poids égal entre jeux. Les deux dernières colonnes sont des comptes bruts.
+
+| Méthode | Image changée | Effet public reproduit | Niveaux franchis en un geste | Dont au dernier choix démontré |
+|---|---:|---:|---:|---:|
+| Uniforme | 31,04 % | 6,08 % | 9 | 7/156 |
+| Historique local, poids égaux | 84,99 % | 33,24 % | 42 | 42/156 |
+| Image, poids transmis | 48,12 % | 21,85 % | 31 | 31/156 |
+| Image et dernier changement, poids transmis | 55,18 % | 20,96 % | 27 | 27/156 |
+| Historique et image, poids transmis | 82,66 % | 35,55 % | 36 | 36/156 |
+
+Le témoin local donne un vote par propriété déjà éprouvée, avec un vote négatif pour une absence de réponse. Comparé à ce témoin, le modèle complet reproduit davantage d'effets mais franchit six fins de niveau de moins. Cet écart fragilise l'emploi d'une imitation comme fonction d'objectif. Tous les bras repartent des mêmes préfixes gagnants. Aucune de ces mesures n'est une résolution autonome.
+
+Contrôle indépendant du journal avec `node scripts/unified/test-choice-history.mjs --check`. Pour le reconstruire, utiliser `--run <dossier> <cache-U211c> 0 1` puis `--pack <dossier> <cache-U211c>`.
