@@ -257,6 +257,7 @@ export function configuration(policy){
     targetClasses:checkpoint.targetClasses&&!cut.includes('classlessons'),
     contingent:checkpoint.contingent&&!cut.includes('replyplans'),
     conditionalTests:checkpoint.conditionalTests&&!cut.includes('antecedenttests'),
+    branchAccess:checkpoint.branchAccess&&!cut.includes('pointbranches'),
     scopeInquiry:checkpoint.scopeInquiry&&!cut.includes('scopeprobe'),
     regular:checkpoint.regular&&!cut.includes('regularity'),
     noPreserve:cut.includes('preserve'),noPeriod:cut.includes('period'),noReflection:cut.includes('reflections'),
@@ -500,6 +501,7 @@ export class Reasoner{
     const agreements=this.options.noForms?[]:correspondences(e,s);
     for(const [i,link] of agreements.entries())link.model=bindMatch(graph,link,i);
     const test=this.study?.next(b);
+    if(this.options.branchAccess&&this.access)e.registerExperiments=plans=>this.access.catalogue(o,plans);
     let plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements,this.space,this.sequence,test?.act,this.study,this.delivery,this.revision,this.transactions);
     if(plan?.course?.live?.retry&&!this.options.noRecovery&&this.initial.hash!==o.frame_hash){
       const prior=this.history.at(-1),tried=e.restarts??=new Set();
@@ -522,12 +524,13 @@ export class Reasoner{
     const experiment=this.study?.initiate(this.sequence,b,plan,this.history.at(-1),this.initial,this.history.length);
     if(experiment)return returnTo(experiment);
     let access;
-    if(!plan||!test&&plan.utility<-.8){
+    const exhausted=!plan||!test&&plan.utility<-.8;
+    if(exhausted||!test&&this.access?.repeated(o,plan)){
       access=this.access?.request(b,this.initial,this.history.at(-1));
-      if(!access)return;
-      if(access.host)return returnTo({...access,ref,
+      if(!access&&exhausted)return;
+      if(access?.host)return returnTo({...access,ref,
         rationale:'a verified earlier branch still offers a new experiment',question:access.proof});
-      plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
+      if(access)plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
     }
     const c=plan.command,a=action(c);
     if(!menu.includes(c.d))throw Error('Unlicensed initiative');

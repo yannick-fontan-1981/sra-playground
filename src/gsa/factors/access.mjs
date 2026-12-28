@@ -3,6 +3,8 @@
 // a new experiment. Equal images are a hypothesis of state identity.
 // A contrary transition invalidates that shortcut for the rest of the
 // episode. Never export coordinates or a path to the next episode.
+import {opKey} from './effects.mjs';
+const edgeId=c=>c.p?opKey(c):c.d;
 const actions=menu=>menu.filter(d=>d>0&&d<6);
 const address=({hash,menu,status})=>hash+'|'+menu+'|'+status;
 const snapshot=o=>({hash:o.frame_hash,menu:o.available_action_refs.join(','),status:o.state,ref:o.observation_ref});
@@ -21,12 +23,36 @@ export class Access{
     }
     return this.states.get(id);
   }
+  // The point domain comes from the same sensory proposals as direct
+  // play. Never treat all pixels as equally plausible actions. A point
+  // belongs to exactly one public state including its current menu.
+  catalogue(o,plans){
+    if(!this.options.branchAccess||!o.available_action_refs.includes('ACTION6')||o.state==='GAME_OVER')return;
+    const current=this.read(snapshot(o));
+    const points=new Map();
+    for(const {command:c,relation}of plans){
+      if(relation!=='responseTo'||c.d!==6||!c.p)continue;
+      const key=edgeId(c);
+      if(!points.has(key))points.set(key,{d:c.d,p:c.p.slice()});
+    }
+    current.points=points;
+    current.choices=actions(o.available_action_refs.map(k=>Number(k.slice(6)))).concat([...points.keys()]);
+  }
+  repeated(o,plan){
+    if(!this.options.branchAccess||!plan?.command.p||plan.route||plan.relation!=='responseTo')return false;
+    const current=this.read(snapshot(o));
+    const edge=current.edges.get(edgeId(plan.command));
+    return !!edge&&!edge.inconsistent;
+  }
   learn(before,c,o){
-    if(c.p||c.d<1||c.d>5)return;
+    if(c.d<1||c.d>5&&!(this.options.branchAccess&&c.d===6&&c.p))return;
+    if(c.p&&(c.d!==6||!before.menu.split(',').includes('ACTION6')))return;
     const a=this.read(before),b=this.read(snapshot(o));
-    const prior=a.edges.get(c.d);
+    const key=edgeId(c);
+    const prior=a.edges.get(key);
     const inconsistent=!!prior&&(prior.inconsistent||prior.dest!==b.id);
-    a.edges.set(c.d,{dest:b.id,ref:o.observation_ref,inconsistent,mark:o.frame_hash});
+    a.edges.set(key,{dest:b.id,ref:o.observation_ref,inconsistent,mark:o.frame_hash,
+      ...c.p&&{command:{d:c.d,p:c.p.slice()}}});
   }
   request(b,initial,previous){
     const current=this.read(snapshot(b.o));
@@ -40,7 +66,10 @@ export class Access{
       for(const d of node.choices)if(!node.edges.has(d))outstanding++;
       for(const edge of node.edges.values())if(!edge.inconsistent)component.add(this.states.get(edge.dest));
     }
-    if(!this.engaged&&!this.options.noAccessBudget&&outstanding>b.left)return;
+    // A ranked address list is an open set of hypotheses. Only budget
+    // the chosen path and one trial, not a sweep of the whole picture.
+    const points=!!current.points?.size;
+    if(!points&&!this.engaged&&!this.options.noAccessBudget&&outstanding>b.left)return;
     const queue=[{node:current,path:[],refs:[]}],seen=new Set();
     const routes=[];
     const options=this.options;
@@ -61,7 +90,8 @@ export class Access{
         const proof={relation:'access',source:b.o.observation_ref,firstObserved:current.ref,goal:node.ref,alternatives:fresh,
           via:refs,actions:path,outstanding,expanded:seen.size,cost:path.length+1};
         if(control)return {...control,proof};
-        return {d:path[0]??fresh[0],expected:first?.mark,proof};
+        const command=path.length?first?.command:node.points?.get(fresh[0]);
+        return {...(command??{d:path[0]??fresh[0]}),expected:first?.mark,proof};
       }
       if(options.noLinkedAccess||path.length+1>=b.left)continue;
       for(const [d,edge] of node.edges){

@@ -73,7 +73,8 @@ export const series={
   U216c:['factoredtestedlessons','testedinputs',['HANO','LP85','MIND','SB26']],
   U216f:['factoredtargetclasses','classlessons',['HANO','LP85','MIND','SB26']],
   U217e:['factoredcontingent','replyplans',['MIND','REGN']],
-  U218d:['factoredconditionaltests','antecedenttests',['HANO','LP85','MIND','SB26']]
+  U218d:['factoredconditionaltests','antecedenttests',['HANO','LP85','MIND','SB26']],
+  U220a:['factoredobservedbranches','pointbranches',['AMZE','GLOB','PIPE','REWI']]
 };
 export function pack(dir,policies,cohort){
   const trials=[];

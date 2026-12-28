@@ -220,6 +220,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   }
   e.pursuit?.assess(plans);
   const sorted=plans.filter(x=>Number.isFinite(x.utility)).sort((a,b)=>b.utility-a.utility);
+  if(!experiment)e.registerExperiments?.(sorted);
   if(!sorted.length)return;
   const choice=e.contacts?.compare(s,sorted);
   if(choice){
@@ -271,8 +272,10 @@ export function pointRole(s,c){return c.p?locus(s,c.p):undefined}
 // Preserve its original evaluation and the directional predictions.
 export function accessPlan(e,s,menu,methods,forecaster,request){
   const {ranked,bodies}=ground(e,s);
+  const command={d:request.d,...request.p&&{p:request.p}};
+  const focus=pointRole(s,command);
   const plan=directProbes(e,s,menu,ranked).find(t=>t.command.d===request.d)??
-    {command:{d:request.d},terms:[],utility:0};
+    {command,terms:focus?[focus]:[],utility:0};
   plan.relation='access';
   plan.bodies=bodies;
   plan.operation=suitability(e.activity,s,menu,methods).get(family(request.d));
