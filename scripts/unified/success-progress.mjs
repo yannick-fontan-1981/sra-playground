@@ -15,6 +15,7 @@ import {suffixes} from './success-suffixes.mjs';
 import {observations} from './success-surveys.mjs';
 import {repairs} from './success-repairs.mjs';
 import {links as transmissionChecks} from './success-conduits.mjs';
+import {dialChecks} from './success-dials.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -226,6 +227,19 @@ export function revisions(){
     for(const dimension of ['model','principle'])record('HOLE',5,dimension,['topology','interventions','temporary-links'],
       'Le moteur représente plusieurs préparations temporaires avec leur retour obligatoire. Leur coût complet est comparé à la voie directe. Les suppressions unitaires et les suites intégrales ont été rejouées. Une hypothèse encore indécise ne supplante pas la décision éprouvée.',
       {source:'U211x-effects',prices,omissions,proof});
+  }
+  {
+    const {source,results,proof:witness}=dialChecks();
+    const transfer=read(evidence+'U211z-paired.json.gz').filter(t=>!t.row.policy.includes('without'));
+    const claims=transfer.flatMap(t=>t.decisions.flatMap(d=>d.modeling?.question?.hypotheses??[]))
+      .filter(t=>t.relation==='completeValue').map(t=>t.basis);
+    const repeats=claims.filter(t=>t.periods?.some(p=>p.period>1&&p.shorter?.removed>0)).length;
+    assert(repeats&&claims.some(t=>t.tour)&&claims.some(t=>t.price));
+    assert(results.length>1&&results.every(t=>t.accepted===3&&t.rejected===3&&t.affordable>=2));
+    assert(results.some(t=>t.short.removed>0)&&results.some(t=>t.phase?.some(v=>v>0)));
+    record('TR87',2,'principle',['operators','cyclic-controls','reconstruction','synthesis'],
+      'Le moteur sépare les transitions exercées des inverses conjecturés et chiffre les visites. Les omissions de tours complets et le retrait supplémentaire d’une mutation ont été mesurés sur chaque niveau avec le même suffixe.',
+      {source,witness,repeats,controls:results.map(t=>[t.period,t.accepted,t.affordable,t.rejected])});
   }
   return updates;
 }

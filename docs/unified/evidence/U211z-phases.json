@@ -1,0 +1,1 @@
+{"seed":33415,"n":1250,"calibration":20000,"cases":3750,"unchanged":282,"proof":"ecd7322bb0d8bb6e3a5b91b293a6d31736a1a7356e3a82d9df5846b63b209418","first":{"served":1821,"includingTraining":1416,"incorrect":1928,"cost":15279},"all":{"served":1803,"includingTraining":1140,"incorrect":0,"cost":212091},"selected":{"served":2916,"includingTraining":2135,"incorrect":0,"cost":94220}}

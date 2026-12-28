@@ -19,8 +19,9 @@ import {samples,prefixes,submissions} from './teaching-discrimination.mjs';
 import {materials,queues,scopes} from './teaching-finances.mjs';
 import {screens} from './teaching-surveys.mjs';
 import {distribution} from './teaching-transmission.mjs';
+import {alphabets} from './teaching-alphabets.mjs';
 const instruments={
-  distribution,
+  alphabets,distribution,
   screens,
   materials,queues,scopes,
   samples,prefixes,submissions,

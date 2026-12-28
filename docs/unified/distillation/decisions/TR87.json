@@ -1,0 +1,478 @@
+{
+  "version": 1,
+  "code": "TR87",
+  "path": "5dd8a030fc5450b87354dea16029291616e176f785f23ad20ec432b9f9739197",
+  "instrument": "alphabets",
+  "world": "Des liaisons définissent un langage de blocs typés. Une marque désigne le champ libre. Ses valeurs accessibles dépendent du type et de la portée de la commande.",
+  "principle": "Inférer la segmentation et les intermédiaires avant d’agir. Quand le domaine éditable bascule, chercher les lois qui expliquent la paire imposée et chiffrer accès et édition ensemble.",
+  "limits": "La répétition d’un motif ne prouve pas que les états invisibles se répètent. Un inverse extrait par symétrie reste conjectural et une dérivation explicative peut avoir des rivales.",
+  "next": "Modifier la période ou le coût de visite, tester l’omission de tours et mettre à l’épreuve une autre assignation de la même relation.",
+  "levels": [
+    {
+      "goal": "Relier les exemples unitaires, mesurer le retour du symbole puis fermer les cinq obligations.",
+      "program": "lecture essai essai essai essai essai retour inverse edition navigation edition edition navigation edition navigation edition edition edition navigation edition accord"
+    },
+    {
+      "goal": "Déployer quatre entrées en sept sorties en vérifiant les limites de chaque bloc.",
+      "program": "expansion essai essai essai essai essai retour inverse edition edition navigation edition edition edition navigation bloc bloc bloc navigation bloc bloc bloc navigation bloc bloc navigation bloc bloc bloc navigation bloc accord"
+    },
+    {
+      "goal": "Construire une segmentation couvrant les huit signes avant toute simplification locale.",
+      "program": "segment essai essai essai essai essai retour inverse navigation couple couple navigation couple couple navigation edition edition edition navigation bloc bloc navigation bloc bloc bloc navigation contraction accord"
+    },
+    {
+      "goal": "Déduire le mot par deux relations, éviter le détour et garder la place déjà correcte.",
+      "program": "composer composer reste navigation composer navigation composer composer reste navigation composer reste navigation epargner composer composer reste navigation composer composer terme"
+    },
+    {
+      "goal": "Inverser la tâche pour modifier la table plutôt que les exemples fixes.",
+      "program": "basculer regle visite visite regle regle visite solidaire visite solidaire visite regle visite synthese"
+    },
+    {
+      "goal": "Construire une table liée à deux étages et tenir compte de la phase interne des paires.",
+      "program": "latent latent visite latent latent latent visite visite phase visite latent visite latent visite visite phase phase visite latent latent visite visite cloture"
+    }
+  ],
+  "rules": {
+    "lecture": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        34,
+        44
+      ],
+      "signal": "Des couples de supports reprennent les deux familles du bas. Des marques encadrent une seule position.",
+      "model": "Le lien est une correspondance typée et les marques indiquent une variable éditable.",
+      "aim": "Vérifier quelle extrémité de la relation peut varier.",
+      "rival": "La commande déplace les deux rangées ensemble.",
+      "test": "Comparer une mutation et une commande perpendiculaire sur la même scène.",
+      "principle": "Séparer le contenu, le domaine et la variable de décision.",
+      "transfer": "Affectation de valeurs à une table de conversion.",
+      "exception": "Des marques fixes peuvent n’être qu’une décoration.",
+      "reading": "La distinction entre éditer l’image et éditer une règle fournit deux sens de résolution."
+    },
+    "essai": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        69,
+        81
+      ],
+      "signal": "Une même unité garde le foyer pendant les changements.",
+      "model": "Chaque commande d’édition ajoute un arc entre deux valeurs du même type.",
+      "aim": "Compléter le graphe de transitions avant de supposer un alphabet ordonné.",
+      "rival": "L’ordre de lecture sur le plateau est aussi celui de l’opérateur.",
+      "test": "Enregistrer la nouvelle valeur et contrôler l’absence de changement ailleurs.",
+      "principle": "Apprendre les successeurs séparément pour chaque famille.",
+      "transfer": "Paramètres de machines, menus et gammes discrètes.",
+      "exception": "Un opérateur peut saturer ou dépendre d’une autre commande.",
+      "reading": "Les trois inventaires visibles peuvent avoir des ordres de mutation différents."
+    },
+    "retour": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        69,
+        81
+      ],
+      "signal": "La recherche a visité des états distincts sous la même opération.",
+      "model": "Le retour au mot initial propose une période, sous réserve que le contexte reste stable.",
+      "aim": "Fermer la chaîne avec une observation réelle.",
+      "rival": "Une répétition visuelle garantit toujours un retour de tout le système.",
+      "test": "Comparer configuration, foyer et suite après omission de tours entiers.",
+      "principle": "Conserver la connaissance acquise même si la boucle est physiquement supprimable.",
+      "transfer": "Réglage d’un mécanisme à positions, sondage de modes.",
+      "exception": "Une horloge ou un compteur peut différencier deux visites.",
+      "reading": "Le graphe des mutations fournit une hypothèse de cycle vérifiable."
+    },
+    "inverse": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        69,
+        81
+      ],
+      "signal": "L’essai dans un sens a fermé une chaîne sans ambiguïté.",
+      "model": "L’autre sens peut être la réciproque de cet opérateur.",
+      "aim": "Tester le prédécesseur sur la première correction.",
+      "rival": "La touche voisine ouvre un menu différent.",
+      "test": "Prédire le symbole, vérifier le foyer puis enregistrer le sens exercé séparément.",
+      "principle": "Conserver la distinction entre inverse conjecturé et transition observée.",
+      "transfer": "Accès bidirectionnel à une ressource ordonnée.",
+      "exception": "Une branche multiple interdit de choisir l’inverse par simple symétrie.",
+      "reading": "Le rejeu décrit ne contrôle pas toutes les inverses. Les retours de ce parcours apportent une vérification supplémentaire."
+    },
+    "edition": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        93,
+        105
+      ],
+      "signal": "Une seule place doit changer, son témoin est déterminé par une paire.",
+      "model": "L’identité de la forme modulo rotation donne la valeur demandée.",
+      "aim": "Approcher la cible par un chemin dans le graphe appris.",
+      "rival": "Le nombre de pas dépend uniquement du rang spatial dans la table.",
+      "test": "Vérifier le prochain symbole tout en gardant les autres places intactes.",
+      "principle": "Une identité doit rester stable sous les transformations vérifiées.",
+      "transfer": "Conversion entre unités repérées par des pictogrammes.",
+      "exception": "Des orientations peuvent être sémantiquement différentes.",
+      "reading": "Les paires utilisées ne couvrent pas nécessairement tout le tableau."
+    },
+    "navigation": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        69,
+        81
+      ],
+      "signal": "Le contrôle change de position sur un axe distinct de celui des mutations.",
+      "model": "Le foyer parcourt les emplacements et peut franchir une extrémité.",
+      "aim": "Amener la prochaine obligation sous contrôle.",
+      "rival": "Changer le foyer modifie le symbole précédent.",
+      "test": "Prédire son nouvel indice et l’intégrité de tous les mots.",
+      "principle": "Séparer les opérations d’accès des opérations de transformation.",
+      "transfer": "Sélecteurs rotatifs, files de préparation.",
+      "exception": "Un sélecteur borné peut s’arrêter au bord.",
+      "reading": "La navigation cyclique concerne les unités éditables."
+    },
+    "accord": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        103,
+        115
+      ],
+      "signal": "Il reste une modification à une extrémité déjà liée.",
+      "model": "La réception exige que le mot entier s’obtienne par substitution.",
+      "aim": "Fermer la concordance globale.",
+      "rival": "Une ressemblance locale suffit ou une confirmation séparée est requise.",
+      "test": "Tester la dérivation de toutes les positions avant le retour du dernier geste.",
+      "principle": "Contrôler le critère terminal au niveau de l’ensemble transformé.",
+      "transfer": "Vérification d’une configuration ou d’un encodage.",
+      "exception": "La dérivation peut être ambiguë ou incomplète.",
+      "reading": "Le but est une relation complète entre les deux suites."
+    },
+    "expansion": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        129,
+        142
+      ],
+      "signal": "Le nombre de places de sortie excède celui des entrées.",
+      "model": "Le côté d’une liaison peut développer une unité en plusieurs.",
+      "aim": "Allouer les positions selon les tailles des images.",
+      "rival": "Chaque entrée coûte une sortie, les autres sont vides.",
+      "test": "Calculer les bornes puis prédire les modifications sur ces sorties.",
+      "principle": "Inférer l’arité à partir des exemples de relations.",
+      "transfer": "Macros de fabrication, expansion de codes.",
+      "exception": "Une règle sans témoin doit rester incertaine.",
+      "reading": "Toutes les paires disponibles ne sont pas nécessaires à cette expansion."
+    },
+    "bloc": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        129,
+        142
+      ],
+      "signal": "Plusieurs positions du résultat proviennent d’une seule entrée.",
+      "model": "Les obligations conservent leur origine commune mais sont réglées séparément.",
+      "aim": "Atteindre le bon membre sans décaler les voisins.",
+      "rival": "Un membre de l’expansion remplace automatiquement les autres.",
+      "test": "Comparer la portée obtenue à la largeur du champ sélectionné.",
+      "principle": "Distinguer composition logique et couplage physique.",
+      "transfer": "Conversion d’un ordre en plusieurs attributs éditables.",
+      "exception": "Un autre contrat peut rendre tout le bloc solidaire.",
+      "reading": "Les deux expansions de tailles différentes imposent des bornes cumulatives."
+    },
+    "segment": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        171,
+        190
+      ],
+      "signal": "La longueur des côtés d’entrée varie et certaines valeurs reviennent.",
+      "model": "Plusieurs découpes de la source sont à mettre en concurrence.",
+      "aim": "Retenir celles qui couvrent toute la suite et remplissent exactement la sortie.",
+      "rival": "Un préfixe lisible suffit à imposer le reste.",
+      "test": "Vérifier les bornes jusqu’au dernier symbole, puis les corrections promises.",
+      "principle": "Garder une segmentation globale avant de sélectionner les contraintes locales.",
+      "transfer": "Lecture de séquences dont les unités changent de taille.",
+      "exception": "Des analyses complètes distinctes peuvent survivre.",
+      "reading": "Le bloc de trois et le bloc double nécessitent une lecture intégrale."
+    },
+    "couple": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        171,
+        186
+      ],
+      "signal": "Deux lettres successives ont un témoin commun de même longueur.",
+      "model": "Les frontières du témoin résultent d’une segmentation, même à longueur égale.",
+      "aim": "Réparer les deux positions finales sans les confondre.",
+      "rival": "Leurs origines sont nécessairement deux règles indépendantes.",
+      "test": "Contrôler les deux positions par des actions séparées et valider la suite complète.",
+      "principle": "Une longueur conservée ne démontre pas l’indépendance des entrées.",
+      "transfer": "Recodage de motifs groupés.",
+      "exception": "Plusieurs segmentations peuvent prédire le même résultat.",
+      "reading": "Une paire source peut expliquer ensemble deux sorties."
+    },
+    "contraction": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        171,
+        190
+      ],
+      "signal": "Une suite de plusieurs lettres explique une place de la sortie.",
+      "model": "Une transformation peut réduire la taille tout en imposant un seul résultat.",
+      "aim": "Régler cette place sous la contrainte de la suite source entière.",
+      "rival": "Seule la première lettre contraint l’image.",
+      "test": "Contrôler le mot prévu et l’acceptation de la segmentation totale.",
+      "principle": "Porter une contrainte sur un groupe même si le résultat est atomique.",
+      "transfer": "Agrégation d’indices ou reconnaissance d’un motif.",
+      "exception": "Une sous-séquence manquante suspend la conclusion.",
+      "reading": "La réduction du bloc de trois est compatible avec les développements voisins."
+    },
+    "composer": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        212,
+        226
+      ],
+      "signal": "Les types aux extrémités ne sont pas directement connectés.",
+      "model": "Le type intermédiaire relie deux familles de règles relues dans la scène.",
+      "aim": "Dériver un mot transitoire puis la valeur attendue à cet indice.",
+      "rival": "Une même identité impose partout le même dictionnaire.",
+      "test": "Exiger un témoin pour chaque composition avant de prédire l’édition.",
+      "principle": "Réutiliser les opérations et reconstruire les correspondances locales.",
+      "transfer": "Conversion d’unités avec une représentation pivot.",
+      "exception": "Une étape absente ou deux chemins incompatibles imposent une enquête.",
+      "reading": "L’étage intermédiaire couvre les sept entrées de la demande."
+    },
+    "reste": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        231,
+        247
+      ],
+      "signal": "Un cycle complet a déjà été mesuré pour la famille en question.",
+      "model": "Le reste détermine le déplacement utile à contexte fixe.",
+      "aim": "Vérifier la correction avec le trajet court.",
+      "rival": "Le nombre total de tours déclenche un objectif caché.",
+      "test": "Exécuter zéro, un et deux tours avant la même suite, puis en retirer une mutation.",
+      "principle": "Tester séparément redondance matérielle et apport informatif.",
+      "transfer": "Calibrage de sélecteurs avec une remise à zéro coûteuse.",
+      "exception": "La suppression est conditionnelle aux autres effets et aux délais.",
+      "reading": "Les quatorze actions du rejeu décrit servent d’hypothèse de retrait. Elles ne figurent pas dans ce trajet plus court."
+    },
+    "epargner": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        235,
+        242
+      ],
+      "signal": "Le symbole survolé réalise déjà la composition demandée.",
+      "model": "Une place satisfaite nécessite parfois un passage sans écriture.",
+      "aim": "La franchir en conservant sa valeur.",
+      "rival": "Chaque étape de navigation doit être suivie d’une correction.",
+      "test": "Comparer le déplacement seul et une mutation du même foyer.",
+      "principle": "Distinguer coût de traversée et coût de travail.",
+      "transfer": "Inspection d’une chaîne d’opérations.",
+      "exception": "Une validation par visite peut encore être nécessaire.",
+      "reading": "La quatrième place du mot convient dès le départ."
+    },
+    "terme": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        224,
+        242
+      ],
+      "signal": "Les deux dérivations couvrent la même séquence de positions.",
+      "model": "La dernière édition doit fermer une composition entière.",
+      "aim": "Obtenir la transition de niveau sans validation intermédiaire.",
+      "rival": "Un seul étage satisfait suffit.",
+      "test": "Prévoir le crédit et comparer les autres commandes au même point.",
+      "principle": "Contrôler les obligations des étapes intermédiaires.",
+      "transfer": "Compilation par plusieurs transformations typées.",
+      "exception": "L’absence de crédit doit rouvrir les lectures concurrentes.",
+      "reading": "Une image du premier étage sert à calculer la suivante."
+    },
+    "basculer": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        251,
+        264
+      ],
+      "signal": "Le foyer entoure maintenant une règle.",
+      "model": "Les exemples sont fixes et le domaine des paramètres libres change.",
+      "aim": "Identifier quelles parties du système peuvent bouger.",
+      "rival": "On doit continuer à modifier le mot résultat.",
+      "test": "Déplacer la sélection et vérifier que les marques restent sur la table.",
+      "principle": "Localiser les degrés de liberté avant de choisir le sens du calcul.",
+      "transfer": "Synthèse d’une loi à partir d’exemples imposés.",
+      "exception": "Certaines interfaces modifient à la fois règles et cas.",
+      "reading": "Le changement de place du foyer est le premier indice de l’inversion."
+    },
+    "regle": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        265,
+        277
+      ],
+      "signal": "Le champ édité participe à une règle explicative.",
+      "model": "Un exemple fixe impose des contraintes aux valeurs accessibles.",
+      "aim": "Proposer une assignation compatible avec les répétitions.",
+      "rival": "Il faut reproduire une table canonique unique.",
+      "test": "Prédire la nouvelle valeur, contrôler les deux exemples et essayer une autre solution.",
+      "principle": "Évaluer les modèles par ce qu’ils produisent.",
+      "transfer": "Identification de paramètres à observations imposées.",
+      "exception": "Une règle inutilisée peut rendre la solution non unique.",
+      "reading": "Les doublets aident à fixer les correspondances."
+    },
+    "visite": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        320,
+        328
+      ],
+      "signal": "Les marques se déplacent entre des côtés de tailles différentes.",
+      "model": "Le cycle de sélection porte sur des unités, indépendamment du nombre de lettres.",
+      "aim": "Rejoindre une obligation en comptant les gestes de déplacement.",
+      "rival": "Les deux membres d’une paire sont deux étapes de navigation.",
+      "test": "Comparer l’indice prédit et les symboles présents après déplacement.",
+      "principle": "Chiffrer l’accès aux paramètres comme une partie de la réalisation.",
+      "transfer": "Sélection d’outils commandés par une seule interface.",
+      "exception": "Une disposition nouvelle impose de revalider l’ordre.",
+      "reading": "Le dernier exemple décrit un cycle de côtés et son retour au point initial."
+    },
+    "solidaire": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        271,
+        277
+      ],
+      "signal": "Les marques encadrent une paire de valeurs identiques.",
+      "model": "L’opérateur peut être partagé par plusieurs positions.",
+      "aim": "Changer la paire ensemble et garder l’égalité.",
+      "rival": "Seule la première lettre tourne.",
+      "test": "Compter les valeurs modifiées et tester l’absence de changements extérieurs.",
+      "principle": "Apprendre le support commun d’une intervention.",
+      "transfer": "Paramètres liés, registres répétés.",
+      "exception": "L’identité de la paire ne sépare pas encore écriture commune et copie.",
+      "reading": "La largeur contrôlée change avec le côté choisi."
+    },
+    "synthese": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        289,
+        303
+      ],
+      "signal": "Un dernier changement complète la table proposée.",
+      "model": "Des affectations différentes pourraient couvrir le même exemple.",
+      "aim": "Recevoir le crédit de la configuration effectivement obtenue.",
+      "rival": "L’acceptation exige exactement le dictionnaire du témoin.",
+      "test": "Dériver la relation complète et tester le dernier changement face à ses alternatives.",
+      "principle": "Ne réclamer une cause unique qu’en présence d’une contradiction discriminante.",
+      "transfer": "Synthèse de programmes sous contraintes.",
+      "exception": "Un seul exemple ne garantit pas le transfert de la table.",
+      "reading": "La table du témoin n’est pas le seul but logiquement possible."
+    },
+    "latent": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        343,
+        358
+      ],
+      "signal": "Les sorties comportent des répétitions et des paires inversées sans témoin intermédiaire visible.",
+      "model": "Les variables cachées doivent pouvoir être réalisées par des côtés accessibles puis décodées par les règles suivantes.",
+      "aim": "Associer les positions extrêmes tout en préservant le centre.",
+      "rival": "Il existe une traduction directe indépendante pour chaque place finale.",
+      "test": "Énumérer les témoins typés et vérifier leur conséquence sur l’exemple fixe.",
+      "principle": "Inférer les contraintes relationnelles avant le nom des variables cachées.",
+      "transfer": "Découverte d’un encodage intermédiaire dans un processus composé.",
+      "exception": "Plusieurs codages peuvent rester indiscernables.",
+      "reading": "Le doublet central et les deux extrémités contraignent les codes possibles."
+    },
+    "phase": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        357,
+        365
+      ],
+      "signal": "Deux membres différents changent ensemble.",
+      "model": "La distance entre leurs phases peut rester constante au cours du décalage.",
+      "aim": "Distinguer une opération commune d’une copie.",
+      "rival": "Chaque membre peut être ajusté indépendamment ou tous prennent la même valeur.",
+      "test": "Prédire le couple atteint, exercer un cycle et comparer le décalage relatif à chaque visite.",
+      "principle": "Calculer le domaine atteignable de la variable conjointe.",
+      "transfer": "Rotations liées de plusieurs molettes et sélecteurs synchrones.",
+      "exception": "Une transition asymétrique invalide l’invariant.",
+      "reading": "La relation interne de la paire restreint la synthèse sans fixer ses deux valeurs."
+    },
+    "cloture": {
+      "unit": [
+        3,
+        4
+      ],
+      "lines": [
+        392,
+        410
+      ],
+      "signal": "La dernière mutation change un paramètre de la première table.",
+      "model": "Plusieurs dictionnaires compatibles ont des frais de navigation différents.",
+      "aim": "Réaliser une solution complète sans exiger les identités du témoin.",
+      "rival": "Toutes les affectations compatibles ont le même coût ou la même acceptation.",
+      "test": "Mesurer la dérivation finale, le coût de visite, l’acceptation et une table alternative.",
+      "principle": "Distinguer existence, coût d’accès et vérification en situation.",
+      "transfer": "Réalisation de programmes différents préservant le même exemple.",
+      "exception": "La meilleure solution explorée dépend de la famille d’opérateurs et de la direction supposée.",
+      "reading": "Le décompte proposé par l’oracle est borné à son modèle. Une solution calculée doit encore être exécutée."
+    }
+  }
+}
