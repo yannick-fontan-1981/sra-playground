@@ -1,5 +1,5 @@
 import {supportOrders} from './support-orders.mjs';
-import {visibleFaces,extension} from './lattice-faces.mjs';
+import {visibleFaces,extension,rebind,rootOrders} from './lattice-faces.mjs';
 import {sameSequence,encoded} from './collections.mjs';
 import {key} from './scene.mjs';
 
@@ -63,5 +63,23 @@ export function scaffold(input,path){
     const same=other.size===demand&&[...other.values()].every(t=>full.get(key(t.point))?.c===t.c);
     return {item,same};
   });
-  return {...result,temporary,visibleWithout,alternatives};
+  const effects=result.omissions.map(({item,blocked})=>{
+    const placements=[],steps=[];
+    const possible=rootOrders(input).map(order=>({order,layers:[],deviations:[]}));
+    for(const [j,t]of path.entries()){
+      if(j===item)continue;
+      const actual=rebind(input,placements,t.p,path[0].origin);
+      if(actual)placements.push(actual);
+      for(const h of possible){
+        const x=h.order==='local'?actual:rebind(input,h.layers,t.p,path[0].origin,h.order);
+        if(x)h.layers.push(x);
+        if(encoded(x)!==encoded(actual))h.deviations.push({j,actual:x??null});
+      }
+      const sameProjection=!!actual&&sameSequence(t.origin,actual.origin);
+      steps.push({j,actual:actual??null,sameProjection,substitute:sameProjection&&actual.depth!==t.depth});
+    }
+    const laws=possible.filter(t=>t.deviations.length).map(({order,deviations})=>({order,deviations}));
+    return {item,blocked,steps,laws};
+  });
+  return {...result,temporary,visibleWithout,alternatives,effects};
 }

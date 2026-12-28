@@ -16,3 +16,18 @@ test('a support no longer present in the goal can still be a precondition',()=>{
   assert.equal(x.contrasts[0].status,'required in model');
   assert.equal(x.contrasts.find(t=>t.role.kind==='omit'&&t.role.item===1).status,'avoidable');
 });
+
+import {visibleFaces,rebind,rootOrders} from '../../src/gsa/factors/lattice-faces.mjs';
+import {projection,sample} from '../../src/gsa/factors/lattice-projection.mjs';
+test('an omitted support can expose a legal seed at a different depth',()=>{
+  const axes=[[0,-4],[4,2],[-4,2]],space=projection(axes);
+  const sides=axes.map((p,i)=>({ink:i,p:p.map(x=>x/2),cells:[p.map(x=>x/2)]}));
+  const input={axes,space,sample:sample(axes),model:{board:[0,0,60,60],anchors:[[16,16],[20,10]],sides}};
+  const t=rebind(input,[],[20,8],[16,16]);
+  assert.equal(t.depth,0);assert.deepEqual(t.cell,[1,0,-1]);
+  const alternative=space.cell([4,-6],3);
+  assert.deepEqual(alternative,[2,1,0]);
+  assert.deepEqual(space.project(t.cell),space.project(alternative));
+  assert(rootOrders(input).includes(-1));
+  assert(visibleFaces(input,[t],-1).size===3);
+});

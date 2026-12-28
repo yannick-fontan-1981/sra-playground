@@ -34,8 +34,8 @@ export function plan(input,chart,state){
   }
   return placed;
 }
-export function predict(input,layers){
-  return faceColors(visibleFaces(input,layers));
+export function predict(input,layers,order){
+  return faceColors(visibleFaces(input,layers,order));
 }
 export function matches(s,input,colors){
   const {board:[l,u,r,b],palette,zoom}=input.model;

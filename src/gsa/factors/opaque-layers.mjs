@@ -3,9 +3,9 @@
 import {key} from './scene.mjs';
 import {sameEncoding} from './collections.mjs';
 
-export function paintLayers(items,{depth,paint,covers,within}){
+export function paintLayers(items,{depth,paint,covers,within,compare}){
   const visible=new Map(),outside=[];
-  for(const item of items.slice().sort((a,b)=>depth(a)-depth(b))){
+  for(const item of items.slice().sort(compare??((a,b)=>depth(a)-depth(b)))){
     if(covers)for(const [k,t]of visible)if(covers(item,t.point))visible.delete(k);
     for(const sample of paint(item)){
       if(within&&!within(sample.point))outside.push(sample);
