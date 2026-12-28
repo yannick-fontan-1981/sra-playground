@@ -23,7 +23,8 @@ class NoHistory extends SelfAudit{
     return super.revise(...args);
   }
 }
-const variants={base:AccessChanges,passive:Passive,forget:NoHistory,adaptive:SelfAudit,readability:Readability};
+class Extended extends Readability{extended=true}
+const variants={base:AccessChanges,passive:Passive,forget:NoHistory,adaptive:SelfAudit,readability:Readability,extended:Extended};
 const conditions={
   intact:()=>({}),
   absent:()=>({absent:0}),
@@ -88,4 +89,23 @@ export function study(){
 const groups=study();
 for(const {name,totals} of groups)
   console.log(name,...Object.values(totals).map(t=>t.measured+'/'+t.secondHalf));
-writeFileSync('docs/meta/M97.json',JSON.stringify({episodesPerCell:4,stepsPerEpisode:12,groups})+'\n');
+// Enumerate every eight-position visibility schedule. The suffix repeats
+// the first four positions. For each method only its own observations
+// are available. Neither time nor the schedule is given to the learner.
+const exhaustive=[];
+for(const cost of [0,.02])for(const truth of [false,true]){
+  const totals={};
+  for(const [variant,Agent] of Object.entries({adaptive:SelfAudit,readability:Readability,extended:Extended})){
+    const acc=totals[variant]={measured:0,better:0,equal:0,worse:0};
+    for(let mask=0;mask<256;mask++){
+      const bit=i=>(mask>>(i%8))&1;
+      const {measured}=episode(Agent,i=>({silent:bit(i)}),['a','b','c'],cost,truth);
+      const baseline=Array.from({length:12},(_,i)=>bit(i)).reduce((a,b)=>a+b,0);
+      acc.measured+=measured;
+      acc[measured===baseline?'equal':measured>baseline?'better':'worse']++;
+    }
+  }
+  exhaustive.push({cost,truth,totals});
+  console.log(cost,truth,totals);
+}
+writeFileSync('docs/meta/M98.json',JSON.stringify({episodesPerCell:4,stepsPerEpisode:12,groups,exhaustive})+'\n');

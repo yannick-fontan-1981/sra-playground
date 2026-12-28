@@ -12,7 +12,7 @@ const estimates=(s,at)=>[
   (1+s.recent)/(2+s.weight),
   s.last===undefined ? .5:s.last?2/3:1/3,
   s.last===undefined ? .5:s.last?1/3:2/3,
-  ...clocks.map(c=>s.last===undefined ? .5:(s.last!==(phase(at,c)!==phase(s.at,c))?2/3:1/3))
+  ...clocks.slice(0,s.loss.length-4).map(c=>s.last===undefined ? .5:(s.last!==(phase(at,c)!==phase(s.at,c))?2/3:1/3))
 ];
 export function readModel(record,at=record?.at+1){
   if(!record)return {method:'unknown',probability:.5};
@@ -24,9 +24,9 @@ export function readModel(record,at=record?.at+1){
   const i=compatible.reduce((best,j)=>p[j]>p[best]?j:best);
   return {method:['frequency','discounted','persistence','alternation'][i]??'phase',clock:clocks[i-4],probability:p[i],alternatives:compatible.map(j=>p[j])};
 }
-export function updateModel(previous,readable,at=previous?previous.at+1:0){
-  if(typeof readable!=='boolean')throw Error('expected a trial');
-  const s=previous??{count:0,hits:0,recent:0,weight:0,loss:Array(4+clocks.length).fill(0)};
+export function updateModel(previous,readable,at=previous?previous.at+1:0,extended=false){
+  if(typeof readable!=='boolean'||!Number.isSafeInteger(at)||at<0||previous&&at<=previous.at)throw Error('expected a trial');
+  const s=previous??{count:0,hits:0,recent:0,weight:0,loss:Array(4+(extended?clocks.length:1)).fill(0)};
   const loss=estimates(s,at).map((p,i)=>s.loss[i]+(p-Number(readable))**2);
   return {at,count:s.count+1,hits:s.hits+Number(readable),last:readable,
     weight:s.weight/2+1,recent:s.recent/2+Number(readable),loss};
@@ -40,6 +40,7 @@ export class Readability extends SelfAudit{
   constructor(counts,audit,statistics=readCounts()){
     super(counts,audit);
     this.readability=statistics;
+    this.extended=false;
   }
   estimate(history,branch){
     return readModel(history?.readings.get(key(branch)),history?.clock);
@@ -50,10 +51,10 @@ export class Readability extends SelfAudit{
     if(!lost||alternate){
       const name=key(alternate??p);
       const prior=h.readings.get(name);
-      const next=updateModel(prior,measured,h.clock);
+      const next=updateModel(prior,measured,h.clock,this.extended);
       this.readability.observed++;
       if(!measured)this.readability.silent++;
-      if(prior&&readModel(prior).method!==readModel(next).method)this.readability.changes++;
+      if(prior&&readModel(prior,h.clock).method!==readModel(next).method)this.readability.changes++;
       h.readings.set(name,next);
     }
     h.clock++;
