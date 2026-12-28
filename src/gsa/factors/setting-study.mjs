@@ -6,7 +6,9 @@ import {sameEncoding as same} from './collections.mjs';
 import {ground} from './setting-grounding.mjs';
 import {hit} from './setting-panels.mjs';
 import {stateOf,rulesOf,forecast,testForecast,chosen,transition,target} from './setting-pairs.mjs';
-import {program} from './setting-plans.mjs';
+import {program,estimateEdits} from './setting-plans.mjs';
+import {order} from './setting-pairs.mjs';
+import {substitutes} from './reassignments.mjs';
 import {Effects} from './setting-effects.mjs';
 
 
@@ -119,6 +121,22 @@ export class SettingStudy extends RevisableStudy{
       if(!worlds?.length)return;
       this.plan=plan;
     }
+    if(this.options.performerTests&&!plan.substitution){
+      const decision=substitutes(plan.path,{
+        opening:state,
+        cost:batch=>batch.reduce((n,t,i)=>n+estimateEdits(z.controls[i],t),0),
+        simulate:(s,p)=>checkPath(model,s,p,this.blocked,plan.delay),
+        equivalent:(a,b)=>same(a.bags,b.bags)&&same(order(a.places),order(b.places)),
+        complete:target
+      });
+      if(decision){
+        plan.substitution=decision.proof;
+        if(decision.proof.choice){
+          plan.path=decision.path;
+          worlds=checkPath(model,state,plan.path,this.blocked,plan.delay);
+        }
+      }
+    }
     const batch=plan.path[0];
     const next=edit(z,batch);
     const commit=!next;
@@ -133,6 +151,7 @@ export class SettingStudy extends RevisableStudy{
       predicted:worlds[0],commit,commands:batch,remaining:worlds.length,mapping,covered:z.covered,
       ...z.memory.reading&&{dictionary:z.memory.reading},
       ...contributions?.length&&{contributions},
+      ...plan.substitution&&{substitution:plan.substitution},
       tested:plan.tested,expanded:plan.expanded,effect:next&&{i:next.i,what:next.what,value:next.value},
       outcome:worlds.at(-1),complete:target(worlds.at(-1))};
     return {command,proof,terminal,future:plan.path.slice(1),expected,edit:next,state,
@@ -155,6 +174,7 @@ export class SettingStudy extends RevisableStudy{
         for(const t of q.proof.mapping)if(signs.has(t.sign))
           this.support.set(t.form,1+(this.support.get(t.form)??0));
         this.plan.path.shift();
+        this.plan.substitution=undefined;
         this.blocked=[];
         for(const site of q.expected.used){
           const demand=z?.memory.symbols.find(t=>t.arity===1&&signs.has(t.row));
