@@ -9817,3 +9817,19 @@ Reproduction avec `node scripts/unified/choice-scenes.mjs <cache>` puis `node sc
 Le témoin local donne un vote par propriété déjà éprouvée, avec un vote négatif pour une absence de réponse. Comparé à ce témoin, le modèle complet reproduit davantage d'effets mais franchit six fins de niveau de moins. Cet écart fragilise l'emploi d'une imitation comme fonction d'objectif. Tous les bras repartent des mêmes préfixes gagnants. Aucune de ces mesures n'est une résolution autonome.
 
 Contrôle indépendant du journal avec `node scripts/unified/test-choice-history.mjs --check`. Pour le reconstruire, utiliser `--run <dossier> <cache-U211c> 0 1` puis `--pack <dossier> <cache-U211c>`.
+
+### U221d · Comparer le choix d'un objet et l'atteinte du but
+
+Expérience à `5e755c83521be32e1bac0b1eb2363f50ed620fd7`. Le rapport des poids appris départage deux sondages de même nature, uniquement si son avantage compense la perte d'utilité. L'agent se souvient de ses propres observations, y compris après les retours. Chaque comparaison conserve les propriétés, le vote et la réponse observée. 24 tests passent.
+
+[Avec planification](evidence/U221d-paired.json), les douze paires sur AMZE, GLOB, PIPE et REWI en trois vues finissent toutes. Les 876 gestes des deux bras ont le même déroulement par paire. Aucune comparaison retenue par le pilote. L'absence de différence ne valide donc pas le mécanisme.
+
+[Sans planification d'itinéraires](evidence/U221d-withdrawal.json.gz), neuf réussites du corpus, même pilote et même mémoire, trajectoires propres. Les décisions, préfixes, gestes et rejeux sont contrôlés par `node scripts/unified/trial-actions.mjs --check U221d`.
+
+| Priorité exploratoire | Comparaisons | Changements de choix | Jeux | Niveaux | Gestes | CPU pilote |
+|---|---:|---:|---:|---:|---:|---:|
+| Référence | 0 | 0 | 1 | 12 | 1 012 | 99,3 s |
+| Effets locaux | 636 | 341 | 0 | 6 | 823 | 82,0 s |
+| Effets et votes appris | 492 | 337 | 0 | 4 | 721 | 78,9 s |
+
+Recul sur AMZE, GLOB et THER dans les deux variantes. Le coût inférieur accompagne l'arrêt précoce. Les 337 révisions dues aux votes ne prouvent aucun progrès stratégique. Ne pas retenir cette règle dans la référence ni la tester sur les non-admis à ce stade. L'étude suivante porte sur le partage des contraintes de placement et les conditions qui changent l'issue d'une action.
