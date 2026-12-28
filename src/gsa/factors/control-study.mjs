@@ -53,7 +53,10 @@ export class ControlStudy{
     this.restart=restart;
     this.spent=new Set();
   }
-  boundary(){this.active=undefined;this.start=undefined;this.trial=undefined}
+  boundary(){this.active=undefined;this.start=undefined;this.trial=undefined;this.review=false;this.replan=false}
+  // Feedback has the visual result but may omit host controls. Check the
+  // current menu and remaining cost only when a new gesture is requested.
+  consider(){this.review=true}
   initial(b,estimate){
     this.start??={signature:signature(b),price:Math.max(1,estimate??0),level:b.o.levels_completed};
   }
@@ -68,10 +71,24 @@ export class ControlStudy{
     const initial=contradictions(this.charts().map(t=>t.mass));
     if(!initial.length)return;
     this.spent.add(start.signature);
+    this.reconsider=true;
     this.active={initial,tested:0,tries:[0,0,0,0],idle:new Set(),start};
+  }
+  advise(intent){
+    const q=this.meaning.advise(intent);
+    if(!this.reconsider||q.key)return q;
+    // An existing probe can also test an unresolved input. Never press
+    // a known incompatible key just because its label used to match.
+    const readings=this.charts().map(chart=>chart.choices(intent).tied);
+    const common=readings[0].filter(d=>readings.every(set=>set.includes(d)));
+    if(!common.length||common.includes(intent)&&common.length>1)return q;
+    const cost=d=>this.charts().reduce((s,t)=>s+t.count[d-1],0);
+    const key=common.sort((a,b)=>cost(a)-cost(b))[0];
+    return {...q,key,provisional:true,possible:common};
   }
   propose(b){
     if(this.trial)throw Error('Outstanding investigation');
+    if(this.review){this.review=false;this.investigate(b)}
     if(!this.active)return;
     const {start,tries,initial,idle,tested}=this.active;
     const left=b.left-start.price-1;
@@ -84,9 +101,12 @@ export class ControlStudy{
         reason:'isolateUnexplainedResponse',question:{initial,tested,control:i+1},
         expected:expected.split('/')[0]}};
     }
+    this.active.reverse=undefined;
     const assigned=directions.map(d=>this.meaning.advise(d).key??null);
     const confirmed=assigned.filter(Boolean).length;
-    const candidate=left>0&&tested<directions.length*2&&confirmed<directions.length&&four(b)&&
+    const resolved=directions.every(d=>this.charts().every(t=>t.choices(d).key!=null)&&
+      new Set(this.charts().map(t=>t.choices(d).key)).size===1);
+    const candidate=left>0&&tested<directions.length*2&&confirmed<directions.length&&!resolved&&four(b)&&
       b.o.state==='NOT_FINISHED'&&askChannel(this.charts(),tries,idle);
     const evidence={initial,assigned,reserve:start.price,tested};
     if(candidate){
@@ -98,6 +118,9 @@ export class ControlStudy{
     }
     if(!this.restart||!b.canReset||b.left<=start.price||start.level!==b.o.levels_completed||
        signature(b)===start.signature||!tested&&!confirmed){
+      // Observations made outside an existing plan invalidate its stale
+      // prefix even if a cycle returned to the same visible arrangement.
+      this.replan=tested>0;
       this.active=undefined;
       return;
     }
@@ -126,11 +149,11 @@ export class ControlStudy{
       changes(scan(b.rows),scan(next.rows)):[];
     const naming=this.meaning.note(pressed,reading);
     const {idle,tries}=this.active;
-    if(changed)idle.clear();else idle.add(candidate.i);
+    if(changed&&naming)idle.clear();else idle.add(candidate.i);
     tries[candidate.i]++;
     this.active.tested++;
     if(credit)this.boundary();
-    else if(changed&&!naming&&next.canUndo)this.active.reverse={signature:signature(b),i:candidate.i};
+    else if(changed&&!naming)this.active.reverse={signature:signature(b),i:candidate.i};
     const observed=[...new Set(reading.map(t=>t.heading-1))];
     const matched=observed.length===1?candidate.possible.includes(observed[0]):null;
     return {pressed,credit,changed,naming,observed,matched};

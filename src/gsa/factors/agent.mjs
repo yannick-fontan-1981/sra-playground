@@ -463,11 +463,12 @@ export class Reasoner{
   translate(b){
     const trial=this.keyStudy?.propose(b);
     if(trial)return trial;
+    if(this.keyStudy?.replan)this.boundary();
     const decision=this.choose(b);
     this.keyStudy?.initial(b,decision?.modeling?.question?.steps?.length);
     if(!this.meanings||!decision?.action||!move(this.pending?.c?.d)||
        !axes.every(d=>b.o.available_action_refs.includes('ACTION'+d)))return decision;
-    const advice=this.meanings.advise(this.pending.c.d);
+    const advice=(this.keyStudy??this.meanings).advise(this.pending.c.d);
     const pressed=advice.key??advice.intent;
     const meaning={...advice,pressed,revised:pressed!==advice.intent};
     this.pending.meaning=meaning;
@@ -758,7 +759,7 @@ export class Reasoner{
     }
     const naming=p.meaning&&n&&o.state==='NOT_FINISHED'&&o.frame_hash!==p.snapshot.hash?
       this.meanings.note(p.meaning.pressed,changedHeadings(p.s.raw??p.s,n.raw??n)):undefined;
-    if(naming&&!p.meaning.key)this.keyStudy?.investigate(next);
+    if(naming&&!p.meaning.key)this.keyStudy?.consider();
     const branchResult=this.directions?.learn(p.s.raw??p.s,p.c.d,n,credit,p.plan.branchChoice);
     if(n&&!this.options.noAperture)e.surface?.measure(n);
     e.companion?.after(p.s.raw??p.s,n?.raw??n,p.c,p.ref,p.plan,o.available_action_refs.map(x=>Number(x.slice(6))),next.left);

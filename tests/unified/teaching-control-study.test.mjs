@@ -57,6 +57,10 @@ test('test a changed keyboard, pay for restoration, replan once and retain the n
   }
   assert.equal(paid,probes+1);
   assert(b.left>=9);
+  assert.deepEqual([1,2,3,4].map(d=>c.advise(d).key),[4,1,2,3]);
+  assert.equal(c.advise(4).provisional,true);
+  assert.equal(c.meaning.advise(4).key,undefined);
+  for(const key of [1,2,3])for(let j=0;j<2;j++)c.meaning.note(key,[{heading:key+1,mask:0}]);
   assert.deepEqual([1,2,3,4].map(d=>c.meaning.advise(d).key),[4,1,2,3]);
   c.initial(b);c.investigate(b);
   assert.equal(c.propose(b),undefined);
@@ -78,4 +82,19 @@ test('a credit on a probe closes the investigation immediately',()=>{
   const u=board(6,7,28,3);u.o.levels_completed=1;
   assert.equal(c.learn(u).credit,true);
   assert.equal(c.propose(u),undefined);
+});
+
+test('observations can omit undo and reset, permission comes only from the following decision',()=>{
+  const c=setup(),first=board(6,6),before=board(8,7,23,2);
+  c.initial(first);c.consider();
+  const attempt=c.propose(before);
+  assert(attempt.action);
+  const visible=board(8,7,22,3,7);
+  const {canUndo,canReset,...feedback}=visible;
+  assert.equal(c.learn(feedback).changed,true);
+  assert.equal(c.propose(visible).host,'undo');
+  const other=setup();
+  other.initial(first);other.consider();
+  assert.equal(other.propose({...before,canReset:false}),undefined);
+  assert.equal(other.propose(before),undefined);
 });
