@@ -21,6 +21,20 @@ test('the offline report retains both sides, each distinct proposal and its sepa
   assert.equal(blocks.reduce((n,t)=>n+t.codes.length,0),360000);
   assert.equal(summary.stats.retained,360000);
   assert.equal(blocks.at(-1).start+blocks.at(-1).codes.length,360000);
+  assert.equal(data.review.rows.filter(Boolean).length,data.review.both);
+  assert.equal(data.anchors.counts.reduce((a,b)=>a+b),360000);
+  assert(data.anchors.both.length>0&&data.anchors.both.length<data.anchors.counts[2]);
+  const expected=[];
+  for(const block of blocks){
+    const a=data.review.rows[block.w]?.[block.role[0]],b=data.review.rows[block.z]?.[block.role[1]];
+    if(!a||!b)continue;
+    for(const [j,code]of block.codes.entries()){
+      const source=data.variants[Math.floor(code/140000)][Math.floor(code/1400)%100];
+      const target=data.variants[Math.floor(code%1400/100)][code%100];
+      if(a.questions.includes(source.axis)&&b.questions.includes(target.axis))expected.push(block.start+j);
+    }
+  }
+  assert.deepEqual(data.anchors.both,expected);
   assert(html.includes('Transmission figée'));
   assert(html.includes('Contre-exemple à rechercher'));
   assert(!html.includes('<script src='));

@@ -81,3 +81,9 @@ select,input{font-size:16px}.trials td:nth-child(2):before{content:"A · "}.tria
 .access td::before{color:var(--muted);font-size:.88em}
 }
 .subhead{margin-top:18px}#mapped{color:var(--accent)}
+
+.trace{padding:10px 0;margin-top:11px;overflow-wrap:anywhere}
+.trace summary{color:var(--accent);font-size:.94rem}
+#traceChoice{width:clamp(220px,60%,720px);max-width:100%;text-overflow:ellipsis}
+#traceFilters label{display:grid;gap:3px}#tracePages[hidden]{display:none}
+@media(max-width:620px){#traceChoice,#traceFilters label{width:100%}}

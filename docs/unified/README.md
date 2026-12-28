@@ -11173,3 +11173,9 @@ W064–W066 et W138–W141 portent sur la durée des engagements. Il est possibl
 [Essais](../../tests/unified/expansion-reservations.test.mjs), 126 prix comparés à une exploration exhaustive et 24 tarifs d’affectation confrontés aux ordres réalisables. 810 tests réussis. [Registre](evidence/U277a-expansion.json) et [traces](evidence/U277a-questions.json.gz) sur les deux faces de 106 couples historiques et des 7 ajouts. Profil expérimental `counted-factoredreservations`, désactivable avec `withoutreservations`.
 
 [U275z](evidence/U275z-verdict.json) conserve exactement les scores des 138 univers, 61 terminés et 447 niveaux franchis en 16 031 gestes. 23 examens, aucun débit retenu ni décision nouvelle de ce mécanisme. Le cumul de calcul varie entre campagnes concomitantes et ne permet pas à lui seul de mesurer une accélération.
+
+### U277b · Savoir ce que les 360 000 rapprochements ont déjà derrière eux
+
+Le [cahier hors ligne](../../scripts/unified/variation-report.mjs) suit le registre du présent document. Il vérifie les identifiants, les contrats, les essais et les méthodes appelées avant d’inscrire un témoin. L’encart **Du code à la composition** permet de passer des questions à une paire et de lire les essais des deux côtés.
+
+À U277a, 65 363 paires n’ont encore aucun côté avec un essai d’élargissement répertorié, 185 047 en ont un seul et 109 590 en ont deux. Parmi ces dernières, 6 129 ont un essai de chaque côté sur l’angle retenu pour ce côté. Ces quatre nombres restent distincts d’une interaction vérifiée. Les contrôles locaux portent sur les familles et les questions, les expériences des paires sur leur transmission éventuelle. Le filtre ne consomme aucune donnée du panel masqué. Relecture des 360 000 entrées et essais de navigation en 375 et 1 440 pixels.

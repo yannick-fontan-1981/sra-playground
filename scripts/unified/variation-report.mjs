@@ -16,6 +16,54 @@ const evidence=(tag,kind='verdict')=>{
   const path='docs/unified/evidence/'+tag+'-'+kind+'.json';
   return JSON.parse(kind==='verdict'?readFileSync(path,'utf8'):gunzipSync(readFileSync(path+'.gz')));
 };
+// Attach the most recent reviewed snapshot, never infer a relationship
+// from a title, a proposed variation or a game's outcome. The trace is
+// anchored to a test of a family, not to any of its future experiments.
+function scopeOf(book){
+  const reference=readFileSync('docs/unified/README.md','utf8').match(/\*\*Registre (U\d+[a-z]*)\*\*.*?questions\.json\.gz/);
+  if(!reference)throw Error('Missing review reference');
+  const tag=reference[1],review=evidence(tag,'questions');
+  const checks=JSON.parse(readFileSync('docs/unified/evidence/'+tag+'-expansion.json','utf8'));
+  const byId=new Map(checks.checked.map(t=>[t.id,t]));
+  if(review.cards!==book.length||checks.total.both!==review.pairedTests||
+      byId.size!==review.pairedTests||review.rows.length!==book.length)
+    throw Error('Inconsistent code review');
+  const rows=book.map(({id,origin},i)=>{
+    const detail=review.rows[i],row=byId.get(id);
+    if(detail.id!==id||detail.origin!==origin)throw Error('Wrong review order');
+    if(!row){
+      if(Object.keys(detail.paths).length)throw Error('Undocumented check');
+      return null;
+    }
+    if(row.contract!==detail.contract||row.origin!==origin)throw Error('Contract changed');
+    const sides={};
+    for(const side of ['M','P']){
+      const path=detail.paths[side];
+      if(!path?.call||path.test!==id+' '+side+' · '+row[side].check||
+        !path.axes.length||path.axes.some(t=>!axes.includes(t)))throw Error('Untraced angle');
+      sides[side]={method:path.call,test:row[side].check,file:row[side].file,
+        questions:path.axes.map(t=>axes.indexOf(t))};
+    }
+    return sides;
+  });
+  return {tag,rows,initial:review.initialPaired,both:review.pairedTests,
+    panels:review.panels.map(t=>t.tag)};
+}
+export function anchored(selection,rows){
+  const counts=[0,0,0],both=[],totals=axes.map(()=>[0,0]);
+  for(const row of rows)if(row)for(const [i,part]of [row.M,row.P].entries())
+    for(const k of part.questions)totals[k][i]++;
+  for(const t of selection.blocks){
+    const a=rows[t.w]?.[t.role[0]],b=rows[t.z]?.[t.role[1]];
+    counts[Number(!!a)+Number(!!b)]+=t.codes.length;
+    if(!a||!b)continue;
+    for(const [j,c]of t.codes.entries()){
+      const first=Math.floor(c/140000),second=Math.floor(c%1400/100);
+      if(a.questions.includes(first)&&b.questions.includes(second))both.push(t.start+j);
+    }
+  }
+  return {counts,both,totals};
+}
 export function packet(){
   const book=subjects();
   const ideas=patterns();
@@ -26,12 +74,14 @@ export function packet(){
   const spans=Object.fromEntries(axes.map((axis,i)=>[i,ideas.filter(t=>t.axis===i)]));
   const fields=axes.filter((t,i)=>spans[i].length);
   const structures=Object.fromEntries([...new Set(ideas.map(t=>t.bits))].map(k=>[k,lawTest(k)]));
-  const releases=['U264z','U265z','U269z','U269x','U270x','U270z'].map(tag=>{
+  const review=scopeOf(book);
+  const releases=review.panels.map(tag=>{
     const {source,policy,totals,lostLevels,lostGames,candidates}=evidence(tag);
     return {tag,source,policy,...totals,lostGames,lostLevels,new:candidates.length};
   });
   const selection=shortlist({catalog:catalogue({book,ideas})});
-  const data={bindings,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const anchors=anchored(selection,review.rows);
+  const data={bindings,review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);

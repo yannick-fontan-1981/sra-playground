@@ -196,7 +196,7 @@ function selectedPanel(){
   const c1=bindings[w].c,c2=bindings[z].c,show=(p,id,kind,context)=>{
     const label=bindings[id].id+'.'+kind+'.'+p.id;
     return '<div class="card"><span class="eyebrow">'+sides[kind]+' · '+label+'</span><h2>'+escapeHtml(p.name)+'</h2><p>'+escapeHtml(cap(context.action))+'.</p><p>'+escapeHtml(kind==='M'?p.model:p.principle)+'</p>'+
-      linkNote(p,context)+
+      linkNote(p,context)+codeRecord(id,kind,p.axis)+
       '<div class="tools"><button data-fiche="'+label+'">Voir les quatre essais</button></div></div>';
   };
   const controls=proof.runs.map((q,j)=>[

@@ -54,6 +54,79 @@ function choices(){
   $('pos').textContent=fmt(state.i+1)+' sur '+fmt(v.length);
   $('next').disabled=state.i===v.length-1;$('prev').disabled=state.i===0;
 }
+function codeRecord(w,s,q){
+  const record=data.review.rows[w]?.[s];
+  const anchor=ident(w,s);
+  if(!record)return '<p class="hint">'+anchor+' · Aucun essai distinct d’élargissement dans le registre '+data.review.tag+'.</p>';
+  const named=record.questions.map(j=>questions[j][1]).join(' · ');
+  const match=record.questions.includes(q);
+  return '<details class="trace"><summary>'+anchor+' · '+(match?'Essai de la famille sur cette question':'Essai de la famille sur un autre angle')+'</summary>'+
+    '<p><b>Question'+(record.questions.length>1?'s':'')+' étudiée'+(record.questions.length>1?'s':'')+'</b> · '+escapeHtml(named)+'</p>'+
+    '<p>Fonction exercée · '+qr(record.method)+'</p>'+
+    '<p>'+escapeHtml(record.test)+'</p><p>Essai · '+qr(record.file)+' · '+data.review.tag+'</p>'+
+    '<p class="hint">Le test porte sur une extension du couple. Il ne valide aucune des 100 variantes de cette question à lui seul.</p></details>';
+}
+function codePanel(){
+  const {tag,both,initial}=data.review,{counts}=data.anchors;
+  const options=questions.map((t,i)=>'<option value="'+i+'">'+escapeHtml(t[1])+'</option>').join('');
+  return '<h2>Du code à la composition</h2>'+
+    '<p>Le registre '+tag+' relie chaque essai de code à une fonction exécutée. '+initial+' couples historiques sur 207 et '+(both-initial)+' ajouts sur 7 ont les deux essais, modèle et principe. Dans le tableau, un essai peut mobiliser deux questions.</p>'+
+    '<div class="metric">'+[...counts,data.anchors.both.length].map((v,i)=>'<div><span>'+fmt(v)+'</span>'+['paires sans côté testé','paires avec un seul côté testé','paires avec les deux côtés testés','dont les deux questions concordent'][i]+'</div>').join('')+'</div>'+
+    '<p>Ce filtre propose les paires dont chaque côté possède un essai sur la question visée. Les paires restent à mettre en situation ensemble. Aucun gain de jeu n’est attribué à ce rapprochement.</p>'+
+    '<div class="tools" id="traceFilters"><label>Sens<select id="traceRole"><option value="">Tous</option>'+
+      ['MM','MP','PM','PP'].map(r=>'<option value="'+r+'">'+sides[r[0]]+' → '+sides[r[1]]+'</option>').join('')+
+    '</select></label><label>Question au départ<select id="traceFirst"><option value="">Toutes</option>'+options+'</select></label>'+
+    '<label>Question à l’arrivée<select id="traceSecond"><option value="">Toutes</option>'+options+'</select></label></div>'+
+    '<p class="hint" id="traceLabel" aria-live="polite"></p>'+
+    '<div class="tools"><select id="traceChoice" aria-label="Rapprochement avec deux essais de code"></select>'+
+    '<button id="traceOpen">Ouvrir cette paire</button></div>'+
+    '<div class="tools" id="tracePages"><button id="traceBack" aria-label="Série précédente">←</button><span id="tracePage"></span><button id="traceNext" aria-label="Série suivante">→</button></div>';
+}
+const traceFilter={traceRole:'',traceFirst:'',traceSecond:'',serial:undefined};
+function bindTraces(){
+  const select=$('traceChoice'),button=$('traceOpen');
+  const fields=['traceRole','traceFirst','traceSecond'];
+  function update(){
+    const {traceRole,traceFirst,traceSecond}=traceFilter;
+    const serials=[];
+    let k=0;
+    for(const serial of data.anchors.both){
+      while(serial>=connections[k].start+connections[k].codes.length)k++;
+      const block=connections[k];
+      if(traceRole&&traceRole!==block.role)continue;
+      const {left,right}=atBlock(block,serial);
+      if(traceFirst!==''&&left.axis!==+traceFirst||traceSecond!==''&&right.axis!==+traceSecond)continue;
+      serials.push(serial);
+    }
+    const length=serials.length;
+    $('traceLabel').textContent=length?fmt(length)+' rapprochement'+(length===1?'':'s')+' à éprouver.':'Aucune paire avec les deux essais de code pour ce filtre.';
+    button.disabled=select.disabled=!length;
+    $('tracePages').hidden=length<=100;
+    const previous=serials.indexOf(traceFilter.serial);
+    let index=Math.max(0,Math.floor(previous/100));
+    const render=()=>{
+      const start=index*100,end=Math.min(length,start+100);
+      select.replaceChildren(...serials.slice(start,end).map(serial=>{
+        const block=atSerial(serial),{left,right}=atBlock(block,serial);
+        return option(serial,serialName(serial)+' · '+ident(block.w,block.role[0])+' '+left.name+' → '+ident(block.z,block.role[1])+' '+right.name);
+      }));
+      if(previous>=start&&previous<end)select.selectedIndex=previous-start;
+      $('tracePage').textContent=fmt(start+1)+' à '+fmt(end)+' sur '+fmt(length);
+      $('traceBack').disabled=start===0;
+      $('traceNext').disabled=end===length;
+    };
+    $('traceBack').onclick=()=>{index--;render()};
+    $('traceNext').onclick=()=>{index++;render()};
+    render();
+  }
+  for(const key of fields){
+    $(key).value=traceFilter[key];
+    $(key).onchange=()=>{traceFilter[key]=$(key).value;update()};
+  }
+  select.onchange=()=>{traceFilter.serial=+select.value};
+  button.onclick=()=>{if(select.value!==''){traceFilter.serial=+select.value;openSerial(traceFilter.serial)}};
+  update();
+}
 function renderCard(){
   const {w,s,a,i}=state,row=current(),v=variants[a][i],c=row.c;
   const spec=structures[v.bits],other=s==='M'?'P':'M';
@@ -77,6 +150,7 @@ function renderCard(){
       '<h3 class="subhead">Lecture indépendante dans la situation</h3><p>1 · '+escapeHtml(cap(c.hit))+'.<br>2 · '+escapeHtml(cap(c.miss))+'.</p>'+
       '<div class="tools">'+[0,1,2,3].map(k=>'<label>E'+(k+1)+' <select id="world'+k+'"><option value="?">Non lu</option><option value="1">Issue 1</option><option value="0">Issue 2</option></select></label>').join('')+'</div>'+
       '<p id="mapped" aria-live="polite"></p>')+
+    codeRecord(w,s,a)+
     box('Origine et portée du contrôle','<p>Cette fiche applique une idée commune à '+escapeHtml(c.carrier)+'. Sa faisabilité dans cet univers reste à établir. Les programmes symboliques contrôlent séparément la distinction des réponses et le choix entre deux exemples historiques. Ils ne vérifient aucune partie de jeu pour cette variation.</p>'+
       '<p>Méthode du couple · '+qr(row.contract.method)+' · Relation · '+qr(row.contract.formula)+'.</p>'+
       '<p>Pour chaque essai omis à tour de rôle, deux règles restent compatibles. Une réponse contradictoire au même essai invalide l’hypothèse d’un résultat déterministe pour ce contexte.</p>'+
@@ -157,17 +231,18 @@ function renderTotals(){
     '<p>Chaque couple donne deux fiches. Les 207 couples historiques sont issus de 60 jeux. Sept couples ont été ajoutés avec M0R0. Une même idée est appliquée à différentes situations et tient en quatre essais comparables.</p>'+
     '<div class="metric">'+metrics.map(([label,v])=>'<div><span>'+fmt(v)+'</span>'+label+'</div>').join('')+'</div>'+
     '<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
-    table(['Question','Idées de modèle','Protocoles','Applications','Essais prévus'],questions.map((t,i)=>{
+    table(['Question','Idées de modèle','Protocoles','Applications','Essais prévus','Tests du modèle','Tests du principe'],questions.map((t,i)=>{
       const count=variants[i].length;
-      return [count?'<button data-q="'+i+'">'+t[1]+'</button>':t[1],count||'En attente',count||'En attente',fmt(2*n*count),fmt(8*n*count)];
+      return [count?'<button data-q="'+i+'">'+t[1]+'</button>':t[1],count||'En attente',count||'En attente',fmt(2*n*count),fmt(8*n*count),...data.anchors.totals[i].map(fmt)];
     }))+
-    selectionTotals()+'<h2>Compositions de base</h2><p>'+fmt(summary.pairings)+' paires orientées, dont '+fmt(summary.direct)+' directes, '+fmt(summary.indirect)+' avec intermédiaires et '+fmt(summary.unlinked)+' sans raccord numérique démontré. Les essais des variantes restent comptés séparément.</p>'+
+    codePanel()+selectionTotals()+'<h2>Compositions de base</h2><p>'+fmt(summary.pairings)+' paires orientées, dont '+fmt(summary.direct)+' directes, '+fmt(summary.indirect)+' avec intermédiaires et '+fmt(summary.unlinked)+' sans raccord numérique démontré. Les essais des variantes restent comptés séparément.</p>'+
     table(['Sens','Examinées','Directes','Écart de réponse','Entre couples distincts'],Object.entries(summary.oriented).map(([k,t])=>[k.split('').join(' → '),fmt(t.tested),fmt(t.direct),fmt(t.materialChange),fmt(t.changeAcrossCards)]))+
     '<h2>Panel masqué · 138 jeux et 931 niveaux</h2>'+
     '<p>Résultats indépendants du générateur de propositions. Les pertes sont mesurées face à la référence historique de l’examinateur.</p>'+
     table(['Vague','Jeux','Niveaux','Gestes','Pertes de niveaux','Admissions'],releases.map(t=>[qr(t.tag),t.finished,t.won,fmt(t.gestures),t.lostLevels,t.new]))+
     '<p class="hint">M0R0 a été étudié ouvertement. Ces vagues ne donnent aucune nouvelle preuve de transfert à un jeu inconnu.</p>';
   bindMatrix();
+  bindTraces();
   $('exampleSelection').onclick=()=>openSerial(0);
   document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>go({view:'read',a:+btn.dataset.q,i:0}));
 }
