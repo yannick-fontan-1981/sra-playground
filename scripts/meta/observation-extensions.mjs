@@ -10,14 +10,15 @@ import priorPool from '../../docs/meta/M54-pool.json' with {type:'json'};
 import M47 from '../../docs/meta/M47.json' with {type:'json'};
 import M39 from '../../docs/meta/M39.json' with {type:'json'};
 import M36 from '../../docs/meta/M36.json' with {type:'json'};
-const chain=[54,56,60,65,68,71,74,75];
+const chain=[54,56,60,65,68,71,74,75,80,83,86];
 const stage=Number(process.argv[2]==='--extend-again'?60:process.argv[2]??56);
 if(!chain.slice(1).includes(stage))throw Error('unknown generation');
 const pools=[priorPool];
 for(const n of chain.slice(1,chain.indexOf(stage))){
   pools.push((await import('../../docs/meta/M'+n+'-pool.json',{with:{type:'json'}})).default);
 }
-const pool=stage===75?pools[chain.indexOf(60)]:pools.at(-1);
+const origin=new Map([[75,60],[83,75],[86,80]]);
+const pool=origin.has(stage)?pools[chain.indexOf(origin.get(stage))]:pools.at(-1);
 const prior=new Set([...M51.observations.events,...pools.flatMap(p=>p.cases),...M36.cases,
   ...M51.observations.criteria.seed.events].map(e=>e.source));
 for(const t of [...M47.changes,...M47.rows])if(t.fork)prior.add(t.fork);
@@ -26,7 +27,7 @@ const seen=new Set(),starts=new Set(),cases=[];
 const stats={starts:0,attempts:0,repeated:0,known:0};
 
 // Challenge the observer on siblings skipped by the one-step frontier.
-const extensions=stage===75?[1,2,3,4].flatMap(i=>[1,2,3,4].map(j=>[i,j])):[[],[1],[2],[3],[4]];
+const extensions=origin.has(stage)?[1,2,3,4].flatMap(i=>[1,2,3,4].map(j=>[i,j])):[[],[1],[2],[3],[4]];
 for(const extension of extensions)for(const t of pool.cases){
   const {code,level}=t,prefix=[...t.prefix,+t.first.at(-1),...extension];
   const create=await make({code,level,prefix});

@@ -1,3 +1,4 @@
+import { ResponseMemory } from './response-episode.mjs';
 import { ObserverMemory } from './observer-method.mjs';
 import { ObservationMemory } from './observation-episode.mjs';
 import { PrincipleMemory, CriterionMemory } from './principle-episode.mjs';
@@ -30,7 +31,8 @@ export function replicatedControls(run, history, mixed = true) {
 }
 import { Expectations } from './expectations.mjs';
 export function controller(active, protect = true, rank = true, mixed = true, mode, fold, checkpoint) {
-  const methods = mode === 'investigate-observers' ? new ObserverMemory(checkpoint)
+  const methods = mode === 'investigate-responses' ? new ResponseMemory(checkpoint)
+    : mode === 'investigate-observers' ? new ObserverMemory(checkpoint)
     : mode === 'investigate-observations' ? new ObservationMemory(checkpoint)
     : mode === 'investigate-criteria' ? new CriterionMemory(checkpoint)
     : mode === 'investigate-principles' ? new PrincipleMemory(checkpoint)

@@ -26,6 +26,7 @@ export function run(create,first,s){
     if(actor)claims.push(equal(actor,start));
     if(r.centre)claims.push(equal(r.centre,after)&&equal(r.origin??r.centre,start));
     steps.push({command,stage,status:r.status,source:b.o.frame_hash,after,actor,centre:r.centre,
+      ...(r.response?{response:r.response,probe:offer.response}:{}),
       ...(r.status.startsWith('attribution-')?{audit:r,offer}:{}),
       ...(r.status.startsWith('local-')?{local:r,offer}:{}),
       ...(offer.principle?{decision:offer.principle,displaced:offer.displaced,comparison:r.principleReview}:{}),

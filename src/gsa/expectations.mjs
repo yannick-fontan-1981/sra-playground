@@ -1,3 +1,4 @@
+import { ResponseEpisode } from './response-episode.mjs';
 import { ObservationEpisode } from './observation-episode.mjs';
 import { PrincipleEpisode } from './principle-episode.mjs';
 import { ConditionalEpisode } from './conditional-episode.mjs';
@@ -88,6 +89,7 @@ const identityModes = new Map([
   ['investigate-reflection', () => new ReflectiveEpisode(composed)],
   ['investigate-temporal', () => new TemporalEpisode(composed)],
   ['investigate-revision', () => new TemporalEpisode(extended)],
+  ['investigate-responses', (memory) => new ResponseEpisode(memory)],
   ['investigate-observers', (memory) => new ObservationEpisode(memory)],
   ['investigate-observations', (memory) => new ObservationEpisode(memory)],
   ['investigate-criteria', (memory) => new PrincipleEpisode(memory)],
