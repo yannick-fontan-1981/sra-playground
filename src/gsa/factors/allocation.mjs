@@ -3,6 +3,7 @@
 // every resource. Search has no access to the screen, layout or gestures.
 import {demands,recovery,obligations,rememberCosts} from './collective-goals.mjs';
 import {costGoal,uniform,alternatives,reconsider} from './search.mjs';
+import {batch} from './material-flow.mjs';
 import {Alternatives,information,entailed,jointLaw} from './contexts.mjs';
 
 export function complete(spec,places){
@@ -18,9 +19,12 @@ export function eligible(spec,places,i,j){
 }
 export function transfer(spec,places,i,j){
   if(!eligible(spec,places,i,j))return;
+  const cargo=[places[i].at(-1)];
+  const changed=batch([{site:i,from:cargo},{site:j,to:cargo}],
+    k=>places[k],k=>spec.capacity[k],()=>true);
+  if(!changed)return;
   const next=places.slice();
-  next[i]=places[i].slice(0,-1);
-  next[j]=places[j].concat(places[i].at(-1));
+  for(const [site,items]of changed)next[site]=items;
   return next;
 }
 export const identity=p=>p.map(a=>a.join(',')).join('/');

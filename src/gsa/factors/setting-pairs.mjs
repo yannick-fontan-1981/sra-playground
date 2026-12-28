@@ -2,7 +2,7 @@
 // a choice among locations a transport. All remain predictions until
 // the board, not just the local selector, has changed as expected.
 import {sorted as order,sameEncoding as same} from './collections.mjs';
-import {multiset,applyRule} from './material-flow.mjs';
+import {batch} from './material-flow.mjs';
 import {assessDetour} from './scope-study.mjs';
 
 export {order};
@@ -60,16 +60,10 @@ export function transition(model,state,commands,unavailable=[]){
       add[b].push(c.yields??c.item);
     }
   }
-  const after=[];
-  // No operation may use the output of a concurrent operation. Check
-  // capacity on final balances, so two full bins can exchange units.
-  for(const [i,bag]of bags.entries()){
-    const counts=applyRule(multiset(bag),{from:out[i],to:[]});
-    if(!counts)return;
-    const items=add[i].concat(...[...counts].map(([k,n])=>Array(n).fill(k)));
-    if(items.length>model.capacity[i])return;
-    after.push(order(items));
-  }
+  const balances=batch(bags.map((_,i)=>({site:i,from:out[i],to:add[i]})),
+    i=>bags[i],i=>model.capacity[i]);
+  if(!balances)return;
+  const after=bags.map((_,i)=>order(balances.get(i)));
   return {state:{places:next,bags:after},used};
 }
 

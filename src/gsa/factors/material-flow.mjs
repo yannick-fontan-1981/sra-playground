@@ -86,6 +86,40 @@ export function applyRule(stock,{from,to}){
   return insert(after,to);
 }
 
+// A collection of local rewrites makes one indivisible transition.
+// Each input belongs to the preceding state and may be spent only once.
+// Output order is explicit. Capacity is checked after all withdrawals.
+// Sites omitted by the caller are unchanged. Reject an unknown site.
+// A stack requires removals in top-first order, a bag permits any order.
+export function batch(changes,contents,capacity,stack){
+  const groups=new Map();
+  for(const {site,from=[],to=[]} of changes){
+    const rule=groups.get(site);
+    if(rule){rule.from.push(...from);rule.to.push(...to)}
+    else groups.set(site,{from:from.slice(),to:to.slice()});
+  }
+  const touched=new Map();
+  for(const [site,rule]of groups){
+    const before=contents(site),limit=capacity(site);
+    if(!Array.isArray(before)||!(limit===Infinity||Number.isSafeInteger(limit)&&limit>=0))return;
+    const {from,to}=rule;
+    if(before.length<from.length||before.length-from.length+to.length>limit)return;
+    let after;
+    if(stack?.(site)){
+      if(from.some((v,i)=>v!==before[before.length-1-i]))return;
+      after=before.slice(0,before.length-from.length);
+      after.push(...to);
+    }else{
+      const counts=applyRule(multiset(before),rule);
+      if(!counts)return;
+      after=[];
+      for(const [token,n]of counts)for(let i=0;i<n;i++)after.push(token);
+    }
+    touched.set(site,after);
+  }
+  return touched;
+}
+
 export function covers(stock,required){
   for(const [k,n]of required)if((stock.get(k)??0)<n)return false;
   return true;

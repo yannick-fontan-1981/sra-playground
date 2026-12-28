@@ -3,6 +3,7 @@
 // destinations. Planning never reads the image or the host engine.
 import { plan } from '../skill-planning.mjs';
 import {follow,contact,closed} from './directed-access.mjs';
+import {batch} from './material-flow.mjs';
 import { matchesPopulation } from './framed-counts.mjs';
 const key = JSON.stringify;
 export const sign = (bodies) =>
@@ -36,10 +37,14 @@ export function contactGoal(h,bodies){
 }
 export function applyContact(bodies,h,{origin,victim,end}){
   const v=bodies.get(origin);
+  if(!v||!bodies.has(victim))return;
+  const token=h.paint?.k===end?[h.paint.ink,v[1]]:v;
+  const changed=batch([{site:origin,from:[v]},{site:victim,from:[bodies.get(victim)]},
+    {site:end,to:[token]}],k=>bodies.has(k)?[bodies.get(k)]:[],()=>1);
+  if(!changed)return;
   const after=new Map(bodies);
-  after.delete(origin);
-  after.delete(victim);
-  after.set(end,h.paint?.k===end?[h.paint.ink,v[1]]:v);
+  for(const k of changed.keys())after.delete(k);
+  for(const [k,units]of changed)if(units.length)after.set(k,units[0]);
   return after;
 }
 export function captureSearch(s, h, start, available, left, ignore = new Set(), immediate = false, distance) {
