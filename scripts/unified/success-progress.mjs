@@ -50,6 +50,8 @@ import {detailEvidence} from './success-details.mjs';
 import {detailTrials} from './transfer-details.mjs';
 import {replyEvidence} from './success-replies.mjs';
 import {branchTrials} from './transfer-replies.mjs';
+import {timingEvidence} from './success-timing.mjs';
+import {timingTrials} from './transfer-timing.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -491,6 +493,13 @@ export function revisions(){
       'Tester la validation de chaque groupe séparément, ses témoins et la condition globale. Les 24 permutations confirment les 96 états recomposés, les 24 interventions inactives laissent les témoins inchangés.',{...p,transfer:a});
     record('CONN',3,'principle',['occupation','checkpoints','contests'],
       'Reconstituer la pose puis la réaction sur le film. Une validation locale peut interrompre la paire. Chaque réponse déclenche sa suite seulement après vérification de l’état complet, des chemins et des accès.',{...p,transfer:a});
+  }
+  {
+    const p=timingEvidence(),a=timingTrials();
+    assert(p.alternatives.supported==='close'&&p.corrected&&p.early&&p.deferred.some(t=>t.reset));
+    assert(p.known===p.matched&&p.views.every(t=>t.finished)&&a.laws===3&&a.recoveries);
+    record('REGN',4,'principle',['checkpoints','horizon','rates','tides'],
+      'Comparer le contrôle à chaque effet, en fin de tour ou à échéance globale. Les compensations rejettent le premier et les reprises avant le dernier tour rejettent le troisième. La trajectoire gagnante seule laisse deux possibilités. Le banc rejoue chaque choix depuis la même situation.',{...p,transfer:a});
   }
   return updates;
 }
