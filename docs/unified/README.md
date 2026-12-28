@@ -9764,3 +9764,17 @@ Pilote `737183532`. Les fréquences portant sur deux points d'une même image so
 Observations de développement sans planificateur. La préférence après un succès et un refus donnait 11 niveaux, malgré huit nouvelles réponses sur THER. La seule condition de refus conduisait à 9 niveaux et à la perte de GLOB. Ces prototypes ont guidé la révision sur le corpus admis. [Comparaison figée](evidence/U220e-withdrawal.json.gz) après révision. Les deux bras réussissent un jeu et 12 niveaux sur 54, avec 1 012 puis 1 017 gestes, 87,062 puis 90,329 s de calcul du pilote. Les 66 révisions sur 542 prévisions changent les parcours de GLOB, LOGI, REWI et ZIPP. 477 accords d'activité, 182 réactions dont 163 différentes de la réponse initiale, sans gain de niveau.
 
 [Planification intacte](evidence/U220e-paired.json). Les 24 parcours réussissent dans les trois vues, 876 gestes vérifiés. Aucune révision. Trois prévisions anticipent correctement l'activité mais manquent toutes les trois son caractère distinct. Contrôle par `node --test tests/unified/teaching-trial-actions.test.mjs tests/unified/teaching-peer-effects.test.mjs`.
+
+### U221a — Limite de la représentation par un point de chaque objet
+
+[Contrôle des substitutions](evidence/U221a-points.json.gz) sur les 2 442 clics des 60 démonstrations. Chercher après coup le composant activé. À défaut, retenir le plus petit composant contenant le point dans son rectangle, puis le point représentatif le plus proche. Cette information n'est jamais disponible au pilote. Rappeler les essais physiques existants lorsque le préfixe et le point sont identiques. 1 860 adresses reprises telles quelles. Parmi les 582 substitutions, 494 proviennent de U216d, 36 de l'audit et une de U220c. Les 51 nouvelles substitutions sur neuf jeux ont coûté 2 950 gestes et tous les retours sont vérifiés.
+
+| Origine | Essais | État attendu retrouvé |
+|---|---:|---:|
+| Composant directement activé | 2 379 | 2 360 |
+| Rectangle environnant | 26 | 17 |
+| Objet le plus proche | 37 | 27 |
+| Ensemble | 2 442 | 2 404 |
+| Dont fins de niveau | 156 | 149 |
+
+Sur les 582 adresses remplacées, 544 ont le même résultat. Parmi les 38 écarts, 34 substitutions provoquent un autre changement et quatre laissent la situation inchangée. La comparaison porte sur l'image publique finale, le menu, les niveaux et l'état du jeu. Elle n'évalue ni l'animation intermédiaire ni une éventuelle différence cachée. Recalcul par `node scripts/unified/test-representatives.mjs`. Le choix autonome du bon objet reste une question distincte.
