@@ -25,3 +25,18 @@ test('simultaneous release and reconfiguration leave the causal order open',()=>
   checkAcquisition(item,'e',{vacant:true,changed:true});
   assert.equal(readiness(item),'retained');
 });
+
+import {ReturnPaths} from '../../src/gsa/factors/return-paths.mjs';
+test('a visible suggestion can complete a return without overwriting a contrary effect',()=>{
+  const facts=new ReturnPaths(),scene=new ReturnPaths();
+  scene.record('here','start','left','end','looks adjacent');
+  scene.record('here','via','left','end','untried');
+  facts.record('here','start','left','via','observed');
+  const q=facts.plan('here','start',['end'],2,scene);
+  assert.deepEqual(q.commands,['left','left']);
+  assert.deepEqual(q.assumed,[false,true]);
+  assert.equal(facts.plan('here','start',['end']),undefined);
+  assert.equal(scene.plan('here','start',['end']).cost,1);
+  facts.record('here','start','left','elsewhere','counterexample');
+  assert.equal(facts.plan('here','start',['end'],3,scene),undefined);
+});

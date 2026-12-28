@@ -16,7 +16,7 @@ export class ReturnPaths{
     const outcomes=edges.get(k),to=id(destination),prior=outcomes.get(to);
     outcomes.set(to,{action,destination,proof,cost:Math.max(cost,prior?.cost??cost)});
   }
-  plan(context,origin,goals,limit=Infinity){
+  plan(context,origin,goals,limit=Infinity,supplement){
     if(!goals?.length||origin==null||context==null||limit<0)return;
     const end=new Set(goals.map(id)),best=new Map([[id(origin),0]]);
     const open=[{at:origin,cost:0,edges:[]}];
@@ -24,10 +24,17 @@ export class ReturnPaths{
       open.sort((a,b)=>b.cost-a.cost);
       const {at,cost,edges}=open.pop();
       if(best.get(id(at))<cost)continue;
-      if(end.has(id(at)))return {at,cost,commands:edges.map(t=>t.action),sources:edges.map(t=>t.proof)};
-      for(const choices of this.#graph.get(id([context,at]))?.values()??[]){
+      if(end.has(id(at)))return {at,cost,commands:edges.map(t=>t.action),sources:edges.map(t=>t.proof),
+        ...supplement&&{assumed:edges.map(t=>!!t.assumed)}};
+      // A geometric suggestion can fill a gap, never override a measured
+      // effect or resolve a direct contradiction. It cannot write history.
+      const locus=id([context,at]),facts=this.#graph.get(locus);
+      const fallback=supplement?.#graph.get(locus);
+      const links=fallback?new Map([...fallback,...facts??[]]):facts;
+      for(const [action,choices] of links??[]){
         if(choices.size!==1)continue;
-        const step=choices.values().next().value;
+        const next=choices.values().next().value;
+        const step=fallback&&!facts?.has(action)?{...next,assumed:true}:next;
         const value=cost+step.cost,key=id(step.destination);
         if(value>limit||value>=(best.get(key)??Infinity))continue;
         best.set(key,value);

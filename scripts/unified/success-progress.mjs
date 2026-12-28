@@ -40,6 +40,8 @@ import {reentryEvidence} from './success-reentries.mjs';
 import {auditReentries} from './transfer-reentries.mjs';
 import {resumptionEvidence} from './success-resumption.mjs';
 import {scopeResumption} from './transfer-resumption.mjs';
+import {acquisitionEvidence} from './success-acquisitions.mjs';
+import {auditSharing} from './transfer-acquisitions.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -440,6 +442,14 @@ export function revisions(){
     assert(p.comparison.every(t=>t.finished)&&a.rebound&&a.versions);
     record('LS20',8,'principle',['deferred','visible-windows','references-history','accord','carrier'],
       'Le coût du retour entre dans le choix. Le moteur conserve l’exigence et son origine au-delà d’un détour interrompu et reprend l’opération après révision. Deux prévisions initiales réfutées correspondent à une même reprise vérifiée par intervention.',{...p,transfer:a});
+  }
+  {
+  const p=acquisitionEvidence(),a=auditSharing();
+    const r=p.rehearsals.find(t=>t.code==='LS20').data[0];
+    assert(!r.inverse&&!r.geometry&&r.independent&&a.revoked>0);
+    assert(p.counters.filter(t=>t.probe&&t.kept).length===6);
+    record('LS20',7,'principle',['acquisitions','accord','references-history','return-paths'],
+      'La réaffectation distingue couverture, libération, épreuve du changement et maintien. Une nouvelle demande révoque la confirmation. La revisite après changement confirme le premier acquis sur deux parcours et le crédit global est vérifié séparément.',{...p,transfer:a});
   }
   return updates;
 }
