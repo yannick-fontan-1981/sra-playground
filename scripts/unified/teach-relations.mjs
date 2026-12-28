@@ -68,11 +68,13 @@ export function prepare(dir,m){
 // A teacher selecting an object is evidence of behaviour, not of causality.
 export function ranking(tree,{yes,no},vocabulary){
   const scores=xs=>xs.map(x=>predict(tree,x,undefined,vocabulary));
-  const good=scores(yes),rest=scores(no);
+  return orderScores(scores(yes),scores(no));
+}
+export function orderScores(good,rest){
   const top=Math.max(...good,...rest);
   const hits=good.filter(v=>v===top).length;
-  const concordance=good.reduce((s,g)=>s+rest.reduce((n,r)=>n+(g>r?1:g===r?.5:0),0),0)/(yes.length*no.length);
-  return [hits/(hits+rest.filter(v=>v===top).length),yes.length/(yes.length+no.length),concordance];
+  const concordance=good.reduce((s,g)=>s+rest.reduce((n,r)=>n+(g>r?1:g===r?.5:0),0),0)/(good.length*rest.length);
+  return [hits/(hits+rest.filter(v=>v===top).length),good.length/(good.length+rest.length),concordance];
 }
 export function fit(dir){
   const compiled=new Map(),bank=read(evidence+'U28-bank.json.gz'),folds=[];

@@ -9564,3 +9564,19 @@ Dans les 50 reconstructions symboliques, deux des 823 distinctions pointent vers
 Le pilote `4c97586db` et les deux bras de chacune des huit séries concernées ont été exécutés sur les mêmes 11 jeux admis, en vue native, transposée et combinée. Les 78 parcours (504 niveaux, 12 444 gestes cumulés avec les répétitions) reproduisent chacun leur dépôt initial, y compris la suite des décisions et l'empreinte du rejeu physique. Le correctif restaure les possibilités de retrait sur les versions ultérieures. Ces répétitions ne sont pas des gains de transfert.
 
 `node scripts/unified/recheck-isolation.mjs` reconstruit les témoins identiques à partir des dépôts originaux, vérifie les deux bras et compare les empreintes archivées dans [U215b-recheck](evidence/U215b-recheck.json.gz). `tests/unified/checkpoint-isolation.test.mjs` contrôle aussi les options des versions futures sans lancer les jeux.
+
+### U216a — Distinguer un effet observable du choix d'un professeur
+
+Les 60 jeux admis fournissent 2 442 décisions de pointage (46 univers) et 6 409 clics alternatifs effectivement essayés depuis le même état. Parmi les alternatives, 3 909 produisent le même retour public que la démonstration. Sur les 8 851 clics, 7 530 modifient le retour et 1 321 le laissent inchangé. Ce critère admet un effet spontané et ignore les états cachés. Les choix non effectués servent à comparer des préférences, jamais à conclure qu'une zone est inerte.
+
+Deux arbres anonymes à 30 prédicats partagent la projection, l'induction et la preuve par chemin. Chaque apprentissage exclut le groupe du destinataire (cinq plis U28). Les 32 univers avec au moins une comparaison informative comptent à poids égal, puis les situations de chaque univers et les paires de clics de chaque situation. Les ex æquo se partagent le point. Le témoin est la composante initiale de la note de pointage U61 (rôles adressé, répondant, atteint, sans historique local, avec valeur neutre hors objet) et non le pilote complet.
+
+| Paires sur les positions testées | Situations | Univers | Témoin | Arbre d'effet |
+|---|---:|---:|---:|---:|
+| Toutes | 1 168 | 32 | 60,92 % | 84,14 % |
+| Centres d'objets délimités | 322 | 26 | 58,53 % | 88,42 % |
+| Hors de la zone du clic précédent | 627 | 23 | 72,02 % | 92,35 % |
+
+Sur le même test, imiter le choix donne 46,48 % et la combinaison à poids égaux des trois scores donne 83,57 %. L'arbre d'effet sera donc le seul à pondérer les sondages. L'estimation sur signatures distinctes de la première exploration donnait 83,81 %. Le jeu de contrôles est conditionné par les démonstrations. Ni l'effet stratégique ni des victoires nouvelles n'en découlent directement.
+
+Vérification complète depuis les démonstrations par `node scripts/unified/teach-action-evidence.mjs --verify`, [dépôt U216a](evidence/U216a-affordances.json.gz). Les tests synthétiques couvrent en outre des trous, marges, régions irrégulières et cellules modifiées sous huit symétries, une permutation de palette et trois échelles.
