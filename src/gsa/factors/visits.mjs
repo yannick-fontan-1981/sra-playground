@@ -2,6 +2,7 @@
 // supported grid. In the absence of direction marks, a fresh field
 // between complementary endpoints suggests an obligation to cover it.
 import {products,coupled} from './products.mjs';
+import {alternateJourney,JourneyStudy} from './journey-study.mjs';
 import {meshes} from './mesh.mjs';
 import {unit,by,move} from './scene.mjs';
 import {bindDirections,navigation} from './path-options.mjs';
@@ -40,7 +41,7 @@ export function blocked(s,g,i,d,bg){
     if(s.rows[y+v*k+u*h]?.[x+u*k+v*h]!==a)return false;
   return true;
 }
-export function describeField(s,g){
+export function describeField(s,g,mixed=false){
   const {cells}=g;
   if(g.fit<.55||cells.length<4)return;
   const [[bg,majority]]=[...by(cells,blank)].sort((a,b)=>b[1].length-a[1].length);
@@ -50,7 +51,8 @@ export function describeField(s,g){
   const goal=exits[0].i;
   const way=cells.map(t=>bearing(t.lines));
   const arrows=way.filter(Boolean).length;
-  const directed=arrows===cells.length-1&&!way[goal];
+  const partial=mixed&&arrows>=2&&arrows<cells.length-1&&!way[goal];
+  const directed=arrows===cells.length-1&&!way[goal]||partial;
   if(!directed&&arrows)return;
   const occupied=cells.filter(t=>t.i!==goal&&(directed?blank(t)!==bg:s.rows[t.p[1]][t.p[0]]!==bg));
   if(occupied.length!==1)return;
@@ -66,20 +68,21 @@ export function describeField(s,g){
   const edges=cells.map(t=>{
     const out=[];
     if(t.i===goal)return out;
-    for(const d of directed?[way[t.i]]:unit.slice(1)){
+    const ray=directed&&way[t.i];
+    for(const d of ray?[ray]:unit.slice(1)){
       for(let k=1;;k++){
         const to=g.neighbor(t.i,d,k);
-        if(to==null||!directed&&blocked(s,g,t.i,d,bg))break;
+        if(to==null||!ray&&blocked(s,g,t.i,d,bg))break;
         const [a,b]=cells[start].p;
         out.push({to,command:{d:6,p:cells[to].p},box:cells[to].bbox,
           ...directed&&{into:s.rows[b][a]}});
-        if(!directed)break;
+        if(!ray)break;
       }
     }
     return out;
   });
   return {edges,start,goal,sites:cells.map(t=>t.p),required:directed?[]:g.indices,box:g.box,step:g.step,
-    support:directed?arrows:cells.length,law:directed?'directed':'coverage'};
+    support:directed?arrows:cells.length,law:directed?'directed':'coverage',...partial&&{partial:true}};
 }
 export function route(model,left,derive=true,library){
   const result=(derive&&library?.recall(model,left))||(derive&&(model.law==='directed'?
@@ -91,16 +94,16 @@ export function route(model,left,derive=true,library){
     ...model.domains&&{domains:model.domains,samples:model.samples},expanded:result.expanded,cuts:result.cuts,
     backward:result.backward,forced:result.forced,eliminations:result.eliminations,construction:result.construction}};
 }
-export function proposals(s,menu,left,options={},library){
+export function proposals(s,menu,left,options={},library,journeys){
   const point=menu.includes(6);
   if(!point&&(!options.channelTests||!menu.some(move)))return [];
   const out=[];
   const derive=options.relative!==false;
   const propose=m=>{
-    const p=route(m,left,derive,library);
+    const p=route(m,left,derive,library)||journeys&&point&&alternateJourney(m,left,journeys);
     if(!p)return;
     if(options.channelTests&&derive&&m.sites){
-      p.navigation=navigation(m);
+      if(!p.proof.revisits)p.navigation=navigation(m);
       if(!point){
         if(m.law!=='coverage')return;
         const bound=bindDirections(m,p.steps,menu);
@@ -113,10 +116,13 @@ export function proposals(s,menu,left,options={},library){
       p.demonstration=p.steps.map(t=>t.factor);
     }
     if(derive)p.expected=expectations(s,m,p.steps.length);
+    if(journeys&&p.expected&&m.edges.length<=128&&p.steps.length<=128)
+      p.travel=new JourneyStudy(m,p.expected,journeys);
+    if(m.partial)p.proof.localDirections=true;
     out.push(p);
   };
   for(const g of meshes(s)){
-    const m=describeField(s,g);
+    const m=describeField(s,g,!!journeys);
     if(m&&!(m.required.length?options.noCover:options.noRays)){
       propose(m);
     }

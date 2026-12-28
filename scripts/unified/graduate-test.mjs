@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['journeys','journeys','fields proposed verified prices repriced reviews alternatives expanded cut redirected fallback credited'],
   ['fieldReview','fieldReview','runs models disagreement variants expanded replaced issued verified'],
   ['fieldExpansion','fieldExpansion','models reviews tried checked refuted cut offered used verified credit'],
   ['participants','participants','learned fields attempts expanded relaxed cut direct prepared joint reused selected switched checked contradicted revised interrupted credit'],
@@ -150,6 +151,9 @@ export async function evaluate(cwd,policy,tag,workers=3){
     }
     const verdict={source,policy,...diagnostics,cost:{cpuUs:arm.summary.cpuUs,undo:arm.summary.undo,
       reset:arm.summary.reset},recordedAt:new Date().toISOString(),reference:digest(ref),prior:digest(prior),code,
+      // Whole-panel equality only. Identical sums can hide opposite
+      // changes in two worlds. Do not export per-game scores.
+      footprint:digest(arm.rows.map(r=>[r.code,r.won]).sort(([x],[y])=>x<y?-1:x>y?1:0)),
       totals:totals(arm.rows),
       scope:'previously open panel, only completed trajectories returned',
       independentGeneralization:'not established',replay:arm.proof,examined:checked.size,...result};

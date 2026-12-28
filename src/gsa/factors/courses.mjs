@@ -1,5 +1,6 @@
 import {forecastVisit,checkVisit} from './itinerary-feedback.mjs';
 import {Traversals} from './traversals.mjs';
+import {journeyCounts} from './journey-study.mjs';
 import {alternativesAt} from './path-options.mjs';
 import {coveragePrice,priceSummary} from './visit-costs.mjs';
 // A candidate course is conditional. A simultaneous hypothesis can
@@ -58,7 +59,8 @@ export class Courses{
   constructor(options){
     this.options=options;
     this.experience=new Map();
-    if(options.traversalTests)this.traversals=new Traversals();
+    if(options.journeys)this.journeys=journeyCounts();
+    if(options.traversalTests)this.traversals=new Traversals(!!this.journeys);
     this.cases=new Map();
     if(options.prescribedTests)this.prescribed=new Prescribed(options);
     if(options.glyphs||options.exemplar)this.symbols=new Symbols(options);
@@ -83,7 +85,7 @@ export class Courses{
   offer(s,menu,left,plans,counter){
     if(this.options.noPlan)return;
     if(!this.pool){
-      const batch=proposals(s,menu,left,this.options,this.traversals);
+      const batch=proposals(s,menu,left,this.options,this.traversals,this.journeys);
       if(this.options.balance)batch.push(...junctions(s,menu,left,this.options));
       this.pool=batch.map(p=>({...p,confirmed:0,source:s.observation}));
       if(this.options.relative!==false&&!this.options.noNetwork){
@@ -111,6 +113,8 @@ export class Courses{
     interactive(this.prescribed,this.prescribed?.plan(s,menu,left));
     for(const p of candidates){
       if(!p.steps.length||p.steps.length>left)continue;
+      const estimate=p.travel?.forecast(p.steps);
+      const journey=p.travel?.reprice(p,estimate,left,menu)??estimate;
       const step=p.steps[0],{command}=step;
       if(!menu.includes(command.d))continue;
       const t=command.p&&locus(s,command.p);
@@ -132,7 +136,7 @@ export class Courses{
       const access=p.navigation&&alternativesAt(p.navigation,p.expected,menu,step,left);
       if(price?.feasible===false||access?.viable===false)continue;
       const course={visit,alternate:access?.alternate,relation:'itinerary',command,terms:t?[t]:[],route,
-        utility:1+strength,course:p,receipt:{...p.proof,
+        utility:1+strength,course:p,receipt:{...p.proof,...journey&&{journey},
           ...price&&{price:priceSummary(price),afterInterruption:p.repaired},...access&&{access},
           ...p.process&&{flow:p.process.route[0].effect,correction:p.process.correction,
             ...this.options.programTests&&{assembly:planEvidence(p.steps.map(v=>v.command),{
@@ -168,6 +172,14 @@ export class Courses{
       if(p.owner&&p.owner===this.prescribed)continue;
       const equivalent=!!offer.alternate&&matches(offer.alternate,c);
       if(!matches(step.command,c)&&!equivalent){
+        if(p.travel&&!p.product&&n&&!credit){
+          const redirected=p.travel.redirect(p,c,n,this.residual,ref);
+          if(redirected){
+            readings.push({law:theory(p),selected:false,ref,redirected});
+            keep.push(p);
+            continue;
+          }
+        }
         if(p.product&&p.expected?.table&&n&&!credit){
           const fresh=redirect(p,s,n,c,this.residual,ref);
           if(fresh){
@@ -203,6 +215,7 @@ export class Courses{
       const visit=!credit&&offer.visit?checkVisit(n,p.expected,offer.visit,step,true):undefined;
       const flow=p.process&&observeProcess(p.process,n,credit,this.options.noFilmEvidence?undefined:film,measured);
       const confirmed=flow?.compatible===false?false:credit?(done||!!p.trial):(!done||!!p.trial)&&effect(s,n,step)&&visit?.compatible!==false;
+      p.travel?.observe(p,step,n,credit,offer.receipt.journey,confirmed);
       const networkCheck=checkNetwork(p.net,p.proof.network?.next,n,credit,confirmed,this.options.noFilmEvidence?undefined:film);
       const learned=credit&&done&&confirmed&&p.demonstration&&p.confirmed+1===p.demonstration.length&&
         this.traversals.accept(p.product.domains,p.demonstration,ref);

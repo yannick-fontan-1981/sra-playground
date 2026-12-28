@@ -3,8 +3,10 @@
 // can permute axes. The accepting environment still tests every edge.
 import {distinct} from './collections.mjs';
 import {slices} from './continuations.mjs';
+import {blocks,journey} from './journey.mjs';
 export class Traversals{
   programs=new Map();
+  constructor(conditional=false){this.conditional=conditional}
   accept(domains,word,ref){
     if(!domains?.length||!word?.length||ref==null||
       !domains.every(n=>Number.isSafeInteger(n)&&n>=2)||
@@ -45,6 +47,11 @@ export class Traversals{
       const block={axes,word:p.word.map(j=>axes[j]),ref:p.ref};
       const result=slices(model,left,block);
       if(result)return result;
+      if(!this.conditional||model.edges.length>96||!block.word.length)continue;
+      const controls=model.domains.flatMap((_,i)=>axes.includes(i)?[]:[[i]]);
+      const chain=blocks(journey(model,{visits:'fresh'}),block.word,controls,{remaining:left});
+      if(chain)return {path:chain.path,expanded:0,construction:{conditional:true,
+        linked:chain.starts.length,starts:chain.starts,links:chain.links}};
     }
   }
 }
