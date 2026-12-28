@@ -8,7 +8,7 @@ import {References,Reentries,Resumption} from './references-history.mjs';
 import {Drift} from './drift.mjs';
 import {readings,extend,difference,projectChange,replace} from './variables.mjs';
 import {key,move,taxicab,contains,at,unit} from './scene.mjs';
-import {carriers,atSite,destination,motif} from './carrier.mjs';
+import {carriers,atSite,destination,motif,publicCarrier} from './carrier.mjs';
 import {form,sameSlot} from './orbits.mjs';
 import {Rhythm,visible,itineraries,itinerary,atTime,isAt} from './rhythm.mjs';
 import {opKey} from './effects.mjs';
@@ -286,6 +286,13 @@ export class Accord{
           const raw=shared?projected.get(claim):simulate();
           if(!raw)continue;
           const best={...raw,calculation:{...raw.calculation,law,ref:rule.last}};
+          if(this.options.correspondenceTests&&s.original){
+            const publicGroup=publicCarrier(group,direct);
+            if(!publicGroup)continue;
+            best.group=publicGroup;
+            best.calculation.correspondence={members:group.parts.length,
+              shifted:group.parts.filter((t,i)=>t.i!==publicGroup.parts[i].i).length};
+          }
           if(prior)best.utility+=.45+evidence(this.certified.get(law),profile(v,s,this.retain))*.2;
           if(v.uncertain)best.utility-=.07;
           if(satisfied.length)best.utility+=.6;
