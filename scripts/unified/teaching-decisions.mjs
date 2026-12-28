@@ -16,7 +16,9 @@ import {mending} from './teaching-mending.mjs';
 
 import {circuits,turns,relations} from './teaching-agreements.mjs';
 import {samples,prefixes,submissions} from './teaching-discrimination.mjs';
+import {materials,queues,scopes} from './teaching-finances.mjs';
 const instruments={
+  materials,queues,scopes,
   samples,prefixes,submissions,
   circuits,turns,relations,
   flow,mending,

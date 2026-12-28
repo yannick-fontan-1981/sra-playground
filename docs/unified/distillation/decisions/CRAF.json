@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "code": "CRAF",
+  "path": "a39d715f09ef9fd5451655987a5ba93d4d3ad0e9cc00029519beb86a153be11f",
+  "instrument": "materials",
+  "world": "Chaque unité peut être libre, portée, engagée dans une entrée ou livrée à une demande. Les opérations composent des transformations locales, dont les produits peuvent être eux-mêmes des moyens. Le catalogue donne des hypothèses dont le bilan se contrôle sur les supports et dans le stock.",
+  "principle": "Remonter les demandes simultanées avec leurs multiplicités puis projeter chaque geste à partir du stock libre et des engagements courants. Séparer sélection, dépôt et conversion. Relire chaque adresse après réorganisation.",
+  "limits": "La trajectoire couvre les opérations de fabrication et de livraison observées. Elle ne prouve ni la nécessité de son ordre exact ni tous les modes de récupération d’un support déjà occupé.",
+  "next": "Tester une substitution, un rangement différent du stock, la suppression d’une opération entière et le cas où une livraison peut être reprise. Comparer le bilan final avec une autre répartition des réserves.",
+  "levels": [
+    {
+      "goal": "Fabriquer la demande absente en gardant le dernier produit disponible.",
+      "program": "prise pose prise armement fusion dest verse libre fin"
+    },
+    {
+      "goal": "Reconnaître les opérations après disparition du guidage et préserver les deux livraisons directes.",
+      "program": "prise pose prise armement fusion libre verse dest verse libre fin"
+    },
+    {
+      "goal": "Obtenir deux produits à partir d’un intermédiaire et garder le deuxième exemplaire du réactif commun.",
+      "program": "prise pose double armement relais retour pose reste armement lot dest verse dest verse libre fin"
+    },
+    {
+      "goal": "Dépenser un bien demandé puis reconstituer un exemplaire livrable au moyen d’une transformation unaire.",
+      "program": "prise pose double armement relais retour pose manque armement fusion source unique scission dest verse remplace verse libre fin"
+    },
+    {
+      "goal": "Créer la matière manquante et deux exemplaires d’un produit dont un doit être consommé.",
+      "program": "source unique scission prise pose double armement relais reste pose retour armement fusion prise pose reste armement refait dest verse dest verse libre fin"
+    },
+    {
+      "goal": "Financer deux intermédiaires de même type et un troisième usage distinct de leur ingrédient commun.",
+      "program": "source unique scission prise pose double armement relais source unique scission prise pose reste armement refait paire pose paire armement fusion dest verse remplace verse libre fin"
+    }
+  ],
+  "rules": {
+    "prise": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        91,
+        96
+      ],
+      "signal": "Le type libre porte des marques de quantité et la main est disponible.",
+      "model": "La prise déplace une unité du stock vers la main.",
+      "aim": "Réserver la prochaine entrée.",
+      "rival": "La sélection sert seulement de surbrillance.",
+      "test": "Comparer la quantité libre, le contour et les supports après un clic concurrent.",
+      "principle": "Séparer possédé et immédiatement disponible.",
+      "transfer": "Prêt de document ou réservation de pièce.",
+      "exception": "Un objet non consommable peut rester libre.",
+      "reading": "Un changement de type rend la sélection précédente.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "pose": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        93,
+        98
+      ],
+      "signal": "La main contient la première entrée et les autres emplacements sont libres.",
+      "model": "Le dépôt change la main et un seul support.",
+      "aim": "Fixer une entrée tout en permettant une autre sélection.",
+      "rival": "Les sélections successives remplissent la table sans dépôt.",
+      "test": "Vérifier la disparition du contour et la présence sur le support sans gain matériel.",
+      "principle": "Engager un exemplaire à la fois.",
+      "transfer": "Chargement progressif d’un poste.",
+      "exception": "Un support occupé peut donner lieu à un échange.",
+      "reading": "L’entrée est distincte du catalogue.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "armement": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        96,
+        101
+      ],
+      "signal": "Le complément de la paire est déjà porté.",
+      "model": "La dernière entrée autorise l’opération mais ne la réalise pas.",
+      "aim": "Préparer un état complet et encore réversible.",
+      "rival": "L’ajout déclenche automatiquement le produit.",
+      "test": "Opposer le stock mesuré après dépôt au stock prédit après activation.",
+      "principle": "Séparer condition satisfaite et événement déclenché.",
+      "transfer": "Commande de lancement après préparation.",
+      "exception": "Certains systèmes sont automatiques.",
+      "reading": "Le bouton reste un geste distinct.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "fusion": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        142,
+        147
+      ],
+      "signal": "Les supports et le signe de l’opérateur s’accordent avec les entrées de la ligne utile.",
+      "model": "La ligne consommée détruit chaque entrée et libère les produits.",
+      "aim": "Obtenir le bien requis et vider la station.",
+      "rival": "La prévisualisation serait déjà possédée.",
+      "test": "Comparer le stock par type et les entrées avant et après activation.",
+      "principle": "Exiger un bilan de sortie et une consommation.",
+      "transfer": "Assemblage et transformation de lot.",
+      "exception": "Les règles peuvent changer au niveau suivant.",
+      "reading": "La production précède la livraison.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "dest": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        142,
+        147
+      ],
+      "signal": "Une demande non satisfaite correspond au bien fabriqué disponible.",
+      "model": "Le produit change de statut en passant dans la main.",
+      "aim": "Le dédier à la livraison.",
+      "rival": "Sa seule fabrication validerait le logement.",
+      "test": "Mesurer la réserve et vérifier que la demande est toujours ouverte.",
+      "principle": "Distinguer produire et fournir.",
+      "transfer": "Préparation d’envoi.",
+      "exception": "Une livraison automatique invaliderait cette étape.",
+      "reading": "Le nouveau type doit être sélectionné.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "verse": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        98,
+        104
+      ],
+      "signal": "Une place vide demande précisément le contenu de la main.",
+      "model": "Déposer retire une demande, les autres persistent.",
+      "aim": "Avancer sans sacrifier la disponibilité des prochains biens.",
+      "rival": "Un dépôt viderait tous les logements d’un type.",
+      "test": "Comparer le vecteur des demandes et le stock libre.",
+      "principle": "Exiger un témoin par obligation.",
+      "transfer": "Commandes distinctes d’un même client.",
+      "exception": "Une place remplie peut être reprise.",
+      "reading": "Une demande satisfaite reste visible.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "libre": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        155,
+        163
+      ],
+      "signal": "Un bien déjà libre n’apparaît plus dans les entrées utiles.",
+      "model": "Ce bien peut être livré sans conversion supplémentaire.",
+      "aim": "Économiser une opération.",
+      "rival": "Tout produit demandé devrait être fabriqué.",
+      "test": "Suivre le débit libre et contrôler l’absence de nouvelle entrée.",
+      "principle": "Réserver d’abord ce qui serait disputé.",
+      "transfer": "Allocation entre transformation et remise directe.",
+      "exception": "Un bien déjà libre peut être un catalyseur nécessaire.",
+      "reading": "La disponibilité initiale évite de fabriquer de nouveau.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "fin": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        142,
+        148
+      ],
+      "signal": "La dernière place est libre et sa matière est tenue.",
+      "model": "Le crédit dépend du dernier engagement, des restes peuvent subsister.",
+      "aim": "Clore toutes les obligations.",
+      "rival": "Un stock vide serait requis.",
+      "test": "Lire le dernier bilan stable avant changement de scène et vérifier le crédit.",
+      "principle": "Identifier les conditions terminales minimales.",
+      "transfer": "Livraison avec surplus toléré.",
+      "exception": "Un objectif de nettoyage imposerait aussi la liquidation.",
+      "reading": "Les réserves inutiles peuvent rester.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "double": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        176,
+        182
+      ],
+      "signal": "Un même type figure dans plusieurs étapes de production.",
+      "model": "Les besoins s’additionnent tant qu’aucun produit ne le restaure.",
+      "aim": "Retirer une unité et prévoir le prochain manque.",
+      "rival": "Une ressource vue une fois serait définitivement disponible.",
+      "test": "Comparer la multiplicité restante à celle des entrées à venir.",
+      "principle": "Conserver les comptes par occurrence.",
+      "transfer": "Fabrications qui partagent un consommable.",
+      "exception": "Un outil partagé peut être non consommé.",
+      "reading": "Le chemin exige deux exemplaires indépendants.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "relais": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        176,
+        182
+      ],
+      "signal": "La recette produit un bien qui ouvre une autre ligne du catalogue.",
+      "model": "Sa valeur vient de la transformation atteignable ensuite.",
+      "aim": "Produire un précurseur.",
+      "rival": "Un produit non demandé serait inutile.",
+      "test": "Vérifier le débit puis le crédit intermédiaire avant de le réengager.",
+      "principle": "Raisonner à rebours depuis les effets recherchés.",
+      "transfer": "Précurseurs d’un procédé à plusieurs opérations.",
+      "exception": "Un détour inutile peut avoir le même aspect.",
+      "reading": "Un intermédiaire finance une sortie multiple.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "retour": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        178,
+        190
+      ],
+      "signal": "Un bien juste fabriqué peut être requis de nouveau.",
+      "model": "La production rejoint le stock libre et se réserve comme tout autre exemplaire.",
+      "aim": "Réengager le produit nécessaire.",
+      "rival": "Le produit serait directement routé vers le deuxième poste.",
+      "test": "Relire son adresse et sa diminution sans changement de support.",
+      "principle": "Réemployer les conséquences comme préconditions.",
+      "transfer": "Production intermédiaire stockée.",
+      "exception": "Une liaison directe entre postes changerait la procédure.",
+      "reading": "La sortie intermédiaire doit rejoindre une nouvelle paire.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "reste": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        178,
+        190
+      ],
+      "signal": "Plusieurs usages ont une source commune et un autre exemplaire a déjà été prélevé.",
+      "model": "Le prochain exemplaire reste une unité indépendante.",
+      "aim": "Financer l’étape suivante sans emprunter un objet déjà chargé.",
+      "rival": "La première prise couvrirait aussi cet usage.",
+      "test": "Contrôler le stock puis la présence de l’entrée précédente.",
+      "principle": "Éviter le double emploi d’un même objet.",
+      "transfer": "Approvisionnement de deux destinations.",
+      "exception": "Un droit non rival ne se comporte pas ainsi.",
+      "reading": "La seconde consommation du même type se justifie par le bilan.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "lot": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        176,
+        182
+      ],
+      "signal": "Une opération porte plusieurs résultats différents.",
+      "model": "Une seule activation alimente deux demandes.",
+      "aim": "Profiter de la production conjointe.",
+      "rival": "Il faudrait activer à nouveau pour le second produit.",
+      "test": "Compter les deux variations indépendamment avant une livraison.",
+      "principle": "Regrouper les effets contemporains.",
+      "transfer": "Découpe ou coproduction.",
+      "exception": "Une liste peut aussi proposer des alternatives exclusives.",
+      "reading": "La paire produit les deux biens ensemble.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "manque": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        212,
+        219
+      ],
+      "signal": "L’entrée demandée risque de manquer au coffre après consommation.",
+      "model": "Un manque transitoire est possible si une source ultérieure existe.",
+      "aim": "Achever la transformation avant la restitution.",
+      "rival": "Le dernier exemplaire ne pourrait jamais être consommé.",
+      "test": "Vérifier la pénurie actuelle et l’existence du chemin de secours.",
+      "principle": "Évaluer les déficits sur le plan entier.",
+      "transfer": "Réserve temporaire remboursable.",
+      "exception": "Sans transformation de secours le plan échoue.",
+      "reading": "Le déficit peut persister jusqu’au recyclage.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "source": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        227,
+        239
+      ],
+      "signal": "Une règle à une entrée permet de créer plusieurs unités manquantes.",
+      "model": "La transformation simple a des sorties propres.",
+      "aim": "Réserver sa source sans la confondre avec les produits.",
+      "rival": "Un recyclage restituerait toujours la dernière fabrication.",
+      "test": "Mesurer la prise et vérifier la ligne imprimée de cette scène.",
+      "principle": "Ne présumer une inverse qu’après vérification.",
+      "transfer": "Recyclage avec pertes ou substitution.",
+      "exception": "Le bien sacrifié peut être requis plus tard.",
+      "reading": "Une seule entrée permet d’obtenir deux exemplaires.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "unique": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        96,
+        101
+      ],
+      "signal": "L’opération prévue exige un seul support.",
+      "model": "Charger ce support ne libère pas les sorties.",
+      "aim": "Armer la transformation unaire.",
+      "rival": "Le poste n’accepterait qu’une paire.",
+      "test": "Observer la place occupée et l’absence de crédit matériel anticipé.",
+      "principle": "Déduire le nombre d’entrées avant l’essai.",
+      "transfer": "Trieur ou division d’un lot.",
+      "exception": "La capacité physique peut dépasser le besoin.",
+      "reading": "Le chargement et le déclenchement restent distincts.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "scission": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        268,
+        281
+      ],
+      "signal": "Il manque plusieurs occurrences et la ligne propose une sortie répétée.",
+      "model": "Chaque mention du type produit augmente sa quantité.",
+      "aim": "Ouvrir plusieurs voies par un geste.",
+      "rival": "Deux symboles égaux désigneraient une seule sortie.",
+      "test": "Contrôler la variation entière et la disponibilité retrouvée du support.",
+      "principle": "Compter les répétitions de sortie.",
+      "transfer": "Lot de plusieurs exemplaires identiques.",
+      "exception": "Un affichage redondant ne représente pas toujours une multiplication.",
+      "reading": "Deux recyclages s’ajoutent, même avec surplus.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "remplace": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        216,
+        221
+      ],
+      "signal": "Une demande porte sur un bien reconstitué après consommation.",
+      "model": "Le bien neuf peut remplacer le bien disparu.",
+      "aim": "Prélever le remplacement et préserver les autres contrats.",
+      "rival": "La livraison exigerait l’identité de l’exemplaire initial.",
+      "test": "Comparer prise, livraison et reste du surplus.",
+      "principle": "Tester la substituabilité par type.",
+      "transfer": "Échanges d’objets fongibles.",
+      "exception": "Une contrainte d’origine interdirait l’échange.",
+      "reading": "Un seul des exemplaires reconstitués est livré.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "refait": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        229,
+        243
+      ],
+      "signal": "Le même produit a un usage de plus que l’exemplaire déjà fabriqué.",
+      "model": "Rejouer une conversion accroît la multiplicité de sortie.",
+      "aim": "Financer le nouvel usage sans réutiliser une occurrence engagée.",
+      "rival": "Le type déjà atteint une fois suffirait.",
+      "test": "Comparer le nouveau stock et la suite sans cette opération.",
+      "principle": "Décomposer les besoins répétés en unités.",
+      "transfer": "Production répétée et remplacement de pièces.",
+      "exception": "Un droit acquis peut rester valable sans reproduction.",
+      "reading": "Deux occurrences ont des destinations distinctes.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "paire": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        293,
+        300
+      ],
+      "signal": "Deux supports appellent le même type.",
+      "model": "Chaque prise doit porter sur une unité encore libre.",
+      "aim": "Réunir deux occurrences sans retirer la première du support.",
+      "rival": "Le premier exemplaire serait partagé entre les deux places.",
+      "test": "Relire le nombre d’exemplaires restant et les deux charges.",
+      "principle": "Séparer égalité du type et identité des unités.",
+      "transfer": "Assemblage de composants identiques.",
+      "exception": "Une condition logique peut citer le même témoin deux fois.",
+      "reading": "La paire identique consomme bien deux unités.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    }
+  }
+}

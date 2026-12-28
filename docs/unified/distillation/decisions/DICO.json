@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "code": "DICO",
+  "path": "84945aabb3201cbd10e5f7213ff0be70dec23b4d5861932999001dcc3e9f2545",
+  "instrument": "scopes",
+  "world": "Un ensemble de témoins fixes peut contenir un défaut. Deux familles de commandes reprennent les mêmes repères. L’une cause une réponse temporaire dont l’étendue est informative, l’autre redistribue les adresses de la prochaine intervention. La possibilité d’une panne unique et fixe doit être révisée si les mesures se contredisent.",
+  "principle": "Conserver les identités spatiales indépendamment de la couleur du cadre. Prévoir les deux ensembles qui resteraient après un essai et rechercher un bon partage dans le pire cas. Observer l’animation puis demander le crédit au niveau d’un seul témoin.",
+  "limits": "Les décisions décrivent la trajectoire réellement jouée. Un changement de cadre sans retour lisible ne suffit pas à écarter un élément. Les contre-épreuves du document sur d’autres pannes ne comptent pas comme des parties autonomes supplémentaires.",
+  "next": "Déplacer la source d’information, autoriser des sous-groupes inégaux et confronter la stratégie à des réponses incomplètes ou contradictoires. Mesurer le coût de confirmation séparément.",
+  "levels": [
+    {
+      "goal": "Identifier la portée d’un essai, changer la fenêtre et confirmer le dernier candidat.",
+      "program": "sonde cadre partage cadre duel confirme"
+    },
+    {
+      "goal": "Réutiliser le sens des contrôles et accepter la possibilité de conclure dès le premier test individuel.",
+      "program": "sonde cadre partage cadre partage cadre duel"
+    },
+    {
+      "goal": "Conserver les exclusions lorsque quatre réponses locales se suivent.",
+      "program": "sonde cadre exclut cadre exclut cadre exclut cadre duel"
+    },
+    {
+      "goal": "Suivre deux changements de réponse sans réinitialiser le défaut supposé.",
+      "program": "sonde cadre partage cadre partage cadre partage cadre partage cadre duel"
+    },
+    {
+      "goal": "Garder une adresse stable pour chaque témoin sous six recadrages successifs.",
+      "program": "sonde cadre exclut cadre exclut cadre partage cadre partage cadre partage cadre duel"
+    },
+    {
+      "goal": "Exploiter des groupes de tailles inégales, vérifier le dernier refus et faire constater la réponse.",
+      "program": "sonde cadre partage cadre partage cadre inegal cadre inegal cadre partage cadre inegal cadre duel confirme"
+    }
+  ],
+  "rules": {
+    "sonde": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        125,
+        132
+      ],
+      "signal": "Deux familles de commandes reprennent les marques des cadres entourant des témoins identiques.",
+      "model": "Un essai porte sur un groupe et peut faire varier des témoins non sollicités.",
+      "aim": "Distinguer un essai d’une navigation.",
+      "rival": "La marque du bouton suffirait à coder la réponse.",
+      "test": "Chercher dans le film l’extinction du groupe puis une propagation hors du cadre.",
+      "principle": "Mesurer le champ d’effet d’une action au-delà de sa cible.",
+      "transfer": "Localisation d’une panne par réaction d’un réseau.",
+      "exception": "Un changement incomplet ou absent ne signifie pas réponse négative.",
+      "reading": "La marque de sélection et la réaction apportent des renseignements différents.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "cadre": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        143,
+        153
+      ],
+      "signal": "Les candidats restants sont dans une seule région qui contient plusieurs témoins.",
+      "model": "Changer l’échelle d’adressage doit répartir cette région sans exclure un candidat.",
+      "aim": "Faire apparaître une expérience plus discriminante.",
+      "rival": "Changer la zone désignerait le défaut ou ferait un nouvel essai.",
+      "test": "Comparer les identités de toute la nouvelle partition avec l’ancien groupe choisi.",
+      "principle": "Séparer accès à l’expérience et acquisition d’information.",
+      "transfer": "Sous-menus, changement de grossissement ou de périmètre.",
+      "exception": "Un recadrage qui déplace les objets exige un recalage.",
+      "reading": "Les mêmes couleurs reçoivent de nouvelles positions.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "partage": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        163,
+        172
+      ],
+      "signal": "La nouvelle vue offre une séparation du domaine encore plausible.",
+      "model": "Une réaction étendue garde le groupe et une réponse confinée en garde le complément.",
+      "aim": "Réduire le pire nombre de candidats restants.",
+      "rival": "Seule une réponse étendue apporterait une information.",
+      "test": "Calculer les deux suites possibles avant l’action puis lire les témoins extérieurs dans les images intermédiaires.",
+      "principle": "Choisir la question qui élimine le plus dans le cas défavorable.",
+      "transfer": "Recherche d’une source unique parmi plusieurs zones.",
+      "exception": "Un défaut mobile rendrait les anciennes exclusions fragiles.",
+      "reading": "Intersection et différence sont les deux mises à jour possibles.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "exclut": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        260,
+        267
+      ],
+      "signal": "La dernière réponse n’a pas atteint les autres témoins.",
+      "model": "Une nouvelle exclusion peut encore réduire la recherche parmi les survivants.",
+      "aim": "Étendre le diagnostic sans attendre une réponse positive.",
+      "rival": "Une absence de propagation restaurerait l’incertitude initiale.",
+      "test": "Confronter la réponse à l’ensemble cumulatif des positions encore possibles.",
+      "principle": "Composition des contraintes négatives sous hypothèse de stabilité.",
+      "transfer": "Élimination de causes concurrentes dans un diagnostic.",
+      "exception": "Un essai sans empreinte initiale n’est pas une exclusion.",
+      "reading": "Plusieurs réponses locales peuvent se suivre sans bloquer la recherche.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "inegal": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        143,
+        153
+      ],
+      "signal": "La géométrie du sous-ensemble n’autorise pas toujours deux moitiés.",
+      "model": "Les deux effectifs doivent être calculés avec les témoins réellement couverts.",
+      "aim": "Éviter une coupe binaire irréalisable.",
+      "rival": "Chaque essai diviserait exactement l’effectif par deux.",
+      "test": "Comparer la taille conservée avec les deux cardinalités prévues puis réadresser cette région.",
+      "principle": "Borner le gain avec les expériences disponibles.",
+      "transfer": "Répartition irrégulière ou arborescence incomplète.",
+      "exception": "La liberté de choisir n’importe quel groupe changerait la borne.",
+      "reading": "La géométrie contraint la coupe.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "duel": {
+      "unit": [
+        1,
+        3
+      ],
+      "lines": [
+        411,
+        419
+      ],
+      "signal": "Le test porte sur un seul témoin alors que deux emplacements restent possibles.",
+      "model": "Une réponse positive peut conclure immédiatement, une négative doit isoler le dernier autre candidat.",
+      "aim": "Essayer un singleton sans confondre possibilité et certitude.",
+      "rival": "Il faudrait identifier le bon témoin avant toute chance de crédit.",
+      "test": "Prévoir un seul candidat à l’issue puis distinguer le crédit d’un essai à confirmer.",
+      "principle": "Prévoir plusieurs retours légitimes sans rétroprédire le bon.",
+      "transfer": "Détection où le bon essai vaut aussi confirmation.",
+      "exception": "Une réponse ambiguë laisse deux possibilités.",
+      "reading": "Intervenir sur un candidat précis permet parfois de conclure dès ce test.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "confirme": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        446,
+        456
+      ],
+      "signal": "Les exclusions ont réduit la croyance à une seule adresse et le jeu attend encore un geste.",
+      "model": "Le dernier essai peut obtenir le crédit sans information supplémentaire.",
+      "aim": "Rendre effective l’identification du candidat.",
+      "rival": "La simple déduction du dernier candidat suffirait.",
+      "test": "Vérifier le crédit sur le singleton prédit avec certitude.",
+      "principle": "Séparer connaissance acquise et effet de clôture.",
+      "transfer": "Approbation explicite après diagnostic ou contrôle qualité.",
+      "exception": "Une acceptation automatique rendrait le geste superflu.",
+      "reading": "Le dernier essai peut être matériellement utile sans gain d’information.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    }
+  }
+}

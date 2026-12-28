@@ -11,6 +11,7 @@ import {review as cycles,scopeEvidence} from './success-cycles.mjs';
 import {reviewOrders} from './success-orders.mjs';
 import {inspectPrograms,forecasts} from './success-programs.mjs';
 import {inspectComponents} from './success-components.mjs';
+import {suffixes} from './success-suffixes.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -175,6 +176,23 @@ export function revisions(){
   record('LOGI',2,'principle',['sequence-conditions','plan-tests','network','symbols-in-use'],
     'La préparation fait l’objet de retraits et de permutations. La rétrospection distingue état final et chemin exécutable. Elle suspend une conclusion sur les préfixes indéterminés. Le rejeu complet des combinaisons et un second univers sensible à l’ordre servent de témoins.',
     {source:'U211t-programs',signals,phrases});
+  {
+    const {stock:materials,queues:orders,sources:interventions}=suffixes();
+    assert(materials.selections&&materials.substituted>0&&materials.withdrawals);
+    assert.equal(materials.substituted,materials.confirmed);
+    record('CRAF',2,'principle',['reservations','material-study','material-flow'],
+      'Supprimer une sélection laisse le dépôt inactif. Une réservation remplacée rejoint au contraire le même bilan et la même suite. Le retrait de chaque fabrication complète révèle le premier besoin non financé de la suite fixée.',
+      {source:'U211u-materials',materials,interventions});
+    assert(orders.rejoined&&orders.winningSwaps&&orders.caution&&orders.identical);
+    assert(orders.losses>0&&orders.valid>0&&orders.removed>0);
+    record('RECR',2,'principle',['residuals','ordered-resources','ordered-exchange'],
+      'L’analyse complète des suites de décisions sépare équivalence de crédit et équivalence des effets finaux. Les substitutions et permutations rejouées discriminent divergences temporaires, convergence précoce et échecs.',
+      {source:'U211u-orders',orders,interventions});
+    assert(orders.after.every((v,j)=>v>=orders.before[j])&&orders.after.some((v,j)=>v>orders.before[j]));
+    record('RECR',3,'model',['residuals','ordered-resources','ordered-exchange'],
+      'Le quota reste distinct de la contribution du rôle à la réduction. Le choix à coût égal optimise la réserve finale. Les mesures sur les deux jeux de films et les suppressions confirment la différence.',
+      {source:'U211u-paired',orders,interventions});
+  }
   return updates;
 }
 

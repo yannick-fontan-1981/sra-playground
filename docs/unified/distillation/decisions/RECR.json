@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "code": "RECR",
+  "path": "921e2fb870e6daf5517556b6c72fb4e6bf0105d91d403e9c5c6632c37fa5a196",
+  "instrument": "queues",
+  "world": "Deux files typées s’affrontent par leur tête. Un succès peut laisser le premier gagnant en place. Le suffixe survivant entre dans un nouvel affrontement avec un quota d’ajouts ordonnés. Le crédit et le nombre de ressources restantes décrivent deux objectifs différents.",
+  "principle": "Identifier le sens de la relation, la règle d’égalité et le moment des ajouts. Comparer les continuations admissibles de chaque choix. À coût minimal, conserver le plus de survivants. Éprouver séparément la présence d’un ajout et son identité.",
+  "limits": "La trajectoire historique est le témoin analysé, même lorsqu’une meilleure allocation est trouvée. La fermeture vaut pour les règles proposées dans une scène finie. Une perte de contact ou une limite de recherche ne prouve aucune impossibilité.",
+  "next": "Comparer la permutation de deux ajouts aux substitutions unitaires puis à la suppression d’une occurrence. Confirmer les fins par la dernière file stable et le crédit.",
+  "levels": [
+    {
+      "goal": "Laisser la tête gagner puis recruter le spécialiste qui prendra le relais après disparition des deux autres.",
+      "program": "sens impose seuil"
+    },
+    {
+      "goal": "Recruter dans un ordre qui conserve une suite viable, remplir le quota même si le dernier rôle ne combat pas.",
+      "program": "egal choix rang residu quota seuil"
+    },
+    {
+      "goal": "Comparer le premier succès trouvé à une allocation de même longueur qui laisse deux survivants.",
+      "program": "egal choix rang residu aval residu aval optimum"
+    },
+    {
+      "goal": "Distinguer une permutation qui modifie le combat suivant d’une divergence qui se résorbe.",
+      "program": "sens choix rang residu choix rang residu aval optimum"
+    },
+    {
+      "goal": "Préserver les bonnes têtes à distance et compter les obligations de recrutement sans rôle de combat.",
+      "program": "sens choix rang residu choix rang residu aval residu quota quota optimum"
+    },
+    {
+      "goal": "Distinguer les recrutements fonctionnels des ajouts obligatoires et comparer les ressources restantes.",
+      "program": "sens choix rang residu choix rang egal choix rang residu aval residu choix quota optimum"
+    }
+  ],
+  "rules": {
+    "sens": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        135,
+        147
+      ],
+      "signal": "Deux alphabets se répondent à travers des comparaisons orientées.",
+      "model": "Le vainqueur de tête affronte encore le suivant.",
+      "aim": "Tester le sens du rapport avant d’engager les renforts.",
+      "rival": "Chaque paire s’annulerait ou la dominance serait inversée.",
+      "test": "Lire les deux restes et les comparer à chacune de ces lois.",
+      "principle": "Chercher une asymétrie qui discrimine les lois.",
+      "transfer": "Arbitrage prioritaire entre deux séries de dossiers.",
+      "exception": "Une égalité isolée ne détermine pas le sens.",
+      "reading": "La loi cyclique doit rester indépendante des noms.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "egal": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        139,
+        149
+      ],
+      "signal": "Les deux têtes peuvent avoir le même rôle malgré une palette différente.",
+      "model": "Une égalité retire les deux éléments et révèle la suite.",
+      "aim": "Établir le coût réel d’une égalité.",
+      "rival": "Un côté conserverait sa tête en cas de parité.",
+      "test": "Comparer les suffixes avec les deux règles de priorité unilatérale.",
+      "principle": "Tester les cas limites avant de simplifier les comparaisons.",
+      "transfer": "Annulation de demandes de même rang.",
+      "exception": "Un vainqueur par ancienneté briserait la symétrie.",
+      "reading": "Deux unités égales disparaissent ensemble.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "impose": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        236,
+        242
+      ],
+      "signal": "Le groupe actuel est exposé à deux opposants qui le dominent.",
+      "model": "Le renfort en queue devient la tête efficace après les deux pertes.",
+      "aim": "Rendre le dernier affrontement gagnable.",
+      "rival": "Un exemplaire de plus de n’importe quel type suffirait.",
+      "test": "Essayer les trois rôles au même rang et mesurer le crédit.",
+      "principle": "Identifier un besoin par ses futures conditions de déclenchement.",
+      "transfer": "Réserve de compétence distincte d’une équipe existante.",
+      "exception": "La seule supériorité numérique peut suffire ailleurs.",
+      "reading": "Un seul choix au premier recrutement conserve la victoire.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "seuil": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        230,
+        242
+      ],
+      "signal": "Il ne reste aucune attribution à faire et la file opposée est la dernière.",
+      "model": "Gagner ce combat donne le crédit si un allié reste.",
+      "aim": "Contrôler à la fois le résultat et la file préservée.",
+      "rival": "Une annulation complète des deux files serait acceptable.",
+      "test": "Confronter le crédit et l’effectif final aux deux prédictions.",
+      "principle": "Ne pas confondre neutralisation et survie.",
+      "transfer": "Condition de maintien d’un service après conflit.",
+      "exception": "Une égalité terminale pourrait être acceptable ailleurs.",
+      "reading": "La validation peut clore la scène sans nouvelle étape.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "choix": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        264,
+        274
+      ],
+      "signal": "Même après un succès local plusieurs ajouts sont possibles.",
+      "model": "Deux recrutements peuvent ouvrir des nombres très différents de continuations gagnantes.",
+      "aim": "Comparer toutes les suites légales à partir du même préfixe.",
+      "rival": "Le premier complément qui gagne immédiatement serait toujours satisfaisant.",
+      "test": "Conserver le reste des commandes pour mesurer une substitution puis réoptimiser la suite.",
+      "principle": "Distinguer un échec de la suite fixée d’une impasse générale.",
+      "transfer": "Choix d’une option de production avant la demande finale.",
+      "exception": "Une exploration interrompue ne permet pas de conclure.",
+      "reading": "Un choix viable peut rendre le reste très contraint.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "rang": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        273,
+        284
+      ],
+      "signal": "Une première affectation a rejoint la file et une autre est autorisée.",
+      "model": "La deuxième rejoint la queue sans déplacer les survivants.",
+      "aim": "Tester l’effet de l’ordre à quantité identique.",
+      "rival": "Les unités seraient triées ou résumées par type.",
+      "test": "Inverser deux ajouts différents et comparer les restes successifs.",
+      "principle": "Conserver l’ordre jusqu’à une convergence démontrée.",
+      "transfer": "Ordonnancement de tâches consommant des ressources en tête.",
+      "exception": "Des rôles identiques ne départagent pas ces hypothèses.",
+      "reading": "Deux permutations peuvent changer l’état utile.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "residu": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        149,
+        164
+      ],
+      "signal": "Des têtes se sont succédé et de nouveaux adversaires sont visibles.",
+      "model": "Le suffixe conservé borne les possibilités de la salle suivante.",
+      "aim": "Mesurer le reste après réduction complète.",
+      "rival": "Le groupe serait reconstitué après chaque victoire.",
+      "test": "Comparer les identités dans l’ordre et rechercher une convergence après divergence.",
+      "principle": "Définir l’équivalence par les décisions restantes et leurs effets.",
+      "transfer": "Chaînes de services où une demande prioritaire persiste.",
+      "exception": "Des comptes identiques peuvent masquer une différence de rang.",
+      "reading": "La réduction s’arrête dès épuisement d’un côté.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "aval": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        302,
+        309
+      ],
+      "signal": "L’affectation termine un quota avant des combats de composition différente.",
+      "model": "Une tête devenue inutile maintenant peut décider du combat ultérieur.",
+      "aim": "Conserver la possibilité de tous les succès restants.",
+      "rival": "L’effectif après le prochain duel résumerait la qualité d’une affectation.",
+      "test": "Comparer les continuations à même effectif intermédiaire.",
+      "principle": "Ne pas identifier qualité immédiate et valeur future.",
+      "transfer": "Stock de compétences spécialisé face à une série de besoins.",
+      "exception": "La composition devient indifférente si tous les rôles sont équivalents.",
+      "reading": "Le premier combat peut laisser autant d’unités mais une autre suite.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "quota": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        415,
+        420
+      ],
+      "signal": "Une attribution reste demandée même si le prochain combat peut finir avant ce rang.",
+      "model": "Le quota impose une occurrence sans imposer nécessairement son type.",
+      "aim": "Préparer le passage à l’étape suivante.",
+      "rival": "Un renfort qui ne combat pas serait supprimable.",
+      "test": "Retirer l’ajout et réessayer le combat puis substituer un autre type sans raccourcir.",
+      "principle": "Distinguer cardinalité obligatoire et rôle fonctionnel.",
+      "transfer": "Formulaire complet dont plusieurs entrées sont acceptées.",
+      "exception": "Certains choix de remplissage changent le coût terminal.",
+      "reading": "Une recrue en queue peut ne jamais combattre.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    },
+    "optimum": {
+      "unit": [
+        2,
+        3
+      ],
+      "lines": [
+        383,
+        396
+      ],
+      "signal": "Des allocations concurrentes de même longueur peuvent toutes gagner.",
+      "model": "Le nombre des survivants est un second critère après le coût et le crédit.",
+      "aim": "Mesurer la valeur du témoin et la meilleure valeur projetée.",
+      "rival": "Toutes les victoires à coût égal seraient interchangeables.",
+      "test": "Comparer le dernier plateau stable du témoin et de la variante avant transition.",
+      "principle": "N’identifier deux futurs que pour les critères réellement conservés.",
+      "transfer": "Planification de tournée à réserve finale maximale.",
+      "exception": "Cette préférence ne prouve pas que l’univers la rémunère.",
+      "reading": "Le nombre de commandes peut rester fixe alors que les pertes varient.",
+      "focus": [
+        "predictedChange",
+        "allObligations"
+      ]
+    }
+  }
+}

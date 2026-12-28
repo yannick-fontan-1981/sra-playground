@@ -93,7 +93,7 @@ export function nextQuestion(candidates,sets){
  const best=gains[0];
  return {...best,focus:!best.gain&&best.size>1};
 }
-function current(s,item){
+export function current(s,item){
  const bounds=envelopes(s,item.q);
  if(!bounds)return;
  return split(bounds,item.points);
