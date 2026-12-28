@@ -10208,3 +10208,30 @@ Ce sont des tests de conception sur une composante de chaque modélisation. Leur
 Les pertes sous permutation justifient d’examiner l’apprentissage des commandes en séparant leurs noms et leurs effets. Un abandon précoce raccourcit aussi les mesures de coût. Ces contrôles sur les admissions servent au développement.
 
 [Seize opérations communes](../../src/gsa/factors/inquiry-methods.mjs) interrogent la sortie des relations U237b. Pour chaque paire, [l’examinateur](../../scripts/unified/widening-inquiry.mjs) pose le problème de distinguer la variante du témoin et le problème opposé. Selon l’opération, il fournit l’objectif, le contrôle ou les hypothèses à départager. Les 207 opérations attribuées aux principes distinguent les deux branches dans les deux ordres de présentation. Un faux corrigé échoue pour chaque paire. Tests indépendants des observations inconnues, des fausses comparaisons causales, des rôles incompatibles, du budget, des cycles, de la reprise et des ambiguïtés dans [inquiry-methods.test.mjs](../../tests/unified/inquiry-methods.test.mjs). Ces exercices établissent une opération minimale par principe. La génération des hypothèses, la perception et le choix autonome restent à vérifier séparément.
+
+### U238b · Registre des quatorze questions
+
+[Calcul reproductible](../../scripts/unified/widening-axes.mjs) par `node scripts/unified/widening-axes.mjs --write`, [résultats par origine et témoins](evidence/U238b-questions.json.gz). [Tests de recomposition et unités supplémentaires](../../tests/unified/widening-axes.test.mjs). Les 207 paires passent les quatorze interrogations. Pour le modèle, on consigne le résultat y compris quand la propriété est fausse, inapplicable ou indéterminée. Pour le principe, on demande à son opération de distinguer deux réponses dans les deux sens quand la question les produit réellement. Une case vide reste ouverte. Les observations sont déjà symbolisées.
+
+| Question | Constat sur les modèles et leurs expériences | Principes avec deux réponses distinctes et discriminées sur 207 |
+|---|---|---:|
+| Abstraction | 207 changements de repère avec transport des paramètres et des effets | 207 |
+| Substitution | 122 ont un remplacement équivalent, 200 un changement, 118 les deux. Au moins un calcul inconnu pour 27 modèles | 200 |
+| Quantification | Zéro, une et trois instances indépendantes. La concurrence pour une seule ressource ne vaut pas deux usages | 207 |
+| Réciprocité | Sur les entrées, permutations invariantes dans 67 cas, contre-exemple dans 77, aucune permutation distinctive dans 63 | 77 |
+| Inversion | 143 ont au moins une sortie à plusieurs antécédents. Interrogation de la multiplicité et des inconnues | 112 |
+| Composition | 65 liaisons de 72 origines. 39 changent la sortie du consommateur à loi constante, avec 28 producteurs distincts | 28 |
+| Décomposition | 94 ont à la fois une composante stable et une modifiée. Le test isole la partie modifiée | 207 |
+| Conditionnalité | 206 contrastes sur un seul champ. Le dernier exige de séparer gain et retrait | 207 |
+| Temporalité | 50 ordres effectivement inversés, 41 effets distincts. Contrôle indépendant des échéances sur chaque paire | 41 |
+| Variabilité | 2 198 essais de remplacement élémentaire, recherche d’un second contraste distinct | 179 |
+| Contrôlabilité | 90 contrastes sur l’entrée à loi fixe, 117 sur la loi à entrée fixe. L’entrée n’est pas nécessairement une commande du joueur | 90 |
+| Échelle | 82 instances changent avec l’unité ou la multiplicité, 63 changent aussi de sortie | 82 |
+| Transposition | Trois changements de représentation par paire, trois agrandissements supplémentaires hors des paramètres du registre | 207 |
+| Récursivité | Réouverture après contradiction, puis reprise de la question discriminante dans un autre repère | 207 |
+
+En tout 2 051 expériences différentielles sur 2 898 questions de principe possibles, 847 sans contraste exploitable dans cette construction. Ce chiffre ne mesure ni l’exhaustivité HID, ni l’autonomie, ni une capacité d’auto-réécriture.
+
+Sur 41 736 couples dirigés entre jeux distincts, 1 586 raccords de rôles, 559 de formats, 65 de valeurs non vides dans les exemples. Un raccord exige rôle, format, valeur et fenêtre temporelle conformes. Le deuxième calcul est rejoué à loi fixe avec une autre valeur à titre contradictoire. Sur les 39 raccords sensibles, le calcul établit une dépendance symbolique dans la construction. La signification commune des valeurs, la disponibilité réelle de l’intervention et son utilité restent à éprouver. Par exemple la sélection exclusive ou cumulative dans DAME/3 change les droits après l’opération de CAVA/3 dans une des deux conditions et reste sans effet dans l’autre.
+
+**Vagues suivantes.** D’abord dissocier commandes, porteurs et effets, puis composer changement de contrôle, action, maintien d’une condition et reprise. Mesurer les questions déclenchées dans le pilote et retirer les mécanismes sur les mêmes entrées. Ensuite élargir les 847 expériences manquantes par des situations indépendantes, en priorité les compositions et les inversions ambiguës. Garder les témoins U237a et U233f, soumettre une politique gelée au contrôle aveugle de 138 jeux et distinguer les récupérations des premières victoires.
