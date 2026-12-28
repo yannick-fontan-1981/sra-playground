@@ -65,3 +65,28 @@ test('a translation cannot create an unavailable action, leak into a click, or s
   assert.equal(create().meanings.advise(1).key,undefined);
   assert.throws(()=>new Meanings({trust:{...lesson.trust,game:'forbidden'}},'contrast'));
 });
+
+test('silence cannot veto a consistent experiment or create a second independent vote',()=>{
+  const tree={trust:{...leaf(.5),test:'single',then:leaf(.9),else:leaf(.1)}};
+  const m=new Meanings(tree,'contrast',{partial:true}),legacy=new Meanings(tree,'contrast');
+  const single=encode({single:true},properties);
+  for(let i=0;i<3;i++)for(const d of [1,2,3])for(const a of [legacy,m])a.note(d,[{heading:d+1,mask:0}]);
+  assert.equal(m.opinions().length,1);
+  assert.equal(m.advise(1).key,4);
+  assert.equal(m.advise(1).basis,'local');
+  assert.equal(legacy.advise(1).key,undefined);
+  for(let j=0;j<2;j++)m.note(1,[{heading:2,mask:single}]);
+  const prior=m.advise(1);
+  assert.equal(prior.basis,'partial');
+  assert.deepEqual(prior.filled,[2,3]);
+  assert.deepEqual(m.bridge.count,[2,3,3,0]);
+  for(let j=0;j<2;j++)m.note(2,[{heading:3,mask:single}]);
+  assert.deepEqual(prior.filled,[2,3]);
+  assert.deepEqual(m.advise(1).filled,[3]);
+  for(let j=0;j<3;j++)m.note(3,[{heading:4,mask:single}]);
+  assert.equal(m.advise(1).filled,undefined);
+  for(let j=0;j<12;j++)for(let d of [1,2])m.note(d,[{heading:4-d,mask:0}]);
+  assert.equal(m.advise(2).key,undefined);
+  assert.equal(m.advise(2).local.key,2);
+  assert.equal(m.advise(2).trained.key,1);
+});

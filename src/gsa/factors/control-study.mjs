@@ -61,8 +61,7 @@ export class ControlStudy{
     this.start??={signature:signature(b),price:Math.max(1,estimate??0),level:b.o.levels_completed};
   }
   charts(){
-    const m=this.meaning;
-    return m.mode==='local'?[m.local]:m.mode==='trained'?[m.transferred]:[m.local,m.transferred];
+    return this.meaning.opinions();
   }
   investigate(b){
     const start=this.start;

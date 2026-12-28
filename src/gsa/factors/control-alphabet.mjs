@@ -60,8 +60,11 @@ export class ControlAlphabet{
     const r=this.mass[key-1];
     this.count[key-1]++;
     for(let j=0;j<4;j++)r[j]+=votes[j];
-    this.fit=injections(this.mass.map(row=>row.map(n=>-n)));
+    this.refit();
     return votes;
+  }
+  refit(){
+    this.fit=injections(this.mass.map(row=>row.map(n=>-n)));
   }
   contrasts(minimum=8){
     const meanings=new Set();
@@ -85,27 +88,56 @@ export class ControlAlphabet{
 // even when one interpretation has much more total weight. Weak initial
 // evidence can be tested against the next independent channel.
 export class Meanings{
-  constructor(model,mode='joint'){
+  constructor(model,mode='joint',{partial=false}={}){
+    this.partial=partial&&mode==='contrast';
     this.contrast=['checkedLocal','checkedPrior','contrast'].includes(mode);
     this.mode=mode==='checkedLocal'?'local':mode==='checkedPrior'?'trained':mode;
     this.local=new ControlAlphabet();
     if(!['local','trained','joint','contrast'].includes(this.mode))throw Error('Unknown mode');
     if(this.mode!=='local')this.transferred=new ControlAlphabet(model.trust);
+    if(this.partial)this.bridge=new ControlAlphabet();
+  }
+  // A missing estimate is not contrary evidence. Fill only rows for
+  // which the trained observer never produced a discriminating vote.
+  // Re-solve the entire injection: filling columns independently could
+  // make two commands compete for a single meaning. No vote is added.
+  opinions(){
+    if(this.mode==='local')return [this.local];
+    if(this.mode==='trained')return [this.transferred];
+    if(this.partial){
+      if(!this.transferred.count.some(Boolean))return [this.local];
+      if(this.filled?.length)return [this.local,this.bridge];
+    }
+    return [this.local,this.transferred];
   }
   note(pressed,rows){
     const local=this.local.note(pressed,rows),trained=this.transferred?.note(pressed,rows);
-    if(local||trained)return {local,trained};
+    if(local||trained){
+      if(this.partial){
+        this.filled=[];
+        for(const i of this.bridge.count.keys()){
+          const absent=!this.transferred.count[i];
+          const source=absent?this.local:this.transferred;
+          this.bridge.count[i]=source.count[i];
+          this.bridge.mass[i]=source.mass[i].slice();
+          if(absent&&source.count[i])this.filled.push(i+1);
+        }
+        this.bridge.refit();
+      }
+      return {local,trained};
+    }
   }
   advise(intent){
     if(!move(intent))return;
     const a=this.local.choices(intent),b=this.transferred?.choices(intent);
-    const q=this.mode==='local'?a:b;
-    const compare=this.mode==='joint'||this.mode==='contrast';
-    const agree=!compare||a.key===b.key;
-    const margin=compare?Math.min(a.margin,b.margin):q.margin;
-    const contrasts=!this.contrast?undefined:this.mode==='local'?this.local.contrasts():
-      this.mode==='trained'?this.transferred.contrasts():Math.min(this.local.contrasts(),this.transferred.contrasts());
+    const opinions=this.opinions();
+    const answers=opinions.map(t=>t===this.local?a:t===this.transferred?b:t.choices(intent));
+    const q=answers.at(-1);
+    const agree=answers.every(t=>t.key===q.key);
+    const margin=Math.min(...answers.map(t=>t.margin));
+    const contrasts=this.contrast?Math.min(...opinions.map(t=>t.contrasts())):undefined;
     const key=agree&&margin>=8&&(contrasts==null||contrasts>=2)?q.key:undefined;
-    return {intent,key,local:a,...b&&{trained:b},margin,...contrasts!=null&&{contrasts}};
+    return {intent,key,local:a,...b&&{trained:b},margin,...contrasts!=null&&{contrasts},
+      ...this.partial&&this.filled?.length&&{filled:this.filled,basis:opinions.length===1?'local':'partial'}};
   }
 }

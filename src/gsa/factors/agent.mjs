@@ -269,6 +269,7 @@ export function configuration(policy){
     meanings:checkpoint.meanings&&!cut.includes('inputmeaning'),
     testMeanings:checkpoint.testMeanings&&!cut.includes('contradictedinputs'),
     trackContents:checkpoint.trackContents&&!cut.includes('movingset'),
+    sparseInputs:checkpoint.sparseInputs&&!cut.includes('coverageinputs'),
     noKeyRestart:cut.includes('inputrestart'),
     meaningSource:cut.includes('localmeaning')?'checkedLocal':cut.includes('priormeaning')?'checkedPrior':'contrast',
     localDirections:cut.includes('localdirections'),
@@ -360,7 +361,7 @@ function justification(models,t){
 }
 export class Reasoner{
   constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings){
-    if(options.meanings&&meanings)this.meanings=new Meanings(meanings,options.meaningSource);
+    if(options.meanings&&meanings)this.meanings=new Meanings(meanings,options.meaningSource,{partial:options.sparseInputs});
     if(options.testMeanings&&this.meanings)
       this.keyStudy=new ControlStudy(this.meanings,{restart:!options.noKeyRestart});
     if(options.branchChoices&&directions)this.directions=new BranchChoice(directions,options);
