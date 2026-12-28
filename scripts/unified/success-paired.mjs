@@ -12,7 +12,8 @@ export const series={
   U211i:['factoredhandover','transferstance',['SS07','SS10','SS11','SS18']],
   U211p:['factoredintervals','intervalproof',['AS66','GRAV']],
   U211q:['factoredscope','scopeprobe',['FT09','DNOI','SYME']],
-  U211r:['factoredcomparisons','pairedcauses',['CATR','LOGI','PIPE']]
+  U211r:['factoredcomparisons','pairedcauses',['CATR','LOGI','PIPE']],
+  U211s:['factoredprograms','programproof',['CATR','LOGI','PIPE']]
 };
 function pack(dir,policies,cohort){
   const trials=[];

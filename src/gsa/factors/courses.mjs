@@ -4,7 +4,8 @@ import {forecastVisit,checkVisit} from './itinerary-feedback.mjs';
 // the unapplied suffix as soon as its local prediction fails.
 import {proposals,changed} from './visits.mjs';
 import {proposals as junctions,measured} from './junctions.mjs';
-import {observeProcess,resume,operationTest} from './propagation.mjs';
+import {planEvidence} from './plan-tests.mjs';
+import {observeProcess,resume,operationTest,operate} from './propagation.mjs';
 import {locus,sameCommand as matches} from './scene.mjs';
 import {token} from './pursuit.mjs';
 import {Symbols} from './symbols-in-use.mjs';
@@ -96,6 +97,10 @@ export class Courses{
       const course={visit,relation:'itinerary',command,terms:t?[t]:[],route,
         utility:1+strength,course:p,receipt:{...p.proof,
           ...p.process&&{flow:p.process.route[0].effect,correction:p.process.correction,
+            ...this.options.programTests&&{assembly:planEvidence(p.steps.map(v=>v.command),{
+              initial:p.process.route[0].before,advance:(s,k)=>operate(p.process.cfg,s,k),
+              accept:s=>s.show.complete
+            })},
             ...this.options.comparisons&&{contrast:operationTest(p.process,step,menu)}},source:p.source,previous:p.previous,
           from:p.from??p.proof.start,to:step.to,scope:step.box,...visit&&{visit},fixed:step.stable,into:step.into,ports:step.ports,sites:step.sites,
           confirmed:p.confirmed,prior:prior&&{...prior},support:p.support}};

@@ -4,6 +4,7 @@ import {indicators} from './linked-indicators.mjs';
 // contributes a vector. One command can change multiple coordinates,
 // including ones whose outputs already agree with the current objective.
 import {firstGoal} from './search.mjs';
+import {planEvidence} from './plan-tests.mjs';
 import {informativePair} from './controlled-pairs.mjs';
 import {allChoices} from './balance.mjs';
 import {contours} from './sampled-contours.mjs';
@@ -80,7 +81,7 @@ export function arrange(model,initial,goal,left,effects=new Map(),refused=new Se
  return {path,expanded:out.expanded};
 }
 export class Contributions{
- constructor(options={}){this.comparisons=options.comparisons;this.boundary()}
+ constructor(options={}){this.comparisons=options.comparisons;this.programTests=options.programTests;this.boundary()}
  boundary(){
    this.model=this.current=undefined;this.tested=false;this.effects=new Map();
    this.refused=new Set();this.goals=[];this.confirmed=0;this.errors=0;
@@ -119,6 +120,11 @@ export class Contributions{
        goals:hypothesis.result.size,inspected,expanded,remaining:path.length,
        projection:next,projected:future.values,select:future.selected,
        ...this.comparisons&&{contrast:control(op,relation)},
+       ...this.programTests&&{assembly:planEvidence(path.map(t=>t.command),{
+         initial:before,advance:(s,k)=>this.refused.has(key(s)+'/'+issue(k.command))?
+           undefined:operation(g,s,k,this.effects),
+         accept:s=>hypothesis.result.has(s.values.join())
+       })},
        revised:this.errors,verified:this.confirmed};
      return {command:op.command,op,proof,future,terminal:path.length===1,
        utility:2+Math.log2(1+g.table.length+g.target.filter(v=>v!=null).length+this.confirmed)};
