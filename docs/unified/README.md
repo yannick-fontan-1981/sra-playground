@@ -9778,3 +9778,7 @@ Observations de développement sans planificateur. La préférence après un suc
 | Dont fins de niveau | 156 | 149 |
 
 Sur les 582 adresses remplacées, 544 ont le même résultat. Parmi les 38 écarts, 34 substitutions provoquent un autre changement et quatre laissent la situation inchangée. La comparaison porte sur l'image publique finale, le menu, les niveaux et l'état du jeu. Elle n'évalue ni l'animation intermédiaire ni une éventuelle différence cachée. Recalcul par `node scripts/unified/test-representatives.mjs`. Le choix autonome du bon objet reste une question distincte.
+
+### U220f — Treizième contrôle masqué, retrait de la navigation ajoutée
+
+[Verdict](evidence/U220f-verdict.json) au même commit `1a9a726ce` que U220d et avec le même registre. La politique `counted-factoredcontingent` retire les trajets par clics mémorisés. 60 jeux terminés, 442 niveaux, 15 858 gestes, 2 132,127 s cumulées, aucune perte de niveau ni admission. L'empreinte du rejeu est identique à celle de U217f. Le contrôle U220d donne donc un coût de cinq gestes supplémentaires et un niveau de moins pour la navigation U220a, toutes les autres options étant identiques. La version suivante sépare le fait de conserver un témoin de la décision de réemprunter un trajet. Poursuivre sans promotion de cette navigation.
