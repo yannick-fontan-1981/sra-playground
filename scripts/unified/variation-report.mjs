@@ -5,6 +5,7 @@ import {dirname,resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {subjects,questions,patterns,lawTest} from './variation-book.mjs';
+import {review as codingReview,slim} from './variation-coding.mjs';
 import {census} from './directed-census.mjs';
 import {catalogue,shortlist} from './variation-selection.mjs';
 import {axes,criteria} from './variation-book.mjs';
@@ -81,7 +82,8 @@ export function packet(){
   });
   const selection=shortlist({catalog:catalogue({book,ideas})});
   const anchors=anchored(selection,review.rows);
-  const data={bindings,review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const coding=slim(codingReview(undefined,ideas));
+  const data={bindings,coding,review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);

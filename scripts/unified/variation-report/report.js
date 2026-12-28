@@ -54,6 +54,53 @@ function choices(){
   $('pos').textContent=fmt(state.i+1)+' sur '+fmt(v.length);
   $('next').disabled=state.i===v.length-1;$('prev').disabled=state.i===0;
 }
+function variationRecord(v){
+  const trial=data.coding.rows[v.id];
+  if(!trial)return '<p class="hint">Exécution indépendante de cette idée en attente.</p>';
+  const readout=x=>escapeHtml(typeof x==='boolean'?(x?'oui':'non'):typeof x==='string'?x:JSON.stringify(x));
+  const contrast=trial.readings.map((t,i)=>'<li><b>E'+(i+1)+' · '+escapeHtml(t.label)+'</b> · '+readout(t.actual)+' '+escapeHtml(t.relation??'=')+' '+readout(t.expected)+
+    ' · '+pill(t.value?'Satisfait':'Non satisfait',t.value)+
+    (t.trace!=null?'<div class="hint">Trace · '+readout(t.trace)+'</div>':'')+'</li>').join('');
+  return '<section class="card run"><div class="barline"><h3>Essai calculé de la variation</h3>'+
+    pill(trial.disagree?'Écart à examiner':'Accord local',!trial.disagree)+'</div>'+
+    '<p>'+qr(trial.method)+' · Prévision '+qr(v.bits)+' · Mesure '+qr(trial.response[0])+'</p>'+
+    '<p class="hint">Les quatre chiffres suivent l’ordre E1 à E4. Un 1 indique que le critère est satisfait. Ce cas construit est commun aux fiches utilisant cette idée. Son application au jeu reste à vérifier.</p>'+
+    '<details><summary>Lire les mesures et les contrôles</summary><ol>'+contrast+'</ol>'+
+    '<p>Ordre des sondes choisies par GSA · '+trial.probes.map(k=>'E'+(k+1)).join(' → ')+'. Avec trois réponses, il reste deux règles possibles.</p>'+
+    '<p>Recalculs par valeur du paramètre de taille · '+data.coding.sizes.map((n,k)=>n+' → '+qr(trial.response[k])).join(' · ')+'. Certaines expériences ne dépendent pas de cette taille.</p></details></section>';
+}
+function progress(){
+  const {coded,agree,diverge,vary}=data.coding.total;
+  return '<h2>Codage des variations · '+fmt(coded)+' / 1 400</h2>'+
+    '<p>Chaque question compte 100 idées. Chacune est comptée une seule fois après exécution de ses quatre conditions, même si elle sert à plusieurs couples. '+fmt(agree)+' concordent avec leur prévision sur les réglages testés et '+fmt(diverge)+' présentent au moins un écart. La réponse change selon la taille dans '+fmt(vary)+' cas.</p>'+
+    '<div class="meter-grid">'+questions.map(([,label],i)=>{
+      const t=data.coding.totals[i];
+      return '<button type="button" class="meter" data-angle="'+i+'"><span>'+label+'</span><b>'+t.coded+' %</b><progress max="100" value="'+t.coded+'"></progress><small>'+t.agree+' accord'+(t.agree>1?'s':'')+' · '+t.diverge+' écart'+(t.diverge>1?'s':'')+'</small></button>';
+    }).join('')+'</div><div class="tools"><label>Résultats<select id="resultType"><option value="all">Toutes les variations codées</option><option value="disagree">Écarts à examiner</option><option value="changes">Sensibles à la taille</option></select></label>'+
+    '<select id="resultCode" aria-label="Variation calculée"></select><button id="openResult">Lire l’essai</button></div>';
+}
+function bindProgress(){
+  const input=$('resultType'),select=$('resultCode'),open=$('openResult');
+  function choose(){
+    const eligible=Object.values(variants).flat().filter(v=>{
+      const record=data.coding.rows[v.id];
+      return record&&(input.value==='all'||record[input.value]);
+    });
+    select.replaceChildren(...eligible.map(v=>option(v.id,v.id+' · '+v.name)));
+    select.disabled=open.disabled=!eligible.length;
+  }
+  input.onchange=choose;
+  open.onclick=()=>{
+    const id=select.value;
+    if(id)go({view:'read',a:+id.slice(1,3)-1,i:+id.slice(-3)-1});
+  };
+  document.querySelectorAll('[data-angle]').forEach(button=>button.onclick=()=>{
+    const a=+button.dataset.angle;
+    const i=variants[a].findIndex(t=>data.coding.rows[t.id]);
+    go({view:'read',a,i:Math.max(0,i)});
+  });
+  choose();
+}
 function codeRecord(w,s,q){
   const record=data.review.rows[w]?.[s];
   const anchor=ident(w,s);
@@ -150,7 +197,7 @@ function renderCard(){
       '<h3 class="subhead">Lecture indépendante dans la situation</h3><p>1 · '+escapeHtml(cap(c.hit))+'.<br>2 · '+escapeHtml(cap(c.miss))+'.</p>'+
       '<div class="tools">'+[0,1,2,3].map(k=>'<label>E'+(k+1)+' <select id="world'+k+'"><option value="?">Non lu</option><option value="1">Issue 1</option><option value="0">Issue 2</option></select></label>').join('')+'</div>'+
       '<p id="mapped" aria-live="polite"></p>')+
-    codeRecord(w,s,a)+
+    variationRecord(v)+codeRecord(w,s,a)+
     box('Origine et portée du contrôle','<p>Cette fiche applique une idée commune à '+escapeHtml(c.carrier)+'. Sa faisabilité dans cet univers reste à établir. Les programmes symboliques contrôlent séparément la distinction des réponses et le choix entre deux exemples historiques. Ils ne vérifient aucune partie de jeu pour cette variation.</p>'+
       '<p>Méthode du couple · '+qr(row.contract.method)+' · Relation · '+qr(row.contract.formula)+'.</p>'+
       '<p>Pour chaque essai omis à tour de rôle, deux règles restent compatibles. Une réponse contradictoire au même essai invalide l’hypothèse d’un résultat déterministe pour ce contexte.</p>'+
@@ -230,7 +277,7 @@ function renderTotals(){
     '<h1>Ce que mesure le rapport</h1>'+
     '<p>Chaque couple donne deux fiches. Les 207 couples historiques sont issus de 60 jeux. Sept couples ont été ajoutés avec M0R0. Une même idée est appliquée à différentes situations et tient en quatre essais comparables.</p>'+
     '<div class="metric">'+metrics.map(([label,v])=>'<div><span>'+fmt(v)+'</span>'+label+'</div>').join('')+'</div>'+
-    '<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
+    progress()+'<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
     table(['Question','Idées de modèle','Protocoles','Applications','Essais prévus','Tests du modèle','Tests du principe'],questions.map((t,i)=>{
       const count=variants[i].length;
       return [count?'<button data-q="'+i+'">'+t[1]+'</button>':t[1],count||'En attente',count||'En attente',fmt(2*n*count),fmt(8*n*count),...data.anchors.totals[i].map(fmt)];
@@ -242,6 +289,7 @@ function renderTotals(){
     table(['Vague','Jeux','Niveaux','Gestes','Pertes de niveaux','Admissions'],releases.map(t=>[qr(t.tag),t.finished,t.won,fmt(t.gestures),t.lostLevels,t.new]))+
     '<p class="hint">M0R0 a été étudié ouvertement. Ces vagues ne donnent aucune nouvelle preuve de transfert à un jeu inconnu.</p>';
   bindMatrix();
+  bindProgress();
   bindTraces();
   $('exampleSelection').onclick=()=>openSerial(0);
   document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>go({view:'read',a:+btn.dataset.q,i:0}));

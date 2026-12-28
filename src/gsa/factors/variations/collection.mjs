@@ -1,0 +1,10 @@
+import {register} from './index.mjs';
+import {abstraction} from './abstraction.mjs';
+import {inversion} from './inversion.mjs';
+import {conditionality} from './conditionality.mjs';
+import {temporality} from './temporality.mjs';
+register('abstraction',abstraction);
+register('inversion',inversion);
+register('conditionality',conditionality);
+register('temporality',temporality);
+export {questions,variantsFor,observe,investigate} from './index.mjs';

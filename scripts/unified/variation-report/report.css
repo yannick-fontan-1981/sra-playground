@@ -87,3 +87,9 @@ select,input{font-size:16px}.trials td:nth-child(2):before{content:"A · "}.tria
 #traceChoice{width:clamp(220px,60%,720px);max-width:100%;text-overflow:ellipsis}
 #traceFilters label{display:grid;gap:3px}#tracePages[hidden]{display:none}
 @media(max-width:620px){#traceChoice,#traceFilters label{width:100%}}
+
+.meter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:10px;margin:17px 0}
+.meter-grid button{display:grid;grid-template-columns:1fr auto;gap:5px 10px;text-align:left;align-items:center;padding:10px 14px}
+.meter b{color:var(--accent)}.meter progress,.meter small{grid-column:1/-1}
+.meter progress{width:100%;accent-color:var(--accent);height:10px}.meter small{color:var(--muted)}
+.run ol{padding-inline-start:23px}.run li{margin-top:8px}.run,#resultCode{overflow-wrap:anywhere;max-width:100%}
