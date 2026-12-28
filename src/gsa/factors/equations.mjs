@@ -1,3 +1,4 @@
+import {sameSequence as same} from './collections.mjs';
 // A finite relation can send blocks to blocks. At every boundary all
 // segmentations are possible. A proof records the chosen witnesses
 // for each block, including through intermediate types.
@@ -22,7 +23,6 @@ export function paths(links,words,a,b,limit=4){
   visit(a,[],[a]);
   return out.sort((p,q)=>p.length-q.length);
 }
-const same=(xs,ys)=>xs.length===ys.length&&xs.every((t,i)=>t===ys[i]);
 const compatible=(state,a,b)=>same(a,b)?state:undefined;
 export function transduce(items,route,read,{limit=1024,width=128,match=compatible,initial=true,accept}={}){
   let work=0,cut=false;

@@ -2,7 +2,7 @@
 // the other loads. Each abstract task must still have a detailed witness.
 import {assignment} from './diverse-search.mjs';
 import {arrange} from './seating.mjs';
-import {alternatives} from './search.mjs';
+import {firstGoal} from './search.mjs';
 import {change,goal,utility} from './formation.mjs';
 import {sides,reverse,slot} from './joints.mjs';
 const far=16384;
@@ -139,10 +139,8 @@ export function outline(g,s,left,{data,...opts}){
  }
  const estimate=s=>(opts.scale??2)*(s.value-(opts.delivered??0)*utility(g,s));
  const identify=v=>String.fromCharCode(...v.b,...v.grip,v.last??255);
- let found=false;
- const aim={holds:u=>goal(g,u)&&(found=true),worth:()=>0,charge:v=>v};
- const r=alternatives({b:s.b,grip:s.grip,value:priceOf(s)},expand,[aim],
-   {identify,remaining:left,limit:opts.bound??12000,estimate,complete:()=>found});
+ const aim=firstGoal(u=>goal(g,u));
+ const r=aim.search({b:s.b,grip:s.grip,value:priceOf(s)},expand,{identify,remaining:left,limit:opts.bound??12000,estimate});
  return {expanded:r.expanded,path:r.paths[0]?.path};
 }
 // Keep only complete physical proofs. An outline omits the approach

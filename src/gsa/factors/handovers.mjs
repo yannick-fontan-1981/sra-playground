@@ -1,10 +1,10 @@
 // A handover has an arrival, a receiving stance and a way for the
 // supplier to get clear. A state search verifies the interval between
 // deliveries. Never give individual identities to members of a uniform file.
+import {difference as toward} from './collections.mjs';
 import {identify,images,transition} from './processes.mjs';
 
 const groups=['crates','mirrors','threats','bridges'];
-const toward=(a,b)=>a.filter(x=>!b.includes(x));
 function movement(g,s,z,d,k){
   if(!z||d<1||d>5||s.turn!==z.turn)return;
   const out=toward(s[k],z[k]),into=toward(z[k],s[k]);

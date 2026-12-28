@@ -3,9 +3,8 @@
 // pieces of evidence. The descriptions are relative to their own frame.
 import {perimeter,underStroke} from './perimeter.mjs';
 import {tiles} from './tiling.mjs';
-import {unit,at,by} from './scene.mjs';
+import {unit,at,by,mode} from './scene.mjs';
 import {annotate,rate,parts} from './facets.mjs';
-const mode=a=>[...by(a,x=>x)].sort(([,a],[,b])=>b.length-a.length)[0]?.[0];
 const count=(a,c)=>a.filter(x=>x===c).length;
 
 function support(m,t,known){

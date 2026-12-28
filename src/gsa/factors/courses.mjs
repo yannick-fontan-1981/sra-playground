@@ -5,13 +5,12 @@ import {forecastVisit,checkVisit} from './itinerary-feedback.mjs';
 import {proposals,changed} from './visits.mjs';
 import {proposals as junctions,measured} from './junctions.mjs';
 import {observeProcess,resume} from './propagation.mjs';
-import {locus} from './scene.mjs';
+import {locus,sameCommand as matches} from './scene.mjs';
 import {token} from './pursuit.mjs';
 import {Symbols} from './symbols-in-use.mjs';
 import {network,reroute,checkNetwork} from './network.mjs';
 
 const theory=p=>p.proof.role??(p.proof.sense?p.proof.law+'/'+p.proof.sense:p.proof.law);
-const matches=(a,b)=>a.d===b.d&&String(a.p)===String(b.p);
 export function effect(s,n,step){
   if(!n||s.w!==n.w||s.h!==n.h)return;
   if(!changed(s.rows,n.rows,step.box))return false;

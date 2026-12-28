@@ -1,12 +1,11 @@
 // The relation between two interventions can survive a change of
 // origin, rotation, reflection, scale and number of alternatives.
 // Compare each endpoint relative to its neighbours in both scenes.
+import {dot,norm1 as length} from './geometry.mjs';
 import {analogues,homologous,prototype} from './similarity.mjs';
 import {encode} from './induction.mjs';
 
-const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
 const between=(a,b)=>[b.x+b.r-a.x-a.r,b.y+b.s-a.y-a.s];
-const length=v=>Math.abs(v[0])+Math.abs(v[1]);
 const near=new WeakMap();
 function local(s,x){
   if(near.has(x))return near.get(x);

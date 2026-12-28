@@ -1,7 +1,7 @@
+import {encoded} from './collections.mjs';
 // A causal question inside a finite transition model. Exclude one resource
 // from the *whole* continuation. A route found after the exclusion is a
 // counterexample. Failure to find one on a truncated graph proves nothing.
-const encoded=x=>JSON.stringify(x);
 const intersects=(items,forbidden)=>items?.some(x=>forbidden.has(x));
 function unroll(node){
   const path=[];

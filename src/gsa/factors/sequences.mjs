@@ -1,11 +1,11 @@
 // Bindings are observed at the scale of repeated glyphs. Input and
 // echo are interchangeable until an actual address causes a copy.
+import {pixel as ink} from './geometry.mjs';
 import {by,contains} from './scene.mjs';
 import {family} from './interaction.mjs';
 import {predictVerb} from './syntax.mjs';
 import {assignments,consistent,separate} from './bindings.mjs';
 
-const ink=(s,[x,y])=>s.rows[y]?.[x];
 const strips=(v,axis)=>[...by(v,t=>t.p[1-axis]).values()].flatMap(line=>{
   line.sort((a,b)=>a.p[axis]-b.p[axis]);
   const out=[];

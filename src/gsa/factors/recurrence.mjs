@@ -1,7 +1,7 @@
 // Before another intervention, derive candidate continuations from
 // the last public transition. What changed, what could change again
 // and what a demonstrated policy wanted are three distinct questions.
-import {displacements,at,move,key,unit,taxicab,locus} from './scene.mjs';
+import {displacements,at,move,key,unit,taxicab,locus,sameCommand as same} from './scene.mjs';
 import {measurements} from './changes.mjs';
 import {checkTree,encode,predict} from './induction.mjs';
 import {Evidence} from './evidence.mjs';
@@ -16,7 +16,6 @@ export function validate(packet){
   for(const k of subjects)checkTree(packet[k],attributes);
   return packet;
 }
-const same=(a,b)=>a.d===b.d&&String(a.p)===String(b.p);
 const inside=(s,[x,y])=>x>=0&&x<s.w&&y>=0&&y<s.h;
 const clean=(s,[x,y])=>inside(s,[x,y])&&Math.min(x,y,s.w-1-x,s.h-1-y)>0;
 const sign=({now,d})=>now.signature+'/'+key(d);

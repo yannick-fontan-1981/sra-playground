@@ -1,9 +1,8 @@
 // Ground sites, carriers, receivers and switches separately. A concealed
 // signal can be reconstructed from fragments at the edge of an occupant.
 // Every linkage is provisional until a change in the linked site is seen.
-import {by,unit} from './scene.mjs';
+import {unit,mode as common} from './scene.mjs';
 
-const common=a=>[...by(a,x=>x)].sort(([,a],[,b])=>b.length-a.length)[0]?.[0];
 const consistent=a=>a.every(x=>x===a[0]);
 export function panel(t){
   const [a,b,c,d]=t.vertices,v=t.center;

@@ -1,12 +1,11 @@
 // Primitive measurements come from the same observed supports as
 // the symbol reader. All object identities are local to the series.
+import {indices as index,total as sum} from './collections.mjs';
 import {form,orient} from './orbits.mjs';
 import {extend} from './interventions.mjs';
 import {forecasts} from './credence.mjs';
 export const value=t=>form(t.patch)+'@'+t.colors.join();
 const paint=t=>t.patch.tokens.map(v=>v?t.colors[v-1]:-1);
-const index=n=>Array.from({length:n},(_,i)=>i);
-const sum=xs=>xs.reduce((n,x)=>n+x,0);
 
 function fill(patch){
   const {a,tokens}=patch,size=tokens.length;

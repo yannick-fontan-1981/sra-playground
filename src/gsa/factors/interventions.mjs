@@ -1,3 +1,4 @@
+import {sameSequence as same,distinct} from './collections.mjs';
 // Each action is a column. Omit rows without a required final value.
 // The returned alternatives differ only in their unconstrained choices.
 export function togglePlan(masks,demands){
@@ -32,8 +33,6 @@ export function togglePlan(masks,demands){
 // Binary effects add modulo two. For independent effects of unknown
 // order we reobserve after a single intervention.
 export const different=(a,b)=>a.flatMap((v,i)=>v!==b[i]?[i]:[]);
-const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
-const distinct=list=>[...new Set(list)];
 const ascending=list=>distinct(list).sort((a,b)=>a-b);
 export function courses(signals){
   return signals.map(({linked,origin,sign})=>{

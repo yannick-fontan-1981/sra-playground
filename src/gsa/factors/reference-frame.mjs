@@ -1,12 +1,12 @@
 // An unequal end of a peripheral scale can orient both the readout
 // and the space to which it refers. Use a common reading convention
 // (first end to the left, content above). Preserve ambiguities.
+import {dot} from './geometry.mjs';
 import {meters} from './glyphs.mjs';
 import {coordinates as basis} from './cartesian.mjs';
 
 const extent=(t,d)=>d?[t.y,t.s]:[t.x,t.r];
 const distance=(t,d,n,sign)=>sign===1?extent(t,d)[0]:n-1-extent(t,d)[1];
-const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
 
 export function landmarks(s){
   const evidence=[];

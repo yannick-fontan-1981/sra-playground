@@ -1,7 +1,8 @@
 // A frame can offer several coordinate systems. Recover translations by
 // repeated neighbour gaps in each direction, retaining incomplete supports.
 // Every member must be observed. Holes are not automatically empty places.
-import {by,key,contains} from './scene.mjs';
+import {bounds,determinant as det} from './geometry.mjs';
+import {by,key,contains,positionLookup} from './scene.mjs';
 
 function periods(items,along,across,width){
   const gaps=new Map();
@@ -35,8 +36,6 @@ function measure(members,dx,dy){
 // A dense palette can itself be the largest window. The labels do not
 // assert which region is the board, the command panel or a legend.
 export function frameRegions(frames){
-  const bounds=members=>[Math.min(...members.map(t=>t.x)),Math.min(...members.map(t=>t.y)),
-    Math.max(...members.map(t=>t.r)),Math.max(...members.map(t=>t.s))];
   const boundsOf=frames=>bounds(frames.flatMap(t=>t.members));
   const area=([x,y,r,b])=>(1+r-x)*(1+b-y);
   const overlaps=([x,y,r,b],[a,c,d,e])=>a<=r&&x<=d&&y<=e&&c<=b;
@@ -127,14 +126,14 @@ export function places(scene,space){
   const byHue=by(cells,x=>x.base);
   const byPattern=by(cells,x=>x.pattern);
   const dominant=[...byHue].sort(([,a],[,b])=>b.length-a.length)[0];
-  const lookup=new Map(cells.map(x=>[key(x.p),x]));
+  const get=positionLookup(cells);
   for(const x of cells){
     x.group=byHue.get(x.base);
     x.peers=byPattern.get(x.pattern);
     x.contrast=x.group.length<dominant[1].length;
   }
   return space.places={space,cells,byHue,byPattern,base:dominant[0],
-    hit:p=>cells.find(x=>contains(x.t.bbox,p)),get:p=>lookup.get(key(p))};
+    hit:p=>cells.find(x=>contains(x.t.bbox,p)),get};
 }
 export function layouts(scene){
   return frames(scene).map(t=>places(scene,t));
@@ -143,7 +142,6 @@ export function layouts(scene){
 // A flat frame is only one possible lattice. Oblique generators below
 // must explain ALL supplied observations at integral coordinates. The
 // index is partial: a missing sample never creates an occupied site.
-const det=([a,b],[c,d])=>a*d-b*c;
 const delta=([x,y],[a,b])=>[a-x,b-y];
 const unitHalf=([x,y])=>x>0||x===0&&y>0?[x,y]:[-x,-y];
 const square=([x,y])=>x*x+y*y;

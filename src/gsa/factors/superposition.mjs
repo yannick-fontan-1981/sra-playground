@@ -1,12 +1,12 @@
+import {modulo as mod} from './collections.mjs';
 import {indicators} from './linked-indicators.mjs';
 // Learn a common readout from independent finite variables. Each setting
 // contributes a vector. One command can change multiple coordinates,
 // including ones whose outputs already agree with the current objective.
-import {alternatives} from './search.mjs';
+import {firstGoal} from './search.mjs';
 import {allChoices} from './balance.mjs';
 import {contours} from './sampled-contours.mjs';
 
-const mod=(k,n)=>(k%n+n)%n;
 const equal=(u,v)=>v!=null&&u.length===v.length&&u.every((x,i)=>x===v[i]);
 const key=s=>[s.selected,...s.values].join();
 const issue=c=>[c.d,...(c.p??[])].join();
@@ -70,11 +70,10 @@ export function arrange(model,initial,goal,left,effects=new Map(),refused=new Se
    const t=operation(model,s,op,effects);
    if(t&&!refused.has(key(s)+'/'+issue(op.command)))return {state:t};
  }}));
- let met=false;
  const solved=s=>goal.result.has(s.values.join());
  if(solved(initial))return;
- const out=alternatives(initial,commands,[{holds:s=>solved(s)&&(met=true),charge:a=>a,worth:()=>0}],
-   {limit:30000,remaining:left,identify:key,complete:()=>met});
+ const out=firstGoal(solved).search(initial,commands,
+   {limit:30000,remaining:left,identify:key});
  if(!out.paths.length)return;
  const path=out.paths[0].path;
  return {path,expanded:out.expanded};

@@ -1,12 +1,10 @@
 // A single relation can have an exact successor, act on an independent
 // attribute, or extend by a change of coordinates. Do not manufacture a
 // palette value if an example has no corresponding source.
-import {form,changes,shapeChange} from './orbits.mjs';
+import {form,changes,shapeChange,distinctForms as unique,palette as uniqueHues} from './orbits.mjs';
 import {traceChange,difference,replace} from './variables.mjs';
 const minimal=t=>({a:t.a,b:t.b,mass:t.mass,tokens:t.tokens.slice()});
-const unique=a=>[...new Map(a.map(t=>[form(t),t])).values()];
 const rotates=d=>[0,3,5,6].includes(d);
-const uniqueHues=t=>[...new Set(t.tokens.filter(x=>x>=0))];
 export function register(rule,before,after,ref){
   const sources=rule.examples??=new Map();
   const k=form(before)+'>'+form(after);

@@ -1,3 +1,4 @@
+import {sameEncoding as equal} from './collections.mjs';
 // Shared consumptive planning and balance equations. No pixel reader or
 // control policy is imported. Each planner supplies its search procedure.
 function insert(counts,tokens,amount=1) {
@@ -76,7 +77,6 @@ export function schedule(bestFirst,stock,goal,rules,budget,options={}){
   return {route,cost,expanded,generated};
 }
 
-const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export const empty=s=>s.hand===null&&s.loads.every(xs=>xs.every(x=>x===null));
 
 export function allocate(produce,scene,state,left,options={}){

@@ -1,6 +1,7 @@
 // Transformations are hypotheses about a relationship, not a property
 // of a game. Discover the admissible symmetries *and* the substitutions
 // for an observed pair. Retain all rivals when the form is ambiguous.
+import {margin} from './geometry.mjs';
 import {by,key,taxicab,contains} from './scene.mjs';
 import {figures,discrepancies} from './figures.mjs';
 export function orient(t,d){
@@ -16,6 +17,8 @@ export function orient(t,d){
 export function form(t){
   return t.a+'x'+t.b+'/'+t.tokens.join(',');
 }
+export const distinctForms=items=>[...new Map(items.map(t=>[form(t),t])).values()];
+export const palette=a=>[...new Set(a.tokens.filter(x=>x>=0))];
 const fixed=x=>x.every(([a,b])=>a===b);
 export function changes(a,b){
   if(a.mass!==b.mass||a.a*a.b!==b.a*b.b)return [];
@@ -45,7 +48,6 @@ export function shapeChange(x,op){
   const tokens=y.tokens.map(t=>palette.get(t)??t);
   return {...y,tokens,mass:x.mass};
 }
-const margin=(s,t)=>Math.min(t.bbox[0],t.bbox[1],s.w-1-t.bbox[2],s.h-1-t.bbox[3]);
 const family=t=>[Math.min(t.a,t.b),Math.max(t.a,t.b),t.mass].join('/');
 export function counterparts(s,options={}){
   const pairs=new Map(),limit=options.maxCopies??8;

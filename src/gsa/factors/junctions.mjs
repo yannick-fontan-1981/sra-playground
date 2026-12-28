@@ -2,6 +2,7 @@
 // agree, read ordered branches and ask how far a process should extend.
 // If a seam is broken, recover an arrangement with mutual contacts.
 // Both are assignments to the same signed conservation constraints.
+import {total as full} from './collections.mjs';
 import {meshes} from './mesh.mjs';
 import {by} from './scene.mjs';
 import {solve} from './balance.mjs';
@@ -9,7 +10,6 @@ import {closure,spin,conduit,operate,delta,reading,feedback} from './propagation
 export {spin};
 
 const cross=[[0,-1],[1,0],[0,1],[-1,0]];
-const full=a=>a.reduce((p,v)=>p+v,0);
 // A Boolean port at the midpoint can account for at most one
 // contiguous contact there. A coarse tiling across a finer lattice
 // can otherwise convert unrelated separators into proposed links.

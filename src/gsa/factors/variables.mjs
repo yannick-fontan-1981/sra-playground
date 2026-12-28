@@ -3,7 +3,7 @@
 // A third component the colour of the enclosing surface is ambiguous.
 import {key,contains,taxicab} from './scene.mjs';
 import {reduce,figures} from './figures.mjs';
-import {changes,form,shapeChange} from './orbits.mjs';
+import {changes,form,shapeChange,palette} from './orbits.mjs';
 const field=new WeakMap();
 export function readings(s){
   if(field.has(s))return field.get(s);
@@ -43,7 +43,6 @@ export function extend(s,list,held){
   }
   return [...pairs.values()];
 }
-const palette=a=>[...new Set(a.tokens.filter(x=>x>=0))];
 export function difference(a,b){
   const p=palette(a),q=palette(b);
   if(p.length!==q.length)return;

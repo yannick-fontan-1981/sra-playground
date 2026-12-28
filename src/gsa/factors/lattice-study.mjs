@@ -1,3 +1,4 @@
+import {RevisableStudy} from './revisable-study.mjs';
 import {at,grain,key,vector} from './scene.mjs';
 import {examples} from './lattice-surface.mjs';
 import {infer,sample,projection} from './lattice-projection.mjs';
@@ -87,8 +88,11 @@ export function spans(colors){
   return out;
 }
 
-export class LatticeStudy{
-  constructor(flags={}){this.flags=flags;this.confirmed=new Map();this.boundary()}
+export class LatticeStudy extends RevisableStudy{
+  constructor(flags={}){
+    super('retract a construction whose visible faces contradict the projected lattice');
+    this.flags=flags;this.confirmed=new Map();this.boundary();
+  }
   boundary(){
     this.path=undefined;this.input=undefined;this.chart=undefined;this.result=undefined;
     this.paused=false;this.i=0;this.resume=undefined;
@@ -134,11 +138,4 @@ export class LatticeStudy{
     }
     return {ok,correctPaint:!credit&&ok};
   }
-  recovery(b,initial,previous){
-    if(!this.resume||!previous||b.left<2||b.o.frame_hash===previous.hash)return;
-    const rationale='retract a construction whose visible faces contradict the projected lattice';
-    if(b.canUndo)return {host:'undo',before:previous,rationale};
-    if(b.canReset&&b.o.frame_hash!==initial.hash)return {host:'reset',before:initial,rationale};
-  }
-  restored(){this.paused=true}
 }

@@ -1,6 +1,7 @@
 // A variable is observed in one location and compared with a requirement
 // in another. Learn which local operations affect the variable. A repeated
 // change can refine the hypothesis or refute all its proposed symmetries.
+import {borderDistance} from './geometry.mjs';
 import {Transformations,deriveNext,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
 import {References} from './references-history.mjs';
@@ -101,7 +102,7 @@ function plausible(v,s,memory){
 }
 function profile(v,s,retain){
   const scale=Math.sign(v.display.scale-v.target.scale);
-  const edge=t=>Math.min(t.bbox[0],t.bbox[1],s.w-1-t.bbox[2],s.h-1-t.bbox[3]);
+  const edge=borderDistance(s);
   const side=Math.sign(edge(v.display)-edge(v.target));
   const scope=t=>s.objects.some(u=>u.bounded&&!t.members.includes(u.i)&&
     contains(u.bbox,[t.bbox[0],t.bbox[1]])&&contains(u.bbox,[t.bbox[2],t.bbox[3]]));

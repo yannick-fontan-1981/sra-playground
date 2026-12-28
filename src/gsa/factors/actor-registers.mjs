@@ -1,12 +1,11 @@
 // The external register is independent evidence for a stack obscured
 // by another stack. Its first cell is the one nearest the controls.
 // A row of small ticks bounds the number of entries when it is empty.
+import {dot as project,pixel as sample} from './geometry.mjs';
 import {at,by,key} from './scene.mjs';
 import {wireBoards} from './lattice-chart.mjs';
 import {compasses,footprints} from './lattice-controls.mjs';
 
-const project=(p,d)=>p[0]*d[0]+p[1]*d[1];
-const sample=(s,[x,y])=>s.rows[y]?.[x];
 const ranking=list=>[...by(list,x=>x)].sort((a,b)=>b[1].length-a[1].length);
 function margin(s,w,u){
   const {out,along}=u;

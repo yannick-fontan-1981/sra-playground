@@ -1,13 +1,13 @@
 // Hypothesize a directed network between two banks of readouts. A
 // crossing is neither a junction nor a break until there is evidence.
 // All points retained by the model are in the observer's frame.
+import {pixel as at} from './geometry.mjs';
+import {distinct as values} from './collections.mjs';
 import {basis} from './basis.mjs';
 import {grain,midpoint,taxicab} from './scene.mjs';
 import {assign} from './permutation.mjs';
 
-const at=(s,[x,y])=>s.rows[y]?.[x];
 const contains=(g,t)=>g!==t&&g.x<=t.x&&g.r>=t.r&&g.y<=t.y&&g.s>=t.s;
-const values=xs=>[...new Set(xs)];
 function ports(v,t,k){
  const y=k>0?t.s+1:t.y-1;
  return v.rows[y]?.slice(t.x,t.r+1).flatMap((c,i)=>c===v.bg?[]:[[t.x+i,y]])??[];

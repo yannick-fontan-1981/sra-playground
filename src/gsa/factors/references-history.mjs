@@ -2,12 +2,11 @@ import {Vistas,calibration,consistent,homeward} from './visible-windows.mjs';
 import {Versions,compareEffect} from './versions.mjs';
 import {ReturnPaths} from './return-paths.mjs';
 import {variation,readings} from './variables.mjs';
-import {sameSlot,form} from './orbits.mjs';
+import {sameSlot,form,distinctForms as unique} from './orbits.mjs';
 import {destination} from './carrier.mjs';
 import {key} from './scene.mjs';
 
 const descriptor=x=>[x.p,x.a,x.b,x.scale];
-const unique=items=>[...new Map(items.map(t=>[form(t),t])).values()];
 const local=(s,t)=>unique(readings(s).filter(r=>sameSlot(r,t)));
 const groupOf=g=>[g.rate,g.parts.map(t=>t.shape)];
 const unchanged=(a,b)=>form(a)===form(b);

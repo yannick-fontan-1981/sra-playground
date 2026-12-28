@@ -1,6 +1,7 @@
 // Inference is episode local. Reuse a gate's observed rows only with
 // the same visible stamp, arity and conventions. Revise the wiring on
 // each observation before adding any examples to longer lived memory.
+import {total as dose} from './collections.mjs';
 import {links,wiring,evidence} from './signals.mjs';
 import {witness} from './witness.mjs';
 import {compromise} from './consensus.mjs';
@@ -9,7 +10,6 @@ import {relation,propagate} from './cardinality.mjs';
 const key=t=>[t.tuple.join(''),t.result].join('=');
 const bits=(i,n)=>Array.from({length:n},(_,j)=>(i>>j)&1);
 const index=a=>a.reduce((v,k,i)=>v+(k<<i),0);
-const dose=a=>a.reduce((v,k)=>v+k,0);
 function calibrate(g,traces,parents){
  const labels=new Map();
  const paints=new Set(),ends=new Map();

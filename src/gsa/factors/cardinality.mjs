@@ -1,6 +1,7 @@
 // A partial table is evidence about the observed tuples only. Test a
 // family of rival cardinality laws on the same tuples. A threshold or a
 // symmetric rule can guide an intervention before it earns confirmation.
+import {total as sum} from './collections.mjs';
 import {applies,quantifiers} from './cohorts.mjs';
 
 const templates=new Map();
@@ -26,7 +27,6 @@ export function laws(k){
  templates.set(k,result);
  return result;
 }
-const sum=xs=>xs.reduce((a,b)=>a+b,0);
 export function relation(arity,samples){
  const direct=new Map();
  for(const {tuple,result}of samples){

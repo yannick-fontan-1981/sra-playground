@@ -3,10 +3,9 @@
 // no longer agree, a new sign which also names a container can refer to
 // that container's contents. Preserve the rival substitutions which
 // have the same predicted projection.
-import {by,contains,inside,key} from './scene.mjs';
+import {by,contains,inside,key,address} from './scene.mjs';
 import {infer} from './expansion.mjs';
 
-const address=t=>({p:t.p,box:t.bbox,kind:t.kind});
 const bounded=(a,b)=>contains(a,[b[0],b[1]])&&contains(a,[b[2],b[3]]);
 function border(scene,g){
   const [x,y,u,v]=g.bbox;

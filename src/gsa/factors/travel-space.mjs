@@ -1,5 +1,6 @@
 // Shared geometry and public operators. Optimistic distances and
 // reflected pairs propose subgoals. Only transition() supplies edges.
+import {opposite,passable} from './geometry.mjs';
 import {transition} from './processes.mjs';
 
 export function distances(g,from,exclude=[],span=false){
@@ -54,8 +55,7 @@ export function actions(g,s,menu,rules){
 // either a source or a destination. Dynamic blockers are left to the
 // forward simulator.
 export function* reflected(g,known,d,e){
-  const opposite=d=>d%2?d+1:d-1;
-  const open=i=>i>=0&&!g.wall[i];
+  const open=passable(g);
   let pivot=known;
   for(let range=1;range<Math.max(g.w,g.h);range++){
     pivot=g.step[opposite(d)][pivot];

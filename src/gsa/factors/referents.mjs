@@ -1,3 +1,4 @@
+import {bounded} from './collections.mjs';
 import {by} from './scene.mjs';
 // Equally spaced marks differing by an attribute form a possible
 // index. Distance and order are read afresh on every presentation.
@@ -58,7 +59,6 @@ export function mergeReferences(rows){
  }
  return {op:'reference',...out};
 }
-const bounded=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
 export function validReferences(m){
  if(!m||m.op!=='reference'||Object.keys(m).length!==6||!bounded(m.total,1e8)||
     !bounded(m.possible,m.total)||!bounded(m.seen,m.total)||

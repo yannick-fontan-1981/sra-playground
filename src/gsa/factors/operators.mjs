@@ -1,5 +1,6 @@
 // Learn an operation on a support. An observed transition and a
 // conjectured inverse have different status, even if they agree.
+import {sameSequence as same} from './collections.mjs';
 import {unit} from './scene.mjs';
 import {evidence,learnScope} from './interventions.mjs';
 export function opposite(d){
@@ -7,7 +8,7 @@ export function opposite(d){
   const i=unit.findIndex(v=>v.every((x,j)=>x===-unit[d][j]));
   if(i>0)return i;
 }
-export const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+export {same};
 export function record(store,d,from,after,ref){
   if(!store.has(d))store.set(d,evidence());
   return learnScope(store.get(d),{sign:'selection',predictions:{whole:from.map((_,i)=>i)}},0,from,after,ref);

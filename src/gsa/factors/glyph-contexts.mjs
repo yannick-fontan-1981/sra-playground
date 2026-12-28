@@ -1,11 +1,11 @@
 // Interpret measurements across visible contexts. A reassignment
 // may change which quantities an ink designates. It cannot change
 // the sign's effect equations, the observations or their time order.
+import {sameEncoding as equal} from './collections.mjs';
 import {solutions} from './glyph-addresses.mjs';
 import {EffectBasis} from './effect-basis.mjs';
 
 const id=JSON.stringify;
-const equal=(a,b)=>id(a)===id(b);
 
 function fit(parts){
   const basis=new EffectBasis();

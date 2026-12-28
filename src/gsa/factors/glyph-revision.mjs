@@ -1,5 +1,6 @@
 // Compare the same commands over all interpretations still consistent
 // with the measurements. Do not vote by multiplicity of past histories.
+import {sameEncoding as equal} from './collections.mjs';
 import {Rates,Reserves,quantityModel,signsForChoice} from './rates.mjs';
 import {separate} from './emergent-units.mjs';
 import {assignment} from './glyph-contexts.mjs';
@@ -7,7 +8,6 @@ import {horizon,advance} from './horizon.mjs';
 import {admissible} from './tides.mjs';
 
 const id=JSON.stringify;
-const equal=(a,b)=>id(a)===id(b);
 const everySame=xs=>xs.length&&xs.every(t=>t!=null&&equal(t,xs[0]));
 
 export function continued(history,options,unit,bind,g,left,avoid){

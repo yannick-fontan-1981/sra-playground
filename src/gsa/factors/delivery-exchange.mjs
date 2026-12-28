@@ -2,13 +2,12 @@
 // carriers. Try assigning it to separate operators and exchanging one
 // otherwise inaccessible carrier between them. Each subplan must leave
 // the next operator an exit. Only forward simulations can commit a path.
+import {squareDistance as area} from './geometry.mjs';
 import {actions,reach,topology} from './travel-space.mjs';
 import {assignment} from './diverse-search.mjs';
-import {alternatives} from './search.mjs';
-import {identify,ray,transition,wins} from './processes.mjs';
+import {firstGoal} from './search.mjs';
+import {identify,ray,transition,wins,holdsMaterial as held} from './processes.mjs';
 
-const held=(t,i)=>t.threats.includes(i)||t.crates.includes(i)||t.mirrors.includes(i);
-const area=(g,i,j)=>Math.max(Math.abs(i%g.w-j%g.w),Math.abs(Math.floor(i/g.w)-Math.floor(j/g.w)));
 function trace(node){
  const result=[];
  for(;node.parent;node=node.parent)result.push({command:node.command,edge:{state:node.state}});
@@ -82,9 +81,8 @@ function localPlan(g,offer,rules,menu,carrier,plates,remaining,cost,limit,dist){
  const ops=actions(g,start,menu,rules).filter(t=>t.command!==-1-carrier).map(op=>({...op,project(s){
     const e=op.project(s);if(e&&frozen(e.state)&&e.state.crates.length===start.crates.length)return e;
  }}));
- let met=false;
- const out=alternatives(start,ops,[{holds:t=>match(t)&&(met=true),charge:a=>a,worth:()=>0}],
-     {limit,identify,estimate:value,complete:()=>met,remaining});
+ const out=firstGoal(match).search(start,ops,
+     {limit,identify,estimate:value,remaining});
  cost.expanded+=out.expanded;
  if(out.paths.length)return {path:out.paths[0].path,near};
 }
@@ -119,9 +117,8 @@ function carry(g,start,rules,menu,carrier,near,plates,remaining,cost,cap,dist){
    const load=assignment(needs.map(i=>cargo.map(p=>dist(i,p))),cargo.length);
    return 3*(load+approach);
  };
- let met=false;
- const out=alternatives(chosen,moving,[{holds:s=>remote.every(i=>held(s,i))&&access(s)&&(met=true),charge:a=>a,worth:()=>0}],
-     {limit:cap-cost.expanded,identify,estimate:value,complete:()=>met,remaining:remaining-1});
+ const out=firstGoal(s=>remote.every(i=>held(s,i))&&access(s)).search(chosen,moving,
+     {limit:cap-cost.expanded,identify,estimate:value,remaining:remaining-1});
  cost.expanded+=out.expanded;
  if(out.paths.length)return [{command:-1-carrier,edge:{state:chosen}},...out.paths[0].path];
 }
@@ -155,9 +152,8 @@ function passage(g,start,rules,menu,protectedSites,remaining,cost,limit){
     const e=op.project(t);if(!e||!protectedSites.every(i=>held(e.state,i)))return;
     return e;
  }}));
- let met=false;
- const out=alternatives(start,ops,[{holds:t=>wins(g,t)&&(met=true),charge:a=>a,worth:()=>0}],
-   {limit,estimate:t=>1.2*rank(t),identify,complete:()=>met,remaining});
+ const out=firstGoal(t=>wins(g,t)).search(start,ops,
+   {limit,estimate:t=>1.2*rank(t),identify,remaining});
  cost.expanded+=out.expanded;
  return out.paths[0]?.path;
 }

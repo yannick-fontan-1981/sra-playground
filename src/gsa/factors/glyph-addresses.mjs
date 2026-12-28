@@ -2,10 +2,9 @@
 // separate display. A pigment to the left of an equation need not name
 // the quantity with the same pigment. A hypothesis has to satisfy both
 // the observed support and a shared system of effect equations.
+import {sorted,sameEncoding as equal} from './collections.mjs';
 import {EffectBasis} from './effect-basis.mjs';
 
-const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const sorted=xs=>xs.slice().sort((a,b)=>a-b);
 const unique=xs=>xs.length&&xs.every(Number.isSafeInteger)&&new Set(xs).size===xs.length;
 const finite=x=>Number.isSafeInteger(x);
 

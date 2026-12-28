@@ -31,6 +31,14 @@ export const by=(list,f)=>{
   for(const t of list){const k=f(t);if(!map.has(k))map.set(k,[]);map.get(k).push(t)}
   return map;
 };
+export const mode=a=>[...by(a,x=>x)].sort(([,a],[,b])=>b.length-a.length)[0]?.[0];
+export const address=t=>({p:t.p,box:t.bbox,kind:t.kind});
+export const encloses=(box,t)=>contains(box,[t.x,t.y])&&contains(box,[t.r,t.s]);
+export function positionLookup(sites){
+  const lookup=new Map(sites.map(t=>[key(t.p),t]));
+  return p=>lookup.get(key(p));
+}
+export const sameCommand=(a,b)=>a.d===b.d&&String(a.p)===String(b.p);
 export function scan(rows,parts=geometricComponents(rows)){
   const h=rows.length,w=rows[0].length,labels=new Int32Array(h*w).fill(-1);
   const all=parts.map(({color,bbox,area,mask,rectangular,ambiguous},i)=>{

@@ -6,7 +6,8 @@ import {applies} from './cohorts.mjs';
 
 const groups=['agents','crates','mirrors','threats'];
 const reverse=[0,2,1,4,3];
-const occupied=(s,i)=>s.crates.includes(i)||s.agents.includes(i)||s.threats.includes(i)||s.mirrors.includes(i);
+export const holdsMaterial=(s,i)=>s.threats.includes(i)||s.crates.includes(i)||s.mirrors.includes(i);
+const occupied=(s,i)=>s.agents.includes(i)||holdsMaterial(s,i);
 const held=(s,cond)=>cond.plates.reduce((n,p)=>n+Number(occupied(s,p)||s.covered?.includes(p)||false),0);
 const holds=(s,cond)=>applies(cond.op,held(s,cond),cond.plates.length);
 // Only the newly uncovered barriers are calibrated on the later image.

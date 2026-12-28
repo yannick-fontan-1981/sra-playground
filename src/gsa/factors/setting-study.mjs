@@ -1,14 +1,14 @@
 // A click can edit one argument while another field remains active.
 // First forecast that local change. Commit only after the visible
 // configuration implements the simulated batch, then test its effects.
+import {RevisableStudy} from './revisable-study.mjs';
+import {sameEncoding as same} from './collections.mjs';
 import {ground} from './setting-grounding.mjs';
 import {hit} from './setting-panels.mjs';
 import {stateOf,rulesOf,forecast,testForecast,chosen,transition,target} from './setting-pairs.mjs';
 import {program} from './setting-plans.mjs';
 import {Effects} from './setting-effects.mjs';
 
-const id=JSON.stringify;
-const same=(a,b)=>id(a)===id(b);
 
 function edit(z,batch){
   const current=chosen(z);
@@ -68,8 +68,9 @@ function prepare(z,blocked,options){
   return {...chosen,delay:Number(chosen===safe),tested:[safe?.depth,open?.depth]};
 }
 
-export class SettingStudy{
+export class SettingStudy extends RevisableStudy{
   constructor(options={}){
+    super('retract an observed batch that contradicted the predicted balances');
     this.options=options;
     this.confirmed=0;
     this.support=new Map();
@@ -174,11 +175,4 @@ export class SettingStudy{
     }
     return {ok,actual:z&&stateOf(z),commit:!q.edit,withheld:this.blocked};
   }
-  recovery(b,initial,previous){
-    if(!this.resume||!previous||b.left<2||b.o.frame_hash===previous.hash)return;
-    const rationale='retract an observed batch that contradicted the predicted balances';
-    if(b.canUndo)return {host:'undo',before:previous,rationale};
-    if(b.canReset&&b.o.frame_hash!==initial.hash)return {host:'reset',before:initial,rationale};
-  }
-  restored(){this.paused=true}
 }

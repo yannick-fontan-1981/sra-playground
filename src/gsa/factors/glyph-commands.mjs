@@ -1,10 +1,10 @@
 // An action can identify one letter, or rule out every letter
 // currently requested. The meanings are names, never magnitudes.
+import {sameEncoding as same} from './collections.mjs';
 import {ContextReadings} from './glyph-contexts.mjs';
 import {advance} from './prefixes.mjs';
 
 const id=JSON.stringify;
-const same=(a,b)=>id(a)===id(b);
 const order=xs=>xs.slice().sort();
 
 export class ResponsiveLetters{

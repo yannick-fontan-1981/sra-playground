@@ -1,17 +1,18 @@
 // An inscription is a proposed material transformation, not a command.
 // Compose its preconditions backwards with the common search, check the
 // balances forwards, then bind each operation to the current display.
+import {RevisableStudy} from './revisable-study.mjs';
+import {sameEncoding as same} from './collections.mjs';
 import {OrderMemory,difference,agrees} from './glyph-order.mjs';
-import {alternatives} from './search.mjs';
+import {costGoal,alternatives} from './search.mjs';
 import {allocate,predictBalance,schedule,empty} from './material-flow.mjs';
 import {readLedger,balances} from './glyph-inventory.mjs';
 
 const id=JSON.stringify;
-const same=(p,q)=>id(p)===id(q);
 function back(initial,identify,estimate,complete,links,remaining,limit){
   if(remaining<0||limit<1)return;
   if(complete(initial))return [];
-  const goal={holds:complete,worth:()=>0,charge:t=>t};
+  const goal=costGoal(complete);
   const operators=q=>links(q).map(({pose,step,price})=>({
     command:step,project:()=>({state:pose,cost:price})
   }));
@@ -62,8 +63,9 @@ const evidence=(g,action)=>{
   return r&&action.op==='operate'?{form:r.mark.shape,address:r.gate,from:r.from,to:r.to}:undefined;
 };
 
-export class MaterialStudy{
+export class MaterialStudy extends RevisableStudy{
   constructor(options={}){
+    super('retract a transaction whose measured effect contradicted the printed relation');
     this.options=options;
     this.results=new Map();
     if(options.argumentOrder)this.orders=new OrderMemory();
@@ -151,11 +153,4 @@ export class MaterialStudy{
     const plan=this.plan?.path;
     if(plan?.length)return {complete:true,cost:plan.length,next:plan[0].action};
   }
-  recovery(b,initial,previous){
-    if(!this.resume||!previous||b.left<2||b.o.frame_hash===previous.hash)return;
-    const rationale='retract a transaction whose measured effect contradicted the printed relation';
-    if(b.canUndo)return {host:'undo',before:previous,rationale};
-    if(b.canReset&&b.o.frame_hash!==initial.hash)return {host:'reset',before:initial,rationale};
-  }
-  restored(){this.paused=true}
 }

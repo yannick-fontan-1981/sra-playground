@@ -1,7 +1,7 @@
 // Two complementary ways of composing a movement with its prerequisites.
 // First ask for a helper when an otherwise unreachable step needs one.
 // Also allow self-directed intermediate repositioning by any participant.
-import {alternatives} from './search.mjs';
+import {firstGoal} from './search.mjs';
 import {layerSearch} from './diverse-search.mjs';
 import {guide} from './approaches.mjs';
 import {displace,pressure,winning,supports} from './layers.mjs';
@@ -120,13 +120,13 @@ const stamp=x=>String.fromCharCode(x.turn,...x.p,...x.v)+(x.layer?JSON.stringify
 export function compose(g,s,left) {
  const rank=guide(g),done=t=>winning(g,t);
  const primary=lazy(g);
- let solved=false,expanded=0;
- const goal={holds:t=>done(t)&&(solved=true),worth:()=>0,charge:v=>v};
+ let expanded=0;
+ const goal=firstGoal(done);
  for(const [kind,limit] of [['assisted',4500],['diverse',7000],['individual',2700]]){
    const result=kind==='diverse'
      ?layerSearch(s,primary,done,stamp,t=>milestones(g,t),rank,left,limit,110)
-     :alternatives(s,kind==='assisted'?primary:positions(g),[goal],{
-       identify:stamp,remaining:left,limit,estimate:rank,complete:()=>solved});
+     :goal.search(s,kind==='assisted'?primary:positions(g),{
+       identify:stamp,remaining:left,limit,estimate:rank});
    expanded+=result.expanded;
    const path=result.path??result.paths?.[0]?.path;
    if(path)return {expanded,kind,steps:path.flatMap(t=>t.command)};

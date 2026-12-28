@@ -1,14 +1,12 @@
 // A menu cannot by itself establish a consequence. Look for typed
 // arguments on either side of repeated drawings, and for independent
 // witnesses in the scene. Retain ambiguity rather than sorting by hue.
+import {sameEncoding as same,only as single,distinct as uniq} from './collections.mjs';
 import {contains,taxicab,by} from './scene.mjs';
 import {panels} from './setting-panels.mjs';
 import {unpaired,translate,matchRoles,applies} from './setting-aliases.mjs';
 import {readingUnderCover} from './glyph-sight.mjs';
 
-const single=xs=>xs.length===1?xs[0]:undefined;
-const uniq=xs=>[...new Set(xs)];
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const one=xs=>single(uniq(xs));
 
 function* axes(q){

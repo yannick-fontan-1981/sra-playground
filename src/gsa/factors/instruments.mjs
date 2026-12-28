@@ -1,5 +1,6 @@
 // Define where an intervention might operate. A point may be addressed
 // directly or by the predicted landing of a group of moving bodies.
+import {margin as edge} from './geometry.mjs';
 import {key,contains,move,taxicab,by,unit,at} from './scene.mjs';
 import {encode} from './induction.mjs';
 import {atSite} from './carrier.mjs';
@@ -28,7 +29,6 @@ export function places(s,command,groups){
     return {p,group,site:atSite(s,group,p),scale:group.rate};
   });
 }
-const edge=(s,t)=>Math.min(t.bbox[0],t.bbox[1],s.w-1-t.bbox[2],s.h-1-t.bbox[3]);
 export function cues(s,v,c,sites){
   const {display:a,target:b,unique,ops}=v;
   const margin=edge(s,a),span=t=>Math.max(t.a,t.b)*t.scale,extent=Math.min(s.w,s.h);

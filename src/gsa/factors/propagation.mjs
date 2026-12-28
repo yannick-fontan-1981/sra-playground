@@ -2,12 +2,11 @@
 // network, and the local pieces are separate variables. The closure
 // and the counts below also apply to hypothetical, not yet visible,
 // changes to the network.
+import {sameSequence as same,total as size,difference as changed} from './collections.mjs';
+import {pixel as read} from './geometry.mjs';
 import {unit,contains} from './scene.mjs';
 import {witness} from './witness.mjs';
 
-const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
-const read=(s,[x,y])=>s.rows[y]?.[x];
-const size=a=>a.reduce((v,k)=>v+k,0);
 export const spin=(a,k)=>a.map((_,i)=>a[(i+4-k%4)%4]);
 
 // Use both halves of a link. Component size on its own does not
@@ -114,7 +113,6 @@ export function operate(cfg,prior,cmd){
  return {focus,edit,ports,show:distribution(cfg,ports)};
 }
 export function delta(a,b){
- const changed=(x,y)=>x.filter(i=>!y.includes(i));
  const {active,complete,...facts}=b.show;
  return {focus:b.focus,edit:b.edit,complete,...facts,
    added:changed(active,a.show.active),removed:changed(a.show.active,active),

@@ -1,12 +1,10 @@
+import {sameEncoding as same,encoded as key,ascending as compare} from './collections.mjs';
 // Test the exchange of two distinguishable operands. A response may stay
 // attached to the addressed quantities (invariant), move with argument
 // positions (covariant), or disappear when the order is no longer legal.
 // No comparison is licensed by observations from two different contexts.
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const int=Number.isSafeInteger;
 const clean=t=>Array.isArray(t)&&t.every(int);
-const key=t=>JSON.stringify(t);
-const compare=(a,b)=>a-b;
 const bag=t=>key(t.slice().sort(compare));
 function vector(v){
   if(!Array.isArray(v))return;

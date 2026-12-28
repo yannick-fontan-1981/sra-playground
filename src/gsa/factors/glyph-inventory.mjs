@@ -1,10 +1,10 @@
 // Link a printed relation to independently visible quantities and
 // vacancies. Derive the unit, positions and number of arguments from
 // repeated structures. A selected item and a free unit are different.
+import {only as single} from './collections.mjs';
 import {by} from './scene.mjs';
 import {printed,alignedView,rim} from './printed-relations.mjs';
 
-const single=items=>items.length===1?items[0]:undefined;
 const center=(rows,t)=>rows[t.p[1]][t.p[0]];
 const span=t=>[t.r-t.x,t.b-t.y];
 const token=t=>[t.ink,...span(t)].join('/');

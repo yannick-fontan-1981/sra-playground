@@ -1,4 +1,4 @@
-import {alternatives} from './search.mjs';
+import {costGoal,uniform,alternatives} from './search.mjs';
 // Compose movements and observed sign effects in the same search.
 // Points inferred beyond an unobserved change are conditional.
 import {contains,move,unit} from './scene.mjs';
@@ -54,7 +54,7 @@ export function strategy(g,memory,menu,remaining,flags={}){
   const hinted=options.filter(q=>panel.lit.length&&q.card.keys.join()===panel.lit.join());
   const probes=options.filter(q=>!q.laws&&!refused(g,q));
   const curious=hinted.find(q=>probes.includes(q))??probes[0];
-  const terminals=[{holds:arrive,worth:()=>2*remaining+2,charge:(c,r)=>c+r}];
+  const terminals=[costGoal(arrive,{worth:2*remaining+2,risk:1})];
   const match=(p,t)=>aligned(p,t.at)&&(flags.noObstruction||line(p,t.at,links.indexOf(t)));
   // A target that shares the printed ink and indicates a second object
   // is a useful place to aim an otherwise untested symbol.
@@ -66,7 +66,7 @@ export function strategy(g,memory,menu,remaining,flags={}){
     const state={...p,d,x:p.x+u*step,y:p.y+v*step};
     if(fits(state))return {state};
   }}));
-  if(curious)terminals.push({holds:p=>related.some(t=>match(p,t)),worth:()=>remaining+1,charge:(c,r)=>c+r});
+  if(curious)terminals.push(costGoal(p=>related.some(t=>match(p,t)),{worth:remaining+1,risk:1}));
   const programs=[];
   for(const {card,laws,inks}of options){
     if(!laws||flags.noPlan)continue;
@@ -103,7 +103,7 @@ export function strategy(g,memory,menu,remaining,flags={}){
   const residue=p=>p.origin.flatMap((v,j)=>moduli[j].map(m=>v%m));
   const identify=p=>[p.x,p.y,p.a,p.b,p.d,p.open,p.jumps,...residue(p)].join('/');
   const run=alternatives(start,operators,terminals,{identify,remaining,limit:12000,
-    avoid:op=>refused(g,op.command),estimate:()=>0,complete:p=>arrive(p)});
+    avoid:op=>refused(g,op.command),estimate:uniform,complete:p=>arrive(p)});
   const path=run.paths[0]?.path;
   if(!path?.length)return curious&&!related.length?{issue,explore:true}:undefined;
   return {issue:path[0].command,path,expanded:run.expanded,cut:run.cut,

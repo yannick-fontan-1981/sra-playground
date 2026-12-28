@@ -1,7 +1,7 @@
 // A region separates two places if deleting its contacts disconnects
 // them. The outside is represented by all visible boundaries. Components
 // inside a cavity can have several colours, sizes and shapes.
-import {by,key,contains,inside,midpoint} from './scene.mjs';
+import {by,key,inside,midpoint,encloses} from './scene.mjs';
 import {assign,evidence,learnScope} from './interventions.mjs';
 import {labels,readChoice} from './symbols.mjs';
 import {matchCases} from './cases.mjs';
@@ -27,7 +27,6 @@ export function cavities(s,t){
   }
   return result;
 }
-const encloses=(box,t)=>contains(box,[t.x,t.y])&&contains(box,[t.r,t.s]);
 export function inventory(s,frame){
   const members=s.all.filter(t=>t!==frame&&encloses(frame.bbox,t));
   const parent=new Map(),byPart=new Map();

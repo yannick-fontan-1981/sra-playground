@@ -35,8 +35,13 @@ if(me.searchParams.has('out')&&process.send){
   });
 }else if(process.argv[1]&&pathToFileURL(process.argv[1]).href===me.href){
   const {read,save,digest,evidence}=await import('./harness.mjs');
-  const [checkout,dest,cores='4',subset]=process.argv.slice(2);
-  const {rows,manifest}=read(evidence+'U209n-milestones.json');
+  const [checkout,dest,cores='4',subset,panel]=process.argv.slice(2);
+  const {rows,manifest}=read(panel??evidence+'U209n-milestones.json');
+  if(panel){
+    const allowed=read(evidence+'U209n-milestones.json').rows.filter(t=>t.won===t.levels);
+    assert.equal(manifest.view,'native');
+    assert(rows.every(t=>allowed.some(x=>x.code===t.code)));
+  }
   const git=(...args)=>execFileSync('git',args,{cwd:checkout,encoding:'utf8',windowsHide:true}).trim();
   assert.equal(git('rev-parse','HEAD'),manifest.source);
   assert.equal(git('status','--porcelain'),'');
@@ -48,7 +53,7 @@ if(me.searchParams.has('out')&&process.send){
   async function work(){
     while(queue.length){
       const r=queue.shift(),path=join(dest,r.code+'.json.gz');
-      if(existsSync(path)){assert.equal(read(path).path,r.hash);continue}
+      if(existsSync(path)){assert.equal(read(path).path,r.hash);assert.equal(read(path).source,manifest.source);continue}
       const folder=join(root,randomUUID());
       mkdirSync(folder);
       const p=new URL(me);p.searchParams.set('out',join(folder,'calls.json'));

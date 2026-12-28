@@ -1,12 +1,12 @@
 // A repeated intervention can contradict a fixed mapping even if each
 // visible change preserves all the values. Keep distinct the two cases:
 // a different place rule, or the same rule acting on a moving argument.
+import {addVectors as shifted} from './geometry.mjs';
+import {indices as range} from './collections.mjs';
 import {key} from './scene.mjs';
 import {same,displace,partition,propose,preferred} from './permutation.mjs';
 
-const range=n=>Array.from({length:n},(_,i)=>i);
 const vector=(a,b)=>a.map((x,i)=>b[i]-x);
-const shifted=(a,d)=>a.map((x,i)=>x+d[i]);
 function following(points,values,{value,delta}){
   const index=new Map(points.map((p,i)=>[key(p),i]));
   const p=range(points.length),taken=new Set();

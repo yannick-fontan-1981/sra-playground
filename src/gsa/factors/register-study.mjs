@@ -1,3 +1,4 @@
+import {RevisableStudy} from './revisable-study.mjs';
 import {instructionFields,cards} from './actor-registers.mjs';
 import {copy,initialState,tick,agreement,success,readout,stamp} from './instructions.mjs';
 import {synthesize,permutations} from './programs.mjs';
@@ -91,8 +92,9 @@ function describe(field,n){
   const actors=readout(field,n).map(t=>({...t,p:field.board.field[t.site].p}));
   return {actors,credit:success(n),editable:field.pads.has(n.p[0])};
 }
-export class RegisterStudy{
+export class RegisterStudy extends RevisableStudy{
   constructor(flags={}){
+    super('retract an edit or execution with a contradicted spatial forecast');
     this.flags=flags;this.memory=new Map();this.boundary();
   }
   boundary(){
@@ -154,11 +156,4 @@ export class RegisterStudy{
     }
     return {ok,learned};
   }
-  recovery(b,initial,previous){
-    if(!this.resume||!previous||b.left<2||b.o.frame_hash===previous.hash)return;
-    const rationale='retract an edit or execution with a contradicted spatial forecast';
-    if(b.canUndo)return {host:'undo',before:previous,rationale};
-    if(b.canReset&&b.o.frame_hash!==initial.hash)return {host:'reset',before:initial,rationale};
-  }
-  restored(){this.paused=true}
 }

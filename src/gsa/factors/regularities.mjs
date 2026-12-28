@@ -1,13 +1,12 @@
 // A description of correspondences. Coordinates are ranks or lattice
 // positions, values opaque symbols. All probabilities are invariant under
 // renaming the symbols. No physical direction is privileged.
+import {indices as range,modulo as mod} from './collections.mjs';
 import {by,key} from './scene.mjs';
 import {layouts} from './lattice.mjs';
 import {orient} from './orbits.mjs';
-const range=n=>Array.from({length:n},(_,i)=>i);
 const sum=(a,f)=>a.reduce((s,k)=>s+f(k),0);
 const log=Math.log2;
-const mod=(x,p)=>(x%p+p)%p;
 export function partitions(points,options={}){
   if(points.length<3||points.some(p=>p.length!==2||p.some(x=>!Number.isSafeInteger(x))))return [];
   const left=Math.min(...points.map(p=>p[0])),top=Math.min(...points.map(p=>p[1]));

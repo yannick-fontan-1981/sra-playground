@@ -1,6 +1,7 @@
 // Distil terminal arrangements. Each successful sample ends at the
 // last public input, since the succeeding frame can be a new task.
 // The outcome label is the official credit, never the agent's guess.
+import {samePoint as compare} from './geometry.mjs';
 import {trellises} from './trellis.mjs';
 
 export function orbit(points){
@@ -16,7 +17,6 @@ export function orbit(points){
   }
   return [...forms.values()].sort((a,b)=>a.join('/')<b.join('/')?-1:1);
 }
-const compare=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 export function shapes(points,anchor,limit=5){
   // Connected subsets only. The anchor, when supplied, must take
   // part in the proposed achievement.

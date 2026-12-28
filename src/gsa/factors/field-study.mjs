@@ -4,7 +4,7 @@
 import {digitize} from './cell-field.mjs';
 import {interpret} from './field-roles.mjs';
 import {placed,complete,keyOf,projectMotion} from './motion-field.mjs';
-import {alternatives} from './search.mjs';
+import {costGoal,alternatives} from './search.mjs';
 
 const keys=['settle','retain','wrap','autonomous','transmit','release'];
 const axes=[1,2,3,4];
@@ -84,7 +84,7 @@ function operators(g,law,menu){
   }));
 }
 export function fieldRoute(g,program,menu,left,limit=25000){
-  const goal={holds:t=>complete(g,t),worth:()=>1,charge:n=>n};
+  const goal=costGoal(t=>complete(g,t),{worth:1});
   const {paths,expanded,cut}=alternatives(program.state,operators(g,program.law,menu),[goal],{
     identify:keyOf,remaining:left,limit,complete:goal.holds
   });

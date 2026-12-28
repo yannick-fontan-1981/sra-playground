@@ -1,7 +1,7 @@
+import {encoded as encode} from './collections.mjs';
 // Alternative values of a relation survive a change of context. Only a
 // directly observed, unambiguous reading can write a version. A recalled
 // value is a forecast and cannot reinforce its own source.
-const encode=v=>JSON.stringify(v);
 const copy=v=>JSON.parse(encode(v));
 export class Versions {
   #slots=new Map();

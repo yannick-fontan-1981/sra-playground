@@ -3,7 +3,7 @@
 // Store the two in the same frame so reflections preserve compatibility.
 import {tiles} from './tiling.mjs';
 import {parts} from './facets.mjs';
-import {at,by,unit} from './scene.mjs';
+import {at,by,unit,mode as common} from './scene.mjs';
 export const reverse=[0,2,1,4,3];
 export const spin=[0,4,3,1,2];
 export const sides=[1,2,3,4];
@@ -14,7 +14,6 @@ export function turnPorts(packed,clockwise=true){
  for(let d of sides)q=put(q,clockwise?spin[d]:reverse[spin[d]],slot(packed,d));
  return q;
 }
-const common=a=>[...by(a,x=>x)].sort(([,a],[,b])=>b.length-a.length)[0]?.[0];
 function sample(c,d){
  const [u,v]=unit[d],m=c.lines.length>>1,a=[];
  for(let y=0;y<2;y++)for(let x=-1;x<=1;x++)

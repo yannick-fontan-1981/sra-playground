@@ -1,12 +1,12 @@
 // Retrospective question: if a known sequence is edited, which of its
 // obligations might survive? No outcome of the proposed path is observable.
 // Positions, colours, action numbers and examples never enter the prior.
+import {encoded as key} from './collections.mjs';
 import {encode,induce,predict,checkTree} from './induction.mjs';
 import {editWitness} from './changes.mjs';
 import {move,unit} from './scene.mjs';
 
 const point=Array.isArray;
-const key=a=>JSON.stringify(a);
 const match=(a,b)=>a!==undefined&&key(a)===key(b);
 const signature=list=>list.map(key).sort().join(';');
 const opposite=(a,b)=>move(a)&&move(b)&&unit[a].every((x,i)=>x===-unit[b][i]);

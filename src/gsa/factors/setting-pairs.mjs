@@ -1,11 +1,10 @@
 // A printed pair suggests a local rewrite, a lone input a sink,
 // a choice among locations a transport. All remain predictions until
 // the board, not just the local selector, has changed as expected.
+import {sorted as order,sameEncoding as same} from './collections.mjs';
 import {multiset,applyRule} from './material-flow.mjs';
 
-const id=JSON.stringify;
-const same=(a,b)=>id(a)===id(b);
-export const order=xs=>xs.slice().sort((a,b)=>a-b);
+export {order};
 export function stateOf(scene){
   return {places:scene.controls.map(c=>c.home),bags:scene.stock.map(t=>order(t.items))};
 }

@@ -1,9 +1,10 @@
 // Multiple occupants may have indistinguishable values. An observed
 // change constrains a bijection of positions. Intersect the constraints
 // of repeated applications before using geometry to compare witnesses.
+import {sameSequence as same} from './collections.mjs';
 import {by,key,vector} from './scene.mjs';
 
-export const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+export {same};
 export const inverse=p=>{
   const q=Array(p.length);
   for(const [i,j] of p.entries()){

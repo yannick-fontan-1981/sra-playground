@@ -1,10 +1,9 @@
 // A glyph is an observed relation between strokes and variable pigments.
 // Keep orientation, layout and the local bindings separate. Even two slots
 // with equal areas can be told apart by their positions in this frame.
-import {by,period,unit} from './scene.mjs';
+import {by,period,unit,key as xy} from './scene.mjs';
 import {form,orient} from './orbits.mjs';
 
-const xy=([x,y])=>x+','+y;
 const box=points=>{
   let l=Infinity,u=l,r=-l,b=r;
   for(const [x,y]of points){l=Math.min(l,x);u=Math.min(u,y);r=Math.max(r,x);b=Math.max(b,y)}

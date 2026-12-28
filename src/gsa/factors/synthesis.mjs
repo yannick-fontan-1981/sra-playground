@@ -2,8 +2,8 @@
 // itself contain the variables when both sides of a consequence are
 // known. Domains are reachable whole values, so a coupled change never
 // turns into several fictitious independent choices.
+import {indices} from './collections.mjs';
 import {paths,transduce} from './equations.mjs';
-const indices=n=>Array.from({length:n},(_,i)=>i);
 
 function propagate(domains,constraints){
   let changed;

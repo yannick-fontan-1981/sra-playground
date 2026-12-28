@@ -13,7 +13,7 @@ import {Reserves,Rates} from './rates.mjs';
 import {separate,separation} from './emergent-units.mjs';
 
 const id=JSON.stringify;
-const stamp=t=>id([t.form,t.roles]);
+import {roleKey as stamp} from './glyph-keys.mjs';
 const labels=g=>[...g.colors.keys()];
 const targets=g=>g.meters.map(t=>t.ink);
 function words(g,marks){

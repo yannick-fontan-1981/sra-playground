@@ -1,6 +1,8 @@
 // A sign with several arguments can have a known joint effect even
 // before the effect on each argument is identifiable. Keep a bounded
 // sample of competing meanings. The sample is not a probability model.
+import {sameSequence as equal} from './collections.mjs';
+import {roleStock as stock} from './glyph-keys.mjs';
 import {expression,glyph} from './glyph-effects.mjs';
 import {advance,horizon} from './horizon.mjs';
 import {admissible} from './tides.mjs';
@@ -83,9 +85,6 @@ export function meanings(book,g,{limit=64,noEquations=false}={}){
   if(!alternatives.length)return;
   return {amounts,witnesses,symbols,bound,alternatives};
 }
-const equal=(a,b)=>a.length===b.length&&a.every((t,i)=>t===b[i]);
-const signature=t=>JSON.stringify([t.form,t.roles]);
-const stock=terms=>terms.map(signature).sort();
 
 // Rank the experiments using outcomes visible to the acting student.
 // Stable screens do not reveal the endpoint of a rejected action.

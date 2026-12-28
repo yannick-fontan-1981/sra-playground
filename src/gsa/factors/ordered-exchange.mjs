@@ -1,9 +1,9 @@
+import {sameSequence as same} from './collections.mjs';
 import {comparisons,inventories} from './precedence-table.mjs';
 import {reduceFront,provision} from './ordered-resources.mjs';
 import {predictVerb} from './syntax.mjs';
 import {contains} from './scene.mjs';
 
-const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
 const options=[{}, {reverse:true}, {consume:true}, {tie:'keep'}, {tie:'yield'}];
 function compose(model,budget,surviving){
  const {stages}=model.display;

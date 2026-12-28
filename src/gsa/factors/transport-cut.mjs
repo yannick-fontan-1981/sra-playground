@@ -3,13 +3,13 @@
 // stand, and the pusher and puller may exchange sides during delivery.
 // Hypotheses below describe a restricted class of reversible transports.
 // There is always an unrestricted planner if a decomposition fails.
+import {opposite} from './geometry.mjs';
+import {ascending as numeric} from './collections.mjs';
 import {topology,distances,actions} from './travel-space.mjs';
 import {crossing} from './obligations.mjs';
-import {alternatives} from './search.mjs';
+import {firstGoal} from './search.mjs';
 import {identify,transition,wins} from './processes.mjs';
 
-const opposite=d=>d%2?d+1:d-1;
-const numeric=(a,b)=>a-b;
 const range=(g,i,j)=>Math.abs(i%g.w-j%g.w)+Math.abs(Math.floor(i/g.w)-Math.floor(j/g.w));
 const occupied=(s,p)=>s.agents.includes(p)||s.crates.includes(p);
 const firm=(g,s,i)=>i>=0&&!g.wall[i]&&(!g.water[i]||s.bridges.includes(i));
@@ -82,9 +82,8 @@ export function downstream(g,spec,rules,menu,left,limit=35000){
    if(e&&e.state.agents.every(i=>d[i]>=0)&&e.state.crates.every(i=>d[i]>=0)&&
       e.state.bridges.every(i=>ports.includes(i)||state.bridges.includes(i)))return e;
  }}));
- let met=false;
- const goal={holds:t=>wins(g,t)&&(met=true),worth:()=>0,charge:v=>v};
- const a=alternatives(state,ops,[goal],{identify,remaining:left,limit,complete:()=>met});
+ const goal=firstGoal(t=>wins(g,t));
+ const a=goal.search(state,ops,{identify,remaining:left,limit});
  return {expanded:a.expanded,path:a.paths[0]?.path};
 }
 

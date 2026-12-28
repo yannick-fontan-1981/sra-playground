@@ -1,12 +1,12 @@
 // Find equal frames and their repeated button lattice. Use the same
 // transcription on the controls and on marks outside their frame.
 // No template, screen direction or meaning is assigned to a silhouette.
+import {indices as range} from './collections.mjs';
 import {by,contains,grain,gcd,midpoint,scan} from './scene.mjs';
 import {decompose} from './glyph-parts.mjs';
 import {rim} from './printed-relations.mjs';
 
 const key=JSON.stringify;
-const range=n=>Array.from({length:n},(_,i)=>i);
 const greatest=xs=>xs.sort((a,b)=>b[1].length-a[1].length);
 
 function* surfaces(s){

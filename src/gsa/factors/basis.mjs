@@ -2,7 +2,7 @@
 // participants, and an independent set of objects. Ties may be genuine
 // ambiguities. Never choose a sign from a palette index or screen edge.
 import {scan,unit} from './scene.mjs';
-const dot=([a,b],[x,y])=>x*a+y*b;
+import {dot} from './geometry.mjs';
 const center=(points,[u,v])=>points.reduce(([a,b],[x,y])=>[a+x-u,b+y-v],[0,0]);
 const dir=([x,y])=>Math.abs(x)===Math.abs(y)?undefined:
  Math.abs(x)>Math.abs(y)?x<0?3:4:y<0?1:2;

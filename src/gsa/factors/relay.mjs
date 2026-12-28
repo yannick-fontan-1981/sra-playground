@@ -1,3 +1,4 @@
+import {passable} from './geometry.mjs';
 import {route} from './routes.mjs';
 import {reach,reflected,distances} from './travel-space.mjs';
 import {wins} from './processes.mjs';
@@ -5,7 +6,7 @@ import {wins} from './processes.mjs';
 // reversible reflection. Prefer an exchange that delivers the material
 // while moving its operator to the other bank.
 export function relayCandidates(g,s,rules){
- const enter=i=>i>=0&&!g.wall[i];
+ const enter=passable(g);
  const agents=rules.flatMap((r,i)=>r.permute?[i]:[]);
  if(!agents.length||!s.crates.length)return [];
  const useful=i=>{

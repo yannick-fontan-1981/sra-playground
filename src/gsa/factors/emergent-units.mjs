@@ -2,9 +2,9 @@
 // Treat its extent as a possible writing unit, never as a constant of
 // the world. Demand agreement of the shape, role bindings, multiplicity,
 // the old inventory and the new one before studying this partition.
+import {roleKey as key} from './glyph-keys.mjs';
 import {decompose} from './glyph-parts.mjs';
 
-const key=t=>JSON.stringify([t.form,t.roles]);
 const low=(t,i)=>i?t.u:t.l;
 const span=(t,i)=>(i?t.b:t.r)+1-low(t,i);
 function subtract(bag,subset){

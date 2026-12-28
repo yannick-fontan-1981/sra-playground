@@ -1,9 +1,9 @@
+import {encoded as id} from './collections.mjs';
 // Directed experience, separate from a proposed symmetry. A short return
 // is certified in this graph only if an observed command leads to a single
 // outcome in the same context. Reservoir, mode, scope and phase may all be
 // part of the caller's context. A positional return is not a guarantee of
 // recovering an earlier world state.
-const id=x=>JSON.stringify(x);
 export class ReturnPaths{
   #graph=new Map();
   record(context,origin,action,destination,proof,cost=1){

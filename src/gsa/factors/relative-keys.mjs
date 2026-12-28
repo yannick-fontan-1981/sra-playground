@@ -2,13 +2,13 @@
 // on the selected body. Infer the key separately from its application.
 // The relative position of two samples is an orientation cue. It does
 // not establish whether anything can move.
+import {distinct as orderedUnique} from './collections.mjs';
 import {by,unit} from './scene.mjs';
 import {tiles} from './tiling.mjs';
 import {parts} from './facets.mjs';
 
 // Segment a visual key into repeated cards. A card links a pair of
 // swatches and two sets of surfaces. Infer its axes from the bands.
-const orderedUnique=a=>[...new Set(a)];
 const peak=items=>[...by(items,v=>v)].sort((a,b)=>b[1].length-a[1].length)[0][0];
 function panels(s,background){
   const {w,h,rows}=s,seen=new Uint8Array(w*h),rects=[];

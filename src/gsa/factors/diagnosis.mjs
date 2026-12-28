@@ -1,7 +1,7 @@
+import {sameMembers as same} from './collections.mjs';
 import {contains} from './scene.mjs';
 import {palettes} from './referents.mjs';
 
-const same=(a,b)=>a.length===b.length&&a.every(v=>b.includes(v));
 const within=(a,b)=>a.filter(i=>b.includes(i));
 const box=points=>[0,1].map(k=>Math.min(...points.map(p=>p[k]))).concat(
   [0,1].map(k=>Math.max(...points.map(p=>p[k]))));

@@ -1,6 +1,7 @@
 // A selection is an experiment. It must leave every identity in place
 // and reveal exactly the predicted addresses. After a displacement both
 // the new occupancy and the next admissible landings must be observed.
+import {RevisableStudy} from './revisable-study.mjs';
 import {captureSearch,crossings,sign} from './line-contact.mjs';
 import {boardHypotheses,occupancy} from './phase-board.mjs';
 
@@ -35,8 +36,9 @@ function explanation(field,obs,focus,left){
     remaining:result.cost,path,forecast:terminal?null:describe(field,next)};
   return {command:{d:6,p},proof,next,terminal,field};
 }
-export class ContactStudy{
+export class ContactStudy extends RevisableStudy{
   constructor(flags={}){
+    super('reconsider an incorrect contact, displacement or invitation');
     this.flags=flags;
     this.confirmed={selection:0,displacement:0};
     this.boundary();
@@ -94,11 +96,4 @@ export class ContactStudy{
     }
     return result;
   }
-  recovery(b,initial,previous){
-    if(!this.resume||!previous||b.left<2||b.o.frame_hash===previous.hash)return;
-    const rationale='reconsider an incorrect contact, displacement or invitation';
-    if(b.canUndo)return {host:'undo',before:previous,rationale};
-    if(b.canReset&&b.o.frame_hash!==initial.hash)return {host:'reset',before:initial,rationale};
-  }
-  restored(){this.paused=true}
 }

@@ -1,7 +1,7 @@
 // Compile competing visual descriptions into the same finite resource
 // problem. Positions are variables. A goal is a relation to satisfy for
 // every resource. Search has no access to the screen, layout or gestures.
-import {alternatives,reconsider} from './search.mjs';
+import {costGoal,uniform,alternatives,reconsider} from './search.mjs';
 import {Alternatives,information,entailed,jointLaw} from './contexts.mjs';
 
 export function complete(spec,places){
@@ -37,7 +37,7 @@ export function compose(spec,places,remaining,focus,blocked=new Set(),limit=2200
       if(state)return {state,cost:1};
     }});
   }
-  const goal={holds:p=>complete(spec,p),worth:()=>1,charge:n=>n};
+  const goal=costGoal(p=>complete(spec,p),{worth:1});
   const trial=alternatives(places,operations,[goal],{
     identify:identity,remaining:budget,limit,
     avoid:op=>focus!=null&&op.command[0]!==focus||blocked.has(op.command.join('/'))
@@ -68,10 +68,10 @@ export function arrange(initial,operators,target,remaining,avoid,limit=18000,per
     return {state:{places,phase:(s.phase+1)%period},risk:op.risk??0};
   }}));
   const holds=s=>identity(s.places)===goal;
-  const contract={holds,worth:()=>1,charge:(n,r)=>n+r};
+  const contract=costGoal(holds,{worth:1,risk:1});
   const trial=alternatives({places:initial,phase:0},moves,[contract],{
     identify:s=>s.phase+'@'+identity(s.places),remaining,limit,
-    avoid:t=>avoid?.(t.command),complete:holds,estimate:()=>0});
+    avoid:t=>avoid?.(t.command),complete:holds,estimate:uniform});
   const check=suffix?.length?reconsider(trial,{places:initial,phase:0},moves,contract,suffix,
     {remaining,avoid:t=>avoid?.(t.command),key:op=>opKey(op.command)}):undefined;
   const path=trial.paths[0]?.path;

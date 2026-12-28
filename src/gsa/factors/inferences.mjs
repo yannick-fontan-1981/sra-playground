@@ -1,5 +1,6 @@
 // Operational hypotheses learned from streams in other environments.
 // The proposer has no notion of trial arm, donor, recipient or level.
+import {bounded} from './collections.mjs';
 import {locus} from './scene.mjs';
 import {token} from './pursuit.mjs';
 import {Attendance,arrangements,orbit} from './constellations.mjs';
@@ -29,7 +30,6 @@ import {RegisterStudy} from './register-study.mjs';
 import {MaskedChoice} from './partial-figures.mjs';
 
 const array=(a,n)=>Array.isArray(a)&&a.length>0&&a.length<=n;
-const bounded=(k,n)=>Number.isSafeInteger(k)&&k>=0&&k<=n;
 function shape(form){
   return array(form,5)&&form.length>1&&form.every(p=>Array.isArray(p)&&p.length===2&&
     p.every(v=>bounded(v,form.length-1)))&&new Set(form.map(p=>p.join('.'))).size===form.length&&

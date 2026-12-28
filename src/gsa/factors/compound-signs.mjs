@@ -1,12 +1,11 @@
 // A connected patch can be a single new letter or a group written
 // without gaps. Never learn the inferred components from their own
 // prediction. Direct observations keep their original segmentation.
+import {sameSequence as same} from './collections.mjs';
+import {roleKey as key,roleStock as group} from './glyph-keys.mjs';
 import {readPhrase,interpretPhrase} from './glyph-phrase.mjs';
 import {glyph} from './glyph-effects.mjs';
 
-const key=t=>JSON.stringify([t.form,t.roles]);
-const group=list=>list.map(key).sort();
-const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
 function surface(t,inks){
   const {l,u,r,b}=t;
   const board=Array.from({length:b-u+1},()=>Array(r-l+1).fill(null));
