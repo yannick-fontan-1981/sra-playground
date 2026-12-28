@@ -87,17 +87,27 @@ export function contingentPlan(worlds,choices,predict,{remaining,cost=()=>1,limi
       if(!Number.isSafeInteger(price)||price<=0)throw Error('A probe must have a positive cost');
       if(price>left)continue;
       const predicted=[];
-      for(const world of states){
+      let feasible=true;
+      // A single hypothesis may itself have several possible responses
+      // (opposition, an uncontrolled event, a sensor that occasionally
+      // hides a mark). Account for each response before certifying a plan.
+      // An empty family does not certify success by vacuity.
+      outcomes:for(const world of states){
         if(tested>=limit){cut=true;return}
-        tested++;
-        const step=predict(world,action);
-        if(step===null){blocked++;break}
-        if(step===undefined){unknown++;break}
-        if(typeof step.credit!=='boolean'||!observable(step.reading)||!step.credit&&step.next===undefined)
-          throw Error('Expected a public outcome and a complete successor');
-        predicted.push(step);
+        const result=predict(world,action);
+        const family=Array.isArray(result)?result:[result];
+        if(!family.length){tested++;unknown++;feasible=false;break}
+        for(const step of family){
+          if(tested>=limit){cut=true;return}
+          tested++;
+          if(step===null){blocked++;feasible=false;break outcomes}
+          if(step===undefined){unknown++;feasible=false;break outcomes}
+          if(typeof step.credit!=='boolean'||!observable(step.reading)||!step.credit&&step.next===undefined)
+            throw Error('Expected a public outcome and a complete successor');
+          predicted.push(step);
+        }
       }
-      if(predicted.length!==states.length)continue;
+      if(!feasible)continue;
       const divided=partitionBy(predicted,t=>JSON.stringify([t.credit,t.reading]),{members:true});
       const branches=[];
       let worst=0;

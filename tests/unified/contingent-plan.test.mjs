@@ -89,3 +89,43 @@ test('public policies match complete enumeration for every two-world binary inst
   }
   assert.equal(examined,512);assert(certified>0&&certified<examined);
 });
+
+import {continuations,replyPlan} from '../../src/gsa/factors/contests.mjs';
+test('a forced reply can be lost when the outcome of a move is obscured',()=>{
+  const b=[1,0,0,1,0,0,-1,-1];
+  const paths=[[0,1,4],[3,2,4]],stacks=[[0],[1,2],[3],[4],[5],[6],[7]];
+  const known=continuations(b,paths,stacks,4,1);
+  assert.equal(known.forced,true);
+  for(const response of known.replies)assert(response.next.length);
+  assert.equal(continuations(b,paths,stacks,4,1,()=>null).forced,false);
+  assert.equal(continuations(b,paths,stacks,4,1,r=>r.i===1).forced,true);
+});
+test('all replies in a public class need a shared action, checked by complete enumeration',()=>{
+  const actions=[0,1,2];
+  for(let id=0;id<512;id++){
+    const replies=actions.map(i=>({i,next:actions.filter(k=>id&(1<<(i*3+k)))}));
+    for(const view of [[0,0,0],[0,1,0],[0,1,2]]){
+      const visible=r=>view[r.i];
+      const goal=[...new Set(view)].every(k=>actions.some(a=>
+        replies.every(r=>visible(r)!==k||r.next.includes(a))));
+      const result=replyPlan(11,replies,visible);
+      assert.equal(result.status,goal?'certified':'infeasible');
+      if(!goal)continue;
+      for(const b of result.plan.branches)for(const r of replies)
+        if(visible(r)===b.reading)assert(r.next.includes(b.next.action));
+    }
+  }
+});
+test('an outcome set can contain a success, an unobserved response, a prohibited option or a later decision',()=>{
+  const end={reading:null,credit:true},again={reading:null,credit:false,next:1};
+  const verdict=(out,limit=10)=>contingentPlan([0],()=>[1],s=>s?end:out,{remaining:2,limit});
+  assert.equal(verdict([]).status,'unknown');
+  assert.equal(verdict([end,undefined]).status,'unknown');
+  assert.equal(verdict([end,null]).status,'infeasible');
+  assert.equal(verdict([end,again],2).status,'limit');
+  assert.equal(verdict([end,again],3).status,'certified');
+  assert.equal(verdict([end,again]).plan.branches.length,2);
+  const mixed=contingentPlan([0,1],([s])=>s<2?[0]:[2,3],
+    (s,a)=>s<2?[{...again,next:2},{...again,next:s+2}]:a===s?end:null,{remaining:2});
+  assert.equal(mixed.status,'infeasible');
+});
