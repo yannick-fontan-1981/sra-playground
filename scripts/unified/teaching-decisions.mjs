@@ -7,6 +7,7 @@ import {loadBook,certify} from './teaching-cycle.mjs';
 import {landing,passages} from './teaching-claims.mjs';
 import {distant} from './teaching-displays.mjs';
 import {profile} from './teaching-profile.mjs';
+import {counters} from './teaching-counters.mjs';
 import {formation} from './teaching-formation.mjs';
 import {motion} from './teaching-motion.mjs';
 
@@ -14,7 +15,7 @@ const instruments={
   'deliberate-jumps':()=>landing,
   'mutable-passages':()=>passages,
   'remote-display':distant,
-  profile,motion,formation
+  profile,motion,formation,counters
 };
 export const courses=()=>readdirSync(course).filter(t=>t.endsWith('.json')).map(t=>t.slice(0,-5)).sort();
 export function reader(c){

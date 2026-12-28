@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "code": "RSRV",
+  "path": "5f1702fd42860a171641045aaaa2064291c0f8052f832d54119f9ac7642910d0",
+  "world": "Des compartiments ont des capacités inégales et des remplissages initiaux distincts. Un bouton distribue des apports dont les destinataires et les quantités sont inscrits sur un de ses volets. Un indicateur externe peut limiter le nombre de distributions. Les unités de la jauge et les unités de matière ne sont pas interchangeables.",
+  "principle": "Composer les apports dans la limite des actions encore possibles. Simuler le retour à zéro de chaque compartiment selon sa capacité propre et comparer au modèle avec saturation. Traiter l’échec comme une information sur la contrainte de coût.",
+  "limits": "Un changement de couleur ou un seul remplissage n’établit pas la loi de cumul. Le témoin de perte de la cinquième disposition provient de la trajectoire historique. Le pilote commun peut désormais emprunter une autre voie.",
+  "next": "Placer un essai de dépassement là où la réserve permet son annulation et où un effet différencie les lois survivantes.",
+  "instrument": "counters",
+  "rules": {
+    "repérer": {
+      "kind": "background",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une forme extérieure ou un indicateur isolé pourrait répondre au clic.",
+      "model": "Les signes récurrents dans des cadres plus grands délimitent des commandes. Les récepteurs ou les éléments de légende restent candidats concurrents.",
+      "aim": "Localiser ce qui peut être actionné avant de consommer une instruction.",
+      "rival": "La zone visée commande directement l’une des variables.",
+      "test": "Comparer les valeurs et l’ensemble des boutons disponibles après ce clic et après les clics voisins.",
+      "principle": "Éprouver la frontière d’une commande en distinguant signal, sélecteur et récepteur.",
+      "transfer": "Panneau dont certaines formes sont des légendes.",
+      "exception": "Un changement invisible peut se manifester lors d’un second geste.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "annuler": {
+      "kind": "undo",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le premier essai informatif vient de consommer une commande.",
+      "model": "Le retour à l’état public antérieur peut être indépendant du maintien des connaissances sur les effets.",
+      "aim": "Rendre sa disponibilité à une commande sans perdre la discrimination précédente.",
+      "rival": "L’annulation rétablit le compteur mais ne restitue pas toutes les commandes.",
+      "test": "Comparer l’empreinte complète à celle précédant le test et relire séparément les quantités et les commandes disponibles. Conserver la liste des modèles survivants.",
+      "principle": "Faire du coût de retour un élément du calcul de la valeur expérimentale.",
+      "transfer": "Restauration d’un interrupteur ou d’un jeton après essai.",
+      "exception": "L’identité visuelle seule ne garantit pas le retour d’un mécanisme caché.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "volet": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Les deux ensembles de signes d’une commande ne décrivent pas les mêmes changements.",
+      "model": "Une règle de lecture peut choisir un volet par disposition. Le point cliqué identifie la commande entière.",
+      "aim": "Départager les lectures qui guideront tous les choix restants.",
+      "rival": "Le demi-bouton cliqué choisit lui-même le destinataire.",
+      "test": "Prédire la réponse des deux volets, contrôler la liste complète des destinataires et rejouer les deux demi-boutons depuis une même position.",
+      "principle": "Dissocier la règle de sélection et le contenu sélectionné.",
+      "transfer": "Carte dont une face indique un coût et l’autre un effet.",
+      "exception": "Si les contenus donnent le même effet, le volet pertinent reste indéterminé.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "composer": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Plusieurs commandes distinctes sont encore disponibles.",
+      "model": "L’état utile comprend les valeurs et le sous-ensemble restant. Un changement local favorable peut supprimer tous les compléments.",
+      "aim": "Préserver une suite complète sous un maximum de modèles compatibles.",
+      "rival": "Choisir le plus grand gain immédiat suffit.",
+      "test": "Simuler pour chaque hypothèse la consommation puis la meilleure suite restante. Comparer les commandes concurrentes et les récepteurs réellement affectés.",
+      "principle": "Évaluer les conséquences d’un premier choix sur la possibilité de satisfaire toutes les contraintes.",
+      "transfer": "Planification avec des ressources non renouvelables.",
+      "exception": "Une séquence commutative ne doit être extrapolée à une interaction dépendante de l’ordre qu’après vérification.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "fin": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une dernière opération proposée peut atteindre toutes les capacités simultanément.",
+      "model": "L’objectif est la conjonction des valeurs finales. Les autres commandes peuvent rester inutilisées.",
+      "aim": "Tester si le complément achève réellement le niveau.",
+      "rival": "Une exigence additionnelle impose de vider la réserve de commandes.",
+      "test": "Prévoir le vecteur final et contrôler le crédit. Laisser ouvertes les valeurs que l’écran suivant ne montre plus.",
+      "principle": "Séparer la preuve de réussite de la preuve du mécanisme précis.",
+      "transfer": "Validation automatique d’un ensemble de seuils.",
+      "exception": "Des mécanismes distincts peuvent conduire au même crédit.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "doubleFin": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Il manque plusieurs unités sur un seul destinataire. Une inscription contient deux occurrences identiques.",
+      "model": "L’apport pourrait être de deux unités, indépendamment du nombre de commandes employées.",
+      "aim": "Tester la quantité commune aux signaux répétés par la transition terminale.",
+      "rival": "Deux marques identiques compteraient pour une seule.",
+      "test": "Comparer les hypothèses de crédit pour les deux quantités, et les valeurs intermédiaires mesurées sur les essais voisins.",
+      "principle": "Utiliser le crédit pour départager des hypothèses terminales sans prétendre voir la dernière image.",
+      "transfer": "Commande groupée d’une ressource.",
+      "exception": "Le crédit ne fixe pas la signification d’un volet si l’autre est identique.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "double": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Plusieurs marques identiques apparaissent dans une même description.",
+      "model": "Une occurrence a une valeur unitaire et plusieurs occurrences peuvent alimenter la même réserve.",
+      "aim": "Mesurer la multiplicité sans atteindre la fin.",
+      "rival": "La quantité augmente d’une unité pour chaque couleur présente.",
+      "test": "Comparer la quantité effectivement mesurée à celle prévue par comptage et à celle prévue par présence.",
+      "principle": "Apprendre séparément unité, nombre d’unités et capacité du destinataire.",
+      "transfer": "Déplacement répété inscrit dans un seul glyphe.",
+      "exception": "Une capacité unitaire peut cacher la multiplicité.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "débordement": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une réserve partiellement pleine reçoit potentiellement deux unités.",
+      "model": "La valeur au-delà du maximum revient au début du cycle spécifique à cette cuve.",
+      "aim": "Discriminer simultanément la portée et la loi de dépassement.",
+      "rival": "Un trop-plein serait écrêté au maximum ou refusé.",
+      "test": "Mesurer les trois cuves et la consommation du bouton puis annuler. Le retour à zéro est une conséquence calculable avant le geste.",
+      "principle": "Chercher le point de divergence des lois plutôt qu’une simple augmentation.",
+      "transfer": "Compteur tournant et stockage plafonné.",
+      "exception": "Un retour d’ensemble avec tous les boutons rétablis indique une autre cause.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "troisième": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Les effets individuels et ceux des paires pourraient encore être identiques sous deux lois.",
+      "model": "Un dépassement peut ne se produire qu’à la troisième impulsion.",
+      "aim": "Conserver le vecteur intermédiaire et repérer si cette suite sépare réellement les hypothèses.",
+      "rival": "Toutes les conséquences pertinentes seraient observables par essais simples ou doubles.",
+      "test": "Comparer les prédictions des modèles encore compatibles et confronter une composition plus longue aux observations disponibles.",
+      "principle": "Augmenter la profondeur d’une expérience tant que ses prédictions restent identiques.",
+      "transfer": "Effet d’un seuil cumulatif qui ne se révèle qu’après plusieurs sollicitations.",
+      "exception": "Une suite trop longue peut épuiser la réserve.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "dernier": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Le compteur extérieur indique une dernière unité après plusieurs consommations.",
+      "model": "La commande emploie le dernier essai sans produire l’état final dans les lectures encore vivantes.",
+      "aim": "Prédire l’échec historique et identifier un choix qu’il faut éviter après restauration.",
+      "rival": "La réserve extérieure pourrait ne donner qu’une information décorative.",
+      "test": "Comparer les suites possibles au nombre d’essais restants, puis vérifier l’état public de fin de partie séparément des volumes.",
+      "principle": "Une suite matériellement réalisable devient inadmissible quand le coût excède le temps restant.",
+      "transfer": "Plan à ressources correctes mais échéance trop proche.",
+      "exception": "Un compteur estimé peut représenter un autre processus.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "reprendre": {
+      "kind": "reset",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "La partie vient de signaler un échec et la commande de reprise est disponible.",
+      "model": "La remise à zéro restaure les cuves et les commandes, tout en permettant au modèle de conserver la limite mesurée.",
+      "aim": "Repartir avec une contrainte supplémentaire et éviter le cycle d’échec.",
+      "rival": "Recommencer impose de redécouvrir chaque effet et le coût d’un essai.",
+      "test": "Comparer l’empreinte à celle de l’ouverture, vérifier les valeurs et conserver le plafond et les lectures confirmées.",
+      "principle": "Réinitialiser le support matériel d’une expérience en maintenant son résultat dans la mémoire de travail.",
+      "transfer": "Nouvelle tentative d’assemblage après épuisement des ressources.",
+      "exception": "Si le monde initial change, il faut réévaluer la portée de l’expérience.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    },
+    "borné": {
+      "kind": "control",
+      "unit": [
+        1
+      ],
+      "lines": [],
+      "signal": "Une limite a été observée ou une borne locale résulte des boutons restants.",
+      "model": "La simulation combine les possibilités de remplissage avec les contraintes de coût disponibles.",
+      "aim": "Préserver un complément utile dans le délai.",
+      "rival": "Toute suite finissant par remplir les compartiments est admissible.",
+      "test": "Calculer le complément pour chaque lecture restante et comparer sa longueur au budget observé quand il est connu.",
+      "principle": "Maintenir séparément les contraintes de résultat et de coût.",
+      "transfer": "Production sous une limite de cycles.",
+      "exception": "Une jauge masquée ne donne pas une borne nulle.",
+      "reading": "Fiche de raisonnement absente du fonds vérifié. Les expériences indépendantes sur les deux volets sont réservées à la révision finale."
+    }
+  },
+  "levels": [
+    {
+      "goal": "Repérer les sélecteurs. Faire un premier apport mixte puis vérifier l’intérêt de deux occurrences sur un même destinataire.",
+      "program": "repérer repérer repérer repérer repérer repérer repérer repérer composer doubleFin"
+    },
+    {
+      "goal": "Chercher le débordement décisif d’une cuve déjà entamée, annuler et compléter par deux commandes.",
+      "program": "repérer repérer repérer repérer repérer repérer repérer repérer repérer débordement annuler composer fin"
+    },
+    {
+      "goal": "Retrouver la correspondance après changement des couleurs. Conserver les trois quantités intermédiaires et comparer les ordres.",
+      "program": "volet composer fin"
+    },
+    {
+      "goal": "Réévaluer le volet. Vérifier si une troisième contribution peut départager les explications encore compatibles avec les paires.",
+      "program": "volet annuler composer troisième fin"
+    },
+    {
+      "goal": "Détecter le coût irréversible du quatrième geste, réinitialiser le panneau et conserver le plafond appris pour la seconde tentative.",
+      "program": "volet composer troisième dernier reprendre borné borné borné fin"
+    },
+    {
+      "goal": "Repartir des trois valeurs nulles, distinguer la multiplicité d’une simple présence puis compléter les trois cuves.",
+      "program": "double composer borné fin"
+    }
+  ]
+}
