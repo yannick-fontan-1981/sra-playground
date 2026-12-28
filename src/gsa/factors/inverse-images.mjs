@@ -47,15 +47,18 @@ export function executeWord(table,word,start){
 // Each visible instruction may initiate a cascade. Separate failure,
 // attenuation, feedback and an inhibited initial move. The feedback
 // history is local to the current invocation.
-export function cascade(state,input,emit,react,limit){
+export function cascade(state,input,emit,react,limit,signature){
   let token=input,now=state;
-  const visited=new Set(),path=[];
+  const visited=new Set(),states=signature?new Set():visited,path=[];
   for(let tick=0;tick<limit;tick++){
     const move=emit(now,token);
     if(move==null||move.blocked||move.guard&&visited.has(move.to))
       return {end:now,path:path.length?path:[now],stop:move==null?'unavailable':move.blocked?'blocked':'inhibited'};
     now=move.to;path.push(now);
-    if(visited.has(now))return {end:now,path,stop:'feedback'};
+    // Keep spatial inhibition and equality of the reacting state separate.
+    const k=signature?signature(now,token):now;
+    if(states.has(k))return {end:signature?null:now,path,stop:'feedback'};
+    states.add(k);
     visited.add(now);
     const effect=react(now,input,token);
     if(effect?.terminal)return {end:null,path,stop:'terminal'};

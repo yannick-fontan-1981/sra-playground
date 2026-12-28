@@ -70,6 +70,7 @@ function receiver(h,command){
 }
 export class Prescribed{
   constructor(options={}){
+    this.oriented=options.eventLaws;
     this.history=[];this.response=new Map();
     if(options.jointTests)this.access=new EquivalentInputs();
     this.boundary();
@@ -83,7 +84,7 @@ export class Prescribed{
       if(!m||m.rank===rival?.rank)return;
       const colors=m.cells.map(t=>t.color),accents=distinct(colors.filter(c=>c!==m.common));
       const target=accents.includes(this.target)?this.target:only(accents);
-      const h=this.context={...m,colors,accents,word:m.glyphs.map(t=>t.d),ignored:new Set(),
+      const h=this.context={...m,colors,accents,oriented:this.oriented,word:m.glyphs.map(t=>t.d),ignored:new Set(),
         channels:new Set(),ref:s.observation};
       if(target!=null)assignTarget(h,this.history,target);
     }

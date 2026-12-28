@@ -1,7 +1,8 @@
 // Compile competing visual descriptions into the same finite resource
 // problem. Positions are variables. A goal is a relation to satisfy for
 // every resource. Search has no access to the screen, layout or gestures.
-import {demands,recovery,obligations,rememberCosts} from './collective-goals.mjs';
+import {Precedents} from './preceding-effects.mjs';
+import {demands,recovery,obligations,rememberCosts,stagedCosts,stagedOrder} from './collective-goals.mjs';
 import {costGoal,uniform,alternatives,reconsider} from './search.mjs';
 import {relocate} from './relocation.mjs';
 import {Alternatives,information,entailed,jointLaw} from './contexts.mjs';
@@ -83,14 +84,14 @@ export function arrange(initial,operators,target,remaining,avoid,limit=18000,per
   const moves=operators.map(op=>({command:op,project:s=>{
     if(op.when!=null&&op.when!==s.phase)return;
     const places=permutePlaces(s.places,op.p);
-    return {state:{places,phase:(s.phase+1)%period},risk:op.risk??0};
+    return {state:{places,phase:op.next??(s.phase+1)%period},risk:op.risk??0};
   }}));
   const holds=s=>identity(s.places)===goal;
   const contract=costGoal(holds,{worth:1,risk:1});
   const trial=alternatives({places:initial,phase:0},moves,[contract],{
     identify:s=>s.phase+'@'+identity(s.places),remaining,limit,
     avoid:t=>avoid?.(t.command),complete:holds,
-    estimate:forecast?s=>forecast.quote(s.places)?.bound??0:uniform});
+    estimate:forecast?s=>forecast.quote(s.places,forecast.contexts?s.phase:0)?.bound??0:uniform});
   const check=suffix?.length?reconsider(trial,{places:initial,phase:0},moves,contract,suffix,
     {remaining,avoid:t=>avoid?.(t.command),key:op=>opKey(op.command)}):undefined;
   const path=trial.paths[0]?.path;
@@ -229,14 +230,17 @@ export class Permutations{
       const initial=roles.length&&options.jointTests?readSites(g,s):undefined;
       return {g,roles,prior,controls:tools(s,g,roles,options),table:new Map(),
         ...initial&&{opening:{host:'reset',ref:s.observation,state:positions(initial,roles)}},
+        ...options.eventLaws&&roles.length&&!options.noContexts&&{precedents:new Precedents()},
         context:options.conditionalEffects?new Alternatives(options):undefined};
     });
   }
   restore(kind,exact,reconsider){
     this.reconsider=exact?reconsider:undefined;
-    for(const f of this.fields){f.context?.restore(kind,exact);f.suffix=undefined;f.probe=undefined}
+    for(const f of this.fields){
+      f.context?.restore(kind,exact);f.precedents?.restore(kind,exact);f.suffix=undefined;f.probe=undefined}
   }
-  observe(c,s,n,plan,ref){
+  observe(c,s,n,plan,ref,counts){
+    if(plan?.movement?.depth&&counts)counts.selected++;
     if(!n)return;
     // Evaluate only predictions that could actually have been announced
     // before the new image. No post-hoc choice among compatible models.
@@ -245,6 +249,10 @@ export class Permutations{
     for(const f of this.fields){
       f.probe=undefined;
       const before=readSites(f.g,s),after=readSites(f.g,n);
+      if(counts&&plan?.movement?.depth&&plan.movement.f===f&&after&&before){
+        if(!same(after,plan.movement.projected))counts.unexpected++;
+        else counts[same(after,before)?'stable':'changed']++;
+      }
       if(this.options.resimulate){
         const move=plan?.movement;
         f.suffix=move?.f===f&&move.path?.length>1&&after&&same(after,move.projected)?
@@ -256,6 +264,7 @@ export class Permutations{
         const active=!f.roles.length||!c.p||f.controls.some(t=>name===opKey(input(t)))||
           (before&&after&&!same(before,after));
         f.context.tick(name,before,after,active);
+        f.precedents?.record(name,before,after,active);
       }
       if(!before||!after)continue;
       if(this.options.noIntersection)f.table.delete(name);
@@ -288,7 +297,14 @@ export class Permutations{
       if(!before)continue;
       const current=positions(before,f.roles),target=f.roles.map(r=>r.target);
       if(current.some((v,i)=>v.length!==target[i].length)||identity(current)===identity(target))continue;
-      const schedule=conditional(f,before,this.options);
+      const periodic=conditional(f,before,this.options);
+      const byEvent=!periodic&&f.precedents&&f.context?.dispute&&!this.options.noContextPlan?
+        f.precedents.predict(new Map(f.controls.map(t=>[opKey(input(t)),input(t)]))):undefined;
+      const schedule=periodic??byEvent;
+      if(e.precursors&&f.precedents){
+        e.precursors.evaluated++;
+        if(byEvent)e.precursors.inferred++;
+      }
       f.links=!schedule&&this.options.referenceSharing?
         jointLaw(f.table,f.controls.map(t=>opKey(input(t))),f.context,this.options):undefined;
       const candidates=schedule?.candidates??argumentsFor(f,this.options);
@@ -302,7 +318,8 @@ export class Permutations{
         legal.find(t=>!t.guessed&&opKey(t.command)===opKey(resume.commands[0]));
       const tried=op=>op!==retry&&e.tried.has(opKey(op.command));
       const costs=this.options.pairCosts?
-        (this.options.reuseCosts?rememberCosts(f,legal,target):obligations(legal,target)):undefined;
+        (byEvent?stagedCosts(legal,target,byEvent.states.length):
+          this.options.reuseCosts?rememberCosts(f,legal,target):obligations(legal,target)):undefined;
       const answer=arrange(current,legal,target,left,tried,18000,schedule?.period,f.suffix,costs);
       const comparison=this.options.jointTests&&!schedule&&f.probe&&legal.length&&left>=2?
         recovery(current,target,legal,answer,[f.probe,f.opening],left,arrange):undefined;
@@ -330,6 +347,23 @@ export class Permutations{
         const action=op.command;
         const contract=this.options.jointTests?demands(current,target,path.map(t=>t.command),legal):undefined;
         if(this.options.jointTests&&!contract)continue;
+        if(byEvent){
+          const order=stagedOrder(current,target,path.map(t=>t.command),legal);
+          if(!order)continue;
+          if(contract){
+            // The old exchange check swaps fixed permutations. In this
+            // context a swapped control can express another permutation.
+            delete contract.exchanges;
+            contract.order=order;
+            const bound=costs?.quote(current);
+            if(bound?.dual&&path.length>1){
+              const together=stagedCosts(legal,target,byEvent.states.length,{locked:true})?.quote(current);
+              if(together)contract.locked={possible:together.bound!==Infinity,
+                minimum:together.bound===Infinity?null:together.bound};
+            }
+          }
+          if(e.precursors)e.precursors.plans++;
+        }
         if(costs&&contract){
           const {quote,...scale}=costs;
           contract.estimate={...scale,...quote(current)};
@@ -338,7 +372,7 @@ export class Permutations{
         const joint=Math.min(1,target.flat().length/2);
         plans.push({command:action,terms:action.p?[locus(s,action.p)]:[],relation:'redistribution',utility:1+joint+evidence,
           route:path.map(t=>t.command.command.p??t.command.command.d),
-          movement:{f,path,op,controls,contract,comparison,check:answer.check,period:schedule?.period,projected:displace(before,op.p),before,current,target,expanded:answer.expanded}});
+          movement:{f,path,op,controls,contract,comparison,check:answer.check,depth:byEvent?.depth,period:schedule?.period,projected:displace(before,op.p),before,current,target,expanded:answer.expanded}});
       }else if(!this.options.noDiscovery&&(!this.options.demonstratedChange||prior||this.familiar||
         [...f.table.values()].some(record=>record.models.length)))for(const t of uncovered){
         const p=plans.find(a=>opKey(a.command)===opKey(input(t))&&
@@ -373,6 +407,7 @@ export function predictions(memory,s,c,plan){
       ...contextual?.result?.role&&{relative:contextual.result.role},
       ...chosen?.state!=null&&{period:plan.movement.period,phase:chosen.state,determined:chosen.determined},
       ...chosen?.link&&{link:chosen.link},
+      ...chosen?.history&&{previous:chosen.history},
       support:chosen?.link?.support??chosen?.support??contextual?.support??law?.history.length??0,refutations:law?.failures??0,
       methods:programs.flatMap(t=>t.because??t.method),options:law?.models.length??0};
     readings.push({g:f.g,proof:common});
@@ -388,6 +423,8 @@ export function distributionProof(z){
   if(testing)return {...base,trial:true,...z.evidence&&{evidence:z.evidence},
     ...z.information&&{information:z.information}};
   return {...base,expanded,trial:false,...z.check&&{check:z.check},...z.period&&{period:z.period,phases:path.map(t=>t.command.state)},arrivals:path.map(t=>t.edge.state),
+    ...z.depth&&{history:{depth:z.depth,previous:path.map(t=>t.command.history),
+      unchanged:path.map(t=>t.command.still)}},
     ...path.some(t=>t.command.link)&&{links:path.map(t=>t.command.link??null)},
     inputs:path.map(t=>t.command.command),assumed:path.map(t=>!!t.command.guessed),
     final:path.length===1};

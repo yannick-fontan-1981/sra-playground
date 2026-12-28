@@ -7,7 +7,7 @@ import {actionTable,cascade,origins,executeWord} from './inverse-images.mjs';
 
 const opposite=[0,2,1,4,3];
 const clockwise=[0,4,3,1,2];
-export function inducedStep(ports,roles,i,d){
+export function inducedStep(ports,roles,i,d,oriented=false){
   const emit=(j,signal)=>{
     const direct=signal.dir??signal;
     const to=ports[j][direct];
@@ -27,7 +27,8 @@ export function inducedStep(ports,roles,i,d){
         return {dir:field==='attractor'?dir:opposite[dir],guard:true};
     }
   };
-  return cascade(i,d,emit,react,ports.length+1);
+  const signature=oriented?(place,signal)=>encoded([place,signal.dir??signal,!!signal.guard]):undefined;
+  return cascade(i,d,emit,react,(oriented?8:1)*ports.length+1,signature);
 }
 
 export function assignments(kinds,domain,memory=[],limit=4096){
@@ -61,7 +62,7 @@ export function theories(kinds,prior){
   const rows=assignments(kinds,domain,prior);
   return rows.length?rows:assignments(kinds,domain);
 }
-export function consider({colors,target,word,options,ports,models,open}){
+export function consider({colors,target,word,options,ports,models,open,oriented}){
   const goals=indices(colors.length).filter(i=>colors[i]===target);
   if(!goals.length||!models.length||!options.length)return [];
   const ranked=options.map(start=>({start,votes:new Map(),support:0,danger:0}));
@@ -69,7 +70,7 @@ export function consider({colors,target,word,options,ports,models,open}){
   for(const {fields,weight}of models){
     const roles=colors.map(ink=>fields.get(ink));
     const links=open&&fields.get('cycle')===false?open:ports;
-    const a=actionTable(colors.length,word,(i,d)=>inducedStep(links,roles,i,d));
+    const a=actionTable(colors.length,word,(i,d)=>inducedStep(links,roles,i,d,oriented));
     const proof=origins(a,word,goals);
     const viable=new Set(proof.viable);
     for(const q of ranked){
@@ -102,7 +103,7 @@ export function explanation(h,origin,{credit,paths,ends}){
     let end=origin;
     const links=h.open&&fields.get('cycle')===false?h.open:h.ports;
     for(const [i,d]of h.word.entries()){
-      const q=inducedStep(links,roles,end,d);
+      const q=inducedStep(links,roles,end,d,h.oriented);
       if(!q||paths?.[i]&&encoded(paths[i])!==encoded(q.path))return false;
       const point=q.path.at(-1);
       if(ends?.[i]!=null&&ends[i]!==point)return false;

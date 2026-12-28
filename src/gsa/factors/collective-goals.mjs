@@ -141,18 +141,23 @@ export function obligations(operators,target,order=2,limit=60000){
     });
     pairs.push({a,b,values});
   }
-  const quote=places=>{
-    if(places.length!==target.length||places.some((p,i)=>p.length!==target[i].length))return;
+  return summarizeCosts(n,target,1,singles,pairs,size);
+}
+
+function summarizeCosts(n,target,count,singles,pairs,size){
+  const quote=(places,phase=0)=>{
+    if(!Number.isInteger(phase)||phase<0||phase>=count||places.length!==target.length||
+      places.some((p,i)=>p.length!==target[i].length))return;
     let solo=0,dual=0;
     for(const [i,list]of places.entries())for(const u of list)
-      solo=Math.max(solo,singles[i].costs.get(u)??Infinity);
+      solo=Math.max(solo,singles[i].costs.get(phase*n+u)??Infinity);
     for(const {a,b,values}of pairs)for(const u of places[a])for(const v of places[b]){
-      if(u!==v)dual=Math.max(dual,values.costs.get(u*n+v)??Infinity);
+      if(u!==v)dual=Math.max(dual,values.costs.get((phase*n+u)*n+v)??Infinity);
     }
     return {solo,dual,bound:Math.max(solo,dual)};
   };
   const tables=singles.concat(pairs.map(t=>t.values));
-  return {quote,variables:size,pairs:pairs.length,
+  return {quote,variables:size,pairs:pairs.length,...count>1&&{contexts:count},
     states:tables.reduce((n,t)=>n+t.costs.size,0),edges:tables.reduce((n,t)=>n+t.edges,0)};
 }
 
@@ -165,4 +170,78 @@ export function rememberCosts(context,operators,target){
   const costs=obligations(operators,target);
   context.distances=costs?{key,costs}:undefined;
   return costs&&{...costs,reused:false};
+}
+
+// Keep the command history in the reverse problem as well. The reverse
+// of a transition may start from multiple distinct controller states.
+// A bound which ignores these states is safe, but misses the price of
+// arming a command and of temporarily excluding a member from motion.
+export function stagedCosts(operators,target,count,{limit=60000,locked=false}={}){
+  const n=operators[0]?.p.length;
+  const terms=target.flat();
+  if(!n||!terms.length||!Number.isSafeInteger(count)||count<1||count*n>limit||
+    count*n*target.length>limit||!operators.length||operators.length*n>limit||
+    terms.some(i=>!Number.isSafeInteger(i)||i<0||i>=n)||
+    terms.length!==new Set(terms).size)return;
+  const reverse=indices(count).map(()=>[]);
+  for(const t of operators){
+    if(!Number.isInteger(t.when)||!reverse[t.when]||!Number.isInteger(t.next)||!reverse[t.next]||
+      t.p.length!==n||new Set(t.p).size!==n||t.p.some(x=>!Number.isInteger(x)||x<0||x>=n))return;
+    const inverse=Array(n);
+    for(const [i,v]of t.p.entries())inverse[v]=i;
+    reverse[t.next].push({back:t.when,inverse});
+  }
+  const allContexts=goals=>indices(count).flatMap(k=>goals.map(i=>k*n+i));
+  const singles=target.map(goals=>backwardCosts(allContexts(goals),k=>
+    reverse[Math.floor(k/n)].map(({back,inverse})=>back*n+inverse[k%n])));
+  const pairs=[];
+  let capacity=limit-count*n*target.length;
+  for(const [a,goals]of target.entries())for(let b=0;b<=a;b++){
+    if(a===b&&goals.length<2)continue;
+    if(count*n*n>capacity)break;
+    capacity-=count*n*n;
+    const ends=allContexts(goals).flatMap(k=>target[b].filter(v=>v!==k%n).map(v=>k*n+v));
+    const values=backwardCosts(ends,k=>{
+      const u=Math.floor(k/n)%n,v=k%n;
+      return reverse[Math.floor(k/(n*n))].flatMap(({back,inverse:p})=>
+        locked&&((p[u]===u)!==(p[v]===v))?[]:[(back*n+p[u])*n+p[v]]);
+    });
+    pairs.push({a,b,values});
+  }
+  return summarizeCosts(n,target,count,singles,pairs,terms.length);
+}
+
+// Swapping commands can invalidate the second one or change its map.
+// Compare the complete suffix on the controller, including its final
+// context, before declaring two preparations independent.
+export function stagedOrder(initial,target,word,operators,limit=4096){
+  const index=new Map();
+  for(const op of operators){
+    const key=JSON.stringify([op.when,op.source]);
+    if(index.has(key))return;
+    index.set(key,op);
+  }
+  function simulate(commands){
+    let places=initial,state=0;
+    for(const {source}of commands){
+      const op=index.get(JSON.stringify([state,source]));
+      if(!op)return;
+      places=places.map(list=>sorted(follows(list,op)));
+      state=op.next;
+    }
+    return {places,state,success:sameEncoding(places,target.map(sorted))};
+  }
+  const reference=simulate(word);
+  if(!reference?.success)return;
+  const comparisons=[];
+  for(let i=1;i<word.length;i++){
+    if(word[i-1].source===word[i].source)continue;
+    if((comparisons.length+1)*word.length>limit)return {comparisons,cut:true};
+    const other=word.slice();
+    [other[i-1],other[i]]=[other[i],other[i-1]];
+    const rival=simulate(other);
+    comparisons.push({at:i-1,known:!!rival,preservesGoal:rival?.success??null,
+      preservesContext:rival?rival.state===reference.state:null});
+  }
+  return {comparisons,cut:false};
 }

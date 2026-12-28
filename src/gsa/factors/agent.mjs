@@ -299,6 +299,7 @@ export function configuration(policy){
     licenseAccess:!!checkpoint.licenseAccess&&!cut.includes('licensed'),
     phaseLaws:!!checkpoint.phaseLaws&&!cut.includes('drifts'),
     capacityLaws:!!checkpoint.capacityLaws&&!cut.includes('balances'),
+    eventLaws:!!checkpoint.eventLaws&&!cut.includes('precursors'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -452,6 +453,8 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.eventLaws)
+      this.world.precursors=this.stats.precursors??={evaluated:0,inferred:0,plans:0,selected:0,stable:0,changed:0,unexpected:0,credit:0};
     if(this.options.capacityLaws)
       this.world.capacityStudy=this.stats.capacityStudy??={seen:0,retained:0,debits:0,offered:0,selected:0,consistent:0,rejected:0,credit:0};
     if(this.options.phaseLaws)
@@ -878,7 +881,8 @@ export class Reasoner{
     const branchResult=this.directions?.learn(p.s.raw??p.s,p.c.d,n,credit,p.plan.branchChoice);
     if(n&&!this.options.noAperture)e.surface?.measure(n);
     e.companion?.after(p.s.raw??p.s,n?.raw??n,p.c,p.ref,p.plan,o.available_action_refs.map(x=>Number(x.slice(6))),next.left);
-    e.permutations?.observe(p.c,p.s.raw??p.s,n?.raw??n,p.plan,p.ref);
+    e.permutations?.observe(p.c,p.s.raw??p.s,n?.raw??n,p.plan,p.ref,e.precursors);
+    if(e.precursors&&p.plan.movement?.depth&&credit)e.precursors.credit++;
     const event=transition(p.s,p.c,n,p.ref);
     const continuationTest=e.continuations?.observe(p.s.raw??p.s,p.observation.available_action_refs.map(k=>Number(k.slice(6))),
       o.state==='NOT_FINISHED'?n?.raw??n:undefined,o.available_action_refs.map(k=>Number(k.slice(6))),
