@@ -11051,3 +11051,9 @@ Exemple de lecture, `node scripts/unified/variation-book.mjs --read W016.P.Q09.0
 ### U271c · Lecture par idée et par essai
 
 Produire le rapport hors ligne depuis la racine avec `node scripts/unified/variation-report.mjs ../rapport/variations-hid.html`. Le générateur ne modifie pas le site. Chaque situation admet deux fiches et chaque idée quatre essais. Les réponses entrées dans le rapport sont temporaires. Elles servent à contrôler les hypothèses possibles et ne deviennent jamais des observations du moteur. Parmi les quatre ordres de composition, chaque direction présente ses entrées, ses sorties et ses contre-épreuves, y compris les refus. La liste des idées rédigées se construit à partir du contenu du registre. L’origine numérique indique le couple HID et ne désigne pas un niveau.
+
+### U272a · Première extension du rapport des variantes
+
+Abstraction et composition ajoutent chacune cent hypothèses et cent procédures de mise à l’épreuve. La question de composition décrit les formes qu’un enchaînement peut prendre. Les couples précis retenus entre deux fiches feront l’objet d’une sélection distincte. L’abstraction d’une suite en un bloc exige notamment de vérifier le retour partiel, la reprise après interruption et le coût d’émission.
+
+Avec la temporalité, trois questions donnent 128 400 applications aux 214 situations sur les deux faces et 513 600 conditions symboliques. Les lois et les vérifications de la méthode de départ sont mutualisées. Ces propositions restent à départager en situation. Reproduction avec `node scripts/unified/variation-book.mjs --check U272a`.
