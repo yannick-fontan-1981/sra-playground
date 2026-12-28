@@ -10080,7 +10080,7 @@ Pour chaque admission, conserver le premier résultat avant distillation. Contr�
 
 Sur les deux permutations déjà étudiées, l'accord strict reproduit les 27/52 parties et 212/388 niveaux de U226b. L'apprentissage local reproduit 30 parties et 238 niveaux. Compléter les cases manquantes de la correspondance par des observations locales donne 28 parties et 225 niveaux en 13 082 gestes, dont 96 annulations et 121 reprises. Au regard de l'accord strict, trois parties gagnées, deux perdues, +13 niveaux. 35 erreurs sur 418 complétions. [Archive contrôlée](evidence/U228b-interchanged.json.gz), commande `node scripts/unified/success-control.mjs --check U228b`.
 
-Le [contrôle natif masqué](evidence/U228c-verdict.json) retrouve 59/138 jeux, 434/931 niveaux, aucune admission et une perte de huit niveaux sur un jeu. 15 671 gestes, 4 061 s cumulées. Variante maintenue uniquement dans son édition historique pour la reproduction. Les éditions suivantes reprennent l'accord strict.
+Le [contrôle natif masqué](evidence/U228c-verdict.json) retrouve 59/138 jeux, 434/931 niveaux, aucune admission, un jeu de moins et une perte totale de huit niveaux. 15 671 gestes, 4 061 s cumulées. Variante maintenue uniquement dans son édition historique pour la reproduction. Les éditions suivantes reprennent l'accord strict.
 
 ### U230a · Réviser séparément le but, les sites affectés et le changement des valeurs
 
@@ -10093,3 +10093,17 @@ Le [contrôle natif masqué](evidence/U228c-verdict.json) retrouve 59/138 jeux, 
 Les feuilles par jeu distinguent décisions sur un niveau crédité, tentatives, antécédents d'enseignement et résultats de retraits. Les 10 888 décisions HID proviennent de parcours historiques distincts. Les 896 règles sont consultables avec leurs hypothèses alternatives ou leurs limites. Les 207 couples modèle–principe et le partage de code proviennent de U215c. Les 143 comparaisons natives des 73 lots appariés U211–U227 concernent 48 jeux et des options précises. Elles ne retirent pas chaque compétence entière.
 
 Production locale par `node scripts/unified/competence-inventory.mjs <dossier-natif-U209n> admitted <chemin-absolu-hors-git.html>`, puis même commande avec `--verify`. La variante `private` génère le fichier réservé à Yannick. Ne pas afficher ses entrées, les utiliser pour choisir les développements, les republier ou importer le rapport dans le pilote. Les deux fichiers sont hors du dépôt. Validation automatique de chaque geste, des passages de niveau, des compteurs de la politique et des empreintes de rejeu. Tests de sélection sur un exemple fictif, sans lecture nominative des dossiers réservés.
+
+### U228d–e et U230b · Contrôles de non-régression
+
+[Deux autres permutations de commandes](evidence/U228d-interchanged.json.gz) sur les 26 réussites sélectionnées avant le test. La règle locale termine 22/52 parties et 174/388 niveaux. L'accord strict en termine 21 et 168 niveaux. La complétion partielle, 21 et 166 niveaux. Par rapport à l'accord strict, deux parties gagnées, deux perdues. La variante reste écartée. [Rejeu des seules réussites admises](evidence/U228e-solved.json.gz) en U228e sur le pilote de U228c, 59/60 et 394/400 en 10 460 gestes. La régression des réussites antérieures concerne TR87, six niveaux. Le solde des deux autres niveaux est agrégé.
+
+[Comparaison U230a](evidence/U230a-paired.json) sur huit réussites, trois présentations, deux bras. 48/48 parties, 330/330 niveaux, 9 282 gestes, aucun parcours modifié. [Examen intégral U230b](evidence/U230b-verdict.json) après rétablissement de l'accord strict et activation de l'apprentissage des effets liés. 60/138 jeux, 442/931 niveaux en 15 852 gestes, 3 134 s cumulées. Aucun niveau perdu et aucune admission. Cet examen ne prouve pas une contribution du nouveau mécanisme.
+
+### U231b · Pronostic de proximité
+
+[Sélection autonome](../../scripts/unified/competence-forecast.mjs) des quatre plus grandes proportions de niveaux franchis du socle parmi les 18 parcours partiels. À égalité, le nombre de niveaux gagnés puis l'ordre alphabétique départagent les entrées. La parenté avec l'un des trois axes déclarés avant U230b est indiquée séparément si cette famille a choisi plus de la moitié des gestes des seuls niveaux gagnés. Une sentinelle de test échoue dès qu'un choix postérieur serait consulté. Les 60 jeux sans passage de niveau ne sont pas classés. Cette liste remise hors dépôt à Yannick est postérieure à U230b. Elle ne prédit ni une probabilité calibrée ni un nombre de gains.
+
+### U232a · Retrait du droit de proposer une action
+
+Plan d'expérience sur les 60 réussites, fixé avant exécution. Prendre pour chaque jeu la relation ayant choisi le plus de gestes du parcours avec tous les raisonnements. Départager les égalités dans l'ordre lexicographique. Rejouer depuis la même ouverture avec les mêmes budgets, la même mémoire, toutes les compétences actives, en retirant avant arbitrage toutes les propositions de cette relation. Une autre compétence peut encore proposer la même commande. Mesurer le résultat, le trajet, les gestes et le coût. Le contraste concerne la possibilité de choisir par cette relation dans une politique précise. Il n'isole ni toute l'activité du module, ni la nécessité de chaque principe HID. [Protocole exécutable](../../scripts/unified/nomination-study.mjs).

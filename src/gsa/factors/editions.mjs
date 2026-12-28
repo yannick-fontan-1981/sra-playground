@@ -52,6 +52,9 @@ export const switches=`
 const pattern=new RegExp('^'+switches.map(k=>'('+k+')?').join('')+'$');
 export function withdrawals(policy){
   const [,suffix='',extra]=policy.split('without');
+  // Experimental withholding at the decision boundary. Do not change
+  // any of the transferred inputs or suppress other uses of a skill.
+  if(extra==null&&/^nomination[a-z]+$/.test(suffix))return [suffix];
   const match=pattern.exec(suffix);
   if(extra!=null||!match)throw Error('Unknown ablation');
   return match.slice(1).filter(Boolean);
