@@ -42,6 +42,8 @@ import {resumptionEvidence} from './success-resumption.mjs';
 import {scopeResumption} from './transfer-resumption.mjs';
 import {acquisitionEvidence} from './success-acquisitions.mjs';
 import {auditSharing} from './transfer-acquisitions.mjs';
+import {scheduleEvidence} from './success-schedules.mjs';
+import {auditSchedules} from './transfer-schedules.mjs';
 const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
 const base='docs/unified/distillation/';
 const proof=n=>read(evidence+n+'.json');
@@ -450,6 +452,14 @@ export function revisions(){
     assert(p.counters.filter(t=>t.probe&&t.kept).length===6);
     record('LS20',7,'principle',['acquisitions','accord','references-history','return-paths'],
       'La réaffectation distingue couverture, libération, épreuve du changement et maintien. Une nouvelle demande révoque la confirmation. La revisite après changement confirme le premier acquis sur deux parcours et le crédit global est vérifié séparément.',{...p,transfer:a});
+  }
+  {
+    const p=scheduleEvidence(),a=auditSchedules();
+    const q=p.physical.find(t=>t.code==='LS19').orders.find(t=>t.supported&&t.compared);
+    assert(q?.complete&&q.paths.length>1&&q.paths.every(t=>t.accurate));
+    assert(p.views.every(t=>t.finished)&&a.limited===a.samples&&a.revoked&&a.different&&a.ties);
+    record('LS19',5,'principle',['accord','schedules','substitution','inverse-images','visible-windows'],
+      'Comparer les ordres complets sous contrainte de réserve et de maintien. Les deux ordres ex æquo aboutissent aux coûts annoncés depuis le même état. Les erreurs sur un autre parcours restent comptées. L’optimalité est conditionnelle au modèle des transitions.',{...p,transfer:a});
   }
   return updates;
 }
