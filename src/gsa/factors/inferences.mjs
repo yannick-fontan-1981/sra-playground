@@ -69,7 +69,7 @@ export class Inferences{
     if(options.reveal)this.probes.push(new MaskedChoice(options.sight));
     if(options.field)this.probes.push(this.fieldStudy=new FieldStudy(options.cellField));
     if(options.indication){
-      if(!options.noContributions)this.probes.push(new Contributions(options));
+      if(!options.noContributions)this.probes.push(this.contributions=new Contributions(options));
       if(!options.noCalibration)this.probes.push(new Calibration());
       this.reference=new References(this.lessons);
       if(!options.noDiagnosis)this.probes.push(new Diagnosis(this.reference,options));

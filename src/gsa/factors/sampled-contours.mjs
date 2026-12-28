@@ -63,14 +63,14 @@ function depth(rows,t,inks){
  while(j>t.top&&inks.has(rows[j-1][t.column]))j--;
  return t.base-j;
 }
-function channels(s,frame){
+function channels(s,frame,shared=false){
  const buttons=s.objects.filter(t=>t.rectangular&&t.a>t.b&&t.b>1);
  for(const tabs of by(buttons,t=>[t.y,t.a,t.b].join()).values()){
    if(tabs.length<2||new Set(tabs.map(t=>t.color)).size!==tabs.length)continue;
    const strips=tabs.map(t=>segment(s,t));
    if(strips.some(t=>!t)||new Set(strips.map(t=>t.base)).size!==tabs.length)continue;
    const active=selected(s,strips);
-   if(active==null)continue;
+   if(shared?active!=null:active==null)continue;
    const inks=new Set(strips.map(t=>t.ink)),floor=Math.max(...strips.map(t=>t.base));
    const readings=[...scales(s,floor)].sort((a,b)=>a.column-b.column);
    if(!readings.length)continue;
@@ -80,14 +80,14 @@ function channels(s,frame){
    const table=strips.map(({profile:p})=>range(p.length).map(v=>
      readings.map(t=>p[wrapped(t.column-v,p.length)])));
    const periods=table.map(t=>t.length);
-   const controls=strips.map(({tab},i)=>({command:frame.command({d:6,p:tab.point}),select:i}));
-   for(const i of strips.keys())for(const sign of [-1,1]){
+   const controls=shared?[]:strips.map(({tab},i)=>({command:frame.command({d:6,p:tab.point}),select:i}));
+   for(const i of shared?[undefined]:strips.keys())for(const sign of [-1,1]){
      const command=frame.command({d:sign<0?3:4});
-     controls.push({command,when:i,delta:periods.map((_,j)=>j===i?sign:0)});
+     controls.push({command,when:i,delta:periods.map((_,j)=>shared||j===i?sign:0)});
    }
    const read=n=>{
      const v=frame.view(n),chosen=selected(v,strips);
-     if(chosen==null)return;
+     if(shared?chosen!=null:chosen==null)return;
      const values=[];
      for(const t of strips){
        const profile=contour(v,t.base,t.ink,skip);
@@ -98,16 +98,16 @@ function channels(s,frame){
      }
      return {values,selected:chosen,measures:readings.map(t=>depth(v.rows,t,inks))};
    };
-   return {kind:'contours',table,controls,read,target:readings.map(t=>t.target),axes:frame.axes};
+   return {kind:'contours',...shared&&{shared:true},table,controls,read,target:readings.map(t=>t.target),axes:frame.axes};
  }
 }
-export function contours(s,menu){
- if(!menu.includes(6)||s.objects.filter(t=>t.rectangular&&t.b>=2&&t.a>=2&&t.a!==t.b).length<2)return;
+export function contours(s,menu,shared=false){
+ if(!shared&&!menu.includes(6)||s.objects.filter(t=>t.rectangular&&t.b>=2&&t.a>=2&&t.a!==t.b).length<2)return;
  for(const [facing,opposite]of [[4,3],[2,1]]){
    if(!menu.includes(facing)||!menu.includes(opposite))continue;
    for(const cross of facing===4?[2,1]:[4,3]){
      const frame=basis({facing,cross},s.w,s.h);
-     const model=channels(frame.view(s),frame);
+     const model=channels(frame.view(s),frame,shared);
      if(model?.read(s))return model;
    }
  }

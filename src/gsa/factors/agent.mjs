@@ -287,6 +287,7 @@ export function configuration(policy){
     possibleEnds:checkpoint.possibleEnds&&!cut.includes('goalgrammar'),
     journeys:!!checkpoint.journeys&&!cut.includes('journeys'),
     sampleLaws:!!checkpoint.sampleLaws&&!cut.includes('samples'),
+    vectorLaws:!!checkpoint.vectorLaws&&!cut.includes('vectors'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -510,7 +511,7 @@ export class Reasoner{
     this.history=[];this.alternatives=new Map();this.pending=undefined;this.recover=undefined;
     this.initial=undefined;this.known=undefined;this.cached=undefined;this.stats.scenes++;
   }
-  report(){return {factored:{...this.stats,...this.courses?.journeys&&{journeys:this.courses.journeys},...this.inferences?.fieldStudy?.screened&&{fieldReview:this.inferences.fieldStudy.screened},...this.inferences?.fieldStudy?.counts&&{fieldExpansion:this.inferences.fieldStudy.counts},prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,delivery:this.delivery?.counts,rewrite:this.revision?.counts,transactions:this.transactions?.counters,forecasts:this.predictor.totals,observations:this.predictor.detail,recurrence:this.predictor.repetition?.totals}}}
+  report(){return {factored:{...this.stats,...this.inferences?.contributions?.counts&&{vectors:this.inferences.contributions.counts},...this.courses?.journeys&&{journeys:this.courses.journeys},...this.inferences?.fieldStudy?.screened&&{fieldReview:this.inferences.fieldStudy.screened},...this.inferences?.fieldStudy?.counts&&{fieldExpansion:this.inferences.fieldStudy.counts},prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,delivery:this.delivery?.counts,rewrite:this.revision?.counts,transactions:this.transactions?.counters,forecasts:this.predictor.totals,observations:this.predictor.detail,recurrence:this.predictor.repetition?.totals}}}
   modelReceipt(){return this.last}
   view(rows){
     const scene=scan(rows);

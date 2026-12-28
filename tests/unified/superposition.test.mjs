@@ -155,3 +155,15 @@ test('a paired mark licenses one adjustment and only a measured response license
  assert(!a.observe(s,s,trial.command,false,trial).ok);
  assert(!a.propose(s,menus,1));
 });
+
+test('a shared input can drive several contours without a selector or a click',()=>{
+ const rows=signal().rows.map(row=>row.slice());
+ rows[1].fill(0);rows[4].fill(0);
+ for(const y of [2,3]){rows[y][1]=0;rows[y][6]=0}
+ const s=scan(rows),menu=[3,4];
+ assert(!new Contributions().propose(s,menu,4));
+ const study=new Contributions({vectorLaws:true});
+ const p=study.propose(s,menu,4);
+ assert.equal(p.proof.shared,true);assert.equal(p.proof.remaining,2);
+ assert(p.proof.projected.every(x=>x>0));assert(menu.includes(p.command.d));
+});
