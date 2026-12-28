@@ -9594,3 +9594,17 @@ Vérification complète depuis les démonstrations par `node scripts/unified/tea
 | Cet autre jeu cite-t-il aussi le module dans son propre HID ? | 245 |
 
 Ces contrôles incluent des mécanismes techniques et ne démontrent ni que la fonction réalise à elle seule le principe ni qu'elle cause la victoire. Les dix unités de CAVA satisfont les trois contrôles. Pour 37 unités aucun appel partagé n'a été relevé dans le module cité (CONN 6, DAME 7, ISOS 3, MIND 4, REGN 1, RSWP 7, SB26 6, STCK 3). Prioriser les abstractions effectivement utiles dans de nouvelles circonstances, conserver la distinction entre réseau spatial et décomposition d'un signe. Vérifier avec `node scripts/unified/success-lineage.mjs` et `node scripts/unified/success-reuse.mjs`.
+
+### U216b–c — Un bon classement local peut détériorer la stratégie
+
+Sur HANO, LP85, MIND et SB26 dans les trois vues, les [essais U216b](evidence/U216b-paired.json) puis [U216c](evidence/U216c-paired.json) ont chacun 24 parcours terminés sur 24. HANO coûte douze gestes supplémentaires par vue avec l'arbre brut. La révision par l'expérience de toutes les compétences remet les douze parcours traités sur les trajectoires initiales, sans modifier un clic du témoin.
+
+Pour mesurer le secours apporté par la mémoire quand une compétence manque, les neuf réussites dont toutes les décisions de pointage sont portées par le planificateur de séquences ont été réexécutées sans celui-ci. L'ouverture, les budgets et les données transmises sont appariés. [Essais en natif](evidence/U216c-withdrawal.json.gz) avec contrôle par `node scripts/unified/trial-actions.mjs`.
+
+| Pilote sans planificateur de séquences | Jeux sur 9 | Niveaux sur 54 | Gestes | Temps processeur |
+|---|---:|---:|---:|---:|
+| Témoin sans consultation du nouvel arbre | 1 | 12 | 1 012 | 67,64 s |
+| Classement brut U216b | 1 | 8 | 802 | 51,89 s |
+| Prévision et révision locale U216c | 0 | 6 | 858 | 62,45 s |
+
+L'arbre brut fait passer LOGI de 2 à 6 niveaux, mais perd GLOB (6 niveaux), un niveau d'AMZE et un de THER. La révision retrouve AMZE et THER et laisse deux niveaux à LOGI. Le nombre de gestes baisse aussi en cas d'échec précoce. Aucun des deux mécanismes de décision n'est promu. L'examen de situations de transfert reste borné aux jeux déjà réussis. Conserver le témoin `factoredresidualtests` pour la suite.
