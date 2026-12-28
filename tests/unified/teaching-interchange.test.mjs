@@ -49,3 +49,29 @@ test('sampling knows only the two public pictures and respects arbitrary relabel
   assert.equal(tall.distinct,0);assert.equal(tall.lostRepeat,1);
   assert.equal(tall.interrupted,1);assert.equal(tall.differentTested,0);
 });
+
+import {archive} from '../../scripts/unified/teach-interchange.mjs';
+import {read,digest,matchSet} from '../../scripts/unified/harness.mjs';
+import {successes} from '../../scripts/unified/success-contrasts.mjs';
+test('all measured order branches start from, and return to, their witnessed observation',()=>{
+  const data=read(archive);
+  matchSet(data,successes);
+  const sums={},tally={pairs:0,steps:0,early:0};
+  for(const row of data){
+    assert.equal(row.proof,digest(row.cases));
+    for(const [k,n] of Object.entries(row.costs))sums[k]=(sums[k]??0)+n;
+    for(const {before,restored,history}of row.cases){
+      assert.equal(before,restored);assert(history.length>0&&history.length<=4);
+      tally.pairs++;
+      if(history[0].credited)tally.early++;
+      let from=before;
+      for(const t of history){
+        assert.equal(t.before,from);from=t.after;tally.steps++;
+        if(t.credited)assert.equal(t,history.at(-1));
+      }
+    }
+  }
+  assert.deepEqual(tally,{pairs:2618,steps:9511,early:6});
+  assert.deepEqual(sums,{paid:62061,repeated:33084,attempted:8578,undo:8429,reset:2,rebuild:366});
+  assert.equal(sums.paid,10888+tally.steps+sums.attempted+sums.repeated);
+});
