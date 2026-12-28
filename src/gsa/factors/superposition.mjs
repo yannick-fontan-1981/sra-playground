@@ -97,7 +97,7 @@ export function testChannels(model,before,relation,effects,refused,remaining){
    terminal:s=>satisfied(model.target,read(s))});
 }
 export class Contributions{
- constructor(options={}){this.channelTests=options.channelTests;this.comparisons=options.comparisons;this.programTests=options.programTests;this.boundary()}
+ constructor(options={}){this.channelTests=options.sharedChannelTests;this.comparisons=options.comparisons;this.programTests=options.programTests;this.boundary()}
  boundary(){
    this.model=this.current=undefined;this.tested=false;this.effects=new Map();
    this.refused=new Set();this.goals=[];this.confirmed=0;this.errors=0;

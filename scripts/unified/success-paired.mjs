@@ -70,7 +70,7 @@ export const series={
   U214h:['factoredlastconditions','prefixcredits',['STCK']],
   U215a:['factoredresidualtests','additionalinputs',['RSWP','DNOI','FT09']]
 };
-function pack(dir,policies,cohort){
+export function pack(dir,policies,cohort){
   const trials=[];
   for(const view of views)for(const policy of policies){
     const base=join(dir,view,policy);

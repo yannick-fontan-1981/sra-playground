@@ -166,7 +166,7 @@ export class Accord{
       this.contributors.clear();
       this.drift=new Drift();
     }
-    if(this.options.reentryTests)this.reentries=new Reentries();
+    if(this.options.uncoverTests)this.reentries=new Reentries();
     if(this.options.resumeTests)this.resumption=new Resumption();
     if(this.options.versions)this.references=new References(this.options.windows,this.options.safeViews,this.options.acquisitionTests);
     if(this.options.timed)this.clock=new Rhythm();
@@ -179,7 +179,7 @@ export class Accord{
   restore(){
     this.references?.interrupt();
     if(this.options.resumeTests)this.resumption=new Resumption();
-    if(this.options.reentryTests)this.reentries=new Reentries();
+    if(this.options.uncoverTests)this.reentries=new Reentries();
     if(this.options.timed)this.clock=new Rhythm();
     this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;this.order=this.queued=undefined;
   }
@@ -331,7 +331,7 @@ export class Accord{
         }
       }
     }
-    if(this.options.returnTests)this.references?.weigh(proposals,routePrice);
+    if(this.options.detourTests)this.references?.weigh(proposals,routePrice);
     if(this.options.scheduleTests)priceDeliveries(proposals,this.scheduleTests,left,this.options.receiverTests,this.options.reserveTests,this.options.reverseTests,this.options.continuityTests);
     // A prediction about which reference will be affected can distinguish
     // competing references. It never selects a direction on its own.

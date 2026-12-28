@@ -59,7 +59,7 @@ export class Inferences{
     this.probes=[];
     if(options.lattice)this.probes.push(new LatticeStudy({...options.latticeStudy,faceTests:options.faceTests,scaffolds:options.scaffolds}));
     if(options.crossing)this.probes.push(new ContactStudy({...options.crossingStudy,focusTests:options.focusTests,
-      residualTests:options.residualTests,stationTests:options.stationTests}));
+      residualTests:options.attritionTests,stationTests:options.stationTests}));
     if(options.registers)this.probes.push(new RegisterStudy({...options.registerStudy,registerTests:options.registerTests,
       occlusionTests:options.occlusionTests,backwardPush:options.backwardPush,
       suffixTests:options.suffixTests}));
