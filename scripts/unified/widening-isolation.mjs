@@ -15,6 +15,8 @@ const variants={
   analogy:{script:'analogies',entry:'compareAnalogy',deps:['possible-analogies'],file:'U243b-analogies'},
   composition:{script:'composition',entry:'compareComposition',
     deps:['coherence-roles','composed-questions','possible-analogies'],file:'U247a-composition'},
+  recombined:{script:'recombined',entry:'experiment',extra:['holdout'],
+    deps:['separate-roles','possible-analogies'],file:'U251a-recombined'},
   holdout:{script:'holdout',entry:'holdout',deps:['possible-analogies'],file:'U250a-holdout'},
   views:{script:'views',entry:'readings',
     deps:['contrast-laws','contrast-views','variable-arguments','possible-analogies'],file:'U248b-views'},
@@ -41,7 +43,7 @@ export function isolated(mode='base',compose=false){
     mode=compose?'composition':mode?'analogy':'base';
   }
   assert(Object.hasOwn(variants,mode));
-  const {script,entry,deps,file}=variants[mode];
+  const {script,entry,deps,file,extra=[]}=variants[mode];
   const {contracts,patterns}=prior();
   const root=resolve(mkdtempSync(join(tmpdir(),'gsa-logic-')));
   assert.equal(dirname(root),resolve(tmpdir()));
@@ -50,6 +52,7 @@ export function isolated(mode='base',compose=false){
     'relation-signatures','collections'].map(k=>'src/gsa/factors/'+k+'.mjs')];
   if(mode!=='base')files.push('scripts/unified/widening-'+script+'.mjs',
     ...deps.map(k=>'src/gsa/factors/'+k+'.mjs'));
+  for(const other of extra)files.push('scripts/unified/widening-'+other+'.mjs');
   function target(name){
     const dest=join(root,name);
     mkdirSync(dirname(dest),{recursive:true});

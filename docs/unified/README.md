@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Élargissement à l’aveugle.** [Contrat initial](#elargissement) · [Diagnostic méthodologique de M0R0](#elargissement-par-blocage) · [Invention avant toute observation](#elargissement-aveugle) · [Composition des 28 cohérences](#invention-coherences) · [Variation des paramètres](#elargissement-parametres) · [Contrôle par retrait](#reconstruction-aveugle) · [Mesure sur les 138 jeux](#verdict-elargissement).
+**Élargissement à l’aveugle.** [Contrat initial](#elargissement) · [Diagnostic méthodologique de M0R0](#elargissement-par-blocage) · [Invention avant toute observation](#elargissement-aveugle) · [Composition des 28 cohérences](#invention-coherences) · [Variation des paramètres](#elargissement-parametres) · [Recomposition des savoirs](#invention-separee) · [Contrôle sur copie](#reconstruction-aveugle) · [Mesure sur les 138 jeux](#verdict-elargissement).
 
 **Repère antérieur au lot U220.** Le [contrôle U217f](evidence/U217f-verdict.json) sur le pilote commun `56025939c` conserve 60 jeux sur 138 et 442 niveaux sur 931. Les 15 858 gestes ont été vérifiés. Aucune perte de niveau et aucune inscription supplémentaire sur cette vague. La cohorte de réussites a un [codage spécifique complet](evidence/U215c-lineage.json.gz) pour ses 10 888 décisions et une [traduction commune](evidence/U211-progress.json) pour ses 207 modèles et 207 principes admis. Les 10 journaux guidés et les 50 reconstructions symboliques restent identifiés séparément. Une traduction peut exister avant que sa réutilisation soit observée. [U215c](evidence/U215c-reuse.json.gz) mesure 377 liens sur 414 avec une fonction appelée dans plusieurs jeux, dont 245 avec citation du module des deux côtés. Les 43 inscriptions historiques ne démontrent pas un transfert indépendant. Les séries de classement U216, de disponibilité U218 et d’accès aux clics U220 restent expérimentales. Le contrôle U220d perd un niveau et ne remplace pas la référence. Les mesures U219 qualifient des opérations communes distinctes du simple décompte de citations.
 
@@ -10422,6 +10422,7 @@ Pour l’instant, les pourcentages de gain et de couverture opérationnelle de c
 | U244b, conditions de fin | 59 | 438 | 15 765 | 0 | 0 | 1 et 4 |
 | U245b, préparation différée | 60 | 442 | 15 852 | 0 | 0 | 0 et 0 |
 | U246b, condition d’une autre action | 60 | 442 | 15 834 | 0 | 0 | 0 et 0 |
+| U249b, nouveau choix anticipé | 60 | 442 | 15 852 | 0 | 0 | 0 et 0 |
 
 **U244b est écarté.** Référence maintenue à 60 jeux et 442 niveaux. Coût cumulé du pilote U244b de 2 539,979 secondes CPU, 31 annulations et 5 remises à zéro. Un arrêt plus tôt peut réduire la consommation d’entrées. Les 24 essais sélectionnés par le mécanisme comprennent 22 conditions temporelles. Dans 19 cas, les exigences ont été réalisées sans crédit, contredisant leur suffisance immédiate. Dans 4 autres, la combinaison prévue ne s’est pas vérifiée. Une transition a donné un crédit avec effet intermédiaire inconnu. Elle ne démontre aucune nécessité de l’intervention. Le gain de nouveaux jeux par effet de bord reste nul.
 
@@ -10526,7 +10527,9 @@ Le calcul d’anticipation ne crée plus d’entrée vide en lisant une proprié
 
 <a id="reconstruction-aveugle"></a>
 
-### U250a · Protocole de retrait dans le savoir acquis
+### U250a · Contrôle sur copies temporaires du savoir acquis
+
+**Les 207 couples restent dans le moteur.** Masquer une règle sur une copie permet de vérifier si un générateur pourrait l’imaginer sans en recevoir la définition. Les inventions nouvelles peuvent être utiles même si elles ne reconstituent aucune règle connue. Le score de ce contrôle ne mesure donc ni un taux de généralisation, ni un pourcentage HID.
 
 L’accessibilité presque universelle du graphe de U247a peut être obtenue avec des rôles permutés. En complément du test natif, figer avant mesure un test de **précision de reconstruction** de l’analogie U243b. L’examen porte uniquement sur le catalogue de signatures. Il ne porte sur aucune situation de jeu.
 
@@ -10557,3 +10560,21 @@ Le contrôle permuté atteint une médiane de 29 signatures aux bons types et at
 Vérification isolée avec `node scripts/unified/widening-isolation.mjs --holdout`, neuf fichiers autorisés, empreinte `86119aeb9d98a06e9a9e5cca20ad30940079cdf9322df244b60d688077f0340d`. Les contrôles des 64 mélanges maintiennent le graphe typé et la fréquence de chaque couple de fonctions. Le test interdit l’accès aux métadonnées, y compris aux noms et aux résultats. La protection vaut pour le calcul à partir des signatures. L’origine historique des connaissances reste connue.
 
 Pour les prochaines évaluations natives, l’[examinateur](../../scripts/unified/graduate-test.mjs) centralise les seuls compteurs globaux admis. Il rejette une campagne incomplète, un diagnostic textuel, un tableau transmis à la place d’un compteur ou une correspondance littérale entre une constante du code chargé et un nom du panel. Les [tests](../../tests/unified/aggregate-only.test.mjs) contrôlent aussi l’indépendance vis-à-vis de l’ordre. Cette précaution ne garantit pas l’absence de biais humain antérieur.
+
+### U249b · Prévoir une nouvelle distinction, résultat natif
+
+[Verdict agrégé](evidence/U249b-verdict.json). Gel U249a en `1a0678d35`. Résultat de 60 jeux sur 138 et 442 niveaux sur 931. Les 15 852 entrées sont vérifiées en rejeu natif, dont 32 annulations et 5 remises à zéro. Coût de 2 497,459 secondes CPU pour le pilote. Aucune correspondance littérale signalée parmi les 363 modules chargés. Aucun nouveau jeu, aucune récupération, aucune perte de jeu ni de niveau.
+
+La mesure agrégée compte une intervention. La condition intermédiaire prévue est démentie. La vérification du second geste n’est donc pas engagée. Un seul essai ne suffit pas pour conclure sur la justesse générale de l’hypothèse. La promotion n’est pas justifiée, U233f reste la référence.
+
+<a id="invention-separee"></a>
+
+### U251a · Élargir la bibliothèque en séparant les deux apports
+
+**Construction sur le savoir complet.** [Le générateur](../../src/gsa/factors/separate-roles.mjs) conserve toutes les connaissances acquises. Il cherche de nouveaux couples de rôles qui n’ont de liaison directe dans aucun sens. À formes d’entrée et de sortie compatibles, le partage d’une opération peut suggérer une autre opération. Le partage d’une méthode de raisonnement peut suggérer une autre méthode. Ces deux analogies se construisent séparément. Si elles visent les mêmes rôles et les mêmes représentations, le moteur peut imaginer une loi associant l’une à l’autre, même si elles n’étaient jamais apparues ensemble. Une seconde voie propose de rapprocher les extrémités d’une chaîne en gardant l’opération d’un côté et la méthode de l’autre. Éliminer le terme intermédiaire reste une hypothèse à justifier.
+
+On conserve les sources exactes de chaque proposition, les possibilités concurrentes et le statut d’hypothèse. Aucune proposition de pont ne remplace une définition existante. Le test vérifie notamment que le catalogue n’a subi aucune modification. L’inventaire des ajouts est calculé **avant** le contrôle, sur les 207 couples intacts.
+
+**Contrôle séparé sur copie.** Pour chaque groupe masqué temporairement, émettre la bibliothèque entière. Comparer à budget identique le transfert conjoint historique, la recomposition séparée et la recomposition avec raccourcis. Le soutien structurel retenu pour la recomposition est le plus petit nombre de justifications des deux composantes, augmenté dans la troisième variante du nombre de raccourcis. Les prémisses peuvent être corrélées. Ce décompte n’est pas une probabilité. Vérifier l’identité des propositions conjointes avec U243b sur chacune des 123 copies.
+
+Critère principal annoncé avant le calcul, la restitution exacte parmi **128 propositions au total**, tous couples de rôles confondus, en incluant les raccourcis. Comparer aussi les budgets de une et trois propositions par couple de rôles. Les ex æquo comptent au prorata du nombre de places disponibles. Le nombre de succès garantis quelle que soit la résolution des ex æquo est fourni à côté. Même contrôle avec les 64 mélanges précédents. Le masquage est limité à l’examinateur du savoir abstrait. La bibliothèque complète reste disponible pour les travaux d’élargissement. Le véritable critère d’adoption pour le pilote reste l’amélioration en partie autonome sans régression.
