@@ -138,12 +138,13 @@ export function implied(s,options={}){
   for(const z of layouts(s)){
     if(z.byPattern.size>1||z.cells.some(c=>c.pattern)||z.byHue.size<2)continue;
     const points=z.cells.map(c=>c.p),values=z.cells.map(c=>c.base);
-    const story=repairable(points,values,options);
+    const story=repairable(points,values,options.scopeRevision?{...options,restored:true}:options);
     if(!story)continue;
     const sites=z.cells.map(c=>c.t.bbox);
     const allowed=story.targets.map(k=>[k]);
-    const source=story.proof.chosen.errors?options.restored:null;
-    items.push({model:{...story.proof,points,values,source},sites,allowed});
+    const source=story.proof.chosen.errors?options.restored??null:null;
+    const tentative=story.proof.chosen.errors&&!source;
+    items.push({model:{...story.proof,points,values,source,...tentative&&{tentative:true}},sites,allowed});
   }
   return items;
 }
