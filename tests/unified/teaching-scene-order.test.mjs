@@ -42,3 +42,31 @@ test('small portable evidence does not require a full doubling of relative odds'
   assert.throws(()=>fitChoices(data,[['fit']],{unit:0}));
   assert.equal(prediction([{terms:[names.map(()=>0),names.map(()=>0)]}],[]).rank,.5);
 });
+
+import {ProgressSigns,align} from '../../src/gsa/factors/progress-signs.mjs';
+test('inherited context has no orientation until a success is recorded',()=>{
+  const h=new ProgressSigns();
+  const base=names.map(g=>g.map(()=>0)),larger=base.map(t=>t.slice());
+  larger[1][2]=4;
+  const pair=[contrast(larger,base),contrast(base,larger)],none=[names.map(()=>0),names.map(()=>0)];
+  assert.deepEqual(align(pair,h.agreement()),none);
+  h.credit(base,larger);
+  assert.deepEqual(align(pair,h.recent),pair);
+  assert.deepEqual(align(pair,h.agreement(2,true)),none);
+  h.credit(base,larger);
+  assert.deepEqual(align(pair,h.agreement(2,true)),pair);
+  h.credit(larger,base);
+  assert.deepEqual(align(pair,h.agreement(2,true)),none);
+  assert.deepEqual(align(pair,h.agreement()),pair);
+  assert.deepEqual(align(pair,h.recent),pair.toReversed());
+  h.credit(larger,base);
+  assert.deepEqual(align(pair,h.agreement()),none);
+  assert.equal(h.wins,4);
+});
+test('unavailable comparisons cannot be promoted by a majority',()=>{
+  const h=new ProgressSigns();
+  const nothing=names.map(g=>g.map(()=>null)),known=names.map(g=>g.map(()=>1));
+  h.credit(known,nothing);
+  h.credit(nothing,known);
+  assert.deepEqual(h.agreement(),[names.map(()=>0),names.map(()=>0)]);
+});

@@ -9877,3 +9877,21 @@ Les signes des écarts entre images portent sur 42 grandeurs réparties entre st
 | Juste avant le geste final | 440 | 52 | 53,55 % | −0,0277 bit |
 
 Une loi distincte par famille d'actions donne 49,57 % pour les directions, 55,99 % pour les clics. Les données ne justifient ni cette séparation ni le remplacement d'une prévision de victoire par ces scores. Prochaine comparaison avec ce qu'un agent peut apprendre de ses propres niveaux terminés. Reproduire avec `node scripts/unified/reply-contrasts.mjs <cache>` puis `node scripts/unified/teach-scene-order.mjs --check <cache>`.
+
+### U222e · Contrôle masqué des déplacements conjoints
+
+[Résultat U222d](evidence/U222e-verdict.json) de `84289b121fafbc52e52af05677d31edac4b2a330` sur les 138 jeux. **60 terminés, 442/931 niveaux**. Même empreinte des 15 858 gestes rejoués que U217f. Aucune perte ni admission. 1 948 s cumulées, 338 fichiers inspectés.
+
+### U223b · Dans quel sens les observations ont-elles évolué avant un succès ?
+
+[Comparaison rétrospective](evidence/U223b-directions.json.gz). Retirer le premier niveau de chaque univers. La mémoire n'enregistre une évolution locale qu'après la victoire. Elle compare alors l'image d'ouverture à l'image juste avant le dernier geste. L'ouverture du niveau suivant n'entre jamais dans ce calcul. Les 13 608 paires restantes de 55 univers sont identiques dans les cinq conditions.
+
+| Expérience utilisée | Rang favorable | Gain sur le hasard, en bits | Avant le geste terminal, 377 paires |
+|---|---:|---:|---:|
+| Autres univers seuls | 53,88 % | −0,0059 | 53,44 % |
+| Dernier niveau | 60,15 % | +0,0035 | 64,75 % |
+| Sens majoritaire des niveaux antérieurs | 59,80 % | +0,0108 | 67,44 % |
+| Au moins deux constats locaux sans contradiction | 59,51 % | +0,0453 | 64,02 % |
+| Interprétation des constats apprise ailleurs | 59,86 % | +0,0421 | 64,39 % |
+
+La dernière condition améliore le classement du témoin majoritaire dans 23 jeux et le réduit dans 24. L'expérience locale explique l'essentiel du gain. La combinaison améliore le score de confiance sur la majorité, mais n'atteint pas celui des constats répétés sans contradiction. Les trajectoires de niveaux antérieurs sont encore des démonstrations. Il reste à vérifier la qualité de ces indices sur les parcours autonomes. Reproduire avec `node scripts/unified/teach-progress-signs.mjs --check <cache-U223a>`.

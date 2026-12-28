@@ -12,8 +12,8 @@ const path=evidence+'U223a-replies.json.gz';
 const modes=['all','move','point','operate'];
 const unit=1/8;
 const dictionary=language(names);
-export function prediction(questions,votes){
-  const ballot=compile(votes,dictionary);
+export function prediction(questions,votes,terms=dictionary){
+  const ballot=compile(votes,terms);
   const values=questions.map(t=>{
     const n=ballot(t.terms[0])-ballot(t.terms[1]);
     const delta=n*unit;
