@@ -23,6 +23,12 @@ function footprint(s,centre,r){
   }
   return colors;
 }
+export function exposedMarker(s,field,q){
+  const marker=field.stationary.get(q);
+  if(!marker)return;
+  const v=footprint(s,field.cells.get(q).p,field.r);
+  return !!v&&marker.every((c,i)=>c===field.base||v[i]===c);
+}
 const which=(t,c)=>t.flatMap((v,k)=>v===c?[k]:[]);
 function conventional(samples,base){
   const groups=new Map();

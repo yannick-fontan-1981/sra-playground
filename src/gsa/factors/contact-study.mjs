@@ -1,6 +1,7 @@
 // A selection is an experiment. It must leave every identity in place
 // and reveal exactly the predicted addresses. After a displacement both
 // the new occupancy and the next admissible landings must be observed.
+import {AttributeStudy,surveyStation,atStation,siteMeasurement} from './site-effects.mjs';
 import {studyRelays} from './relay-claims.mjs';
 import {replacement,focusedView,checkReplacement} from './selection.mjs';
 import {RevisableStudy} from './revisable-study.mjs';
@@ -66,6 +67,14 @@ function explanation(field,obs,focus,left,study){
       }
     }
   }
+  if(study?.attribute){
+    if(study.survey)proof.station=study.survey;
+    if(move){
+      const event=atStation(field,first);
+      proof.attribute=study.attribute.propose(event);
+      return {command:{d:6,p},proof,next,terminal,field,probe:{first,event,before:obs.bodies}};
+    }
+  }
   return {command:{d:6,p},proof,next,terminal,field};
 }
 export class ContactStudy extends RevisableStudy{
@@ -77,6 +86,7 @@ export class ContactStudy extends RevisableStudy{
   }
   boundary(){
     this.previous=undefined;this.releaseFirst=false;this.distance=undefined;this.review=undefined;
+    this.attribute=undefined;this.order=0;this.survey=undefined;
     this.field=null;this.focus=undefined;this.paused=false;this.resume=undefined;
   }
   propose(s,menu,left){
@@ -88,7 +98,10 @@ export class ContactStudy extends RevisableStudy{
         if(!obs||obs.available.size||sign(obs.bodies)!==sign(m.bodies))continue;
         const resolution=this.flags.residualTests?studyRelays(m):undefined;
         this.distance=resolution?.estimate;this.review=resolution?.review;
+        this.attribute=this.flags.stationTests&&m.law.paint?new AttributeStudy():undefined;
+        this.survey=this.attribute&&surveyStation(m,resolution?.graph);
         const trial=explanation(m,obs,undefined,left,this);
+        this.survey=undefined;
         this.review=undefined;
         if(!trial)continue;
         this.field=m;
@@ -115,13 +128,18 @@ export class ContactStudy extends RevisableStudy{
     return {identities,invitations,ok:identities&&invitations};
   }
   effect(s,t){return this.measure(s,t).ok}
-  observe(s,n,cmd,credit,t){
+  observe(s,n,cmd,credit,t,film){
     if(!t){
       if(this.field)this.paused=true;
       return;
     }
     const {phase}=t.proof;
     const result=credit||t.terminal?{ok:!!credit===t.terminal}:this.measure(n,t);
+    if(t.probe){
+      const {event,before,first}=t.probe;
+      const sample=siteMeasurement(t.field,before,first,t.next.bodies,n?.raw??n,film,credit);
+      result.attribute=sample&&this.attribute.observe(event,{...sample,ref:++this.order});
+    }
     if(this.flags.focusTests){
       this.previous=selectionView(t.field,occupancy(s.raw??s,t.field));
       if(t.proof.replacement&&phase==='selection'&&!credit){
