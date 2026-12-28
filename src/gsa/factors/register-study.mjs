@@ -2,6 +2,7 @@ import {RevisableStudy} from './revisable-study.mjs';
 import {instructionFields,cards} from './actor-registers.mjs';
 import {copy,initialState,tick,agreement,success,readout,stamp} from './instructions.mjs';
 import {synthesize} from './programs.mjs';
+import {extensions,reserveTests,reserveForecast,checkVisibility} from './visible-reserves.mjs';
 import {turnVariants,programmeControls,announcedMotion,readMotion} from './register-contrasts.mjs';
 
 // Distinct controls can affect different state variables. Do not assign
@@ -132,7 +133,13 @@ export class RegisterStudy extends RevisableStudy{
         proof.controls=programmeControls(field,this.current,horizon);
       }
     }
-    return {command,proof,terminal,field,next,tests,motion,suffix:actions.length-this.index,
+    let reserves;
+    if(input.execute&&this.flags.occlusionTests){
+      reserves=reserveTests(field,this.current);
+      proof.projected=extensions(field,this.current,next,s);
+      proof.reserves=reserveForecast(reserves);
+    }
+    return {command,proof,terminal,field,next,tests,motion,reserves,suffix:actions.length-this.index,
       utility:2+Math.log2(1+this.index)+Math.log2(1+best.orders)};
   }
   effect(s,t){return agreement(t.field,t.next,s?.raw??s)}
@@ -164,6 +171,7 @@ export class RegisterStudy extends RevisableStudy{
       if(!credit)this.resume={phase:t.proof.phase};
     }
     const runs=t.motion&&readMotion(t.field,t.motion,film,credit);
-    return {ok,learned,...runs&&{runs}};
+    const visible=t.reserves&&checkVisibility(t.field,t.reserves,t.proof.projected,n?.raw??n,credit);
+    return {ok,learned,...runs&&{runs},...visible&&{visible}};
   }
 }

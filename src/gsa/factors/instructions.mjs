@@ -1,6 +1,7 @@
 import {at,key} from './scene.mjs';
 import {footprints} from './lattice-controls.mjs';
 import {cards} from './actor-registers.mjs';
+import {paintLayers} from './opaque-layers.mjs';
 // Spatial interaction of finite persistent registers. Only a prefix of
 // the original register can survive attrition. Take the copy for execution
 // at the actor's turn, after any earlier interruption, not at tick start.
@@ -28,12 +29,12 @@ export function issue(field,s,i,c){
     const destination=field.radial[p][s.p[j]];
     if(destination===-2)continue;
     if(a.role==='repel')move(field,s,j,destination);
-    if(a.role==='shorten'&&--s.h[j]<=0){s.h[j]=0;s.p[j]=-1}
+    if(a.role==='shorten'&&(field.fragile||--s.h[j]<=0)){s.h[j]=0;s.p[j]=-1}
   }
 }
 export function play(field,s,i,observe){
   if(s.p[i]<0)return;
-  const word=i===0?s.word:field.records[i],length=s.h[i];
+  const word=i===0?s.word:field.records[i],length=field.issued?.[i]??s.h[i];
   for(let j=0;j<length&&s.p[i]>=0;j++){
     const before=observe&&copy(s);
     issue(field,s,i,word[j]);
@@ -60,21 +61,21 @@ export function readout(field,s){
   }]);
   return actors.sort((a,b)=>a.site-b.site);
 }
-export function impressions(field,s){
+export function projectRegisters(field,s,within){
   const {source:{along,out},board}=field;
-  const cast=new Map();
-  const list=readout(field,s).map(t=>({...t,p:board.field[t.site].p}));
+  const list=readout(field,s).map(t=>({...t,owner:s.p.indexOf(t.site),p:board.field[t.site].p}));
   const depth=t=>t.p[0]*out[0]+t.p[1]*out[1];
-  list.sort((a,b)=>depth(a)-depth(b));
-  for(const {site,p,ink,word}of list){
-    const stack=[ink,...word];
-    for(const [n,c]of stack.entries()){
+  function* paint({site,p,ink,word,owner}){
+    for(const [n,c]of [ink,...word].entries()){
       const centre=at(p,out,-n);
-      for(const point of [centre,at(centre,along),at(centre,along,-1),at(centre,out),at(centre,out,-1)])
-        cast.set(key(point),{point,c,site});
+      const footprint=[centre,at(centre,along),at(centre,along,-1),at(centre,out),at(centre,out,-1)];
+      for(const [side,point]of footprint.entries())yield {point,c,site,owner,n,side};
     }
   }
-  return [...cast.values()];
+  return paintLayers(list,{depth,paint,within,retain:!!within});
+}
+export function impressions(field,s){
+  return [...projectRegisters(field,s).visible.values()];
 }
 export function agreement(field,state,scene){
   if(!scene||state.p[0]<0)return false;
