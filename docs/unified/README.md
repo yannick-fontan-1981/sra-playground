@@ -11091,3 +11091,14 @@ Vérification par `node scripts/unified/variation-book.mjs --check U272f`. Le ch
 ### U272g · Contrôlabilité et échelle
 
 Douze questions rédigées, 1 200 hypothèses et autant de propositions de raisonnement. Les 513 600 applications définissent 2 054 400 conditions symboliques. Un ordre d’essai peut faire avancer le temps même si le mobile reste sur place. Pour séparer ces influences, comparer l’attente, un ordre sans effet direct et l’ordre étudié sur le même créneau. Lors du passage au groupe, contrôler la compatibilité du calendrier, des services partagés et des voies de sortie. Reproduire le contrôle des applications via `node scripts/unified/variation-book.mjs --check U272g`.
+
+### U272h · Les quatorze questions et leurs essais
+
+La transposition et la récursivité complètent les quatorze questions. Chaque question propose 100 variations de modèle associées à 100 procédures. Les titres, les hypothèses, les procédures et les couples de facteurs sont textuellement distincts sur les 1 400 lignes. La réutilisation est explicite. Chaque proposition est appliquée aux conditions et aux issues de chaque situation. La pertinence pour un milieu précis est une hypothèse à éprouver.
+
+| Périmètre | Situations | Applications aux modèles | Applications aux principes | Ensemble | Conditions des essais |
+|---|---:|---:|---:|---:|---:|
+| Corpus historique | 207 | 289 800 | 289 800 | 579 600 | 2 318 400 |
+| Avec les sept ajouts | 214 | 299 600 | 299 600 | 599 200 | 2 396 800 |
+
+Les deux faces réutilisent les mêmes quatre interventions factorielles, avec une prévision sur la face modèle et une enquête sur la face principe. Il y a dix structures binaires couplées parmi les seize tables possibles. On ne peut assimiler ces propositions, ni les conditions d’essai, à autant de mécanismes indépendants ou de tests natifs. Vérifier avec `node scripts/unified/variation-book.mjs --check U272h`. La sélection orientée provisoire des quatre banques d’origine est à recalculer avec les nouveaux thèmes et les nouveaux récepteurs.
