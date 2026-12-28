@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compareSchedules,keepsOptions,relaxedOrders} from '../../src/gsa/factors/schedules.mjs';
+import {compareSchedules,keepsOptions,relaxedOrders,supportedOrder,retainOrder,lastService} from '../../src/gsa/factors/schedules.mjs';
 const graph=[
   [1,3],[4],[0],[2],[5],[6],[7],[8],[9],[3]
 ];
@@ -57,4 +57,23 @@ test('inverse distance permits detours and discards unfinished relaxations',()=>
     const q=compareSchedules(0,[1,2],[0,1],next,{...options,relaxation});
     assert.deepEqual(q.results.map(t=>t.cost),[9,4]);
   }
+});
+
+test('a remaining delivery expires on the first contradiction or unresolved effect',()=>{
+  const trial={first:1,cost:3,commands:[2,4,6],
+    forecast:[{amount:2},{amount:1,law:'set',via:'seen'},{amount:0}],
+    events:[{i:0,settled:1},{i:2,settled:2}]};
+  const q={proved:true,scope:'measured reserve',results:[trial],preferred:[1]};
+  assert(supportedOrder(q));
+  const order=retainOrder(null,q,2,t=>t.amount===2,'start');
+  assert.equal(lastService(order,1),undefined);
+  assert.deepEqual(lastService(order,2).commands,[4,6]);
+  assert.equal(retainOrder(order,null,4,t=>t.amount===2),undefined);
+  assert.equal(retainOrder(order,null,6,()=>true),undefined);
+  assert.equal(retainOrder(order,null,4,t=>t.amount===1).at,2);
+  assert(!supportedOrder({...q,scope:'actions only'}));
+  assert(!supportedOrder({...q,conflicts:1}));
+  trial.forecast[1].via='test';
+  assert(!supportedOrder(q));
+  assert.equal(retainOrder(null,q,2,()=>true),undefined);
 });

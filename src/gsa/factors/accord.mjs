@@ -5,7 +5,7 @@ import {borderDistance} from './geometry.mjs';
 import {peerWindows} from './visible-windows.mjs';
 import {Transformations,deriveNext,jointEffect,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
-import {compareSchedules,keepsOptions,relaxedOrders} from './schedules.mjs';
+import {compareSchedules,keepsOptions,relaxedOrders,supportedOrder,retainOrder,lastService} from './schedules.mjs';
 import {References,Reentries,Resumption} from './references-history.mjs';
 import {Drift} from './drift.mjs';
 import {readings,extend,difference,projectChange,replace} from './variables.mjs';
@@ -171,7 +171,7 @@ export class Accord{
     if(this.options.versions)this.references=new References(this.options.windows,this.options.safeViews,this.options.acquisitionTests);
     if(this.options.timed)this.clock=new Rhythm();
     if(!this.options.noAmount)this.quantity=new Quantity();
-    this.positions=new Map();this.scheduleTests=new Set();
+    this.positions=new Map();this.scheduleTests=new Set();this.order=undefined;
     this.rejected=new Set();this.depots=new Map();
     this.catalog=new Map();this.held=new Map();this.shapes=new Map();this.anchors=new Map();this.reached=new Map();
     this.previous=undefined;this.denied=new Set();this.offers=undefined;
@@ -181,7 +181,7 @@ export class Accord{
     if(this.options.resumeTests)this.resumption=new Resumption();
     if(this.options.reentryTests)this.reentries=new Reentries();
     if(this.options.timed)this.clock=new Rhythm();
-    this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;
+    this.quantity?.clear();this.catalog.clear();this.held.clear();this.anchors.clear();this.reached.clear();this.previous=undefined;this.offers=undefined;this.order=undefined;
   }
   prepare(raw,bodies,s=raw,atlas,live){
     if(!this.options.noAperture){
@@ -324,7 +324,7 @@ export class Accord{
       }
     }
     if(this.options.returnTests)this.references?.weigh(proposals,routePrice);
-    if(this.options.scheduleTests)priceDeliveries(proposals,this.scheduleTests,left,this.options.receiverTests,this.options.reserveTests,this.options.reverseTests);
+    if(this.options.scheduleTests)priceDeliveries(proposals,this.scheduleTests,left,this.options.receiverTests,this.options.reserveTests,this.options.reverseTests,this.options.continuityTests);
     // A prediction about which reference will be affected can distinguish
     // competing references. It never selects a direction on its own.
     for(const plan of proposals){
@@ -439,6 +439,13 @@ export class Accord{
     const resumption=this.resumption?.observe(p,event,ref,facets);
     const activation=this.reentries?.observe(p,n,event,ref);
     const forecast=p.plan.calculation;
+    if(this.options.continuityTests){
+      const position=forecast&&destination(p.plan.group,event.delta);
+      const seen=position&&figureAt(n,p.plan.slot).map(identity);
+      const amount=this.quantity?.read(n);
+      this.order=position?retainOrder(this.order,forecast.schedule,c.d,t=>
+        key(t.p)===key(position)&&seen.includes(t.property)&&amount===t.amount,ref):undefined;
+    }
     this.previous=undefined;
     if(this.options.recruit&&!this.options.noCourse&&forecast&&p.plan.route?.length>1){
       const p1=destination(p.plan.group,event.delta);
@@ -711,6 +718,23 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     const trial=reconsider(run,start,operations,goals[0],commands,{...cost,key:t=>t.d});
     check={...trial,ref:past.ref};
   }
+  // Re-evaluate every step after the other demands have disappeared.
+  // Reuse the whole order only if public motion, the setting and
+  // available supply still agree, and the local solver scores it higher.
+  let resumed;
+  const tail=options.continuityTests&&budget&&lastService(e.accord.order,address(v));
+  if(tail){
+    const page=menu.filter(move).map(d=>({command:{d},project:state=>{
+      const t=tail.forecast[state.time];
+      if(!t)return;
+      const next=advance(state,d,(marker,x)=>jointEffect(memory,marker,x,[v.target],options));
+      if(!next?.state.x||next.unseen||key(next.p)!==key(t.p)||identity(next.state.x)!==t.property||
+          next.state.amount!==t.amount)return;
+      return next;
+    }}));
+    const trial=reconsider(run,start,page,goals[0],tail.commands.map(d=>({d})),{...cost,key:t=>t.d});
+    resumed={...trial,origin:tail.origin,offset:tail.offset};
+  }
   const take=i=>run.paths.find(x=>x.goal.i===i);
   const stepwise=e.surface?.active&&!options.noPreferAction;
   const short=take(2);
@@ -728,7 +752,7 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
   if(v.alike&&act)return;
   const projection=first.state.p;
   const subject=site(s,v.display),required=site(s,v.target);
-  const calculation={id:address(v),...check&&{check},...chosen.verifiedPrefix&&{reused:true},
+  const calculation={id:address(v),...check&&{check},...resumed&&{resumed},...chosen.verifiedPrefix&&{reused:true},
     ...trace.some(t=>t.exposed)&&{exposure:trace.findIndex(t=>t.exposed)+1},
     ...run.guided&&{guided:true},ref:rule.last,display:v.display.p,target:v.target.p,
     ...changing.length&&{orbits:changing.map(x=>({law:x.item,locations:x.rhythm.locations,
@@ -828,7 +852,7 @@ export function bindTransformation(plan,graph,ask,e){
 // Only compare demands served by the same observable variable, carrier
 // and consumables. The two goal-specific predictions must agree on the
 // effect of each operation. A dissenting transition is left open.
-function priceDeliveries(proposals,checked,left,usePeers,conserve,reverse){
+function priceDeliveries(proposals,checked,left,usePeers,conserve,reverse,continuity){
   const blocks=new Map();
   for(const p of proposals){
     const d=p.scheduleModel,r=p.calculation;
@@ -902,7 +926,8 @@ function priceDeliveries(proposals,checked,left,usePeers,conserve,reverse){
       const trial=result.results.find(t=>t.first===id);
       if(!trial)continue;
       const matches=trial.commands?.[0]===plan.command.d;
-      const gain=result.proved&&matches&&feasible.length>1&&(!conserve||bound)?
+      const gain=result.proved&&matches&&feasible.length>1&&(!conserve||bound)&&
+        (!continuity||supportedOrder({...result,conflicts}))?
         routePrice*Math.log2((1+Math.max(...feasible.map(t=>t.cost)))/(1+trial.cost)):0;
       plan.calculation.schedule={...result,conflicts,shared:ids,conditional:true,first:id,matches,gain};
       plan.utility+=gain;

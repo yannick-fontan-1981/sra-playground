@@ -92,3 +92,30 @@ export function compareSchedules(start,requirements,commands,step,{
   const proved=successful.length>0&&!results.some(t=>t.status==='limit');
   return {expanded,results,proved,...proved&&{minimum,preferred:successful.filter(t=>t.cost===minimum).map(t=>t.first)}};
 }
+
+// A complete projected order is a candidate, never an instruction
+// stream. A guess about the desired result of a station does not
+// establish that station's effect, even if it makes the path shortest.
+export function supportedOrder(schedule){
+  return !!(schedule?.proved&&!schedule.conflicts&&schedule.scope==='measured reserve'&&
+    schedule.results.every(r=>!r.commands||r.forecast?.length===r.commands.length&&
+      r.forecast.every(t=>!t.law||t.via&&t.via!=='test')));
+}
+export function retainOrder(earlier,proposal,command,agrees,ref){
+  if(earlier&&earlier.trial.commands[earlier.at]===command&&
+     agrees(earlier.trial.forecast[earlier.at])){
+    if(earlier.at+1<earlier.trial.cost)return {...earlier,at:earlier.at+1};
+    return;
+  }
+  if(!supportedOrder(proposal))return;
+  const trial=proposal.results.find(t=>proposal.preferred.includes(t.first)&&
+    t.commands?.[0]===command&&agrees(t.forecast[0]));
+  if(trial&&trial.cost>1)return {ref,trial,at:1};
+}
+export function lastService(order,id){
+  if(!order)return;
+  const {trial,at}=order;
+  const pending=trial.events.filter(t=>t.i>=at);
+  if(pending.length===1&&pending[0].settled===id&&pending[0].i===trial.cost-1)
+    return {origin:order.ref,offset:at,commands:trial.commands.slice(at),forecast:trial.forecast.slice(at)};
+}

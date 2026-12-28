@@ -49,7 +49,8 @@ export const series={
   U213h:['factoredtotalcost','wholeorder',['LS19','LS20']],
   U213i:['factoredreceivers','aperturegroup',['LS19','LS20']],
   U213j:['factoredpricedorders','futurestock',['LS19','LS20']],
-  U213k:['factoredbackwardsupply','supplybounds',['LS19','LS20']]
+  U213k:['factoredbackwardsupply','supplybounds',['LS19','LS20']],
+  U213l:['factoredcontinuedsupply','repriceorder',['LS19','LS20']]
 };
 function pack(dir,policies,cohort){
   const trials=[];
