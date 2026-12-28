@@ -16,7 +16,7 @@ import {evaluate,series} from './success-paired.mjs';
 
 const question=t=>t.modeling.question;
 const comparison=q=>q.inference?.contrast??q.course?.network?.contrast??q.course?.contrast;
-function geometry(q,o){
+export function geometry(q,o){
   const {referenceFrame:frame}=q;
   const m=frame&&coordinates(frame,o.frame[0].length,o.frame.length);
   const scene=o=>scan(m?m.raster(o.frame):o.frame);
@@ -25,7 +25,8 @@ function geometry(q,o){
     const [x,y]=m?m.publicPoint(c.p):c.p;
     return {action:6,point:{x,y}};
   };
-  return {scene,act};
+  const menu=actions=>actions.map(d=>m?.toInternal[d]??d);
+  return {scene,act,menu};
 }
 function reader(q,s,menu){
   const k=q.course;

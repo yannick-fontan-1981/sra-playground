@@ -5,7 +5,7 @@ import {indicators} from './linked-indicators.mjs';
 // including ones whose outputs already agree with the current objective.
 import {firstGoal} from './search.mjs';
 import {planEvidence} from './plan-tests.mjs';
-import {informativePair} from './controlled-pairs.mjs';
+import {informativePair,compareChannels} from './controlled-pairs.mjs';
 import {allChoices} from './balance.mjs';
 import {contours} from './sampled-contours.mjs';
 
@@ -59,12 +59,12 @@ export function explain(model,state){
  }
  return hypotheses;
 }
-export function operation(model,state,op,effects){
+export function operation(model,state,op,effects,keepFixed=false){
  if(op.when!=null&&op.when!==state.selected)return;
  const selected=op.select??state.selected;
  const delta=effects.get(op)??op.delta;
  const values=delta?state.values.map((v,i)=>mod(v+delta[i],model.table[i].length)):state.values;
- if(selected===state.selected&&equal(values,state.values))return;
+ if(!keepFixed&&selected===state.selected&&equal(values,state.values))return;
  return {values,selected};
 }
 export function arrange(model,initial,goal,left,effects=new Map(),refused=new Set()){
@@ -80,8 +80,24 @@ export function arrange(model,initial,goal,left,effects=new Map(),refused=new Se
  const path=out.paths[0].path;
  return {path,expanded:out.expanded};
 }
+// Commands are observable. The phase-dependent operator that realizes
+// one of them can be different on each side of a comparison.
+export function testChannels(model,before,relation,effects,refused,remaining){
+ const applicable=(s,op)=>(op.when==null||op.when===s.selected)&&
+   !refused.has(key(s)+'/'+issue(op.command));
+ const options=s=>model.controls.filter(op=>applicable(s,op)).map(t=>t.command);
+ const step=(s,d)=>{
+   const ops=model.controls.filter(op=>applicable(s,op)&&issue(d)===issue(op.command));
+   if(ops.length!==1)return;
+   return operation(model,s,ops[0],effects,true);
+ };
+ const read=s=>readout(model.table,s.values,relation);
+ return compareChannels(before,{options,step,remaining,read,target:model.target,identify:key,
+   coordinates:s=>[...s.values,...(s.selected!=null?[s.selected]:[])],
+   terminal:s=>satisfied(model.target,read(s))});
+}
 export class Contributions{
- constructor(options={}){this.comparisons=options.comparisons;this.programTests=options.programTests;this.boundary()}
+ constructor(options={}){this.channelTests=options.channelTests;this.comparisons=options.comparisons;this.programTests=options.programTests;this.boundary()}
  boundary(){
    this.model=this.current=undefined;this.tested=false;this.effects=new Map();
    this.refused=new Set();this.goals=[];this.confirmed=0;this.errors=0;
@@ -120,6 +136,7 @@ export class Contributions{
        goals:hypothesis.result.size,inspected,expanded,remaining:path.length,
        projection:next,projected:future.values,select:future.selected,
        ...this.comparisons&&{contrast:control(op,relation)},
+       ...this.channelTests&&{channels:testChannels(g,before,relation,this.effects,this.refused,left)},
        ...this.programTests&&{assembly:planEvidence(path.map(t=>t.command),{
          initial:before,advance:(s,k)=>this.refused.has(key(s)+'/'+issue(k.command))?
            undefined:operation(g,s,k,this.effects),

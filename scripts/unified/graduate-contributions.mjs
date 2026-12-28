@@ -30,8 +30,8 @@ export function forecasts(agent,relation,menu){
  assert.equal(trials.length,new Set(trials.map(v=>digest(physical(v.command)))).size);
  return trials;
 }
-export function outcome(g,trial,a,credit){
- const actual=credit?'credit':a.state!=='NOT_FINISHED'?'loss':g.read(scan(a.frame));
+export function outcome(g,trial,a,credit,scene=t=>scan(t.frame)){
+ const actual=credit?'credit':a.state!=='NOT_FINISHED'?'loss':g.read(scene(a));
  const verdict=!actual?'unreadable':digest(trial.expected)===digest(actual)?'match':'error';
  return {...trial,actual,verdict,credit,signature:signature(a),film:digest(a.frames)};
 }

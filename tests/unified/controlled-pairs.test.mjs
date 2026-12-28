@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {configuration} from '../../src/gsa/factors/agent.mjs';
-import {controlledPair,contrastValues} from '../../src/gsa/factors/controlled-pairs.mjs';
+import {controlledPair,contrastValues,separatingWord,compareChannels} from '../../src/gsa/factors/controlled-pairs.mjs';
 import {closure,portBudget} from '../../src/gsa/factors/propagation.mjs';
 import {indices} from '../../src/gsa/factors/collections.mjs';
 import {stream} from '../../scripts/unified/transfer-networks.mjs';
@@ -52,4 +52,29 @@ test('criteria are not converses when unused loops are possible',()=>{
 });
 test('the simultaneous contrast can be withdrawn without changing prior skills',()=>{
   assert.deepEqual(configuration('factoredcomparisonswithoutpairedcauses'),configuration('factoredscope'));
+});
+
+test('shared continuation can expose a change before the display moves',()=>{
+  const options={identify:t=>t,read:n=>[Number(n>=4)],remaining:5,terminal:n=>n>=4,
+    step:(n,k)=>k==='tick'?n+1:n,coordinates:n=>[n,1,null],target:[1],
+    options:n=>['tick',n%2===0?'east':'west','tick']};
+  const q=compareChannels(0,options);
+  assert.equal(q.length,2);
+  assert.deepEqual(q[0].changed,[0]);assert.deepEqual(q[0].fixed,[1]);
+  assert.deepEqual(q[0].unknown,[2]);assert.deepEqual(q[0].gains,[0]);
+  assert.deepEqual(q[0].probe.commands,['tick','tick','tick']);
+  assert.equal(q[1].probe,undefined);
+  assert.equal(separatingWord(0,1,{...options,limit:1}).status,'limit');
+  assert.equal(separatingWord(0,1,{...options,remaining:2}).status,'no observed split within budget');
+  assert.equal(separatingWord(0,1,{...options,read:n=>n?[null]:[1]}).status,'no observed split within budget');
+  assert.equal(separatingWord(0,1,{...options,terminal:n=>n===1}).status,'no observed split within budget');
+});
+test('a common gesture may operate on different members according to the active selection',()=>{
+  const t=separatingWord([2,5,0],[2,5,1],{
+    identify:t=>t,read:([a,b])=>[a*b],
+    step:([a,b,i])=>i?[a,b+1,i]:[a+1,b,i],
+    options:()=>[{d:1}]
+  });
+  assert.deepEqual(t.commands,[{d:1}]);
+  assert.deepEqual([t.left,t.right],[[15],[12]]);
 });
