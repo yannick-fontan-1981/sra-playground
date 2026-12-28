@@ -1,0 +1,153 @@
+// These counts describe the original U209n success cohort and its frozen
+// U210c review. Never use level victories as evidence of incorporation.
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {read,save,digest,evidence,sum} from './harness.mjs';
+import {archive} from './teaching-sources.mjs';
+import {loadBook,compare} from './teaching-cycle.mjs';
+import {inspect} from './success-handovers.mjs';
+
+const rate=(a,b)=>b?Number((100*a/b).toFixed(2)):null;
+const base='docs/unified/distillation/';
+const proof=n=>read(evidence+n+'.json');
+const guidedOrCourse=(entry,record)=>{
+  const code=entry.code,g=record.session;
+  if(g){
+    assert.equal(g.decisions,record.actions);assert.equal(g.credits.length,record.levels);
+    assert.equal(g.credits.at(-1),g.decisions);
+    return {format:'guided',decisions:g.decisions,levels:g.credits.length,oracle:g.consultations,
+      distinctions:g.rules.length,proof:g.proof};
+  }
+  const path=archive+'decisions/'+code+'.json.gz';
+  if(!existsSync(path))return {decisions:0,levels:0,oracle:0,distinctions:0};
+  const {head,summary,events}=read(path),book=loadBook(code);
+  assert.equal(head.code,code);assert.equal(head.script,digest(book));
+  assert.equal(head.origin,record.path);assert.equal(book.path,record.path);
+  assert.equal(summary.decisions,record.actions);assert.equal(events.length,record.actions);
+  assert.equal(summary.levels,record.levels);
+  let prior=digest(head),index=0,count=0;
+  for(const [j,line] of book.levels.entries()){
+    const tokens=line.program.split(/\s+/);
+    for(const [k,key]of tokens.entries()){
+      const row=events[index++];
+      for(const field of ['proposal','reading','revision','acceptance','observation','assessment']){
+        const {proof,...body}=row[field];
+        assert.equal(proof,digest([prior,body]),code+' '+index+' '+field);
+        prior=proof;
+      }
+      const {proposal:p,revision:v,acceptance:a,reading:b,observation:o,assessment:r}=row;
+      // Early landing records call the physical projection "step". The
+      // signed acceptance always carries the ordinal independently.
+      assert.deepEqual([p.level,p.index],[j+1,index]);
+      if(Number.isInteger(p.step))assert.equal(p.step,k+1);
+      assert.deepEqual([a.token,a.at,a.action],[key,[j+1,k+1],p.action]);
+      assert.equal(v.rule,digest(book.rules[p.role]));assert.equal(a.delegation,'Codex');
+      const tests=v.proposals??p.proposals;
+      assert.equal(v.forecast,digest(tests));
+      const scores=compare(tests,o.returns);
+      for(const [status,id]of [['supported','retained'],['refuted','revise'],['open','pending']])
+        assert.deepEqual(scores.filter(t=>t.status===status).map(t=>t.id),r[id]);
+      assert.equal(a.scope.includes('reading'),b.available);
+      count+=Number(b.available);
+      assert.equal(o.credit,k===tokens.length-1);
+    }
+  }
+  assert.equal(events.length,index);assert.equal(events.at(-1).observation.state,'WIN');
+  assert.equal(prior,summary.proof);assert.equal(count,summary.consultations);
+  return {format:'symbolic',decisions:events.length,levels:book.levels.length,oracle:count,
+    distinctions:summary.rules,proof:prior};
+};
+
+// Each promotion below names the content that was missing, a corresponding
+// executable operation and a witness on the authorized runs. No bonus for
+// usage frequency, code coverage, tests in isolation or a new edition name.
+export function revisions(){
+  const updates=[];
+  function record(code,index,part,files,reason,observed){
+    for(const file of files)assert(existsSync('src/gsa/factors/'+file+'.mjs'));
+    const ref=code+'/'+index+'/'+part;
+    assert(!updates.some(t=>t.ref===ref));updates.push({code,index,part,ref,files,reason,observed});
+  }
+  const trials=proof('U211b-passages').rows.filter(t=>t.code==='CAVA');
+  assert.equal(trials.length,3);
+  assert(trials.every(t=>t.counts['required in model']>0&&t.counts.avoidable>0));
+  const branches=trials.flatMap(t=>t.physical);
+  assert(branches.some(t=>t.roles.includes('redirect')&&t.credit&&!t.within));
+  record('CAVA',4,'principle',['exclusions','transport','spatial'],
+    'Le plan qui exclut la transformation est calculé et distingué du plan réalisable dans le budget. La nécessité reste relative au modèle et à la borne de recherche.',
+    {source:'U211b-passages',tests:branches.length,within:branches.filter(t=>t.within).length});
+  const checks=proof('U211e-paired').results.filter(t=>t.code==='PORT');
+  assert.equal(checks.length,3);
+  assert(checks.every(t=>t.active.pairings.revised>0));
+  record('PORT',3,'model',['versions','pair-history'],
+    'Une modification conserve son prédécesseur, son contexte observable et la référence du geste. La reprise effective d’une ancienne version reste distincte.',
+    {source:'U211e-paired',changes:checks.map(t=>t.active.pairings.revised)});
+  for(const [c,index]of [['LS19',6],['LS20',8]]){
+    const path='U211c/views/U211f-'+c;
+    const {trials,decisions,row}=read(evidence+path+'.json.gz');
+    const a=decisions.flatMap(t=>t.modeling?.question?.calculation?.facets?.requirement??[])
+      .filter(t=>!t.visible);
+    assert(a.length&&a.every(t=>t.evidence?.first&&t.evidence.last&&t.evidence.value===t.value));
+    assert.equal(trials.length,a.length);
+    assert(trials.every(t=>t.prior&&t.exact&&t.seen&&t.found.includes(t.want)&&
+      t.restored===(t.i?row.steps[t.i-1].after:row.opening)));
+    record(c,index,'model',['versions','references-history','visible-windows','return-paths'],
+      'Les attentes hors champ du pilote portent la dernière observation et la provenance. Un retour exécuté vérifie position et contenu. L’usage systématique du détour dans l’arbitrage reste à éprouver.',
+      {source:path,masked:a.length,checked:trials.length});
+  }
+  const data=read(evidence+'U211i-paired.json.gz');
+  const trials2=inspect(data,read(evidence+'U211i-transfers.json.gz'));
+  assert(trials2.filter(t=>t.shortened>0).length>=2);
+  const source=trials2.find(t=>t.code==='SS07');
+  assert(source.shortened&&source.needed&&source.complete===source.tests);
+  record('SS07',1,'principle',['handovers','relational-motion','image-tests'],
+    'Le calcul teste dépôt, dégagement et position de réception. Il vérifie la postcondition avant substitution et produit des économies dans plusieurs univers. Deux variantes sont réfutées sur les autres parcours.',
+    {source:'U211i-transfers',trials:trials2});
+  return updates;
+}
+
+export function progress(){
+  const first=proof('U209n-milestones'),original=proof('U210c-coverage');
+  const adopted=read(base+'common-review.json');
+  const changes=revisions(),closed=new Set();
+  const rows=first.rows.filter(t=>t.levels===t.won).map(({code})=>{
+    const originalRow=original.rows.find(t=>t.code===code);
+    const c=originalRow.common;
+    assert.equal(c.assessment,digest(adopted[code]));
+    const record=originalRow.teacher??originalRow.graduate;
+    const history=guidedOrCourse(originalRow,record);
+    const {actions,levels}=record;
+    const items=adopted[code].links.filter(t=>t.model!=='excluded');
+    const pending=[],units=2*items.length;
+    let models=0,principles=0;
+    for(const t of items)for(const part of ['model','principle']){
+      const ref=code+'/'+t.index+'/'+part;
+      if(t[part]!=='full'){
+        if(!changes.some(r=>r.ref===ref)){pending.push(ref);continue}
+        closed.add(ref);
+      }
+      if(part==='model')models++;else principles++;
+    }
+    return {code,previousTeachers:!!originalRow.teacher,levels,actions,history,
+      specific:rate(history.decisions,actions),units,initial:c.full,models,principles,
+      common:rate(models+principles,units),pending};
+  }).sort((x,y)=>x.code.localeCompare(y.code,'en'));
+  assert.equal(closed.size,changes.length);
+  const covered=sum(rows,t=>t.history.decisions),all=sum(rows,t=>t.actions);
+  const units=sum(rows,t=>t.units),initial=sum(rows,t=>t.initial);
+  const models=sum(rows,t=>t.models),principles=sum(rows,t=>t.principles);
+  assert.equal(initial+changes.length,models+principles);
+  const summary={cohort:first.manifest.source,finished:rows.length,
+    complete:rows.filter(t=>t.history.decisions===t.actions).length,
+    levels:sum(rows,t=>t.history.levels),allLevels:sum(rows,t=>t.levels),
+    covered,all,specific:rate(covered,all),units,initial,models,principles,
+    generalized:models+principles,common:rate(models+principles,units)};
+  return {summary,changes,rows};
+}
+if(import.meta.main){
+  const mode=process.argv[2]??'--check',path=evidence+'U211-progress.json';
+  const t=progress();
+  if(mode==='--write')save(path,t);
+  else{assert.equal(mode,'--check');assert.deepEqual(read(path),t)}
+  console.log(JSON.stringify(t.summary));
+}
