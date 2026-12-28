@@ -15,9 +15,13 @@ export const projections = [
   'combined',
   'shift',
 ];
+// Extra control trials keep every pixel unchanged. Do not enlarge the
+// historical set of visual projections used in robustness comparisons.
+export const recognized = mode => projections.includes(mode) ||
+  (typeof mode === 'string' && /^keys[abcd]{4}$/.test(mode) && new Set(mode.slice(4)).size === 4);
 const mode = process.env.HID_VIEW;
 if (mode && !process.send) {
-  assert(projections.includes(mode));
+  assert(recognized(mode));
   registerHooks({
     load(url, context, next) {
       const r = next(url, context);
@@ -57,7 +61,9 @@ export function project(raw, mode) {
     anti: (x, y, n) => [n - y, n - x],
     combined: (x, y, n) => [y, n - x],
   };
-  const lookup = maps[mode];
+  const keys = /^keys[abcd]{4}$/.test(mode) && new Set(mode.slice(4)).size === 4
+    ? [0, ...Array.from(mode.slice(4), k => ' abcd'.indexOf(k))] : null;
+  const lookup = keys ? identity : Object.hasOwn(maps, mode) ? maps[mode] : null;
   if (!lookup) throw Error('Unknown view');
   let size = 64;
   const dirs = [
@@ -67,7 +73,7 @@ export function project(raw, mode) {
     [-1, 0],
     [1, 0],
   ];
-  const forward = dirs.map(([x, y]) => {
+  const forward = keys ?? dirs.map(([x, y]) => {
     const [dx, dy] = lookup(x, y, 0);
     return dirs.findIndex(([a, b]) => a === dx && b === dy);
   });

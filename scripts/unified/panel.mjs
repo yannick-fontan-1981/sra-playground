@@ -335,8 +335,8 @@ export async function worker(folder,manifest,codes,replace) {
   process.env.GSA_COMPOSE='all';
   process.env.GSA_UNIFIED=studentPolicy(manifest.policy);
   if(manifest.view!=='native')process.env.HID_VIEW=manifest.view;
-  const {projections}=await import('../hid/strategy-views.mjs');
-  assert(manifest.view==='native'||projections.includes(manifest.view));
+  const {recognized}=await import('../hid/strategy-views.mjs');
+  assert(manifest.view==='native'||recognized(manifest.view));
   const {run}=await import('../hid/transfer-run.mjs');
   for(const code of codes){
     const path=pathFor(folder,manifest.policy,manifest.view,code);
