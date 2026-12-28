@@ -48,3 +48,28 @@ export function compareReplacements(plan,observations){
   const shortest=results.filter(t=>t.status==='confirmed').sort((a,b)=>a.cost-b.cost);
   return {results,preferred:shortest[0]?.method??null};
 }
+
+export function recipients(options,actions,mode='exclusive'){
+  const selected=new Set(),readings=[];
+  for(const id of actions){
+    if(!options.has(id))return;
+    if(mode==='toggle'&&selected.has(id))selected.delete(id);
+    else{
+      if(mode==='exclusive')selected.clear();
+      selected.add(id);
+    }
+    const visible=new Map();
+    for(const owner of selected)for(const k of options.get(owner)){
+      if(!visible.has(k))visible.set(k,[]);
+      visible.get(k).push(owner);
+    }
+    readings.push({selected:[...selected],visible});
+  }
+  return readings;
+}
+export function compatibleSelections(options,actions,offers){
+  return ['exclusive','cumulative','toggle'].filter(mode=>{
+    const q=recipients(options,actions,mode);
+    return q&&offers.every((v,i)=>v==null||q[i]?.visible.size===v.size&&[...v].every(t=>q[i].visible.has(t)));
+  });
+}

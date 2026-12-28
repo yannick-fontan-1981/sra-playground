@@ -2,10 +2,10 @@
 // and reveal exactly the predicted addresses. After a displacement both
 // the new occupancy and the next admissible landings must be observed.
 import {AttributeStudy,surveyStation,atStation,siteMeasurement} from './site-effects.mjs';
-import {studyRelays} from './relay-claims.mjs';
-import {replacement,focusedView,checkReplacement} from './selection.mjs';
+import {studyRelays,reserveRelays} from './relay-claims.mjs';
+import {replacement,focusedView,checkReplacement,compatibleSelections} from './selection.mjs';
 import {RevisableStudy} from './revisable-study.mjs';
-import {captureSearch,crossings,sign} from './line-contact.mjs';
+import {captureSearch,crossings,sign,accessDiff,revisionLaws,displacementEvidence} from './line-contact.mjs';
 import {boardHypotheses,occupancy} from './phase-board.mjs';
 
 const sameSet=(a,b)=>a.size===b.size&&[...a].every(t=>b.has(t));
@@ -50,6 +50,18 @@ function explanation(field,obs,focus,left,study){
     objective:field.law.goal??null,...field.law.population&&{population:field.law.population},
     choices:result.alternatives,nodes:result.nodes,
     remaining:result.cost,path,forecast:terminal?null:describe(field,next)};
+  if(study?.tallies){
+    proof.contact={extended:!!study.wider};
+    if(move){
+      const {gains,losses}=accessDiff(field,field.law,obs.bodies,first.state.bodies);
+      proof.contact.gains=gains.length;
+      proof.contact.losses=losses.length;
+    }else if(!study.distance&&!focus&&obs.bodies.size<=12){
+      const reservations=reserveRelays(field,result.path,left,800);
+      if(reservations?.length)proof.contact.reservations=reservations;
+    }
+    if(field.law.phase)proof.contact.phase=field.law.phase;
+  }
   if(study?.distance){
     const distance=study.distance(start);
     if(Number.isFinite(distance))proof.backward=distance;
@@ -81,12 +93,14 @@ export class ContactStudy extends RevisableStudy{
   constructor(flags={}){
     super('reconsider an incorrect contact, displacement or invitation');
     this.flags=flags;
+    if(flags.contactLaws)this.tallies={selected:0,extended:0,partial:0,revised:0,offers:0,lost:0,gained:0,credit:0};
     this.confirmed={selection:0,displacement:0,release:0};
     this.boundary();
   }
   boundary(){
     this.previous=undefined;this.releaseFirst=false;this.distance=undefined;this.review=undefined;
     this.attribute=undefined;this.order=0;this.survey=undefined;
+    this.variants=undefined;this.wider=false;this.sequence=[];
     this.field=null;this.focus=undefined;this.paused=false;this.resume=undefined;
   }
   propose(s,menu,left){
@@ -100,11 +114,24 @@ export class ContactStudy extends RevisableStudy{
         this.distance=resolution?.estimate;this.review=resolution?.review;
         this.attribute=this.flags.stationTests&&m.law.paint?new AttributeStudy():undefined;
         this.survey=this.attribute&&surveyStation(m,resolution?.graph);
-        const trial=explanation(m,obs,undefined,left,this);
+        let trial=explanation(m,obs,undefined,left,this);
         this.survey=undefined;
         this.review=undefined;
-        if(!trial)continue;
-        this.field=m;
+        if(this.tallies&&obs.bodies.size<=12){
+          this.variants=revisionLaws(m);
+          if(!trial){
+            this.distance=undefined;
+            this.wider=true;
+            for(const law of this.variants.slice(1)){
+              const wider={...m,law};
+              this.tallies.offers++;
+              trial=explanation(wider,obs,undefined,left,this);
+              if(trial)break;
+            }
+          }
+        }
+        if(!trial){this.wider=false;this.variants=undefined;continue}
+        this.field=trial.field;
         return this.offer(trial);
       }
       this.paused=true;
@@ -128,6 +155,39 @@ export class ContactStudy extends RevisableStudy{
     return {identities,invitations,ok:identities&&invitations};
   }
   effect(s,t){return this.measure(s,t).ok}
+  reviewCandidates(t,s,n,cmd,result){
+    if(!this.variants?.length)return;
+    const field=t.field,prior=occupancy(s,field),after=occupancy(n,field);
+    if(!prior||!after)return;
+    const key=[...field.cells].find(([,t])=>t.p[0]===cmd.p?.[0]&&t.p[1]===cmd.p?.[1])?.[0];
+    if(!key)return;
+    let compatible;
+    if(t.proof.phase==='displacement'){
+      this.sequence=[];
+      compatible=displacementEvidence(field,{bodies:prior.bodies,focus:this.focus},key,after,this.variants);
+    }else if(t.proof.phase==='selection'&&sign(prior.bodies)===sign(after.bodies)){
+      this.sequence.push({key,available:after.available});
+      const options=new Map([...after.bodies.keys()].map(focus=>[focus,effects(field,{bodies:after.bodies,focus}).offers]));
+      result.modes=compatibleSelections(options,this.sequence.map(t=>t.key),this.sequence.map(t=>t.available));
+      compatible=this.variants.filter(law=>sameSet(after.available,
+        effects({...field,law},{bodies:after.bodies,focus:key}).offers)).map(law=>({law,end:key}));
+    }
+    if(!compatible?.length)return;
+    this.variants=compatible.map(t=>t.law);
+    result.compatible=this.variants.length;
+    if(result.ok)return;
+    if(compatible.some(q=>q.end!==compatible[0].end)){
+      this.tallies.partial++;
+      return;
+    }
+    const chosen=compatible[0];
+    result.revised=true;
+    this.tallies.revised++;
+    this.distance=undefined;
+    this.field={...field,law:chosen.law};
+    this.focus=chosen.end;
+    this.wider=true;
+  }
   observe(s,n,cmd,credit,t,film){
     if(!t){
       if(this.field)this.paused=true;
@@ -135,11 +195,21 @@ export class ContactStudy extends RevisableStudy{
     }
     const {phase}=t.proof;
     const result=credit||t.terminal?{ok:!!credit===t.terminal}:this.measure(n,t);
+    if(this.tallies){
+      const counts=this.tallies;
+      counts.selected++;
+      if(credit)counts.credit++;
+      if(t.proof.contact?.extended)counts.extended++;
+      counts.lost+=t.proof.contact?.losses??0;
+      counts.gained+=t.proof.contact?.gains??0;
+      if(!credit&&n)this.reviewCandidates(t,s.raw??s,n.raw??n,cmd,result);
+    }
     if(t.probe){
       const {event,before,first}=t.probe;
       const sample=siteMeasurement(t.field,before,first,t.next.bodies,n?.raw??n,film,credit);
       result.attribute=sample&&this.attribute.observe(event,{...sample,ref:++this.order});
     }
+    if(result.revised)return result;
     if(this.flags.focusTests){
       this.previous=selectionView(t.field,occupancy(s.raw??s,t.field));
       if(t.proof.replacement&&phase==='selection'&&!credit){

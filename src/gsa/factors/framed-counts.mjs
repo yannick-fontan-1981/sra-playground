@@ -3,6 +3,7 @@
 // The adjacent frame can require a multiset of marks or an attribute
 // shared by all survivors. Nothing here prescribes a way to reach it.
 import {inside,by} from './scene.mjs';
+import {reserveRoles} from './material-flow.mjs';
 import {applies} from './cohorts.mjs';
 
 const signature=values=>JSON.stringify([...values].sort((a,b)=>a-b));
@@ -10,9 +11,12 @@ const readMarks=items=>items.map(t=>t.color).sort((a,b)=>a-b);
 export function matchesPopulation(target,values){
   const list=[...values];
   if(!target||!list.length)return false;
-  if(target.exact)return signature(list)===signature(target.exact);
-  if(target.every==null)return false;
-  return applies('all',list.filter(v=>v===target.every).length,list.length);
+  if(target.size!=null&&!applies(typeof target.size==='number'?{allowed:[target.size]}:target.size,list.length,Math.max(list.length,target.size?.max??0)))return false;
+  if(target.allowed&&!list.every(c=>target.allowed.includes(c)))return false;
+  if(target.roles&&reserveRoles(list,target.roles,(c,r)=>Array.isArray(r)?r.includes(c):r===c).status!=='reserved')return false;
+  if(target.exact&&signature(list)!==signature(target.exact))return false;
+  if(target.every!=null&&!list.every(c=>c===target.every))return false;
+  return !!(target.exact||target.every!=null||target.size!=null||target.roles||target.allowed);
 }
 
 function rim(t){

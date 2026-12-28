@@ -1,5 +1,6 @@
 import {closingGraph,requirements} from './closing-graph.mjs';
 import {sign,applyContact,contactGoal,crossings} from './line-contact.mjs';
+import {avoidUse} from './exclusions.mjs';
 import {encoded} from './collections.mjs';
 
 const signature=({bodies,focus})=>sign(bodies)+';'+focus;
@@ -80,4 +81,32 @@ export function studyRelays(field,limit=6000){
       names:[...field.bodies.keys()],survivors:survivors(),categories:categories(),trace,tests,competitions};
   }
   return {estimate,review,graph};
+}
+
+// Remove each competing assignment independently. A truncated graph
+// must never certify that a particular assignment is indispensable.
+export function reserveRelays(field,path,left,limit=4500){
+  const problem=relayProblem(field),commands=[];
+  const groups=[];
+  let state=problem.initial;
+  for(const step of path){
+    const sequence=state.focus===step.origin?[step.click]:[step.origin,step.click];
+    for(const c of sequence){
+      const available=[...problem.successors(state)].filter(t=>t.command===c);
+      if(available.length!==1)return;
+      const [actual]=available;
+      if(actual.move){
+        const alternatives=[...state.bodies.keys()].flatMap(origin=>{
+          if(origin===state.focus)return [];
+          const contender=[...crossings(field,field.law,state.bodies,origin)].some(t=>t.victim===actual.move.victim);
+          return contender?[state.labels.get(origin)]:[];
+        });
+        if(alternatives.length)groups.push({role:{actor:actual.actor,target:actual.target,alternatives},members:actual.uses});
+      }
+      commands.push(c);
+      state=actual.state;
+    }
+  }
+  if(!groups.length||!problem.accept(state))return [];
+  return avoidUse(problem,commands,groups,{remaining:left,limit:Math.floor(limit/groups.length)});
 }
