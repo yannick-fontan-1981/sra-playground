@@ -11225,3 +11225,9 @@ Les cent expériences de Q06 portent sur la jonction de deux opérations, le par
 On distingue la décomposition des commandes, des corps, des relations, des facteurs, des trajets, des signes, des états, des groupes, des récits et des explications. Les contrôles incluent le recouvrement, la mémoire d’un intermédiaire, l’ordre des arguments et le report d’une obligation. Q07.084 exige qu’un refus élimine réellement une hypothèse. Un refus vide ne fournit aucune réfutation.
 
 [Procédures](../../src/gsa/factors/variations/decomposition.mjs) et [mesures séparées](evidence/U284a-coding.json.gz). 100 variations sur 100 exécutées, 98 en accord avec la prévision initiale sur tous les réglages et 2 avec au moins un écart. Cumul de 703 sur 1 400. Ces mesures portent sur des expériences construites.
+
+### U285a · Conditionnalité
+
+Les essais séparent le lieu, la cible, l’historique, la disponibilité de l’information, le passage dans un état, les exceptions et la durée. La décision de poursuivre est contrôlée notamment par les refus nouveaux et les hypothèses qui exigent encore des gestes différents. Q08.007 accorde un seul droit cessible, que le tiers peut capter. Avec une voie vraiment indépendante le bénéficiaire peut encore agir même après capture. Aucune de ces deux constructions ne suffit à reproduire la prévision initiale.
+
+[Procédures](../../src/gsa/factors/variations/conditionality.mjs) et [mesures séparées](evidence/U285a-coding.json.gz). 100 variations sur 100 exécutées, 99 en accord avec la prévision initiale sur tous les réglages et 1 avec au moins un écart. Cumul de 802 sur 1 400. Ces mesures portent sur des expériences construites.
