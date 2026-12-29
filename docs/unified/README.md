@@ -11839,3 +11839,19 @@ Reproduire par `node scripts/unified/return-cargo.mjs --check U328a`. Les comman
 Le lien `#panel` du rapport compare les scores et les suites de gestes aux empreintes de U313z. Il ne rapproche un compteur de son témoin que si les politiques, les manifestes des sources et les admissions antérieures correspondent. Sur U324z, la partition de 207 donne 162 familles dont les deux fonctions ont été appelées, 21 avec le seul modèle, 8 avec le seul principe et 16 sans appel détecté. Une même fonction peut remplir les deux rôles.
 
 **Reprise.** U326e isole l’utilisation des épisodes par les deux voies de raisonnement sur les occurrences et les affectations. Conserver les contrôles du même SHA, puis réévaluer le candidat complet sans supprimer une vague entière.
+
+### U330a · Un choix imposé ne suffit pas à confirmer une règle de rappel
+
+L’enquête de U317a peut compter comme soutien un choix correct dans une présentation à option unique. Après deux présentations imposées de A, le raisonnement de départ peut ainsi proposer A parmi A et B. Une seconde règle, éviter ce qui vient d’être pris quand une alternative existe, décrit le même passé et proposerait B.
+
+**[Épreuve construite](evidence/U330a-references.json)** par `node scripts/unified/occurrence-controls.mjs --check U330a`. Pour chaque collection récente, sélection, reste et cumul, on teste les deux sens de la relation d’appartenance. Un épisode ne compte comme preuve que si la règle y autorisait certaines options et en excluait d’autres. Deux règles proposant des suites incompatibles peuvent rester en concurrence. La règle à deux confirmations est examinée sur le premier ensemble puis appliquée à l’identique aux deux suivants.
+
+On énumère aussi trois autres règles, s’appuyer sur la première collection, sur le premier choix ou sur la parité du nombre de présentations. Chacune est conservée si elle reste compatible avec l’historique. Une proposition compatible rejoint au moins une proposition unique de ces trois règles. Elle est incompatible si elles font une ou plusieurs propositions uniques dont aucune ne la rejoint. Il n’y a aucun verdict de ce type quand les trois règles restent muettes. Ces règles ne désignent pas de bonne réponse intrinsèque.
+
+| Situations | Référence compatible / incompatible | Deux sens, une preuve | Deux sens, deux preuves |
+|---|---:|---:|---:|
+| 3 symboles, 3 épisodes · 6 912 | 291 / 66 | 642 / 234 | 318 / 54 |
+| 4 symboles, 3 épisodes · 360 448 | 12 928 / 3 768 | 27 320 / 13 152 | 13 376 / 4 224 |
+| 3 symboles, 4 épisodes · 82 944 | 1 461 / 576 | 8 895 / 3 198 | 4 764 / 1 092 |
+
+Dans le premier ensemble seulement, les deux confirmations augmentent les compatibilités tout en diminuant les incompatibilités en nombre absolu. Le deuxième ensemble détériore même leur proportion parmi les comparaisons possibles. On conserve donc l’expérience de double sens au laboratoire. Elle ne décide aucun geste en partie. Ce contrôle est indépendant de l’attribution de la régression U323z.

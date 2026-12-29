@@ -1,0 +1,202 @@
+{
+  "scope": "Synthetic choice histories including forced choices. Test only the compatibility of a forecast with the unique recommendations of still possible reference rules. No game data or decisions.",
+  "held": [
+    "prime",
+    "parity",
+    "oldChoice"
+  ],
+  "data": [
+    {
+      "width": 3,
+      "depth": 3,
+      "histories": 1728,
+      "scenes": 6912,
+      "known": 4764,
+      "unseen": 3828,
+      "raw": {
+        "offered": 627,
+        "agreed": 627,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 291,
+        "alternative": 66,
+        "alone": 270
+      },
+      "contrast": {
+        "offered": 312,
+        "agreed": 312,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 156,
+        "alternative": 30,
+        "alone": 126
+      },
+      "clear": {
+        "offered": 312,
+        "agreed": 312,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 156,
+        "alternative": 30,
+        "alone": 126
+      },
+      "signed": {
+        "offered": 1800,
+        "agreed": 1098,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 642,
+        "alternative": 234,
+        "alone": 924
+      },
+      "double": {
+        "offered": 762,
+        "agreed": 534,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 318,
+        "alternative": 54,
+        "alone": 390
+      },
+      "both": {
+        "offered": 102,
+        "agreed": 102,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 30,
+        "alternative": 6,
+        "alone": 66
+      },
+      "newChoices": 1698,
+      "flipped": 0
+    },
+    {
+      "width": 4,
+      "depth": 3,
+      "histories": 32768,
+      "scenes": 360448,
+      "known": 197360,
+      "unseen": 168836,
+      "raw": {
+        "offered": 30148,
+        "agreed": 30148,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 12928,
+        "alternative": 3768,
+        "alone": 13452
+      },
+      "contrast": {
+        "offered": 20340,
+        "agreed": 20340,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 8868,
+        "alternative": 2508,
+        "alone": 8964
+      },
+      "clear": {
+        "offered": 20340,
+        "agreed": 20340,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 8868,
+        "alternative": 2508,
+        "alone": 8964
+      },
+      "signed": {
+        "offered": 93368,
+        "agreed": 49844,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 27320,
+        "alternative": 13152,
+        "alone": 52896
+      },
+      "double": {
+        "offered": 40568,
+        "agreed": 23288,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 13376,
+        "alternative": 4224,
+        "alone": 22968
+      },
+      "both": {
+        "offered": 7584,
+        "agreed": 7584,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 2904,
+        "alternative": 420,
+        "alone": 4260
+      },
+      "newChoices": 85784,
+      "flipped": 0
+    },
+    {
+      "width": 3,
+      "depth": 4,
+      "histories": 20736,
+      "scenes": 82944,
+      "known": 44814,
+      "unseen": 36252,
+      "raw": {
+        "offered": 5097,
+        "agreed": 5097,
+        "opposed": 0,
+        "mixed": 18,
+        "evidence": 1461,
+        "alternative": 576,
+        "alone": 3060
+      },
+      "contrast": {
+        "offered": 2778,
+        "agreed": 2778,
+        "opposed": 0,
+        "mixed": 6,
+        "evidence": 906,
+        "alternative": 312,
+        "alone": 1560
+      },
+      "clear": {
+        "offered": 2766,
+        "agreed": 2766,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 906,
+        "alternative": 312,
+        "alone": 1548
+      },
+      "signed": {
+        "offered": 30561,
+        "agreed": 16353,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 8895,
+        "alternative": 3198,
+        "alone": 18468
+      },
+      "double": {
+        "offered": 15378,
+        "agreed": 8538,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 4764,
+        "alternative": 1092,
+        "alone": 9522
+      },
+      "both": {
+        "offered": 1206,
+        "agreed": 1206,
+        "opposed": 0,
+        "mixed": 0,
+        "evidence": 240,
+        "alternative": 90,
+        "alone": 876
+      },
+      "newChoices": 29355,
+      "flipped": 0
+    }
+  ]
+}
