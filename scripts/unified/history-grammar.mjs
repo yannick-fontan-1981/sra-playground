@@ -5,7 +5,7 @@ import {approved,stream,compare,measures} from './semantic-choice-audit.mjs';
 import {features,assess,nextContext} from '../../src/gsa/factors/response-learning.mjs';
 import {SuccessGrammar,describeEvent} from '../../src/gsa/factors/success-grammar.mjs';
 const archive=read(evidence+'U350a-learning.json.gz');
-function fixed(code){
+export function fixed(code){
   const folds=archive.folds.filter(f=>f.test.includes(code));
   assert.equal(folds.length,1);
   const f=folds[0];

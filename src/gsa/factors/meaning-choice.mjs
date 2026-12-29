@@ -2,7 +2,7 @@
 // is proposed. The prior and the local learner use the same reader.
 // Co-occurring labels do not provide independent votes for one event.
 import {resolveTie} from './role-comparison.mjs';
-import {SuccessGrammar,describeEvent,recallGain} from './success-grammar.mjs';
+import {SuccessGrammar,describeEvent,recallGain,resolveOpportunity} from './success-grammar.mjs';
 import {FunctionalOrder} from './functional-order.mjs';
 import {aftermath,hypotheses} from './functional-roles.mjs';
 import {MeaningTree,recognize,readings,measureBasis} from './meaning-branches.mjs';
@@ -96,6 +96,8 @@ export class MeaningChoice{
       const candidate=examine(q);
       if(this.grammar){
         if(!candidate.claims.length)continue;
+        if(this.options.guard&&!resolveOpportunity(current.preference?.fixed,
+          current.preference?.recall,candidate.preference?.recall))continue;
         const net=recallGain(current.preference,candidate.preference,delta,this.grammar.counts);
         if(net!=null&&net>gain){chosen=candidate;gain=net}
         continue;

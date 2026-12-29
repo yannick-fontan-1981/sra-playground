@@ -178,3 +178,10 @@ export function recallGain(current,next,cost,counts){
   const gain=sequenceSupport(next.recall)-sequenceSupport(current.recall)-cost;
   if(gain>.22){counts.proposed++;return gain}
 }
+// A tie between two expected successes carries different information
+// from a tie between two doubtful interventions. The history must
+// suggest completion to override a positive expectation of response.
+export function resolveOpportunity(fixed,before,after){
+  if(!Number.isFinite(fixed)||!before||!after)return false;
+  return fixed<=.5||after.ending>.2&&after.ending>before.ending;
+}

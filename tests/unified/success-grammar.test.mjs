@@ -80,3 +80,30 @@ test('withdrawing the grammar keeps the previous decision policy',()=>{
   assert.ok(candidate.successGrammar&&candidate.meaningBranches&&candidate.functionalRoles);
   assert.deepEqual(configuration('factoredsuccessgrammarwithoutsuccessgrammar'),control);
 });
+
+import {resolveOpportunity} from '../../src/gsa/factors/success-grammar.mjs';
+import {compareOpportunity} from '../../scripts/unified/review-opportunity.mjs';
+test('the guard distinguishes confidence ties from competing prospects of completion',()=>{
+  const a={ending:.1},b={ending:.3};
+  assert.equal(resolveOpportunity(.6,a,b),true);
+  assert.equal(resolveOpportunity(.6,b,a),false);
+  assert.equal(resolveOpportunity(.4,b,a),true);
+  assert.equal(resolveOpportunity(.6,a,a),false);
+  assert.equal(resolveOpportunity(undefined,a,b),false);
+  assert.deepEqual(configuration('factoredguardedsuccesswithoutguardedrecall'),configuration('factoredsuccessgrammar'));
+});
+test('the historical intervention does not break an experimental tie through its position',()=>{
+  const x={ending:.01,conditional:0,depthSeen:1,form:0,role:0,context:0,relation:0};
+  const y={...x,role:1,context:1,conditional:.5};
+  const measure=(candidates,labels,protect)=>{
+    const m=Object.fromEntries('comparisons positive top offeredTerminal found gains losses better worse changed terminalGained terminalLost'.split(' ').map(k=>[k,0]));
+    compareOpportunity(m,[.6,.6],candidates,labels,protect);
+    return m;
+  };
+  const direct=measure([x,y],[2,1],false);
+  const protectedResponse=measure([x,y],[2,1],true);
+  assert.equal(direct.losses,.5);
+  assert.equal(protectedResponse.losses,0);
+  assert.deepEqual(direct,measure([y,x],[1,2],false));
+  assert.deepEqual(protectedResponse,measure([y,x],[1,2],true));
+});

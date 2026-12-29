@@ -354,6 +354,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    guardedRecall:!!checkpoint.guardedRecall&&!cut.includes('guardedrecall'),
     contactIntent:!!checkpoint.contactIntent&&!cut.includes('contactintent'),
     successGrammar:!!checkpoint.successGrammar&&!cut.includes('successgrammar'),
     effectContrast:!!checkpoint.effectContrast&&!cut.includes('effectcontrast'),
@@ -534,6 +535,7 @@ export class Reasoner{
       if(options.meaningPrior&&!meaningPrior)throw Error('Missing anonymous role paths');
       this.meaningChoice=new MeaningChoice(options.meaningPrior?meaningPrior:[],
         this.stats.meaningBranches=meaningCounts(),{frozen:!!options.meaningFrozen,
+          guard:options.guardedRecall,
           grammar:options.successGrammar&&(this.stats.successGrammar=recallCounts()),
           order:options.functionalOrder&&(this.stats.functionalOrder=orderCounts()),
           roles:options.functionalRoles&&(this.stats.functionalRoles=Object.fromEntries(
