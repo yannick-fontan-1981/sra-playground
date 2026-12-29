@@ -11592,3 +11592,15 @@ L’édition `counted-factoredlatticeviews` garde les treillis séparés du lexi
 - W083. Q01.073 regroupe les états qui satisfont le même prédicat. La recherche confronte les réalisations aux autres sorties et vérifie le retour dans le délai, avec et sans obligation de maintien. Dans ce lot, seul le recalcul probabiliste de W081 intervient dans le classement. Les deux autres diagnostics sont joints à la proposition. Ils ne sont pas comptés comme des décisions changées.
 
 Reproduction ciblée par `node --test tests/unified/expansion-consumers.test.mjs tests/unified/network.test.mjs tests/unified/variation-startup.test.mjs`. Édition `counted-factoredconsumers`, retrait par `withoutconsumers`.
+
+### U312a · un pronostic classé sert-il au choix du geste ?
+
+Le coût d’un autre geste, la variété des valeurs possibles et le nombre d’observations répétées alimentaient l’arbitrage de `MaterialAnalogies.propose`. Aucun de ces termes ne dépendait de l’identité de la première prévision. Le classement peut donc influer sur la qualité du rapport et rester invisible à la décision, toutes les possibilités étant conservées.
+
+**Contrôle causal construit.** Avec les lectures 0, 1 et 2, la bibliothèque anticipe quatre résultats. On fait varier uniquement les validations passées des pronostics. Après six observations favorables à 0 ou à 3, le premier choix devient respectivement 0 ou 3. Pour un geste voisin à coût 0,03, le pilote de référence choisit la même expérience dans les deux cas. Une connexion à l’effet recherché par le plan initial permet de les départager. Le test fait également varier le coût, le temps restant, le statut de tentative antérieure et le besoin exprimé.
+
+`counted-factoredneedstudy` évalue ce lien sans donner d’ordre. `counted-factoredneedchoice` l’autorise uniquement pour les gestes exploratoires déjà en concurrence. Le modèle traduit le résultat physique en conséquence seulement si la grandeur contraint logiquement le prédicat mesuré par le prévisionniste. Zéro déplacement exclut un déplacement vers l’avant. Trois déplacements ne le prouvent pas. Une édition visuelle ne prouve pas à elle seule que l’objet visé a été touché. Les tests vérifient les implications sur les mesures publiques d’images construites indépendamment du panel.
+
+Mesurer séparément les prévisions rattachables à une attente, les conséquences correctement prédites malgré une erreur de quantité, les choix sensibles à l’inversion de la prévision et les gestes modifiés par rapport au pilote. La somme économisée par geste reste bornée par la fenêtre existante de 0,08. Les protections de trajet et les menus admissibles sont conservés. Une anticipation exacte d’un effet local n’établit pas la découverte d’un objectif de victoire.
+
+Reproduction par `node --test tests/unified/variation-needs.test.mjs tests/unified/variation-analogies.test.mjs tests/unified/variation-startup.test.mjs`. 2 665 contrôles réussis dans la suite élargie.

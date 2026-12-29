@@ -5,6 +5,7 @@ import {anticipateCurve,gradeCurve} from '../exposure-curve.mjs';
 import {library,transfer,certificate,alternativesAfterScaling,elementary,rankMeasurements} from './analogy.mjs';
 import {locus,move,unit} from '../scene.mjs';
 import {opKey} from '../effects.mjs';
+import {weighOptions,creditDecision,creditClaim,checkClaim} from '../effect-relevance.mjs';
 
 
 // Coverage is deliberately a union. Compatible projections do not
@@ -172,6 +173,7 @@ export class MaterialAnalogies{
     };
     const start=find(initial);
     let selected=start,gain=0;
+    const rivals=this.studyNeeds?[]:undefined;
     if(left>=3&&admissible(initial)&&plans?.length&&plans[0].relation===initial.relation&&
         opKey(plans[0].command)===opKey(initial.command))for(const p of plans){
       if(p.relation!==initial.relation||!admissible(p)||opKey(initial.command)===opKey(p.command)||tried(p.command))continue;
@@ -181,11 +183,20 @@ export class MaterialAnalogies{
       if(!t?.match.informative)continue;
       c.proposed++;
       const net=.08*(t.match.benefit-(start?.match.benefit??0))-cost;
+      if(rivals)rivals.push({option:t,net});
       if(net>gain){selected=t;gain=net}
+    }
+    let contribution;
+    if(rivals){
+      const result=weighOptions(start,rivals,.08,{live:this.useNeeds});
+      creditDecision(this.studyNeeds,result,this.useNeeds);
+      ({option:selected,gain}=result.selected);
+      if(selected)contribution=creditClaim(this.studyNeeds,result.selected);
     }
     if(!selected)return;
     const {match,choice,command}=selected;
     const proof={...match,initial:opKey(actual(initial.command,initial)),command:opKey(command),gain,switched:!!gain};
+    if(contribution)proof.contribution=contribution;
     if(this.frames){
       const limit=match.quantity==='distances'?max*(s.w+s.h):max;
       const expanded=expandFrames(n=>this.index(n),match.size,match.values,match.cell,limit);
@@ -262,6 +273,8 @@ export class MaterialAnalogies{
           this.lessons.set(key,{n:prior.n+1,hit:prior.hit+Number(answers[i])});
         }
         verdict={measured:true,value,answers,additiveMatched:!!baseline};
+        if(this.studyNeeds&&proof.contribution)
+          verdict.contribution=checkClaim(this.studyNeeds,proof,readings,value);
       }
     }
     if(!readings){this.interrupt();return verdict}

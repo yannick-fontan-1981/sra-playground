@@ -2,6 +2,7 @@
 // preset recognizer or fallback decision engine is loaded on this path.
 import {reference,inFrame,release} from './reference-frame.mjs';
 import {consumerCounts} from './consumer-relations.mjs';
+import {useCounts} from './effect-relevance.mjs';
 import {readings as measurableEffects} from './conditions.mjs';
 import {PossibleEnds} from './possible-ends.mjs';
 import {ContinuationTests,testCounts} from './continuation-tests.mjs';
@@ -328,6 +329,8 @@ export function configuration(policy){
     frameComparisons:!!checkpoint.frameComparisons&&!cut.includes('framecomparisons'),
     latticeViews:!!checkpoint.latticeViews&&!cut.includes('latticeviews'),
     consumerTests:!!checkpoint.consumerTests&&!cut.includes('consumers'),
+    studyNeeds:!!checkpoint.studyNeeds&&!cut.includes('needstudy'),
+    useNeeds:!!checkpoint.useNeeds&&!cut.includes('needchoice'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -495,6 +498,10 @@ export class Reasoner{
       this.stats.likeness??=comparisonCounts(),this.analogyEvidence??=new Map(),
       undefined,this.stats.projectionUsage??=materialCoverage(),
       this.options.analogyOrder?(this.stats.analogyOrder??=arbitrationCounts()):undefined);
+    if(this.world.likeness&&this.options.studyNeeds){
+      this.world.likeness.studyNeeds=this.stats.needs??=useCounts();
+      this.world.likeness.useNeeds=this.options.useNeeds;
+    }
     if(this.world.likeness&&this.options.frameComparisons)
       this.world.likeness.frames=this.stats.frameSeries??=frameCounts();
     if(this.world.likeness&&this.options.curveTest)
