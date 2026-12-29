@@ -86,15 +86,24 @@ function joinedTrials(book,ideas){
   }));
   const interventions=Object.fromEntries(ideas.map(p=>[p.id,batch.scales.map(size=>
     prepareIntervention(p.key,Number(p.id.slice(4)),{size}).readings.map(t=>[t.value,t.actual]))]));
-  const native=['U277z','U292z','U293z','U294z','U298z'].map(tag=>{
+  const native=['U277z','U292z','U293z','U294z','U298z','U299z','U300z','U301z'].map(tag=>{
     const t=evidence(tag);
     return {tag,totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
       additions:t.enrolled.length,source:t.source,...t.pulse&&{pulse:t.pulse},
       ...t.likeness&&{likeness:t.likeness,projections:t.projections},
-      ...t.analogyOrder&&{ordering:t.analogyOrder},...t.signalTests&&{signals:t.signalTests}};
+      ...t.analogyOrder&&{ordering:t.analogyOrder},...t.signalTests&&{signals:t.signalTests},...t.activity&&{activity:t.activity},...t.extrapolations&&{outcomes:t.extrapolations}};
   });
   return {links,order,interventions,scales:batch.scales,all:batch.all,primary:batch.primary,
     byQuestion:batch.byQuestion,adversarial:batch.adversarial,native};
+}
+function groundDisplay(result){
+  const {rows,results}=result;
+  return results.summary.map(({code,cells})=>({code,trials:cells.map(item=>{
+    const row=rows.find(r=>r.code===code&&r.policy===item.policy);
+    if(!row||item.count!==row.steps.length||item.won!==row.run.won)throw Error('Inconsistent control');
+    return {...item,source:row.source,
+      steps:row.steps.map(({level,action,point,after})=>({level,action,...point!=null&&{point},after})),decisions:row.decisions};
+  })}));
 }
 export function packet(){
   const book=subjects();
@@ -130,7 +139,7 @@ export function packet(){
     t.checks=points;
   }
   const signals={active:conditioned.active,frozen:conditioned.frozen};
-  const data={bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const data={grounding:groundDisplay(evidence('U303b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js','couplings.js','priorities.js','experiments.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);

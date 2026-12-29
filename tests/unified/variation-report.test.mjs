@@ -1,12 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {isDeepStrictEqual} from 'node:util';
 import {Script} from 'node:vm';
 import {packet,render} from '../../scripts/unified/variation-report.mjs';
 
 test('the offline report retains both sides, each distinct proposal and its separate controls',()=>{
   const data=packet(),html=render(data);
   const embedded=html.split('<script id="dataset" type="application/json">')[1].split('</script>')[0];
-  assert.deepEqual(JSON.parse(embedded),data);
+  // Keep an exact round-trip check without expanding a multi-megabyte
+  // object into a diff in the test worker when a single field changes.
+  const decoded=JSON.parse(embedded);
+  assert.deepEqual(Object.keys(decoded),Object.keys(data));
+  for(const k of Object.keys(data))assert(isDeepStrictEqual(decoded[k],data[k]),'Export mismatch in '+k);
+  assert.equal(data.grounding.length,2);
+  assert(data.grounding.every(t=>t.trials.length>=18));
+  assert.equal(data.joined.native.find(t=>t.tag==='U300z').activity.original,118);
+  assert.equal(data.joined.native.find(t=>t.tag==='U301z').outcomes.installed,16);
   assert.equal(data.bindings.length,214);
   assert.equal(data.joined.all.pairs,299600);
   assert.equal(data.joined.primary.pairs,289800);

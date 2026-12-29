@@ -11425,3 +11425,25 @@ L’édition `counted-factoredretainedcredits` croise deux possibilités. La pr�
 Q14.057 vérifie que les relations requises sont présentes, Q02.006 consulte les associations du prédécesseur et suspend la prévision devant des réponses contradictoires. Le souvenir n’est utilisable que dans une autre scène. Il est désactivé par un échec de sa prévision. Un compteur manquant est traité à part. Si la voie historique dispose déjà d’une transition elle reste prioritaire, sans cumul de droits. Un plan qui envisage un départ futur peut aussi être révisé bien avant qu’il soit emprunté.
 
 Comparaison factorielle sur les témoins positifs en conservant `withoutredirect` et en croisant les retraits `priorevidence` et `directionalexit`. Contrôles supplémentaires avec le pilote ordinaire et son prédécesseur. Les essais sont consignés dans `tests/unified/variation-credits.test.mjs`. Les 1 400 calculs de référence gardent les mêmes résultats. Les retraits concernent les applications testées, pas toutes les occurrences d’une opération élémentaire.
+
+### U303b · passer de l’analogie à l’usage dans un plan, puis à une contribution mesurée
+
+[Trente-six parcours et 2 863 gestes rejoués](evidence/U303b-grounded.json.gz) sur CAVA et PORT. Les mesures partent du premier écran avec les mêmes leçons de départ dans chaque groupe. Le tableau décrit le contrôle où la liaison historique est masquée, et non une nouvelle victoire indépendante. Chaque ligne de ce tableau se retrouve dans le rapport interactif, avec les prévisions avant le geste et la mesure postérieure.
+
+| Variante | CAVA | PORT |
+| --- | ---: | ---: |
+| Liaison retirée, classement des analogies conservé | 3/6 · 53 | 0/6 · 21 |
+| Entrée et arrivée reliées par les observations | 6/6 · 86 | 0/6 · 21 |
+| Avec possibilité de retour | 6/6 · 86 | 0/6 · 21 |
+| Correction locale du compteur | 6/6 · 86 | 2/6 · 69 |
+| Application anticipée à de nouveaux objets | 6/6 · 86 | 2/6 · 67 |
+| Avec mémoire de la relation entre scènes | 6/6 · 86 | 2/6 · 67 |
+| Avec directions évaluées séparément, sans mémoire | 6/6 · 86 | 3/6 · 86 |
+| Avec mémoire et directions séparées | 6/6 · 86 | 3/6 · 84 |
+| Mécanismes habituels disponibles | 6/6 · 84 | 6/6 · 117 |
+
+Au premier niveau de PORT, le cinquième geste révèle deux crédits pour une commande. Le huitième prévoit et vérifie la position d’arrivée et les deux autres bénéficiaires. Appliquer ce savoir aux nouveaux objets raccourcit ce niveau de 18 à 16 gestes. Le contrôle de direction ajoute un niveau sur le parcours, la mémoire économise deux gestes sur le troisième niveau une fois le contrôle en place. Interaction mesurée sur le nombre de niveaux pour ces deux mécanismes, zéro. Les durées des parcours arrêtés à des niveaux différents ne mesurent pas l’efficacité relative. Sur CAVA, la réciprocité est testée sans expliquer de victoire supplémentaire.
+
+[U301z, 138 jeux avec les mécanismes ordinaires](evidence/U301z-verdict.json). Les 321 occurrences de liaisons calculées par U301a incluent les recalculs d’une même possibilité. 295 dupliquent une liaison active, 10 sont en conflit. Les 16 ajouts ne sont empruntés par aucun plan retenu. 61 jeux et 447 niveaux, aucune perte, aucune nouvelle admission. Aucune généralisation indépendante établie. Les contrôles sur des réussites expliquent comment une compétence devient utile. Ils ne chiffrent pas la prévalence de ces lacunes parmi les échecs du panel.
+
+Contrôle par `node scripts/unified/variation-grounding.mjs --check U303b` et `node --test tests/unified/variation-grounding.test.mjs`. Le script conserve les suffixes de chaque retrait. Pour répéter la collecte, exécuter les bras aux trois SHA des parcours avec `panel.mjs` et `replay.mjs`, puis indiquer les trois répertoires à `--save` avec une nouvelle référence. Pour accéder aux deux sections du rapport produit par `variation-report.mjs`, utiliser les ancres `#diagnostic` et `#temoins`.

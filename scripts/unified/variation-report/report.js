@@ -290,6 +290,7 @@ function renderTotals(){
     '<p>Résultats indépendants du générateur de propositions. Les pertes sont mesurées face à la référence historique de l’examinateur.</p>'+
     table(['Vague','Jeux','Niveaux','Gestes','Pertes de niveaux','Admissions'],releases.map(t=>[qr(t.tag),t.finished,t.won,fmt(t.gestures),t.lostLevels,t.new]))+
     '<p class="hint">M0R0 a été étudié ouvertement. Ces vagues ne donnent aucune nouvelle preuve de transfert à un jeu inconnu.</p>';
+  prepareControl();
   bindMatrix();
   bindCollection();
   bindProgress();
@@ -326,6 +327,10 @@ function jump(entry){
   if(id.includes('~')){jumpPair(id);return}
   if(/^C\d{1,6}$/.test(id)&&+id.slice(1)>0&&+id.slice(1)<=selected.stats.retained){openSerial(+id.slice(1)-1);return}
   if(id==='BILAN'){go({view:'totals'});return}
+  if(id==='DIAGNOSTIC'||id==='TEMOINS'){
+    go({view:'totals'});const block=id==='DIAGNOSTIC'?'gapPanel':'roleProof';
+    requestAnimationFrame(()=>$('content').querySelector('#'+block)?.scrollIntoView({block:'start'}));return;
+  }
   const pair=id.split('-');
   if(pair.length===2&&pair.every(part=>unitIndex.has(part))){
     const [a,b]=pair.map(id=>unitIndex.get(id));go({w:a>>1,s:nodes[a].kind,z:b>>1,b:nodes[b].kind,view:'join'});return;
