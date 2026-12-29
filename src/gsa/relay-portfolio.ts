@@ -15,6 +15,9 @@ export interface RelayModel<S, A> {
   apply(s: S, action: A): S | undefined;
   // A backward publication needs an actual state, not just an estimate.
   restore(key: string): S | undefined;
+  canReach?(target: S): boolean;
+  // Diversity is only a scheduling hint. Never merge distinct states by it.
+  group?(state: S): string;
 }
 
 // Two engines alternating in doubling slices (macro permutations, or
@@ -24,7 +27,14 @@ export function* relayPortfolio<S, A>(
   model: RelayModel<S, A>,
   start: S,
   engines: readonly Trial<S, A>[],
-  options: { limit: number; bytes: number; slice?: number; relayShare?: number; maxPosts?: number },
+  options: {
+    limit: number;
+    bytes: number;
+    slice?: number;
+    relayShare?: number;
+    maxPosts?: number;
+    freshFirst?: boolean;
+  },
 ): Search<A, TrialResult<A>> {
   const { limit, bytes, slice = 1024, relayShare = 0.2, maxPosts = 32 } = options;
   if (
@@ -44,8 +54,9 @@ export function* relayPortfolio<S, A>(
     }
     return state;
   }
-  type Post = { w: Witness<A>; state: S; attempts: number; order: number };
+  type Post = { w: Witness<A>; state: S; attempts: number; order: number; group: string };
   const posts = new Map<string, Post>();
+  const tried = new Set<string>();
   let order = 0;
   function publish(w: Witness<A>) {
     if (!w.actions.length || w.key === key || w.actions.length > 512) return false;
@@ -55,12 +66,25 @@ export function* relayPortfolio<S, A>(
     const state = w.reverse ? model.restore(w.key) : replay(start, w.actions);
     if (state === undefined || model.key(state) !== w.key) return false;
     if (w.reverse) {
+      if (model.canReach && !model.canReach(state)) return false;
       const end = replay(state, w.actions);
       if (end === undefined || !model.solved(end)) return false;
     }
+    const group = Number(w.reverse) + '/' + (model.group?.(state) ?? w.key);
     posts.delete(id);
-    if (posts.size >= maxPosts) posts.delete(posts.keys().next().value!);
-    posts.set(id, { w, state, attempts: known?.attempts ?? 0, order: order++ });
+    if (posts.size >= maxPosts) {
+      const groups = new Set<string>();
+      let victim = posts.keys().next().value!;
+      for (const [key, p] of posts) {
+        if (groups.has(p.group) || p.group === group) {
+          victim = key;
+          break;
+        }
+        groups.add(p.group);
+      }
+      posts.delete(victim);
+    }
+    posts.set(id, { w, state, attempts: known?.attempts ?? 0, order: order++, group });
     return true;
   }
   const main = limit - Math.floor(limit * relayShare);
@@ -110,7 +134,15 @@ export function* relayPortfolio<S, A>(
   // Start with the newest, least-tried post and double its next allowance.
   let turn = 0;
   while (posts.size && expanded < limit && relayShare > 0) {
-    const [id, post] = [...posts].sort(([, a], [, b]) => a.attempts - b.attempts || b.order - a.order)[0]!;
+    const [id, post] = [...posts].sort(
+      ([, a], [, b]) =>
+        a.attempts - b.attempts ||
+        (options.freshFirst ? Number(a.w.reverse) - Number(b.w.reverse) : 0) ||
+        Number(tried.has(a.group)) - Number(tried.has(b.group)) ||
+        (options.freshFirst && a.w.reverse ? b.w.actions.length - a.w.actions.length : 0) ||
+        b.order - a.order,
+    )[0]!;
+    tried.add(post.group);
     const { w, state } = post;
     const cap = Math.min(limit - expanded, slice * 2 ** Math.min(post.attempts++, 16));
     const child = engines[turn++ % engines.length]!(
@@ -131,7 +163,7 @@ export function* relayPortfolio<S, A>(
       const final = replay(start, actions);
       if (final !== undefined && model.solved(final)) return { status: 'solved', actions, expanded };
     }
-    if (!result.expanded || result.status !== 'budget') posts.delete(id);
+    if (!result.expanded || result.status !== 'budget' || (options.freshFirst && w.reverse)) posts.delete(id);
   }
   // A failed trial says nothing about other routes from the original root.
   return { status: 'budget', expanded };

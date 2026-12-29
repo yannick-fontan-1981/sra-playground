@@ -8,10 +8,11 @@ import type { State } from './push-step.ts';
 import { pushFeatures } from './transport-features.ts';
 import { featureSteps } from './feature-search.ts';
 import type { Trial } from './relay-portfolio.ts';
+import { planStream } from './plan-stream.ts';
 
 // Pull a solved configuration apart. A sink consumes an origin once.
 // The resulting order is advice: deletion is never a playable action.
-export function evacuationPlan(
+function* evacuationSteps(
   b: PushSpace,
   start: State,
   limit: number,
@@ -153,6 +154,7 @@ export function evacuationPlan(
     add({ state, labels: goals, bases: start.boxes, removed: [], depth: 0, weight: 0 });
   }
   while (expanded < limit) {
+    if (expanded && expanded % 64 === 0) yield expanded;
     const node = options.weighted ? cells.pop() : queue.pop();
     if (!node) break;
     expanded++;
@@ -241,6 +243,52 @@ export function evacuationPlan(
   };
 }
 
+export function evacuationPlan(...args: Parameters<typeof evacuationSteps>) {
+  const it = evacuationSteps(...args);
+  let step = it.next();
+  while (!step.done) step = it.next();
+  return step.value;
+}
+
+export function packingStream(b: PushSpace): Trial<State, Push> {
+  const variants = [
+    {
+      macro: true,
+      roomSeparation: true,
+      keepParks: 1,
+      weighted: true,
+      connectivity: true,
+      explorer: true,
+      pullFreeze: true,
+    },
+    { macro: true, separation: 3, weighted: true, keepParks: 0 },
+    { macro: false, separation: 1, beam: 8 },
+  ];
+  return planStream<State, Push, number[]>(
+    variants.map(
+      (options) =>
+        function* (start, target, cap, bytes) {
+          const space = target ? { ...b, goals: target.boxes } : b;
+          const result = yield* evacuationSteps(
+            space,
+            start,
+            Math.min(Math.floor(cap / 5), Math.floor(bytes / 32768), 4096),
+            options,
+          );
+          return { plan: result.complete ? result.order : undefined, expanded: result.expanded };
+        },
+    ),
+    {
+      signature: (p) => p.join(','),
+      trial: (p) => packingTrial(b, p),
+      credit: (w, target) => {
+        const cells = w.key.split('/')[0]!.split(',').map(Number);
+        return (target?.boxes ?? b.goals).filter((q) => cells.includes(q)).length;
+      },
+    },
+  );
+}
+
 // Removing all other loads relaxes walking and pushing, but the operator
 // cannot freely change sides of the retained pair. Scope conclusions to
 // this floor, target set and orientation.
@@ -278,7 +326,7 @@ export function pairSideProof(b: PushSpace, capacity = 4096) {
 
 // Compile the packing order into a forward scoring axis. Greedy placements
 // do not authorize a move: all transitions come from the concrete graph.
-export function packingTrial(b: PushSpace): Trial<State, Push> {
+export function packingTrial(b: PushSpace, order?: number[]): Trial<State, Push> {
   return function* (start, target, limit, lease) {
     const { floor, directions } = b;
     const { reach, edges } = transportGraph(b);
@@ -288,15 +336,17 @@ export function packingTrial(b: PushSpace): Trial<State, Push> {
       : b.solved;
     const space = { ...b, goals, solved };
     const planning = Math.min(Math.floor(limit / 5), Math.floor(lease.bytes / 32768), 4096);
-    const plan = evacuationPlan(space, start, planning, {
-      roomSeparation: true,
-      keepParks: 1,
-      macro: true,
-      weighted: true,
-      connectivity: true,
-      explorer: true,
-      pullFreeze: true,
-    });
+    const plan = order
+      ? { order, expanded: 0 }
+      : evacuationPlan(space, start, planning, {
+          roomSeparation: true,
+          keepParks: 1,
+          macro: true,
+          weighted: true,
+          connectivity: true,
+          explorer: true,
+          pullFreeze: true,
+        });
     function distances(xs: number[], forward: boolean) {
       return xs.map((p) => {
         const map = new Map([[p, 0]]);

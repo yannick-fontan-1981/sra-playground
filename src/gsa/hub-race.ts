@@ -49,6 +49,7 @@ export function* hubRace<S, A>(
     if (!w.reverse || !w.actions.length || w.actions.length > 512) return;
     const target = model.restore(w.key);
     if (target === undefined || model.key(target) !== w.key) return;
+    if (model.canReach && !model.canReach(target)) return;
     const end = replay(w.actions, target);
     if (end === undefined || !model.solved(end)) return;
     const signature = model.stratum(target, w.actions);

@@ -6,8 +6,91 @@ import { relayPortfolio } from '../src/gsa/relay-portfolio.ts';
 import { relayTransport, circularTransport } from '../src/sic/relay-transport.ts';
 import { closedBranches } from '../src/gsa/closed-branches.ts';
 import { board } from '../src/games/pico/board.ts';
-import { evacuationPlan, packingTrial, pairSideProof } from '../src/gsa/packing-trial.ts';
+import { evacuationPlan, packingTrial, packingStream, pairSideProof } from '../src/gsa/packing-trial.ts';
+import { planStream } from '../src/gsa/plan-stream.ts';
 import { transportGraph } from '../src/gsa/push-portfolio.ts';
+
+test('Different irreversible commitments get a first try, unreachable suffixes never run', () => {
+  const calls = [];
+  const model = {
+    key: String,
+    restore: Number,
+    solved: (n) => n === 20,
+    apply: (n, a) => n + a,
+    canReach: (n) => n !== 15,
+    group: (n) => (n < 3 ? 'low' : 'high'),
+  };
+  function* run(from, to) {
+    calls.push([from, to]);
+    if (calls.length === 1)
+      yield {
+        stored: 1,
+        request: 1,
+        expanded: 1,
+        witnesses: [
+          ...[3, 1, 2].map((n) => ({ key: String(n), actions: [n], reverse: false })),
+          ...[12, 15].map((n) => ({ key: String(n), actions: [20 - n], reverse: true })),
+        ],
+      };
+    return { status: 'budget', expanded: 1 };
+  }
+  const r = finish(relayPortfolio(model, 0, [run], { limit: 7, bytes: 100, slice: 1, freshFirst: true }));
+  assert.equal(r.status, 'budget');
+  assert.deepEqual(calls.slice(1, 5), [
+    [2, undefined],
+    [3, undefined],
+    [1, undefined],
+    [0, 12],
+  ]);
+  assert.equal(calls.filter(([_, to]) => to !== undefined).length, 1);
+});
+
+test('A stream builds sources in slices, deduplicates plans and prefers new credit', () => {
+  const sequence = [];
+  const run = planStream(
+    ['a', 'b', 'b'].map(
+      (plan) =>
+        function* () {
+          yield 1;
+          return { plan, expanded: 1 };
+        },
+    ),
+    {
+      signature: String,
+      slice: 1,
+      credit: (w) => Number(w.key === 'b'),
+      trial: (p) =>
+        function* (from, target, cap, memory) {
+          assert.equal(cap, 9);
+          assert.equal(memory.bytes, 100);
+          sequence.push(p);
+          yield {
+            stored: 10,
+            request: 12,
+            expanded: 2,
+            witnesses: [{ key: p, actions: [1], reverse: false }],
+          };
+          sequence.push(p);
+          return { status: 'budget', expanded: 3 };
+        },
+    },
+  );
+  const result = finish(run(0, undefined, 30, { bytes: 300, mail: [] }));
+  assert.deepEqual(sequence, ['a', 'b', 'b', 'a']);
+  assert.deepEqual(result, { status: 'budget', expanded: 9 });
+});
+
+test('Streamed orders solve a transport problem through concrete pushes', () => {
+  const b = board('############\n#@ $     . #\n# ##########\n#  $     . #\n############');
+  const result = finish(packingStream(b)(b.start, undefined, 6000, { bytes: 24 * 1024 * 1024, mail: [] }));
+  assert.equal(result.status, 'solved');
+  assert.ok(result.expanded <= 6000);
+  const graph = transportGraph(b);
+  let state = b.start;
+  for (const step of result.actions)
+    state = [...graph.edges(state, false)].find(([a]) => a.from === step.from && a.delta === step.delta)[1];
+  assert.ok(b.solved(state));
+});
 
 test('Global and weighted local queues share tickets across cells', () => {
   const cells = featureCells();
