@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { diagonalChain } from '../src/gsa/diagonal-chain.ts';
 import assert from 'node:assert/strict';
 import { board } from '../src/games/pico/board.ts';
 import { distinctSlots, probeProjection } from '../src/gsa/projection.ts';
@@ -159,6 +160,7 @@ test('Projected forward and inverse searches agree with exhaustive play', (t) =>
       }
     }
     const expected = possible(b);
+    if (expected) assert.equal(diagonalChain(b)(b.start), false, text);
     if (expected) satisfiable++;
     const corral = ['frontier', 'grow', 'maximal'][Math.floor(i / 3) % 3];
     if (expected && focus(b, corral)) selected++;
@@ -198,4 +200,17 @@ test('Projected forward and inverse searches agree with exhaustive play', (t) =>
   }
   t.diagnostic(JSON.stringify({ satisfiable, selected }));
   assert.ok(satisfiable >= 200 && selected > 0);
+});
+
+test('Capped diagonal chains allow a legal inward goal and both mirror orientations', () => {
+  for (const flip of [false, true]) {
+    for (const row of ['#@ $ #', '#@ $.#']) {
+      const text = ['######', '######', row, '######', '######']
+        .map((line) => (flip ? [...line].reverse().join('') : line))
+        .join('\n');
+      const b = board(row.includes('.') ? text : text.replace('@', '+'));
+      assert.equal(diagonalChain(b)(b.start), !possible(b));
+      assert.equal(possible(b), row.includes('.'));
+    }
+  }
 });

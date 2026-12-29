@@ -1,12 +1,34 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { finish } from '../src/gsa/search-coordinator.ts';
+import { featureCells } from '../src/gsa/feature-cells.ts';
 import { relayPortfolio } from '../src/gsa/relay-portfolio.ts';
 import { relayTransport, circularTransport } from '../src/sic/relay-transport.ts';
 import { closedBranches } from '../src/gsa/closed-branches.ts';
 import { board } from '../src/games/pico/board.ts';
 import { evacuationPlan, packingTrial, pairSideProof } from '../src/gsa/packing-trial.ts';
 import { transportGraph } from '../src/gsa/push-portfolio.ts';
+
+test('Global and weighted local queues share tickets across cells', () => {
+  const cells = featureCells();
+  cells.push('delayed', 3, 'a', 1);
+  cells.push('advisor', 4, 'a', 0);
+  cells.push('leader', 1, 'b', 1);
+  cells.push('alternate', 6, 'b', 2);
+  assert.deepEqual(
+    Array.from({ length: 5 }, () => cells.pop()),
+    ['leader', 'advisor', 'delayed', 'alternate', undefined],
+  );
+});
+
+test('Macro pulls can reach a separated base before the single-step budget', () => {
+  const b = board('############\n#@ $     . #\n# ##########\n#  $     . #\n############');
+  const options = { weighted: true, connectivity: true, explorer: true, pullFreeze: true };
+  const plan = evacuationPlan(b, b.start, 8, options);
+  assert.ok(plan.complete);
+  assert.deepEqual([...plan.order].sort(), [...b.goals].sort());
+  assert.equal(evacuationPlan(b, b.start, 8, { ...options, macro: false }).complete, false);
+});
 
 test('Closed cycles propagate to multiple parents but partial cycles retain exits', () => {
   const graph = { root: ['a', 'b', 'goal'], a: ['c'], b: ['c'], c: ['a'], goal: [] };
