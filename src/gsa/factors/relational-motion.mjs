@@ -14,6 +14,7 @@ import {separation} from './opportunity.mjs';
 import {unit,move} from './scene.mjs';
 import {scopeTest,discriminate} from './scope.mjs';
 import {Connections} from './cohorts.mjs';
+import {RelationStudy,differentConditions} from './relation-study.mjs';
 import {siteCounts} from './vacant-sites.mjs';
 import {survey,skeleton} from './grounds.mjs';
 import {terrain} from './terrain.mjs';
@@ -147,13 +148,16 @@ export class Relative{
     this.contacts=mechanisms(content?.contacts??[]);
     this.foreign=this.contacts.filter(t=>t.axial);
     this.roles=content?.roles;
-    this.connections=new Connections(memory);
+    this.connections=new Connections(options.maskActivation?[]:memory);
+    if(options.fixedActivation)this.fixedRelation=this.connections.relation();
+    if(options.reviseActivation)this.activation=new RelationStudy();
     this.confirmed=new Map();this.laws=new Comparisons();
     this.fragmentEvidence={support:0,contradictions:0};
     this.single=new Set();this.areas=new Map();this.outlines=new Map();
     this.boundary();
   }
   boundary(){
+    this.activation?.boundary();
     this.marks=[];this.planTrace=undefined;
     this.combined=new Set();this.routeFrame=this.via=this.contactsAt=this.landing=this.contest=undefined;
     this.recent=false;this.resume=this.relay=undefined;
@@ -167,7 +171,7 @@ export class Relative{
     if(!unit.slice(1).every((u,i)=>menu.includes(i+1)))return;
     const g=interpret(s,menu,this.roles,this.memory,this.options);
     if(!g)return;
-    configure(g,g.base,this.connections.relation());
+    configure(g,g.base,this.fixedRelation??this.connections.relation());
     if(this.vacancyCounts&&g.frame.dock.origin==='vacancy'&&this.memory)this.vacancyCounts.reused++;
     this.menu=menu;
     this.marks=this.options.noFragments?[]:fragments(g);
@@ -381,6 +385,7 @@ export class Relative{
       if(credit)this.returnCounts.credit++;
     }
     if(credit){
+      this.activation?.credit();
       this.memory=remember(g);
       return {ok:!!test?.terminal,credit};
     }
@@ -397,7 +402,8 @@ export class Relative{
           const v=readOccupants(h,n);
           if(v){
             this.scene=g=h;g.areas=this.areas;g.outlines=this.outlines;old=h.base;r=v;
-            configure(g,old,this.connections.relation());
+            this.activation?.boundary();
+            configure(g,old,this.fixedRelation??this.connections.relation());
             this.path=undefined;
           }
         }
@@ -497,12 +503,14 @@ export class Relative{
         repair=this.laws.best(active)[0];
       }
     }
+    this.activation?.learn(g,old,r);
     compare(g,old,r,this.connections);
     const added=uncover(g,r,this.options.noVacated?undefined:old);
     const hypothesis=forecasts?{area:ring.radius}:this.confirmed.get(g.tones[old.turn]);
     const reconstruction=retrospective(g,old,c.d,hypothesis,next,added);
-    const relation=this.connections.relation();
-    const changed=relation.op!==g.relation.op;
+    const shared=this.fixedRelation??this.connections.relation();
+    const relation=this.activation?this.activation.apply(g,shared):shared;
+    const changed=this.activation?differentConditions(relation,g.relation):relation.op!==g.relation.op;
     configure(g,next,relation);
     const findings=evaluateFragments(this.fragmentEvidence,this.marks,g,added);
     this.revised+=added.length;

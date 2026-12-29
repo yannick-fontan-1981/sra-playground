@@ -50,7 +50,9 @@ export function followCondition(g,c,before,reading,record){
   return {record,row,fresh,clash:observed.size>1};
 }
 export function inferCondition(record,op='constant',settings={}){
-  const options={op,subjects:Object.keys(record.who),...settings};
+  // JSON drops undefined values. The unrestricted subject exists even
+  // after serialising an anonymised transcript for independent replay.
+  const options={op,subjects:Object.keys({any:undefined,...record.who}),...settings};
   const scope=conditionFamily(record.k,options);
   const review=assess(scope,record.rows);
   const binding=stationaryAgreement(scope,review);

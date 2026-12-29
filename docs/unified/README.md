@@ -12826,3 +12826,19 @@ Le [générateur de relations](../../src/gsa/factors/condition-branches.mjs) fai
 La plupart des retours sont stables. Élargir puis exiger l’unanimité fait perdre 37 prévisions justes de changement. Le choix d’expérience doit donc viser une différence qui engage le plan, et mesurer les prédictions de **changement** indépendamment des silences. Aucune constatation d’amélioration en partie avec ce calcul seul.
 
 [U384n](evidence/U384n-open.json) termine les 60 jeux de développement, 400 niveaux et 10 593 gestes exécutés en rejeu. La protection de U383c rejoint les 60 empreintes de parcours du témoin U380p, là où la combinaison non protégée en partageait 59. Les sources diffèrent entre U380p et U383c. Il reste à vérifier les commandes permutées et le panel masqué.
+
+### U387c · Hériter une explication, puis ne corriger que la dépendance contredite
+
+[Épreuve prospective locale](evidence/U387c-preference.json) sur les mêmes 793 premiers contextes de U387b, 160 changements et 633 stabilités. Chaque série repart à zéro. La priorité au parent « tous » reprend l’observation de U387a sur les parties de développement. Le choix des essais et des hypothèses est donc informé par ce groupe. Cette mesure ne porte pas sur des univers inconnus.
+
+| Prévision | Changements prévus correctement | Changements manqués | Fausses alertes | Abstentions |
+| --- | --- | --- | --- | --- |
+| Sans transmission ni révision | 0 | 160 | 0 | 0 |
+| Transmission seule | 158 | 2 | 3 | 0 |
+| Révision locale seule | 56 | 104 | 0 | 0 |
+| Transmission et révision | 158 | 2 | 1 | 0 |
+| Unanimité de toutes les branches | 16 | 0 | 0 | 462 dont 144 changements |
+
+L’[ordre de préférence](../../src/gsa/factors/condition-preference.mjs) conserve les autres explications et donne provisoirement la priorité à celle qui demande le moins de corrections après contradiction. Les deux corrections utiles concernent des silences. Sur le nombre de bonnes prévisions, l’interaction vaut 790 − 788 − 689 + 633 = −54. Il y a un fort recouvrement du savoir transmis avec ce que l’observation réapprend.
+
+Dans le pilote, [la révision](../../src/gsa/factors/relation-study.mjs) se limite à la dépendance concernée. Elle peut être annulée sans effacer les autres. Une loi temporelle reconnue ne doit pas devenir silencieusement une loi immédiate dans le simulateur. Les bras `silentactivation`, `fixedactivation`, `inducedactivation`, `adaptactivation` contrôlent le poids appris et la révision locale du mouvement relatif. `relativeactivation` conserve aussi le mécanisme historique d’apprentissage global. Les 133 tests passent. La restitution du sujet universel après sérialisation est contrôlée. Les 14 univers d’essai sont ceux où U387a relève cette compétence en action. Les effets réels en partie restent à mesurer.

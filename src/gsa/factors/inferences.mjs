@@ -121,6 +121,7 @@ export class Inferences{
       const relative=new Relative(this.lessons,options);
       if(relative.returnCounts)this.returnCounts=relative.returnCounts;
       if(relative.vacancyCounts)this.vacancyCounts=relative.vacancyCounts;
+      if(relative.activation)this.activationCounts=relative.activation.counts;
       this.probes.push(relative,new KeyedMotion(this.lessons,options),
         new Formation(this.lessons,this.distribution,options.preserveConfirmation,this.confirmations),new Reader({...options.glyphStudy,timeTests:options.timeTests,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
     }
