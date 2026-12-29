@@ -2,6 +2,7 @@
 // preset recognizer or fallback decision engine is loaded on this path.
 import {reference,inFrame,release} from './reference-frame.mjs';
 import {consumerCounts} from './consumer-relations.mjs';
+import {RelativeEdits} from './relative-edits.mjs';
 import {RecurringPaths} from './recurring-paths.mjs';
 import {useCounts} from './effect-relevance.mjs';
 import {profileCounts} from './visible-profiles.mjs';
@@ -355,6 +356,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    relativeEdits:!!checkpoint.relativeEdits&&!cut.includes('relativeedits'),
     sweepEscape:!!checkpoint.sweepEscape&&!cut.includes('sweepescape'),
     routineEscape:!!checkpoint.routineEscape&&!cut.includes('routineescape'),
     learnRoute:!!checkpoint.learnRoute&&!cut.includes('learnroute'),
@@ -538,6 +540,9 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.relativeEdits){
+      this.edits=new RelativeEdits();this.stats.localized=this.edits.counts;
+    }
     if(options.routineEscape){
       this.circuits=new RecurringPaths({flow:options.sweepEscape});
       this.stats.circuits=this.circuits.counts;
@@ -557,6 +562,7 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.circuits?.boundary();
+    this.edits?.boundary();
     this.world=episode();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
@@ -1013,8 +1019,12 @@ export class Reasoner{
       h.appraisal=evaluation.proof;
       return evaluation;
     });
+    const effectInput=this.edits&&actualInput(c,plan);
+    const localEffect=this.edits?.predict(s.raw??s,effectInput);
+    if(localEffect)question.localEffect={path:localEffect.path,writes:localEffect.changes.length,
+      rebound:localEffect.rename,turned:localEffect.turn,relocated:localEffect.shift};
     const concurrent=this.inferences?.readings&&this.inferences.concurrent(s,plan,actualInput);
-    this.pending={ref,c,s,concurrent,signalTrial:signalTrial?.proof,likeness:likeness?.proof,pulse:pulse?.proof,peerForecast,classForecast,anticipatedChange,test,witnesses,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
+    this.pending={ref,c,s,concurrent,effectInput,localEffect,signalTrial:signalTrial?.proof,likeness:likeness?.proof,pulse:pulse?.proof,peerForecast,classForecast,anticipatedChange,test,witnesses,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
       snapshot:{competition:plan.receipt?.competition,hash:o.frame_hash,status:o.state,menu:o.available_action_refs.join(','),tracks:new Map(e.tracks),ref}};
     this.stats.made++;
@@ -1046,6 +1056,7 @@ export class Reasoner{
       this.inferences?.restore(restored,p.host);
       this.world.continuations?.interrupt();
       this.circuits?.boundary();
+      this.edits?.boundary();
       this.world.accessChanges?.interrupt();
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
@@ -1105,6 +1116,8 @@ export class Reasoner{
     if(e.precursors&&p.plan.movement?.depth&&credit)e.precursors.credit++;
     const event=transition(p.s,p.c,n,p.ref);
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
+    this.edits?.update(p.s.raw??p.s,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,observedInput,credit,
+      p.localEffect&&opKey(p.effectInput)===opKey(observedInput)?p.localEffect:undefined);
     this.circuits?.observe(observedInput,next.rows,o.available_action_refs.map(x=>Number(x.slice(6))),credit,o.state==='GAME_OVER');
     const measured=o.state==='NOT_FINISHED'?event:undefined;
     const pulse=e.pulse?.observe(measured,opKey(observedInput),p.pulse,credit);

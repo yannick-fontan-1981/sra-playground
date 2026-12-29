@@ -12407,3 +12407,23 @@ Sur les cinq plus courtes trajectoires de développement à plus de dix mouvemen
 [Le test de récurrence](../../src/gsa/factors/recurring-paths.mjs) laisse donc les retours isolés intacts. `routineescape` propose une autre commande physique si le geste courant recommence deux tours identiques. `sweepescape` admet aussi l’hypothèse d’une bande qui progresse indépendamment. Il demande alors deux commandes distinctes, un déplacement de frontière régulier sans réoccupation et une modification séparée. La priorité va à la proposition la mieux classée qui n’a pas été essayée sur cette vue. Un essai contrôlé ou une reprise en cours reste prioritaire. Le résultat distingue état distinct, contradiction de l’arrivée attendue et crédit réel.
 
 La [paire de contrôle](../../tests/unified/recurring-paths.test.mjs) présente deux suites indiscernables jusqu’à la troisième action. Le détour en gagne une et fait perdre l’autre qui demande trois répétitions. Un état caché interdit de garantir universellement que ce détour soit utile. Les 120 tests de la suite puis les cinq tests du module, dont le nouveau contrôle sur les états invisibles, passent. Les cinq témoins mobiles conservent leurs 33 niveaux en 512 gestes, sans demander d’intervention. La qualification sur le panel reste à établir.
+
+### U366a–b · Prédire un effet avant de lui attribuer une finalité
+
+**Où se ferme la reconnaissance ?** Sur les 60 réussites admises, [l’audit de U358](evidence/U366a-grid-recall.json) peut comparer 10 469 couples d’images de dimensions identiques. La perception initiale détecte un repère sur 3 710 couples, construit des grilles sur 3 098, voit des changements de valeur dans un alphabet stable sur 430 et une redistribution à stock constant sur 26. Aucune de ces 26 ne fournit aussi la cible exigée. Ces observations concernent le développement, sans analyse d’échecs du panel. La correspondance des nombres n’établit pas la même cause dans des jeux non examinés.
+
+**Nouvelle construction.** [Le lecteur d’effets locaux](../../src/gsa/factors/relative-edits.mjs) sépare la découverte d’un geste, de sa portée et de ses effets de l’interprétation de son but. Un objet adressé, un point de contact ou un mobile peuvent servir d’origine à une règle. Les positions relatives peuvent changer de sens avec la commande. Les valeurs de la partie lue peuvent être renommées par une correspondance injective. Une matière qui n’apparaît qu’en sortie ne peut recevoir arbitrairement une nouvelle couleur. Les mots de l’arbre décrivent contrôle, outil et réaction. Les faits précis ne traversent pas les frontières d’épisode. Le pilote garde jusqu’à 24 règles. Une prévision locale juste demande tous les changements annoncés. Une prévision intégrale exige aussi qu’aucun autre changement ne se produise.
+
+[Exercice chronologique](evidence/U366b-supports.json) en cinq conditions. Les 10 869 gestes comprennent 400 crédits et une fin sans image comparable. Chaque hypothèse est formée avant de décoder la conséquence.
+
+| Autorisations de réutilisation | Prévisions vérifiables | Portée annoncée exacte | Image intégrale exacte |
+|---|---:|---:|---:|
+| Même place et même lecture | 325 | 262 | 32 |
+| Déplacement | 3 548 | 2 798 | 1 211 |
+| Déplacement et réorientation | 4 643 | 3 644 | 1 819 |
+| Déplacement et réassociation des valeurs | 3 844 | 2 907 | 1 291 |
+| Les trois | 5 000 | 3 756 | 1 889 |
+
+Les deux extensions du déplacement ont une interaction agrégée de +3 prévisions locales justes. La version complète ajoute 3 516 prévisions justes et en perd 22 face à la lecture fixe. Sur 4 744 annonces transformées vérifiables, 3 559 sont justes. La couverture s’élargit, la précision conditionnelle baisse de 80,6 % à 75,1 %. Le coût passe de 3 616 à 503 036 appariements essayés, toutes répétitions comprises. Cette quantité ne mesure pas le nombre de principes distincts.
+
+Dans le pilote en observation, quatre témoins de développement conservent 27 niveaux en 358 gestes. 118 des 174 prévisions vérifiables sont exactes à la portée annoncée, dont 117 par réutilisation transformée. 70 couvrent tous les changements. Les 125 tests passent. Aucun effet sur la sélection n’est revendiqué. Comparer ensuite les hypothèses locales et transférées avant de leur accorder un vote.

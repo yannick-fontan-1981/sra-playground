@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['localized','localized','learned repeated discarded gestures read tested possible groups issued ambiguous distinct rotated renamed translated revisited goal visible precise partial wrong writes correct unexpected veto revised transfers transferredHits'],
   ['circuits','circuits','evaluated repeats same drift excluded exact cycles restricted different options questioned verified unresolved inferred selected distinct unchanged failed interrupted credited revisited'],
   ['parallelReadings','parallelReadings','offered chosen aligned opposed changedKey correct contradicted unknown won missed terminal otherCredit divergentCredit trials aided denied followed trusted abandoned cumulative projected'],
   ['preparation','preparation','opened recipients joint distinct before repeated examined proposed travel choices generated refuted impossible cut expanded selected arrivals attempts branches changed unchanged unseen revisits learned active outcomes completed'],
