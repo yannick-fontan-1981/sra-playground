@@ -44,10 +44,10 @@ export function periodicSupport(points){
 // A facing, orientation or phase can be relative to the address. Test
 // the common sign first, then alternate signs on either or both axes.
 // Which gestures are homologous comes from observations, not the goal.
-function neighbours(points,controls,grouped,a,p,lattice){
+function neighbours(points,controls,grouped,a,p,lattice,options){
   const joint=[];
   let counter=false;
-  const close=lattice?.wraps(p)?lattice.reduce:undefined;
+  const close=options.periodic!==false&&lattice?.wraps(p)?lattice.reduce:undefined;
   for(const [j,b]of controls.entries()){
     if(a.role!==b.role||!a.command.p||!b.command.p)continue;
     const direct=carry(points,p,a.anchor,b.anchor);
@@ -63,7 +63,7 @@ function neighbours(points,controls,grouped,a,p,lattice){
   if(!joint.length)return [];
   // Never choose the inverse because it happens to lead to a desired
   // result. Require an observed counterexample to the common sign.
-  const coefficients=counter&&lattice?[0,1,2,3]:[0];
+  const coefficients=options.phase!==false&&counter&&lattice?[0,1,2,3]:[0];
   const variants=[];
   for(const mask of coefficients){
     const nodes=[];
@@ -142,7 +142,7 @@ export function projectControls(points,controls,history,values,stats,transfer=tr
       const a=controls[i];
       const project=a.command.p&&transfer!=='independent';
       if(project){
-        for(const z of neighbours(points,controls,grouped,a,t.p,lattice))
+        for(const z of neighbours(points,controls,grouped,a,t.p,lattice,transfer))
           if(i!==z.j)emit(z.j,z.p,cost+.2+z.extra,i,z.kind,false);
         // Relocating the very same role on the support is an
         // intervention. A change of its axes requires independent

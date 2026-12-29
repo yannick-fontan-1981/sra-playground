@@ -116,3 +116,28 @@ test('a reversal is inferred from a witnessed disagreement independently of a go
   assert.deepEqual(displace(updated,onThird.p),[2,0,1,4,5,3,8,6,7]);
   assert.ok(!next.actions.some(t=>t.index===3&&!t.measured&&displace(after,t.p)[3]!==4));
 });
+
+import {compare,scenarios} from '../../scripts/unified/transport-contrast.mjs';
+test('closure and sign may each be withheld without withholding ordinary translations',()=>{
+  const s=boards(a,b),n=boards(c,b);
+  const [{field,before,after}]=fieldsInMotion(s,n);
+  const controls=tools(s,field,{d:6,p:[2,2]},[6]);
+  const history=[{variable:0,before,after}];
+  const go=flags=>projectControls(field.points,controls,history,history.at(-1).after,undefined,flags);
+  const disabled={periodic:false,phase:false};
+  assert.ok(go(disabled).actions.some(t=>t.index===3&&t.form==='translation'));
+  history.push({variable:3,before:after,after:[2,0,1,4,5,3,6,7,8]});
+  assert.ok(go({phase:true,periodic:false}).actions.some(t=>t.form==='conditionalSign'));
+  assert.ok(!go({phase:false,periodic:true}).actions.some(t=>t.form==='conditionalSign'));
+  assert.deepEqual(go(true),go({periodic:true,phase:true}));
+});
+test('a paired interaction can be zero despite a jointly necessary combination',()=>{
+  const observations=[0,1].map(x=>({observed:{won:0},translation:{won:0},phase:{won:x},periodic:{won:x},both:{won:1}}));
+  const r=compare(observations);
+  assert.equal(r.interaction,0);assert.equal(r.jointlyNecessary,1);
+  assert.equal(r.positive,1);assert.equal(r.negative,1);
+  assert.deepEqual(r.compared.observed,{gains:2,losses:0});
+  const all=scenarios();
+  assert.equal(all.length,320);
+  assert.equal(new Set(all.map(x=>JSON.stringify(x))).size,320);
+});

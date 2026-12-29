@@ -16,7 +16,7 @@ function shift(a,axis,which,n){
     return k;
   }));
 }
-function render(a,b,u,v,side,ink){
+function render(a,b,u,v,side,ink,external,axis){
   const w=a[0].length,h=a.length;
   const W=w*(u+v+4)+13,H=h*(Math.max(u,v)+2)+7;
   const rows=Array.from({length:H},()=>Array(W).fill(0));
@@ -28,17 +28,26 @@ function render(a,b,u,v,side,ink){
   };
   const x0=side?8+w*(v+2):3;
   draw(a,x0,u);draw(b,side?3:8+w*(u+2),v);
-  return {s:scan(rows),x0};
+  const buttons=[];
+  if(external){
+    const d=Math.floor((u-1)/2);
+    for(let i=0;i<(axis?h:w);i++){
+      const p=axis?[x0-3,3+i*(u+2)+d]:[x0+i*(u+2)+d,0];
+      rows[p[1]][p[0]]=19;
+      buttons.push(p);
+    }
+  }
+  return {s:scan(rows),x0,buttons};
 }
-function trial({w,h,axis,mixed,u,v,side,n,center,mode},enable){
+export function trial({w,h,axis,mixed,u,v,side,n,center,mode,external=false},enable){
   const size=axis===0?w:h;
   const ink=k=>(7*k+(side?5:3))%17+1;
   const a=Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>
     mixed?(x+2*y+(x===1?2:0))%5:y*w+x));
   const turn=(value,i)=>{
-    const direction=mode==='alternating'&&i%2===1?-n:n;
+    const direction=(mode==='alternating'||mode==='both')&&i%2===1?-n:n;
     const primary=shift(value,axis,i,direction);
-    return mode==='paired'?shift(primary,axis,(i+1)%size,direction):primary;
+    return mode==='paired'||mode==='both'?shift(primary,axis,(i+1)%size,direction):primary;
   };
   let target=a,commands=0;
   for(let i=0;i<size;i++){
@@ -48,14 +57,14 @@ function trial({w,h,axis,mixed,u,v,side,n,center,mode},enable){
   // A demonstration which already satisfies the proposed task is
   // uninformative for evaluating another command.
   if(same(target,a)||same(target,turn(a,0)))return;
-  const here=grid=>render(grid,target,u,v,side,ink);
+  const here=grid=>render(grid,target,u,v,side,ink,external,axis);
   const study=new TransportStudy(),menu=[6];
   // No transport beyond witnessed inputs in the comparison arm.
   study.transfer=enable;
   const start=here(a),dist=Math.floor((u-1)/2);
   let value=turn(a,0),view=here(value);
   const xy=(x,y)=>[start.x0+dist+x*(u+2),3+dist+y*(u+2)];
-  const c={d:6,p:axis?xy(center?Math.floor(w/2):0,0):xy(0,center?Math.floor(h/2):0)};
+  const c={d:6,p:external?start.buttons[0]:axis?xy(center?Math.floor(w/2):0,0):xy(0,center?Math.floor(h/2):0)};
   study.propose(start.s,menu,size+2);
   study.observe(start.s,view.s,c,false);
   let steps=0,correct=0,proposed=0,contradictions=0,won=false;
@@ -63,8 +72,9 @@ function trial({w,h,axis,mixed,u,v,side,n,center,mode},enable){
     const t=study.propose(view.s,menu,left);
     if(!t)break;
     const [x,y]=t.command.p;
-    const i=axis?Math.floor((y-3)/(u+2)):Math.floor((x-start.x0)/(u+2));
-    const next=turn(value,i),seen=here(next);
+    const i=external?start.buttons.findIndex(([u,v])=>x===u&&y===v):
+      axis?Math.floor((y-3)/(u+2)):Math.floor((x-start.x0)/(u+2));
+    const next=i<0||i>=size?value:turn(value,i),seen=here(next);
     const credit=same(next,target);
     steps++;proposed+=Number(!!t.terminal);
     if(t.terminal&&credit)correct++;
