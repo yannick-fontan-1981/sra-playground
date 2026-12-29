@@ -1,4 +1,4 @@
-/*
+/*! @license
 Author: Aymeric du Peloux
 Email: aymeric.du-peloux@gadz.org
 Original level website: http://membres.lycos.fr/nabokos

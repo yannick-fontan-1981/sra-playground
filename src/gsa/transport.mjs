@@ -1,3 +1,4 @@
+import { search } from './portfolio.ts';
 import { bestFirst } from './best-first.ts';
 
 // From the external edge of a block to the selected position.
@@ -153,6 +154,22 @@ export function transport(scene,state,budget,options={}){
     const d=estimate(scene,graph,p);
     if(Number.isFinite(d))return (options.weight??3)*d;
   };
+  // With irreversible exchanges only a forward model is justified.
+  // The remaining command budget changes which continuations are legal.
+  if(options.portfolio){
+    const result=search({
+      key:({pose,left})=>left+'/'+key(pose),
+      solved:({pose})=>solved(pose),
+      scores:({pose})=>[cost(pose)??0,0],
+      *successors({pose,left}){
+        if(left<=0)return;
+        for(const edge of moves(pose))if(edge.price<=left)
+          yield [edge.step,{pose:edge.pose,left:left-edge.price}];
+      }
+    },{pose:state,left:budget},options.limit??50000);
+    if(result.status==='solved')return {steps:result.actions.flat(),expanded,generated,discover:hidden.length>0};
+    return;
+  }
   const steps=bestFirst(state,key,cost,solved,moves,budget,options.limit??50000);
   if(steps)return {steps:steps.flat(),expanded,generated,discover:hidden.length>0};
 }

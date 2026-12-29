@@ -1,3 +1,5 @@
+import { pushStep } from './push-step.ts';
+import { planPushes } from './push-portfolio.ts';
 // Keep the arrangement of loads separate from the route taken to
 // reach a stance. Price the actual route, including walking around a load.
 import { bestFirst } from './best-first.ts';
@@ -14,7 +16,7 @@ function walks(floor,at,occupied) {
   }
   return paths;
 }
-export function transport(floor,at,items,targets,budget,limit=28000,weight=3){
+export function transport(floor,at,items,targets,budget,limit=28000,weight=3,options={}){
   const maps=targets.map(t=>pushDistances(floor,t));
   const costs=new Map();
   const least=({items})=>{
@@ -26,6 +28,16 @@ export function transport(floor,at,items,targets,budget,limit=28000,weight=3){
   const bound=least(start);
   let expanded=0;
   if(!Number.isFinite(bound)||bound>budget)return {bound,expanded};
+  if(options.portfolio && items.length===targets.length){
+    const result=planPushes({
+      floor,goals:targets,directions:axes,
+      solved:s=>s.boxes.every(x=>targets.includes(x)),
+      step:pushStep(floor,axes)
+    },{player:at,boxes:start.items},limit);
+    const path=result.status==='solved' && result.moves.length<=budget
+      ? result.moves.map(id=>axes[id-1]) : undefined;
+    return {bound,expanded:result.expanded,path};
+  }
   const expand=s=>{
     expanded++;
     const paths=walks(floor,s.at,s.items),moves=[];

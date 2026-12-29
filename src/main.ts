@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { bindPlanner } from './games/pico/control.ts';
 import { InnerVoice, type VoiceEntry } from './sic/inner-voice.ts';
 import { selectedField, showDialogue } from './sic/inner-voice-view.ts';
 import './styles.css';
@@ -264,6 +265,8 @@ app.innerHTML = `
                   <button type="button" id="space-button" data-action="5" class="space-action" aria-label="Primary action (Space)" title="Space">${icon('space')}<span>Space</span></button>
                 </div>
                 <div class="utility-controls">
+                  <button type="button" id="pico-solve" class="utility-button" hidden>Solve</button>
+                  <span id="pico-status" role="status" hidden></span>
                   <button type="button" id="merchant-button" class="utility-button" title="Select next Merchant (C)" hidden disabled><span>Merchant · C</span></button>
                   <button type="button" id="undo-button" class="utility-button" aria-label="Undo last action" title="Undo (Z or Ctrl+Z)">${icon('undo')}<span>Undo</span></button>
                   <button type="button" id="reset-button" class="utility-button" aria-label="Reset level" title="Reset level (R)">${icon('reset')}<span>Reset</span></button>
@@ -2686,6 +2689,10 @@ function hasNextLevel(current: GameObservation): boolean {
   return current.level < current.levelCount && !(usesNativeManualControls(current.gameCode) && current.state === 'WIN');
 }
 
+const updatePlanner = bindPlanner(element<HTMLButtonElement>('#pico-solve'),element('#pico-status'),
+  () => mode === 'manual' && ready() && selectedGame.code === 'PICO' ? observation : null,
+  action => run(() => runtime.action(action), {action}));
+
 function updateInterface(): void {
   const enabled = ready() && mode === 'manual';
   const canNavigate = mode === 'manual' && (enabled || interruptibleAnimation);
@@ -2695,6 +2702,7 @@ function updateInterface(): void {
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-action]')) {
     button.disabled = !enabled || Boolean(complete || lost) || !available.has(Number(button.dataset.action));
   }
+  updatePlanner(selectedGame.code === 'PICO' && mode === 'manual', enabled && !complete);
   const merchantButton = element<HTMLButtonElement>('#merchant-button');
   merchantButton.hidden = selectedGame.code !== 'SS01';
   merchantButton.disabled = !enabled || Boolean(complete || lost) || !available.has(6);
