@@ -8,6 +8,12 @@ test('the offline report retains both sides, each distinct proposal and its sepa
   const embedded=html.split('<script id="dataset" type="application/json">')[1].split('</script>')[0];
   assert.deepEqual(JSON.parse(embedded),data);
   assert.equal(data.bindings.length,214);
+  assert.equal(data.joined.all.pairs,299600);
+  assert.equal(data.joined.primary.pairs,289800);
+  assert.equal(data.joined.native.find(t=>t.tag==='U293z').likeness.measured,123);
+  assert.equal(data.joined.links.W015.evidence.length,2);
+  assert.equal(Object.keys(data.joined.interventions).length,1400);
+  assert(!html.includes('/*couplings*/'));
   assert.equal(data.stats.all.pairings,428**2);
   for(const [k,list] of Object.entries(data.variants))if(list.length){
     assert.equal(list.length,100);

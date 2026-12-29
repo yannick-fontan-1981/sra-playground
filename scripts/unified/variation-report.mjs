@@ -5,6 +5,8 @@ import {dirname,resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {subjects,questions,patterns,lawTest} from './variation-book.mjs';
+import {transportOutcome} from '../../src/gsa/factors/relation-transport.mjs';
+import {prepareIntervention} from '../../src/gsa/factors/variation-interventions.mjs';
 import {review as codingReview,slim} from './variation-coding.mjs';
 import {census} from './directed-census.mjs';
 import {catalogue,shortlist} from './variation-selection.mjs';
@@ -65,6 +67,35 @@ export function anchored(selection,rows){
   }
   return {counts,both,totals};
 }
+function joinedTrials(book,ideas){
+  const batch=evidence('U295a','bindings');
+  const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  if(batch.source!==hash(book.map(t=>[t.id,t.contract,t.samples,t.expected]))||
+    batch.ideaDigest!==hash(ideas))throw Error('Changed intervention or model');
+  const order=evidence('U294a','ordering');
+  const links=Object.fromEntries(book.map(t=>{
+    const r=batch.rows[t.id];
+    if(r.counts.pairs!==ideas.length)throw Error('Incomplete interventions');
+    const samples=r.evidence.map(u=>{
+      const outputs=t.expected.map(v=>transportOutcome(t.contract.formula,v,u.n));
+      if(u.on.length!==ideas.length||u.off.length!==ideas.length||
+        /[^A-O]/.test(u.on+u.off))throw Error('Incomplete evidence');
+      return {...u,outputs};
+    });
+    return [t.id,{...r,evidence:samples}];
+  }));
+  const interventions=Object.fromEntries(ideas.map(p=>[p.id,batch.scales.map(size=>
+    prepareIntervention(p.key,Number(p.id.slice(4)),{size}).readings.map(t=>[t.value,t.actual]))]));
+  const native=['U277z','U292z','U293z'].map(tag=>{
+    const t=evidence(tag);
+    return {tag,totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
+      additions:t.enrolled.length,source:t.source,...t.pulse&&{pulse:t.pulse},
+      ...t.likeness&&{likeness:t.likeness,projections:t.projections},
+      ...t.analogyOrder&&{ordering:t.analogyOrder}};
+  });
+  return {links,order,interventions,scales:batch.scales,all:batch.all,primary:batch.primary,
+    byQuestion:batch.byQuestion,adversarial:batch.adversarial,native};
+}
 export function packet(){
   const book=subjects();
   const ideas=patterns();
@@ -83,8 +114,8 @@ export function packet(){
   const selection=shortlist({catalog:catalogue({book,ideas})});
   const anchors=anchored(selection,review.rows);
   const coding=slim(codingReview(undefined,ideas));
-  const data={bindings,coding,review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
-  const files=['report.html','report.css','report.js','selection.js'].map(here);
+  const data={bindings,coding,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const files=['report.html','report.css','report.js','selection.js','couplings.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);
   return {...data,version};
@@ -92,7 +123,7 @@ export function packet(){
 export function render(data=packet()){
   const inline=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
   return here('report.html').replace('/*sheet*/',()=>here('report.css'))
-    .replace('/*records*/',()=>inline).replace('/*logic*/',()=>here('report.js').replace('/*selected*/',()=>[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n')).join('\n')+'\n'+here('selection.js')));
+    .replace('/*records*/',()=>inline).replace('/*logic*/',()=>here('report.js').replace('/*couplings*/',()=>here('couplings.js')).replace('/*selected*/',()=>[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n')).join('\n')+'\n'+here('selection.js')));
 }
 if(import.meta.main){
   const target=process.argv[2];

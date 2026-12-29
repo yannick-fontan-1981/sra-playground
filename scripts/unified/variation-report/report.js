@@ -174,6 +174,7 @@ function bindTraces(){
   button.onclick=()=>{if(select.value!==''){traceFilter.serial=+select.value;openSerial(traceFilter.serial)}};
   update();
 }
+/*couplings*/
 function renderCard(){
   const {w,s,a,i}=state,row=current(),v=variants[a][i],c=row.c;
   const spec=structures[v.bits],other=s==='M'?'P':'M';
@@ -197,13 +198,14 @@ function renderCard(){
       '<h3 class="subhead">Lecture indépendante dans la situation</h3><p>1 · '+escapeHtml(cap(c.hit))+'.<br>2 · '+escapeHtml(cap(c.miss))+'.</p>'+
       '<div class="tools">'+[0,1,2,3].map(k=>'<label>E'+(k+1)+' <select id="world'+k+'"><option value="?">Non lu</option><option value="1">Issue 1</option><option value="0">Issue 2</option></select></label>').join('')+'</div>'+
       '<p id="mapped" aria-live="polite"></p>')+
-    variationRecord(v)+codeRecord(w,s,a)+
+    variationRecord(v)+bindingPanel(row,v)+codeRecord(w,s,a)+
     box('Origine et portée du contrôle','<p>Cette fiche applique une idée commune à '+escapeHtml(c.carrier)+'. Sa faisabilité dans cet univers reste à établir. Les programmes symboliques contrôlent séparément la distinction des réponses et le choix entre deux exemples historiques. Ils ne vérifient aucune partie de jeu pour cette variation.</p>'+
       '<p>Méthode du couple · '+qr(row.contract.method)+' · Relation · '+qr(row.contract.formula)+'.</p>'+
       '<p>Pour chaque essai omis à tour de rôle, deux règles restent compatibles. Une réponse contradictoire au même essai invalide l’hypothèse d’un résultat déterministe pour ce contexte.</p>'+
       '<p>Fichiers de la filiation · '+[...new Set(row.source.flat())].map(k=>qr(k+'.mjs')).join(', ')+'</p>')+
     '<div class="tools"><button id="viewLinks">Examiner les compositions de cette fiche →</button></div>';
   $('content').innerHTML=text;
+  bindResults(row,v);
   $('alternate').onclick=()=>go({s:other});
   $('viewLinks').onclick=()=>openMatching();
   const fields=[0,1,2,3].map(k=>$('measure'+k)),actual=[0,1,2,3].map(k=>$('world'+k));
@@ -271,13 +273,13 @@ function renderJoin(){
 }
 function renderTotals(){
   const n=bindings.length,q=data.fields.length,m=Object.values(variants).flat().length;
-  const metrics=[['situations de référence',n],['idées de modèle réutilisables',m],['protocoles réutilisables',m],['applications proposées',2*n*m]];
+  const metrics=[['situations de référence',n],['idées de modèle réutilisables',m],['protocoles réutilisables',m],['applications construites',2*n*m]];
   const summary=stats.all;
   $('content').innerHTML='<span class="eyebrow">État du travail · '+q+' questions sur '+questions.length+' dans ce relevé</span>'+
     '<h1>Ce que mesure le rapport</h1>'+
     '<p>Chaque couple donne deux fiches. Les 207 couples historiques sont issus de 60 jeux. Sept couples ont été ajoutés avec M0R0. Une même idée est appliquée à différentes situations et tient en quatre essais comparables.</p>'+
     '<div class="metric">'+metrics.map(([label,v])=>'<div><span>'+fmt(v)+'</span>'+label+'</div>').join('')+'</div>'+
-    progress()+'<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
+    fieldSummary()+progress()+'<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
     table(['Question','Idées de modèle','Protocoles','Applications','Essais prévus','Tests du modèle','Tests du principe'],questions.map((t,i)=>{
       const count=variants[i].length;
       return [count?'<button data-q="'+i+'">'+t[1]+'</button>':t[1],count||'En attente',count||'En attente',fmt(2*n*count),fmt(8*n*count),...data.anchors.totals[i].map(fmt)];
