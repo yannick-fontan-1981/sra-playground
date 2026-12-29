@@ -72,7 +72,7 @@ export function stream({trace,source,audit},functions,consume){
     const options=[main,...forks.map(({command:{action:d,point},result,frame})=>
       evaluate({d,...point&&{p:[point.x,point.y]}},result,decode(frame,t.w)))];
     const observed=after.state==='GAME_OVER'?undefined:n;
-    consume({v,options,command,n:observed,credit:t.credit});
+    consume({v,options,command,n:observed,credit:t.credit,menu:t.menu});
     previous=previousView(v,observed,command,main.claims,t.credit,functions);
     s=n;
     if(t.credit)seen.clear();

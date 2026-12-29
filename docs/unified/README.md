@@ -12620,3 +12620,18 @@ Lorsque les graduations sont semblables et sans légende distinctive, rechercher
 [Contrôle](evidence/U378a-orientation.json) sur les ouvertures vérifiées de 60 réussites utilisées en développement. Seize ouvertures supplémentaires donnent un indice. Une a déjà des témoignages contradictoires. Quinze obtiennent donc un repère supplémentaire. Après normalisation du nom des teintes pour la mesure, les images et les menus coïncident dans les dix présentations pour **30 des 60 univers, contre 15**. Les réorientations sur image native restent à trois. Deux permutations de teintes sans changement d’axes donnent déjà 60 correspondances. Le pilote continue à voir les teintes présentées. Le test d’ouverture ne mesure ni les décisions ni les victoires.
 
 Les 201 tests passent. Les tests de transfert croisent trois séries différentes, huit orientations et trois grossissements avec changement de palette. Ils contrôlent aussi un menu incomplet, le film, la restitution du clic, le désaccord et le retrait isolé. Reproduction avec `node scripts/unified/teacher-orientation.mjs`. Prochaine comparaison sur les trajectoires, puis sur le panel masqué. Aucune modification du pilote par défaut.
+
+### U379a · Quelle propriété distingue le choix réussi de ce qu’il était possible de faire ?
+
+[La mémoire locale](../../src/gsa/factors/choice-exposure.mjs) construit avant le geste la liste des commandes publiques ou des représentants d’objets visibles. Elle relève les rôles, les relations et les déplacements par rapport à l’acteur. Si tout le monde a la propriété, elle ne donne aucun indice pour le choix. Une possibilité non essayée entre dans la mesure de disponibilité sans recevoir de résultat fictif. Le retour à un intérieur d’image déjà visité retranche la boucle du chemin à apprendre. C’est une hypothèse révisable d’équivalence. Seul un chemin qui obtient un crédit public alimente les préférences du niveau suivant, avec mémoires séparées de la série entière, du contexte précédent et du geste final. Les propriétés qui désignent les mêmes candidats dans la situation présente ne disposent que d’une voix.
+
+[Comparaison chronologique](evidence/U379a-exposure.json) sur 60 univers de développement, 10 869 interventions, 400 crédits. 10 070 interventions ont au moins une autre possibilité représentable, soit 150 601 propositions comptées avec répétitions. Le geste d’origine reste seul à alimenter la mémoire. Les réponses des bifurcations servent à la notation. Les cinq partitions gardent la même exclusion par univers qu’en U350a.
+
+| Classement | Meilleure réponse / 5 817 | Geste gagnant / 401 |
+|---|---:|---:|
+| Préférence initiale | 81,45 % | 57,94 % |
+| Acquis seul, corrigé par la disponibilité | 62,27 % | 60,39 % |
+| Initial puis fréquence des distinctions réussies | 82,42 % | 61,85 % |
+| Initial puis écart à la disponibilité | 82,20 % | 61,22 % |
+
+La fréquence divise le nombre de choix par la racine du nombre d’occasions de distinguer plus un. Elle départage seulement les ex æquo. Sur cinq partitions, le gain total de 56 meilleurs choix équivalents se répartit en +37,67, +1,50, 0, +5,50 et +11,33. Les ex æquo se partagent un point. Le calcul centré sur la disponibilité donne un meilleur résultat pour les touches et perd du terrain sur les clics. Pour 1 268 comparaisons entre opérations de natures différentes, l’acquis s’abstient. Ces scores évaluent la nouveauté de l’effet et la fin immédiate. Ils ne démontrent ni la nécessité du geste ni un gain sur le panel. Sept tests ciblés passent. Reproduction avec `node scripts/unified/exposure-audit.mjs`.
