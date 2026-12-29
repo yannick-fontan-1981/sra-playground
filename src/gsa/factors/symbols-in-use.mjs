@@ -13,6 +13,7 @@ import {move,contains} from './scene.mjs';
 import {examples,Exemplar} from './exemplars.mjs';
 
 import {Reentry,Contrasts} from './reentry.mjs';
+import {referenceTest,countCounterparts,reacquire,restoredSituation} from './episode-reference.mjs';
 export const memoryField=(items,emphasis=[])=>items.map(t=>[t.identity,t.bbox,emphasis.includes(t)]);
 export function memoryQuestion(past){
   if(!past)return [];
@@ -138,7 +139,11 @@ export class Symbols{
     const choice=singled??confirmed??(ordered.length&&ordered[0][1]!==ordered[1]?.[1]?ordered[0][0]:undefined);
     // An unresolved tie licenses a paid experiment only with enough
     // evidence of slack for the attempt and its possible reversal.
-    const target=choice??(meter&&meter.remaining>=remaining+2?ordered[0]?.[0]:undefined);
+    const history=this.options.episodeTests?this.past.slice(0,at):undefined;
+    const study=history&&referenceTest(history,items);
+    const poses=history&&past&&countCounterparts(past.items.filter(t=>t!==past.chosen),items);
+    const inferred=study?.unique!=null?items[study.unique]:undefined;
+    const target=choice??(inferred&&usable(inferred)?inferred:undefined)??(meter&&meter.remaining>=remaining+2?ordered[0]?.[0]:undefined);
     if(!target)return;
     const evidence=discriminate&&alternatives(items,target,comparisons,this.options.detailTests);
     const test=n=>progress(n,scale)===success;
@@ -150,6 +155,7 @@ export class Symbols{
     const inspect=t=>this.journal.inspect({at,field,prerequisite,command:t.bbox,available:meter?.remaining,remaining});
     const proposal=investigate&&inspect(target);
     const proof={law:'antecedent',start:at,to:success,places:scale.order.length,
+      ...study&&{episode:{study,poses,returnState:restoredSituation(proposal)}},
       ...investigate&&{distinction:{...distinction,confirmed:!!confirmed},
         reentry:{restored:proposal.restored,tested:proposal.tested,conflicts:proposal.conflicts,
           reuse:proposal.reuse,repriced:remaining+2}},
@@ -186,6 +192,8 @@ export class Symbols{
               {ref,at:observed,field:memoryField(next.items,next.emphasis),
                 prerequisite:memoryQuestion(current),available:amount,advanced:ok});
             task.identity.trace=trace;
+            if(this.options.episodeTests&&trace)
+              task.identity.reacquisition=reacquire(hit===target?proposal:inspect(hit),trace,amount);
           }
           task.identity.corrected=corrected;
         }

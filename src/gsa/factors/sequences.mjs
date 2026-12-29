@@ -5,6 +5,7 @@ import {by,contains} from './scene.mjs';
 import {family} from './interaction.mjs';
 import {predictVerb} from './syntax.mjs';
 import {assignments,consistent,separate,bindingPlan,checkBinding} from './bindings.mjs';
+import {remainingPalette,currentAddress,reservationTests,diagnosticQuery} from './binding-probes.mjs';
 
 const strips=(v,axis)=>[...by(v,t=>t.p[1-axis]).values()].flatMap(line=>{
   line.sort((a,b)=>a.p[axis]-b.p[axis]);
@@ -92,15 +93,23 @@ function ledger(s,n,draft){
   }
   return hypotheses.length===1?hypotheses[0]:undefined;
 }
-function resolve(draft,feedback,left){
+function resolve(draft,feedback,left,episodeTests){
   const {stock,history,reusable,guess}=draft;
   const domain=draft.domain??assignments(stock,guess.length,reusable);
   const refined=domain.filter(x=>consistent(x,feedback)&&x.some((v,i)=>v!==guess[i]));
   if(!refined.length)return;
   const selected=separate(refined,[...history,feedback]);
   const contingent=left!=null?bindingPlan(refined,selected.query,feedback,left):undefined;
+  let probe;
+  if(episodeTests&&refined.length<=128&&refined.length>1){
+    const tests=reservationTests(refined[0],guess);
+    const queries=[selected.query,...refined,...tests.map(t=>t.query)];
+    const trial=diagnosticQuery(refined,queries,feedback,left??Infinity,t=>t.length+1);
+    probe={tested:queries.length,orderTests:tests.length,trial};
+  }
   return {...draft,history:[...history,feedback],domain:refined,
-    guess:contingent?.plan?.action??selected.query,k:0,choices:selected,contingent};
+    guess:contingent?.plan?.action??probe?.trial?.query??selected.query,k:0,choices:selected,contingent,
+    ...probe&&{probe}};
 }
 
 // A click can revise the expression itself. Keep the constraints on
@@ -129,7 +138,7 @@ function edit(s,n,c,t){
 }
 
 export class Sequences{
-  constructor(lessons,options={}){this.lessons=lessons;this.contingent=options.contingent;this.boundary()}
+  constructor(lessons,options={}){this.lessons=lessons;this.episodeTests=options.episodeTests;this.contingent=options.contingent;this.boundary()}
   boundary(){this.draft=undefined;this.rejected=false}
   propose(s,menu,left){
     if(this.rejected)return;
@@ -159,6 +168,8 @@ export class Sequences{
     }
     if(guess.length-k+1>left)return;
     const full=k===guess.length;
+    const palette=this.episodeTests?colors(s,source):undefined;
+    const address=palette&&!full?currentAddress(palette,guess[k],t.lastChoice):undefined;
     const verb=predictVerb(this.lessons,menu,6,full);
     let command;
     if(full){
@@ -168,12 +179,13 @@ export class Sequences{
       if(candidates.length!==1)return;
       command={d:candidates[0]};
     }else{
-      const place=source.row.find(r=>ink(s,r.p)===guess[k]);
+      const place=address?source.row[address.index]:source.row.find(r=>ink(s,r.p)===guess[k]);
       if(!place||!menu.includes(6))return;
       command={d:6,p:place.p};
     }
     const possible=t.domain?.length;
     const proof={law:'binding',k,guess,possible,full,reusable:t.reusable,
+      ...palette&&{addresses:{address,previous:t.palette,probe:t.probe}},
       ...t.contingent&&!k&&{contingent:t.contingent},
       compared:choices?.tried,residual:choices?.largest,previous:t.history.at(-1),
       prior:full&&!this.accepted&&!!verb,verb:full&&!this.accepted?verb:undefined,accepted:this.accepted};
@@ -227,12 +239,19 @@ export class Sequences{
     }
     if(t.k<t.guess.length){
       if(!this.effect(n)){this.rejected=true;return {ok:false}}
+      if(this.episodeTests&&c.p){
+        const position=t.source.row.findIndex(v=>contains(v.bbox,c.p));
+        const visible=x=>colors(x,t.source).filter(v=>t.stock.includes(v));
+        const rank=t.source.row.slice(0,position).filter(v=>t.stock.includes(ink(s,v.p))).length;
+        t.lastChoice=position;
+        t.palette=remainingPalette(visible(s),visible(n),position<0?-1:rank,t.k+1,t.guess.length);
+      }
       t.k++;
       return {ok:true};
     }
     const feedback=this.effect(n)&&ledger(s,n,t);
     const branch=feedback&&checkBinding(t.contingent,feedback);
-    const revised=feedback&&resolve(t,feedback,this.contingent?left:undefined);
+    const revised=feedback&&resolve(t,feedback,this.contingent?left:undefined,this.episodeTests);
     if(!revised){
       if(applied||feedback)this.rejected=true;
       return {ok:false};

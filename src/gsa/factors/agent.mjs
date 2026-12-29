@@ -335,6 +335,7 @@ export function configuration(policy){
     useNeeds:!!checkpoint.useNeeds&&!cut.includes('needchoice'),
     visibleProfiles:!!checkpoint.visibleProfiles&&!cut.includes('visibleprofiles'),
     serviceTests:!!checkpoint.serviceTests&&!cut.includes('serviceconditions'),
+    episodeTests:!!checkpoint.episodeTests&&!cut.includes('episodetests'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
