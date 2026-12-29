@@ -66,7 +66,7 @@ export function stream({trace,source,audit},functions,consume){
       const claims=readings(v,c),credit=r.won>before.won;
       const value=quality(seen,rows,credit,r.state==='GAME_OVER');
       assert(Number.isInteger(value));
-      return {claims,value};
+      return {claims,value,c};
     };
     const main=evaluate(command,after,n?.rows);
     const options=[main,...forks.map(({command:{action:d,point},result,frame})=>

@@ -35,7 +35,7 @@ function learned(policy,code){
   };
   const features=edition(student(policy));
   return {
-    ...features.meaningPrior&&{meaningPrior:isolated(features.functionalRoles?'U354a-branches':'U352c-branches')},
+    ...features.meaningPrior&&{meaningPrior:isolated(features.functionalOrder?'U356a-order':features.functionalRoles?'U354a-branches':'U352c-branches')},
     ...features.responsePrior&&{responsePrior:isolated('U350a-learning')},
     ...features.meanings&&{meanings:isolated('U225c-control')},
     ...features.branchChoices&&{directions:isolated('U224b-choices')},
@@ -213,7 +213,7 @@ export function inputs() {
                   evidence+'U63-grounding.json.gz',evidence+'U64-conditions.json.gz',evidence+'U68-sites.json.gz',evidence+'U72-purposes.json.gz',
                   evidence+'U73-precedence.json.gz',evidence+'U75-delivery.json.gz',evidence+'U77-rewrite.json.gz',evidence+'U81-recurrence.json.gz',
                   evidence+'U83-analogy.json.gz',evidence+'U83-transfer.json.gz',evidence+'U86-invariance.json.gz',evidence+'U88-dyads.json.gz',
-                  evidence+'U89-passages.json.gz',evidence+'U90-contrasts.json.gz',evidence+'U91-relations.json.gz',evidence+'U99-judges.json.gz',evidence+'U102-normalized.json.gz',evidence+'U104-weights.json.gz',evidence+'U105-scopes.json.gz',evidence+'U106-credence.json.gz',evidence+'U108-orientation.json.gz',evidence+'U109-selection.json.gz',evidence+'U115-selection.json.gz',evidence+'U116-selection.json.gz',evidence+'U120-identity.json.gz',evidence+'U138-inferences.json.gz',evidence+'U139-inferences.json.gz',evidence+'U141-inferences.json.gz',evidence+'U142-inferences.json.gz',evidence+'U161-inferences.json.gz',evidence+'U216a-affordances.json.gz',evidence+'U216e-classes.json.gz',evidence+'U218c-conditions.json.gz',evidence+'U220c-peers.json.gz',evidence+'U225c-control.json.gz',evidence+'U350a-learning.json.gz',evidence+'U352c-branches.json.gz',evidence+'U354a-branches.json.gz',evidence+'U224b-choices.json.gz',evidence+'U221b-priorities.json.gz',evidence+'U102-contacts.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
+                  evidence+'U89-passages.json.gz',evidence+'U90-contrasts.json.gz',evidence+'U91-relations.json.gz',evidence+'U99-judges.json.gz',evidence+'U102-normalized.json.gz',evidence+'U104-weights.json.gz',evidence+'U105-scopes.json.gz',evidence+'U106-credence.json.gz',evidence+'U108-orientation.json.gz',evidence+'U109-selection.json.gz',evidence+'U115-selection.json.gz',evidence+'U116-selection.json.gz',evidence+'U120-identity.json.gz',evidence+'U138-inferences.json.gz',evidence+'U139-inferences.json.gz',evidence+'U141-inferences.json.gz',evidence+'U142-inferences.json.gz',evidence+'U161-inferences.json.gz',evidence+'U216a-affordances.json.gz',evidence+'U216e-classes.json.gz',evidence+'U218c-conditions.json.gz',evidence+'U220c-peers.json.gz',evidence+'U225c-control.json.gz',evidence+'U350a-learning.json.gz',evidence+'U352c-branches.json.gz',evidence+'U354a-branches.json.gz',evidence+'U356a-order.json.gz',evidence+'U224b-choices.json.gz',evidence+'U221b-priorities.json.gz',evidence+'U102-contacts.json.gz',evidence+'U59a-experiences.json',evidence+'U59b-register.json',
                   evidence+'U59e-register.json',evidence+'U59e-public.json.gz',evidence+'U59h-register.json'])
     if(existsSync(p))hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);

@@ -14,7 +14,7 @@ const functions=process.argv.includes('--roles');
 const results=evidence+(functions?'U354a':'U352c')+'-branches.json.gz';
 const bank=read(evidence+'U28-bank.json.gz');
 const n=(a,f)=>a.reduce((s,t)=>s+Number(f(t)),0);
-function record(counts,keys,measure,positive){
+export function record(counts,keys,measure,positive){
   const k=keys.join('/')+'|'+measure;
   if(!counts.has(k))counts.set(k,{keys,measure,yes:0,no:0});
   const t=counts.get(k);t[positive?'yes':'no']++;

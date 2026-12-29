@@ -182,7 +182,7 @@ export function measureBasis(claim,n,credit){
 // The first five tokens preserve the type of the operation, relationship
 // and role. Back-off may change circumstances, never an argument's role.
 const length=10;
-const allowed=new Set(['local','related','finish']);
+const allowed=new Set(['local','related','finish','preferred','ending']);
 const classes=['initial','response','quiet','retryChanged','retryQuiet','peer','similar','other'];
 const types=['address','movement','contact','activation'];
 function valid(path){

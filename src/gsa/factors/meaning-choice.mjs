@@ -1,6 +1,7 @@
 // The active path begins at the current world graph, before an action
 // is proposed. The prior and the local learner use the same reader.
 // Co-occurring labels do not provide independent votes for one event.
+import {FunctionalOrder} from './functional-order.mjs';
 import {aftermath,hypotheses} from './functional-roles.mjs';
 import {MeaningTree,recognize,readings,measureBasis} from './meaning-branches.mjs';
 import {opKey} from './effects.mjs';
@@ -45,9 +46,13 @@ export function previousView(view,n,command,claims,credit,functions=false){
 export class MeaningChoice{
   constructor(lessons=[],counts=meaningCounts(),options={}){
     this.counts=counts;this.tree=new MeaningTree(lessons);this.options=options;
+    if(options.order)this.order=new FunctionalOrder(this.tree,options.order,{staticOnly:options.frozen});
     this.boundary();
   }
-  boundary(){this.previous=undefined;this.view=undefined;this.pending=undefined}
+  boundary(restore=false){
+    if(!restore)this.order?.boundary();
+    this.previous=undefined;this.view=undefined;this.pending=undefined;
+  }
   before(s,graph){
     const r=this.counts;
     this.view=recognize(s,graph,this.previous);
@@ -68,7 +73,8 @@ export class MeaningChoice{
       const plan=counts&&!p.bodies?{...p,bodies:initial.bodies}:p;
       const reasoning=interpret(this.tree,readings(view,c,plan));
       if(counts&&reasoning.claims.some(t=>Object.hasOwn(hypotheses,t.path[2])))counts.invoked++;
-      return {...reasoning,p,c};
+      const order=this.order?.evaluate(view,c,reasoning.claims);
+      return {...reasoning,p,c,order};
     };
     const current=examine(initial),seen=new Set([opKey(current.c)]);
     let chosen=current,gain=0;
@@ -82,6 +88,18 @@ export class MeaningChoice{
       if(seen.has(k))continue;
       seen.add(k);r.alternatives++;
       const candidate=examine(q);
+      if(this.order){
+        // Reject unsupported changes, even when a raw novelty model
+        // predicts an effect. At least one candidate role must bind.
+        if(!candidate.claims.length)continue;
+        r.available++;
+        const net=this.order.consider(current.order,candidate.order,delta);
+        if(net!==undefined){
+          r.proposed++;
+          if(net>gain){chosen=candidate;gain=net}
+        }
+        continue;
+      }
       if(!candidate.leaders.length||!current.leaders.length)continue;
       r.available++;
       const net=candidate.value-current.value-delta;
@@ -116,7 +134,8 @@ export class MeaningChoice{
     return {choice:chosen.p,proof:{
       recognized:first.path,expects:first.expects,rival:first.rival,missing:first.missing,
       votes:chosen.leaders.map(({r})=>r),gain,switched:!!gain,
-      candidates:seen.size,before:current.value,after:chosen.value}};
+      candidates:seen.size,before:current.order?.value??current.value,after:chosen.order?.value??chosen.value,
+      ...chosen.order&&{order:chosen.order}}};
   }
   observe(n,c,credit,over){
     const view=this.view,t=this.pending,r=this.counts;
@@ -126,6 +145,7 @@ export class MeaningChoice{
       this.previous=undefined;r.interrupted++;return;
     }
     if(t.switched&&credit)r.won++;
+    this.order?.observe(view,t.chosen,n,credit,over,t.switched);
     const {claims,leaders}=t.chosen;
     for(const claim of claims){
       const measured=measureBasis(claim,over?undefined:n,credit);

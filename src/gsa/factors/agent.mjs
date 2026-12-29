@@ -11,6 +11,7 @@ import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
 import {frameCounts} from './contrast-frames.mjs';
+import {orderCounts} from './functional-order.mjs';
 import {AddressSpace,addressCounts} from './possible-addresses.mjs';
 import {MeaningChoice,meaningCounts} from './meaning-choice.mjs';
 import {TerminalChoice,terminalCounts} from './terminal-choice.mjs';
@@ -352,6 +353,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    functionalOrder:!!checkpoint.functionalOrder&&!cut.includes('functionalorder'),
     functionalRoles:!!checkpoint.functionalRoles&&!cut.includes('functionalroles'),
     addressSpace:!!checkpoint.addressSpace&&!cut.includes('addressspace'),
     meaningFrozen:!!checkpoint.meaningFrozen&&!cut.includes('meaningfrozen'),
@@ -526,6 +528,7 @@ export class Reasoner{
       if(options.meaningPrior&&!meaningPrior)throw Error('Missing anonymous role paths');
       this.meaningChoice=new MeaningChoice(options.meaningPrior?meaningPrior:[],
         this.stats.meaningBranches=meaningCounts(),{frozen:!!options.meaningFrozen,
+          order:options.functionalOrder&&(this.stats.functionalOrder=orderCounts()),
           roles:options.functionalRoles&&(this.stats.functionalRoles=Object.fromEntries(
             'governed guessed responded effects invoked choices rivals exact displaced incomplete passed confirmed contradicted selected earned'.split(' ').map(k=>[k,0])))});
     }
@@ -826,7 +829,7 @@ export class Reasoner{
     if(finishing?.proof.changed)plan={...finishing.choice,bodies:plan.bodies,
       options:plan.options,margin:finishing.proof.gain};
     const semantic=this.meaningChoice?.decide(plan,
-      pulse||likeness||signalTrial||conditional||responseChoice||finishing?undefined:open,
+      pulse||likeness||signalTrial||conditional||responseChoice?.proof.switched||finishing?.proof.changed?undefined:open,
       left,tried,actualInput);
     if(semantic?.proof.switched)plan={...semantic.choice,bodies:plan.bodies,
       options:plan.options,margin:semantic.proof.gain};
@@ -1011,7 +1014,7 @@ export class Reasoner{
       this.world.conditional?.restore();
       this.world.responseLearning?.restore();
       this.terminalChoice?.boundary();
-      this.meaningChoice?.boundary();
+      this.meaningChoice?.boundary(restored);
       this.addresses?.boundary();
       this.world.pulse?.interrupt();
       this.world.futureChoice?.interrupt();
