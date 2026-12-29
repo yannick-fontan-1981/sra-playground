@@ -11237,3 +11237,9 @@ Les essais séparent le lieu, la cible, l’historique, la disponibilité de l�
 Les procédures mesurent des instants de contrôle, des arrivées, des durées et des états avant ou après interruption. Par exemple Q09.079 déplace le même créneau d’occupation et conserve le prix temporel de chaque traitement. Une rafale peut alors éviter ou provoquer une attente. Les quatre essais de Q09.070 séparent la date de la lecture et celle du verdict du moment où disparaît le crédit.
 
 [Procédures](../../src/gsa/factors/variations/temporality.mjs) et [mesures séparées](evidence/U286a-coding.json.gz). 100 variations sur 100 exécutées, 93 en accord avec la prévision initiale sur tous les réglages et 7 avec au moins un écart. Cumul de 900 sur 1 400. Ces mesures portent sur des expériences construites.
+
+### U287a · Variabilité
+
+Les hypothèses variables sont testées avec une grandeur mesurée ou une prévision que l’on peut confronter à un calcul séparé. Une réservation non débitée, une rotation accumulée, une réflexion ou une nouvelle mesure après une différence fortuite changent les conclusions. Q10.090 traite expressément le risque de spécialiser deux domaines à partir d’un écart qui ne se reproduit pas.
+
+[Procédures](../../src/gsa/factors/variations/variability.mjs) et [mesures séparées](evidence/U287a-coding.json.gz). 100 variations sur 100 exécutées, 95 en accord avec la prévision initiale sur tous les réglages et 5 avec au moins un écart. Cumul de 1000 sur 1 400. Ces mesures portent sur des expériences construites.
