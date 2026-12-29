@@ -13261,3 +13261,22 @@ Les [arbres indépendants](evidence/U400b-rules.json.gz) comparent dans une mêm
 | État nouveau ou franchissement | 4 128 | 2 587,4 | 2 961,5 | 2 587,0 | 2 911,5 |
 
 Le classement commun du franchissement progresse face au choix uniforme dans 46 groupes individuels mesurables sur 53 et recule dans sept. Le mélange nuit à d’autres questions. Une activation seule ne présente jamais deux gestes distincts à comparer. La défaite apparaît dans seulement 14 contrastes. Aucun de ces résultats ne justifie de substituer globalement ce classement à la décision du pilote. Sur 283 occasions contrastées de franchir, le geste enregistré réussit déjà 277 fois. Six occasions seulement permettent un rattrapage immédiat. Il faut mesurer les destructions autant que les récupérations. 294 tests réussis, dont la reconstruction des cinq groupes et de tous les résultats du tableau.
+
+### U400c · Réparer une condition sans se substituer systématiquement à un plan
+
+La [révision locale](../../src/gsa/factors/guard-revision.mjs) peut autoriser, suspendre ou inverser la réponse prévue sur une sous-classe. Une conjonction paie deux conditions. Chaque condition doit présenter un contraste dans les observations passées. Les [témoins](../../src/gsa/factors/effect-memory.mjs) répétés dans le même contexte ne s’additionnent pas. Une contradiction rend le seul effet concerné indisponible dans ce contexte. La fenêtre conserve vingt contextes distincts dans une même partie, y compris d’un niveau au suivant. On fusionne les réponses équivalentes sur le passé **et** les choix présents. Si les meilleurs enfants restent opposés, leur différend devient une occasion de test et le classement du parent reste en vigueur.
+
+Le [rejeu chronologique des prévisions](evidence/U400c-revision.json) mesure le classement avant l’observation. Les branches alternatives restent réservées à l’examen. La variante fixe reproduit les six scores de U400b à l’unité près.
+
+| Effet | Situations contrastées | Hérité | Une condition | Jusqu’à deux | Univers en hausse / baisse face à l’hérité |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Point visé | 4 583 | 3 042,7 | 3 105,0 | 3 109,8 | 17 / 7 |
+| Zone visée | 4 366 | 3 017,0 | 3 081,8 | 3 078,8 | 14 / 5 |
+| Autre zone | 3 192 | 2 226,3 | 2 373,8 | 2 375,8 | 16 / 1 |
+| Franchissement | 283 | 210,7 | 208,7 | 208,7 | 1 / 2 |
+| Nouveauté ou franchissement | 4 128 | 2 911,5 | 2 918,0 | 2 918,0 | 2 / 1 |
+| Défaite | 14 | 5,7 | 5,7 | 5,7 | 0 / 0 |
+
+Pour l’effet distant, 5 371 492 programmes évalués se réduisent à 2 882 311 signatures sur observations et choix, puis à 30 996 réponses distinctes sur les choix seuls, cumulées sur les décisions. Chaque nombre additionne des évaluations locales. Il ne représente ni autant de règles définitivement apprises ni une couverture du catalogue.
+
+Dans 7 864 cas comparables, le geste réel franchit 295 fois et un geste au moins en donne l’occasion 301 fois. Si le meilleur score de franchissement est seul en tête et remplace systématiquement le geste, on récupère deux franchissements pour 55 pertes en fixe et 57 après révision. Même une avance supérieure à 0,3 ne sauve qu’une occasion pour six pertes avec la révision. Pour le seul effet distant cette dernière marge produit 64 gains et 21 pertes de cet effet. L’effet peut se limiter à un changement parasite. On essaiera d’utiliser ce résultat pour choisir une investigation sans supprimer une simulation déjà étayée. Cinq nouveaux tests réussis.
