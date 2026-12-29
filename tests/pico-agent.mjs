@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { BrowserV6Agent } from '../src/runtime/v6-agent.ts';
 import { V6AgentService } from '../src/runtime/v6-agent-service.ts';
-import { createNativeV6Runtime } from '../src/logos-engine/v6-native-runtime.ts';
+import { campaignNodeLimit, createNativeV6Runtime } from '../src/logos-engine/v6-native-runtime.ts';
 import { createPicoBackend } from '../src/games/pico/backend.ts';
 import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { createTransportPortfolio } from '../src/sic/transport-portfolio.ts';
@@ -98,4 +98,12 @@ test('Rebind by shape after a palette permutation and translation, reject ambigu
         moved[y + Math.floor(src / scene.width) * n + j][x - 1 + (src % scene.width) * n + i];
   assert.equal(readTransport(broken), undefined);
   assert.equal(family.before(p, 0, { frame_rows: broken }).admitted, false);
+});
+
+test('Long sessions reserve graph capacity from the declared action budget', () => {
+  const campaign = { targetLevels: 20, levelActionCaps: Array(20).fill(600) };
+  assert.equal(campaignNodeLimit(campaign), 48000);
+  assert.equal(campaignNodeLimit({ ...campaign, maxActions: 800 }), 16384);
+  assert.equal(campaignNodeLimit({ targetLevels: 1, levelActionCaps: [600] }), 16384);
+  assert.equal(campaignNodeLimit({ targetLevels: 1, levelActionCaps: [1000000] }), 65536);
 });
