@@ -118,3 +118,34 @@ test('equal totals do not certify identical results, interventions or a neutral 
   assert.throws(()=>compare({totals:{...a.totals,gestures:a.totals.gestures+1}}));
   assert.throws(()=>usage({families:{initial:{...b.families.initial,both:b.families.initial.model+1}}}));
 });
+
+test('register counts separate reading changes, judged actions and comparable effects',async()=>{
+  const {checkedUnits}=await import('../../scripts/unified/variation-report.mjs');
+  const {unitCounts}=await import('../../src/gsa/factors/register-units.mjs');
+  const data={...unitCounts(),inspections:9,splits:6,unresolved:2,revised:1,proposals:6,selected:4,
+    accepted:3,failed:1,compared:2,recovered:1,overturned:1,witnessed:2,acquired:1};
+  const read=changed=>checkedUnits({totals:{gestures:8},unitChecks:{...data,...changed}});
+  assert.deepEqual(read({unused:4}),data);
+  assert.equal(checkedUnits({}),undefined);
+  for(const change of [{selected:5},{compared:5},{recovered:2},{splits:1},
+    {marked:10},{witnessed:4},{acquired:3},{refuted:-1},{credit:.5}])assert.throws(()=>read(change));
+});
+
+test('headline tracks the most recent complete candidate, never an ablation or the highest score',async()=>{
+  const {headline}=await import('../../scripts/unified/variation-report.mjs');
+  const side={method:'a',test:'b'},review={initial:1,groups:{initial:{size:1}},rows:[{M:side,P:side},{M:side,P:side}]};
+  const base={tag:'U313z',policy:'counted-factoredframecomparisons',cohort:'a',totals:{finished:4,games:8,levels:40}};
+  const a={...base,tag:'first',policy:'counted-factoredcoupledchecks'};
+  const control={...a,tag:'partial',policy:a.policy+'withouttapetrials'};
+  const b={...a,tag:'second',policy:'counted-factoredunitchecks',totals:{...base.totals,finished:3},
+    manifest:'versions',history:'past',trajectory:'trace',footprint:'results'};
+  const meter={...b,tag:'counter',families:{}};
+  assert.deepEqual(headline(review,[base]),{n:1,models:1,principles:1});
+  assert.equal(headline(review,[base,a,control]).tag,'first');
+  const v=headline(review,[base,a,b,control,meter]);
+  assert.equal(v.tag,'second');assert.equal(v.meter,'counter');
+  for(const name of ['policy','manifest','trajectory','history','footprint'])
+    assert.equal(headline(review,[base,b,{...meter,[name]:'other'}]).meter,null);
+  assert.throws(()=>headline(review,[base,{...b,cohort:'new'}]));
+  assert.throws(()=>headline({...review,rows:[{P:side}]},[base,b]));
+});

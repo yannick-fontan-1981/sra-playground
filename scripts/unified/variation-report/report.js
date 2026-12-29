@@ -297,15 +297,34 @@ function renderJoin(){
   $('first').onclick=()=>go({view:'read'});
   $('second').onclick=()=>go({view:'read',w:z,s:b});
 }
+function headlinePanel(){
+  const u=joined.headline;
+  const run=joined.native.find(r=>r.tag===u.tag),reference=joined.native.find(r=>r.tag===u.base);
+  const metrics=[['modèles codés et testés',u.models,u.n],['principes codés et testés',u.principles,u.n]];
+  let note='<p>Le résultat de la version complète reste à mesurer.</p>';
+  if(run&&reference){
+    metrics.push(['jeux terminés',run.totals.finished,run.totals.games],['niveaux franchis',run.totals.won,run.totals.levels]);
+    const delta=run.lostGames||run.lostLevels?losses(run):'aucune perte détectée';
+    note='<p><strong>'+qr(run.tag)+' · Dernier candidat complet testé</strong> · '+fmt(run.totals.gestures)+' gestes. '+
+      'Référence '+qr(reference.tag)+' avec '+fmt(reference.totals.finished)+' jeux et '+fmt(reference.totals.won)+' niveaux. '+
+      cap(delta)+'. '+(run.additions?fmt(run.additions)+' nouvelle(s) admission(s).':'Aucune nouvelle admission.')+'</p>'+
+      '<p class="hint">'+(u.meter?'Les mesures d’activité de '+qr(u.meter)+' ont les mêmes empreintes de scores et de gestes que ce candidat.':
+      'Les mesures d’activité ci-dessous proviennent d’un autre passage. Leur équivalence avec ce candidat reste à vérifier.')+'</p>';
+  }
+  return '<section id="familyHeadline"><div class="metric">'+metrics.map(([label,a,b])=>
+    '<div><span>'+fmt(a)+' / '+fmt(b)+'</span>'+label+'</div>').join('')+'</div>'+note+
+    '<div class="tools">'+[['familles','Parcourir les familles'],['panel','Comparer les essais'],['ecarts','Examiner les écarts'],['diagnostic','Où se perd l’effet ?']].map(([to,label])=>
+      '<button data-section="'+to+'">'+label+'</button>').join('')+'</div></section>';
+}
 function renderTotals(){
   const n=bindings.length,q=data.fields.length,m=Object.values(variants).flat().length;
-  const metrics=[['situations de référence',n],['idées de modèle réutilisables',m],['protocoles réutilisables',m],['applications construites',2*n*m]];
   const summary=stats.all;
   $('content').innerHTML='<span class="eyebrow">État du travail · '+q+' questions sur '+questions.length+' dans ce relevé</span>'+
-    '<h1>Ce que mesure le rapport</h1>'+
-    '<p>Chaque couple donne deux fiches. Les 207 couples historiques sont issus de 60 jeux. Sept couples ont été ajoutés avec M0R0. Une même idée est appliquée à différentes situations et tient en quatre essais comparables.</p>'+
-    '<div class="metric">'+metrics.map(([label,v])=>'<div><span>'+fmt(v)+'</span>'+label+'</div>').join('')+'</div>'+
-    activityPanel(joined.native)+fieldSummary()+collectionTotals()+progress()+'<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
+    '<h1>Élargissement des familles HID</h1>'+
+    '<p>Les '+fmt(data.review.groups.initial.size)+' familles historiques ont chacune un modèle et un principe. Les sept compléments issus de M0R0 sont suivis séparément. Le test de chaque côté vérifie un appel dans le code. Le score vient du pilote autonome.</p>'+
+    headlinePanel()+
+    activityPanel(joined.native)+fieldSummary()+collectionTotals()+
+    '<h2>Volume du laboratoire</h2><p>Les '+fmt(m)+' variations communes combinées aux '+fmt(data.review.groups.initial.size)+' familles donnent '+fmt(m*data.review.groups.initial.size)+' associations côté modèle et autant côté principe. Avec les sept compléments, le total des deux côtés atteint '+fmt(2*n*m)+'. Le même programme peut servir dans de nombreuses associations. Une association ne garantit aucune action du pilote.</p>'+progress()+'<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
     table(['Question','Idées de modèle','Protocoles','Applications','Essais prévus','Modèles sur '+n,'Principes sur '+n],questions.map((t,i)=>{
       const count=variants[i].length;
       return [count?'<button data-q="'+i+'">'+t[1]+'</button>':t[1],count||'En attente',count||'En attente',fmt(2*n*count),fmt(8*n*count),...data.anchors.totals[i].map(fmt)];
@@ -322,6 +341,7 @@ function renderTotals(){
   bindMatrix();
   bindCollection();
   bindProgress();
+  document.querySelectorAll('[data-section]').forEach(el=>el.onclick=()=>jump(el.dataset.section));
   bindTraces();
   $('exampleSelection').onclick=()=>openSerial(0);
   document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>go({view:'read',a:+btn.dataset.q,i:0}));
@@ -358,6 +378,7 @@ function jump(entry){
   if(id==='ECARTS'||id==='PANEL'||id==='FAMILLES'||id==='ACTIVITE'||id==='DIAGNOSTIC'||id==='TEMOINS'||id==='TRAJET'||id==='REPERES'||id==='CLASSEMENT'){
     go({view:'totals'});const block=id==='ECARTS'?'exceptionList':id==='PANEL'?'panelHistory':id==='FAMILLES'?'familyRoutes':id==='ACTIVITE'?'activityPanel':id==='CLASSEMENT'?'orderProof':id==='REPERES'?'frameProof':id==='DIAGNOSTIC'?'gapPanel':id==='TRAJET'?'operatorProof':'roleProof';
     if(id==='REPERES'||id==='CLASSEMENT'||id==='FAMILLES')$(block).open=true;
+    try{history.replaceState(null,'','#'+id.toLowerCase())}catch{}
     requestAnimationFrame(()=>$('content').querySelector('#'+block)?.scrollIntoView({block:'start'}));return;
   }
   const pair=id.split('-');

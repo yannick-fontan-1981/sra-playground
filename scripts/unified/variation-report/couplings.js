@@ -59,15 +59,19 @@ function routeExplorer(){
     '<div class="tools"><label>Groupe<select id="routeGroup">'+
       '<option value="initial">207 familles historiques</option><option value="same">Une fonction commune</option>'+
       '<option value="distinct">Deux fonctions distinctes</option><option value="own">Deux fonctions exclusives</option>'+
-      '<option value="extra">Sept extensions</option></select></label>'+
+      '<option value="separate">Sans question commune aux deux essais</option><option value="extra">Sept extensions</option></select></label>'+
       '<label>Question<select id="routeQuestion"><option value="">Toutes</option>'+
       questions.map((t,i)=>'<option value="'+i+'">'+escapeHtml(t[1])+'</option>').join('')+
-      '</select></label><label>Famille<select id="routeFamily"></select></label></div>'+
+      '</select></label><label>Liens pour cette question<select id="routeSide" disabled>'+
+        '<option value="any">Au moins un côté</option><option value="both">Les deux côtés</option>'+
+        '<option value="M">Modèle seul</option><option value="P">Principe seul</option>'+
+        '<option value="none">Aucun côté</option></select></label>'+
+      '<label>Famille<select id="routeFamily"></select></label></div>'+
     '<div id="routeDetail" aria-live="polite"></div></details>';
 }
 function bindRoutes(){
   const field=$('routeFamily'),group=$('routeGroup'),axis=$('routeQuestion'),detail=$('routeDetail');
-  const entries=data.references.entries;
+  const sideFilter=$('routeSide'),entries=data.references.entries;
   const idOf=t=>t.method.split('@')[0];
   const functions=new Map(entries.map(t=>[t.fn,t]));
   const use=new Map();
@@ -97,21 +101,29 @@ function bindRoutes(){
     };
   }
   function apply(wanted=field.value){
+    sideFilter.disabled=axis.value==='';
+    if(sideFilter.disabled)sideFilter.value='any';
     const items=bindings.flatMap((b,i)=>{
       const r=data.review.rows[i];
       if(!r||Boolean(b.initial)===(group.value==='extra'))return [];
       if(group.value==='same'&&!same(r)||group.value==='distinct'&&same(r)||group.value==='own'&&!own(r))return [];
-      if(axis.value!==''&&!r.M.questions.includes(+axis.value)&&!r.P.questions.includes(+axis.value))return [];
+      if(group.value==='separate'&&r.M.questions.some(q=>r.P.questions.includes(q)))return [];
+      if(axis.value!==''){
+        const m=r.M.questions.includes(+axis.value),p=r.P.questions.includes(+axis.value);
+        const mode=m?(p?'both':'M'):(p?'P':'none');
+        if(sideFilter.value==='any'?mode==='none':mode!==sideFilter.value)return [];
+      }
       return [option(i,b.id+' · '+b.title)];
     });
     field.replaceChildren(...items);
     if(items.some(t=>t.value===String(wanted)))field.value=wanted;
     field.disabled=!items.length;draw();
   }
-  field.onchange=draw;axis.onchange=group.onchange=()=>apply();
+  field.onchange=draw;sideFilter.onchange=axis.onchange=group.onchange=()=>apply();
   apply(byId.get('W014'));
 }
 
+const losses=r=>fmt(r.lostGames)+' jeu'+(r.lostGames>1?'x':'')+' et '+fmt(r.lostLevels)+' niveau'+(r.lostLevels>1?'x':'')+' perdus';
 function factorialPanel(){
   if(!joined.interactions?.length)return '';
   const sign=n=>(n>0?'+':'')+fmt(n);
@@ -147,6 +159,18 @@ function panelHistory(native){
     }))+isolated+factorialPanel()+coverage+'<p class="hint">Les résultats avec et sans compteur servent à contrôler la mesure. Les passages répétés sur ce panel ne sont pas des évaluations sur de nouveaux univers.</p></section>';
 }
 
+function registerMeasurements(native){
+  const rows=native.filter(t=>t.units);
+  if(!rows.length)return '';
+  return '<section id="unitProof" class="card"><h3>Quand le pilote change-t-il le découpage d’un registre ?</h3>'+
+    '<p>Le pilote confronte la forme continue, les graduations et la largeur observée lors d’une insertion. Une vérification sur la représentation portée par le mobile peut départager deux lectures. La longueur à prédire ne fait pas partie des indices admis.</p>'+
+    table(['Passage','Lectures','Conflits de découpage','Découpage révisé','Doutes conservés','Largeur employée','Ajouts vérifiés','Mesures apprises','Invalidations'],
+      rows.map(({tag,units:u})=>[qr(tag),...[u.inspections,u.splits,u.revised,u.unresolved,u.calibrated,u.witnessed,u.acquired,u.invalidated].map(fmt)]))+
+    '<p>Une même commande peut comporter une lecture avant le geste et une après son effet. La comparaison suivante porte uniquement sur les effets des commandes retenues. Elle conserve la même prévision et les mêmes observations. Seule la lecture du registre change.</p>'+
+    table(['Passage','Propositions','Gestes retenus','Prévisions conformes','Prévisions réfutées','Effets comparés','Nouveaux accords','Accords perdus'],
+      rows.map(({tag,units:u})=>[qr(tag),...[u.proposals,u.selected,u.accepted,u.failed,u.compared,u.recovered,u.overturned].map(fmt)]))+
+    '<p class="hint">Une prévision conforme peut ne rien apporter au score. Un changement de lecture ne prouve pas à lui seul que le geste aurait été différent.</p></section>';
+}
 function activityPanel(native){
   const group=data.review.groups,base=group.initial,extra=group.extra;
   const v=native.findLast(t=>t.families);
@@ -181,9 +205,12 @@ function activityPanel(native){
     '<p>Les deux essais de '+fmt(a.sameAddress)+' familles utilisent la même fonction. Un seul appel peut donc figurer des deux côtés. On compte '+fmt(a.twoAddressesDecision)+' familles avec deux fonctions distinctes appelées avant un même geste.</p>'+
     (access.stepsWith?'<p>Sur '+fmt(access.actions)+' gestes, '+fmt(access.stepsWith.distinct)+' réunissent deux fonctions distinctes d’une famille historique, dont '+fmt(access.stepsWith.before)+' avant l’action. Un geste est compté une seule fois, même si plusieurs familles y participent.</p>':'')+comparison:'';
   const side=(z,q)=>z?label(z.called,z.contracts):fmt(q);
-  return top+'<div class="gap-grid">'+linked+shown+'</div>'+detail+routeExplorer()+
+  return top+'<div class="gap-grid">'+linked+shown+'</div>'+detail+registerMeasurements(native)+routeExplorer()+
     '<h3>Quelles questions sont traitées dans le code ?</h3>'+
     '<p>Un modèle ou un principe peut contribuer à plusieurs questions. Les '+fmt(extra.size)+' extensions restent séparées. Les '+fmt(base.possible)+' liens possibles par côté correspondent aux '+fmt(base.size)+' familles historiques multipliées par '+fmt(questions.length)+' questions.</p>'+
+    '<p id="axisDistribution">Sur ces '+fmt(base.possible)+' croisements, '+fmt(base.both)+' sont reliés aux deux essais, '+
+      fmt(base.model-base.both)+' au modèle seul, '+fmt(base.principle-base.both)+' au principe seul et '+
+      fmt(base.possible-base.model-base.principle+base.both)+' à aucun des deux. Le détail par famille permet de filtrer ces quatre cas en choisissant une question. Une question peut être sans objet pour une famille. Deux essais peuvent aussi en traiter deux différentes.</p>'+
     '<div id="activityQuestions">'+table(['Question',access?.sidesByAxis?'Modèles appelés / reliés':'Modèles reliés',access?.sidesByAxis?'Principes appelés / reliés':'Principes reliés',
       'Deux côtés reliés','Deux fonctions au même geste','Extensions M / P'],questions.map(([key,title],i)=>{
       const q=base.results[i],e=extra.results[i],m=access?.byAxis[key],s=access?.sidesByAxis?.[key];
@@ -195,7 +222,6 @@ function activityPanel(native){
 function fieldSummary(){
   const {primary:p,all,order:{total:t},native}=joined;
   const last=native.at(-1),reference=native.findLast(r=>!r.lostGames&&!r.lostLevels);
-  const losses=r=>fmt(r.lostGames)+' jeu'+(r.lostGames>1?'x':'')+' et '+fmt(r.lostLevels)+' niveau'+(r.lostLevels>1?'x':'')+' perdus';
   return '<h2>Du laboratoire à la décision</h2><section class="card" id="fieldSummary">'+
     '<div class="barline"><h3>Dernier panel masqué · '+last.tag+'</h3><span class="badge">'+last.totals.finished+' jeux sur 138</span></div>'+
     '<p>'+fmt(last.totals.won)+' niveaux gagnés sur 931 · '+fmt(last.totals.gestures)+' gestes · '+last.additions+' nouvelle'+(last.additions>1?'s admissions':' admission')+'.</p>'+

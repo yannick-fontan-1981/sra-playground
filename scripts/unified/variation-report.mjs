@@ -102,6 +102,41 @@ export function pairedVerdicts(rows,baseline){
   });
 }
 
+// Fixed completed checkpoints, without single-mechanism controls or
+// instrumented runs. Never choose the best score after looking at it.
+export function headline(review,native){
+  const base=native.find(t=>t.tag==='U313z');
+  const full=new Set(['counted-factoredcoupledchecks','counted-factoredunitchecks']);
+  const last=native.findLast(t=>full.has(t.policy)&&!t.families);
+  const n=review.groups.initial.size;
+  const bindings=review.rows.slice(0,n);
+  const count=k=>bindings.filter(r=>r?.[k]?.test&&r[k].method).length;
+  const models=count('M'),principles=count('P');
+  if(!base||bindings.length!==n||Math.min(models,principles)<review.initial)
+    throw Error('Incomplete headline evidence');
+  const result={n,models,principles};
+  if(!last)return result;
+  if(base.cohort!==last.cohort||base.totals.games!==last.totals.games||base.totals.levels!==last.totals.levels)
+    throw Error('Candidate needs a matched reference');
+  const meter=native.findLast(t=>t.families&&t.policy===last.policy&&t.manifest===last.manifest&&
+    t.history===last.history&&t.footprint===last.footprint&&t.trajectory===last.trajectory);
+  return {...result,tag:last.tag,base:base.tag,meter:meter?.tag??null};
+}
+
+export function checkedUnits(t){
+  if(!t.unitChecks)return;
+  const u=t.unitChecks;
+  const keys='inspections splits unresolved revised marked calibrated refuted proposals selected accepted failed compared recovered overturned witnessed acquired contradicted invalidated credit'.split(' ');
+  if(!keys.every(k=>Number.isSafeInteger(u[k])&&u[k]>=0)||
+     u.selected!==u.accepted+u.failed||u.selected>u.proposals||u.selected>t.totals.gestures||
+     u.recovered+u.overturned>u.compared||u.compared>u.selected||
+     u.splits>u.inspections||u.revised>u.inspections||u.unresolved>u.splits||
+     u.marked+u.calibrated>u.inspections||u.witnessed>u.accepted||
+     u.acquired+u.contradicted>u.witnessed||u.credit>u.selected)
+    throw Error('Inconsistent register comparison');
+  return Object.fromEntries(keys.map(k=>[k,u[k]]));
+}
+
 export function checkMeter(v,review){
   if(!v.families)return;
   const data=v.families,{initial,extra}=review.groups;
@@ -141,7 +176,7 @@ function joinedTrials(book,ideas,review){
   const native=panels.slice(start).map(tag=>{
     const t=evidence(tag);
     checkMeter(t,review);
-    return {tag,totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
+    return {tag,...t.unitChecks&&{units:checkedUnits(t)},totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
       additions:t.enrolled.length,source:t.source,cohort:t.reference,history:t.prior,cost:t.cost,manifest:t.code.manifest,footprint:t.footprint,
       ...t.families&&{families:t.families},trajectory:t.trajectory??null,paired:t.paired??null,effort:t.jointEffort??null,needs:t.needs??null,...t.pulse&&{pulse:t.pulse},
       ...t.likeness&&{likeness:t.likeness,projections:t.projections},
@@ -149,7 +184,7 @@ function joinedTrials(book,ideas,review){
   });
   return {links,order,interventions,scales:batch.scales,all:batch.all,primary:batch.primary,
     byQuestion:batch.byQuestion,adversarial:batch.adversarial,native,
-    contrasts:contrasts(native),interactions:interactions(native),comparison:pairedVerdicts(native.slice(native.findIndex(t=>t.tag==='U313z')),'U313z')};
+    headline:headline(review,native),contrasts:contrasts(native),interactions:interactions(native),comparison:pairedVerdicts(native.slice(native.findIndex(t=>t.tag==='U313z')),'U313z')};
 }
 function groundDisplay(result){
   const {rows,results}=result;

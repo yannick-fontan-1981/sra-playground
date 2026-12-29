@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U337a** · [Détail des réponses, croisements et fonctions exercées](evidence/U337a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U338a** · [Détail des réponses, croisements et fonctions exercées](evidence/U338a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -94,8 +94,10 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U326p](evidence/U326p-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U326s](evidence/U326s-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U326t](evidence/U326t-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
+| [U326q](evidence/U326q-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
+| [U326b](evidence/U326b-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U337a W016` lit un dossier, `--check U337a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U338a W016` lit un dossier, `--check U338a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11958,3 +11960,20 @@ Le candidat `counted-factoredunitchecks` prolonge directement U325z. Il n’ajou
 **Essais.** La sélection de 3 059 tests passe. Dans le [contrôle de la voie d’exécution](../../tests/unified/register-units.test.mjs), une insertion établit une largeur de trois unités visibles. Un deuxième signe identique est correctement séparé, puis l’effacement vise sa propre position. Une absence de modification sur le deuxième geste invalide la mesure. Les 4 064 inscriptions du premier ensemble et les contrôles de changement de présentation de U335a reproduisent les mêmes chiffres. La lecture est encore limitée par la visibilité du porteur, la stabilité de l’échelle et l’existence d’une édition vérifiable. Une graduation ne constitue pas nécessairement un symbole, même quand le choix calculé est correct.
 
 **Qualification.** Comparer les deux versions intégrales à population constante, puis rejouer le candidat avec le compteur indépendant des familles. Ne pas attribuer une amélioration à la lecture avant d’avoir vérifié les écarts de décisions et les résultats natifs.
+
+### U338a · Mesurer l’effet des registres et des réécritures séparément
+
+On compare quatre passages sur le même code U325a, avec les mêmes 138 jeux et 931 niveaux, le même historique d’admission et les autres options inchangées. A désigne la lecture des registres et les contrôles d’exécution, B les réécritures typées. Les temps en secondes sont cumulés sur le panel. Le coût mesuré dépend aussi de la charge de la machine.
+
+| Rejeu | Mécanismes à l’essai | Jeux | Niveaux | Gestes | Annulations | Reprises | Durée cumulée | Processeur |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [U326b](evidence/U326b-verdict.json) | Aucun | 61 | 447 | 16 028 | 32 | 5 | 3 122,068 | 3 467,813 |
+| [U326q](evidence/U326q-verdict.json) | A | 60 | 442 | 16 002 | 33 | 5 | 2 436,308 | 2 905,241 |
+| [U326t](evidence/U326t-verdict.json) | B | 61 | 447 | 16 028 | 32 | 5 | 2 534,682 | 3 018,153 |
+| [U325z](evidence/U325z-verdict.json) | A et B | 60 | 442 | 16 002 | 33 | 5 | 2 704,129 | 3 127,809 |
+
+Les deux bras sans A ont les mêmes empreintes de scores et de gestes que la référence U313z. Les deux avec A ont les mêmes empreintes l’un que l’autre. L’effet marginal de A, avec et sans B, est de −1 jeu, −5 niveaux, −26 gestes et +1 annulation. Ces gestes en moins accompagnent une perte de progression. L’effet marginal de B et l’interaction A × B valent zéro sur ces cinq mesures. Aucune admission. Ce test isole un groupe d’opérations. Il ne suffit pas à imputer le défaut au seul découpage des symboles.
+
+**Lecture du bilan.** Le rapport prend le dernier passage intégral qualifié pour la comparaison, y compris lorsqu’il perd un jeu. Il affiche séparément les essais de contrôle et les compteurs d’appels. Les [207 modèles et 207 principes](evidence/U338a-expansion.json) ont un lien mesuré chacun entre essai et fonction. Les [attributions de questions](evidence/U338a-questions.json.gz) résultent de la lecture des essais. Parmi les 2 898 croisements des 207 familles avec les 14 questions, 163 sont attribués aux deux côtés, 325 au seul modèle, 360 au seul principe et 2 050 à aucun des deux. Les 163 croisements concernent 141 familles dont 22 avec deux questions communes. Dans les 66 autres, les questions des deux essais sont disjointes. Le rapport permet de retrouver ces groupes. Chaque lien reste à examiner sur le fond avant d’en déduire un besoin ou un taux de couverture.
+
+**Reprise.** Les 4 361 tests de la suite unifiée U337a passent sans omission. Vérifier U337z avec toutes les options des 207 familles, puis comparer la trajectoire avec celle du compteur indépendant. Conserver la référence sans perte pendant cette qualification.
