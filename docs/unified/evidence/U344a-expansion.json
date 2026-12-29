@@ -1,0 +1,3053 @@
+{
+  "scope": "paired executable checks, independent of pilot activity or blind transfer",
+  "contracts": "a0c5433090ac9b12f5fd783fee8f76db09ca52f0e0b20ccd6d6b7630ec3bbfd2",
+  "suite": {
+    "expansion-access.test.mjs": "1e727048b693134c6116312387361f78b3e5de50d6a2f0c00f6763678f59e2cb",
+    "expansion-balances.test.mjs": "66a6e7063e31ea62239301d3cdfebc14d808c4f66fd72658f2297ce4458c4264",
+    "expansion-consumers.test.mjs": "8a1afe00d0b8fe6a98bba3ba383a792dfe56aeb5027cc5f7651527908d3f00fb",
+    "expansion-contacts.test.mjs": "8e44947bf9fc27d4fdc20a74f2fc950e0d1196d86c119196fb53be5b1156d7b4",
+    "expansion-coupledchecks.test.mjs": "4fbfcd78b0b01fbb250a71db508f4a29846d07e668eb76fe825c617f8c4d3cc5",
+    "expansion-drifts.test.mjs": "2bcf88777208314ade90729c580e3892dfb8b2ab2906d08f153f05458f76b9b5",
+    "expansion-effortnet.test.mjs": "98b630615248801a8d80d5482b0d820e8cce12231667c83f29661467aa56bc90",
+    "expansion-enclosures.test.mjs": "5c655d929f1f518b3f6b0a6827c327ea42d75d8d19ded6d69fb375ea91d0d599",
+    "expansion-episodetests.test.mjs": "1478d3a16e9bce434cd17ab804ad3501a629ec35668dca4825427d6670a4ef51",
+    "expansion-fields.test.mjs": "a6f81770870c2e5ab55b9ed994864b18c5fb17b49ecad7fb68a9574f7363762b",
+    "expansion-journeys.test.mjs": "35153c09f5d4db3225f9b11d63aab2eaa309796005a67e03df6c09e1cfd136bb",
+    "expansion-latticeviews.test.mjs": "67f0eddfbf6cae6cba3b2d034b30c67143aae7b1c0f85f2cc0cbc5688eadc055",
+    "expansion-layers.test.mjs": "931851844f71255ae662e31d8e19313c02fd0457df39ada1ceacdc48b7d7a12a",
+    "expansion-marginals.test.mjs": "0547ec2ea533335f16d82201268db4825ca08632db56b1f7fa5e2b28a66bfd96",
+    "expansion-mobilitytrials.test.mjs": "ece7e945503123257469d8f5e845ab9afa280b40edf9f32fbda3db794ab4a862",
+    "expansion-participants.test.mjs": "91588945b25b95fc94e4372d88438b6a04bd559ee83bf84e91155a6ff96e21db",
+    "expansion-precursors.test.mjs": "af753a8dbaeb2976bcab9def2c4debd08910c1006389b6a46abc4cd9d27c2657",
+    "expansion-reservations.test.mjs": "607bdffc8015fcc91752b79ed1587dd34b66adacda768032d86fe41384eede11",
+    "expansion-rounds.test.mjs": "fe4fb94943f873b3d038a0604842ddc74f6bda81d334432d95045935910dbb80",
+    "expansion-samples.test.mjs": "a59fbd98cf36d2e3f16fdf7ed43c0320cfc15ac6b5a75502fc1a5f7440026e00",
+    "expansion-scopedprograms.test.mjs": "559b5c9bb4fd7887fc890250affdeeae6b2a80d6283e827b917473e961c5ba92",
+    "expansion-sequencetrials.test.mjs": "8b84cc415d9ecbf9b50bb001102a40ff6411d11f83116d4f1eeaa15c65ee7b14",
+    "expansion-serviceconditions.test.mjs": "410289240b89b78221c14c3bfd25971ee0bdbb2d09271ce6524f3517fed4f0e4",
+    "expansion-stocks.test.mjs": "f5b2a4441def9d1254d4f0e21788de0d5bd08d319677b54984884a92c7c3feea",
+    "expansion-surveys.test.mjs": "79c9e9d98d17da520810efb1fc7a8871db6493b65e20a7e6b64957097dfcd96f",
+    "expansion-tabletrials.test.mjs": "5fb48266a6dfa2cc0fa0e7bf0a2044d24ed2164e0addb7fd8e15a56e7d31d167",
+    "expansion-tapetrials.test.mjs": "83835b0a1220d729ad63747ae987d171e991f1171400096d75a8803b10dffebb",
+    "expansion-timeconditions.test.mjs": "785bb3b66007efa84c4e4a703ceec80d81b674973893e3b2d6bb72e252323338",
+    "expansion-vectors.test.mjs": "f34a19d99a85f9c0fa73acc10e8c5a8776f1a2bc60a7fa9764db396dead8ffa4"
+  },
+  "tests": 477,
+  "initial": {
+    "pairs": 207,
+    "models": 207,
+    "principles": 207,
+    "both": 207
+  },
+  "additional": {
+    "pairs": 7,
+    "models": 7,
+    "principles": 7,
+    "both": 7
+  },
+  "total": {
+    "pairs": 214,
+    "models": 214,
+    "principles": 214,
+    "both": 214
+  },
+  "pending": [],
+  "checked": [
+    {
+      "id": "W001",
+      "origin": "AMZE/1",
+      "initial": true,
+      "contract": "56360e76dd1e1b0f6834dc8150e9edb86182f206a31eac9a9e64327e5f90193e",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "two arrivals at the same site support different continuations"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "infer a relative option using positive and negative prompts on approach"
+      }
+    },
+    {
+      "id": "W002",
+      "origin": "AMZE/2",
+      "initial": true,
+      "contract": "1c992c746cdfd0d7de75cb71113a76fa7e1dae766905c34bbd4921ab083a3622",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "batch fees for effects, distance, time and distinct novelties disagree"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "separate prices with crossed evidence and reserve the last part of a return"
+      }
+    },
+    {
+      "id": "W003",
+      "origin": "AMZE/3",
+      "initial": true,
+      "contract": "4d111f695b99643a69263097a1ed5ea7f1ade9d4fd346f6f4c182a16058cd34f",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "a hidden offer, a genuine absence and an observed refusal remain distinct"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "uncover a matching site before eliminating a putative option"
+      }
+    },
+    {
+      "id": "W004",
+      "origin": "AMZE/4",
+      "initial": true,
+      "contract": "2ead5682858de4e85f4e43e8ba79d679bddbe36ce2df709e6663978cf8d04fa5",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "a one-way edge has a predecessor but no physical inverse"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "price the return on the directed graph with obligations and resources"
+      }
+    },
+    {
+      "id": "W005",
+      "origin": "AS66/1",
+      "initial": true,
+      "contract": "a0b0b0ee84db00d8d6326758feb3b7bef6995023ef0f235955eba7a38df98f6c",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "directed seams may apply to one side only"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a crossing, a refusal and missing feedback have distinct consequences"
+      }
+    },
+    {
+      "id": "W006",
+      "origin": "AS66/2",
+      "initial": true,
+      "contract": "1956eff8fca493cc89a06339dde19fe4b19010f2f7303b072cee4e70a89f0ec4",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a shared command can advance one clock and leave another behind"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "insert safe waits until the predicted passage clears"
+      }
+    },
+    {
+      "id": "W007",
+      "origin": "AS66/3",
+      "initial": true,
+      "contract": "5f6b9356c2997a38d22ce4f5f184f4602990f8bb6f11784d63ab9895657aa058",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "the first encounter, last encounter and exchange differ"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a reverse ordering distinguishes an irreversible prerequisite"
+      }
+    },
+    {
+      "id": "W008",
+      "origin": "AS66/4",
+      "initial": true,
+      "contract": "f5a9e58909b67859e8f0d5cfe2149e482d490ea6ad259ee2df0539b68e0572e1",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "permanent, instantaneous and expiring obligations have different identities"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "retention candidates can restore an otherwise unreachable outcome"
+      }
+    },
+    {
+      "id": "W009",
+      "origin": "CATL/1",
+      "initial": true,
+      "contract": "4b26385adee994a68e1f95b967e877c476ceeb58f4c6ad60f58ebd324f19c30d",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "an interval, a frequency and a recurrent class have different cardinalities"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "equivalent thresholds survive until a repeated observation separates them"
+      }
+    },
+    {
+      "id": "W010",
+      "origin": "CATL/2",
+      "initial": true,
+      "contract": "37f70178e6c782eee6884c661c3ac1571ee9b19e7145c216c6d1cb7ef8674d43",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a repeated run can induce a label independent of the class vocabulary"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "compressing a sequence is rejected if a label depends on length of a run"
+      }
+    },
+    {
+      "id": "W011",
+      "origin": "CATL/3",
+      "initial": true,
+      "contract": "5127e28e8c736c8e15497974b3c4e6aa99b503198f55541eae8203c56f46d383",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a three-part majority is induced and aliases cannot silently vote twice"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a joint loss distinguishes agreement, conjunction and a majority"
+      }
+    },
+    {
+      "id": "W012",
+      "origin": "CATR/1",
+      "initial": true,
+      "contract": "71911e12eb6db5f49bded82f454b4cbf1a236527337da457b27979b149d0d03c",
+      "M": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "a change of frame can transpose a contribution and leave the other data alone"
+      },
+      "P": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "after a change of local basis every incidence must still be explained"
+      }
+    },
+    {
+      "id": "W013",
+      "origin": "CATR/2",
+      "initial": true,
+      "contract": "769c88d230e47c4862f33c0b232e7f67a8e8bb2748248eafb371a2a7be45593a",
+      "M": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "local cancellation can coincide with a nonzero secondary response"
+      },
+      "P": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "compensation is successful only if it also preserves secondary constraints"
+      }
+    },
+    {
+      "id": "W014",
+      "origin": "CATR/3",
+      "initial": true,
+      "contract": "b878df32cab5a22c19b3b338f955c64bb28a24f946a16499f900ff6c206c169d",
+      "M": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "equal final contributions can hide a missing authorization on the first move"
+      },
+      "P": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "check the cost and rights of both prefixes even under commutative updates"
+      }
+    },
+    {
+      "id": "W015",
+      "origin": "CAVA/1",
+      "initial": true,
+      "contract": "b2debb1d69cb5acb144b6d0af220e40aa7496c7794cf813f459807090d8e7610",
+      "M": {
+        "file": "expansion-access.test.mjs",
+        "check": "a shared offer can have different owners on two sides and overlap on a third"
+      },
+      "P": {
+        "file": "expansion-access.test.mjs",
+        "check": "choose a separating command and distinguish one, several, a site, or missing evidence"
+      }
+    },
+    {
+      "id": "W016",
+      "origin": "CAVA/2",
+      "initial": true,
+      "contract": "e77ffd0b0249c18e297656dbfd4a5375e8ff3a2282d06d356e3330af5a091ab5",
+      "M": {
+        "file": "expansion-access.test.mjs",
+        "check": "accumulated, simultaneous and parity grants can explain the same first event"
+      },
+      "P": {
+        "file": "expansion-access.test.mjs",
+        "check": "compare a single release with the visible count and leave unobserved victory open"
+      }
+    },
+    {
+      "id": "W017",
+      "origin": "CAVA/3",
+      "initial": true,
+      "contract": "08aed24d3590311e47515dcb561a8dd912ca5e50bcd4e5b03cd3e24d81730d38",
+      "M": {
+        "file": "expansion-access.test.mjs",
+        "check": "the same control changes a proper subset of each visual family"
+      },
+      "P": {
+        "file": "expansion-access.test.mjs",
+        "check": "entering the opened region must leave a continuation to the goal"
+      }
+    },
+    {
+      "id": "W018",
+      "origin": "CAVA/4",
+      "initial": true,
+      "contract": "64fb538ef8c755132cb3e5978cfbcb810d5d58ae6e8fd0b18fd3e565791057d8",
+      "M": {
+        "file": "expansion-access.test.mjs",
+        "check": "one entrance has several independently observed outlets, conditioned by the approach"
+      },
+      "P": {
+        "file": "expansion-access.test.mjs",
+        "check": "test a shortcut on a credit path and seek an independent replacement"
+      }
+    },
+    {
+      "id": "W019",
+      "origin": "CAVA/5",
+      "initial": true,
+      "contract": "708cee61ee2c58e18e37479d88017cfd3cdcf484e199d528aa76e9233c8acc7f",
+      "M": {
+        "file": "expansion-access.test.mjs",
+        "check": "separate arrival, departure, holding and elapsed time, including an explicit recharge"
+      },
+      "P": {
+        "file": "expansion-access.test.mjs",
+        "check": "reserve a last use for the branch that cannot be replaced"
+      }
+    },
+    {
+      "id": "W020",
+      "origin": "COMB/1",
+      "initial": true,
+      "contract": "6e754a39f877a31fafc813ccc8dcb27e321d13c2ec13e0c0fb8e85618166c8ed",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "the swept prefix and initial state can independently grant several properties"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "equal lengths can yield different union sizes and preserve prior evidence on a return"
+      }
+    },
+    {
+      "id": "W021",
+      "origin": "COMB/2",
+      "initial": true,
+      "contract": "4e830a33aa00b30b385deab249a04eea3e3aab99bbfcb9020144fc9dde0a39a0",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "two layer transitions need different connectors between identical blocks"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "a transferred word is checked at every new exit before reusing it"
+      }
+    },
+    {
+      "id": "W022",
+      "origin": "COMB/3",
+      "initial": true,
+      "contract": "80afe1410a9bc391c280de2deb90419bd18ee0af46b8bbc744aa80ade71bdfc3",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "producing more than one result per edge lowers the optimistic bound"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "charge a proven connector only once and keep incomplete searches open"
+      }
+    },
+    {
+      "id": "W023",
+      "origin": "CONN/1",
+      "initial": true,
+      "contract": "0928573270b44ff8ab996c87b9367149c571dd1a46a1add4c9c94a09f03df186",
+      "M": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "geometrically identical groups can have different local and collective verdicts"
+      },
+      "P": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "local loss and later reactivation separate simultaneous from remembered completion"
+      }
+    },
+    {
+      "id": "W024",
+      "origin": "CONN/2",
+      "initial": true,
+      "contract": "a5e868b111ab78bcb088b3965b884e11d020ec597454e3cd1e4d94adf81b4514",
+      "M": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "a support can carry a stack and stop a line without satisfying either party"
+      },
+      "P": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "reassigning one occupied pair preserves access yet changes the recognized goal"
+      }
+    },
+    {
+      "id": "W025",
+      "origin": "CONN/3",
+      "initial": true,
+      "contract": "aa22bd8094aea5468edb0282627652c108ce7acccfa707a3256d0fa4eb6d0baf",
+      "M": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "interleaved automatic placements stop on the first achieved relation"
+      },
+      "P": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "an apparent later rescue is invalid after a first terminal reply"
+      }
+    },
+    {
+      "id": "W026",
+      "origin": "CONN/4",
+      "initial": true,
+      "contract": "b6c67d7c8cd7a9f8d38f81e9971b33fe2eef771f1fc3449593a23bfd5b78891e",
+      "M": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "same occupancy and same winning relations with a different legal order of entry"
+      },
+      "P": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "every reply must be legal and separable before certifying a conditional win"
+      }
+    },
+    {
+      "id": "W027",
+      "origin": "CONN/5",
+      "initial": true,
+      "contract": "099ddd0505a99c01243cdf0046757fc83ddcca0eb9f3239b4989bf2f8b471cca",
+      "M": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "a defence can also set up a different immediate threat after each response"
+      },
+      "P": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "reconsider even a deep heuristic only when all continuations survive the defence"
+      }
+    },
+    {
+      "id": "W028",
+      "origin": "CONN/6",
+      "initial": true,
+      "contract": "a2c2c3004cff92abb5bef0ea382b78ab93cdf6d3f5c32618562f3e3a53a93286",
+      "M": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "distinct winning shapes can share just one blocking event"
+      },
+      "P": {
+        "file": "expansion-rounds.test.mjs",
+        "check": "a counter-win resolves even several independent threats in one event"
+      }
+    },
+    {
+      "id": "W029",
+      "origin": "CRAF/1",
+      "initial": true,
+      "contract": "0babe1ff843d7f33f880bd99a1aacde26338cbc231a2d1c3a52d28929317d3be",
+      "M": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "separate reservation, change of custody and actual consumption"
+      },
+      "P": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "cancellation restores the original owner and never mints a second unit"
+      }
+    },
+    {
+      "id": "W030",
+      "origin": "CRAF/2",
+      "initial": true,
+      "contract": "0f7823b9d399ee475ee7b3fac0ee13d48650ef4d627f917a1e76f14c928ab57a",
+      "M": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "identical deliveries leave residues with different utility"
+      },
+      "P": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "verify recycling of byproducts and price the complete chain before offering production"
+      }
+    },
+    {
+      "id": "W031",
+      "origin": "CRAF/3",
+      "initial": true,
+      "contract": "90b08b28aded4ea3da6d32947c3ff7bc292a7025e9fdf41a7f80fc6425b1f2fb",
+      "M": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "identity, multiplicity and interchangeable uses are separate obligations"
+      },
+      "P": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "resume a half-loaded process and pay only for absent inputs and the final commitment"
+      }
+    },
+    {
+      "id": "W032",
+      "origin": "DAME/1",
+      "initial": true,
+      "contract": "ecaec539821a2c777c0afc486d20c16c12cd287007d39fcda73e0dd838e7526c",
+      "M": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "learn an oblique spaced span from occupied sites and the unfilled continuation"
+      },
+      "P": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "an occupied stop, an absent relay and a new invitation are distinguishable"
+      }
+    },
+    {
+      "id": "W033",
+      "origin": "DAME/2",
+      "initial": true,
+      "contract": "5a60b5950148e5adf7779c68cd35dcf24c775ae82cea4a06568c0dd02b62141e",
+      "M": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "removing one relay cancels invitations from a materially unchanged actor"
+      },
+      "P": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "a route forecast must recompute the second contact after each possible first mover"
+      }
+    },
+    {
+      "id": "W034",
+      "origin": "DAME/3",
+      "initial": true,
+      "contract": "3ac154b3e1efddbf149cc26dc98c72d1606370acc7b6a2e32ce089e1ee1879c5",
+      "M": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "a repeated focus can replace, accumulate or toggle without a physical displacement"
+      },
+      "P": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "a third observation is needed when offers overlap"
+      }
+    },
+    {
+      "id": "W035",
+      "origin": "DAME/4",
+      "initial": true,
+      "contract": "72c8db5988d0179e177f48ca8b079cfdb88f8d5b78f624e3d3e1bd7bd04ec8a1",
+      "M": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "final capacity, allowed classes and exclusive roles can hold jointly"
+      },
+      "P": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "preserve a scarce survivor when the size alone would allow the wrong branch"
+      }
+    },
+    {
+      "id": "W036",
+      "origin": "DAME/5",
+      "initial": true,
+      "contract": "8f8eff93d72d28c3fdc1eeb2e85f533077fe0c0f71b51d91f2ca93a8998ada86",
+      "M": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "either actor can use the same relay but only one allocation meets a tight budget"
+      },
+      "P": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "exclude one assignment, preserve an alternate witness and admit ignorance on truncation"
+      }
+    },
+    {
+      "id": "W037",
+      "origin": "DAME/6",
+      "initial": true,
+      "contract": "479b2bb084871f26aaa2ccfd11aeca8d37991d37904db4ebee9c3b6c367509ad",
+      "M": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "reach depends on both carrier rank and the current support"
+      },
+      "P": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "compare open, cut and unknown rays while varying only the rank"
+      }
+    },
+    {
+      "id": "W038",
+      "origin": "DAME/7",
+      "initial": true,
+      "contract": "321a4532234c1c4c593a31e71593f9b3aae0daf9edb7983cdf09539affd0b169",
+      "M": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "different trigger phases assign an attribute at different places"
+      },
+      "P": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "reconcile the public response and retain a learned attribute on a neutral support"
+      }
+    },
+    {
+      "id": "W039",
+      "origin": "DAME/8",
+      "initial": true,
+      "contract": "f53296948d48d80bf57a3c93e76fb7df263fbf17dce80880f1e2239c3473804a",
+      "M": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "the timing of a vacancy changes permission despite a shared destination"
+      },
+      "P": {
+        "file": "expansion-contacts.test.mjs",
+        "check": "a paired outlet returning to the just-cleared support cannot be used before its release"
+      }
+    },
+    {
+      "id": "W040",
+      "origin": "DICO/1",
+      "initial": true,
+      "contract": "6ad9011279b4a3298c109df177067c17f0204051bae82d07d1469824a6c874a3",
+      "M": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "a displaced transient can propagate without simultaneous illumination"
+      },
+      "P": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "identical endpoints with incomplete or missing intermediate evidence leave the cause open"
+      }
+    },
+    {
+      "id": "W041",
+      "origin": "DICO/2",
+      "initial": true,
+      "contract": "35bc55acca9fac15c335d7f86c78820ce4bf28d978a39a3ab34bf29d393c9427",
+      "M": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "equal instrument indices can refer to a different origin, aperture or set of points"
+      },
+      "P": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "restore the former reference after reinterpretation, allowing a reordered reading"
+      }
+    },
+    {
+      "id": "W042",
+      "origin": "DICO/3",
+      "initial": true,
+      "contract": "7eb99715e9d1b2bb065d4446f832f666659c1e3e1bc52896eead971155f93966",
+      "M": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "resolving identity can leave a paid change of mode and confirmation"
+      },
+      "P": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "fund all confirmation branches before paying for an experiment"
+      }
+    },
+    {
+      "id": "W043",
+      "origin": "DIM6/1",
+      "initial": true,
+      "contract": "3aa58c434da1f6f5a63b31629b5693abec0f79c4d3cd73e618e9ea96a0e6c03a",
+      "M": {
+        "file": "expansion-layers.test.mjs",
+        "check": "read local frames in a mixed, mirrored and independently resized legend"
+      },
+      "P": {
+        "file": "expansion-layers.test.mjs",
+        "check": "vary the reader of a surface and distinguish a freed floor from a replaced cover"
+      }
+    },
+    {
+      "id": "W044",
+      "origin": "DNOI/1",
+      "initial": true,
+      "contract": "4af3ad2e9c68cb17c35fe21cba5f4f8d36e57e11af7494119ffc413fb47a6b78",
+      "M": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "two coordinates can mark distant homologues without implicating their neighbours"
+      },
+      "P": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "a nonadjacent control tests the learned class, a local edit eliminates the hypothesis"
+      }
+    },
+    {
+      "id": "W045",
+      "origin": "DNOI/2",
+      "initial": true,
+      "contract": "074aae50a20e2979d0219c262181c8dc5619ec69e46203a68f35461384facdc8",
+      "M": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "two executable explanations of the same correction have different route lengths"
+      },
+      "P": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "choose one distinguishing command and count forecast equivalents only once"
+      }
+    },
+    {
+      "id": "W046",
+      "origin": "DNOI/3",
+      "initial": true,
+      "contract": "5c672e0fe9610a074bb8ea5390d11d14dfc4693f7f6f046c8209d67aecc9f31e",
+      "M": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "a regular oblique phase predicts a local minority instead of erasing it"
+      },
+      "P": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "phase shifts preserve frequencies but move the cells to which corrections belong"
+      }
+    },
+    {
+      "id": "W047",
+      "origin": "FITE/1",
+      "initial": true,
+      "contract": "a71a662322ddf1fd6bc29a4e1d436ac80b1a14bac0eafb7f9985fcd027ab9ef7",
+      "M": {
+        "file": "expansion-layers.test.mjs",
+        "check": "fixed pose can hide a distant displacement, a round trip or a restoration"
+      },
+      "P": {
+        "file": "expansion-layers.test.mjs",
+        "check": "a quiet return needs observations of both time and cost, and a real command interval"
+      }
+    },
+    {
+      "id": "W048",
+      "origin": "FITE/2",
+      "initial": true,
+      "contract": "ddbb9ec43e11a9b6ead46c1d3ddb4e505d15deac8b1c1b6f3ec4c0adeb9ce2c4",
+      "M": {
+        "file": "expansion-layers.test.mjs",
+        "check": "restoration can preserve a learned witness without preserving the material result"
+      },
+      "P": {
+        "file": "expansion-layers.test.mjs",
+        "check": "compare restored suffixes, withhold agreement after a conflict or missing step"
+      }
+    },
+    {
+      "id": "W049",
+      "origin": "FITE/3",
+      "initial": true,
+      "contract": "e1c8b8358b0dd6c0d0b7d865209cf183e416c65e598d454781766f16c7acbbac",
+      "M": {
+        "file": "expansion-layers.test.mjs",
+        "check": "autonomous costs can continue after the goal, stop on a fresh episode"
+      },
+      "P": {
+        "file": "expansion-layers.test.mjs",
+        "check": "count simultaneous charges and reject nominal completion when control returns at zero"
+      }
+    },
+    {
+      "id": "W050",
+      "origin": "FT09/1",
+      "initial": true,
+      "contract": "22816f190c83bf8df7754c4f9582f7fa67cbfe10531d10df76233e1a20e5d20b",
+      "M": {
+        "file": "expansion-balances.test.mjs",
+        "check": "project simultaneous prescriptions through two different frames and retain free coordinates"
+      },
+      "P": {
+        "file": "expansion-balances.test.mjs",
+        "check": "refuse contradictory translated goals before making any costly edit"
+      }
+    },
+    {
+      "id": "W051",
+      "origin": "FT09/2",
+      "initial": true,
+      "contract": "263f07ddd9cd1793027639dfb9974deb0604c2736547ede1842414d9dedd86ef",
+      "M": {
+        "file": "expansion-balances.test.mjs",
+        "check": "reverse costs start at all acceptable values, with unreachable residues and a free component"
+      },
+      "P": {
+        "file": "expansion-balances.test.mjs",
+        "check": "the cheapest admissible arrival may use more commands, including the empty solution"
+      }
+    },
+    {
+      "id": "W052",
+      "origin": "FT09/3",
+      "initial": true,
+      "contract": "1d121be97480dc225d65a28d47f572e3c4234dcf921c71fc9c8ef8d2b976d90c",
+      "M": {
+        "file": "expansion-balances.test.mjs",
+        "check": "a debit is proposed only after a measured decrease and respects both signed bounds"
+      },
+      "P": {
+        "file": "expansion-balances.test.mjs",
+        "check": "a temporary loss is admissible only when the ordered suffix repairs it within budget"
+      }
+    },
+    {
+      "id": "W053",
+      "origin": "FT09/4",
+      "initial": true,
+      "contract": "9ff60409234d9ddd39a3def905350f34421ecc429d6320c83db5f7585818e527",
+      "M": {
+        "file": "expansion-balances.test.mjs",
+        "check": "a directed relay chain stops at a cut, not necessarily at a silent receiver"
+      },
+      "P": {
+        "file": "expansion-balances.test.mjs",
+        "check": "first compare the transmitted sites, then predict a separate control of the same kind"
+      }
+    },
+    {
+      "id": "W054",
+      "origin": "GLOB/1",
+      "initial": true,
+      "contract": "4859c127f51a13725707567bef17aa944a3959cca755e84ebd625ed6c656ebcd",
+      "M": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "separate the effect of an arming command from the visible effect of a later command"
+      },
+      "P": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "change only the earlier trigger, find the shortest discriminating suffix and try its removal"
+      }
+    },
+    {
+      "id": "W055",
+      "origin": "GLOB/2",
+      "initial": true,
+      "contract": "fc1f48ff5a7a11e1cce39ebd53d06ecd37e0ede8387e65a37d4ca4caa78aa008",
+      "M": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "keep every origin of the same last controller state, including a self predecessor"
+      },
+      "P": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "a visible loop can change the next offer in the actual allocation planner"
+      }
+    },
+    {
+      "id": "W056",
+      "origin": "GLOB/3",
+      "initial": true,
+      "contract": "d7a4cc6c3ebe41d2658535bef4cd0e48606b943689145db9f3586f7d5ac20528",
+      "M": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "the same intermediate point with a different incident direction need not close a reaction"
+      },
+      "P": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "reason backward from the settled outcome and check it against the full response"
+      }
+    },
+    {
+      "id": "W057",
+      "origin": "GRAV/1",
+      "initial": true,
+      "contract": "cc520d3edc2eca62b50818d549e1dd37bf5135c404a75aa7d5f27b16dc75e4b3",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "occupancy distinguishes initial, released and jointly vacated sites"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "recover a joint vacancy law after a coloured cyclic permutation"
+      }
+    },
+    {
+      "id": "W058",
+      "origin": "GRAV/2",
+      "initial": true,
+      "contract": "a3b1ae9b8c510b53406a4aa55a1b4c3e4ee812d447f0362cba3966d278ee057b",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "acquired adhesion may be selective, even on equal types of sites"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "reopen only laws retaining the observed obstruction and free corridor"
+      }
+    },
+    {
+      "id": "W059",
+      "origin": "GRAV/3",
+      "initial": true,
+      "contract": "e6a41f86483f1c4af0fefa63f54150cded652411579679a940efd90547f17383",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "inverse gestures cancel only the commanded part of a multi-rate process"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a verified cycle refutes incompatible clock periods"
+      }
+    },
+    {
+      "id": "W060",
+      "origin": "GRAV/4",
+      "initial": true,
+      "contract": "80814c6ec7bf2a967ad7fb4748bf04e2cb9b79338f325a8cadb9eac5cbdb1da6",
+      "M": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a replacement can renew a place without keeping the original holder"
+      },
+      "P": {
+        "file": "expansion-fields.test.mjs",
+        "check": "a later credit separates continuity of site from identity"
+      }
+    },
+    {
+      "id": "W061",
+      "origin": "GRIL/1",
+      "initial": true,
+      "contract": "7baabda5e968312352176133db2ce5f1b776bf103acb87b84eb3f492255b1c55",
+      "M": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "an informative reveal need not be a material precondition for an identical declaration"
+      },
+      "P": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "only a matched intervention separates the cost of evidence from the price of a validated answer"
+      }
+    },
+    {
+      "id": "W062",
+      "origin": "GRIL/2",
+      "initial": true,
+      "contract": "322b6d7ad3f98c264232782d42c6935c2a57a82b112f05ee7bbe695e7203f79d",
+      "M": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "rejecting a collective declaration leaves all individual alternatives live"
+      },
+      "P": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "a joint contrast requires both single edits as controls"
+      }
+    },
+    {
+      "id": "W063",
+      "origin": "GRIL/3",
+      "initial": true,
+      "contract": "d184498d866ef1e517e35e63b46daebd756457f49c5ff329cadc5287891935cf",
+      "M": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "same return point can carry different beliefs, and changed geometry invalidates a receipt"
+      },
+      "P": {
+        "file": "expansion-surveys.test.mjs",
+        "check": "returning with portable evidence removes a now redundant probe"
+      }
+    },
+    {
+      "id": "W064",
+      "origin": "HANO/1",
+      "initial": true,
+      "contract": "3ee2ca3534dca4d709b8447ecdc5ce76ae62005642e7733e562993af166ac21b",
+      "M": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "reserving the last item leaves the opening intact and pays the first selection exactly once"
+      },
+      "P": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "keep the sender fixed while refusing one destination or all of them"
+      }
+    },
+    {
+      "id": "W065",
+      "origin": "HANO/2",
+      "initial": true,
+      "contract": "479d453416c0d25441fe7dd87f0c0d453501d6d096b4dd556499811afe7f2127",
+      "M": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "two equally empty slots can impose different extraction costs"
+      },
+      "P": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "simulate the actual release and final allocation, then reduce the remaining budget"
+      }
+    },
+    {
+      "id": "W066",
+      "origin": "HANO/3",
+      "initial": true,
+      "contract": "b346e15cc8cc192d222543d167ae723fa0b33683ee40e06aec04b5007b0aeea7",
+      "M": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "infer an inner procedure when an unrelated job surrounds the changed group"
+      },
+      "P": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "fresh roles for nested subsets require enough interchangeable supports at every depth"
+      }
+    },
+    {
+      "id": "W067",
+      "origin": "HDL2/1",
+      "initial": true,
+      "contract": "d57fe810162c228a7bb1aefeadf3e8e076861962d728cabc6eb22a903ab656c5",
+      "M": {
+        "file": "expansion-effortnet.test.mjs",
+        "check": "propagate through the network at departure, independent of chain length and enumeration"
+      },
+      "P": {
+        "file": "expansion-effortnet.test.mjs",
+        "check": "disabling an intermediate emission spares its own reception and removes downstream movement"
+      }
+    },
+    {
+      "id": "W068",
+      "origin": "HDLE/1",
+      "initial": true,
+      "contract": "ec8fb842c98737efa085f453854b240833d8cd04a37bfab4c29536860c0bc59c",
+      "M": {
+        "file": "expansion-effortnet.test.mjs",
+        "check": "count only active, oriented, independent transmitters at fixed centres"
+      },
+      "P": {
+        "file": "expansion-effortnet.test.mjs",
+        "check": "vary direction or engagement at fixed occupancy, withhold recognition until a vacancy reveals a support"
+      }
+    },
+    {
+      "id": "W069",
+      "origin": "HOLE/1",
+      "initial": true,
+      "contract": "f27c9222239afd9f4943f0be62efc5ccfd5026b6f12ca1fa2c7ad94048e3e927",
+      "M": {
+        "file": "expansion-enclosures.test.mjs",
+        "check": "nesting retains the partition of an interior after rescaling and deforming the exterior"
+      },
+      "P": {
+        "file": "expansion-enclosures.test.mjs",
+        "check": "relearn a local class coding, reject identical structural keys with rival labels"
+      }
+    },
+    {
+      "id": "W070",
+      "origin": "HOLE/2",
+      "initial": true,
+      "contract": "b403ee8f61bef6355840feb668a9bcc1bcd80d388929999c1f92f36459b773b6",
+      "M": {
+        "file": "expansion-enclosures.test.mjs",
+        "check": "lease starts at an actual selection and two complete observations can disagree later"
+      },
+      "P": {
+        "file": "expansion-enclosures.test.mjs",
+        "check": "reselect only after expiry and budget for all intervening selections"
+      }
+    },
+    {
+      "id": "W071",
+      "origin": "HOLE/3",
+      "initial": true,
+      "contract": "41c1c6e6f94fb0aa1ee027b90b43386a8f331650c20d6fd57cc2ca1bd572665a",
+      "M": {
+        "file": "expansion-enclosures.test.mjs",
+        "check": "distinguish an intermediate carrier from a changed receiver and from a cut"
+      },
+      "P": {
+        "file": "expansion-enclosures.test.mjs",
+        "check": "observe a remote modification, reject opaque scopes and replan from a verified reach"
+      }
+    },
+    {
+      "id": "W072",
+      "origin": "HOLE/4",
+      "initial": true,
+      "contract": "6e3f2975b8ec2660d860f7356b39e52040767a4f28234e2659f67ae72e6eedb4",
+      "M": {
+        "file": "expansion-enclosures.test.mjs",
+        "check": "preserve rival margins of a hidden region despite agreement on every visible cue"
+      },
+      "P": {
+        "file": "expansion-enclosures.test.mjs",
+        "check": "query a reachable disagreement, withhold judgment on a masked boundary"
+      }
+    },
+    {
+      "id": "W073",
+      "origin": "HOLE/5",
+      "initial": true,
+      "contract": "f3774450010d0461fef04f7977b8a0ee3e50ca99e181e67bc1e5e7af51042a7d",
+      "M": {
+        "file": "expansion-enclosures.test.mjs",
+        "check": "borrow a junction and repair it, without overwriting the stored origin"
+      },
+      "P": {
+        "file": "expansion-enclosures.test.mjs",
+        "check": "price restoration before accepting a shortcut, distinguish time limit from search budget"
+      }
+    },
+    {
+      "id": "W074",
+      "origin": "ISOS/1",
+      "initial": true,
+      "contract": "065bd156a51aa876195c13348e48041991864b1a2727926abf3fe740373cf0a8",
+      "M": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "fixed incidences recover the axes from partial views without relying on centroids"
+      },
+      "P": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "compare distinct exposed parts at their common translation without counting a hidden witness"
+      }
+    },
+    {
+      "id": "W075",
+      "origin": "ISOS/2",
+      "initial": true,
+      "contract": "698024eeba615a9cb73fc47b0c9cbc970755b056063215d459779d8bf798ed53",
+      "M": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "a support becomes an addressable face with a fresh coordinate frame"
+      },
+      "P": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "move the command to the matching face or disallow the proposed extension"
+      }
+    },
+    {
+      "id": "W076",
+      "origin": "ISOS/3",
+      "initial": true,
+      "contract": "7bfbf125903e85ea93ba2b23a41abf9fe7142c8810984568772855004e530300",
+      "M": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "a coarse view cannot identify conflicting fine signatures in one bin"
+      },
+      "P": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "vary just one pitch, recover the address and reject an inconsistent sampling phase"
+      }
+    },
+    {
+      "id": "W077",
+      "origin": "ISOS/4",
+      "initial": true,
+      "contract": "f60efd71d2df0784b41b5b0fd3423a996e72d909bd25d9c1ab4cd61a41a85214",
+      "M": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "footprint retains the transient working edge and permits a hollow centre"
+      },
+      "P": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "alternate anchors preserve workspace rather than just the final silhouette"
+      }
+    },
+    {
+      "id": "W078",
+      "origin": "ISOS/5",
+      "initial": true,
+      "contract": "d3f5d450585a2ecf2989b931465e19631ac32900cf61e58594f2131c21ae286c",
+      "M": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "coincident images conceal distinct owners, including equal pigments"
+      },
+      "P": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "remove the foreground in the prediction, identify newly exposed owners then restore the insertion slot"
+      }
+    },
+    {
+      "id": "W079",
+      "origin": "ISOS/6",
+      "initial": true,
+      "contract": "39bc9c09f6b64da8b633be8d99bfe9e9ed075b07a11613ad2fa01054bc5e4e40",
+      "M": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "distinguish the last use of an attachment from the end of its visibility"
+      },
+      "P": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "a missing support may require a paid and admissible removal after construction"
+      }
+    },
+    {
+      "id": "W080",
+      "origin": "ISOS/7",
+      "initial": true,
+      "contract": "fe6f7426039f1cd09cdf011eaf682b3b9465ee9b87cef178eef051e0bc19bd78",
+      "M": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "equal addresses preserve competing visible ownership when two orders overlap"
+      },
+      "P": {
+        "file": "expansion-latticeviews.test.mjs",
+        "check": "compare access rights and continuation costs despite indistinguishable views"
+      }
+    },
+    {
+      "id": "W081",
+      "origin": "LOGI/1",
+      "initial": true,
+      "contract": "6762e3c92ecddfc5406d48716a0038c2eec4304c45de7a5b502b10ee77f1d517",
+      "M": {
+        "file": "expansion-consumers.test.mjs",
+        "check": "the same latent event reaches two distant ports, directly and by a possible inversion"
+      },
+      "P": {
+        "file": "expansion-consumers.test.mjs",
+        "check": "independently attainable pairs require witnesses and exclusions require exhaustive controls"
+      }
+    },
+    {
+      "id": "W082",
+      "origin": "LOGI/2",
+      "initial": true,
+      "contract": "567a7630935e7f51a4432067d23dd6ffaf9a4d4703dcb775e1dc6bd382e52407",
+      "M": {
+        "file": "expansion-consumers.test.mjs",
+        "check": "a silent preparation for one recipient can be visible to another"
+      },
+      "P": {
+        "file": "expansion-consumers.test.mjs",
+        "check": "distinguish preparation order from omission and an unreachable measurement window"
+      }
+    },
+    {
+      "id": "W083",
+      "origin": "LOGI/3",
+      "initial": true,
+      "contract": "e9b938a20bc31ea19afba5fe3c448491016be32d4281b0fa4e2f59f983e6980f",
+      "M": {
+        "file": "expansion-consumers.test.mjs",
+        "check": "two different equalities are legal realizations, but only one satisfies both recipients"
+      },
+      "P": {
+        "file": "expansion-consumers.test.mjs",
+        "check": "leave a predicate briefly and restore a different implementation at the deadline"
+      }
+    },
+    {
+      "id": "W084",
+      "origin": "LP85/1",
+      "initial": true,
+      "contract": "5981d1272af7d8ca3a49da131635ba59bd88c0d3b7dcaffe34551345beb56142",
+      "M": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "keep evidence across a verified restoration even if the same physical return arms a new response"
+      },
+      "P": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "discount the saved prefix after a return, then disallow the old continuation following a gap"
+      }
+    },
+    {
+      "id": "W085",
+      "origin": "LP85/2",
+      "initial": true,
+      "contract": "70e8f0d2d059864050c1dd40b4b9dccd622ffbd903728f4942435db1dcc92bda",
+      "M": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "a common intermediate occupant must arrive at the right controller before changing hands"
+      },
+      "P": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "exchange the active input at the relay, then price both directions"
+      }
+    },
+    {
+      "id": "W086",
+      "origin": "LP85/3",
+      "initial": true,
+      "contract": "2aab7b9b580c13ff3eeda98225a7c57b39e6735f52523da60d2137b3c2b7c211",
+      "M": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "track the joint position in the control state, including the cost of reintegration"
+      },
+      "P": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "enforce common motion once, then compare an ordinary route and the price of its return"
+      }
+    },
+    {
+      "id": "W087",
+      "origin": "LP85/4",
+      "initial": true,
+      "contract": "716fddef74dde46b1499e850587a602a8c837a663a7a01fb5d63ac8bf0ca542b",
+      "M": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "disjoint supports can preserve a target and still leave two different contexts"
+      },
+      "P": {
+        "file": "expansion-precursors.test.mjs",
+        "check": "rerun the remaining suffix in the new context and distinguish missing evidence from interference"
+      }
+    },
+    {
+      "id": "W088",
+      "origin": "LS19/1",
+      "initial": true,
+      "contract": "5e075e5f9f25dfbb12ed66c8cd8685dd2e915117b16187c3b2e1be16e71d783b",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "the moving carrier is distinct from both the stimulus and the readable variable"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "vary carrier and legend separately while the surface and receiver stay fixed"
+      }
+    },
+    {
+      "id": "W089",
+      "origin": "LS19/2",
+      "initial": true,
+      "contract": "5741719e9c3ff56f7abaa7475f0ceae92976f550705fef88dfd31a3bc2959178",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "a rearming loop includes the exit and every secondary switch"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "compare equal duration loops with an adverse exit, an exhausted arrival and a useful continuation"
+      }
+    },
+    {
+      "id": "W090",
+      "origin": "LS19/3",
+      "initial": true,
+      "contract": "47906193ac6016bad418e0df334317d3b0a7aa0e299e5d889a7c93fa0607cc4d",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "the same nominal debit, collection and refill depend on their relative order"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "expose a deadline at exact exhaustion and hold the terminal signal distinct"
+      }
+    },
+    {
+      "id": "W091",
+      "origin": "LS19/4",
+      "initial": true,
+      "contract": "255372b8390d711c4401afdf346693ef824d508044facad5097bd152ba5ee674",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "initial placement, occupation, entry, departure and missing information are not interchangeable"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "two approaches with a quiet exit and stay isolate an entry trigger"
+      }
+    },
+    {
+      "id": "W092",
+      "origin": "LS19/5",
+      "initial": true,
+      "contract": "eba9a9aaeb5c8ecb613f49fab49a1aaf55a01f625d228516ffd4bb5037073e32",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "a shared tool may invalidate an earlier acquisition even with an unchanged final pose"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "account for setup costs and repeated obligations when choosing the first beneficiary"
+      }
+    },
+    {
+      "id": "W093",
+      "origin": "LS19/6",
+      "initial": true,
+      "contract": "922022835cb56d6f50f43196eebe6ecbdfb0e9e65b01643996bce6d18a0846c3",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "retain a goal with provenance while its possible supports remain out of view"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "information requires a feasible return, and incomplete coverage cannot establish absence"
+      }
+    },
+    {
+      "id": "W094",
+      "origin": "LS20/1",
+      "initial": true,
+      "contract": "d1c1c392670e28357f913b3e2559f36134bb19ee9282a18ebc6f31a55179bc20",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "the inverse pose and scale remain available after recognizing the same figure"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "isolate the feature needed for credit and withhold conclusions if both features vary"
+      }
+    },
+    {
+      "id": "W095",
+      "origin": "LS20/2",
+      "initial": true,
+      "contract": "3434066ff18e3b2dd3c8b878d5fea36d05cb9055c8dfc3fd4f92cd29fac0a5f1",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "distinguish an entry guard from a timer by observing maintained presence"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "compare reentry and waiting and stop when the requested setting occurs"
+      }
+    },
+    {
+      "id": "W096",
+      "origin": "LS20/3",
+      "initial": true,
+      "contract": "b57fc3b3a2f347790e06f87f8827c09a0bcd95a85a43b55884a41682de4afaed",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "the same site can be exhaustible or renewable while the reserve itself can be filled again"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "check if a future exit relies on having an unused supply"
+      }
+    },
+    {
+      "id": "W097",
+      "origin": "LS20/4",
+      "initial": true,
+      "contract": "6f95bf5dc69c12664f018b21b7c448ac9d151f9c6f4c685b24a5cd06865090b2",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "a chosen entry covers autonomous phases up to the first available decision"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "a short entry cannot replace a safe complete release"
+      }
+    },
+    {
+      "id": "W098",
+      "origin": "LS20/5",
+      "initial": true,
+      "contract": "dbec9a0178eacc541b776024690007420bf19d5454c642cc1838e00042a5c52a",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "repeated transformations reach an orbit and a search cutoff is explicit"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "challenge a preserving family with an operation that breaks one necessary invariant"
+      }
+    },
+    {
+      "id": "W099",
+      "origin": "LS20/6",
+      "initial": true,
+      "contract": "78470e70679bbb06973a1f1e29e00aeab9d143d15140ee3a80cf4b13bd37052c",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "a moving contact may be crossed or vacated but only a simultaneous arrival counts"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "phase changes require a legal delay and a budgeted exit"
+      }
+    },
+    {
+      "id": "W100",
+      "origin": "LS20/7",
+      "initial": true,
+      "contract": "7f6aadc712b7661c44469dde8d88ef9015b7d3e4b601271d5c354829440efdcf",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "distinguish a retained credit after changing tools from an unobserved claim"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "recheck the former recipient and restore precisely the invalidated obligations"
+      }
+    },
+    {
+      "id": "W101",
+      "origin": "LS20/8",
+      "initial": true,
+      "contract": "ba42f21d99479ba266199c9725cda136d347d7994888827d2d4aeaf116e6a0ad",
+      "M": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "a reliable frame and an uncertain registration support different rivals"
+      },
+      "P": {
+        "file": "expansion-serviceconditions.test.mjs",
+        "check": "distinguish a concealed target from stale memory without treating an unobservable view as evidence"
+      }
+    },
+    {
+      "id": "W102",
+      "origin": "MEMO/1",
+      "initial": true,
+      "contract": "c28d59437be87af16359a76e89f137197f41267b13a2ad68b830d514dad121ec",
+      "M": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "priming differs from recent, cumulative and consumed references with non-unique items"
+      },
+      "P": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "repeat and replace the collection before proposing an unmarked candidate"
+      }
+    },
+    {
+      "id": "W103",
+      "origin": "MEMO/2",
+      "initial": true,
+      "contract": "6b68c9e0b5236e7dd65484cd5885c8c61295283dbedbafa5c2e3d0ce3bc1c454",
+      "M": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "holes and detached parts survive normalization across display resolutions"
+      },
+      "P": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "relaxing orientation may turn a unique match into an ambiguity"
+      }
+    },
+    {
+      "id": "W104",
+      "origin": "MEMO/3",
+      "initial": true,
+      "contract": "8440ae2d7a380689e8d97a8cef440373041fc3678ba2011fe09b75d75f57d42f",
+      "M": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "apparent return to the same scene does not establish budget or transition equality"
+      },
+      "P": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "an informative repeat licenses a suffix only inside its restoration budget"
+      }
+    },
+    {
+      "id": "W105",
+      "origin": "MIND/1",
+      "initial": true,
+      "contract": "17d71fb86f53c9288bd7d2bb52498cd5858dd39712439fd600326791a868722a",
+      "M": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "a sequence can finish while its addressable palette still has an option"
+      },
+      "P": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "after compaction relabel the remaining item before issuing a repeated command"
+      }
+    },
+    {
+      "id": "W106",
+      "origin": "MIND/2",
+      "initial": true,
+      "contract": "4db7833d10c51278a58d3bd949db8353782641f887a642d3a56925818ec7ff9d",
+      "M": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "early copies may not consume a later exact match under the reservation hypothesis"
+      },
+      "P": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "a discriminating permutation preserves amount and changes the full predicted feedback vector"
+      }
+    },
+    {
+      "id": "W107",
+      "origin": "MIND/3",
+      "initial": true,
+      "contract": "6fe83fc5cc8f04b10c17a6ed46a54f18ea2528b1f582722b9a4d0f60bfeb9bd9",
+      "M": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "an unreadable channel merges alternatives even when the current guess wins one branch"
+      },
+      "P": {
+        "file": "expansion-episodetests.test.mjs",
+        "check": "compare all failure branches and the price of a recovery instead of assuming a lucky outcome"
+      }
+    },
+    {
+      "id": "W108",
+      "origin": "ONDE/1",
+      "initial": true,
+      "contract": "8e8ada31d5751c4de905d5334a84ebed033858752a7ca1864b00e3130c1e98d5",
+      "M": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "changing one zero is equivalent to shifting only its response table"
+      },
+      "P": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "a second reading separates plausible offsets that agree on a zero"
+      }
+    },
+    {
+      "id": "W109",
+      "origin": "ONDE/2",
+      "initial": true,
+      "contract": "6fa97b16a96c083c4ac87044aa0b7cdd4763bdc9835db914a4b3e9caff74e82f",
+      "M": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "scopes include a selection, a class and the whole set"
+      },
+      "P": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "selection changes who moves while retaining the unchanged witnesses"
+      }
+    },
+    {
+      "id": "W110",
+      "origin": "ONDE/3",
+      "initial": true,
+      "contract": "af617a0475c2c1a6b540dab05b879aa71b61756ddf5f057b9a6dfdfcee6d3f66",
+      "M": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "an input can condition its vector on a phase instead of overwriting prior effects"
+      },
+      "P": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "restore a lost equality while reducing two simultaneous residuals"
+      }
+    },
+    {
+      "id": "W111",
+      "origin": "ONDE/4",
+      "initial": true,
+      "contract": "8efef27b2f1256f7831744c9ef24d1ccf6075f80bc0420a305049c9fafce6d0d",
+      "M": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "rates and periods differ and do not reset together at the shorter period"
+      },
+      "P": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "a broadcast followed by one local correction can be cheaper"
+      }
+    },
+    {
+      "id": "W112",
+      "origin": "ONDE/5",
+      "initial": true,
+      "contract": "2b051e2b02d60e907efb858c167bbf6081b71cb2fbcbb5fc7ce7852d8fa14a4e",
+      "M": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "equal signals can correspond to two distinct phases"
+      },
+      "P": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "a subsequent intervention distinguishes a flat response from no movement"
+      }
+    },
+    {
+      "id": "W113",
+      "origin": "ONDE/6",
+      "initial": true,
+      "contract": "8e3322d5915d06d749e340291135ec1a3fcbc9ae60e64f4bcd44aa89008e7ada",
+      "M": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "equal settings may differ in both owner and ready channels"
+      },
+      "P": {
+        "file": "expansion-vectors.test.mjs",
+        "check": "charge selection and re-arming even when they do not change the output"
+      }
+    },
+    {
+      "id": "W114",
+      "origin": "PIPE/1",
+      "initial": true,
+      "contract": "615ff77f2a1d21c7f5855c3dba59041a9aa4b484fa3ea060367183b7170c8fd1",
+      "M": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "controls can share one cyclic effect while selecting different scopes"
+      },
+      "P": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "charge the focus path and verify the same result on the alternate channel"
+      }
+    },
+    {
+      "id": "W115",
+      "origin": "PIPE/2",
+      "initial": true,
+      "contract": "2a907d2f7dcef3a6bc0cf552aacc97713c46e09c40f33b2ea819d22df1a3699e",
+      "M": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "one-sided reach need not imply reciprocal connectivity or a sealed edge"
+      },
+      "P": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "removing an incidence and reconnecting a loop separates reach from closure"
+      }
+    },
+    {
+      "id": "W116",
+      "origin": "PIPE/3",
+      "initial": true,
+      "contract": "116a8929dea77267eeec8574ada69d8ffdae60e0be7aebcbfba88f01bec5d9c5",
+      "M": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "a temporary bridge may reach every site before terminal constraints hold"
+      },
+      "P": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "a legal reorientation can remove the provisional defect in a ring with no endpoint"
+      }
+    },
+    {
+      "id": "W117",
+      "origin": "PORT/1",
+      "initial": true,
+      "contract": "f86f41b1f1c90ab1030150c8ea691e9b012b81d8d46b783a15b550fceea43de2",
+      "M": {
+        "file": "expansion-access.test.mjs",
+        "check": "a single directed move gives two local credits without implying completion"
+      },
+      "P": {
+        "file": "expansion-access.test.mjs",
+        "check": "vary credit order, try an early exit and reset only its local dependency"
+      }
+    },
+    {
+      "id": "W118",
+      "origin": "PORT/2",
+      "initial": true,
+      "contract": "a163e3aa9a42d49f42ecf9acd80728b8f216143620afedf8cde1703d7c65a5de",
+      "M": {
+        "file": "expansion-access.test.mjs",
+        "check": "a symmetric visible pair need not provide a usable inverse"
+      },
+      "P": {
+        "file": "expansion-access.test.mjs",
+        "check": "compare the full cost of two directions including repositioning and resumption"
+      }
+    },
+    {
+      "id": "W119",
+      "origin": "PORT/3",
+      "initial": true,
+      "contract": "9de34191d9bbf44819c66d021fcf1271dd3544dba20edf514189c7ea355c50cc",
+      "M": {
+        "file": "expansion-access.test.mjs",
+        "check": "return to a former mode retains earlier evidence through a different local failure"
+      },
+      "P": {
+        "file": "expansion-access.test.mjs",
+        "check": "a retest replaces only the contradicted observation and can revive the original link"
+      }
+    },
+    {
+      "id": "W120",
+      "origin": "PORT/4",
+      "initial": true,
+      "contract": "f1cf893b8fcb8d9a0c0d3b56dd94b02bf0fbcc986623c4cc2f18421d27bbc1db",
+      "M": {
+        "file": "expansion-access.test.mjs",
+        "check": "returning through a familiar node is useful at exactly the same credit"
+      },
+      "P": {
+        "file": "expansion-access.test.mjs",
+        "check": "distinguish a verified substitution that misses budget from one preserving access in time"
+      }
+    },
+    {
+      "id": "W121",
+      "origin": "RECR/1",
+      "initial": true,
+      "contract": "696365840488cca5a3c25f19fc5ee40f157669c111480b3c0929527f580d7d75",
+      "M": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "consumption from either end preserves the physical order of all surviving units"
+      },
+      "P": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "choose an end then simulate future consumers through exhaustion"
+      }
+    },
+    {
+      "id": "W122",
+      "origin": "RECR/2",
+      "initial": true,
+      "contract": "03524e0182b7e0697604d66a18582df6b5c59e302103064466b4a6a56bcce425",
+      "M": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "two histories converge only once the residual dependency disappears"
+      },
+      "P": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "an adjacent swap preserving the multiset still has a later distinguishing continuation"
+      }
+    },
+    {
+      "id": "W123",
+      "origin": "RECR/3",
+      "initial": true,
+      "contract": "9bb3649136a853e203ccb04352156e729bf12c9fbc142aade3c06bd139a6d12b",
+      "M": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "capacity cannot replace the one required survivor or let it serve twice"
+      },
+      "P": {
+        "file": "expansion-stocks.test.mjs",
+        "check": "choose replenishment by remaining role even at equal count"
+      }
+    },
+    {
+      "id": "W124",
+      "origin": "REGN/1",
+      "initial": true,
+      "contract": "accbeeb509eaa9ea36ae31ca7e99da6c2fa77abdee963f10d77e43bfe72da5e7",
+      "M": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "one choice may bind independent immediate and persistent parts to two recipients"
+      },
+      "P": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "exchanging groups and exchanging arguments have distinct effects without advancing time"
+      }
+    },
+    {
+      "id": "W125",
+      "origin": "REGN/2",
+      "initial": true,
+      "contract": "465f16276fdb0e72c7c9450523801b26962dc54f253e803c6c427aa62de8c8a1",
+      "M": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "account for the unexplained residual after instant and known delayed effects"
+      },
+      "P": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "isolate a prior installation with identical present input and conditions"
+      }
+    },
+    {
+      "id": "W126",
+      "origin": "REGN/3",
+      "initial": true,
+      "contract": "db0752c54c188cf12dbd8bc1b88ddbae40fdad152035aa119d3b5b4ea91f73c7",
+      "M": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "retain operator structure, ordered arguments, duration and disconnected parts"
+      },
+      "P": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "change arguments and orientation independently and test the third tick"
+      }
+    },
+    {
+      "id": "W127",
+      "origin": "REGN/4",
+      "initial": true,
+      "contract": "9a9400e7deba70c7bfd7281d9d78cb0d0a0aaefa2bd64f686a669912aae9eafb",
+      "M": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "a transient violation can be repaired by the end of a turn"
+      },
+      "P": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "incomplete positive samples cannot refute a rule that checks every intermediate state"
+      }
+    },
+    {
+      "id": "W128",
+      "origin": "REGN/5",
+      "initial": true,
+      "contract": "17677eb5c6fdbfa8693701d3244a26026fd5439e9f5787c6cdfb15e0fc49dd16",
+      "M": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "equal readings can hide different continuations and prerequisites"
+      },
+      "P": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "compare the earliest divergent outcome or permission on the same suffix"
+      }
+    },
+    {
+      "id": "W129",
+      "origin": "REGN/6",
+      "initial": true,
+      "contract": "359f8e6057eba139dfee706eff4c690defd78762326b00442ab306ae78b6e933",
+      "M": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "both immediate results are legal, only one admits a suffix"
+      },
+      "P": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "inverse reachability separates a cutoff and a missing operator from an impossible plan"
+      }
+    },
+    {
+      "id": "W130",
+      "origin": "REGN/7",
+      "initial": true,
+      "contract": "1bf528aec9cec93a145bc835f412dfe0fb0d1703815e1e6777d34baac16f5429",
+      "M": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "resetting may require reconstruction of a useful preparation even at identical command price"
+      },
+      "P": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "require confirmation and allow a complete restart when the same preparation is available"
+      }
+    },
+    {
+      "id": "W131",
+      "origin": "REGN/8",
+      "initial": true,
+      "contract": "8de6f2fadcc58df1d808dbed4f6b66677cb3989c2221dd4b1b99048e130e26d1",
+      "M": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "an identical endpoint does not cancel an installed effect without terminal credit"
+      },
+      "P": {
+        "file": "expansion-timeconditions.test.mjs",
+        "check": "only an observed closure can drop the cost and danger of a pending action"
+      }
+    },
+    {
+      "id": "W132",
+      "origin": "REWI/1",
+      "initial": true,
+      "contract": "822e3d4522719b952f75a82afd2b0c2b9927ac149962c5e0b164e9f7b2264ab1",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a spatial offset and a temporal index vary independently and commute"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a restored view must have both the requested mark and the requested window"
+      }
+    },
+    {
+      "id": "W133",
+      "origin": "REWI/2",
+      "initial": true,
+      "contract": "dcd2720bfd962cad89cd700eb34d27a71e1199a0415455b2e8e744f271b8c23f",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a direct jump depends on the current directory size"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "a live selector forecasts the display after a non-neighbouring jump"
+      }
+    },
+    {
+      "id": "W134",
+      "origin": "REWI/3",
+      "initial": true,
+      "contract": "f6c620346f476ec90c72f188964c1ec1cad020b3b930356c27cc09c8ccb77e77",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "required emptiness, omitted content and an unmeasured value differ"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "compare windows of identical foreground while withholding hidden competitors"
+      }
+    },
+    {
+      "id": "W135",
+      "origin": "REWI/4",
+      "initial": true,
+      "contract": "0174f60db01cc56d29717896d9939020e8dadd2d9fbe9c3def019bc0fc6172da",
+      "M": {
+        "file": "expansion-samples.test.mjs",
+        "check": "two identical interiors are distinguished by a relation beyond the immediate border"
+      },
+      "P": {
+        "file": "expansion-samples.test.mjs",
+        "check": "move only the surrounding detail, remove it, then change the competing match"
+      }
+    },
+    {
+      "id": "W136",
+      "origin": "RLAI/1",
+      "initial": true,
+      "contract": "223c84b87846215f7b1e90de5cb50a4b9a727a15a0b49636d7038372ef0de969",
+      "M": {
+        "file": "expansion-balances.test.mjs",
+        "check": "order-dependent routes are compared over distinct laws and not repeated descriptions"
+      },
+      "P": {
+        "file": "expansion-balances.test.mjs",
+        "check": "witnessed repeat availability changes the route without inspecting the environment"
+      }
+    },
+    {
+      "id": "W137",
+      "origin": "RSRV/1",
+      "initial": true,
+      "contract": "21f43dced3e5cd34ee03b3b080920fa0c89034609adade778745c1840359f43f",
+      "M": {
+        "file": "expansion-balances.test.mjs",
+        "check": "price, availability and local saturation are separate variables"
+      },
+      "P": {
+        "file": "expansion-balances.test.mjs",
+        "check": "compare weighted plans with exhaustive independent play over finite stocks"
+      }
+    },
+    {
+      "id": "W138",
+      "origin": "RSWP/2",
+      "initial": true,
+      "contract": "295059068594eed48a9bf55ed08d7724cab34075a90412ff3c0f0f78a182f0ad",
+      "M": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "satisfy a use constraint by transforming a source or by assigning one already qualified"
+      },
+      "P": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "a convenient conversion can lose to another route once the delivery time changes"
+      }
+    },
+    {
+      "id": "W139",
+      "origin": "RSWP/3",
+      "initial": true,
+      "contract": "ecbb2c7c6e9be20cc84a356b76c053a81fd179115db1ec6aff84a44386d68b2a",
+      "M": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "release storage before delivery and prohibit spending the incoming resource until the next opening"
+      },
+      "P": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "compare the observable part of the two delivery laws and the budgets needed for each"
+      }
+    },
+    {
+      "id": "W140",
+      "origin": "RSWP/4",
+      "initial": true,
+      "contract": "ca749a6ffb1dc971123bfc9b2cee8aee1e7aaa7b04ac41fb9a82d32f589a48d6",
+      "M": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "consuming the available product removes the means to reach a second service"
+      },
+      "P": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "retain the product until after its instrumental use and reject a shortcut when storage is full"
+      }
+    },
+    {
+      "id": "W141",
+      "origin": "RSWP/5",
+      "initial": true,
+      "contract": "6164c7f4d2bda9a8f08d1fadddd226fcc0620f65f13be992fa0065853a1537b9",
+      "M": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "the same stock can be reached with another residual placement of the performer"
+      },
+      "P": {
+        "file": "expansion-reservations.test.mjs",
+        "check": "reassign at a later boundary, charge the whole schedule and decline an interrupted search"
+      }
+    },
+    {
+      "id": "W142",
+      "origin": "SB26/1",
+      "initial": true,
+      "contract": "07d9dca26acb9c274442b40e73872adb8a5eec48eccddc1db43d9a9c1ebcf381",
+      "M": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "distinct inner occurrences resume the right caller twice"
+      },
+      "P": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "holding the body fixed distinguishes swapped trailing arguments"
+      }
+    },
+    {
+      "id": "W143",
+      "origin": "SB26/2",
+      "initial": true,
+      "contract": "1c2b1e5adb22580398d35949ed29342a2e442551bd1a0adf7c5a558f93e5f37e",
+      "M": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "a virtual second read occupies no extra physical slot"
+      },
+      "P": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "remove one invocation, check length, portable stock and the root capacity separately"
+      }
+    },
+    {
+      "id": "W144",
+      "origin": "SB26/3",
+      "initial": true,
+      "contract": "64f1ae72af4cadc321dc3f8a280d3c2e5d681d5b3b521a90f818c469d09e4859",
+      "M": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "passive displacement remains in the source chain"
+      },
+      "P": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "delete two transfers, regenerate two suffix addresses and replay to the same physical layout"
+      }
+    },
+    {
+      "id": "W145",
+      "origin": "SB26/4",
+      "initial": true,
+      "contract": "d53fe27ce1c441f3432aa4cfcf5988c59e32b6d4b0d246c5aa005c6d230d3ac3",
+      "M": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "a repeated tail after a nonperiodic lead differs from an empty recursion"
+      },
+      "P": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "certify a strict prefix through its final demand, never through an unobserved return"
+      }
+    },
+    {
+      "id": "W146",
+      "origin": "SC25/1",
+      "initial": true,
+      "contract": "5472693a6f032e0cbb0f6bfedc5844349c5a74a3b08fd5c7d275924ec6caf693",
+      "M": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "map instruction sites and input centres without conflating their pitches"
+      },
+      "P": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "changing scale and order together cannot isolate either, clearing alone is no response"
+      }
+    },
+    {
+      "id": "W147",
+      "origin": "SC25/2",
+      "initial": true,
+      "contract": "1d8b3469a23770d008be8202a5c2fe2e37abf09271372b1d8ab83819489e9e05",
+      "M": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "a firing line blocked at each reachable pose cannot establish access"
+      },
+      "P": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "separate change of size from change of reachable residue"
+      }
+    },
+    {
+      "id": "W148",
+      "origin": "SC25/3",
+      "initial": true,
+      "contract": "7c127126b13aadd0ddcbf72f13325bff33e13317a537bfd45396a47e60d052ff",
+      "M": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "a single preparation can provide two distinct outputs"
+      },
+      "P": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "without access only the last move fails, without income the very next move fails"
+      }
+    },
+    {
+      "id": "W149",
+      "origin": "SEQN/1",
+      "initial": true,
+      "contract": "c3d49acd70cbf965fe168d218936fbcfb86d5661148fb1100dacde2b67e6c7ca",
+      "M": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "expose a new focus without changing the starting set"
+      },
+      "P": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "a repeated sign separates immediate propagation and a pending occurrence"
+      }
+    },
+    {
+      "id": "W150",
+      "origin": "SEQN/2",
+      "initial": true,
+      "contract": "9f64ceba17d3681ea212fd9b9916447262aa23ffbc4c5c66f25b62ae752935f6",
+      "M": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "keep the secured vector separate from incomplete prefixes"
+      },
+      "P": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "contrast an unaddressed step, a gain elsewhere and a closure elsewhere"
+      }
+    },
+    {
+      "id": "W151",
+      "origin": "SEQN/3",
+      "initial": true,
+      "contract": "4852ff5df69fb493059f27aa9de17fe40adb91dc6663bb31a10cad11e46df921",
+      "M": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "a shared step advances three rows while the immediately following one advances only two"
+      },
+      "P": {
+        "file": "expansion-scopedprograms.test.mjs",
+        "check": "a common shortest sequence fits where independent concatenation exceeds the allowance"
+      }
+    },
+    {
+      "id": "W152",
+      "origin": "SERI/1",
+      "initial": true,
+      "contract": "6c5fcaa94f65112bacc5ad017c4dcae144ed9df7928a04c5f0f37c0766a938d7",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "preserve both admissible options and the time of the later samples"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "a valid local answer can contradict an observation after the gap"
+      }
+    },
+    {
+      "id": "W153",
+      "origin": "SERI/2",
+      "initial": true,
+      "contract": "73c06d1249e755616ecf0839342b9d9a18678f1b95dccb8cf55a4355b414316b",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "a simultaneous growth front has several new positions and an invariant core"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "equal size cannot rescue a moved addition or a damaged interior"
+      }
+    },
+    {
+      "id": "W154",
+      "origin": "SERI/3",
+      "initial": true,
+      "contract": "d9833be85270a15f032b7c79e1d8a3211684528d1dd3d3971fdb560a325e8a41",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "a signed jump and an apparent reversal encode a fixed cyclic step"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "fit before observing the crossing, then reserve the crossing to eliminate aliases"
+      }
+    },
+    {
+      "id": "W155",
+      "origin": "SERI/4",
+      "initial": true,
+      "contract": "7406e53104853f8ccf20a64eb66b0f375d076a63e233c39f5b13b3aed81107e8",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "phase pairs and marginal observations retain different supports"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "hold out a novel joint observation, keep a never seen component separate"
+      }
+    },
+    {
+      "id": "W156",
+      "origin": "SERI/5",
+      "initial": true,
+      "contract": "7f1de5c15872b726ad0a36481454bf33b5898254609f5d46f491f673ee8ef19e",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "retain the incoming direction when two equal positions predict different continuations"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "contrast reflection, saturation and wrap at two distinct encounters"
+      }
+    },
+    {
+      "id": "W157",
+      "origin": "SERI/6",
+      "initial": true,
+      "contract": "c9d16090b3a0a4d6d79202cf5fe44360f5c89e103587da81a13fcd787e65291a",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "the interleaved processes have distinct local velocities"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "the first separating rank already contradicts uniform evolution"
+      }
+    },
+    {
+      "id": "W158",
+      "origin": "SERI/7",
+      "initial": true,
+      "contract": "605bf41dd6852191d915fe6f134cefb9d737996374b90bf0a66da31d26872b22",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "take the first and second differences on the measured orbit"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "a middle sample can be unique even with no visible triple, or leave several rates open"
+      }
+    },
+    {
+      "id": "W159",
+      "origin": "SERI/8",
+      "initial": true,
+      "contract": "5a051fd0a25ae09affa1eccbc3ac1a6d1886b9273ecc1ee6ad759f8c58daf01f",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "agreement on accessible times is indexed by the initial state"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "changing only the initial condition separates laws that currently agree"
+      }
+    },
+    {
+      "id": "W160",
+      "origin": "SERI/9",
+      "initial": true,
+      "contract": "eff982afc4a5db22e0d26db289bee11e3353ba68cbef933e85dbb65b023408e2",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "infer a shifted hold without resetting its phase at the first visible symbol"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "test the first expected change after a stationary stretch"
+      }
+    },
+    {
+      "id": "W161",
+      "origin": "SERI/10",
+      "initial": true,
+      "contract": "2cfbcf23417bc6751f8266c6dc57d43f03fd0a9cca4f3745915f8e27928ca2a2",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "preservation of the total does not imply a uniform two-way rate"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "at equal totals distinguish insufficient funds, a saturated sink and a feasible flow"
+      }
+    },
+    {
+      "id": "W162",
+      "origin": "SERI/11",
+      "initial": true,
+      "contract": "81757be2c79b8a08ebbbbf983142101d59359000e8011c1a56f0df0fc1543256",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "record competing transitions at a shared predecessor, keeping sample addresses intact"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "intersect forward candidates and preimages without sliding the suffix"
+      }
+    },
+    {
+      "id": "W163",
+      "origin": "SERI/12",
+      "initial": true,
+      "contract": "cba5029af160294a07d5742ba00d460f08a89a5b0f59cb74f4f829797f33a823",
+      "M": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "a common contact site permits persistent identities, exchange or fusion"
+      },
+      "P": {
+        "file": "expansion-sequencetrials.test.mjs",
+        "check": "an unlabelled return and a labelled return carry different evidence"
+      }
+    },
+    {
+      "id": "W164",
+      "origin": "SKBN/1",
+      "initial": true,
+      "contract": "6dea35e13f10b244c30b9e5a8f211716983eb56bc6ff2171d66c2358ce8bed8d",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "one move must place both participants without a double occupation"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "withdraw reachability or reception while keeping the other condition"
+      }
+    },
+    {
+      "id": "W165",
+      "origin": "SKBN/2",
+      "initial": true,
+      "contract": "af17fdf9a8177ae1573389cc94a71235e373d03f4333302d4b99e58a4ee43fdd",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "equal loads leave different numbers of accessible poses"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "equal immediate production can leave different opportunities to continue"
+      }
+    },
+    {
+      "id": "W166",
+      "origin": "SKBN/3",
+      "initial": true,
+      "contract": "eda74e59873285b4d58bbb64fb4a87a7423d55d3a87924c71c059568687f24ad",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "a terminal site may legitimately retain a trapped load"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "a temporary blockage has an alternative release, a structural dead end has none"
+      }
+    },
+    {
+      "id": "W167",
+      "origin": "SS02/1",
+      "initial": true,
+      "contract": "66cc3bbb3329573c11a7dce9455ea0e8b8ef2722f3f6155ce866e8ff5c2eba77",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "distinguish a new support from a fabricated identity of the consumed object"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "a bridge changes access only from a usable pose"
+      }
+    },
+    {
+      "id": "W168",
+      "origin": "SS03/1",
+      "initial": true,
+      "contract": "bac004d9b13221564ce1b8703bf41ebecb14a198bfee40253f75190f31412f3b",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "follow only from the rear into the newly vacated position"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "an orthogonal departure can leave the former passenger behind"
+      }
+    },
+    {
+      "id": "W169",
+      "origin": "SS04/1",
+      "initial": true,
+      "contract": "406c187c34e47b700526f172baaedc2e83d2975223de1ef377abe530525f9dfc",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "a reflected path meets a body beyond the original axis"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "separate sight from the compatibility of the two receiving sites"
+      }
+    },
+    {
+      "id": "W170",
+      "origin": "SS05/1",
+      "initial": true,
+      "contract": "47c21ff446097e5146bf16e68951b85f1d2bfa649e0dca7c203e41f4081c534f",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "geometry of an influence zone need not match every recipient class"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "change one class of recipients and then the range separately"
+      }
+    },
+    {
+      "id": "W171",
+      "origin": "SS06/1",
+      "initial": true,
+      "contract": "3e5d4162ddf8c99171466adf56872b8b986092a7059491b73480695f302a16d4",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "several simultaneous departures can look like one net change"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "the rear participant can follow only if the leader departs first"
+      }
+    },
+    {
+      "id": "W172",
+      "origin": "SS07/1",
+      "initial": true,
+      "contract": "80cdc41b2c3a99d89b7817ceea87abf3de9addf22599222109a1258f3be9f3f1",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "identify the release point and the deposit as different places"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "a withdrawal makes room for the receiver to handle the load"
+      }
+    },
+    {
+      "id": "W173",
+      "origin": "SS08/1",
+      "initial": true,
+      "contract": "75bcebc9c84cbaaefcbdbcd17563bbe3794838974c646318a74e0e9cec9cbd1f",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "preserve signatures when the occupied sites do not change"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "after an exchange test whether the capability follows the individual"
+      }
+    },
+    {
+      "id": "W174",
+      "origin": "SS09/1",
+      "initial": true,
+      "contract": "978decda58775d85ac80a4dfdf5aa20a4e1d7dc9d6a062fa6b24b8e930b2d29e",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "a single condition opens one gate, closes another and forces a conversion"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "removing a mediator does not remove the trigger or the gate change"
+      }
+    },
+    {
+      "id": "W175",
+      "origin": "SS10/1",
+      "initial": true,
+      "contract": "3f9310e1c2e8f40e170d20f76d6f80902ce22d3cc3af25d15742461914d524e3",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "an interface between two actions requires both supply and free space"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "the same transformation a turn later can miss the receiving window"
+      }
+    },
+    {
+      "id": "W176",
+      "origin": "SS11/1",
+      "initial": true,
+      "contract": "ed72dd5c39b493caf05fdde4f9878c32e8f9821e6a54a669a650e568eaaf7731",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "an active relation can survive a change of bearer"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "locate the interruption explicitly for a staggered substitution"
+      }
+    },
+    {
+      "id": "W177",
+      "origin": "SS12/1",
+      "initial": true,
+      "contract": "ec3ee25124ebe162ce52ee316d014e1ddcbf789adb0f6ffd65236bb25ffca557",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "a constrained participant remains a possible source of support"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "no candidate can provide two simultaneous sites by itself"
+      }
+    },
+    {
+      "id": "W178",
+      "origin": "SS15/1",
+      "initial": true,
+      "contract": "53f7bec8259d9cd51cb438bf6f550db5c5dbc11d7118d8e8993d75b5de9b2877",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "a collective move creates simultaneous support at multiple sites"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "reaching both sites does not imply the mover can leave them active"
+      }
+    },
+    {
+      "id": "W179",
+      "origin": "SS18/1",
+      "initial": true,
+      "contract": "b9d12e573a75367937d347b2675ddd20a003916cc1311d863735bb7c68ac74cc",
+      "M": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "a second actor can become a passenger of the first"
+      },
+      "P": {
+        "file": "expansion-mobilitytrials.test.mjs",
+        "check": "require a legal independent departure of the last actor in each order"
+      }
+    },
+    {
+      "id": "W180",
+      "origin": "STCK/1",
+      "initial": true,
+      "contract": "59906d4d821e35745dc1b27a1dced3d30a02735cc3fff95b21f380c1a8f8ff1c",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "distinguish a panel, a local read and an independent clock witness"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "reject a spurious shared edit if a third participant has already moved"
+      }
+    },
+    {
+      "id": "W181",
+      "origin": "STCK/2",
+      "initial": true,
+      "contract": "96f58ab29a89813746a5bf8d65b9e0c936ed450f4968dbb861727f71f426e689",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "intrinsic commands retain their addresses under an oblique embedding"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "replay after turning and shearing the network, reject a corrupt neighbour"
+      }
+    },
+    {
+      "id": "W182",
+      "origin": "STCK/3",
+      "initial": true,
+      "contract": "6aed36e6221e177e9bd6f2a62d9834ef90beac9c80b047e774cf7eead6411dd3",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "two adjacent copies can have two slots even when no blank separates them"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "extended exposure and repeated execution make different event predictions"
+      }
+    },
+    {
+      "id": "W183",
+      "origin": "STCK/4",
+      "initial": true,
+      "contract": "a99075543e4c5d7fba610d94986952b170e903938df85e5baa7973e6e546c664",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "a materially silent instruction still occurs before the approach"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "deletion saves a slot while a permutation changes the effect"
+      }
+    },
+    {
+      "id": "W184",
+      "origin": "STCK/5",
+      "initial": true,
+      "contract": "8179db99921db9f087600587f925aa5af082a4ba5402701d563db1a7f0632222",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "an edge, an occupied destination and a missing support differ"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "resume at the actual position and the next rank after an unsuccessful command"
+      }
+    },
+    {
+      "id": "W185",
+      "origin": "STCK/6",
+      "initial": true,
+      "contract": "b2fc3f89253f7d7139b6c820bb2200b34329c92cb7ff88730c0553cc6a2c6440",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "position is insufficient when the visible reserve or phase changes"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "an unresolved phase prevents an unwarranted cycle verdict"
+      }
+    },
+    {
+      "id": "W186",
+      "origin": "STCK/7",
+      "initial": true,
+      "contract": "f855bf4e5392087349229f29e4eabc17ccb6b5330a5a87427b7deb331c47c175",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "retain several extents when the register runs beyond the upper border"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "the support displacement differs from that of the apparent centre upon return"
+      }
+    },
+    {
+      "id": "W187",
+      "origin": "STCK/8",
+      "initial": true,
+      "contract": "0edea0eaa30865a6dc22fe9eba92231f9b286a81c721e3587bab13937f8b8150",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "the same executions can leave different states when their order is swapped"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "testing a longer preparation can restore a common surviving outcome"
+      }
+    },
+    {
+      "id": "W188",
+      "origin": "STCK/9",
+      "initial": true,
+      "contract": "12206d064280c10942fb854df72c86de6d58a0bf1eb254697fc5b17e7512b33d",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "damage cannot make an already issued command unexecuted"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "revision is limited to the surviving unissued part"
+      }
+    },
+    {
+      "id": "W189",
+      "origin": "STCK/10",
+      "initial": true,
+      "contract": "e1723f15efc4e0cf346b1f0c6d868293099907adbb75373cf9a3cf219b35c3cf",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "recover different contact poses backwards from successive displacements"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "a displaced support is useless when another body occupies its approach"
+      }
+    },
+    {
+      "id": "W190",
+      "origin": "STCK/11",
+      "initial": true,
+      "contract": "ef8cb29a6ec92f559b7e2e4e3e3a436ae5b8419d0631ad55470553627b75eea5",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "the receiver of a push can lose integrity on arrival"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "change only the landing surface, keeping actor and operation fixed"
+      }
+    },
+    {
+      "id": "W191",
+      "origin": "STCK/12",
+      "initial": true,
+      "contract": "2ff5b029a9b2a31dfc6f18190507b17284c08c5df172605679761abcccaba723",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "record the temporary occupation on the autonomous reply"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "same program under a different occupation yields a loss only on the next activation"
+      }
+    },
+    {
+      "id": "W192",
+      "origin": "STCK/13",
+      "initial": true,
+      "contract": "529c78702b4d41b313b6427c94e51c5c20616c752a02b4e389f4ea9959f8f108",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "a closed spatial excursion can decrease another quantity despite unchanged positions"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "price the return under reaction, stop on exhaustion, damage or absence of progress"
+      }
+    },
+    {
+      "id": "W193",
+      "origin": "STCK/14",
+      "initial": true,
+      "contract": "468484744da6ca7b22795d539b1dbfbec7b827f668bab0ceacfc18439ff79f3f",
+      "M": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "the first satisfying state need not survive the mandatory suffix"
+      },
+      "P": {
+        "file": "expansion-tapetrials.test.mjs",
+        "check": "contrast the first hypothetical stop with actual full execution"
+      }
+    },
+    {
+      "id": "W194",
+      "origin": "SYME/1",
+      "initial": true,
+      "contract": "554a149b1f30b4015223ccad2ba1aab1b124bbc066267640d32000cb512b3c98",
+      "M": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "infer a coordinate transport despite a minority of corrupted readings and a change of scale"
+      },
+      "P": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "falsify an alignment on a strip withheld before fitting, with no self-confirmation"
+      }
+    },
+    {
+      "id": "W195",
+      "origin": "SYME/2",
+      "initial": true,
+      "contract": "f11c01db7c2f8ca714f77a1000e02c5f1cacda6c9d784d70a1d4184520253077",
+      "M": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "identify which readings have independent support instead of editing the whole class"
+      },
+      "P": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "test a local edit and re-read the reference before crediting it"
+      }
+    },
+    {
+      "id": "W196",
+      "origin": "SYME/3",
+      "initial": true,
+      "contract": "7e6539a210eaea5ff0787b5aaa3815b0a52b184da3238ee1ebd3e38fd4d4c247",
+      "M": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "a cycle can preserve the visible value yet change a later result or price"
+      },
+      "P": {
+        "file": "expansion-drifts.test.mjs",
+        "check": "skip only if every tested continuation remains available and no more costly"
+      }
+    },
+    {
+      "id": "W197",
+      "origin": "THER/1",
+      "initial": true,
+      "contract": "0a80daca56f010ba5fc6a44e702aa3050c77f137667def807e7aabc5ac2893a9",
+      "M": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "sparse terms are shared by all axes, including zero margins"
+      },
+      "P": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "conservation can disprove several simultaneous margins before placement"
+      }
+    },
+    {
+      "id": "W198",
+      "origin": "THER/2",
+      "initial": true,
+      "contract": "ae5e73c58d78a8e5210d2d888e5d13ad08ea061d4be2e7c8f470cbae0dd48f6b",
+      "M": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "an intermediate rank can remove the distal suffix in one action"
+      },
+      "P": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "keep alternatives under missing evidence and discriminate a prefix by retraction"
+      }
+    },
+    {
+      "id": "W199",
+      "origin": "THER/3",
+      "initial": true,
+      "contract": "1eedc88d91a0081f5da29bb706cbe1268b61663680e6084490c297f87ae1f9e3",
+      "M": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "individually satisfiable margins can be globally inconsistent"
+      },
+      "P": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "remove only unsupported values, never the unresolved tail of a bounded search"
+      }
+    },
+    {
+      "id": "W200",
+      "origin": "THER/4",
+      "initial": true,
+      "contract": "2142e085b6f72f2e7fd282cca14a8e26f84337b4994dc643cd3ea9647b4171fc",
+      "M": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "deliberate nonparticipation is a valid zero-cost option"
+      },
+      "P": {
+        "file": "expansion-marginals.test.mjs",
+        "check": "price an optional assignment independently from search order"
+      }
+    },
+    {
+      "id": "W201",
+      "origin": "TR87/1",
+      "initial": true,
+      "contract": "125960f93ee9ac0be017aca121fbf0654ef936363169ce591a9d809d30045d5c",
+      "M": {
+        "file": "expansion-tabletrials.test.mjs",
+        "check": "the same two symbols can be read as one or two input units"
+      },
+      "P": {
+        "file": "expansion-tabletrials.test.mjs",
+        "check": "reject local parses without a complete downstream continuation"
+      }
+    },
+    {
+      "id": "W202",
+      "origin": "TR87/2",
+      "initial": true,
+      "contract": "e37bfb4f26c40dda32d8d89ad05edc9f1cc63102158e92eacb2000435cb1da8f",
+      "M": {
+        "file": "expansion-tabletrials.test.mjs",
+        "check": "compare typed interfaces separately from word lengths"
+      },
+      "P": {
+        "file": "expansion-tabletrials.test.mjs",
+        "check": "require a valid replacement then remove only full measured periods"
+      }
+    },
+    {
+      "id": "W203",
+      "origin": "TR87/3",
+      "initial": true,
+      "contract": "04539d8e5fb43c82d22bbea4300de0228ce3114c8d6b0328093b1154bae1361e",
+      "M": {
+        "file": "expansion-tabletrials.test.mjs",
+        "check": "equal slots can be invariant while every assigned name changes"
+      },
+      "P": {
+        "file": "expansion-tabletrials.test.mjs",
+        "check": "both directions restrict the remaining witness without naming a unique input"
+      }
+    },
+    {
+      "id": "W204",
+      "origin": "TR87/4",
+      "initial": true,
+      "contract": "bd21cab838f9bffd3908f5b5074b4b7f07d56aa3d6076f5f5a416a5755b542f3",
+      "M": {
+        "file": "expansion-tabletrials.test.mjs",
+        "check": "individually observed symbols can form an unattainable coupled phase"
+      },
+      "P": {
+        "file": "expansion-tabletrials.test.mjs",
+        "check": "a higher edit cost can be cheaper after accounting for the visit route"
+      }
+    },
+    {
+      "id": "W205",
+      "origin": "ZIPP/1",
+      "initial": true,
+      "contract": "a1692316a32845e43628ca8b4f2e2c9eabd5b7fd7fa5dbb7262631b5ee8fd95b",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "one address can edit an inaccessible prefix without traversing an edge"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "an addressed return distinguishes editing from traversing an old site"
+      }
+    },
+    {
+      "id": "W206",
+      "origin": "ZIPP/2",
+      "initial": true,
+      "contract": "8cb337c8098054da335961d37d529cf40bf777c7f6f677c930e526ec56698ed9",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "equal counts and equal endpoint need not imply equal retraction"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "a click outside the offer only restores a plan after an independent marker"
+      }
+    },
+    {
+      "id": "W207",
+      "origin": "ZIPP/3",
+      "initial": true,
+      "contract": "bf69b94e3589337c5f63afff89842211df12cc784fb4083d3c5c64e841020b58",
+      "M": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "taking an articulation can remove access to multiple unfinished regions"
+      },
+      "P": {
+        "file": "expansion-journeys.test.mjs",
+        "check": "constrained coverage can be reconsidered using a necessary revisit"
+      }
+    },
+    {
+      "id": "W208",
+      "origin": "M0R0/1",
+      "initial": false,
+      "contract": "bbfac8bd917a1ec9d847f4bf55983135b4600aa601a733f5e186678975342165",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "meeting extends to a different multiplicity on a replaced substrate"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "contact can teach arrival with a stationary goal instead of a meeting"
+      }
+    },
+    {
+      "id": "W209",
+      "origin": "M0R0/2",
+      "initial": false,
+      "contract": "ea0ddceb4a03e4d7f64b9135a6910343d08879b1513775d205a5a68d019ae88f",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "the order of three receivers cannot decide a simultaneous contest"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "a new orientation is local to one argument and one axis"
+      }
+    },
+    {
+      "id": "W210",
+      "origin": "M0R0/3",
+      "initial": false,
+      "contract": "0ef501759d78c4de56cf2335a07c7a54bf3d326499b0162faaac2b2c25f88746",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "receivers overlap, selection rights may be directed and location is preserved"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "replay includes switching and excludes a hypothesis that rewrites another group"
+      }
+    },
+    {
+      "id": "W211",
+      "origin": "M0R0/4",
+      "initial": false,
+      "contract": "626d66ebfc01565463e921560987d57cf2a5609b8e0733d4c45b23973c6ee83e",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "a designated endpoint no longer becomes a movable obstacle"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "a parked obstruction blocks the short path, so preserve it and use a bypass"
+      }
+    },
+    {
+      "id": "W212",
+      "origin": "M0R0/5",
+      "initial": false,
+      "contract": "b03ab0d24b77bccfc94debbf094ac68c7c23027fdbc46f3abc1b404a063a99a1",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "entry, release and retention can depend on disjoint holders"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "infer an inverted condition from passage, then test its opposite"
+      }
+    },
+    {
+      "id": "W213",
+      "origin": "M0R0/6",
+      "initial": false,
+      "contract": "a735e75a88b646be48fb6f7939576384cb87ae3205f780a7d737633f20eb86d1",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "a reversible model distinguishes a local refusal from a global reversal"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "changing the whole frame must remain compatible with earlier displacements"
+      }
+    },
+    {
+      "id": "W214",
+      "origin": "M0R0/7",
+      "initial": false,
+      "contract": "c3ee2ba943700773140f10539f4771b6dd95e2f7adb0be173ae0ca64a5ffc338",
+      "M": {
+        "file": "expansion-participants.test.mjs",
+        "check": "assignment, final control and a negative obligation bind together"
+      },
+      "P": {
+        "file": "expansion-participants.test.mjs",
+        "check": "a verified plan changes control to release an access condition, then returns"
+      }
+    }
+  ]
+}

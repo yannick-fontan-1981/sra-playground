@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U343a** · [Détail des réponses, croisements et fonctions exercées](evidence/U343a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U344a** · [Détail des réponses, croisements et fonctions exercées](evidence/U344a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 **Candidat intégral [U340z](evidence/U340z-verdict.json)** · 61 / 138 jeux, 447 / 931 niveaux et 16028 gestes. Référence [U313z](evidence/U313z-verdict.json) avec 61 / 138 jeux, 447 / 931 niveaux et 16028 gestes. Aucune perte de jeu ou de niveau. Aucune nouvelle admission.
 
@@ -124,10 +124,12 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U326q](evidence/U326q-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U326b](evidence/U326b-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U337z](evidence/U337z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
+| [U340c](evidence/U340c-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
+| [U340u](evidence/U340u-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U340z](evidence/U340z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U340m](evidence/U340m-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U343a W016` lit un dossier, `--check U343a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U344a W016` lit un dossier, `--check U344a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -12071,3 +12073,19 @@ Le [compteur U340m](evidence/U340m-verdict.json) a exactement les mêmes 138 jeu
 **Répartition sans doublon.** Sur U340m, 170 familles ont un appel des deux côtés, 16 du seul côté modèle, 7 du seul côté principe et 14 d’aucun côté. Les 339 fonctions sont chargées, 34 ne sont jamais appelées. Pour 30 familles, les deux essais partagent une fonction. Les sept extensions restent à part, les deux côtés y sont appelés dans les sept cas. Sur 9 017 gestes, les deux fonctions distinctes d’au moins une famille sont appelées avant la commande. Un même geste est compté une seule fois. L’écart avec U324z peut refléter la récupération de cinq niveaux et le changement de trajectoire.
 
 **Suivi par question.** Sur 488 associations des essais de modèle à une question, 444 renvoient à une fonction appelée au moins une fois. Pour les principes, 455 sur 523. Sur 163 associations communes aux deux côtés, 95 concernent deux fonctions distinctes appelées avant une même décision. Un même appel peut être rattaché à plusieurs questions. Le [registre](evidence/U343a-questions.json.gz) et le tableau en tête du document permettent de contrôler les dénominateurs. Les [essais des familles](evidence/U343a-expansion.json) sont indépendants de ces mesures. La suite complète de la révision U342a passe, avec 4 375 tests et aucune omission. Aucune preuve de victoire causée par une question particulière n’est déduite de ces appels.
+
+### U344a · Attribution de la récupération sur la même révision
+
+Les trois politiques s’exécutent sur [la même révision du pilote](https://github.com/yannick-fontan-1981/sra-playground/commit/cec83056515c8754f2d720fc14660a007b289e9b), avec les mêmes 452 modules, les mêmes admissions et les mêmes 138 jeux. Il s’agit d’une série de corrections dépendantes. La lecture partielle exige une unité mesurée. On ne peut donc pas l’évaluer seule dans un plan factoriel à quatre bras. Les chronométrages en secondes sont cumulés sur le panel.
+
+| Passage | Interprétation | Jeux | Niveaux | Gestes | Annulations | Reprises | Durée | Processeur |
+|---|---|---:|---:|---:|---:|---:|---:|
+| [U340c](evidence/U340c-verdict.json) | Graduations | 60 | 442 | 16 002 | 33 | 5 | 2 558,634 | 2 990,481 |
+| [U340u](evidence/U340u-verdict.json) | Unité apprise | 61 | 447 | 16 028 | 32 | 5 | 2 183,093 | 2 669,469 |
+| [U340z](evidence/U340z-verdict.json) | Unité apprise et lecture partielle | 61 | 447 | 16 028 | 32 | 5 | 2 720,430 | 3 128,964 |
+
+**Ce qui a restauré le score.** Les scores et les commandes de U340c reproduisent exactement U325z. Le passage de U340c à U340u restaure un jeu et cinq niveaux avec 26 gestes de plus et une annulation de moins. La correction consiste à confronter les graduations à la forme continue et au porteur visible, puis à mesurer la largeur à partir d’une insertion vérifiée. Cette comparaison porte sur l’ensemble de la correction. Les parts propres de chacun de ces indices restent indéterminées. Les 33 accords retrouvés pour 35 conséquences comparables reproduisent ceux de U337z.
+
+**Ce qui n’a apporté aucun gain supplémentaire sur le panel.** U340u et U340z reproduisent les mêmes scores et les mêmes 16 028 gestes que U313z. Le cas de connaissance partielle se présente, mais le lecteur précédent trouvait déjà un résultat compatible. Le [gain mesuré en laboratoire](evidence/U340a-dialogues.json) reste distinct de la récupération native. Le [compteur U340m](evidence/U340m-verdict.json) reproduit tous les gestes de U340z et reste exclu du calcul des effets. Le tableau principal présente les bras par ordre de dépendance, indépendamment de leur date de passage.
+
+**Point de reprise.** Les [207 modèles et 207 principes historiques](evidence/U344a-expansion.json) ont leurs essais et leurs [attributions vérifiées](evidence/U344a-questions.json.gz). La politique intégrale testée est `counted-factoredpartialunits`. Aucun changement de pilote par défaut, aucune admission, aucune régression par rapport à U313z. La priorité expérimentale suivante est de distinguer trois cas sous contrôle masqué. Le bon effet peut être absent des possibilités, présent mais mal classé ou correctement prévu sans qu’un choix différent soit utile. Construire les essais depuis les familles acquises et des situations inédites artificielles. Garder les échecs natifs masqués et vérifier séparément les gestes modifiés et les niveaux réellement franchis.
