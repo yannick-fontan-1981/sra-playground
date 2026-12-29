@@ -33,6 +33,19 @@ export function compareArms(arm,rows,reference,session,tag,load=receipt){
   const index=sequence.findIndex(([k])=>k===tag);
   if(index===-1){
     if(!session.floor)session.floor=temporary.floor;
+    if(history.length===2*n+1){
+      const key=history[n];
+      assert.match(key,/^U\d+[a-z]+$/);
+      const incumbent=load(key);
+      const defended=compareBaseline(arm,rows,incumbent,{floor:history.slice(n+1)});
+      report.incumbent={key,...defended};
+      if(report.accepted&&defended.accepted&&defended.better>0){
+        assert.match(tag,/^U\d+[a-z]+$/);
+        const wins=rows.slice().sort((a,b)=>a.code<b.code?-1:a.code>b.code?1:0).map(t=>t.won);
+        session.floor=temporary.floor.concat(tag,wins);
+        history.fill(0);
+      }
+    }else assert.equal(history.length===0||history.length===n,true);
     return report;
   }
   const sorted=rows.slice().sort((a,b)=>a.code<b.code?-1:a.code>b.code?1:0);
@@ -55,7 +68,19 @@ export function compareArms(arm,rows,reference,session,tag,load=receipt){
   arms.push(observed);
   if(arms.length===4){
     report.interactions=interactions(arms,sorted.map(t=>t.levels));
-    session.floor=temporary.floor;
+    // After unblinding aggregate results, defend every credit gained
+    // by a qualifying single arm. Never pool incompatible victories.
+    // The historical reference remains fixed for all future reports.
+    let next=temporary.floor;
+    for(const i of [1,2,3]){
+      const v=i===3?arm:load(sequence[i][0]),points=arms[i];
+      const before=next.length===n?next:next.slice(n+1);
+      if(v.lostGames||v.lostLevels||!points.every((x,j)=>x>=before[j])||
+        !points.some((x,j)=>x>before[j]))continue;
+      next=temporary.floor.concat(sequence[i][0],points);
+    }
+    session.floor=next;
+    if(next.length>n)report.protected=next[n];
   }else session.floor=temporary.floor.concat(...arms);
   history.fill(0);
   return report;
