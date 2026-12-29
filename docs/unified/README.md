@@ -12659,3 +12659,19 @@ Les 212 tests passent. Les cinq témoins restent à 33 niveaux en 512 gestes. Le
 [Le contrôle](../../scripts/unified/control-views.mjs) rétablit la base de coordonnées du pilote avant de juger la commande physique. Sur 5 358 gestes directionnels, 201 sont hors du canal d’interprétation et 83 sont des expériences. Parmi les 5 074 autres, zéro erreur sur les 4 465 attributions fermes, 16 sur 136 essais provisoires et 473 usages du nom initial sans attribution, tous contraires à l’intention sous cette permutation. **469 de ces 473 gestes précèdent la première attribution**. Le point faible se situe donc en particulier avant que l’agent sache se servir d’une commande. Les 63 restaurations de cette enquête retrouvent l’observation publique attendue. Aucune vérification d’un état privé.
 
 Sur U350p, `rolecontrols` réactive l’étude des correspondances fonctionnelles. `jointcontrols` combine cette étude avec le traitement de témoignages absents et la lecture des changements de pose. Les 34 tests ciblés passent, y compris le retrait conjoint de ces trois options. La permutation et son inverse sont réservés au simulateur et à l’examinateur. Prochain contrôle sur les mêmes parties de développement.
+
+### U381a · Ce qu’une comparaison de deux gestes permet d’identifier
+
+Bilan des 14 politiques U351z à U374p mesurées après U350p. Quatre égalent ses 61 jeux et 448 niveaux, dix perdent des niveaux et aucune ne gagne un jeu supplémentaire. Deux reproduisent exactement sa trajectoire. Le critère de priorité devient la **récupération de parties entières** après suppression d’une information ou d’une compétence sur le développement. Une récupération compte séparément d’une nouvelle victoire à l’aveugle.
+
+[Audit reproductible](../../scripts/unified/control-contrasts-audit.mjs) sur les seuls historiques autorisés, avec les bifurcations vérifiées depuis la même image. [8 289 situations de 30 jeux](evidence/U381a-controls.json) ont au moins deux réponses publiques hors changement de niveau. La commande est renommée et le sens géométrique usuel sert de référence au contrôleur de l’étude. On compte les affectations soutenues et les erreurs séparément. Une couleur qui se déplace à l’identique dans plusieurs futurs ne distingue pas les commandes.
+
+| Quatre commandes présentes, 8 173 situations | Affectations | Justes | Fausses | Toutes les réponses mesurées reconnues à juste titre |
+| --- | ---: | ---: | ---: | ---: |
+| Déplacement de forme isolé | 13 412 | 12 955 | 457 | 1 453 |
+| Même lecture, contraste entre commandes | 11 208 | 11 115 | 93 | 1 207 |
+| Pose et contraste | 15 468 | 15 419 | 49 | 3 366 |
+| Toutes les lectures isolées | 14 887 | 14 648 | 239 | 2 746 |
+| Toutes les lectures et contraste | 15 175 | 15 128 | 47 | 3 333 |
+
+La pose contrastée fournit aussi 2 882 déductions justes sur 2 883 par complément de permutation. Dans les 116 situations à menu incomplet, 36 de ses 62 attributions sont fausses. On conserve donc la restriction à quatre directions pour cette hypothèse. Ces lignes corrélées ne mesurent ni le coût d’obtenir le contraste en jeu ni son effet sur la résolution. La stratégie doit payer les gestes, vérifier la restauration et respecter la victoire survenue en cours d’essai. 38 tests passent.
