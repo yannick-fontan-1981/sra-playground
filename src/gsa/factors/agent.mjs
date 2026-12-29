@@ -2,6 +2,7 @@
 // preset recognizer or fallback decision engine is loaded on this path.
 import {reference,inFrame,release} from './reference-frame.mjs';
 import {consumerCounts} from './consumer-relations.mjs';
+import {RecurringPaths} from './recurring-paths.mjs';
 import {useCounts} from './effect-relevance.mjs';
 import {profileCounts} from './visible-profiles.mjs';
 import {readings as measurableEffects} from './conditions.mjs';
@@ -354,6 +355,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    sweepEscape:!!checkpoint.sweepEscape&&!cut.includes('sweepescape'),
+    routineEscape:!!checkpoint.routineEscape&&!cut.includes('routineescape'),
     learnRoute:!!checkpoint.learnRoute&&!cut.includes('learnroute'),
     measureRoute:!!checkpoint.measureRoute&&!cut.includes('measureroute'),
     reserveArrival:!!checkpoint.reserveArrival&&!cut.includes('reservearrival'),
@@ -535,6 +538,10 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.routineEscape){
+      this.circuits=new RecurringPaths({flow:options.sweepEscape});
+      this.stats.circuits=this.circuits.counts;
+    }
     if(options.addressSpace)this.addresses=new AddressSpace(this.stats.addresses=addressCounts());
     if(options.meaningBranches){
       if(options.meaningPrior&&!meaningPrior)throw Error('Missing anonymous role paths');
@@ -549,6 +556,7 @@ export class Reasoner{
   }
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
+    this.circuits?.boundary();
     this.world=episode();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
@@ -782,8 +790,8 @@ export class Reasoner{
     this.inferences?.intentStudy?.share(e.companion);
     const test=this.study?.next(b);
     let available;
-    if(e.pulse||e.likeness||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
-      if(e.pulse||e.likeness)available=plans;
+    if(e.pulse||e.likeness||this.circuits||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
+      if(e.pulse||e.likeness||this.circuits)available=plans;
       if(this.options.branchAccess&&this.access)this.access.catalogue(o,plans);
     };
     if(this.peers&&this.access)e.peers=this.peers.trial(s.raw??s,this.access.anchor(o));
@@ -855,6 +863,10 @@ export class Reasoner{
       }):undefined);
     if(semantic?.proof.switched)plan={...semantic.choice,bodies:plan.bodies,
       options:plan.options,margin:semantic.proof.gain};
+    const departure=this.circuits?.propose(rows,menu,plan,
+      test||continuation||access?undefined:available,actualInput);
+    if(departure)plan={...departure.choice,bodies:plan.bodies,options:plan.options,
+      margin:departure.proof.margin};
     const c=plan.command,a=action(c);
     if(this.stats.marginals&&plan.course){
       const proof=plan.course.proof;
@@ -988,6 +1000,7 @@ export class Reasoner{
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
+    if(departure)question.recurrence=departure.proof;
     if(conditional)question.conditional=conditional.proof;
     if(responseChoice)question.responseChoice=responseChoice.proof;
     if(finishing)question.finishing=finishing.proof;
@@ -1032,6 +1045,7 @@ export class Reasoner{
       this.courses?.revoke(restored&&p.reuseWords,restored&&p.restoreSight);
       this.inferences?.restore(restored,p.host);
       this.world.continuations?.interrupt();
+      this.circuits?.boundary();
       this.world.accessChanges?.interrupt();
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
@@ -1091,6 +1105,7 @@ export class Reasoner{
     if(e.precursors&&p.plan.movement?.depth&&credit)e.precursors.credit++;
     const event=transition(p.s,p.c,n,p.ref);
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
+    this.circuits?.observe(observedInput,next.rows,o.available_action_refs.map(x=>Number(x.slice(6))),credit,o.state==='GAME_OVER');
     const measured=o.state==='NOT_FINISHED'?event:undefined;
     const pulse=e.pulse?.observe(measured,opKey(observedInput),p.pulse,credit);
     this.addresses?.observe(p.s.raw??p.s,observedInput,measured,credit);
