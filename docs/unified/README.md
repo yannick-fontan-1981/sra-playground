@@ -13358,3 +13358,38 @@ Le [suivi](../../src/gsa/factors/condition-witness.mjs) lie une figure située �
 Sur les 66 [séquences approuvées](evidence/U403b-loops.json), 17 figures variables si la référence doit rester constante sur toutes les observations disponibles et 19 en distinguant les réapparitions de la même référence après un changement local. Dans cinq cas, la figure varie sans changement mesuré de la relation. Dans les 14 autres, l’accord avec la référence et le désaccord sont tous deux observés, au moins un accord est présent à la fin, 12 transitions sont directement visibles entre deux gestes consécutifs. Il s’agit exclusivement des deux membres d’un même groupe d’exclusion. Il n’y a aucune conclusion de généralisation inter-familles.
 
 Le [plan d’expérience](../../scripts/unified/approach-loops.mjs) est fixé avant lecture des résultats alternatifs. Enlever un segment revenant au même endroit, puis garder les mouvements et chaque position du suffixe du professeur. Au plus une proposition par type et par séquence. 11 essais avec accord inversé au raccord, six avec mêmes arguments observables et 36 avec comparaison inconnue ou non maintenue. Le coût complet du préfixe depuis la première image reste à payer. Contrôle rétrospectif sur trajectoires autorisées, sans injection de la destination dans le pilote. 13 tests ciblés réussis.
+
+### U398d · Seconde permutation des commandes
+
+Le [second contrôle de développement](evidence/U398d-anchored.json) tourne les commandes autrement. Sur les 60 professeurs, 45 jeux et 307 niveaux au départ, 48 jeux et 336 niveaux avec l’adaptation. Trois parties et 29 niveaux récupérés, aucune perte. Les 307 niveaux communs passent de 7 666 à 7 527 gestes, pour 9 558 gestes au total après adaptation contre 8 357 avant. Les deux versions ne sont pas du même commit et ces réussites étaient déjà acquises en natif.
+
+### U403c · Interruption d’un détour après retour à la même position
+
+[53 propositions exécutées deux fois](evidence/U403c-execution.json), 15 938 gestes de préfixe et deux fois 291 gestes d’essai, soit 16 520 au total. La position et la dernière commande sont contrôlées. Aucune victoire après interruption. Les 11 inversions attendues au raccord sont encore visibles avant la dernière commande. Sept arrivées sans franchissement et quatre blocages. Dans un cas seuls neuf pixels intérieurs à la figure diffèrent de la scène de référence. La durée et l’état non visible peuvent aussi différer. Sur six témoins conservant la comparaison, quatre n’atteignent pas la dernière commande, une arrivée sans franchissement et un blocage. Sur 36 lectures indisponibles ou instables au raccord, 23 interruptions précoces, neuf arrivées et quatre blocages. Comparer deux durées identiques et réexécuter aussi le détour initial.
+
+### U404a–b · Quand une expérience seule n’a aucune valeur de décision
+
+Un [observateur commun](../../src/gsa/factors/effect-scope.mjs) réemploie les lois à zéro, un ou deux arguments. Il conserve les mesures absentes comme indéterminées sauf quand toutes les valeurs possibles prédisent le même résultat. Une contradiction peut réfuter la totalité des branches. La [sélection](../../src/gsa/factors/decision-value.mjs) peut, sur demande, comparer des couples d’expériences compatibles en l’absence d’une expérience isolée utile. Elle compte les retours et réserve les gestes nécessaires à la suite. Le deuxième essai doit être reconsidéré après le premier. Le calcul se limite par défaut à 64 couples examinés.
+
+[Épreuve](../../scripts/unified/scope-intervention.mjs) de liaison des rôles. Pendant les quatre premières observations, chaque argument est toujours accompagné d’un autre signal identique. Seuls deux tests séparant chacun un couple de signaux sont disponibles avant la décision. L’épreuve finale dissocie les deux couples à la fois. Sur les 1 400 idées, les descriptions et sources restent distinctes, les réponses binaires couvrent dix tables et quatre affectations des rôles, donc **40 problèmes structurellement distincts**. Les mesures qui suivent dépendent de la fréquence de chaque table dans le catalogue.
+
+| Question | Sur 100 avec [un essai évalué à la fois](evidence/U404a-conditions.json) | Sur 100 avec [les couples autorisés](evidence/U404b-conditions.json) |
+| --- | ---: | ---: |
+| Abstraction | 91 | 100 |
+| Substitution | 85 | 100 |
+| Quantification | 92 | 100 |
+| Réciprocité | 77 | 100 |
+| Inversion | 64 | 100 |
+| Composition | 88 | 100 |
+| Décomposition | 100 | 100 |
+| Conditionnalité | 93 | 100 |
+| Temporalité | 88 | 100 |
+| Variabilité | 85 | 100 |
+| Contrôlabilité | 91 | 100 |
+| Échelle | 100 | 100 |
+| Transposition | 100 | 100 |
+| Récursivité | 100 | 100 |
+
+Les égalités et les inégalités de deux valeurs sont les deux cas décisifs. Le premier essai modifie les explications possibles sans encore changer de décision. Le couple produit une décision sur 34 768 menus contrastés contre 30 096 en examinant chaque essai seul et zéro en prenant les deux premiers tests. Coût de 22 400 unités, retours compris, contre 20 064 pour la sélection isolée. Chaque contrat calcule ses deux effets symboliques et son principe reçoit les prévisions sur un menu déterminé par association. Les 207 couples modèle et principe passent de 259 578 décisions à 289 800. C’est un exercice de la même interface à travers le catalogue, sans preuve d’une reconnaissance perceptive de chaque description.
+
+**Limite décisive.** Le témoin hors famille inverse l’effet uniquement lorsque les deux corrélations sont rompues ensemble. Il est alors indiscernable par tous les tests permis. Les 34 768 décisions deviennent toutes erronées. La prochaine étape consiste à chercher un témoin conjoint, à mesurer ce qui reste indécidable et à distinguer révision et excès de confiance. 32 tests réussis. Aucune décision du pilote courant n’a changé.
