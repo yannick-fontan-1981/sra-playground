@@ -8,7 +8,7 @@ import {describe,scoreSites} from './contact-intent.mjs';
 export function inquiryRoutes(s,model,menu,left,history=[],options={}){
   const actor=model.past?.actor;
   if(!actor||!s.objects.some(t=>actor.signature===t.signature)||!(left>0))return;
-  const contexts=translationRules(model,actor,menu,options);
+  const contexts=options.systems??translationRules(model,actor,menu,options);
   const sites=new Map(),edges=[],regions=new Map(),questions=[];
   const counters={origins:contexts.length,positions:0,contacts:0,cut:0,tests:0};
   for(const ctx of contexts){

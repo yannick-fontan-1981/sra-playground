@@ -72,6 +72,7 @@ export class SurfaceMemory{
     if(t){
       this.last=t.end;this.samples.push(t);
       if(this.samples.length>24)this.samples.shift();
+      return t;
     }
   }
   contexts(actor,menu,options){
