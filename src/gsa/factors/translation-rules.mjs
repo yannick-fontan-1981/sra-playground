@@ -106,7 +106,7 @@ export function explorePlacements(s,actor,context,left,{refused=new Set(),limit=
         for(const delta of actor.mask){
           const p=at(q,delta);
           const color=s.rows[p[1]][p[0]];
-          if(!original.has(key(p))&&!(context.fits?context.fits(delta,color):color===ground))
+          if(!original.has(key(p))&&!(context.fits?context.fits(delta,color,p):color===ground))
             touching.add(s.label(p)?.i??-1);
         }
         if(touching.size){

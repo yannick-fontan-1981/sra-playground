@@ -1,5 +1,6 @@
 // The hypotheses describe a set of experiments. In particular, contact
 // with a landmark is not intrinsically a prediction of victory.
+import {suppose,terrainCounts} from './speculative-surface.mjs';
 import {SurfaceMemory,consistentSupport} from './surface-memory.mjs';
 import {translationRules} from './translation-rules.mjs';
 import {queryTour} from './question-order.mjs';
@@ -11,7 +12,8 @@ import {precedent} from './contact-intent.mjs';
 export const inquiryCounts=()=>Object.fromEntries(
   'observed models origins searches cells cuts edges proposed planned switches alternatives inferred tried disputed stopped measured moved turned learned revised transferred selected paid sustained tested rejected mixed discoveries credited direct newGoal'.split(' ').map(k=>[k,0]));
 export class ContactExperiments{
-  constructor({reconsider=true,together=false,order,surface=false,extend=false}={}){
+  constructor({reconsider=true,together=false,order,surface=false,extend=false,terrain=false}={}){
+    if(terrain)this.terrain=terrainCounts();
     if(extend)this.extensions={compared:0,preserved:0,added:0,blocked:0,allowed:0,reopened:0,withdrawn:0};
     if(surface){
       this.surface=new SurfaceMemory();
@@ -27,6 +29,7 @@ export class ContactExperiments{
   boundary(){
     this.grammar.boundary();
     this.surface?.boundary();
+    if(this.terrain)this.denied=[];
     this.pending=undefined;this.focus=undefined;this.refused=new Set();
     this.queue=undefined;this.unresolved=false;
     this.failed=new Set();this.errors=0;this.recent=[];
@@ -71,6 +74,19 @@ export class ContactExperiments{
         }
       }
     }
+    let assumption;
+    if(this.terrain&&this.surface&&!this.queue?.length){
+      const systems=attempted??this.surface.contexts(actor,menu,{locations:false});
+      assumption=suppose(s,this.grammar,menu,left,this.examples,options,all,systems,this.terrain,this.denied);
+      if(assumption){
+        all=assumption.all;
+        if(!inferred){
+          this.surfaces.projected++;
+          this.surfaces.mixed+=Number(systems.some(u=>u.materials.size>1));
+          this.surfaces.plans++;inferred=true;
+        }
+      }
+    }
     if(!all?.counters.origins)return;
     const {routes,counters}=all;
     r.origins+=counters.origins;r.searches++;r.cells+=counters.positions;
@@ -87,7 +103,7 @@ export class ContactExperiments{
     const carry=promised&&all.questions.find(q=>q.site.name===promised.name&&q.stance===promised.from&&
       q.ground===promised.ground&&q.direction===promised.direction);
     if(!carry)this.queue=undefined;
-    const tour=(enabled||this.unresolved)&&!continued&&!carry&&queryTour(all,left,this.order);
+    const tour=!assumption&&(enabled||this.unresolved)&&!continued&&!carry&&queryTour(all,left,this.order);
     if(tour){
       const a=this.tours;
       a.asked++;a.scheduled+=tour.count;a.tests+=tour.examined;
@@ -96,7 +112,7 @@ export class ContactExperiments{
       a.changed+=Number(!!independent&&independent.commands[0]!==tour.plan.commands[0]);
     }
     if(tour?.reserve)this.queue=tour.reserve;
-    const selected=carry??tour?.plan??independent;
+    const selected=assumption?.route??carry??tour?.plan??independent;
     if(!selected)return;
     if(continued)r.sustained++;
     else if(this.focus)r.switches++;
@@ -114,7 +130,12 @@ export class ContactExperiments{
     if(prior)r.transferred++;
     if(cost===1)r.tried++;
     if(inferred)this.surfaces.proposals++;
-    this.pending={proposal,all,inferred};
+    if(assumption){
+      const q=assumption.condition;
+      proposal.proof.premise={effect:'entry',after:q.index+1,command:q.d,area:assumption.area};
+      this.terrain.issued++;
+    }
+    this.pending={proposal,all,inferred,assumption};
     return proposal;
   }
   effect(n,t){
@@ -127,6 +148,13 @@ export class ContactExperiments{
     if(chosen)r.selected++;
     const p=this.pending,t=p?.proposal;
     const same=t&&t.command.d===c.d;
+    if(p?.assumption){
+      if(chosen)this.terrain.chosen++;
+      if(same){
+        this.terrain.matched++;
+        if(credit)this.terrain.credited++;
+      }
+    }
     if(p?.inferred){
       if(chosen)this.surfaces.selected++;
       if(same){
@@ -167,6 +195,16 @@ export class ContactExperiments{
     r.paid++;
     const advanced=this.effect(n,t);
     const stayed=now&&before?.signature===now.signature;
+    if(p.assumption){
+      const m=this.terrain;
+      if(p.assumption.condition.index>0)m.before++;
+      else if(stayed){
+        m.contradicted++;
+        this.denied.push({tone:p.assumption.tone,point:p.assumption.condition.where});
+        if(this.denied.length>16)this.denied.shift();
+      }else if(advanced)m.passed++;
+      else m.undecided++;
+    }
     if(p.inferred&&!t.contact){
       const remained=n.objects.some(a=>a.signature===before?.signature);
       this.surfaces[remained?'stayed':advanced?'arrived':'other']++;

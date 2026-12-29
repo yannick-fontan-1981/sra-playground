@@ -21,7 +21,7 @@ export function support(view,{style,size,tr},pattern){
 }
 export function navigate(task,pattern,surface,budget=30){
   const world=situation(task),map=s=>support(s,task,pattern);
-  const p=new ContactExperiments({surface,order:'late',extend:surface==='extend'});
+  const p=new ContactExperiments({surface,order:'late',extend:surface==='extend'||surface==='imagine',terrain:surface==='imagine'});
   let scene=map(world.scene),win=0,actions=0;
   p.observe(map(world.initial),scene,{d:world.start},false);
   for(let i=0;i<budget;i++){
