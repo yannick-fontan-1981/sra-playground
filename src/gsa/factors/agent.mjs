@@ -1,6 +1,6 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
-import {reference,inFrame,release} from './reference-frame.mjs';
+import {reference,inFrame,release,offsetReference} from './reference-frame.mjs';
 import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
@@ -359,6 +359,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    offsetCompass:!!checkpoint.offsetCompass&&!cut.includes('offsetcompass'),
     semanticSearch:!!checkpoint.semanticSearch&&!cut.includes('semanticsearch'),
     routePermission:!!checkpoint.routePermission&&!cut.includes('routepermission'),
     routeDetours:!!checkpoint.routeDetours&&!cut.includes('routedetours'),
@@ -553,6 +554,8 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.offsetCompass)this.stats.offsetCompass={
+      examined:0,existing:0,suggested:0,absent:0,ambiguous:0,grounded:0,transformed:0};
     if(options.projectedChoice){
       this.debate=new ProjectedChoice(this.responsePrior);
       this.stats.debate=this.debate.counts;
@@ -750,7 +753,10 @@ export class Reasoner{
     if(!this.options.compass)return this.translate(b);
     // Learn axes once per world so a moving counter, a temporary
     // occlusion or a new level cannot silently permute the memory.
-    if(this.frame===undefined)this.frame=reference(scan(b.rows))??null;
+    if(this.frame===undefined){
+      const scene=scan(b.rows);
+      this.frame=(this.options.offsetCompass?offsetReference(scene,this.stats.offsetCompass):reference(scene))??null;
+    }
     return release(this.translate(inFrame(b,this.frame)),this.frame,b.rows);
   }
   translate(b){
