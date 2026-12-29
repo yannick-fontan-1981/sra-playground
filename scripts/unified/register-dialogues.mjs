@@ -25,7 +25,7 @@ export function terminal(width,spacing,mixed=false){
       register:{point:lane,limit,ticks:range(limit).filter(k=>k%spacing===(mixed?spacing-1:0))},
       initial:{actors:[{site:0,ink:7},{site:1,ink:8}]},records:[[],[palette[1]]],
       pads:new Set([0]),risks:new Set(),capacity:6,tapeTests:mode!=='runs',
-      ...mode==='unit'&&{units:new Map()}};
+      ...(mode==='unit'||mode==='partial')&&{units:new Map()},...mode==='partial'&&{partialUnits:true}};
   }
   function image(symbols){
     const rows=range(limit).map(()=>Array(limit).fill(0));
@@ -57,9 +57,10 @@ export function terminal(width,spacing,mixed=false){
 // acceptance of edits and acquisition of units go through the real study.
 // After every write, erase from the middle until the starting state is back.
 export function dialogue(machine,word,mode){
-  assert(modes.includes(mode)&&word.length&&word.length<=6);
-  const field=machine.field(mode),unit=mode==='unit';
-  const counts=unitCounts(),study=new RegisterStudy({tapeTests:field.tapeTests,unitChecks:unit,unitCounts:counts});
+  assert((modes.includes(mode)||mode==='partial')&&word.length&&word.length<=6);
+  const field=machine.field(mode),unit=!!field.units;
+  const counts=unitCounts(),study=new RegisterStudy({tapeTests:field.tapeTests,unitChecks:unit,unitCounts:counts,
+    partialUnits:field.partialUnits});
   const actions=word.map(i=>({add:machine.palette[i]}));
   for(let n=word.length;n>0;n--)actions.push({remove:Math.floor(n/2)});
   study.session={field,actions,best:{stages:[],orders:1}};
@@ -94,18 +95,19 @@ export function dialogue(machine,word,mode){
 }
 const record=()=>({attempts:0,complete:0,abstained:0,wrongButton:0,wrongAddress:0,writeRefuted:0,eraseRefuted:0,
   writes:0,erased:0,acquired:0});
-export function batch(length=6){
+export function batch(length=6,includePartial=false){
+  const policy=includePartial?[...modes,'partial']:modes;
   assert(Number.isInteger(length)&&length>=1&&length<=6);
   const words=range(length).flatMap(k=>range(2**(k+1)).map(x=>range(k+1).map(i=>(x>>i)&1)));
-  const group=()=>Object.fromEntries(modes.map(m=>[m,record()]));
+  const group=()=>Object.fromEntries(policy.map(m=>[m,record()]));
   const groups={fixed:group(),mixed:group()};
-  const challenge={total:0,unit:0,runs:0,marks:0};
+  const challenge={total:0,unit:0,runs:0,marks:0,...includePartial&&{partial:0}};
   for(const mixed of [false,true])for(const width of [1,2,3,4])for(const spacing of [1,2,3,4]){
     const device=terminal(width,spacing,mixed);
     for(const word of words){
       const delayed=word[0]===word[1]&&word.some(c=>c!==word[0]);
       if(delayed)challenge.total++;
-      for(const mode of modes){
+      for(const mode of policy){
         const result=dialogue(device,word,mode),sum=groups[mixed?'mixed':'fixed'][mode];
         sum.attempts++;sum[result.reason]++;
         for(const k of ['writes','erased','acquired'])sum[k]+=result[k];
@@ -120,7 +122,7 @@ if(import.meta.main){
   const [mode,tag]=process.argv.slice(2);
   assert(['--save','--check'].includes(mode)&&/^U\d+a$/.test(tag));
   const path='docs/unified/evidence/'+tag+'-dialogues.json';
-  const data=batch();
+  const data=batch(6,process.argv.includes('--partial'));
   if(mode==='--save')writeFileSync(path,JSON.stringify(data,null,2)+'\n');
   else assert.deepEqual(data,JSON.parse(readFileSync(path,'utf8')));
   console.log(JSON.stringify(data));

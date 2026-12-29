@@ -31,7 +31,7 @@ function models(field,memory){
   return answers.sort((a,b)=>a.conflict-b.conflict);
 }
 function hypotheses(s,left,memory,flags){
-  const fields=instructionFields(s,memory,flags.tapeTests,flags.unitChecks);
+  const fields=instructionFields(s,memory,flags.tapeTests,flags.unitChecks,flags.partialUnits);
   if(fields.length!==1)return;
   const candidates=models(fields[0],memory);
   let chosen,examined=0,trials=0;
@@ -132,6 +132,7 @@ export class RegisterStudy extends RevisableStudy{
         proof.unit=reading.proof;
         if(this.flags.unitCounts)this.flags.unitCounts.proposals++;
         noteRead(this.flags.unitCounts,reading.proof);
+        if(this.flags.partialCounts&&reading.proof.partial)this.flags.partialCounts.proposed++;
       }
       if(input.execute)proof.execution=executionTests(field,this.current,s);
       else proof.register={before:views(field,this.current,s),input};
@@ -212,6 +213,15 @@ export class RegisterStudy extends RevisableStudy{
           counts.compared++;
           if(ok&&!prior)counts.recovered++;
           if(!ok&&prior)counts.overturned++;
+        }
+        const local=this.flags.partialCounts;
+        if(local&&proof.partial&&!t.terminal){
+          const prior=agreement({...field,partialUnits:false},t.next,scene);
+          local.compared++;
+          if(proof.partialMarks)local.marked++;
+          if(proof.unresolved)local.ambiguous++;
+          if(ok&&!prior)local.recovered++;
+          if(!ok&&prior)local.overturned++;
         }
         if(field.units.size&&(proof.contradicted||!ok)){
           field.units.clear();

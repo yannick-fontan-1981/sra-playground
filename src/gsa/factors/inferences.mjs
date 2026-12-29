@@ -82,8 +82,10 @@ export class Inferences{
     if(options.crossing)this.probes.push(this.contactStudy=new ContactStudy({...options.crossingStudy,contactLaws:options.contactLaws,focusTests:options.focusTests,
       residualTests:options.attritionTests,stationTests:options.stationTests}));
     if(options.registers&&options.tapeTests&&options.unitChecks)this.unitCounts=unitCounts();
+    if(this.unitCounts&&options.partialUnits)this.partialCounts={proposed:0,compared:0,marked:0,ambiguous:0,recovered:0,overturned:0};
     if(options.registers)this.probes.push(new RegisterStudy({...options.registerStudy,tapeTests:options.tapeTests,registerTests:options.registerTests,
       unitChecks:options.unitChecks,unitCounts:this.unitCounts,
+      partialUnits:options.partialUnits,partialCounts:this.partialCounts,
       occlusionTests:options.occlusionTests,backwardPush:options.backwardPush,
       suffixTests:options.suffixTests}));
     if(options.settings&&options.lexicon)this.probes.push(new SettingStudy({...options.settingsStudy,reservations:options.reservations,performerTests:options.performerTests,correctionTests:options.correctionTests}));

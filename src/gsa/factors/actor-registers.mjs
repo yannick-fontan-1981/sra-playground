@@ -32,7 +32,7 @@ function margin(s,w,u){
   const slots=ticks.length>=2&&ticks.every((t,i)=>t===ticks[0]+i*(ticks[1]-ticks[0]))?ticks.length:0;
   return {point:y=>point(column,y),slots,start,border,limit,ticks:slots?ticks:[]};
 }
-function segments(s,d,marked){
+function segments(s,d,marked,units){
   const {register:r,symbols}=d;
   const entries=[];
   for(let i=r.limit-1;i>=0;){
@@ -40,12 +40,30 @@ function segments(s,d,marked){
     if(!symbols.has(c)){i--;continue}
     const last=i;
     while(i>=0&&sample(s,r.point(i))===c)i--;
+    if(units?.has(c)){
+      const width=units.get(c);
+      if(!Number.isSafeInteger(width)||width<1||(last-i)%width)return;
+      for(let k=last;k>i;k-=width)entries.push({c,p:r.point(k-Math.floor(width/2))});
+      continue;
+    }
     const markers=marked&&r.ticks?.filter(t=>t>i&&t<=last);
     if(markers?.length>1){
       for(const n of markers.reverse())entries.push({c,p:r.point(n)});
     }else entries.push({c,p:r.point(Math.floor((i+1+last)/2))});
   }
   return entries;
+}
+// Keep a measured occurrence length for its own sign only. On the
+// remaining runs retain both hypotheses, then require the separate
+// public body to support the combined reading. An unknown sign does
+// not get a unit until a later independently verified insertion.
+function withPartialUnits(s,d,runs,body){
+  if(!d.partialUnits||!d.units?.size||!body||
+    !runs.some(t=>d.units.has(t.c))||runs.every(t=>d.units.has(t.c)))return;
+  const compact=segments(s,d,false,d.units),graduated=segments(s,d,true,d.units);
+  if(!compact||!graduated)return;
+  const t=compareReadings(compact,graduated,undefined,body);
+  if(t.proof.plain||t.proof.supported)return t;
 }
 // Extract a second reading directly from the scene, without consulting
 // the desired program, previous guess or proposed edit.
@@ -56,7 +74,14 @@ export function registerReading(s,d,body){
     const matches=footprints(s,d.board,d.source).filter(t=>t.ink===d.source.actor);
     if(matches.length===1)body=stack(s,d.source,matches[0].p,d.symbols);
   }
-  return compareReadings(runs,marks,calibrated,body);
+  const local=!calibrated&&withPartialUnits(s,d,runs,body);
+  const selected=compareReadings(runs,marks,calibrated??local?.entries,body);
+  if(local){
+    selected.proof.partial=true;
+    selected.proof.partialMarks=local.proof.mode==='marks';
+    selected.proof.unresolved=local.proof.unresolved;
+  }
+  return selected;
 }
 export function cards(s,d){
   if(d.units&&d.tapeTests)return registerReading(s,d).entries;
@@ -121,7 +146,7 @@ export function occupants(s,d){
   const editable=source.labels.every(t=>sample(s,t.p)===t.c);
   return {actors,editable,record,...reading&&{unitProof:reading.proof}};
 }
-function interpret(s,board,source,memory,tapeTests,unitChecks){
+function interpret(s,board,source,memory,tapeTests,unitChecks,partialUnits){
   const register=margin(s,board,source);
   if(!register)return;
   const symbols=new Map(),vocabulary=new Map();
@@ -144,7 +169,7 @@ function interpret(s,board,source,memory,tapeTests,unitChecks){
   // current controls. Its use is passive and remains falsifiable.
   for(const [c,entry]of memory)if(!current.has(c)&&c!==source.actor&&c!==board.ink)
     symbols.set(c,{...entry,passive:true});
-  const d={board,source,register,symbols,vocabulary,...tapeTests&&{tapeTests},...tapeTests&&unitChecks&&{units:new Map()}};
+  const d={board,source,register,symbols,vocabulary,...tapeTests&&{tapeTests},...tapeTests&&unitChecks&&{units:new Map(),...partialUnits&&{partialUnits:true}}};
   const initial=occupants(s,d);
   if(!initial?.editable||initial.actors.length<2)return;
   const world=sites(s,board,source,initial.actors[0].site,symbols);
@@ -158,13 +183,13 @@ function interpret(s,board,source,memory,tapeTests,unitChecks){
   const records=initial.actors.map(t=>t.word);
   return {...d,...world,initial,capacity,alphabet,records};
 }
-export function instructionFields(s,memory=new Map(),tapeTests=false,unitChecks=false){
+export function instructionFields(s,memory=new Map(),tapeTests=false,unitChecks=false,partialUnits=false){
   const results=[];
   const candidates=[...wireBoards(s)].sort((a,b)=>b.observed-a.observed);
   for(const board of candidates){
     if(results.length&&board.observed<results[0].board.observed)break;
     for(const source of compasses(s,board)){
-      const field=interpret(s,board,source,memory,tapeTests,unitChecks)??(tapeTests&&!unitChecks&&interpret(s,board,source,memory));
+      const field=interpret(s,board,source,memory,tapeTests,unitChecks,partialUnits)??(tapeTests&&!unitChecks&&interpret(s,board,source,memory));
       if(field)results.push(field);
     }
   }

@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U338a** · [Détail des réponses, croisements et fonctions exercées](evidence/U338a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U340a** · [Détail des réponses, croisements et fonctions exercées](evidence/U340a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -97,7 +97,7 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U326q](evidence/U326q-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U326b](evidence/U326b-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U338a W016` lit un dossier, `--check U338a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U340a W016` lit un dossier, `--check U340a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11991,3 +11991,11 @@ Les deux bras sans A ont les mêmes empreintes de scores et de gestes que la ré
 **Exemple minimal.** La première insertion de A détermine sa largeur. Le lecteur identifie ensuite AA. Lors de l’arrivée du premier B dans AAB, le décodeur exige la largeur de tous les signes. Si B est inconnu, il abandonne également celle de A. Les 1 278 échecs de cette lecture se trouvent dans les 1 664 cas où le second signe distinct apparaît après une répétition initiale. Inverser l’ordre de présentation des apprentissages change donc ce qui peut être lu. L’essai contrôle la perception et l’édition. La séquence est imposée, aucune découverte autonome d’un objectif ni nouvelle victoire n’en découle.
 
 **Principe à éprouver.** Garder l’unité de chaque partie déjà établie dans son contexte. Ne rouvrir la concurrence des lectures que pour le fragment encore inconnu. Vérifier ensuite la prédiction sur l’autre représentation et invalider les mesures contredites. Cette proposition vient du code commun et d’inscriptions artificielles. Aucun niveau en échec n’a été consulté.
+
+### U340a · Réutiliser une mesure partielle sans anticiper le mot à lire
+
+Le candidat `counted-factoredpartialunits` ajoute la seule option `partialUnits` à U337a. L’unité connue d’un signe s’applique à ses plages contiguës divisibles. Pour chaque partie inconnue, le lecteur maintient les interprétations par plage et par graduation. Il ne retient une lecture composée que si la suite visible sur le porteur l’appuie. Un préfixe invisible, une mesure impossible ou un fragment discontinu ne permettent pas de fractionner arbitrairement le signe. Une mesure n’est enregistrée qu’après constatation d’une édition simple dans les deux affichages. Le mot prévu par le plan reste inaccessible au lecteur.
+
+La [répétition complète de U339a](evidence/U340a-dialogues.json) conserve les chiffres des trois témoins. La règle locale termine 2 016 dialogues dans chaque présentation, soit 4 032 au total contre 2 754 avec l’exigence de calibration complète. Les 1 664 introductions tardives passent contre 386. Le banc a vérifié 20 544 insertions et 20 544 adresses d’effacement. Les [contrôles](../../tests/unified/partial-units.test.mjs) comprennent les situations où la vue indépendante contredit une lecture ainsi que les changements d’échelle incompatibles. Les essais imposent les opérations, présupposent la localisation du registre et conservent la largeur d’un signe pendant le dialogue. Aucune conclusion sur le score du pilote n’est tirée de ces résultats.
+
+**Qualification à l’aveugle.** La version conserve les [207 paires historiques](evidence/U340a-expansion.json), leurs [appels attestés dans les essais](evidence/U340a-questions.json.gz) et les [347 chemins de référence](evidence/U340a-routes.json). Comparer U337z et U340z à la référence, sans ouvrir de cas individuel. Les compteurs `partialUnits` comparent les mêmes attentes aux mêmes conséquences publiques avec et sans la nouvelle règle, uniquement en présence simultanée de signes mesurés et inconnus. Conserver séparément l’effet sur le score, l’effet sur les gestes et l’effet sur la lecture.

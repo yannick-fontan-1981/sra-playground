@@ -345,6 +345,7 @@ export function configuration(policy){
     coupledChecks:!!checkpoint.coupledChecks&&!cut.includes('coupledchecks'),
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
+    partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -503,6 +504,7 @@ export class Reasoner{
     this.world=episode();
     if(this.inferences?.returnCounts)this.stats.returnChecks=this.inferences.returnCounts;
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
+    if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
     if(this.inferences?.views)this.stats.latticeViews=this.inferences.views;
     if(this.inferences?.distribution)this.stats.jointEffort=this.inferences.distribution;
     if(this.inferences?.confirmations)this.stats.confirmations=this.inferences.confirmations;
