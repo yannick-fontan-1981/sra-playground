@@ -1,6 +1,7 @@
 // A rule fitted on a discrepancy can explain that discrepancy perfectly.
 // To replace a still viable suffix, require a prediction on a different
 // transition. Competing explanations stay in memory after the decision.
+import {preservesFirst} from './plan-prefix.mjs';
 import {encoded} from './collections.mjs';
 import {configure,transition,wins} from './processes.mjs';
 import {equal} from './disclosures.mjs';
@@ -56,7 +57,7 @@ export function projects(g,next,relation,tail,model){
     return false;
   }finally{configure(g,next,previous)}
 }
-export function preserveSuffix(g,next,base,amended,study,path,test,stats){
+export function preserveSuffix(g,next,base,amended,study,path,test,stats,prefix){
   if(!path?.length||path.length<2||!test?.model||test.proof?.phase!=='projection'||
     !test.future||!equal(test.future,next)||!wins(g,path.at(-1).edge.state))return amended;
   const fallback=heldBack(g,study,base,amended,stats);
@@ -64,7 +65,10 @@ export function preserveSuffix(g,next,base,amended,study,path,test,stats){
   const tail=path.slice(1);
   stats.compared++;
   if(!projects(g,next,fallback,tail,test.model)){
-    if(!projects(g,next,amended,tail,test.model))stats.neither++;
+    if(!projects(g,next,amended,tail,test.model)){
+      stats.neither++;
+      if(prefix&&preservesFirst(g,next,fallback,amended,tail,test.model,prefix))return fallback;
+    }
     return amended;
   }
   if(projects(g,next,amended,tail,test.model)){stats.both++;return amended}

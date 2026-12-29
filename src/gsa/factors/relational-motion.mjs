@@ -17,6 +17,7 @@ import {Connections} from './cohorts.mjs';
 import {circuitCounts} from './condition-circuit.mjs';
 import {returnStats,revisionOnReturn} from './condition-return.mjs';
 import {askToOpen,testCounts} from './condition-travel.mjs';
+import {prefixCounts} from './plan-prefix.mjs';
 import {preserveSuffix} from './condition-validation.mjs';
 import {RelationStudy,differentConditions} from './relation-study.mjs';
 import {siteCounts} from './vacant-sites.mjs';
@@ -156,6 +157,7 @@ export class Relative{
     if(options.fixedActivation)this.fixedRelation=this.connections.relation();
     if(options.reviseActivation)this.activation=new RelationStudy(undefined,options.pairedActivation,options.verifyActivation);
     if(options.testActivation)this.queryCounts=testCounts();
+    if(options.prefixActivation)this.prefixStudy=prefixCounts();
     if(options.returnActivation)this.routeStudy=returnStats();
     if(options.circuitActivation)this.circuitStudy=circuitCounts();
     this.confirmed=new Map();this.laws=new Comparisons();
@@ -543,7 +545,7 @@ export class Relative{
     const shared=this.fixedRelation??this.connections.relation();
     const proposal=this.activation?this.activation.apply(g,shared):shared;
     const relation=this.activation?.validations?
-      preserveSuffix(g,next,shared,proposal,this.activation,this.path,test,this.activation.validations):proposal;
+      preserveSuffix(g,next,shared,proposal,this.activation,this.path,test,this.activation.validations,this.prefixStudy):proposal;
     const changed=this.activation?differentConditions(relation,g.relation):relation.op!==g.relation.op;
     configure(g,next,relation);
     const findings=evaluateFragments(this.fragmentEvidence,this.marks,g,added);

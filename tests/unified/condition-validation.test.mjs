@@ -51,3 +51,18 @@ test('when the amended law also permits the suffix, keep it in the planner',()=>
   assert.equal(preserveSuffix(g,state,base,amended,study,path,test,stats),amended);
   assert.equal(stats.both,1);
 });
+import {prefixCounts} from '../../src/gsa/factors/plan-prefix.mjs';
+test('a later obstruction may leave a currently shared step available for rechecking',()=>{
+  const {g,state,base,amended,study,path,test,stats}=setting();
+  const counts=prefixCounts();
+  g.wall[2]=true;
+  assert.equal(preserveSuffix(g,state,base,amended,study,path,test,stats,counts),base);
+  assert.equal(stats.neither,1);
+  assert.equal(counts.studied,1);
+  assert.equal(counts.common,1);
+  assert.equal(counts.carried,1);
+  g.wall[1]=true;
+  assert.equal(preserveSuffix(g,state,base,amended,study,path,test,stats,counts),amended);
+  assert.equal(counts.studied,2);
+  assert.equal(counts.carried,1);
+});
