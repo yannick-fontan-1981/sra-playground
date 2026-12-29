@@ -11255,3 +11255,9 @@ Les témoins dissocient une émission, son débit, l’activité du milieu et le
 Les lectures changent de résolution et de portée sur des trajectoires, des blocs, des réserves et des groupes. Un contrôle par emprise capte un contact manqué par les centres. Q12.094 conserve les deux obligations même si le moyen promis deux fois est identifié. Repérer une double réservation ne crée pas la seconde unité nécessaire.
 
 [Procédures](../../src/gsa/factors/variations/scale.mjs) et [mesures séparées](evidence/U289a-coding.json.gz). 100 variations sur 100 exécutées, 92 en accord avec la prévision initiale sur tous les réglages et 8 avec au moins un écart. Cumul de 1200 sur 1 400. Ces mesures portent sur des expériences construites.
+
+### U290a · Transposition
+
+Les passages testés relient notamment trajets et affectations, arêtes et conditions, calendriers et motifs, arguments et instructions, acteurs et fonctions. Q13.040 applique des légendes propres aux lecteurs. Q13.062 exige un contraste au contour avant d’y situer une réponse. Q13.100 expose le cas où la conséquence à mesurer a disparu du nouveau milieu. Aucun changement de sonde ne fournit à lui seul un témoin inexistant.
+
+[Procédures](../../src/gsa/factors/variations/transposition.mjs) et [mesures séparées](evidence/U290a-coding.json.gz). 100 variations sur 100 exécutées, 92 en accord avec la prévision initiale sur tous les réglages et 8 avec au moins un écart. Cumul de 1300 sur 1 400. Ces mesures portent sur des expériences construites.
