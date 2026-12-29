@@ -12568,3 +12568,17 @@ Les 168 tests passent. Sur les cinq témoins, 268 propositions, 28 destinations 
 Avec 42 gestes, les 240 épisodes avec refus aboutissent tous, sans répétition du refus. 144 trajets sont au minimum physique. Le budget court provoque 160 retours sur des régions ayant déjà opposé un refus, y compris des tentatives d’interaction. Une continuation imaginée peut donc encore échouer alors qu’un autre essai aurait été préférable.
 
 Les 173 tests passent. Sur les cinq témoins de développement, `routedetours` conserve 33 niveaux en 512 gestes et formule 28 propositions de détour. Deux font dépendre un même pas de plusieurs régions, aucune ne combine des permissions sur des pas successifs. Onze disposent d’une estimation de recours. Ces nombres ne mesurent aucun gain natif.
+
+### U375a–b · Que peut-on encore faire de la réponse à une expérience ?
+
+[L’arbre de décision](../../src/gsa/factors/contingent-inquiry.mjs) est construit pour un ensemble fini d’hypothèses. Il compare des expérimentations qui peuvent informer, satisfaire l’intention, ou ne rien apprendre. Après une expérimentation, seules les observations publiques distinctes peuvent ouvrir des continuations différentes. La projection peut facturer la remise en état avant une nouvelle tentative. Une réponse absente ne confirme rien. Une branche s’arrête si le coût dépasse le budget. Une limite de recherche est signalée explicitement. Le critère maximise le nombre d’hypothèses satisfaites, puis minimise le coût total et la profondeur à coût égal. On peut lui imposer de conserver les cas couverts par une décision antérieure. L’exécution d’une reprise réelle reste conditionnée à la vérification de l’état restauré.
+
+[Les tests](../../tests/unified/contingent-inquiry.test.mjs) couvrent une énumération exhaustive indépendante de 168 petits problèmes, les signaux indiscernables, la protection d’un sous-ensemble et les coûts de reprise. [Le contrôle des 207 couples](evidence/U375b-contingent.json) passe par les 22 formules de modélisation et les 16 méthodes des principes. Chaque méthode rattache un résultat précédemment crédité à l’une de deux valeurs calculées. La commande qui convient reste inconnue parmi huit. Trois lectures binaires sur cette liaison permettent de l’identifier. Les effets typés de chaque couple servent d’alphabet à ces lectures. C’est **un même problème abstrait** réinstancié, avec deux polarités et quatre régimes de coûts. Le signal associé à un succès est fourni. Ce contrôle ne mesure pas la découverte du but, ni la présence des 207 couples dans un jeu natif.
+
+| Règle de choix | Réussites sur 13 248 | Gains | Pertes | Coût | Remises en état payées |
+|---|---:|---:|---:|---:|---:|
+| Sans exploiter la réponse intermédiaire | 4 140 | — | — | 44 298 | 8 694 |
+| Révision conditionnelle | 9 936 | 5 864 | 68 | 48 024 | 0 |
+| Avec maintien des cas couverts | 9 936 | 5 796 | 0 | 48 160 | 0 |
+
+Les 207 couples gagnent des cas dans cet exercice. Les deux plafonds à 1 656 sur 3 312 correspondent à des budgets qui ne suffisent pas à tout distinguer et effectuer le geste final. La version protégée accepte 136 unités de coût supplémentaires pour éviter les 68 substitutions. Les réinitialisations sont modélisées dans le banc d’essai. Le lecteur de situations réelles doit encore produire des familles de conséquences crédibles et des questions physiquement accessibles.
