@@ -12737,3 +12737,17 @@ Trois essais détachables partent de U350p. `reboundroles` applique le résultat
 La combinaison maintient les cinq témoins natifs, 33 niveaux en 512 gestes, sans activation de l’enquête. Sur les mêmes témoins avec commandes renommées, 20 essais sont choisis dont 17 identiques à la première option disponible et 27 retours vérifiés. 4/33 en 294 gestes, aucun jeu terminé, contre 3/33 pour U350p et 8/33 pour U380c. Une précision ou une séparation entre hypothèses ne garantit pas une meilleure partie. Prochaine mesure sur les bifurcations autorisées puis comparaison avec l’effet exact attendu par le plan.
 
 [U369d](evidence/U369d-verdict.json), contrôle masqué indépendant. Aucune différence de niveau face à U350p sur les 138 parties, 61 victoires et 448 niveaux en 16 050 gestes. Quatre questions ouvertes, aucun changement du choix dans le mécanisme d’ordonnancement. Aucun nouveau jeu.
+
+### U382d · Ce qui se perd en arrêtant un essai trop tôt
+
+[Étude](../../scripts/unified/role-forks-audit.mjs) sur 6 988 situations publiques de 26 univers autorisés. À chaque origine, le menu propose quatre directions mais l’archive fournit seulement trois réponses non terminales. La quatrième reste inconnue même si elle est demandée. Les 24 permutations produisent 167 712 essais corrélés, dont 43 056 structures d’observations distinguées par le cache. Le coût de deux gestes par mesure est conventionnel. Aucune résolution supplémentaire n’en découle.
+
+| Comparaison sur les bifurcations | Lectures demandées | Bonnes attributions | Erreurs | Abstentions |
+| --- | ---: | ---: | ---: | ---: |
+| Les quatre commandes | 670 848 | 134 688 | 168 | 32 856 |
+| Arrêt dès qu’une réponse est disponible | 550 610 | 135 720 | 272 | 31 720 |
+| Question choisie selon le plan immédiat | 547 850 | 135 520 | 240 | 31 952 |
+
+[Résultats](evidence/U382d-experiments.json). Face à l’arrêt simple, la dernière méthode économise 2 760 lectures et évite 32 erreurs mais abandonne aussi 200 attributions justes. L’absence d’une séparation calculable au premier geste ne prouve pas qu’un essai supplémentaire serait stérile. Le prochain test lie le contraste aux conséquences attendues du plan réel.
+
+[U380p](evidence/U380p-controls.json) reproduit exactement U380a, empreinte des situations et gestes comprise, sur le même SHA `01b75f3153` que U380c. La récupération des six parties et 45 niveaux sous permutation ne provient donc pas d’une différence de version. Les contrôles de chaque composant sont en cours.
