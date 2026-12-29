@@ -5,7 +5,7 @@ import { officialLossRationale } from '../sic/choice-recovery-rationale.ts';
  * Native migration runtime for explicitly registered V6 families.
  * This transfer boundary does not claim complete V6 router/V5 SRC parity.
  */
-import { measureNativeObservation, ObservedInputDomain, v6Canonical } from './v6-native-observer.ts';
+import { measureNativeObservation, ObservedInputDomain, shareMeasuredComponents, v6Canonical } from './v6-native-observer.ts';
 import type { LocusWitness, MeasuredObservation } from './v6-native-observer.ts';
 import { OrderedSupportTransfer } from './v6-ordered-support.ts';
 import type { OrderedSupportPolicy } from './v6-ordered-support.ts';
@@ -1695,7 +1695,8 @@ export class NativeV6Runtime implements NativeV6Backend {
     if (this.familyAgendaReceipt?.mode === 'active') this.sicFamilyActions += 1;
     this.actions += 1; this.levelActions.set(first.level, (this.levelActions.get(first.level) ?? 0) + 1); this.current = freeze(structuredClone(outcome.observation));
     await this.timed(first.level, async () => {
-      this.observation = freeze(await measureNativeObservation(this.current!, this.actions + this.recoveryCount + 1, this.sessionId));
+      const measured = await measureNativeObservation(this.current!, this.actions + this.recoveryCount + 1, this.sessionId);
+      this.observation = freeze(shareMeasuredComponents(before, measured));
       const after = this.observation;
       let result = await prefix.family.after(prefix.proposal, prefix.index, before, after,
         first.frame_rows, this.current!.frame_rows, this.current!.frame_packet,
