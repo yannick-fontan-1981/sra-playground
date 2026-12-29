@@ -88,6 +88,7 @@ import {Access} from './access.mjs';
 import {ControlStudy,readCommand} from './control-study.mjs';
 import {PairedControls} from './paired-controls.mjs';
 import {RoleControls} from './role-controls.mjs';
+import {ProjectedControls} from './projected-controls.mjs';
 import {Meanings,directions as axes} from './control-alphabet.mjs';
 import {BranchChoice} from './branch-choice.mjs';
 import {ObjectPreference} from './object-preference.mjs';
@@ -362,6 +363,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    projectedInquiry:!!checkpoint.projectedInquiry&&!cut.includes('projectedinquiry'),
+    projectedTransfer:!!checkpoint.projectedTransfer&&!cut.includes('projectedtransfer'),
     roleInquiry:!!checkpoint.roleInquiry&&!cut.includes('roleinquiry'),
     roleTransfer:!!checkpoint.roleTransfer&&!cut.includes('roletransfer'),
     pairedControls:!!checkpoint.pairedControls&&!cut.includes('pairedcontrols'),
@@ -520,9 +523,11 @@ export class Reasoner{
     }
     if(options.meanings&&meanings)this.meanings=new Meanings(meanings,options.meaningSource,{partial:options.sparseInputs});
     if(options.testMeanings&&this.meanings){
-      const Study=options.roleTransfer||options.roleInquiry?RoleControls:options.pairedControls?PairedControls:ControlStudy;
+      const Study=options.projectedTransfer||options.projectedInquiry?ProjectedControls:
+        options.roleTransfer||options.roleInquiry?RoleControls:options.pairedControls?PairedControls:ControlStudy;
       this.keyStudy=new Study(this.meanings,{restart:!options.noKeyRestart,functions:options.functionInquiry,
         roleTransfer:options.roleTransfer,roleInquiry:options.roleInquiry,
+        projectedTransfer:options.projectedTransfer,projectedInquiry:options.projectedInquiry,
         pose:options.turnInquiry&&options.allowPose,challenge:options.turnInquiry&&options.allowChallenge});
     }
     if(options.branchChoices&&directions)this.directions=new BranchChoice(directions,options);
@@ -567,6 +572,7 @@ export class Reasoner{
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(this.keyStudy?.counts)this.stats.pairedControls=this.keyStudy.counts;
     if(this.keyStudy?.tallies)this.stats.roleControls=this.keyStudy.tallies;
+    if(this.keyStudy?.metrics)this.stats.projectedControls=this.keyStudy.metrics;
     if(options.offsetCompass)this.stats.offsetCompass={
       examined:0,existing:0,suggested:0,absent:0,ambiguous:0,grounded:0,transformed:0};
     if(options.projectedChoice){
@@ -793,6 +799,8 @@ export class Reasoner{
     const pressed=input?.control??advice.key??advice.intent;
     const meaning={...advice,pressed,revised:pressed!==advice.intent,...input&&{input}};
     this.pending.meaning=meaning;
+    const alternatives=this.keyStudy?.prepare?.(this.pending);
+    if(alternatives)meaning.effects=alternatives;
     decision.modeling.question.meaning=meaning;
     if(meaning.revised)decision.action={...decision.action,action_ref:'ACTION'+pressed};
     return decision;
@@ -1267,7 +1275,8 @@ export class Reasoner{
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
     if(naming&&!p.meaning.key)this.keyStudy?.consider(p.meaning.intent,observed.some(t=>t.matched===false));
-    if(commandReading)this.keyStudy?.observe?.(p,n.raw??n,observed.some(t=>t.matched===false),observed.some(t=>t.matched===true));
+    if(commandReading||p.counterfactual&&n&&o.state==='NOT_FINISHED')
+      this.keyStudy?.observe?.(p,n.raw??n,observed.some(t=>t.matched===false),observed.some(t=>t.matched===true));
     if(this.stats.marginals&&credit&&['reciprocity','marginals'].includes(p.plan.course?.proof?.law))
       this.stats.marginals.credit++;
     if(this.stats.samples&&credit&&(p.plan.classification||p.plan.course?.live?.proof?.law==='exemplar'))

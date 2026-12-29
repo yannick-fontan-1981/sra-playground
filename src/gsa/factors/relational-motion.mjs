@@ -337,6 +337,21 @@ export class Relative{
     if(this.contactsAt)proof.requiredTogether=this.contactsAt;
     return {command,proof,terminal,future,model,forecasts,trials,...certificate&&{certificate},utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
   }
+  // Read back exactly the occupant relation this plan predicts. A
+  // newly revealed support remains a distinct causal question.
+  publicAlternatives(test){
+    const g=this.scene,old=this.state;
+    if(!g||!old||!test?.future||!test.model)return;
+    const predict=d=>{
+      const next=transition(g,old,d,test.model);
+      if(next&&!wins(g,next))return identify(next);
+    };
+    const read=s=>{
+      const r=readOccupants(g,s);
+      if(r)return identify(r.state);
+    };
+    return {predict,read,expected:identify(test.future)};
+  }
   effect(n,test){
     const r=readOccupants(this.scene,n);
     if(!r)return false;

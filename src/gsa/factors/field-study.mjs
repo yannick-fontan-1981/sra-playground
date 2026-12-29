@@ -312,6 +312,22 @@ export class FieldStudy{
       }
     }
   }
+  // Collect the visible futures before feedback can modify the
+  // population of laws. No path, hidden clock or latent material
+  // assignment enters the public comparison.
+  publicAlternatives(test){
+    if(!this.g||!this.focus||!test?.future)return;
+    const g=this.g,{state,law}=this.focus;
+    const predict=d=>{
+      const future=projectMotion(g,state,d,law);
+      if(future&&!complete(g,future))return JSON.stringify(Array.from(predictedSurface(g,future)));
+    };
+    const read=s=>{
+      const v=digitize(s.rows,g)?.values;
+      if(v)return JSON.stringify(Array.from(v));
+    };
+    return {predict,read,expected:JSON.stringify(Array.from(predictedSurface(g,test.future)))};
+  }
   effect(n,test){
     return !!n&&agrees(predictedSurface(this.g,test.future),digitize(n.rows,this.g)?.values);
   }

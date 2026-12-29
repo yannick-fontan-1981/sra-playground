@@ -21,23 +21,26 @@ export function roleExperiment(schema,record,seek,choices,budget={}){
   if(!schema||!schema.roles.some(v=>same(v,seek)))return;
   const {children,constant,byInput,tokens}=schema;
   if(record.concat(choices).some(q=>!byInput.has(q.input)))throw Error('Unknown input');
-  const project=(h,k)=>h.bindings[byInput.get(k)];
+  const binding=(h,k)=>h.bindings[byInput.get(k)];
+  // A role can be tested through another public observable. Several
+  // roles may cast the same prediction (two moves against a barrier).
+  const project=(h,k,context)=>context?.forecast?context.forecast(binding(h,k)):binding(h,k);
   const space=contrastPlans({children:children.concat(constant),record,choices,
     recommend:h=>{
-      const options=tokens.filter(t=>same(project(h,t),seek));
+      const options=tokens.filter(t=>same(binding(h,t),seek));
       // Spontaneous motion recommends withholding the transfer. This
       // is an explicit rival decision, not a missing prediction.
       return options.length===1?['apply',options[0]]:['withhold'];
     },forecast:project});
   const evidence=record.filter(t=>t.observed!=null);
-  const supported=new Set(evidence.map(t=>t.input)).size>1&&
-    evidence.some(t=>!same(t.observed,evidence[0].observed));
+  const spontaneous=space.worlds.some(t=>t.members.some(m=>constant.includes(m.child)));
+  const supported=!!space.worlds.length&&!spontaneous&&new Set(evidence.map(t=>t.input)).size>1;
   const key=supported&&space.unanimous&&space.agreed[0]==='apply'?space.agreed[1]:undefined;
   const next=experiment(space,budget);
   return {path:schema.path,key,supported,
     implied:key!=null&&!evidence.some(t=>t.input===key),
     compatible:space.worlds.reduce((n,w)=>n+w.members.length,0),
     contradicted:space.rejected.length,distinct:space.worlds.length,
-    constant:space.worlds.some(t=>t.members.some(m=>constant.includes(m.child))),
+    constant:spontaneous,
     ...(next&&{next:{...next,choice:next.choice.input}})};
 }

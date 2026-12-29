@@ -8,7 +8,7 @@ import {bindingSpace} from './functional-bindings.mjs';
 import {hypotheses} from './functional-roles.mjs';
 import {vocabulary,roleExperiment} from './role-experiment.mjs';
 const [family,cue,role]=hypotheses.follows;
-const schema=vocabulary([family,cue,'follows',role,'movement'],directions,directions);
+export const movementVocabulary=vocabulary([family,cue,'follows',role,'movement'],directions,directions);
 const asRecord=pairs=>[...pairs].map(([input,observed])=>({input,observed}));
 
 export function contrastInputs(records,seek,available,remaining,reserve){
@@ -23,7 +23,7 @@ export function contrastInputs(records,seek,available,remaining,reserve){
     }
   }
   const choices=available.map(input=>({input,cost:1,restore:1}));
-  const q=roleExperiment(schema,evidence,seek,choices,{remaining,reserve});
+  const q=roleExperiment(movementVocabulary,evidence,seek,choices,{remaining,reserve});
   return {...q,...(!result.direct.size||result.ambiguous)&&{key:undefined,supported:false},
     evidence,independent:result.direct.size};
 }
@@ -60,7 +60,7 @@ export class RoleControls extends PairedControls{
       if(space?.supported&&space.displaced.length&&!space.contested.length){
         this.tallies.estimates++;
         const record=space.evidence.map(({input,observed})=>({input:input+1,observed:observed+1}));
-        q=roleExperiment(schema,record,intent,[]);
+        q=roleExperiment(movementVocabulary,record,intent,[]);
         if(q?.key!=null&&directions.some(k=>k!==intent&&this.meaning.advise(k).key===q.key))q=undefined;
       }
       this.cache.set(intent,q);

@@ -95,6 +95,7 @@ export class PairedControls extends ControlStudy{
     this.replan=true;
     this.counts.ended++;
   }
+  interpretRecords(records){return decode(records)}
   chooseProbe(available,b,q){
     return {pressed:available.includes(q.seed.intent)?q.seed.intent:available[0]};
   }
@@ -113,7 +114,7 @@ export class PairedControls extends ControlStudy{
     }
     if(signature(b)!==start.signature){this.close(false);return}
     const available=directions.filter(k=>!records.some(r=>r.control===k));
-    const {direct,implied}=decode(records);
+    const {direct,implied}=this.interpretRecords(records);
     if(!available.length||implied||b.left<start.price+2||!b.canUndo&&!(this.restart&&b.canReset)){
       this.close(true);return;
     }
