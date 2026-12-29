@@ -14,6 +14,7 @@ import {separation} from './opportunity.mjs';
 import {unit,move} from './scene.mjs';
 import {scopeTest,discriminate} from './scope.mjs';
 import {Connections} from './cohorts.mjs';
+import {askToOpen,testCounts} from './condition-travel.mjs';
 import {RelationStudy,differentConditions} from './relation-study.mjs';
 import {siteCounts} from './vacant-sites.mjs';
 import {survey,skeleton} from './grounds.mjs';
@@ -151,6 +152,7 @@ export class Relative{
     this.connections=new Connections(options.maskActivation?[]:memory);
     if(options.fixedActivation)this.fixedRelation=this.connections.relation();
     if(options.reviseActivation)this.activation=new RelationStudy();
+    if(options.testActivation)this.queryCounts=testCounts();
     this.confirmed=new Map();this.laws=new Comparisons();
     this.fragmentEvidence={support:0,contradictions:0};
     this.single=new Set();this.areas=new Map();this.outlines=new Map();
@@ -158,6 +160,7 @@ export class Relative{
   }
   boundary(){
     this.activation?.boundary();
+    this.investigation=undefined;
     this.marks=[];this.planTrace=undefined;
     this.combined=new Set();this.routeFrame=this.via=this.contactsAt=this.landing=this.contest=undefined;
     this.recent=false;this.resume=this.relay=undefined;
@@ -253,6 +256,7 @@ export class Relative{
     const model=assigned.map((t,i)=>this.single.has(g.tones[i])&&t?.translation?{...t,chain:false}:t??{});
     if(d==null){
       if(!this.path?.length){
+        this.investigation=undefined;
         if(this.budget>700000)return;
         const guess=g.range||g.tones.length>1?undefined:expose(g,state);
         if(guess&&!seen.has(guess)&&this.episodes<4&&!this.revised){
@@ -308,15 +312,21 @@ export class Relative{
           if(this.path?.length)this.solutions++;
           else{
             const probe=rules.includes(undefined)&&experiment(g,state,choices,seen,rules);
-            const hint=probe?.d??expose(g,state);
-            if(!hint||seen.has(hint))return;
-            d=hint;phase='unexplained';
+            const q=!probe&&this.queryCounts&&assigned.every(Boolean)&&
+              askToOpen(g,state,menu,model,seen,left,this.activation,this.queryCounts);
+            if(q){
+              this.path=q.path;this.via='question';this.investigation=q.proof;
+            }else{
+              const hint=probe?.d??expose(g,state);
+              if(!hint||seen.has(hint))return;
+              d=hint;phase='unexplained';
+            }
           }
         }
       }
       if(this.path?.length){d=this.path[0].command;phase='projection'}
     }
-    const exchange=this.options.handover&&phase==='projection'
+    const exchange=this.options.handover&&!this.investigation&&phase==='projection'
       ?handovers(g,state,this.path,model,menu,{expand:this.options.relays}):undefined;
     if(exchange?.report.shorter)this.path=exchange.plan;
     const comparison=this.options.handover&&d===5?compareImages(g,state,model):undefined;
@@ -335,6 +345,7 @@ export class Relative{
     const command=d<0?{d:6,p:g.cells[state.agents[-1-d]].source}:{d};
     const forecasts=scopeTest(g,state,d,scope);
     const trials=!scope&&anticipate(g,state,d);
+    if(this.investigation&&phase==='projection')proof.activationTest=this.investigation;
     if(certificate)proof.returnTest={cost:certificate.cost,laws:certificate.laws,groups:certificate.groups};
     if(this.options.mobilityTrials)proof.mobility=testMotion(g,state,d,model,future);
     if(exchange)proof.handover=exchange.report;
@@ -374,6 +385,12 @@ export class Relative{
     const action=c.d===6&&c.p?-1-old.agents.indexOf(g.m.cells.indexOf(g.m.hit(c.p))):c.d;
     this.seen.get(identify(old))?.add(action);
     this.episodes++;
+    const question=this.queryCounts&&test?.proof?.activationTest;
+    if(question){
+      this.queryCounts.selected++;
+      if(test.proof.remaining===1)this.queryCounts.cycles++;
+      if(credit)this.queryCounts.credited++;
+    }
     const counts=this.vacancyCounts&&g.frame.dock.origin==='vacancy'&&test?this.vacancyCounts:undefined;
     if(counts){
       counts.decisions++;
@@ -412,6 +429,7 @@ export class Relative{
     if(!r){this.scene=undefined;return {ok:false,registration:false}}
     const next=r.state;
     if(counts&&test.future&&equal(test.future,next))counts.observed++;
+    if(question)this.queryCounts[equal(test.future,next)?'expected':'adverse']++;
     if(r.faces){
       if(r.faces.length<g.reflectors.length)g.catalog??=g.reflectors;
       g.reflectors=r.faces;
