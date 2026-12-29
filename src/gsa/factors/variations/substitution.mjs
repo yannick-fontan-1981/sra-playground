@@ -2,6 +2,7 @@ import {range,sum,unique,sorted,same,mod,turns,measure,compare,unambiguous,
   manhattan,subtract,rotate,normalize,groupBy,walk,route,neighbors,mutual,closure,
   run} from './core.mjs';
 
+export const receivedPrediction=(memory,query)=>unambiguous(memory,query);
 export const substitution={
   // Replace the performer while preserving the task.
   1: function rolePermission(other,assigned,n){
@@ -28,7 +29,7 @@ export const substitution={
   },
   6: function sharedEvidence(other,witness,n){
     const memories=[[[n,n+1]],witness?[[n,n+1]]:[]];
-    return measure('Prévision sans nouvelle sonde',unambiguous(memories[other],n),n+1,memories);
+    return measure('Prévision sans nouvelle sonde',receivedPrediction(memories[other],n),n+1,memories);
   },
   7: function personalWear(other,spent,n){
     const charges=[n,n];

@@ -1,6 +1,7 @@
 // Consequences in a common reference frame. The evidence for directing a
 // question at a location is distinct from evidence of a useful answer.
 import {creditCounts} from './credit-association.mjs';
+import {Relations,TransferredCredit,retentionCounts} from './credit-transfer.mjs';
 import {Transit} from './transit.mjs';
 import {extrapolationCounts} from './role-composition.mjs';
 import {learnSpace,orient,pursuit,lit,expectedCount} from './passages.mjs';
@@ -40,6 +41,10 @@ export class Spatial{
     this.good=0;this.bad=0;
     if(options.roleTests)this.extrapolations=extrapolationCounts();
     if(options.roleTests&&options.distinctCopies)this.copies=creditCounts();
+    if(this.copies&&options.retainedCredits&&!options.noCreditExport){
+      this.retention=retentionCounts();
+      if(!options.noPriorEvidence)this.priors=new Relations(this.retention);
+    }
     if(options.licenseAccess)this.permission={ordinary:0,broader:0,early:0,partial:0,variable:0};
     if(options.scopedOffers)this.ownership={observed:0,moved:0,other:0};
     if(options.visitLaws)this.access={selected:0,tested:0,models:0,shared:0,scoped:0,returned:0,conditional:0,credit:0};
@@ -49,6 +54,8 @@ export class Spatial{
     if(this.options.configurationTests)this.configurations=new Configurations();
     this.tests=new Map();this.page=chart();
     if(this.extrapolations)this.page.transit=new Transit(this.extrapolations,this.options,this.copies);
+    if(this.retention)this.page.transit.inherited=new TransferredCredit(
+      this.priors,this.retention,{oneSided:!this.options.noExitTest});
     if(this.access)this.page.context={...ledger(),observedOnly:!!this.ownership,
       ...this.permission&&{qualification:qualification(this.permission)}};
     this.hint=undefined;this.triedSpaces=new Set();this.probe=undefined;this.surveys=new Set()}

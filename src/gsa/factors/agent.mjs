@@ -309,11 +309,13 @@ export function configuration(policy){
     analogyOrder:!!checkpoint.analogyOrder&&!cut.includes('orderedanalogies'),
     signalTests:!!checkpoint.signalTests&&!cut.includes('signaltests'),
     enclosureLaws:!!checkpoint.enclosureLaws&&!cut.includes('enclosures'),
+    noPriorEvidence:cut.includes('priorevidence'),noExitTest:cut.includes('directionalexit'),
     noCreditExport:cut.includes('creditexport'),
     asymmetric:cut.includes('reversals'),
     observeStages:!!checkpoint.observeStages&&!cut.includes('diagnosticcounts'),
     roleTests:!!checkpoint.roleTests&&!cut.includes('extrapolations'),
     distinctCopies:!!checkpoint.distinctCopies&&!cut.includes('copycredits'),
+    retainedCredits:!!checkpoint.retainedCredits&&!cut.includes('retainedcredits'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -472,6 +474,7 @@ export class Reasoner{
     this.world=episode();
     if(this.space?.extrapolations)this.stats.extrapolations=this.space.extrapolations;
     if(this.space?.copies)this.stats.visitCopies=this.space.copies;
+    if(this.space?.retention)this.stats.retained=this.space.retention;
     if(this.options.materialAnalogies)this.world.likeness=new MaterialAnalogies(
       this.stats.likeness??=comparisonCounts(),this.analogyEvidence??=new Map(),
       undefined,this.stats.projectionUsage??=materialCoverage(),

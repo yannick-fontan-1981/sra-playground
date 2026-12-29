@@ -15,6 +15,7 @@ export function groupForecasts(forecasts,revise=true,limit=Infinity){
 }
 
 export const reusedExamples=(development,evaluation)=>evaluation.filter(t=>development.includes(t));
+export const supportedRelations=(links,current)=>links.filter(t=>current.some(q=>same(q,t)));
 export const recursion={
   1: function closedDomain(next,reusable,n){
     const input={type:'actif',size:n},output={type:reusable?'actif':'final',size:n+1};
@@ -262,7 +263,7 @@ export const recursion={
   },
   57: function supportedTransfer(reuse,matched,n){
     const known=[[0,n]],current=matched?[[0,n]]:[[1,n]],links=reuse?known:[];
-    const shared=links.filter(t=>current.some(q=>same(q,t)));
+    const shared=supportedRelations(links,current);
     return measure('Dépendances transférées avec appui',shared,known,current);
   },
   58: function firstMismatchRisk(reuse,fatal,n){

@@ -36,7 +36,7 @@ function group(noCreditExport=false){
   const [x,a,b,c,d,e,f,y]=members;
   const related=members.slice(1,7),obligations=new Set(related.map(t=>t.source.join(',')));
   const trace={visits:new Set(),obligations,step:2};
-  const h={origin:'control',area:{cells:members,get:([i])=>members[i]},x,supported:true,
+  const h={origin:'control',area:{cells:members,get:([i,j])=>j===0?members[i]:undefined},x,supported:true,
     reading:{trace,related}};
   const t=new Transit(extrapolationCounts(),{noCreditExport},creditCounts());
   const project=()=>{
@@ -83,4 +83,63 @@ test('Wrong position, missing evidence and withdrawal rule out unearned transfer
   assert(configuration('factoredcopycredits').distinctCopies);
   assert(!configuration('factoredcopycreditswithoutcopycredits').distinctCopies);
   assert(configuration('factoredcopycreditswithoutredirectcreditexport').noCreditExport);
+});
+import {Relations,TransferredCredit,analogueShape} from '../../src/gsa/factors/credit-transfer.mjs';
+test('Only the relationship crosses a boundary. Uncertain and contradictory histories abstain',()=>{
+  const shape=[['unit','uncovered'],['display','cell']];
+  const m=new Relations(),origin=Symbol(),other=Symbol();
+  assert(!m.predict(other,shape));
+  m.acquire(origin,shape,true);
+  assert.equal(m.predict(origin,shape),undefined);
+  assert.equal(m.predict(other,[['unit','covered'],['display','cell']]),undefined);
+  assert.equal(m.predict(other,shape),true);
+  m.acquire(origin,shape,false);
+  assert.equal(m.predict(other,shape),undefined);
+  m.invalidate(shape);
+  assert.equal(m.predict(other,shape),undefined);
+});
+test('A first exposure is inadequate, a validated local generalization can be projected and revoked in a new scene',()=>{
+  const memory=new Relations(),current=group(),second=group();
+  current.t.inherited=new TransferredCredit(memory,memory.counts);
+  second.t.inherited=new TransferredCredit(memory,memory.counts);
+  const {t,h,a,b,c,d}=current;
+  t.countAfter(h,a,b.source,1,0,2);
+  assert.equal(memory.store.length,0);
+  const prediction=current.project().rules.get(c);
+  t.countAfter(h,c,d.source,3,2,4,prediction);
+  assert.equal(memory.store.length,1);
+  const borrowed=second.project().rules.get(second.c);
+  assert(borrowed.borrowed);
+  second.t.countAfter(second.h,second.c,second.d.source,1,0,1,borrowed);
+  assert.equal(memory.counts.disproved,1);
+  assert(!second.project().rules.size);
+  assert.equal(second.trace.visits.size,0);
+});
+test('Independent direction checks allow a useful transition when its opposite has no landing',()=>{
+  for(const oneSided of [true,false]){
+    const field=group();
+    const {t,a,b,c,d,h}=field;
+    const memory=new Relations();
+    t.inherited=new TransferredCredit(memory,memory.counts,{oneSided});
+    a.core={vector:[-1,0]};b.core={vector:[1,0]};
+    c.core={vector:[0,1]};d.core={vector:[1,0]};
+    assert(t.countAfter(h,a,c.source,1,0,2));
+    const {rules,laws}=field.project();
+    assert.equal(!!rules.get(c),oneSided);
+    assert.equal(!!laws.get(d.id).blocked,oneSided);
+    if(oneSided)assert.deepEqual(rules.get(c).landing,field.e.source);
+  }
+});
+test('A new forecast is counted separately from the immediate arrival and the confirmed second effect',()=>{
+  const memory=new Relations(),u=group();
+  const {h,t,c,d}=u;
+  t.inherited=new TransferredCredit(memory,memory.counts);
+  memory.acquire(Symbol(),analogueShape(c,d),false);
+  const proof={...u.project().rules.get(c),index:0};
+  t.use([proof]);
+  assert.equal(memory.counts.joint,0);
+  t.countAfter(h,c,d.source,1,0,2,proof);
+  t.record(h,c,d.source,proof);
+  assert.equal(memory.counts.joint,1);assert.equal(memory.counts.location,1);
+  assert.equal(memory.counts.used,1);
 });

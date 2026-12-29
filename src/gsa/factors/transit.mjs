@@ -1,6 +1,7 @@
 // Attach the abstract substitution to a visible attempted site. Coordinates
 // alone are not a witness of reciprocity. The same distinguishing mark must
 // occur exactly twice and the arrival must agree with that second carrier.
+import {analogueShape} from './credit-transfer.mjs';
 import {testCredits,updateCredit,newCreditRule,unseenCredit} from './credit-association.mjs';
 import {OutcomeGraph} from './role-composition.mjs';
 import {contract,siteId} from './completion.mjs';
@@ -11,14 +12,14 @@ const form=t=>!t?.plain&&t?.pattern?t.pattern:undefined;
 const address=t=>key(t.source);
 const scope=h=>JSON.stringify([h.origin,h.shape??null,h.reading?.trace?.step??null]);
 const nearby=(h,t)=>t?.core?.vector?h.area.get(at(t.p,t.core.vector)):undefined;
-function pairAt(h,t,arrival){
+function pairAt(h,t,arrival,oneSided=false){
   const mark=form(t);
   if(!mark)return;
   const candidates=h.area.cells.filter(x=>x!==t&&x!==h.x&&form(x)===mark);
   if(candidates.length!==1)return;
   const [peer]=candidates;
   if(arrival===peer)return {peer,offset:false};
-  if(arrival===nearby(h,peer)&&nearby(h,t))return {peer,offset:true};
+  if(arrival===nearby(h,peer)&&(nearby(h,t)||oneSided&&t.core?.vector))return {peer,offset:true};
 }
 export class Transit{
   constructor(counts,{asymmetric=false,noCreditExport=false}={},credits){
@@ -31,6 +32,12 @@ export class Transit{
     const c=this.counts;
     // A transition to the next level has no observable final position.
     if(forecast){
+      if(forecast.borrowed&&this.inherited){
+        const t=this.inherited.stats;
+        if(credit||!where)t.unknown++;
+        else if(same(where,forecast.landing))t.location++;
+        else t.opposite++;
+      }
       if(credit)c.credit++;
       else if(!where)c.unknown++;
       else{
@@ -61,7 +68,7 @@ export class Transit{
       banned.add(entry);c.misses++;
     }
     const mark=form(cell);
-    const correspondence=remote&&pairAt(h,cell,found);
+    const correspondence=remote&&pairAt(h,cell,found,this.inherited?.oneSided);
     const out=correspondence?.peer??found,exit=address(out);
     if(correspondence)c.paired++;
     // A landing may be shifted relative to a visible receiver. Keep the
@@ -89,7 +96,7 @@ export class Transit{
     if(direct===after&&!proposed)return;
     stats.tried++;
     const arrived=h.area.cells.find(t=>same(t.source,where));
-    const link=arrived&&arrived!==cell&&arrived!==h.x&&pairAt(h,cell,arrived);
+    const link=arrived&&arrived!==cell&&arrived!==h.x&&pairAt(h,cell,arrived,this.inherited?.oneSided);
     if(!link||!trace.obligations.has(address(link.peer))){
       if(proposed)this.deny(h,forecast);
       stats.ambiguous++;return;
@@ -106,9 +113,13 @@ export class Transit{
     const rule=this.rules.get(serial)??newCreditRule();
     this.rules.set(serial,rule);
     const result=updateCredit(rule,evaluation,proposed);
-    if(result==='rejected'){stats.failed++;return}
+    if(result==='rejected'){this.inherited?.reject(forecast);stats.failed++;return}
     if(!evaluation.split){
       stats.early++;return;
+    }
+    if(this.inherited){
+      if(forecast?.borrowed)this.inherited.stats.disjoint++;
+      if(result==='tested'||forecast?.borrowed)this.inherited.confirm(cell,peer,offset,forecast);
     }
     for(const k of evaluation.prediction.support)trace.visits.add(k);
     stats.matched++;stats.recovered+=Number(direct!==after);
@@ -122,11 +133,12 @@ export class Transit{
     return JSON.stringify([scope(h),offset,h.reading.trace.obligations.size]);
   }
   deny(h,forecast){
+    this.inherited?.reject(forecast);
     const rule=this.rules.get(this.keyFor(h,forecast.offset));
     if(rule){rule.rejected=true;this.credits.failed++}
   }
   projectCounts(h,laws,relays,traces,mask,pool){
-    if(!h.reading||!this.rules.size||this.suppressTransfer)return;
+    if(!h.reading||!this.rules.size&&!this.inherited?.from||this.suppressTransfer)return;
     const stats=this.credits;
     const {trace,related}=h.reading;
     for(const a of related){
@@ -136,16 +148,33 @@ export class Transit{
       if(peers.length!==1||!related.includes(peers[0]))continue;
       const [b]=peers;
       if(trace.visits.has(address(b)))continue;
-      const admissible=[false,true].filter(shifted=>{
-        const model=this.rules.get(this.keyFor(h,shifted));
-        return unseenCredit(model,[address(a),address(b)])&&(!shifted||nearby(h,a)&&nearby(h,b));
-      });
-      if(admissible.length!==1){stats.skipped++;continue}
-      const [offset]=admissible,landing=offset?nearby(h,b):b;
-      if(!landing||landing===a)continue;
       if(relays.has(a)||laws.get(siteId(a))?.effects?.some(t=>t.redirect!=null)){
         stats.adjacent++;continue;
       }
+      const local=bit=>this.rules.get(this.keyFor(h,bit));
+      const ids=[address(a),address(b)];
+      let offset,borrowed=false;
+      if(this.inherited){
+        const claim=this.inherited.estimate(a,b,local,ids);
+        if(!claim){stats.skipped++;continue}
+        ({offset,borrowed}=claim);
+        if(offset&&(!a.core?.vector||!b.core?.vector))continue;
+        if(offset&&this.inherited.oneSided){
+          const take=nearby(h,b),back=nearby(h,a);
+          if(!take&&back){
+            contract(laws,siteId(a)).blocked=true;
+            this.inherited.stats.locked++;
+            continue;
+          }
+          if(!back&&take)this.inherited.stats.partial++;
+        }else if(offset&&!nearby(h,a))continue;
+      }else{
+        const admissible=[false,true].filter(bit=>unseenCredit(local(bit),ids)&&(!bit||nearby(h,a)&&nearby(h,b)));
+        if(admissible.length!==1){stats.skipped++;continue}
+        [offset]=admissible;
+      }
+      const landing=offset?nearby(h,b):b;
+      if(!landing||landing===a)continue;
       const assign=siteId(b),destination=siteId(landing);
       // Grant only the visit bit belonging to this obligation. Never
       // propagate an arbitrary switch, cost or credit from another rule.
@@ -158,7 +187,9 @@ export class Transit{
       output.effects.push({redirect:destination,set:bit,...mask&&{exclude:mask}});
       relays.set(a,landing);
       traces.set(a,{status:'transferred',entry:a.source,exit:b.source,landing:landing.source,
-        offset,questions:['Q01.042','Q03.031','Q08.059','Q14.092']});
+        offset,...borrowed&&{borrowed:true,conditions:analogueShape(a,b)},
+        questions:['Q01.042','Q03.031','Q08.059','Q14.092',...borrowed?['Q02.006','Q14.057']:[]]});
+      if(borrowed)this.inherited.stats.borrowed++;
       stats.transferred++;stats.forecasts+=Number(offset);
     }
   }
@@ -200,6 +231,11 @@ export class Transit{
     const c=this.counts;
     c.plans++;
     if(this.credits){
+      if(this.inherited){
+        const s=this.inherited.stats;
+        s.selected+=Number(trace.some(t=>t.borrowed));
+        s.used+=Number(trace.some(t=>t.index===0&&t.borrowed));
+      }
       this.credits.counters+=Number(trace.some(t=>t.status==='transferred'));
       this.credits.issued+=Number(trace.some(t=>t.index===0&&t.status==='transferred'));
     }
