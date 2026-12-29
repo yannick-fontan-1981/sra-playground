@@ -26,11 +26,18 @@ function starts(k){
   });
 }
 const counters=()=>({trials:0,solvable:0,right:0,best:0,wrong:0,skipped:0,optimistic:0,spent:0,rounds:0,futureCost:0});
-export function compareQuestions(k,design,cache){
+function* ordinary(){
+  for(const subject of ['any','active','material'])for(const predicate of Object.keys(functions))for(const lag of [0,1])
+    yield {subject,predicate,lag};
+}
+export function compareQuestions(k,design,cache,{cases=ordinary,judge=result,estimate=proposal,
+  actions=excursions,generate=conditionFamily,encode=x=>x}={}){
   const {op,useBack,strategy,limit,selector}=design;
-  const scope=conditionFamily(k,{op,subjects:['any','active','material']});
+  const scope=generate(k,{op,subjects:['any','active','material']});
   assert(!scope.truncated);
-  const queries=excursions(k,useBack),goals=starts(k),budget=2*(k+1);
+  const pack=q=>({...q,input:q.input.map(encode)});
+  const queries=actions(k,useBack).map(pack),goals=starts(k).map(t=>({prefix:t.prefix.map(encode),choices:t.choices.map(pack)}));
+  const budget=2*(k+1);
   function decide(prefix,rows,available,cost){
     const best=queries.filter(q=>available.includes(q)&&q.cost+q.restore<=cost);
     if(!best.length)return;
@@ -43,9 +50,9 @@ export function compareQuestions(k,design,cache){
     return d?.best?.probe;
   }
   const t=counters(),proof=[];
-  for(const subject of ['any','active','material'])for(const predicate of Object.keys(functions))for(const lag of [0,1]){
-    const secret={subject,predicate,lag},history=[],rows=[];
-    let available=queries.slice(),prefix=initial,remaining=budget;
+  for(const secret of cases(k)){
+    const {subject,predicate,lag}=secret,history=[],rows=[],actual=[...initial];
+    let available=queries.slice(),prefix=initial.map(encode),remaining=budget;
     for(let round=0;round<limit;round++){
       const key=JSON.stringify(['test',k,op,useBack,strategy,history]);
       if(!cache.has(key)){
@@ -57,9 +64,10 @@ export function compareQuestions(k,design,cache){
       const q=queries[index];
       assert(available.includes(q));
       available=available.filter(z=>z!==q);
-      const answer=result(secret,prefix,{input:q.full},k);
+      const answer=judge(secret,actual,{input:q.full},k);
+      actual.push(...q.full);
       const shown=answer.slice(0,q.input.length);
-      const seq=prefix.concat(q.full);
+      const seq=prefix.concat(q.full.map(encode));
       for(const [i,changed]of shown.entries())rows.push({history:seq.slice(i,i+3),changed});
       // Public occupancy has returned to zero. The preceding frame
       // can still matter to a delayed response on the next excursion.
@@ -72,7 +80,7 @@ export function compareQuestions(k,design,cache){
       const key=JSON.stringify(['plan',k,op,useBack,selector,history,i]);
       if(!cache.has(key)){
         if(selector==='rank'){
-          const q=proposal(scope,rows,g.prefix,g.choices);
+          const q=estimate(scope,rows,g.prefix,g.choices);
           cache.set(key,g.choices.indexOf(q));
         }else{
           const p=rehearse(scope,rows,initial,[],goals);
@@ -80,7 +88,7 @@ export function compareQuestions(k,design,cache){
         }
       }
       const picked=cache.get(key),offer=g.choices[picked];
-      const succeeds=q=>result(secret,g.prefix,q,k).some(Boolean);
+      const succeeds=q=>judge(secret,g.prefix,q,k).some(Boolean);
       const optimum=g.choices.find(succeeds);
       t.trials++;t.solvable+=+!!optimum;
       t.spent+=budget-remaining;t.rounds+=history.length;t.futureCost+=offer?.cost??0;

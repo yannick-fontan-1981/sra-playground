@@ -364,6 +364,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    returnActivation:!!checkpoint.returnActivation&&!cut.includes('returnactivation'),
     testActivation:!!checkpoint.testActivation&&!cut.includes('testactivation'),
     reviseActivation:!!checkpoint.reviseActivation&&!cut.includes('reviseactivation'),
     maskActivation:!!checkpoint.maskActivation&&!cut.includes('maskactivation'),
@@ -647,6 +648,7 @@ export class Reasoner{
     if(this.inferences?.vacancyCounts)this.stats.vacancies=this.inferences.vacancyCounts;
     if(this.inferences?.activationCounts)this.stats.dependency=this.inferences.activationCounts;
     if(this.inferences?.queryCounts)this.stats.conditionTests=this.inferences.queryCounts;
+    if(this.inferences?.routeStudy)this.stats.returnActivation=this.inferences.routeStudy;
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
     if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
     if(this.inferences?.contactExperiments)this.stats.contactExperiments=this.inferences.contactExperiments.counts;

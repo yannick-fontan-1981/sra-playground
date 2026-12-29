@@ -1,6 +1,7 @@
 // Search for a reversible observation of the dependency on a blocked
 // path. Keep the action prefix in the cost. The old rule need only
 // project movement on safe ground, never the outcome under test.
+import {returningQuestion} from './condition-return.mjs';
 import {activationQuestion} from './condition-question.mjs';
 import {conditionFamily} from './condition-branches.mjs';
 import {subjects,counts} from './condition-readings.mjs';
@@ -48,7 +49,7 @@ export function roundTrips(g,s,menu,rules,avoid,left,stats=testCounts(),{limit=1
   }
   return out;
 }
-export function askToOpen(g,s,menu,rules,avoid,left,study,stats){
+export function askToOpen(g,s,menu,rules,avoid,left,study,stats,returning){
   stats.opportunities++;
   const relevant=g.conditions.filter(c=>c.plates.length&&c.plates.length<=16&&
     c.linked.some(t=>closed(s,t)&&!t.submerged));
@@ -76,6 +77,15 @@ export function askToOpen(g,s,menu,rules,avoid,left,study,stats){
     }
     if(!choices.length)continue;
     stats.candidates+=choices.length;stats.questions++;
+    if(returning){
+      returning.considered++;
+      const candidate=returningQuestion(scope,records,prefix,choices,s,left);
+      if(candidate&&(!best||candidate.value>best.value)){
+        candidate.outputs=c.linked.filter(t=>closed(s,t)).map(t=>t.i);
+        best=candidate;
+      }
+      continue;
+    }
     const {test}=activationQuestion(scope,records,prefix,choices,{remaining:left,reserve:1});
     if(!test)continue;
     stats.conflicts+=test.total;stats.separated+=test.separated;
@@ -85,6 +95,6 @@ export function askToOpen(g,s,menu,rules,avoid,left,study,stats){
       best={value,path:test.choice.path,proof:{cost,separated,total,worst,outcomes}};
     }
   }
-  if(best)stats.proposals++;
+  if(best){stats.proposals++;if(returning)returning.proposed++}
   return best;
 }

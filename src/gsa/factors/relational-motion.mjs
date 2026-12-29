@@ -14,6 +14,7 @@ import {separation} from './opportunity.mjs';
 import {unit,move} from './scene.mjs';
 import {scopeTest,discriminate} from './scope.mjs';
 import {Connections} from './cohorts.mjs';
+import {returnStats,revisionOnReturn} from './condition-return.mjs';
 import {askToOpen,testCounts} from './condition-travel.mjs';
 import {RelationStudy,differentConditions} from './relation-study.mjs';
 import {siteCounts} from './vacant-sites.mjs';
@@ -153,6 +154,7 @@ export class Relative{
     if(options.fixedActivation)this.fixedRelation=this.connections.relation();
     if(options.reviseActivation)this.activation=new RelationStudy();
     if(options.testActivation)this.queryCounts=testCounts();
+    if(options.returnActivation)this.routeStudy=returnStats();
     this.confirmed=new Map();this.laws=new Comparisons();
     this.fragmentEvidence={support:0,contradictions:0};
     this.single=new Set();this.areas=new Map();this.outlines=new Map();
@@ -160,7 +162,7 @@ export class Relative{
   }
   boundary(){
     this.activation?.boundary();
-    this.investigation=undefined;
+    this.investigation=this.measureRoute=undefined;
     this.marks=[];this.planTrace=undefined;
     this.combined=new Set();this.routeFrame=this.via=this.contactsAt=this.landing=this.contest=undefined;
     this.recent=false;this.resume=this.relay=undefined;
@@ -256,7 +258,7 @@ export class Relative{
     const model=assigned.map((t,i)=>this.single.has(g.tones[i])&&t?.translation?{...t,chain:false}:t??{});
     if(d==null){
       if(!this.path?.length){
-        this.investigation=undefined;
+        this.investigation=this.measureRoute=undefined;
         if(this.budget>700000)return;
         const guess=g.range||g.tones.length>1?undefined:expose(g,state);
         if(guess&&!seen.has(guess)&&this.episodes<4&&!this.revised){
@@ -313,9 +315,10 @@ export class Relative{
           else{
             const probe=rules.includes(undefined)&&experiment(g,state,choices,seen,rules);
             const q=!probe&&this.queryCounts&&assigned.every(Boolean)&&
-              askToOpen(g,state,menu,model,seen,left,this.activation,this.queryCounts);
+              askToOpen(g,state,menu,model,seen,left,this.activation,this.queryCounts,this.routeStudy);
             if(q){
               this.path=q.path;this.via='question';this.investigation=q.proof;
+              if(q.outputs)this.measureRoute={outputs:q.outputs,origin:identify(state)};
             }else{
               const hint=probe?.d??expose(g,state);
               if(!hint||seen.has(hint))return;
@@ -388,6 +391,10 @@ export class Relative{
     const question=this.queryCounts&&test?.proof?.activationTest;
     if(question){
       this.queryCounts.selected++;
+      if(this.measureRoute){
+        this.routeStudy.started+=+(test.proof.remaining===question.cost);
+        this.routeStudy.reverse+=+(test.proof.remaining<=question.outward);
+      }
       if(test.proof.remaining===1)this.queryCounts.cycles++;
       if(credit)this.queryCounts.credited++;
     }
@@ -426,7 +433,10 @@ export class Relative{
         }
       }
     }
-    if(!r){this.scene=undefined;return {ok:false,registration:false}}
+    if(!r){
+      if(this.measureRoute)this.routeStudy.interrupted++;
+      this.scene=undefined;return {ok:false,registration:false};
+    }
     const next=r.state;
     if(counts&&test.future&&equal(test.future,next))counts.observed++;
     if(question)this.queryCounts[equal(test.future,next)?'expected':'adverse']++;
@@ -547,6 +557,15 @@ export class Relative{
       this.path=q&&wins(g,q)?updated:undefined;
     }else if(!ok||added.length||changed||test?.proof.phase!=='projection')this.path=undefined;
     else this.path?.shift();
+    if(this.measureRoute){
+      const order=this.measureRoute;
+      if(revisionOnReturn(g,r,order)){
+        this.path=undefined;this.routeStudy.opening++;
+      }else if(question&&test.proof.remaining===1){
+        this.routeStudy[order.origin===identify(next)?'recovered':'failed']++;
+      }else if(!this.path?.length)this.routeStudy.interrupted++;
+      if(!this.path?.length)this.investigation=this.measureRoute=undefined;
+    }
     const imagesTest=test?.proof.imagesTest&&assessImages(test.proof.imagesTest,next);
     const predicted=test?.proof.mobility?.projected;
     return {ok,induced,...predicted!=null&&{mobilityMatched:predicted===identify(next)},...imagesTest&&{imagesTest},...findings.length&&{findings},...comparison&&{comparison},...repair&&{repair},...reconstruction!=null&&{reconstruction},...contest&&{contest},...contradicted&&{contradicted},revealed:added,observed:next.agents};

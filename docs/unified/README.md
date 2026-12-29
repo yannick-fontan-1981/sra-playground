@@ -12867,3 +12867,20 @@ Sur les mêmes [360 épreuves construites](evidence/U387e-returns.json), le pilo
 **Limites.** Les 20 épreuves sans solution entraînent toutes une tentative erronée. Les huit autres erreurs du dernier bras touchent des cas résolubles. Les mêmes comportements sont répétés. La lecture du retour apporte +28 avec la valeur des décisions, +42 avec le choix le moins cher. L’interaction vaut −14. L’épreuve montre une complémentarité avec recouvrement. La solution la plus précise demande 220 gestes d’enquête de plus que le désaccord simple. Remplacer le parent « tous » par le parent constant conserve ces scores lorsque toutes les classes ont le même poids. La sélection par correction minimale, avec décision future et retour, réussit 276 essais. Ces résultats portent sur un calcul symbolique à part. Le pilote ARC doit encore être évalué.
 
 **Panel masqué.** [U379c](evidence/U379c-verdict.json) conserve les 138 scores individuels de U350p avec 61 jeux, 448 niveaux, 16 053 gestes, 27 annulations et cinq réinitialisations. Les 48 changements de décision n’apportent aucun niveau. U350p demeure la référence. La synchronisation intègre également la tête parallèle `670b780d3` sans toucher à ses travaux. Les 141 tests passent.
+
+### U387f · Quand les véritables conditions sortent du vocabulaire
+
+Le [contrôle ajouté après gel de U387e](evidence/U387f-unfamiliar.json) confronte les mêmes choix à des dépendances entre rôles, des sommes pondérées, un délai de deux gestes et des réponses absentes. Ce sont 540 configurations construites avec répétitions, dont 444 ont une action efficace. L’environnement de contrôle dispose de l’historique réel y compris au retour. Ni son nom de règle ni sa chronologie cachée ne sont transmis au raisonnement. Les résultats de U387e sont reproduits à l’identique après séparation des deux historiques.
+
+| Choix du test | Plans efficaces sur 444 | Dont au plus court | Essais à tort sur 96 impossibles | Gestes d’essai |
+| --- | --- | --- | --- | --- |
+| Moins cher, aller | 312 | 122 | 92 | 4 752 |
+| Moins cher, aller et retour | 292 | 178 | 88 | 4 752 |
+| Désaccord, aller | 269 | 114 | 91 | 4 312 |
+| Désaccord, aller et retour | 292 | 201 | 92 | 3 896 |
+| Décisions futures, aller | 323 | 124 | 94 | 4 536 |
+| Décisions futures, aller et retour | 324 | 203 | 92 | 4 216 |
+
+La lecture du retour ne produit plus qu’un gain net avec les décisions futures, et une perte de vingt avec le test le moins cher. L’objectif est de détecter les dépendances manquantes. Le vocabulaire actuel peut changer le groupe choisi sans savoir exprimer une interaction entre groupes. Surtout, tester exclusivement chaque groupe isolément laisse certaines interactions invisibles, quelle que soit la quantité de variantes.
+
+Le [pilote de retour](../../src/gsa/factors/condition-return.mjs) sait maintenant inclure le chemin inverse dans la proposition, interrompre ce chemin en cas d’ouverture visible et vérifier les positions au retour. Les variantes `returnactivation` et `returninduction` restent expérimentales. La vérification des positions n’atteste aucune restauration interne. Aucun gain natif attribué à cette adaptation. 145 tests passent.
