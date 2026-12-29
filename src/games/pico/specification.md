@@ -89,6 +89,18 @@ La réservation par défaut est de 192 Mio, dont 20 % restent initialement dispo
 
 ### Variantes expérimentales
 
+Pour exclure les deux recherches compactes, charger [PicoKosmos en mode expérimental](/?game=PICO&level=1&transport=experimental). Vérifier la mention **Experimental TS**, puis choisir **SRA Agent** et **Solve All**. Une nouvelle session de raisonnement commence obligatoirement au niveau 1. Le choix d’un niveau isolé dans le lecteur sert à l’entraînement manuel. Pour revenir au portefeuille standard, recharger sans le paramètre `transport`.
+
+Ce paramètre sélectionne la famille de recherche au démarrage du worker. Il fonctionne pour tout jeu reconnu par le modèle de transport. Les deux voies sur les petits graphes disposent chacune de 22 000 développements, réoptimisation comprise. Elles s’échangent des chemins. Si elles ne renvoient aucun plan admissible, la famille décline la proposition sans lancer le solveur compact. Les autres familles indépendantes de SRA restent disponibles. Avec les quatre voies standard, les réservations sont de 324 000, 232 000, 22 000 et 22 000 développements.
+
+Le test `node --test --test-name-pattern "independently earn level 17" tests/pico-parallel.mjs` lance chaque voie expérimentale **seule** dans un thread distinct. Il charge l’image publique du niveau 17, reconstruit les commandes et les exécute dans le jeu. Le test exige un crédit, WIN et au maximum 600 commandes, marches comprises. Les deux voies ne peuvent alors échanger aucun chemin.
+
+#### Réduire le coût d’un plan
+
+Le [raffinement de trajet](../../gsa/refine-witness.ts) part d’un plan exécutable. Le modèle fournit les projections d’un état, les transitions, leur prix et une clé qui distingue tous les coûts futurs. La recherche conserve uniquement les voisins qui partagent au moins une projection avec le plan. Un jeu de transport peut ignorer une charge à la fois. Un autre modèle peut, par exemple, ignorer une ressource ou un poste de travail. La recherche ordonne les états par coût cumulé et suppose des prix positifs ou nuls.
+
+Dans le modèle de poussée, une marche réversible permet de comparer deux arrivées avec la même disposition. Si le premier trajet suivi de la marche jusqu’au second point d’arrivée ne coûte pas plus cher, le second trajet est redondant. Les déplacements entre poussées comptent dans le prix. Le budget de mémoire est renégocié auprès du coordinateur. Une interruption conserve le plan initial, qui demeure soumis à la limite de commandes. Cette recherche locale ne démontre ni l’optimalité globale ni une impasse.
+
 Les options de [featureSteps](../../gsa/feature-search.ts) modifient l’ordre de recherche. La version amont de référence est celle indiquée plus haut.
 
 | Options TypeScript | Adaptation |
@@ -99,6 +111,21 @@ Les options de [featureSteps](../../gsa/feature-search.ts) modifient l’ordre d
 | diveA | Départager les évacuations par encombrement et espaces entre charges |
 | festivalOrder, planIndex | Choisir l’ordre de comparaison et le plan de remplissage de référence |
 | fixedTarget | Maintenir la première cible inverse choisie |
+| freeGoal, freeStart | Estimer la distance aux destinations ou aux origines encore libres |
+| pairNovelty, jumpNewCell | Retenir les paires de faits inédites par groupe, ou visiter un nouveau groupe en priorité |
+| reverseTypesEvery, reverseNovelty | Alterner les files inverses avec une file par type et une file de faits nouveaux à progression égale |
+| reverseWalks | Explorer les successeurs d’une branche inverse après une stagnation. Le nombre de marches, leur longueur et la graine sont réglables |
+| rootPullLimit | Tester chaque composante terminale par une exploration inverse bornée avant de la conserver |
+| matchFirst, diveReturn | Privilégier le coût d’affectation ou alterner deux critères de retour après évacuation des jalons |
+| corridorFlow, displacement, inefficient | Détecter une capacité de couloir insuffisante, évaluer les déplacements obligatoires de charges déjà placées ou pénaliser un stationnement gênant |
+
+#### Relais et plans de remplissage
+
+La fabrique TypeScript [createRelayTransportPortfolio](../../sic/relay-transport.ts) permet d’installer une autre famille de transport dans une configuration native. Elle emploie [deux recherches alternées](../../gsa/relay-portfolio.ts) dans un même thread. Chaque tranche double jusqu’à seize fois sa taille de départ. Les essais de relais utilisent un préfixe vérifié ou rejoignent la position de départ d’un suffixe vérifié. Les essais les moins nombreux passent en premier, puis les plus récents. Les actions assemblées sont rejouées depuis l’origine. Cette fabrique est optionnelle et distincte des deux workers du mode expérimental.
+
+Le [planificateur d’évacuation](../../gsa/packing-trial.ts) explore les déplacements inverses, réserve chaque origine une seule fois, vérifie l’accessibilité des groupes et conserve une affectation possible pour les charges restantes. Retirer une charge à son origine sert uniquement à construire un ordre de remplissage. Le plan final doit conserver toutes les charges. Les [preuves sur les branches fermées](../../gsa/closed-branches.ts) propagent les impasses entre prédécesseurs et laissent ouvertes les branches inexplorées. L’entrée `circularTransport` concerne les jeux qui imposent de quitter une position déjà complète puis de la rétablir.
+
+Ces adaptations ne reproduisent pas encore toutes les politiques du programme Go. En particulier, les essais de relais sont cadencés en développements dans un seul processus, les preuves sont locales, et les variantes de planification, de course entre cibles et de redémarrage n’ont pas toutes un équivalent vérifié. Les diagnostics et réglages propres au runtime Go ne sont pas utilisés dans le navigateur.
 
 Les variantes sont combinables et certaines ne sont activées que sur des graphes de plus grande taille. Une solution trouvée par une autre voie peut interrompre leur travail.
 
