@@ -93,3 +93,19 @@ select,input{font-size:16px}.trials td:nth-child(2):before{content:"A · "}.tria
 .meter b{color:var(--accent)}.meter progress,.meter small{grid-column:1/-1}
 .meter progress{width:100%;accent-color:var(--accent);height:10px}.meter small{color:var(--muted)}
 .run ol{padding-inline-start:23px}.run li{margin-top:8px}.run,#resultCode{overflow-wrap:anywhere;max-width:100%}
+
+#study h3,#priorityPanel .primary,#study .primary{margin-top:14px}
+#study .trialData{overflow-wrap:anywhere}
+#study .mono{white-space:normal}
+@media(max-width:790px){
+.trialData,.trialData tbody,.trialData tr{display:block}
+.trialData thead{display:none}
+.trialData tr{padding:10px 0;border-bottom:1px solid var(--line)}
+.trialData tr:first-child{border-top:1px solid var(--line)}
+.trialData td{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;padding:2px 0;border:0}
+.trialData td:before{font-size:.9em;color:var(--muted)}
+.trialData td:first-child:before{content:"Départ"}.trialData td:nth-child(2):before{content:"Mesure"}
+.trialData td:nth-child(3):before{content:"Signal"}.trialData td:nth-child(4):before{content:"Arrivée"}
+.trialData td:nth-child(5):before{content:"Mesure"}.trialData td:nth-child(6):before{content:"Décision"}
+#priorityPanel select{width:100%;text-overflow:ellipsis}
+}

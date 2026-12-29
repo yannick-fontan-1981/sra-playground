@@ -10,6 +10,11 @@ test('the offline report retains both sides, each distinct proposal and its sepa
   assert.equal(data.bindings.length,214);
   assert.equal(data.joined.all.pairs,299600);
   assert.equal(data.joined.primary.pairs,289800);
+  assert.equal(data.joined.native.find(t=>t.tag==='U294z').ordering.measured,123);
+  assert.equal(data.priority.rows.length,100);
+  assert.equal(data.priority.totals.trials,700);
+  assert(html.includes('id="studyMode"')&&html.includes('id="priorityChoice"'));
+  assert.equal(data.priority.rows.find(t=>t.id==='C028525').results[0].decision,'keep');
   assert.equal(data.joined.native.find(t=>t.tag==='U293z').likeness.measured,123);
   assert.equal(data.joined.links.W015.evidence.length,2);
   assert.equal(Object.keys(data.joined.interventions).length,1400);

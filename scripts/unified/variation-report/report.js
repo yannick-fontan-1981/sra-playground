@@ -279,7 +279,7 @@ function renderTotals(){
     '<h1>Ce que mesure le rapport</h1>'+
     '<p>Chaque couple donne deux fiches. Les 207 couples historiques sont issus de 60 jeux. Sept couples ont été ajoutés avec M0R0. Une même idée est appliquée à différentes situations et tient en quatre essais comparables.</p>'+
     '<div class="metric">'+metrics.map(([label,v])=>'<div><span>'+fmt(v)+'</span>'+label+'</div>').join('')+'</div>'+
-    fieldSummary()+progress()+'<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
+    collectionTotals()+fieldSummary()+progress()+'<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
     table(['Question','Idées de modèle','Protocoles','Applications','Essais prévus','Tests du modèle','Tests du principe'],questions.map((t,i)=>{
       const count=variants[i].length;
       return [count?'<button data-q="'+i+'">'+t[1]+'</button>':t[1],count||'En attente',count||'En attente',fmt(2*n*count),fmt(8*n*count),...data.anchors.totals[i].map(fmt)];
@@ -291,6 +291,7 @@ function renderTotals(){
     table(['Vague','Jeux','Niveaux','Gestes','Pertes de niveaux','Admissions'],releases.map(t=>[qr(t.tag),t.finished,t.won,fmt(t.gestures),t.lostLevels,t.new]))+
     '<p class="hint">M0R0 a été étudié ouvertement. Ces vagues ne donnent aucune nouvelle preuve de transfert à un jeu inconnu.</p>';
   bindMatrix();
+  bindCollection();
   bindProgress();
   bindTraces();
   $('exampleSelection').onclick=()=>openSerial(0);

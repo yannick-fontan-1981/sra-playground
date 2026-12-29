@@ -114,8 +114,11 @@ export function packet(){
   const selection=shortlist({catalog:catalogue({book,ideas})});
   const anchors=anchored(selection,review.rows);
   const coding=slim(codingReview(undefined,ideas));
-  const data={bindings,coding,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
-  const files=['report.html','report.css','report.js','selection.js','couplings.js'].map(here);
+  const priority=evidence('U296a','priorities');
+  if(priority.rows.length!==100||priority.rows.some(r=>r.results.length!==7||!selection.blocks.some(t=>
+    t.w===r.w&&t.z===r.z&&t.role===r.role&&r.i>=t.start&&t.codes[r.i-t.start]===1400*r.a+r.b)))throw Error('Invalid priority selection');
+  const data={bindings,coding,priority,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const files=['report.html','report.css','report.js','selection.js','couplings.js','priorities.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);
   return {...data,version};
@@ -123,7 +126,7 @@ export function packet(){
 export function render(data=packet()){
   const inline=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
   return here('report.html').replace('/*sheet*/',()=>here('report.css'))
-    .replace('/*records*/',()=>inline).replace('/*logic*/',()=>here('report.js').replace('/*couplings*/',()=>here('couplings.js')).replace('/*selected*/',()=>[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n')).join('\n')+'\n'+here('selection.js')));
+    .replace('/*records*/',()=>inline).replace('/*logic*/',()=>here('report.js').replace('/*couplings*/',()=>here('couplings.js')+'\n'+here('priorities.js')).replace('/*selected*/',()=>[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n')).join('\n')+'\n'+here('selection.js')));
 }
 if(import.meta.main){
   const target=process.argv[2];

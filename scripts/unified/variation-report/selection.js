@@ -219,6 +219,7 @@ function selectedPanel(){
     (state.notice?'<p class="counter">'+escapeHtml(state.notice)+'</p>':'')+
     '<p class="hint">'+serialName(serial)+' sur '+fmt(selected.stats.retained)+' · Sélection '+qr(selected.selection.slice(0,12))+' · Essais construits</p>'+
     '<p class="hint">Recherche entre éditions · '+qr(pairName(serial))+'</p>'+
+    studyPanel(serial)+
     '<div class="block bridge">'+show(left,w,s,c1)+show(right,z,b,c2)+'</div>'+
     '<div class="callout"><h3>Hypothèse qui relie ces deux fiches</h3><p class="primary">'+escapeHtml(cap(producer))+'. '+escapeHtml(receiver.reason)+'</p>'+
     '<p>Vérifier que « '+escapeHtml(readLabel(c1,from.neg?0:1))+' » donne bien accès à « '+escapeHtml(right.a[1])+' ». Dans l’autre cas, il faut pouvoir éprouver « '+escapeHtml(right.a[0])+' ».</p>'+
@@ -235,6 +236,7 @@ function selectedPanel(){
       blocks([['À contrôler en amont',cap(c1.readout)+'.'],['À contrôler en aval',cap(c2.readout)+'.']])+
       '<p>Les origines indiquent deux expériences de référence. Une liaison testée entre leurs modèles reste à démontrer dans un même environnement. Le numéro C dépend de la sélection. Les deux codes de fiche identifient la paire sans ambiguïté.</p>')+
     '<div class="tools"><button id="priorLink">← Composition précédente</button><button id="nextLink">Composition suivante →</button></div>';
+  bindStudy(serial,left,right);
   assessInputs(proof);
   $('priorLink').disabled=!serial;$('nextLink').disabled=serial+1===selected.stats.retained;
   $('priorLink').onclick=()=>openSerial(serial-1);$('nextLink').onclick=()=>openSerial(serial+1);
