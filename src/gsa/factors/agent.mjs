@@ -11,6 +11,7 @@ import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
 import {frameCounts} from './contrast-frames.mjs';
+import {ResponseLearning,checkLesson,learningCounts} from './response-learning.mjs';
 import {ConditionalActions,conditionCounts} from './conditional-actions.mjs';
 import {EffectPossibilities,possibilityCounts} from './effect-possibilities.mjs';
 import {curveCounts} from './exposure-curve.mjs';
@@ -348,6 +349,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    responseDynamic:!!checkpoint.responseDynamic&&!cut.includes('responsedynamic'),
+    responsePrior:!!checkpoint.responsePrior&&!cut.includes('responseprior'),
+    responseLearning:!!checkpoint.responseLearning&&!cut.includes('responselearning'),
     obligationTours:!!checkpoint.obligationTours&&!cut.includes('obligationtours'),
     supportPlans:!!checkpoint.supportPlans&&!cut.includes('supportplans'),
     conditionalWorlds:!!checkpoint.conditionalWorlds&&!cut.includes('conditionalworlds'),
@@ -434,7 +438,7 @@ export function configuration(policy){
 const lessonFields=[
   'conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout',
   'partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy',
-  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions','peers','votes','directions','meanings'
+  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions','peers','votes','directions','meanings','responsePrior'
 ];
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
@@ -456,10 +460,14 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings,responsePrior){
     if(options.reservationLaws)options={...options,reservations:{
       examined:0,alternatives:0,replaced:0,fragments:0,assignments:0,trials:0,reassigned:0,
       delayed:0,compared:0,decisive:0}};
+    if(options.responsePrior){
+      if(!responsePrior)throw Error('Missing held-out response model');
+      this.responsePrior=checkLesson(responsePrior);
+    }
     if(options.meanings&&meanings)this.meanings=new Meanings(meanings,options.meaningSource,{partial:options.sparseInputs});
     if(options.testMeanings&&this.meanings)
       this.keyStudy=new ControlStudy(this.meanings,{restart:!options.noKeyRestart,functions:options.functionInquiry,
@@ -508,6 +516,8 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.responseLearning)this.world.responseLearning=new ResponseLearning(
+      this.responsePrior,!!this.options.responseDynamic,this.stats.responses??=learningCounts());
     if(this.options.conditionalWorlds)this.world.conditional=new ConditionalActions(
       this.stats.conditionals??=conditionCounts());
     if(this.inferences?.returnCounts)this.stats.returnChecks=this.inferences.returnCounts;
@@ -782,6 +792,10 @@ export class Reasoner{
       pulse||likeness||signalTrial?undefined:open,left,tried,actualInput);
     if(conditional?.proof.switched)plan={...conditional.choice,bodies:plan.bodies,
       options:plan.options,margin:conditional.proof.gain};
+    const responseChoice=e.responseLearning?.decide(s.raw??s,plan,
+      pulse||likeness||signalTrial||conditional?undefined:open,left,tried,actualInput);
+    if(responseChoice?.proof.switched)plan={...responseChoice.choice,bodies:plan.bodies,
+      options:plan.options,margin:responseChoice.proof.gain};
     const c=plan.command,a=action(c);
     if(this.stats.marginals&&plan.course){
       const proof=plan.course.proof;
@@ -916,6 +930,7 @@ export class Reasoner{
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
     if(conditional)question.conditional=conditional.proof;
+    if(responseChoice)question.responseChoice=responseChoice.proof;
     if(signalTrial)question.signalTest=signalTrial.proof;
     if(likeness)question.likeness=likeness.proof;
     if(pulse)question.pulse=pulse.proof;
@@ -958,6 +973,7 @@ export class Reasoner{
       this.world.accessChanges?.interrupt();
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
+      this.world.responseLearning?.restore();
       this.world.pulse?.interrupt();
       this.world.futureChoice?.interrupt();
       this.world.opportunities?.interrupt();
@@ -1014,6 +1030,7 @@ export class Reasoner{
     const pulse=e.pulse?.observe(measured,opKey(observedInput),p.pulse,credit);
     const signalTest=e.signalTests?.observe(measured,observedInput,p.signalTrial,credit);
     e.conditional?.observe(p.s.raw??p.s,observedInput,measured,credit);
+    e.responseLearning?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,o.state==='GAME_OVER');
     const likeness=e.likeness?.observe(measured,observedInput,p.likeness,credit);
     const continuationTest=e.continuations?.observe(p.s.raw??p.s,p.observation.available_action_refs.map(k=>Number(k.slice(6))),
       o.state==='NOT_FINISHED'?n?.raw??n:undefined,o.available_action_refs.map(k=>Number(k.slice(6))),

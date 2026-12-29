@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['responses','responses','observations hypotheses invented split paired progressive local calls alternatives predicted correct fixed fixedRight adapted adaptedRight cold coldRight priorChanged liveChanged proposed selected newStates repeats unsafe terminal interrupted gains losses'],
   ['obligationStudy','obligationStudy','proposals frames grounded multiples hypotheses planned expanded cut visited revisited retained disputed offered selected achieved credited hit missed pruned learned abstained'],
   ['maskStudy','maskStudy','offers fields addressed fits updates rivals eligible plans computed selected commands matched contradicted exhausted wrongGoals credit remote taught'],
   ['conditionals','conditionals','issued forecasts measured correct majority gained lost newSituations newCorrect compared commands profiles independent backed changed positive negative credited fewer interrupted noResult'],
@@ -241,8 +242,8 @@ export async function evaluate(cwd,policy,tag,workers=3,families=false,session){
       scope:'previously open panel, only completed trajectories returned',
       independentGeneralization:'not established',replay:arm.proof,examined:checked.size,...result};
     if(session){
-      const {compareBaseline}=await import('./compare-baseline.mjs');
-      verdict.baseline=compareBaseline(verdict,arm.rows,read(evidence+'U340z-verdict.json'),session);
+      const {compareArms}=await import('./factorial-floor.mjs');
+      verdict.baseline=compareArms(verdict,arm.rows,read(evidence+'U340z-verdict.json'),session,tag);
     }
     save(log,verdict);
     return verdict;

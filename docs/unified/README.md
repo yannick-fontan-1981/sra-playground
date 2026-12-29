@@ -12135,3 +12135,39 @@ Une [étude de supports](../../src/gsa/factors/mask-study.mjs) propose des opér
 [Cette étude](../../src/gsa/factors/obligation-study.mjs) part de commandes directionnelles et de déplacements publics. Elle estime le pas sur chaque axe et lit le matériau découvert quand le mobile quitte une position. Des points comparables peuvent proposer une couverture, une collection ou une condition préalable à une destination encore hypothétique. La disparition sous le mobile ne suffit jamais pour apprendre une collecte. Il faut revoir la place après le départ. Une réapparition contredit cette interprétation.
 
 La [recherche bornée](../../src/gsa/factors/obligation-tours.mjs) distingue deux passages au même endroit si les obligations déjà satisfaites diffèrent. Elle peut interdire un raccourci passant trop tôt par une destination, garder une fin de parcours prévue après la dernière collecte et réviser la suite à chaque déplacement. Les [essais](../../tests/unified/obligation-tours.test.mjs) incluent un détour imposé, un retour sur les pas, une occultation et une collecte suivie jusqu’à la destination. Le bras `counted-factoredobligationtours` repart de U346a pour séparer cet effet des deux essais précédents.
+
+### U347z · Première sélection dynamique écartée
+
+La [comparaison masquée](evidence/U347z-verdict.json) change 141 choix. Parmi eux, 106 produisent une réponse centrale visible et 35 n’en produisent pas. Aucun ne franchit directement un niveau. Sur 15 021 prévisions de ce type, le modèle réussit 14 453 fois et la majorité des expériences précédentes réussit 14 318 fois. Le bilan natif passe pourtant de 447 à **446 niveaux**, pour 61 jeux résolus et 15 955 gestes. Une perte et aucun gain. On ne retient pas cette politique. L’activation d’un changement reste une cible intermédiaire insuffisante.
+
+### U348z · Premières trajectoires de portée
+
+[L’essai sur les cases affectées](evidence/U348z-verdict.json) donne 167 mécanismes candidats, 111 plans simulés et 38 propositions. Une seule est choisie et sa première prévision est contredite. Le panel donne 61 jeux, 446 niveaux et 15 975 gestes. Une perte sans gain. Politique écartée. Les deux bras U347z et U348z sont indépendants, leurs pertes ne s’additionnent pas.
+
+### U350a · Séparer le disponible au départ de ce qui est construit en partie
+
+**Convention de Yannick.** L’inné désigne ici ce que le moteur possède dès le départ, y compris le résultat d’une distillation préalable. L’acquis désigne la construction et la révision de connaissances en situation. Une règle peut ainsi être acquise dans un univers, puis intégrée à l’inné d’une version suivante après validation indépendante. Le facteur trente ne mesure ni l’un ni l’autre. Il concerne la largeur des possibilités disponibles à un instant donné.
+
+**Comparaison inscrite avant la campagne.** Partir du même socle U346a dans les quatre bras. Conserver les observations, le budget de gestes et les compétences antérieures. Seuls les deux ajouts étudiés changent. Tous les choix sont pris avant de voir leur résultat. L’[examinateur](../../scripts/unified/factorial-floor.mjs) conserve temporairement les nombres de niveaux, vérifie les empreintes, puis calcule par univers les effets positifs et négatifs ainsi que les succès uniquement accessibles ensemble. Une interaction de score se mesure par les deux ajouts ensemble, moins chacun séparément, plus le socle. Un effet positif peut correspondre à une récupération, il ne suffit pas pour conclure à une victoire exigeant les deux ajouts.
+
+| Bras | Préférence disponible au départ | Invention locale | Politique |
+|---|---|---|---|
+| U350c | Non | Non | `counted-factoredchoicecontrol` |
+| U350p | Oui | Non | `counted-factoredchoiceprior` |
+| U350g | Non | Oui | `counted-factoredchoicegrowth` |
+| U350b | Oui | Oui | `counted-factoredchoiceboth` |
+
+**Inné supplémentaire.** Le [formateur](../../scripts/unified/teach-response-learning.mjs) traite seulement les 60 victoires intégrales historiques de U209n, dont 17 des premiers professeurs et 43 autres. Pour chaque pli U28, exclure le destinataire et les groupes reliés par la famille, l’origine ou la forme initiale normalisée. Il reste de 39 à 55 univers donneurs. Le moteur reçoit exclusivement un arbre de prédicats symboliques et des supports agrégés. Le registre d’[exemples d’apprentissage](evidence/U350a-observations.json.gz) demeure hors du moteur.
+
+**Acquis supplémentaire.** Le [moteur en partie](../../src/gsa/factors/response-learning.mjs) construit des seuils à partir des valeurs réellement rencontrées et peut composer une seconde condition. Il conserve au plus 32 décisions récentes par niveau. Une connaissance partielle revient à une estimation neutre. Une observation par une autre compétence peut instruire le modèle. La priorité d’un plan engagé est préservée. Le changement d’un bord sans effet dans le champ de jeu ne suffit pas. L’échelle étudiée ordonne défaite, absence de nouveauté intérieure, nouvel état intérieur puis passage de niveau. Une revisite nécessaire constitue une limite de cette mesure.
+
+**Contrôle sur les seules parties résolues.** Les [résultats par pli](evidence/U350a-learning.json.gz) portent sur 10 869 décisions et 34 778 interventions publiques, dont 5 817 décisions sur lesquelles les interventions ont des effets de rang différent. Les sondages alternatifs ne sont jamais donnés à l’apprentissage en ligne. L’estimation des ex æquo répartit la probabilité uniformément entre les gestes à égalité.
+
+| Classement isolé | Meilleur effet parmi les 5 817 | Franchissement si disponible parmi les 401 |
+|---|---:|---:|
+| Sans préférence | 61,07 % | 47,36 % |
+| Inné supplémentaire | 81,45 % | 57,94 % |
+| Acquis supplémentaire | 61,16 % | 47,44 % |
+| Ensemble | 81,41 % | 57,94 % |
+
+Les décisions de la trajectoire historique obtiennent 5 723 meilleurs effets sur 5 817. Cet avantage est biaisé par la sélection préalable de trajectoires gagnantes. Cette ligne de comparaison incite à préserver les stratégies déjà compétentes. L’invention locale distingue seulement 43 des 5 817 choix. Les observations positives dominent les trajectoires résolues. Un point d’amélioration est de comparer plusieurs conséquences observables, au lieu d’attendre des refus pour apprendre. Seule la campagne native peut estimer la valeur en jeu.

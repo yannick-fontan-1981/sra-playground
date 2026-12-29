@@ -39,3 +39,29 @@ test('only exact reconstruction of the sealed checkpoint initializes a session',
   const g=run([2,2,0]);
   assert.throws(()=>compareBaseline(g.t,g.rows,t,{}));
 });
+
+import {compareArms,interactions} from '../../scripts/unified/factorial-floor.mjs';
+test('keep and authenticate a four-way comparison without disclosing individual losses',()=>{
+  const seen={},session={},ref=run().t;
+  const add=(tag,policy,wins)=>{
+    const {t,rows}=run(wins);
+    t.policy='counted-factored'+policy;
+    const r=compareArms(t,rows,ref,session,tag,k=>seen[k]);
+    seen[tag]=t;
+    return r;
+  };
+  compareArms(ref,run().rows,ref,session,'other');
+  add('U350c','choicecontrol',[2,1,0]);
+  add('U350p','choiceprior',[2,2,0]);
+  session.floor[5]++;
+  assert.throws(()=>add('U350g','choicegrowth',[2,1,1]));
+  session.floor[5]--;
+  add('U350g','choicegrowth',[2,1,1]);
+  const q=add('U350b','choiceboth',[2,1,2]);
+  assert.deepEqual(q.interactions.levels,{delta:0,positive:1,negative:1,requiresBoth:1,lostWithBoth:0});
+  assert.deepEqual(q.interactions.games,q.interactions.levels);
+  assert.equal(session.floor.length,3);
+  assert.deepEqual(q.additions,['x2']);
+  assert(!JSON.stringify(q).includes('x1'));
+  assert.throws(()=>interactions([[1],[2]],[2]));
+});
