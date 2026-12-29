@@ -353,6 +353,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    roleComparison:!!checkpoint.roleComparison&&!cut.includes('rolecomparison'),
     functionalOrder:!!checkpoint.functionalOrder&&!cut.includes('functionalorder'),
     functionalRoles:!!checkpoint.functionalRoles&&!cut.includes('functionalroles'),
     addressSpace:!!checkpoint.addressSpace&&!cut.includes('addressspace'),
@@ -825,12 +826,15 @@ export class Reasoner{
     if(responseChoice?.proof.switched)plan={...responseChoice.choice,bodies:plan.bodies,
       options:plan.options,margin:responseChoice.proof.gain};
     const finishing=this.terminalChoice?.decide(s.raw??s,plan,
-      pulse||likeness||signalTrial||conditional||responseChoice?undefined:open,left,tried,actualInput);
+      pulse||likeness||signalTrial||conditional||responseChoice?.proof.switched?undefined:open,left,tried,actualInput);
     if(finishing?.proof.changed)plan={...finishing.choice,bodies:plan.bodies,
       options:plan.options,margin:finishing.proof.gain};
     const semantic=this.meaningChoice?.decide(plan,
       pulse||likeness||signalTrial||conditional||responseChoice?.proof.switched||finishing?.proof.changed?undefined:open,
-      left,tried,actualInput);
+      left,tried,actualInput,this.options.roleComparison?c=>({
+        fixed:e.responseLearning?.priorScore(s.raw??s,c),
+        terminal:this.terminalChoice?.terminalRank?.get(opKey(c))
+      }):undefined);
     if(semantic?.proof.switched)plan={...semantic.choice,bodies:plan.bodies,
       options:plan.options,margin:semantic.proof.gain};
     const c=plan.command,a=action(c);

@@ -1,6 +1,7 @@
 // The active path begins at the current world graph, before an action
 // is proposed. The prior and the local learner use the same reader.
 // Co-occurring labels do not provide independent votes for one event.
+import {resolveTie} from './role-comparison.mjs';
 import {FunctionalOrder} from './functional-order.mjs';
 import {aftermath,hypotheses} from './functional-roles.mjs';
 import {MeaningTree,recognize,readings,measureBasis} from './meaning-branches.mjs';
@@ -58,7 +59,7 @@ export class MeaningChoice{
     this.view=recognize(s,graph,this.previous);
     r.steps++;r.models+=graph.models.length;r.bound+=this.view.marked.size;
   }
-  decide(initial,options,left,tried,actual){
+  decide(initial,options,left,tried,actual,tie){
     const r=this.counts,view=this.view,counts=this.options.roles;
     if(!view)return;
     if(counts){
@@ -74,7 +75,8 @@ export class MeaningChoice{
       const reasoning=interpret(this.tree,readings(view,c,plan));
       if(counts&&reasoning.claims.some(t=>Object.hasOwn(hypotheses,t.path[2])))counts.invoked++;
       const order=this.order?.evaluate(view,c,reasoning.claims);
-      return {...reasoning,p,c,order};
+      const preference=tie&&{...tie(c),order};
+      return {...reasoning,p,c,order,preference};
     };
     const current=examine(initial),seen=new Set([opKey(current.c)]);
     let chosen=current,gain=0;
@@ -93,7 +95,9 @@ export class MeaningChoice{
         // predicts an effect. At least one candidate role must bind.
         if(!candidate.claims.length)continue;
         r.available++;
-        const net=this.order.consider(current.order,candidate.order,delta);
+        const net=tie?
+          resolveTie(current.preference,candidate.preference,delta,tried(current.c)||this.previous?.positive===false):
+          this.order.consider(current.order,candidate.order,delta);
         if(net!==undefined){
           r.proposed++;
           if(net>gain){chosen=candidate;gain=net}
@@ -135,7 +139,9 @@ export class MeaningChoice{
       recognized:first.path,expects:first.expects,rival:first.rival,missing:first.missing,
       votes:chosen.leaders.map(({r})=>r),gain,switched:!!gain,
       candidates:seen.size,before:current.order?.value??current.value,after:chosen.order?.value??chosen.value,
-      ...chosen.order&&{order:chosen.order}}};
+      ...chosen.order&&{order:chosen.order},
+      ...chosen.preference&&{priority:{fixed:chosen.preference.fixed,terminal:chosen.preference.terminal,
+        localBefore:current.order.intent,localAfter:chosen.order.intent}}}};
   }
   observe(n,c,credit,over){
     const view=this.view,t=this.pending,r=this.counts;

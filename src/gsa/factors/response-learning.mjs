@@ -124,6 +124,9 @@ export class ResponseLearning{
     this.previous=undefined;this.pending=undefined;
     this.seen.clear();this.counts.interrupted++;
   }
+  priorScore(s,c){
+    return assess(this.prior,undefined,features(s,c,this.previous)).fixed;
+  }
   decide(s,plan,options,left,tried,actual){
     const m=this.counts;
     m.calls++;this.seen.add(interior(s.rows));

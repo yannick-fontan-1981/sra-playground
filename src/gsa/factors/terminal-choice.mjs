@@ -42,6 +42,7 @@ export class TerminalChoice{
   }
   decide(s,initial,options,left,tried,actual){
     const m=this.counts;
+    this.terminalRank=undefined;
     m.calls++;this.seen.add(interior(s.rows));
     if(!this.memory.cases||!options||!ordinary(initial)||left<1)return;
     m.warm++;
@@ -61,6 +62,7 @@ export class TerminalChoice{
     m.disputed+=Number(!!r.conflict);
     if(r.opportunity)m.competing++;
     if(!r.opportunity||!r.changed)return;
+    this.terminalRank=new Map(args.map((t,i)=>[opKey(t.command),r.scores[i]]));
     let pick=0,gain=0;
     for(let i=1;i<ordered.length;i++){
       if(r.hints[i]<=r.hints[0]||r.hints[i]<.15)continue;
