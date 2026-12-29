@@ -1,5 +1,6 @@
 import {contingent,contingencyCounts,viable} from './contingent-route.mjs';
 import {handovers} from './handovers.mjs';
+import {MotionView} from './motion-view.mjs';
 import {contactQuestion,testMotion,reversibleContact,returnCounters} from './motion-study.mjs';
 import {compareImages,assessImages} from './image-tests.mjs';
 import {deliveryExchange} from './delivery-exchange.mjs';
@@ -31,7 +32,10 @@ import {readOccupants,uncover,equal,simultaneous} from './disclosures.mjs';
 import {distances,route,consensusProbe,topology} from './routes.mjs';
 
 export function interpret(s,menu,roles,memory={},flags={}){
-  const f=survey(s,roles,memory.d?memory:undefined);
+  const f=!flags.hideActor&&survey(s,roles,memory.d?memory:undefined);
+  return fromView(f,menu,roles,memory,flags);
+}
+export function fromView(f,menu,roles,memory={},flags={}){
   if(!f)return;
   const q=skeleton(f,roles,menu,memory,flags);
   if(!q)return;
@@ -150,6 +154,7 @@ export class Relative{
       options={...options,vacancyCounts:this.vacancyCounts};
     }
     this.options=options;
+    if(options.motionView)this.motionView=new MotionView();
     if(options.returnChecks)this.returnCounts=returnCounters();
     const content=memory.find(t=>t.op==='relative');
     this.contacts=mechanisms(content?.contacts??[]);
@@ -170,7 +175,7 @@ export class Relative{
     this.boundary();
   }
   boundary(){
-    this.activation?.boundary();
+    this.activation?.boundary();this.motionView?.boundary();
     this.investigation=this.measureRoute=undefined;
     this.marks=[];this.planTrace=undefined;this.scenario=this.calibration=undefined;
     this.combined=new Set();this.routeFrame=this.via=this.contactsAt=this.landing=this.contest=undefined;
@@ -183,8 +188,12 @@ export class Relative{
     if(this.started)return;
     this.started=true;
     if(!unit.slice(1).every((u,i)=>menu.includes(i+1)))return;
+    this.motionView?.eligible(menu);
     const g=interpret(s,menu,this.roles,this.memory,this.options);
-    if(!g)return;
+    if(!g){if(this.motionView)this.motionView.counts.missing++;return}
+    this.attach(g,menu);
+  }
+  attach(g,menu){
     configure(g,g.base,this.fixedRelation??this.connections.relation());
     if(this.vacancyCounts&&g.frame.dock.origin==='vacancy'&&this.memory)this.vacancyCounts.reused++;
     this.menu=menu;
@@ -262,7 +271,9 @@ export class Relative{
           (this.returnCounts?reversibleContact(g,state,menu,seen,this.laws.best(held),left,this.returnCounts):
             contactQuestion(g,state,menu,seen,this.laws.best(held))));
       if(test){d=test.d;weight=test.weight;phase='contrast';certificate=test.certificate}
-      else if(!rules.some(Boolean))return;
+      // Measured displacement already supports free movement. A
+      // contact mechanism is unnecessary on a path that assumes none.
+      else if(!rules.some(Boolean)&&!g.frame.view.tracked)return;
     }
     const model=assigned.map((t,i)=>this.single.has(g.tones[i])&&t?.translation?{...t,chain:false}:t??{});
     if(d==null){
@@ -372,6 +383,7 @@ export class Relative{
     const command=d<0?{d:6,p:g.cells[state.agents[-1-d]].source}:{d};
     const forecasts=scopeTest(g,state,d,scope);
     const trials=!scope&&anticipate(g,state,d);
+    if(g.frame.view.tracked)proof.motionView={stride:g.m.stride,revealed:g.frame.view.tracked.revealed};
     if(this.investigation&&phase==='projection')proof.activationTest=this.investigation;
     if(this.scenario&&phase==='projection')proof.conditionalPath=this.scenario;
     if(certificate)proof.returnTest={cost:certificate.cost,laws:certificate.laws,groups:certificate.groups};
@@ -408,7 +420,25 @@ export class Relative{
   }
   observe(s,n,c,credit,test){
     let g=this.scene;
+    if(!g&&!credit&&this.motionView){
+      g=this.motionView.recover(s,n,c,this.roles,this.memory,(view,menu)=>{
+        const map=fromView(view,menu,this.roles,this.memory,this.options);
+        if(!map)return;
+        const measured=readOccupants(map,n);
+        if(!measured||measured.state.agents[0]!==map.step[c.d][map.base.agents[0]]){
+          this.motionView.counts.invalid++;return;
+        }
+        return map;
+      });
+      if(g){this.path=undefined;this.attach(g,this.motionView.menu)}
+    }
     if(!g)return;
+    const motion=test?.proof?.motionView&&this.motionView?.counts;
+    if(motion){
+      motion.chosen++;
+      if(credit)motion.credits++;
+      if(test.terminal){motion.expected++;motion[credit?'granted':'contrary']++}
+    }
     let old=this.state;
     const action=c.d===6&&c.p?-1-old.agents.indexOf(g.m.cells.indexOf(g.m.hit(c.p))):c.d;
     this.seen.get(identify(old))?.add(action);
@@ -469,6 +499,7 @@ export class Relative{
       this.scene=undefined;return {ok:false,registration:false};
     }
     const next=r.state;
+    if(motion&&test.future)motion[equal(test.future,next)?'matches':'failed']++;
     if(counts&&test.future&&equal(test.future,next))counts.observed++;
     if(question)this.queryCounts[equal(test.future,next)?'expected':'adverse']++;
     if(r.faces){

@@ -121,6 +121,7 @@ export class Inferences{
       const relative=new Relative(this.lessons,options);
       if(relative.returnCounts)this.returnCounts=relative.returnCounts;
       if(relative.vacancyCounts)this.vacancyCounts=relative.vacancyCounts;
+      if(relative.motionView)this.motionView=relative.motionView.counts;
       if(relative.activation)this.activationCounts=relative.activation.counts;
       if(relative.queryCounts)this.queryCounts=relative.queryCounts;
       if(relative.routeStudy)this.routeStudy=relative.routeStudy;

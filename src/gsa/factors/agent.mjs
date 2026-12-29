@@ -368,6 +368,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    hideActor:!!checkpoint.hideActor&&!cut.includes('hideactor'),
+    motionView:!!checkpoint.motionView&&!cut.includes('motionview'),
     pairedLive:!!checkpoint.pairedLive&&!cut.includes('pairedlive'),
     pairedPrior:!!checkpoint.pairedPrior&&!cut.includes('pairedprior'),
     archiveActivation:!!checkpoint.archiveActivation&&!cut.includes('archiveactivation'),
@@ -666,6 +668,7 @@ export class Reasoner{
       this.stats.conditionals??=conditionCounts());
     if(this.inferences?.returnCounts)this.stats.returnChecks=this.inferences.returnCounts;
     if(this.inferences?.vacancyCounts)this.stats.vacancies=this.inferences.vacancyCounts;
+    if(this.inferences?.motionView)this.stats.motionView=this.inferences.motionView;
     if(this.inferences?.activationCounts)this.stats.dependency=this.inferences.activationCounts;
     if(this.inferences?.queryCounts)this.stats.conditionTests=this.inferences.queryCounts;
     if(this.inferences?.routeStudy)this.stats.returnActivation=this.inferences.routeStudy;

@@ -99,6 +99,7 @@ export function skeleton(view,knowledge,menu,known={},flags={}){
   if(!dock)return;
   const bodies=[first,...agents.slice(0,dock.sites.length-1)];
   const tones=bodies.map(t=>t.center);
+  if(view.tracked&&tones.length===1)tones[0]=view.tracked.tone;
   const tips=first.ends[first.tip-1];
   const unclaimed=cells.filter(t=>!t.flat&&!dock.sites.includes(t)&&!bodies.includes(t));
   const ground=unclaimed.filter(t=>t.corner===floor&&t.ends.every(c=>c===t.ends[0])&&t.ends[0]!==floor);

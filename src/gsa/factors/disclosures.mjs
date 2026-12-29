@@ -6,6 +6,7 @@ import {parts} from './facets.mjs';
 import {identify,images} from './processes.mjs';
 import {layers} from './grounds.mjs';
 import {panel} from './terrain.mjs';
+import {trackedOccupant} from './motion-view.mjs';
 
 const all=(a,c)=>a.every(v=>v===c);
 const most=a=>a.slice().sort((x,y)=>a.filter(t=>t===y).length-a.filter(t=>t===x).length)[0];
@@ -15,6 +16,9 @@ export function readOccupants(g,s,prior){
   const map=tiles(s,g.m.stride,g.m.phase);
   if(!map||map.cells.length!==g.count)return;
   const agents=g.tones.map(()=>-1),crates=[],bridges=[],threats=[],mirrors=[];
+  const mark=agents.length===1?g.frame?.view?.tracked:undefined;
+  const mobile=mark&&trackedOccupant(map,mark.tag);
+  if(mark&&!mobile)return;
   const unclaimed=[];
   let glow=g.range?g.tones[0]:undefined,radius=g.range;
   let outline;
@@ -42,10 +46,11 @@ export function readOccupants(g,s,prior){
   let turn;
   for(const [i,t] of map.cells.entries()){
     t.i=i;
+    if(t===mobile){parts(t);agents[0]=i;continue}
     if(t.lines.every(row=>all(row,t.lines[0][0])))continue;
     parts(t);
     const a=g.tones.indexOf(t.center);
-    if(a>=0&&t.axial>=t.ends.length-1&&t.vertices.some(k=>k!==t.center)){
+    if(!mark&&a>=0&&t.axial>=t.ends.length-1&&t.vertices.some(k=>k!==t.center)){
       if(agents[a]>=0)return;
       agents[a]=i;
       if(t.tip)turn=a;

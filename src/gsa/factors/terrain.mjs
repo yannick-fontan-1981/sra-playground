@@ -44,6 +44,7 @@ export function terrain(frame,flags={}){
   }));
   for(const t of cells){
     const i=t.i;
+    if(frame.view?.tracked&&t===bodies[0]&&t.flat){plain[i]=1;continue}
     if(!flags.noMarkedSites&&sites.includes(i)&&t.flat){plain[i]=1;continue}
     if(t.flat){
       if(t.center===floor)plain[i]=1;
