@@ -167,6 +167,7 @@ import { exposedViewValues } from './v6-occluded-catalogue-observation.ts';
 import { createSicReceptionAccess, learnReceptionAccessId } from '../sic/reception-access.ts';
 import { createSicVerifyMarkerPlacement } from '../sic/marker-coverage.ts';
 import { createObservedActorComposition } from '../sic/observed-actor-composition.ts';
+import { createTransportPortfolio } from '../sic/transport-portfolio.ts';
 import { standalonePlanningGroups } from '../sic/standalone-families.ts';
 import { createCompositionTrials, compositionFamily, compositionPrior, cycleGroup } from '../sic/test-observed-compositions.ts';
 import { createPreparedEffects, preparedEffectsId } from '../sic/test-prepared-effects.ts';
@@ -3122,7 +3123,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(manifest)));
     const sourceDigest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
     return new NativeV6Runtime({ sourceDigest, groups, families: [
-      createMeasureAndMatch(options.coherenceEvidence, options.reviseLinkedSource), createFrameContactTrial(), createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery, routeIntervention.reviewCompletion), createCursorRoleMemory(), createObservedActorComposition(undefined,true,undefined,gsaProgress ? review => {gsaProgress.review = review;} : undefined),
+      createTransportPortfolio(), createMeasureAndMatch(options.coherenceEvidence, options.reviseLinkedSource), createFrameContactTrial(), createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery, routeIntervention.reviewCompletion), createCursorRoleMemory(), createObservedActorComposition(undefined,true,undefined,gsaProgress ? review => {gsaProgress.review = review;} : undefined),
       createSicFieldRepair(symmetry), createSicVerifyContactOrder(policy, recovery), createSicVerifyContactOrder(policy, recovery, learnContactOrderId), createSicSupportTransfer(support), createSicLearnSupportMoves(), createSicLearnSupportMoves(learnObservedSupportsId),
       createSicVerifyParallelSymbolPrefixes(), createSicPeriodicProfileAlignment(),
       createSicLearnGridAccess(), createSicMoveMaskedPieces(learnSelectedAccessId), createSicTranslateCoupledPieces(learnContactAccessId),

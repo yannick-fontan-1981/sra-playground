@@ -23,3 +23,23 @@ Pour explorer depuis le but, fournir des états terminaux et des prédécesseurs
 - [Transferts entre supports](../../gsa/transport.mjs). Passer `{ portfolio: true }` dans les options. Ici les actions alignent des supports, les liens déclenchent des échanges et le budget restant fait partie de la clé. Aucune poussée ou marche n’est supposée. Les appels existants conservent leur comportement par défaut.
 
 Vérification ciblée avec Node 22.18 ou supérieur via `node --test tests/pico-portfolio.mjs`.
+
+## Utilisation par SRA Agent
+
+Depuis le niveau 1, choisir **SRA Agent**, puis **Run to next level**. La famille de planification [transport-portfolio](../../sic/transport-portfolio.ts) travaille dans le worker de raisonnement avec les images publiques et les quatre commandes de déplacement. Le bouton manuel Solve est indépendant.
+
+Le [lecteur visuel](../../gsa/observed-transport.ts) recherche une grille régulière, un pion distinct, des emplacements et des charges. Il reconnaît le bord encore visible sous une charge placée. Les numéros de couleurs, les coordonnées absolues, le code du jeu, le numéro du niveau et les grilles du catalogue ne lui sont pas fournis comme critères de sélection. Les motifs de bord et de remplissage sont une hypothèse visuelle spécialisée. Une grille incompatible ou ambiguë laisse la main aux autres familles. Les actions directionnelles utilisent la convention publique haut, bas, gauche, droite.
+
+Le plan entier est simulé dans le modèle TypeScript avant la première offre. Les séries sont limitées à 16 commandes, avec contrôle de la position du pion et des charges avant et après chaque action. Un retour contradictoire ferme la série et invalide le modèle pour cette disposition. Seul le crédit du jeu confirme la réussite.
+
+Une impasse démontrée par épuisement des possibilités dans ce modèle demande au moteur de réinitialiser le niveau. Si la même position de reprise reste impossible, la famille refuse de boucler. L’expiration du délai Go et la limite de recherche TypeScript ne démontrent aucune impasse.
+
+### Portefeuille Go local
+
+Le serveur de développement accepte un exécutable [soksolv](https://github.com/healeycodes/soksolv/tree/8664be2fd3c16f2334b25fd86a42aaf3fe57b850) construit séparément avec Go 1.27.3. Dans ce dépôt amont, compiler avec `go build -o /chemin/absolu/soksolv .`. Dans le fichier local ignoré `.env.local` du Playground, définir `SRA_SOKSOLV=/chemin/absolu/soksolv` et relancer Vite. Sous Windows, employer le chemin complet du fichier .exe avec des barres obliques.
+
+Le [service local](../../../scripts/transport-server.mjs) reçoit uniquement la grille reconstruite. Il lance le programme sans sélection forcée, ce qui correspond à `-strategy all` dans la révision indiquée. Les stratégies actives, les conditions d’entrée et le partage du travail sont ceux du programme Go. Le moteur peut terminer dès la première solution. Cela ne signifie pas que chaque stratégie a produit une solution. Limites locales de 6 secondes, 1 024 Mio et 4 threads. Les fichiers temporaires sont supprimés à la fin de chaque appel.
+
+Le programme Go ne fait pas partie du paquet web. En l’absence de service local, si la réponse est invalide ou si le plan excède le budget, la recherche TypeScript prend le relais. Elle implémente un sous-ensemble des techniques du programme Go.
+
+Tests ciblés avec `node --test tests/pico-agent.mjs tests/pico-portfolio.mjs`.

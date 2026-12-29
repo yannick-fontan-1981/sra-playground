@@ -534,3 +534,5 @@ docs/migration/lot3a-cost-evidence/diagnostic/smlp-after.cpuprofile
 # Exact verified 10C frozen archives; reconstruct from source-archive-parts.json.
 /docs/migration/lot10c-evidence/recovery-20261111/composed-functional01/source-archive.tar.gz
 /docs/migration/lot10c-evidence/recovery-20261111/composed-functional02/source-archive.tar.gz
+
+.env.local
