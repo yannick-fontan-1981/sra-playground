@@ -1,5 +1,21 @@
 // A gesture can fulfil the plan while contradicting a secondary
 // prediction. Test the claim of that plan before revising its alphabet.
+// A direction that achieved its predicted symbolic operation may
+// produce an unrelated geometric displacement. Preserve all measured
+// readings. Postpone the disruptive control experiment for this step.
+export function controlEvidence(study,completion,counts){
+  if(!study?.review||study.active||study.trial)return false;
+  counts.available++;
+  if(completion?.matched===false){counts.failed++;return false}
+  if(completion?.matched!==true||completion.refuted||completion.donated||completion.layout===false){
+    counts.unsettled++;return false;
+  }
+  counts.fulfilled++;
+  study.review=false;
+  counts.postponed++;
+  return true;
+}
+
 export function planEvidence(plan,facts,observed){
   if(!plan||facts.length!==observed.length)throw Error('Unpaired forecasts');
   const direct=t=>t.relation===plan.relation||t.credit||!!plan.study&&t.relation==='predictedChange';

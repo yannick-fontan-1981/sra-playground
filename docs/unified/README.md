@@ -13190,3 +13190,27 @@ Sur les ensembles où les réponses mesurées diffèrent pour l’effet considé
 Le [contrôle des corrections](evidence/U396c-checks.json) ramène les déplacements à la moyenne des parents quand seule une des deux descriptions a déjà été rencontrée. Cette correction sélective gagne 40,5 bons choix et en perd 8,3. L’arbitrage dynamique par erreur quadratique passée donne 1 999,7 déplacements et 79,5 crédits. Une amélioration dans un champ n’autorise donc pas à remplacer les autres.
 
 **Limite décisive.** Une rencontre prometteuse peut exiger des préconditions. Sur toutes les positions, la moyenne des parents produit 1 193 premiers choix uniques de score au moins 0,5. Seuls 86 conduisent à un crédit, dont un nouveau face à l’action enregistrée. Une substitution systématique abandonnerait cinq crédits et choisirait cinq défaites. Ce score de contraste n’est pas une probabilité de victoire. Il justifie une enquête sur le rôle possible d’un site. À vérifier ensuite avant la dernière approche et dans un trajet effectivement exécuté. 274 tests réussis. Aucun changement du pilote usuel.
+
+### U397a–c · Où chercher avant d’arriver ?
+
+Dès la première lecture possible, le [modèle de rencontre](../../src/gsa/factors/receiver-map.mjs) projette plusieurs directions d’approche sur chaque site. Une position hypothétique ne vaut pas preuve d’accès. Après le calcul, l’examinateur relève, si le repère demeure lisible, la case située juste devant le mobile au moment du franchissement ultérieur. Déplacement du décor, échange d’acteur ou effet distant peuvent rendre ce substitut trompeur.
+
+Sur 164 scènes avec lecture, [93 sont comparables](evidence/U397a-targets.json), dont 90 avec une arrivée distante et 74 où la case distante garde son aspect. Dans les 71 autres cas le test n’est pas concluant. Les [28 844 descriptions](evidence/U397b-classes.json.gz) de sites sont antérieures au dernier geste. Les [modèles](evidence/U397c-rules.json.gz) apprennent sur les autres groupes à distinguer le rôle du site avant l’approche. Aucun score déjà entraîné ne sert à les entraîner. Le [contrôle](evidence/U397c-roles.json) sépare le rang strict, le partage des ex æquo et le classement dans les trois premières places.
+
+| Prévision sur 90 scènes distantes | Premier unique correct | Premier avec partage | Trois premiers avec partage |
+| --- | ---: | ---: | ---: |
+| Uniforme | 0 | 0,41 | 1,24 |
+| Apparence historique U234a | 0 | 0,54 | 3,57 |
+| Rencontre transférée U396 | 14 | 19,73 | 37,02 |
+| Forme, parties et voisinage avant approche | 13 | 16,58 | 36,42 |
+| Rencontre et aspect avant approche | 28 | 28,00 | 39,26 |
+| Minimum des deux estimations | 24 | 26,67 | 40,67 |
+| Rencontre et seul voisinage initial | 28 | 28,58 | 37,85 |
+
+Ces chiffres justifient une proposition de trajet vers un site à tester. Il reste à vérifier sa faisabilité, sa valeur face aux autres intentions et l’effet réel de la visite. Aucune position de la partie destinataire n’est transmise par les enseignants.
+
+### U398a–b · Ne pas annuler une opération prévue et vérifiée
+
+L’[examen rétrospectif](evidence/U398a-opportunities.json) porte sur le premier test de commandes dans chaque partie des trois contrôles U385. Sur les 60 parties natives, l’unique premier test intervient après confirmation d’une opération. Sur les deux permutations, aucun des 20 puis 23 premiers tests n’intervient dans cette situation. Dans la partie native, la commande du test aurait été celle du parcours réussi. Le lecteur spécialisé ne mesure pas le déplacement qu’il cherchait puis annule la commande. Il prive ainsi le plan d’une observation utile.
+
+La variante `anchoredcontrols` conserve le relevé géométrique et reporte l’enquête uniquement si le vérificateur d’une opération attendue reconnaît son résultat. Une observation empruntée, illisible ou contradictoire ne suffit pas. L’effet est limité à la demande courante et ne suspend aucune expérience déjà engagée. Sur [TR87 en développement](evidence/U398b-operation.json), 6 niveaux sur 6 et 154 gestes natifs rejoués à l’identique du témoin. Sur 59 occasions examinées, 53 confirmations, six résultats indécis et aucune contradiction. Version de travail identifiée par empreinte, à reprendre sur les trois vues complètes. 281 tests réussis. Aucune promotion native supplémentaire.
