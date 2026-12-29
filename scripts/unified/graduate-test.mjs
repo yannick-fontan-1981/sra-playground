@@ -173,7 +173,7 @@ function quiet(cwd,args,families=false){
   if(families)env.SRA_FAMILY_METER='1';
   execFileSync(process.execPath,args,{cwd,windowsHide:true,stdio:'ignore',env});
 }
-export async function evaluate(cwd,policy,tag,workers=3,families=false){
+export async function evaluate(cwd,policy,tag,workers=3,families=false,session){
   cwd=resolve(cwd);
   assert((/^U\d+[a-z]+$/.test(tag)||['counted-factoredselfauditwithoutreadhistory','counted-factoredselfaudit','counted-factoredreadability'].includes(policy)&&/^M\d+$/.test(tag))&&supportedPolicy(policy));
   assert(Number.isInteger(workers)&&workers>=1&&workers<=16);
@@ -236,6 +236,10 @@ export async function evaluate(cwd,policy,tag,workers=3,families=false){
       totals:totals(arm.rows),
       scope:'previously open panel, only completed trajectories returned',
       independentGeneralization:'not established',replay:arm.proof,examined:checked.size,...result};
+    if(session){
+      const {compareBaseline}=await import('./compare-baseline.mjs');
+      verdict.baseline=compareBaseline(verdict,arm.rows,read(evidence+'U340z-verdict.json'),session);
+    }
     save(log,verdict);
     return verdict;
   }catch{
