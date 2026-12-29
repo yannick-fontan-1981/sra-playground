@@ -10,7 +10,7 @@ const groups=['agents','crates','mirrors','threats'];
 const reverse=[0,2,1,4,3];
 export const holdsMaterial=(s,i)=>s.threats.includes(i)||s.crates.includes(i)||s.mirrors.includes(i);
 const occupied=(s,i)=>s.agents.includes(i)||holdsMaterial(s,i);
-const held=(s,cond)=>cond.plates.reduce((n,p)=>{
+export const held=(s,cond)=>cond.plates.reduce((n,p)=>{
   const present=cond.participants?cond.participants.some(k=>s[k]?.includes(p)):occupied(s,p);
   return n+Number(present||s.covered?.includes(p)||false);
 },0);
@@ -42,6 +42,12 @@ export function configure(g,s,relation){
   }
   g.relation=relation;
 }
+export function visibleCondition(g,state,map,t){
+  if(occupied(state,t.i)||t.submerged&&state.bridges.includes(t.i))return;
+  const v=map.cells[t.i];
+  if(!v||v.flat||v.center==null)return;
+  return t.submerged?v.ends.every(b=>b===g.signal):v.center===g.floor||!!t.layered&&v.center===t.key;
+}
 export function compare(g,before,{map,state},connections){
   for(const c of g.conditions){
     const a=held(before,c),b=held(state,c);
@@ -51,9 +57,9 @@ export function compare(g,before,{map,state},connections){
         if(t.submerged)t.open=!closed(state,t);
         continue;
       }
+      const open=visibleCondition(g,state,map,t);
+      if(open==null)continue;
       const v=map.cells[t.i];
-      if(!v||v.flat||v.center==null)continue;
-      const open=t.submerged?v.ends.every(b=>b===g.signal):v.center===g.floor||!!t.layered&&v.center===t.key;
       if(!t.dir&&open&&!t.submerged){
         const gap=v.ends.findIndex(b=>b!==t.key);
         if(gap>=0&&v.ends.filter(b=>b===t.key).length===v.ends.length-1)

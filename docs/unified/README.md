@@ -12811,3 +12811,18 @@ Sur les 66 témoins d’arrivée, chaque lecture autonome retrouve le bon mobile
 [U387a](evidence/U387a-visibility.json) recense les 10 593 gestes du témoin natif de développement. La proposition de mouvement relatif est choisie pour 5 641 gestes, répartis sur 14 univers et 108 niveaux. Les 108 conservent la condition globale « tous ». Une condition potentielle apparaît dans 93 niveaux. Une information masquée est révélée dans 30. La présence de cette règle ne prouve pas sa nécessité. La prochaine épreuve porte sur le transfert de la relation entre la condition et son effet.
 
 **Contrôles complémentaires.** [U380n](evidence/U380n-open.json) confirme à source et empreinte identiques la perte d’un jeu et de six niveaux sur les 60 natifs avec les trois changements de commande. Sur les 138 masqués, [U379f](evidence/U379f-verdict.json) modifie 52 choix et conserve chaque score de U350p, 61 jeux et 448 niveaux pour 16 073 gestes, soit 37 gestes supplémentaires. On garde U350p. Aucun nouveau jeu à inscrire en HID.
+
+### U387b · Garder le doute sur l’effet et mesurer son coût
+
+Le [générateur de relations](../../src/gsa/factors/condition-branches.mjs) fait varier le groupe qui agit, le quantificateur, le délai et la manière dont une entrée ou une sortie change le résultat. Les variantes gardent leur parent, leurs différences et leurs prédictions. Les [lectures](../../src/gsa/factors/condition-readings.mjs) confrontent deux images consécutives. Une sortie cachée, des marques contradictoires ou une entrée dont la définition vient de changer ne comptent pas comme une absence d’effet. Les 130 tests comprennent le retard d’un geste, les causes concurrentes, le retour payant et le maintien des alternatives après une mesure manquante.
+
+[Mesure](evidence/U387b-conditions.json) sur les films autorisés, à partir de l’image d’ouverture sans restitution de l’historique de la partie. 13 univers, 76 niveaux exploitables, 125 séries dont 92 avec une seule entrée, 5 793 lectures et 331 indécidables. Pour chaque série on prédit la première observation de chaque contexte de comptage avant de l’intégrer. Une condition à une entrée confond « un » et « tous ».
+
+| Hypothèses | Branches examinées | Séries avec règle instantanée ou retardée univoque | Prévisions unanimes justes / fausses | Changements correctement annoncés | Abstentions |
+| --- | --- | --- | --- | --- | --- |
+| Effet direct | 1 625 | 41 | 606 / 1 | 53 | 186 |
+| Délai et modes de réponse ouverts | 13 000 | 16 | 331 / 0 | 16 | 462 |
+
+La plupart des retours sont stables. Élargir puis exiger l’unanimité fait perdre 37 prévisions justes de changement. Le choix d’expérience doit donc viser une différence qui engage le plan, et mesurer les prédictions de **changement** indépendamment des silences. Aucune constatation d’amélioration en partie avec ce calcul seul.
+
+[U384n](evidence/U384n-open.json) termine les 60 jeux de développement, 400 niveaux et 10 593 gestes exécutés en rejeu. La protection de U383c rejoint les 60 empreintes de parcours du témoin U380p, là où la combinaison non protégée en partageait 59. Les sources diffèrent entre U380p et U383c. Il reste à vérifier les commandes permutées et le panel masqué.
