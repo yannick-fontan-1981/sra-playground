@@ -13144,3 +13144,19 @@ Le [bilan](evidence/U395b-laws.json) couvre 113 scènes de 18 jeux de développe
 | Départager les positions prévues | 11 851 | 11 622 | 78 | 75 |
 
 Les treize améliorations locales sur l’état appartiennent à une même famille tenue à l’écart dans U28. Elle fournit 2 640 des 2 645 réponses principales qui départagent les hypothèses. La loi la plus fréquente hors famille ne donne donc aucune garantie de transfert. Le choix actif dépasse de deux réponses exactes le premier désaccord disponible, pour une question de moins. Privilégier la position économise 46 questions et améliore trois localisations en sacrifiant huit états exacts. Aucun des dix enfants n’explique 355 réponses lisibles. Les prochaines mesures doivent dissocier la qualité du repère, la relation perdue lors du transfert et le choix de l’expérience. Ces prévisions sur parcours fixés ne mesurent aucune victoire additionnelle. 264 tests réussis.
+
+### U391 · Première synthèse et priorités après quatre qualifications
+
+Chaque ligne correspond à 138 parties depuis la première image et à un rejeu natif. Les pertes se comparent à U350p par partie. Les durées CPU ne constituent pas une comparaison de vitesse contrôlée, les autres campagnes ont occupé la machine différemment.
+
+| Politique | Jeux | Niveaux | Gestes | CPU cumulé en s | Niveaux perdus | Nouveaux jeux |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Référence U350p](evidence/U350p-verdict.json) | 61 | 448 | 16 036 | 2 975 | 0 | 0 |
+| [Contrôle protégé U383z](evidence/U383z-verdict.json) | 60 | 442 | 15 864 | 4 288 | 6 | 0 |
+| [Destination U386z](evidence/U386z-verdict.json) | 61 | 448 | 16 036 | 4 299 | 0 | 0 |
+| [Activation U387z](evidence/U387z-verdict.json) | 60 | 446 | 15 990 | 4 521 | 2 | 0 |
+| [Activation et retour U387v](evidence/U387v-verdict.json) | 60 | 446 | 15 980 | 4 452 | 2 | 0 |
+
+U387v exécute 27 annulations et 5 redémarrages. Sur trois examens de retour conditionnel, aucun ne produit une offre. Aucun de ces quatre pilotes ne remplace U350p. Le registre de nouvelles réussites reste vide, soit 0 sur les 10 demandées. Les récupérations après changement de commandes, masquage d’un rôle ou occultation d’une loi restent dans le développement. Les 207 modélisations et les 207 principes ont un contrôle de parenté et de décision U388e–g. Seules certaines familles ont déjà un essai en jeu de ces mécanismes. Les quatorze questions, le facteur trente par contrat et l’attribution des victoires restent à qualifier.
+
+**Reprise.** U392–U395 mesurent la comparaison d’actions, la révision après une intervention, la reconnaissance d’un mobile et le choix de sa loi. U396 sépare l’identification du mobile, la réponse du voisinage à l’approche et la destination. U397 doit apprendre quelle expérience est utile avant d’imposer une interprétation, puis U398 doit vérifier le transfert vers des situations qui ne satisfont pas toutes les hypothèses du parent. Les essais natifs suivants sont gelés sur leurs propres SHA. Les échecs restent masqués. La règle de conservation porte sur chaque partie et chaque niveau. Un bénéfice local ou un plus grand nombre de prévisions ne justifie pas une promotion.
