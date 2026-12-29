@@ -66,3 +66,24 @@ test('a later obstruction may leave a currently shared step available for rechec
   assert.equal(counts.studied,2);
   assert.equal(counts.carried,1);
 });
+
+import {archiveSignal,validateArchive,earlierMap,signalChecks} from '../../src/gsa/factors/signal-archive.mjs';
+test('retain a calibration only when its complete projected suffix is reproducible',()=>{
+  const {g,state,base,path,test}=setting(),stats=signalChecks();
+  const memory=archiveSignal(g,path,stats);
+  const gate=g.barrier[2];
+  gate.open=false;
+  configure(g,state,base);
+  assert(!projects(g,state,base,path.slice(1),test.model));
+  assert(validateArchive(g,state,path,test.model,memory));
+  assert(!validateArchive(g,state,path.slice(),test.model,memory));
+  assert.equal(stats.complete,1);
+  assert.equal(g.barrier[2],gate);assert.equal(gate.open,false);
+  assert.equal(gate.reversed,false);
+  g.wall[3]=true;
+  assert(!validateArchive(g,state,path,test.model,memory));
+  assert.equal(stats.partial,1);
+  g.conditions[0].plates.push(2);
+  assert(!earlierMap(g,memory));
+  assert.equal(stats.unbound,1);
+});

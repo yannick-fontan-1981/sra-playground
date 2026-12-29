@@ -18,6 +18,7 @@ import {Connections} from './cohorts.mjs';
 import {circuitCounts} from './condition-circuit.mjs';
 import {returnStats,revisionOnReturn} from './condition-return.mjs';
 import {askToOpen,testCounts} from './condition-travel.mjs';
+import {archiveSignal,signalChecks} from './signal-archive.mjs';
 import {prefixCounts} from './plan-prefix.mjs';
 import {preserveSuffix} from './condition-validation.mjs';
 import {RelationStudy,differentConditions} from './relation-study.mjs';
@@ -159,6 +160,7 @@ export class Relative{
     if(options.reviseActivation)this.activation=new RelationStudy(undefined,options.pairedActivation,options.verifyActivation);
     if(options.testActivation)this.queryCounts=testCounts();
     if(options.prefixActivation)this.prefixStudy=prefixCounts();
+    if(options.archiveActivation)this.signalStudy=signalChecks();
     if(options.contingentActivation)this.contingencies=contingencyCounts();
     if(options.returnActivation)this.routeStudy=returnStats();
     if(options.circuitActivation)this.circuitStudy=circuitCounts();
@@ -170,7 +172,7 @@ export class Relative{
   boundary(){
     this.activation?.boundary();
     this.investigation=this.measureRoute=undefined;
-    this.marks=[];this.planTrace=undefined;this.scenario=undefined;
+    this.marks=[];this.planTrace=undefined;this.scenario=this.calibration=undefined;
     this.combined=new Set();this.routeFrame=this.via=this.contactsAt=this.landing=this.contest=undefined;
     this.recent=false;this.resume=this.relay=undefined;
     this.scene=this.path=undefined;this.started=false;this.seen=new Map();this.solutions=0;
@@ -353,6 +355,8 @@ export class Relative{
     if(exchange?.report.shorter)this.path=exchange.plan;
     const comparison=this.options.handover&&d===5?compareImages(g,state,model):undefined;
     const future=phase==='projection'?this.path[0].edge.state:(d<0||rules[state.turn])&&transition(g,state,d,model);
+    if(this.signalStudy&&phase==='projection'&&this.calibration?.route!==this.path)
+      this.calibration=archiveSignal(g,this.path,this.signalStudy);
     if(this.scenario&&phase==='projection')this.contingencies.selected++;
     const proof={law:'relative',phase,prior:phase==='contrast'&&!!this.foreign.length||!!g.relation.sources||!!lift,weight,
       ...scope&&{area:scope,lift:!!lift},
@@ -572,7 +576,7 @@ export class Relative{
       else this.scenario=undefined;
     }
     const relation=this.activation?.validations?
-      preserveSuffix(g,next,shared,proposal,this.activation,this.path,test,this.activation.validations,this.prefixStudy):proposal;
+      preserveSuffix(g,next,shared,proposal,this.activation,this.path,test,this.activation.validations,this.prefixStudy,this.calibration):proposal;
     const changed=this.activation?differentConditions(relation,g.relation):relation.op!==g.relation.op;
     configure(g,next,relation);
     const findings=evaluateFragments(this.fragmentEvidence,this.marks,g,added);
