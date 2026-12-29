@@ -1,3 +1,4 @@
+import {contingent,contingencyCounts,viable} from './contingent-route.mjs';
 import {handovers} from './handovers.mjs';
 import {contactQuestion,testMotion,reversibleContact,returnCounters} from './motion-study.mjs';
 import {compareImages,assessImages} from './image-tests.mjs';
@@ -158,6 +159,7 @@ export class Relative{
     if(options.reviseActivation)this.activation=new RelationStudy(undefined,options.pairedActivation,options.verifyActivation);
     if(options.testActivation)this.queryCounts=testCounts();
     if(options.prefixActivation)this.prefixStudy=prefixCounts();
+    if(options.contingentActivation)this.contingencies=contingencyCounts();
     if(options.returnActivation)this.routeStudy=returnStats();
     if(options.circuitActivation)this.circuitStudy=circuitCounts();
     this.confirmed=new Map();this.laws=new Comparisons();
@@ -168,7 +170,7 @@ export class Relative{
   boundary(){
     this.activation?.boundary();
     this.investigation=this.measureRoute=undefined;
-    this.marks=[];this.planTrace=undefined;
+    this.marks=[];this.planTrace=undefined;this.scenario=undefined;
     this.combined=new Set();this.routeFrame=this.via=this.contactsAt=this.landing=this.contest=undefined;
     this.recent=false;this.resume=this.relay=undefined;
     this.scene=this.path=undefined;this.started=false;this.seen=new Map();this.solutions=0;
@@ -263,7 +265,7 @@ export class Relative{
     const model=assigned.map((t,i)=>this.single.has(g.tones[i])&&t?.translation?{...t,chain:false}:t??{});
     if(d==null){
       if(!this.path?.length){
-        this.investigation=this.measureRoute=undefined;
+        this.investigation=this.measureRoute=this.scenario=undefined;
         if(this.budget>700000)return;
         const guess=g.range||g.tones.length>1?undefined:expose(g,state);
         if(guess&&!seen.has(guess)&&this.episodes<4&&!this.revised){
@@ -319,9 +321,21 @@ export class Relative{
           if(this.path?.length)this.solutions++;
           else{
             const probe=rules.includes(undefined)&&experiment(g,state,choices,seen,rules);
-            const q=!probe&&this.queryCounts&&assigned.every(Boolean)&&
+            const before=this.contingencies?.expanded;
+            const plan=!probe&&this.contingencies&&assigned.every(Boolean)&&
+              contingent(g,state,model,menu,left,seen,this.activation,this.contingencies,700000-this.budget);
+            if(this.contingencies){
+              this.budget+=this.contingencies.expanded-before;
+              expanded+=this.contingencies.expanded-before;
+            }
+            const q=!probe&&!plan&&this.queryCounts&&assigned.every(Boolean)&&
               askToOpen(g,state,menu,model,seen,left,this.activation,this.queryCounts,this.routeStudy,this.circuitStudy);
-            if(q){
+            if(plan){
+              const {path,hypothesis,classes,support,choices}=plan;
+              this.path=path;this.scenario={hypothesis,classes,support,choices};
+              this.via='contingent';this.solutions++;
+              configure(g,state,hypothesis);
+            }else if(q){
               this.path=q.path;this.via='question';this.investigation=q.proof;
               if(q.outputs)this.measureRoute={outputs:q.outputs,origin:identify(state)};
             }else{
@@ -339,6 +353,7 @@ export class Relative{
     if(exchange?.report.shorter)this.path=exchange.plan;
     const comparison=this.options.handover&&d===5?compareImages(g,state,model):undefined;
     const future=phase==='projection'?this.path[0].edge.state:(d<0||rules[state.turn])&&transition(g,state,d,model);
+    if(this.scenario&&phase==='projection')this.contingencies.selected++;
     const proof={law:'relative',phase,prior:phase==='contrast'&&!!this.foreign.length||!!g.relation.sources||!!lift,weight,
       ...scope&&{area:scope,lift:!!lift},
       ...scope&&{perimeter:{radius:scope,sides:ring.covered,balance:this.beliefs.get(held)??0}},
@@ -354,6 +369,7 @@ export class Relative{
     const forecasts=scopeTest(g,state,d,scope);
     const trials=!scope&&anticipate(g,state,d);
     if(this.investigation&&phase==='projection')proof.activationTest=this.investigation;
+    if(this.scenario&&phase==='projection')proof.conditionalPath=this.scenario;
     if(certificate)proof.returnTest={cost:certificate.cost,laws:certificate.laws,groups:certificate.groups};
     if(this.options.mobilityTrials)proof.mobility=testMotion(g,state,d,model,future);
     if(exchange)proof.handover=exchange.report;
@@ -393,6 +409,11 @@ export class Relative{
     const action=c.d===6&&c.p?-1-old.agents.indexOf(g.m.cells.indexOf(g.m.hit(c.p))):c.d;
     this.seen.get(identify(old))?.add(action);
     this.episodes++;
+    const scenario=test?.proof?.conditionalPath;
+    if(scenario){
+      this.contingencies.paid++;
+      if(credit)this.contingencies.credited++;
+    }
     const question=this.queryCounts&&test?.proof?.activationTest;
     if(question){
       this.queryCounts.selected++;
@@ -543,7 +564,13 @@ export class Relative{
     const hypothesis=forecasts?{area:ring.radius}:this.confirmed.get(g.tones[old.turn]);
     const reconstruction=retrospective(g,old,c.d,hypothesis,next,added);
     const shared=this.fixedRelation??this.connections.relation();
-    const proposal=this.activation?this.activation.apply(g,shared):shared;
+    let proposal=this.activation?this.activation.apply(g,shared):shared;
+    if(scenario&&g===baseline){
+      const usable=test.future&&equal(test.future,next)&&viable(g,this.activation,scenario.hypothesis);
+      this.contingencies[usable?'granted':'denied']++;
+      if(usable)proposal=scenario.hypothesis;
+      else this.scenario=undefined;
+    }
     const relation=this.activation?.validations?
       preserveSuffix(g,next,shared,proposal,this.activation,this.path,test,this.activation.validations,this.prefixStudy):proposal;
     const changed=this.activation?differentConditions(relation,g.relation):relation.op!==g.relation.op;

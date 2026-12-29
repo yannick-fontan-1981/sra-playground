@@ -128,6 +128,7 @@ export class Inferences{
       if(relative.activation?.pairs)this.pairStudy=relative.activation.pairs;
       if(relative.activation?.validations)this.conditionChecks=relative.activation.validations;
       if(relative.prefixStudy)this.prefixStudy=relative.prefixStudy;
+      if(relative.contingencies)this.contingencies=relative.contingencies;
       this.probes.push(relative,new KeyedMotion(this.lessons,options),
         new Formation(this.lessons,this.distribution,options.preserveConfirmation,this.confirmations),new Reader({...options.glyphStudy,timeTests:options.timeTests,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
     }
