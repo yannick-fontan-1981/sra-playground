@@ -1,5 +1,6 @@
 // Operational hypotheses learned from streams in other environments.
 // The proposer has no notion of trial arm, donor, recipient or level.
+import {PreparedVisits} from './prepared-visits.mjs';
 import {ConcurrentReadings} from './concurrent-readings.mjs';
 import {MaskStudy} from './mask-study.mjs';
 import {ObligationStudy} from './obligation-study.mjs';
@@ -83,6 +84,7 @@ export class Inferences{
     this.occupation=new Occupation({handoverTests:options.handoverTests,roundLaws:options.roundLaws,coupledChecks:options.coupledChecks});
     if(options.syntax)this.sequences=new Sequences(this.lessons,options);
     this.probes=[];
+    if(options.preparedVisits)this.probes.push(this.visits=new PreparedVisits(options));
     if(options.contactExperiments)this.probes.push(this.contactExperiments=new ContactExperiments({
       order:options.deferredQuestions?'late':undefined,surface:options.surfaceInquiry,
       extend:options.extendSupport,terrain:options.imagineSurface,detours:options.routeDetours}));

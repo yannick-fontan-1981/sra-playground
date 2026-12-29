@@ -149,6 +149,9 @@ const atSlot=(t,r)=>contains(t.bbox,r.p)||taxicab(t.p,r.p)<=r.scale;
 const kind=(a,r)=>atSlot(a.display,r)?'direct':atSlot(a.target,r)?'opposite':'remote';
 
 const routePrice=.12;
+export function pureArrival(r){
+  return r.kind==='arrival'&&r.aligned&&!r.contacts.length&&!r.provisions.length;
+}
 export class Accord{
   laws=new Transformations();
   certified=new Map();
@@ -358,6 +361,9 @@ export class Accord{
         plan.utility+=.2;
         plan.calculation.continuation=past.ref;
       }
+      // Experimental withdrawal of the final trip only. Keep all
+      // public readings, preparation and outstanding supply proposals.
+      if(this.options.hideArrival&&pureArrival(plan.calculation))continue;
       plans.push(plan);
     }
   }

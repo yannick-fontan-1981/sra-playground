@@ -1,0 +1,154 @@
+// A distal relationship can change while the apparent destination
+// remains unchanged. Bind both arguments to observable slots. Study
+// the outcome of the final contact separately from the intervening
+// operations. Never read a proposed goal or path from another planner.
+import {Passage,answer} from './passage.mjs';
+import {routes} from './receiver-route.mjs';
+import {readComparisons,ComparisonsOverTime} from './condition-witness.mjs';
+import {EffectScope} from './effect-scope.mjs';
+import {at,key,unit,move} from './scene.mjs';
+import {tiles} from './tiling.mjs';
+
+export const visitFields='frames scanned ready comparisons changed variation coincident released opposite proposals conflicted blocked estimated offered observed carried selected moves stayed missed entered supported refused credit inherited narrowed eliminated contradicted interrupted detected';
+export const visitCounts=()=>Object.fromEntries(visitFields.split(' ').map(k=>[k,0]));
+const fields=['equal','single','switched','detached'];
+const pairFacts=(q,site)=>({equal:q.holds,single:site.copies===1,
+  switched:q.changes>0,detached:!site.flat});
+
+export function permissions(history,view,scope,counts,withEvidence=true){
+  const bySite=new Map();
+  for(const t of history.tracks.values()){
+    if(t.last!==history.step-1)continue;
+    if(t.outcomes.size<2){
+      if(t.holds)counts.coincident++;
+      continue;
+    }
+    const place=view.m.cells[t.site];
+    if(!place||place===view.actor||place.flat)continue;
+    const name=key(place.p),facts=pairFacts(t,place);
+    const estimated=scope.forecast(facts);
+    if(withEvidence&&estimated.conflict){counts.contradicted++;continue}
+    const learned=withEvidence?estimated.value:undefined;
+    // No proof of necessity is assumed. A transition into agreement
+    // licenses a trial, and the opposite can be retained on evidence.
+    const open=learned??t.holds;
+    const row={t,place,name,facts,open,learned};
+    const prior=bySite.get(name);
+    if(!prior||prior.t.observed<t.observed)bySite.set(name,row);
+    else if(prior.t.observed===t.observed&&prior.open!==open)prior.disputed=true;
+  }
+  for(const [name,u]of bySite)if(u.disputed){bySite.delete(name);counts.conflicted++}
+  return bySite;
+}
+export class PreparedVisits{
+  constructor(options){
+    this.options=options;
+    this.sensor=new Passage(true);
+    this.counts=visitCounts();
+    this.induction=new EffectScope(fields);
+    this.boundary();
+  }
+  boundary(){
+    this.sensor.reset();
+    this.stream=new ComparisonsOverTime();
+    this.refusals=new Set();this.changed=new Set();this.settled=new Set();
+    this.current=this.previous=this.earlier=this.lastLanding=undefined;
+  }
+  read(s){
+    if(this.current?.s===s)return this.current;
+    const view=this.sensor.read(s),counts=this.counts;
+    const frame=this.current={s,view};counts.frames++;
+    if(!view){
+      if(this.stream.step)this.stream.observe(new Map());
+      return frame;
+    }
+    const {m}=view;
+    counts.ready++;
+    if(!this.stream.step){
+      for(const p of [this.earlier,this.previous])if(p){
+        const q=tiles(p,m.stride,m.phase);
+        if(q&&q.cells.length===m.cells.length)this.stream.observe(readComparisons(p,q));
+      }
+    }
+    counts.scanned++;
+    const observations=readComparisons(s,m);
+    counts.comparisons+=observations.size;
+    for(const {q,changed}of this.stream.observe(observations)){
+      if(changed)counts.changed++;
+      if(q.outcomes.size>1)counts.variation++;
+      if(changed&&this.lastLanding)this.changed.add(this.lastLanding);
+    }
+    frame.offers=permissions(this.stream,view,this.induction,counts,!this.options.isolateVisits);
+    return frame;
+  }
+  propose(s,menu,left){
+    if(left<1||!menu.some(move))return;
+    const {view,offers}=this.read(s);
+    if(!view||!offers.size)return;
+    const counts=this.counts,goals=new Set();
+    for(const u of offers.values()){
+      counts.detected++;
+      if(!u.open||this.settled.has(u.name+'|'+u.t.id+'|'+u.t.value))continue;
+      goals.add(u.name);counts.released++;
+      if(!u.facts.equal)counts.opposite++;
+      if(u.learned!=null)counts.inherited++;
+    }
+    if(!goals.size)return;
+    const {receiving,destinations}=this.options.movingPriors;
+    const {plans,stats}=routes(view,this.sensor,receiving,destinations,menu,left,this.refusals,
+      new Set(),undefined,{goals,avoid:this.changed});
+    counts.estimated+=stats.expanded;counts.proposals+=plans.length;
+    if(!plans.length)return;
+    const first=plans[0];
+    if(plans.some(t=>t.path[0].command!==first.path[0].command&&Math.abs(t.steps+t.risk-first.steps-first.risk)<1e-8)){
+      counts.conflicted++;return;
+    }
+    const q=offers.get(first.name);
+    const d=first.path[0].command;
+    const {steps,risk,uncertain}=first;
+    counts.offered++;
+    const proof={law:'preparedVisit',phase:'projection',destination:first.name,
+      facts:q.facts,observations:q.t.observed,changes:q.t.changes,
+      agreement:q.t.holds,learned:q.learned,remaining:steps,risk,uncertain,
+      alternatives:goals.size,projected:at(view.actor.p,unit[d])};
+    return {command:{d},proof,terminal:steps===1,view,suffix:steps,
+      utility:2+first.consensus+(q.learned===true?1:0)-risk/Math.max(1,steps)};
+  }
+  effect(n,test){return answer(test.view,test.command.d,n).kind==='moves'}
+  observe(s,n,c,credit,test){
+    const {d}=c,counts=this.counts;
+    const {view,offers}=this.read(s);
+    this.earlier=this.previous;this.previous=s;this.lastLanding=undefined;
+    this.current=undefined;
+    if(!move(d))return;
+    const reply=view&&answer(view,d,n,credit);
+    if(!credit)this.sensor.observe(s,n,d,view,reply);
+    if(!view)return;
+    const {actor,m}=view,position=at(actor.p,unit[d]),where=key(position);
+    const moved=reply.kind==='moves';
+    const site=m.at(position);
+    if(test){
+      counts.selected++;
+      counts[credit?'credit':moved?'moves':reply.kind==='stays'?'stayed':'missed']++;
+      if(test.command.d!==d)counts.interrupted++;
+    }else if(offers.size)counts.carried++;
+    if(moved)this.lastLanding=where;
+    if(credit||moved)this.refusals.delete(key(actor.p)+'>'+where+'|'+site?.code);
+    if(site&&reply.kind==='stays'&&!reply.effects){
+      this.refusals.add(key(actor.p)+'>'+where+'|'+site.code);counts.blocked++;
+    }
+    // A blocked or unmeasurable move is not a failed arrival.
+    const opportunity=offers.get(where);
+    if(opportunity&&(moved||credit)){
+      const {t,facts}=opportunity;
+      counts.observed++;counts.entered+=+moved;
+      counts[credit?'supported':'refused']++;
+      if(!credit)this.settled.add(where+'|'+t.id+'|'+t.value);
+      const study=this.induction.witness(facts,!!credit,counts.observed);
+      counts.eliminated+=study.removed;
+      if(study.removed)counts.narrowed++;
+      if(study.conflict)counts.contradicted++;
+    }
+    return {ok:!!test&&(credit?test.terminal:moved&&!test.terminal),credit:!!credit};
+  }
+}

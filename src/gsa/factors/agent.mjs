@@ -372,6 +372,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    preparedVisits:!!checkpoint.preparedVisits&&!cut.includes('preparedvisits'),
+    hideArrival:!!checkpoint.hideArrival&&!cut.includes('hidearrival'),
+    isolateVisits:!!checkpoint.isolateVisits&&!cut.includes('isolatevisits'),
     movingGoals:!!checkpoint.movingGoals&&!cut.includes('movinggoals'),
     questionSites:!!checkpoint.questionSites&&!cut.includes('questionsites'),
     effectChannels:!!checkpoint.effectChannels&&!cut.includes('effectchannels'),
@@ -586,7 +589,7 @@ export class Reasoner{
       const tree=checkTree(change,changePredicates);
       if(options.actionLessons)this.change=tree;
     }
-    if(options.movingGoals)options={...options,movingPriors:{
+    if(options.movingGoals||options.preparedVisits)options={...options,movingPriors:{
       receiving:checkReception(receiving),destinations:receiverPrior(destinations)}};
     if(options.inferences)this.inferences=new Inferences(inferences??[],options);
     else if(inferences!=null)throw Error('Unexpected inferences');
@@ -699,6 +702,7 @@ export class Reasoner{
     if(this.inferences?.vacancyCounts)this.stats.vacancies=this.inferences.vacancyCounts;
     if(this.inferences?.motionView)this.stats.motionView=this.inferences.motionView;
     if(this.inferences?.movingCounts)this.stats.movingGoals=this.inferences.movingCounts;
+    if(this.inferences?.visits)this.stats.preparedVisits=this.inferences.visits.counts;
     if(this.inferences?.motifs)this.stats.motifs=this.inferences.motifs;
     if(this.inferences?.activationCounts)this.stats.dependency=this.inferences.activationCounts;
     if(this.inferences?.queryCounts)this.stats.conditionTests=this.inferences.queryCounts;

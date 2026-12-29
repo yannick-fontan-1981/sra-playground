@@ -17,7 +17,7 @@ const address=(v,d)=>key(at(v.actor.p,unit[d]));
 const limit=384;
 const score=(x,y)=>(x+y)/2;
 
-export function routes(view,tracker,rules,prior,allowed,left,refusals=new Set(),visits=new Set(),evidence){
+export function routes(view,tracker,rules,prior,allowed,left,refusals=new Set(),visits=new Set(),evidence,condition){
   const {origin,map,edges}=receiverScores(view,tracker,allowed,rules);
   const features=attributesOf(view,tracker);
   const goals=new Map(),surface=new Map();
@@ -31,7 +31,8 @@ export function routes(view,tracker,rules,prior,allowed,left,refusals=new Set(),
     const ancestral=entry.transferred,early=upstream.mean;
     const consensus=score(ancestral,early);
     surface.set(name,{known,ordinary,description});
-    if(visited||ordinary&&revealed||Math.max(ancestral,early)<=.5)continue;
+    if(condition?!condition.goals.has(name):
+        visited||ordinary&&revealed||Math.max(ancestral,early)<=.5)continue;
     const goal=costGoal(()=>true,{risk:1});
     goals.set(name,Object.assign(goal,{name,ancestral,early,consensus,common:Math.min(ancestral,early),description}));
   }
@@ -42,6 +43,7 @@ export function routes(view,tracker,rules,prior,allowed,left,refusals=new Set(),
     for(const edge of edges.get(name)??[]){
       const {d,to,pass}=edge;
       const tile=surface.get(to);
+      if(condition?.avoid.has(to)&&!goals.has(to))continue;
       if(refusals.has(name+'>'+tile.description))continue;
       const estimate=first&&evidence?evidence.read(proposal(view,d,tracker),'advance').selective:pass;
       const uncertain=!tile.known;
