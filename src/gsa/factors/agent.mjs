@@ -308,6 +308,7 @@ export function configuration(policy){
     materialAnalogies:!!checkpoint.materialAnalogies&&!cut.includes('likeness'),
     analogyOrder:!!checkpoint.analogyOrder&&!cut.includes('orderedanalogies'),
     signalTests:!!checkpoint.signalTests&&!cut.includes('signaltests'),
+    enclosureLaws:!!checkpoint.enclosureLaws&&!cut.includes('enclosures'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -473,6 +474,7 @@ export class Reasoner{
     if(this.options.pulseLaws)this.world.pulse=new PulseStudy(this.stats.pulse??=pulseCounts());
     if(this.options.eventLaws)
       this.world.precursors=this.stats.precursors??={evaluated:0,inferred:0,plans:0,selected:0,stable:0,changed:0,unexpected:0,credit:0};
+    if(this.options.enclosureLaws)this.world.enclosures=this.stats.enclosures??={proposed:0,nested:0,inferred:0,checks:0,alternatives:0,revised:0,scopes:0,expired:0,survived:0,reduced:0,changed:0,verified:0,refuted:0,unread:0,credit:0};
     if(this.options.capacityLaws)
       this.world.capacityStudy=this.stats.capacityStudy??={seen:0,retained:0,debits:0,offered:0,selected:0,consistent:0,rejected:0,credit:0};
     if(this.options.phaseLaws)

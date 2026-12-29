@@ -8,26 +8,26 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U277a** · [Détail des réponses, croisements et fonctions exercées](evidence/U277a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U299a** · [Détail des réponses, croisements et fonctions exercées](evidence/U299a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 113 d’entre eux, dont 106 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 118 d’entre eux, dont 111 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 2 / 0 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 10 / 10 / 4 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 32 / 12 / 10 | 3 / 0 |
+| Abstraction | 207 | 104 | 0 | 0 | — | 3 / 0 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 10 / 11 / 4 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 32 / 13 / 10 | 3 / 0 |
 | Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 12 / 4 / 1 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 2 / 6 / 2 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 21 / 47 / 11 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 33 / 5 / 3 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 33 / 70 / 23 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 38 / 34 / 21 | 5 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 20 / 1 / 1 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 5 / 18 / 2 | 0 / 0 |
-| Échelle | 82 | 54 | 0 | 125 | — | 6 / 1 / 0 | 0 / 0 |
-| Transposition | 207 | 104 | 0 | 0 | — | 9 / 8 / 4 | 1 / 0 |
-| Récursivité | 207 | 104 | 0 | 0 | — | 2 / 12 / 1 | 0 / 1 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 3 / 8 / 3 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 22 / 49 / 12 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 34 / 5 / 3 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 35 / 72 / 24 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 40 / 36 / 23 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 21 / 1 / 1 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 6 / 21 / 3 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 7 / 1 / 0 | 0 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 10 / 9 / 5 | 1 / 0 |
+| Récursivité | 207 | 104 | 0 | 0 | — | 3 / 13 / 1 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
 
@@ -69,8 +69,13 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U270z](evidence/U270z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 | [U274z](evidence/U274z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 | [U275z](evidence/U275z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U276z](evidence/U276z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U277z](evidence/U277z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U292z](evidence/U292z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U293z](evidence/U293z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U294z](evidence/U294z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U277a W016` lit un dossier, `--check U277a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U299a W016` lit un dossier, `--check U299a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11357,3 +11362,11 @@ Sur les 2 800 mesures de développement, en excluant à chaque fois la famille e
 En conséquence, le pilote conserve la réponse du témoin à contexte constant et une conséquence rivale calculée par le laboratoire. Il peut essayer de les départager à faible coût, avec préférence pour un résultat encore inédit. Il maintient un trajet, une reprise, un essai antérieur et le budget final. L’observation réelle révise l’hypothèse et peut la promouvoir dans une nouvelle situation proche du même jeu. Une contradiction ou l’absence d’effet réduit sa valeur. L’interruption, le remplacement du geste, une fin de niveau et l’absence de mesure ne confirment rien. Chaque observation consomme une seule fois sa proposition. Les essais de laboratoire excluent les familles dans le script d’évaluation. Le pilote ne connaît aucun rattachement des jeux à ces familles. Tous les processus y sont disponibles.
 
 Pour reproduire les [témoins](evidence/U298a-conditioned.json.gz), lancer `node scripts/unified/variation-conditioned.mjs --check U298a` et `node --test tests/unified/variation-conditioned.test.mjs`. Désactivation avec `counted-factoredsignaltestswithoutsignaltests`. Prochaine vérification, comparer l’édition à U294z sur le panel masqué et distinguer changement du geste, gain et coût.
+
+### U299a · inclusions, règles d’usage et transmission au travers d’un support
+
+W069 à W073. Une forêt d’inclusion conserve les partitions internes, indépendamment de la surface, de l’échelle et du code couleur. Elle fournit un recours lorsque les attributs des exemples ne suffisent pas. Une scène de contrôle contenant deux partitions de même aire et d’une seule cavité débloque une sélection. L’image après le geste confirme le nouveau réglage et celle d’après l’un de ses bénéficiaires. Lorsque seuls les indices intérieurs sont visibles, les tuples de marges sont issus de contenants observés. Plusieurs frontières peuvent coexister. Un point distinctif peut être proposé comme question, sa lecture n’est jamais inventée. Le pilote ne s’autorise pas de clic sur une frontière supposée.
+
+Sélection et exécution sont séparées. Une durée d’activation est prise en compte au bout de deux cycles complets concordants et abandonnée dès contradiction. Deux règles supplémentaires distinguent le relais de celui qui reçoit la modification. Le chemin de propagation et le masque effectivement écrit sont contrôlés séparément. Une modification provisoire n’est retenue que sur un plan complet qui paie aussi la remise en état. Avec cinq destinataires d’une jonction, cinq gestes suffisent contre six en protégeant chaque état intermédiaire, dont la restitution du réglage et de la jonction. Avec deux destinataires la voie directe reste préférable. La recherche bornée conserve un statut d’interruption. Elle ne transforme pas une limite de calcul en preuve d’impossibilité.
+
+Le registre d’élargissement par famille contient maintenant les appels vérifiés des deux côtés pour 111 des 207 couples historiques et les sept ajouts. Les essais sont des variations ciblées. Chaque exécution de branche reste indépendante d’une attribution de gain en jeu. Édition `counted-factoredenclosures`, désactivable par `withoutenclosures`. Pour le détail, consulter [les appels et leurs questions](evidence/U299a-questions.json.gz) et [les essais](evidence/U299a-expansion.json). Prochaine reprise, les engagements collectifs et les seuils de prise à positions identiques.

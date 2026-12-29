@@ -3,6 +3,8 @@
 // inside a cavity can have several colours, sizes and shapes.
 import {by,key,inside,midpoint,encloses} from './scene.mjs';
 import {assign,evidence,learnScope} from './interventions.mjs';
+import {translateContours,impliedFrame} from './enclosure-inference.mjs';
+import {reconsiderRoute,confirmScope,observeDuration} from './crossing-plan.mjs';
 import {labels,readChoice} from './symbols.mjs';
 import {matchCases} from './cases.mjs';
 import {accumulate} from './portability.mjs';
@@ -98,8 +100,30 @@ function inferMissing(reference,examples,axis,symbols){
   const subject={bbox,p:midpoint(bbox),color:reference.color};
   return [...rest,sample(subject,members.map(t=>[t]),true)];
 }
+function derivedSources(a,b,rows,words,options){
+  const queries=b.roots.map(t=>sample(t,b.byPart.get(t)));
+  const found=[];
+  const tree=translateContours(a,rows,b,queries);
+  if(tree)found.push({a,b,words,exemplars:rows,queries,model:tree});
+  if(options.noClosure)return found;
+  for(const axis of [0,1]){
+    const inferred=impliedFrame(a.frame,rows,axis,words);
+    if(!inferred)continue;
+    // All alternatives have the same visible members. Never send a click
+    // to the interior of a hypothesized box, or depend on its exact size.
+    const {peers,choices,question,floating}=inferred;
+    const exemplars=peers.concat(sample(choices[0],floating.map(x=>[x]),true));
+    const model=matchCases(exemplars,queries,{...options,noAmount:options.noCardinality,
+      quantities:['width','height','area','adjacency']});
+    if(!model||model.conflicts||model.claim.left.field!=='interiors')continue;
+    found.push({a,b,words,exemplars,queries,axis,model:{...model,
+      hidden:{alternatives:choices.map(t=>t.bbox),question}}});
+  }
+  return found;
+}
+
 export function sources(s,options={}){
-  const result=[];
+  const result=[],inferred=[];
   for(const words of labels(s)){
     if(words.emphasis==null)continue;
     const frames=s.all.filter(f=>!f.rectangular&&words.locations.every(box=>outside(f.bbox,box))&&
@@ -109,6 +133,9 @@ export function sources(s,options={}){
       const {frame,roots,byPart}=a;
       if(roots.length>words.labels.length*2||!roots.every(t=>words.groups.has(t.color)))continue;
       const rows=roots.map(t=>sample(t,byPart.get(t)));
+      if(options.enclosureLaws)for(const b of populations){
+        if(outside(frame.bbox,b.frame.bbox))inferred.push(...derivedSources(a,b,rows,words,options));
+      }
       for(let axis=0;axis<2;axis++){
         if(!roots.every(t=>t.p[1-axis]===roots[0].p[1-axis]))continue;
         const examples=[rows];
@@ -127,7 +154,7 @@ export function sources(s,options={}){
       }
     }
   }
-  return result;
+  return result.length?result:inferred;
 }
 
 function footprint(t){
@@ -195,9 +222,20 @@ export function propose(s,menu,options,e,plans){
     state=read(s,spec);
   }
   if(!state)return;
-  const response=options.transferTests&&!options.noSpread?
+  const original=options.transferTests&&!options.noSpread?
     contingent(spec,state,record,options,record.prior):assign(spec,state,record,options);
+  const response=options.enclosureLaws?
+    reconsiderRoute(spec,state,record.extras??={},original,options):original;
   if(!response)return;
+  if(e.enclosures){
+    const t=e.enclosures;t.proposed++;
+    if(spec.model.claim.left?.op==='nesting')t.nested++;
+    if(spec.model.hidden){t.inferred++;t.alternatives+=spec.model.hidden.alternatives.length}
+    if(response.forecast){
+      t.revised++;t.reduced+=Number(response.path.length<response.forecast.previous);
+      t.changed+=Number(JSON.stringify(response.path[0])!==JSON.stringify(original?.path[0]));
+    }
+  }
   const {path,next,op,...study}=response,choice=path[0];
   const from=choice.select!=null?midpoint(spec.controls[spec.alphabet.indexOf(choice.select)]):spec.points[choice.variable];
   const t=s.label(from);
@@ -220,11 +258,26 @@ export function observe(e,p,n,credit,ref){
   const task=p.plan.assignment;
   if(!task)return;
   const {spec,record,op,proof}=task;
-  if(credit)return {credit};
+  const counts=e.enclosures;
+  if(counts)counts.checks++;
+  if(credit){if(counts)counts.credit++;return {credit}}
   const now=read(n,spec);
-  if(!now){e.assignment=undefined;return {broken:true}}
+  if(!now){if(counts)counts.unread++;e.assignment=undefined;return {broken:true}}
   e.assignment={spec,record};
   const audit={before:proof.state,now};
+  if(record.extras){
+    const step=proof.path[0],previous=proof.state;
+    audit.scope=confirmScope(record.extras,spec,previous,step,now,ref);
+    audit.duration=observeDuration(record.extras,previous,step,now,ref);
+    if(counts){
+      counts.scopes+=Number(!!audit.scope);
+      counts.expired+=Number(!!audit.duration?.expired);
+      counts.survived+=Number(!!audit.duration?.survived);
+      const predicted=proof.next;
+      counts[JSON.stringify(predicted.values)===JSON.stringify(now.values)&&
+        predicted.active===now.active?'verified':'refuted']++;
+    }
+  }
   if(op)audit.consequence=learnScope(record,op,proof.path[0].variable,proof.state.values,now.values,ref);
   if(proof.transfer&&e.transmitted&&audit.consequence){
     const {kept}=audit.consequence;
