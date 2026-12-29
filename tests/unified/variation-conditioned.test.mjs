@@ -179,5 +179,5 @@ test('The diagnostic reuses the preceding policy, with an independent observatio
   const opts=configuration('factoredobservations');
   assert.equal(opts.observeStages,true);
   assert.deepEqual({...opts,observeStages:false},configuration('factoredenclosures'));
-  assert.deepEqual({...opts,observeStages:false},configuration('factoredobservationswithoutobservations'));
+  assert.deepEqual({...opts,observeStages:false},configuration('factoredobservationswithoutdiagnosticcounts'));
 });

@@ -14,6 +14,7 @@ export function groupForecasts(forecasts,revise=true,limit=Infinity){
   return [...groups.values()];
 }
 
+export const reusedExamples=(development,evaluation)=>evaluation.filter(t=>development.includes(t));
 export const recursion={
   1: function closedDomain(next,reusable,n){
     const input={type:'actif',size:n},output={type:reusable?'actif':'final',size:n+1};
@@ -424,7 +425,7 @@ export const recursion={
   },
   92: function independentHoldout(update,reuse,n){
     const development=range(n),evaluation=update&&reuse?[n-1]:[n];
-    return measure('Exemples d’invention repris pour vérifier',evaluation.filter(t=>development.includes(t)),[],evaluation);
+    return measure('Exemples d’invention repris pour vérifier',reusedExamples(development,evaluation),[],evaluation);
   },
   93: function circularEvidence(update,cite,n){
     const origins=range(update?n:1).map(i=>cite?0:i);

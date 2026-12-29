@@ -2,6 +2,11 @@ import {range,sum,unique,turns,measure,compare,unambiguous,manhattan,add,groupBy
   route,neighbors,closure,run} from './core.mjs';
 import {jointRequest} from './settlement.mjs';
 
+export function firstCredits(previous,arrivals){
+  const credits=new Set(previous),count=credits.size;
+  for(const id of arrivals)credits.add(id);
+  return {total:credits.size,added:credits.size-count,identities:[...credits]};
+}
 export const conditionality={
   1: function independentLocks(key,open,n){
     const locks=new Set([0,n]);
@@ -255,9 +260,8 @@ export const conditionality={
     return compare('Valeur distincte de la référence disponible',n,'≠',reference,{before});
   },
   59: function firstArrivalCredit(changed,previous,n){
-    const credits=new Set(previous?[n]:[]),count=credits.size;
-    if(changed)credits.add(n);
-    return measure('Nombre de nouveaux crédits',credits.size-count,1,[...credits]);
+    const credits=firstCredits(previous?[n]:[],changed?[n]:[]);
+    return measure('Nombre de nouveaux crédits',credits.added,1,credits.identities);
   },
   60: function deadlineEntry(changed,open,n){
     const dates=changed?[n]:[],end=n+open;

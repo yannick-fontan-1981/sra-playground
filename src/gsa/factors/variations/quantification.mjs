@@ -6,6 +6,9 @@ const shares=(distribute,n)=>range(n).map(i=>distribute?2:i===0?2*n:0);
 const stock=(duplicate,n)=>range(n).concat(duplicate?[0]:[]);
 
 const voters=(wider,n)=>range(n*(1+wider)).map(i=>Number(i<n));
+export function distinguishCopies(kinds){
+  return {copies:kinds.length,kinds:unique(kinds).length};
+}
 export const quantification={
   // Boundary conditions around activation and release.
   1: function openingContribution(hit,prior,n){
@@ -143,7 +146,8 @@ export const quantification={
   },
   31: function copies(duplicate,more,n){
     const record=stock(duplicate,n);
-    return compare('Unités physiques disponibles',record.length,'>=',unique(record).length+more,record);
+    const units=distinguishCopies(record);
+    return compare('Unités physiques disponibles',units.copies,'>=',units.kinds+more,record);
   },
   32: function duplicatePolicy(duplicate,enforce,n){
     const list=stock(duplicate,n);

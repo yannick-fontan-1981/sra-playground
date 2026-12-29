@@ -119,7 +119,7 @@ function construct(memory,page,h,left,settings,unexplained,alternative){
   const relays=settings.noRedirect?new Map():bindings(memory.relays,page.occluded,h,laws);
   const mode=page.context&&situation(h,exchangesHere);
   const observed=!settings.noRedirect&&edgesFor(page.context,h,mode,laws,relays,mask);
-  const recomposed=page.transit?.mount(h,laws,relays,mask);
+  const recomposed=page.transit?.mount(h,laws,relays,mask,pool);
   const explained=new Set(laws.keys());
   const limits=settings.noDepletion?{flags:0n,selected:[]}:restrict(memory.limited,page,h,pool,laws,unexplained);
   const candidates=h.reading?.targets??area.cells.filter(t=>t!==x&&t.pattern&&!bears(t,h.origin));

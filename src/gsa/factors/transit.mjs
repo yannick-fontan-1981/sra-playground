@@ -1,6 +1,7 @@
 // Attach the abstract substitution to a visible attempted site. Coordinates
 // alone are not a witness of reciprocity. The same distinguishing mark must
 // occur exactly twice and the arrival must agree with that second carrier.
+import {testCredits,updateCredit,newCreditRule,unseenCredit} from './credit-association.mjs';
 import {OutcomeGraph} from './role-composition.mjs';
 import {contract,siteId} from './completion.mjs';
 import {key,at} from './scene.mjs';
@@ -20,7 +21,9 @@ function pairAt(h,t,arrival){
   if(arrival===nearby(h,peer)&&nearby(h,t))return {peer,offset:true};
 }
 export class Transit{
-  constructor(counts,{asymmetric=false}={}){
+  constructor(counts,{asymmetric=false,noCreditExport=false}={},credits){
+    this.credits=credits;this.suppressTransfer=noCreditExport;
+    this.rules=new Map();
     this.counts=counts;this.asymmetric=asymmetric;
     this.frames=new Map();
   }
@@ -33,6 +36,9 @@ export class Transit{
       else{
         const hit=same(where,forecast.landing);
         c.checked++;c[hit?'correct':'wrong']++;
+        if(forecast.status==='transferred'&&this.credits){
+          this.credits.checked++;this.credits[hit?'exact':'wrong']++;
+        }
         if(forecast.status==='proposed'){
           c.testReverse++;c[hit?'yesReverse':'noReverse']++;
         }
@@ -73,8 +79,92 @@ export class Transit{
     return {entry:cell.source,carrier:out.source,landing:found.source,
       distinct:remote,paired:!!correspondence,shifted,contradicted:banned.has(entry)};
   }
-  mount(h,laws,relays,mask=0n){
+  // A second public channel (e.g. a progress indicator) can constrain the
+  // set affected by a relocation. No assertion is licensed solely by identity.
+  countAfter(h,cell,where,direct,before,after,forecast){
+    if(!this.credits||!h.supported||!h.reading||!form(cell))return;
+    const {trace}=h.reading,stats=this.credits;
+    const proposed=forecast?.status==='transferred';
+    if(proposed)stats.tested++;
+    if(direct===after&&!proposed)return;
+    stats.tried++;
+    const arrived=h.area.cells.find(t=>same(t.source,where));
+    const link=arrived&&arrived!==cell&&arrived!==h.x&&pairAt(h,cell,arrived);
+    if(!link||!trace.obligations.has(address(link.peer))){
+      if(proposed)this.deny(h,forecast);
+      stats.ambiguous++;return;
+    }
+    const {peer,offset}=link;
+    const group=[cell,peer].map(t=>({id:address(t),kind:form(t)}));
+    const evaluation=testCredits(trace.visits,group,before,after);
+    if(!evaluation){stats.previous++;return}
+    if(proposed&&!same(where,forecast.landing)){
+      this.deny(h,forecast);
+      return;
+    }
+    const serial=this.keyFor(h,offset);
+    const rule=this.rules.get(serial)??newCreditRule();
+    this.rules.set(serial,rule);
+    const result=updateCredit(rule,evaluation,proposed);
+    if(result==='rejected'){stats.failed++;return}
+    if(!evaluation.split){
+      stats.early++;return;
+    }
+    for(const k of evaluation.prediction.support)trace.visits.add(k);
+    stats.matched++;stats.recovered+=Number(direct!==after);
+    stats.agreed+=Number(result==='tested');
+    stats.repeated+=Number(result==='repeat');
+    return {direct,before,after,units:evaluation.prediction.copies,
+      types:evaluation.prediction.kinds,addresses:evaluation.prediction.support,
+      split:true,transfer:result==='tested',role:'first visits'};
+  }
+  keyFor(h,offset){
+    return JSON.stringify([scope(h),offset,h.reading.trace.obligations.size]);
+  }
+  deny(h,forecast){
+    const rule=this.rules.get(this.keyFor(h,forecast.offset));
+    if(rule){rule.rejected=true;this.credits.failed++}
+  }
+  projectCounts(h,laws,relays,traces,mask,pool){
+    if(!h.reading||!this.rules.size||this.suppressTransfer)return;
+    const stats=this.credits;
+    const {trace,related}=h.reading;
+    for(const a of related){
+      const token=form(a);
+      if(!token||trace.visits.has(address(a)))continue;
+      const peers=h.area.cells.filter(t=>t!==a&&t!==h.x&&form(t)===token);
+      if(peers.length!==1||!related.includes(peers[0]))continue;
+      const [b]=peers;
+      if(trace.visits.has(address(b)))continue;
+      const admissible=[false,true].filter(shifted=>{
+        const model=this.rules.get(this.keyFor(h,shifted));
+        return unseenCredit(model,[address(a),address(b)])&&(!shifted||nearby(h,a)&&nearby(h,b));
+      });
+      if(admissible.length!==1){stats.skipped++;continue}
+      const [offset]=admissible,landing=offset?nearby(h,b):b;
+      if(!landing||landing===a)continue;
+      if(relays.has(a)||laws.get(siteId(a))?.effects?.some(t=>t.redirect!=null)){
+        stats.adjacent++;continue;
+      }
+      const assign=siteId(b),destination=siteId(landing);
+      // Grant only the visit bit belonging to this obligation. Never
+      // propagate an arbitrary switch, cost or credit from another rule.
+      const bit=pool?.bit('visited/'+assign);
+      if(!bit||!laws.get(assign)?.effects.some(t=>(t.set??0n)&bit)){
+        stats.withheld++;continue;
+      }
+      const output=contract(laws,siteId(a));
+      if(output.blocked){stats.disallowed++;continue}
+      output.effects.push({redirect:destination,set:bit,...mask&&{exclude:mask}});
+      relays.set(a,landing);
+      traces.set(a,{status:'transferred',entry:a.source,exit:b.source,landing:landing.source,
+        offset,questions:['Q01.042','Q03.031','Q08.059','Q14.092']});
+      stats.transferred++;stats.forecasts+=Number(offset);
+    }
+  }
+  mount(h,laws,relays,mask=0n,pool){
     const scene=this.frames.get(scope(h)),traces=new Map();
+    if(this.credits&&pool)this.projectCounts(h,laws,relays,traces,mask,pool);
     if(!scene)return traces;
     const {graph,places,banned}=scene,c=this.counts;
     const by=new Map(h.area.cells.map(x=>[address(x),x]));
@@ -109,6 +199,10 @@ export class Transit{
     if(!trace?.length)return;
     const c=this.counts;
     c.plans++;
+    if(this.credits){
+      this.credits.counters+=Number(trace.some(t=>t.status==='transferred'));
+      this.credits.issued+=Number(trace.some(t=>t.index===0&&t.status==='transferred'));
+    }
     if(trace[0].index===0)c.immediate++;
     for(const t of trace)c[t.status==='proposed'?'usedProposed':'usedMeasured']++;
   }
