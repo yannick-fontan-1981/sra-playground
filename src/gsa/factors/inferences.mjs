@@ -2,6 +2,7 @@
 // The proposer has no notion of trial arm, donor, recipient or level.
 import {MaskStudy} from './mask-study.mjs';
 import {ObligationStudy} from './obligation-study.mjs';
+import {TransportStudy} from './transport-study.mjs';
 import {bounded} from './collections.mjs';
 import {unitCounts} from './register-units.mjs';
 import {locus} from './scene.mjs';
@@ -78,6 +79,7 @@ export class Inferences{
     this.occupation=new Occupation({handoverTests:options.handoverTests,roundLaws:options.roundLaws,coupledChecks:options.coupledChecks});
     if(options.syntax)this.sequences=new Sequences(this.lessons,options);
     this.probes=[];
+    if(options.actionTransport)this.probes.push(this.actionTransport=new TransportStudy());
     if(options.obligationTours)this.probes.push(this.obligationStudy=new ObligationStudy());
     if(options.supportPlans)this.probes.push(this.maskStudy=new MaskStudy());
     if(options.lattice&&options.latticeViews)this.views=viewCounts();
