@@ -13051,3 +13051,18 @@ Suite expérimentale de U389c, sans attendre la fin des contrôles U390. Le [com
 Les [résultats](evidence/U392a-links.json) utilisent les mêmes groupes exclus et les mêmes paires que U389c. Sur le changement visible, le témoin pondéré donne 5 637 bonnes décisions et 1 689 erreurs, l’ordre fixe 5 818 et 1 529, le choix actif 5 858 et 1 488, et le choix actif avec report direct des deux réponses déjà connues 5 861 et 1 485. Cette dernière mesure améliore le solde de 32 jeux et le détériore sur 15 face au témoin pondéré. Le plafond de deux lectures est identique mais le coût réel diffère. Les 612 lectures actives entraînent 61 reconstructions et 9 600 gestes répétés. L’ordre fixe utilise 677 lectures, 5 reconstructions et 632 gestes répétés.
 
 Sur l’effet distinct, la pondération seule est défavorable avec 786 réponses justes et 1 115 erreurs. Après une première lecture de référence, la catégorie générale donne 999 et 926. La comparaison explicite des conséquences donne 1 086 et 840 avec 536 lectures. Face au témoin U389c sans enquête, le solde est meilleur sur 17 jeux et moins bon sur 15. Les 21 paires où un geste crédite un niveau restent indécises. Ces tests sur les réussites autorisées établissent des effets de classement. Ils ne qualifient aucune nouvelle victoire. Suite prioritaire, comparer des gestes dans des situations où une transition de niveau est effectivement accessible et mesurer la valeur de l’information par geste.
+
+### U392b · Distinguer un moyen utile et une occasion de finir
+
+Retour aux interventions U350a. Les [comparaisons apprises](evidence/U392b-rules.json.gz) portent sur les différences de propriétés entre deux gestes proposés sur la même image. Elles séparent nouveauté, crédit et risque de défaite. Chaque relation exige deux univers donneurs au minimum, après exclusion du groupe U28 du receveur. Les mesures numériques passent par leur ordre relatif. Chaque univers dispose d’une voix par relation. Le modèle transféré contient uniquement des indices de prédicats, des catégories de contexte et des appuis agrégés.
+
+[Mesure sur 5 817 occasions de choisir](evidence/U392b-preferences.json), dont 401 comportent à la fois un geste qui termine le niveau et un autre qui ne le termine pas. La note est fractionnée entre les ex æquo. Une décision sûre dans ce tableau signifie que tous les gestes en tête conviennent sur l’archive.
+
+| Classement | Meilleur effet, note sur 5 817 | Décisions sûres sur 5 817 | Crédit, note sur 401 | Crédits sûrs sur 401 |
+| --- | ---: | ---: | ---: | ---: |
+| Prévision fixe U350a | 4 738,17 | 4 285 | 232,33 | 184 |
+| Comparaisons du seul crédit | 3 324 | 3 223 | 268,50 | 265 |
+| Comparaisons des trois effets dans le contexte | 4 197,50 | 3 967 | 247 | 223 |
+| Prévision fixe et moyenne des trois comparaisons | 4 769,50 | 4 519 | 245,50 | 218 |
+
+La combinaison améliore la note globale de 19 jeux et la dégrade sur 13. Pour le crédit, elle en améliore 14 et en dégrade 3. À poids égal par jeu, la note globale moyenne gagne 0,36 point de pourcentage. Le meilleur geste de l’archive était proposé par une partie réussie, ce qui limite la portée de cette étude. Le [calcul](../../scripts/unified/teach-paired-preferences.mjs) ne reçoit ni cette position comme attribut ni les effets à prédire. Régénération identique et dix tests réussis sur les deux derniers comparateurs. Prochaine qualification en jeu sur les candidats accessibles au pilote, en mesurant les changements de choix.
