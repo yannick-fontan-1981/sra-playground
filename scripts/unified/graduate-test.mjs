@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['planGuard','planGuard','observations owned satisfied refuted incidental withheld inspected'],
   ['projectedControls','projectedControls','offered simulated shared incompatible unobserved missing passed displaced probes attempts transfers recalled late withdrawn invalidated verified measured unknown inferred corroborated disputed'],
   ['roleControls','roleControls','investigations choices determined unchanged invoked reused revoked support cancelled separated separating uninformative estimates'],
   ['pairedControls','pairedControls','observations disagreements disputed requested pressed verified lost named implied reused withdrawn observed fulfilled diverted ended confirmed'],

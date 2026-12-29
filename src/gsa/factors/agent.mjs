@@ -89,6 +89,7 @@ import {ControlStudy,readCommand} from './control-study.mjs';
 import {PairedControls} from './paired-controls.mjs';
 import {RoleControls} from './role-controls.mjs';
 import {ProjectedControls} from './projected-controls.mjs';
+import {counts as planCounts,reviewMotion} from './plan-evidence.mjs';
 import {Meanings,directions as axes} from './control-alphabet.mjs';
 import {BranchChoice} from './branch-choice.mjs';
 import {ObjectPreference} from './object-preference.mjs';
@@ -363,6 +364,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    planGuard:!!checkpoint.planGuard&&!cut.includes('planguard'),
     projectedInquiry:!!checkpoint.projectedInquiry&&!cut.includes('projectedinquiry'),
     projectedTransfer:!!checkpoint.projectedTransfer&&!cut.includes('projectedtransfer'),
     roleInquiry:!!checkpoint.roleInquiry&&!cut.includes('roleinquiry'),
@@ -573,6 +575,7 @@ export class Reasoner{
     if(this.keyStudy?.counts)this.stats.pairedControls=this.keyStudy.counts;
     if(this.keyStudy?.tallies)this.stats.roleControls=this.keyStudy.tallies;
     if(this.keyStudy?.metrics)this.stats.projectedControls=this.keyStudy.metrics;
+    if(options.planGuard)this.stats.planGuard=planCounts();
     if(options.offsetCompass)this.stats.offsetCompass={
       examined:0,existing:0,suggested:0,absent:0,ambiguous:0,grounded:0,transformed:0};
     if(options.projectedChoice){
@@ -1274,7 +1277,10 @@ export class Reasoner{
       this.stats[matched==null?'unknown':matched?'yes':'no']++;
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
-    if(naming&&!p.meaning.key)this.keyStudy?.consider(p.meaning.intent,observed.some(t=>t.matched===false));
+    const planRecord=this.options.planGuard&&naming&&!p.meaning.key&&
+      reviewMotion(p.plan,p.facts,observed,this.stats.planGuard);
+    if(naming&&!p.meaning.key&&!planRecord?.kept)
+      this.keyStudy?.consider(p.meaning.intent,observed.some(t=>t.matched===false));
     if(commandReading||p.counterfactual&&n&&o.state==='NOT_FINISHED')
       this.keyStudy?.observe?.(p,n.raw??n,observed.some(t=>t.matched===false),observed.some(t=>t.matched===true));
     if(this.stats.marginals&&credit&&['reciprocity','marginals'].includes(p.plan.course?.proof?.law))
@@ -1332,7 +1338,7 @@ export class Reasoner{
     const assignment=observeOptions(e,p,n,credit,ref);
     const scopeReadings=observeField(e,p.field?.requests,n,remaining);
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
-    this.last={...signalTest&&{signalTest},...likeness&&{likeness},...pulse&&{pulse},...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...signalTest&&{signalTest},...likeness&&{likeness},...pulse&&{pulse},...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...planRecord&&{planRecord},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }
