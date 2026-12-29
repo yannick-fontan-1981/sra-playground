@@ -28,7 +28,8 @@ export function projection(a,b){
   if(history(a)===history(b))keys.push(context+(history(a)+1)*16);
   return {keys,parts:dimensions(a,b)};
 }
-export function update(table,a,b){
+export function update(table,a,b,weight=1){
+  if(weight!==1&&weight!==-1)throw Error('Expected one contribution or its withdrawal');
   const p=projection(a,b);
   for(const channel of channels){
     if(!Number.isInteger(a.value)||!Number.isInteger(b.value))continue;
@@ -37,8 +38,10 @@ export function update(table,a,b){
     for(const [j,sign]of p.parts)for(const k of p.keys){
       const key=channel+':'+k+':'+j;
       const r=table.get(key)??[0,0];
-      r[0]+=direction*sign;r[1]++;
-      table.set(key,r);
+      r[0]+=direction*sign*weight;r[1]+=weight;
+      if(r[1]<0||Math.abs(r[0])>r[1])throw Error('Inconsistent pair withdrawal');
+      if(!r[1])table.delete(key);
+      else table.set(key,r);
     }
   }
   return p;

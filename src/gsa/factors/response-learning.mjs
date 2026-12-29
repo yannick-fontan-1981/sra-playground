@@ -139,10 +139,11 @@ export class ResponseLearning{
       return {f,p,...assess(this.prior,learned.best,f)};
     };
     const start=evaluate(plan),cold=!this.records.length;
-    let best=start,gain=0;
+    let best=start,gain=0,comparison;
     const seen=new Set([opKey(start.f.command)]);
     if(left>=2&&options&&exploratory(plan)){
       const stalled=this.previous?.positive===false||tried(plan.command);
+      const contenders=this.comparisons?[]:undefined;
       for(const p of options){
         if(!exploratory(p)||p.relation!==plan.relation||tried(p.command))continue;
         const cost=plan.utility-p.utility;
@@ -151,29 +152,36 @@ export class ResponseLearning{
         if(seen.has(k))continue;
         seen.add(k);m.alternatives++;
         const q=evaluate(p);
+        contenders?.push(q);
         if(start.value>.46||q.value<.54)continue;
         const net=q.value-start.value-cost;
         if(net<=(stalled ? .16 : .33))continue;
         m.proposed++;
         if(net>gain){gain=net;best=q}
       }
+      if(!gain&&contenders?.length){
+        comparison=this.comparisons.choose(start,contenders,stalled ? .16 : .33);
+        if(comparison){gain=comparison.gain;best=comparison.best}
+      }
     }
     m.selected+=Number(!!gain);
     m.priorChanged+=Number(!!gain&&best.fixed>start.fixed);
     m.liveChanged+=Number(!!gain&&best.updated>start.updated);
-    this.pending={...best,cold,switched:!!gain,local:!!learned.best};
+    this.pending={...best,cold,switched:!!gain,local:!!learned.best,comparison:!!comparison};
     const proof={prior:!!this.prior,dynamic:this.dynamic,samples:this.records.length,
       alternatives:seen.size-1,novel:best.value>.5,score:best.value,gain,switched:!!gain};
+    if(comparison)proof.comparison=comparison.proof;
     if(learned.best)proof.hypothesis=learned.best;
     return {choice:best.p,proof};
   }
-  observe(s,command,n,credit,over){
+  observe(s,command,n,credit,over,snapshot){
     const p=this.pending,m=this.counts;
     this.pending=undefined;
     const q=quality(this.seen,n?.rows,credit,over);
     if(q==null)return;
     const positive=q>0,exact=p&&opKey(p.f.command)===opKey(command);
     const f=exact?p.f:features(s,command,this.previous);
+    this.comparisons?.observe(f,q,p?.comparison,exact,snapshot,this.previous);
     m.observations++;m.progressive+=Number(positive);
     if(exact){
       const baseline=this.good*2>=this.records.length;

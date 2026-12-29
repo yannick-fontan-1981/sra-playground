@@ -13066,3 +13066,13 @@ Retour aux interventions U350a. Les [comparaisons apprises](evidence/U392b-rules
 | Prévision fixe et moyenne des trois comparaisons | 4 769,50 | 4 519 | 245,50 | 218 |
 
 La combinaison améliore la note globale de 19 jeux et la dégrade sur 13. Pour le crédit, elle en améliore 14 et en dégrade 3. À poids égal par jeu, la note globale moyenne gagne 0,36 point de pourcentage. Le meilleur geste de l’archive était proposé par une partie réussie, ce qui limite la portée de cette étude. Le [calcul](../../scripts/unified/teach-paired-preferences.mjs) ne reçoit ni cette position comme attribut ni les effets à prédire. Régénération identique et dix tests réussis sur les deux derniers comparateurs. Prochaine qualification en jeu sur les candidats accessibles au pilote, en mesurant les changements de choix.
+
+### U387g · Ce que l’agent retrouve sous masquage d’une règle
+
+[Quatorze parties de développement sélectionnées avant intervention](evidence/U387g-activation.json), 112 niveaux, 84 parcours rejoués sur 883ff693. Le témoin et la règle héritée seule terminent les 14 parties et franchissent les 112 niveaux en 5 963 gestes identiques. Quand les deux sources sont masquées, il reste une partie et 21 niveaux. L’inférence locale seule atteint une partie et 26 niveaux. La combinaison en atteint 13 et 110. L’interaction vaut −1 partie et −7 niveaux. La correction ciblée de U389i est postérieure à ce contrôle. Son effet sur l’ensemble de la population reste à mesurer.
+
+### U392c · Donner au pilote la possibilité de modifier son choix
+
+Le [conseiller](../../src/gsa/factors/pair-advice.mjs) peut intervenir sur les essais que le classement U350p n’a pas déjà réorientés. Les méthodes comparativeprior, comparativelive et comparativeboth séparent les deux apports. Deux gestes exécutés à partir d’une même situation publique, d’un même menu et d’un même historique récent fournissent une comparaison locale. Une contradiction retire les votes correspondants. La mémoire de signes relatifs est partagée entre les niveaux. La table des états et des gestes est recréée à chaque niveau.
+
+Le premier lancement a été invalidé par la vérification des empreintes lors de la correction d’un nom d’import. Après correction, 222 tests passent et la régénération U392b est identique. Le [contrôle natif sur huit témoins](evidence/U392c-advice.json) conserve 49 niveaux sur 49 avec 610 gestes rejoués. Douze décisions exploratoires offrent 78 gestes. Six reçoivent un avis, aucune ne change. Aucun retour dans une situation comparable n’alimente la mémoire locale. Ce résultat indique où mesurer la suite, notamment les décisions prises au sein des planificateurs et les retours effectivement réalisables. Aucun gain attribué au conseiller.
