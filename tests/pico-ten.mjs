@@ -34,12 +34,13 @@ async function campaign(t, strategy, count) {
   let family = createTransportPortfolio(forced);
   for (let level = 1; level <= count; level++) {
     let moves = 0;
-    while (obs.level === level) {
+    while (obs.levelsCompleted < level) {
       const o = snapshot();
       const inputs = o.available_action_refs.map((action_ref) => ({ action_ref, data: {} }));
       const p = await family.propose(o, obs.frame, inputs, 600 - moves);
       assert.equal(p?.status, 'proposed', 'level ' + level);
-      assert.equal(p.strategy, strategy === 'auto' ? 'compact-meet' : strategy);
+      if (strategy === 'auto') assert.ok(['least-actions', 'compact-meet'].includes(p.strategy));
+      else assert.equal(p.strategy, strategy);
       assert.ok(p.actions.length >= 1 && p.actions.length <= 16);
       for (const [i, cmd] of p.actions.entries()) {
         const before = snapshot(),
@@ -58,16 +59,17 @@ async function campaign(t, strategy, count) {
       family = createTransportPortfolio(forced);
       family.restore(saved);
     }
-    assert.equal(obs.level, level + 1);
+    assert.equal(obs.level, Math.min(level + 1, obs.levelCount));
+    if (level === obs.levelCount) assert.equal(obs.state, 'WIN');
     assert.equal(obs.levelsCompleted, level);
     t.diagnostic(strategy + ' level ' + level + ' in ' + moves + ' actions');
   }
 }
 
-test('Native transport family earns ten successive credits from public frames offline', (t) =>
-  campaign(t, 'auto', 10));
+test('Native transport family earns twenty successive credits from public frames offline', (t) =>
+  campaign(t, 'auto', 20));
 
-test('Feature queues earn the same ten credits without the compact engine', (t) =>
+test('Feature queues earn the first ten credits without the compact engine', (t) =>
   campaign(t, 'features', 10));
 
 for (const policy of policies) test('Opening with ' + policy + ' selected', (t) => campaign(t, policy, 1));

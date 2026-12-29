@@ -3,6 +3,7 @@ import test from 'node:test';
 import { board } from '../src/games/pico/board.ts';
 import { planPushes } from '../src/gsa/push-portfolio.ts';
 import { policies, featureSearch } from '../src/gsa/feature-search.ts';
+import { improveSchedule } from '../src/gsa/improve-schedule.ts';
 import { interleave } from '../src/gsa/factor-transport.ts';
 
 function replay(b, mode, limit = 3000) {
@@ -80,11 +81,11 @@ test('Dynamic retargeting uses a reachable inverse witness', () => {
   assert.ok(policies.every((p) => result.stats[p] > 0));
 });
 
-function possible(b) {
-  const q = [b.start],
+function shortest(b) {
+  const q = [[b.start, 0]],
     vis = new Set();
-  for (const s of q) {
-    if (b.solved(s)) return true;
+  for (const [s, cost] of q) {
+    if (b.solved(s)) return cost;
     for (let id = 1; id <= 4; id++) {
       const n = b.step(s, id);
       const key =
@@ -96,11 +97,11 @@ function possible(b) {
           .join();
       if (!vis.has(key)) {
         vis.add(key);
-        q.push(n);
+        q.push([n, cost + 1]);
       }
     }
   }
-  return false;
+  return Infinity;
 }
 test('Cross-check 150 deterministic states against independent primitive BFS', () => {
   const b = board('######\n#@ $ #\n#  #.#\n#    #\n# $. #\n######');
@@ -118,7 +119,11 @@ test('Cross-check 150 deterministic states against independent primitive BFS', (
     const start = { player, boxes: [a, c] },
       goals = [g, h];
     const p = { ...b, start, goals, solved: (s) => s.boxes.every((q) => goals.includes(q)) };
-    const ok = possible(p);
+    const minimum = shortest(p);
+    const ok = Number.isFinite(minimum);
+    const priced = replay(p, 'least-actions');
+    assert.equal(priced.status, ok ? 'solved' : 'exhausted');
+    if (ok) assert.equal(priced.moves.length, minimum);
     if (ok) solved++;
     for (const mode of ['compact', 'features', ...policies]) {
       const result = replay(p, mode);
@@ -155,4 +160,58 @@ test('A memory limit leaves the verdict open', () => {
     },
   };
   assert.equal(featureSearch(model, 0, { limit: 20, maxStored: 2 }).status, 'budget');
+});
+
+test('A bounded restart reuses both a prefix and an executable inverse suffix', () => {
+  // This dependency chain cannot fit in one phase. Reversing the suffix
+  // incorrectly would also fail because the action labels are distinct.
+  const model = {
+    key: String,
+    solved: (v) => v === 20,
+    roots: () => [20],
+    features: (v, reverse) => ({
+      distance: reverse ? v : 20 - v,
+      remaining: reverse ? v : 20 - v,
+      nearest: 1,
+      regions: 1,
+      mobility: 1,
+      inaccessible: 0,
+      atoms: [v],
+      prefixes: [reverse ? 20 - v : v],
+      landmarks: 0,
+      spread: 20 - v,
+    }),
+    *moves(v, reverse) {
+      const next = reverse ? v - 1 : v + 1;
+      if (next >= 0 && next <= 20) yield { state: next, actions: [reverse ? v : next] };
+    },
+  };
+  const options = { limit: 100, maxStored: 16 };
+  assert.equal(featureSearch(model, 0, { ...options, restarts: 0 }).status, 'budget');
+  const result = featureSearch(model, 0, options);
+  assert.equal(result.status, 'solved');
+  assert.ok(result.restarts > 0);
+  assert.deepEqual(
+    result.actions,
+    Array.from({ length: 20 }, (_, i) => i + 1),
+  );
+  assert.equal(featureSearch(model, 0, { ...options, limit: 15 }).status, 'budget');
+});
+
+test('Schedule changes preserve the shared resource and all prerequisites', () => {
+  const initial = { flags: 0, position: 0 };
+  const apply = (s, id) => {
+    if (id === 4 && s.flags !== 3) return;
+    const position = id === 2 ? 1 : 8;
+    return { state: { flags: s.flags | id, position }, cost: 1 + Math.abs(s.position - position) };
+  };
+  const order = [1, 2, 4];
+  assert.deepEqual(improveSchedule(initial, order, apply, JSON.stringify), [2, 1, 4]);
+  assert.deepEqual(order, [1, 2, 4]);
+  const withLog = (s, a) => {
+    const edge = apply(s, a);
+    if (edge) edge.state.log = (s.log ?? '') + a;
+    return edge;
+  };
+  assert.deepEqual(improveSchedule(initial, order, withLog, JSON.stringify), order);
 });

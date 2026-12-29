@@ -1,10 +1,17 @@
+import { Queue } from './portfolio.ts';
 import type { PushSpace, Push } from './push-portfolio.ts';
 import type { State } from './push-step.ts';
 
 // Exact bidirectional search on a product of a subset and an access region.
 // Only destinations on a relaxed origin -> goal path need an occupancy bit.
 // Every other vertex is still available as a stance or part of a walk.
-export function compactTransport(b: PushSpace, start: State, sites: number[], limit: number) {
+export function compactTransport(
+  b: PushSpace,
+  start: State,
+  sites: number[],
+  limit: number,
+  priceWalks = false,
+) {
   const cells = [...b.floor],
     n = cells.length,
     axes = b.directions;
@@ -20,11 +27,13 @@ export function compactTransport(b: PushSpace, start: State, sites: number[], li
   );
   const reached = new Int32Array(n),
     work = new Int32Array(n);
+  const distance = new Int32Array(n);
   let stamp = 0;
   function region(at: number, occupied: number) {
     let first = at,
       tail = 1;
     work[0] = at;
+    distance[at] = 0;
     reached[at] = ++stamp;
     for (let i = 0; i < tail; i++) {
       const next = neighbors[work[i]!]!;
@@ -32,6 +41,7 @@ export function compactTransport(b: PushSpace, start: State, sites: number[], li
         if (reached[v] === stamp || occupied & bit[v]!) continue;
         if (v < first) first = v;
         reached[v] = stamp;
+        if (priceWalks) distance[v] = distance[work[i]!]! + 1;
         work[tail++] = v;
       }
     }
@@ -87,6 +97,50 @@ export function compactTransport(b: PushSpace, start: State, sites: number[], li
   }
   const initial = mask(start.boxes),
     final = mask(b.goals);
+  if (priceWalks) {
+    const queue = new Queue<number>(),
+      costs: number[] = [];
+    // Each free terminal stance is a zero-cost suffix. Record the exact
+    // stance required by each inverse push. Reachable regions alone would
+    // erase the cost of repositioning between two successive actions.
+    for (let i = 0; i < n; i++)
+      if (!(final & bit[i]!)) {
+        queue.push(add(r, final * n + i), 0);
+        costs.push(0);
+      }
+    const startAt = slot.get(start.player)!;
+    let best = Infinity,
+      witness = -1;
+    let expanded = 0;
+    for (let i = queue.pop(); i !== undefined; i = queue.pop()) {
+      const key = r.keys[i]!;
+      if (r.seen.get(key) !== i) continue;
+      const occupied = Math.floor(key / n);
+      if (costs[i]! >= best) break;
+      if (expanded >= limit) return { status: 'budget' as const, expanded };
+      expanded++;
+      region(key % n, occupied);
+      if (occupied === initial && reached[startAt] === stamp && costs[i]! + distance[startAt]! < best) {
+        best = costs[i]! + distance[startAt]!;
+        witness = i;
+      }
+      for (let m = occupied; m; m &= m - 1) {
+        const bitIndex = 31 - Math.clz32(m & -m);
+        for (const edge of r.edges[bitIndex]!) {
+          if (occupied & edge.clear || reached[edge.test] !== stamp) continue;
+          const dest = (occupied ^ edge.flip) * n + edge.at;
+          const cost = costs[i]! + distance[edge.test]! + 1;
+          const prior = r.seen.get(dest);
+          if (prior !== undefined && costs[prior]! <= cost) continue;
+          const id = add(r, dest, i, edge.move);
+          costs.push(cost);
+          queue.push(id, cost);
+        }
+      }
+    }
+    if (witness >= 0) return { status: 'solved' as const, actions: path(r, witness), expanded };
+    return { status: 'exhausted' as const, expanded };
+  }
   add(f, initial * n + region(slot.get(start.player)!, initial));
   for (let i = 0; i < n; i++)
     if (!(final & bit[i]!)) {

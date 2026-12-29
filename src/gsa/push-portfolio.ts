@@ -1,3 +1,4 @@
+import { improveSchedule } from './improve-schedule.ts';
 import { compactTransport } from './compact-transport.ts';
 import { featureSearch, type Policy } from './feature-search.ts';
 import { factorTransport } from './factor-transport.ts';
@@ -14,7 +15,7 @@ export interface PushSpace {
 }
 
 export type Push = { from: number; delta: number };
-export type TransportMode = 'auto' | 'compact' | 'factor' | 'features' | Policy;
+export type TransportMode = 'auto' | 'least-actions' | 'compact' | 'factor' | 'features' | Policy;
 type Route =
   | { expanded: number; status: 'solved'; actions: Push[]; strategy: string }
   | { expanded: number; status: 'budget' | 'exhausted' };
@@ -125,10 +126,32 @@ function route(b: PushSpace, start: State, limit: number, mode: TransportMode): 
     return { status: 'exhausted', expanded: 0 };
   const sites = [...floor].filter((p) => to.some((m) => m.has(p)) && from.some((m) => m.has(p)));
   let used = 0;
+  // Try the true command price first when there is room for another
+  // search. Reserve most of the budget for the cheaper component keys.
+  if (mode === 'auto' || mode === 'least-actions') {
+    const slice = mode === 'auto' ? Math.min(100000, Math.floor(limit / 5)) : limit;
+    const priced = compactTransport(b, start, sites, slice, true);
+    if (priced?.status === 'solved') return { ...priced, strategy: 'least-actions' };
+    if (priced?.status === 'exhausted') return priced;
+    if (mode === 'least-actions') {
+      if (!priced) throw RangeError('Transport graph exceeds compact capacity');
+      return priced;
+    }
+    used = priced?.expanded ?? 0;
+  }
   if (mode === 'auto' || mode === 'compact') {
-    const result = compactTransport(b, start, sites, mode === 'auto' ? Math.min(400000, limit) : limit);
-    if (result?.status === 'budget' && result.expanded < limit) used = result.expanded;
-    else if (result) return result.status === 'solved' ? { ...result, strategy: 'compact-meet' } : result;
+    const result = compactTransport(
+      b,
+      start,
+      sites,
+      mode === 'auto' ? Math.min(400000, limit - used) : limit,
+    );
+    if (result?.status === 'solved')
+      return { ...result, expanded: used + result.expanded, strategy: 'compact-meet' };
+    if (result) {
+      used += result.expanded;
+      if (result.status === 'exhausted' || used >= limit) return { status: result.status, expanded: used };
+    }
     if (mode === 'compact') throw RangeError('Transport graph exceeds compact capacity');
   }
   if (mode === 'auto' || mode === 'factor') {
@@ -157,10 +180,41 @@ export function planPushes(b: PushSpace, start: State, limit = 600000, mode: Tra
   if (result.status !== 'solved') return result;
   const { directions } = b;
   const reach = access(b);
+  // Two feasible push sequences with the same displacement can have
+  // very different setup costs. Preserve the full operator position
+  // at a splice, since that is where the untouched suffix resumes.
+  const actions =
+    result.strategy === 'least-actions'
+      ? result.actions
+      : improveSchedule(
+          start,
+          result.actions,
+          (s, push) => {
+            const { from, delta } = push,
+              dest = from + delta;
+            if (b.solved(s) || !s.boxes.includes(from) || s.boxes.includes(dest) || !b.floor.has(dest))
+              return;
+            const { parent } = reach(s);
+            let cost = 1;
+            for (let p = from - delta; p !== s.player; cost++) {
+              const previous = parent.get(p);
+              if (previous === undefined) return;
+              p = previous;
+            }
+            return { cost, state: { player: from, boxes: s.boxes.map((p) => (p === from ? dest : p)) } };
+          },
+          (s) =>
+            s.boxes
+              .slice()
+              .sort((a, b) => a - b)
+              .join(',') +
+            '/' +
+            s.player,
+        );
   // Rebuild walking paths from the actual player position across the join.
   let state = start;
   const moves: number[] = [];
-  for (const push of result.actions) {
+  for (const push of actions) {
     const { parent } = reach(state);
     const walk: number[] = [];
     for (let p = push.from - push.delta; p !== state.player;) {
@@ -175,5 +229,5 @@ export function planPushes(b: PushSpace, start: State, limit = 600000, mode: Tra
     }
   }
   if (!b.solved(state)) throw Error('Invalid plan');
-  return { ...result, moves };
+  return { ...result, actions, moves };
 }

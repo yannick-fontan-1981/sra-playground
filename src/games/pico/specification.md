@@ -38,7 +38,7 @@ Une impasse démontrée par épuisement des possibilités dans ce modèle demand
 
 Le calcul s’exécute dans le navigateur, sans serveur de résolution, exécutable Go ou requête JSON. L’agent conserve le nom de la recherche qui a fourni le plan.
 
-1. [Recherche compacte](../../gsa/compact-transport.ts) pour au plus 30 positions utiles de charge et 256 cases traversables. Deux explorations par couches complètes partent de la position observée et de toutes les régions terminales. La plus petite frontière avance. Les limites de représentation déclenchent le passage au modèle général.
+1. [Recherche compacte](../../gsa/compact-transport.ts) pour au plus 30 positions utiles de charge et 256 cases traversables. La recherche inverse de Dijkstra part de toutes les positions libres du pion au but. Elle compte chaque poussée et chaque pas entre deux poussées, en gardant la position exacte du pion. Elle dispose au plus du cinquième des expansions et de 100 000 états développés. Si elle atteint cette limite, deux explorations par couches complètes partent de la position observée et de toutes les régions terminales. La plus petite frontière avance. Les limites de représentation déclenchent le passage au modèle général.
 2. [Décomposition](../../gsa/factor-transport.ts) des réseaux de transport séparés. L’entrelacement vérifie l’accès du même opérateur à chaque étape. Si les plans partiels ne se combinent pas, la recherche globale reprend.
 3. [Recherche générique](../../gsa/feature-search.ts) sur des états et des suites d’actions de types libres. Elle alterne les files de priorité et les groupes d’états de caractéristiques proches. Un modèle fournit les transitions, les caractéristiques et les clés. Seul un modèle disposant d’un inverse complet peut déclarer les racines inverses. Les modèles irréversibles gardent les files directes.
 
@@ -53,6 +53,12 @@ Le [modèle de poussées](../../gsa/transport-features.ts) propose des mouvement
 | hf | En mode dédié, consacrer le premier tiers du budget aux prédécesseurs puis viser un état bien connecté de cette exploration |
 | hub-gen, hub-pull, toward | Retenir des états intermédiaires atteignables depuis le but et réorienter périodiquement la recherche directe |
 
-Ces priorités partagent les états visités dans chaque sens. La réussite par recherche compacte ne mesure pas les autres stratégies. Le port reste partiel pour les variantes expérimentales, les règles spécialisées sur les zones enclavées, la coordination parallèle et la redistribution dynamique de mémoire du programme amont.
+Ces priorités partagent les états visités dans chaque sens. Quand la capacité de stockage est atteinte, la recherche générale peut repartir jusqu’à trois fois dans le budget initial. Elle conserve un préfixe exécutable et des suffixes issus des racines terminales, alterne les estimations et varie les priorités. Les racines complètes restent présentes. L’échec d’une tentative bornée ne justifie aucune réinitialisation.
 
-Avec Node 24, lancer `node --test tests/pico-agent.mjs tests/pico-portfolio.mjs tests/pico-search.mjs tests/pico-ten.mjs`. Le dernier test suit les dix premiers niveaux depuis les images du moteur et vérifie les crédits successifs. Pour le contrôle complet dans le lecteur, partir du niveau 1 puis utiliser dix fois **Run to next level** dans la même session.
+Pour vérifier une poche inaccessible, le modèle retire les charges étrangères à sa frontière et cherche une ouverture ou un placement des charges conservées. Seul l’épuisement de cette exploration simplifiée permet d’écarter la position. Le calcul s’arrête sans conclusion après douze états distincts.
+
+Le [réordonnancement des tâches](../../gsa/improve-schedule.ts) essaie de déplacer une opération plus tôt dans une séquence. Pour accepter un changement, le modèle doit exécuter toutes les étapes, payer un coût total inférieur et retrouver le même état au point de reprise, ressources comprises.
+
+La réussite par recherche compacte ne mesure pas les autres stratégies. Le port reste partiel pour les variantes expérimentales, les règles spécialisées sur les zones enclavées, la coordination parallèle et la redistribution dynamique de mémoire du programme amont.
+
+Avec Node 24, lancer `node --test tests/pico-agent.mjs tests/pico-portfolio.mjs tests/pico-search.mjs tests/pico-ten.mjs`. Le dernier fichier vérifie les vingt crédits successifs en mode automatique et l’état final WIN. Il teste aussi le portefeuille général seul sur les dix premières grilles et chaque priorité sur la première. Pour la vérification dans le lecteur, ouvrir le niveau 1, choisir **SRA Agent** et cliquer une seule fois sur **Solve All**. Le sélecteur de niveau doit avancer sans intervention. À la fin, le compteur doit afficher 20 niveaux résolus.

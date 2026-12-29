@@ -108,6 +108,48 @@ export function pushFeatures(
     return minimumAssignment(s.boxes, maps);
   }
 
+  // Project an inaccessible pocket onto its boundary loads. Removing
+  // all other loads can only add walks. Each retained load must still
+  // reach some goal, or the operator must be able to open the pocket.
+  // A cutoff or a possible escape gives no deadlock evidence.
+  const pockets = new Map<string, boolean>();
+  function sealed(s: State, area: Set<number>) {
+    const boundary = s.boxes.filter((p) => directions.some((d) => area.has(p + d)));
+    if (boundary.length < 2 || boundary.every((p) => goals.includes(p))) return false;
+    const pending: State[] = [{ boxes: boundary, player: s.player }];
+    const seen = new Set<string>();
+    let first = '';
+    for (const state of pending) {
+      const { parent, anchor } = reach(state);
+      const id =
+        anchor +
+        '/' +
+        state.boxes
+          .slice()
+          .sort((a, b) => a - b)
+          .join(',');
+      if (!first) {
+        first = area.values().next().value + '/' + id;
+        const known = pockets.get(first);
+        if (known !== undefined) return known;
+      }
+      if (seen.has(id)) continue;
+      seen.add(id);
+      if (
+        seen.size > 12 ||
+        state.boxes.every((p) => goals.includes(p)) ||
+        [...area].some((p) => parent.has(p))
+      ) {
+        if (pockets.size < 4096) pockets.set(first, false);
+        return false;
+      }
+      for (const [a, next] of single(state, false)) {
+        if (live.has(a.from + a.delta)) pending.push(next);
+      }
+    }
+    if (pockets.size < 4096) pockets.set(first, true);
+    return true;
+  }
   function features(s: State, r: boolean): Features | null {
     const boxes = s.boxes;
     if (!r && frozen(boxes)) return null;
@@ -127,6 +169,7 @@ export function pushFeatures(
       if (!counted.has(p) && free(p)) {
         const area = new Set([p]);
         for (const q of area) for (const d of directions) if (free(q + d)) area.add(q + d);
+        if (!r && sealed(s, area)) return null;
         for (const q of area) counted.add(q);
         if ([...area].some((p) => rooms.has(p))) roomCount++;
         regions++;
