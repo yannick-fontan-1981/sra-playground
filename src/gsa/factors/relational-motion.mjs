@@ -14,6 +14,7 @@ import {separation} from './opportunity.mjs';
 import {unit,move} from './scene.mjs';
 import {scopeTest,discriminate} from './scope.mjs';
 import {Connections} from './cohorts.mjs';
+import {siteCounts} from './vacant-sites.mjs';
 import {survey,skeleton} from './grounds.mjs';
 import {terrain} from './terrain.mjs';
 import {mechanisms} from './relativity.mjs';
@@ -24,7 +25,7 @@ import {distances,route,consensusProbe,topology} from './routes.mjs';
 export function interpret(s,menu,roles,memory={},flags={}){
   const f=survey(s,roles,memory.d?memory:undefined);
   if(!f)return;
-  const q=skeleton(f,roles,menu,memory);
+  const q=skeleton(f,roles,menu,memory,flags);
   if(!q)return;
   const g=indexWorld(terrain(q,flags));
   if(flags.noExposed)g.noExposed=true;
@@ -136,6 +137,10 @@ function expose(g,s){
 }
 export class Relative{
   constructor(memory,options={}){
+    if(options.maskDestination||options.inferVacancy){
+      this.vacancyCounts=siteCounts();
+      options={...options,vacancyCounts:this.vacancyCounts};
+    }
     this.options=options;
     if(options.returnChecks)this.returnCounts=returnCounters();
     const content=memory.find(t=>t.op==='relative');
@@ -163,6 +168,7 @@ export class Relative{
     const g=interpret(s,menu,this.roles,this.memory,this.options);
     if(!g)return;
     configure(g,g.base,this.connections.relation());
+    if(this.vacancyCounts&&g.frame.dock.origin==='vacancy'&&this.memory)this.vacancyCounts.reused++;
     this.menu=menu;
     this.marks=this.options.noFragments?[]:fragments(g);
     if(this.options.noRegionFrames)g.noRegionFrames=true;
@@ -364,6 +370,12 @@ export class Relative{
     const action=c.d===6&&c.p?-1-old.agents.indexOf(g.m.cells.indexOf(g.m.hit(c.p))):c.d;
     this.seen.get(identify(old))?.add(action);
     this.episodes++;
+    const counts=this.vacancyCounts&&g.frame.dock.origin==='vacancy'&&test?this.vacancyCounts:undefined;
+    if(counts){
+      counts.decisions++;
+      counts.expected+=+!!test.terminal;
+      counts.credits+=+!!credit;
+    }
     if(test?.certificate&&this.returnCounts){
       this.returnCounts.chosen++;
       if(credit)this.returnCounts.credit++;
@@ -393,6 +405,7 @@ export class Relative{
     }
     if(!r){this.scene=undefined;return {ok:false,registration:false}}
     const next=r.state;
+    if(counts&&test.future&&equal(test.future,next))counts.observed++;
     if(r.faces){
       if(r.faces.length<g.reflectors.length)g.catalog??=g.reflectors;
       g.reflectors=r.faces;

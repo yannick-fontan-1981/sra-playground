@@ -1,13 +1,14 @@
 // Group marks on a metric supplied by the visible objects. A repeated
 // ground, the centre of an enclosure and a moving outline are independent
 // pieces of evidence. The descriptions are relative to their own frame.
+import {vacantArgument} from './vacant-sites.mjs';
 import {perimeter,underStroke} from './perimeter.mjs';
 import {tiles} from './tiling.mjs';
 import {unit,at,by,mode} from './scene.mjs';
 import {annotate,rate,parts} from './facets.mjs';
 const count=(a,c)=>a.filter(x=>x===c).length;
 
-function support(m,t,known){
+export function support(m,t,known){
   if(known?.floor!=null&&m.cells.some(x=>x.flat&&x.center===known.floor))return known.floor;
   const n=unit.slice(1).map(v=>m.at(at(t.p,v))).filter(Boolean);
   const bases=n.filter(x=>x.flat).map(x=>x.center);
@@ -77,11 +78,14 @@ function rimmed(cells,floor,tone){
     return {hue,sites,other};
   }).sort((a,b)=>a.other-b.other);
 }
-export function skeleton(view,knowledge,menu,known={}){
+export function skeleton(view,knowledge,menu,known={},flags={}){
   const {active,floor,m}=view,{range,cells,outline}=layers({...view,outline:known.tones?.[0]===active.center?known.outline:undefined});
   const first=cells.find(t=>t.code===active.code);
-  const goals=rimmed(cells,floor,first.center);
-  if(known.goal!=null){
+  const audit=flags.vacancyCounts;
+  if(audit)audit.audits++;
+  if(audit&&flags.maskDestination)audit.withheld++;
+  const goals=flags.maskDestination?[]:rimmed(cells,floor,first.center);
+  if(!flags.maskDestination&&known.goal!=null){
     const sites=cells.filter(t=>t.corner===known.goal);
     if(sites.length)goals.unshift({hue:known.goal,sites,other:0});
   }
@@ -89,8 +93,9 @@ export function skeleton(view,knowledge,menu,known={}){
     t.axial===t.ends.length&&!t.enclosed&&t.center!==known.link)
     .sort((a,b)=>Number(known.tones?.includes(b.center))-Number(known.tones?.includes(a.center))||
       rate(knowledge?.actor,b)-rate(knowledge?.actor,a));
-  if(known.goal==null)goals.sort((a,b)=>a.other-b.other||b.sites.length-a.sites.length);
-  const dock=goals.find(x=>x.sites.length===1||menu.includes(6)&&x.sites.length<=agents.length+1);
+  if(!flags.maskDestination&&known.goal==null)goals.sort((a,b)=>a.other-b.other||b.sites.length-a.sites.length);
+  const dock=goals.find(x=>x.sites.length===1||menu.includes(6)&&x.sites.length<=agents.length+1)??
+    (flags.inferVacancy?vacantArgument(cells,first,floor,menu.includes(6)?agents.length+1:1,audit):undefined);
   if(!dock)return;
   const bodies=[first,...agents.slice(0,dock.sites.length-1)];
   const tones=bodies.map(t=>t.center);

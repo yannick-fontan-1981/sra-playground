@@ -364,6 +364,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    inferVacancy:!!checkpoint.inferVacancy&&!cut.includes('infervacancy'),
+    maskDestination:!!checkpoint.maskDestination&&!cut.includes('maskdestination'),
     planGuard:!!checkpoint.planGuard&&!cut.includes('planguard'),
     projectedInquiry:!!checkpoint.projectedInquiry&&!cut.includes('projectedinquiry'),
     projectedTransfer:!!checkpoint.projectedTransfer&&!cut.includes('projectedtransfer'),
@@ -638,6 +640,7 @@ export class Reasoner{
     if(this.options.conditionalWorlds)this.world.conditional=new ConditionalActions(
       this.stats.conditionals??=conditionCounts());
     if(this.inferences?.returnCounts)this.stats.returnChecks=this.inferences.returnCounts;
+    if(this.inferences?.vacancyCounts)this.stats.vacancies=this.inferences.vacancyCounts;
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
     if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
     if(this.inferences?.contactExperiments)this.stats.contactExperiments=this.inferences.contactExperiments.counts;

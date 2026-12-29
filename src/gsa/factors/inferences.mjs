@@ -120,6 +120,7 @@ export class Inferences{
       const Reader=options.lexicon&&options.glyphStudy?.links?LinkedReserves:Reserves;
       const relative=new Relative(this.lessons,options);
       if(relative.returnCounts)this.returnCounts=relative.returnCounts;
+      if(relative.vacancyCounts)this.vacancyCounts=relative.vacancyCounts;
       this.probes.push(relative,new KeyedMotion(this.lessons,options),
         new Formation(this.lessons,this.distribution,options.preserveConfirmation,this.confirmations),new Reader({...options.glyphStudy,timeTests:options.timeTests,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
     }
