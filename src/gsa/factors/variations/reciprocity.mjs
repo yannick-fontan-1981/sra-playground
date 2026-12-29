@@ -1,6 +1,7 @@
 import {range,sum,unique,turns,measure,compare,manhattan,add,rotate,route,
   neighbors,mutual} from './core.mjs';
 
+export const coarseIndex=(x,pitch)=>Math.floor(x/pitch);
 // Q04.022 adds an edge in a separate candidate world. Q04.028 asks
 // what actually came out of that end, including contradictory answers.
 export const counterpartGraph=(observed,reciprocal)=>reciprocal?mutual(observed):observed;
@@ -271,7 +272,7 @@ export const reciprocity={
     return compare('Compétence pour la proposition',[1-reverse,n],'∈',rights);
   },
   62: function reviewerResolution(reverse,sharp,n){
-    const precision=[sharp?1:n,1],pixels=[0,1].map(x=>Math.floor(x/precision[1-reverse]));
+    const precision=[sharp?1:n,1],pixels=[0,1].map(x=>coarseIndex(x,precision[1-reverse]));
     return measure('Détails séparés',unique(pixels).length,2,{precision,pixels});
   },
   63: function correlatedCopy(reverse,separate,n){

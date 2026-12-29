@@ -325,6 +325,7 @@ export function configuration(policy){
     operatorVisits:!!checkpoint.operatorVisits&&!cut.includes('operatorvisits'),
     distributedContacts:!!checkpoint.distributedContacts&&!cut.includes('effortnet'),
     frameComparisons:!!checkpoint.frameComparisons&&!cut.includes('framecomparisons'),
+    latticeViews:!!checkpoint.latticeViews&&!cut.includes('latticeviews'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -449,7 +450,6 @@ export class Reasoner{
       if(options.actionLessons)this.change=tree;
     }
     if(options.inferences)this.inferences=new Inferences(inferences??[],options);
-    if(this.inferences?.distribution)this.stats.jointEffort=this.inferences.distribution;
     else if(inferences!=null)throw Error('Unexpected inferences');
     if(identity)this.identity=checkIdentity(identity);
     if(entry)this.entry=checkEntry(entry);
@@ -482,6 +482,8 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.inferences?.views)this.stats.latticeViews=this.inferences.views;
+    if(this.inferences?.distribution)this.stats.jointEffort=this.inferences.distribution;
     if(this.space?.extrapolations)this.stats.extrapolations=this.space.extrapolations;
     if(this.space?.rechecks)this.stats.rechecks=this.space.rechecks;
     if(this.space?.paired)this.stats.paired=this.space.paired;

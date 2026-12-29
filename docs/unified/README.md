@@ -8,26 +8,26 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U308a** · [Détail des réponses, croisements et fonctions exercées](evidence/U308a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U310a** · [Détail des réponses, croisements et fonctions exercées](evidence/U310a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 120 d’entre eux, dont 113 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 127 d’entre eux, dont 120 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 4 / 0 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 10 / 11 / 4 | 0 / 1 |
+| Abstraction | 207 | 104 | 0 | 0 | — | 9 / 0 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 11 / 12 / 5 | 0 / 1 |
 | Quantification | 207 | 118 | 0 | 0 | — | 33 / 13 / 10 | 3 / 0 |
-| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 12 / 5 / 1 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 3 / 10 / 3 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 23 / 49 / 12 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 34 / 6 / 3 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 37 / 72 / 24 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 41 / 36 / 23 | 5 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 21 / 1 / 1 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 6 / 23 / 3 | 0 / 0 |
-| Échelle | 82 | 54 | 0 | 125 | — | 7 / 1 / 0 | 0 / 0 |
-| Transposition | 207 | 104 | 0 | 0 | — | 10 / 9 / 5 | 1 / 0 |
-| Récursivité | 207 | 104 | 0 | 0 | — | 4 / 14 / 2 | 0 / 1 |
+| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 12 / 7 / 1 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 3 / 14 / 3 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 25 / 50 / 12 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 36 / 8 / 3 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 40 / 74 / 24 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 44 / 36 / 23 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 22 / 2 / 1 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 6 / 27 / 3 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 9 / 2 / 1 | 0 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 11 / 11 / 5 | 1 / 0 |
+| Récursivité | 207 | 104 | 0 | 0 | — | 4 / 15 / 2 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
 
@@ -79,8 +79,10 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U300z](evidence/U300z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 | [U301z](evidence/U301z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 | [U303z](evidence/U303z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U305z](evidence/U305z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U307z](evidence/U307z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U308a W016` lit un dossier, `--check U308a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U310a W016` lit un dossier, `--check U310a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11378,7 +11380,7 @@ Le registre d’élargissement par famille contient maintenant les appels vérif
 
 ### U298z et U299b · la ressemblance déclenche une expérience
 
-[Panel masqué U298z](evidence/U298z-verdict.json), source 0d299bcb1, 138 jeux. Le dispositif issu des 100 simulations a produit 119 comparaisons, dont 118 lisibles. Dans 16 cas, l’alternative calculée avant le geste correspond à la mesure. Dans 79 autres, le témoin à contexte constant est exact. Dans 23 cas aucune de ces deux valeurs ne convient. Sur 65 lectures après trois observations identiques, les deux propositions se répartissent entre 3 effets rivaux exacts, 53 témoins et 9 autres effets. La rivalité a changé un geste, le témoin s’est vérifié. Le premier choix effectif du pilote donne 78 valeurs exactes, comme la règle simple. Il ne donne aucune des 25 valeurs nouvelles. Une hypothèse disponible et confirmée peut donc rester une alternative au moment de choisir. Les 61 jeux et 447 niveaux ainsi que les 16 031 gestes sont conservés, empreinte identique à U294z. 32 annulations, 5 reprises et 2 796 s CPU cumulées dans cette exécution. Pas d’admission ni de perte. Le contrôle technique sur CAVA a conservé 6/6 en 84 gestes sans déclencher cette expérience.
+[Panel masqué U298z](evidence/U298z-verdict.json), source 0d299bcb1, 138 jeux. Le dispositif issu des 100 simulations a produit 119 comparaisons, dont 118 lisibles. Dans 16 cas, l’alternative calculée avant le geste correspond à la mesure. Dans 79 autres, le témoin à contexte constant est exact. Dans 23 cas aucune de ces deux valeurs ne convient. Sur 65 lectures après trois observations identiques, les deux propositions se répartissent entre 3 effets rivaux exacts, 53 témoins et 9 autres effets. La rivalité a changé un geste, le témoin s’est vérifié. Le premier choix effectif du pilote donne 78 valeurs exactes, comme la règle simple. Il ne donne aucune des 25 valeurs nouvelles. Une hypothèse disponible et confirmée peut donc rester une alternative au moment de choisir. Le score par jeu reste identique à U294z, avec 61 jeux et 447 niveaux. Le total de 16 031 gestes se maintient aussi. 32 annulations, 5 reprises et 2 796 s CPU cumulées dans cette exécution. Pas d’admission ni de perte. Le contrôle technique sur CAVA a conservé 6/6 en 84 gestes sans déclencher cette expérience.
 
 Le bilan hors ligne distingue désormais les deux lectures et le premier choix. Il donne aussi le témoin du lien coupé pour chaque mesure masquée. La section consacrée au signal cite le panel d’introduction U298z afin que les vagues cumulatives ultérieures ne s’en attribuent pas les effets. Reproduction et validation dans Chromium, 375 et 1 366 pixels.
 
@@ -11497,7 +11499,7 @@ La priorité historique conserve ses trajectoires dans les deux témoins intacts
 
 ### U306a · donner aux deux méthodes l’occasion de faire une prévision
 
-[Panel natif U303z](evidence/U303z-verdict.json). Le parcours reste identique, avec 61 jeux et 447 niveaux, 16 031 gestes, dont 32 annulations et 5 reprises, aucune régression. L’ancien mécanisme occupait déjà 502 emplacements examinés pendant les projections de comptage. Un même geste peut participer à plusieurs constructions de modèles. L’évaluation du comptage après le geste n’atteignait que trois observations. Aucune n’établissait la loi sur un exemple initial, aucun transfert n’était possible dans cette voie. La simulation de lieu d’arrivée propose 321 liaisons dont 295 présentes à l’identique, 10 incompatibles et 16 ajoutées, sans aucune reprise dans les plans choisis.
+[Panel natif U303z](evidence/U303z-verdict.json). Les scores par jeu et le nombre total de gestes restent identiques. On compte 61 jeux et 447 niveaux, 16 031 gestes, dont 32 annulations et 5 reprises, aucune régression. L’ancien mécanisme occupait déjà 502 emplacements examinés pendant les projections de comptage. Un même geste peut participer à plusieurs constructions de modèles. L’évaluation du comptage après le geste n’atteignait que trois observations. Aucune n’établissait la loi sur un exemple initial, aucun transfert n’était possible dans cette voie. La simulation de lieu d’arrivée propose 321 liaisons dont 295 présentes à l’identique, 10 incompatibles et 16 ajoutées, sans aucune reprise dans les plans choisis.
 
 Dans `counted-factoredpairedroutes`, une prévision traditionnelle exacte n’interdit plus une seconde analyse du même geste. Est-ce le contact direct qui explique la progression ou deux contacts distincts ? On exige une correspondance publique entre déplacement, repères et incrément. La seconde analyse n’inscrit pas de visites supplémentaires, elle ne reçoit aucun crédit de correction. À partir d’un premier exemple local, l’agent peut recalculer le plan dans une vue qui ignore les anciennes liaisons. Le contrôle `withoutpairchoice` réalise la comparaison à trajectoire inchangée, `withoutpairedroutes` désactive le dispositif. La projection de quantité U305a reste passive.
 
@@ -11521,7 +11523,7 @@ La simulation d’un déplacement solidaire reste une hypothèse. Elle peut êtr
 
 ### U308b · quantité, transfert et cause du changement de trajet
 
-**[Mesure masquée U305z](evidence/U305z-verdict.json).** 61 jeux sur 138, 447 niveaux sur 931. Aucun gain ni perte et la même empreinte des 16 031 gestes, dont 32 annulations et 5 reprises. Temps cumulé mesuré de 2 619,607 s, processeur 3 145,290 s. Les coûts dépendent aussi de la charge des processus voisins.
+**[Mesure masquée U305z](evidence/U305z-verdict.json).** 61 jeux sur 138, 447 niveaux sur 931. Aucun gain ni perte, même empreinte des scores par jeu. On compte 16 031 gestes, dont 32 annulations et 5 reprises. Temps cumulé mesuré de 2 619,607 s, processeur 3 145,290 s. Les coûts dépendent aussi de la charge des processus voisins.
 
 Sur le parcours fixe, l’analogie de trois mesures a émis 124 prévisions, dont 123 vérifiables. Les 35 cas dits inédits sont ceux où la quatrième valeur diffère des trois précédentes. Ils n’indiquent ni un jeu inédit, ni une situation prise au hasard. Classement à froid identique pour chaque taille avec repli sur la règle élémentaire, moyenne des vingt sélections équilibrées. Toutes les tailles sont calculées avant le résultat. Les vingt sélections d’un geste mesurent la sensibilité à la composition du répertoire.
 
@@ -11565,3 +11567,18 @@ Tous les niveaux de ces deux jeux connus restent gagnés. Interaction nulle. Le 
 | Tous les changements croisés | 56 431 | 38 472 | 7 110 | 1 424 |
 
 L’échange seul donne 363 premières réponses exactes supplémentaires toutes lectures confondues, mais 28 de moins sur les inédites. Le croisement complet permet de représenter 1 312 valeurs nouvelles supplémentaires. Le nombre de propositions numériques passe de 314 756 à 1 527 232. Le premier choix correct baisse de 777, dont 132 sur les inédites. La déduction d’une relation utile demande de distinguer les transformations admissibles dans la situation. Le nombre de propositions accessibles ne mesure pas cette compétence. L’édition `counted-factoredframecomparisons` calcule ces comparaisons avant observation, aux seuls gestes déjà choisis par l’analogie. Elle ne modifie ni le classement du pilote ni ses gestes. Le contrôle `withoutframecomparisons` retire la mesure. Reproduction par `node scripts/unified/variation-frames.mjs --check U309a`.
+
+### U310a · W074 à W080, construction géométrique et contrôle de la mesure
+
+**[Panel masqué U307z](evidence/U307z-verdict.json)**. 61 jeux, 447 niveaux, mêmes scores par jeu et 16 028 gestes, soit trois de moins. 32 annulations et 5 reprises. 2 653,271 s cumulées, 3 132,764 s processeur. L’examinateur compte 90 recherches complémentaires, 39 trajets comparables, tous identiques. La voie supplémentaire apprend sur 15 contacts déjà expliqués par la première. Elle n’est à l’origine d’aucun changement d’itinéraire. Le résultat agrégé est compatible avec les trois gestes économisés sur PORT. Il ne permet pas d’attribuer chaque autre geste du panel à un module.
+
+Correction du protocole de comparaison. Jusqu’ici `footprint` condensait les scores par jeu. Un même nombre d’actions et une empreinte identique ne démontraient pas l’identité des parcours. Les mentions correspondantes ont été corrigées. L’examinateur produit désormais aussi `trajectory` sur les traces de gestes et les observations associées, identiques seulement si les empreintes de chaque parcours concordent. Il ne livre aucune trace individuelle supplémentaire. L’essai initial U309z a échoué au démarrage, avant verdict. Un rattachement prématuré des compteurs de transmission collective introduit en U308a a été déplacé après la création des statistiques, et le contrôle des paquets d’inférence est à nouveau indépendant de cette option. Les six configurations réelles de `tests/unified/variation-startup.test.mjs` exercent désormais deux démarrages successifs sur un paquet d’apprentissage du panel. Les mesures du lot U309a seront reprises avec la correction et la même politique.
+
+**[Élargissement du code](evidence/U310a-expansion.json)**. [120 modèles et 120 principes sur 207](evidence/U310a-questions.json.gz) ont désormais des tests séparés et un appel contrôlé pour les deux parties, outre les sept compléments. Cette couverture des tests concerne 57,97 % du socle, indépendamment de l’effet en situation.
+
+- W074 et W075 vérifient des incidences sur un fragment incomplet, la translation de parties visibles et la réattribution du point d’action à la face qui offre réellement l’appui voulu. L’identité d’un objet reste distincte de la position où on le voit.
+- W076 fait varier séparément les deux pas d’échantillonnage. Q04.062 fournit la lecture grossière. Des signatures fines différentes dans une même case restent indéterminées à cette résolution. Le témoin conserve ses échelles égales, l’extension teste ensuite les autres couples.
+- W077 vérifie les positions intermédiaires et les points nécessaires aux interventions, y compris lorsque l’emprise est creuse. Les ancrages antérieurs valides restent prioritaires.
+- W078 à W080 simulent la levée et le retour du premier plan, distinguent visibilité et dernière utilisation d’un appui et recherchent un ordre de construction réalisable en l’absence d’une prise. Un démontage n’est disponible qu’avec une intervention et un coût fournis explicitement. Les propriétaires qui se disputent une même coordonnée à profondeur égale sont pris en compte dans la recherche. La comparaison des continuations vérifie les droits, inventaires et coûts séparément de l’image finale.
+
+L’édition `counted-factoredlatticeviews` garde les treillis séparés du lexique de glyphes. Les essais dans `tests/unified/expansion-latticeviews.test.mjs` utilisent des formes construites indépendamment du panel. Les retraitements géométriques ne garantissent ni un transfert sur un autre univers ni une victoire.

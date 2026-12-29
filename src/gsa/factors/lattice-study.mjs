@@ -5,6 +5,8 @@ import {infer,sample,projection} from './lattice-projection.mjs';
 import {radius,readings} from './lattice-sampling.mjs';
 import {visibleFaces,faceColors,faceTests,contour,clearance} from './lattice-faces.mjs';
 import {scaffold} from './lattice-supports.mjs';
+import {compatibleAxes,inspectStep,unequalReadings,workspace,retarget,resolutionGroups} from './lattice-views.mjs';
+import {rebuild,reveal,hiddenTests} from './lattice-history.mjs';
 import {compose} from './lattice-growth.mjs';
 
 // Pick a legal seed after simulating the full extent of the build.
@@ -24,7 +26,10 @@ export function plan(input,chart,state){
   const shifts=state.map(t=>input.space.project(t.address));
   if(state.some((t,i)=>key(shifts[i])!==key(vector(chart.list[state[0].site].p,chart.list[t.site].p))))return;
   if(state.some((t,i)=>input.space.cell(shifts[i],t.depth)?.join()!==t.address.join()))return;
-  const start=anchor(board,anchors,shifts,radius(axes));
+  const room=input.views&&workspace(input,state,shifts);
+  const original=anchor(board,anchors,shifts,radius(axes));
+  const start=room&&(!original||room.fits.some(t=>t.origin===original&&t.blocked))?room.choice:original;
+  if(room)input.views.rejected+=room.fits.filter(r=>r.blocked).length;
   if(!start)return;
   const placed=[];
   for(const [j,t]of state.entries()){
@@ -54,18 +59,47 @@ export function build(s,left,flags={}){
   if(models.length!==1)return;
   const [model]=models;
   const {sides,target}=model;
-  const axes=infer(model);
+  let axes=infer(model);
+  if(!axes&&flags.views){
+    const hypotheses=compatibleAxes(model);
+    if(hypotheses.length===1){axes=hypotheses[0];flags.views.cropped++}
+    if(hypotheses.length>1)flags.views.ambiguous++;
+  }
   if(!axes)return;
   const input={axes,model,target,space:projection(axes),colors:sides.map(t=>t.ink),sample:sample(axes)};
   if(!matches(s,input,new Map()))return;
   if(flags.faceTests)input.contour=contour(input,s);
-  for(const chart of readings(input,flags.sizes)){
+  if(flags.views)input.views=flags.views;
+  function* charts(){
+    yield* readings(input,flags.sizes);
+    if(flags.views)yield* unequalReadings(input,flags.sizes,flags.views);
+  }
+  for(const chart of charts()){
+    if(flags.views)flags.views.charts++;
     const result=compose(input,chart,{max:Math.min(left,12),...flags});
     if(result.incomplete)return;
     if(!result.solutions)continue;
     for(const state of result.solutions){
       const path=plan(input,chart,state);
-      if(path&&path.length<=left)return {input,path,chart,result};
+      if(path&&path.length<=left){
+        if(!flags.views)return {input,path,chart,result};
+        let corrected=retarget(input,path);
+        if(!corrected){
+          const fixed=rebuild(input,path,{budget:left});
+          if(!fixed.complete)flags.views.cut++;
+          if(!fixed.path)continue;
+          flags.views.reordered++;
+          corrected={placed:fixed.path,replaced:[],reordered:true};
+        }
+        const {placed,replaced}=corrected;
+        const scale=Array.isArray(chart.scale)?chart.scale:[chart.scale,chart.scale];
+        const root=chart.list[state[0].site].p;
+        const points=[...visibleFaces(input,placed).values()].map(({point,axis})=>({
+          p:point.map((x,k)=>x-placed[0].origin[k]+root[k]-chart.offset[k]+scale[k]/2),signature:axis}));
+        const unresolved=resolutionGroups(points,scale).filter(t=>t.distinct>1).length;
+        flags.views.admitted++;flags.views.remapped+=replaced.length;flags.views.obscured+=unresolved;
+        return {input,path:placed,chart,result,evidence:{replaced,unresolved,reordered:!!corrected.reordered}};
+      }
     }
   }
 }
@@ -88,6 +122,7 @@ export class LatticeStudy extends RevisableStudy{
   }
   boundary(){
     this.path=undefined;this.input=undefined;this.chart=undefined;this.result=undefined;
+    this.evidence=undefined;
     this.paused=false;this.i=0;this.resume=undefined;
   }
   propose(s,menu,left){
@@ -114,6 +149,25 @@ export class LatticeStudy extends RevisableStudy{
       alternatives:result.solutions.length,step:i+1,action:next,remaining:path.length-i,
       role,supportCount:support,predicted:expected.size,visible:spans(expected),
       repeated:path.some((t,j)=>path.slice(0,j).some(u=>key(u.origin)===key(t.origin)))};
+    if(this.flags.views){
+      this.flags.views.requested++;
+      if(this.evidence)proof.resolution=this.evidence;
+      if(!i){
+        const test=hiddenTests(input,path);
+        this.flags.views.unseen+=test.orders.length;
+        this.flags.views.cut+=test.orders.filter(t=>!t.complete).length;
+        if(test.exchange){
+          this.flags.views.exchanged++;
+          this.flags.views.distinct+=Number(!test.exchange.equal);
+        }
+        proof.futureTests=test;
+      }
+      if(i){
+        const check=reveal(input,path.slice(0,i+1),i);
+        this.flags.views.restored+=check.returned;
+        proof.peel=check;
+      }
+    }
     if(!i&&this.flags.scaffolds)proof.scaffold=scaffold(input,path);
     if(this.flags.faceTests){
       const test=faceTests(input,path.slice(0,i),next);
@@ -127,6 +181,9 @@ export class LatticeStudy extends RevisableStudy{
   observe(s,n,cmd,credit,q){
     if(!q){this.path=undefined;this.i=0;return}
     const ok=credit?!!q.terminal:!q.terminal&&this.effect(n,q);
+    const v=this.flags.views;
+    const shift=v&&!credit&&inspectStep(this.input,this.path.slice(0,this.i),this.path[this.i],s,n);
+    if(v)v[credit?'terminal':shift.status==='joint'?'observed':shift.status]++;
     if(ok){
       this.i++;
       if(!credit)this.confirmed.set(q.proof.role,q.proof.supportCount+1);
@@ -135,6 +192,6 @@ export class LatticeStudy extends RevisableStudy{
       this.paused=true;
       if(!credit)this.resume={contradiction:q.proof.role};
     }
-    return {ok,correctPaint:!credit&&ok};
+    return {ok,correctPaint:!credit&&ok,...shift&&{shift}};
   }
 }

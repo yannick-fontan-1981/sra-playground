@@ -20,7 +20,7 @@ export function projection(axes){
   return {axes,project,cell,step};
 }
 
-function* lift(basis){
+export function* lifts(basis){
   for(const i of [-1,1])for(const j of [-1,1]){
     const u=basis[0].map(x=>i*x),v=basis[1].map(x=>j*x);
     const a=u.map((x,k)=>-(x+v[k])/3);
@@ -35,7 +35,7 @@ function* lift(basis){
 export function infer({bases,sides}){
   if(sides.length!==3)return;
   const fits=new Map();
-  for(const {basis}of bases)for(const axes of lift(basis)){
+  for(const {basis}of bases)for(const axes of lifts(basis)){
     const id=axes.map(key).join('/');
     if(fits.has(id))continue;
     // Reject an extrapolation if the measured face has the wrong

@@ -8,13 +8,14 @@ export const radius=axes=>[0,1].map(j=>Math.max(...axes.map(d=>Math.abs(d[j]))))
 export function positions({target,axes,sample,colors},scale,offset){
   const {a,b,tokens}=target;
   const [w,h]=radius(axes),[du,dv]=pitch(axes);
-  if(!du||!dv||!Number.isFinite(scale)||scale<=0)return;
+  const [sx,sy]=Array.isArray(scale)?scale:[scale,scale];
+  if(!du||!dv||![sx,sy].every(t=>Number.isFinite(t)&&t>0))return;
   const list=[];
-  for(let y=h;y<b*scale+scale-h;y+=dv)for(let x=w;x<a*scale+scale-w;x+=du){
+  for(let y=h;y<b*sy+sy-h;y+=dv)for(let x=w;x<a*sx+sx-w;x+=du){
     const cells=[];
     let clash=false;
     for(let i=0;i<tokens.length;i++){
-      const j=sample((i%a)*scale+offset[0]-x,Math.floor(i/a)*scale+offset[1]-y);
+      const j=sample((i%a)*sx+offset[0]-x,Math.floor(i/a)*sy+offset[1]-y);
       if(j==null)continue;
       if(tokens[i]==null){clash=true;break}
       cells.push([i,colors[j]]);

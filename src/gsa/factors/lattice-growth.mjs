@@ -2,6 +2,7 @@
 // Distinct vertices can have the same projection on the screen.
 import {refusal,projected} from './admission.mjs';
 import {masks} from './lattice-faces.mjs';
+import {continuationKey} from './lattice-history.mjs';
 import {radius} from './lattice-sampling.mjs';
 const key3=t=>t.join(',');
 const layered=projected(t=>t.address,t=>t.site,(a,b)=>a===b);
@@ -22,7 +23,8 @@ function decoded(state,input,chart){
   for(let k=0;k<2;k++){
     const positions=state.map(t=>chart.list[t.site].p[k]);
     if(Math.min(...positions)!==lo[k])return false;
-    if(Math.floor((Math.max(...positions)+lo[k])/chart.scale)!==limits[k])return false;
+    const scale=Array.isArray(chart.scale)?chart.scale[k]:chart.scale;
+    if(Math.floor((Math.max(...positions)+lo[k])/scale)!==limits[k])return false;
   }
   for(const t of state.slice().sort((a,b)=>a.depth-b.depth))
     for(const [i,c]of chart.list[t.site].cells)colors[i]=c;
@@ -62,7 +64,8 @@ export function compose(input,chart,{limit=25000,max=12,...flags}={}){
         const projection=extend(state,chart,j,k,input,flags);
         if(!projection)continue;
         const sequence=[...state,projection];
-        const id=state[0].site+':'+sequence.map(t=>key3(t.address)).sort().join('/');
+        const id=flags.views?continuationKey(sequence,chart):
+          state[0].site+':'+sequence.map(t=>key3(t.address)).sort().join('/');
         if(seen.has(id))continue;
         if(seen.size>=limit)return {incomplete:true,examined:seen.size};
         seen.add(id);

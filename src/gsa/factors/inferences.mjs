@@ -24,6 +24,7 @@ import {FieldStudy} from './field-study.mjs';
 import {Writing} from './writing.mjs';
 import {MaterialStudy} from './material-study.mjs';
 import {SettingStudy} from './setting-study.mjs';
+import {viewCounts} from './lattice-views.mjs';
 import {LatticeStudy} from './lattice-study.mjs';
 import {ContactStudy} from './contact-study.mjs';
 import {RegisterStudy} from './register-study.mjs';
@@ -73,7 +74,9 @@ export class Inferences{
     this.occupation=new Occupation({handoverTests:options.handoverTests,roundLaws:options.roundLaws});
     if(options.syntax)this.sequences=new Sequences(this.lessons,options);
     this.probes=[];
-    if(options.lattice)this.probes.push(new LatticeStudy({...options.latticeStudy,faceTests:options.faceTests,scaffolds:options.scaffolds}));
+    if(options.lattice&&options.latticeViews)this.views=viewCounts();
+    if(options.lattice)this.probes.push(new LatticeStudy({...options.latticeStudy,faceTests:options.faceTests,
+      scaffolds:options.scaffolds,views:this.views}));
     if(options.crossing)this.probes.push(this.contactStudy=new ContactStudy({...options.crossingStudy,contactLaws:options.contactLaws,focusTests:options.focusTests,
       residualTests:options.attritionTests,stationTests:options.stationTests}));
     if(options.registers)this.probes.push(new RegisterStudy({...options.registerStudy,registerTests:options.registerTests,

@@ -66,6 +66,7 @@ export function codeAudit(cwd,sha,modules){
 const measurements=[
   ['curve','curve','pairs5 supported5 covered5 first5 simple5 gained5 lost5 newCases5 newCovered5 newFirst5 newSimple5 answers5 different5 more5 less5 pairs10 supported10 covered10 first10 simple10 gained10 lost10 newCases10 newCovered10 newFirst10 newSimple10 answers10 different10 more10 less10 pairs25 supported25 covered25 first25 simple25 gained25 lost25 newCases25 newCovered25 newFirst25 newSimple25 answers25 different25 more25 less25 pairs50 supported50 covered50 first50 simple50 gained50 lost50 newCases50 newCovered50 newFirst50 newSimple50 answers50 different50 more50 less50 pairs75 supported75 covered75 first75 simple75 gained75 lost75 newCases75 newCovered75 newFirst75 newSimple75 answers75 different75 more75 less75 pairs100 supported100 covered100 first100 simple100 gained100 lost100 newCases100 newCovered100 newFirst100 newSimple100 answers100 different100 more100 less100'],
   ['frameSeries','frameSeries','originalpairs originalcovered originalfirst originalanswers originalnovel originalavailable originalnewFirst originalchanged originalgain originalloss originaladded originalnewAdded exchangedpairs exchangedcovered exchangedfirst exchangedanswers exchangednovel exchangedavailable exchangednewFirst exchangedchanged exchangedgain exchangedloss exchangedadded exchangednewAdded invertedpairs invertedcovered invertedfirst invertedanswers invertednovel invertedavailable invertednewFirst invertedchanged invertedgain invertedloss invertedadded invertednewAdded squarepairs squarecovered squarefirst squareanswers squarenovel squareavailable squarenewFirst squarechanged squaregain squareloss squareadded squarenewAdded signedpairs signedcovered signedfirst signedanswers signednovel signedavailable signednewFirst signedchanged signedgain signedloss signedadded signednewAdded scalespairs scalescovered scalesfirst scalesanswers scalesnovel scalesavailable scalesnewFirst scaleschanged scalesgain scalesloss scalesadded scalesnewAdded togetherpairs togethercovered togetherfirst togetheranswers togethernovel togetheravailable togethernewFirst togetherchanged togethergain togetherloss togetheradded togethernewAdded'],
+  ['latticeViews','latticeViews','charts cropped ambiguous rectangles valid remapped rejected admitted requested obscured observed separate unknown terminal reordered cut restored unseen exchanged distinct'],
   ['jointEffort','jointEffort','asked filtered pivotal directional predicted experiments selected chosen terminal supported denied uncertain uncovered mistaken'],
   ['paired','paired','contacts shared formed investigations alternatives same diverged overlong unconfirmed compatible shorter clearer equal offers selected changed reviewed matched missed unread credit'],
   ['rechecks','rechecks','examined ambiguous known reassigned returned applied plans issued one both none checked verified rejected incomplete'],
@@ -145,6 +146,20 @@ export function aggregateOnly(rows,expected){
   }
   return answer;
 }
+// Two aggregate fingerprints. Neither exports a command, a state or
+// a score for an individual game. Exclude policy and wall-clock fields.
+export function panelFingerprints(rows){
+  const entries=rows.slice().sort((a,b)=>a.code<b.code?-1:a.code>b.code?1:0);
+  assert.equal(entries.length,new Set(entries.map(r=>r.code)).size);
+  const results=[],runs=[];
+  for(const r of entries){
+    assert(Array.isArray(r.steps));
+    assert.equal(digest(r.steps),r.hash);
+    results.push([r.code,r.won]);
+    runs.push([r.code,r.hash]);
+  }
+  return {footprint:digest(results),trajectory:digest(runs)};
+}
 function quiet(cwd,args){
   execFileSync(process.execPath,args,{cwd,windowsHide:true,stdio:'ignore'});
 }
@@ -200,7 +215,7 @@ export async function evaluate(cwd,policy,tag,workers=3){
       reset:arm.summary.reset},recordedAt:new Date().toISOString(),reference:digest(ref),prior:digest(prior),code,
       // Whole-panel equality only. Identical sums can hide opposite
       // changes in two worlds. Do not export per-game scores.
-      footprint:digest(arm.rows.map(r=>[r.code,r.won]).sort(([x],[y])=>x<y?-1:x>y?1:0)),
+      ...panelFingerprints(arm.rows),
       totals:totals(arm.rows),
       scope:'previously open panel, only completed trajectories returned',
       independentGeneralization:'not established',replay:arm.proof,examined:checked.size,...result};
