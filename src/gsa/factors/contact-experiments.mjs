@@ -1,6 +1,7 @@
 // The hypotheses describe a set of experiments. In particular, contact
 // with a landmark is not intrinsically a prediction of victory.
-import {SurfaceMemory} from './surface-memory.mjs';
+import {SurfaceMemory,consistentSupport} from './surface-memory.mjs';
+import {translationRules} from './translation-rules.mjs';
 import {queryTour} from './question-order.mjs';
 import {move,key} from './scene.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
@@ -10,7 +11,8 @@ import {precedent} from './contact-intent.mjs';
 export const inquiryCounts=()=>Object.fromEntries(
   'observed models origins searches cells cuts edges proposed planned switches alternatives inferred tried disputed stopped measured moved turned learned revised transferred selected paid sustained tested rejected mixed discoveries credited direct newGoal'.split(' ').map(k=>[k,0]));
 export class ContactExperiments{
-  constructor({reconsider=true,together=false,order,surface=false}={}){
+  constructor({reconsider=true,together=false,order,surface=false,extend=false}={}){
+    if(extend)this.extensions={compared:0,preserved:0,added:0,blocked:0,allowed:0,reopened:0,withdrawn:0};
     if(surface){
       this.surface=new SurfaceMemory();
       this.surfaces={points:0,observations:0,departures:0,entries:0,projected:0,mixed:0,plans:0,
@@ -36,10 +38,30 @@ export class ContactExperiments{
     r.models++;
     const options={order:this.order,separate:!this.together,refused:this.refused,excluded:this.failed,
       limit:Math.min(600,Math.max(40,Math.floor(26000/actor.area)))};
+    let inferred=false,attempted;
+    const e=this.extensions;
+    if(this.surface&&e){
+      const initial=translationRules(this.grammar,actor,menu,options);
+      options.systems=initial;
+      if(initial.length){
+        attempted=this.surface.contexts(actor,menu,{locations:false});
+        if(attempted.length){
+          const match=consistentSupport(this.surface.samples,initial,attempted);
+          e.compared++;e.preserved+=match.retained;e.added+=match.gained;
+          if(match.allowed){
+            e.allowed++;options.systems=attempted;inferred=true;
+          }else e.blocked++;
+        }
+      }
+    }
     let all=inquiryRoutes(s,this.grammar,menu,left,this.examples,options);
-    let inferred=false;
-    if(this.surface&&!all?.routes.length){
-      const systems=this.surface.contexts(actor,menu,{locations:false});
+    if(inferred){
+      this.surfaces.projected++;
+      this.surfaces.mixed+=Number(options.systems.some(u=>u.materials.size>1));
+      if(all?.routes.length){this.surfaces.plans++;e.reopened++}
+      else e.withdrawn++;
+    }else if(this.surface&&!all?.routes.length){
+      const systems=attempted??this.surface.contexts(actor,menu,{locations:false});
       if(systems.length){
         this.surfaces.projected++;
         this.surfaces.mixed+=Number(systems.some(u=>u.materials.size>1));

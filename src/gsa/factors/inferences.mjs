@@ -84,7 +84,8 @@ export class Inferences{
     if(options.syntax)this.sequences=new Sequences(this.lessons,options);
     this.probes=[];
     if(options.contactExperiments)this.probes.push(this.contactExperiments=new ContactExperiments({
-      order:options.deferredQuestions?'late':undefined,surface:options.surfaceInquiry}));
+      order:options.deferredQuestions?'late':undefined,surface:options.surfaceInquiry,
+      extend:options.extendSupport}));
     if(options.measureRoute)this.readings=new ConcurrentReadings({learn:options.learnRoute});
     if(options.contactIntent)this.probes.push(this.intentStudy=options.conditionalArrival?
       new PrerequisiteStudy({opportunity:options.arrivalOpportunity,reserve:options.reserveArrival}):new ContactIntent());

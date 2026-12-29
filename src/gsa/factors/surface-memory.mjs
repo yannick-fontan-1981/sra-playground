@@ -2,6 +2,7 @@
 // what it occupied relative to its silhouette. The newly revealed
 // background and the surface before entry are distinct witnesses.
 import {move,at,key} from './scene.mjs';
+import {extendsEvidence} from './evidence-extension.mjs';
 import {combineTranslations} from './translation-rules.mjs';
 
 function add(map,p,value){
@@ -79,4 +80,27 @@ export class SurfaceMemory{
     if(!actor||this.last!==actor.signature)return [];
     return comparable(this.samples,actor,menu,options);
   }
+}
+
+const parallel=(a,b)=>a.d===b.d&&key(a.vector)===key(b.vector);
+function reads(ctx,p,v){
+  return ctx.fits?ctx.fits(p,v):v===ctx.ground;
+}
+function explains(systems,w){
+  let conflict=false;
+  for(const ctx of systems){
+    const rules=ctx.rules.filter(t=>t.d===w.d);
+    if(!rules.length)continue;
+    if(!rules.some(t=>parallel(t,w))){conflict=true;continue}
+    if(w.to.every(([p,v])=>reads(ctx,p,v))&&w.from.every(([p,v])=>reads(ctx,p,v)))return true;
+  }
+  return conflict?false:undefined;
+}
+function* preserve(before,after){
+  for(const ctx of before)for(const rule of ctx.rules)
+    yield after.some(other=>other.materials.has(ctx.ground)&&
+      other.rules.some(t=>parallel(t,rule)&&(!rule.observed||t.observed)));
+}
+export function consistentSupport(samples,known,other){
+  return extendsEvidence(samples,known,other,explains,preserve);
 }
