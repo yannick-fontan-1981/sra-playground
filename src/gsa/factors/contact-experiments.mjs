@@ -1,0 +1,110 @@
+// The hypotheses describe a set of experiments. In particular, contact
+// with a landmark is not intrinsically a prediction of victory.
+import {move,key} from './scene.mjs';
+import {RelativeEdits} from './relative-edits.mjs';
+import {inquiryRoutes,purpose} from './possible-contacts.mjs';
+import {precedent} from './contact-intent.mjs';
+
+export const inquiryCounts=()=>Object.fromEntries(
+  'observed models origins searches cells cuts edges proposed planned switches alternatives inferred tried disputed stopped measured moved turned learned revised transferred selected paid sustained tested rejected mixed discoveries credited direct newGoal'.split(' ').map(k=>[k,0]));
+export class ContactExperiments{
+  constructor({reconsider=true,together=false}={}){
+    this.reconsider=reconsider;this.together=together;
+    this.counts=inquiryCounts();this.grammar=new RelativeEdits();
+    this.examples=[];this.boundary();
+  }
+  boundary(){
+    this.grammar.boundary();
+    this.pending=undefined;this.focus=undefined;this.refused=new Set();
+    this.failed=new Set();this.errors=0;this.recent=[];
+  }
+  propose(s,menu,left){
+    this.pending=undefined;
+    const actor=this.grammar.past?.actor,r=this.counts;
+    if(!actor||!menu.some(move)||this.errors>=4||left<1)return;
+    r.models++;
+    const options={separate:!this.together,refused:this.refused,excluded:this.failed,
+      limit:Math.min(600,Math.max(40,Math.floor(26000/actor.area)))};
+    const all=inquiryRoutes(s,this.grammar,menu,left,this.examples,options);
+    if(!all?.counters.origins)return;
+    const {routes,counters}=all;
+    r.origins+=counters.origins;r.searches++;r.cells+=counters.positions;
+    r.cuts+=Number(counters.cut);r.edges+=counters.contacts;
+    r.alternatives+=routes.length;
+    const continued=this.focus&&routes.find(t=>t.site.name===this.focus.name&&t.cost<this.focus.cost);
+    const selected=continued||purpose(all);
+    if(!selected)return;
+    if(continued)r.sustained++;
+    else if(this.focus)r.switches++;
+    const {commands,cost,site,position,rarity,support}=selected;
+    const d=commands[0],origin=key([actor.x,actor.y]),edge=origin+'>'+d;
+    const prior=support>0;
+    const utility=1.18+.55*rarity+.35*Number(!!continued)+.48*Math.min(3,support)
+      -.18*cost/left-.16*selected.indirect/cost;
+    const proposal={command:{d},expected:position,kind:actor.kind,utility,suffix:cost,
+      terminal:prior&&cost===1,contact:cost===1,edge,subject:site.name,
+      proof:{law:'contactExperiment',phase:'projection',price:cost,via:commands.length-1,
+        choices:routes.length,retained:!!continued,learned:prior,projected:selected.indirect,
+        positions:counters.positions,unknown:!prior}};
+    r.proposed++;r.planned+=cost;r.inferred+=selected.indirect;
+    if(prior)r.transferred++;
+    if(cost===1)r.tried++;
+    this.pending={proposal,all};
+    return proposal;
+  }
+  effect(n,t){
+    if(!n)return;
+    return n.objects.some(q=>q.kind===t.kind&&key(q.p)===key(t.expected));
+  }
+  observe(s,n,c,credit,chosen){
+    const r=this.counts;
+    r.observed++;
+    if(chosen)r.selected++;
+    const p=this.pending,t=p?.proposal;
+    const same=t&&t.command.d===c.d;
+    this.pending=undefined;this.focus=undefined;
+    if(credit){
+      if(chosen)r.credited++;
+      if(same&&t.contact){
+        r.direct++;
+        const sample=precedent(p.all.sites,t.subject,'arrival');
+        if(sample){this.examples.push(sample);if(this.examples.length>8)this.examples.shift();r.newGoal++}
+      }
+      this.boundary();return {ok:true};
+    }
+    if(!n){this.boundary();return}
+    if(!move(c.d)){this.grammar.boundary();return}
+    const before=this.grammar.past?.actor;
+    const prediction=this.grammar.predict(s,c);
+    const q=this.grammar.update(s,n,c,false,prediction);
+    if(q!=null){r.measured++;r.moved+=Number(q);r.turned+=Number(prediction.turn)}
+    const now=this.grammar.past?.actor;
+    if(!same)return;
+    r.paid++;
+    const advanced=this.effect(n,t);
+    const stayed=now&&before?.signature===now.signature;
+    if(t.contact){
+      r.tested++;
+      const changed=s.rows.some((row,j)=>row.some((value,i)=>value!==n.rows[j]?.[i]));
+      if(stayed&&changed)r.mixed++;
+      if(stayed&&!changed){
+        r.rejected++;
+        if(this.reconsider){this.failed.add(t.subject);this.refused.add(t.edge);r.revised++}
+      }else{
+        r.discoveries++;this.failed.clear();this.refused.clear();
+        if(stayed&&this.reconsider)this.refused.add(t.edge);
+      }
+    }else if(advanced){
+      r.learned++;
+      this.focus={name:t.subject,cost:t.suffix};
+    }else{
+      r.disputed++;
+      if(stayed){this.refused.add(t.edge);r.stopped++}
+      if(chosen)this.errors++;
+    }
+    this.recent.push(t.edge);
+    if(this.recent.length>8)this.recent.shift();
+    if(this.recent.filter(x=>x===t.edge).length>=3&&this.reconsider)this.refused.add(t.edge);
+    return {ok:!!advanced&&!t.terminal};
+  }
+}

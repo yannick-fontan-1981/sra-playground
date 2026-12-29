@@ -6,6 +6,7 @@ import {ObligationStudy} from './obligation-study.mjs';
 import {TransportStudy} from './transport-study.mjs';
 import {PrerequisiteStudy} from './conditioned-contact.mjs';
 import {ContactIntent} from './contact-destination.mjs';
+import {ContactExperiments} from './contact-experiments.mjs';
 import {bounded} from './collections.mjs';
 import {unitCounts} from './register-units.mjs';
 import {locus} from './scene.mjs';
@@ -82,6 +83,7 @@ export class Inferences{
     this.occupation=new Occupation({handoverTests:options.handoverTests,roundLaws:options.roundLaws,coupledChecks:options.coupledChecks});
     if(options.syntax)this.sequences=new Sequences(this.lessons,options);
     this.probes=[];
+    if(options.contactExperiments)this.probes.push(this.contactExperiments=new ContactExperiments());
     if(options.measureRoute)this.readings=new ConcurrentReadings({learn:options.learnRoute});
     if(options.contactIntent)this.probes.push(this.intentStudy=options.conditionalArrival?
       new PrerequisiteStudy({opportunity:options.arrivalOpportunity,reserve:options.reserveArrival}):new ContactIntent());
