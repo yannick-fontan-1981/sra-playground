@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U323a** · [Détail des réponses, croisements et fonctions exercées](evidence/U323a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U325a** · [Détail des réponses, croisements et fonctions exercées](evidence/U325a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -84,8 +84,9 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U309z](evidence/U309z-verdict.json) | 60 / 138 | 446 / 931 | 16052 | 1 / 1 | 0 |
 | [U309c](evidence/U309c-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U313z](evidence/U313z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
+| [U323z](evidence/U323z-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U323a W016` lit un dossier, `--check U323a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U325a W016` lit un dossier, `--check U325a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11754,3 +11755,18 @@ L’examinateur accepte `--families` après le nombre de travailleurs. Le progra
 [Deux contrôles acquis](evidence/U324a-controls.json) sur le code U323a avec l’instrumentation en préparation. CAVA 6/6 en 84 gestes, PORT 6/6 en 114 gestes. Les 198 gestes ont été rejoués dans chacun des deux bras, empreintes de tous les gestes identiques. 16 fonctions du socle exécutées sur les 339 chargées. Les deux adresses de 11 familles figurent autour d’au moins un même geste. Ce sont deux adresses distinctes pour 5 familles et deux adresses non partagées avec d’autres contrats pour une seule. Une coïncidence d’appels ne prouve pas l’emploi du sens voulu par un contrat. Sur les 207 familles, 30 référencent la même fonction pour M et P.
 
 Le contrôle d’isolation de U230a reprend `factoredcontents`, conformément au retrait explicite de `sparseInputs` après U228c. Les huit vagues après `factoredvisibleprofiles` sont réversibles individuellement et ensemble, avec restitution exacte de la configuration. L’examen statique des chemins d’appel reste nécessaire. Les premières fonctions identifiées sans appel dans le moteur concernent W014 et W024.
+
+### U325a · Relier les dernières comparaisons et contrôler le verdict de la couverture
+
+**Correction de U323a.** Les deux expériences unitaires de chaque famille appelaient leurs fonctions. Un contrôle supplémentaire en partant du pilote ne trouvait que 345 des 347 fonctions, extensions comprises. Il manquait W014 des deux côtés et W024 du côté du principe. Au sens de cette vérification, U323a avait donc 206 modèles et 205 principes, avec 205 familles réunissant les deux conditions.
+
+- W014. Une proposition de projection confronte son préfixe à sa permutation. Elle vérifie l’autorisation au départ de chaque étape, les refus appris dans cet état et la dépense cumulée. Elle ne conserve une permutation plus économique que si les valeurs, la sélection et les autorisations terminales restent identiques.
+- W024. La proposition sur un ensemble de sites occupés échange deux rôles en simulation. Elle conserve les appuis et vérifie séparément la permission, la fin anticipée et la condition d’accomplissement. Sur le dernier groupe, la réponse publique peut départager deux pronostics opposés. Le mécanisme n’échange aucune pièce dans le monde.
+
+**[207 modèles et 207 principes sur 207](evidence/U325a-questions.json.gz)** avec une épreuve indépendante pour chaque côté, plus 7 et 7 hors socle. Le [contrôle de liaison](evidence/U325a-routes.json) retrouve maintenant 347 fonctions sur 347 depuis le pilote. Pour trois fonctions imbriquées ou membres de classe, le chemin s’arrête à la déclaration englobante. Une référence au code d’une classe peut suivre ses méthodes conditionnelles. Il s’agit donc d’une borne haute. Les [477 essais du registre](evidence/U325a-expansion.json) incluent six nouveaux contrôles du candidat `counted-factoredcoupledchecks`. Sa désactivation restitue la configuration U323a. Reproduction par `node scripts/unified/compile-family-spans.mjs` puis `node scripts/unified/family-routes.mjs --check U325a` sur ce commit.
+
+**[U323z](evidence/U323z-verdict.json) écarté comme référence.** Le candidat U323a termine 60 jeux sur 138, 442 niveaux sur 931, avec 16 002 gestes rejoués, 33 annulations et 5 reprises. 2 722,742 s cumulées et 3 216,075 s processeur. Un jeu et cinq niveaux perdus par rapport à [U313z](evidence/U313z-verdict.json). Aucune nouvelle admission. La référence de qualification reste à 61 jeux et 447 niveaux.
+
+L’enquête sur les variations émet 119 propositions, dont 118 sur le choix déjà prévu, 105 sur un choix protégé et une seule modifiant le choix local. Les 36 confrontations à un besoin donnent 26 réponses conformes et 10 contraires, sans changement imputable au classement des besoins. Dans une autre voie, les 39 itinéraires comparables sont identiques. Aucun de ces compteurs ne permet d’imputer la perte. Ces données ne justifient pas à elles seules une augmentation du nombre de variations.
+
+**Reprise masquée.** Comparer le compteur aux empreintes complètes de U323z. Contrôler le candidat corrigé, puis isoler les changements de choix par éditions réversibles sur toute la population. Conserver les seuils d’admission et l’interdiction de consulter les parcours en échec.

@@ -72,7 +72,7 @@ export class Inferences{
     }
     this.options=options;
     this.attendance=new Attendance(options);
-    this.occupation=new Occupation({handoverTests:options.handoverTests,roundLaws:options.roundLaws});
+    this.occupation=new Occupation({handoverTests:options.handoverTests,roundLaws:options.roundLaws,coupledChecks:options.coupledChecks});
     if(options.syntax)this.sequences=new Sequences(this.lessons,options);
     this.probes=[];
     if(options.lattice&&options.latticeViews)this.views=viewCounts();

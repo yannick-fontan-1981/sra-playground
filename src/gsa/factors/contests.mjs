@@ -250,6 +250,39 @@ export function parries(board,paths,stacks,options={}){
   return {danger,safe,prepared,results,expanded,complete:pending.length===results.length&&!results.some(r=>r.cut)};
 }
 
+// Change two occupied roles without changing occupied sites. Track physical
+// support, permission and local victory separately. Comparisons ending
+// before the action cannot be observations about the action.
+export function contrastRoles(board,paths,stacks,site,{limit=32,can}={}){
+  const free=admitted(board,stacks);
+  if(!free.includes(site)||!admitted(board,stacks,1,can).includes(site))return;
+  const local=paths.filter(p=>p.includes(site));
+  const relevant=new Set(local.flat());
+  const occupied=Array.from(board.keys()).filter(i=>board[i]);
+  const ready=closes(board,local,site,1);
+  const result={ready,checked:0,kept:0,excluded:0,blocked:0,changed:0,cut:false};
+  for(const a of occupied){
+    if(!relevant.has(a))continue;
+    for(const b of occupied){
+      if(board[a]===board[b]||b<a&&relevant.has(b))continue;
+      if(result.checked>=limit){result.cut=true;return result}
+      const other=exchangeRoles(board,a,b);
+      result.checked++;
+      if(successes(other,paths,1).length||successes(other,paths,-1).length){result.excluded++;continue}
+      const support=admitted(other,stacks);
+      if(support.length!==free.length||!free.every((s,i)=>support[i]===s))continue;
+      result.kept++;
+      if(!admitted(other,stacks,1,can).includes(site)){result.blocked++;continue}
+      const wins=closes(other,local,site,1);
+      if(ready!==wins){
+        result.changed++;
+        result.witness??={at:[a,b],ready:wins};
+      }
+    }
+  }
+  return result;
+}
+
 export function reconsiderPlay(prior,board,paths,stacks,reply,options={}){
   const test=parries(board,paths,stacks,{reply,...options});
   options.report?.(test);

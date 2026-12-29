@@ -105,6 +105,7 @@ export function testChannels(model,before,relation,effects,refused,remaining){
 export class Contributions{
  constructor(options={}){
    if(options.vectorLaws)this.counts={models:0,reopened:0,aligned:0,tested:0,revisions:0,scoped:0,offers:0,checked:0,credit:0};
+   this.coupledChecks=options.coupledChecks;
    this.channelTests=options.sharedChannelTests;this.comparisons=options.comparisons;this.programTests=options.programTests;this.boundary()}
  boundary(){
    this.model=this.current=undefined;this.tested=false;
@@ -147,7 +148,9 @@ export class Contributions{
    for(const hypothesis of choice?[choice.hypothesis]:this.goals){
      const route=choice?.route??arrange(g,before,hypothesis,left,this.effects,this.refused);
      if(!route)continue;
-     const {path,expanded}=route,{command:op,edge:{state:future}}=path[0];
+     const order=this.coupledChecks?comparePrefixes(g,before,route.path,this.effects,this.refused,left):undefined;
+     if(order&&!order.path)continue;
+     const path=order?.path??route.path,{expanded}=route,{command:op,edge:{state:future}}=path[0];
      const {relation,inspected}=hypothesis;
      const table=hypothesis.table??g.table;
      const next=readout(table,future.values,relation);
@@ -158,6 +161,7 @@ export class Contributions{
        goals:hypothesis.result.size,inspected,expanded,remaining:path.length,
        projection:next,projected:future.values,select:future.selected,
        ...choice&&{comparison:choice.proof},
+       ...order&&{order:order.contrast},
        ...this.counts&&{contributions:account(table,before.values),lenses:hypothesis.lenses,incomplete:hypothesis.incomplete,shared:!!g.shared},
        ...this.comparisons&&{contrast:control(op,relation,table)},
        ...this.channelTests&&{channels:testChannels({...g,table},before,relation,this.effects,this.refused,left)},
@@ -228,11 +232,12 @@ export function costsOf(op,before){
   if(!Number.isSafeInteger(price)||price<1)throw Error('Invalid control cost');
   return price;
 }
-export function orderedEffects(m,s,orders,effects=new Map(),budget=Infinity){
+export function orderedEffects(m,s,orders,effects=new Map(),budget=Infinity,refused){
   return orders.map(word=>{
     let state=s,cost=0;
     const path=[];
     for(const op of word){
+      if(refused?.has(key(state)+'/'+issue(op.command)))return {possible:false,refused:true,stopped:path.length,cost,path};
       const next=operation(m,state,op,effects);
       if(!next)return {possible:false,stopped:path.length,cost,path};
       cost+=costsOf(op,state);
@@ -241,6 +246,25 @@ export function orderedEffects(m,s,orders,effects=new Map(),budget=Infinity){
     }
     return {possible:true,cost,path,state};
   });
+}
+// Validate an interchange before treating two local effects as independent.
+// A refused edge is scoped to its public departure state. Equal readings
+// alone do not preserve the selected control or permission to continue.
+export function comparePrefixes(g,before,path,effects,refused,left){
+  if(path.length<2)return;
+  const [{command:a},{command:b}]=path;
+  if(a===b||issue(a.command)===issue(b.command))return;
+  const [direct,reverse]=orderedEffects(g,before,[[a,b],[b,a]],effects,left,refused);
+  const same=direct.possible&&reverse.possible&&key(direct.state)===key(reverse.state);
+  const prefer=same&&reverse.cost<direct.cost;
+  const report=({possible,cost,stopped,exhausted,refused})=>({possible,cost,
+    ...!possible&&{stopped,reason:exhausted?'budget':refused?'refused':'precondition'}});
+  const contrast={direct:report(direct),reverse:report(reverse),same,prefer};
+  if(!direct.possible||key(direct.state)!==key(path[1].edge.state))return {contrast};
+  if(!prefer)return {contrast,path};
+  const replacement=[b,a].map((command,i)=>({command,edge:{state:reverse.path[i],
+    cost:costsOf(command,i?reverse.path[0]:before)}}));
+  return {contrast,path:replacement.concat(path.slice(2))};
 }
 export function broadenReadings(model,history,stats){
   const result=[];

@@ -5,7 +5,7 @@ import {handover,isolateGroup,groupChecks} from './checkpoints.mjs';
 import {sameEncoding} from './collections.mjs';
 import {unit,by} from './scene.mjs';
 import {trellises} from './trellis.mjs';
-import {ground,opportunities,contest,defend,reconsiderPlay} from './contests.mjs';
+import {ground,opportunities,contest,defend,reconsiderPlay,contrastRoles} from './contests.mjs';
 
 const common=values=>[...by(values,v=>v)].sort(([,a],[,b])=>b.length-a.length)[0];
 function letter(word,base){
@@ -171,6 +171,7 @@ export class Occupation{
     if(!choice)return;
     const {q,g:t,board,base}=choice,cell=t.items[q.site];
     const open=terms.filter((u,j)=>!this.satisfied.has(u.id)&&!(this.rounds&&accepted(boards[j],paths))).length;
+    const roles=this.options.coupledChecks?contrastRoles(board,paths,stacks,q.site):undefined;
     const proposal={field:field(g),self,gravity,stretch,base,...rival!=null&&{rival}};
     let experiment;
     if(this.options.handoverTests||this.rounds&&terms.length>1){
@@ -191,7 +192,7 @@ export class Occupation{
           markers:experiment.pins,prior:experiment.before.map(t=>t.holds),
           variants:experiment.branches.map(({response,decision,defeated})=>({response,defeated,
             next:decision?.site,ready:decision?.ready,expanded:decision?.expanded}))}},
-        instances:paths.length,open,reply:rule.reply,...collective&&{collective},...q},
+        ...roles&&{roles},instances:paths.length,open,reply:rule.reply,...collective&&{collective},...q},
         terminal:q.ready&&(collective?.operators.length===1?collective.forecasts[collective.operators[0]]:open===1)};
   }
   effect(p,n){
@@ -208,7 +209,11 @@ export class Occupation{
   }
   observe(p,n,credit,film){
     const observed=this.effect(p,n);
-    const {ready,guard}=p.proof;
+    const {ready,guard,roles,open}=p.proof;
+    // Only the last remaining group gives a public terminal contrast.
+    const roleComparison=roles?.witness&&open===1&&(credit||observed?.placed&&observed.response)?
+      {predicted:roles.ready,alternate:roles.witness.ready,completed:!!credit,
+        consistent:roles.ready===!!credit}:undefined;
     if(this.rounds){
       this.rounds.selected++;
       if(guard?.forced)this.rounds.forced++;
@@ -228,7 +233,8 @@ export class Occupation{
     if(ready&&ok)this.satisfied.add(p.g.id);
     if(!ok)this.failed=true;
     this.pending=undefined;
-    if(!p.experiment)return {ok,observed};
+    const receipt={ok,observed,...roleComparison&&{roleComparison}};
+    if(!p.experiment)return receipt;
     const phases=observePhases(p,film,credit);
     const branch=p.experiment.branches.find(t=>t.response===observed?.reply);
     if(ok&&branch?.decision&&phases.order==='successive'&&phases.reply===branch.response){
@@ -236,6 +242,6 @@ export class Occupation{
       this.pending={...branch,id:p.g.id,reply:p.rule.reply,paths,stacks};
       phases.prepared=branch.decision.site;
     }
-    return {ok,observed,phases};
+    return {...receipt,phases};
   }
 }
