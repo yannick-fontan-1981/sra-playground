@@ -2,7 +2,7 @@
 // independent of the future route and of the outcome of the command.
 export function routeEvidence(study,menu){
   const q=study?.pending,t=q?.proposal;
-  if(!q||!t)return;
+  if(!q||!t||!study.surface)return;
   const r=q.all.routes.find(a=>a.site.name===t.subject);
   const exact=q.all.questions.find(a=>a.site.name===t.subject&&a.commands[0]===t.command.d&&
     a.cost===t.suffix&&a.stance===t.stance)??r;
@@ -26,5 +26,5 @@ export function routeEvidence(study,menu){
   if(t.proof.learned&&established)terms.push('learnedControl');
   if(distinct&&established)terms.push('establishedChoice');
   if(t.proof.learned&&t.proof.retained)terms.push('learnedContinuation');
-  return {terms,t,exact,other,established,stable,distinct};
+  return {terms,t,exact,other,established,stable,distinct,rule};
 }

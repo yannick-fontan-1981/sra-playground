@@ -4,6 +4,7 @@ import {reference,inFrame,release} from './reference-frame.mjs';
 import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
+import {RouteAuthority} from './route-authority.mjs';
 import {RecurringPaths} from './recurring-paths.mjs';
 import {useCounts} from './effect-relevance.mjs';
 import {profileCounts} from './visible-profiles.mjs';
@@ -357,6 +358,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    earnedRoute:!!checkpoint.earnedRoute&&!cut.includes('earnedroute'),
     imagineSurface:!!checkpoint.imagineSurface&&!cut.includes('imaginesurface'),
     extendSupport:!!checkpoint.extendSupport&&!cut.includes('extendsupport'),
     surfaceInquiry:!!checkpoint.surfaceInquiry&&!cut.includes('surfaceinquiry'),
@@ -555,6 +557,10 @@ export class Reasoner{
     if(options.relativeEdits){
       this.edits=new RelativeEdits();this.stats.localized=this.edits.counts;
     }
+    if(options.earnedRoute){
+      this.authority=new RouteAuthority('demonstrated');
+      this.stats.routeAuthority=this.authority.counts;
+    }
     if(options.routineEscape){
       this.circuits=new RecurringPaths({flow:options.sweepEscape});
       this.stats.circuits=this.circuits.counts;
@@ -576,6 +582,7 @@ export class Reasoner{
     this.circuits?.boundary();
     this.edits?.boundary();
     this.debate?.boundary();
+    this.authority?.boundary();
     this.world=episode();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
@@ -818,8 +825,8 @@ export class Reasoner{
     this.inferences?.intentStudy?.share(e.companion);
     const test=this.study?.next(b);
     let available;
-    if(e.pulse||e.likeness||this.circuits||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
-      if(e.pulse||e.likeness||this.circuits)available=plans;
+    if(e.pulse||e.likeness||this.circuits||this.authority||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
+      if(e.pulse||e.likeness||this.circuits||this.authority)available=plans;
       if(this.options.branchAccess&&this.access)this.access.catalogue(o,plans);
     };
     if(this.peers&&this.access)e.peers=this.peers.trial(s.raw??s,this.access.anchor(o));
@@ -899,6 +906,10 @@ export class Reasoner{
       test||continuation||access?undefined:available,actualInput);
     if(departure)plan={...departure.choice,bodies:plan.bodies,options:plan.options,
       margin:departure.proof.margin};
+    const handover=this.authority?.decide(this.inferences?.contactExperiments,plan,open,menu,tried,actualInput,
+      departure||vote||semantic?.proof.switched||finishing?.proof.changed||responseChoice?.proof.switched||
+      conditional?.proof.switched||signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched);
+    if(handover)plan={...handover.choice,bodies:plan.bodies,options:plan.options,margin:handover.proof.margin};
     const c=plan.command,a=action(c);
     if(this.stats.marginals&&plan.course){
       const proof=plan.course.proof;
@@ -1034,6 +1045,7 @@ export class Reasoner{
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
     if(vote)question.debate=vote.proof;
     if(departure)question.recurrence=departure.proof;
+    if(handover)question.routeAuthority=handover.proof;
     if(conditional)question.conditional=conditional.proof;
     if(responseChoice)question.responseChoice=responseChoice.proof;
     if(finishing)question.finishing=finishing.proof;
@@ -1085,6 +1097,7 @@ export class Reasoner{
       this.circuits?.boundary();
       this.edits?.boundary();
       this.debate?.boundary();
+      this.authority?.boundary();
       this.world.accessChanges?.interrupt();
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
@@ -1144,6 +1157,7 @@ export class Reasoner{
     if(e.precursors&&p.plan.movement?.depth&&credit)e.precursors.credit++;
     const event=transition(p.s,p.c,n,p.ref);
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
+    this.authority?.observe(observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.state==='GAME_OVER');
     this.debate?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.state==='GAME_OVER');
     this.edits?.update(p.s.raw??p.s,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,observedInput,credit,
       p.localEffect&&opKey(p.effectInput)===opKey(observedInput)?p.localEffect:undefined);
