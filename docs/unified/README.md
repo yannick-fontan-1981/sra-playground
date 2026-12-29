@@ -12765,3 +12765,19 @@ Le contraste, l’enquête et l’application sont retirables dans `projectedtra
 Les [effets associés au plan](../../src/gsa/factors/plan-evidence.mjs) sont évalués indépendamment de l’ordre et du nombre des observations secondaires. En présence d’une prévision propre à l’opération choisie, on ne conclut pas à une mauvaise commande du seul fait qu’un autre objet n’a pas réagi comme prévu. Une prévision inconnue ne fournit aucun appui. Dans cette expérience, la suspension concerne la nouvelle enquête. Les autres observateurs conservent les faits, y compris les contradictions.
 
 111 tests passent. Sur les cinq témoins natifs, `guardedinputs` rétablit les cinq parties et les 33 niveaux en 512 gestes. Sur 238 occasions, 217 ont un effet direct confirmé, dont 166 avec une erreur annexe, et 21 observations restent disponibles pour une enquête. Sur les mêmes cinq témoins après permutation, huit niveaux et une victoire en 229 gestes, comme U380c. Ces deux petits témoins ne suffisent pas pour accepter la modification sur le panel complet.
+
+### U386a · Quelle information transmet réellement le rôle de destination ?
+
+Pendant les contrôles de U384–385, vérification de l’étape suivante. La [formation historique](../../scripts/unified/teach-relative.mjs) fournit, dans chaque pli, les rôles de mobile, de destination, d’objet entraîné et de support. Dans [la sélection visuelle sur grille](../../src/gsa/factors/grounds.mjs), le classement du mobile lit le savoir sur le mobile. Le choix de la destination repose sur une forme et une fréquence. Il ne consulte pas le prédicteur `finish` de cette formation.
+
+[Étude des seules réussites autorisées](../../scripts/unified/site-hypotheses-audit.mjs). Sur 400 niveaux, 196 se terminent par un geste directionnel. Pour 87 niveaux issus de 23 univers le suivi de mouvement trouve un fragment persistant et unique à l’ouverture et avant la fin. Dans 66 cas issus de 19 univers, le dernier pas pointe une marque distincte encore présente depuis l’ouverture. C’est un témoin de contact plausible. La dernière commande pourrait avoir d’autres effets déterminants. La grille déduite des mouvements est fournie aux deux lecteurs. Seule l’attribution des rôles est testée, avec les arbres appris hors du pli de chaque exemple.
+
+| Résultat sur le premier état | Correct unique | Faux unique | Ex æquo | Référence parmi les meilleurs |
+| --- | ---: | ---: | ---: | ---: |
+| Mobile | 33 | 14 | 40 | 58 / 87 |
+| Destination présumée | 0 | 2 | 64 | 9 / 66 |
+| Destination, mobile fourni | 0 | 2 | 64 | 9 / 66 |
+| Paire distincte, optimum conjoint | 0 | 1 | 65 | 2 / 66 |
+| Mobile, sept indices du dessin masqués | 30 | 14 | 43 | 58 / 87 |
+
+[Mesures](evidence/U386a-sites.json) et [lecteur commun](../../src/gsa/factors/site-hypotheses.mjs). Les 28 tests incluent une comparaison à l’énumération exhaustive sur 500 ensembles de rôles dans les deux ordres. Le branchement direct de l’ancien prédicteur ne suffit pas. Comparer maintenant des relations apprises entre marque, support, autres marques et mobile, en conservant les ambiguïtés. Le pilote de référence reste inchangé.
