@@ -1,6 +1,10 @@
 import {range,sum,unique,turns,measure,compare,manhattan,add,rotate,route,
   neighbors,mutual} from './core.mjs';
 
+// Q04.022 adds an edge in a separate candidate world. Q04.028 asks
+// what actually came out of that end, including contradictory answers.
+export const counterpartGraph=(observed,reciprocal)=>reciprocal?mutual(observed):observed;
+export const outlets=(links,site)=>neighbors(links,site);
 export const reciprocity={
   // Ownership, claims, debts and roles need not follow the object.
   1: function alienation(right,both,n){
@@ -96,7 +100,7 @@ export const reciprocity={
     return measure('Sens à la vanne',Math.sign(direction),reverse?-1:1);
   },
   22: function pairedWire(back,added,n){
-    const links=added?mutual([[0,n]]):[[0,n]];
+    const links=counterpartGraph([[0,n]],added);
     return compare('Liaison nécessaire',[back*n,(1-back)*n],'∈',links);
   },
   23: function uphill(back,steep,n){
@@ -121,7 +125,7 @@ export const reciprocity={
   },
   28: function oneWayBranch(back,divert,n){
     const table=[[0,n],[n,divert?n+1:0]];
-    return measure('Première sortie',neighbors(table,n*back),[n*(1-back)],table);
+    return measure('Première sortie',outlets(table,n*back),[n*(1-back)],table);
   },
   29: function contest(back,priority,n){
     const requests=[{dir:back,time:n}];

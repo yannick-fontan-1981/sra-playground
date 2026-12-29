@@ -9,6 +9,10 @@ function summaryCheck(histories,compress,answer,reduced){
 }
 
 const stepsOf=values=>[Math.min(...values),Math.max(...values)];
+// Q01.042 can be asked of the observed graph as well as the scaled control.
+export function stepRole(step,exits,distinguish=true){
+  return distinguish&&neighbors(exits,step).length?'transit':'fin';
+}
 export const abstraction={
   // Identify which visual cues carry an invariant.
   1: function colorWitness(replace,relearn,n){
@@ -234,7 +238,7 @@ export const abstraction={
   },
   42: function arrivalRole(effect,transport,n){
     const exits=transport?[[n,n+1]]:[],step=n;
-    const classification=effect&&neighbors(exits,step).length?'transit':'fin';
+    const classification=stepRole(step,exits,effect);
     return measure('Rôle de l’étape',classification,transport?'transit':'fin',exits);
   },
   43: function orientedFrame(effect,attached,n){

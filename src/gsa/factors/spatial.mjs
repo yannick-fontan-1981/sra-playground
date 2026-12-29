@@ -1,5 +1,7 @@
 // Consequences in a common reference frame. The evidence for directing a
 // question at a location is distinct from evidence of a useful answer.
+import {Transit} from './transit.mjs';
+import {extrapolationCounts} from './role-composition.mjs';
 import {learnSpace,orient,pursuit,lit,expectedCount} from './passages.mjs';
 import {groundAfter,counsel,weight} from './purposes.mjs';
 import {indexPairs} from './pair-history.mjs';
@@ -35,6 +37,7 @@ export class Spatial{
     this.purposes=purposes;this.options=options;
     this.prior=prior;this.memory=travel();
     this.good=0;this.bad=0;
+    if(options.roleTests)this.extrapolations=extrapolationCounts();
     if(options.licenseAccess)this.permission={ordinary:0,broader:0,early:0,partial:0,variable:0};
     if(options.scopedOffers)this.ownership={observed:0,moved:0,other:0};
     if(options.visitLaws)this.access={selected:0,tested:0,models:0,shared:0,scoped:0,returned:0,conditional:0,credit:0};
@@ -43,6 +46,7 @@ export class Spatial{
   boundary(){
     if(this.options.configurationTests)this.configurations=new Configurations();
     this.tests=new Map();this.page=chart();
+    if(this.extrapolations)this.page.transit=new Transit(this.extrapolations,this.options);
     if(this.access)this.page.context={...ledger(),observedOnly:!!this.ownership,
       ...this.permission&&{qualification:qualification(this.permission)}};
     this.hint=undefined;this.triedSpaces=new Set();this.probe=undefined;this.surveys=new Set()}
@@ -103,6 +107,7 @@ export class Spatial{
   }
   bind(plan,graph,ask){
     const {cell,receipt}=plan.field;
+    this.page.transit?.use(receipt.extrapolation);
     if(this.access&&plan.field.offer){
       this.access.selected++;
       if(plan.field.offer.owners)this.access.shared++;

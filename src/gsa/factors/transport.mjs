@@ -119,6 +119,7 @@ function construct(memory,page,h,left,settings,unexplained,alternative){
   const relays=settings.noRedirect?new Map():bindings(memory.relays,page.occluded,h,laws);
   const mode=page.context&&situation(h,exchangesHere);
   const observed=!settings.noRedirect&&edgesFor(page.context,h,mode,laws,relays,mask);
+  const recomposed=page.transit?.mount(h,laws,relays,mask);
   const explained=new Set(laws.keys());
   const limits=settings.noDepletion?{flags:0n,selected:[]}:restrict(memory.limited,page,h,pool,laws,unexplained);
   const candidates=h.reading?.targets??area.cells.filter(t=>t!==x&&t.pattern&&!bears(t,h.origin));
@@ -163,7 +164,7 @@ function construct(memory,page,h,left,settings,unexplained,alternative){
     const form=t===x?(page.standing?.address===key(x.source)&&page.standing.form):t.pattern;
     return form&&!memory.limited.has(form)&&!memory.landmarks.has(form)&&!laws.has(siteId(t));
   }));
-  return {search,obligations,exchangesHere,relays,limits,unknown,makeModel,options,laws,batches,mode,observed};
+  return {search,obligations,exchangesHere,relays,limits,unknown,makeModel,options,laws,batches,mode,observed,recomposed};
 }
 // Translate sites into roles in the current model. Keep the entry and
 // the resulting position: a redirection can consume either endpoint.
@@ -228,6 +229,10 @@ function exclusions(h,model,best,left){
     return {...proof,via:actions};
   });
 }
+function areaAt(h,landing){
+  const match=h.area.cells.find(t=>key(t.source)===key(landing));
+  if(match)return siteId(match);
+}
 function roadmap(memory,page,h,left,settings){
   const a=construct(memory,page,h,left,settings),models=[a];
   if(!settings.noDepletion&&!settings.noCaution&&a.unknown.size)
@@ -252,7 +257,12 @@ function roadmap(memory,page,h,left,settings){
       ()=>exclusions(h,models.find(m=>m.search.paths.includes(best)),best,left):undefined;
     const chosen=models.find(m=>m.search.paths.includes(best));
     const review=page.context?()=>verifyRoute(h,chosen,best,left):undefined;
-    paths.push({commands,review,investigate,precursor:best.goal.precursor,steps:best.path.map(c=>c.edge.edge.t),value:best.value-.25*(models.length-pick.success),goal,tested});
+    const extrapolation=chosen.recomposed?.size?best.path.flatMap(({edge},index)=>{
+      const t=chosen.recomposed.get(edge.edge.t);
+      if(!t||areaAt(h,t.landing)!==edge.state.at)return [];
+      return [{...t,index}];
+    }):undefined;
+    paths.push({commands,review,investigate,extrapolation,precursor:best.goal.precursor,steps:best.path.map(c=>c.edge.edge.t),value:best.value-.25*(models.length-pick.success),goal,tested});
   }
   return {...a,search,paths};
 }
@@ -276,7 +286,7 @@ export function destinations(memory,page,h,left,settings={}){
       p.value-.28*Math.log2(1+visits);
     const route=p.commands??p.steps.map(a=>a.source),terminal=p.goal&&p.steps.length===1;
     const redirect=relays.get(t);
-    const receipt={precursor:p.precursor,via:h.actions?'direction':'point',fragile:limits.selected.map(v=>v.p),redirect:redirect?.source,linked:exchangesHere.map(v=>({active:v.on.length,inactive:v.off.length,controls:v.control.map(u=>u.p)})),
+    const receipt={...p.extrapolation?.length&&{extrapolation:p.extrapolation},precursor:p.precursor,via:h.actions?'direction':'point',fragile:limits.selected.map(v=>v.p),redirect:redirect?.source,linked:exchangesHere.map(v=>({active:v.on.length,inactive:v.off.length,controls:v.control.map(u=>u.p)})),
       obligations:obligations.map(g=>({target:g.landmark.p,before:g.was,now:g.hue,related:g.sources.map(s=>s.p)})),site:t.p,belief:t.belief,shape,coverage:h.coverage,alternatives:proposals.length,
       origin:x.source,confirmed:!!h.supported,possible:list.map(z=>z.source),target:p.goal?.source};
     return {command:p.commands?{d:p.commands[0]}:{d:6,p:t.source},tested:p.tested,utility:.35+score,terms:[x.t,(p.goal??t).t],
@@ -310,12 +320,15 @@ function learn(memory,h,cell,success){
 export function revise(memory,page,field,next,credit){
   const {cell,offer:h,terminal}=field;
   const data=page.context,qualify=data?.qualification;
+  const pending=field.receipt?.extrapolation?.find(t=>t.index===0);
   if(field.ordinary)page={...page,context:undefined};
   if(credit){
+    page.transit?.record(h,cell,undefined,pending,true);
     if(terminal&&cell.pattern)memory.landmarks.set(cell.pattern,{base:cell.base,inks:cell.inks.slice()});
     return {terminal:!!terminal};
   }
   const actual=arrival(field,next);
+  const extrapolation=page.transit?.record(h,cell,actual,pending);
   const response=h.owners&&attribute(h,cell,continuation(h.area,next),bears);
   let early=false,partial=false;
   const mode=field.ordinary?situation(h,field.exchangesHere??[]):field.mode;
@@ -355,7 +368,7 @@ export function revise(memory,page,field,next,credit){
   }
   const support=!h.reading&&departure(memory.limited,page,field,next,actual);
   const relay=learnLink(memory.relays,page.occluded,field,actual,!!page.context);
-  return {arrived:didArrive??null,refused,relay,support,...response&&{response},...change&&{version:change.event}};
+  return {arrived:didArrive??null,refused,relay,support,...extrapolation&&{extrapolation},...response&&{response},...change&&{version:change.event}};
 }
 
 export function verifyRoute(h,model,best,left){
