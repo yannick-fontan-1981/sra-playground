@@ -354,6 +354,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    contactIntent:!!checkpoint.contactIntent&&!cut.includes('contactintent'),
     successGrammar:!!checkpoint.successGrammar&&!cut.includes('successgrammar'),
     effectContrast:!!checkpoint.effectContrast&&!cut.includes('effectcontrast'),
     actionTransport:!!checkpoint.actionTransport&&!cut.includes('actiontransport'),
@@ -555,6 +556,7 @@ export class Reasoner{
     if(this.inferences?.returnCounts)this.stats.returnChecks=this.inferences.returnCounts;
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
     if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
+    if(this.inferences?.intentStudy)this.stats.intentStudy=this.inferences.intentStudy.counts;
     if(this.inferences?.actionTransport)this.stats.actionTransport=this.inferences.actionTransport.counts;
     if(this.inferences?.obligationStudy)this.stats.obligationStudy=this.inferences.obligationStudy.counts;
     if(this.inferences?.maskStudy)this.stats.maskStudy=this.inferences.maskStudy.counts;
@@ -768,6 +770,7 @@ export class Reasoner{
     const agreements=this.options.noForms?[]:correspondences(e,s);
     for(const [i,link] of agreements.entries())link.model=bindMatch(graph,link,i);
     this.meaningChoice?.before(s,graph);
+    this.inferences?.intentStudy?.share(e.companion);
     const test=this.study?.next(b);
     let available;
     if(e.pulse||e.likeness||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
