@@ -4,8 +4,12 @@ import { Queue } from './portfolio.ts';
 // Domain facts, independent of geometry. A reverse transition carries its
 // executable FORWARD sequence. An inverse must enumerate every terminal class.
 export type Features = {
+  returnPrefix?: number;
+  displacements?: number;
+  awkward?: number;
   distance: number;
   nearest: number;
+  nearestFree?: number;
   remaining: number;
   regions: number;
   rooms?: number;
@@ -75,12 +79,13 @@ class Cells<T extends Prioritized> {
   groups = new Map<string, Queue<T>>();
   ring: string[] = [];
   cursor = 0;
-  add(key: string, value: T, score: number) {
+  add(key: string, value: T, score: number, jump = false) {
     let q = this.groups.get(key);
     if (!q) {
       q = new Queue(this.compare);
       this.groups.set(key, q);
       this.ring.push(key);
+      if (jump) this.cursor = this.ring.length - 1;
     }
     q.push(value, score);
   }
@@ -102,6 +107,15 @@ class Cells<T extends Prioritized> {
 const backwards = new Set<Policy>(['pull', 'reverse', 'hub-gen', 'hub-pull', 'dive']);
 // Independent switches. None of these orderings proves impossibility.
 export type Experiments = {
+  diveReturn?: boolean;
+  pairNovelty?: boolean;
+  jumpNewCell?: boolean;
+  freeGoal?: boolean;
+  freeStart?: boolean;
+  reverseNovelty?: boolean;
+  reverseTypesEvery?: number;
+  reverseWalks?: { after: number; count: number; length: number; seed?: number };
+  matchFirst?: boolean;
   accessNovelty?: boolean;
   diveA?: boolean;
   bestAncestor?: boolean;
@@ -238,13 +252,46 @@ export function* featureSteps<S, A>(model: FeatureModel<S, A>, start: S, options
     };
     const f = frontier(false),
       r = frontier(true);
+    const types = new Cells<N>(compare),
+      freshQueue = new Queue<N>();
+    const returns = [new Cells<N>(compare), new Cells<N>(compare)];
+    const bestReturn = [new Queue<N>(), new Queue<N>()];
+    const outbound = new Queue<N>();
+    let diveTurns = 0,
+      returnTurns = 0;
+    function diveNode() {
+      // Keep exploring the evacuation frontier on every fourth turn.
+      const first = ++diveTurns % 4 === 0 ? take(outbound) : undefined;
+      if (first) return first;
+      const axis = returnTurns % 2;
+      const ranked = returnTurns++ % 4 < 2;
+      return (ranked ? take(bestReturn[axis]!) : returns[axis]!.pop()) ?? take(outbound);
+    }
+    const byRemaining = new Map<number, Set<number>>();
+    const pairFacts = new Set<string>();
+    const walk = variant.reverseWalks;
+    let seed = walk?.seed ?? 1,
+      lastProgress = 0,
+      reverseLeader: N | undefined;
+    let walksLeft = 0,
+      stepsLeft = 0,
+      tip: N | undefined;
+    function random(n: number) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return Math.floor((seed / 4294967296) * n);
+    }
     if (!model.roots && !f.modes.length) throw Error('Reverse search requires a complete inverse');
     const side = (reverse: boolean) => (reverse ? r : f);
     const targetCost = (n: N, target?: N) =>
       target && model.distance ? model.distance(n.state, target.state) : n.f.distance;
     function priority(mode: Policy, n: N) {
       const v = n.f;
-      const access = v.inaccessible * 10 + v.regions * 3 - v.mobility / 10;
+      const access =
+        v.inaccessible * 10 +
+        v.regions * 3 -
+        v.mobility / 10 +
+        (v.awkward ?? 0) * 4 +
+        (v.displacements ?? 0) * 2;
       switch (mode) {
         case 'macro':
           return n.weight * 4 + v.distance + access - prefix(v) * 3;
@@ -254,17 +301,23 @@ export function* featureSteps<S, A>(model: FeatureModel<S, A>, start: S, options
           // Alternate independent nearest-target costs with exclusive
           // assignment. Later phases perturb ties deterministically.
           return (
-            (phase % 2 ? v.distance * 100 + v.nearest : v.nearest * 100 + v.distance) +
+            (phase % 2
+              ? v.distance * 100 + v.nearest
+              : (variant.freeGoal ? (v.nearestFree ?? v.nearest) : v.nearest) * 100 + v.distance) +
             n.depth / 100 +
             (phase < 2 ? 0 : (((n.depth * 31 + n.fresh * 13 + v.mobility) * phase) % 17) / 17)
           );
         case 'fa2':
           return v.distance + access - 8 * Math.max(0, ...v.prefixes) + n.weight;
         case 'reverse':
-          return v.distance * 4 + v.remaining + n.depth / 4;
+          return (
+            (variant.freeStart ? (v.nearestFree ?? v.nearest) : v.distance) * 4 + v.remaining + n.depth / 4
+          );
         case 'pull':
           return v.remaining * 6 + access + n.weight - prefix(v) * 3;
         case 'hf':
+          if (variant.matchFirst)
+            return targetCost(n, fixedTarget ?? f.target) * 10000 + v.regions * 100 + v.remaining + n.weight;
           return (
             v.regions * 10000 +
             (v.rooms ?? 0) * 1000 +
@@ -327,6 +380,19 @@ export function* featureSteps<S, A>(model: FeatureModel<S, A>, start: S, options
           seen.add(atom);
           fresh++;
         }
+      if (variant.pairNovelty && pairFacts.size < maxStored * 4) {
+        for (let i = 1; i < v.atoms.length && pairFacts.size < maxStored * 4; i++) {
+          const a = v.atoms[i]!;
+          for (let j = 0; j < i && pairFacts.size < maxStored * 4; j++) {
+            const b = v.atoms[j]!;
+            const fact = Number(reverse) + '/' + cell + '/' + Math.min(a, b) + '/' + Math.max(a, b);
+            if (!pairFacts.has(fact)) {
+              pairFacts.add(fact);
+              fresh++;
+            }
+          }
+        }
+      }
       const preferred = variant.singleAdvisor
         ? parent && hfOrder(v, parent.f) < 0
         : parent &&
@@ -366,7 +432,32 @@ export function* featureSteps<S, A>(model: FeatureModel<S, A>, start: S, options
         const prefix = v.prefixes[i] ?? 0;
         q.push(n, priority('fa2', n) - prefix * 16 + v.remaining);
       }
-      here.cells.add(cell, n, n.weight);
+      here.cells.add(cell, n, n.weight, variant.jumpNewCell);
+      if (reverse) {
+        if (variant.diveReturn && here.queues.has('dive')) {
+          if (v.landmarks) outbound.push(n, v.landmarks * 1000000 + v.inaccessible * 10000 - v.spread);
+          else {
+            const prefix = v.returnPrefix ?? 0;
+            returns[0]!.add(v.inaccessible + '/' + v.remaining, n, v.distance);
+            returns[1]!.add(v.inaccessible + '/' + prefix, n, -v.spread);
+            bestReturn[0]!.push(n, v.inaccessible * 1000000 + v.remaining * 10000 + v.distance);
+            bestReturn[1]!.push(n, v.inaccessible * 1000000 - prefix * 10000 - v.spread);
+          }
+        }
+        if (variant.reverseTypesEvery)
+          types.add([v.remaining, v.regions, v.mobility].join('/'), n, v.distance);
+        if (variant.reverseNovelty) {
+          const seen = byRemaining.get(v.remaining) ?? new Set<number>();
+          const prior = seen.size;
+          for (const atom of v.atoms) seen.add(atom);
+          if (seen.size > prior) freshQueue.push(n, v.distance);
+          byRemaining.set(v.remaining, seen);
+        }
+        if (walk && (!reverseLeader || v.distance < reverseLeader.f.distance)) {
+          reverseLeader = n;
+          lastProgress = here.visits;
+        }
+      }
       if (reverse && n.depth) {
         const pool = here.hubs;
         if (variant.hubRace) {
@@ -394,7 +485,11 @@ export function* featureSteps<S, A>(model: FeatureModel<S, A>, start: S, options
     let leader: N | undefined;
     // Estimate per retained record including queue references, feature
     // arrays, novelty and macro paths. Debit before every insertion.
-    const bytesPerNode = 1536 + 128 * active.length;
+    const bytesPerNode =
+      1536 +
+      128 * active.length +
+      (variant.pairNovelty ? 512 : 0) +
+      (variant.reverseTypesEvery || variant.reverseNovelty ? 128 : 0);
     const stored = () => (f.seen.size + r.seen.size + f.dead.size + r.dead.size) * bytesPerNode;
     let joined: A[] | undefined;
     const sent = new Set<string>();
@@ -506,13 +601,44 @@ export function* featureSteps<S, A>(model: FeatureModel<S, A>, start: S, options
       const p = here.modes[here.turn++ % here.modes.length]!;
       const byRegion = Math.floor(here.visits / here.modes.length) % 2;
       const guided = p === 'fa2' ? take(here.guides[here.guide++ % here.guides.length]!) : undefined;
-      const node = guided ?? (byRegion ? here.cells.pop() : undefined) ?? take(here.queues.get(p)!);
+      // A stalled inverse frontier takes bounded, seeded walks. Every
+      // expansion is still charged, and all alternatives stay scheduled.
+      if (reverse && walk && reverseLeader && !walksLeft && here.visits - lastProgress >= walk.after) {
+        walksLeft = walk.count;
+        lastProgress = here.visits;
+      }
+      if (reverse && walk && walksLeft > 0 && (!tip || tip.closed || !stepsLeft)) {
+        const candidates = r.hubs.filter((n) => !n.closed);
+        tip = candidates[random(candidates.length)] ?? take(here.queues.get(p)!);
+        stepsLeft = walk.length;
+        walksLeft--;
+      }
+      const walking = reverse && tip && !tip.closed && stepsLeft > 0 ? tip : undefined;
+      const special =
+        reverse && !walking
+          ? ((variant.reverseNovelty && here.visits % 3 === 2 ? take(freshQueue) : undefined) ??
+            (variant.reverseTypesEvery && (here.visits + 1) % variant.reverseTypesEvery === 0
+              ? types.pop()
+              : undefined))
+          : undefined;
+      const node =
+        walking ??
+        special ??
+        (p === 'dive' && variant.diveReturn ? diveNode() : undefined) ??
+        guided ??
+        (byRegion ? here.cells.pop() : undefined) ??
+        take(here.queues.get(p)!);
       if (!node) throw Error('Unscheduled frontier');
       node.closed = true;
       here.pending--;
       here.visits++;
       expanded++;
       stats[p] = (stats[p] ?? 0) + 1;
+      let choices = 0;
+      if (walking) {
+        tip = undefined;
+        stepsLeft--;
+      }
       for (const edge of model.moves(node.state, reverse)) {
         if (lease && stored() + bytesPerNode > lease.bytes && !(yield* exchange())) {
           actions = joined;
@@ -520,6 +646,10 @@ export function* featureSteps<S, A>(model: FeatureModel<S, A>, start: S, options
         }
         actions = insert(edge.state, reverse, node, edge);
         if (actions) break;
+        if (walking) {
+          const child = r.seen.get(model.key(edge.state));
+          if (child && !child.closed && random(++choices) === 0) tip = child;
+        }
       }
     }
     if (!actions && expanded < limit && phase < maxRestarts) {

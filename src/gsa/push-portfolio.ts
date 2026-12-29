@@ -1,5 +1,6 @@
 import { finish, type Search, type Lease } from './search-coordinator.ts';
 import { improveSchedule } from './improve-schedule.ts';
+import { refineWitness, type Neighborhood } from './refine-witness.ts';
 import { compactSteps } from './compact-transport.ts';
 import { featureSteps, type Policy } from './feature-search.ts';
 import { factorTransport } from './factor-transport.ts';
@@ -35,8 +36,7 @@ export function transportGraph({ floor, directions }: PushSpace) {
       }
     return { parent, anchor };
   }
-  function* edges(s: State, reverse: boolean): Generator<[Push, State]> {
-    const { parent } = reach(s);
+  function* edges(s: State, reverse: boolean, parent = reach(s).parent): Generator<[Push, State]> {
     for (const p of s.boxes)
       for (const d of directions) {
         const q = p + d;
@@ -56,7 +56,12 @@ export function transportGraph({ floor, directions }: PushSpace) {
   }
   return { reach, edges };
 }
-export type Tuning = { lease?: Lease<Push>; experiments?: TransportExperiments; policies?: Policy[] };
+export type Tuning = {
+  lease?: Lease<Push>;
+  experiments?: TransportExperiments;
+  policies?: Policy[];
+  maxCommands?: number;
+};
 function* route(
   b: PushSpace,
   start: State,
@@ -148,7 +153,8 @@ function* route(
   if (b.solved(start)) return { status: 'solved', actions: [], expanded: 0, strategy: 'complete' };
   if (frozen(start.boxes, start.player) || !Number.isFinite(minimumAssignment(start.boxes, to)))
     return { status: 'exhausted', expanded: 0 };
-  if (sideTable(b, goals)?.possible(start) === false) return { status: 'exhausted', expanded: 0 };
+  const sides = sideTable(b, goals);
+  if (sides?.possible(start) === false) return { status: 'exhausted', expanded: 0 };
   let used = 0;
   // Try the true command price first when there is room for another
   // search. Keep a separate reserve for the cheaper component keys.
@@ -205,7 +211,62 @@ function* route(
     tuning.lease,
   );
   if (result.status !== 'solved') return { expanded: used + result.expanded, status: result.status };
-  return { ...result, expanded: used + result.expanded, strategy: policies?.[0] ?? 'features' };
+  let actions = result.actions;
+  used += result.expanded;
+  if (tuning.experiments?.vicinity && used < limit) {
+    actions = orderPushes(b, start, actions);
+    const price = commands(b, start, actions).length;
+    if (price > (tuning.maxCommands ?? 0)) {
+      const placement = (s: State) =>
+        s.boxes
+          .slice()
+          .sort((a, b) => a - b)
+          .join(',');
+      const arrivals = new Map<string, Map<number, number>>();
+      let walk = new Map<number, number>();
+      let access = new Map<number, number>();
+      const nearby: Neighborhood<State, Push> = {
+        key: (s) => placement(s) + '/' + s.player,
+        // Ignore one load at a time. The moving load may change between
+        // steps, so the new route can replace whole blocks of the witness.
+        *projections(s) {
+          const xs = s.boxes.slice().sort((a, b) => a - b);
+          for (let i = 0; i < xs.length; i++) yield xs.filter((_, j) => j !== i).join(',');
+        },
+        advance: (s, a) => ({ boxes: s.boxes.map((x) => (x === a.from ? x + a.delta : x)), player: a.from }),
+        solved: b.solved,
+        dominated(s, cost) {
+          if (sides?.possible(s) === false) return true;
+          const k = placement(s);
+          const old = arrivals.get(k) ?? new Map<number, number>();
+          if (!old.size && frozen(s.boxes)) return true;
+          // Compare with already expanded arrivals, never queued ones.
+          // Walking is reversible, so one BFS supplies both this dominance
+          // test and all costs for the subsequent expansion.
+          access = reach(s).parent;
+          walk = new Map();
+          for (const [p, parent] of access) {
+            const distance = p === s.player ? 0 : walk.get(parent)! + 1;
+            if ((old.get(p) ?? Infinity) + distance <= cost) return true;
+            walk.set(p, distance);
+          }
+          old.set(s.player, cost);
+          arrivals.set(k, old);
+          return false;
+        },
+        *successors(s) {
+          for (const [a, state] of edges(s, false, access)) {
+            if (viable.has(a.from + a.delta))
+              yield { state, action: a, cost: 1 + walk.get(a.from - a.delta)! };
+          }
+        },
+      };
+      const refined = yield* refineWitness(nearby, start, actions, price, limit - used, tuning.lease, used);
+      used += refined.expanded;
+      if (refined.actions) actions = refined.actions;
+    }
+  }
+  return { ...result, actions, expanded: used, strategy: policies?.[0] ?? 'features' };
 }
 export function planPushes(b: PushSpace, start: State, limit = 600000, mode: TransportMode = 'auto') {
   if (!Number.isSafeInteger(limit) || limit < 0) throw RangeError('Invalid search limit');
@@ -220,39 +281,45 @@ export function* pushSteps(
 ) {
   const result = yield* route(b, start, limit, mode, tuning);
   if (result.status !== 'solved') return result;
-  const { directions } = b;
+  const actions =
+    result.strategy === 'least-actions' || (tuning.experiments?.vicinity && result.strategy === 'features')
+      ? result.actions
+      : orderPushes(b, start, result.actions);
+  return { ...result, actions, moves: commands(b, start, actions) };
+}
+function orderPushes(b: PushSpace, start: State, input: Push[]) {
   const { reach } = transportGraph(b);
   // Two feasible push sequences with the same displacement can have
   // very different setup costs. Preserve the full operator position
   // at a splice, since that is where the untouched suffix resumes.
-  const actions =
-    result.strategy === 'least-actions'
-      ? result.actions
-      : improveSchedule(
-          start,
-          result.actions,
-          (s, push) => {
-            const { from, delta } = push,
-              dest = from + delta;
-            if (b.solved(s) || !s.boxes.includes(from) || s.boxes.includes(dest) || !b.floor.has(dest))
-              return;
-            const { parent } = reach(s);
-            let cost = 1;
-            for (let p = from - delta; p !== s.player; cost++) {
-              const previous = parent.get(p);
-              if (previous === undefined) return;
-              p = previous;
-            }
-            return { cost, state: { player: from, boxes: s.boxes.map((p) => (p === from ? dest : p)) } };
-          },
-          (s) =>
-            s.boxes
-              .slice()
-              .sort((a, b) => a - b)
-              .join(',') +
-            '/' +
-            s.player,
-        );
+  return improveSchedule(
+    start,
+    input,
+    (s, push) => {
+      const { from, delta } = push,
+        dest = from + delta;
+      if (b.solved(s) || !s.boxes.includes(from) || s.boxes.includes(dest) || !b.floor.has(dest)) return;
+      const { parent } = reach(s);
+      let cost = 1;
+      for (let p = from - delta; p !== s.player; cost++) {
+        const previous = parent.get(p);
+        if (previous === undefined) return;
+        p = previous;
+      }
+      return { cost, state: { player: from, boxes: s.boxes.map((p) => (p === from ? dest : p)) } };
+    },
+    (s) =>
+      s.boxes
+        .slice()
+        .sort((a, b) => a - b)
+        .join(',') +
+      '/' +
+      s.player,
+  );
+}
+function commands(b: PushSpace, start: State, actions: Push[]) {
+  const { directions } = b;
+  const { reach } = transportGraph(b);
   // Rebuild walking paths from the actual player position across the join.
   let state = start;
   const moves: number[] = [];
@@ -271,5 +338,5 @@ export function* pushSteps(
     }
   }
   if (!b.solved(state)) throw Error('Invalid plan');
-  return { ...result, actions, moves };
+  return moves;
 }

@@ -1,11 +1,69 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Worker as Thread } from 'node:worker_threads';
-import { coordinate, serveSearch } from '../src/gsa/search-coordinator.ts';
+import { coordinate, serveSearch, finish } from '../src/gsa/search-coordinator.ts';
 import { parallelTransport } from '../src/gsa/parallel-transport.ts';
 import { featureSteps, featureSearch } from '../src/gsa/feature-search.ts';
 import { readTransport } from '../src/gsa/observed-transport.ts';
 import { createPicoBackend } from '../src/games/pico/backend.ts';
+import { refineWitness } from '../src/gsa/refine-witness.ts';
+
+test('An incumbent can be improved inside its resource neighborhood without a board', () => {
+  const edges = {
+    idle: [
+      ['air', 12],
+      ['rail', 3],
+      ['outside', 1],
+    ],
+    air: [['done', 1]],
+    rail: [['done', 4]],
+    outside: [['done', 1]],
+    done: [],
+  };
+  const model = {
+    key: String,
+    solved: (s) => s === 'done',
+    advance: (_, a) => a,
+    projections: (s) => [s === 'rail' ? 'air' : s],
+    successors: (s) => edges[s].map(([action, cost]) => ({ state: action, action, cost })),
+  };
+  const run = (n, lease) => finish(refineWitness(model, 'idle', ['air', 'done'], 13, n, lease));
+  assert.deepEqual(run(8).actions, ['rail', 'done']);
+  assert.equal(run(1).actions, undefined);
+  assert.equal(run(8, { bytes: 16, mail: [] }).actions, undefined);
+});
+
+test('Both experimental workers independently earn level 17 in at most 600 commands', async (t) => {
+  const { transportLanes } = await import('../src/gsa/parallel-transport.ts');
+  const game = createPicoBackend();
+  const load = () => game.dispatch({ type: 'load', code: 'PICO', level: 17 });
+  const b = readTransport(load().frame);
+  const all = transportLanes(b, b.start, 4, 600);
+  assert.equal(
+    all.reduce((sum, l) => sum + l.job.limit, 0),
+    600000,
+  );
+  const features = all.filter((l) => l.job.mode === 'features');
+  assert.equal(features.length, 2);
+  for (const lane of features) {
+    const { result, stats } = await coordinate({
+      lanes: [lane],
+      worker: thread,
+      bytes: 96 * 1024 * 1024,
+      timeoutMs: 120000,
+      accept: (r) => r.status === 'solved',
+    });
+    assert.equal(stats.failed + stats.timeouts, 0);
+    assert.equal(result?.strategy, 'features');
+    assert.ok(result.expanded <= lane.job.limit);
+    assert.ok(result.moves.length <= 600);
+    let o = load();
+    for (const actionId of result.moves) o = game.dispatch({ type: 'action', actionId });
+    assert.equal(o.state, 'WIN');
+    assert.equal(o.levelsCompleted, 1);
+    t.diagnostic(lane.job.tuning.policies.join(', ') + ' — ' + result.moves.length + ' commands');
+  }
+});
 
 // Run the same module as the browser in isolated Node threads.
 function thread() {
