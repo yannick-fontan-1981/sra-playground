@@ -13021,3 +13021,21 @@ L’[audit de la perte](evidence/U389i-calibration.json) désigne exclusivement,
 Le [mécanisme](../../src/gsa/factors/signal-archive.mjs) conserve à la formation d’un trajet les liens, les participants et le sens de lecture des signaux qui ont servi à le simuler. Si la relecture fait disparaître un trajet jusque-là vérifié, il crée une copie concurrente de la carte. Il refuse toute correspondance entre groupes modifiés, laisse intactes les mesures actuelles et n’accepte cette branche qu’en reproduisant les états attendus jusqu’au but simulé. L’action réelle reste vérifiée à l’image suivante.
 
 Sur sept situations litigieuses, cinq avaient déjà un début de trajet vérifiable. Les deux autres ont été entièrement resimulées dans la convention antérieure, avec accord aux 51 transitions. `signalarchive` reproduit le parcours témoin de 8 niveaux et 360 gestes à l’identique, y compris l’empreinte des gestes et des retours publics en rejeu. Cet essai de développement est ciblé sur une régression connue. Les trois empreintes d’exécution sont conservées. L’effet en population reste à qualifier. Aucune réussite supplémentaire hors développement.
+
+### U385a et U389a1 · Les contributions se séparent en jeu
+
+Les [huit configurations](evidence/U385a-factorial.json) partagent la version 01b75f3 et les 60 parties de développement avec permutation keyscadb. Les 480 parties ont été rejouées. Le témoin termine 44 jeux, franchit 295 niveaux et dépense 8 061 gestes. En combinant l’enquête sur la fonction et celle sur les changements de direction, on atteint 51 jeux et 348 niveaux en 9 935 gestes, en conservant chacun des acquis du témoin. Les parcours plus longs contribuent au nombre total de gestes. Pour le préfixe commun, le coût passe de 7 223 à 7 154 gestes.
+
+L’interaction vaut +2 jeux et +13 niveaux, avec une partie qui exige les deux enquêtes dans ce plan à quatre configurations. L’exploration des commandes peu documentées apporte deux jeux isolément. Avec les deux enquêtes, elle ramène le résultat à 50 jeux et 340 niveaux. Aucune partie ne nécessite le trio. Le [prolongement à épuisement des actions](evidence/U389a1-frontier.json) est mesuré à part sur le témoin et atteint 44 jeux et 298 niveaux. Il ne départage activement aucune hypothèse dans cette vue.
+
+### U389b–c · Quel effet peut-on prédire sur l’ouverture suivante ?
+
+L’[archive publique de développement](evidence/U389b-openings.json.gz) contient 4 089 interventions sur 400 ouvertures. Les retours utilisent 3 123 annulations, 339 redémarrages et 627 reconstructions. Le coût de construction atteint 138 058 gestes dont 118 369 répétés. La [mesure prospective](evidence/U389c-transfer.json) exclut le groupe U28 entier du donneur pour chaque receveur et masque tous les effets à prédire. Pour chaque transition entre ouvertures, on peut payer jusqu’à deux lectures sur l’ouverture précédente. La première lecture qui exige une reconstruction termine l’enquête dans la mesure principale. Les paires d’actions sont corrélées au sein d’une même situation.
+
+| Décision | Paires qui permettent de trancher | Avant enquête, correctes / fausses | Enquête active | Enquête avec recours au parent en cas d’égalité |
+| --- | ---: | ---: | ---: | ---: |
+| Changement visible sans défaite | 7 347 | 5 453 / 1 784 | 5 455 / 1 545 | 5 580 / 1 696 |
+| Résultat distinct de la première commande | 2 018 | 1 010 / 852 | 728 / 753 | 1 019 / 915 |
+| Niveau immédiatement crédité | 21 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+Le reste des paires reste indécis. Pour le changement visible, le recours au parent améliore le solde de 14 jeux et le détériore sur 15. Pour l’effet distinct, il l’améliore sur 7 et le dégrade sur 17. Le volume de paires correctement classées ne constitue donc pas une preuve de transfert large. L’essai suivant doit séparer la nature générale du changement et la relation entre les conséquences de deux gestes. Aucun nouveau jeu natif n’est attribué à ces mesures.
