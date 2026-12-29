@@ -87,6 +87,7 @@ import {propose,pointRole,accessPlan} from './relations.mjs';
 import {Access} from './access.mjs';
 import {ControlStudy,readCommand} from './control-study.mjs';
 import {PairedControls} from './paired-controls.mjs';
+import {RoleControls} from './role-controls.mjs';
 import {Meanings,directions as axes} from './control-alphabet.mjs';
 import {BranchChoice} from './branch-choice.mjs';
 import {ObjectPreference} from './object-preference.mjs';
@@ -361,6 +362,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    roleInquiry:!!checkpoint.roleInquiry&&!cut.includes('roleinquiry'),
+    roleTransfer:!!checkpoint.roleTransfer&&!cut.includes('roletransfer'),
     pairedControls:!!checkpoint.pairedControls&&!cut.includes('pairedcontrols'),
     centeredRecall:!!checkpoint.centeredRecall&&!cut.includes('centeredrecall'),
     preferenceRecall:!!checkpoint.preferenceRecall&&!cut.includes('preferencerecall'),
@@ -516,9 +519,12 @@ export class Reasoner{
       this.responsePrior=checkLesson(responsePrior);
     }
     if(options.meanings&&meanings)this.meanings=new Meanings(meanings,options.meaningSource,{partial:options.sparseInputs});
-    if(options.testMeanings&&this.meanings)
-      this.keyStudy=new (options.pairedControls?PairedControls:ControlStudy)(this.meanings,{restart:!options.noKeyRestart,functions:options.functionInquiry,
+    if(options.testMeanings&&this.meanings){
+      const Study=options.roleTransfer||options.roleInquiry?RoleControls:options.pairedControls?PairedControls:ControlStudy;
+      this.keyStudy=new Study(this.meanings,{restart:!options.noKeyRestart,functions:options.functionInquiry,
+        roleTransfer:options.roleTransfer,roleInquiry:options.roleInquiry,
         pose:options.turnInquiry&&options.allowPose,challenge:options.turnInquiry&&options.allowChallenge});
+    }
     if(options.branchChoices&&directions)this.directions=new BranchChoice(directions,options);
     if(options.priorityVotes&&votes)this.selector=new ObjectPreference(votes,options.orderPrior);
     if(options.peerEffects&&peers)this.peers=new PeerEffects(peers);
@@ -560,6 +566,7 @@ export class Reasoner{
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(this.keyStudy?.counts)this.stats.pairedControls=this.keyStudy.counts;
+    if(this.keyStudy?.tallies)this.stats.roleControls=this.keyStudy.tallies;
     if(options.offsetCompass)this.stats.offsetCompass={
       examined:0,existing:0,suggested:0,absent:0,ambiguous:0,grounded:0,transformed:0};
     if(options.projectedChoice){

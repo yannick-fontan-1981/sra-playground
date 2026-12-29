@@ -95,6 +95,9 @@ export class PairedControls extends ControlStudy{
     this.replan=true;
     this.counts.ended++;
   }
+  chooseProbe(available,b,q){
+    return {pressed:available.includes(q.seed.intent)?q.seed.intent:available[0]};
+  }
   propose(b){
     if(this.trial)throw Error('Outstanding intervention');
     if(this.request)this.begin(b);
@@ -114,10 +117,12 @@ export class PairedControls extends ControlStudy{
     if(!available.length||implied||b.left<start.price+2||!b.canUndo&&!(this.restart&&b.canReset)){
       this.close(true);return;
     }
-    const pressed=available.includes(q.seed.intent)?q.seed.intent:available[0];
+    const probe=this.chooseProbe(available,b,q);
+    if(!probe){this.close(true);return}
+    const {pressed}=probe;
     this.trial={paired:true,source,b,pressed};
     this.counts.pressed++;
-    const meaningTest={pressed,paired:true,compared:records.length,assigned:[...direct],reserve:start.price};
+    const meaningTest={...probe,paired:true,compared:records.length,assigned:[...direct],reserve:start.price};
     return {action:{action_ref:'ACTION'+pressed,data:{}},source,strategy:'factorized',prediction:true,
       modeling:{question:{relation:'distinguishControls',meaningTest,terms:[],hypotheses:[]}}};
   }
