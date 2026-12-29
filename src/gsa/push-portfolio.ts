@@ -127,9 +127,9 @@ function route(b: PushSpace, start: State, limit: number, mode: TransportMode): 
   const sites = [...floor].filter((p) => to.some((m) => m.has(p)) && from.some((m) => m.has(p)));
   let used = 0;
   // Try the true command price first when there is room for another
-  // search. Reserve most of the budget for the cheaper component keys.
+  // search. Keep a separate reserve for the cheaper component keys.
   if (mode === 'auto' || mode === 'least-actions') {
-    const slice = mode === 'auto' ? Math.min(100000, Math.floor(limit / 5)) : limit;
+    const slice = mode === 'auto' ? Math.min(330000, Math.floor(limit * 0.55)) : limit;
     const priced = compactTransport(b, start, sites, slice, true);
     if (priced?.status === 'solved') return { ...priced, strategy: 'least-actions' };
     if (priced?.status === 'exhausted') return priced;

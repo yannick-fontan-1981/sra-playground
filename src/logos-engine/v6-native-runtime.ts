@@ -370,6 +370,17 @@ export interface NativeV6RuntimeConfiguration {
   acquisitionFamilies?: { supports: SupportNavigation; recall: NativeFamily; framed?: FramedTransfer; outline?: OutlineService; inventory?: ObservedInventory; reaction?: OrderedReaction; reactive?: ReactiveContact; chart?: ChartNavigation; recolor?: TopologicalRecolor; axial?: AxialQuestion; window?: WindowQuestion; recruitment?: OrderedRecruitment; workshop?: RankedWorkshop; symbols?: SymbolTransactions; morphology?: NativeMorphologyFamily; feedback?: NativeFeedbackFamily; fields?: AddressedMaterial; binding?: ObservedBinding; preparations?: LinkedTemporalPreparation; preview?: NativePreviewPacking; selectedRigid?: NativeSelectedRigid };
 }
 
+// A session retains the evidence of earlier levels. Size its index once
+// from the declared campaign, including a smaller session cap when present.
+// Reserve four entries per ticket (observation, transition, evidence and
+// composition) as a sizing estimate, not a bound on individual writes.
+// The kernel continues to enforce an absolute ceiling on every transaction.
+export function campaignNodeLimit(budgets: NativeBudgets): number {
+  const total = budgets.levelActionCaps.reduce((sum, cap) => sum + cap, 0);
+  const actions = Math.min(total, budgets.maxActions ?? total);
+  return Math.max(16_384, Math.min(65_536, 4 * actions));
+}
+
 export class NativeV6Runtime implements NativeV6Backend {
   readonly sourceCommit = NATIVE_V6_REFERENCE_COMMIT;
   readonly sourceDigest: string;
@@ -640,7 +651,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     this.levelActiveTimeMs = v6LevelActiveTimeMs(input.budgets.parallelWorkers);
     this.initialized = true; this.sessionId = input.sessionId; this.current = freeze(structuredClone(input.observation)); this.budgets = freeze(structuredClone(input.budgets));
     await this.timed(this.current.level, async () => {
-      this.knowledge = new NativeKnowledgeStore(this.sourceDigest, this.sessionId, undefined, execution.yieldControl);
+      this.knowledge = new NativeKnowledgeStore(this.sourceDigest, this.sessionId, campaignNodeLimit(input.budgets), execution.yieldControl);
       await this.knowledge.commit(this.families.flatMap(family => [
         { id: `family_state:${family.id}`, kind: 'family_state' as const, family: family.id, value: familyCheckpoint(family),
           relations: [{ relation: 'controlled_by', target: `family_activation:${family.id}` }] },
