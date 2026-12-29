@@ -38,6 +38,8 @@ Pour chaque nouveau jeu, fixer les règles ci-dessous dans sa fiche avant de con
 
 ## 4. Fiches de jeu
 
+- [PicoKosmos — PICO](../src/games/pico/specification.md)
+
 - [Poignées et dimensions — HDDM](../src/games/hddm/specification.md)
 
 - [Handle Interlock — HDL3](../src/games/hdl3/specification.md)
