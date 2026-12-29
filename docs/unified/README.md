@@ -12239,3 +12239,19 @@ La [comparaison masquée](../../scripts/unified/factorial-floor.mjs) conserve da
 [Le lecteur des changements](../../src/gsa/factors/functional-roles.mjs) maintient un référentiel provisoire lorsqu’un autre objet s’anime. Si deux mobiles également plausibles prédisent des déplacements incompatibles, il s’abstient. Il peut distinguer ce qui se déplace, ce qui se transforme sur place, une réserve qui décroît, une compensation, une commande suivie d’un changement distant ou encore la destination d’un prochain contact. Une interprétation garde une rivale. Une disparition sous le mobile peut être une occultation. L’identification d’une commande après l’observation de deux états n’établit pas un contrôle causal.
 
 Le [formateur commun](../../scripts/unified/teach-meaning-branches.mjs) avec `--roles` applique le lecteur sur les mêmes 34 778 interventions de 60 univers résolus. L’historique ne contient que les gestes de la partie, sans proposer les résultats des essais alternatifs au lecteur. Un rôle est assigné dans 30 276 cas (87,06 %) contre 13 834 (39,78 %). Cela comprend le rôle faible de candidat. Après exclusion des univers apparentés, [les cinq plis](evidence/U354a-branches.json.gz) contiennent de 3 711 à 5 676 couples chemin–mesure. Leur union couvre 12 rôles, 21 relations, 14 familles de sens et 18 cohérences. Cette couverture mesure des hypothèses représentables, sans démontrer leur usage utile. [Les tests](../../tests/unified/functional-roles.test.mjs) contrôlent notamment l’ambiguïté des acteurs, les déplacements non axiaux et l’inversion d’un changement distant. Candidat expérimental `counted-factoredfunctionalroles`.
+
+### U354b · La qualité de la reconnaissance ne préjuge pas de celle de la décision
+
+[Mesure isolée](evidence/U354b-ranking.json) sur 34 778 interventions, dont 29 966 reçoivent un rôle autre que le simple candidat (86,16 %). Des rôles dépendant de changements observés s’appliquent dans 25 238 cas. Parmi les prévisions principales vérifiables du lecteur combiné, 26 005 sur 27 567 concordent, dont 1 382 sur 1 671 héritées d’un parent. Ce compte inclut les prévisions négatives fréquentes. Une absence de passage est généralement facile à prédire.
+
+[L’épreuve](../../scripts/unified/semantic-choice-audit.mjs) compare les gestes d’une même situation. Les ex æquo se partagent un point. Les 5 817 choix où les résultats diffèrent permettent de mesurer la sélection d’un meilleur effet. Un passage était disponible dans 401 cas. L’historique local est mis à jour après le choix, avec la seule conséquence de la décision historique.
+
+| Classement | Meilleur effet | Passage quand disponible |
+|---|---:|---:|
+| Uniforme | 61,07 % | 47,36 % |
+| U352c initial et local | 57,91 % | 45,43 % |
+| U354a initial | 59,84 % | 48,09 % |
+| U354a local | 55,94 % | 47,55 % |
+| U354a initial et local | 56,66 % | 46,09 % |
+
+Une meilleure lecture d’un changement local ne donne pas le sens de la préférence entre deux changements. La priorité est d’apprendre cette différence sur des effets comparables, en conservant les autres compétences. La mesure isolée ignore leurs propositions et leurs coûts. Le classement uniforme sur les alternatives disponibles ne représente pas le comportement du pilote.
