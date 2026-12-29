@@ -127,6 +127,8 @@ Pour activer la [relance](../../gsa/revive-search.ts) dans un client TypeScript 
 
 #### Relais et plans de remplissage
 
+Le mode `createRelayTransportPortfolio(limit, bytes, 'factor')` associe au moteur direct un [essai par composantes](../../gsa/component-trial.ts). Il recherche des plans locaux alternatifs pour les groupes de charges, avec les autres charges retirées ou immobilisées. Le [planificateur commun](../../gsa/component-schedule.ts) peut déplacer librement les petits groupes et doit exécuter chaque commande sur le graphe complet. Si une autre charge empêche d’atteindre le point d’appui, les deux groupes peuvent être réunis pour un nouvel essai. L’échec d’un ordonnancement ne prouve aucune impasse.
+
 Deux calculs sont partagés entre les candidats issus d’une même position. La [mise à jour de l’affectation](../../gsa/assignment-family.ts) réutilise la solution du parent quand une seule ligne de coûts change. Si la liste des destinations change, le coût est recalculé. Le [calcul des régions](../../gsa/component-cuts.ts) traite en un parcours toutes les positions où replacer une charge après l’avoir soulevée. Il suppose un graphe simple non orienté.
 
 Les [dépendances de trajet](../../gsa/route-dependencies.ts) relient les opérations qui utilisent une même ressource. Un passage doit rester libre jusqu’au dernier trajet qui le traverse. Une étape temporaire peut être créditée après le départ de la charge si son arrivée suivante est justifiée. Deux opérations indépendantes peuvent être créditées dans un autre ordre. Les priorités favorisent alors les placements disponibles ou la libération d’un passage. Cette information ne supprime aucune action légale.
