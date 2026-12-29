@@ -8,26 +8,26 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U319a** · [Détail des réponses, croisements et fonctions exercées](evidence/U319a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U320a** · [Détail des réponses, croisements et fonctions exercées](evidence/U320a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 168 d’entre eux, dont 161 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 180 d’entre eux, dont 173 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 18 / 1 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 13 / 23 / 6 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 43 / 20 / 13 | 3 / 0 |
-| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 13 / 11 / 1 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 4 / 29 / 4 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 39 / 53 / 15 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 50 / 19 / 6 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 53 / 88 / 29 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 71 / 55 / 38 | 5 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 23 / 7 / 1 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 56 / 4 | 0 / 0 |
-| Échelle | 82 | 54 | 0 | 125 | — | 14 / 4 / 3 | 0 / 0 |
-| Transposition | 207 | 104 | 0 | 0 | — | 18 / 15 / 8 | 1 / 0 |
-| Récursivité | 207 | 104 | 0 | 0 | — | 9 / 18 / 4 | 0 / 1 |
+| Abstraction | 207 | 104 | 0 | 0 | — | 20 / 1 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 14 / 27 / 6 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 46 / 20 / 13 | 3 / 0 |
+| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 15 / 11 / 1 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 5 / 31 / 4 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 41 / 56 / 16 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 54 / 20 / 6 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 56 / 93 / 31 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 79 / 63 / 44 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 25 / 12 / 2 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 63 / 4 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 18 / 4 / 3 | 0 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 19 / 15 / 8 | 1 / 0 |
+| Récursivité | 207 | 104 | 0 | 0 | — | 10 / 18 / 4 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
 
@@ -85,7 +85,7 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U309c](evidence/U309c-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U313z](evidence/U313z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U319a W016` lit un dossier, `--check U319a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U320a W016` lit un dossier, `--check U320a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11706,3 +11706,12 @@ La présence de ces enquêtes dans GSA et les contrôles locaux ne mesurent pas 
 - L’analyse des séquences simultanées sépare foyers actifs et nouvellement exposés, fermeture et simple progression, engagement partiel et résultat acquis. Le plan est confronté à la concaténation et à la perte d’un signal partagé.
 
 Les contrôles de dépendance sont des simulations sous hypothèses. L’applicabilité en jeu et les gains restent à mesurer sous masque après les 207 familles.
+
+### U320a · W152 à W163, suites incomplètes et lois concurrentes
+
+[173 modèles et 173 principes sur 207](evidence/U320a-questions.json.gz), soit 83,57 % du socle. [Contrôles distincts](evidence/U320a-expansion.json) dans `counted-factoredsequencetrials`. Les colonnes sont dérivées de la frise perçue. Les essais ne changent aucun rang après une lacune.
+
+- Le lecteur croise les suites et les antécédents compatibles. Il teste la croissance de plusieurs sites à la frontière, les périodes et franchissements, les produits d’attributs, les rebonds et les séries alternées à vitesses distinctes.
+- L’énumération modulaire sépare vitesse et accélération y compris sans triplet consécutif visible. Une période mesurée de 5 peut imposer une réponse unique là où une période de 6 en laisse trois. La réponse commune, les conditions initiales discriminantes et l’instant du prochain changement restent distincts.
+- Les bilans autorisent plusieurs débits couplés sous conservation globale. La restitution des identités après un contact est confrontée au retour sans étiquette. Une valeur inscrite est vérifiée sur son support, indépendamment des prédictions intermédiaires.
+- La lecture de secours n’intervient qu’en l’absence de réponse des règles précédentes et lorsqu’un seul choix satisfait les nouvelles contraintes discriminantes. Le test de raccordement obtient une décision nouvelle après croissance multiple, vérifie l’inversion des adresses puis l’abstention en cas de réponses identiques. Ce résultat est local. L’effet natif reste à éprouver.

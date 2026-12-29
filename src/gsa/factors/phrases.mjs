@@ -7,6 +7,7 @@ import {trendClaims} from './trends.mjs';
 import {rankedGrowth} from './field-tests.mjs';
 import {extend} from './interventions.mjs';
 import {forecasts} from './credence.mjs';
+import {studySeries,commonContinuation} from './series-study.mjs';
 export const value=t=>form(t.patch)+'@'+t.colors.join();
 const paint=t=>t.patch.tokens.map(v=>v?t.colors[v-1]:-1);
 
@@ -165,14 +166,14 @@ export function superposition(xs,choices){
   return {field:'occupancy',rule:'composition',meta:rule,checks,cost:1,confidence:.5,
     strength:checks-1/xs.length,allowed};
 }
-export function continuations(data,choices,options={}){
+export function continuations(data,choices,options={},extension){
   const answers=[];
   const xs=data.includes(undefined)?data:[...data,undefined],gap=xs.indexOf(undefined);
   if(xs.filter(Boolean).length!==xs.length-1||xs.length<4||choices.length<2)return [];
   const estimates=[],parts=[],contacts=[];
   measurements(xs,choices,options,(field,read,meta={})=>{
     const values=xs.map(t=>t?read(t):undefined);
-    if(options.trendTests)parts.push({field,read,meta,values});
+    if(options.trendTests||extension)parts.push({field,read,meta,values});
     const series=values.filter(v=>v!=null);
     const represented=new Set(series).size>=2&&series.length===values.length-1&&series.length<=7&&gap===values.length-1;
     const lesson=represented?options.credence:undefined;
@@ -201,7 +202,8 @@ export function continuations(data,choices,options={}){
     answers.push({field:'contact',rule:'reappearance',meta:proof,allowed,checks,cost:3,confidence:.5,
       strength:checks-3/xs.length});
   }
-  if(parts.length)answers.push(...trendClaims(parts,choices,gap,options));
+  if(extension)extension.study=studySeries(xs,choices,gap,parts,contacts);
+  if(options.trendTests&&parts.length)answers.push(...trendClaims(parts,choices,gap,options));
   if(options.fieldTests&&!options.noFactor&&!options.noCardinality){
     const fill=rankedGrowth(xs,choices);
     if(fill)answers.push(fill);
@@ -211,8 +213,9 @@ export function continuations(data,choices,options={}){
   return answers.sort((a,b)=>b.strength-a.strength);
 }
 export function conclusion(xs,choices,options={}){
-  const answers=continuations(xs,choices,options);
-  if(!answers.length)return;
+  const extension=options.sequenceTrials?{}:undefined;
+  const answers=continuations(xs,choices,options,extension);
+  if(!answers.length)return commonContinuation(extension?.study);
   let active=choices.map((_,i)=>i);
   for(const score of new Set(answers.map(t=>t.strength))){
     const peers=answers.filter(t=>t.strength===score);
@@ -221,7 +224,7 @@ export function conclusion(xs,choices,options={}){
     active=candidates;
     if(active.length===1){
       const index=active[0],rivals=answers.filter(t=>!t.allowed.includes(index));
-      return {index,answers,rivals,score};
+      return {index,answers,rivals,score,...extension?.study&&{study:extension.study}};
     }
   }
 }

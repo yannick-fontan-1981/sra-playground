@@ -16,7 +16,8 @@ function direct(s,options){
   const t=g.options[index].t,p=midpoint(t.bbox);
   const proof={box:g.target.box,axis:g.axis,interior:g.gap<g.xs.length,gap:g.gap,
     observed:g.xs.filter(Boolean).length,choices:g.options.map(t=>t.t.bbox),index,
-    answers,opposed:rivals.length,score,done:g.remaining===1};
+    answers,opposed:rivals.length,score,done:g.remaining===1,
+    ...g.answer.study&&{study:g.answer.study,extended:!!g.answer.extended}};
   if(options.fieldTests)proof.fields=fieldContrasts(g.xs,g.options,g.answer,combineFields);
   const support=answers.filter(t=>t.allowed.includes(index));
   const checks=Math.max(...support.map(t=>t.checks));
@@ -130,5 +131,7 @@ export function report(e,proposal,n,credit,ref,command){
   }
   if(credit)return {credited:true,anticipated:proposal.proof.done,...trends&&{trends}};
   if(!matched)(e.blockedValues??=new Set()).add(JSON.stringify([proposal.proof.box,proposal.expected]));
-  return {matched};
+  return {matched,...proposal.proof.study&&{tested:{position:proposal.proof.gap,
+    predicted:proposal.expected,actual:value(ink(n.rows,proposal.direct.target.box,proposal.direct.base)),
+    extended:proposal.proof.extended}}};
 }
