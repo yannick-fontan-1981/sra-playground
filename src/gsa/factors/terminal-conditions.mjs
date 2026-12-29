@@ -20,9 +20,10 @@ function matches(t,feature){
   if(b==null)return;
   return (a===t.signA)&&(b===t.signB);
 }
-function signatures(records){
+function signatures(records,onlyFlags=false){
   const raw=[];
   for(const [j]of vocabulary.entries())raw.push({op:'flag',j});
+  if(onlyFlags)return raw;
   const width=Math.max(0,...records.map(t=>t.values.length));
   for(let j=0;j<width;j++){
     const xs=[...new Set(records.map(t=>t.values[j]).filter(finite))].sort((a,b)=>a-b);
@@ -56,7 +57,8 @@ function candidate(test,records){
   return {...test,weight:utility,known,base,high,low,key:[code.join(''),inverse].sort()[0]};
 }
 
-export function terminalRules(records,{pairs=8,minimum=1}={}){
+const firstStage=new WeakMap();
+export function terminalRules(records,{pairs=8,minimum=1,onlyFlags=false,previous}={}){
   if(records.length<3||records.reduce((n,t)=>n+t.won,0)<minimum)return {tested:0,unique:[]};
   const predictions=new Map();
   let tested=0;
@@ -67,7 +69,16 @@ export function terminalRules(records,{pairs=8,minimum=1}={}){
     const seen=predictions.get(h.key);
     if(!seen||h.weight>seen.weight)predictions.set(h.key,h);
   };
-  for(const first of signatures(records))attempt({first});
+  if(previous){
+    const state=firstStage.get(previous);
+    if(!state||state.rows.length!==records.length||state.rows.some((x,i)=>x!==records[i]))
+      throw Error('Inconsistent observation history');
+    for(const [k,h] of state.predictions)predictions.set(k,h);
+  }
+  for(const first of signatures(records,onlyFlags)){
+    if(previous&&first.op==='flag')continue;
+    attempt({first});
+  }
   const top=[...predictions.values()].sort((a,b)=>b.weight-a.weight).slice(0,pairs);
   for(const [i,a]of top.entries())for(const b of top.slice(i+1)){
     if(tag(a.first)===tag(b.first))continue;
@@ -75,7 +86,9 @@ export function terminalRules(records,{pairs=8,minimum=1}={}){
       attempt({first:a.first,second:b.first,signA,signB});
   }
   const unique=[...predictions.values()].sort((a,b)=>b.weight-a.weight).map(({key,...h})=>h);
-  return {tested,unique};
+  const result={tested,unique};
+  if(onlyFlags&&pairs===0)firstStage.set(result,{rows:records.slice(),predictions});
+  return result;
 }
 
 export function votes(rules,feature,budgets){

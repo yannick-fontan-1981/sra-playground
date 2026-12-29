@@ -11,6 +11,7 @@ import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
 import {frameCounts} from './contrast-frames.mjs';
+import {TerminalChoice,terminalCounts} from './terminal-choice.mjs';
 import {ResponseLearning,checkLesson,learningCounts} from './response-learning.mjs';
 import {ConditionalActions,conditionCounts} from './conditional-actions.mjs';
 import {EffectPossibilities,possibilityCounts} from './effect-possibilities.mjs';
@@ -349,6 +350,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    terminalGrowth:!!checkpoint.terminalGrowth&&!cut.includes('terminalgrowth'),
     responseDynamic:!!checkpoint.responseDynamic&&!cut.includes('responsedynamic'),
     responsePrior:!!checkpoint.responsePrior&&!cut.includes('responseprior'),
     responseLearning:!!checkpoint.responseLearning&&!cut.includes('responselearning'),
@@ -516,6 +518,10 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.terminalGrowth){
+      this.terminalChoice??=new TerminalChoice(this.responsePrior,this.stats.terminalChoices??=terminalCounts());
+      this.terminalChoice.boundary();
+    }
     if(this.options.responseLearning)this.world.responseLearning=new ResponseLearning(
       this.responsePrior,!!this.options.responseDynamic,this.stats.responses??=learningCounts());
     if(this.options.conditionalWorlds)this.world.conditional=new ConditionalActions(
@@ -796,6 +802,10 @@ export class Reasoner{
       pulse||likeness||signalTrial||conditional?undefined:open,left,tried,actualInput);
     if(responseChoice?.proof.switched)plan={...responseChoice.choice,bodies:plan.bodies,
       options:plan.options,margin:responseChoice.proof.gain};
+    const finishing=this.terminalChoice?.decide(s.raw??s,plan,
+      pulse||likeness||signalTrial||conditional||responseChoice?undefined:open,left,tried,actualInput);
+    if(finishing?.proof.changed)plan={...finishing.choice,bodies:plan.bodies,
+      options:plan.options,margin:finishing.proof.gain};
     const c=plan.command,a=action(c);
     if(this.stats.marginals&&plan.course){
       const proof=plan.course.proof;
@@ -931,6 +941,7 @@ export class Reasoner{
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
     if(conditional)question.conditional=conditional.proof;
     if(responseChoice)question.responseChoice=responseChoice.proof;
+    if(finishing)question.finishing=finishing.proof;
     if(signalTrial)question.signalTest=signalTrial.proof;
     if(likeness)question.likeness=likeness.proof;
     if(pulse)question.pulse=pulse.proof;
@@ -974,6 +985,7 @@ export class Reasoner{
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
       this.world.responseLearning?.restore();
+      this.terminalChoice?.boundary();
       this.world.pulse?.interrupt();
       this.world.futureChoice?.interrupt();
       this.world.opportunities?.interrupt();
@@ -1031,6 +1043,7 @@ export class Reasoner{
     const signalTest=e.signalTests?.observe(measured,observedInput,p.signalTrial,credit);
     e.conditional?.observe(p.s.raw??p.s,observedInput,measured,credit);
     e.responseLearning?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,o.state==='GAME_OVER');
+    this.terminalChoice?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,o.state==='GAME_OVER');
     const likeness=e.likeness?.observe(measured,observedInput,p.likeness,credit);
     const continuationTest=e.continuations?.observe(p.s.raw??p.s,p.observation.available_action_refs.map(k=>Number(k.slice(6))),
       o.state==='NOT_FINISHED'?n?.raw??n:undefined,o.available_action_refs.map(k=>Number(k.slice(6))),

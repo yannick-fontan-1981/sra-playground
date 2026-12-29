@@ -12188,3 +12188,20 @@ L’apprentissage de U350a reçoit très peu de refus sur des épisodes qui ont 
 | 90 | 58,00 % | 60,14 % | 79,98 % |
 
 **Lecture.** Avec l’inné supplémentaire, passer de dix à trente règles vaut moins d’un choix terminal en espérance et le passage à 90 ne montre aucun gain net. La sélection à 30 améliore le critère terminal dans huit univers et le dégrade dans six. Sur les 341 occasions suivant une première réussite locale, on passe de 58,06 % avec l’inné seul à 60,65 % avec trente règles. En contrepartie, la qualité moyenne de choix d’un effet immédiat baisse. Utiliser la prévision terminale pour toutes les décisions paraît donc mal justifié. La suite doit comparer un déclenchement sélectif à un élargissement permanent, à budget mesuré. Aucune de ces comparaisons rétrospectives ne prouve de nouvelle victoire. Reproduction par `node scripts/unified/terminal-dose.mjs`.
+
+### U351b · Élargissement déclenché par une ambiguïté
+
+Le [sélecteur](../../src/gsa/factors/terminal-choice.mjs) part des interventions dont la préférence initiale reste proche. Il utilise d’abord au plus trois conditions simples. Si une conclusion de niveau paraît plausible mais que des options restent en concurrence, il construit des seuils à partir des valeurs déjà rencontrées, les combine puis laisse voter au plus trente partitions distinctes. Une prévision terminale ne reçoit le droit de modifier un geste que si elle distingue suffisamment les options. La mémoire locale conserve jusqu’à 96 exemples dans l’univers et se vide au changement d’univers.
+
+| [Même archive et mêmes alternatives](evidence/U351b-costs.json) | Déclenchement sélectif | Élargissement permanent |
+|---|---:|---:|
+| Générations approfondies | 833 | 5 280 |
+| Conditions évaluées | 306 271 | 1 482 251 |
+| Partitions distinctes cumulées | 132 789 | 740 834 |
+| Votes | 120 663 | 504 350 |
+| Meilleur effet parmi 5 817 décisions | 81,83 % | 80,13 % |
+| Passage parmi 401 occasions | 60,06 % | 60,14 % |
+| Univers en hausse / en baisse sur ce dernier critère, face à l’inné seul | 5 / 0 | 8 / 6 |
+| Temps processeur du classement, en secondes | 1,251 | 5,531 |
+
+Le nombre de conditions évaluées baisse de 79,34 %. La durée est une mesure ponctuelle du classement hors chargement, sans le coût du moteur complet. Cette comparaison mesure la stratégie progressive dans son ensemble, y compris la décision de s’abstenir. Elle ne sépare pas la valeur du déclencheur de celle de l’abstention. Le choix des paramètres s’appuie sur ce laboratoire. Il reste à le tester sur les décisions natives. Les politiques `counted-factoredterminalgrowth` et `counted-factoredterminalboth` diffèrent par l’accès au modèle préalable issu des autres univers. Les [tests](../../tests/unified/terminal-conditions.test.mjs) vérifient la conservation de mémoire entre niveaux et son isolation entre univers.

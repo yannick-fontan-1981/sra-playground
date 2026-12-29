@@ -39,3 +39,28 @@ test('a finite memory retains evidence across successive completions without cro
   assert.equal(b.model().unique.length,0);
   assert.equal(b.cases,0);
 });
+
+import {selectTerminal,TerminalChoice} from '../../src/gsa/factors/terminal-choice.mjs';
+import {scan} from '../../src/gsa/factors/scene.mjs';
+test('a progressive scan reproduces the exhaustive scan when expanded, without double charging',()=>{
+  const rows=[row(1),row(8,1),row(2),row(6,1),row(4)];
+  const first=terminalRules(rows,{onlyFlags:true,pairs:0});
+  const next=terminalRules(rows,{previous:first}),complete=terminalRules(rows);
+  assert.deepEqual(next.unique,complete.unique);
+  assert.equal(first.tested+next.tested,complete.tested);
+  assert.throws(()=>terminalRules(rows.slice(1),{previous:first}));
+  const m=new TerminalMemory();
+  for(const r of rows)m.record(r,!!r.won);
+  const reduced=selectTerminal(m,[row(1),row(1)],undefined);
+  assert.equal(reduced.wide,false);assert.equal(reduced.tested,first.tested);
+  const expanded=selectTerminal(m,[row(1),row(8)],undefined);
+  assert(expanded.wide&&expanded.scores[1]>expanded.scores[0]);
+});
+test('learning crosses a level boundary in one universe, not between two independent pilots',()=>{
+  const a=new TerminalChoice(),b=new TerminalChoice(),s=scan([[0,0,0],[0,1,0],[0,0,0]]);
+  a.observe(s,{d:1},undefined,true,false);
+  a.boundary();
+  assert.equal(a.memory.cases,1);assert.equal(a.previous,undefined);
+  assert.equal(b.memory.cases,0);
+  assert.equal(a.decide(s,{command:{d:2},relation:'response',route:[2]},[],3,()=>false,x=>x),undefined);
+});
