@@ -2,6 +2,7 @@
 // is proposed. The prior and the local learner use the same reader.
 // Co-occurring labels do not provide independent votes for one event.
 import {resolveTie} from './role-comparison.mjs';
+import {SuccessGrammar,describeEvent,recallGain} from './success-grammar.mjs';
 import {FunctionalOrder} from './functional-order.mjs';
 import {aftermath,hypotheses} from './functional-roles.mjs';
 import {MeaningTree,recognize,readings,measureBasis} from './meaning-branches.mjs';
@@ -47,11 +48,13 @@ export function previousView(view,n,command,claims,credit,functions=false){
 export class MeaningChoice{
   constructor(lessons=[],counts=meaningCounts(),options={}){
     this.counts=counts;this.tree=new MeaningTree(lessons);this.options=options;
+    if(options.grammar)this.grammar=new SuccessGrammar(options.grammar);
     if(options.order)this.order=new FunctionalOrder(this.tree,options.order,{staticOnly:options.frozen});
     this.boundary();
   }
   boundary(restore=false){
     if(!restore)this.order?.boundary();
+    this.grammar?.boundary();
     this.previous=undefined;this.view=undefined;this.pending=undefined;
   }
   before(s,graph){
@@ -75,7 +78,8 @@ export class MeaningChoice{
       const reasoning=interpret(this.tree,readings(view,c,plan));
       if(counts&&reasoning.claims.some(t=>Object.hasOwn(hypotheses,t.path[2])))counts.invoked++;
       const order=this.order?.evaluate(view,c,reasoning.claims);
-      const preference=tie&&{...tie(c),order};
+      const recall=this.grammar?.forecast(describeEvent(view,c,reasoning.claims));
+      const preference=tie&&{...tie(c),order,...recall&&{recall}};
       return {...reasoning,p,c,order,preference};
     };
     const current=examine(initial),seen=new Set([opKey(current.c)]);
@@ -90,6 +94,12 @@ export class MeaningChoice{
       if(seen.has(k))continue;
       seen.add(k);r.alternatives++;
       const candidate=examine(q);
+      if(this.grammar){
+        if(!candidate.claims.length)continue;
+        const net=recallGain(current.preference,candidate.preference,delta,this.grammar.counts);
+        if(net!=null&&net>gain){chosen=candidate;gain=net}
+        continue;
+      }
       if(this.order){
         // Reject unsupported changes, even when a raw novelty model
         // predicts an effect. At least one candidate role must bind.
@@ -127,6 +137,12 @@ export class MeaningChoice{
       if(gain>0&&grounded.length)counts.selected++;
       if(gain>0&&current.leaders.some(t=>Object.hasOwn(hypotheses,t.claim.path[2])))counts.displaced++;
     }
+    if(this.grammar){
+      const z=this.grammar.counts;
+      if(!this.grammar.witnesses)z.cold++;
+      else if(!this.grammar.history.length)z.started++;
+      if(gain>0)z.issued++;
+    }
     if(!chosen.claims.length)return;
     r.roots+=chosen.claims.length;r.forecasts+=chosen.leaders.length;
     for(const {r:h}of chosen.leaders){
@@ -140,7 +156,9 @@ export class MeaningChoice{
       votes:chosen.leaders.map(({r})=>r),gain,switched:!!gain,
       candidates:seen.size,before:current.order?.value??current.value,after:chosen.order?.value??chosen.value,
       ...chosen.order&&{order:chosen.order},
-      ...chosen.preference&&{priority:{fixed:chosen.preference.fixed,terminal:chosen.preference.terminal,
+      ...chosen.preference?.recall&&{recall:{fixed:chosen.preference.fixed,
+        before:current.preference.recall,after:chosen.preference.recall}},
+      ...chosen.order&&chosen.preference&&{priority:{fixed:chosen.preference.fixed,terminal:chosen.preference.terminal,
         localBefore:current.order.intent,localAfter:chosen.order.intent}}}};
   }
   observe(n,c,credit,over){
@@ -153,6 +171,17 @@ export class MeaningChoice{
     if(t.switched&&credit)r.won++;
     this.order?.observe(view,t.chosen,n,credit,over,t.switched);
     const {claims,leaders}=t.chosen;
+    if(this.grammar){
+      const z=this.grammar.counts;
+      if(t.switched){
+        if(credit)z.won++;
+        else if(over)z.refused++;
+        else if(claims.some(m=>{const b=measureBasis(m,n,false);return b.local||b.related}))z.positive++;
+        else z.partial++;
+        if(t.chosen.preference.recall.ending>.2)z[credit?'confirmed':'contradicted']++;
+      }
+      this.grammar.observe(view,c,claims,n,credit,over);
+    }
     for(const claim of claims){
       const measured=measureBasis(claim,over?undefined:n,credit);
       const old=this.tree.trace(claim.path).length;

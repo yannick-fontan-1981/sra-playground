@@ -13,6 +13,7 @@ import {AccessChanges,inquiryCounts} from './access-changes.mjs';
 import {frameCounts} from './contrast-frames.mjs';
 import {orderCounts} from './functional-order.mjs';
 import {AddressSpace,addressCounts} from './possible-addresses.mjs';
+import {recallCounts} from './success-grammar.mjs';
 import {MeaningChoice,meaningCounts} from './meaning-choice.mjs';
 import {TerminalChoice,terminalCounts} from './terminal-choice.mjs';
 import {ResponseLearning,checkLesson,learningCounts} from './response-learning.mjs';
@@ -353,15 +354,16 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    successGrammar:!!checkpoint.successGrammar&&!cut.includes('successgrammar'),
     effectContrast:!!checkpoint.effectContrast&&!cut.includes('effectcontrast'),
     actionTransport:!!checkpoint.actionTransport&&!cut.includes('actiontransport'),
     roleComparison:!!checkpoint.roleComparison&&!cut.includes('rolecomparison'),
     functionalOrder:!!checkpoint.functionalOrder&&!cut.includes('functionalorder'),
-    functionalRoles:!!checkpoint.functionalRoles&&!cut.includes('functionalroles'),
+    functionalRoles:!!checkpoint.functionalRoles&&!cut.includes('functionalroles')&&!(checkpoint.successGrammar&&cut.includes('successgrammar')),
     addressSpace:!!checkpoint.addressSpace&&!cut.includes('addressspace'),
     meaningFrozen:!!checkpoint.meaningFrozen&&!cut.includes('meaningfrozen'),
     meaningPrior:!!checkpoint.meaningPrior&&!cut.includes('meaningprior'),
-    meaningBranches:!!checkpoint.meaningBranches&&!cut.includes('meaningbranches'),
+    meaningBranches:!!checkpoint.meaningBranches&&!cut.includes('meaningbranches')&&!(checkpoint.successGrammar&&cut.includes('successgrammar')),
     terminalGrowth:!!checkpoint.terminalGrowth&&!cut.includes('terminalgrowth'),
     responseDynamic:!!checkpoint.responseDynamic&&!cut.includes('responsedynamic'),
     responsePrior:!!checkpoint.responsePrior&&!cut.includes('responseprior'),
@@ -531,6 +533,7 @@ export class Reasoner{
       if(options.meaningPrior&&!meaningPrior)throw Error('Missing anonymous role paths');
       this.meaningChoice=new MeaningChoice(options.meaningPrior?meaningPrior:[],
         this.stats.meaningBranches=meaningCounts(),{frozen:!!options.meaningFrozen,
+          grammar:options.successGrammar&&(this.stats.successGrammar=recallCounts()),
           order:options.functionalOrder&&(this.stats.functionalOrder=orderCounts()),
           roles:options.functionalRoles&&(this.stats.functionalRoles=Object.fromEntries(
             'governed guessed responded effects invoked choices rivals exact displaced incomplete passed confirmed contradicted selected earned'.split(' ').map(k=>[k,0])))});
@@ -834,7 +837,7 @@ export class Reasoner{
       options:plan.options,margin:finishing.proof.gain};
     const semantic=this.meaningChoice?.decide(plan,
       pulse||likeness||signalTrial||conditional||responseChoice?.proof.switched||finishing?.proof.changed?undefined:open,
-      left,tried,actualInput,this.options.roleComparison?c=>({
+      left,tried,actualInput,this.options.roleComparison||this.options.successGrammar?c=>({
         fixed:e.responseLearning?.priorScore(s.raw??s,c),
         terminal:this.terminalChoice?.terminalRank?.get(opKey(c))
       }):undefined);
