@@ -69,3 +69,26 @@ test('only the declared register and table factorial baseline joins the single c
   assert.deepEqual(configuration(without),{...configuration(full),tapeTests:false,tableTrials:false});
   assert.deepEqual(contrasts([{policy:'counted-'+without}]),[]);
 });
+
+test('signed factorial contrasts require four independent arms from the same decision source',async()=>{
+  const {interactions}=await import('../../scripts/unified/review-subsets.mjs');
+  const arm=(tag,suffix,finished,won,gestures)=>({tag,policy:'counted-factoredcoupledchecks'+suffix,
+    cohort:'panel',history:'fixed',manifest:'c'.repeat(64),source:'d'.repeat(40),
+    totals:{games:10,levels:42,finished,won,gestures},cost:{undo:1,reset:0},
+    footprint:tag.repeat(64),trajectory:tag.repeat(64)});
+  const base=arm('0','withouttapetrialstabletrials',4,17,95);
+  const a=arm('1','withouttabletrials',5,19,94);
+  const b=arm('2','withouttapetrials',6,20,96);
+  const both=arm('3','',8,21,94);
+  const check=(extra={})=>interactions([b,a,base,{...both,...extra}]);
+  const [v]=check();
+  assert.deepEqual(v.tags,['0','1','2','3']);
+  assert.deepEqual(v.games,{values:[4,5,6,8],a:1,b:2,aGivenB:2,bGivenA:3,interaction:1});
+  assert.equal(v.gestures.interaction,-1);assert.equal(v.levels.interaction,-1);
+  for(const k of ['manifest','cohort','history','source','families'])assert.deepEqual(check({[k]:'other'}),[]);
+  assert.deepEqual(interactions([base,a,b]),[]);
+  assert.throws(()=>check({trajectory:b.trajectory}));
+  assert.throws(()=>check({footprint:base.footprint}));
+  assert.throws(()=>check({tag:'2'}));
+  assert.throws(()=>interactions([base,a,b,both,{...a,trajectory:b.trajectory}]));
+});

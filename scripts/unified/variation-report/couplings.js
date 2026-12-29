@@ -112,6 +112,18 @@ function bindRoutes(){
   apply(byId.get('W014'));
 }
 
+function factorialPanel(){
+  if(!joined.interactions?.length)return '';
+  const sign=n=>(n>0?'+':'')+fmt(n);
+  return joined.interactions.map(x=>{
+    const lines=[['Jeux',x.games],['Niveaux',x.levels],['Gestes',x.gestures],['Annulations',x.undo],['Reprises',x.reset]];
+    return '<h4>Les registres et les réécritures interagissent-ils ?</h4>'+
+      '<p>A représente la lecture des registres, B les réécritures typées. Toutes les autres options sont conservées. L’interaction soustrait les deux effets séparés à l’effet combiné.</p>'+
+      table(['Mesure',...['Socle','A seul','B seul','A + B'].map((l,i)=>l+' · '+qr(x.tags[i])),'Effet A','Effet B','Interaction'],
+        lines.map(([label,r])=>[label,...r.values.map(fmt),sign(r.a),sign(r.b),sign(r.interaction)]))+
+      '<p class="hint">Une interaction nulle sur les totaux peut masquer des effets opposés. Les scores et les gestes sont aussi comparés intégralement dans le tableau principal.</p>';
+  }).join('');
+}
 function panelHistory(native){
   const paired=joined.comparison;
   const summary=t=>native.find(v=>v.tag===t.tag);
@@ -132,7 +144,7 @@ function panelHistory(native){
     table(['Passage','Jeux','Niveaux','Gestes','Annulations','Reprises','Scores identiques','Gestes identiques'],paired.map(t=>{
       const r=summary(t),mark=v=>v?'Oui':'Non';
       return [qr(t.tag),fmt(r.totals.finished),fmt(r.totals.won),fmt(r.totals.gestures),fmt(r.cost.undo),fmt(r.cost.reset),mark(t.scores),mark(t.moves)];
-    }))+isolated+coverage+'<p class="hint">Les résultats avec et sans compteur servent à contrôler la mesure. Les passages répétés sur ce panel ne sont pas des évaluations sur de nouveaux univers.</p></section>';
+    }))+isolated+factorialPanel()+coverage+'<p class="hint">Les résultats avec et sans compteur servent à contrôler la mesure. Les passages répétés sur ce panel ne sont pas des évaluations sur de nouveaux univers.</p></section>';
 }
 
 function activityPanel(native){

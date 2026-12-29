@@ -64,3 +64,43 @@ export function questionGroups(rows,dimensions){
   }
   return {initial:classify(rows.filter(t=>t.initial)),extra:classify(rows.filter(t=>!t.initial))};
 }
+
+// Same SHA and source manifest. Never replace a missing arm by a score
+// from an earlier checkpoint, even if its command digest looks identical.
+export function interactions(rows){
+  const policy='counted-factoredcoupledchecks';
+  const arms={base:policy+'withouttapetrialstabletrials',a:policy+'withouttabletrials',
+    b:policy+'withouttapetrials',both:policy};
+  const labels=Object.keys(arms);
+  const group=(x,y)=>['source','history','cohort','manifest'].every(k=>x[k]&&x[k]===y[k])&&
+    x.totals.games===y.totals.games&&x.totals.levels===y.totals.levels;
+  const plain=rows.filter(v=>!v.families);
+  return plain.filter(v=>v.policy===arms.base).flatMap(base=>{
+    const matched=labels.map(key=>plain.filter(t=>t.policy===arms[key]&&group(base,t)));
+    if(matched.some(set=>!set.length))return [];
+    for(const set of matched)for(const run of set){
+      assert.match(run.footprint,/^[0-9a-f]{64}$/);
+      assert.match(run.trajectory,/^[0-9a-f]{64}$/);
+      assert.equal(run.footprint,set[0].footprint);
+      assert.equal(run.trajectory,set[0].trajectory);
+    }
+    const sample=matched.map(set=>set[0]);
+    const tags=sample.map(v=>v.tag);
+    assert.equal(new Set(tags).size,4);
+    const scores=sample.map(v=>v.footprint===base.footprint);
+    const moves=sample.map(v=>v.trajectory===base.trajectory);
+    const measure=get=>{
+      const values=sample.map(get),[z,a,b,ab]=values;
+      assert(values.every(x=>Number.isSafeInteger(x)&&x>=0));
+      return {values,a:a-z,b:b-z,aGivenB:ab-b,bGivenA:ab-a,interaction:ab-a-b+z};
+    };
+    const games=measure(t=>t.totals.finished),levels=measure(t=>t.totals.won);
+    const gestures=measure(t=>t.totals.gestures);
+    const undo=measure(t=>t.cost.undo),reset=measure(t=>t.cost.reset);
+    for(let i=0;i<sample.length;i++)for(let j=0;j<i;j++){
+      if(sample[i].footprint===sample[j].footprint)for(const t of [games,levels])assert.equal(t.values[i],t.values[j]);
+      if(sample[i].trajectory===sample[j].trajectory)for(const t of [gestures,undo,reset])assert.equal(t.values[i],t.values[j]);
+    }
+    return [{source:base.source,tags,scores,moves,games,levels,gestures,undo,reset}];
+  });
+}

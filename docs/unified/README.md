@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U334a** · [Détail des réponses, croisements et fonctions exercées](evidence/U334a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U336a** · [Détail des réponses, croisements et fonctions exercées](evidence/U336a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -93,8 +93,9 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U326e](evidence/U326e-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U326p](evidence/U326p-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U326s](evidence/U326s-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
+| [U326t](evidence/U326t-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U334a W016` lit un dossier, `--check U334a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U336a W016` lit un dossier, `--check U336a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11937,3 +11938,11 @@ Dans 96 des 17 938 paires horizontales et 86 des 13 160 paires verticales, deux 
 Dans la dernière expérience 1 288 mots sont encore mal lus malgré l’abstention sur les mots incompatibles avec l’unité supposée. Une longueur divisible par une unité ancienne ne prouve pas que celle-ci soit restée valide. L’étalonnage a plus de données que les deux témoins. Il ne constitue pas une victoire autonome. Il reste hors pilote.
 
 **Protocole de séparation.** Conserver toutes les autres options de U325z. Comparer sur la même source les deux options actives (U325z), les registres seuls des deux (U326q), les réécritures typées seules des deux (U326t) et les deux retirées (U326b). Le quatrième cas est déclaré séparément des contrôles unitaires pour calculer l’interaction, y compris si une seule modification rétablit une trajectoire. Ne jamais déduire l’effet natif des seuls résultats sur les mots artificiels.
+
+### U336a · Effet marginal identifié sur les 138 jeux
+
+Le [contrôle U326t](evidence/U326t-verdict.json) ne désactive que `tapeTests` par rapport à [U325z](evidence/U325z-verdict.json). Même source, mêmes 451 modules, même population, mêmes antécédents. Les empreintes des scores **et des commandes** redeviennent exactement celles de U313z. Les 16 028 gestes vérifiés comprennent 32 annulations et 5 reprises. Coût cumulé 2 534,682 s, coût processeur 3 018,153 s. Aucun nouveau jeu ni niveau perdu par rapport à la référence. Les 61 jeux terminés et 447 niveaux incluent la récupération de la perte du candidat.
+
+Dans cette configuration, activer le bloc des registres coûte un jeu et cinq niveaux. Il faut distinguer le comptage des occurrences, la simulation de l’exécution et la comparaison des affichages. Ce résultat ne les départage pas, et il ne transforme pas la récupération en gain de transfert. Les [207 familles codées](evidence/U336a-expansion.json) restent dans la version intégrale à corriger. U326t est un bras de contrôle. [Registre](evidence/U336a-questions.json.gz).
+
+**Critère du correctif.** Ne pas supprimer les essais sur les registres. Mettre en concurrence les lectures par plage, par graduation et par largeur établie en cours de partie. Une lecture secondaire doit bénéficier d’un appui visible distinct de la prévision à contrôler. Mesurer les choix modifiés et les contradictions. U326q puis U326b complètent la comparaison à quatre bras. Les retraits sont limités au laboratoire de qualification, sans consultation d’un échec individuel.
