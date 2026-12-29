@@ -172,6 +172,10 @@ export class ContactIntent{
     return t;
   }
   effect(n,test){return prediction(n,test)}
+  challenge(t,ok){
+    if(!t.terminal||!ok)return;
+    this.rejected.add(t.frame+'/'+t.goal);
+  }
   observe(s,n,c,credit,t){
     const r=this.counts;
     if(t)r.selected++;

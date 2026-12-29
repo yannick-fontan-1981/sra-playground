@@ -1,5 +1,6 @@
 // Operational hypotheses learned from streams in other environments.
 // The proposer has no notion of trial arm, donor, recipient or level.
+import {ConcurrentReadings} from './concurrent-readings.mjs';
 import {MaskStudy} from './mask-study.mjs';
 import {ObligationStudy} from './obligation-study.mjs';
 import {TransportStudy} from './transport-study.mjs';
@@ -81,6 +82,7 @@ export class Inferences{
     this.occupation=new Occupation({handoverTests:options.handoverTests,roundLaws:options.roundLaws,coupledChecks:options.coupledChecks});
     if(options.syntax)this.sequences=new Sequences(this.lessons,options);
     this.probes=[];
+    if(options.measureRoute)this.readings=new ConcurrentReadings({learn:options.learnRoute});
     if(options.contactIntent)this.probes.push(this.intentStudy=options.conditionalArrival?
       new PrerequisiteStudy({opportunity:options.arrivalOpportunity,reserve:options.reserveArrival}):new ContactIntent());
     if(options.actionTransport)this.probes.push(this.actionTransport=new TransportStudy({contrast:options.effectContrast}));
@@ -121,6 +123,7 @@ export class Inferences{
   }
   boundary(){
     this.attendance.pending=undefined;
+    this.readings?.boundary();this.nominee=undefined;
     this.occupation.boundary();
     this.sequences?.boundary();
     for(const study of this.probes)study.boundary();
@@ -155,7 +158,14 @@ export class Inferences{
     if(context)saved.restored(context);
     for(const {study,snapshot}of observations)if(study!==saved)study.restoreRecords(snapshot);
   }
+  concurrent(s,chosen,realize){
+    const current=this.nominee;
+    this.nominee=undefined;
+    if(current?.s!==s)return;
+    return this.readings.prepare(this.intentStudy,current.proposal,chosen,realize);
+  }
   offer(s,menu,left,plans){
+    this.nominee=undefined;
     if(left<1||this.options.noPlan)return;
     for(const study of this.probes){
       const test=study.propose(s.raw??s,menu,left);
@@ -166,6 +176,15 @@ export class Inferences{
         ?{ref:previous.ref,remaining:test.suffix}:undefined;
       plans.push({command,terms:t?[t]:[],relation:proof.law,route:[token(command)],utility,continued,
         inference:{...proof,terminal},trialInference:test,study});
+      if(this.readings&&study===this.intentStudy){
+        const proposal=plans.at(-1);
+        this.nominee={s,proposal};
+        const support=this.readings.support(study,test);
+        if(support){
+          proposal.parallelSupport=support;
+          proposal.utility+=.35*Math.min(3,Math.log2(1+support));
+        }
+      }
     }
     const entry=this.sequences?.propose(s,menu,left);
     if(entry){

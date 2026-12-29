@@ -354,6 +354,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    learnRoute:!!checkpoint.learnRoute&&!cut.includes('learnroute'),
+    measureRoute:!!checkpoint.measureRoute&&!cut.includes('measureroute'),
     reserveArrival:!!checkpoint.reserveArrival&&!cut.includes('reservearrival'),
     arrivalOpportunity:!!checkpoint.arrivalOpportunity&&!cut.includes('arrivalopportunity'),
     conditionalArrival:!!checkpoint.conditionalArrival&&!cut.includes('conditionalarrival'),
@@ -562,6 +564,7 @@ export class Reasoner{
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
     if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
     if(this.inferences?.intentStudy)this.stats.intentStudy=this.inferences.intentStudy.counts;
+    if(this.inferences?.readings)this.stats.parallelReadings=this.inferences.readings.counts;
     if(this.inferences?.intentStudy?.preparation)this.stats.preparation=this.inferences.intentStudy.preparation;
     if(this.inferences?.actionTransport)this.stats.actionTransport=this.inferences.actionTransport.counts;
     if(this.inferences?.obligationStudy)this.stats.obligationStudy=this.inferences.obligationStudy.counts;
@@ -997,7 +1000,8 @@ export class Reasoner{
       h.appraisal=evaluation.proof;
       return evaluation;
     });
-    this.pending={ref,c,s,signalTrial:signalTrial?.proof,likeness:likeness?.proof,pulse:pulse?.proof,peerForecast,classForecast,anticipatedChange,test,witnesses,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
+    const concurrent=this.inferences?.readings&&this.inferences.concurrent(s,plan,actualInput);
+    this.pending={ref,c,s,concurrent,signalTrial:signalTrial?.proof,likeness:likeness?.proof,pulse:pulse?.proof,peerForecast,classForecast,anticipatedChange,test,witnesses,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
       snapshot:{competition:plan.receipt?.competition,hash:o.frame_hash,status:o.state,menu:o.available_action_refs.join(','),tracks:new Map(e.tracks),ref}};
     this.stats.made++;
@@ -1179,6 +1183,7 @@ export class Reasoner{
     const accord=this.accord?.observe(e,p,n,event,credit,ref);
     const surface=n&&e.surface?.revise(n,ref,p.s,e.surface.groups,event);
     const interpretation=reflect(e,p,n,credit,ref,this.options.scopeRevision);
+    this.inferences?.readings?.read(p.concurrent,observedInput,n?.raw??n,credit);
     const inference=this.inferences?.observe(p,n,credit,this.options.noFilmEvidence?undefined:next.film,next.left);
     const itinerary=this.courses?.observe(p.s,n,p.c,credit,ref,p.plan,next.film);
     const inventory=reviseInventory(p,n,credit,ref,o.state==='GAME_OVER');
