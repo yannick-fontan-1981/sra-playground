@@ -103,6 +103,32 @@ export function identify(s,n,c){
 }
 export const unique=(m,k)=>m.signs.get(k)?.length===1?m.signs.get(k)[0]:undefined;
 
+// The largest label can be a hole in the background. Candidate
+// fragments must have shared more than one displacement and remain
+// unambiguous. Different positions are grounds for abstention.
+export function jointParts(m,q,a,b){
+  return a.fragments.filter(t=>unique(m,t.tag)===a&&unique(q,t.tag)===b).map(t=>t.tag);
+}
+export function witnessParts(samples,tags,observation){
+  for(const tag of tags){
+    if(!samples.has(tag))samples.set(tag,new Set());
+    samples.get(tag).add(observation);
+  }
+}
+export function repeatedParts(samples){
+  return [...samples].filter(([,positions])=>positions.size>=2).map(([tag])=>tag);
+}
+export function locateParts(m,ref){
+  const labels=[ref.tag,...ref.alternates??[]];
+  let id,actor;
+  for(const tag of labels){
+    const t=unique(m,tag);if(!t)continue;
+    if(actor&&actor!==t)return;
+    id??=tag;actor=t;
+  }
+  if(actor)return {actor,tag:id};
+}
+
 const parseTag=g=>+g.split('/')[0];
 export const id=t=>key(t.p);
 export function signature(m,tiles){

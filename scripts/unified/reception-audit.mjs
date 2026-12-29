@@ -12,8 +12,8 @@ import {decode} from './distill-records.mjs';
 import {scan,move} from '../../src/gsa/factors/scene.mjs';
 import {Passage,proposal,answer} from '../../src/gsa/factors/passage.mjs';
 const board=(t,w)=>t&&scan(decode(t,w));
-function visit(list,log,offset){
-  const sensor=new Passage();
+function visit(list,log,offset,parts){
+  const sensor=new Passage(parts);
   let a=board(list[0].frame,list[0].w),had=0;
   const origins=[];
   for(const [i,event]of list.entries()){
@@ -42,14 +42,14 @@ function visit(list,log,offset){
   }
   return {had,identified:!!sensor.sensor.selected,origins};
 }
-export function passageData(data){
+export function passageData(data,parts=false){
   matchSet(data.map(t=>t.source),successes);
   const rows=[],tally={};
   for(const {source,trace,audit}of data){
     const episodesSeen=[];
     let offset=0;
     for(const list of episodes(source,trace)){
-      const entry=visit(list,audit.rows,offset);
+      const entry=visit(list,audit.rows,offset,parts);
       offset+=list.length;
       episodesSeen.push(entry);
       for(const t of entry.origins)for(const q of t.choices)

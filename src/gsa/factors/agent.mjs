@@ -371,6 +371,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    receiverParts:!!checkpoint.receiverParts&&!cut.includes('receiverparts'),
+    receiverCommitment:!!checkpoint.receiverCommitment&&!cut.includes('receivercommitment'),
     receiverQuestions:!!checkpoint.receiverQuestions&&!cut.includes('receiverquestions'),
     receiverPaths:!!checkpoint.receiverPaths&&!cut.includes('receiverpaths'),
     operationEvidence:!!checkpoint.operationEvidence&&!cut.includes('operationevidence'),
@@ -606,7 +608,7 @@ export class Reasoner{
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.receiverPaths){
-      this.receiver=new ReceiverInquiry(checkReception(receiving),receiverPrior(destinations),options.receiverQuestions);
+      this.receiver=new ReceiverInquiry(checkReception(receiving),receiverPrior(destinations),options.receiverQuestions,options.receiverCommitment,options.receiverParts);
       this.stats.receiverPaths=this.receiver.counts;
     }
     if(this.keyStudy?.counts)this.stats.pairedControls=this.keyStudy.counts;

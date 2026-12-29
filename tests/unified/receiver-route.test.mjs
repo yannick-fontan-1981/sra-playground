@@ -78,3 +78,35 @@ test('an arrival without a public transition retires a particular visit and gran
   assert.equal(r.counts.terminal,0);
   assert.equal(r.counts.reached,1);assert.equal(r.counts.refused,1);
 });
+
+test('an agreed intermediate motion can continue a test, never after a block or an identity change',()=>{
+  const r=prepared(),s=board(3),options=controls.map(plan);
+  r.carry=true;
+  const start=r.decide(s,plan(1),options,12,identity);
+  assert.equal(start.proof.projected,3);
+  const next=board(4);
+  r.observe(s,start.choice.command,next,false,false);
+  assert(r.promise);
+  const other={...plan(1),relation:'contact',route:[1,1],utility:4};
+  const follow=r.decide(next,other,options,11,identity);
+  assert(follow.proof.continued);assert.equal(follow.proof.projected,2);
+  assert.equal(follow.choice.command.d,4);
+  r.observe(next,follow.choice.command,next,false,false);
+  assert(!r.promise);assert.equal(r.counts.blocked,1);
+  assert(!r.decide(next,other,options,10,identity));
+  assert.equal(r.counts.continued,1);
+});
+test('only a shorter route to the unchanged target can keep its claim against a contact proposal',()=>{
+  const r=prepared(),s=board(3),options=controls.map(plan);
+  r.carry=true;
+  const offer=r.decide(s,plan(1),options,12,identity);
+  r.observe(s,offer.choice.command,board(4),false,false);
+  assert(r.promise);
+  const saved=r.promise,p={...plan(2),relation:'contact',route:[2]};
+  assert(!r.decide(s,p,options,10,identity));
+  r.promise=saved;
+  assert(!r.decide(board(4,false,7),p,options,10,identity));
+  r.promise=saved;
+  assert(!r.decide(board(4),{...p,terminal:true},options,9,identity));
+  assert(!r.promise);
+});

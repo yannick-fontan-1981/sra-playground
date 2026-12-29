@@ -9,7 +9,7 @@ import {attributesOf,recognitions} from './receiver-attributes.mjs';
 import {Reliability} from './reception-evidence.mjs';
 import {move,key,at,unit} from './scene.mjs';
 
-export const receiverFields='checked missing ready isolated explored proposed cases expanded accessible choices aligned alternative active conflicts probes deferred taken avoided interrupted moves blocked shifted absent reached refused terminal loss revised observations questions recalibrated invalid';
+export const receiverFields='checked missing ready isolated explored proposed cases expanded accessible choices aligned alternative active conflicts probes deferred taken avoided interrupted moves blocked shifted absent reached refused terminal loss revised observations questions recalibrated invalid waiting continued overlap retained';
 export const receiverCounts=()=>Object.fromEntries(receiverFields.split(' ').map(k=>[k,0]));
 const eligible=t=>t&&!t.route&&!t.inputProjection&&['response','responseTo','activation'].includes(t.relation);
 const reverse=[0,2,1,4,3];
@@ -109,16 +109,31 @@ export function compareDestinations(plans,remaining,active=true){
     value:quality(best,'consensus')};
 }
 
+// A previously funded experiment earns a further step only if the
+// last input moved its subject as predicted. New evidence may change
+// the path. A return to the same or a longer route loses the claim.
+export function remainingInquiry(promise,plans){
+  if(!promise)return;
+  const best=plans.find(p=>p.description===promise.description&&p.steps<promise.steps);
+  if(!best)return;
+  return {best,first:best.path[0].command,continued:true,conflict:promise.conflict,
+    parents:promise.parents,value:promise.value};
+}
+
+const tentative=p=>p?.relation==='contact'&&p.route?.length&&!p.course&&!p.inputProjection&&
+  !p.completion&&!p.terminal;
+
 export class ReceiverInquiry{
-  constructor(rules,prior,active=true){
+  constructor(rules,prior,active=true,carry=false,parts=false){
+    this.carry=carry;
     this.rules=rules;this.prior=prior;this.active=active;
     this.counts=receiverCounts();
-    this.sensor=new Passage();this.evidence=new Reliability(rules);
+    this.sensor=new Passage(parts);this.evidence=new Reliability(rules);
     this.boundary();
   }
   boundary(){
     this.sensor.reset();this.evidence.reset();this.visits=new Set();this.refusals=new Set();
-    this.pending=this.current=undefined;
+    this.pending=this.current=this.promise=undefined;
   }
   view(s){
     if(this.current?.s!==s)this.current={s,view:this.sensor.read(s)};
@@ -129,13 +144,17 @@ export class ReceiverInquiry{
     this.pending=undefined;
     c.checked++;
     const view=this.view(s);
+    const held=this.promise;
+    this.promise=undefined;
+    if(held)c.waiting++;
     if(!view){c.missing++;return}
     c.ready++;
-    if(!eligible(plan)||!alternatives?.length||left<1){c.isolated++;return}
+    const open=eligible(plan);
+    if(!(open||held&&tentative(plan))||!alternatives?.length||left<1){c.isolated++;return}
     const allowed=new Map();
     const original=actual(plan.command,plan).d;
     for(const p of [plan,...alternatives]){
-      if(!eligible(p))continue;
+      if(!eligible(p)&&p!==plan)continue;
       const d=actual(p.command,p).d;
       if(!move(d)||allowed.has(d))continue;
       allowed.set(d,p);
@@ -145,20 +164,22 @@ export class ReceiverInquiry{
     const {plans,stats}=routes(view,this.sensor,this.rules,this.prior,[...allowed.keys()],left,
       this.refusals,this.visits,this.evidence);
     for(const [k,n]of Object.entries(stats))c[k]+=n;
-    const answer=compareDestinations(plans,left,this.active);
+    const answer=remainingInquiry(held,plans)??(open&&compareDestinations(plans,left,this.active));
     if(!answer){c.deferred++;return}
+    if(answer.continued){c.continued++;if(!open)c.overlap++}
     const {best,first,investigation,conflict,parents,value}=answer;
     const selected=allowed.get(first),gain=value-(plan.utility-selected.utility);
     c.choices++;c.conflicts+=+conflict;
     if(investigation)c.active++;
     const changed=first!==original;
     c[changed?'alternative':'aligned']++;
-    if(changed&&gain<=0){c.avoided++;return}
+    if(!answer.continued&&changed&&gain<=0){c.avoided++;return}
     const proof={changed,first,parents,conflict,projected:best.steps,unknown:best.uncertain,
       arrival:best.name,score:best.consensus,gain,contact:best.ancestral,earlier:best.early,
+      ...answer.continued&&{continued:true},
       ...investigation&&{test:{reserve:investigation.probe.restore,gain:investigation.gain}}};
     c.proposed++;
-    this.pending={proof,description:best.description};
+    this.pending={proof,description:best.description,value};
     return {choice:selected,proof};
   }
   observe(s,action,n,credit,loss){
@@ -194,6 +215,11 @@ export class ReceiverInquiry{
         const event={credit:'terminal',loss:'loss',moves:'moves',stays:'blocked',
           absent:'absent',elsewhere:'shifted',missing:'invalid'}[reading.kind];
         c[event]++;
+        if(this.carry&&proof.projected>1&&reading.kind==='moves'){
+          this.promise={description:pending.description,steps:proof.projected,
+            conflict:proof.conflict,parents:proof.parents,value:pending.value};
+          c.retained++;
+        }
         if(proof.projected===1){
           c.reached+=+(reading.kind==='moves'||credit);
           c.refused+=+(!credit&&reading.kind==='moves');

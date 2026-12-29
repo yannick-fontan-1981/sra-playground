@@ -3,7 +3,7 @@
 // occupant, and actual transport along the proposed control direction.
 // A vacated cell exposes evidence about the floor, not a target label.
 import {MotionEvents} from './couplings.mjs';
-import {unique,emblems} from './marks.mjs';
+import {unique,emblems,jointParts,witnessParts,repeatedParts} from './marks.mjs';
 import {parts,annotate,rate} from './facets.mjs';
 import {support} from './grounds.mjs';
 import {unit,move,at,grain} from './scene.mjs';
@@ -62,16 +62,12 @@ export class MotionView{
       this.distinct.add(observation);
       // Foreground and revealed background can move together as
       // complementary masks. Keep both until a substrate separates them.
-      for(const {tag}of item.a.fragments){
-        if(unique(item.m,tag)!==item.a||unique(item.q,tag)!==item.b)continue;
-        if(!this.fragments.has(tag))this.fragments.set(tag,new Set());
-        this.fragments.get(tag).add(observation);
-      }
+      witnessParts(this.fragments,jointParts(item.m,item.q,item.a,item.b),observation);
       if(item.ref===ref)current=item;
     }
     if(!current||this.distinct.size<2)return;
     counts.distinct++;
-    const tags=[...this.fragments].filter(([,samples])=>samples.size>=2).map(([tag])=>tag);
+    const tags=repeatedParts(this.fragments);
     counts.alternatives+=tags.length;
     const views=tags.flatMap(tag=>observations(current,tag,roles,known,counts));
     views.sort((a,b)=>Number(b.tracked.revealed)-Number(a.tracked.revealed)||

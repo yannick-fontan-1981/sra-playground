@@ -2,7 +2,7 @@
 // cargo, door or command semantics. Retain the evidence for that binding
 // and ask what the same displacement does on different receiving sites.
 import {MotionEvents} from './couplings.mjs';
-import {emblems,unique} from './marks.mjs';
+import {emblems,jointParts,witnessParts,repeatedParts,locateParts} from './marks.mjs';
 import {tiles} from './tiling.mjs';
 import {annotate,cues} from './facets.mjs';
 import {encode} from './induction.mjs';
@@ -20,9 +20,11 @@ const read=(s,{d,phase})=>{
 export function situate(s,ref){
   if(!s||!ref)return;
   const m=read(s,ref);
-  const actor=m&&unique(m,ref.tag);
-  if(!actor)return;
+  const hit=m&&locateParts(m,ref);
+  if(!hit)return;
+  const {actor,tag}=hit;
   annotate(m);
+  if(tag!==ref.tag)ref={...ref,tag,alternates:[ref.tag,...ref.alternates.filter(t=>t!==tag)]};
   return {m,actor,ref};
 }
 
@@ -58,25 +60,33 @@ export function answer({m,actor,ref},d,n,profit=false,defeat=false){
   if(!n)return {kind:'missing'};
   const q=read(n,ref);
   if(!q||q.cells.length!==m.cells.length)return {kind:'missing'};
-  const next=unique(q,ref.tag),before=actor.p,front=at(before,unit[d]);
+  const next=locateParts(q,ref)?.actor,before=actor.p,front=at(before,unit[d]);
   const old=q.at(before);
   const kind=!next?'absent':next===old?'stays':q.at(front)===next?'moves':'elsewhere';
   const effects=m.cells.filter(x=>x!==actor&&x!==m.at(front)&&!same(x,q.at(x.p))).length;
-  return {kind,effects,revealed:old?.code};
+  return {kind,effects,revealed:old?.code,
+    ...ref.alternates&&kind==='moves'&&{witnesses:jointParts(m,q,actor,next)}};
 }
 export class Passage{
-  constructor(){this.reset()}
+  constructor(parts=false){this.parts=parts;this.reset()}
   reset(){
+    if(this.parts)this.fragments=new Map();
     this.sensor=new MotionEvents();this.samples=0;this.entered=new Set();
     this.revealed=new Set();this.classes=new Map();this.previous=this.last=undefined;
   }
-  read(s){return situate(s,this.sensor.selected)}
+  read(s){
+    const ref=this.sensor.selected;
+    if(!ref)return;
+    if(!this.parts)return situate(s,ref);
+    return situate(s,{...ref,alternates:repeatedParts(this.fragments).filter(t=>t!==ref.tag)});
+  }
   learn(view,d,response){
     const {m,actor}=view,t=m.at(at(actor.p,unit[d]));
     this.entered.add(key(actor.p));
     if(!['moves','stays'].includes(response.kind))return;
     const data=record(this.classes,t?.code);
     if(response.kind==='moves'){
+      if(this.parts&&response.witnesses)witnessParts(this.fragments,response.witnesses,key(actor.p)+'/'+d);
       data.free++;
       this.entered.add(key(t.p));
       if(response.revealed!=null)this.revealed.add(response.revealed);
@@ -93,7 +103,8 @@ export class Passage{
       if(!this.sensor.selected)return;
       for(const {m,q,a,b,c}of seen){
         if(q.at(at(a.p,unit[c.d]))!==b)continue;
-        this.learn({m,actor:a},c.d,{kind:'moves',revealed:q.at(a.p)?.code});
+        this.learn({m,actor:a},c.d,{kind:'moves',revealed:q.at(a.p)?.code,
+          ...this.parts&&{witnesses:jointParts(m,q,a,b)}});
       }
     }else if(view)this.learn(view,d,response??answer(view,d,n));
   }
