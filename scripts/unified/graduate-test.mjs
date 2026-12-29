@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['profiles','profiles','directtotal directsupport directchanged directcorrect directgained directlost directfresh directnewRight directnewGained directnewLost countstotal countssupport countschanged countscorrect countsgained countslost countsfresh countsnewRight countsnewGained countsnewLost jointtotal jointsupport jointchanged jointcorrect jointgained jointlost jointfresh jointnewRight jointnewGained jointnewLost relativetotal relativesupport relativechanged relativecorrect relativegained relativelost relativefresh relativenewRight relativenewGained relativenewLost relativeJointtotal relativeJointsupport relativeJointchanged relativeJointcorrect relativeJointgained relativeJointlost relativeJointfresh relativeJointnewRight relativeJointnewGained relativeJointnewLost'],
   ['confirmations','confirmations','retained discarded reevaluated'],
   ['needs','needs','forecasts distinct focus translated answered opposite right wrong changed unforeseen claimed novel novelRight rescued priorCorrect alternatives contrasted priced influenced sensitive selected higher lower revision'],
   ['consumerCounts','consumerCounts','plans compared redirected states changed contrary unresolved excluded partial alternatives restored temporary prerequisites lost reordered chosen confirmed expected matched'],

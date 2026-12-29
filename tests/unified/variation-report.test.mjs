@@ -16,6 +16,9 @@ test('the offline report retains both sides, each distinct proposal and its sepa
   assert.deepEqual(data.grounding.map(t=>t.combined),[0,3]);
   assert.equal(data.diversity.projections,230);
   assert.equal(data.diversity.items,1399);
+  assert.equal(data.diversity.bounds.all.numeric.indistinguishable,6055);
+  assert.equal(data.diversity.neighbors.totals.scale.newFirst,3004);
+  assert.equal(data.diversity.frames.native.at(-1).available,17);
   assert.equal(data.diversity.classes[data.diversity.groups['Q01.042']].length,35);
   assert.equal(data.diversity.curve.length,6);
   assert.deepEqual(data.diversity.native.map(r=>r.newFirst),[1,1,1,1,1,1]);

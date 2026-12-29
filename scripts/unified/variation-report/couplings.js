@@ -148,6 +148,40 @@ function sizesPanel(){
     '<p>Dans cet essai de laboratoire on exclut la question entière du cas à prédire. À chaque largeur, vingt sélections équilibrées se relaient. La même valeur à deviner est conservée dans tous les essais. Une valeur est inédite si les trois mesures de départ ne la contiennent pas. On peut retrouver une bonne possibilité et ne jamais la classer première.</p>'+
     '</details>';
 }
+const evidenceLevels={numeric:'Trois valeurs',channel:'Nature de la mesure',related:'Autres effets visibles',scale:'Seconde échelle'};
+function orderPanel(){
+  const {bounds,neighbors}=data.diversity;
+  const t=neighbors.totals.scale;
+  return '<details id="orderProof"><summary>Départager les réponses dans les quatorze questions</summary>'+
+    '<p>Une question entière à la fois est tenue à l’écart. Les autres familles votent à partir des lectures comparables. Ajouter une précision conserve le classement précédent si aucune famille ne possède de cas comparable. Les options numériques restent identiques.</p>'+
+    '<p><b>'+fmt(t.first)+' premières réponses exactes sur '+fmt(t.readings)+'</b> au laboratoire, contre '+fmt(t.baseline)+
+    '. Sur les valeurs inédites, '+fmt(t.newFirst)+' sur '+fmt(t.novel)+' contre '+fmt(t.newBaseline)+'.</p>'+
+    '<label for="orderLevel">Détail par question selon l’information ajoutée</label> <select id="orderLevel">'+
+    Object.entries(evidenceLevels).map(([key,value])=>'<option value="'+key+'" '+(key==='scale'?'selected':'')+'>'+value+'</option>').join('')+'</select>'+
+    '<div id="orderRows"></div>'+
+    '<p class="hint">Un nombre positif indique une correction nette. Les cas inédits sont ceux dont le résultat diffère des trois autres lectures. On ne les identifie qu’après observation. Les valeurs de cette section portent sur des interventions construites au laboratoire.</p>'+
+    '<h4>Pourquoi certaines erreurs résistent-elles ?</h4>'+
+    '<p>On regroupe les lectures que le classement ne peut pas distinguer. Après l’essai, la réponse la plus fréquente dans chaque groupe donne un plafond optimiste. Avec trois valeurs seulement, 13 066 groupes ne contiennent qu’un exemple.</p>'+
+    table(['Information disponible','Cas impossibles à distinguer','Options insuffisantes au plafond','Marge de classement','Plafond après coup'],Object.entries(bounds.all).map(([k,b])=>[
+      evidenceLevels[k],fmt(b.indistinguishable),fmt(b.missing),fmt(b.ranking),fmt(b.ceiling)]))+
+    '<p>Les trois premières colonnes de chiffres répartissent les mêmes '+fmt(t.readings-t.baseline)+' erreurs de départ. Le plafond ne constitue pas une prévision réalisable. Sur un jeu inconnu, une seconde échelle ou une mesure associée ne sont utilisables que si le moteur les a effectivement observées.</p>'+
+    '</details>';
+}
+function bindOrder(){
+  const control=$('orderLevel'),{totals,folds}=data.diversity.neighbors;
+  const delta=n=>(n>0?'+':'')+fmt(n);
+  const line=(label,r)=>[label,fmt(r.readings),fmt(r.gain),fmt(r.loss),delta(r.first-r.baseline),
+    fmt(r.newFirst)+' / '+fmt(r.novel),delta(r.newFirst-r.newBaseline)];
+  const update=()=>{
+    const k=control.value,total=totals[k];
+    $('orderRows').innerHTML='<p aria-live="polite">'+fmt(total.improved)+' questions progressent et '+fmt(total.worse)+' reculent. '+
+      'Gain net de '+delta(total.first-total.baseline)+' réponses sur '+fmt(total.readings)+', dont '+delta(total.newFirst-total.newBaseline)+' inédites.</p>'+
+      table(['Question','Lectures','Corrections','Erreurs introduites','Bilan','Inédites exactes','Bilan inédit'],
+        [...questions.map(([key,title],i)=>line('Q'+String(i+1).padStart(2,'0')+' · '+title,folds[key][k])),line('<b>Ensemble</b>',total)]);
+  };
+  control.onchange=update;
+  update();
+}
 function framePanel(native){
   const frames=data.diversity.frames;
   if(!frames)return '';
@@ -188,7 +222,7 @@ function flowPanel(native){
     '<details id="repeatedProof"><summary>Que se passe-t-il si le pilote déclenche plus souvent ?</summary>'+
     '<p>Sur le même parcours, on dissimule à la méthode une valeur déjà rencontrée. Le rappel direct reste disponible au témoin. Les '+fmt(d.recovered)+' prévisions supplémentaires ne donnent aucune commande au pilote.</p>'+
     bar('Analogie',d.correct,d.tested)+bar('Dernière valeur',d.repeat,d.tested)+bar('Règle simple sur trois mesures',d.stableSimple,d.tested)+
-    '<p>'+fmt(d.tested)+' résultats lisibles. Face au rappel direct, l’analogie corrige '+fmt(d.rightMore)+' prévisions et en dégrade '+fmt(d.lostMore)+'. Cette intervention teste la précision à gestes constants.</p></details>'+sizesPanel()+framePanel(native)+'</section>';
+    '<p>'+fmt(d.tested)+' résultats lisibles. Face au rappel direct, l’analogie corrige '+fmt(d.rightMore)+' prévisions et en dégrade '+fmt(d.lostMore)+'. Cette intervention teste la précision à gestes constants.</p></details>'+sizesPanel()+framePanel(native)+orderPanel()+'</section>';
 }
 function roleSummary(){
   return '<section id="roleProof"><div class="barline"><h3>Que change la conséquence dans le plan ?</h3><span class="badge">Deux témoins connus</span></div>'+

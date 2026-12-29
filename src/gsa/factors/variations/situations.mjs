@@ -5,6 +5,7 @@ import {anticipateCurve,gradeCurve} from '../exposure-curve.mjs';
 import {library,transfer,certificate,alternativesAfterScaling,elementary,rankMeasurements} from './analogy.mjs';
 import {locus,move,unit} from '../scene.mjs';
 import {opKey} from '../effects.mjs';
+import {proposeProfiles,assessProfiles} from '../visible-profiles.mjs';
 import {weighOptions,creditDecision,creditClaim,checkClaim} from '../effect-relevance.mjs';
 
 
@@ -96,18 +97,19 @@ export class MaterialAnalogies{
     if(this.previous)this.counts.interrupted++;
     this.previous=undefined;
   }
-  record({name,cell},value,ref,cues){
+  record({name,cell},value,ref,cues,channels){
     if(!Number.isSafeInteger(value)||value<0)return;
     if(!this.records.has(name))this.records.set(name,Array(4).fill(null));
     const rows=this.records.get(name),prior=rows[cell];
     if(prior?.value===value){
       if(prior.ref===ref)return;
       if(cues)prior.cues=cues;
+      if(channels)prior.channels=channels;
       prior.count++;prior.ref=ref;
       if(prior.count>=2)prior.conflict=false;
     }else{
       if(prior)this.counts.conflicts++;
-      rows[cell]={value,ref,count:1,conflict:!!prior,...cues&&{cues}};
+      rows[cell]={value,ref,count:1,conflict:!!prior,...cues&&{cues},...channels&&{channels}};
     }
   }
   imagine(test,maximum){
@@ -197,6 +199,11 @@ export class MaterialAnalogies{
     const {match,choice,command}=selected;
     const proof={...match,initial:opKey(actual(initial.command,initial)),command:opKey(command),gain,switched:!!gain};
     if(contribution)proof.contribution=contribution;
+    if(this.profiles){
+      const rows=this.records.get(match.name),channels=rows.filter((_,j)=>j!==match.cell).map(t=>t?.channels);
+      const prepared=proposeProfiles(this.provenance.get(match),match,channels);
+      (this.extraReadings??=new WeakMap()).set(proof,prepared);
+    }
     if(this.frames){
       const limit=match.quantity==='distances'?max*(s.w+s.h):max;
       const expanded=expandFrames(n=>this.index(n),match.size,match.values,match.cell,limit);
@@ -246,6 +253,10 @@ export class MaterialAnalogies{
       if(!Number.isSafeInteger(value)){
         c.unread++;verdict={measured:false};
       }else{
+        if(this.profiles&&this.extraReadings?.has(proof)){
+          assessProfiles(this.profiles,this.extraReadings.get(proof),value);
+          this.extraReadings.delete(proof);
+        }
         if(this.frames&&this.untested?.has(proof)){
           gradeFrames(this.frames,this.untested.get(proof),value);
           this.untested.delete(proof);
@@ -280,7 +291,7 @@ export class MaterialAnalogies{
     if(!readings){this.interrupt();return verdict}
     const s=event.old.raw??event.old;
     const cues=this.readCues?.(s,command,this.previous);
-    for(const t of situations(s,command,this.previous))this.record(t,readings[t.quantity],event.ref,cues);
+    for(const t of situations(s,command,this.previous))this.record(t,readings[t.quantity],event.ref,cues,this.profiles?readings:undefined);
     this.previous={command,readings,target:recipient(s,command)};
     c.observed++;
     return verdict;
