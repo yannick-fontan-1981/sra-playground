@@ -1,9 +1,10 @@
 import { finish, type Search, type Lease } from './search-coordinator.ts';
 import { improveSchedule } from './improve-schedule.ts';
 import { compactSteps } from './compact-transport.ts';
-import { featureSteps, type Policy, type Experiments } from './feature-search.ts';
+import { featureSteps, type Policy } from './feature-search.ts';
 import { factorTransport } from './factor-transport.ts';
-import { pushFeatures } from './transport-features.ts';
+import { sideTable } from './transport-zones.ts';
+import { pushFeatures, type TransportExperiments } from './transport-features.ts';
 import { minimumAssignment } from '../sic/minimum-assignment.ts';
 
 import type { State } from './push-step.ts';
@@ -20,7 +21,7 @@ export type TransportMode = 'auto' | 'least-actions' | 'compact' | 'factor' | 'f
 type Route =
   | { expanded: number; status: 'solved'; actions: Push[]; strategy: string }
   | { expanded: number; status: 'budget' | 'exhausted' };
-function access({ floor, directions }: PushSpace) {
+export function transportGraph({ floor, directions }: PushSpace) {
   function reach(s: State) {
     const parent = new Map([[s.player, s.player]]);
     let anchor = s.player;
@@ -34,9 +35,28 @@ function access({ floor, directions }: PushSpace) {
       }
     return { parent, anchor };
   }
-  return reach;
+  function* edges(s: State, reverse: boolean): Generator<[Push, State]> {
+    const { parent } = reach(s);
+    for (const p of s.boxes)
+      for (const d of directions) {
+        const q = p + d;
+        if (!floor.has(q) || s.boxes.includes(q)) continue;
+        if (
+          reverse
+            ? !parent.has(q) || !floor.has(p + 2 * d) || s.boxes.includes(p + 2 * d)
+            : !parent.has(p - d)
+        )
+          continue;
+        const boxes = s.boxes.map((x) => (x === p ? q : x));
+        yield [
+          reverse ? { from: q, delta: -d } : { from: p, delta: d },
+          { boxes, player: reverse ? p + 2 * d : p },
+        ];
+      }
+  }
+  return { reach, edges };
 }
-export type Tuning = { lease?: Lease<Push>; experiments?: Experiments; policies?: Policy[] };
+export type Tuning = { lease?: Lease<Push>; experiments?: TransportExperiments; policies?: Policy[] };
 function* route(
   b: PushSpace,
   start: State,
@@ -55,7 +75,7 @@ function* route(
     directions.some((d) => !d || !directions.includes(-d))
   )
     throw Error('Expected distinct destinations and paired directions');
-  const reach = access(b);
+  const { reach, edges } = transportGraph(b);
   function* roots() {
     const remaining = new Set([...floor].filter((p) => !goals.includes(p)));
     for (const player of remaining) {
@@ -78,35 +98,20 @@ function* route(
   }
   const to = distances(goals, false),
     from = distances(start.boxes, true);
-  function* edges(s: State, reverse: boolean): Generator<[Push, State]> {
-    const { parent } = reach(s);
-    for (const p of s.boxes)
-      for (const d of directions) {
-        const q = p + d;
-        if (!floor.has(q) || s.boxes.includes(q)) continue;
-        if (
-          reverse
-            ? !parent.has(q) || !floor.has(p + 2 * d) || s.boxes.includes(p + 2 * d)
-            : !parent.has(p - d)
-        )
-          continue;
-        const boxes = s.boxes.map((x) => (x === p ? q : x));
-        yield [
-          reverse ? { from: q, delta: -d } : { from: p, delta: d },
-          { boxes, player: reverse ? p + 2 * d : p },
-        ];
-      }
-  }
   // Remove anything that could move even with unlimited player access.
   // A remaining group cannot make a first move. Do not apply this proof to pulls.
+  const sites = [...floor].filter((p) => to.some((m) => m.has(p)) && from.some((m) => m.has(p)));
+  const viable = new Set(sites);
   const residual = new Map<string, ReturnType<typeof distances>>();
-  function frozen(boxes: number[]) {
+  const cuts = new Map<string, ReturnType<typeof sideTable>>();
+  function frozen(boxes: number[], player?: number) {
     const fixed = new Set(boxes);
     const free = (p: number) => floor.has(p) && !fixed.has(p);
     let before: number;
     do {
       before = fixed.size;
-      for (const p of fixed) if (directions.some((d) => free(p - d) && free(p + d))) fixed.delete(p);
+      for (const p of fixed)
+        if (directions.some((d) => free(p - d) && free(p + d) && viable.has(p + d))) fixed.delete(p);
     } while (fixed.size < before);
     for (const p of fixed) if (!goals.includes(p)) return true;
     if (!fixed.size) return false;
@@ -122,17 +127,28 @@ function* route(
       );
       if (residual.size < 128) residual.set(key, maps);
     }
-    return !Number.isFinite(
-      minimumAssignment(
-        boxes.filter((p) => !fixed.has(p)),
-        maps,
-      ),
-    );
+    const mobile = boxes.filter((p) => !fixed.has(p));
+    if (!Number.isFinite(minimumAssignment(mobile, maps))) return true;
+    // A parked group can cut the access graph into disconnected sides.
+    // Cache the projected product graph by the *whole* fixed set.
+    if (player !== undefined && floor.size <= 96 && mobile.length) {
+      if (!cuts.has(key) && cuts.size < 12) {
+        cuts.set(
+          key,
+          sideTable(
+            { ...b, floor: new Set([...floor].filter(free)) },
+            goals.filter((p) => !fixed.has(p)),
+          ),
+        );
+      }
+      return cuts.get(key)?.possible({ player, boxes: mobile }) === false;
+    }
+    return false;
   }
   if (b.solved(start)) return { status: 'solved', actions: [], expanded: 0, strategy: 'complete' };
-  if (frozen(start.boxes) || !Number.isFinite(minimumAssignment(start.boxes, to)))
+  if (frozen(start.boxes, start.player) || !Number.isFinite(minimumAssignment(start.boxes, to)))
     return { status: 'exhausted', expanded: 0 };
-  const sites = [...floor].filter((p) => to.some((m) => m.has(p)) && from.some((m) => m.has(p)));
+  if (sideTable(b, goals)?.possible(start) === false) return { status: 'exhausted', expanded: 0 };
   let used = 0;
   // Try the true command price first when there is room for another
   // search. Keep a separate reserve for the cheaper component keys.
@@ -205,7 +221,7 @@ export function* pushSteps(
   const result = yield* route(b, start, limit, mode, tuning);
   if (result.status !== 'solved') return result;
   const { directions } = b;
-  const reach = access(b);
+  const { reach } = transportGraph(b);
   // Two feasible push sequences with the same displacement can have
   // very different setup costs. Preserve the full operator position
   // at a splice, since that is where the untouched suffix resumes.
