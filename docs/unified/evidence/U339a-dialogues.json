@@ -1,0 +1,89 @@
+{
+  "scope": "Synthetic prescribed edits, public command positions checked independently. No plan discovery or score.",
+  "length": 6,
+  "words": 126,
+  "groups": {
+    "fixed": {
+      "runs": {
+        "attempts": 2016,
+        "complete": 64,
+        "abstained": 0,
+        "wrongButton": 0,
+        "wrongAddress": 0,
+        "writeRefuted": 1824,
+        "eraseRefuted": 128,
+        "writes": 3840,
+        "erased": 96,
+        "acquired": 0
+      },
+      "marks": {
+        "attempts": 2016,
+        "complete": 556,
+        "abstained": 0,
+        "wrongButton": 0,
+        "wrongAddress": 0,
+        "writeRefuted": 1400,
+        "eraseRefuted": 60,
+        "writes": 4536,
+        "erased": 2736,
+        "acquired": 0
+      },
+      "unit": {
+        "attempts": 2016,
+        "complete": 1392,
+        "abstained": 0,
+        "wrongButton": 0,
+        "wrongAddress": 0,
+        "writeRefuted": 624,
+        "eraseRefuted": 0,
+        "writes": 8544,
+        "erased": 6912,
+        "acquired": 3216
+      }
+    },
+    "mixed": {
+      "runs": {
+        "attempts": 2016,
+        "complete": 64,
+        "abstained": 0,
+        "wrongButton": 0,
+        "wrongAddress": 0,
+        "writeRefuted": 1824,
+        "eraseRefuted": 128,
+        "writes": 3840,
+        "erased": 96,
+        "acquired": 0
+      },
+      "marks": {
+        "attempts": 2016,
+        "complete": 272,
+        "abstained": 0,
+        "wrongButton": 0,
+        "wrongAddress": 0,
+        "writeRefuted": 1660,
+        "eraseRefuted": 84,
+        "writes": 3428,
+        "erased": 1238,
+        "acquired": 0
+      },
+      "unit": {
+        "attempts": 2016,
+        "complete": 1362,
+        "abstained": 0,
+        "wrongButton": 0,
+        "wrongAddress": 0,
+        "writeRefuted": 654,
+        "eraseRefuted": 0,
+        "writes": 8486,
+        "erased": 6744,
+        "acquired": 3186
+      }
+    }
+  },
+  "challenge": {
+    "total": 1664,
+    "unit": 386,
+    "runs": 0,
+    "marks": 298
+  }
+}

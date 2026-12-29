@@ -11977,3 +11977,17 @@ Les deux bras sans A ont les mêmes empreintes de scores et de gestes que la ré
 **Lecture du bilan.** Le rapport prend le dernier passage intégral qualifié pour la comparaison, y compris lorsqu’il perd un jeu. Il affiche séparément les essais de contrôle et les compteurs d’appels. Les [207 modèles et 207 principes](evidence/U338a-expansion.json) ont un lien mesuré chacun entre essai et fonction. Les [attributions de questions](evidence/U338a-questions.json.gz) résultent de la lecture des essais. Parmi les 2 898 croisements des 207 familles avec les 14 questions, 163 sont attribués aux deux côtés, 325 au seul modèle, 360 au seul principe et 2 050 à aucun des deux. Les 163 croisements concernent 141 familles dont 22 avec deux questions communes. Dans les 66 autres, les questions des deux essais sont disjointes. Le rapport permet de retrouver ces groupes. Chaque lien reste à examiner sur le fond avant d’en déduire un besoin ou un taux de couverture.
 
 **Reprise.** Les 4 361 tests de la suite unifiée U337a passent sans omission. Vérifier U337z avec toutes les options des 207 familles, puis comparer la trajectoire avec celle du compteur indépendant. Conserver la référence sans perte pendant cette qualification.
+
+### U339a · Quand une connaissance partielle cesse de servir
+
+**Contrôle synthétique.** On fournit une suite d’éditions, sans fournir leurs coordonnées ni leur résultat au lecteur. Le pilote doit relire chaque insertion puis effacer le signe médian jusqu’au retour à vide. Le dispositif vérifie l’adresse même si effacer deux signes voisins produirait une image identique. On croise 126 suites de un à six signes, quatre largeurs, quatre espacements et deux présentations. Dans la seconde, on échange les axes, la palette et la largeur propre à chaque signe. Cela donne 4 032 dialogues par lecteur. [Résultats](evidence/U339a-dialogues.json) et [protocole](../../scripts/unified/register-dialogues.mjs).
+
+| Lecture | Présentation fixe | Présentation modifiée | Dialogues terminés |
+|---|---:|---:|---:|
+| Plages de couleur | 64 | 64 | 128 |
+| Graduations | 556 | 272 | 828 |
+| Unité apprise U337a | 1 392 | 1 362 | 2 754 |
+
+**Exemple minimal.** La première insertion de A détermine sa largeur. Le lecteur identifie ensuite AA. Lors de l’arrivée du premier B dans AAB, le décodeur exige la largeur de tous les signes. Si B est inconnu, il abandonne également celle de A. Les 1 278 échecs de cette lecture se trouvent dans les 1 664 cas où le second signe distinct apparaît après une répétition initiale. Inverser l’ordre de présentation des apprentissages change donc ce qui peut être lu. L’essai contrôle la perception et l’édition. La séquence est imposée, aucune découverte autonome d’un objectif ni nouvelle victoire n’en découle.
+
+**Principe à éprouver.** Garder l’unité de chaque partie déjà établie dans son contexte. Ne rouvrir la concurrence des lectures que pour le fragment encore inconnu. Vérifier ensuite la prédiction sur l’autre représentation et invalider les mesures contredites. Cette proposition vient du code commun et d’inscriptions artificielles. Aucun niveau en échec n’a été consulté.
