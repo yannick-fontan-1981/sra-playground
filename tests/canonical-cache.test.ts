@@ -1,8 +1,26 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { assertUnicode, canonical, compareUnicode, immutableJson, immutableJsonArray, immutableJsonRecord, updateImmutableJsonRecord } from '../src/logos-engine/canonical.ts';
-import { digest } from '../src/logos-engine/canonical.ts';
+import { digest, isOwnedImmutableJson } from '../src/logos-engine/canonical.ts';
 import { ShardedWeakSet } from '../src/logos-engine/sharded-weak-set.ts';
+
+test('Publication ownership stays local to the exact frozen containers', () => {
+  const input = { items: [1, 2] };
+  const value = immutableJson(input);
+  for (const item of [value, value.items]) {
+    assert.ok(Object.isFrozen(item));
+    assert.ok(isOwnedImmutableJson(item));
+    assert.equal(isOwnedImmutableJson(new Proxy(item, {})), false);
+    assert.equal(isOwnedImmutableJson(Object.create(item)), false);
+    assert.equal(isOwnedImmutableJson(Object.freeze(structuredClone(item))), false);
+    assert.deepEqual(Reflect.ownKeys(item), Reflect.ownKeys(structuredClone(item)));
+  }
+  assert.equal(isOwnedImmutableJson(input), false);
+  assert.equal(isOwnedImmutableJson(input.items), false);
+  assert.equal(Object.getPrototypeOf(value), Object.prototype);
+  assert.equal(Object.getPrototypeOf(value.items), Array.prototype);
+  assert.equal(canonical(value), canonical(input));
+});
 
 test('weak identity shards still recognize live objects from every earlier generation', () => {
   const owned = new ShardedWeakSet(2);
