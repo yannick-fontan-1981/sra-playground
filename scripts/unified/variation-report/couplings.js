@@ -53,6 +53,65 @@ function bindResults(row,v){
   $('bindingSign').onchange=render;
   render();
 }
+function routeExplorer(){
+  return '<details id="familyRoutes"><summary>Vérifier les deux essais d’une famille et leur lien avec le pilote</summary>'+
+    '<p>Le chemin suit les références du code depuis le pilote, y compris les méthodes conditionnelles des classes. L’appel pendant l’essai est vérifié séparément. Les appels pendant les parties restent agrégés pour préserver le test masqué.</p>'+
+    '<div class="tools"><label>Groupe<select id="routeGroup">'+
+      '<option value="initial">207 familles historiques</option><option value="same">Une fonction commune</option>'+
+      '<option value="distinct">Deux fonctions distinctes</option><option value="own">Deux fonctions exclusives</option>'+
+      '<option value="extra">Sept extensions</option></select></label>'+
+      '<label>Question<select id="routeQuestion"><option value="">Toutes</option>'+
+      questions.map((t,i)=>'<option value="'+i+'">'+escapeHtml(t[1])+'</option>').join('')+
+      '</select></label><label>Famille<select id="routeFamily"></select></label></div>'+
+    '<div id="routeDetail" aria-live="polite"></div></details>';
+}
+function bindRoutes(){
+  const field=$('routeFamily'),group=$('routeGroup'),axis=$('routeQuestion'),detail=$('routeDetail');
+  const entries=data.references.entries;
+  const idOf=t=>t.method.split('@')[0];
+  const functions=new Map(entries.map(t=>[t.fn,t]));
+  const use=new Map();
+  for(const r of data.review.rows)if(r)for(const t of [r.M,r.P])use.set(idOf(t),(use.get(idOf(t))??0)+1);
+  const same=r=>idOf(r.M)===idOf(r.P);
+  const own=r=>use.get(idOf(r.M))===1&&use.get(idOf(r.P))===1;
+  function draw(){
+    if(field.value===''){detail.innerHTML='<p>Aucune famille pour cette sélection.</p>';return}
+    const i=+field.value,item=bindings[i],r=data.review.rows[i];
+    function column(side){
+      const t=r[side],leaf=functions.get(idOf(t)),n=use.get(leaf.fn);
+      const chain=leaf.path.map(k=>'<li>'+qr(k.replace(/^factors\//,''))+'</li>').join('');
+      return '<article><h4>'+sides[side]+'</h4><p>'+escapeHtml(textOf(item,side))+'</p>'+
+        '<p class="hint">'+t.questions.map(q=>escapeHtml(questions[q][1])).join(' · ')+'</p>'+
+        '<p><b>Essai vérifié</b><br>'+escapeHtml(t.test)+'</p><p>'+qr(t.file)+'</p>'+
+        '<p><b>Fonction appelée</b><br>'+qr(t.method)+' · '+n+' attribution'+(n===1?'':'s')+'</p>'+
+        '<ol>'+chain+'</ol>'+(leaf.container?'<p class="hint">Le chemin statique aboutit à la déclaration englobante.</p>':'')+
+        '<button type="button" data-route="'+side+'">Lire la fiche '+ident(i,side)+'</button></article>';
+    }
+    detail.innerHTML='<div class="barline"><h3>'+escapeHtml(item.id+' · '+item.title)+'</h3>'+
+      '<span class="badge">'+field.options.length+' famille'+(field.options.length===1?'':'s')+' dans la sélection</span></div>'+
+      '<p>'+escapeHtml(origin(item))+' · '+(same(r)?'Une fonction pour les deux rôles':own(r)?'Deux fonctions propres à cette famille':'Deux fonctions distinctes avec réutilisation')+'</p>'+
+      '<div class="gap-grid">'+column('M')+column('P')+'</div>';
+    for(const el of detail.querySelectorAll('[data-route]'))el.onclick=()=>{
+      const side=el.dataset.route,q=r[side].questions;
+      go({view:'read',w:i,s:side,a:axis.value!==''&&q.includes(+axis.value)?+axis.value:q[0],i:0});
+    };
+  }
+  function apply(wanted=field.value){
+    const items=bindings.flatMap((b,i)=>{
+      const r=data.review.rows[i];
+      if(!r||Boolean(b.initial)===(group.value==='extra'))return [];
+      if(group.value==='same'&&!same(r)||group.value==='distinct'&&same(r)||group.value==='own'&&!own(r))return [];
+      if(axis.value!==''&&!r.M.questions.includes(+axis.value)&&!r.P.questions.includes(+axis.value))return [];
+      return [option(i,b.id+' · '+b.title)];
+    });
+    field.replaceChildren(...items);
+    if(items.some(t=>t.value===String(wanted)))field.value=wanted;
+    field.disabled=!items.length;draw();
+  }
+  field.onchange=draw;axis.onchange=group.onchange=()=>apply();
+  apply(byId.get('W014'));
+}
+
 function activityPanel(native){
   const group=data.review.groups,base=group.initial,extra=group.extra;
   const v=native.findLast(t=>t.families);
@@ -86,7 +145,7 @@ function activityPanel(native){
     '<p>Les deux essais de '+fmt(a.sameAddress)+' familles utilisent la même fonction. Un seul appel peut donc figurer des deux côtés. On compte '+fmt(a.twoAddressesDecision)+' familles avec deux fonctions distinctes appelées avant un même geste.</p>'+
     (access.stepsWith?'<p>Sur '+fmt(access.actions)+' gestes, '+fmt(access.stepsWith.distinct)+' réunissent deux fonctions distinctes d’une famille historique, dont '+fmt(access.stepsWith.before)+' avant l’action. Un geste est compté une seule fois, même si plusieurs familles y participent.</p>':'')+comparison:'';
   const side=(z,q)=>z?label(z.called,z.contracts):fmt(q);
-  return top+'<div class="gap-grid">'+linked+shown+'</div>'+detail+
+  return top+'<div class="gap-grid">'+linked+shown+'</div>'+detail+routeExplorer()+
     '<h3>Quelles questions sont traitées dans le code ?</h3>'+
     '<p>Un modèle ou un principe peut contribuer à plusieurs questions. Les '+fmt(extra.size)+' extensions restent séparées. Les '+fmt(base.possible)+' liens possibles par côté correspondent aux '+fmt(base.size)+' familles historiques multipliées par '+fmt(questions.length)+' questions.</p>'+
     '<div id="activityQuestions">'+table(['Question',access?.sidesByAxis?'Modèles appelés / reliés':'Modèles reliés',access?.sidesByAxis?'Principes appelés / reliés':'Principes reliés',

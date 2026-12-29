@@ -127,6 +127,15 @@ function groundDisplay(result){
       steps:row.steps.map(({level,action,point,after})=>({level,action,...point!=null&&{point},after})),decisions:row.decisions};
   })}));
 }
+export function routeTable(review,tag){
+  const result=JSON.parse(readFileSync('docs/unified/evidence/'+tag+'-routes.json','utf8'));
+  const expected=new Set(review.rows.filter(Boolean).flatMap(t=>[t.M.method,t.P.method].map(s=>s.split('@')[0])));
+  if(result.functions!==expected.size||result.reachable!==result.functions||result.pairsMissing.length||
+     result.entries.length!==expected.size)throw Error('Incomplete reference table');
+  for(const item of result.entries)if(!expected.delete(item.fn)||item.path?.at(-1)!==(item.container??item.fn)||
+    !['factors/agent#agent','factors/agent#configuration'].includes(item.path[0]))throw Error('Mismatched path');
+  return {tag,entries:result.entries};
+}
 export function packet(){
   const book=subjects();
   const ideas=patterns();
@@ -166,7 +175,7 @@ export function packet(){
   const diversity={frames,bounds:evidence('U314a','ambiguity'),neighbors:evidence('U314a','neighbors'),curve,native:decode(evidence('U305z').curve),projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
     groups:Object.fromEntries(classes.flatMap((t,i)=>t.map(k=>[k,i]))),classes};
   const routeEvidence=evidence('U308b','cooperation').results;
-  const data={diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas,review),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const data={references:routeTable(review,'U327a'),diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas,review),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js','couplings.js','priorities.js','experiments.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);

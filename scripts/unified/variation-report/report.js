@@ -291,6 +291,7 @@ function renderTotals(){
     table(['Vague','Jeux','Niveaux','Gestes','Pertes de niveaux','Admissions'],releases.map(t=>[qr(t.tag),t.finished,t.won,fmt(t.gestures),t.lostLevels,t.new]))+
     '<p class="hint">M0R0 a été étudié ouvertement. Ces vagues ne donnent aucune nouvelle preuve de transfert à un jeu inconnu.</p>';
   prepareControl();
+  bindRoutes();
   bindOrder();
   bindMatrix();
   bindCollection();
@@ -328,9 +329,9 @@ function jump(entry){
   if(id.includes('~')){jumpPair(id);return}
   if(/^C\d{1,6}$/.test(id)&&+id.slice(1)>0&&+id.slice(1)<=selected.stats.retained){openSerial(+id.slice(1)-1);return}
   if(id==='BILAN'){go({view:'totals'});return}
-  if(id==='ACTIVITE'||id==='DIAGNOSTIC'||id==='TEMOINS'||id==='TRAJET'||id==='REPERES'||id==='CLASSEMENT'){
-    go({view:'totals'});const block=id==='ACTIVITE'?'activityPanel':id==='CLASSEMENT'?'orderProof':id==='REPERES'?'frameProof':id==='DIAGNOSTIC'?'gapPanel':id==='TRAJET'?'operatorProof':'roleProof';
-    if(id==='REPERES'||id==='CLASSEMENT')$(block).open=true;
+  if(id==='FAMILLES'||id==='ACTIVITE'||id==='DIAGNOSTIC'||id==='TEMOINS'||id==='TRAJET'||id==='REPERES'||id==='CLASSEMENT'){
+    go({view:'totals'});const block=id==='FAMILLES'?'familyRoutes':id==='ACTIVITE'?'activityPanel':id==='CLASSEMENT'?'orderProof':id==='REPERES'?'frameProof':id==='DIAGNOSTIC'?'gapPanel':id==='TRAJET'?'operatorProof':'roleProof';
+    if(id==='REPERES'||id==='CLASSEMENT'||id==='FAMILLES')$(block).open=true;
     requestAnimationFrame(()=>$('content').querySelector('#'+block)?.scrollIntoView({block:'start'}));return;
   }
   const pair=id.split('-');

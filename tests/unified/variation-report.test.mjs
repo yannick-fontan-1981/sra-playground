@@ -29,6 +29,8 @@ test('the offline report retains both sides, each distinct proposal and its sepa
   assert.equal(instrumented.manifest,prior.manifest);
   assert.equal(instrumented.families.initial.twoAddressesTogether,134);
   assert.equal(instrumented.families.initial.twoAddressesDecision,109);
+  assert.equal(data.references.entries.length,347);
+  assert(data.references.entries.every(t=>t.path.at(-1)===(t.container??t.fn)));
   assert.equal(data.grounding.length,2);
   assert.deepEqual(data.grounding.map(t=>t.combined),[0,3]);
   assert.equal(data.diversity.projections,230);

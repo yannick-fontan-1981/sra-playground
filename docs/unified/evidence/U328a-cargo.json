@@ -1,0 +1,72 @@
+{
+  "scope": "Synthetic state graph, two cargo pieces, six contact models. Host actions are explicit simulated controls, not native results. A subsequent move is reserved.",
+  "sizes": [
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      3
+    ]
+  ],
+  "considered": 1572,
+  "possible": 1158,
+  "separatesChains": 12,
+  "admitted": 678,
+  "changed": 76,
+  "declined": 480,
+  "risk": 416,
+  "acceptedRisk": 0,
+  "directFull": 742,
+  "notCertified": 128,
+  "admittedChains": 0,
+  "conditional": 216,
+  "followed": 4068,
+  "host": {
+    "paid": {
+      "attempts": 556,
+      "accepted": 556,
+      "chains": 12,
+      "additional": 480,
+      "spent": 5812,
+      "applied": 2476
+    },
+    "tooLate": {
+      "attempts": 556,
+      "accepted": 0,
+      "chains": 0,
+      "additional": 0,
+      "spent": 3336,
+      "applied": 0
+    },
+    "resetAtStart": {
+      "attempts": 556,
+      "accepted": 556,
+      "chains": 12,
+      "additional": 480,
+      "spent": 5812,
+      "applied": 2476
+    },
+    "wrongOrigin": {
+      "attempts": 556,
+      "accepted": 0,
+      "chains": 0,
+      "additional": 0,
+      "spent": 3336,
+      "applied": 0
+    },
+    "changedMenu": {
+      "attempts": 556,
+      "accepted": 0,
+      "chains": 0,
+      "additional": 0,
+      "spent": 5812,
+      "applied": 2476
+    }
+  }
+}

@@ -150,3 +150,14 @@ select,input{font-size:16px}.trials td:nth-child(2):before{content:"A · "}.tria
 #roleProof .stepper{display:flex;gap:8px}
 #roleProof strong,#trackTests{overflow-wrap:anywhere}
 @media(max-width:720px){.role-settings{grid-template-columns:1fr}#roleProof .tools button{width:100%}}
+
+#familyRoutes{margin-block:18px}
+#familyRoutes .tools{display:grid;grid-template-columns:1fr 1fr 2fr;gap:12px}
+#familyRoutes .tools label,#familyRoutes select,#routeDetail article{min-width:0;max-width:100%}
+#familyRoutes .tools label{display:grid;gap:5px}
+#routeDetail article{padding:16px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+#routeDetail article p{margin:.65rem 0}
+#routeDetail ol{padding-left:24px;border-left:3px solid var(--accent)}
+#routeDetail li{margin-bottom:6px}
+@media(max-width:880px){#familyRoutes .tools{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#activityPanel .flow-step>div{flex-wrap:wrap;gap:2px}#activityPanel .flow-step>div b{margin-left:auto}}
