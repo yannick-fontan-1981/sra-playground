@@ -13214,3 +13214,23 @@ Ces chiffres justifient une proposition de trajet vers un site à tester. Il res
 L’[examen rétrospectif](evidence/U398a-opportunities.json) porte sur le premier test de commandes dans chaque partie des trois contrôles U385. Sur les 60 parties natives, l’unique premier test intervient après confirmation d’une opération. Sur les deux permutations, aucun des 20 puis 23 premiers tests n’intervient dans cette situation. Dans la partie native, la commande du test aurait été celle du parcours réussi. Le lecteur spécialisé ne mesure pas le déplacement qu’il cherchait puis annule la commande. Il prive ainsi le plan d’une observation utile.
 
 La variante `anchoredcontrols` conserve le relevé géométrique et reporte l’enquête uniquement si le vérificateur d’une opération attendue reconnaît son résultat. Une observation empruntée, illisible ou contradictoire ne suffit pas. L’effet est limité à la demande courante et ne suspend aucune expérience déjà engagée. Sur [TR87 en développement](evidence/U398b-operation.json), 6 niveaux sur 6 et 154 gestes natifs rejoués à l’identique du témoin. Sur 59 occasions examinées, 53 confirmations, six résultats indécis et aucune contradiction. Version de travail identifiée par empreinte, à reprendre sur les trois vues complètes. 281 tests réussis. Aucune promotion native supplémentaire.
+
+### U394e et U394z · Masquage réel et transport sur le panel natif
+
+Le [contrôle à trois bras](evidence/U394e-recalled.json) met en jeu les 17 univers retenus dans U386d, avec 132 niveaux. Le planificateur relatif est privé de sa lecture initiale du mobile. Les autres compétences continuent de décider. Même révision et mêmes entrées, tous les gestes rejoués.
+
+| Reconnaissance | Jeux | Niveaux | Gestes |
+| --- | ---: | ---: | ---: |
+| Lecture initiale masquée | 5 | 37 | 3 011 |
+| Lecture masquée, reconstruction par le déplacement | 8 | 81 | 5 356 |
+| Lecture masquée, reconstruction et rappel | 11 | 86 | 5 275 |
+
+Le rappel apporte trois jeux et cinq niveaux supplémentaires, sans perte individuelle. Sur les 81 niveaux communs, le coût passe de 4 265 à 4 263 gestes. Ces récupérations se mesurent après une perturbation volontaire.
+
+En conservant aussi l’identification habituelle, [U394z](evidence/U394z-verdict.json) obtient 61 jeux, 448 niveaux, 16 036 gestes natifs rejoués et 4 681 secondes CPU cumulées. Les 138 résultats par partie restent inchangés. L’empreinte de la trajectoire change. Le lecteur dynamique construit 49 scènes, contribue au choix de 14 gestes et voit un de ses cinq crédits annoncés se réaliser. Le rappel lui-même ne fait accepter aucune des propositions, sur un seul cas compatible. Le bilan natif reste de 0 nouvelle victoire sur 10. Le [comparateur de gestes U392h](evidence/U392h-advice.json) termine quant à lui 59 des 60 parties de développement, 395 niveaux et 10 551 gestes rejoués, en recul de cinq niveaux face au témoin historique.
+
+### U399a · Confronter les destinations et mesurer le trajet
+
+La [recherche de trajet](../../src/gsa/factors/receiver-route.mjs) s’appuie sur les arbres U396–U397. Elle sépare surface déjà traversée, destination présumée et incidence d’une action sur un site. L’agent peut proposer la visite finale d’une case qu’il ignore comment traverser. Les plans partagent leur premier geste quand ils s’accordent. Quand deux directions concurrentes méritent un test, la comparaison réserve le nombre de gestes nécessaire à un trajet inverse théorique, sous réserve des commandes autorisées. Le retour lui-même n’est pas établi.
+
+Sur les [trois témoins masqués](evidence/U399a-route.json), 12 niveaux sur 20 en 229 gestes rejoués. Sept choix exploratoires sont effectivement remplacés. Cinq déplacements concordent et deux identités deviennent illisibles. Aucune visite prévue n’aboutit. Une destination élue à nouveau à chaque geste peut perdre la main avant que son utilité soit testée. La suite vérifie une intention bornée par le trajet, qui expire dès que sa justification ou le progrès observé disparaît. 286 tests réussis.

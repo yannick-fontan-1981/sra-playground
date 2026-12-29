@@ -24,6 +24,9 @@ import {MeaningChoice,meaningCounts} from './meaning-choice.mjs';
 import {TerminalChoice,terminalCounts} from './terminal-choice.mjs';
 import {ResponseLearning,checkLesson,learningCounts} from './response-learning.mjs';
 import {PairAdvice,comparisonCounts as pairCounts} from './pair-advice.mjs';
+import {ReceiverInquiry} from './receiver-route.mjs';
+import {validatePrior as checkReception} from './receptions.mjs';
+import {receiverPrior} from './receiver-attributes.mjs';
 import {validated as checkedComparisons} from './paired-preferences.mjs';
 import {ConditionalActions,conditionCounts} from './conditional-actions.mjs';
 import {EffectPossibilities,possibilityCounts} from './effect-possibilities.mjs';
@@ -368,6 +371,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    receiverQuestions:!!checkpoint.receiverQuestions&&!cut.includes('receiverquestions'),
+    receiverPaths:!!checkpoint.receiverPaths&&!cut.includes('receiverpaths'),
     operationEvidence:!!checkpoint.operationEvidence&&!cut.includes('operationevidence'),
     recurrentRole:!!checkpoint.recurrentRole&&!cut.includes('recurrentrole'),
     hideActor:!!checkpoint.hideActor&&!cut.includes('hideactor'),
@@ -519,7 +524,7 @@ export function configuration(policy){
 const lessonFields=[
   'conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout',
   'partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy',
-  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions','peers','votes','directions','meanings','responsePrior','meaningPrior','pairedPrior'
+  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions','peers','votes','directions','meanings','responsePrior','meaningPrior','pairedPrior','receiving','destinations'
 ];
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
@@ -541,7 +546,7 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings,responsePrior,meaningPrior,pairedPrior){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings,responsePrior,meaningPrior,pairedPrior,receiving,destinations){
     if(options.reservationLaws)options={...options,reservations:{
       examined:0,alternatives:0,replaced:0,fragments:0,assignments:0,trials:0,reassigned:0,
       delayed:0,compared:0,decisive:0}};
@@ -600,6 +605,10 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.receiverPaths){
+      this.receiver=new ReceiverInquiry(checkReception(receiving),receiverPrior(destinations),options.receiverQuestions);
+      this.stats.receiverPaths=this.receiver.counts;
+    }
     if(this.keyStudy?.counts)this.stats.pairedControls=this.keyStudy.counts;
     if(this.keyStudy?.tallies)this.stats.roleControls=this.keyStudy.tallies;
     if(this.keyStudy?.metrics)this.stats.projectedControls=this.keyStudy.metrics;
@@ -654,7 +663,7 @@ export class Reasoner{
     this.debate?.boundary();
     this.authority?.boundary();
     this.semanticSearch?.boundary();
-    this.recall?.boundary();
+    this.recall?.boundary();this.receiver?.boundary();
     this.world=episode();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
@@ -922,8 +931,8 @@ export class Reasoner{
     this.inferences?.intentStudy?.share(e.companion);
     const test=this.study?.next(b);
     let available,records;
-    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.frontier||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
-      if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall)available=plans;
+    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.frontier||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
+      if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver)available=plans;
       if(this.options.branchAccess&&this.access)this.access.catalogue(o,plans);
       if(this.frontier)records=plans;
     };
@@ -1020,6 +1029,10 @@ export class Reasoner{
       responseChoice?.proof.switched||conditional?.proof.switched||signalTrial?.proof.changed||
       likeness?.proof.switched||pulse?.proof.switched?undefined:open,tried,actualInput);
     if(echo)plan={...echo.choice,bodies:plan.bodies,options:plan.options,margin:echo.proof.gain};
+    const receiver=this.receiver?.decide(s.raw??s,plan,echo||departure||vote||handover||learnedTest||
+      semantic?.proof.switched||finishing?.proof.changed||conditional?.proof.switched||
+      signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched?undefined:open,left,actualInput);
+    if(receiver?.proof.changed)plan={...receiver.choice,bodies:plan.bodies,options:plan.options,margin:receiver.proof.gain};
     const c=plan.command,a=action(c);
     if(this.stats.marginals&&plan.course){
       const proof=plan.course.proof;
@@ -1158,6 +1171,7 @@ export class Reasoner{
     if(handover)question.routeAuthority=handover.proof;
     if(learnedTest)question.semanticSearch=learnedTest.proof;
     if(echo)question.preferenceRecall=echo.proof;
+    if(receiver)question.receiver=receiver.proof;
     if(conditional)question.conditional=conditional.proof;
     if(responseChoice)question.responseChoice=responseChoice.proof;
     if(finishing)question.finishing=finishing.proof;
@@ -1212,7 +1226,7 @@ export class Reasoner{
       this.debate?.boundary();
       this.authority?.boundary();
       this.semanticSearch?.boundary();
-      this.recall?.boundary();
+      this.recall?.boundary();this.receiver?.boundary();
       this.world.accessChanges?.interrupt();
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
@@ -1288,6 +1302,7 @@ export class Reasoner{
     this.meaningChoice?.observe(n,observedInput,credit,o.state==='GAME_OVER');
     this.semanticSearch?.observe(observedInput,n,credit,o.state==='GAME_OVER');
     this.recall?.observe(observedInput,n?.raw??n,credit,o.state==='GAME_OVER');
+    this.receiver?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,o.state==='GAME_OVER');
     const likeness=e.likeness?.observe(measured,observedInput,p.likeness,credit);
     const continuationTest=e.continuations?.observe(p.s.raw??p.s,p.observation.available_action_refs.map(k=>Number(k.slice(6))),
       o.state==='NOT_FINISHED'?n?.raw??n:undefined,o.available_action_refs.map(k=>Number(k.slice(6))),
