@@ -1,0 +1,135 @@
+// The active path begins at the current world graph, before an action
+// is proposed. The prior and the local learner use the same reader.
+// Co-occurring labels do not provide independent votes for one event.
+import {MeaningTree,recognize,readings,measureBasis} from './meaning-branches.mjs';
+import {opKey} from './effects.mjs';
+import {move,displacements} from './scene.mjs';
+export const meaningCounts=()=>Object.fromEntries(
+  'steps models bound recognized alternatives roots learned branches forecasts inherited local inheritedRight localRight available tested verified contradicted child displaced conflicts proposed selected won localChanges remoteChanges repeated interrupted prior uses frozen adjustments protected first'.split(' ').map(k=>[k,0]));
+const basic=p=>p&&!p.route&&['response','responseTo','activation'].includes(p.relation);
+const channels=['local','related','finish'];
+const live=x=>x.channel==='finish' ? .6 : x.channel==='related' ? .75 : 1;
+export function interpret(tree,claims){
+  const answers=[],leaders=new Map();
+  for(const m of claims)for(const name of channels){
+    if(name==='related'&&!m.other.length)continue;
+    const r=tree.expect(m.path,name);
+    if(!r)continue;
+    const support=Math.abs(r.probability-.5)*Math.sqrt(r.evidence/(r.evidence+2));
+    const hypothesis={claim:m,r,support};
+    answers.push(hypothesis);
+    if(!leaders.has(name)||leaders.get(name).support<support)leaders.set(name,hypothesis);
+  }
+  let value=0;
+  for(const {r}of leaders.values()){
+    // Absence of immediate credit is the normal intermediate case.
+    // It is not, by itself, evidence against a preparatory action.
+    const gain=r.probability-.5;
+    value+=live(r)*(r.channel==='finish'?Math.max(0,gain):gain);
+  }
+  return {answers,claims,value,leaders:[...leaders.values()]};
+}
+export function previousView(view,n,command,claims,credit){
+  if(credit||!n)return;
+  const focus=claims[0]?.subject;
+  const positive=!!focus&&measureBasis(claims[0],n,false).local;
+  const motion=move(command.d)?displacements(view.scene,n).pairs:[];
+  const pair=motion.length===1?motion[0]:undefined;
+  return {focus,positive,actor:pair?.now,rate:pair&&Math.abs(pair.d[0])+Math.abs(pair.d[1])};
+}
+export class MeaningChoice{
+  constructor(lessons=[],counts=meaningCounts(),options={}){
+    this.counts=counts;this.tree=new MeaningTree(lessons);this.options=options;
+    this.boundary();
+  }
+  boundary(){this.previous=undefined;this.view=undefined;this.pending=undefined}
+  before(s,graph){
+    const r=this.counts;
+    this.view=recognize(s,graph,this.previous);
+    r.steps++;r.models+=graph.models.length;r.bound+=this.view.marked.size;
+  }
+  decide(initial,options,left,tried,actual){
+    const r=this.counts,view=this.view;
+    if(!view)return;
+    const examine=p=>{
+      const c=actual(p.command,p);
+      const reasoning=interpret(this.tree,readings(view,c,p));
+      return {...reasoning,p,c};
+    };
+    const current=examine(initial),seen=new Set([opKey(current.c)]);
+    let chosen=current,gain=0;
+    if(!this.previous)r.first++;
+    if(!basic(initial))r.protected++;
+    if(options&&basic(initial)&&left>0)for(const q of options){
+      if(!basic(q)||q.relation!==initial.relation||tried(q.command))continue;
+      const delta=initial.utility-q.utility;
+      if(delta<0||delta>.32)continue;
+      const k=opKey(actual(q.command,q));
+      if(seen.has(k))continue;
+      seen.add(k);r.alternatives++;
+      const candidate=examine(q);
+      if(!candidate.leaders.length||!current.leaders.length)continue;
+      r.available++;
+      const net=candidate.value-current.value-delta;
+      if(net<.20||candidate.value<=.06||current.value>.04)continue;
+      // Require at least one corroborated positive prediction about
+      // this role and operation, not just an absence of contradictions.
+      if(!candidate.leaders.some(({r:h})=>h.evidence>=2&&h.probability>=.65))continue;
+      r.proposed++;
+      if(net>gain){chosen=candidate;gain=net}
+    }
+    if(this.options.measureOnly){chosen=current;gain=0}
+    r.selected+=Number(gain>0);r.recognized+=Number(!!chosen.claims.length);
+    this.pending={chosen,switched:gain>0};
+    if(!chosen.claims.length)return;
+    r.roots+=chosen.claims.length;r.forecasts+=chosen.leaders.length;
+    for(const {r:h}of chosen.leaders){
+      if(h.inherited)r.inherited++;
+      if(h.fixed)r.prior++;if(h.acquired)r.local++;
+      if(h.conflict)r.conflicts++;
+    }
+    const first=chosen.leaders[0]?.claim??chosen.claims[0];
+    return {choice:chosen.p,proof:{
+      recognized:first.path,expects:first.expects,rival:first.rival,missing:first.missing,
+      votes:chosen.leaders.map(({r})=>r),gain,switched:!!gain,
+      candidates:seen.size,before:current.value,after:chosen.value}};
+  }
+  observe(n,c,credit,over){
+    const view=this.view,t=this.pending,r=this.counts;
+    this.view=undefined;this.pending=undefined;
+    if(!view||!t)return;
+    if(opKey(t.chosen.c)!==opKey(c)||!n&&!credit){
+      this.previous=undefined;r.interrupted++;return;
+    }
+    if(t.switched&&credit)r.won++;
+    const {claims,leaders}=t.chosen;
+    for(const claim of claims){
+      const measured=measureBasis(claim,over?undefined:n,credit);
+      const old=this.tree.trace(claim.path).length;
+      if(old<claim.path.length)r.branches++;
+      if(old>=5&&old<claim.path.length)r.child++;
+      if(!this.options.frozen){this.tree.learn(claim.path,measured);r.learned++}
+      else r.frozen++;
+      for(const {r:h,claim:target}of leaders){
+        if(target!==claim||measured[h.channel]==null||h.probability===.5)continue;
+        const match=measured[h.channel]===(h.probability>.5);
+        r.tested++;r[match?'verified':'contradicted']++;
+        if(h.inherited&&match)r.inheritedRight++;
+        if(h.acquired&&match)r.localRight++;
+        if(t.switched)r.uses++;
+        if(!match&&!this.options.frozen){
+          const revised=this.tree.expect(claim.path,h.channel);
+          if(revised&&revised.probability!==h.probability)r.adjustments++;
+          if(revised&&(revised.probability>.5)!==(h.probability>.5))r.displaced++;
+        }
+      }
+    }
+    const first=claims[0]&&measureBasis(claims[0],n,credit);
+    if(t.switched){
+      if(first?.local)r.localChanges++;
+      if(first?.related)r.remoteChanges++;
+      if(first?.local===false&&first?.related!==true)r.repeated++;
+    }
+    this.previous=over?undefined:previousView(view,n,c,claims,credit);
+  }
+}
