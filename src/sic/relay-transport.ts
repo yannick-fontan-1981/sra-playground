@@ -3,6 +3,7 @@ import { hubRace } from '../gsa/hub-race.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 import { sideTable } from '../gsa/transport-zones.ts';
 import { closeLeaves } from '../gsa/close-leaves.ts';
+import { componentTrial } from '../gsa/component-trial.ts';
 import { packingStream, packingTrial } from '../gsa/packing-trial.ts';
 import { finish } from '../gsa/search-coordinator.ts';
 import { relayPortfolio, type Trial } from '../gsa/relay-portfolio.ts';
@@ -16,7 +17,7 @@ export function relayTransport(
   start: State,
   limit: number,
   bytes: number,
-  race: boolean | 'stream' = false,
+  race: boolean | 'stream' | 'factor' = false,
 ) {
   // A load cannot leave an empty leaf after being pushed into it. Nor
   // can the operator get behind a load by walking into such a branch.
@@ -120,7 +121,7 @@ export function relayTransport(
               policies: ['macro', 'pull', 'toward'],
               experiments: { corral: 'frontier', sideMatching: true, freeGoal: true },
             }),
-            race === 'stream' ? packingStream(b) : packingTrial(b),
+            race === 'stream' ? packingStream(b) : race === 'factor' ? componentTrial(b) : packingTrial(b),
           ],
           { limit, bytes, freshFirst: true },
         ),
@@ -135,7 +136,8 @@ export function relayTransport(
   }
   if (!b.solved(moves.reduce((s, id) => b.step(s, id), start))) return;
   return {
-    strategy: race === 'stream' ? 'plan-stream' : race ? 'hub-race' : 'relay',
+    strategy:
+      race === 'stream' ? 'plan-stream' : race === 'factor' ? 'factor-relay' : race ? 'hub-race' : 'relay',
     moves,
     expanded: result.expanded,
   };
@@ -144,7 +146,7 @@ export function relayTransport(
 export function createRelayTransportPortfolio(
   limit = 60000,
   bytes = 96 * 1024 * 1024,
-  race: boolean | 'stream' = false,
+  race: boolean | 'stream' | 'factor' = false,
 ) {
   return createTransportPortfolio(async (scene) => relayTransport(scene, scene.start, limit, bytes, race));
 }
