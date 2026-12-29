@@ -58,7 +58,7 @@ export function trial({w,h,axis,mixed,u,v,side,n,center,mode,external=false},ena
   // uninformative for evaluating another command.
   if(same(target,a)||same(target,turn(a,0)))return;
   const here=grid=>render(grid,target,u,v,side,ink,external,axis);
-  const study=new TransportStudy(),menu=[6];
+  const study=new TransportStudy({contrast:enable?.contrast}),menu=[6];
   // No transport beyond witnessed inputs in the comparison arm.
   study.transfer=enable;
   const start=here(a),dist=Math.floor((u-1)/2);
@@ -85,7 +85,7 @@ export function trial({w,h,axis,mixed,u,v,side,n,center,mode,external=false},ena
   }
   return {steps,correct,proposed,contradictions,won:Number(won),bound:Number(!!study.counts.charts)};
 }
-export function measure(){
+export function designs(){
   const conditions=[];
   for(const [w,h]of [[2,3],[3,2],[3,3],[3,4],[4,3]])
     for(const axis of [0,1])for(const mixed of [false,true])
@@ -93,6 +93,10 @@ export function measure(){
         for(const side of [false,true])for(const n of [1,-1])for(const center of [false,true])
           for(const mode of ['shared','uneven','alternating','paired'])
             conditions.push({w,h,axis,mixed,u,v,side,n,center,mode});
+  return conditions;
+}
+export function measure(){
+  const conditions=designs();
   const results=conditions.map(t=>({settings:t,measured:trial(t,false),extended:trial(t,true)}))
     .filter(t=>t.measured&&t.extended);
   const sums=(rows,f)=>Object.fromEntries(Object.keys(rows[0][f]).map(k=>[k,rows.reduce((n,t)=>n+t[f][k],0)]));

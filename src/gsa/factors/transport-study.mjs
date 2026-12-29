@@ -6,9 +6,10 @@ import {projectControls} from './action-transport.mjs';
 import {positions,arrange} from './allocation.mjs';
 import {displace,same} from './permutation.mjs';
 import {opKey} from './effects.mjs';
+import {contrastedProbe} from './contrast-supports.mjs';
 import {KnowledgeBranches} from './knowledge-branches.mjs';
 export const transportCounts=()=>Object.fromEntries(
-  'opened observed candidates charts anchored portraits grouped axes changed declined contradictory applicable projected consistent denied unresolved offered predictions refusals linked planned expanded proposed selected tested matched mistaken ended credited advanced disputed unknown rejected'.split(' ').map(k=>[k,0]));
+  'opened observed candidates charts anchored portraits grouped axes changed declined contradictory applicable projected consistent denied unresolved offered predictions refusals linked planned expanded proposed selected tested matched mistaken ended credited advanced disputed unknown rejected reconsidered avoided distinct sampled confirmed disproved'.split(' ').map(k=>[k,0]));
 const id=xs=>xs.join();
 const trace=(goal,op)=>['pair','C02',goal.name,'conserved',op.form];
 const disagree=(a,b)=>a.reduce((count,x,i)=>count+Number(x!==b[i]),0);
@@ -36,7 +37,8 @@ export function transportPlan(values,goal,actions,left,avoid,limit=4000){
 }
 
 export class TransportStudy{
-  constructor(){
+  constructor({contrast=false}={}){
+    this.contrast=contrast;
     this.counts=transportCounts();this.tree=new KnowledgeBranches();
     this.boundary();
   }
@@ -108,6 +110,18 @@ export class TransportStudy{
         !visited?.has(opKey(t.command))).sort((a,b)=>distance(a)-distance(b));
       if(!unknown.length)return;
       r.offered++;
+      if(this.contrast){
+        const byCommand=new Map(alternatives.map(op=>[op.id,op]));
+        const different=contrastedProbe(unknown,t=>byCommand.get(opKey(t.command))?.p,
+          history.map(t=>controls[t.variable]));
+        if(different){
+          r.reconsidered++;r.avoided+=different.skipped;r.distinct+=different.distinct;
+          const next=displace(values,different.after);
+          return {command:different.choice.command,field,next,contrast:true,utility:1.1,
+            proof:{law:'transport',phase:'probe',objective:target.name,errors:errors.length,
+              skipped:different.skipped,measured:different.measured,distinct:different.distinct}};
+        }
+      }
       return {command:unknown[0].command,field,query:true,before:values,utility:1.1,
         proof:{law:'transport',phase:'probe',objective:target.name,errors:errors.length,
           unmeasured:unknown.length}};
@@ -158,7 +172,7 @@ export class TransportStudy{
     }
     if(!this.visits.has(id(before)))this.visits.set(id(before),new Set());
     this.visits.get(id(before)).add(opKey(c));
-    if(t?.images||t?.query)a.tests++;
+    if(t?.images||t?.query||t?.contrast)a.tests++;
     if(t?.proof.phase==='confirmation')a.tried.add(id(before)+'!');
     if(variable>=0){
       const repeated=a.history.find(p=>p.variable===variable&&same(before,p.before));
@@ -178,6 +192,7 @@ export class TransportStudy{
     if(!t)return;
     const ok=t.query?!same(after,before):same(after,t.next);
     r.tested++;r[ok?'matched':'mistaken']++;
+    if(t.contrast){r.sampled++;r[ok?'confirmed':'disproved']++}
     if(t.images&&t.images.some(p=>same(p,after)))r.disputed++;
     if(t.terminal)r.ended++;
     if(!ok){

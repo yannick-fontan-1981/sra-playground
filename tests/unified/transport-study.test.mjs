@@ -141,3 +141,21 @@ test('a paired interaction can be zero despite a jointly necessary combination',
   assert.equal(all.length,320);
   assert.equal(new Set(all.map(x=>JSON.stringify(x))).size,320);
 });
+
+import {contrastedProbe} from '../../src/gsa/factors/contrast-supports.mjs';
+import {trial} from '../../scripts/unified/transport-lab.mjs';
+test('an untried address can be redundant despite appearing nearer to the discrepancy',()=>{
+  const projection=a=>a.effect;
+  const a={effect:[0,2,1]},b={effect:[1,0,2]},c={};
+  const t=contrastedProbe([a,b,c],projection,[{effect:[0,2,1]}]);
+  assert.equal(t.choice,b);
+  assert.equal(t.skipped,1);
+  assert.equal(contrastedProbe([a,b,c],projection,[a,b]),undefined);
+  assert.equal(contrastedProbe([c,b,a],projection,[a]),undefined);
+  assert.equal(contrastedProbe([a,b],projection,[]),undefined);
+});
+test('a measurement challenges the inherited sign before acting on a new support',()=>{
+  const task={w:3,h:5,axis:0,mixed:true,u:4,v:2,side:true,n:-1,center:true,mode:'both'};
+  assert.equal(trial(task,true).won,0);
+  assert.equal(trial(task,{contrast:true}).won,1);
+});

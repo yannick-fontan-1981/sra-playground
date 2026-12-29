@@ -353,6 +353,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    effectContrast:!!checkpoint.effectContrast&&!cut.includes('effectcontrast'),
     actionTransport:!!checkpoint.actionTransport&&!cut.includes('actiontransport'),
     roleComparison:!!checkpoint.roleComparison&&!cut.includes('rolecomparison'),
     functionalOrder:!!checkpoint.functionalOrder&&!cut.includes('functionalorder'),
