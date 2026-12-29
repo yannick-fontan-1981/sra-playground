@@ -1,6 +1,6 @@
 // Online transfer of the *form* of a controlled contrast. Do not infer
 // identical roles, a causal effect or a goal from a numerical resemblance.
-import {library,transfer,certificate,alternativesAfterScaling} from './analogy.mjs';
+import {library,transfer,certificate,alternativesAfterScaling,elementary,rankMeasurements} from './analogy.mjs';
 import {locus,move,unit} from '../scene.mjs';
 import {opKey} from '../effects.mjs';
 
@@ -74,11 +74,14 @@ export function situations(s,c,prior){
   }
   return tests;
 }
+export const arbitrationCounts=()=>({first:0,newValue:0,measured:0,novel:0,right:0,newRight:0,
+  simple:0,simpleNew:0,earned:0,lost:0,baselineOnly:0,rankChanged:0,learned:0});
 const admissible=p=>!!p&&!p.route&&['response','responseTo','activation'].includes(p.relation);
 const units=(xs)=>Math.max(2,Math.min(8,Math.max(...xs)-Math.min(...xs)));
 const certain=xs=>xs.every(t=>t&&!t.conflict);
 export class MaterialAnalogies{
-  constructor(counts=comparisonCounts(),lessons=new Map(),index=library,coverage=materialCoverage()){
+  constructor(counts=comparisonCounts(),lessons=new Map(),index=library,coverage=materialCoverage(),ordering){
+    this.ordering=ordering;
     this.coverage=coverage;
     this.provenance=new WeakMap();
     this.counts=counts;
@@ -117,25 +120,30 @@ export class MaterialAnalogies{
     const support=Math.min(...controls.map(t=>t.count));
     // One estimate per distinct physical answer. Never learn a single
     // success for a group of laws that diverge under a scale change.
-    const projections=answers.map(answer=>{
-      const v=certificate(answer);
-      const continuations=alternativesAfterScaling(answer);
+    const ranked=this.ordering?rankMeasurements(answers,values,cell,{maximum}):answers.map(answer=>({answer}));
+    const projections=ranked.map(({answer,prior,value})=>{
+      const v=answer?certificate(answer):{value,source:'independent',units:'additive',
+        field:'independent',equivalentProjections:0};
+      const continuations=answer?alternativesAfterScaling(answer):1;
       const series=JSON.stringify([name,cell,v.units,v.coefficient]);
       const key=continuations>1?series+'@'+size:series;
       const history=this.lessons.get(key)??{hit:0,n:0};
-      const accuracy=(history.hit+1)/(history.n+2);
-      return {...v,continuations,key,accuracy,evidence:history.n};
+      const accuracy=prior==null?(history.hit+1)/(history.n+2):(history.hit+prior)/(history.n+1);
+      return {...v,continuations,key,accuracy,evidence:history.n,...prior!=null&&{prior}};
     });
     // Novel predictions compete against independent additive effects.
     // Prefer nearby continuations on a tie in witnessed reliability.
     const anchor=values[cell^1];
-    projections.sort((a,b)=>b.accuracy-a.accuracy||
+    const cold=projections[0].value;
+    const simple=elementary(values,cell).simple;
+    if(this.ordering)projections.sort((a,b)=>b.accuracy-a.accuracy);
+    else projections.sort((a,b)=>b.accuracy-a.accuracy||
       Math.abs(a.value-anchor)-Math.abs(b.value-anchor)||a.value-b.value);
     const rivals=new Set([additive,...answers.map(t=>t.value)]);
     const informative=rivals.size>1&&answers.some(t=>!actual.includes(t.value));
     const strength=1-1/(support+1);
     const benefit=Number(informative)*strength*(different-1)/2;
-    const proposal={...test,size,additive,projections,values,sources:rows.map(t=>t?.ref??null),
+    const proposal={...test,size,additive,...this.ordering&&{simple,cold},projections,values,sources:rows.map(t=>t?.ref??null),
       informative,benefit,support};
     this.provenance.set(proposal,answers);
     return proposal;
@@ -178,7 +186,7 @@ export class MaterialAnalogies{
     for(const answer of this.provenance.get(match)){
       const all=supportOf(answer);
       for(const i of all)this.coverage.compatible[i]=1;
-      if(all.size===1){
+      if(all.size===1&&(!this.ordering||answer.value!==proof.simple)){
         const [i]=all;
         this.coverage.exclusive[i]=1;
         const t=proof.projections.find(t=>t.value===answer.value);
@@ -187,6 +195,14 @@ export class MaterialAnalogies{
         if(proof.switched&&!proof.values.includes(t.value)&&
            !proof.projections.some(u=>u!==t&&!proof.values.includes(u.value)))this.coverage.altered[i]=1;
       }
+    }
+    if(this.ordering){
+      const r=this.ordering,choice=proof.projections[0];
+      r.first++;
+      r.newValue+=Number(!proof.values.includes(choice.value));
+      r.rankChanged+=Number(proof.cold!==proof.simple);
+      r.baselineOnly+=Number(choice.source==='independent');
+      r.learned+=Number(proof.cold!==choice.value);
     }
     c.selected++;c.switched+=Number(proof.switched);
     c.repeated+=Number(proof.projections.some(t=>t.evidence>0));
@@ -209,6 +225,12 @@ export class MaterialAnalogies{
         const {projections,additive}=proof;
         const answers=projections.map(t=>t.value===value);
         const actual=Number(answers[0]),baseline=Number(additive===value);
+        if(this.ordering){
+          const r=this.ordering,novel=Number(!proof.values.includes(value)),simple=Number(proof.simple===value);
+          r.measured++;r.novel+=novel;r.right+=actual;r.newRight+=novel*actual;
+          r.simple+=simple;r.simpleNew+=novel*simple;
+          r.earned+=Number(actual>simple);r.lost+=Number(actual<simple);
+        }
         c.measured++;c.correct+=actual;
         c.alternative+=Number(!actual&&answers.some(Boolean));
         c.outside+=Number(!answers.some(Boolean));

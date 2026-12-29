@@ -7,7 +7,7 @@ import {ContinuationTests,testCounts} from './continuation-tests.mjs';
 import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
-import {MaterialAnalogies,comparisonCounts,materialCoverage} from './variations/situations.mjs';
+import {MaterialAnalogies,comparisonCounts,materialCoverage,arbitrationCounts} from './variations/situations.mjs';
 import {PulseStudy,pulseCounts} from './variations/pulse.mjs';
 import {FutureChoice,decisionCounts} from './future-choice.mjs';
 import {Opportunities,identity as useIdentity,opportunityCounts} from './possible-uses.mjs';
@@ -305,6 +305,7 @@ export function configuration(policy){
     reservationLaws:!!checkpoint.reservationLaws&&!cut.includes('reservations'),
     pulseLaws:!!checkpoint.pulseLaws&&!cut.includes('pulses'),
     materialAnalogies:!!checkpoint.materialAnalogies&&!cut.includes('likeness'),
+    analogyOrder:!!checkpoint.analogyOrder&&!cut.includes('orderedanalogies'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -463,7 +464,8 @@ export class Reasoner{
     this.world=episode();
     if(this.options.materialAnalogies)this.world.likeness=new MaterialAnalogies(
       this.stats.likeness??=comparisonCounts(),this.analogyEvidence??=new Map(),
-      undefined,this.stats.projectionUsage??=materialCoverage());
+      undefined,this.stats.projectionUsage??=materialCoverage(),
+      this.options.analogyOrder?(this.stats.analogyOrder??=arbitrationCounts()):undefined);
     if(this.options.pulseLaws)this.world.pulse=new PulseStudy(this.stats.pulse??=pulseCounts());
     if(this.options.eventLaws)
       this.world.precursors=this.stats.precursors??={evaluated:0,inferred:0,plans:0,selected:0,stable:0,changed:0,unexpected:0,credit:0};

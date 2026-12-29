@@ -162,3 +162,40 @@ export function alternativesAfterScaling(answer){
   }
   return total;
 }
+
+// Duplicating a mechanism, or expressing its reading in several ways,
+// cannot increase its question's mass. Equality of prior names alone
+// cannot support the extrapolation of a new physical quantity.
+const questionsOf=new WeakMap();
+function opinions(answer){
+  const axes=new Set();
+  for(const {sources} of answer.groups){
+    if(!questionsOf.has(sources))
+      questionsOf.set(sources,new Set(sources.filter(t=>t.field!=='equality').map(t=>t.axis)));
+    for(const axis of questionsOf.get(sources))axes.add(axis);
+  }
+  return axes;
+}
+export function elementary(values,skip){
+  const [a,b,c]=[1,2,3].map(x=>values[skip^x]);
+  const median=[a,b,c].sort((x,y)=>x-y)[1],additive=a+b-c;
+  const repeated=a===b||a===c?a:b===c?b:undefined;
+  return {median,additive,simple:repeated??additive};
+}
+export function rankMeasurements(answers,values,skip,{minimum=0,maximum=Infinity}={}){
+  const {median,simple}=elementary(values,skip);
+  const rows=answers.map(answer=>({value:answer.value,answer,axes:opinions(answer)}));
+  const parts=new Map();
+  for(const {axes} of rows)for(const q of axes)parts.set(q,1+(parts.get(q)??0));
+  const valid=finite(simple)&&minimum<=simple&&simple<=maximum;
+  if(valid&&!rows.some(t=>t.value===simple))rows.push({value:simple,axes:new Set()});
+  const weight=Number(valid)+parts.size;
+  const ranking=rows.map(({value,answer,axes})=>{
+    let support=Number(valid&&value===simple);
+    for(const q of axes)support+=1/parts.get(q);
+    return {value,answer,prior:weight?support/weight:1/rows.length};
+  });
+  ranking.sort((a,b)=>b.prior-a.prior||Math.abs(a.value-simple)-Math.abs(b.value-simple)||
+    Math.abs(a.value-median)-Math.abs(b.value-median)||a.value-b.value);
+  return ranking;
+}
