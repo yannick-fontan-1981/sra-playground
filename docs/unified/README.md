@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U332a** · [Détail des réponses, croisements et fonctions exercées](evidence/U332a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U334a** · [Détail des réponses, croisements et fonctions exercées](evidence/U334a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -92,8 +92,9 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U326x](evidence/U326x-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U326e](evidence/U326e-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U326p](evidence/U326p-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
+| [U326s](evidence/U326s-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U332a W016` lit un dossier, `--check U332a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U334a W016` lit un dossier, `--check U334a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11896,3 +11897,27 @@ Les 1 400 programmes du laboratoire ont été rejoués sur quatre conditions cha
 Le rapport local affiche les trois filtres en `#ecarts`, les raisons de chaque classification, les expériences proposées et les paires de contrôle. Les expériences proposées restent à distinguer des mesures réalisées. Le pilote de jeu ne reçoit aucun de ces diagnostics. La perte native demande un contrôle séparé.
 
 **Vérification.** Avec les archives versionnées, les 4 340 tests unifiés de U331a passent sur la révision figée, sans exclusion. Les 1 439 tests de la sélection de U333a passent également.
+
+### U334a · Le supplément de propositions change-t-il les décisions ?
+
+Le [retrait isolé des séries U326s](evidence/U326s-verdict.json) laisse identiques les empreintes des scores et des commandes du candidat U325z sur les 138 jeux vérifiés. Résultat de 60 jeux, 442 niveaux, 16 002 gestes, 33 annulations, 5 reprises et aucune nouvelle admission. Coût cumulé 2 817,334 s, coût processeur 3 154,546 s. Ce résultat exclut un effet marginal des séries sur les gestes observés dans cette configuration, y compris pour la perte d’un jeu et de cinq niveaux. Il reste compatible avec des calculs sans effet sur l’action. Le registre [U334a](evidence/U334a-questions.json.gz) et le [contrôle des 207 couples](evidence/U334a-expansion.json) restent séparés du score.
+
+**[Essai de laboratoire](evidence/U334a-series.json).** Une bande pleine grandit à vitesse constante. On présente trois ou quatre images puis deux suites proposées. Seules les images sont données aux méthodes. Deux positions appartenant à des lois différentes peuvent présenter exactement le même choix visible. Ces doublons ne comptent qu’une fois dans le nombre de paires, et une fois par loi pour la précision conditionnelle. Pour toutes les largeurs 9, 11 et 13, l’essai préliminaire avec second intervalle limité à l’indice 10 comptait 8 440 situations sans contact et 312 réponses supplémentaires correctes. L’expérience archivée énumère tous les intervalles possibles à chaque largeur, puis change d’axe et de tailles. Inverser l’ordre des options conserve les décisions et les abstentions.
+
+La première méthode n’a pas l’option des séries, la deuxième l’active. La troisième estime la vitesse des quatre côtés d’un rectangle plein puis imagine, à la première limite, que la partie qui sort peut être coupée, que le mouvement peut s’arrêter ou que l’ensemble peut se décaler. Elle répond si une seule option est compatible. Hors de cette situation, elle conserve la deuxième méthode. Les chiffres de chaque case donnent les **réponses correctes / erreurs / abstentions**.
+
+| Axe et conséquence | Sans extension | Avec les séries | Trois comportements envisagés |
+|---|---:|---:|---:|
+| Horizontal, sans limite rencontrée | 9 518 / 0 / 556 | 9 880 / 0 / 194 | 9 880 / 0 / 194 |
+| Horizontal, coupure | 0 / 234 / 2 950 | 0 / 234 / 2 950 | 3 112 / 0 / 72 |
+| Horizontal, arrêt | 0 / 234 / 2 950 | 0 / 234 / 2 950 | 3 112 / 0 / 72 |
+| Horizontal, décalage | 2 998 / 0 / 186 | 3 076 / 0 / 108 | 3 112 / 0 / 72 |
+| Vertical, sans limite rencontrée | 6 506 / 0 / 380 | 6 760 / 0 / 126 | 6 760 / 0 / 126 |
+| Vertical, coupure | 0 / 186 / 2 400 | 0 / 186 / 2 400 | 2 520 / 0 / 66 |
+| Vertical, arrêt | 0 / 186 / 2 400 | 0 / 186 / 2 400 | 2 520 / 0 / 66 |
+| Vertical, décalage | 2 302 / 0 / 284 | 2 368 / 0 / 218 | 2 520 / 0 / 66 |
+| Vertical, recul imprévu | 0 / 186 / 2 400 | 0 / 186 / 2 400 | 0 / 112 / 2 474 |
+
+Dans 96 des 17 938 paires horizontales et 86 des 13 160 paires verticales, deux lois retenues font des prédictions opposées. Les séries répondent malgré cette ambiguïté 72 et 62 fois. La règle expérimentale s’abstient systématiquement dans ces cas. Le contrôle où le motif revient à sa taille antérieure au contact met en évidence la limite du procédé. Avec le recul absent des possibilités, la règle peut encore conclure à tort que la seule réponse compatible est certaine. Les 112 choix erronés sont tous les choix exprimés dans ce contrôle.
+
+**Décision.** Le lecteur conditionnel reste dans le laboratoire. Son ensemble de lois correspond aux hypothèses du générateur dans les trois premiers cas au bord. Ses résultats ne constituent donc pas une preuve de transfert à des univers inconnus. Pour une nouvelle extension, formuler les prédictions concurrentes, établir les situations qui les distinguent et prévoir une épreuve où la loi réelle est absente des possibilités. L’option des séries reste, elle, dans le candidat à 207 couples. Prochain retrait isolé, la lecture des registres. Reproduction par `node scripts/unified/series-controls.mjs --check U334a`.
