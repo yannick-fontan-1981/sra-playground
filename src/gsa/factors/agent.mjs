@@ -11,6 +11,7 @@ import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
 import {frameCounts} from './contrast-frames.mjs';
+import {ConditionalActions,conditionCounts} from './conditional-actions.mjs';
 import {EffectPossibilities,possibilityCounts} from './effect-possibilities.mjs';
 import {curveCounts} from './exposure-curve.mjs';
 import {MaterialAnalogies,comparisonCounts,materialCoverage,arbitrationCounts} from './variations/situations.mjs';
@@ -347,6 +348,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    conditionalWorlds:!!checkpoint.conditionalWorlds&&!cut.includes('conditionalworlds'),
     possibilities:!!checkpoint.possibilities&&!cut.includes('possibilities'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
@@ -504,6 +506,8 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.conditionalWorlds)this.world.conditional=new ConditionalActions(
+      this.stats.conditionals??=conditionCounts());
     if(this.inferences?.returnCounts)this.stats.returnChecks=this.inferences.returnCounts;
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
     if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
@@ -770,6 +774,10 @@ export class Reasoner{
     const signalTrial=e.signalTests?.propose(s.raw??s,plan,pulse||likeness?undefined:open,left,tried,actualInput);
     if(signalTrial?.proof.changed)plan={...signalTrial.choice,bodies:plan.bodies,
       options:plan.options,margin:signalTrial.proof.gain};
+    const conditional=e.conditional?.decide(s.raw??s,plan,
+      pulse||likeness||signalTrial?undefined:open,left,tried,actualInput);
+    if(conditional?.proof.switched)plan={...conditional.choice,bodies:plan.bodies,
+      options:plan.options,margin:conditional.proof.gain};
     const c=plan.command,a=action(c);
     if(this.stats.marginals&&plan.course){
       const proof=plan.course.proof;
@@ -903,6 +911,7 @@ export class Reasoner{
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
+    if(conditional)question.conditional=conditional.proof;
     if(signalTrial)question.signalTest=signalTrial.proof;
     if(likeness)question.likeness=likeness.proof;
     if(pulse)question.pulse=pulse.proof;
@@ -944,6 +953,7 @@ export class Reasoner{
       this.world.continuations?.interrupt();
       this.world.accessChanges?.interrupt();
       this.world.likeness?.interrupt();
+      this.world.conditional?.restore();
       this.world.pulse?.interrupt();
       this.world.futureChoice?.interrupt();
       this.world.opportunities?.interrupt();
@@ -999,6 +1009,7 @@ export class Reasoner{
     const measured=o.state==='NOT_FINISHED'?event:undefined;
     const pulse=e.pulse?.observe(measured,opKey(observedInput),p.pulse,credit);
     const signalTest=e.signalTests?.observe(measured,observedInput,p.signalTrial,credit);
+    e.conditional?.observe(p.s.raw??p.s,observedInput,measured,credit);
     const likeness=e.likeness?.observe(measured,observedInput,p.likeness,credit);
     const continuationTest=e.continuations?.observe(p.s.raw??p.s,p.observation.available_action_refs.map(k=>Number(k.slice(6))),
       o.state==='NOT_FINISHED'?n?.raw??n:undefined,o.available_action_refs.map(k=>Number(k.slice(6))),
