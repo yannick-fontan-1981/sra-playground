@@ -1,11 +1,18 @@
 import { selectCorral, sideTable, zoneProofs, type CorralMode } from './transport-zones.ts';
 import { sinkOrder } from './sink-order.ts';
+import { displacement, passages } from './transport-landmarks.ts';
+import { probeProjection } from './projection.ts';
 import { minimumAssignment } from '../sic/minimum-assignment.ts';
 import type { Push, PushSpace } from './push-portfolio.ts';
 import type { State } from './push-step.ts';
 import type { Experiments, FeatureModel, Features, Transition } from './feature-search.ts';
 
 export type TransportExperiments = Experiments & {
+  vicinity?: boolean;
+  displacement?: boolean;
+  corridorFlow?: boolean;
+  inefficient?: boolean;
+  rootPullLimit?: number;
   corral?: CorralMode;
   projectionLimit?: number;
   pullZone?: boolean;
@@ -137,8 +144,19 @@ export function pushFeatures(
     ? [sideTable(b, goals), sideTable(b, start.boxes, start.player)]
     : undefined;
   const proofs = zoneProofs(b, start, live, reach, single, sides?.[0]);
+  const direct = experiments?.corridorFlow || experiments?.inefficient ? passages(b, goals) : undefined;
+  const inverse = experiments?.inefficient ? passages(b, start.boxes) : undefined;
+  const mustMove = experiments?.displacement ? displacement(b, goals) : undefined;
+  const chain = new Set<number>();
+  const seed = goals.find((p) => !start.boxes.includes(p));
+  if (experiments?.diveReturn && seed !== undefined) {
+    chain.add(seed);
+    for (const p of chain) for (const d of directions) if (floor.has(p + d)) chain.add(p + d);
+  }
+  const ordered = [...chain].filter((p) => start.boxes.includes(p));
   function features(s: State, r: boolean): Features | null {
     const boxes = s.boxes;
+    if (!r && experiments?.corridorFlow && direct?.blocked(s)) return null;
     if (!r && frozen(boxes, experiments?.sideMatching ? s.player : undefined)) return null;
     if (sides?.[Number(r)]?.possible(s) === false) return null;
     if (pairs)
@@ -180,11 +198,22 @@ export function pushFeatures(
     let inaccessible = 0,
       mobility = 0,
       nearest = 0,
+      nearestFree = 0,
       remaining = 0,
       landmarks = 0;
     for (const p of boxes) {
       nearest += Math.min(...maps.map((m) => m.get(p) ?? Infinity));
-      if (!targets.includes(p)) remaining++;
+      if (!targets.includes(p)) {
+        remaining++;
+        if (r ? experiments?.freeStart : experiments?.freeGoal) {
+          let freeCost = Infinity;
+          for (const [i, t] of targets.entries())
+            if (!boxes.includes(t)) freeCost = Math.min(freeCost, maps[i]!.get(p) ?? Infinity);
+          // A parked load may have to leave its slot. This is a ranking
+          // signal, not evidence of impossibility.
+          nearestFree += Number.isFinite(freeCost) ? freeCost : floor.size;
+        }
+      }
       if (goals.includes(p) && !start.boxes.includes(p)) landmarks++;
       if (!directions.some((d) => parent.has(p + d))) inaccessible++;
       for (const d of directions)
@@ -215,9 +244,16 @@ export function pushFeatures(
       const first = order.findIndex((p) => !boxes.includes(p));
       return first < 0 ? order.length : first;
     });
+    const missing = ordered.findIndex((p) => !boxes.includes(p));
     return {
+      returnPrefix: missing < 0 ? ordered.length : missing,
+      displacements: !r ? mustMove?.(s) : undefined,
+      awkward: experiments?.inefficient
+        ? boxes.filter((p) => (r ? inverse : direct)?.inefficient(s, p, r, parent)).length
+        : undefined,
       distance,
       nearest,
+      nearestFree: (r ? experiments?.freeStart : experiments?.freeGoal) ? nearestFree : undefined,
       remaining,
       regions,
       rooms: roomCount,
@@ -278,18 +314,38 @@ export function pushFeatures(
       }
     }
   }
+  const key = (s: State) =>
+    s.boxes
+      .slice()
+      .sort((a, b) => a - b)
+      .join(',') +
+    '/' +
+    reach(s).anchor;
+  function* viableRoots() {
+    const limit = experiments?.rootPullLimit ?? 0;
+    for (const root of roots()) {
+      if (
+        limit > 0 &&
+        probeProjection(
+          root,
+          key,
+          (s) => key(s) === key(start),
+          function* (s) {
+            for (const [a, t] of single(s, true)) if (live.has(a.from)) yield t;
+          },
+          limit,
+        ) === 'blocked'
+      )
+        continue;
+      yield root;
+    }
+  }
   return {
-    key: (s) =>
-      s.boxes
-        .slice()
-        .sort((a, b) => a - b)
-        .join(',') +
-      '/' +
-      reach(s).anchor,
+    key,
     solved: b.solved,
     features,
     moves,
-    roots,
+    roots: viableRoots,
     distance: toward,
   };
 }

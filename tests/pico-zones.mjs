@@ -5,6 +5,24 @@ import { distinctSlots, probeProjection } from '../src/gsa/projection.ts';
 import { selectCorral, sideTable, zoneProofs } from '../src/gsa/transport-zones.ts';
 import { transportGraph, pushSteps } from '../src/gsa/push-portfolio.ts';
 import { finish } from '../src/gsa/search-coordinator.ts';
+import { displacement, passages } from '../src/gsa/transport-landmarks.ts';
+
+test('A pin can force a displacement without proving the whole puzzle dead', () => {
+  const movable = board('#######\n#@    #\n#  $  #\n#    *#\n#   #.#\n#######');
+  assert.equal(displacement(movable, movable.goals)(movable.start), 1);
+  assert.equal(possible(movable), true);
+});
+
+test('A single-file passage distinguishes the operator between loads from an outside approach', () => {
+  const b = board('#########\n#@ $ * .#\n#########');
+  assert.equal(displacement(b, b.goals)(b.start), 1);
+  const flow = passages(b, b.goals);
+  assert.equal(flow.blocked(b.start), true);
+  assert.equal(flow.blocked({ ...b.start, player: 13 }), false);
+  assert.equal(flow.inefficient(b.start, 14, false, new Map()), false);
+  const open = board('#########\n#@ $ * .#\n#       #\n#       #\n#########');
+  assert.equal(passages(open, open.goals).blocked(open.start), false);
+});
 
 test('A capped projection is inconclusive even with a cycle', () => {
   const edges = { idle: ['ready'], ready: ['idle', 'accepted'], accepted: [] };
@@ -152,6 +170,17 @@ test('Projected forward and inverse searches agree with exhaustive play', (t) =>
             corral,
             diagonal: true,
             lazyCluster: true,
+            corridorFlow: true,
+            displacement: true,
+            rootPullLimit: 16,
+            freeStart: true,
+            freeGoal: true,
+            reverseNovelty: true,
+            reverseTypesEvery: 4,
+            reverseWalks: { after: 2, count: 2, length: 3 },
+            pairNovelty: true,
+            jumpNewCell: true,
+            inefficient: true,
             linkedZones: true,
             pullZone: true,
             sideMatching: true,

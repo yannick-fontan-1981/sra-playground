@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import { bindPlanner } from './games/pico/control.ts';
+import { experimentalTransport } from './runtime/v6-agent-client.ts';
 import { InnerVoice, type VoiceEntry } from './sic/inner-voice.ts';
 import { selectedField, showDialogue } from './sic/inner-voice-view.ts';
 import './styles.css';
@@ -209,7 +210,7 @@ app.innerHTML = `
         <div class="mode-bar">
           <div class="mode-tabs" role="tablist" aria-label="Play mode">
             <button type="button" id="manual-tab" role="tab" aria-selected="false" aria-controls="manual-panel" tabindex="-1">${icon('hand')}Manual</button>
-            <button type="button" id="agent-tab" role="tab" aria-selected="true" aria-controls="agent-panel" tabindex="0">${icon('robot')}SRA Agent<span class="agent-mode-label">Native TS</span></button>
+            <button type="button" id="agent-tab" role="tab" aria-selected="true" aria-controls="agent-panel" tabindex="0">${icon('robot')}SRA Agent<span class="agent-mode-label">${experimentalTransport ? 'Experimental TS' : 'Native TS'}</span></button>
           </div>
           <span class="local-label"><span class="status-dot"></span> In your browser</span>
         </div>

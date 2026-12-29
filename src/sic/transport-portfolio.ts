@@ -40,7 +40,7 @@ function same(rows: NativeRows, p: Offer, position: string) {
   return !!b && b.layout === p.layout && pose(b.start) === position;
 }
 export function createTransportPortfolio(
-  engine?: (scene: Scene) => Promise<Candidate | undefined>,
+  engine?: 'experimental' | ((scene: Scene) => Promise<Candidate | undefined>),
 ): NativeFamily<Offer> {
   let m: Memory = {};
   return {
@@ -58,15 +58,21 @@ export function createTransportPortfolio(
       let candidate =
         m.layout === scene.layout && m.expected === position && m.route?.length
           ? { moves: m.route, strategy: m.strategy! }
-          : await engine?.(scene);
+          : typeof engine === 'function'
+            ? await engine(scene)
+            : undefined;
       let workers;
       let steps = candidate && forecast(scene, candidate.moves);
       if (!steps || !candidate || candidate.moves.length > remaining) {
         const parallel =
-          !engine && typeof Worker !== 'undefined'
-            ? await parallelTransport(scene, scene.start, remaining)
+          typeof engine !== 'function' && typeof Worker !== 'undefined'
+            ? await parallelTransport(scene, scene.start, remaining, {
+                experimentalOnly: engine === 'experimental',
+              })
             : undefined;
         workers = parallel?.stats;
+        // An isolated experiment must never borrow a compact or default solution.
+        if (engine === 'experimental' && !parallel?.result) return null;
         const result = parallel?.result ?? planPushes(scene, scene.start);
         if (result.status === 'exhausted') {
           const repeated = m.recovered === o.frame_hash;
