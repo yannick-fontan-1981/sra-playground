@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {signature} from '../../src/gsa/factors/role-neighbors.mjs';
 import {derive} from '../../src/gsa/factors/finite-relations.mjs';
 import {encoded} from '../../src/gsa/factors/collections.mjs';
+import {council} from '../../src/gsa/factors/effect-council.mjs';
 import {deliberate} from '../../src/gsa/factors/effect-families.mjs';
 import {sources} from './role-neighbors.mjs';
 import {save,digest} from './harness.mjs';
@@ -45,8 +46,10 @@ export function questions(items){
   return targets;
 }
 const makeRow=(a,b)=>({survey:a.response,task:b.response});
-function arm(family,prompt,truth,strategy,limit){
-  const result=deliberate(family,prompt,q=>truth.survey[q],{strategy,limit});
+function arm(family,prompt,truth,strategy,limit,near,order){
+  const ask=q=>truth.survey[q];
+  const result=order?council(family,near,prompt,ask,{strategy,limit,order}):
+    deliberate(family,prompt,ask,{strategy,limit});
   const s={queries:result.queries,paid:result.paid,missing:result.record.filter(x=>x.observed==null).length,
     unseen:+!result.classes,classes:result.initial,remaining:result.classes,
     all:0,eligible:0,right:0,wrong:0,undecided:0};
@@ -87,8 +90,8 @@ export function evaluate(cases,cohorts,policies=arms){
       const parents=rows=>rows.flatMap(x=>[makeRow(...x.examples),makeRow(...x.examples.slice().reverse())]);
       const all=parents(pool),near=closer.length?parents(closer):all;
       const record={id:t.id,direction,parents:all.length,near:near.length,arms:{}};
-      for(const [key,[scope,strategy,limit]]of Object.entries(policies)){
-        const {s,verdicts}=arm(scope?near:all,prompt,answer,strategy,limit);
+      for(const [key,[scope,strategy,limit,order]]of Object.entries(policies)){
+        const {s,verdicts}=arm(scope?near:all,prompt,answer,strategy,limit,near,order);
         record.arms[key]={...s,verdicts:verdicts.map(v=>'-.+'[1+v]).join('')};
         byArm[key]=add(byArm[key]??{},s);
       }

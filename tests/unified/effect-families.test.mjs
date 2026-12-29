@@ -43,3 +43,21 @@ test('the examiner hides which alternatives affect a local relation until after 
   assert(s.menu.includes('clear'));
   assert.equal(questions(s.menu).length,s.menu.length*(s.menu.length-1)/2);
 });
+
+import {resolve,council} from '../../src/gsa/factors/effect-council.mjs';
+test('the earlier joint recommendation keeps its unrefuted part',()=>{
+  assert.deepEqual(resolve([['child',[0,1]],['close',[2]],['prior',[1,2]]]),
+    {source:'prior',choices:[1]});
+  assert.deepEqual(resolve([['child',[0]],['close',[1]]]),{source:'child',choices:[0]});
+  assert.deepEqual(resolve([['child',[]],['close',[]]]),{source:'tie',choices:[]});
+});
+test('a second adviser cannot force extra trials or contradict a decisive observation',()=>{
+  let trials=0;
+  const verdict=council(families,[families[0]],prompt,()=>{trials++;return 0});
+  assert.equal(trials,1);
+  assert.deepEqual(verdict.choices,[[1]]);
+  assert.deepEqual(verdict.authority,['child']);
+  const close=council(families,[families[0]],{...prompt,remaining:1},()=>assert.fail('no budget'));
+  assert.deepEqual(close.choices,[[0]]);
+  assert.deepEqual(close.authority,['close']);
+});

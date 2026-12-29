@@ -12953,3 +12953,19 @@ Les quatorze modifications ici changent des listes d’arguments et ne sont pas 
 | Proches, valeur de la décision | 350 | 2 949 | 435 | 1 403 | 2 514 |
 
 L’essai actif à mémoire large réduit les erreurs de 255 mais perd 39 réponses justes. Le solde progresse dans 86 orientations et baisse dans 72. L’interaction entre filtre de proximité et choix actif vaut −695 sur ce solde (2 514 − 2 993 − 3 467 + 3 251). Une famille sémantiquement proche peut manquer du bon comportement. L’expérience suivante conservera des familles concurrentes d’une autre provenance compatible, même après spécialisation. Il s’agit d’un test de mécanisme symbolique, sans nouvelle victoire native.
+
+### U388g · Conserver le choix du parent si le test ne tranche pas
+
+Les cinq règles d’arbitrage ont reçu exactement les mêmes 637 questions que le bras actif de U388f. Les deux contrôles sont reproduits et le coût est vérifié sur chacune des 414 orientations avant agrégation. La réponse locale conserve la priorité. Un avis ultérieur ne tranche qu’à l’intérieur des ex aequo, sauf si plus aucun parent ne répond. Dans ce cas, l’avis initial a valeur de proposition et ne ressuscite aucune preuve. Le [tableau par leçon](evidence/U388g-effects.json) inclut les choix par couple, dans le même ordre que U388f.
+
+| Arbitrage | Justes | Erreurs | Indécisions | Solde |
+| --- | ---: | ---: | ---: | ---: |
+| Sans expérience | 3 973 | 722 | 92 | 3 251 |
+| Expérience seule | 3 934 | 467 | 386 | 3 467 |
+| Expérience puis avis initial | 4 173 | 572 | 42 | 3 601 |
+| Expérience, voisins, avis initial | 4 174 | 575 | 38 | 3 599 |
+| Expérience, effet recopié, avis initial | 4 162 | 583 | 42 | 3 579 |
+| Expérience, effet recopié, voisins, avis initial | 4 165 | 584 | 38 | 3 581 |
+| Voisins, expérience, avis initial | 4 156 | 593 | 38 | 3 563 |
+
+La règle provisoirement retenue, expérience puis avis initial, corrige 280 erreurs et en introduit 116 sur des paires auparavant réussies. Elle transforme aussi 36 indécisions en bons choix et 14 en erreurs. D’une orientation à l’autre, 82 soldes progressent et 49 régressent. L’avantage moyen reste une observation de développement. Aucun des arbitrages ne garantit un progrès sur toutes les situations. Douze tests ciblés passent. La suite mesure la transposition à un autre domaine et contrôle le coût de l’intervention réelle.
