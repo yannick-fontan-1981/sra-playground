@@ -43,14 +43,17 @@ export function displacement(rule,actor,k=0){
 
 export function translationRules(model,actor,menu,{turn=true,separate=false}={}){
   if(!actor||!menu.some(move))return [];
+  return combineTranslations(model.rules,menu,turn,(rule,k)=>displacement(rule,actor,k),separate);
+}
+export function combineTranslations(records,menu,turn,read,separate){
   const table=new Map();
-  for(const rule of model.rules)for(const k of turn?[0,1,2,3,4,5,6,7]:[0]){
+  for(const rule of records)for(const k of turn?[0,1,2,3,4,5,6,7]:[0]){
     // Rotating an operation and rotating its subject are distinct
     // hypotheses. Validate the silhouette in its observed orientation
     // before transporting the displacement while keeping it upright.
-    let step=displacement(rule,actor,separate?0:k);
+    let step=read(rule,separate?0:k);
     if(step&&separate&&k){
-      const d=unit.findIndex(t=>equal(t,aspect(unit[rule.input],k)));
+      const d=unit.findIndex(t=>equal(t,aspect(unit[step.d],k)));
       step={...step,d,observed:false,vector:aspect(step.vector,k)};
     }
     if(!step||!menu.includes(step.d))continue;
@@ -102,7 +105,8 @@ export function explorePlacements(s,actor,context,left,{refused=new Set(),limit=
         tested++;
         for(const delta of actor.mask){
           const p=at(q,delta);
-          if(s.rows[p[1]][p[0]]!==ground&&!original.has(key(p)))
+          const color=s.rows[p[1]][p[0]];
+          if(!original.has(key(p))&&!(context.fits?context.fits(delta,color):color===ground))
             touching.add(s.label(p)?.i??-1);
         }
         if(touching.size){
