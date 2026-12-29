@@ -588,7 +588,7 @@ export class Reasoner{
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
     if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
     if(this.inferences?.contactExperiments)this.stats.contactExperiments=this.inferences.contactExperiments.counts;
-    if(options.deferredQuestions&&this.inferences?.contactExperiments)
+    if(this.options.deferredQuestions&&this.inferences?.contactExperiments)
       this.stats.questionOrder=this.inferences.contactExperiments.tours;
     if(this.inferences?.intentStudy)this.stats.intentStudy=this.inferences.intentStudy.counts;
     if(this.inferences?.readings)this.stats.parallelReadings=this.inferences.readings.counts;
