@@ -17,7 +17,9 @@ function prepare(effect){
   if(effect.goal===true)return {won:true};
   if(effect.goal!==false||effect.stop)return;
   const signal=effect.signal;
-  if(verify({observed:signal,predicted:signal})===true)return {key:encoded(signal)};
+  if(!valid(effect.restore??0))throw RangeError('Unknown restoration cost');
+  if(verify({observed:signal,predicted:signal})===true)
+    return {key:encoded(signal),restore:effect.restore??0};
 }
 export function inquiryTree({worlds,choices,predict,budget,depth=4,
     protect=[],limit=12000,read=true}){
@@ -56,10 +58,14 @@ export function inquiryTree({worlds,choices,predict,budget,depth=4,
       let complete=true;
       const rest=available.filter(i=>i!==k);
       for(const [symbol,group]of groups){
-        const follow=choose(group,rest,remaining,steps-1);
+        // Outcomes with an indistinguishable reading share the same
+        // next decision. Allow for the largest cost compatible with it.
+        const charge=Math.max(...group.map(i=>table[k][i].restore));
+        if(remaining<=charge)continue;
+        const follow=choose(group,rest,remaining-charge,steps-1);
         if(!follow){complete=false;break}
         if(!follow.choice)continue;
-        candidate.cost+=follow.cost+group.length*restore;
+        candidate.cost+=follow.cost+group.length*(restore+charge);
         candidate.height=Math.max(candidate.height,1+follow.height);
         candidate.cases.push(...follow.cases);
         candidate.branches.set(symbol,follow);

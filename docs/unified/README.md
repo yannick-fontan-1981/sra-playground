@@ -12582,3 +12582,15 @@ Les 173 tests passent. Sur les cinq témoins de développement, `routedetours` c
 | Avec maintien des cas couverts | 9 936 | 5 796 | 0 | 48 160 | 0 |
 
 Les 207 couples gagnent des cas dans cet exercice. Les deux plafonds à 1 656 sur 3 312 correspondent à des budgets qui ne suffisent pas à tout distinguer et effectuer le geste final. La version protégée accepte 136 unités de coût supplémentaires pour éviter les 68 substitutions. Les réinitialisations sont modélisées dans le banc d’essai. Le lecteur de situations réelles doit encore produire des familles de conséquences crédibles et des questions physiquement accessibles.
+
+### U376a · Reconnaître les circonstances utiles à une intervention
+
+[Le lecteur](../../src/gsa/factors/semantic-partitions.mjs) place le sujet de chaque geste parmi ses rôles et relations, ses ressemblances avec le sujet précédent, les propriétés de l’objet et les réponses de l’univers. Dans 16 attributs, il explore des combinaisons de taille un à trois. Les partitions identiques sont fusionnées avant d’estimer le soutien en retirant chaque observation à tour de rôle. Les explications qui produisent les mêmes prévisions n’obtiennent qu’une voix. Une amélioration de la prédiction des changements intérieurs ne prouve pas l’approche du but.
+
+[Comparaison sur 5 817 décisions](evidence/U376a-partitions.json) de 60 réussites de développement avec cinq partitions de familles. Les alternatives examinées servent uniquement à noter les décisions. L’historique d’apprentissage contient les seuls gestes du parcours réellement exécuté. Les gestes de types différents ne sont pas amalgamés. Le témoin appris avant la partie reproduit exactement U367b.
+
+* 286 858 raffinements envisagés, 221 376 équivalences, 65 482 partitions effectivement comparées. 4 619 satisfont le test de contraste, 645 prévisions distinctes sur 193 décisions. Le meilleur critère de ces 193 décisions emploie un attribut 82 fois, deux 76 fois et trois 35 fois. 165 de ces modèles gardent des contradictions internes.
+* 340 réponses correctes sur 500 prévisions non indécises. Le plan conditionnel compte 47 occasions avec une continuation. Le premier choix passe de 4 738,17 à 4 740,17 sur 5 817, égalités partagées. Sur 401 fins disponibles, de 232,33 à 233,33. Une partition gagne trois points, une en perd un. Le score dynamique seul, avec partage uniforme des cas sans prévision discriminante, est de 3 577,83. Une combinaison pondérée avec la préférence initiale atteint 4 740,67 et laisse les fins inchangées.
+* Les 182 tests passent. Le coût de remise en état dépend maintenant de l’observation. Deux réponses indiscernables réservent le coût le plus élevé du groupe. Le contrôle U375b est reproduit à l’identique.
+
+Le résultat limité et sa concentration justifient une expérimentation réversible sur le pilote. Les données ne soutiennent aucune règle de dosage universelle.
