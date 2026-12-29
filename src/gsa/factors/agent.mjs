@@ -354,6 +354,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    arrivalOpportunity:!!checkpoint.arrivalOpportunity&&!cut.includes('arrivalopportunity'),
+    conditionalArrival:!!checkpoint.conditionalArrival&&!cut.includes('conditionalarrival'),
     guardedRecall:!!checkpoint.guardedRecall&&!cut.includes('guardedrecall'),
     contactIntent:!!checkpoint.contactIntent&&!cut.includes('contactintent'),
     successGrammar:!!checkpoint.successGrammar&&!cut.includes('successgrammar'),
@@ -559,6 +561,7 @@ export class Reasoner{
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
     if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
     if(this.inferences?.intentStudy)this.stats.intentStudy=this.inferences.intentStudy.counts;
+    if(this.inferences?.intentStudy?.preparation)this.stats.preparation=this.inferences.intentStudy.preparation;
     if(this.inferences?.actionTransport)this.stats.actionTransport=this.inferences.actionTransport.counts;
     if(this.inferences?.obligationStudy)this.stats.obligationStudy=this.inferences.obligationStudy.counts;
     if(this.inferences?.maskStudy)this.stats.maskStudy=this.inferences.maskStudy.counts;

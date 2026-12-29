@@ -38,7 +38,7 @@ export function election(sites,history,counts){
   counts.unique++;
   return {site:b.candidate.t,agreement:tally,margin:b.margin,support:b.candidate.strong};
 }
-export function travel(v,given,refused,menu,left,goal){
+export function travelGraph(v,given,refused,menu,goal,allowed){
   const graph=new Map(),start=key(v.actor.p);
   for(const cell of v.m.cells){
     const origin=key(cell.p),edges=[];
@@ -46,12 +46,15 @@ export function travel(v,given,refused,menu,left,goal){
       const to=at(cell.p,unit[action]),next=v.m.at(to);
       if(!next||refused.has(origin+'>'+action))continue;
       const id=key(to);
-      if(id!==goal&&id!==start&&!given.has(next.code))continue;
+      if(id!==goal&&id!==start&&!given.has(next.code)&&!allowed?.has(id))continue;
       edges.push({to:id,action});
     }
     graph.set(origin,edges);
   }
-  return distances(graph,start,left);
+  return graph;
+}
+export function travel(v,given,refused,menu,left,goal){
+  return distances(travelGraph(v,given,refused,menu,goal),key(v.actor.p),left);
 }
 function prediction(s,t){
   if(!s)return;
