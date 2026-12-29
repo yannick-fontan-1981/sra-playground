@@ -59,3 +59,13 @@ test('only a same-source one-option control estimates a signed marginal effect',
   assert.deepEqual(compare({policy:off.policy+'timeconditions'}),[]);
   assert.throws(()=>contrasts([on,off,{...on,tag:'third',trajectory:'7'.repeat(64)}]));
 });
+
+test('only the declared register and table factorial baseline joins the single controls',async()=>{
+  const {configuration}=await import('../../src/gsa/factors/agent.mjs');
+  const {supportedPolicy}=await import('../../scripts/unified/graduate-register.mjs');
+  const full='factoredcoupledchecks',without=full+'withouttapetrialstabletrials';
+  assert(supportedPolicy('counted-'+without));
+  assert(!supportedPolicy('counted-'+full+'withoutsequencetrialstabletrials'));
+  assert.deepEqual(configuration(without),{...configuration(full),tapeTests:false,tableTrials:false});
+  assert.deepEqual(contrasts([{policy:'counted-'+without}]),[]);
+});

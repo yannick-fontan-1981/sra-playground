@@ -11921,3 +11921,19 @@ La première méthode n’a pas l’option des séries, la deuxième l’active.
 Dans 96 des 17 938 paires horizontales et 86 des 13 160 paires verticales, deux lois retenues font des prédictions opposées. Les séries répondent malgré cette ambiguïté 72 et 62 fois. La règle expérimentale s’abstient systématiquement dans ces cas. Le contrôle où le motif revient à sa taille antérieure au contact met en évidence la limite du procédé. Avec le recul absent des possibilités, la règle peut encore conclure à tort que la seule réponse compatible est certaine. Les 112 choix erronés sont tous les choix exprimés dans ce contrôle.
 
 **Décision.** Le lecteur conditionnel reste dans le laboratoire. Son ensemble de lois correspond aux hypothèses du générateur dans les trois premiers cas au bord. Ses résultats ne constituent donc pas une preuve de transfert à des univers inconnus. Pour une nouvelle extension, formuler les prédictions concurrentes, établir les situations qui les distinguent et prévoir une épreuve où la loi réelle est absente des possibilités. L’option des séries reste, elle, dans le candidat à 207 couples. Prochain retrait isolé, la lecture des registres. Reproduction par `node scripts/unified/series-controls.mjs --check U334a`.
+
+### U335a · Une graduation indique-t-elle une unité ?
+
+**[Épreuve construite](evidence/U335a-scales.json)** par `node scripts/unified/register-scales.mjs --check U335a`. On énumère tous les mots binaires non vides de longueur 1 à 7, quatre largeurs de signe et quatre intervalles de graduation. Le lecteur historique compte les plages de même couleur. Le second compte les marques incluses dans chaque plage, avec au moins une occurrence par plage. L’expérimentation supplémentaire donne pour chaque signe un exemple public d’ajout isolé dont l’unicité est supposée vérifiée séparément. L’accroissement mesuré permet de segmenter les futures répétitions. Un changement du préfixe, une contradiction ou l’absence de cette vérification invalident la mesure.
+
+| Présentation | Mots | Plages justes | Graduations justes | Avec étalonnage | Abstentions après étalonnage |
+|---|---:|---:|---:|---:|---:|
+| Un intervalle par signe | 1 016 | 56 | 1 016 | 1 016 | 0 |
+| Graduations plus serrées | 1 524 | 84 | 0 | 1 524 | 0 |
+| Graduations plus espacées | 1 524 | 84 | 172 | 1 524 | 0 |
+| Autre orientation, marge et largeurs différentes selon le signe | 4 064 | 224 | 570 | 4 064 | 0 |
+| Même présentation, étalonnage antérieur conservé à tort | 4 064 | 224 | 570 | 112 | 2 664 |
+
+Dans la dernière expérience 1 288 mots sont encore mal lus malgré l’abstention sur les mots incompatibles avec l’unité supposée. Une longueur divisible par une unité ancienne ne prouve pas que celle-ci soit restée valide. L’étalonnage a plus de données que les deux témoins. Il ne constitue pas une victoire autonome. Il reste hors pilote.
+
+**Protocole de séparation.** Conserver toutes les autres options de U325z. Comparer sur la même source les deux options actives (U325z), les registres seuls des deux (U326q), les réécritures typées seules des deux (U326t) et les deux retirées (U326b). Le quatrième cas est déclaré séparément des contrôles unitaires pour calculer l’interaction, y compris si une seule modification rétablit une trajectoire. Ne jamais déduire l’effet natif des seuls résultats sur les mots artificiels.
