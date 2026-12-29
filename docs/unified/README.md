@@ -13326,3 +13326,23 @@ Dans les 21 cas, la [simulation bornée](evidence/U402d-simulations.json) depuis
 | Traction | 19 | 14 | 5 | 6 714 |
 
 La traction atteint une fois la borne. La multiplication des lois de contact ne change pas le nombre de positions retrouvées. L’étape suivante confronte chaque prévision à l’exécution réelle, indépendamment de la justesse supposée de l’objectif.
+
+### U389n et U394f · Ce que protègent la mémoire et le savoir hérité
+
+Le [contrôle des activations](evidence/U389n-rivals.json) est terminé à révision identique sur huit configurations et 14 parties approuvées. Réexaminer les conditions sans archive donne 13 parties et 110 niveaux. Conserver les conventions de mesure ramène à 14 et 112 pour 5 963 gestes, autant que la connaissance héritée figée. Le rétablissement est mesuré. Il n’y a pas de dépassement de l’hérité.
+
+Le [contrôle du mobile](evidence/U394f-recalled.json) confirme sur les 17 parties et à révision identique que les cinq variantes donnent respectivement 5, 8 et 11 parties sous masquage, avec 37, 81 et 86 niveaux, puis 17 parties et 132 niveaux pour chacune des deux variantes sans masquage. Les deux versions complètes emploient 7 037 gestes. Le renouvellement du repère aide à reconstruire un raisonnement perturbé, sans gain démontré sur le témoin intact.
+
+### U402e–f · L’arrivée physique tranche entre deux erreurs
+
+L’[exécution](evidence/U402e-execution.json) reprend depuis le début les trajectoires de développement avec les mêmes commandes publiques et la même graine. Chaque trajet simulé part d’un préfixe vérifié. Les modèles identiques quant aux gestes et positions prédits ne paient qu’un essai commun, répété pour vérification. Aucune observation alternative ne modifie le pilote. À la première contradiction, la suite n’est plus applicable.
+
+48 essais distincts prévoient 451 déplacements au total. 296 sont réellement tentés, dont 270 donnent la position prévue. 22 trajets atteignent l’endroit annoncé, 18 se bloquent et huit donnent un déplacement différent. Trois échecs au premier pas. **Aucun franchissement.** Double rejeu intégral vérifié, 10 708 gestes de préfixes et 592 gestes de tests, soit 11 300 interventions. La proportion de pas corrects avant interruption surestime ce que réussirait le plan entier.
+
+Le [croisement a posteriori](evidence/U402f-conditions.json) distingue les 14 arrivées à un autre endroit des huit arrivées sur la case du parcours réussi. Sur les quinze trajets qui visaient la bonne case, huit l’atteignent, quatre sont bloqués et trois dévient. Les huit arrivées prématurées proviennent toutes d’un seul professeur, LS19. Ce résultat motive une hypothèse, sans démontrer de transfert inter-familles. La première observation du trajet ne suffit pas pour identifier une précondition à la dernière action.
+
+### U402g et U403a · Deux vérifications avant de modifier l’agent
+
+Le [troisième rejeu](evidence/U402g-preconditions.json) reproduit les mêmes 48 essais pour 5 650 gestes. La comparaison porte sur l’observation précédant la dernière commande de chaque trajet. Pour les huit arrivées sur la bonne case, le détecteur étroit voit quatre désaccords et reste muet quatre fois. En élargissant la correspondance entre figures, les huit désaccords deviennent observables, puis sept accords et une ambiguïté dans les observations précédant le franchissement de référence. Quatre commandes finales sont identiques, aucune scène entière ne l’est. Plusieurs conditions diffèrent à la fois. L’accord reste une hypothèse à vérifier et son absence de mesure ne vaut jamais réfutation. Parmi les sept autres tentatives vers cette case, seules trois atteignent la dernière commande. Les quatre autres sont interrompues avant la mesure.
+
+Un [test distinct](evidence/U403a-residual.json) compare le mouvement du mobile à celui de repères indépendants du fond, hors transition gagnante. Aucun déplacement global suffisamment étayé dans ces séquences. Le mécanisme de substitution reste hors du pilote. 20 tests réussis, dont les contrôles des coûts et du lien entre les trois rejeux. Prochain contrôle sur les conditions concurrentes, les ressemblances accidentelles et les interventions qui les séparent.
