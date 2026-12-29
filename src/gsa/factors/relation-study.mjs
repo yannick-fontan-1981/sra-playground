@@ -1,5 +1,6 @@
 // Local amendments to an inherited condition. Evidence about one
 // dependency must not silently change a second, independent linkage.
+import {couple} from './condition-pairs.mjs';
 import {encoded} from './collections.mjs';
 import {conditionFamily,responseAt} from './condition-branches.mjs';
 import {prediction,preference} from './condition-preference.mjs';
@@ -9,12 +10,34 @@ export const relationCounts=()=>({frames:0,seen:0,missing:0,clash:0,changes:0,co
   parents:0,candidates:0,refuted:0,disputes:0,unresolved:0,offered:0,accurate:0,missed:0,
   falseAlarm:0,repaired:0,broken:0,revised:0,withdrawn:0,timed:0,reused:0,credited:0});
 
-const makeScope=(record,op)=>conditionFamily(record.k,{op,subjects:Object.keys(record.who)});
-const active=b=>b?.event==='state'&&b.delay===0&&typeof b.subject==='string';
+const active=b=>b?.event==='state'&&b.delay===0&&
+  (typeof b.subject==='string'||b.subject?.roles?.length===2);
+export const pairCounts=()=>({eligible:0,extended:0,variants:0,truncated:0,predicted:0,revised:0,reused:0});
+export function localPatch(binding,who){
+  const {subject,op}=binding;
+  if(typeof subject==='string'){
+    const participants=who[subject];
+    return {op,...participants&&{participants}};
+  }
+  const groups=subject.roles.map(k=>who[k]);
+  if(groups.every(v=>v?.length))return {op,pair:{subject,groups}};
+}
 export class RelationStudy{
-  constructor(counts=relationCounts()){
+  constructor(counts=relationCounts(),paired=false){
     this.counts=counts;
+    if(paired)this.pairs=pairCounts();
     this.boundary();
+  }
+  scopeFor(record,op){
+    const who=Object.keys(record.who);
+    const base=conditionFamily(record.k,{op,subjects:who});
+    if(!this.pairs||!record.who.active||!record.who.material)return base;
+    this.pairs.eligible++;
+    const scope=couple(base,['active','material']);
+    if(scope.truncated){this.pairs.truncated++;return base}
+    this.pairs.extended++;
+    this.pairs.variants+=scope.children.length-base.children.length;
+    return scope;
   }
   boundary(){this.memo=new Map();this.local=new Map()}
   learn(g,before,reading){
@@ -27,7 +50,7 @@ export class RelationStudy{
       let item=old;
       if(record!==old?.record){
         t.parents++;
-        const scope=makeScope(record,g.relation.op);
+        const scope=this.scopeFor(record,g.relation.op);
         t.candidates+=scope.children.length;
         item={record,scope,preferred:[scope.children[0]],accepted:scope.children.length};
         this.memo.set(c,item);
@@ -43,6 +66,7 @@ export class RelationStudy{
       const original=responseAt(item.scope.children[0],record.k,row.history);
       if(call!=null){
         t.offered++;
+        if(this.pairs&&item.preferred.some(h=>typeof h.bindings.subject==='object'))this.pairs.predicted++;
         t.accurate+=+(call===row.changed);
         t.missed+=+(!call&&row.changed);t.falseAlarm+=+(call&&!row.changed);
         t.repaired+=+(original!=null&&call!==original&&call===row.changed);
@@ -74,9 +98,10 @@ export class RelationStudy{
         if(this.local.delete(c))this.counts.withdrawn++;
         return base;
       }
-      const participants=record.who[binding.subject];
-      const patch={op:binding.op,...participants&&{participants}};
+      const patch=localPatch(binding,record.who);
+      if(!patch)return base;
       const key=encoded(patch);
+      if(this.pairs&&patch.pair)this.pairs[key===this.local.get(c)?'reused':'revised']++;
       if(key===this.local.get(c))this.counts.reused++;
       else{this.local.set(c,key);this.counts.revised++}
       return patch;

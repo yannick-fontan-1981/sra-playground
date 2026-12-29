@@ -3,6 +3,7 @@
 // occupancy tests. No input from the environment other than the image
 // and its public command vocabulary is used here.
 import {applies} from './cohorts.mjs';
+import {subjectValue} from './condition-pairs.mjs';
 import {meets} from './participant-motion.mjs';
 import {follow,contact,closed as stop} from './directed-access.mjs';
 
@@ -14,7 +15,14 @@ export const held=(s,cond)=>cond.plates.reduce((n,p)=>{
   const present=cond.participants?cond.participants.some(k=>s[k]?.includes(p)):occupied(s,p);
   return n+Number(present||s.covered?.includes(p)||false);
 },0);
-const holds=(s,cond)=>applies(cond.op,held(s,cond),cond.plates.length);
+function holds(s,cond){
+  const k=cond.plates.length;
+  if(!cond.pair)return applies(cond.op,held(s,cond),k);
+  const {subject,groups}=cond.pair,frame={};
+  for(const [i,role]of subject.roles.entries())
+    frame[role]=held(s,{plates:cond.plates,participants:groups[i]});
+  return applies(cond.op,subjectValue(subject,frame,k),k);
+}
 // Only the newly uncovered barriers are calibrated on the later image.
 // Keep earlier conditions intact when reconstructing the failed prediction.
 export function retrospective(g,before,d,rule,after,added){
@@ -38,6 +46,8 @@ export function configure(g,s,relation){
     c.op=local?.op??relation.op;
     if(local?.participants)c.participants=local.participants.slice();
     else delete c.participants;
+    if(local?.pair)c.pair=local.pair;
+    else if(c.pair)delete c.pair;
     for(const t of c.linked)t.reversed=t.open!==holds(s,c);
   }
   g.relation=relation;

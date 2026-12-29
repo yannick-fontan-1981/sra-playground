@@ -12909,3 +12909,13 @@ Sur la première permutation `keyscadb`, la protection des prévisions principal
 ### U388c · Un détour doit pouvoir perdre face au trajet direct
 
 Le candidat `circuitactivation` permet au planificateur de déplacements relatifs d’interroger une condition bloquante par les deux ordres de deux segments. Il vérifie dans la simulation les quatre coins, les mouvements de chaque entité, le budget restant et les deux segments de retour. Il refuse les cases contestées, les collisions et les marches dangereuses. Une boucle ne reçoit aucun poids si elle répète la même lecture ou si son coût la disqualifie devant un trajet simple. Le budget borne une demande à 24 paires et sept commandes avant retour. Un compteur distingue les essais simulés, les chemins admissibles, les observations comparées, les préférences et les gestes engagés. À ce stade ce candidat ne change pas les lois sur les participants. Les 152 contrôles de code passent, dont les cas de non-retour et de renoncement au détour. Utilité native à mesurer.
+
+### U388d · Distinguer deux présences donnant le même total
+
+Sur deux groupes de participants, le candidat `pairedactivation` confronte les lois héritées aux cinq relations binaires de U388a, immédiatement et avec un pas de retard. Une relation temporelle reste en observation. Une relation d’état corroborée peut réviser un prérequis et simuler les conséquences dans la suite du plan. La polarité se cale sur le dernier état visible. Le contrôle base / révision / retrait donne deux effets différents à total égal et conserve les autres prérequis, y compris quand la polarité est inversée.
+
+L’interface `Inferences` transmet maintenant les deux compteurs du détour et du couplage jusque dans le bilan de la partie. Sur cinq témoins mobiles de développement, 33 niveaux sur 33 et 512 gestes, aucune occasion pour le couplage. 155 tests de code passent. L’exemple construit démontre la distinction. Ces cinq témoins ne démontrent aucun gain.
+
+### U378z · Résultat masqué du repère décalé
+
+Le [verdict](evidence/U378z-verdict.json) confirme 61 parties sur 138, 448 niveaux sur 931 et 16 036 gestes, dont 27 annulations et 5 remises à zéro. Le compteur indique une transformation, avec un parcours agrégé différent. Aucun écart de score individuel par rapport à U350p. Le processeur cumulé (4 402 s) dépend de la charge concurrente. Aucune promotion et aucune nouvelle réussite hors développement.

@@ -62,7 +62,8 @@ export function askToOpen(g,s,menu,rules,avoid,left,study,stats,returning,routeC
     const existing=entry?.record.key===c.plates.join(',')?entry:undefined;
     const who=existing?.record.who??subjects(s);
     const prefix=existing?.record.prefix??[counts(c,s,who)];
-    const scope=existing?.scope??conditionFamily(c.plates.length,
+    const scope=existing?.scope??study?.scopeFor?.({k:c.plates.length,who},g.relation.op)??
+      conditionFamily(c.plates.length,
       {op:g.relation.op,subjects:Object.keys(who)});
     const records=existing?.record.rows??[],choices=[],seen=new Set();
     for(const path of routes){

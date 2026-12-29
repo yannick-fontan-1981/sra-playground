@@ -64,3 +64,48 @@ test('holding out an inherited effect removes the weight even with a donor prese
   assert.equal(masked.fixedRelation.op,'constant');
   assert(masked.activation);assert(!known.activation);
 });
+
+test('the same total can mean opposite things for two participants, even after a polarity change',()=>{
+  const current=(n,b)=>({...position(n),crates:[b?2:10]});
+  for(const inverted of [false,true]){
+    const g=scene(),prior=g.relation,study=new RelationStudy(undefined,true);
+    const c=g.conditions[0],gate=c.linked[0];
+    let from=g.base=current(0,false);
+    gate.open=inverted;g.cells=map(inverted).cells;
+    for(const [n,b]of [[1,0],[1,1],[0,1],[0,0],[2,0],[2,1],[1,1],[1,0],[2,0],[1,1],[0,0]]){
+      const state=current(n,b),open=inverted!==Boolean(n&&b);
+      study.learn(g,from,{map:map(open),state});
+      gate.open=open;from=state;
+      configure(g,state,study.apply(g,prior));
+    }
+    assert(study.pairs.extended>0);
+    assert(study.pairs.revised>0);
+    assert.equal(c.pair?.subject.bits,'0001');
+    assert(!g.conditions[1].pair);
+    assert.equal(closed(current(2,0),gate),!inverted);
+    assert.equal(closed(current(1,1),gate),inverted);
+    configure(g,from,prior);
+    assert(!c.pair);
+    assert.equal(closed(current(2,0),gate),closed(current(1,1),gate));
+    study.boundary();
+    assert.equal(study.apply(g,prior),prior);
+  }
+});
+test('a scope without a second observed role retains the single-input family',()=>{
+  const study=new RelationStudy(undefined,true);
+  const s=study.scopeFor({k:2,who:subjects(position(1))},'all');
+  assert.equal(study.pairs.variants,0);
+  assert(s.children.every(x=>typeof x.bindings.subject==='string'));
+});
+test('the pilot exports paired laws and circuit measurements even when no opportunity occurs',async()=>{
+  const {Reasoner,configuration}=await import('../../src/gsa/factors/agent.mjs');
+  const {relative,inferences,reviseActivation,testActivation,returnActivation,
+    pairedActivation,circuitActivation}=configuration('factoredpairedactivation');
+  const agent=new Reasoner([],{relative,inferences,reviseActivation,testActivation,returnActivation,
+    pairedActivation,circuitActivation});
+  agent.boundary();
+  assert.equal(agent.stats.circuitActivation.combined,0);
+  assert.equal(agent.stats.pairedActivation.revised,0);
+  assert.equal(agent.stats.pairedActivation,agent.inferences.pairStudy);
+  assert.equal(agent.stats.circuitActivation,agent.inferences.circuitStudy);
+});

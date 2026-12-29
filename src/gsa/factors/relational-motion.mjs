@@ -153,7 +153,7 @@ export class Relative{
     this.roles=content?.roles;
     this.connections=new Connections(options.maskActivation?[]:memory);
     if(options.fixedActivation)this.fixedRelation=this.connections.relation();
-    if(options.reviseActivation)this.activation=new RelationStudy();
+    if(options.reviseActivation)this.activation=new RelationStudy(undefined,options.pairedActivation);
     if(options.testActivation)this.queryCounts=testCounts();
     if(options.returnActivation)this.routeStudy=returnStats();
     if(options.circuitActivation)this.circuitStudy=circuitCounts();
