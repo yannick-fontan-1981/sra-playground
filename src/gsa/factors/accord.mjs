@@ -21,6 +21,7 @@ import {Quantity} from './quantity.mjs';
 import {potential} from './supplies.mjs';
 import {alternatives,hasRange,onward,reconsider} from './search.mjs';
 import {motionModels} from './supports.mjs';
+import {ServiceEvidence,forecastServices,checkOrders,investigateView} from './service-study.mjs';
 
 const address=v=>key(v.display.p)+'/'+key(v.target.p);
 const site=(s,t)=>s.mapRole?s.mapRole(s.all[t.members[0]]):s.all[t.members[0]];
@@ -160,6 +161,7 @@ export class Accord{
     this.boundary();
   }
   boundary(){
+    if(this.options.serviceTests){this.service=new ServiceEvidence();this.serviceTime=0}
     if(this.options.noCarryLaw){
       this.laws=new Transformations();
       this.certified.clear();
@@ -177,6 +179,7 @@ export class Accord{
     this.previous=undefined;this.denied=new Set();this.offers=undefined;
   }
   restore(){
+    if(this.service){this.service=new ServiceEvidence();this.serviceTime=0}
     this.references?.interrupt();
     if(this.options.resumeTests)this.resumption=new Resumption();
     if(this.options.uncoverTests)this.reentries=new Reentries();
@@ -336,6 +339,12 @@ export class Accord{
     // A prediction about which reference will be affected can distinguish
     // competing references. It never selects a direction on its own.
     for(const plan of proposals){
+      if(this.service){
+        const r=plan.calculation;
+        if(r.schedule)r.orderTest=checkOrders(r.schedule,r.schedule.shared,left);
+        const inspection=investigateView(plan.slot,r.detour,left);
+        if(inspection)r.missingView=inspection;
+      }
       this.resumption?.weigh(plan,routePrice);
       if(this.options.acquisitionTests)this.references?.share(plan,raw,routePrice,e.surface?.active?e.surface.shade:undefined);
       if(this.ranker){
@@ -402,12 +411,29 @@ export class Accord{
     if(!this.options.noAperture)e.surface?.measure(n);
     const affected=inspect(n,readings(n),this.options.recruit&&!this.options.noConserve),learned=[];
     const carried=new Set();
+    const serviceEvidence=[];
+    if(this.service)this.serviceTime++;
     let attained;
     for(const v of list){
       // The display must actually change. Its agreement with an
       // occluded requirement remains conditional on that requirement.
       const observed=affected(v);
       const x=observed??(v.recalled?inspect(n,[...readings(n),v.target],true)(v):undefined);
+      if(this.service&&groups.length&&causes.length<=1){
+        const group=causes[0]?.group??(groups.length===1?groups[0]:undefined);
+        const after=x?.after??readings(n).find(t=>same(t,v.display));
+        if(group&&after){
+          const origin=group.center;
+          const end=destination(group,event.delta)??(group.parts.every(t=>event.delta.fixed.has(t.signature))?origin:undefined);
+          const point=causes[0]?.p??(this.anchors.has(key(origin))?origin:undefined);
+          if(end&&point){
+            const identity=group.parts.map(t=>t.kind).sort().join('|');
+            const proof=this.service.note(v,after,identity,key(origin),key(end),key(point),ref,this.serviceTime,
+              !!observed||readings(n).some(t=>same(t,v.target)));
+            if(proof)serviceEvidence.push(proof);
+          }
+        }
+      }
       if(!x)continue;
       const k=address(v);
       const next={...v,display:x.after,alike:x.acquired};
@@ -487,7 +513,7 @@ export class Accord{
         this.denied.add(forecast.contact+'@'+key(forecast.p));
       }
     }
-    return resumption||activation||attained||learned.length||consumption||push.length||facets?{...resumption&&{resumption},...activation&&{activation},...facets&&{facets},...attained&&{attained},...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
+    return resumption||activation||attained||learned.length||consumption||push.length||facets||serviceEvidence.length?{...serviceEvidence.length&&{serviceEvidence},...resumption&&{resumption},...activation&&{activation},...facets&&{facets},...attained&&{attained},...push.length&&{push},...learned.length&&{learned},consumption}:undefined;
   }
 }
 
@@ -795,6 +821,13 @@ function compose(memory,s,e,v,law,rule,cells,group,bodies,menu,left,options,budg
     contacts:trace.flatMap((t,j)=>t.marker?[{after:j+1,effect:t.choices.map(identity),law:t.marker.item,meeting:t.marker.rhythm&&t.p,method:t.method,role:t.marker.role,
       ...options.recruit&&{ref:t.marker.operator?.last,related:t.related,assumed:!t.marker.operator}}]:[]),
     ...first.marker?{contact:first.marker.item,expected:first.choices.map(identity)}:{expected:[identity(v.display)]}};
+  if(options.serviceTests){
+    const known=[...new Set([...cells.values()].map(t=>t.operator).filter(Boolean))];
+    const routes=[chosen,...run.paths.filter(t=>t!==chosen)].slice(0,12).map(t=>t.path.map(h=>h.edge));
+    calculation.services=forecastServices({v,paths:routes,origin:pose(start.p),amount:start.amount,
+      capacity:budget?.capacity,refills,moving:changing,remaining:left,
+      operations:known.map(op=>x=>projectChange(op,x,v.target,memory))});
+  }
   const excursion=options.windows&&v.recalled?{
     first:first.state,command:path[0].command.d,step:advance,margin:options.safeViews,
     signature:t=>keyOf(t)+'/'+t.amount,position:t=>pose(t.p),menu:menu.filter(move),remaining:left,

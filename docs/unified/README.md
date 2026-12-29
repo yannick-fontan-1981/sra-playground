@@ -8,26 +8,26 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U311a** · [Détail des réponses, croisements et fonctions exercées](evidence/U311a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U316a** · [Détail des réponses, croisements et fonctions exercées](evidence/U316a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 130 d’entre eux, dont 123 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 144 d’entre eux, dont 137 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 10 / 0 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 12 / 13 / 6 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 34 / 13 / 10 | 3 / 0 |
-| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 12 / 7 / 1 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 3 / 16 / 3 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 27 / 50 / 12 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 38 / 9 / 4 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 41 / 75 / 24 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 45 / 38 / 24 | 5 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 22 / 3 / 1 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 6 / 29 / 3 | 0 / 0 |
-| Échelle | 82 | 54 | 0 | 125 | — | 9 / 2 / 1 | 0 / 0 |
-| Transposition | 207 | 104 | 0 | 0 | — | 11 / 11 / 5 | 1 / 0 |
-| Récursivité | 207 | 104 | 0 | 0 | — | 4 / 15 / 2 | 0 / 1 |
+| Abstraction | 207 | 104 | 0 | 0 | — | 13 / 1 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 12 / 16 / 6 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 36 / 14 / 10 | 3 / 0 |
+| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 12 / 8 / 1 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 3 / 21 / 3 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 32 / 51 / 13 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 41 / 13 / 5 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 47 / 80 / 26 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 55 / 45 / 30 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 22 / 5 / 1 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 38 / 4 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 11 / 3 / 2 | 0 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 15 / 13 / 7 | 1 / 0 |
+| Récursivité | 207 | 104 | 0 | 0 | — | 7 / 16 / 3 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
 
@@ -81,8 +81,10 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U303z](evidence/U303z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 | [U305z](evidence/U305z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 | [U307z](evidence/U307z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
+| [U309z](evidence/U309z-verdict.json) | 60 / 138 | 446 / 931 | 16052 | 1 / 1 | 0 |
+| [U309c](evidence/U309c-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U311a W016` lit un dossier, `--check U311a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U316a W016` lit un dossier, `--check U316a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11661,3 +11663,15 @@ Reproduction par `node scripts/unified/variation-ambiguity.mjs --check U314a`, `
 L’édition `counted-factoredvisibleprofiles` compare les votes issus de trois mesures publiques en conservant l’ordre du pilote `needchoice`. Elle distingue les quantités identiques des variations qui n’ont en commun que leurs proportions. Un second effet ne sert de témoin que s’il a été mesuré durant les mêmes interventions, varie autrement que le premier et reçoit une correspondance distincte. Il n’y a aucune seconde taille imposée à un jeu. Le rapport local donne le détail de U314a par question dans `#classement`, vérifié en largeur 375 et 1 366 pixels.
 
 **Priorité fixée par Yannick.** Reprendre les 84 familles restantes du registre U311a avant toute nouvelle campagne. Une famille exige une implémentation de la modélisation et une du principe reliées à GSA et exercées séparément. Le test masqué U313z est déjà en cours. Après sa clôture, conserver le témoin et reporter les autres campagnes jusqu’à 207 sur 207.
+
+### U316a · W088 à W101, élargir les conditions de service d’un objectif
+
+**[137 modèles et 137 principes sur 207](evidence/U316a-questions.json.gz), soit 66,18 % du socle**, plus sept compléments. Les [tests séparés](evidence/U316a-expansion.json) vérifient les appels des deux côtés. Les 1 400 contrôles des programmes du laboratoire sont inchangés. L’édition `counted-factoredserviceconditions` étend les hypothèses et les prévisions de `Accord`. Ses informations complètent les propositions et les retours. Elles ne remplacent pas les décisions du planificateur.
+
+- W088, W091 et W094. Lieu de l’action, porteur, source lue et destinataire sont enregistrés séparément. Les expériences opposent déplacement du porteur et changement de support, entrée et occupation, rotation et changement d’échelle. La reconnaissance conserve les transformations inverses.
+- W089, W090, W095 et W096. La comparaison des boucles comprend la sortie, les effets secondaires et la capacité résiduelle. Une répétition peut exiger un retour ou un délai. Le calcul fait varier l’ordre du débit et de la recharge au dernier geste et reprend le trajet en supposant les sources déjà consommées.
+- W092 et W100. Les opérations nécessaires à plusieurs destinataires sont chiffrées jusqu’au dernier rétablissement. Un acquis révoqué réapparaît dans les obligations. Un acquis caché ne reçoit pas de confirmation implicite.
+- W093 et W101. L’obligation mémorisée garde sa provenance. Les vues sont comparées par le coût de l’aller et du retour et par les hypothèses qu’elles peuvent départager, y compris un souvenir périmé ou une erreur de repère.
+- W097 à W099. Une intervention imposée prolonge le geste jusqu’au retour du contrôle. La fermeture des transformations est bornée et les invariants restent indécidables en cas de coupure. Une interception temporelle se distingue d’un croisement et exige une sortie accessible.
+
+Reproduction par `node --test tests/unified/expansion-serviceconditions.test.mjs tests/unified/accord.test.mjs tests/unified/accord-results.test.mjs`. Ce décompte évalue la couverture fonctionnelle par famille. L’activation en jeu et le gain de score restent à mesurer.
