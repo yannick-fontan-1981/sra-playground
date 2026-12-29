@@ -1,6 +1,7 @@
 import {contingent,contingencyCounts,viable} from './contingent-route.mjs';
 import {handovers} from './handovers.mjs';
 import {MotionView} from './motion-view.mjs';
+import {goalStats,beginSites,reviseSites} from './moving-destinations.mjs';
 import {MovingRoles} from './recurrent-motif.mjs';
 import {contactQuestion,testMotion,reversibleContact,returnCounters} from './motion-study.mjs';
 import {compareImages,assessImages} from './image-tests.mjs';
@@ -154,6 +155,10 @@ export class Relative{
       this.vacancyCounts=siteCounts();
       options={...options,vacancyCounts:this.vacancyCounts};
     }
+    if(options.movingGoals){
+      this.movingCounts=goalStats();
+      options={...options,movingCounts:this.movingCounts};
+    }
     this.options=options;
     if(options.motionView)this.motionView=new MotionView();
     if(options.recurrentRole&&this.motionView)this.motifs=new MovingRoles();
@@ -182,6 +187,7 @@ export class Relative{
     this.marks=[];this.planTrace=undefined;this.scenario=this.calibration=undefined;
     this.combined=new Set();this.routeFrame=this.via=this.contactsAt=this.landing=this.contest=undefined;
     this.recent=false;this.resume=this.relay=undefined;
+    this.movingSites=undefined;
     this.scene=this.path=undefined;this.started=false;this.seen=new Map();this.solutions=0;
     this.beliefs=new Map();
     this.probed=new Set();this.excluded=new Map();this.revised=0;this.budget=0;this.episodes=0;
@@ -198,6 +204,7 @@ export class Relative{
   }
   attach(g,menu){
     configure(g,g.base,this.fixedRelation??this.connections.relation());
+    this.movingSites=beginSites(g,this.movingCounts);
     if(this.vacancyCounts&&g.frame.dock.origin==='vacancy'&&this.memory)this.vacancyCounts.reused++;
     this.menu=menu;
     this.marks=this.options.noFragments?[]:fragments(g);
@@ -232,6 +239,7 @@ export class Relative{
   }
   restored({g,menu,path,expanded,spec}){
     this.scene=g;this.state=g.base;this.menu=menu;this.started=true;
+    this.movingSites=beginSites(g,this.movingCounts);
     this.path=path;this.budget=expanded;this.relay=spec;
   }
   propose(s,menu,left){
@@ -383,6 +391,11 @@ export class Relative{
       revised:this.revised,remaining:this.path?.length,expanded,
       before:state.agents,projection:future?.agents};
     const terminal=!!future&&wins(g,future);
+    if(this.movingSites){
+      const claims=g.frame.dock.reasons.filter(t=>g.sites.includes(t.i));
+      proof.destinations={claims};
+      this.movingCounts.proposed++;
+    }
     const command=d<0?{d:6,p:g.cells[state.agents[-1-d]].source}:{d};
     const forecasts=scopeTest(g,state,d,scope);
     const trials=!scope&&anticipate(g,state,d);
@@ -437,6 +450,14 @@ export class Relative{
       if(g){this.path=undefined;this.attach(g,this.motionView.menu)}
     }
     if(!g)return;
+    if(this.movingSites){
+      const chosen=!!test?.proof?.destinations;
+      if(chosen){
+        this.movingCounts.tested++;
+        this.movingCounts.claimed+=+!!test.terminal;
+        this.movingCounts.confirmed+=+!!(credit&&test.terminal);
+      }else this.movingCounts.dormant++;
+    }
     const motion=test?.proof?.motionView&&this.motionView?.counts;
     if(motion){
       motion.chosen++;
@@ -507,6 +528,7 @@ export class Relative{
     if(!r){
       if(recalled)recalled.refuted++;
       if(this.measureRoute)this.routeStudy.interrupted++;
+      if(this.movingSites)this.movingCounts.interrupted++;
       this.scene=undefined;return {ok:false,registration:false};
     }
     const next=r.state;
@@ -659,6 +681,11 @@ export class Relative{
         this.routeStudy[order.origin===identify(next)?'recovered':'failed']++;
       }else if(!this.path?.length)this.routeStudy.interrupted++;
       if(!this.path?.length)this.investigation=this.measureRoute=undefined;
+    }
+    const revision=reviseSites(this.movingSites,g,old,next,r.map);
+    if(revision){
+      this.path=this.scenario=this.resume=this.relay=undefined;
+      if(revision.exhausted)this.scene=this.movingSites=undefined;
     }
     const imagesTest=test?.proof.imagesTest&&assessImages(test.proof.imagesTest,next);
     const predicted=test?.proof.mobility?.projected;

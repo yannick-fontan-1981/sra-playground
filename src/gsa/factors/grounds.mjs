@@ -2,6 +2,7 @@
 // ground, the centre of an enclosure and a moving outline are independent
 // pieces of evidence. The descriptions are relative to their own frame.
 import {vacantArgument} from './vacant-sites.mjs';
+import {proposeSites} from './moving-destinations.mjs';
 import {perimeter,underStroke} from './perimeter.mjs';
 import {tiles} from './tiling.mjs';
 import {unit,at,by,mode} from './scene.mjs';
@@ -80,7 +81,8 @@ function rimmed(cells,floor,tone){
 }
 export function skeleton(view,knowledge,menu,known={},flags={}){
   const {active,floor,m}=view,{range,cells,outline}=layers({...view,outline:known.tones?.[0]===active.center?known.outline:undefined});
-  const first=cells.find(t=>t.code===active.code);
+  const first=flags.movingGoals&&view.tracked?cells[m.cells.indexOf(active)]:cells.find(t=>t.code===active.code);
+  if(!first)return;
   const audit=flags.vacancyCounts;
   if(audit)audit.audits++;
   if(audit&&flags.maskDestination)audit.withheld++;
@@ -94,10 +96,11 @@ export function skeleton(view,knowledge,menu,known={},flags={}){
     .sort((a,b)=>Number(known.tones?.includes(b.center))-Number(known.tones?.includes(a.center))||
       rate(knowledge?.actor,b)-rate(knowledge?.actor,a));
   if(!flags.maskDestination&&known.goal==null)goals.sort((a,b)=>a.other-b.other||b.sites.length-a.sites.length);
-  const dock=goals.find(x=>x.sites.length===1||menu.includes(6)&&x.sites.length<=agents.length+1)??
+  const prior=goals.find(x=>x.sites.length===1||menu.includes(6)&&x.sites.length<=agents.length+1)??
     (flags.inferVacancy?vacantArgument(cells,first,floor,menu.includes(6)?agents.length+1:1,audit):undefined);
+  const dock=proposeSites(view,menu,cells,flags,prior);
   if(!dock)return;
-  const bodies=[first,...agents.slice(0,dock.sites.length-1)];
+  const bodies=dock.alternatives?[first]:[first,...agents.slice(0,dock.sites.length-1)];
   const tones=bodies.map(t=>t.center);
   if(view.tracked&&tones.length===1)tones[0]=view.tracked.tone;
   const tips=first.ends[first.tip-1];

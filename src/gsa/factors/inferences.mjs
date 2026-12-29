@@ -122,6 +122,7 @@ export class Inferences{
       if(relative.returnCounts)this.returnCounts=relative.returnCounts;
       if(relative.vacancyCounts)this.vacancyCounts=relative.vacancyCounts;
       if(relative.motionView)this.motionView=relative.motionView.counts;
+      if(relative.movingCounts)this.movingCounts=relative.movingCounts;
       if(relative.motifs)this.motifs=relative.motifs.counts;
       if(relative.activation)this.activationCounts=relative.activation.counts;
       if(relative.queryCounts)this.queryCounts=relative.queryCounts;

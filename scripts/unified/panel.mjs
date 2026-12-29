@@ -38,7 +38,7 @@ function learned(policy,code){
     ...features.meaningPrior&&{meaningPrior:isolated(features.functionalOrder?'U356a-order':features.functionalRoles?'U354a-branches':'U352c-branches')},
     ...features.pairedPrior&&{pairedPrior:isolated('U392b-rules')},
     ...features.effectInquiry&&{encounters:isolated('U400b-rules')},
-    ...features.receiverPaths&&{receiving:isolated('U396b-rules'),destinations:isolated('U397c-rules')},
+    ...(features.receiverPaths||features.movingGoals)&&{receiving:isolated('U396b-rules'),destinations:isolated('U397c-rules')},
     ...features.responsePrior&&{responsePrior:isolated('U350a-learning')},
     ...features.meanings&&{meanings:isolated('U225c-control')},
     ...features.branchChoices&&{directions:isolated('U224b-choices')},

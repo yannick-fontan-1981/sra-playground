@@ -13300,3 +13300,29 @@ La [première permutation U398c](evidence/U398c-anchored.json) conserve 51 parti
 Sous la première permutation, retenir les six contrôles ayant au moins six décisions comparables et au plus soixante gestes dans U392e. Le [choix par effet distant](evidence/U401b-keys.json) change quatre gestes. Quatre clics sans effet. Le [contrôle complémentaire](evidence/U401c-keys.json) conserve la référence géométrique quand le clic laisse l’image intacte. Il peut proposer une autre famille de commandes si plusieurs points distincts ont échoué depuis la même image sans aucun succès de cette opération, et si une autre commande a déjà manifesté une influence. Dix références conservées, cinq substitutions sans effet, aucun changement de famille proposé. Le résultat reste celui du témoin sur ce sous-ensemble, un niveau sur 47, aucune partie terminée. Les 240 gestes de chaque variante ont été rejoués sous la même permutation.
 
 La condition d’inutilité n’est effectivement pas vérifiée ici. Dans les deux situations de substitution, un clic différent depuis la même image avait déjà obtenu une réponse. La présence d’un exemple positif local interdit de condamner toute la catégorie. La suite doit distinguer le rôle du destinataire, le type de commande et ce que le nouvel état rend possible. 24 tests ciblés réussis. Les travaux parallèles jusqu’à `45888cb63` sont préservés.
+
+### U402a–d · Distinguer le repère, le rôle, la destination et le trajet simulé
+
+L’[audit de 66 arrivées](evidence/U402a-views.json) utilise comme repère de contrôle le site visible à l’ouverture, resté identique jusqu’au dernier déplacement gagnant. Ce site approché est un indice rétrospectif. Il peut ne pas causer le franchissement. Le premier modèle est construit à partir de la seule ouverture. Les 45 désignations initiales incluent toutes le site observé. Parmi les 21 absences, 19 ouvertures ne suggèrent aucun couple grille et mobile et deux privilégient une mauvaise grille. Aucune autre proposition initiale ne retrouve le repère du témoin dans ces 21 cas.
+
+Après observation du mouvement effectif dans les trajectoires réussies, la [première projection](evidence/U402b-destinations.json) retrouve le repère de contrôle dans les 66 cas et propose la position parmi les candidats dans 65 cas. Le mouvement initial et le témoin utilisent des hypothèses géométriques apparentées. Dans les 21 cas manquants, six bonnes destinations seules en tête avec le classement combiné et 15,67 dans les trois premières avec partage des ex æquo. Le [pilote](../../src/gsa/factors/moving-destinations.mjs) peut conserver jusqu’à trois propositions distinctes soutenues au-delà du neutre. Une égalité débordant le budget reste indécise. Un seul acteur peut viser plusieurs destinations possibles. Une arrivée sans franchissement suspend l’hypothèse de suffisance. Un changement ultérieur visible au même endroit peut la réouvrir une fois. La simple découverte du sol sous le mobile ne suffit pas.
+
+Le [contrôle du simulateur](evidence/U402c-models.json) masque volontairement la lecture initiale du mobile et reprend les mêmes préfixes publics. Il compte la présence de la destination parmi les possibilités du modèle après vérification de la position suivante.
+
+| Reconstruction après mouvement | Modèles pour les 21 cas manquants | Bonne position incluse sur 21 | Bonne position incluse dans les 45 autres |
+| --- | ---: | ---: | ---: |
+| Géométrie habituelle et vacance | 12 | 1 | 44 |
+| Ajout quand aucun but n’est proposé | 21 | 9 | 43 |
+| Réexamen même si un autre but est proposé | 21 | 15 | 20 |
+
+Le réexamen généralisé sous masquage coûte 24 reconnaissances. Avec l’identification habituelle disponible, sa priorité d’entrée reste protégée. Aucune extrapolation des chiffres sous masquage aux parties autonomes. Dans les [trois parties de contrôle](evidence/U402c-roles.json), 12 niveaux sur 20 en 229 gestes rejoués. 47 choix effectifs du planificateur sur des modèles ainsi reconstruits, trois arrivées insuffisantes et une réouverture, aucune des quatre annonces immédiates de franchissement confirmée. 310 tests réussis.
+
+Dans les 21 cas, la [simulation bornée](evidence/U402d-simulations.json) depuis la première position mesurée calcule plusieurs trajets. Elle conserve au plus 2 048 expansions par hypothèse, sans lire la suite avant la sélection.
+
+| Loi de contact | Au moins un trajet | Bonne destination accessible en simulation | Bonne destination la plus proche | Expansions |
+| --- | ---: | ---: | ---: | ---: |
+| Marche libre | 18 | 14 | 5 | 1 353 |
+| Poussée simple | 19 | 14 | 5 | 1 717 |
+| Traction | 19 | 14 | 5 | 6 714 |
+
+La traction atteint une fois la borne. La multiplication des lois de contact ne change pas le nombre de positions retrouvées. L’étape suivante confronte chaque prévision à l’exécution réelle, indépendamment de la justesse supposée de l’objectif.
