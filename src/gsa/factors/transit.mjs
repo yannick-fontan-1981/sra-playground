@@ -1,6 +1,7 @@
 // Attach the abstract substitution to a visible attempted site. Coordinates
 // alone are not a witness of reciprocity. The same distinguishing mark must
 // occur exactly twice and the arrival must agree with that second carrier.
+import {reconnect} from './revisit-relation.mjs';
 import {analogueShape} from './credit-transfer.mjs';
 import {testCredits,updateCredit,newCreditRule,unseenCredit} from './credit-association.mjs';
 import {OutcomeGraph} from './role-composition.mjs';
@@ -93,6 +94,22 @@ export class Transit{
     const {trace}=h.reading,stats=this.credits;
     const proposed=forecast?.status==='transferred';
     if(proposed)stats.tested++;
+    if(forecast?.status==='rebound'){
+      const data=this.rechecks;
+      const support=[forecast.entry,forecast.exit].map(key);
+      const change=testCredits(trace.visits,support.map(id=>({id,kind:'member'})),before,after);
+      if(!change){data.incomplete++;return}
+      data.checked++;
+      if(change.correct&&change.prediction.added===forecast.increment&&same(where,forecast.landing)){
+        data.verified++;
+        for(const k of change.prediction.support)trace.visits.add(k);
+        return {direct,before,after,units:change.prediction.added,
+          types:change.prediction.kinds,addresses:change.prediction.support,
+          split:false,transfer:false,role:'revisited'};
+      }
+      data.rejected++;
+      this.deny(h,forecast);return;
+    }
     if(direct===after&&!proposed)return;
     stats.tried++;
     const arrived=h.area.cells.find(t=>same(t.source,where));
@@ -143,19 +160,22 @@ export class Transit{
     const {trace,related}=h.reading;
     for(const a of related){
       const token=form(a);
-      if(!token||trace.visits.has(address(a)))continue;
+      if(!token||!this.rechecks&&trace.visits.has(address(a)))continue;
       const peers=h.area.cells.filter(t=>t!==a&&t!==h.x&&form(t)===token);
       if(peers.length!==1||!related.includes(peers[0]))continue;
       const [b]=peers;
-      if(trace.visits.has(address(b)))continue;
+      if(!this.rechecks&&trace.visits.has(address(b)))continue;
       if(relays.has(a)||laws.get(siteId(a))?.effects?.some(t=>t.redirect!=null)){
         stats.adjacent++;continue;
       }
       const local=bit=>this.rules.get(this.keyFor(h,bit));
       const ids=[address(a),address(b)];
-      let offset,borrowed=false;
+      let offset,borrowed=false,rebound;
       if(this.inherited){
-        const claim=this.inherited.estimate(a,b,local,ids);
+        const visited=ids.some(k=>trace.visits.has(k));
+        if(this.rechecks&&visited)
+          rebound=reconnect(h,a,b,this.frames.get(scope(h)),local,this.rechecks);
+        const claim=visited?rebound:this.inherited.estimate(a,b,local,ids);
         if(!claim){stats.skipped++;continue}
         ({offset,borrowed}=claim);
         if(offset&&(!a.core?.vector||!b.core?.vector))continue;
@@ -178,19 +198,23 @@ export class Transit{
       const assign=siteId(b),destination=siteId(landing);
       // Grant only the visit bit belonging to this obligation. Never
       // propagate an arbitrary switch, cost or credit from another rule.
-      const bit=pool?.bit('visited/'+assign);
-      if(!bit||!laws.get(assign)?.effects.some(t=>(t.set??0n)&bit)){
+      const needsVisit=!trace.visits.has(address(b));
+      const bit=needsVisit?pool?.bit('visited/'+assign):0n;
+      if(needsVisit&&(!bit||!laws.get(assign)?.effects.some(t=>(t.set??0n)&bit))){
         stats.withheld++;continue;
       }
       const output=contract(laws,siteId(a));
       if(output.blocked){stats.disallowed++;continue}
       output.effects.push({redirect:destination,set:bit,...mask&&{exclude:mask}});
       relays.set(a,landing);
-      traces.set(a,{status:'transferred',entry:a.source,exit:b.source,landing:landing.source,
+      if(rebound)this.rechecks.applied++;
+      traces.set(a,{status:rebound?'rebound':'transferred',entry:a.source,exit:b.source,landing:landing.source,
+        ...rebound&&{changed:rebound.changed,increment:rebound.increment,total:rebound.total},
         offset,...borrowed&&{borrowed:true,conditions:analogueShape(a,b)},
-        questions:['Q01.042','Q03.031','Q08.059','Q14.092',...borrowed?['Q02.006','Q14.057']:[]]});
+        questions:rebound?['Q01.042','Q14.050','Q08.059']:
+          ['Q01.042','Q03.031','Q08.059','Q14.092',...borrowed?['Q02.006','Q14.057']:[]]});
       if(borrowed)this.inherited.stats.borrowed++;
-      stats.transferred++;stats.forecasts+=Number(offset);
+      if(!rebound){stats.transferred++;stats.forecasts+=Number(offset)}
     }
   }
   mount(h,laws,relays,mask=0n,pool){
@@ -230,6 +254,11 @@ export class Transit{
     if(!trace?.length)return;
     const c=this.counts;
     c.plans++;
+    if(this.rechecks){
+      this.rechecks.plans+=Number(trace.some(t=>t.status==='rebound'));
+      const use=trace.find(t=>t.status==='rebound'&&!t.index);
+      if(use){this.rechecks.issued++;this.rechecks[['none','one','both'][use.increment]]++}
+    }
     if(this.credits){
       if(this.inherited){
         const s=this.inherited.stats;

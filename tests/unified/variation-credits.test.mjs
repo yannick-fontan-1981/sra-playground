@@ -143,3 +143,42 @@ test('A new forecast is counted separately from the immediate arrival and the co
   assert.equal(memory.counts.joint,1);assert.equal(memory.counts.location,1);
   assert.equal(memory.counts.used,1);
 });
+import {retentionCounts} from '../../src/gsa/factors/credit-transfer.mjs';
+import {recheckCounts,affectedBy} from '../../src/gsa/factors/revisit-relation.mjs';
+test('A previously admitted person can connect to a fresh one without generating an extra visit',()=>{
+  for(const rev of [true,false]){
+    const {t,project,h,a,b,c,d,trace}=group();
+    t.inherited=new TransferredCredit(undefined,retentionCounts(),{oneSided:true});
+    t.rechecks=recheckCounts();
+    t.countAfter(h,a,b.source,1,0,2);
+    t.record(h,a,b.source);
+    a.pattern='b';d.pattern='a';
+    const current=[a,b,c,d].map(t=>({place:t.source.join(','),kind:t.pattern}));
+    assert.deepEqual(affectedBy(current,'1,0'),['1,0','3,0']);
+    const from=rev?a:c,to=rev?c:a;
+    const {rules,laws}=project();
+    const event=rules.get(from);
+    assert.equal(event.status,'rebound');assert.equal(event.increment,1);
+    assert.deepEqual(event.landing,to.source);
+    assert.equal(transition({at:0,flags:0n},{to:from.id},laws).state.at,to.id);
+    t.countAfter(h,from,to.source,2,2,3,event);
+    assert.equal(trace.visits.size,3);
+    assert.equal(t.rechecks.verified,1);
+    assert.equal(project().rules.get(from).increment,0);
+  }
+});
+test('Recalculation of current links neither keeps stale partners nor marks a predicted benefit as acquired',()=>{
+  const {t,project,h,a,b,c,d,trace}=group();
+  t.inherited=new TransferredCredit(undefined,retentionCounts());t.rechecks=recheckCounts();
+  t.countAfter(h,a,b.source,1,0,2);
+  t.record(h,a,b.source);
+  a.pattern='b';
+  assert(!project().rules.get(a));
+  d.pattern='a';
+  const choice=project().rules.get(a);
+  assert(choice.changed);
+  assert(!t.countAfter(h,a,c.source,2,2,2,choice));
+  assert.equal(trace.visits.size,2);
+  assert.equal(t.rechecks.rejected,1);
+  assert(!project().rules.get(a));
+});

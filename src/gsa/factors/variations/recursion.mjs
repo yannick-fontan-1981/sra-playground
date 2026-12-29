@@ -16,6 +16,7 @@ export function groupForecasts(forecasts,revise=true,limit=Infinity){
 
 export const reusedExamples=(development,evaluation)=>evaluation.filter(t=>development.includes(t));
 export const supportedRelations=(links,current)=>links.filter(t=>current.some(q=>same(q,t)));
+export const reachableAgain=(links,start)=>closure([start],x=>neighbors(links,x));
 export const recursion={
   1: function closedDomain(next,reusable,n){
     const input={type:'actif',size:n},output={type:reusable?'actif':'final',size:n+1};
@@ -231,7 +232,7 @@ export const recursion={
   50: function emergingEdges(recur,extend,n){
     const links=[[0,1]],visited=neighbors(links,0);
     if(extend)links.push([0,n]);
-    const all=recur?closure([0],x=>neighbors(links,x)):[0,...visited];
+    const all=recur?reachableAgain(links,0):[0,...visited];
     return measure('Nouvelles sorties ignorées',neighbors(links,0).filter(x=>!all.includes(x)),[],links);
   },
   51: function accessCache(reuse,changed,n){

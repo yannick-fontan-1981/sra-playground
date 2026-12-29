@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['rechecks','rechecks','examined ambiguous known reassigned returned applied plans issued one both none checked verified rejected incomplete'],
   ['retained','retained','stored overlap considered contradicted predicted absent avoided borrowed selected used location amount joint disproved unknown disjoint partial locked opposite'],
   ['visitCopies','visitCopies','tried matched ambiguous previous early failed recovered counters issued forecasts checked exact wrong withheld transferred tested agreed disallowed skipped repeated adjacent'],
   ['extrapolations','extrapolations','encounters misses distant paired blocked local invalid hypotheses alternatives disagreed compatible installed plans immediate usedMeasured usedProposed checked correct wrong testReverse yesReverse noReverse credit unknown'],
