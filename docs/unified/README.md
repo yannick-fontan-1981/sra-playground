@@ -8,11 +8,34 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U342a** · [Détail des réponses, croisements et fonctions exercées](evidence/U342a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U343a** · [Détail des réponses, croisements et fonctions exercées](evidence/U343a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 **Candidat intégral [U340z](evidence/U340z-verdict.json)** · 61 / 138 jeux, 447 / 931 niveaux et 16028 gestes. Référence [U313z](evidence/U313z-verdict.json) avec 61 / 138 jeux, 447 / 931 niveaux et 16028 gestes. Aucune perte de jeu ou de niveau. Aucune nouvelle admission.
 
-L’activité des fonctions sur cette version reste à contrôler. Les résultats des variantes antérieures sont archivés ci-dessous.
+**Appels observés sur [U340m](evidence/U340m-verdict.json)** · Les empreintes des scores et des gestes sont identiques à celles du candidat sans compteur sur la même version. Sur les 207 familles historiques, 186 / 207 (89,9 %) ont un appel côté modèle et 177 / 207 (85,5 %) côté principe. Les deux sont présents dans 170 familles sur le panel. Pour 116 familles, deux fonctions distinctes sont appelées avant un même geste. Un appel ne démontre pas que la fonction a changé le geste.
+
+<details><summary>Quelles fonctions reliées aux 14 questions ont été appelées en jeu ?</summary>
+
+Le dénominateur compte les familles dont l’essai porte explicitement sur la question. Le numérateur compte celles dont la fonction a été appelée au moins une fois sur le panel. Une fonction peut servir plusieurs questions. Un appel ne précise pas la question effectivement traitée. Les cent variations par question correspondent à un autre relevé.
+
+| Question | Modèles appelés / reliés | Principes appelés / reliés | Deux fonctions distinctes avant un même geste / familles reliées des deux côtés |
+|---|---:|---:|---:|
+| Abstraction | 25 / 26 (96,2 %) | 1 / 1 (100,0 %) | — |
+| Substitution | 13 / 16 (81,3 %) | 36 / 38 (94,7 %) | 5 / 8 (62,5 %) |
+| Quantification | 46 / 53 (86,8 %) | 21 / 22 (95,5 %) | 10 / 14 (71,4 %) |
+| Réciprocité | 23 / 23 (100,0 %) | 16 / 16 (100,0 %) | 1 / 2 (50,0 %) |
+| Inversion | 3 / 6 (50,0 %) | 35 / 41 (85,4 %) | 1 / 5 (20,0 %) |
+| Composition | 43 / 49 (87,8 %) | 51 / 62 (82,3 %) | 10 / 18 (55,6 %) |
+| Décomposition | 63 / 65 (96,9 %) | 19 / 22 (86,4 %) | 1 / 6 (16,7 %) |
+| Conditionnalité | 61 / 66 (92,4 %) | 85 / 101 (84,2 %) | 20 / 32 (62,5 %) |
+| Temporalité | 87 / 93 (93,5 %) | 70 / 81 (86,4 %) | 35 / 54 (64,8 %) |
+| Variabilité | 20 / 25 (80,0 %) | 13 / 14 (92,9 %) | 2 / 2 (100,0 %) |
+| Contrôlabilité | 7 / 7 (100,0 %) | 79 / 87 (90,8 %) | 1 / 4 (25,0 %) |
+| Échelle | 22 / 24 (91,7 %) | 2 / 4 (50,0 %) | 1 / 3 (33,3 %) |
+| Transposition | 20 / 24 (83,3 %) | 10 / 15 (66,7 %) | 4 / 10 (40,0 %) |
+| Récursivité | 11 / 11 (100,0 %) | 17 / 19 (89,5 %) | 4 / 5 (80,0 %) |
+
+</details>
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -102,8 +125,9 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U326b](evidence/U326b-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U337z](evidence/U337z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U340z](evidence/U340z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
+| [U340m](evidence/U340m-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U342a W016` lit un dossier, `--check U342a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U343a W016` lit un dossier, `--check U343a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -12027,3 +12051,23 @@ Le [passage U340z](evidence/U340z-verdict.json) sur la source U340a produit 61 j
 **Contrôle de spécificité.** L’examinateur n’a trouvé aucun identifiant littéral du panel dans les 452 modules chargés. Entre la source de U313z et celle de U340z, les 54 fichiers modifiés sous `src` sont tous dans `gsa/factors`. La lecture syntaxique des lignes nouvelles trouve 74 déclarations d’import ou de réexport, toutes relatives à des modules internes, et aucun import dynamique. Le contrôle des identifiants ajoutés ne trouve pas de sélecteur par jeu ou numéro de niveau, de consultation de SIC ou d’un oracle. Ces contrôles ont une portée limitée. Une spécialisation implicite peut exister sans aucun identifiant. Les passages sur ce panel déjà connu ne sont pas des preuves indépendantes de généralisation.
 
 **Contrôles prévus sur la source U340a.** Rejouer le candidat avec le compteur des familles puis ses prédécesseurs immédiats sur la même révision, sans modifier les historiques de référence. Comparer les trois politiques `counted-factoredcoupledchecks`, `counted-factoredunitchecks` et `counted-factoredpartialunits`. Le compteur est exclu de cette comparaison. Une égalité des totaux ne suffit pas pour conclure à l’identité des trajectoires.
+
+### U343a · Activité des familles sur la trajectoire conservée
+
+Le [compteur U340m](evidence/U340m-verdict.json) a exactement les mêmes 138 jeux, la même source, les mêmes 452 modules, la même politique et les mêmes antécédents que [U340z sans compteur](evidence/U340z-verdict.json). Ses empreintes de scores, de commandes et de rejeu sont identiques. Les autres résultats agrégés coïncident, en dehors des coûts de calcul. La mesure porte sur les 16 028 gestes vérifiés. L’instrumentation a coûté 3 064,119 s cumulées et 3 527,434 s processeur, contre 2 720,430 s et 3 128,964 s sans compteur. Une comparaison de durées sous des charges différentes ne suffit pas à estimer le surcoût propre du compteur.
+
+| Observation sur les 207 familles historiques | U324z | U340m |
+|---|---:|---:|
+| Fonctions distinctes appelées sur 339 | 296 | 305 |
+| Côté modèle | 183 | 186 |
+| Côté principe | 170 | 177 |
+| Deux côtés sur le panel | 162 | 170 |
+| Deux côtés dans une même partie | 159 | 167 |
+| Deux côtés autour d’un même geste | 158 | 166 |
+| Deux fonctions distinctes autour d’un même geste | 134 | 141 |
+| Deux fonctions distinctes avant un même geste | 109 | 116 |
+| Deux fonctions propres à la famille autour d’un même geste | 104 | 110 |
+
+**Répartition sans doublon.** Sur U340m, 170 familles ont un appel des deux côtés, 16 du seul côté modèle, 7 du seul côté principe et 14 d’aucun côté. Les 339 fonctions sont chargées, 34 ne sont jamais appelées. Pour 30 familles, les deux essais partagent une fonction. Les sept extensions restent à part, les deux côtés y sont appelés dans les sept cas. Sur 9 017 gestes, les deux fonctions distinctes d’au moins une famille sont appelées avant la commande. Un même geste est compté une seule fois. L’écart avec U324z peut refléter la récupération de cinq niveaux et le changement de trajectoire.
+
+**Suivi par question.** Sur 488 associations des essais de modèle à une question, 444 renvoient à une fonction appelée au moins une fois. Pour les principes, 455 sur 523. Sur 163 associations communes aux deux côtés, 95 concernent deux fonctions distinctes appelées avant une même décision. Un même appel peut être rattaché à plusieurs questions. Le [registre](evidence/U343a-questions.json.gz) et le tableau en tête du document permettent de contrôler les dénominateurs. Les [essais des familles](evidence/U343a-expansion.json) sont indépendants de ces mesures. La suite complète de la révision U342a passe, avec 4 375 tests et aucune omission. Aucune preuve de victoire causée par une question particulière n’est déduite de ces appels.
