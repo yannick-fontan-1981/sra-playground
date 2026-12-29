@@ -4,6 +4,7 @@
 const common=/^(?:gsa\/factors\/[a-z-]+\.mjs|gsa\/(?:knowledge|revisable-world|observable-properties|learn-motion|world-schema|ontology|skill-planning|protected-intervals|quantized-reserve)\.mjs|gsa\/world-ontology\.json|logos-engine\/(?:v6-native-observer|canonical|bounded-weak-cache|sharded-weak-set)\.ts)$/;
 const experiments=new Set([
   'core','index','collection','pulse','analogy','situations','settlement',
+  'compound','conditioned','input-study',
   'abstraction','substitution','quantification','reciprocity','inversion',
   'composition','decomposition','conditionality','temporality','variability',
   'controllability','scale','transposition','recursion'

@@ -93,17 +93,18 @@ export class MaterialAnalogies{
     if(this.previous)this.counts.interrupted++;
     this.previous=undefined;
   }
-  record({name,cell},value,ref){
+  record({name,cell},value,ref,cues){
     if(!Number.isSafeInteger(value)||value<0)return;
     if(!this.records.has(name))this.records.set(name,Array(4).fill(null));
     const rows=this.records.get(name),prior=rows[cell];
     if(prior?.value===value){
       if(prior.ref===ref)return;
+      if(cues)prior.cues=cues;
       prior.count++;prior.ref=ref;
       if(prior.count>=2)prior.conflict=false;
     }else{
       if(prior)this.counts.conflicts++;
-      rows[cell]={value,ref,count:1,conflict:!!prior};
+      rows[cell]={value,ref,count:1,conflict:!!prior,...cues&&{cues}};
     }
   }
   imagine(test,maximum){
@@ -245,7 +246,8 @@ export class MaterialAnalogies{
     }
     if(!readings){this.interrupt();return verdict}
     const s=event.old.raw??event.old;
-    for(const t of situations(s,command,this.previous))this.record(t,readings[t.quantity],event.ref);
+    const cues=this.readCues?.(s,command,this.previous);
+    for(const t of situations(s,command,this.previous))this.record(t,readings[t.quantity],event.ref,cues);
     this.previous={command,readings,target:recipient(s,command)};
     c.observed++;
     return verdict;

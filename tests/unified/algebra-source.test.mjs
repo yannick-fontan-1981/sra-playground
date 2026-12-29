@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {algebraSource} from '../../scripts/unified/algebra-source.mjs';
 test('only named executables from the nested variation directory enter the autonomous process',()=>{
-  for(const name of ['pulse','core','settlement','controllability','analogy','abstraction','situations','collection']){
+  for(const name of ['pulse','core','settlement','controllability','analogy','abstraction','situations','collection','compound','conditioned','input-study']){
     assert.equal(algebraSource('gsa/factors/variations/'+name+'.mjs'),true);
   }
   for(const name of ['program.json','report.mjs','answers.mjs','../case.mjs','pulse.mjs?query','core.mjs/x']){

@@ -8,6 +8,7 @@ import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
 import {MaterialAnalogies,comparisonCounts,materialCoverage,arbitrationCounts} from './variations/situations.mjs';
+import {InputStudy,inputCounts} from './variations/input-study.mjs';
 import {PulseStudy,pulseCounts} from './variations/pulse.mjs';
 import {FutureChoice,decisionCounts} from './future-choice.mjs';
 import {Opportunities,identity as useIdentity,opportunityCounts} from './possible-uses.mjs';
@@ -306,6 +307,7 @@ export function configuration(policy){
     pulseLaws:!!checkpoint.pulseLaws&&!cut.includes('pulses'),
     materialAnalogies:!!checkpoint.materialAnalogies&&!cut.includes('likeness'),
     analogyOrder:!!checkpoint.analogyOrder&&!cut.includes('orderedanalogies'),
+    signalTests:!!checkpoint.signalTests&&!cut.includes('signaltests'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -466,6 +468,8 @@ export class Reasoner{
       this.stats.likeness??=comparisonCounts(),this.analogyEvidence??=new Map(),
       undefined,this.stats.projectionUsage??=materialCoverage(),
       this.options.analogyOrder?(this.stats.analogyOrder??=arbitrationCounts()):undefined);
+    if(this.options.signalTests&&this.world.likeness)this.world.signalTests=new InputStudy(
+      this.world.likeness,this.stats.signalTests??=inputCounts(),this.signalLearning??=new Map());
     if(this.options.pulseLaws)this.world.pulse=new PulseStudy(this.stats.pulse??=pulseCounts());
     if(this.options.eventLaws)
       this.world.precursors=this.stats.precursors??={evaluated:0,inferred:0,plans:0,selected:0,stable:0,changed:0,unexpected:0,credit:0};
@@ -696,6 +700,9 @@ export class Reasoner{
     const likeness=e.likeness?.propose(s.raw??s,plan,pulse?undefined:open,left,tried,actualInput);
     if(likeness?.proof.switched)plan={...likeness.choice,bodies:plan.bodies,
       options:plan.options,margin:likeness.proof.gain};
+    const signalTrial=e.signalTests?.propose(s.raw??s,plan,pulse||likeness?undefined:open,left,tried,actualInput);
+    if(signalTrial?.proof.changed)plan={...signalTrial.choice,bodies:plan.bodies,
+      options:plan.options,margin:signalTrial.proof.gain};
     const c=plan.command,a=action(c);
     if(this.stats.marginals&&plan.course){
       const proof=plan.course.proof;
@@ -829,6 +836,7 @@ export class Reasoner{
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
+    if(signalTrial)question.signalTest=signalTrial.proof;
     if(likeness)question.likeness=likeness.proof;
     if(pulse)question.pulse=pulse.proof;
     const judgements=this.appraisal&&question.hypotheses.map(h=>{
@@ -836,7 +844,7 @@ export class Reasoner{
       h.appraisal=evaluation.proof;
       return evaluation;
     });
-    this.pending={ref,c,s,likeness:likeness?.proof,pulse:pulse?.proof,peerForecast,classForecast,anticipatedChange,test,witnesses,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
+    this.pending={ref,c,s,signalTrial:signalTrial?.proof,likeness:likeness?.proof,pulse:pulse?.proof,peerForecast,classForecast,anticipatedChange,test,witnesses,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
       snapshot:{competition:plan.receipt?.competition,hash:o.frame_hash,status:o.state,menu:o.available_action_refs.join(','),tracks:new Map(e.tracks),ref}};
     this.stats.made++;
@@ -923,6 +931,7 @@ export class Reasoner{
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
     const measured=o.state==='NOT_FINISHED'?event:undefined;
     const pulse=e.pulse?.observe(measured,opKey(observedInput),p.pulse,credit);
+    const signalTest=e.signalTests?.observe(measured,observedInput,p.signalTrial,credit);
     const likeness=e.likeness?.observe(measured,observedInput,p.likeness,credit);
     const continuationTest=e.continuations?.observe(p.s.raw??p.s,p.observation.available_action_refs.map(k=>Number(k.slice(6))),
       o.state==='NOT_FINISHED'?n?.raw??n:undefined,o.available_action_refs.map(k=>Number(k.slice(6))),
@@ -1017,7 +1026,7 @@ export class Reasoner{
     const assignment=observeOptions(e,p,n,credit,ref);
     const scopeReadings=observeField(e,p.field?.requests,n,remaining);
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
-    this.last={...likeness&&{likeness},...pulse&&{pulse},...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...signalTest&&{signalTest},...likeness&&{likeness},...pulse&&{pulse},...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }
