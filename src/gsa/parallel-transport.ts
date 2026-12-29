@@ -110,6 +110,17 @@ export function transportLanes(
   return lanes;
 }
 
+export function experimentalLanes(b: PushSpace, start: State, remaining: number) {
+  const lanes = transportLanes(b, start, 4).filter((l) => l.job.mode === 'features');
+  // Reinvest a fraction of the unused exact lanes' search allocation.
+  // No extra actions or execution time are granted to the player.
+  for (const { job } of lanes) {
+    job.limit = Math.max(job.limit, 48000);
+    job.tuning = { ...job.tuning, refineUntil: Math.floor(remaining * 0.7) };
+  }
+  return lanes;
+}
+
 export function parallelTransport(
   b: PushSpace,
   start: State,
@@ -127,7 +138,7 @@ export function parallelTransport(
   // even an already admissible plan. The command cap is still enforced at
   // replay. In the mixed portfolio the cheapest-path worker does that job.
   const lanes = options.experimentalOnly
-    ? transportLanes(b, start, 4).filter((l) => l.job.mode === 'features')
+    ? experimentalLanes(b, start, remaining)
     : transportLanes(b, start, threads, remaining);
   return coordinate<PushJob, Push, PushReply>({
     lanes,

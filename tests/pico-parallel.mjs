@@ -34,7 +34,7 @@ test('An incumbent can be improved inside its resource neighborhood without a bo
 });
 
 test('Both experimental workers independently earn level 17 in at most 600 commands', async (t) => {
-  const { transportLanes } = await import('../src/gsa/parallel-transport.ts');
+  const { transportLanes, experimentalLanes } = await import('../src/gsa/parallel-transport.ts');
   const game = createPicoBackend();
   const load = () => game.dispatch({ type: 'load', code: 'PICO', level: 17 });
   const b = readTransport(load().frame);
@@ -43,7 +43,8 @@ test('Both experimental workers independently earn level 17 in at most 600 comma
     all.reduce((sum, l) => sum + l.job.limit, 0),
     600000,
   );
-  const features = all.filter((l) => l.job.mode === 'features');
+  const features = experimentalLanes(b, b.start, 600);
+  assert.ok(features.every((l) => l.job.mode === 'features'));
   assert.equal(features.length, 2);
   for (const lane of features) {
     const { result, stats } = await coordinate({
