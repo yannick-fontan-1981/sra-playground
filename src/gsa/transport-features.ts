@@ -2,7 +2,7 @@ import { sinkOrder } from './sink-order.ts';
 import { minimumAssignment } from '../sic/minimum-assignment.ts';
 import type { Push, PushSpace } from './push-portfolio.ts';
 import type { State } from './push-step.ts';
-import type { FeatureModel, Features, Transition } from './feature-search.ts';
+import type { Experiments, FeatureModel, Features, Transition } from './feature-search.ts';
 
 type Maps = ReadonlyMap<number, number>[];
 type Access = (s: State) => { parent: Map<number, number>; anchor: number };
@@ -86,11 +86,25 @@ export function pushFeatures(
   roots: () => Iterable<State>,
   single: (s: State, r: boolean) => Iterable<[Push, State]>,
   frozen: (xs: number[]) => boolean,
+  experiments?: Experiments,
 ): FeatureModel<State, Push> {
   const { goals, floor, directions } = b,
     live = new Set(sites);
   // Count separated open rooms independently of narrow stance pockets.
   const rooms = new Set([...floor].filter((p) => directions.filter((d) => floor.has(p + d)).length >= 3));
+  // Static open areas separated by single-file passages define strata.
+  const zones: Set<number>[] = [];
+  if (experiments?.hubRace === 'rooms') {
+    const pending = new Set(rooms);
+    for (const first of pending) {
+      const zone = new Set([first]);
+      for (const p of zone) {
+        pending.delete(p);
+        for (const d of directions) if (pending.has(p + d)) zone.add(p + d);
+      }
+      zones.push(zone);
+    }
+  }
   const pairs = pairTable(b, live);
   const plans = [packingOrders(b, goals, start.boxes, to), packingOrders(b, start.boxes, goals, from)];
   const distances = new Map<number, Map<number, number>>();
@@ -188,6 +202,26 @@ export function pushFeatures(
         if (live.has(p + d) && free(p + d) && (r ? parent.has(p + d) && free(p + 2 * d) : parent.has(p - d)))
           mobility++;
     }
+    // Distinguish the ability to move a load from its mere presence.
+    // Negative atom IDs are disjoint from the nonnegative raster indices.
+    const capabilities: number[] = [];
+    let crowded = 0,
+      gaps = 0;
+    if (experiments?.accessNovelty || experiments?.diveA)
+      for (const p of boxes) {
+        let neighbors = 0;
+        for (const [i, d] of directions.entries()) {
+          if (boxes.includes(p + d)) neighbors++;
+          if (free(p + d) && boxes.includes(p + 2 * d)) gaps++;
+          if (
+            live.has(p + d) &&
+            free(p + d) &&
+            (r ? parent.has(p + d) && free(p + 2 * d) : parent.has(p - d))
+          )
+            capabilities.push(-1 - p * directions.length - i);
+        }
+        if (neighbors >= 2) crowded++;
+      }
     const prefixes = plans[Number(r)]!.map((order) => {
       const first = order.findIndex((p) => !boxes.includes(p));
       return first < 0 ? order.length : first;
@@ -208,6 +242,17 @@ export function pushFeatures(
       spread: r ? minimumAssignment(boxes, to) : distance,
       prefixes,
       atoms: boxes,
+      capabilities,
+      crowded,
+      gaps: gaps / 2,
+      stratum: zones.length
+        ? zones
+            .map((z) => {
+              const inside = boxes.filter((p) => z.has(p));
+              return inside.length + ':' + inside.filter((p) => targets.includes(p)).length;
+            })
+            .join('/')
+        : undefined,
     };
   }
 

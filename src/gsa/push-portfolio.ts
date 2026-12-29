@@ -1,6 +1,7 @@
+import { finish, type Search, type Lease } from './search-coordinator.ts';
 import { improveSchedule } from './improve-schedule.ts';
-import { compactTransport } from './compact-transport.ts';
-import { featureSearch, type Policy } from './feature-search.ts';
+import { compactSteps } from './compact-transport.ts';
+import { featureSteps, type Policy, type Experiments } from './feature-search.ts';
 import { factorTransport } from './factor-transport.ts';
 import { pushFeatures } from './transport-features.ts';
 import { minimumAssignment } from '../sic/minimum-assignment.ts';
@@ -35,7 +36,14 @@ function access({ floor, directions }: PushSpace) {
   }
   return reach;
 }
-function route(b: PushSpace, start: State, limit: number, mode: TransportMode): Route {
+export type Tuning = { lease?: Lease<Push>; experiments?: Experiments; policies?: Policy[] };
+function* route(
+  b: PushSpace,
+  start: State,
+  limit: number,
+  mode: TransportMode,
+  tuning: Tuning = {},
+): Search<Push, Route> {
   const { floor, goals, directions } = b;
   if (
     start.boxes.length !== goals.length ||
@@ -130,21 +138,24 @@ function route(b: PushSpace, start: State, limit: number, mode: TransportMode): 
   // search. Keep a separate reserve for the cheaper component keys.
   if (mode === 'auto' || mode === 'least-actions') {
     const slice = mode === 'auto' ? Math.min(330000, Math.floor(limit * 0.55)) : limit;
-    const priced = compactTransport(b, start, sites, slice, true);
+    const priced = yield* compactSteps(b, start, sites, slice, true, tuning.lease);
     if (priced?.status === 'solved') return { ...priced, strategy: 'least-actions' };
     if (priced?.status === 'exhausted') return priced;
     if (mode === 'least-actions') {
+      if (!priced && tuning.lease) return { status: 'budget', expanded: 0 };
       if (!priced) throw RangeError('Transport graph exceeds compact capacity');
       return priced;
     }
     used = priced?.expanded ?? 0;
   }
   if (mode === 'auto' || mode === 'compact') {
-    const result = compactTransport(
+    const result = yield* compactSteps(
       b,
       start,
       sites,
       mode === 'auto' ? Math.min(400000, limit - used) : limit,
+      false,
+      tuning.lease,
     );
     if (result?.status === 'solved')
       return { ...result, expanded: used + result.expanded, strategy: 'compact-meet' };
@@ -152,11 +163,12 @@ function route(b: PushSpace, start: State, limit: number, mode: TransportMode): 
       used += result.expanded;
       if (result.status === 'exhausted' || used >= limit) return { status: result.status, expanded: used };
     }
+    if (!result && tuning.lease) return { status: 'budget', expanded: used };
     if (mode === 'compact') throw RangeError('Transport graph exceeds compact capacity');
   }
   if (mode === 'auto' || mode === 'factor') {
     const trial = factorTransport(b, start, sites, Math.floor((limit - used) / 4), reach, (sub, state, n) => {
-      const plan = route(sub, state, n, 'features');
+      const plan = finish(route(sub, state, n, 'features'));
       return { expanded: plan.expanded, actions: plan.status === 'solved' ? plan.actions : undefined };
     });
     if (trial.actions)
@@ -168,15 +180,29 @@ function route(b: PushSpace, start: State, limit: number, mode: TransportMode): 
       };
     used += trial.expanded;
   }
-  const model = pushFeatures(b, start, sites, to, from, reach, roots, edges, frozen);
+  const model = pushFeatures(b, start, sites, to, from, reach, roots, edges, frozen, tuning.experiments);
   const policies = mode === 'auto' || mode === 'features' || mode === 'factor' ? undefined : [mode];
-  const result = featureSearch(model, start, { limit: limit - used, policies });
+  const result = yield* featureSteps(
+    model,
+    start,
+    { limit: limit - used, policies: tuning.policies ?? policies, experiments: tuning.experiments },
+    tuning.lease,
+  );
   if (result.status !== 'solved') return { expanded: used + result.expanded, status: result.status };
   return { ...result, expanded: used + result.expanded, strategy: policies?.[0] ?? 'features' };
 }
 export function planPushes(b: PushSpace, start: State, limit = 600000, mode: TransportMode = 'auto') {
   if (!Number.isSafeInteger(limit) || limit < 0) throw RangeError('Invalid search limit');
-  const result = route(b, start, limit, mode);
+  return finish(pushSteps(b, start, limit, mode));
+}
+export function* pushSteps(
+  b: PushSpace,
+  start: State,
+  limit: number,
+  mode: TransportMode,
+  tuning: Tuning = {},
+) {
+  const result = yield* route(b, start, limit, mode, tuning);
   if (result.status !== 'solved') return result;
   const { directions } = b;
   const reach = access(b);

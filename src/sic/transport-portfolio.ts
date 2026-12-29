@@ -1,4 +1,5 @@
 import { readTransport, pose, type Scene } from '../gsa/observed-transport.ts';
+import { parallelTransport } from '../gsa/parallel-transport.ts';
 import { planPushes } from '../gsa/push-portfolio.ts';
 import {
   sicObservedTransportDeadlock,
@@ -58,9 +59,15 @@ export function createTransportPortfolio(
         m.layout === scene.layout && m.expected === position && m.route?.length
           ? { moves: m.route, strategy: m.strategy! }
           : await engine?.(scene);
+      let workers;
       let steps = candidate && forecast(scene, candidate.moves);
       if (!steps || !candidate || candidate.moves.length > remaining) {
-        const result = planPushes(scene, scene.start);
+        const parallel =
+          !engine && typeof Worker !== 'undefined'
+            ? await parallelTransport(scene, scene.start, remaining)
+            : undefined;
+        workers = parallel?.stats;
+        const result = parallel?.result ?? planPushes(scene, scene.start);
         if (result.status === 'exhausted') {
           const repeated = m.recovered === o.frame_hash;
           m.blocked = o.observation_ref;
@@ -120,6 +127,7 @@ export function createTransportPortfolio(
         strategy: candidate.strategy,
         facts: {
           source: o.observation_ref,
+          ...(workers ? { workers } : {}),
           loads: scene.start.boxes.length,
           targets: scene.goals.length,
           strategy: candidate.strategy,
