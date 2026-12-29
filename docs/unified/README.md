@@ -12171,3 +12171,20 @@ La [comparaison masquée](evidence/U347z-verdict.json) change 141 choix. Parmi e
 | Ensemble | 81,41 % | 57,94 % |
 
 Les décisions de la trajectoire historique obtiennent 5 723 meilleurs effets sur 5 817. Cet avantage est biaisé par la sélection préalable de trajectoires gagnantes. Cette ligne de comparaison incite à préserver les stratégies déjà compétentes. L’invention locale distingue seulement 43 des 5 817 choix. Les observations positives dominent les trajectoires résolues. Un point d’amélioration est de comparer plusieurs conséquences observables, au lieu d’attendre des refus pour apprendre. Seule la campagne native peut estimer la valeur en jeu.
+
+### U351a · Quantité d’acquis et nature de l’hypothèse
+
+L’apprentissage de U350a reçoit très peu de refus sur des épisodes qui ont fini par réussir. Sur 419 séquences, 53 seulement contiennent à la fois une réponse intérieure nouvelle et son absence. Le nouveau [générateur local](../../src/gsa/factors/terminal-conditions.mjs) oppose donc les gestes terminaux à tous les gestes intermédiaires, même ceux qui ont produit une bonne réponse. Il conserve les exemples des niveaux précédents du même univers et oublie tout au changement d’univers. Il invente des seuils et des conditions conjointes. Deux divisions identiques des observations, y compris après inversion des branches, ne comptent qu’une fois. Elles pourraient encore diverger dans le futur.
+
+**Essai apparié sur les 60 réussites archivées.** Les données et les contrôles de fuite sont ceux de U350a. Pour chaque choix, on prédit les conséquences des différentes interventions avant de révéler le geste historique et son résultat. Aucune alternative n’est livrée à l’apprentissage local. Les [mesures](evidence/U351a-dose.json) distinguent les 401 choix permettant un passage immédiat de niveau des 5 817 choix à effets différents. Le départage uniforme des ex æquo donne des taux en espérance. La colonne « acquis seul » désigne le classement isolé sans arbre préinstallé, sur la même représentation et le même moteur d’invention. Les plafonds portent sur les votes après génération, les temps de calcul restent à mesurer lors d’une génération progressive.
+
+| Plafond de règles locales | Passage, acquis seul | Passage, avec inné | Meilleur effet, avec inné |
+|---:|---:|---:|---:|
+| 0 | 47,36 % | 57,94 % | 81,45 % |
+| 1 | 50,98 % | 58,56 % | 79,70 % |
+| 3 | 52,70 % | 59,81 % | 80,29 % |
+| 10 | 53,93 % | 59,98 % | 80,53 % |
+| 30 | 55,63 % | 60,14 % | 80,13 % |
+| 90 | 58,00 % | 60,14 % | 79,98 % |
+
+**Lecture.** Avec l’inné supplémentaire, passer de dix à trente règles vaut moins d’un choix terminal en espérance et le passage à 90 ne montre aucun gain net. La sélection à 30 améliore le critère terminal dans huit univers et le dégrade dans six. Sur les 341 occasions suivant une première réussite locale, on passe de 58,06 % avec l’inné seul à 60,65 % avec trente règles. En contrepartie, la qualité moyenne de choix d’un effet immédiat baisse. Utiliser la prévision terminale pour toutes les décisions paraît donc mal justifié. La suite doit comparer un déclenchement sélectif à un élargissement permanent, à budget mesuré. Aucune de ces comparaisons rétrospectives ne prouve de nouvelle victoire. Reproduction par `node scripts/unified/terminal-dose.mjs`.
