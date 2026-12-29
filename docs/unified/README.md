@@ -13164,3 +13164,29 @@ U387v exécute 27 annulations et 5 redémarrages. Sur trois examens de retour co
 ### U394d · Restaurer les deux identités d’expérience
 
 La combinaison U394a réutilisait par inadvertance le nom `projectedinquiry` déjà attribué à la projection des commandes. La déclaration la plus récente masquait l’ancienne. L’ancienne a retrouvé son sens et la combinaison des quatre mécanismes devient `inquiredframe`. Les candidats U383z, U386z, U387z, U387v et les trois bras U394b–c portent des noms distincts. Un [contrôle](../../tests/unified/edition-identities.test.mjs) détecte désormais les noms en double dès le texte des déclarations et vérifie le contenu effectif des deux configurations. 19 tests ciblés réussis.
+
+### U385c · Le contrôle natif prime sur la récupération sous permutation
+
+Le [dernier bras apparié](evidence/U385c-controls.json) termine 59 des 60 parties autorisées et 394 des 400 niveaux en 10 471 gestes rejoués. Le témoin du même SHA termine les 60 parties et 400 niveaux en 10 593 gestes. Les deux permutations gagnent sept et trois parties mais la variante perd une partie native. Sur ce témoin autorisé, le geste utilisé comme test donne lieu à une annulation alors que la réponse attendue n’a pas été identifiée. La suite doit vérifier si le geste aurait aussi servi le plan en cours et si l’expérience dispose encore d’un lecteur.
+
+### U396a–c · Ce que révèle la rencontre d’un mobile et d’une case
+
+La [mesure](evidence/U396a-passages.json.gz) s’appuie sur le détecteur de déplacement existant. Elle fonctionne avant l’attribution d’une destination. Il y a 212 scènes avec au moins une direction effectivement utilisée dans les 400 niveaux de développement. Le détecteur retient une identité dans 165 scènes et la retrouve assez tôt pour comparer une action ultérieure dans 164 scènes de 27 jeux. La définition du dénominateur diffère d’U394a qui exigeait quatre directions disponibles à l’ouverture.
+
+Sur 4 355 positions, les 12 810 réponses mesurées comprennent 9 034 déplacements d’une case dans le sens prévu, 2 844 immobilités, 340 autres positions, 459 identités perdues, 105 crédits et 28 défaites. Seule l’intervention du parcours principal met à jour les prédicats de la partie. Les [arbres appris ailleurs](evidence/U396b-rules.json.gz) utilisent les contrastes de commandes au même instant, séparent les effets et excluent la composante U28 au complet. Un arbre décrit l’apparence de la case, l’autre les relations de voisinage et l’historique des déplacements. Les 39 à 55 sources éligibles par pli ne fournissent pas toutes une preuve pour chaque branche.
+
+Sur les ensembles où les réponses mesurées diffèrent pour l’effet considéré, [scores](evidence/U396b-receptions.json) en bons choix avec partage égal des ex æquo. Le changement distant est un changement visible hors départ et arrivée, dont la cause peut être indépendante. La colonne défaite mesure le repérage du danger.
+
+| Méthode | Déplacement sur 2 195 | Changement distant sur 1 668 | Crédit sur 102 | Défaite sur 26 |
+| --- | ---: | ---: | ---: | ---: |
+| Uniforme | 1 294 | 766,7 | 35,8 | 9,5 |
+| Apparence de la case | 1 361,5 | 871,7 | 52,5 | 9,5 |
+| Relations locales apprises ailleurs | 2 069,2 | 1 313,2 | 69,8 | 9,5 |
+| Moyenne des deux parents | 2 045,3 | 1 256,8 | 87,3 | 9,5 |
+| Apprentissage en cours seul | 1 793,5 | 1 106,3 | 60,5 | 8,2 |
+| Deux parents puis révision générale | 2 019,3 | 1 283,5 | 82,5 | 8,2 |
+| Révision si les deux descriptions ont déjà été rencontrées ensemble | 2 077,5 | 1 311,7 | 83,5 | 11,5 |
+
+Le [contrôle des corrections](evidence/U396c-checks.json) ramène les déplacements à la moyenne des parents quand seule une des deux descriptions a déjà été rencontrée. Cette correction sélective gagne 40,5 bons choix et en perd 8,3. L’arbitrage dynamique par erreur quadratique passée donne 1 999,7 déplacements et 79,5 crédits. Une amélioration dans un champ n’autorise donc pas à remplacer les autres.
+
+**Limite décisive.** Une rencontre prometteuse peut exiger des préconditions. Sur toutes les positions, la moyenne des parents produit 1 193 premiers choix uniques de score au moins 0,5. Seuls 86 conduisent à un crédit, dont un nouveau face à l’action enregistrée. Une substitution systématique abandonnerait cinq crédits et choisirait cinq défaites. Ce score de contraste n’est pas une probabilité de victoire. Il justifie une enquête sur le rôle possible d’un site. À vérifier ensuite avant la dernière approche et dans un trajet effectivement exécuté. 274 tests réussis. Aucun changement du pilote usuel.
