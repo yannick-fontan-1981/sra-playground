@@ -11231,3 +11231,9 @@ On distingue la décomposition des commandes, des corps, des relations, des fact
 Les essais séparent le lieu, la cible, l’historique, la disponibilité de l’information, le passage dans un état, les exceptions et la durée. La décision de poursuivre est contrôlée notamment par les refus nouveaux et les hypothèses qui exigent encore des gestes différents. Q08.007 accorde un seul droit cessible, que le tiers peut capter. Avec une voie vraiment indépendante le bénéficiaire peut encore agir même après capture. Aucune de ces deux constructions ne suffit à reproduire la prévision initiale.
 
 [Procédures](../../src/gsa/factors/variations/conditionality.mjs) et [mesures séparées](evidence/U285a-coding.json.gz). 100 variations sur 100 exécutées, 99 en accord avec la prévision initiale sur tous les réglages et 1 avec au moins un écart. Cumul de 802 sur 1 400. Ces mesures portent sur des expériences construites.
+
+### U286a · Temporalité
+
+Les procédures mesurent des instants de contrôle, des arrivées, des durées et des états avant ou après interruption. Par exemple Q09.079 déplace le même créneau d’occupation et conserve le prix temporel de chaque traitement. Une rafale peut alors éviter ou provoquer une attente. Les quatre essais de Q09.070 séparent la date de la lecture et celle du verdict du moment où disparaît le crédit.
+
+[Procédures](../../src/gsa/factors/variations/temporality.mjs) et [mesures séparées](evidence/U286a-coding.json.gz). 100 variations sur 100 exécutées, 93 en accord avec la prévision initiale sur tous les réglages et 7 avec au moins un écart. Cumul de 900 sur 1 400. Ces mesures portent sur des expériences construites.
