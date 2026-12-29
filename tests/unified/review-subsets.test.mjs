@@ -20,12 +20,23 @@ test('only one declared decision factor changes in each masked comparison',async
   const {supportedPolicy}=await import('../../scripts/unified/graduate-register.mjs');
   const name='factoredcoupledchecks';
   const full=configuration(name);
-  for(const [suffix,flag]of Object.entries({episodetests:'episodeTests',timeconditions:'timeTests',
-    sequencetrials:'sequenceTrials',mobilitytrials:'mobilityTrials',tabletrials:'tableTrials'})){
+  const controls={latticeviews:'latticeViews',consumers:'consumerTests',needstudy:'studyNeeds',
+    needchoice:'useNeeds',visibleprofiles:'visibleProfiles',serviceconditions:'serviceTests',
+    episodetests:'episodeTests',timeconditions:'timeTests',scopedprograms:'scopedPrograms',
+    sequencetrials:'sequenceTrials',mobilitytrials:'mobilityTrials',tapetrials:'tapeTests',
+    tabletrials:'tableTrials',coupledchecks:'coupledChecks'};
+  let prior=configuration('factoredframecomparisons');
+  for(const [suffix,flag]of Object.entries(controls)){
+    const step=configuration('factored'+suffix);
+    assert.equal(prior[flag],false);
+    assert.deepEqual(step,{...prior,[flag]:true});
+    prior=step;
     const cut=name+'without'+suffix;
     assert(supportedPolicy('counted-'+cut));
     assert.equal(full[flag],true);
     assert.deepEqual(configuration(cut),{...full,[flag]:false});
   }
+  assert.deepEqual(prior,full);
   assert(!supportedPolicy('counted-'+name+'withoutany'));
+  assert(!supportedPolicy('counted-'+name+'withouttapetrialssequencetrials'));
 });

@@ -18,11 +18,19 @@ function fixture(){
 test('static descriptions cover the original action relations and only the admitted teaching group',()=>{
   const meta=read(evidence+'U209n-milestones.json');
   assert.deepEqual(Object.keys(focus).sort(),meta.rows.filter(r=>r.won===r.levels).map(r=>r.code).sort());
-  assert.deepEqual(Object.keys(operations).sort(),[...Object.keys(meta.operations),'undo','reset'].sort());
+  // U259b added a public relation after the U209n inventory was frozen.
+  // Keep the historical list exact and enumerate the later additions.
+  assert.deepEqual(Object.keys(operations).sort(),[...Object.keys(meta.operations),'undo','reset','participantPlan'].sort());
   for(const [,name,path]of Object.values(operations)){
     assert(name.length);
     assert(existsSync('src/gsa/factors/'+path+'.mjs'));
   }
+});
+test('the participant plan is attributable without absorbing undo, reset or unknown decisions',()=>{
+  const decision={modeling:{question:{relation:'participantPlan'}}};
+  assert.equal(classify({action:6},decision),'participantPlan');
+  for(const action of ['undo','reset'])assert.equal(classify({action},decision),action);
+  assert.throws(()=>classify({action:6},{modeling:{question:{relation:'unregistered'}}}));
 });
 test('separate actions on completed levels from attempts, checking every checkpoint',()=>{
   const {row,receipt,proof}=fixture();
