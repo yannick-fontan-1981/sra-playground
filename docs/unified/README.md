@@ -12279,3 +12279,16 @@ Une [comparaison](../../src/gsa/factors/functional-order.mjs) associe chaque rô
 | Préférence et acquis à trois propriétés | 70,00 % | 60,76 % |
 
 [Mesures et attentes](evidence/U356a-order.json.gz). Le parcours historique fournit 92 comparaisons directes à l’agent. Les essais alternatifs servent au formateur et à la mesure, jamais aux mises à jour locales. Les trajectoires historiques sont sélectionnées pour leur réussite. Le classement U350a, fondé sur d’autres propriétés, reste devant sur le meilleur effet immédiat (81,45 %) et derrière sur le passage (57,94 %). Le recouvrement des avis justifie une comparaison sélective. Les quatre variantes sont `functionalprior`, `functionallive`, `functionalorder` et `functionalunion`. La dernière conserve les choix modifiés par U350p pour examiner les autres décisions. Aucune n’est installée par défaut.
+
+### U350z · Comparaison native de l’inné et de l’acquis supplémentaires
+
+Les quatre bras partent du même SHA `28ccb3e575cd1de4d1db9d26559451c8e45fce8e` et de la même empreinte de code. Les 138 résultats de chaque bras sont vérifiés en rejeu natif. Les coûts en secondes additionnent les temps processeur des parties. Les essais ont partagé la machine avec d’autres travaux. La variation du temps brut ne démontre pas un surcoût précis.
+
+| Variante | Jeux | Niveaux | Gains | Pertes | Gestes | Annuler | Recommencer | CPU (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Témoin](evidence/U350c-verdict.json) | 61 | 447 | 0 | 0 | 16 028 | 32 | 5 | 2 894 |
+| [Inné](evidence/U350p-verdict.json) | 61 | 448 | 1 | 0 | 16 036 | 27 | 5 | 2 975 |
+| [Acquis](evidence/U350g-verdict.json) | 61 | 446 | 0 | 1 | 15 993 | 24 | 5 | 2 866 |
+| [Ensemble](evidence/U350b-verdict.json) | 61 | 447 | 1 | 1 | 16 001 | 20 | 5 | 3 055 |
+
+**Attribution.** L’interaction vaut 447 − 448 − 446 + 447 = 0. L’examinateur ne trouve aucune composante positive ou négative de cette interaction par jeu. Le gain et la perte se produisent séparément. Le résultat ne démontre pas la supériorité générale de l’inné. Il compare deux ajouts précis avec tout le socle d’apprentissage existant actif. `counted-factoredchoiceprior` devient le meilleur candidat admissible de cette session. Aucun jeu supplémentaire sur les dix recherchés. Le panel est réutilisé et ses résultats agrégés guident les comparaisons. Une validation indépendante sur d’autres univers reste nécessaire.
