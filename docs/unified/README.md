@@ -12447,3 +12447,18 @@ Le relevé des 207 familles historiques retrouve les valeurs de U340m. Les 339 f
 [Expérience de classement](evidence/U367b-debate.json) parmi les choix des 60 réussites de développement. Conserver l’estimation de fin quand elle distingue les actions. En son absence, faire départager les égalités par les prévisions apprises seulement si chaque premier ex æquo est couvert. Sur 5 817 comparaisons, les meilleures actions passent de 81,45 % à 82,27 %. Sur 401 occasions de finir, de 57,94 % à 60,18 %. Une des cinq partitions perd l’équivalent de 1,17 premier choix à égalités partagées. Le classement des fins seul atteint 81,83 % et 60,06 %.
 
 L’option `projectedchoice` limite l’intervention à des alternatives ordinaires de valeur et de prévision initiale comparables. Les cinq témoins de mouvement restent à 33 niveaux en 512 gestes. 216 prévisions d’effets sont vérifiables, 130 entièrement exactes sur le support visé, 75 sur l’image entière. Huit arbitrages considérés, sept incomplets, un protégé, aucune décision modifiée. Les 131 tests puis les 10 contrôles comprenant le nouveau retrait séparé passent. La valeur causale sur le panel reste à établir.
+
+### U368a · Jusqu’où les transformations restent-elles simulables ?
+
+[Projection](../../src/gsa/factors/imagined-steps.mjs) à lecture seule des règles déjà acquises. Recalculer les objets et les rôles sur chaque résultat imaginé. Les exemples, la confiance et les statistiques d’apprentissage restent inchangés. Une hypothèse manquante arrête cette branche. Deux états visuellement identiques avec un acteur différent restent distincts dans la recherche. La comparaison à huit commandes utilise les chemins des seules réussites admises. L’examinateur donne une suite de commandes, puis lit les conséquences quand les deux modèles ont fini leurs prévisions. Il interrompt la mesure au crédit, à la restauration ou à la fin de l’essai.
+
+[Résultats par horizon](evidence/U368a-rollout.json), fenêtres chevauchantes. Une chaîne locale exacte exige toutes les modifications annoncées à chaque pas. Une chaîne intégrale impose également l’absence de tout changement imprévu sur toutes les images. Ces comptes sont distincts de la seule dernière image correcte.
+
+| Gestes | Départs possibles | Suites émises | Vérifiables | Chaînes locales exactes | Même mesure à place fixe | Dernière image exacte | Chaînes intégrales exactes |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 10 869 | 5 137 | 5 024 | 3 778 | 262 | 1 886 | 1 886 |
+| 2 | 10 450 | 2 974 | 2 909 | 1 984 | 73 | 1 107 | 1 098 |
+| 4 | 9 633 | 1 602 | 1 561 | 890 | 12 | 492 | 480 |
+| 8 | 8 251 | 716 | 695 | 279 | 0 | 116 | 109 |
+
+La capacité d’émettre la suite s’effondre avant la précision conditionnelle. À huit gestes, 279 chaînes locales exactes représentent 40,1 % des suites vérifiables et 3,4 % des départs. Aucun crédit supplémentaire n’en découle. Une [épreuve séparée](../../tests/unified/imagined-steps.test.mjs) fait générer et retrouver un trajet court dans une situation construite. Les 135 tests passent. Étendre la génération en dissociant le déplacement d’une forme et la rotation de la forme.
