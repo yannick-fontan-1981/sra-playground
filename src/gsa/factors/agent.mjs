@@ -85,6 +85,8 @@ import {family,vocabulary} from './interaction.mjs';
 import {add,assimilate,episode,opKey} from './effects.mjs';
 import {propose,pointRole,accessPlan} from './relations.mjs';
 import {Access} from './access.mjs';
+import {Frontier} from './frontier.mjs';
+import {frontierCounts} from './frontier-effects.mjs';
 import {ControlStudy,readCommand} from './control-study.mjs';
 import {PairedControls} from './paired-controls.mjs';
 import {RoleControls} from './role-controls.mjs';
@@ -364,6 +366,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    frontierOrder:!!checkpoint.frontierOrder&&!cut.includes('frontierorder'),
+    frontierPassive:!!checkpoint.frontierPassive&&!cut.includes('frontierpassive'),
+    frontierInquiry:!!checkpoint.frontierInquiry&&!cut.includes('frontierinquiry'),
     pairedActivation:!!checkpoint.pairedActivation&&!cut.includes('pairedactivation'),
     circuitActivation:!!checkpoint.circuitActivation&&!cut.includes('circuitactivation'),
     returnActivation:!!checkpoint.returnActivation&&!cut.includes('returnactivation'),
@@ -753,6 +758,7 @@ export class Reasoner{
     }
     if(this.inferences){this.world.inferences=this.inferences;this.inferences.boundary()}
     if(this.options.access)this.access=new Access(this.options);
+    if(this.options.frontierInquiry)this.frontier=new Frontier(this.options,this.stats.frontier??=frontierCounts());
     if(this.options.itinerary){
       if(this.options.consumerTests)this.options.consumerCounts=this.stats.consumerCounts??=consumerCounts();
       this.world.courses=this.courses??=new Courses(this.options);
@@ -891,13 +897,15 @@ export class Reasoner{
     this.recall?.prepare(s.raw??s,menu);
     this.inferences?.intentStudy?.share(e.companion);
     const test=this.study?.next(b);
-    let available;
-    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
+    let available,records;
+    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.frontier||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
       if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall)available=plans;
       if(this.options.branchAccess&&this.access)this.access.catalogue(o,plans);
+      if(this.frontier)records=plans;
     };
     if(this.peers&&this.access)e.peers=this.peers.trial(s.raw??s,this.access.anchor(o));
     let plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements,this.space,this.sequence,test?.act,this.study,this.delivery,this.revision,this.transactions);
+    this.frontier?.present(o,records);
     if(plan?.course?.live?.retry&&!this.options.noRecovery&&this.initial.hash!==o.frame_hash){
       const prior=this.history.at(-1),tried=e.restarts??=new Set();
       const next=reconsider(plan.receipt.competition,b.canUndo?prior?.competition:undefined);
@@ -923,6 +931,7 @@ export class Reasoner{
     const exhausted=!plan||!test&&plan.utility<-.8;
     if(!access&&(exhausted||!test&&this.access?.repeated(o,plan))){
       access=this.access?.request(b,this.initial,this.history.at(-1));
+      if(!access&&exhausted)access=this.frontier?.request(b,this.initial,this.history.at(-1));
       if(!access&&exhausted)return;
       if(access?.host)return returnTo({...access,ref,
         rationale:'a verified earlier branch still offers a new experiment',question:access.proof});
@@ -1170,6 +1179,7 @@ export class Reasoner{
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
       const restored=exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(',');
       if(p.proof?.relation==='access'&&!restored)this.access?.unreliable.add(p.host);
+      this.frontier?.restore(p,restored);
       this.courses?.revoke(restored&&p.reuseWords,restored&&p.restoreSight);
       this.inferences?.restore(restored,p.host);
       this.world.continuations?.interrupt();
@@ -1220,6 +1230,7 @@ export class Reasoner{
     const inputChanged=p.anticipatedChange&&e.responseHistory.observe(p.anticipatedChange,o.frame_hash!==p.snapshot.hash,ref);
     let n=credit?undefined:this.view(next.rows);
     if(n&&this.access)this.access.learn(p.snapshot,p.c,o);
+    this.frontier?.observe(p,o,credit);
     if(n){
       const separated=this.options.noParts?n:decompose(n,p.plan.bodies,p.c);
       if(separated!==n){

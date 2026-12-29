@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {Frontier} from '../../src/gsa/factors/frontier.mjs';
+import {attributes,frontierCounts,nominate,responseParents} from '../../src/gsa/factors/frontier-effects.mjs';
+import {configuration} from '../../src/gsa/factors/agent.mjs';
+const state=(id,keys=[1,2])=>({frame_hash:id,observation_ref:'ref'+id,
+  state:'NOT_FINISHED',available_action_refs:keys.map(k=>'ACTION'+k)});
+const before=o=>({hash:o.frame_hash,menu:o.available_action_refs.join(','),status:o.state,ref:o.observation_ref});
+const saw=(f,x,d,y)=>f.observe({snapshot:before(x),c:{d}},y,false);
+test('only the experimental checkpoint enables a new exploration of the frontier',()=>{
+  assert(!configuration('factoredchoiceprior').frontierInquiry);
+  assert(configuration('factoredopenfrontier').frontierInquiry);
+  assert(configuration('factoredfixedfrontier').frontierOrder);
+  assert(configuration('factoredsilentfrontier').frontierPassive);
+});
+test('revisit a witnessed branch with just enough room, inhibiting the shortcut on contradiction',()=>{
+  const stats=frontierCounts(),f=new Frontier({},stats);
+  const a=state('a'),b=state('b'),c=state('c');
+  for(const o of [a,b,c])f.present(o);
+  saw(f,a,1,b);saw(f,a,2,a);saw(f,b,1,a);
+  assert(!f.request({o:a,left:1}));
+  const r=f.request({o:a,left:2});
+  assert.equal(r.d,1);
+  assert.deepEqual(r.proof.actions,[1]);
+  assert.deepEqual(r.proof.alternatives,[2]);
+  assert.equal(r.proof.cost,2);
+  f.observe({snapshot:before(a),plan:{access:r.proof},c:{d:1}},c,false);
+  assert.equal(stats.failed,1);
+  assert(!f.request({o:a,left:3}));
+  assert.equal(stats.empty,2);
+});
+test('a real failed restoration retracts the bridge while a successful one costs one action',()=>{
+  const stats=frontierCounts(),f=new Frontier({},stats);
+  const origin=state('a'),o=state('b',[1]),initial=before(origin);
+  f.present(origin);f.present(o);saw(f,origin,1,o);saw(f,o,1,o);
+  const board={o,canUndo:true,canReset:true,left:2};
+  assert(!f.request({...board,left:1},initial,initial));
+  let jump=f.request(board,initial,initial);
+  assert.equal(jump.host,'undo');f.restore(jump,false);
+  jump=f.request(board,initial,initial);
+  assert.equal(jump.host,'reset');f.restore(jump,true);
+  assert.equal(stats.confirmed,1);
+  assert.equal(stats.failed,1);
+  assert.equal(stats.paid,2);
+  f.restore(jump,false);
+  assert(!f.request(board,initial,initial));
+});
+test('clicks retain their real addresses and duplicate suggestions do not inflate the set',()=>{
+  const o=state('a',[6]),r=state('b',[6]),stats=frontierCounts(),f=new Frontier({},stats);
+  const proposal=p=>({command:{d:6,p},relation:'responseTo',terms:[]});
+  const [x,y]=[[1,4],[3,3]].map(proposal);
+  f.present(o,[x,y,x]);
+  f.observe({snapshot:before(o),c:x.command},r,false);
+  f.present(r,[]);
+  const next=f.request({o,left:1});
+  assert.deepEqual(next.p,[3,3]);
+  assert.equal(stats.points,1);
+  f.observe({snapshot:before(o),c:y.command,plan:{access:next.proof}},r,true);
+  assert.equal(stats.credited,1);
+  assert(!f.request({o:r,left:2}));
+});
+test('competing responses to a new combination motivate one trial when a continuation is affordable',()=>{
+  const events=[{traits:{x:0,y:0},changed:false},{traits:{x:1,y:1},changed:true}];
+  const choices=[{traits:{x:1,y:0},cost:2},{traits:{x:0,y:1},cost:1}];
+  const stats=frontierCounts();
+  assert.equal(nominate(events,choices,2,stats).index,1);
+  assert.equal(stats.probed,1);
+  assert.equal(stats.disputes,1);
+  assert.equal(nominate(events,choices,3,stats,{probe:false}).index,0);
+  assert.equal(nominate(events,choices,3,stats,{analog:false}).index,0);
+  assert.equal(responseParents(events.concat({traits:{x:0},changed:true}),choices)[0].task[1],null);
+  assert.equal(attributes({d:6,p:[2,1]}).kind,'point');
+});
