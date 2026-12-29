@@ -277,6 +277,32 @@ export async function measureNativeObservation(publicPacket: ObserverPublicPacke
     provenance: 'public_frame_connected_components_only' };
 }
 
+// The runtime freezes every observation before publishing it. Reuse only
+// equal measurements from the immediately preceding frozen frame. The id
+// selects a candidate, never establishes continuity of a physical object.
+export function shareMeasuredComponents(before: MeasuredObservation, next: MeasuredObservation): MeasuredObservation {
+  if (next.level_epoch !== before.level_epoch) return next;
+  const prior = new Map(before.entities.map(entity => [entity.id, entity]));
+  const entities = next.entities.map(entity => {
+    const old = prior.get(entity.id);
+    if (!old || !Object.isFrozen(old) || old.mask.length !== entity.mask.length ||
+      !Object.isFrozen(old.mask) || !Object.isFrozen(old.position) || !Object.isFrozen(old.bbox)) return entity;
+    // Compare every scalar too, including occurrence ambiguity. A new field
+    // with a different value automatically disables reuse.
+    const keys = Object.keys(entity);
+    if (keys.length !== Object.keys(old).length || keys.some(key => key !== 'mask' && key !== 'bbox' &&
+      key !== 'position' && (!Object.hasOwn(old, key) || !Object.is(entity[key], old[key])))) return entity;
+    if (!entity.position.every((n, i) => Object.is(n, old.position[i])) ||
+      !entity.bbox.every((n, i) => Object.is(n, old.bbox[i]))) return entity;
+    for (let i = 0; i < entity.mask.length; i++) {
+      const a = entity.mask[i]!, b = old.mask[i]!;
+      if (!Object.isFrozen(b) || !Object.is(a[0], b[0]) || !Object.is(a[1], b[1])) return entity;
+    }
+    return old;
+  });
+  return { ...next, entities };
+}
+
 export function nativeObservationDelta(before: NativeObservation, after: NativeObservation,
   beforeParts: readonly GeometricComponent[], afterParts: readonly GeometricComponent[], action: unknown) {
   return { action, before_hash: before.frame_hash, after_hash: after.frame_hash,

@@ -8,6 +8,36 @@ import { createPicoBackend } from '../src/games/pico/backend.ts';
 import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { createTransportPortfolio } from '../src/sic/transport-portfolio.ts';
 import { readTransport } from '../src/gsa/observed-transport.ts';
+import { measureNativeObservation, shareMeasuredComponents } from '../src/logos-engine/v6-native-observer.ts';
+
+test('A stable measurement can be shared without confusing changed pixels or revisited levels', async () => {
+  function freeze(value) {
+    if (value && typeof value === 'object') {
+      Object.values(value).forEach(freeze);
+      Object.freeze(value);
+    }
+    return value;
+  }
+  const packet = {
+    frame_rows: [[1, 0, 2], [0, 0, 2], [3, 0, 0]],
+    frame_hash: 'first', level: 1, levels_completed: 0, state: 'NOT_FINISHED', available_action_refs: [],
+  };
+  const before = freeze(await measureNativeObservation(packet, 1));
+  const next = await measureNativeObservation({
+    ...packet, frame_hash: 'second', frame_rows: [[1, 0, 2], [0, 0, 2], [0, 3, 0]],
+  }, 2);
+  const shared = shareMeasuredComponents(before, next);
+  assert.deepEqual(shared, next);
+  const find = (o, color) => o.entities.find(e => e.palette_value === color);
+  assert.equal(find(shared, 2), find(before, 2));
+  assert.notEqual(find(shared, 3), find(before, 3));
+  assert.equal(find(shareMeasuredComponents(before, { ...next, level_epoch: 2 }), 2), find(next, 2));
+  // Identifiers and signatures alone cannot justify aliasing.
+  const changed = structuredClone(next);
+  find(changed, 2).mask[0][0]++;
+  find(changed, 1).identity_ambiguous = true;
+  assert.deepEqual(shareMeasuredComponents(before, changed), changed);
+});
 
 const read = (name) =>
   JSON.parse(
