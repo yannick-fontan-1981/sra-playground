@@ -13039,3 +13039,15 @@ L’[archive publique de développement](evidence/U389b-openings.json.gz) contie
 | Niveau immédiatement crédité | 21 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 Le reste des paires reste indécis. Pour le changement visible, le recours au parent améliore le solde de 14 jeux et le détériore sur 15. Pour l’effet distinct, il l’améliore sur 7 et le dégrade sur 17. Le volume de paires correctement classées ne constitue donc pas une preuve de transfert large. L’essai suivant doit séparer la nature générale du changement et la relation entre les conséquences de deux gestes. Aucun nouveau jeu natif n’est attribué à ces mesures.
+
+### U390 · Premier verdict sur l’attribution de rôle
+
+[U386z](evidence/U386z-verdict.json) reproduit U350p sur les 138 parties masquées avec 61 jeux, 448 niveaux, 16 036 gestes, 27 annulations et 5 redémarrages. Sur 164 examens, 24 tentent une attribution et 2 la proposent. Aucune n’est réutilisée pour décider. Les séquences sont identiques. Aucun gain et aucune perte. L’étude de l’inférence après masquage reste distincte.
+
+### U392a · Une comparaison exige deux effets renseignés
+
+Suite expérimentale de U389c, sans attendre la fin des contrôles U390. Le [comparateur](../../src/gsa/factors/response-links.mjs) donne un poids total égal à chaque univers, le répartit entre ses transitions et maintient ces poids au fil des réponses. Seuls les témoins qui renseignent les deux conséquences et les opposent peuvent trancher. Les prévisions inconnues conservent leur place dans l’incertitude. Deux gestes peuvent produire des changements de même catégorie et des résultats différents. Pour tester cette possibilité, il faut payer le geste de référence, puis comparer son résultat au second. Les identités des images restent locales.
+
+Les [résultats](evidence/U392a-links.json) utilisent les mêmes groupes exclus et les mêmes paires que U389c. Sur le changement visible, le témoin pondéré donne 5 637 bonnes décisions et 1 689 erreurs, l’ordre fixe 5 818 et 1 529, le choix actif 5 858 et 1 488, et le choix actif avec report direct des deux réponses déjà connues 5 861 et 1 485. Cette dernière mesure améliore le solde de 32 jeux et le détériore sur 15 face au témoin pondéré. Le plafond de deux lectures est identique mais le coût réel diffère. Les 612 lectures actives entraînent 61 reconstructions et 9 600 gestes répétés. L’ordre fixe utilise 677 lectures, 5 reconstructions et 632 gestes répétés.
+
+Sur l’effet distinct, la pondération seule est défavorable avec 786 réponses justes et 1 115 erreurs. Après une première lecture de référence, la catégorie générale donne 999 et 926. La comparaison explicite des conséquences donne 1 086 et 840 avec 536 lectures. Face au témoin U389c sans enquête, le solde est meilleur sur 17 jeux et moins bon sur 15. Les 21 paires où un geste crédite un niveau restent indécises. Ces tests sur les réussites autorisées établissent des effets de classement. Ils ne qualifient aucune nouvelle victoire. Suite prioritaire, comparer des gestes dans des situations où une transition de niveau est effectivement accessible et mesurer la valeur de l’information par geste.
