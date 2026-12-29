@@ -89,7 +89,7 @@ export class Transit{
   }
   // A second public channel (e.g. a progress indicator) can constrain the
   // set affected by a relocation. No assertion is licensed solely by identity.
-  countAfter(h,cell,where,direct,before,after,forecast){
+  countAfter(h,cell,where,direct,before,after,forecast,independent=false){
     if(!this.credits||!h.supported||!h.reading||!form(cell))return;
     const {trace}=h.reading,stats=this.credits;
     const proposed=forecast?.status==='transferred';
@@ -110,7 +110,7 @@ export class Transit{
       data.rejected++;
       this.deny(h,forecast);return;
     }
-    if(direct===after&&!proposed)return;
+    if(direct===after&&!proposed&&!independent)return;
     stats.tried++;
     const arrived=h.area.cells.find(t=>same(t.source,where));
     const link=arrived&&arrived!==cell&&arrived!==h.x&&pairAt(h,cell,arrived,this.inherited?.oneSided);
@@ -138,7 +138,7 @@ export class Transit{
       if(forecast?.borrowed)this.inherited.stats.disjoint++;
       if(result==='tested'||forecast?.borrowed)this.inherited.confirm(cell,peer,offset,forecast);
     }
-    for(const k of evaluation.prediction.support)trace.visits.add(k);
+    if(!independent)for(const k of evaluation.prediction.support)trace.visits.add(k);
     stats.matched++;stats.recovered+=Number(direct!==after);
     stats.agreed+=Number(result==='tested');
     stats.repeated+=Number(result==='repeat');

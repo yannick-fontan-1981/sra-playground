@@ -2,6 +2,9 @@ import {range,sum,unique,sorted,same,mod,turns,measure,compare,unambiguous,
   components,manhattan,add,subtract,rotate,route,neighbors,mutual,pairs,run} from './core.mjs';
 
 
+export function commonCandidates(universe,left,right){
+  return universe.filter(i=>left.includes(i)&&right.includes(i));
+}
 function summaryCheck(histories,compress,answer,reduced){
   const rows=histories.map(h=>[reduced?compress(h):h,answer(h)]);
   const unresolved=rows.filter(([key])=>unambiguous(rows,key)==null);
@@ -369,7 +372,7 @@ export const abstraction={
   },
   70: function corroboration(other,required,n){
     const universe=range(n+1),evidence=required?[[0,1],[1,n]]:[[0],[0]];
-    const open=universe.filter(i=>evidence[0].includes(i)&&evidence[other].includes(i));
+    const open=commonCandidates(universe,evidence[0],evidence[other]);
     return measure('Incertitude levée',Math.min(1,evidence[0].length-open.length),1,{evidence,open});
   },
   // Replace a named goal with an admissible set. Test for lost clauses.

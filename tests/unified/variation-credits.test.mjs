@@ -182,3 +182,14 @@ test('Recalculation of current links neither keeps stale partners nor marks a pr
   assert.equal(t.rechecks.rejected,1);
   assert(!project().rules.get(a));
 });
+test('A second interpretation learns a shared observation without claiming a rescue or posting a second visit',()=>{
+  const {t,h,a,b,c,d,trace,project}=group();
+  assert.equal(t.countAfter(h,a,b.source,2,0,2),undefined);
+  assert.equal(t.rules.size,0);
+  const q=t.countAfter(h,a,b.source,2,0,2,undefined,true);
+  assert.equal(q.units,2);assert.equal(t.credits.recovered,0);
+  assert.equal(trace.visits.size,0);
+  for(const id of q.addresses)trace.visits.add(id);
+  assert.equal(trace.visits.size,2);
+  assert.equal(project().relays.get(c),d);
+});

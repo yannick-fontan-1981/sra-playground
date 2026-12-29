@@ -1,5 +1,6 @@
 // Consequences in a common reference frame. The evidence for directing a
 // question at a location is distinct from evidence of a useful answer.
+import {pairedCounts} from './paired-routes.mjs';
 import {creditCounts} from './credit-association.mjs';
 import {Relations,TransferredCredit,retentionCounts} from './credit-transfer.mjs';
 import {recheckCounts} from './revisit-relation.mjs';
@@ -50,6 +51,7 @@ export class Spatial{
     if(options.scopedOffers)this.ownership={observed:0,moved:0,other:0};
     if(options.visitLaws)this.access={selected:0,tested:0,models:0,shared:0,scoped:0,returned:0,conditional:0,credit:0};
     if(this.retention&&options.revisitRules)this.rechecks=recheckCounts();
+    if(this.rechecks&&options.compareRoutes&&!options.noRedirect)this.paired=pairedCounts();
     this.boundary();
   }
   boundary(){
@@ -59,6 +61,7 @@ export class Spatial{
     if(this.retention)this.page.transit.inherited=new TransferredCredit(
       this.priors,this.retention,{oneSided:!this.options.noExitTest});
     if(this.rechecks)this.page.transit.rechecks=this.rechecks;
+    if(this.paired)this.page.transit.paired=this.paired;
     if(this.access)this.page.context={...ledger(),observedOnly:!!this.ownership,
       ...this.permission&&{qualification:qualification(this.permission)}};
     this.hint=undefined;this.triedSpaces=new Set();this.probe=undefined;this.surveys=new Set()}
@@ -120,6 +123,9 @@ export class Spatial{
   bind(plan,graph,ask){
     const {cell,receipt}=plan.field;
     this.page.transit?.use(receipt.extrapolation);
+    if(receipt.comparison?.switched){
+      this.paired.selected++;this.paired.changed+=Number(receipt.comparison.changed);
+    }
     if(this.access&&plan.field.offer){
       this.access.selected++;
       if(plan.field.offer.owners)this.access.shared++;
@@ -199,7 +205,16 @@ export class Spatial{
     const read=lit(trace,n);
     if(this.copies&&field.scene){
       const prediction=field.receipt?.extrapolation?.find(t=>t.index===0);
-      const explanation=this.page.transit.countAfter(offer,cell,measured,count,lit(trace,field.scene),read,prediction);
+      const independent=this.paired&&redirect&&count===read&&!prediction&&expectedCount(offer,cell)!==read;
+      if(this.paired&&redirect)this.paired.contacts++;
+      if(independent)this.paired.shared++;
+      // Condition the second test on the ordinary contact. A shared
+      // prediction is not a rescue and must never add extra visits.
+      const explanation=this.page.transit.countAfter(offer,cell,measured,count,lit(trace,field.scene),read,prediction,independent);
+      if(independent&&explanation){
+        this.paired.formed++;
+        return {count,read,explanation:{...explanation,parallel:true}};
+      }
       if(explanation)return {count,read,explanation};
     }
     if(count===read)return;

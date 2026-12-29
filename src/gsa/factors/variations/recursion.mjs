@@ -1,6 +1,7 @@
 import {range,sum,unique,sorted,same,turns,measure,compare,unambiguous,components,
   frequencies,everyPair,walk,route,neighbors,closure,run} from './core.mjs';
 
+export const singleMessages=messages=>unique(messages);
 // Equal forecasts of the next observation cast one vote. Sharing
 // subsequent evidence requires equality over every supplied contrast.
 export function groupForecasts(forecasts,revise=true,limit=Infinity){
@@ -209,7 +210,7 @@ export const recursion={
   45: function convergingWaves(recur,double,n){
     const visits=[1];if(double)visits.push(n);
     const paths=visits.map(x=>[x,n+1]),messages=recur?visits.flatMap(x=>neighbors(paths,x)):visits;
-    return measure('Messages redondants',messages.length-unique(messages).length,0,messages);
+    return measure('Messages redondants',messages.length-singleMessages(messages).length,0,messages);
   },
   46: function priorityAmbiguity(recur,opposed,n){
     const signals=recur?[n,opposed?-n:n]:[n];

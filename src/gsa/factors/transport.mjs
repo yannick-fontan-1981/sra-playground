@@ -9,6 +9,7 @@ import {departure,continuation,restrict} from './availability.mjs';
 import {learnLink,bindings} from './links.mjs';
 import {addressed,attribute,proposedOwner,permitContext,recordAccess,noteStep,edgesFor,situation,releaseTests,projection,checkAccess} from './passage-context.mjs';
 import {exchanges,install,result,observePartition,selective} from './exchange.mjs';
+import {resolveRoutes} from './paired-routes.mjs';
 import {deliberate} from './inquiry.mjs';
 import {avoidUse} from './exclusions.mjs';
 import {assemble,fluents,complete,transition,siteId,quota} from './completion.mjs';
@@ -262,9 +263,23 @@ function roadmap(memory,page,h,left,settings){
       if(!t||areaAt(h,t.landing)!==edge.state.at)return [];
       return [{...t,index}];
     }):undefined;
-    paths.push({commands,review,investigate,extrapolation,precursor:best.goal.precursor,steps:best.path.map(c=>c.edge.edge.t),value:best.value-.25*(models.length-pick.success),goal,tested});
+    const resubmit=raw=>{
+      const updated={...best,path:raw};
+      return {review:review?()=>verifyRoute(h,chosen,updated,left):undefined,
+        investigate:investigate?()=>exclusions(h,chosen,updated,left):undefined};
+    };
+    paths.push({commands,review,investigate,extrapolation,...page.transit?.paired&&{resubmit,raw:best.path},precursor:best.goal.precursor,steps:best.path.map(c=>c.edge.edge.t),value:best.value-.25*(models.length-pick.success),goal,tested});
   }
-  return {...a,search,paths};
+  const current={...a,search,paths,models};
+  const paired=page.transit?.paired;
+  if(paired&&h.reading&&h.supported&&!settings.noRedirect&&a.relays.size&&paths.length&&
+    page.transit.rules.size&&!search.cut){
+    paired.investigations++;
+    const independent=roadmap(memory,page,h,left,{...settings,noRedirect:true});
+    current.search.expanded+=independent.search.expanded;
+    if(!independent.search.cut)resolveRoutes(h,current,independent,left,paired,settings.passivePairs);
+  }
+  return current;
 }
 export function destinations(memory,page,h,left,settings={}){
   const {area,x,list,shape}=h;
@@ -286,7 +301,7 @@ export function destinations(memory,page,h,left,settings={}){
       p.value-.28*Math.log2(1+visits);
     const route=p.commands??p.steps.map(a=>a.source),terminal=p.goal&&p.steps.length===1;
     const redirect=relays.get(t);
-    const receipt={...p.extrapolation?.length&&{extrapolation:p.extrapolation},precursor:p.precursor,via:h.actions?'direction':'point',fragile:limits.selected.map(v=>v.p),redirect:redirect?.source,linked:exchangesHere.map(v=>({active:v.on.length,inactive:v.off.length,controls:v.control.map(u=>u.p)})),
+    const receipt={...p.comparison&&{comparison:p.comparison},...p.extrapolation?.length&&{extrapolation:p.extrapolation},precursor:p.precursor,via:h.actions?'direction':'point',fragile:limits.selected.map(v=>v.p),redirect:redirect?.source,linked:exchangesHere.map(v=>({active:v.on.length,inactive:v.off.length,controls:v.control.map(u=>u.p)})),
       obligations:obligations.map(g=>({target:g.landmark.p,before:g.was,now:g.hue,related:g.sources.map(s=>s.p)})),site:t.p,belief:t.belief,shape,coverage:h.coverage,alternatives:proposals.length,
       origin:x.source,confirmed:!!h.supported,possible:list.map(z=>z.source),target:p.goal?.source};
     return {command:p.commands?{d:p.commands[0]}:{d:6,p:t.source},tested:p.tested,utility:.35+score,terms:[x.t,(p.goal??t).t],
@@ -321,6 +336,8 @@ export function revise(memory,page,field,next,credit){
   const {cell,offer:h,terminal}=field;
   const data=page.context,qualify=data?.qualification;
   const pending=field.receipt?.extrapolation?.find(t=>t.index===0);
+  const paired=field.receipt?.comparison?.switched&&page.transit?.paired;
+  if(credit&&paired)paired.credit++;
   if(field.ordinary)page={...page,context:undefined};
   if(credit){
     page.transit?.record(h,cell,undefined,pending,true);
@@ -329,6 +346,13 @@ export function revise(memory,page,field,next,credit){
   }
   const actual=arrival(field,next);
   const extrapolation=page.transit?.record(h,cell,actual,pending);
+  if(paired){
+    if(!actual)paired.unread++;
+    else{
+      paired.reviewed++;
+      paired[key(actual)===key(field.redirect?.source??cell.source)?'matched':'missed']++;
+    }
+  }
   const response=h.owners&&attribute(h,cell,continuation(h.area,next),bears);
   let early=false,partial=false;
   const mode=field.ordinary?situation(h,field.exchangesHere??[]):field.mode;
