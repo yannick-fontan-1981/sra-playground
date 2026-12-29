@@ -12,16 +12,24 @@ export interface Space<S, A> {
 type Link<S, A> = { state: S; depth: number; closed: boolean; via?: { action: A; parent: Link<S, A> } };
 type Entry<T> = { item: T; priority: number };
 
-class Queue<T> {
+export class Queue<T> {
+  private readonly tie?: (a: T, b: T) => number;
+  constructor(tie?: (a: T, b: T) => number) { this.tie = tie; }
+  private less(a: Entry<T>, b: Entry<T>) {
+    return (
+      a.priority < b.priority || (a.priority === b.priority && !!this.tie && this.tie(a.item, b.item) < 0)
+    );
+  }
   private heap: Entry<T>[] = [];
   push(item: T, priority: number) {
     const h = this.heap;
     let i = h.length;
-    while (i && h[(i - 1) >> 1]!.priority > priority) {
+    const entry = { item, priority };
+    while (i && this.less(entry, h[(i - 1) >> 1]!)) {
       h[i] = h[(i - 1) >> 1]!;
       i = (i - 1) >> 1;
     }
-    h[i] = { item, priority };
+    h[i] = entry;
   }
   pop() {
     const h = this.heap,
@@ -31,8 +39,8 @@ class Queue<T> {
       let i = 0;
       while (2 * i + 1 < h.length) {
         let j = 2 * i + 1;
-        if (j + 1 < h.length && h[j + 1]!.priority < h[j]!.priority) j++;
-        if (tail.priority <= h[j]!.priority) break;
+        if (j + 1 < h.length && this.less(h[j + 1]!, h[j]!)) j++;
+        if (!this.less(h[j]!, tail)) break;
         h[i] = h[j]!;
         i = j;
       }

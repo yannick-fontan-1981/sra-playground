@@ -1,4 +1,4 @@
-import { readTransport, pose, encode, type Scene } from '../gsa/observed-transport.ts';
+import { readTransport, pose, type Scene } from '../gsa/observed-transport.ts';
 import { planPushes } from '../gsa/push-portfolio.ts';
 import {
   sicObservedTransportDeadlock,
@@ -34,33 +34,13 @@ function forecast(scene: Scene, route: number[]) {
   if (scene.solved(s)) return steps;
 }
 
-async function external(scene: Scene): Promise<Candidate | undefined> {
-  if (typeof location === 'undefined' || !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname))
-    return;
-  try {
-    const result = await fetch('/__sra/transport', {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: encode(scene),
-      signal: AbortSignal.timeout(9000),
-    });
-    if (!result.ok) return;
-    const { solution, strategy } = await result.json();
-    if (typeof solution !== 'string' || !/^[udlr]+$/i.test(solution) || solution.length > 100000) return;
-    return {
-      moves: Array.from(solution.toLowerCase(), (c) => 'udlr'.indexOf(c) + 1),
-      strategy: 'soksolv/' + strategy,
-    };
-  } catch {
-    return;
-  }
-}
-
 function same(rows: NativeRows, p: Offer, position: string) {
   const b = readTransport(rows);
   return !!b && b.layout === p.layout && pose(b.start) === position;
 }
-export function createTransportPortfolio(engine = external): NativeFamily<Offer> {
+export function createTransportPortfolio(
+  engine?: (scene: Scene) => Promise<Candidate | undefined>,
+): NativeFamily<Offer> {
   let m: Memory = {};
   return {
     id: transportPortfolioId,
@@ -77,7 +57,7 @@ export function createTransportPortfolio(engine = external): NativeFamily<Offer>
       let candidate =
         m.layout === scene.layout && m.expected === position && m.route?.length
           ? { moves: m.route, strategy: m.strategy! }
-          : await engine(scene);
+          : await engine?.(scene);
       let steps = candidate && forecast(scene, candidate.moves);
       if (!steps || !candidate || candidate.moves.length > remaining) {
         const result = planPushes(scene, scene.start);
@@ -99,7 +79,7 @@ export function createTransportPortfolio(engine = external): NativeFamily<Offer>
           };
         }
         if (result.status !== 'solved' || result.moves.length > remaining) return null;
-        candidate = { moves: result.moves, strategy: 'bidirectional-assignment' };
+        candidate = { moves: result.moves, strategy: result.strategy };
         steps = forecast(scene, candidate.moves);
       }
       if (!steps?.length) return null;

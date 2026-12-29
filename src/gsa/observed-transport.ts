@@ -135,16 +135,3 @@ export const pose = (s: State) =>
     .slice()
     .sort((a, b) => a - b)
     .join(',');
-export function encode(scene: Scene) {
-  const { width, height, start, goals, floor } = scene;
-  return Array.from({ length: height }, (_, r) =>
-    Array.from({ length: width }, (_, c) => {
-      const p = r * width + c,
-        goal = goals.includes(p);
-      if (!floor.has(p)) return '#';
-      if (start.player === p) return goal ? '+' : '@';
-      if (start.boxes.includes(p)) return goal ? '*' : '$';
-      return goal ? '.' : ' ';
-    }).join(''),
-  ).join('\n');
-}

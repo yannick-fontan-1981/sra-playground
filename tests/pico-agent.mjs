@@ -81,7 +81,7 @@ test('Rebind by shape after a palette permutation and translation, reject ambigu
   };
   const inputs = o.available_action_refs.map((action_ref) => ({ action_ref, data: {} }));
   const p = await family.propose(o, moved, inputs, 600);
-  assert.equal(p.strategy, 'bidirectional-assignment');
+  assert.equal(p.strategy, 'compact-meet');
   assert.equal(p.actions.length, 16);
   assert.equal(family.before(p, 0, { frame_rows: moved }).admitted, true);
   assert.equal(family.after(p, 0, o, o, moved, moved).matched, false);

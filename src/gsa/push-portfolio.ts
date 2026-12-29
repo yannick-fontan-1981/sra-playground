@@ -1,4 +1,7 @@
-import { search, type Space } from './portfolio.ts';
+import { compactTransport } from './compact-transport.ts';
+import { featureSearch, type Policy } from './feature-search.ts';
+import { factorTransport } from './factor-transport.ts';
+import { pushFeatures } from './transport-features.ts';
 import { minimumAssignment } from '../sic/minimum-assignment.ts';
 
 import type { State } from './push-step.ts';
@@ -10,11 +13,12 @@ export interface PushSpace {
   solved(state: State): boolean;
 }
 
-type Push = { from: number; delta: number };
-export function planPushes(b: PushSpace, start: State, limit?: number) {
-  const { floor, goals, directions } = b;
-  if (start.boxes.length !== goals.length || directions.some((d) => !directions.includes(-d)))
-    throw Error('Expected distinct destinations and paired directions');
+export type Push = { from: number; delta: number };
+export type TransportMode = 'auto' | 'compact' | 'factor' | 'features' | Policy;
+type Route =
+  | { expanded: number; status: 'solved'; actions: Push[]; strategy: string }
+  | { expanded: number; status: 'budget' | 'exhausted' };
+function access({ floor, directions }: PushSpace) {
   function reach(s: State) {
     const parent = new Map([[s.player, s.player]]);
     let anchor = s.player;
@@ -28,6 +32,21 @@ export function planPushes(b: PushSpace, start: State, limit?: number) {
       }
     return { parent, anchor };
   }
+  return reach;
+}
+function route(b: PushSpace, start: State, limit: number, mode: TransportMode): Route {
+  const { floor, goals, directions } = b;
+  if (
+    start.boxes.length !== goals.length ||
+    new Set(goals).size !== goals.length ||
+    new Set(start.boxes).size !== goals.length ||
+    !floor.has(start.player) ||
+    start.boxes.includes(start.player) ||
+    [...goals, ...start.boxes].some((p) => !floor.has(p)) ||
+    directions.some((d) => !d || !directions.includes(-d))
+  )
+    throw Error('Expected distinct destinations and paired directions');
+  const reach = access(b);
   function* roots() {
     const remaining = new Set([...floor].filter((p) => !goals.includes(p)));
     for (const player of remaining) {
@@ -37,12 +56,12 @@ export function planPushes(b: PushSpace, start: State, limit?: number) {
     }
   }
   // Relax all other boxes, retaining the supporting cell for each push.
-  function distances(targets: number[], reverse: boolean) {
+  function distances(targets: number[], reverse: boolean, available = (p: number) => floor.has(p)) {
     return targets.map((t) => {
       const dist = new Map([[t, 0]]);
       for (const [p, cost] of dist)
         for (const d of directions) {
-          if (!dist.has(p + d) && floor.has(p + d) && floor.has(reverse ? p - d : p + 2 * d))
+          if (!dist.has(p + d) && available(p + d) && available(reverse ? p - d : p + 2 * d))
             dist.set(p + d, cost + 1);
         }
       return dist;
@@ -71,40 +90,73 @@ export function planPushes(b: PushSpace, start: State, limit?: number) {
   }
   // Remove anything that could move even with unlimited player access.
   // A remaining group cannot make a first move. Do not apply this proof to pulls.
+  const residual = new Map<string, ReturnType<typeof distances>>();
   function frozen(boxes: number[]) {
     const fixed = new Set(boxes);
     const free = (p: number) => floor.has(p) && !fixed.has(p);
     let before: number;
     do {
       before = fixed.size;
-      for (const p of fixed)
-        if (directions.some((d) => free(p - d) && free(p + d))) fixed.delete(p);
+      for (const p of fixed) if (directions.some((d) => free(p - d) && free(p + d))) fixed.delete(p);
     } while (fixed.size < before);
     for (const p of fixed) if (!goals.includes(p)) return true;
-    return false;
+    if (!fixed.size) return false;
+    // Permanent loads also remove support cells. Reserve their goals and
+    // check Hall feasibility on the remaining graph, even across new cuts.
+    const key = [...fixed].sort((a, b) => a - b).join(',');
+    let maps = residual.get(key);
+    if (!maps) {
+      maps = distances(
+        goals.filter((p) => !fixed.has(p)),
+        false,
+        free,
+      );
+      if (residual.size < 128) residual.set(key, maps);
+    }
+    return !Number.isFinite(
+      minimumAssignment(
+        boxes.filter((p) => !fixed.has(p)),
+        maps,
+      ),
+    );
   }
-  const model: Space<State, Push> = {
-    key: (s) =>
-      s.boxes
-        .slice()
-        .sort((a, b) => a - b)
-        .join(',') +
-      '/' +
-      reach(s).anchor,
-    solved: b.solved,
-    successors: (s) => edges(s, false),
-    inverse: { roots: roots(), predecessors: (s) => edges(s, true) },
-    scores(s, reverse) {
-      if (!reverse && frozen(s.boxes)) return null;
-      const maps = reverse ? from : to;
-      const cost = minimumAssignment(s.boxes, maps);
-      if (!Number.isFinite(cost)) return null;
-      const missing = s.boxes.filter((p) => !(reverse ? start.boxes : goals).includes(p)).length;
-      return [cost * 3, missing * 12 + cost, 0];
-    },
-  };
-  const result = search(model, start, limit);
+  if (b.solved(start)) return { status: 'solved', actions: [], expanded: 0, strategy: 'complete' };
+  if (frozen(start.boxes) || !Number.isFinite(minimumAssignment(start.boxes, to)))
+    return { status: 'exhausted', expanded: 0 };
+  const sites = [...floor].filter((p) => to.some((m) => m.has(p)) && from.some((m) => m.has(p)));
+  let used = 0;
+  if (mode === 'auto' || mode === 'compact') {
+    const result = compactTransport(b, start, sites, mode === 'auto' ? Math.min(400000, limit) : limit);
+    if (result?.status === 'budget' && result.expanded < limit) used = result.expanded;
+    else if (result) return result.status === 'solved' ? { ...result, strategy: 'compact-meet' } : result;
+    if (mode === 'compact') throw RangeError('Transport graph exceeds compact capacity');
+  }
+  if (mode === 'auto' || mode === 'factor') {
+    const trial = factorTransport(b, start, sites, Math.floor((limit - used) / 4), reach, (sub, state, n) => {
+      const plan = route(sub, state, n, 'features');
+      return { expanded: plan.expanded, actions: plan.status === 'solved' ? plan.actions : undefined };
+    });
+    if (trial.actions)
+      return {
+        expanded: used + trial.expanded,
+        actions: trial.actions,
+        status: 'solved',
+        strategy: 'factor',
+      };
+    used += trial.expanded;
+  }
+  const model = pushFeatures(b, start, sites, to, from, reach, roots, edges, frozen);
+  const policies = mode === 'auto' || mode === 'features' || mode === 'factor' ? undefined : [mode];
+  const result = featureSearch(model, start, { limit: limit - used, policies });
+  if (result.status !== 'solved') return { expanded: used + result.expanded, status: result.status };
+  return { ...result, expanded: used + result.expanded, strategy: policies?.[0] ?? 'features' };
+}
+export function planPushes(b: PushSpace, start: State, limit = 600000, mode: TransportMode = 'auto') {
+  if (!Number.isSafeInteger(limit) || limit < 0) throw RangeError('Invalid search limit');
+  const result = route(b, start, limit, mode);
   if (result.status !== 'solved') return result;
+  const { directions } = b;
+  const reach = access(b);
   // Rebuild walking paths from the actual player position across the join.
   let state = start;
   const moves: number[] = [];

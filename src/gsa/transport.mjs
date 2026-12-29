@@ -1,4 +1,4 @@
-import { search } from './portfolio.ts';
+import { featureSearch } from './feature-search.ts';
 import { bestFirst } from './best-first.ts';
 
 // From the external edge of a block to the selected position.
@@ -157,17 +157,26 @@ export function transport(scene,state,budget,options={}){
   // With irreversible exchanges only a forward model is justified.
   // The remaining command budget changes which continuations are legal.
   if(options.portfolio){
-    const result=search({
+    const result=featureSearch({
       key:({pose,left})=>left+'/'+key(pose),
       solved:({pose})=>solved(pose),
-      scores:({pose})=>[cost(pose)??0,0],
-      *successors({pose,left}){
+      features({pose}){
+        const correct=scene.goals.map(g=>g.want<0?!pose.slots[g.k]:pose.slots[g.k]===g.want);
+        const remaining=correct.filter(ok=>!ok).length;
+        const prefix=correct.indexOf(false);
+        const mobile=scene.links.filter(link=>pose.x[link.from]===link.x||pose.x[link.to]===link.x).length;
+        const atoms=pose.slots.flatMap((token,k)=>token?[token*scene.n+k]:[]);
+        return {distance:cost(pose)??remaining,nearest:remaining,remaining,regions:0,
+          inaccessible:0,mobility:mobile,landmarks:0,spread:0,atoms,
+          prefixes:[prefix<0?correct.length:prefix,correct.length-remaining]};
+      },
+      *moves({pose,left}){
         if(left<=0)return;
         for(const edge of moves(pose))if(edge.price<=left)
-          yield [edge.step,{pose:edge.pose,left:left-edge.price}];
+          yield {actions:edge.step,state:{pose:edge.pose,left:left-edge.price}};
       }
-    },{pose:state,left:budget},options.limit??50000);
-    if(result.status==='solved')return {steps:result.actions.flat(),expanded,generated,discover:hidden.length>0};
+    },{pose:state,left:budget},{limit:options.limit??50000,policies:['full','novelty','fa2']});
+    if(result.status==='solved')return {steps:result.actions,expanded,generated,discover:hidden.length>0};
     return;
   }
   const steps=bestFirst(state,key,cost,solved,moves,budget,options.limit??50000);

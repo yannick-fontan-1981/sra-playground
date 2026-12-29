@@ -20,7 +20,7 @@ Pour explorer depuis le but, fournir des états terminaux et des prédécesseurs
 
 - [Poussées](../../gsa/push-portfolio.ts). La position exacte du pion peut être remplacée par sa composante accessible entre deux poussées libres de budget. Les marches sont recalculées après la jonction. Le calcul d’affectation de SIC réserve une destination distincte par charge. Les groupes immobiles hors cible sont éliminés dans le sens direct.
 - [Transport statique GSA](../../gsa/static-transport.mjs). Passer `{ portfolio: true }` en huitième argument. Le trajet reconstruit doit respecter le budget de marche. Un plan trop long ne prouve pas l’absence de plan plus court.
-- [Transferts entre supports](../../gsa/transport.mjs). Passer `{ portfolio: true }` dans les options. Ici les actions alignent des supports, les liens déclenchent des échanges et le budget restant fait partie de la clé. Aucune poussée ou marche n’est supposée. Les appels existants conservent leur comportement par défaut.
+- [Transferts entre supports](../../gsa/transport.mjs). Passer `{ portfolio: true }` dans les options. Ici les actions alignent des supports, les liens déclenchent des échanges et le budget restant fait partie de la clé. Aucune poussée ou marche n’est supposée. Le convoyeur peut réessayer les commandes élémentaires si les transferts groupés échouent.
 
 Vérification ciblée avec Node 22.18 ou supérieur via `node --test tests/pico-portfolio.mjs`.
 
@@ -32,14 +32,27 @@ Le [lecteur visuel](../../gsa/observed-transport.ts) recherche une grille régul
 
 Le plan entier est simulé dans le modèle TypeScript avant la première offre. Les séries sont limitées à 16 commandes, avec contrôle de la position du pion et des charges avant et après chaque action. Un retour contradictoire ferme la série et invalide le modèle pour cette disposition. Seul le crédit du jeu confirme la réussite.
 
-Une impasse démontrée par épuisement des possibilités dans ce modèle demande au moteur de réinitialiser le niveau. Si la même position de reprise reste impossible, la famille refuse de boucler. L’expiration du délai Go et la limite de recherche TypeScript ne démontrent aucune impasse.
+Une impasse démontrée par épuisement des possibilités dans ce modèle demande au moteur de réinitialiser le niveau. Si la même position de reprise reste impossible, la famille refuse de boucler. Un arrêt sur limite de recherche ou de mémoire laisse la question ouverte.
 
-### Portefeuille Go local
+### Stratégies TypeScript
 
-Le serveur de développement accepte un exécutable [soksolv](https://github.com/healeycodes/soksolv/tree/8664be2fd3c16f2334b25fd86a42aaf3fe57b850) construit séparément avec Go 1.27.3. Dans ce dépôt amont, compiler avec `go build -o /chemin/absolu/soksolv .`. Dans le fichier local ignoré `.env.local` du Playground, définir `SRA_SOKSOLV=/chemin/absolu/soksolv` et relancer Vite. Sous Windows, employer le chemin complet du fichier .exe avec des barres obliques.
+Le calcul s’exécute dans le navigateur, sans serveur de résolution, exécutable Go ou requête JSON. L’agent conserve le nom de la recherche qui a fourni le plan.
 
-Le [service local](../../../scripts/transport-server.mjs) reçoit uniquement la grille reconstruite. Il lance le programme sans sélection forcée, ce qui correspond à `-strategy all` dans la révision indiquée. Les stratégies actives, les conditions d’entrée et le partage du travail sont ceux du programme Go. Le moteur peut terminer dès la première solution. Cela ne signifie pas que chaque stratégie a produit une solution. Limites locales de 6 secondes, 1 024 Mio et 4 threads. Les fichiers temporaires sont supprimés à la fin de chaque appel.
+1. [Recherche compacte](../../gsa/compact-transport.ts) pour au plus 30 positions utiles de charge et 256 cases traversables. Deux explorations par couches complètes partent de la position observée et de toutes les régions terminales. La plus petite frontière avance. Les limites de représentation déclenchent le passage au modèle général.
+2. [Décomposition](../../gsa/factor-transport.ts) des réseaux de transport séparés. L’entrelacement vérifie l’accès du même opérateur à chaque étape. Si les plans partiels ne se combinent pas, la recherche globale reprend.
+3. [Recherche générique](../../gsa/feature-search.ts) sur des états et des suites d’actions de types libres. Elle alterne les files de priorité et les groupes d’états de caractéristiques proches. Un modèle fournit les transitions, les caractéristiques et les clés. Seul un modèle disposant d’un inverse complet peut déclarer les racines inverses. Les modèles irréversibles gardent les files directes.
 
-Le programme Go ne fait pas partie du paquet web. En l’absence de service local, si la réponse est invalide ou si le plan excède le budget, la recherche TypeScript prend le relais. Elle implémente un sous-ensemble des techniques du programme Go.
+Le [modèle de poussées](../../gsa/transport-features.ts) propose des mouvements unitaires et des séquences sur une même charge. Il vérifie les paires de charges, les groupes immobiles et la possibilité d’affecter les charges restantes après immobilisation. Les ordres de remplissage, l’accès, les régions et la mobilité guident le choix des états.
 
-Tests ciblés avec `node --test tests/pico-agent.mjs tests/pico-portfolio.mjs`.
+| Priorité | Rôle dans cette adaptation |
+| --- | --- |
+| macro, novelty | Favoriser les actions conseillées et les faits nouveaux par groupe |
+| fa2 | Alterner des ordres de remplissage dont un construit par évacuation vers des origines à usage unique |
+| full, reverse | Approcher les destinations ou les origines par estimation de distance |
+| pull, dive | Explorer les prédécesseurs et dégager les destinations initialement vides |
+| hf | En mode dédié, consacrer le premier tiers du budget aux prédécesseurs puis viser un état bien connecté de cette exploration |
+| hub-gen, hub-pull, toward | Retenir des états intermédiaires atteignables depuis le but et réorienter périodiquement la recherche directe |
+
+Ces priorités partagent les états visités dans chaque sens. La réussite par recherche compacte ne mesure pas les autres stratégies. Le port reste partiel pour les variantes expérimentales, les règles spécialisées sur les zones enclavées, la coordination parallèle et la redistribution dynamique de mémoire du programme amont.
+
+Avec Node 24, lancer `node --test tests/pico-agent.mjs tests/pico-portfolio.mjs tests/pico-search.mjs tests/pico-ten.mjs`. Le dernier test suit les dix premiers niveaux depuis les images du moteur et vérifie les crédits successifs. Pour le contrôle complet dans le lecteur, partir du niveau 1 puis utiliser dix fois **Run to next level** dans la même session.

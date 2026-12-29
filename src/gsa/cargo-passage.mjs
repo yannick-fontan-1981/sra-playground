@@ -102,10 +102,11 @@ export function deckPlan(b,budget,ref,world){
   const model={...b,deck:i};
   for(const a of arrangements.slice(0,20)){
     const left=budget-a.steps.length;
-    for(const weight of [2,4]){
-      const {path,bound,expanded}=transport(a.floor,at,loads,targets,left,24000,weight);
+    for(const method of [2,4,'portfolio']){
+      const portfolio=method==='portfolio',weight=portfolio?3:method;
+      const {path,bound,expanded}=transport(a.floor,at,loads,targets,left,24000,weight,{portfolio});
       const cost=path?a.steps.length+path.length:null;
-      tests.push({method:'load-crossing',cost,bound:Number.isFinite(bound)?bound:null,expanded,weight});
+      tests.push({method:portfolio?'load-crossing-portfolio':'load-crossing',cost,bound:Number.isFinite(bound)?bound:null,expanded,weight});
       if(!Number.isFinite(bound)||bound>left)break;
       if(!path)continue;
       const steps=a.steps.concat(path);

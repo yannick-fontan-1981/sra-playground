@@ -78,7 +78,10 @@ export class Conveyor {
     let opening;
     if(!this.plan){
       if(this.obligations.some(x=>this.world.knowledge.status(x.id).state!=='supported'))return;
-      const route=transport(scene,before,b.left,options);
+      // A transfer macro can miss a necessary preparatory move. Reopen
+      // elementary commands with a bounded, forward-only portfolio.
+      const route=transport(scene,before,b.left,options) ??
+        transport(scene,before,b.left,{...options,portfolio:true,elementary:true,limit:3000});
       if(!route?.steps.length){this.stopped=true;return}
       opening={...route,scene,options,obligations:this.obligations.slice()};
       this.plan={options,route,at:0,origin:source};
