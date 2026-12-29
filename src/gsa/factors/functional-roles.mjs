@@ -2,7 +2,7 @@
 // roles only in the current scene. No old frame, absolute colour,
 // displacement or command number is transmitted to another universe.
 import {unit,move,at,key,contains,taxicab,displacements,by,locus} from './scene.mjs';
-import {scenes} from '../world-families.mjs';
+import {coherenceLinks} from './coherence-links.mjs';
 
 export const hypotheses={
   persistent:['identity','C04','traveller','continuity','an identical replacement'],
@@ -21,7 +21,7 @@ export const hypotheses={
   approached:['pair','C03','destination','arrival','unrelated neighbour']
 };
 for(const [family,cue] of Object.values(hypotheses)){
-  if(!scenes[family]?.links.includes(cue))throw Error('Unexpected semantic relationship');
+  if(!coherenceLinks[family]?.includes(cue))throw Error('Unexpected semantic relationship');
 }
 const q=t=>t.signature;
 const same=(a,b)=>!!a&&!!b&&q(a)===q(b);

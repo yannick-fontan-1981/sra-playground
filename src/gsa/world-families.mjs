@@ -1,10 +1,10 @@
 // Small, falsifiable models. Each row links a relation, its observable consequence,
 // a rival explanation and the decision at stake. Coherences only suggest a question.
+import {coherenceLinks} from './factors/coherence-links.mjs';
 const rows = [
   [
     'identity',
     'Objet et propriété',
-    'C04 C19',
     'objet',
     'signature',
     'Après le déplacement, la même signature réapparaît-elle ?',
@@ -17,7 +17,6 @@ const rows = [
   [
     'assembly',
     'Partie et ensemble',
-    'C07 C27',
     'ensemble',
     'pièce',
     'La pièce se déplace-t-elle autant que le tout ?',
@@ -30,7 +29,6 @@ const rows = [
   [
     'container',
     'Contenant et contenu',
-    'C06 C19',
     'récipient',
     'contenu',
     'Ce qui est dedans voyage-t-il avec le récipient ?',
@@ -43,7 +41,6 @@ const rows = [
   [
     'clock',
     'Espace et temps',
-    'C12 C22',
     'impulsion',
     'réponse',
     'Si je décale le départ, le signal se décale-t-il aussi ?',
@@ -56,7 +53,6 @@ const rows = [
   [
     'actor',
     'Acteur et intention',
-    'C09 C16',
     'acteur',
     'voie de rechange',
     'Quand la voie se ferme, l’acteur choisit-il une autre voie disponible ?',
@@ -69,7 +65,6 @@ const rows = [
   [
     'need',
     'Besoin et finalité',
-    'C10 C14',
     'besoin',
     'activité',
     'Si le besoin est satisfait, la recherche s’arrête-t-elle alors que l’acteur peut continuer ?',
@@ -82,7 +77,6 @@ const rows = [
   [
     'passage',
     'Obstacle et passage',
-    'C05 C26',
     'obstacle',
     'voie',
     'Une fois cet obstacle levé, le passage est-il praticable ?',
@@ -95,7 +89,6 @@ const rows = [
   [
     'tool',
     'Outil et mécanisme',
-    'C08 C11 C25',
     'commande',
     'mécanisme',
     'En inversant uniquement la commande, inverse-t-on la réponse ?',
@@ -108,7 +101,6 @@ const rows = [
   [
     'resource',
     'Ressource et usage',
-    'C06 C24',
     'usage',
     'réserve',
     'Si le nombre d’usages change, le débit prélevé change-t-il à raison d’une unité par usage ?',
@@ -121,7 +113,6 @@ const rows = [
   [
     'conversion',
     'Transformation et conservation',
-    'C04 C17',
     'entrée',
     'sortie',
     'Une unité retirée se retrouve-t-elle dans le produit ?',
@@ -134,7 +125,6 @@ const rows = [
   [
     'balance',
     'Équilibre et compensation',
-    'C18',
     'charge',
     'contrepoids',
     'L’autre charge compense-t-elle exactement la perturbation ?',
@@ -147,7 +137,6 @@ const rows = [
   [
     'cause',
     'Cause et conséquence',
-    'C11 C13 C15 C22',
     'intervention',
     'effet',
     'À contexte égal, l’effet apparaît-il seulement quand j’interviens ?',
@@ -160,7 +149,6 @@ const rows = [
   [
     'pair',
     'Correspondance et complément',
-    'C01 C02 C03 C20',
     'contrepartie',
     'place',
     'La contrepartie prévue complète-t-elle cette place ?',
@@ -173,7 +161,6 @@ const rows = [
   [
     'condition',
     'Condition et résultat',
-    'C14 C21 C23 C28',
     'prérequis',
     'résultat',
     'Le résultat suit-il la condition et disparaît-il sans elle ?',
@@ -186,12 +173,12 @@ const rows = [
 ];
 export const scenes = Object.freeze(
   Object.fromEntries(
-    rows.map(([id, name, codes, subject, object, question, expected, rival, rule, yes, no]) => [
+    rows.map(([id, name, subject, object, question, expected, rival, rule, yes, no]) => [
       id,
       Object.freeze({
         id,
         name,
-        links: Object.freeze(codes.split(' ')),
+        links: coherenceLinks[id],
         subject,
         object,
         question,

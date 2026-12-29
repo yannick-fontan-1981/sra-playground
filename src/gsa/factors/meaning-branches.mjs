@@ -2,8 +2,8 @@
 // then specialize it with the current circumstances. Coordinates and ink
 // identities are used to bind a role but never enter the inherited path.
 import {applyRoles,hypotheses,anticipate} from './functional-roles.mjs';
-import {KnowledgeBranches} from '../knowledge-branches.mjs';
-import {scenes} from '../world-families.mjs';
+import {KnowledgeBranches} from './knowledge-branches.mjs';
+import {coherenceLinks} from './coherence-links.mjs';
 import {locus,move,at,unit,contains} from './scene.mjs';
 
 const roleOf={
@@ -22,7 +22,7 @@ const roleOf={
   enablesResponse:['condition','C21']
 };
 for(const [family,cue] of Object.values(roleOf)){
-  if(!scenes[family].links.includes(cue))throw Error('Unlicensed semantic cue');
+  if(!coherenceLinks[family].includes(cue))throw Error('Unlicensed semantic cue');
 }
 const countClass=n=>n<=1?'one':n===2?'pair':'several';
 const place=(s,t)=>t.margin===0?'edge':t.container?.bounded?'inside':t.encloses?.length?'around':'open';
@@ -188,7 +188,7 @@ const types=['address','movement','contact','activation'];
 function valid(path){
   if(!Array.isArray(path)||path.length<5||path.length>length)return false;
   const [family,cue,schema,role,action,position,material,size,others,history]=path;
-  if(!Object.hasOwn(scenes,family)||!scenes[family].links.includes(cue))return false;
+  if(!Object.hasOwn(coherenceLinks,family)||!coherenceLinks[family].includes(cue))return false;
   if(Object.hasOwn(hypotheses,schema)){
     const row=hypotheses[schema];
     if(row[0]!==family||row[1]!==cue||row[2]!==role)return false;
