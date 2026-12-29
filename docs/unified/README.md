@@ -11518,3 +11518,34 @@ Le contact est-il seulement visible, engagé, utile pour cette commande ou capab
 La simulation d’un déplacement solidaire reste une hypothèse. Elle peut être confrontée à un geste disponible ou proposée en l’absence de plan existant. Il faut que la lecture publique distingue le déplacement de l’ensemble des déplacements isolés et de l’immobilité pour que le collectif soit retenu. Une réponse contraire le suspend. Les essais font varier direction et engagement à centres fixes, puis vérifient les réceptacles supposés quand les charges se retirent. Une nouvelle occupation conserve le doute.
 
 Édition `counted-factoredeffortnet`. Les six tests ciblés de `tests/unified/expansion-effortnet.test.mjs` comprennent la lecture d’images construites avec et sans mouvement du groupe. [Recensement](evidence/U308a-expansion.json) et [appels vérifiés](evidence/U308a-questions.json.gz) atteignent 113 couples sur 207 et les sept compléments. Il s’agit de fonctions élargies et testées des deux côtés, soit 54,59 % du premier ensemble. Cela ne mesure ni l’activation spontanée des 1 400 variations ni les victoires transférées.
+
+### U308b · quantité, transfert et cause du changement de trajet
+
+**[Mesure masquée U305z](evidence/U305z-verdict.json).** 61 jeux sur 138, 447 niveaux sur 931. Aucun gain ni perte et la même empreinte des 16 031 gestes, dont 32 annulations et 5 reprises. Temps cumulé mesuré de 2 619,607 s, processeur 3 145,290 s. Les coûts dépendent aussi de la charge des processus voisins.
+
+Sur le parcours fixe, l’analogie de trois mesures a émis 124 prévisions, dont 123 vérifiables. Les 35 cas dits inédits sont ceux où la quatrième valeur diffère des trois précédentes. Ils n’indiquent ni un jeu inédit, ni une situation prise au hasard. Classement à froid identique pour chaque taille avec repli sur la règle élémentaire, moyenne des vingt sélections équilibrées. Toutes les tailles sont calculées avant le résultat. Les vingt sélections d’un geste mesurent la sensibilité à la composition du répertoire.
+
+| Idées par question | Possible sur 123 | Première sur 123 | Inédite possible sur 35 | Inédite première sur 35 |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 79 | 43,75 | 1,15 | 1 |
+| 10 | 85,5 | 44,4 | 2,1 | 1 |
+| 25 | 90,4 | 46,75 | 4,2 | 1 |
+| 50 | 93,45 | 47,3 | 6 | 1 |
+| 75 | 94,45 | 45,6 | 6,7 | 1 |
+| 100 | 95 | 45 | 7 | 1 |
+
+Avec la bibliothèque entière et l’apprentissage du classement pendant le jeu, 48 sur 123, contre 42 pour la règle simple. Sur les 35 valeurs nouvelles la première prédiction est juste une fois. Les réponses de la voie d’analogie manquent 28 valeurs inédites, six autres sont représentées mais mal classées. Les 25 valeurs inédites des cent compositions (U300z) appartiennent à une autre mesure. La quantité accroît les possibilités dans cet intervalle, sans amélioration du premier choix sur l’inédit. On ne peut en déduire qu’une taille supérieure à 100 ne servirait jamais.
+
+**[Vingt parties de contrôle et 1 999 gestes rejoués](evidence/U308b-cooperation.json.gz).** On croise transmission de l’opérateur de visite et arbitrage des trajets sur le même commit U307a. La liaison historique est active dans les quatre groupes.
+
+| Configuration | CAVA | PORT |
+| --- | ---: | ---: |
+| Aucune des deux interventions | 84 | 117 |
+| Arbitrage seul | 84 | 117 |
+| Transmission de l’opération seule | 84 | 114 |
+| Les deux | 84 | 114 |
+| Transmission avec seconde vue entièrement retirée | 84 | 114 |
+
+Tous les niveaux de ces deux jeux connus restent gagnés. Interaction nulle. Le premier changement sur PORT est au geste 11 du niveau 6, à observations précédentes égales. L’autre itinéraire était déjà proposé, mais la simulation de bascule le rejetait. Après transmission correcte de l’opération, les quatre scénarios du plan initial le jugent réalisable. Les deux versions prévoyaient encore six gestes. L’ancienne en exécute neuf, la nouvelle six, exactement dans l’ordre annoncé. Le gain est attribuable à la sémantique de l’opération transmise. Ni la seconde vue ni la décision d’arbitrage ne sont nécessaires au gain dans ce contrôle. Une répétition sur le panel complet est nécessaire avant toute conclusion plus large.
+
+**Règle de travail pour Codex.** Lorsqu’on élargit une relation, varier aussi la nature du changement qu’elle transporte, le bénéficiaire, sa coïncidence avec un autre chemin, l’état initial et la répétition. Vérifier que le plan peut consommer la conséquence dans chaque hypothèse encore défendable. Comparer enfin la prévision aux gestes réellement exécutés. Cette règle donne des interventions vérifiables avant de consulter de nouveaux résultats. Reproduction par `node scripts/unified/variation-cooperation.mjs --check U308b`.

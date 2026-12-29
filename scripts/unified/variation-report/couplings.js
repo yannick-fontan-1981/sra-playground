@@ -59,7 +59,7 @@ function fieldSummary(){
   return '<h2>Du laboratoire à la décision</h2><section class="card" id="fieldSummary">'+
     '<div class="barline"><h3>Dernier panel masqué · '+last.tag+'</h3><span class="badge">'+last.totals.finished+' jeux sur 138</span></div>'+
     '<p>'+fmt(last.totals.won)+' niveaux gagnés sur 931 · '+fmt(last.totals.gestures)+' gestes · '+last.additions+' nouvelle admission · '+last.lostLevels+' niveau perdu face à la référence historique.</p>'+
-    flowPanel(native)+roleSummary()+signalPanel(native)+native.map(r=>{
+    flowPanel(native)+jointEffects()+roleSummary()+signalPanel(native)+native.map(r=>{
       const pulse=r.pulse,z=r.likeness,u=r.ordering;
       const notes=[];
       if(pulse)notes.push('Compteur · '+fmt(pulse.issued)+' prévisions dont '+fmt(pulse.pulse)+' avancées vérifiées, '+fmt(pulse.still)+' contradictions et '+fmt(pulse.unknown)+' lectures indisponibles. '+fmt(pulse.separated)+' essais discriminants et '+fmt(pulse.switched)+' choix changés.');
@@ -99,6 +99,27 @@ function signalPanel(native){
       '<p>Dans les simulations, la première hypothèse de la bibliothèque complétée par la règle simple trouve '+fmt(a.correct)+' mesures sur '+fmt(a.examined)+
       ' après exclusion de la famille du cas observé. La règle simple seule en trouve '+fmt(a.simple)+'. Sur les témoins où le lien est coupé, '+fmt(f.flatWrong)+' fausses alertes après trois lectures identiques sur '+fmt(f.flat)+' cas. Une ressemblance justifie de comparer deux possibilités. Elle ne suffit pas à prouver que le signal agit.</p>')+'</div>';
 }
+function jointEffects(){
+  const {games,gestures}=data.routeEvidence;
+  const rows=games.map(g=>[g.code,...[7,5,6,4,8].map(i=>fmt(g.counts[i])),fmt(g.interaction)]);
+  const arrows=seq=>seq.map(d=>['','↑','↓','←','→','5','clic','7'][d]).join(' ');
+  return '<section class="lab-gap" id="operatorProof"><h3>Où les trois gestes sont-ils économisés ?</h3>'+
+    '<p>Le pilote intact conserve la liaison historique. On croise la correction du simulateur avec l’autorisation de changer de trajet. Le dernier contrôle retire aussi le second raisonnement. Les chiffres sont des gestes jusqu’à la victoire, depuis la première image de deux jeux déjà gagnés.</p>'+
+    table(['Témoin','Aucun ajout','Arbitrage','Correction','Les deux','Correction sans seconde vue','Interaction'],rows)+
+    games.filter(g=>g.diff).map(g=>{
+      const {after,before,gesture,level}=g.diff;
+      return '<h4>'+g.code+' · niveau '+fmt(level)+' · geste '+fmt(gesture)+'</h4>'+
+        '<p>Jusqu’ici, les deux versions ont fait les mêmes gestes. La première simule déjà le trajet concurrent. Le scénario où chaque apport inverse un état le rejette, car il ne transmet pas l’inversion à l’autre objet.</p>'+
+        table(['Plan simulé','Suite proposée','Scénarios favorables'],[
+          ['Retenu avant',arrows(before.plan),before.models.agreement+' / '+before.models.models],
+          ['Écarté avant',arrows(before.candidate.steps),before.candidate.base.accepted+' / '+before.candidate.base.total],
+          ['Retenu après',arrows(after.plan),after.models.agreement+' / '+after.models.models]])+
+        '<p>La correction applique la bonne opération une fois au bon destinataire. Le premier moteur adopte alors le trajet de six gestes sans intervention du second. La longueur prévue au départ était identique dans les deux cas.</p>'+
+        '<div class="gap-grid"><div><h4>Avant · '+fmt(before.executed.length)+' gestes réels</h4><b>'+arrows(before.executed)+'</b></div>'+
+        '<div><h4>Après · '+fmt(after.executed.length)+' gestes réels</h4><b>'+arrows(after.executed)+'</b></div></div>';
+    }).join('')+
+    '<p class="hint">Contrôles U306a et U307a · '+fmt(gestures)+' gestes rejoués. L’interaction porte sur l’économie de gestes. Aucun jeu supplémentaire dans ces témoins.</p></section>';
+}
 function profileBox(v){
   const book=data.diversity;
   const group=book.classes[book.groups[v.id]];
@@ -110,14 +131,17 @@ function profileBox(v){
       '<p>Sa combinaison de projections numériques est unique sur les sept tailles testées.</p>');
 }
 function sizesPanel(){
-  const {curve,projections,largest,items}=data.diversity;
+  const {curve,native,projections,largest,items}=data.diversity;
   const rows=c=>table(['Idées par question','Bonne valeur possible','Classée première','Inédite possible','Inédite première'],c.map(t=>[
     fmt(t.width),percent(t.covered,t.pairs),percent(t.first,t.pairs),percent(t.newCovered,t.newCases),percent(t.newFirst,t.newCases)]));
   return '<details id="sizeProof"><summary>Y a-t-il trop peu de variations ?</summary>'+
     '<p>Le classement numérique voit '+fmt(projections)+' profils pour '+fmt(items)+' fiches indexables. Le plus grand groupe en réunit '+fmt(largest)+
     '. Une projection commune peut cacher des programmes très différents. Chaque fiche indique ses voisines.</p>'+
+    '<h4>Panel natif · '+fmt(native[0].pairs)+' mesures, dont '+fmt(native[0].newCases)+' inédites</h4>'+rows(native)+
+    '<p>Sur les 35 valeurs inédites, l’index complet ne propose pas la réponse dans 28 cas. Il la propose sans la classer première dans 6 autres. Une seule arrive première. Le pilote, qui peut aussi apprendre un classement en cours de partie, trouve également une valeur inédite et 48 bonnes réponses sur 123. Le tableau compare les tailles à classement initial constant.</p>'+
+    '<p class="hint">U305z · 138 jeux, gestes inchangés. Seuls les cas où cette voie a pu émettre puis vérifier une prévision sont mesurés. Les 25 valeurs inédites de la voie des compositions relèvent d’une autre étude.</p>'+
     '<h4>Laboratoire · '+fmt(curve[0].pairs)+' mesures, dont '+fmt(curve[0].newCases)+' inédites</h4>'+rows(curve)+
-    '<p>Pour chaque mesure à deviner on exclut sa famille entière. À chaque largeur, vingt sélections équilibrées se relaient. La même valeur à deviner est conservée dans tous les essais. Une valeur est inédite si les trois mesures de départ ne la contiennent pas. On peut retrouver une bonne possibilité et ne jamais la classer première.</p>'+
+    '<p>Dans cet essai de laboratoire on exclut la question entière du cas à prédire. À chaque largeur, vingt sélections équilibrées se relaient. La même valeur à deviner est conservée dans tous les essais. Une valeur est inédite si les trois mesures de départ ne la contiennent pas. On peut retrouver une bonne possibilité et ne jamais la classer première.</p>'+
     '</details>';
 }
 function flowPanel(native){

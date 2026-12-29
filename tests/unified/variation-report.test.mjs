@@ -18,6 +18,9 @@ test('the offline report retains both sides, each distinct proposal and its sepa
   assert.equal(data.diversity.items,1399);
   assert.equal(data.diversity.classes[data.diversity.groups['Q01.042']].length,35);
   assert.equal(data.diversity.curve.length,6);
+  assert.deepEqual(data.diversity.native.map(r=>r.newFirst),[1,1,1,1,1,1]);
+  assert.equal(data.diversity.native.at(-1).newCovered,7);
+  assert.equal(data.routeEvidence.gestures,1999);
   assert(data.grounding.every(t=>t.trials.length>=18));
   assert.equal(data.joined.native.find(t=>t.tag==='U300z').activity.original,118);
   assert.equal(data.joined.native.find(t=>t.tag==='U301z').outcomes.installed,16);

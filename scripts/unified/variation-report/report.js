@@ -327,8 +327,8 @@ function jump(entry){
   if(id.includes('~')){jumpPair(id);return}
   if(/^C\d{1,6}$/.test(id)&&+id.slice(1)>0&&+id.slice(1)<=selected.stats.retained){openSerial(+id.slice(1)-1);return}
   if(id==='BILAN'){go({view:'totals'});return}
-  if(id==='DIAGNOSTIC'||id==='TEMOINS'){
-    go({view:'totals'});const block=id==='DIAGNOSTIC'?'gapPanel':'roleProof';
+  if(id==='DIAGNOSTIC'||id==='TEMOINS'||id==='TRAJET'){
+    go({view:'totals'});const block=id==='DIAGNOSTIC'?'gapPanel':id==='TRAJET'?'operatorProof':'roleProof';
     requestAnimationFrame(()=>$('content').querySelector('#'+block)?.scrollIntoView({block:'start'}));return;
   }
   const pair=id.split('-');

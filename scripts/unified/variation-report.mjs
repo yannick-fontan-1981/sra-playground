@@ -12,6 +12,7 @@ import {census} from './directed-census.mjs';
 import {catalogue,shortlist} from './variation-selection.mjs';
 import {axes,criteria} from './variation-book.mjs';
 import {requirements} from './variation-feasibility.mjs';
+import {decode} from './variation-richness.mjs';
 import {linkedExperiment,measureCorrespondence} from '../../src/gsa/factors/linked-experiments.mjs';
 
 const here=name=>readFileSync(new URL('./variation-report/'+name,import.meta.url),'utf8').replaceAll('\r\n','\n');
@@ -86,7 +87,7 @@ function joinedTrials(book,ideas){
   }));
   const interventions=Object.fromEntries(ideas.map(p=>[p.id,batch.scales.map(size=>
     prepareIntervention(p.key,Number(p.id.slice(4)),{size}).readings.map(t=>[t.value,t.actual]))]));
-  const native=['U277z','U292z','U293z','U294z','U298z','U299z','U300z','U301z'].map(tag=>{
+  const native=['U277z','U292z','U293z','U294z','U298z','U299z','U300z','U301z','U303z','U305z'].map(tag=>{
     const t=evidence(tag);
     return {tag,totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
       additions:t.enrolled.length,source:t.source,...t.pulse&&{pulse:t.pulse},
@@ -140,9 +141,10 @@ export function packet(){
   }
   const signals={active:conditioned.active,frozen:conditioned.frozen};
   const {curve,classes}=evidence('U305a','richness');
-  const diversity={curve,projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
+  const diversity={curve,native:decode(evidence('U305z').curve),projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
     groups:Object.fromEntries(classes.flatMap((t,i)=>t.map(k=>[k,i]))),classes};
-  const data={diversity,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const routeEvidence=evidence('U308b','cooperation').results;
+  const data={diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js','couplings.js','priorities.js','experiments.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);
