@@ -55,11 +55,27 @@ Le [modèle de poussées](../../gsa/transport-features.ts) propose des mouvement
 
 Ces priorités partagent les états visités dans chaque sens. Quand la capacité de stockage est atteinte, la recherche générale peut repartir jusqu’à trois fois dans le budget initial. Elle conserve un préfixe exécutable et des suffixes issus des racines terminales, alterne les estimations et varie les priorités. Les racines complètes restent présentes. L’échec d’une tentative bornée ne justifie aucune réinitialisation.
 
-Pour vérifier une poche inaccessible, le modèle retire les charges étrangères à sa frontière et cherche une ouverture ou un placement des charges conservées. Seul l’épuisement de cette exploration simplifiée permet d’écarter la position. Le calcul s’arrête sans conclusion après douze états distincts.
+### Impasses et zones enclavées
+
+Le module [projection.ts](../../gsa/projection.ts) travaille sur des états et des transitions fournis par le modèle. Pour écarter une position, le modèle doit garantir que chaque solution réelle possède un chemin dans le problème simplifié. Un mouvement ignoré peut laisser la projection inchangée. Une limite atteinte donne un verdict indéterminé. Le test d’affectation de ressources distinctes utilise des masques de 30 destinations au maximum.
+
+Dans [transport-zones.ts](../../gsa/transport-zones.ts), les charges sont interchangeables, les axes sont appariés et la marche entre deux poussées est libre. Pour chaque charge, le modèle calcule les composantes accessibles à l’opérateur après retrait des autres charges. Une première affectation tient compte du côté accessible dès le départ. Au-delà de 256 sites ou de 30 charges, le moteur omet cette table. Les expériences suivantes se règlent dans les options de recherche de transport.
+
+| Option | Effet |
+| --- | --- |
+| sideMatching | Vérifier l’affectation selon le côté accessible à chaque état, dans les deux sens. En recherche directe, les charges définitivement garées peuvent aussi couper le passage. |
+| projectionLimit | Borner le nombre d’états distincts par preuve. Par défaut, arrêter dès l’ouverture de la poche ou après 12 états. Les voies expérimentales peuvent continuer après ouverture pour chercher un placement, avec 24, 32 ou 48 états. Zéro désactive les preuves par exploration. |
+| lazyCluster | Examiner les groupes de deux à cinq charges adjacentes au moment de développer un état. |
+| linkedZones | Réunir les frontières de poches qui partagent une charge, y compris par transitivité. |
+| diagonal | Chercher les chaînes diagonales de cases isolées et tester le placement des charges voisines et des extrémités. |
+| pullZone | Vérifier en sens inverse si l’opérateur peut retrouver sa région de départ après retrait des charges étrangères à sa frontière. |
+| corral | Essayer une poche seule (`frontier`), étendre une poche ou une paire à frontière commune (`grow`), essayer toutes les poches réunies (`maximal`) ou conserver tous les coups (`off`). |
+
+La sélection impose une première poussée uniquement si la frontière doit changer. Après retrait de toutes les autres charges, la zone doit rester inaccessible et chaque première poussée viable de la frontière doit entrer dans la zone et être immédiatement exécutable sur la grille réelle. Parmi les zones certifiées, le moteur choisit celle qui offre le moins de premières poussées, puis la plus petite à égalité. Si aucune ne convient, les autres coups restent disponibles. Les recherches inverses conservent toutes leurs premières prises.
 
 Le [réordonnancement des tâches](../../gsa/improve-schedule.ts) essaie de déplacer une opération plus tôt dans une séquence. Pour accepter un changement, le modèle doit exécuter toutes les étapes, payer un coût total inférieur et retrouver le même état au point de reprise, ressources comprises.
 
-La réussite par recherche compacte ne mesure pas les autres stratégies. La parité avec toutes les variantes amont reste à établir, notamment pour les tables spécialisées de blocage et les variantes de sélection des zones enclavées.
+La réussite par recherche compacte ne mesure pas les autres stratégies. Les preuves bornées sur les paires et diagonales ont une couverture différente des tables et règles spécialisées amont. Les workers échangent des chemins vérifiés et gardent leurs caches de preuves séparés. La parité avec toutes les variantes amont reste à établir.
 
 ### Coordination de SRA Agent
 
@@ -86,4 +102,4 @@ Les options de [featureSteps](../../gsa/feature-search.ts) modifient l’ordre d
 
 Les variantes sont combinables et certaines ne sont activées que sur des graphes de plus grande taille. Une solution trouvée par une autre voie peut interrompre leur travail.
 
-Avec Node 24, lancer `node --test tests/pico-agent.mjs tests/pico-portfolio.mjs tests/pico-search.mjs tests/pico-parallel.mjs tests/pico-ten.mjs`. Le dernier fichier vérifie les vingt crédits successifs en mode automatique et l’état final WIN. Il teste aussi le portefeuille général seul sur les dix premières grilles et chaque priorité sur la première. Pour la vérification dans le lecteur, ouvrir le niveau 1, choisir **SRA Agent** et cliquer une seule fois sur **Solve All**. Le sélecteur de niveau doit avancer sans intervention. À la fin, le compteur doit afficher 20 niveaux résolus.
+Avec Node 24, lancer `node --test tests/pico-*.mjs`. Le fichier `pico-zones.mjs` compare les recherches directe et inverse aux déplacements élémentaires exhaustifs sur 600 petites grilles. Le fichier `pico-ten.mjs` vérifie les vingt crédits successifs en mode automatique et l’état final WIN. Il teste aussi le portefeuille général seul sur les dix premières grilles et chaque priorité sur la première. Pour la vérification dans le lecteur, ouvrir le niveau 1, choisir **SRA Agent** et cliquer une seule fois sur **Solve All**. Le sélecteur de niveau doit avancer sans intervention. À la fin, le compteur doit afficher 20 niveaux résolus.

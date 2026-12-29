@@ -1,9 +1,19 @@
+import { selectCorral, sideTable, zoneProofs, type CorralMode } from './transport-zones.ts';
 import { sinkOrder } from './sink-order.ts';
 import { minimumAssignment } from '../sic/minimum-assignment.ts';
 import type { Push, PushSpace } from './push-portfolio.ts';
 import type { State } from './push-step.ts';
 import type { Experiments, FeatureModel, Features, Transition } from './feature-search.ts';
 
+export type TransportExperiments = Experiments & {
+  corral?: CorralMode;
+  projectionLimit?: number;
+  pullZone?: boolean;
+  diagonal?: boolean;
+  sideMatching?: boolean;
+  lazyCluster?: boolean;
+  linkedZones?: boolean;
+};
 type Maps = ReadonlyMap<number, number>[];
 type Access = (s: State) => { parent: Map<number, number>; anchor: number };
 
@@ -85,8 +95,8 @@ export function pushFeatures(
   reach: Access,
   roots: () => Iterable<State>,
   single: (s: State, r: boolean) => Iterable<[Push, State]>,
-  frozen: (xs: number[]) => boolean,
-  experiments?: Experiments,
+  frozen: (xs: number[], player?: number) => boolean,
+  experiments?: TransportExperiments,
 ): FeatureModel<State, Push> {
   const { goals, floor, directions } = b,
     live = new Set(sites);
@@ -122,51 +132,15 @@ export function pushFeatures(
     return minimumAssignment(s.boxes, maps);
   }
 
-  // Project an inaccessible pocket onto its boundary loads. Removing
-  // all other loads can only add walks. Each retained load must still
-  // reach some goal, or the operator must be able to open the pocket.
-  // A cutoff or a possible escape gives no deadlock evidence.
-  const pockets = new Map<string, boolean>();
-  function sealed(s: State, area: Set<number>) {
-    const boundary = s.boxes.filter((p) => directions.some((d) => area.has(p + d)));
-    if (boundary.length < 2 || boundary.every((p) => goals.includes(p))) return false;
-    const pending: State[] = [{ boxes: boundary, player: s.player }];
-    const seen = new Set<string>();
-    let first = '';
-    for (const state of pending) {
-      const { parent, anchor } = reach(state);
-      const id =
-        anchor +
-        '/' +
-        state.boxes
-          .slice()
-          .sort((a, b) => a - b)
-          .join(',');
-      if (!first) {
-        first = area.values().next().value + '/' + id;
-        const known = pockets.get(first);
-        if (known !== undefined) return known;
-      }
-      if (seen.has(id)) continue;
-      seen.add(id);
-      if (
-        seen.size > 12 ||
-        state.boxes.every((p) => goals.includes(p)) ||
-        [...area].some((p) => parent.has(p))
-      ) {
-        if (pockets.size < 4096) pockets.set(first, false);
-        return false;
-      }
-      for (const [a, next] of single(state, false)) {
-        if (live.has(a.from + a.delta)) pending.push(next);
-      }
-    }
-    if (pockets.size < 4096) pockets.set(first, true);
-    return true;
-  }
+  const bound = experiments?.projectionLimit ?? 12;
+  const sides = experiments?.sideMatching
+    ? [sideTable(b, goals), sideTable(b, start.boxes, start.player)]
+    : undefined;
+  const proofs = zoneProofs(b, start, live, reach, single, sides?.[0]);
   function features(s: State, r: boolean): Features | null {
     const boxes = s.boxes;
-    if (!r && frozen(boxes)) return null;
+    if (!r && frozen(boxes, experiments?.sideMatching ? s.player : undefined)) return null;
+    if (sides?.[Number(r)]?.possible(s) === false) return null;
     if (pairs)
       for (let i = 0; i < boxes.length; i++)
         for (let j = 0; j < i; j++) if (!pairs(boxes[i]!, boxes[j]!)) return null;
@@ -175,6 +149,7 @@ export function pushFeatures(
     const distance = minimumAssignment(boxes, maps);
     if (!Number.isFinite(distance)) return null;
     const parent = reach(s).parent;
+    if (r && experiments?.pullZone && proofs.inverse(s, parent, bound)) return null;
     const free = (p: number) => floor.has(p) && !boxes.includes(p);
     const counted = new Set(parent.keys());
     let regions = 1,
@@ -183,7 +158,21 @@ export function pushFeatures(
       if (!counted.has(p) && free(p)) {
         const area = new Set([p]);
         for (const q of area) for (const d of directions) if (free(q + d)) area.add(q + d);
-        if (!r && sealed(s, area)) return null;
+        if (!r) {
+          if (experiments?.diagonal && area.size === 1 && proofs.diagonal(s, p, bound)) return null;
+          const fence = boxes.filter((x) => directions.some((d) => area.has(x + d)));
+          if (
+            fence.length >= 2 &&
+            proofs.prove(
+              s,
+              fence,
+              false,
+              bound,
+              experiments?.projectionLimit === undefined ? area : undefined,
+            )
+          )
+            return null;
+        }
         for (const q of area) counted.add(q);
         if ([...area].some((p) => rooms.has(p))) roomCount++;
         regions++;
@@ -259,9 +248,14 @@ export function pushFeatures(
   // A macro moves one load around corners, repositioning the actor as needed.
   // Keep all single steps, including parking actions that move away from a goal.
   function* moves(s: State, r: boolean): Generator<Transition<State, Push>> {
+    if (!r && experiments?.lazyCluster && proofs.cluster(s, bound)) return;
+    if (!r && experiments?.linkedZones && proofs.linked(s, bound)) return;
     const targets = r ? start.boxes : goals;
     const queue: { state: State; subject: number; position: number; actions: Push[] }[] = [];
+    const focus =
+      !r && experiments?.corral ? selectCorral(b, s, live, reach, single, experiments.corral) : undefined;
     for (const [push, state] of single(s, r)) {
+      if (focus && (!focus.barrier.has(push.from) || !focus.area.has(push.from + push.delta))) continue;
       const subject = r ? push.from + push.delta : push.from;
       const position = r ? push.from : push.from + push.delta;
       if (!live.has(position)) continue;

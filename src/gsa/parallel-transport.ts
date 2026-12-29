@@ -39,17 +39,43 @@ export function transportLanes(b: PushSpace, start: State, threads: number): Lan
   if (extras > 0)
     add('features', limit, 13, {
       policies: ['macro', 'novelty', 'fa2', 'full', 'toward', 'pull'],
-      experiments: { accessNovelty: true, festivalOrder: true, planIndex: 2, hubRace: 'rooms' },
+      experiments: {
+        corral: 'grow',
+        linkedZones: true,
+        sideMatching: true,
+        diagonal: true,
+        projectionLimit: 32,
+        accessNovelty: true,
+        festivalOrder: true,
+        planIndex: 2,
+        hubRace: 'rooms',
+      },
     });
   if (extras > 1)
     add('features', limit, 12, {
       policies: ['dive', 'hub-pull', 'hub-gen', 'hf', 'toward'],
-      experiments: { diveA: true, bestAncestor: true, hubRace: 'midpoint', unweightedHF: true },
+      experiments: {
+        corral: 'frontier',
+        lazyCluster: true,
+        sideMatching: true,
+        pullZone: true,
+        projectionLimit: 24,
+        diveA: true,
+        bestAncestor: true,
+        hubRace: 'midpoint',
+        unweightedHF: true,
+      },
     });
   if (extras > 2)
     add('features', limit, 12, {
       policies: ['pull', 'hf'],
-      experiments: { singleAdvisor: true, fixedTarget: true },
+      experiments: {
+        corral: 'maximal',
+        diagonal: true,
+        projectionLimit: 48,
+        singleAdvisor: true,
+        fixedTarget: true,
+      },
     });
   if (extras > 3)
     add('features', limit, 12, {
