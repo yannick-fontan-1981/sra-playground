@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Channels,channelCounters,keepActor} from '../../src/gsa/factors/operation-channels.mjs';
+import {Encounters} from '../../src/gsa/factors/encounters.mjs';
+import {scan} from '../../src/gsa/factors/scene.mjs';
+import {EffectInquiry} from '../../src/gsa/factors/effect-inquiry.mjs';
+import {learn} from '../../src/gsa/factors/encounter-effects.mjs';
+
+const picture=(p=3)=>scan(Array.from({length:9},(_,y)=>Array.from({length:11},(_,x)=>
+  y===4&&x===p?2:y===4&&x===5?4:0)));
+const counts=()=>Object.fromEntries(channelCounters.split(' ').map(k=>[k,0]));
+const tap=x=>({d:6,p:[x,4]});
+const ask=command=>({command,utility:.25,relation:command.p?'responseTo':'response'});
+const same=c=>c;
+test('failure across distinct points earns a trial with a formerly responsive operation',()=>{
+  const ch=new Channels(counts()),s=picture(3),n=picture(4);
+  const point=ask(tap(1)),walk=ask({d:4});
+  const decide=()=>ch.compare(n,point,[point,walk,ask({d:3})],same);
+  ch.observe(s,{d:4},n,false);
+  ch.observe(n,tap(2),n,false);ch.observe(n,tap(2),n,false);
+  assert.equal(decide(),undefined);
+  ch.observe(n,tap(5),n,false);
+  assert.equal(decide().choice,walk);
+  assert.equal(decide().proof.switchInput.independent,2);
+  assert.equal(ch.compare(n,point,[{...walk,route:[4]}],same).abstain,true);
+  assert.equal(ch.compare(n,{...point,route:[1]},[walk],same),undefined);
+  ch.observe(n,{d:4},n,false);
+  assert.equal(decide().abstain,true);
+  ch.observe(n,tap(3),s,false);
+  assert.equal(decide(),undefined);
+  assert.equal(ch.counts.retracted,1);
+});
+test('a different public state releases the objection without erasing the evidence',()=>{
+  const ch=new Channels(counts()),s=picture(3),n=picture(4);
+  for(const x of [5,6,7])ch.observe(n,tap(x),n,false);
+  assert.equal(ch.compare(s,ask(tap(3)),[],same),undefined);
+  assert.equal(ch.compare(n,ask(tap(3)),[],same).abstain,true);
+  ch.clear();
+  assert.equal(ch.compare(n,ask(tap(3)),[],same),undefined);
+});
+test('only an unchanged frame can retain a geometric reference after a point action',()=>{
+  const reader=new Encounters(),s=picture(),n=picture(4),m=picture(4);
+  reader.learn(s,n,{d:4});
+  const prev=reader.window;
+  assert.equal(prev.authority,true);
+  reader.learn(n,m,tap(1));
+  assert.equal(reader.propose(m,{d:4}),undefined);
+  keepActor(reader,prev,n,m,counts());
+  assert.deepEqual(reader.propose(m,{d:4}).p,[5,4]);
+  assert.notEqual(reader.window.actor,prev.actor);
+  assert.equal(reader.window.command.d,6);
+  reader.learn(n,s,tap(1));
+  keepActor(reader,prev,n,s,counts());
+  assert.equal(reader.propose(s,{d:4}),undefined);
+});
+test('the operation trial is evaluated only on the gesture that actually ran',()=>{
+  const a=new EffectInquiry(learn([]),{channels:true}),s=picture(),n=picture(4);
+  a.observe(s,{d:4},n,false,false);
+  for(const x of [1,2])a.observe(n,tap(x),n,false,false);
+  const plan=ask(tap(3)),options=[plan,ask({d:4})];
+  assert.equal(a.decide(n,plan,options,5,same,1).choice,options[1]);
+  a.observe(n,tap(3),n,false,false);
+  assert.equal(a.counts.interrupted,1);
+  assert.equal(a.counts.changes,0);
+  assert.equal(a.decide(n,plan,options,5,same,1).choice,options[1]);
+  a.observe(n,{d:4},n,false,false);
+  assert.equal(a.counts.changes,1);
+  assert.equal(a.counts.fruitless,1);
+  assert.equal(a.counts.refuted,0);
+});

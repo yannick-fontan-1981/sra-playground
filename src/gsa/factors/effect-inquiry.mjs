@@ -2,6 +2,7 @@
 // does not license interrupting a plan. Compare only free investigations.
 // A useful test must separate rival choices, not merely rival descriptions.
 import {Encounters,response} from './encounters.mjs';
+import {Channels,keepActor,channelCounters} from './operation-channels.mjs';
 import {validate,projections} from './encounter-effects.mjs';
 import {EffectMemory} from './effect-memory.mjs';
 import {valueOfTests} from './decision-value.mjs';
@@ -29,11 +30,15 @@ export class EffectInquiry{
     this.sensor=new Encounters();
     this.memory=new EffectMemory(prior);
     this.counts=counts();
+    if(settings.channels){
+      for(const k of channelCounters.split(' '))this.counts[k]=0;
+      this.channels=new Channels(this.counts);
+    }
     this.settings=settings;this.boundary();
   }
   boundary(restored=false){
     this.sensor.reset();this.pending=undefined;this.stuck=false;
-    if(!restored){this.seen=new Set();this.probed=new Map()}
+    if(!restored){this.seen=new Set();this.probed=new Map();this.channels?.clear()}
   }
   score(rows){
     const m=this.counts;
@@ -60,6 +65,11 @@ export class EffectInquiry{
     const state=interior(s.rows);this.seen.add(state);
     if(!free(plan)||!options?.length||left<2)return;
     const m=this.counts;m.considered++;
+    const switching=this.channels?.compare(s,plan,options,actual);
+    if(switching){
+      if(switching.abstain)return;
+      this.pending=switching;m.proposed++;return switching;
+    }
     const tested=this.probed.get(state);
     const rows=[],seen=new Set();
     for(const p of [plan,...options]){
@@ -124,22 +134,28 @@ export class EffectInquiry{
         m.learners++;m.contradictions=this.memory.contradictions;
       }
     }
+    this.channels?.observe(s,c,n,credit||loss);
     const pending=this.pending;this.pending=undefined;
     if(pending){
       if(key!==pending.key)m.interrupted++;
       else{
         m.selected++;m.asked+=+!!pending.proof.test;m.altered+=+pending.proof.modified;
+        if(pending.proof.switchInput){
+          m.changes++;m[value>0?'useful':value===0?'fruitless':'uncertain']++;
+        }
         if(credit)m.credit++;
         else if(loss)m.loss++;
         else if(reply.remote==null)m.unseen++;
         else{
-          m[reply.remote===(pending.proof.forecast>.5)?'verified':'refuted']++;
+          if(!pending.proof.switchInput)m[reply.remote===(pending.proof.forecast>.5)?'verified':'refuted']++;
           m[reply.remote?'outside':reply.inside?'nearby':'unchanged']++;
           m.other+=+!!(reply.remote&&reply.inside);
         }
         m.progress+=+(value>0);m.repeated+=+(value===0);
       }
     }
+    const prior=this.sensor.window;
     this.sensor.learn(s,credit||loss?undefined:n,c,q,reply);
+    if(this.channels&&!credit&&!loss)keepActor(this.sensor,prior,s,n,m);
   }
 }

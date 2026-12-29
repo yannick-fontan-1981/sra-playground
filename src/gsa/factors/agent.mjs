@@ -372,6 +372,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    effectChannels:!!checkpoint.effectChannels&&!cut.includes('effectchannels'),
     effectInquiry:!!checkpoint.effectInquiry&&!cut.includes('effectinquiry'),
     effectRevision:!!checkpoint.effectRevision&&!cut.includes('effectrevision'),
     effectTests:!!checkpoint.effectTests&&!cut.includes('effecttests'),
@@ -613,7 +614,7 @@ export class Reasoner{
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.effectInquiry){
-      this.encounters=new EffectInquiry(encounters,{local:options.effectRevision,test:options.effectTests,
+      this.encounters=new EffectInquiry(encounters,{local:options.effectRevision,test:options.effectTests,channels:options.effectChannels,
         stalledOnly:options.effectStuck});
       this.stats.encounterTests=this.encounters.counts;
     }
