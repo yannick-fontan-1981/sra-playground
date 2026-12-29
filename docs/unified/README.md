@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U329a** · [Détail des réponses, croisements et fonctions exercées](evidence/U329a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U332a** · [Détail des réponses, croisements et fonctions exercées](evidence/U332a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -90,8 +90,10 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U324z](evidence/U324z-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U325z](evidence/U325z-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U326x](evidence/U326x-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
+| [U326e](evidence/U326e-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
+| [U326p](evidence/U326p-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U329a W016` lit un dossier, `--check U329a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U332a W016` lit un dossier, `--check U332a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11863,3 +11865,11 @@ Dans le premier ensemble seulement, les deux confirmations augmentent les compat
 **Recherche de la première divergence.** Entre `framecomparisons` et `coupledchecks`, quatorze options ont changé. Elles sont indépendantes des quatorze questions d’élargissement. Chaque version intermédiaire hérite exactement d’un changement supplémentaire. L’examinateur accepte désormais le retrait isolé de chacune à partir de la version complète. Le contrôle fixe la source `1c59e5985` et les 138 environnements. D’abord comparer le point intermédiaire `scopedprograms` (U326p). Puis tester le seul retrait du mécanisme suspect dans la version complète. Rétablir finalement tous les mécanismes dans le candidat corrigé et doubler ce dernier passage avec le compteur de familles. Aucun de ces essais ne fournit au pilote de commande, d’identité de jeu ou de condition de victoire.
 
 **Reproduction.** La suite historique dépend des archives compressées de `docs/unified/evidence`, y compris les résultats U1xx. Les inclure dans la copie de test. L’inventaire initial U209n restait exhaustif à sa date, puis U259b a ajouté la relation `participantPlan`. Le contrôle des noms vérifie désormais exactement le socle et cet ajout. Une attribution de ce type ne change pas le classement prioritaire d’une annulation ou d’une reprise. Les relations inconnues restent refusées.
+
+### U332a · Première séparation de la régression à population constante
+
+[U326p](evidence/U326p-verdict.json) active ensemble les neuf premières options de U331a, jusqu’à la portée des programmes. Les 138 comparaisons et rejeux complets rétablissent les empreintes exactes des scores et des commandes de U313z, avec 61 jeux, 447 niveaux, 16 028 gestes dont 32 annulations et 5 reprises. Aucune perte ni nouvelle admission. Temps cumulé 3 195,657 s et coût processeur 3 615,774 s. Des tests historiques tournaient simultanément. Un écart de durée seul ne suffit pas à imputer une surcharge au moteur.
+
+Ce point intermédiaire n’active pas les cinq dernières options. Des interactions entre elles ou avec une option précédente restent possibles. U326s isole les séries à partir de la version complète. U326x et U326e ont déjà mesuré un effet marginal nul pour les retraits séparés de la mobilité et des épisodes.
+
+Le [registre](evidence/U332a-questions.json.gz) conserve les [207 paires et sept compléments](evidence/U332a-expansion.json), les 477 contrôles et les mêmes 1 400 expériences. Le rapport hors ligne, section `#panel`, donne le changement obtenu en soustrayant les résultats sans l’option de ceux avec l’option sur la même source. Les différences de code, de population, d’historique des admissions ou de compteur empêchent ce rapprochement. Les empreintes portent sur tous les scores et toutes les commandes. Ne pas attribuer un gain de cette comparaison à un nouveau jeu sans validation de la nouveauté.

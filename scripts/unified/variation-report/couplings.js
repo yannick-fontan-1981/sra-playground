@@ -116,6 +116,12 @@ function panelHistory(native){
   const paired=joined.comparison;
   const summary=t=>native.find(v=>v.tag===t.tag);
   const usage=paired.filter(t=>t.parts);
+  const delta=n=>(n>0?'+':'')+fmt(n);
+  const isolated=joined.contrasts.length?'<h4>Effet de chaque option isolée</h4>'+
+    '<p>On compare la version complète à la même version avec une seule option désactivée. Un nombre positif indique combien de jeux, de niveaux ou de gestes sont ajoutés quand on active cette option. Les deux empreintes portent sur ces deux passages uniquement.</p>'+
+    table(['Option activée','Avec','Sans','Δ jeux','Δ niveaux','Δ gestes','Scores identiques','Gestes identiques'],
+      joined.contrasts.map(t=>[qr(t.label),qr(t.on),qr(t.off),delta(t.games),delta(t.levels),delta(t.actions),t.scores?'Oui':'Non',t.moves?'Oui':'Non']))+
+    '<p class="hint">Comparaisons à code et historique identiques, sans compteur. Un résultat nul ici reste compatible avec un rôle utile en combinaison ou dans un autre univers.</p>':'';
   const coverage=usage.length?'<h4>Répartition des familles par passage mesuré</h4>'+
     table(['Passage','Deux côtés','Modèle seul','Principe seul','Aucun appel','Deux fonctions avant le geste','Témoin sans compteur'],
       usage.map(t=>[qr(t.tag),...t.parts.map(fmt),fmt(summary(t).families.initial.twoAddressesDecision),
@@ -126,7 +132,7 @@ function panelHistory(native){
     table(['Passage','Jeux','Niveaux','Gestes','Annulations','Reprises','Scores identiques','Gestes identiques'],paired.map(t=>{
       const r=summary(t),mark=v=>v?'Oui':'Non';
       return [qr(t.tag),fmt(r.totals.finished),fmt(r.totals.won),fmt(r.totals.gestures),fmt(r.cost.undo),fmt(r.cost.reset),mark(t.scores),mark(t.moves)];
-    }))+coverage+'<p class="hint">Les résultats avec et sans compteur servent à contrôler la mesure. Les passages répétés sur ce panel ne sont pas des évaluations sur de nouveaux univers.</p></section>';
+    }))+isolated+coverage+'<p class="hint">Les résultats avec et sans compteur servent à contrôler la mesure. Les passages répétés sur ce panel ne sont pas des évaluations sur de nouveaux univers.</p></section>';
 }
 
 function activityPanel(native){

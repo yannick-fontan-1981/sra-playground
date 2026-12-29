@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {questionGroups} from '../../scripts/unified/review-subsets.mjs';
+import {questionGroups,experiments,contrasts} from '../../scripts/unified/review-subsets.mjs';
 
 test('question counts separate both sides and extra families from the original register',()=>{
   const t=(id,initial,m,p)=>({id,initial,paths:{M:{axes:m},P:{axes:p}}});
@@ -39,4 +39,23 @@ test('only one declared decision factor changes in each masked comparison',async
   assert.deepEqual(prior,full);
   assert(!supportedPolicy('counted-'+name+'withoutany'));
   assert(!supportedPolicy('counted-'+name+'withouttapetrialssequencetrials'));
+});
+
+test('only a same-source one-option control estimates a signed marginal effect',()=>{
+  const on={tag:'t',policy:'counted-factoredcoupledchecks',source:'a'.repeat(40),history:'prior',
+    cohort:'panel',manifest:'b'.repeat(64),trajectory:'c'.repeat(64),footprint:'d'.repeat(64),
+    totals:{games:138,levels:931,finished:61,won:447,gestures:16028}};
+  const off={...on,tag:'b',policy:on.policy+'withoutsequencetrials',trajectory:'e'.repeat(64),
+    footprint:'f'.repeat(64),totals:{...on.totals,finished:60,won:442,gestures:16002}};
+  const compare=changes=>contrasts([on,{...off,...changes}]);
+  assert.deepEqual(compare({}),[{on:'t',off:'b',key:'sequencetrials',label:experiments.sequencetrials,
+    scores:false,moves:false,games:1,levels:5,actions:26}]);
+  const tie=compare({totals:on.totals})[0];
+  assert.equal(tie.actions,0);assert(!tie.moves);assert(!tie.scores);
+  assert.throws(()=>compare({footprint:on.footprint}));
+  assert.throws(()=>compare({trajectory:on.trajectory}));
+  for(const k of ['source','manifest','history','cohort','policy','families'])assert.deepEqual(compare({[k]:'different'}),[]);
+  assert.deepEqual(compare({totals:{...off.totals,games:137}}),[]);
+  assert.deepEqual(compare({policy:off.policy+'timeconditions'}),[]);
+  assert.throws(()=>contrasts([on,off,{...on,tag:'third',trajectory:'7'.repeat(64)}]));
 });

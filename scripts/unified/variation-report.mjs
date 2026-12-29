@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
-import {questionGroups} from './review-subsets.mjs';
+import {questionGroups,contrasts} from './review-subsets.mjs';
 import {subjects,questions,patterns,lawTest} from './variation-book.mjs';
 import {transportOutcome} from '../../src/gsa/factors/relation-transport.mjs';
 import {prepareIntervention} from '../../src/gsa/factors/variation-interventions.mjs';
@@ -148,7 +148,7 @@ function joinedTrials(book,ideas,review){
   });
   return {links,order,interventions,scales:batch.scales,all:batch.all,primary:batch.primary,
     byQuestion:batch.byQuestion,adversarial:batch.adversarial,native,
-    comparison:pairedVerdicts(native.slice(native.findIndex(t=>t.tag==='U313z')),'U313z')};
+    contrasts:contrasts(native),comparison:pairedVerdicts(native.slice(native.findIndex(t=>t.tag==='U313z')),'U313z')};
 }
 function groundDisplay(result){
   const {rows,results}=result;
