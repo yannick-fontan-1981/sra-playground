@@ -73,3 +73,24 @@ test('absence of feedback need not prevent a useful preparation',()=>{
   assert.equal(t.won,1);
   assert.equal(t.revised,0);
 });
+
+import {guardedVisit} from '../../src/gsa/factors/demand-sets.mjs';
+test('a reversible question budgets the refused action and the return trip',()=>{
+  const s=hypothesisSets(['p','q'],[],[{needs:['p','q'],weight:2}]);
+  const plan=left=>guardedVisit(branch,'origin','goal',s,supplies,['p'],left);
+  assert.equal(plan(4).immediate,true);
+  assert.equal(plan(4).reserve,3);
+  assert.equal(plan(4).path.length,1);
+  assert.equal(plan(3).immediate,false);
+  assert.deepEqual(plan(3).path.map(t=>t.action),['right','leave','ask']);
+  assert.ok(guardedVisit(branch,'origin','goal',s,supplies,['p'],5,3).expanded<=3);
+});
+test('the quick question must not acquire a fact along the way',()=>{
+  const graph=new Map([['x',[{action:'touch',to:'y'}]],['y',[{action:'ask',to:'end'}]]]);
+  const s=hypothesisSets(['p','q']);
+  const z=guardedVisit(graph,'x','end',s,supplies,['p'],9);
+  assert.equal(z.immediate,false);
+  assert.deepEqual(z.rating.conditions,['p','q']);
+  assert.equal(z.reserve,undefined);
+  assert.deepEqual(configuration('factoredreservedarrivalwithoutreservearrival'),configuration('factoredarrivalopportunity'));
+});

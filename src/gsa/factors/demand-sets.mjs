@@ -3,6 +3,7 @@
 // The proposition concerns *this* effect in *this* condition. It does
 // not claim that every world is monotone.
 import {derive} from './finite-relations.mjs';
+import {itinerary} from './obligation-tours.mjs';
 
 const includes=(x,y)=>(x&y)===y;
 const size=x=>x?1+size(x&(x-1)):0;
@@ -98,4 +99,28 @@ export function conditionalVisits(graph,start,goal,space,supplies,held,left,{lim
   const minimum=Math.min(...choices.map(t=>t.u.depth));
   return {path:path.reverse(),rating:best.rating,extra:path.length-minimum,
     expanded,cut,paths:choices.length,score:best.score};
+}
+
+// To find out whether a change is already sufficient, hold the other
+// candidates constant. Price the counterfactual where the approach
+// is refused *and consumes an action* at the last reachable position.
+export function guardedVisit(graph,start,goal,space,supplies,held,left,limit=12000){
+  const known=space.encode(held);
+  const pending=[...supplies].filter(([,facts])=>space.encode(facts)&~known).map(([v])=>v);
+  const regular=budget=>conditionalVisits(graph,start,goal,space,supplies,held,left,{limit:budget});
+  if(!pending.length||!known||!space.measure(known)?.likelihood||limit<3)return regular(limit);
+  const frozen=new Set(pending);
+  const stable=new Map([...graph].map(([p,edges])=>[p,edges.filter(e=>!frozen.has(e.to))]));
+  const test=conditionalVisits(stable,start,goal,space,supplies,held,left,
+    {limit:Math.floor(limit/3),immediate:true});
+  let expanded=test?.expanded??0;
+  if(test?.path){
+    const stance=test.path.at(-2)?.to??start;
+    const fallback=itinerary(graph,stance,pending,goal,left-test.path.length,
+      Math.floor(limit/3),undefined,true);
+    expanded+=fallback?.expanded??0;
+    if(fallback?.path)return {...test,expanded,immediate:true,reserve:fallback.path.length};
+  }
+  const direct=regular(limit-expanded);
+  if(direct)return {...direct,expanded:direct.expanded+expanded,immediate:false};
 }

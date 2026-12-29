@@ -5,7 +5,7 @@ import {key,unit,move,at,by} from './scene.mjs';
 import {annotate} from './facets.mjs';
 import {ContactIntent,travelGraph} from './contact-destination.mjs';
 import {gridView} from './chart-intent.mjs';
-import {conditionalVisits,hypothesisSets} from './demand-sets.mjs';
+import {conditionalVisits,hypothesisSets,guardedVisit} from './demand-sets.mjs';
 const id=t=>key(t.p);
 const codes=v=>new Map(v.m.cells.map(t=>[id(t),t]));
 const groupKeys=a=>a.map(id);
@@ -63,9 +63,11 @@ export function composeVisit(v,menu,ground,refused,q,ledger,left,r,budget){
     }
   }
   const graph=travelGraph(v,ground,blocked,menu,q.end,available);
-  const immediate=ledger.immediate.has(q.end);
-  const z=conditionalVisits(graph,start,q.end,space,supplies,held,left,{limit:budget,immediate});
+  const changed=ledger.immediate.has(q.end);
+  const z=changed&&ledger.reserve?guardedVisit(graph,start,q.end,space,supplies,held,left,budget):
+    conditionalVisits(graph,start,q.end,space,supplies,held,left,{limit:budget,immediate:changed});
   if(!z)return;
+  const immediate=ledger.reserve?!!z.immediate:changed;
   r.expanded+=z.expanded;r.cut+=Number(z.cut);r.choices+=z.paths;
   if(!z.path||!z.rating.conditions.length)return;
   const known=q.known,met=held.length;
@@ -79,11 +81,14 @@ export function composeVisit(v,menu,ground,refused,q,ledger,left,r,budget){
     terminal:cost===1,goal:q.end,frame:v.id,mark,source:ledger.points.get(q.end).source,
     proof:{law:'conditionalArrival',phase:'projection',conditions:z.rating.conditions.length,
       observed:met,joined:q.linked,restored:space.measured,variants:space.list.length,immediate,
+      ...ledger.reserve&&{changed,reserve:z.reserve??0},
       explanations:z.rating.compatible,detour:z.extra,expanded:z.expanded,cost}};
 }
 
 export class PrerequisiteStudy extends ContactIntent{
-  constructor({opportunity=false}={}){super();this.preparation=preparationCounts();this.opportunity=opportunity}
+  constructor({opportunity=false,reserve=false}={}){
+    super();this.preparation=preparationCounts();this.opportunity=opportunity;this.reserve=reserve;
+  }
   boundary(){
     super.boundary();
     this.ledger=undefined;this.current=undefined;
@@ -94,7 +99,7 @@ export class PrerequisiteStudy extends ContactIntent{
     if(!v)return;
     if(!this.ledger||this.ledger.id!==v.id){
       this.ledger={id:v.id,points:codes(v),tests:new Map(),changes:new Set(),
-        visited:new Set(),topics:new Map(),last:new Map(),immediate:new Set()};
+        visited:new Set(),topics:new Map(),last:new Map(),immediate:new Set(),reserve:this.reserve};
       this.preparation.opened++;
     }
     return v;

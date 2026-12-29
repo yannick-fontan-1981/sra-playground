@@ -354,6 +354,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    reserveArrival:!!checkpoint.reserveArrival&&!cut.includes('reservearrival'),
     arrivalOpportunity:!!checkpoint.arrivalOpportunity&&!cut.includes('arrivalopportunity'),
     conditionalArrival:!!checkpoint.conditionalArrival&&!cut.includes('conditionalarrival'),
     guardedRecall:!!checkpoint.guardedRecall&&!cut.includes('guardedrecall'),

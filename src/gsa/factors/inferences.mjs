@@ -82,7 +82,7 @@ export class Inferences{
     if(options.syntax)this.sequences=new Sequences(this.lessons,options);
     this.probes=[];
     if(options.contactIntent)this.probes.push(this.intentStudy=options.conditionalArrival?
-      new PrerequisiteStudy({opportunity:options.arrivalOpportunity}):new ContactIntent());
+      new PrerequisiteStudy({opportunity:options.arrivalOpportunity,reserve:options.reserveArrival}):new ContactIntent());
     if(options.actionTransport)this.probes.push(this.actionTransport=new TransportStudy({contrast:options.effectContrast}));
     if(options.obligationTours)this.probes.push(this.obligationStudy=new ObligationStudy());
     if(options.supportPlans)this.probes.push(this.maskStudy=new MaskStudy());
