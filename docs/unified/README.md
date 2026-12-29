@@ -13244,3 +13244,20 @@ La [seconde variante](evidence/U399c-route.json) peut suivre aussi un autre frag
 Sur les [trajectoires approuvées](evidence/U399c-visibility.json), la mesure passe de 4 355 à 6 176 situations exploitables, dont 2 034 acquises et 213 perdues. Parmi les 12 197 interventions comparables, 241 deviennent lisibles et 46 cessent de l’être. Aucune des réponses lisibles des deux côtés ne change de classe. Cette stabilité ne suffit pas à démontrer une identité physique. 290 tests réussis.
 
 Le [contrôle U389m](evidence/U389m-rivals.json) compare en parallèle six variantes d’activation sur 14 professeurs et 112 niveaux, à révision identique. La conservation des correspondances antérieures récupère une partie et deux niveaux face à la révision sans archive, pour 14 parties et 112 niveaux. Les 110 niveaux partagés conservent leurs 5 825 gestes. Sans les connaissances antérieures du témoin, la recherche conditionnelle passe de 1 à 3 parties et de 26 à 55 niveaux, avec 30 gains et une perte individuelle. Aucun de ces gains en développement ne compte au panel masqué.
+
+### U400a–b · Le rôle d’un site voyage-t-il entre plusieurs gestes ?
+
+Le [lecteur](../../src/gsa/factors/encounters.mjs) lie un participant à un point désigné, à une direction déjà interprétable ou à une activation près du mobile. Il décrit séparément la forme, les alentours et le contexte, dont les rôles issus des cohérences attendues. Sans mobile attribuable il suspend la projection. Ni touche, coordonnée, couleur brute ni identifiant de partie dans les prédicats transmis. Les [observations de développement](evidence/U400a-encounters.json.gz) conservent 26 279 descriptions sur 8 622 situations, dont 7 916 interventions effectivement exécutées et interprétables. Seules ces dernières font évoluer la mémoire en ligne. Les mesures alternatives servent aux enseignants et à l’examen.
+
+Les [arbres indépendants](evidence/U400b-rules.json.gz) comparent dans une même situation deux gestes qui répondent différemment à la même question. Le groupe U28 complet du destinataire est exclu dans chaque bras. Le [contrôle](evidence/U400b-transfer.json) retient la moyenne des estimations distinctes, chaque ex æquo reçoit sa fraction de point. Chiffres arrondis à un dixième. Les valeurs sont des scores de classement rétrospectif conditionnels à l’existence d’un contraste.
+
+| Question | Cas | Uniforme | Clics enseignants | Approches et activations | Ensemble |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Franchissement par clic | 140 | 95,5 | 124,2 | 108,5 | 129,2 |
+| Franchissement par approche | 135 | 47,7 | 72,7 | 75,0 | 79,0 |
+| Franchissement, toutes commandes | 283 | 145,4 | 202,7 | 185,5 | 210,7 |
+| Changement dans la zone visée | 4 366 | 2 595,1 | 2 957,7 | 3 099,9 | 3 017,0 |
+| Changement hors de la zone | 3 192 | 1 858,8 | 2 438,5 | 1 784,5 | 2 226,3 |
+| État nouveau ou franchissement | 4 128 | 2 587,4 | 2 961,5 | 2 587,0 | 2 911,5 |
+
+Le classement commun du franchissement progresse face au choix uniforme dans 46 groupes individuels mesurables sur 53 et recule dans sept. Le mélange nuit à d’autres questions. Une activation seule ne présente jamais deux gestes distincts à comparer. La défaite apparaît dans seulement 14 contrastes. Aucun de ces résultats ne justifie de substituer globalement ce classement à la décision du pilote. Sur 283 occasions contrastées de franchir, le geste enregistré réussit déjà 277 fois. Six occasions seulement permettent un rattrapage immédiat. Il faut mesurer les destructions autant que les récupérations. 294 tests réussis, dont la reconstruction des cinq groupes et de tous les résultats du tableau.
