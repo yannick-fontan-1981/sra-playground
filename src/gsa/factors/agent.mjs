@@ -8,7 +8,7 @@ import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
 import {MaterialAnalogies,comparisonCounts,materialCoverage,arbitrationCounts} from './variations/situations.mjs';
-import {InputStudy,inputCounts} from './variations/input-study.mjs';
+import {InputStudy,inputCounts,activityCounts} from './variations/input-study.mjs';
 import {PulseStudy,pulseCounts} from './variations/pulse.mjs';
 import {FutureChoice,decisionCounts} from './future-choice.mjs';
 import {Opportunities,identity as useIdentity,opportunityCounts} from './possible-uses.mjs';
@@ -309,6 +309,7 @@ export function configuration(policy){
     analogyOrder:!!checkpoint.analogyOrder&&!cut.includes('orderedanalogies'),
     signalTests:!!checkpoint.signalTests&&!cut.includes('signaltests'),
     enclosureLaws:!!checkpoint.enclosureLaws&&!cut.includes('enclosures'),
+    observeStages:!!checkpoint.observeStages&&!cut.includes('observations'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -471,6 +472,8 @@ export class Reasoner{
       this.options.analogyOrder?(this.stats.analogyOrder??=arbitrationCounts()):undefined);
     if(this.options.signalTests&&this.world.likeness)this.world.signalTests=new InputStudy(
       this.world.likeness,this.stats.signalTests??=inputCounts(),this.signalLearning??=new Map());
+    if(this.options.observeStages&&this.world.signalTests)
+      this.world.signalTests.activity=this.stats.activity??=activityCounts();
     if(this.options.pulseLaws)this.world.pulse=new PulseStudy(this.stats.pulse??=pulseCounts());
     if(this.options.eventLaws)
       this.world.precursors=this.stats.precursors??={evaluated:0,inferred:0,plans:0,selected:0,stable:0,changed:0,unexpected:0,credit:0};

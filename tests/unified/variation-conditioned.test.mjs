@@ -5,7 +5,7 @@ import {gunzipSync} from 'node:zlib';
 import {assess} from '../../scripts/unified/variation-conditioned.mjs';
 import {signature} from '../../scripts/unified/variation-screen.mjs';
 import {casesAt,prototypeLibrary,prototypeIndex,geometry,conditioned,compareProspects} from '../../src/gsa/factors/variations/conditioned.mjs';
-import {InputStudy} from '../../src/gsa/factors/variations/input-study.mjs';
+import {InputStudy,activityCounts} from '../../src/gsa/factors/variations/input-study.mjs';
 import {MaterialAnalogies} from '../../src/gsa/factors/variations/situations.mjs';
 import {scan} from '../../src/gsa/factors/scene.mjs';
 import {transition}from'../../src/gsa/factors/changes.mjs';
@@ -128,4 +128,56 @@ test('A public sequence reaches the reasoner and is judged before the next frame
   assert(configuration('factoredsignaltests').signalTests);
   assert(!configuration('factoredorderedanalogies').signalTests);
   assert(!configuration('factoredsignaltestswithoutsignaltests').signalTests);
+});test('A prospective audit reports opportunities without intervening in the original control',()=>{
+  const pilot=prepareStudy(),same=prepareStudy();
+  pilot.q.activity=activityCounts();
+  const run=({q,s})=>q.propose(s,act(3),[act(3),act(4,.99)],6,()=>false);
+  const d=run(pilot),control=run(same);
+  assert.deepEqual(d,control);
+  const f=pilot.q.activity;
+  assert.equal(f.nominated,1);assert.equal(f.allowed,1);assert.equal(f.chosen,1);
+  assert.equal(f.cheap,1);
+  assert.deepEqual(result(pilot,d,2),result(same,control,2));
+  assert.equal(f.liveVarying,1);assert.equal(f.observedVarying,1);
+  assert.equal(f.couldExplain,1);assert.equal(f.outside,0);
+  assert.deepEqual(pilot.q.history,same.q.history);
+  const locked=prepareStudy(),p=locked.q;
+  p.activity=activityCounts();
+  const t=p.propose(locked.s,{...act(4),route:[4]},[act(4),act(3)],7,()=>false);
+  assert(t);assert(!t.proof.changed);
+  result(locked,t,0);
+  assert.equal(p.activity.protected,1);assert.equal(p.activity.protectedMatch,1);
+  assert.equal(p.activity.protectedMeasured,1);assert.equal(p.activity.protectedCorrect,1);
+  assert.equal(p.activity.eligible,0);
+  assert.equal(p.activity.original,1);
+  assert.equal(p.activity.stable,1);
+});
+test('Shadow repeats conceal the remembered answer, record the opportunity once and never learn from it',()=>{
+  for(const [value,mode]of [[0,'test'],[2,'test'],[3,'absent']]){
+    const sample=prepareStudy(),{g,q,s}=sample;
+    q.activity=activityCounts();
+    const initial=act(4);
+    for(const rows of g.records.values())for(const [i,r]of rows.entries())
+      if(!r)rows[i]={ref:'older',value,count:1,conflict:false};
+    assert(!q.propose(s,initial,undefined,7,()=>false));
+    const a=q.prospective;
+    assert(a);
+    assert.equal(a.baseline,value);assert.equal(a.values[a.cell],null);
+    assert.equal(a.forecast,0);assert.equal(a.live,2);
+    assert(!a.refs.includes('older'));
+    assert.equal(q.activity.original,0);assert.equal(q.activity.recovered,1);
+    const e=mode==='test'?transition(s,initial.command,s,'r4'):undefined;
+    q.observe(e,initial.command,undefined);
+    q.observe(e,initial.command,undefined);
+    const f=q.activity;
+    assert.equal(f.tested+f.unmeasured,1);assert.equal(f.correct,Number(mode==='test'));
+    assert.equal(f.repeat,Number(value===0));assert.equal(f.rightMore,Number(value===2));
+    assert.equal(q.counts.issued,0);assert.equal(q.history.size,0);
+  }
+});
+test('The diagnostic reuses the preceding policy, with an independent observation switch',()=>{
+  const opts=configuration('factoredobservations');
+  assert.equal(opts.observeStages,true);
+  assert.deepEqual({...opts,observeStages:false},configuration('factoredenclosures'));
+  assert.deepEqual({...opts,observeStages:false},configuration('factoredobservationswithoutobservations'));
 });
