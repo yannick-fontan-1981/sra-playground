@@ -71,3 +71,15 @@ test('competing responses to a new combination motivate one trial when a continu
   assert.equal(responseParents(events.concat({traits:{x:0},changed:true}),choices)[0].task[1],null);
   assert.equal(attributes({d:6,p:[2,1]}).kind,'point');
 });
+test('remember the executed key, not its original intent, when returning through a calibrated channel',()=>{
+  const stats=frontierCounts(),f=new Frontier({},stats);
+  const a=state('a'),b=state('b');
+  f.present(a);f.present(b);
+  f.observe({snapshot:before(a),c:{d:1},meaning:{pressed:2}},b,false);
+  assert.equal(f.request({o:a,left:1}).d,1);
+  saw(f,a,1,a);
+  const r=f.request({o:a,left:2});
+  assert.equal(r.d,2);assert.deepEqual(r.proof.actions,[2]);
+  const s=f.request({o:b,left:1});
+  assert([1,2].includes(s.d));
+});

@@ -33,7 +33,10 @@ export class Frontier extends Access{
   // An action is issued one at a time. A planned suffix has no effect
   // until the observed state again warrants its use.
   observe(p,o,credit){
-    const c=p.c,current=this.read(p.snapshot);
+    // The edge belongs to the command that was actually sent. A
+    // desired direction can have a different name after calibration.
+    const c=p.meaning?.pressed!=null?{...p.c,d:p.meaning.pressed}:p.c;
+    const current=this.read(p.snapshot);
     const issued=p.plan?.access?.frontier;
     const pending=issued&&p.plan.access;
     if(pending){

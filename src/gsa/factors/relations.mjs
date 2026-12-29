@@ -326,6 +326,8 @@ export function accessPlan(e,s,menu,methods,forecaster,request){
   plan.options=request.proof.alternatives.length;
   plan.route=request.proof.actions.length?request.proof.actions:[request.d];
   plan.access=request.proof;
+  if(request.proof.frontier&&move(command.d))plan.inputProjection={control:command.d,
+    observed:!!request.proof.expected};
   e.response?.consider(e.response.anticipate(e,s,bodies,menu),plan);
   plan.forecast=forecaster.consider(s,plan.command,plan);
   return plan;

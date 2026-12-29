@@ -24,18 +24,19 @@ export function consultation(family,{record=[],probes=[],targets,remaining=Infin
 }
 // If a choice is tied, retain the whole set. A deterministic caller can
 // supply an independent order (for instance the least costly path).
-export function deliberate(family,options,ask,{strategy='value',limit=Infinity}={}){
+export function deliberate(family,options,ask,{strategy='value',limit=Infinity,restored}={}){
   const record=[];
-  let paid=0,initial,queries=0;
+  let paid=0,initial,queries=0,halted=false;
   while(true){
     const remaining=(options.remaining??Infinity)-paid;
     const r=consultation(family,{...options,record,remaining});
     initial??=r.classes;
     const q=strategy==='first'?r.unpaid[0]:strategy==='value'?r.best?.probe:undefined;
-    if(!q||record.length>=limit||!r.candidates.length)
+    if(halted||!q||record.length>=limit||!r.candidates.length)
       return {initial,queries,paid,record,classes:r.classes,choices:r.base.calls};
     const observed=ask(q.input);
     paid+=cost(q);queries++;
     record.push({input:q.input,observed});
+    if(restored&&!restored(q.input))halted=true;
   }
 }
