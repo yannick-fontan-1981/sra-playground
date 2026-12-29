@@ -12936,3 +12936,20 @@ Le [verdict](evidence/U378z-verdict.json) confirme 61 parties sur 138, 448 nivea
 Les colonnes de rappel et de classement portent sur 207 leçons. La transformation reste compatible avec les unités observées. Une méthode peut comparer des alternatives d’une autre unité. Fréquence des noms et copies d’une même signature ne donnent aucune voix supplémentaire. Le coût classe les propositions par nombre de changements, en payant aussi la recombinaison et le passage entre unités. Dès la troisième ligne, les colonnes « dans les parents » précèdent le contrôle de jonction.
 
 La réussite du petit test inverse après avoir révélé la bonne transformation ne discrimine pas convenablement les méthodes. Avec l’admission la plus large, une autre méthode passe les deux orientations pour chacun des 204 cas couverts. Le nom de la méthode d’origine ne fournit donc pas un critère de décision suffisant. Le prochain contrôle devra cacher les résultats, payer les demandes de lecture et juger un effet utile sur une autre situation. Cette étude hors ligne ne donne aucun crédit ARC.
+
+### U388f · Masquer les deux lois et payer les interventions
+
+[Mesure et décisions par contrat](evidence/U388f-effects.json). Chaque contrat donne deux situations. Il faut choisir, dans la seconde, laquelle de deux modifications changera le résultat. Le pilote expérimental hors ligne reçoit seulement les modifications admissibles à essayer et les conventions de lecture. Il peut faire jusqu’à deux expériences sur la première situation. Chaque question coûte une intervention et une restauration conventionnelle. Aucun résultat de la seconde situation ne sert aux choix. Les autres leçons des 60 sources forment la mémoire après exclusion U28. Une même prévision et les mêmes décisions ne donnent qu’une voix, même sous plusieurs noms.
+
+Les quatorze modifications ici changent des listes d’arguments et ne sont pas les quatorze questions de l’élargissement. Chaque couple de situations passe dans les deux sens. Sur 414 orientations, 253 concernant 149 contrats présentent une alternative décisive. L’examinateur connaît deux réponses pour 15 316 paires. Dans 4 787 paires, une commande modifie la sortie et l’autre la préserve. C’est sur ces paires qu’il note le choix. Elles sont corrélées et ne représentent pas 4 787 cas indépendants.
+
+| Parents, stratégie | Questions | Justes | Erreurs | Indécisions | Justes moins erreurs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Compatibles, aucun essai | 0 | 3 973 | 722 | 92 | 3 251 |
+| Proches, aucun essai | 0 | 3 569 | 576 | 642 | 2 993 |
+| Compatibles, deux premiers essais possibles | 826 | 3 789 | 530 | 468 | 3 259 |
+| Compatibles, valeur de la décision | 637 | 3 934 | 467 | 386 | 3 467 |
+| Proches, deux premiers essais possibles | 811 | 2 181 | 385 | 2 221 | 1 796 |
+| Proches, valeur de la décision | 350 | 2 949 | 435 | 1 403 | 2 514 |
+
+L’essai actif à mémoire large réduit les erreurs de 255 mais perd 39 réponses justes. Le solde progresse dans 86 orientations et baisse dans 72. L’interaction entre filtre de proximité et choix actif vaut −695 sur ce solde (2 514 − 2 993 − 3 467 + 3 251). Une famille sémantiquement proche peut manquer du bon comportement. L’expérience suivante conservera des familles concurrentes d’une autre provenance compatible, même après spécialisation. Il s’agit d’un test de mécanisme symbolique, sans nouvelle victoire native.
