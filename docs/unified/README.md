@@ -12594,3 +12594,9 @@ Les 207 couples gagnent des cas dans cet exercice. Les deux plafonds à 1 656 su
 * Les 182 tests passent. Le coût de remise en état dépend maintenant de l’observation. Deux réponses indiscernables réservent le coût le plus élevé du groupe. Le contrôle U375b est reproduit à l’identique.
 
 Le résultat limité et sa concentration justifient une expérimentation réversible sur le pilote. Les données ne soutiennent aucune règle de dosage universelle.
+
+### U374c · Contrôler l’admission au vote en plus de l’arbitrage final
+
+**Régression.** [U372z](evidence/U372z-verdict.json) perd deux jeux et dix niveaux sur U350p, sans gain compensatoire. Bilan de 59 jeux et 438 niveaux en 15 583 gestes. Le raisonnement de contact émet 6 590 propositions, 782 sont choisies et aucune de celles-ci ne termine immédiatement le niveau. Les 28 crédits associés à une tentative d’arrivée compatible avec le geste d’un autre raisonnement autorisent des propositions ultérieures. Sur les 713 propositions impliquant une matière hypothétique, 49 sont choisies. Huit entrées sont confirmées, douze refusées et 37 indécidables. Ces comptes agrégés ne permettent pas de localiser la cause des régressions. Aucun échec individuel n’a été ouvert.
+
+Limiter une correction tardive ne limite pas le droit de concourir de la proposition d’origine. Le candidat `routepermission` applique la condition de U373b avant le vote commun. Une proposition sans autorisation peut toujours faire une prévision et apprendre du geste retenu par une autre compétence. Les 183 tests passent. Sur les cinq témoins de développement, 257 des 269 propositions restent observatrices, 12 participent au vote, dont trois hypothèses d’arrivée immédiate. Le pilote garde les 33 niveaux en 512 gestes. Le test masqué reste indispensable, le témoin court ne détectait pas les pertes de U372z.

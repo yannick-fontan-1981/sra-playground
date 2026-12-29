@@ -174,6 +174,9 @@ export class Inferences{
     for(const study of this.probes){
       const test=study.propose(s.raw??s,menu,left);
       if(!test)continue;
+      // The observer retains the proposal made before the action even
+      // if it cannot enter the pool of competing plans.
+      if(study===this.contactExperiments&&this.admitRoute&&!this.admitRoute(study,menu))continue;
       const {command,proof,utility,terminal}=test,t=command.p&&locus(s,command.p);
       const previous=this.progress;
       const continued=previous?.study===study&&test.suffix===previous.remaining-1&&test.suffix<=left

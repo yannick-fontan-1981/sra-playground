@@ -26,21 +26,35 @@ export class RouteAuthority{
     this.open=undefined;
     this.mistakes=new Set();
   }
+  eligible(q){
+    const kind=qualification(q,this.level);
+    const body=q&&q.subject;
+    const consistent=!!q?.rule&&body.p.every((u,i)=>u+q.rule.vector[i]===q.t.expected[i]);
+    return consistent&&kind;
+  }
+  admit(study,menu,receipt){
+    const q=routeEvidence(study,menu);
+    receipt.considered++;
+    if(!q||!this.eligible(q)){receipt.unproven++;return false}
+    if(this.mistakes.has(q.t.subject)){receipt.invalidated++;return false}
+    receipt.admitted++;
+    if(q.t.terminal)receipt.direct++;
+    if(q.t.proof.retained)receipt.continued++;
+    return true;
+  }
   decide(study,plan,available,menu,tried,realize,protectedChoice){
     this.open=undefined;
     const q=routeEvidence(study,menu),r=this.counts;
     if(!q)return;
     r.proposals++;
-    const t=q.t,c=t.command,kind=qualification(q,this.level);
+    const t=q.t,c=t.command,kind=this.eligible(q);
     if(!q.distinct)r.ambiguous++;
     if(!q.other.length)r.single++;
     if(t.proof.learned)r.likely++;
     if(q.established)r.demonstrated++;
     if(t.proof.learned&&q.established)r.both++;
     if(!q.stable)r.unsupported++;
-    const body=study.pending.all.actor;
-    const consistent=q.rule&&body.p.every((u,i)=>u+q.rule.vector[i]===t.expected[i]);
-    if(!kind||!consistent){r.unverified++;return}
+    if(!kind){r.unverified++;return}
     r.recognized++;
     if(t.proof.retained)r.advanced++;
     if(!plan||!move(plan.command.d)||!available?.length){r.frozen++;return}

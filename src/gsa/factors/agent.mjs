@@ -358,6 +358,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    routePermission:!!checkpoint.routePermission&&!cut.includes('routepermission'),
     routeDetours:!!checkpoint.routeDetours&&!cut.includes('routedetours'),
     earnedRoute:!!checkpoint.earnedRoute&&!cut.includes('earnedroute'),
     imagineSurface:!!checkpoint.imagineSurface&&!cut.includes('imaginesurface'),
@@ -561,6 +562,10 @@ export class Reasoner{
     if(options.earnedRoute){
       this.authority=new RouteAuthority('demonstrated');
       this.stats.routeAuthority=this.authority.counts;
+      if(options.routePermission&&this.inferences){
+        const a=this.stats.routePermission={considered:0,unproven:0,invalidated:0,admitted:0,direct:0,continued:0};
+        this.inferences.admitRoute=(study,menu)=>this.authority.admit(study,menu,a);
+      }
     }
     if(options.routineEscape){
       this.circuits=new RecurringPaths({flow:options.sweepEscape});

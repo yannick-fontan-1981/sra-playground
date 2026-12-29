@@ -26,5 +26,5 @@ export function routeEvidence(study,menu){
   if(t.proof.learned&&established)terms.push('learnedControl');
   if(distinct&&established)terms.push('establishedChoice');
   if(t.proof.learned&&t.proof.retained)terms.push('learnedContinuation');
-  return {terms,t,exact,other,established,stable,distinct,rule};
+  return {terms,t,exact,other,established,stable,distinct,rule,subject:q.all.actor};
 }

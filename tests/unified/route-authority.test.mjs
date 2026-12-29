@@ -57,3 +57,22 @@ test('the permission can be withheld separately from proposing a route',()=>{
   r.boundary();assert.equal(r.stats.routeAuthority.executed,0);
   assert.ok(!go(r.authority,{study:{},command:{d:2}}));
 });
+
+test('eligibility applies before the common vote and keeps a rejected prediction observable',()=>{
+  const a=new RouteAuthority('demonstrated');
+  const q=option({learned:false}),prior=q.study.pending;
+  const m={considered:0,unproven:0,invalidated:0,admitted:0,direct:0,continued:0};
+  assert.equal(a.admit(q.study,[1,2,3,4],m),false);
+  assert.equal(q.study.pending,prior);
+  const valid=option({retained:true});
+  assert.equal(a.admit(valid.study,[1,2,3,4],m),true);
+  a.mistakes.add(valid.trialInference.subject);
+  assert.equal(a.admit(valid.study,[1,2,3,4],m),false);
+  assert.deepEqual(m,{considered:3,unproven:1,invalidated:1,admitted:1,direct:0,continued:1});
+  const c=configuration('factoredroutepermissionwithoutroutepermission');
+  assert.ok(c.earnedRoute&&!c.routePermission);
+  const r=new Reasoner([],{inferences:true,contactExperiments:true,earnedRoute:true,routePermission:true});
+  r.boundary();
+  assert.ok(r.inferences.admitRoute(valid.study,[1,2,3,4]));
+  assert.equal(r.stats.routePermission.admitted,1);
+});
