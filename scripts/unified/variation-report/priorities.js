@@ -3,7 +3,7 @@ const priorities=data.priority.rows;
 const studyGroups={frame:'Repères et séquences',access:'Accès et durée',count:'Comptage et attribution',
   conclusion:'Achèvement du plan',resources:'Ressources et conflits',memory:'Mémoire et reprise',structure:'Relations et décomposition'};
 const decisions={model:'Modèle en aval',keep:'Essai suspendu',probe:'Essai déclenché',unchanged:'Même essai utile'};
-const priorityFilter={role:'',decision:'',group:'',current:priorities[0].i};
+const priorityFilter={role:'',decision:'',group:'',effect:'',current:priorities[0].i};
 function collectionTotals(){
   const {screen:s,totals:t}=data.priority;
   return '<h2>Les '+t.selected+' compositions prioritaires</h2><section class="card" id="priorityPanel">'+
@@ -11,8 +11,8 @@ function collectionTotals(){
     '<p class="primary">Sur les 50 principes en aval, '+t.decisions.probe+' engagent une expérience, '+t.decisions.keep+' y renoncent et un conserve le même choix. Les 50 autres destinataires sont des modèles.</p>'+
     '<p>Quand le contexte change, '+t.boundaries.vanishes+' effets disparaissent et '+t.boundaries.reverses+' s’inversent. '+
     'On impose le lien entre les deux fonctions. Un jeu inconnu peut faire intervenir d’autres causes.</p>'+
-    '<div class="tools"><select aria-label="Famille de composition" id="selectGroup"></select><select aria-label="Sens de transmission" id="selectRole"></select>'+
-    '<select aria-label="Décision en aval" id="selectDecision"></select></div>'+
+    experimentTotals()+'<div class="tools"><select aria-label="Famille de composition" id="selectGroup"></select><select aria-label="Sens de transmission" id="selectRole"></select>'+
+    '<select aria-label="Décision en aval" id="selectDecision"></select><select aria-label="Effet concret" id="selectEffect"></select></div>'+
     '<div class="tools"><select aria-label="Composition prioritaire" id="priorityChoice" style="flex:1 1 460px"></select>'+
     '<button id="priorityOpen">Examiner les mesures →</button></div><div id="prioritySummary" aria-live="polite"></div>'+
     box('Comment les 100 ont été choisies',
@@ -27,7 +27,7 @@ function bindCollection(){
   const label=r=>r.id+' · '+atIndex(r.a).name+' → '+atIndex(r.b).name;
   const update=()=>{
     const rows=priorities.filter(r=>(!current.role||r.role===current.role)&&
-      (!current.group||r.group===current.group)&&(!current.decision||current.decision===r.results[0].decision));
+      (!current.group||r.group===current.group)&&(!current.effect||subjectType(r)===current.effect)&&(!current.decision||current.decision===r.results[0].decision));
     box.replaceChildren(...rows.map(r=>option(r.i,label(r))));
     box.disabled=$('priorityOpen').disabled=!rows.length;
     if(!rows.length){read.textContent='Aucun cas de cette famille ne remplit ces conditions. Élargissez un filtre.';return}
@@ -37,7 +37,7 @@ function bindCollection(){
       escapeHtml(selected.hypothesis)+'</p><p class="hint">'+escapeHtml(selected.challenge)+'</p>';
   };
   for(const [k,name,list]of [['group','Toutes les familles',studyGroups],['role','Tous les sens',
-      Object.fromEntries(['MM','MP','PM','PP'].map(v=>[v,orientation(v)]))],['decision','Tous les résultats',decisions]]){
+      Object.fromEntries(['MM','MP','PM','PP'].map(v=>[v,orientation(v)]))],['decision','Toutes les décisions',decisions],['effect','Tous les effets',responseLabels]]){
     const el=$('select'+cap(k));
     el.replaceChildren(option('',name),...Object.entries(list).map(([v,t])=>option(v,t)));
     el.value=current[k];el.onchange=()=>{current[k]=el.value;update()};
@@ -50,10 +50,10 @@ function studyPanel(serial){
   const k=priorityMap.get(serial);
   if(k==null)return '';
   const row=priorities[k],t=row.results[0];
-  const options=row.results.map((r,i)=>'<option value="'+i+'">'+r.n+'</option>').join('');
-  return '<section id="study" class="card"><div class="barline"><span class="eyebrow">Priorité '+(k+1)+' / '+priorities.length+
+  const options=row.results.map((r,i)=>'<option value="'+r.n+'">'+r.n+'</option>').join('');
+  return experimentPanel(row)+'<section id="study" class="card"><div class="barline"><span class="eyebrow">Priorité '+(k+1)+' / '+priorities.length+
     ' · '+studyGroups[row.group]+'</span><span class="badge">'+decisions[t.decision]+'</span></div>'+
-    '<p class="primary">'+escapeHtml(row.hypothesis)+'</p><p><b>Épreuve proposée</b> · '+escapeHtml(row.challenge)+'</p>'+
+    '<p class="hint">Cette seconde fiche isole le raccord des deux fonctions. Le résultat de la situation simulée apparaît plus haut.</p>'+
     '<h3>Transmission entre les deux programmes</h3><div class="tools"><label for="studySize">Taille</label><select id="studySize">'+options+'</select>'+
     '<select aria-label="Condition de contrôle" id="studyMode"><option value="active">Mesure transmise</option><option value="fixed">Mesure figée</option>'+
     '<option value="other">Autre contexte</option><option value="hidden">Mesure absente</option></select></div>'+
@@ -70,8 +70,9 @@ function bindStudy(serial,left,right){
   const k=priorityMap.get(serial);
   if(k==null)return;
   const row=priorities[k];
+  bindExperiment(row);
   function refresh(){
-    const t=row.results[+$('studySize').value],mode=$('studyMode').value;
+    const t=row.results.find(r=>r.n===+$('studySize').value),mode=$('studyMode').value;
     const from=[t.initial,t.final],to=t[mode],value=(t,i)=>i<t.length?reading(t[i]):'absent';
     const er=i=>'E'+(i+1);
     const branch=right.b[mode==='other'?1-t.right:t.right];
@@ -93,7 +94,7 @@ function bindStudy(serial,left,right){
   $('prevStudy').onclick=()=>openSerial(priorities[k-1].i);
   $('nextStudy').onclick=()=>openSerial(priorities[k+1].i);
   $('allStudies').onclick=()=>{
-    Object.assign(priorityFilter,{group:'',role:'',decision:'',current:serial});
+    Object.assign(priorityFilter,{group:'',role:'',decision:'',effect:'',current:serial});
     go({view:'totals'});$('priorityPanel').scrollIntoView({block:'center'});
   };
   $('studySize').onchange=$('studyMode').onchange=refresh;

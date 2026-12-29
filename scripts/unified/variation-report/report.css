@@ -109,3 +109,18 @@ select,input{font-size:16px}.trials td:nth-child(2):before{content:"A · "}.tria
 .trialData td:nth-child(5):before{content:"Mesure"}.trialData td:nth-child(6):before{content:"Décision"}
 #priorityPanel select{width:100%;text-overflow:ellipsis}
 }
+
+#experiment .primary,#priorityPanel h3{margin-top:14px}
+#experiment .mono{white-space:normal;overflow-wrap:anywhere}
+#experiment .challengeData{table-layout:fixed;overflow-wrap:anywhere}
+.challengeData th:first-child{width:12%}.challengeData th:nth-child(3){width:32%}
+@media(max-width:660px){
+.challengeData,.challengeData tbody,.challengeData tr{display:block}
+.challengeData thead{display:none}
+.challengeData tr{padding:10px 0;border-bottom:1px solid var(--line)}
+.challengeData td{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px;padding:2px 0;border:0}
+.challengeData td:before{font-size:.9em;color:var(--muted)}
+.challengeData td:first-child:before{content:"Essai"}.challengeData td:nth-child(2):before{content:"Conditions"}
+.challengeData td:nth-child(3):before{content:"Signal"}.challengeData td:nth-child(4):before{content:"Mesure"}
+.challengeData td:nth-child(5):before{content:"Signal figé"}
+}
