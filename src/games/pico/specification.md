@@ -125,6 +125,8 @@ Pour activer la [relance](../../gsa/revive-search.ts) dans un client TypeScript 
 
 #### Relais et plans de remplissage
 
+Avant la recherche, le relais [ferme les voies sans issue](../../gsa/close-leaves.ts) tant qu’elles ne contiennent ni une charge, ni une destination, ni le point de départ. La marche doit être réversible et le jeu doit permettre uniquement de pousser les charges. La vérification finale conserve les transitions d’origine.
+
 Le mode `createRelayTransportPortfolio(limit, bytes, 'stream')` réserve une des deux recherches initiales à un [flux de plans](../../gsa/plan-stream.ts). Trois configurations construisent leur ordre par tranches. Seuls les ordres complets et distincts déclenchent une recherche. Les tranches commencent à 2 048 développements puis doublent. Le nombre d’objectifs occupés sur les préfixes publiés donne la priorité au tour suivant. Les budgets incluent la construction des ordres.
 
 Les relais de transport donnent la priorité aux préfixes inédits, puis aux suffixes les plus longs avant toute nouvelle tentative. Chaque suffixe reçoit un essai. Une affectation tenant compte du côté de l’opérateur écarte les cibles inaccessibles dans le modèle à une charge. Les objectifs déjà occupés par des charges immobilisées servent à diversifier les essais, sans fusionner les états.

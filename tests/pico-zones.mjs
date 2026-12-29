@@ -1,5 +1,7 @@
 import test from 'node:test';
 import { diagonalChain } from '../src/gsa/diagonal-chain.ts';
+import { closeLeaves } from '../src/gsa/close-leaves.ts';
+import { pushStep } from '../src/gsa/push-step.ts';
 import assert from 'node:assert/strict';
 import { board } from '../src/games/pico/board.ts';
 import { distinctSlots, probeProjection } from '../src/gsa/projection.ts';
@@ -160,6 +162,13 @@ test('Projected forward and inverse searches agree with exhaustive play', (t) =>
       }
     }
     const expected = possible(b);
+    const trimmed = closeLeaves(b.floor, (p) => b.directions.map((d) => p + d), [
+      b.start.player,
+      ...b.start.boxes,
+      ...b.goals,
+    ]);
+    if (trimmed.size !== b.floor.size)
+      assert.equal(possible({ ...b, step: pushStep(trimmed, b.directions) }), expected, text);
     if (expected) assert.equal(diagonalChain(b)(b.start), false, text);
     if (expected) satisfiable++;
     const corral = ['frontier', 'grow', 'maximal'][Math.floor(i / 3) % 3];
@@ -200,6 +209,12 @@ test('Projected forward and inverse searches agree with exhaustive play', (t) =>
   }
   t.diagnostic(JSON.stringify({ satisfiable, selected }));
   assert.ok(satisfiable >= 200 && selected > 0);
+});
+
+test('Empty leaves close recursively up to a protected location without changing the original graph', () => {
+  const path = new Set([1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual([...closeLeaves(path, (n) => [n - 1, n + 1], [3, 5])], [3, 4, 5]);
+  assert.equal(path.size, 7);
 });
 
 test('Capped diagonal chains allow a legal inward goal and both mirror orientations', () => {
