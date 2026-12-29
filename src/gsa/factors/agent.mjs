@@ -7,6 +7,7 @@ import {ContinuationTests,testCounts} from './continuation-tests.mjs';
 import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
+import {curveCounts} from './exposure-curve.mjs';
 import {MaterialAnalogies,comparisonCounts,materialCoverage,arbitrationCounts} from './variations/situations.mjs';
 import {InputStudy,inputCounts,activityCounts} from './variations/input-study.mjs';
 import {PulseStudy,pulseCounts} from './variations/pulse.mjs';
@@ -317,6 +318,7 @@ export function configuration(policy){
     distinctCopies:!!checkpoint.distinctCopies&&!cut.includes('copycredits'),
     retainedCredits:!!checkpoint.retainedCredits&&!cut.includes('retainedcredits'),
     revisitRules:!!checkpoint.revisitRules&&!cut.includes('liveconnections'),
+    curveTest:!!checkpoint.curveTest&&!cut.includes('sampling'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -481,6 +483,8 @@ export class Reasoner{
       this.stats.likeness??=comparisonCounts(),this.analogyEvidence??=new Map(),
       undefined,this.stats.projectionUsage??=materialCoverage(),
       this.options.analogyOrder?(this.stats.analogyOrder??=arbitrationCounts()):undefined);
+    if(this.world.likeness&&this.options.curveTest)
+      this.world.likeness.curve=this.stats.curve??=curveCounts();
     if(this.options.signalTests&&this.world.likeness)this.world.signalTests=new InputStudy(
       this.world.likeness,this.stats.signalTests??=inputCounts(),this.signalLearning??=new Map());
     if(this.options.observeStages&&this.world.signalTests)

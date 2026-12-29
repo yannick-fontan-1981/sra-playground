@@ -1,5 +1,6 @@
 // Online transfer of the *form* of a controlled contrast. Do not infer
 // identical roles, a causal effect or a goal from a numerical resemblance.
+import {anticipateCurve,gradeCurve} from '../exposure-curve.mjs';
 import {library,transfer,certificate,alternativesAfterScaling,elementary,rankMeasurements} from './analogy.mjs';
 import {locus,move,unit} from '../scene.mjs';
 import {opKey} from '../effects.mjs';
@@ -184,6 +185,11 @@ export class MaterialAnalogies{
     if(!selected)return;
     const {match,choice,command}=selected;
     const proof={...match,initial:opKey(actual(initial.command,initial)),command:opKey(command),gain,switched:!!gain};
+    if(this.curve){
+      const limit=match.quantity==='distances'?max*(s.w+s.h):max;
+      const prepared=anticipateCurve(this.provenance.get(match),match.values,match.cell,limit);
+      (this.blindCurves??=new WeakMap()).set(proof,prepared);
+    }
     for(const answer of this.provenance.get(match)){
       const all=supportOf(answer);
       for(const i of all)this.coverage.compatible[i]=1;
@@ -223,6 +229,10 @@ export class MaterialAnalogies{
       if(!Number.isSafeInteger(value)){
         c.unread++;verdict={measured:false};
       }else{
+        if(this.curve&&this.blindCurves?.has(proof)){
+          gradeCurve(this.curve,this.blindCurves.get(proof),value);
+          this.blindCurves.delete(proof);
+        }
         const {projections,additive}=proof;
         const answers=projections.map(t=>t.value===value);
         const actual=Number(answers[0]),baseline=Number(additive===value);

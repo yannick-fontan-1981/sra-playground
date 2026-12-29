@@ -11453,3 +11453,20 @@ Contrôle par `node scripts/unified/variation-grounding.mjs --check U303b` et `n
 Q14.050 rejoint Q08.059. Quand les rôles visibles sont redistribués, il faut pouvoir réexaminer les relations d’un support déjà rencontré. La mémoire des visites conserve les bénéficiaires physiques, tandis que les correspondances courantes sont recalculées à partir de l’affichage présent. Dans une paire composée d’un ancien et d’un nouvel objet, la simulation doit tenir compte des deux supports pour le déplacement et d’une seule nouvelle identité pour le compteur. Si les deux ont été visités, la relation peut rester utile pour se déplacer sans contribuer au compteur. L’arrivée et l’incrément prévu sont vérifiés séparément sur le retour public. Une contradiction fait suspendre la loi. Aucune nouvelle association n’est admise si plusieurs destinataires restent indiscernables.
 
 Édition `counted-factoredliveconnections`, comparée à son parent avec `withoutliveconnections`. Les essais de `tests/unified/variation-credits.test.mjs` font varier le sens du passage, le remaniement des partenaires, l’ambiguïté, l’absence d’incrément et le retrait du lien. La mesure de la composition en jeu restera distincte de ces essais construits.
+
+### U305a · est-ce que 100 variantes par question suffisent ?
+
+[Comparaison à taille variable](evidence/U305a-richness.json.gz). On mesure la projection effectivement conservée par l’index des analogies et non la similitude des textes. Pour une taille de laboratoire donnée, deux fiches se confondent dans cette mesure si elles engendrent exactement le même ensemble de clés des trois lectures visibles et le même coefficient de reconstruction pour les quatre masques. À sept échelles, 1 399 idées représentent 230 ensembles distincts de projections. Le groupe le plus fréquent en réunit 138. Q01.042 « Destination ou moyen » partage ses projections avec 34 autres idées dont Q01.043 « Objet qui définit l’axe ». Cela ne prouve ni l’équivalence des programmes, ni l’égalité de leur poids dans le classement par question. Cela indique ce que l’on perd en ne transférant que ces projections. La dernière idée non indexable par ce canal reste exécutable par un autre usage.
+
+Pour mesurer l’effet de la quantité, on conserve exactement les mêmes mesures cibles à toutes les tailles, avec exclusion de la question entière de la cible. Chacune des vingt rotations prend 5, 10, 25, 50, 75 puis 100 idées dans chacune des autres questions. À une largeur donnée chaque idée apparaît aussi souvent que les autres. On classe à froid avant de lire la quatrième mesure. En l’absence d’analogie on garde la règle élémentaire. Les cas corrélés et les rotations ne sont pas des répétitions expérimentales indépendantes. Il reste 57 003 lectures non uniformes, dont 7 682 valeurs nouvelles.
+
+| Idées par question | Bonne valeur dans les possibilités | Bonne valeur classée première | Inédite dans les possibilités | Inédite classée première |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 86,16 % | 67,51 % | 40,37 % | 22,75 % |
+| 10 | 90,57 % | 67,71 % | 47,22 % | 23,98 % |
+| 25 | 93,29 % | 68,10 % | 56,22 % | 20,29 % |
+| 50 | 94,99 % | 67,94 % | 64,86 % | 21,70 % |
+| 75 | 95,91 % | 68,48 % | 71,17 % | 21,08 % |
+| 100 | 96,52 % | 68,85 % | 75,48 % | 20,26 % |
+
+L’enrichissement apporte des possibilités. Le premier choix bénéficie peu de cette augmentation sur cet ensemble construit, et se dégrade sur les cas inédits entre les deux extrêmes. Cette courbe ne prédit pas le comportement à 200 ni le taux de réussite d’un jeu. L’édition `counted-factoredsampling` effectue les six comparaisons sur les gestes du pilote U304a à trajectoire constante, sans agir et sans modifier la mémoire de classement. Les mesures de jeu portent uniquement sur les situations qui ont atteint l’étage d’analogie. Un essai est conservé dans les vingt rotations, dont la moyenne est utilisée. Les essais U298a des cent compositions constituent une autre expérience. Reproduction par `node scripts/unified/variation-richness.mjs --check U305a` et `node --test tests/unified/variation-richness.test.mjs`.
