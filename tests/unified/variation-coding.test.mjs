@@ -48,3 +48,21 @@ test('changing the process instead of a proposed answer can reverse a forecast',
   assert.notEqual(observe('inversion',48,2).value,observe('inversion',48,2,{context:{dependent:true}}).value);
   assert.throws(()=>observe('inversion',48,2,{context:{accessible:false}}));
 });
+test('fourteen banks of one hundred procedures work at every supported size',()=>{
+  assert.equal(questions.length,14);
+  for(const axis of questions){
+    const indices=Array.from(variantsFor(axis).keys());
+    assert.deepEqual(indices,Array.from({length:100},(_,i)=>i+1));
+    for(const index of indices)for(let size=2;size<=8;size++)for(let input=0;input<4;input++){
+      const result=observe(axis,index,input,{size});
+      assert.deepEqual(JSON.parse(JSON.stringify(result)),result,axis+'/'+index);
+    }
+  }
+});
+test('invariances fail if the necessary precautions are removed',()=>{
+  for(const [axis,k,i,context] of [
+    ['recursion',53,3,{align:false}],['recursion',59,3,{reuseFullCost:true}],
+    ['recursion',65,1,{testBoth:false}],['conditionality',7,3,{independentAccess:true}],
+    ['reciprocity',19,1,{firstWall:1}]
+  ])assert.notEqual(observe(axis,k,i).value,observe(axis,k,i,{context}).value);
+});

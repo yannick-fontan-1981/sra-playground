@@ -11261,3 +11261,9 @@ Les lectures changent de résolution et de portée sur des trajectoires, des blo
 Les passages testés relient notamment trajets et affectations, arêtes et conditions, calendriers et motifs, arguments et instructions, acteurs et fonctions. Q13.040 applique des légendes propres aux lecteurs. Q13.062 exige un contraste au contour avant d’y situer une réponse. Q13.100 expose le cas où la conséquence à mesurer a disparu du nouveau milieu. Aucun changement de sonde ne fournit à lui seul un témoin inexistant.
 
 [Procédures](../../src/gsa/factors/variations/transposition.mjs) et [mesures séparées](evidence/U290a-coding.json.gz). 100 variations sur 100 exécutées, 92 en accord avec la prévision initiale sur tous les réglages et 8 avec au moins un écart. Cumul de 1300 sur 1 400. Ces mesures portent sur des expériences construites.
+
+### U291a · Récursivité
+
+Les essais portent sur les domaines de réapplication, la réduction, les arrêts, les propagations, le réemploi de résultats et la révision. Les invariances de Q14.053, Q14.059 et Q14.065 cessent de tenir si on omet la translation, réemploie un prix complet ou ne vérifie que la première prévision. Les 39 200 lectures sur les sept tailles admises ont été contrôlées. Bilan des quatre tailles de référence sur 1 400 mécanismes distinctement appelables, 1 323 accords et 77 écarts. Les 289 800 propositions par face du socle de 207 demandent encore une confrontation à leurs opérations. Aucune décision en jeu n’est attribuée au seul fait d’exécuter ces expériences.
+
+[Procédures](../../src/gsa/factors/variations/recursion.mjs) et [mesures séparées](evidence/U291a-coding.json.gz). 100 variations sur 100 exécutées, 92 en accord avec la prévision initiale sur tous les réglages et 8 avec au moins un écart. Cumul de 1400 sur 1 400. Ces mesures portent sur des expériences construites.
