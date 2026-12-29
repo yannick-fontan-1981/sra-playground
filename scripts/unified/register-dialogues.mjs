@@ -11,9 +11,9 @@ const range=n=>Array.from({length:n},(_,i)=>i);
 const modes=['runs','marks','unit'];
 const same=(a,b)=>a?.length===b?.length&&a.every((x,i)=>x===b[i]);
 const limit=24;
-export function terminal(width,spacing,mixed=false){
+export function terminal(width,spacing,mixed=false,extra=[]){
   // Second presentation exchanges axes, palette and slot widths.
-  const point=(x,y)=>mixed?[y,x]:[x,y],palette=mixed?[5,3]:[1,2];
+  const point=(x,y)=>mixed?[y,x]:[x,y],palette=[...(mixed?[5,3]:[1,2]),...extra];
   const targets=[point(4,12),point(10,12)];
   const buttons=palette.map((c,i)=>({c,p:point(16+i,14)}));
   const board={ink:0,field:targets.map(p=>({p})),map:{locate:p=>p,basis:[point(1,0),point(0,1)]}};
@@ -42,7 +42,8 @@ export function terminal(width,spacing,mixed=false){
     const hits=new Map();
     let end=limit;
     for(const [j,i]of symbols.entries()){
-      const size=mixed&&i?5-width:width;
+      const size=Array.isArray(width)?width[i]:mixed&&i?5-width:width;
+      assert(Number.isSafeInteger(size)&&size>=1&&size<=4);
       for(let k=0;k<size;k++){
         const p=lane(--end);
         rows[p[1]][p[0]]=palette[i];hits.set(key(p),j);

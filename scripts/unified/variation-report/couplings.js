@@ -159,6 +159,22 @@ function panelHistory(native){
     }))+isolated+factorialPanel()+coverage+'<p class="hint">Les résultats avec et sans compteur servent à contrôler la mesure. Les passages répétés sur ce panel ne sont pas des évaluations sur de nouveaux univers.</p></section>';
 }
 
+function partialReport(rows){
+  if(!rows.some(t=>t.partial))return '';
+  const d=data.edits.groups;
+  const cases=(t,k)=>d.fixed[t][k]+d.mixed[t][k];
+  return '<h4>Conserver ce qui est déjà connu dans une suite incomplète</h4>'+
+    '<p>Après deux insertions de A, l’apparition de B peut faire perdre la lecture des deux A. On conserve la largeur déjà vérifiée pour A et on teste plusieurs découpages pour B. L’autre affichage doit soutenir le résultat.</p>'+
+    table(['Passage','Propositions avec mesure partielle','Effets comparés','Graduations décisives','Cas ambigus','Accords retrouvés','Accords perdus'],
+      rows.filter(r=>r.partial).map(({tag,partial:p})=>[qr(tag),...[p.proposed,p.compared,p.marked,p.ambiguous,p.recovered,p.overturned].map(fmt)]))+
+    '<p class="hint">Sur une même observation, le témoin requiert une mesure de tous les signes. Un compteur nul signifie que le cas n’a pas été observé. La mesure des accords est indépendante des victoires.</p>'+
+    '<details id="editProof"><summary>Contrôle indépendant sur '+fmt(cases('unit','attempts'))+' suites d’édition artificielles</summary>'+
+    '<p>On impose les insertions et effacements et on vérifie les adresses choisies. Les deux présentations diffèrent par la palette, les axes et les épaisseurs des signes. Le dernier groupe introduit un nouveau signe après la répétition du premier.</p>'+
+    table(['Lecture','Présentation fixe','Présentation modifiée','Total','Dont introduction tardive'],
+      [['runs','Plages'],['marks','Graduations'],['unit','Mesure complète'],['partial','Mesure partielle']].map(([k,title])=>
+        [title,fmt(d.fixed[k].complete),fmt(d.mixed[k].complete),fmt(cases(k,'complete')),fmt(data.edits.challenge[k])+' / '+fmt(data.edits.challenge.total)]))+
+    '</details>';
+}
 function registerMeasurements(native){
   const rows=native.filter(t=>t.units);
   if(!rows.length)return '';
@@ -169,7 +185,7 @@ function registerMeasurements(native){
     '<p>Une même commande peut comporter une lecture avant le geste et une après son effet. La comparaison suivante porte uniquement sur les effets des commandes retenues. Elle conserve la même prévision et les mêmes observations. Seule la lecture du registre change.</p>'+
     table(['Passage','Propositions','Gestes retenus','Prévisions conformes','Prévisions réfutées','Effets comparés','Nouveaux accords','Accords perdus'],
       rows.map(({tag,units:u})=>[qr(tag),...[u.proposals,u.selected,u.accepted,u.failed,u.compared,u.recovered,u.overturned].map(fmt)]))+
-    '<p class="hint">Une prévision conforme peut ne rien apporter au score. Un changement de lecture ne prouve pas à lui seul que le geste aurait été différent.</p></section>';
+    '<p class="hint">Une prévision conforme peut ne rien apporter au score. Un changement de lecture ne prouve pas à lui seul que le geste aurait été différent.</p>'+partialReport(rows)+'</section>';
 }
 function activityPanel(native){
   const group=data.review.groups,base=group.initial,extra=group.extra;

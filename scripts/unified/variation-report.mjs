@@ -123,6 +123,16 @@ export function headline(review,native){
   return {...result,tag:last.tag,base:base.tag,meter:meter?.tag??null};
 }
 
+export function checkedPartial(t){
+  if(!t.partialUnits)return;
+  const counts=checkedUnits(t),p=t.partialUnits;
+  const fields=['proposed','compared','marked','ambiguous','recovered','overturned'];
+  if(!counts||!fields.every(k=>Number.isSafeInteger(p[k])&&p[k]>=0)||
+     p.proposed>counts.proposals||p.compared>counts.compared||
+     p.marked+p.ambiguous>p.compared||p.recovered+p.overturned>p.compared)
+    throw Error('Inconsistent partial unit comparison');
+  return Object.fromEntries(fields.map(k=>[k,p[k]]));
+}
 export function checkedUnits(t){
   if(!t.unitChecks)return;
   const u=t.unitChecks;
@@ -176,7 +186,7 @@ function joinedTrials(book,ideas,review){
   const native=panels.slice(start).map(tag=>{
     const t=evidence(tag);
     checkMeter(t,review);
-    return {tag,...t.unitChecks&&{units:checkedUnits(t)},totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
+    return {tag,...t.unitChecks&&{units:checkedUnits(t)},...t.partialUnits&&{partial:checkedPartial(t)},totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
       additions:t.enrolled.length,source:t.source,cohort:t.reference,history:t.prior,cost:t.cost,manifest:t.code.manifest,footprint:t.footprint,
       ...t.families&&{families:t.families},trajectory:t.trajectory??null,paired:t.paired??null,effort:t.jointEffort??null,needs:t.needs??null,...t.pulse&&{pulse:t.pulse},
       ...t.likeness&&{likeness:t.likeness,projections:t.projections},
@@ -244,7 +254,7 @@ export function packet(){
   const diversity={frames,bounds:evidence('U314a','ambiguity'),neighbors:evidence('U314a','neighbors'),curve,native:decode(evidence('U305z').curve),projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
     groups:Object.fromEntries(classes.flatMap((t,i)=>t.map(k=>[k,i]))),classes};
   const routeEvidence=evidence('U308b','cooperation').results;
-  const data={exceptions,references:routeTable(review,'U340a'),diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas,review),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const data={edits:JSON.parse(readFileSync('docs/unified/evidence/U340a-dialogues.json','utf8')),exceptions,references:routeTable(review,'U340a'),diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas,review),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js','couplings.js','priorities.js','experiments.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);

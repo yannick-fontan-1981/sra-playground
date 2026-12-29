@@ -59,3 +59,25 @@ test('all older edit results reproduce and measured prefixes survive palette and
     assert(t.complete&&t.acquired===2&&t.verified===6);
   }
 });
+
+test('four distinct signs at four scales in every presentation order, with two intervening repeats',()=>{
+  // Separate from the two-sign development sample. The register must
+  // still be empty at the end of every sequence of twelve edits.
+  function permutations(xs){
+    return xs.length?xs.flatMap((x,i)=>permutations(xs.toSpliced(i,1)).map(v=>[x,...v])):[[]];
+  }
+  let count=0;
+  for(const mixed of [false,true])for(const pitch of [1,2,3,4]){
+    const device=terminal([1,2,3,4],pitch,mixed,[6,9]);
+    for(const [a,b,c,d]of permutations([0,1,2,3])){
+      for(const word of [[a,a,b,c,c,d],[a,b,b,c,d,d],[a,b,a,b,c,d]]){
+        const r=dialogue(device,word,'partial');
+        assert.equal(r.acquired,4);
+        assert.equal(r.verified,12);
+        assert(r.complete);
+        count++;
+      }
+    }
+  }
+  assert.equal(count,576);
+});

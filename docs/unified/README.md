@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U340a** · [Détail des réponses, croisements et fonctions exercées](evidence/U340a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U341a** · [Détail des réponses, croisements et fonctions exercées](evidence/U341a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -96,8 +96,9 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U326t](evidence/U326t-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U326q](evidence/U326q-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U326b](evidence/U326b-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
+| [U337z](evidence/U337z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U340a W016` lit un dossier, `--check U340a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U341a W016` lit un dossier, `--check U341a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11999,3 +12000,13 @@ Le candidat `counted-factoredpartialunits` ajoute la seule option `partialUnits`
 La [répétition complète de U339a](evidence/U340a-dialogues.json) conserve les chiffres des trois témoins. La règle locale termine 2 016 dialogues dans chaque présentation, soit 4 032 au total contre 2 754 avec l’exigence de calibration complète. Les 1 664 introductions tardives passent contre 386. Le banc a vérifié 20 544 insertions et 20 544 adresses d’effacement. Les [contrôles](../../tests/unified/partial-units.test.mjs) comprennent les situations où la vue indépendante contredit une lecture ainsi que les changements d’échelle incompatibles. Les essais imposent les opérations, présupposent la localisation du registre et conservent la largeur d’un signe pendant le dialogue. Aucune conclusion sur le score du pilote n’est tirée de ces résultats.
 
 **Qualification à l’aveugle.** La version conserve les [207 paires historiques](evidence/U340a-expansion.json), leurs [appels attestés dans les essais](evidence/U340a-questions.json.gz) et les [347 chemins de référence](evidence/U340a-routes.json). Comparer U337z et U340z à la référence, sans ouvrir de cas individuel. Les compteurs `partialUnits` comparent les mêmes attentes aux mêmes conséquences publiques avec et sans la nouvelle règle, uniquement en présence simultanée de signes mesurés et inconnus. Conserver séparément l’effet sur le score, l’effet sur les gestes et l’effet sur la lecture.
+
+### U341a · La première version intégrale sans perte retrouve les gestes de référence
+
+Le [verdict natif U337z](evidence/U337z-verdict.json) de `counted-factoredunitchecks` confirme 61 jeux sur 138, 447 niveaux sur 931 et 16 028 gestes, dont 32 annulations et 5 reprises. Les empreintes de scores et de commandes sont identiques à [U313z](evidence/U313z-verdict.json). La perte du premier candidat à [207 modèles et 207 principes](evidence/U341a-expansion.json) est donc récupérée avec les options actives. Aucun nouveau jeu admis. Durée cumulée 2 972,058 s et temps processeur 3 375,252 s. Ce panel déjà employé ne démontre pas un transfert sur des univers indépendants.
+
+**Effet mesuré.** Sur 76 lectures, les plages et les graduations divergent 66 fois. La lecture retenue diffère des graduations 66 fois et s’appuie 52 fois sur la largeur mesurée. Les 41 propositions retenues sont conformes à l’effet attendu, dont six fins avec crédit. Sur les 35 autres, pour la même prévision et la même observation, l’ancien lecteur aurait refusé 33 accords que le nouveau accepte. Aucun changement dans le sens inverse. On relève 22 insertions vérifiées et 15 acquisitions de mesure. Les accords restaurés peuvent maintenir un plan en cours. Ils ne constituent ni 33 nouvelles décisions ni 33 niveaux. La différence de source entre U325z et U337z reste à contrôler.
+
+**De la quantité à la décision.** La comparaison équilibrée des tailles d’index porte sur 123 prévisions, dont 35 valeurs absentes des trois observations de départ. Avec cinq variantes par question on dispose en moyenne de la valeur correcte dans 1,15 de ces 35 cas. Avec cent elle devient possible dans sept. Le classement initial la place en tête dans un seul cas à chacune des six tailles. Les 1 386 variantes compatibles, 27 prévisions exclusives et deux confirmations recensées dans une autre mesure n’y changent directement aucun choix. Dans l’étude des compositions, une expérience différente est retenue. Pour 25 résultats inédits, 14 sont présents parmi les options et aucune prévision principale n’est exacte. Ces dénominateurs concernent des mesures différentes. Le seul volume des variantes ne permet pas de conclure sur le transfert.
+
+**Contrôle indépendant.** Avec le même lecteur partiel U340a, les [576 nouvelles suites](../../tests/unified/partial-units.test.mjs) à quatre signes de largeurs distinctes passent les douze opérations. Elles couvrent les 24 ordres d’introduction, trois positions de répétition, quatre espacements et deux présentations. Le [registre des essais](evidence/U341a-questions.json.gz) distingue le test natif de la correction U337a du contrôle synthétique de son extension. Qualifier l’extension séparément et mesurer les appels sur la version effectivement retenue.

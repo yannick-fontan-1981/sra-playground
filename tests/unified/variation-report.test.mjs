@@ -149,3 +149,18 @@ test('headline tracks the most recent complete candidate, never an ablation or t
   assert.throws(()=>headline(review,[base,{...b,cohort:'new'}]));
   assert.throws(()=>headline({...review,rows:[{P:side}]},[base,b]));
 });
+
+test('partial unit counts concern a subset of measured edits, with no extra details',async()=>{
+  const {checkedPartial}=await import('../../scripts/unified/variation-report.mjs');
+  const {unitCounts}=await import('../../src/gsa/factors/register-units.mjs');
+  const unitChecks={...unitCounts(),inspections:8,proposals:4,selected:4,accepted:4,compared:4};
+  const totals={gestures:5};
+  const data={proposed:2,compared:2,marked:1,ambiguous:1,recovered:1,overturned:1};
+  const read=x=>checkedPartial({unitChecks,totals,partialUnits:{...data,...x}});
+  assert.deepEqual(read({source:'unused'}),data);
+  assert.equal(checkedPartial({unitChecks,totals}),undefined);
+  assert.throws(()=>checkedPartial({totals,partialUnits:data}));
+  for(const changes of [{proposed:5},{compared:5},{recovered:2},{ambiguous:2},{marked:-1},{overturned:0.8}]){
+    assert.throws(()=>read(changes));
+  }
+});
