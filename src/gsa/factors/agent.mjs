@@ -86,6 +86,7 @@ import {add,assimilate,episode,opKey} from './effects.mjs';
 import {propose,pointRole,accessPlan} from './relations.mjs';
 import {Access} from './access.mjs';
 import {ControlStudy,readCommand} from './control-study.mjs';
+import {PairedControls} from './paired-controls.mjs';
 import {Meanings,directions as axes} from './control-alphabet.mjs';
 import {BranchChoice} from './branch-choice.mjs';
 import {ObjectPreference} from './object-preference.mjs';
@@ -360,6 +361,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    pairedControls:!!checkpoint.pairedControls&&!cut.includes('pairedcontrols'),
     centeredRecall:!!checkpoint.centeredRecall&&!cut.includes('centeredrecall'),
     preferenceRecall:!!checkpoint.preferenceRecall&&!cut.includes('preferencerecall'),
     offsetCompass:!!checkpoint.offsetCompass&&!cut.includes('offsetcompass'),
@@ -515,7 +517,7 @@ export class Reasoner{
     }
     if(options.meanings&&meanings)this.meanings=new Meanings(meanings,options.meaningSource,{partial:options.sparseInputs});
     if(options.testMeanings&&this.meanings)
-      this.keyStudy=new ControlStudy(this.meanings,{restart:!options.noKeyRestart,functions:options.functionInquiry,
+      this.keyStudy=new (options.pairedControls?PairedControls:ControlStudy)(this.meanings,{restart:!options.noKeyRestart,functions:options.functionInquiry,
         pose:options.turnInquiry&&options.allowPose,challenge:options.turnInquiry&&options.allowChallenge});
     if(options.branchChoices&&directions)this.directions=new BranchChoice(directions,options);
     if(options.priorityVotes&&votes)this.selector=new ObjectPreference(votes,options.orderPrior);
@@ -557,6 +559,7 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(this.keyStudy?.counts)this.stats.pairedControls=this.keyStudy.counts;
     if(options.offsetCompass)this.stats.offsetCompass={
       examined:0,existing:0,suggested:0,absent:0,ambiguous:0,grounded:0,transformed:0};
     if(options.projectedChoice){
@@ -1118,7 +1121,7 @@ export class Reasoner{
     if(this.frame)next=inFrame(next,this.frame);
     if(this.keyStudy?.trial){
       const inquiry=this.keyStudy.learn(next);
-      if(inquiry.restart)this.boundary();
+      if(inquiry.restart&&!inquiry.continuing)this.boundary();
       this.last={keyStudy:inquiry};
       if(inquiry.restart||inquiry.undo)return inquiry.exact?'restored':'refuted';
       if(inquiry.credit)return 'credit';
@@ -1257,6 +1260,7 @@ export class Reasoner{
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
     if(naming&&!p.meaning.key)this.keyStudy?.consider(p.meaning.intent,observed.some(t=>t.matched===false));
+    if(commandReading)this.keyStudy?.observe?.(p,n.raw??n,observed.some(t=>t.matched===false),observed.some(t=>t.matched===true));
     if(this.stats.marginals&&credit&&['reciprocity','marginals'].includes(p.plan.course?.proof?.law))
       this.stats.marginals.credit++;
     if(this.stats.samples&&credit&&(p.plan.classification||p.plan.course?.live?.proof?.law==='exemplar'))

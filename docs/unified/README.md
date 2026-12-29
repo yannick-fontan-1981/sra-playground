@@ -2,6 +2,8 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
+[Plan actif U382–U391 · Reconnaître une variante et apprendre la différence utile](#transfert-par-branches)
+
 <!-- codex-questions -->
 <a id="questions-codex"></a>
 ## Suivi ouvert de l’élargissement côté Codex
@@ -12675,3 +12677,39 @@ Bilan des 14 politiques U351z à U374p mesurées après U350p. Quatre égalent s
 | Toutes les lectures et contraste | 15 175 | 15 128 | 47 | 3 333 |
 
 La pose contrastée fournit aussi 2 882 déductions justes sur 2 883 par complément de permutation. Dans les 116 situations à menu incomplet, 36 de ses 62 attributions sont fausses. On conserve donc la restriction à quatre directions pour cette hypothèse. Ces lignes corrélées ne mesurent ni le coût d’obtenir le contraste en jeu ni son effet sur la résolution. La stratégie doit payer les gestes, vérifier la restauration et respecter la victoire survenue en cours d’essai. 38 tests passent.
+
+### U376z et U380b · Deux totaux identiques dissimulent des pertes
+
+[U376z](evidence/U376z-verdict.json). Sur 138 parties et 16 065 gestes vérifiés, `semanticsearch` termine 61 jeux et 448 niveaux. Un niveau gagné et un perdu face à U350p. Parmi les 651 029 descriptions étudiées, 150 182 partitions restent à évaluer après regroupement, 23 858 sont compatibles avec les exemples locaux. Sur 639 comparaisons avec une explication utilisable, 45 substitutions sont exécutées, dont 29 contredites et aucune suivie d’un crédit immédiat. Ni le gain ni la perte du niveau ne sont attribués à un geste particulier. Variante écartée.
+
+[U380b](evidence/U380b-controls.json). Dans le contrôle `keyscadb` des 60 jeux de développement, `rolecontrols` termine aussi 44 jeux et 295 niveaux comme U380a, en 8 013 gestes. Le comparateur trouve deux jeux récupérés et deux perdus, treize niveaux récupérés et treize perdus. Les erreurs provisoires passent de 16 sur 136 à 85 sur 397 et les erreurs fermes de zéro à deux. Les relectures des gestes natifs sont intégrales. Les SHA diffèrent, ce contraste ne suffit donc pas à isoler une cause. Aucun changement du pilote retenu.
+
+### U381c · Vérifier un vocabulaire depuis une origine commune
+
+La première [expérience contrôlée](../../src/gsa/factors/paired-controls.mjs) ouvre une enquête si le mouvement apparent contredit une commande et si aucune des prévisions vérifiables du plan n’est confirmée. Une expérience réserve le coût de reprise, paie chaque geste et chaque restauration, vérifie l’image, le statut, les commandes et le niveau. Si le départ n’était pas l’origine, son observation ne participe pas à la comparaison. Une attribution provisoire ne remplace pas une attribution ferme. Une contradiction retire l’attribution et la déduction qui en dépend.
+
+**Échec conservé au bilan.** Sans protection par les confirmations, les cinq témoins de développement passent de 33 à 25 niveaux et de cinq à trois réussites. Les sept enquêtes ont donné 32 retours exacts mais ont réinterprété des mouvements qui coexistaient avec des effets déjà prévus. Avec la protection, 58 observations litigieuses sont conservées sans remise en cause du plan. Retour à 5/5 et 33/33, 512 gestes et zéro enquête sur ce petit contrôle. Les 47 tests passent. Aucun gain de partie établi par cette vérification. Prochain test sur les commandes renommées.
+
+<a id="transfert-par-branches"></a>
+## U382–U391 · Reconnaître une variante et apprendre la différence utile
+
+**Décision de Yannick.** Chercher plusieurs parents explicatifs à partir des rôles présents, proposer des enfants qui modifient une condition ou un effet, puis choisir une expérience qui sépare leurs décisions. Une hypothèse peut inspirer un test avant d’être jugée fiable. Seuls les retours visibles peuvent en faire un acquis de la partie. La victoire native reste le critère décisif.
+
+**Références gelées.** U340z donne 61 jeux et 447 niveaux. [U350p](evidence/U350p-verdict.json) conserve ces résultats et atteint 448 niveaux avec 16 036 gestes. Objectif de 71 jeux terminés sur 138 en conservant chaque niveau acquis. Les mesures de développement sont séparées du panel masqué. Elles portent sur les 60 réussites autorisées. La version initiale en termine 60 sur les images natives, 60 après rotation et recoloration et [44 après changement des commandes](evidence/U380a-controls.json). Au départ du chantier, aucune des dix nouvelles victoires demandées n’est établie.
+
+| Lot | Travail vérifiable | Épreuve et condition pour retenir un progrès |
+| --- | --- | --- |
+| U382 | Définir une branche avec son parent, ses accords, ses différences, les effets prédits, l’action proposée, sa preuve et ses contradictions. | Maintenir les hypothèses compatibles, y compris le parent. Fusionner les prédictions équivalentes sans perdre leur provenance. Une objection locale laisse les branches sœurs disponibles. |
+| U383 | Calculer les désaccords qui changent le plan. Comparer aussi les séquences accessibles quand le premier geste ne distingue rien. | Mesurer le risque, les gestes, la réserve nécessaire et le retour. Tester les inconnues, l’abstention, les effets spontanés et les retours inexacts. |
+| U384 | Reconstruire un sens de commande avec le pilote autonome. | Sur `keyscadb`, dépasser 44 en conservant les 44 réussites et chacun des 295 niveaux, ainsi que les 60 réussites et 400 niveaux natifs. Refaire le contrôle sous une autre permutation. |
+| U385 | Mesurer séparément l’analogie et le choix actif d’expérience, y compris les témoins défavorables. | Sur un même SHA, exécuter socle, analogie, expérience et ensemble. Mesurer pertes et récupérations par comparaison appariée. Une synergie exige une contribution au résultat. |
+| U386 | Retirer au départ l’attribution d’un rôle. Le retrouver à partir d’indices indépendants et vérifier ses conséquences dans le plan. | Vérifier le réemploi sur un autre état sans étiquette, ressemblance trompeuse comprise. Compter les parties retrouvées face au retrait et les pertes face au pilote complet. |
+| U387 | Masquer la règle liant un rôle à son effet, puis une compétence. Réapprendre une dépendance et ses exceptions. | Inclure effet différé, absence d’effet et plusieurs causes plausibles. Rejouer chaque solution et vérifier que le savoir masqué n’est pas réinjecté. |
+| U388 | Élargir le générateur sur les quatorze questions avec des conditions et effets composables applicables aux 207 modèles et 207 principes. | Séparer variations exécutables, différences de prédictions, choix modifiés et nouvelles victoires. Le ×30 acquis sur U346z et U355a est borné à leurs mesures. Les projections ne sont pas des idées indépendantes. |
+| U389 | Réexaminer le compromis entre structures préexistantes et variantes composées en cours de partie. | Budget constant, coût CPU et gestes, accords avant expérience, révisions, bénéfice ultérieur et réutilisation hors famille. Une loi héritée n’est jamais un fait local. |
+| U390 | Figer une politique candidate et qualifier sur les 138 jeux masqués, commandes natives depuis la première image. | Aucune identité d’échec, aucun parcours d’échec individuel. Aucun arbitrage externe. Rejeu natif intégral, aucune régression individuelle. Seules les nouvelles victoires intégrales vérifiées entrent dans le suivi HID. |
+| U391 | Publier le bilan et reformuler la vague suivante sur les seules données autorisées. | Suivi cumulé des victoires nouvelles, scores, gestes, refus et preuves de contribution des organes. Recommencer jusqu’à la cible. |
+
+**Mesure causale.** Pour chaque quantité additive, l’interaction vaut le résultat des deux mécanismes moins chacun des résultats isolés plus le socle. Pour une victoire exigeant les deux, vérifier aussi que la même partie échoue dans les trois autres configurations. Distinguer une récupération après altération du développement et une nouvelle victoire native. La même partie ne se compte qu’une fois dans les dix.
+
+**Règle de travail.** Comparer d’abord des situations publiques de développement et des cas construits qui peuvent réfuter le mécanisme. Le premier enfant d’un parent conserve ses autres prévisions. Si tous les plans conseillent le même geste, apprendre en l’exécutant. Si le geste ne les départage pas, rechercher une bifurcation ultérieure accessible avant de payer une expérience. Conserver les acquis vérifiés après retour public, invalider le suffixe devenu caduc et refuser de confondre l’image retrouvée avec une preuve d’identité interne. Le suivi ci-dessous indique ce qui a réellement été essayé.

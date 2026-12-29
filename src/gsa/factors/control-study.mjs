@@ -53,8 +53,8 @@ export function askChannel(charts,tries,unavailable=new Set(),threshold=8){
   }
   return best;
 }
-const signature=b=>[b.o.frame_hash,b.o.state,b.o.levels_completed,b.o.available_action_refs.join()].join('/');
-const four=b=>directions.every(d=>b.o.available_action_refs.includes('ACTION'+d));
+export const signature=b=>[b.o.frame_hash,b.o.state,b.o.levels_completed,b.o.available_action_refs.join()].join('/');
+export const four=b=>directions.every(d=>b.o.available_action_refs.includes('ACTION'+d));
 export class ControlStudy{
   constructor(meaning,{restart=true,functions=false,pose=false,challenge=false}={}){
     this.functions=functions;this.pose=pose;this.challenge=challenge;
