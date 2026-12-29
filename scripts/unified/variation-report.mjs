@@ -209,7 +209,7 @@ export function packet(){
   const diversity={frames,bounds:evidence('U314a','ambiguity'),neighbors:evidence('U314a','neighbors'),curve,native:decode(evidence('U305z').curve),projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
     groups:Object.fromEntries(classes.flatMap((t,i)=>t.map(k=>[k,i]))),classes};
   const routeEvidence=evidence('U308b','cooperation').results;
-  const data={exceptions,references:routeTable(review,'U327a'),diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas,review),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const data={exceptions,references:routeTable(review,'U337a'),diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas,review),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js','couplings.js','priorities.js','experiments.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);

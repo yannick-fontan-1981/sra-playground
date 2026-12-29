@@ -1,6 +1,7 @@
 // Operational hypotheses learned from streams in other environments.
 // The proposer has no notion of trial arm, donor, recipient or level.
 import {bounded} from './collections.mjs';
+import {unitCounts} from './register-units.mjs';
 import {locus} from './scene.mjs';
 import {token} from './pursuit.mjs';
 import {Attendance,arrangements,orbit} from './constellations.mjs';
@@ -80,7 +81,9 @@ export class Inferences{
       scaffolds:options.scaffolds,views:this.views}));
     if(options.crossing)this.probes.push(this.contactStudy=new ContactStudy({...options.crossingStudy,contactLaws:options.contactLaws,focusTests:options.focusTests,
       residualTests:options.attritionTests,stationTests:options.stationTests}));
+    if(options.registers&&options.tapeTests&&options.unitChecks)this.unitCounts=unitCounts();
     if(options.registers)this.probes.push(new RegisterStudy({...options.registerStudy,tapeTests:options.tapeTests,registerTests:options.registerTests,
+      unitChecks:options.unitChecks,unitCounts:this.unitCounts,
       occlusionTests:options.occlusionTests,backwardPush:options.backwardPush,
       suffixTests:options.suffixTests}));
     if(options.settings&&options.lexicon)this.probes.push(new SettingStudy({...options.settingsStudy,reservations:options.reservations,performerTests:options.performerTests,correctionTests:options.correctionTests}));

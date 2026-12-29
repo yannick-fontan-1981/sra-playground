@@ -3,6 +3,7 @@
 // A row of small ticks bounds the number of entries when it is empty.
 import {dot as project,pixel as sample} from './geometry.mjs';
 import {at,by,key} from './scene.mjs';
+import {compareReadings,decodedEntries} from './register-units.mjs';
 import {wireBoards} from './lattice-chart.mjs';
 import {compasses,footprints} from './lattice-controls.mjs';
 
@@ -31,7 +32,7 @@ function margin(s,w,u){
   const slots=ticks.length>=2&&ticks.every((t,i)=>t===ticks[0]+i*(ticks[1]-ticks[0]))?ticks.length:0;
   return {point:y=>point(column,y),slots,start,border,limit,ticks:slots?ticks:[]};
 }
-export function cards(s,d){
+function segments(s,d,marked){
   const {register:r,symbols}=d;
   const entries=[];
   for(let i=r.limit-1;i>=0;){
@@ -39,12 +40,27 @@ export function cards(s,d){
     if(!symbols.has(c)){i--;continue}
     const last=i;
     while(i>=0&&sample(s,r.point(i))===c)i--;
-    const markers=d.tapeTests&&r.ticks?.filter(t=>t>i&&t<=last);
+    const markers=marked&&r.ticks?.filter(t=>t>i&&t<=last);
     if(markers?.length>1){
       for(const n of markers.reverse())entries.push({c,p:r.point(n)});
     }else entries.push({c,p:r.point(Math.floor((i+1+last)/2))});
   }
   return entries;
+}
+// Extract a second reading directly from the scene, without consulting
+// the desired program, previous guess or proposed edit.
+export function registerReading(s,d,body){
+  const runs=segments(s,d,false),marks=segments(s,d,true);
+  const calibrated=decodedEntries({scene:s,field:d},d.units);
+  if(!body&&d.board&&d.source){
+    const matches=footprints(s,d.board,d.source).filter(t=>t.ink===d.source.actor);
+    if(matches.length===1)body=stack(s,d.source,matches[0].p,d.symbols);
+  }
+  return compareReadings(runs,marks,calibrated,body);
+}
+export function cards(s,d){
+  if(d.units&&d.tapeTests)return registerReading(s,d).entries;
+  return segments(s,d,d.tapeTests);
 }
 function stack(s,u,p,known){
   const word=[];
@@ -95,16 +111,17 @@ export function occupants(s,d){
   const others=found.filter(t=>t.ink!==source.actor);
   const actors=[ours[0],...others].map(t=>({...t,site:board.field.findIndex(v=>key(v.p)===key(t.p)),
     word:stack(s,source,t.p,symbols)}));
-  const record=cards(s,d);
+  const reading=d.units&&d.tapeTests?registerReading(s,d,actors[0].word):undefined;
+  const record=reading?.entries??cards(s,d);
   // A stack above the active one can paint through its top. The
   // independent strip limits its length and must confirm the prefix.
   if(actors[0].word.length<record.length||record.some((t,i)=>t.c!==actors[0].word[i]))return;
   actors[0].word=record.map(t=>t.c);
   if(others.length&&actors.slice(1).some(t=>!t.word.length))return;
   const editable=source.labels.every(t=>sample(s,t.p)===t.c);
-  return {actors,editable,record};
+  return {actors,editable,record,...reading&&{unitProof:reading.proof}};
 }
-function interpret(s,board,source,memory,tapeTests){
+function interpret(s,board,source,memory,tapeTests,unitChecks){
   const register=margin(s,board,source);
   if(!register)return;
   const symbols=new Map(),vocabulary=new Map();
@@ -127,7 +144,7 @@ function interpret(s,board,source,memory,tapeTests){
   // current controls. Its use is passive and remains falsifiable.
   for(const [c,entry]of memory)if(!current.has(c)&&c!==source.actor&&c!==board.ink)
     symbols.set(c,{...entry,passive:true});
-  const d={board,source,register,symbols,vocabulary,...tapeTests&&{tapeTests}};
+  const d={board,source,register,symbols,vocabulary,...tapeTests&&{tapeTests},...tapeTests&&unitChecks&&{units:new Map()}};
   const initial=occupants(s,d);
   if(!initial?.editable||initial.actors.length<2)return;
   const world=sites(s,board,source,initial.actors[0].site,symbols);
@@ -141,13 +158,13 @@ function interpret(s,board,source,memory,tapeTests){
   const records=initial.actors.map(t=>t.word);
   return {...d,...world,initial,capacity,alphabet,records};
 }
-export function instructionFields(s,memory=new Map(),tapeTests=false){
+export function instructionFields(s,memory=new Map(),tapeTests=false,unitChecks=false){
   const results=[];
   const candidates=[...wireBoards(s)].sort((a,b)=>b.observed-a.observed);
   for(const board of candidates){
     if(results.length&&board.observed<results[0].board.observed)break;
     for(const source of compasses(s,board)){
-      const field=interpret(s,board,source,memory,tapeTests)??(tapeTests&&interpret(s,board,source,memory));
+      const field=interpret(s,board,source,memory,tapeTests,unitChecks)??(tapeTests&&!unitChecks&&interpret(s,board,source,memory));
       if(field)results.push(field);
     }
   }

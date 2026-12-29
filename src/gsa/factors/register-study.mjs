@@ -1,6 +1,7 @@
 import {RevisableStudy} from './revisable-study.mjs';
 import {views,checkViews,executionTests} from './execution-study.mjs';
-import {instructionFields,cards} from './actor-registers.mjs';
+import {instructionFields,cards,registerReading} from './actor-registers.mjs';
+import {learnUnit,noteRead} from './register-units.mjs';
 import {copy,initialState,tick,agreement,success,readout,stamp} from './instructions.mjs';
 import {synthesize} from './programs.mjs';
 import {obstructionTest,closingTest} from './response-timing.mjs';
@@ -30,7 +31,7 @@ function models(field,memory){
   return answers.sort((a,b)=>a.conflict-b.conflict);
 }
 function hypotheses(s,left,memory,flags){
-  const fields=instructionFields(s,memory,flags.tapeTests);
+  const fields=instructionFields(s,memory,flags.tapeTests,flags.unitChecks);
   if(fields.length!==1)return;
   const candidates=models(fields[0],memory);
   let chosen,examined=0,trials=0;
@@ -126,6 +127,12 @@ export class RegisterStudy extends RevisableStudy{
         seen:[...this.memory.values()].find(u=>u.form===t.form&&u.role===t.role)?.count??0}]:[]),
       contrasts:tests.map(({c,role,other,states})=>({c,role,other,outcomes:states.map(n=>describe(field,n))}))};
     if(this.flags.tapeTests){
+      if(field.units){
+        const reading=registerReading(s,field);
+        proof.unit=reading.proof;
+        if(this.flags.unitCounts)this.flags.unitCounts.proposals++;
+        noteRead(this.flags.unitCounts,reading.proof);
+      }
       if(input.execute)proof.execution=executionTests(field,this.current,s);
       else proof.register={before:views(field,this.current,s),input};
     }
@@ -188,6 +195,36 @@ export class RegisterStudy extends RevisableStudy{
     const visible=t.reserves&&checkVisibility(t.field,t.reserves,t.proof.projected,n?.raw??n,credit);
     const observed=t.proof.register;
     const register=observed&&!credit&&n&&checkViews(observed.before,t.field,t.next,n.raw??n,observed.input);
-    return {ok,learned,...register&&{register},...runs&&{runs},...visible&&{visible}};
+    let unit;
+    if(t.field.units){
+      const counts=this.flags.unitCounts;
+      if(counts){
+        counts.selected++;counts.accepted+=Number(!!ok);counts.failed+=Number(!ok);
+        counts.credit+=Number(!!credit);
+      }
+      if(!credit&&n){
+        const field=t.field,scene=n.raw??n;
+        const {proof}=registerReading(scene,field);
+        noteRead(counts,proof);
+        // Post-action comparison only. No policy chooses its own exam.
+        if(counts&&!t.terminal){
+          const prior=agreement({...field,units:undefined},t.next,scene);
+          counts.compared++;
+          if(ok&&!prior)counts.recovered++;
+          if(!ok&&prior)counts.overturned++;
+        }
+        if(field.units.size&&(proof.contradicted||!ok)){
+          field.units.clear();
+          if(counts)counts.invalidated++;
+        }
+        // The change must have been seen both on the editable panel
+        // and on the actor, with no change of clock or other actor.
+        const entered=observed?.input.add;
+        const lesson=entered!=null&&ok&&register?.verified?learnUnit(field.units,{
+          before:{scene:s,field},after:{scene,field},entered,one:true},counts):undefined;
+        unit={...proof,...lesson&&{lesson}};
+      }
+    }
+    return {ok,learned,...register&&{register},...unit&&{unit},...runs&&{runs},...visible&&{visible}};
   }
 }

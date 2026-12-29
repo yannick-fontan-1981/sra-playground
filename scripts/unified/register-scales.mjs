@@ -3,6 +3,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {cards} from '../../src/gsa/factors/actor-registers.mjs';
+import {calibrate,restore} from '../../src/gsa/factors/register-units.mjs';
+export {calibrate,restore};
 
 const range=n=>Array.from({length:n},(_,k)=>k);
 const same=(a,b)=>a?.length===b.length&&a.every((v,i)=>v===b[i]);
@@ -15,39 +17,6 @@ export function display(word,width,density,{rotated=false,phase=0,offset=0}={}){
   return {scene:{rows},field:{register:{point,ticks,limit:line.length},symbols}};
 }
 const encoding=({scene,field},marks)=>cards(scene,{...field,tapeTests:marks}).map(t=>t.c);
-function scan({scene,field}){
-  const {point,limit}=field.register;
-  return range(limit).reverse().flatMap(i=>{
-    const [x,y]=point(i),c=scene.rows[y][x];
-    return field.symbols.has(c)?[c]:[];
-  });
-}
-// A calibration transition has to be independently credited as a
-// single insertion. Unchanged, replaced or contradictory traces do not
-// specify a rendering unit.
-export function calibrate(probes){
-  const seen=new Map();
-  for(const {before,after,entered,one}of probes){
-    if(!one)return;
-    const a=scan(before),b=scan(after);
-    if(b.length<=a.length||!same(b.slice(0,a.length),a)||b.slice(a.length).some(c=>c!==entered))return;
-    const size=b.length-a.length;
-    if(seen.has(entered)&&seen.get(entered)!==size)return;
-    seen.set(entered,size);
-  }
-  if(seen.size)return seen;
-}
-export function restore(panel,unit){
-  if(!unit)return;
-  const tokens=scan(panel),word=[];
-  for(let i=0;i<tokens.length;){
-    const c=tokens[i],span=unit.get(c);
-    if(!Number.isSafeInteger(span)||span<1||i+span>tokens.length||tokens.slice(i,i+span).some(t=>t!==c))return;
-    word.push(c);i+=span;
-  }
-  return word;
-}
-
 function controls(width,density,settings){
   const show=word=>display(word,width,density,settings);
   return [1,2].map(entered=>({before:show([3-entered]),after:show([3-entered,entered]),entered,one:true}));

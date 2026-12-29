@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U336a** · [Détail des réponses, croisements et fonctions exercées](evidence/U336a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U337a** · [Détail des réponses, croisements et fonctions exercées](evidence/U337a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -95,7 +95,7 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U326s](evidence/U326s-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U326t](evidence/U326t-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U336a W016` lit un dossier, `--check U336a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U337a W016` lit un dossier, `--check U337a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11946,3 +11946,15 @@ Le [contrôle U326t](evidence/U326t-verdict.json) ne désactive que `tapeTests` 
 Dans cette configuration, activer le bloc des registres coûte un jeu et cinq niveaux. Il faut distinguer le comptage des occurrences, la simulation de l’exécution et la comparaison des affichages. Ce résultat ne les départage pas, et il ne transforme pas la récupération en gain de transfert. Les [207 familles codées](evidence/U336a-expansion.json) restent dans la version intégrale à corriger. U326t est un bras de contrôle. [Registre](evidence/U336a-questions.json.gz).
 
 **Critère du correctif.** Ne pas supprimer les essais sur les registres. Mettre en concurrence les lectures par plage, par graduation et par largeur établie en cours de partie. Une lecture secondaire doit bénéficier d’un appui visible distinct de la prévision à contrôler. Mesurer les choix modifiés et les contradictions. U326q puis U326b complètent la comparaison à quatre bras. Les retraits sont limités au laboratoire de qualification, sans consultation d’un échec individuel.
+
+### U337a · Établir l’unité d’une occurrence par une lecture indépendante
+
+Le candidat `counted-factoredunitchecks` prolonge directement U325z. Il n’ajoute que `unitChecks` à cette configuration, indépendamment de l’essai de retour U327a. Tous les raisonnements sur les registres restent activés, des modèles et principes W180 à W193 jusqu’à l’exécution complète des commandes. Les [207 paires et sept compléments](evidence/U337a-expansion.json) ont leurs essais séparés. Les [347 références](evidence/U337a-routes.json) restent accessibles dans la structure du [pilote](evidence/U337a-questions.json.gz).
+
+**Lecture.** Une plage de couleur peut être un signe épais ou plusieurs signes qui se touchent. Les graduations et la correspondance avec la suite portée par l’acteur sont examinées ensemble. Si les deux découpages expliquent un préfixe visible, les éléments peints à la suite peuvent appartenir à un voisin. Dans ce cas, on ne déduit aucune occurrence supplémentaire des graduations seules. Elles peuvent trancher si le signe suivant visible exclut l’interprétation compacte. Une largeur apprise et compatible avec le porteur permet aussi de séparer deux occurrences terminales du même signe. La longueur prévue par le plan n’entre pas dans les entrées du lecteur.
+
+**Révision.** Réutiliser le calcul de U335a. L’insertion doit être constatée dans les deux affichages, avec conservation des positions et des autres longueurs. Chaque registre conserve ses propres mesures. Une incohérence invalide la largeur, un échec arrête le déroulement et une nouvelle scène requiert une nouvelle lecture. Le compteur compare après action la même prévision et la même scène avec et sans cette interprétation. Ces mesures ne fournissent aucune décision.
+
+**Essais.** La sélection de 3 059 tests passe. Dans le [contrôle de la voie d’exécution](../../tests/unified/register-units.test.mjs), une insertion établit une largeur de trois unités visibles. Un deuxième signe identique est correctement séparé, puis l’effacement vise sa propre position. Une absence de modification sur le deuxième geste invalide la mesure. Les 4 064 inscriptions du premier ensemble et les contrôles de changement de présentation de U335a reproduisent les mêmes chiffres. La lecture est encore limitée par la visibilité du porteur, la stabilité de l’échelle et l’existence d’une édition vérifiable. Une graduation ne constitue pas nécessairement un symbole, même quand le choix calculé est correct.
+
+**Qualification.** Comparer les deux versions intégrales à population constante, puis rejouer le candidat avec le compteur indépendant des familles. Ne pas attribuer une amélioration à la lecture avant d’avoir vérifié les écarts de décisions et les résultats natifs.
