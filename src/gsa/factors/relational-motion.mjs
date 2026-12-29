@@ -1,6 +1,7 @@
 import {contingent,contingencyCounts,viable} from './contingent-route.mjs';
 import {handovers} from './handovers.mjs';
 import {MotionView} from './motion-view.mjs';
+import {MovingRoles} from './recurrent-motif.mjs';
 import {contactQuestion,testMotion,reversibleContact,returnCounters} from './motion-study.mjs';
 import {compareImages,assessImages} from './image-tests.mjs';
 import {deliveryExchange} from './delivery-exchange.mjs';
@@ -155,6 +156,7 @@ export class Relative{
     }
     this.options=options;
     if(options.motionView)this.motionView=new MotionView();
+    if(options.recurrentRole&&this.motionView)this.motifs=new MovingRoles();
     if(options.returnChecks)this.returnCounts=returnCounters();
     const content=memory.find(t=>t.op==='relative');
     this.contacts=mechanisms(content?.contacts??[]);
@@ -175,7 +177,7 @@ export class Relative{
     this.boundary();
   }
   boundary(){
-    this.activation?.boundary();this.motionView?.boundary();
+    this.activation?.boundary();this.motionView?.boundary();this.motifs?.boundary();
     this.investigation=this.measureRoute=undefined;
     this.marks=[];this.planTrace=undefined;this.scenario=this.calibration=undefined;
     this.combined=new Set();this.routeFrame=this.via=this.contactsAt=this.landing=this.contest=undefined;
@@ -189,7 +191,8 @@ export class Relative{
     this.started=true;
     if(!unit.slice(1).every((u,i)=>menu.includes(i+1)))return;
     this.motionView?.eligible(menu);
-    const g=interpret(s,menu,this.roles,this.memory,this.options);
+    const g=interpret(s,menu,this.roles,this.memory,this.options)??
+      this.motifs?.propose(s,this.roles,this.memory,(view,known)=>fromView(view,menu,this.roles,known,this.options));
     if(!g){if(this.motionView)this.motionView.counts.missing++;return}
     this.attach(g,menu);
   }
@@ -383,7 +386,8 @@ export class Relative{
     const command=d<0?{d:6,p:g.cells[state.agents[-1-d]].source}:{d};
     const forecasts=scopeTest(g,state,d,scope);
     const trials=!scope&&anticipate(g,state,d);
-    if(g.frame.view.tracked)proof.motionView={stride:g.m.stride,revealed:g.frame.view.tracked.revealed};
+    if(g.frame.view.tracked)proof.motionView={stride:g.m.stride,revealed:!!g.frame.view.tracked.revealed,
+      inherited:!!g.frame.view.tracked.inherited};
     if(this.investigation&&phase==='projection')proof.activationTest=this.investigation;
     if(this.scenario&&phase==='projection')proof.conditionalPath=this.scenario;
     if(certificate)proof.returnTest={cost:certificate.cost,laws:certificate.laws,groups:certificate.groups};
@@ -443,6 +447,11 @@ export class Relative{
     const action=c.d===6&&c.p?-1-old.agents.indexOf(g.m.cells.indexOf(g.m.hit(c.p))):c.d;
     this.seen.get(identify(old))?.add(action);
     this.episodes++;
+    const recalled=this.motifs&&g.frame.view.tracked?.inherited?this.motifs.counts:undefined;
+    if(recalled&&test){
+      recalled.selected++;recalled.credits+=+credit;
+      if(test.terminal){recalled.predicted++;recalled[credit?'fulfilled':'premature']++}
+    }
     const scenario=test?.proof?.conditionalPath;
     if(scenario){
       this.contingencies.paid++;
@@ -471,6 +480,7 @@ export class Relative{
     }
     if(credit){
       this.activation?.credit();
+      if(test?.terminal)this.motifs?.credit(g.frame.view);
       this.memory=remember(g);
       return {ok:!!test?.terminal,credit};
     }
@@ -495,11 +505,25 @@ export class Relative{
       }
     }
     if(!r){
+      if(recalled)recalled.refuted++;
       if(this.measureRoute)this.routeStudy.interrupted++;
       this.scene=undefined;return {ok:false,registration:false};
     }
     const next=r.state;
     if(motion&&test.future)motion[equal(test.future,next)?'matches':'failed']++;
+    if(this.motifs&&move(c.d)&&test?.future&&next.turn===0&&old.turn===0){
+      const same=next.agents[0]===test.future.agents[0];
+      if(recalled){
+        recalled.tested++;recalled[same?'matched':'refuted']++;
+        // A blocked action can falsify a free path. Only an observed
+        // movement in a different direction contradicts the actor.
+        if(!same&&next.agents[0]!==old.agents[0]&&next.agents[0]!==g.step[c.d][old.agents[0]]){
+          this.path=this.scene=undefined;
+          return {ok:false,registration:false};
+        }
+      }
+      if(same&&next.agents[0]!==old.agents[0])this.motifs.observe(g.frame.view,g.tones[0],s,r.map.cells[next.agents[0]]);
+    }
     if(counts&&test.future&&equal(test.future,next))counts.observed++;
     if(question)this.queryCounts[equal(test.future,next)?'expected':'adverse']++;
     if(r.faces){

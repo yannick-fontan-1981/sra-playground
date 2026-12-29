@@ -6,7 +6,7 @@ import {MotionEvents} from './couplings.mjs';
 import {unique,emblems} from './marks.mjs';
 import {parts,annotate,rate} from './facets.mjs';
 import {support} from './grounds.mjs';
-import {unit,move,at} from './scene.mjs';
+import {unit,move,at,grain} from './scene.mjs';
 
 export const motionViewCounts=()=>Object.fromEntries(
   'eligible missing attempted displaced established aligned distinct reused revealed ambiguous projected scenes invalid chosen expected granted contrary matches failed credits alternatives complementary'.split(' ').map(k=>[k,0]));
@@ -78,6 +78,7 @@ export class MotionView{
       Number(b.tracked.tag===selected.tag)-Number(a.tracked.tag===selected.tag));
     for(const view of views){
       counts.projected++;
+      view.tracked.step=grain(s);
       const g=build(view,this.menu);
       if(!g)continue;
       counts.scenes++;

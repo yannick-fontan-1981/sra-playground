@@ -25,7 +25,7 @@ export function pitches(s,n,c){
   }
   return Array.from(ranks,(v,d)=>({v,d})).filter(t=>t.v>=2).sort((p,q)=>q.v-p.v||p.d-q.d);
 }
-function orbit(mask,w){
+export function orbit(mask,w){
   const parts=[];
   let m=mask.slice();
   for(let i=0;i<4;i++){
