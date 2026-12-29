@@ -9,10 +9,11 @@ export function inquiryRoutes(s,model,menu,left,history=[],options={}){
   const actor=model.past?.actor;
   if(!actor||!s.objects.some(t=>actor.signature===t.signature)||!(left>0))return;
   const contexts=translationRules(model,actor,menu,options);
-  const sites=new Map(),edges=[];
+  const sites=new Map(),edges=[],regions=new Map(),questions=[];
   const counters={origins:contexts.length,positions:0,contacts:0,cut:0,tests:0};
   for(const ctx of contexts){
     const z=explorePlacements(s,actor,ctx,left,options);
+    if(options.order)regions.set(ctx.ground,z);
     counters.positions+=z.paths.size;
     counters.contacts+=z.frontier.length;
     counters.cut+=Number(z.cut);counters.tests+=z.tested;
@@ -36,14 +37,15 @@ export function inquiryRoutes(s,model,menu,left,history=[],options={}){
     const cost=path.length+1;
     const indirect=path.reduce((n,t)=>n+Number(!controls.get(t.action).observed),0)+Number(!query.rule.observed);
     const score=support+rarity-.12*indirect/cost-.4*cost/left;
-    if((best.get(name)?.score??-Infinity)>=score)continue;
     const expected=path.length?path[0].to:key(query.q);
     const position=at(actor.p,controls.get(path[0]?.action??query.rule.d).vector);
-    best.set(name,{site,ground,support,rarity,score,indirect,expected,position,cost,
-      commands:path.map(t=>t.action).concat(query.rule.d),direction:query.rule.d});
+    const proposal={site,ground,support,rarity,score,indirect,expected,position,cost,
+      commands:path.map(t=>t.action).concat(query.rule.d),direction:query.rule.d,stance:query.here};
+    if(options.order)questions.push(proposal);
+    if((best.get(name)?.score??-Infinity)<score)best.set(name,proposal);
   }
   const routes=[...best.values()].sort((a,b)=>b.score-a.score);
-  return {routes,sites,actor,counters};
+  return {routes,sites,actor,counters,questions,regions};
 }
 
 export function purpose(alternatives){

@@ -357,6 +357,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    deferredQuestions:!!checkpoint.deferredQuestions&&!cut.includes('deferredquestions'),
     contactExperiments:!!checkpoint.contactExperiments&&!cut.includes('contactexperiments'),
     projectedChoice:!!checkpoint.projectedChoice&&!cut.includes('projectedchoice'),
     relativeEdits:!!checkpoint.relativeEdits&&!cut.includes('relativeedits'),
@@ -587,6 +588,8 @@ export class Reasoner{
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
     if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
     if(this.inferences?.contactExperiments)this.stats.contactExperiments=this.inferences.contactExperiments.counts;
+    if(options.deferredQuestions&&this.inferences?.contactExperiments)
+      this.stats.questionOrder=this.inferences.contactExperiments.tours;
     if(this.inferences?.intentStudy)this.stats.intentStudy=this.inferences.intentStudy.counts;
     if(this.inferences?.readings)this.stats.parallelReadings=this.inferences.readings.counts;
     if(this.inferences?.intentStudy?.preparation)this.stats.preparation=this.inferences.intentStudy.preparation;

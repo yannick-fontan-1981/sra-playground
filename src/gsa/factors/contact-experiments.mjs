@@ -1,5 +1,6 @@
 // The hypotheses describe a set of experiments. In particular, contact
 // with a landmark is not intrinsically a prediction of victory.
+import {queryTour} from './question-order.mjs';
 import {move,key} from './scene.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
 import {inquiryRoutes,purpose} from './possible-contacts.mjs';
@@ -8,7 +9,9 @@ import {precedent} from './contact-intent.mjs';
 export const inquiryCounts=()=>Object.fromEntries(
   'observed models origins searches cells cuts edges proposed planned switches alternatives inferred tried disputed stopped measured moved turned learned revised transferred selected paid sustained tested rejected mixed discoveries credited direct newGoal'.split(' ').map(k=>[k,0]));
 export class ContactExperiments{
-  constructor({reconsider=true,together=false}={}){
+  constructor({reconsider=true,together=false,order}={}){
+    this.order=order;
+    this.tours={asked:0,scheduled:0,opened:0,changed:0,tests:0,cuts:0,places:0,cost:0,continued:0};
     this.reconsider=reconsider;this.together=together;
     this.counts=inquiryCounts();this.grammar=new RelativeEdits();
     this.examples=[];this.boundary();
@@ -16,6 +19,7 @@ export class ContactExperiments{
   boundary(){
     this.grammar.boundary();
     this.pending=undefined;this.focus=undefined;this.refused=new Set();
+    this.queue=undefined;this.unresolved=false;
     this.failed=new Set();this.errors=0;this.recent=[];
   }
   propose(s,menu,left){
@@ -23,7 +27,7 @@ export class ContactExperiments{
     const actor=this.grammar.past?.actor,r=this.counts;
     if(!actor||!menu.some(move)||this.errors>=4||left<1)return;
     r.models++;
-    const options={separate:!this.together,refused:this.refused,excluded:this.failed,
+    const options={order:this.order,separate:!this.together,refused:this.refused,excluded:this.failed,
       limit:Math.min(600,Math.max(40,Math.floor(26000/actor.area)))};
     const all=inquiryRoutes(s,this.grammar,menu,left,this.examples,options);
     if(!all?.counters.origins)return;
@@ -31,8 +35,27 @@ export class ContactExperiments{
     r.origins+=counters.origins;r.searches++;r.cells+=counters.positions;
     r.cuts+=Number(counters.cut);r.edges+=counters.contacts;
     r.alternatives+=routes.length;
-    const continued=this.focus&&routes.find(t=>t.site.name===this.focus.name&&t.cost<this.focus.cost);
-    const selected=continued||purpose(all);
+    const enabled=this.order&&this.order!=='late'||this.unresolved;
+    const stay=enabled&&this.focus&&all.questions.find(t=>t.site.name===this.focus.name&&
+      t.stance===this.focus.stance&&t.cost===this.focus.cost-1);
+    if(stay)this.tours.continued++;
+    const continued=stay||this.focus&&routes.find(t=>t.site.name===this.focus.name&&t.cost<this.focus.cost);
+    const independent=continued||purpose(all);
+    if(this.order==='late'&&!independent&&routes.length)this.unresolved=true;
+    const promised=this.queue?.[0];
+    const carry=promised&&all.questions.find(q=>q.site.name===promised.name&&q.stance===promised.from&&
+      q.ground===promised.ground&&q.direction===promised.direction);
+    if(!carry)this.queue=undefined;
+    const tour=(enabled||this.unresolved)&&!continued&&!carry&&queryTour(all,left,this.order);
+    if(tour){
+      const a=this.tours;
+      a.asked++;a.scheduled+=tour.count;a.tests+=tour.examined;
+      a.cuts+=Number(tour.cut);a.places+=tour.places;a.cost+=tour.cost;
+      a.opened+=Number(!independent);
+      a.changed+=Number(!!independent&&independent.commands[0]!==tour.plan.commands[0]);
+    }
+    if(tour?.reserve)this.queue=tour.reserve;
+    const selected=carry??tour?.plan??independent;
     if(!selected)return;
     if(continued)r.sustained++;
     else if(this.focus)r.switches++;
@@ -42,7 +65,7 @@ export class ContactExperiments{
     const utility=1.18+.55*rarity+.35*Number(!!continued)+.48*Math.min(3,support)
       -.18*cost/left-.16*selected.indirect/cost;
     const proposal={command:{d},expected:position,kind:actor.kind,utility,suffix:cost,
-      terminal:prior&&cost===1,contact:cost===1,edge,subject:site.name,
+      terminal:prior&&cost===1,contact:cost===1,edge,subject:site.name,stance:selected.stance,
       proof:{law:'contactExperiment',phase:'projection',price:cost,via:commands.length-1,
         choices:routes.length,retained:!!continued,learned:prior,projected:selected.indirect,
         positions:counters.positions,unknown:!prior}};
@@ -73,13 +96,16 @@ export class ContactExperiments{
       this.boundary();return {ok:true};
     }
     if(!n){this.boundary();return}
-    if(!move(c.d)){this.grammar.boundary();return}
+    if(!move(c.d)){
+      this.queue=undefined;this.unresolved=false;
+      this.grammar.boundary();return;
+    }
     const before=this.grammar.past?.actor;
     const prediction=this.grammar.predict(s,c);
     const q=this.grammar.update(s,n,c,false,prediction);
     if(q!=null){r.measured++;r.moved+=Number(q);r.turned+=Number(prediction.turn)}
     const now=this.grammar.past?.actor;
-    if(!same)return;
+    if(!same){this.queue=undefined;this.unresolved=false;return}
     r.paid++;
     const advanced=this.effect(n,t);
     const stayed=now&&before?.signature===now.signature;
@@ -89,16 +115,18 @@ export class ContactExperiments{
       if(stayed&&changed)r.mixed++;
       if(stayed&&!changed){
         r.rejected++;
+        if(this.queue?.[0]?.name===t.subject)this.queue.shift();
         if(this.reconsider){this.failed.add(t.subject);this.refused.add(t.edge);r.revised++}
       }else{
         r.discoveries++;this.failed.clear();this.refused.clear();
+        this.queue=undefined;this.unresolved=false;
         if(stayed&&this.reconsider)this.refused.add(t.edge);
       }
     }else if(advanced){
       r.learned++;
-      this.focus={name:t.subject,cost:t.suffix};
+      this.focus={name:t.subject,cost:t.suffix,stance:t.stance};
     }else{
-      r.disputed++;
+      r.disputed++;this.queue=undefined;this.unresolved=false;
       if(stayed){this.refused.add(t.edge);r.stopped++}
       if(chosen)this.errors++;
     }
