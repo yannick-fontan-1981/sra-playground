@@ -1,5 +1,6 @@
 // Online transfer of the *form* of a controlled contrast. Do not infer
 // identical roles, a causal effect or a goal from a numerical resemblance.
+import {expandFrames,gradeFrames} from '../contrast-frames.mjs';
 import {anticipateCurve,gradeCurve} from '../exposure-curve.mjs';
 import {library,transfer,certificate,alternativesAfterScaling,elementary,rankMeasurements} from './analogy.mjs';
 import {locus,move,unit} from '../scene.mjs';
@@ -185,6 +186,11 @@ export class MaterialAnalogies{
     if(!selected)return;
     const {match,choice,command}=selected;
     const proof={...match,initial:opKey(actual(initial.command,initial)),command:opKey(command),gain,switched:!!gain};
+    if(this.frames){
+      const limit=match.quantity==='distances'?max*(s.w+s.h):max;
+      const expanded=expandFrames(n=>this.index(n),match.size,match.values,match.cell,limit);
+      (this.untested??=new WeakMap()).set(proof,expanded);
+    }
     if(this.curve){
       const limit=match.quantity==='distances'?max*(s.w+s.h):max;
       const prepared=anticipateCurve(this.provenance.get(match),match.values,match.cell,limit);
@@ -229,6 +235,10 @@ export class MaterialAnalogies{
       if(!Number.isSafeInteger(value)){
         c.unread++;verdict={measured:false};
       }else{
+        if(this.frames&&this.untested?.has(proof)){
+          gradeFrames(this.frames,this.untested.get(proof),value);
+          this.untested.delete(proof);
+        }
         if(this.curve&&this.blindCurves?.has(proof)){
           gradeCurve(this.curve,this.blindCurves.get(proof),value);
           this.blindCurves.delete(proof);

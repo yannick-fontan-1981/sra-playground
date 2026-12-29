@@ -11549,3 +11549,19 @@ Avec la bibliothèque entière et l’apprentissage du classement pendant le jeu
 Tous les niveaux de ces deux jeux connus restent gagnés. Interaction nulle. Le premier changement sur PORT est au geste 11 du niveau 6, à observations précédentes égales. L’autre itinéraire était déjà proposé, mais la simulation de bascule le rejetait. Après transmission correcte de l’opération, les quatre scénarios du plan initial le jugent réalisable. Les deux versions prévoyaient encore six gestes. L’ancienne en exécute neuf, la nouvelle six, exactement dans l’ordre annoncé. Le gain est attribuable à la sémantique de l’opération transmise. Ni la seconde vue ni la décision d’arbitrage ne sont nécessaires au gain dans ce contrôle. Une répétition sur le panel complet est nécessaire avant toute conclusion plus large.
 
 **Règle de travail pour Codex.** Lorsqu’on élargit une relation, varier aussi la nature du changement qu’elle transporte, le bénéficiaire, sa coïncidence avec un autre chemin, l’état initial et la répétition. Vérifier que le plan peut consommer la conséquence dans chaque hypothèse encore défendable. Comparer enfin la prévision aux gestes réellement exécutés. Cette règle donne des interventions vérifiables avant de consulter de nouveaux résultats. Reproduction par `node scripts/unified/variation-cooperation.mjs --check U308b`.
+
+### U309a · changer le repère de l’analogie à quantité constante
+
+[Expérience hors question cible](evidence/U309a-frames.json.gz). Les 57 003 lectures et 22 142 requêtes reproduisent exactement les cas non uniformes U305a. On réemploie les mêmes 1 400 idées. La question du résultat à prévoir est exclue à toutes les tailles. Une case cachée reste inaccessible dans tous les repères, y compris pour trouver le classement initial. Les changements de signe sont des hypothèses de codage de l’effet, limités aux résultats physiquement admissibles. Les différentes projections ne donnent toujours qu’une voix par question répartie entre les résultats qu’elle soutient.
+
+| Repères admis | Possible sur 57 003 | Première | Inédite possible sur 7 682 | Inédite première |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 55 017 | 39 249 | 5 798 | 1 556 |
+| Échange des deux facteurs | 55 413 | 39 612 | 6 194 | 1 528 |
+| Inversion des contrastes | 55 993 | 38 602 | 6 672 | 1 322 |
+| Huit symétries des deux contrastes | 56 191 | 38 523 | 6 870 | 1 337 |
+| Symétries et polarité de l’effet | 56 259 | 38 462 | 6 938 | 1 138 |
+| Sept échelles avec le codage initial | 55 707 | 39 162 | 6 488 | 1 526 |
+| Tous les changements croisés | 56 431 | 38 472 | 7 110 | 1 424 |
+
+L’échange seul donne 363 premières réponses exactes supplémentaires toutes lectures confondues, mais 28 de moins sur les inédites. Le croisement complet permet de représenter 1 312 valeurs nouvelles supplémentaires. Le nombre de propositions numériques passe de 314 756 à 1 527 232. Le premier choix correct baisse de 777, dont 132 sur les inédites. La déduction d’une relation utile demande de distinguer les transformations admissibles dans la situation. Le nombre de propositions accessibles ne mesure pas cette compétence. L’édition `counted-factoredframecomparisons` calcule ces comparaisons avant observation, aux seuls gestes déjà choisis par l’analogie. Elle ne modifie ni le classement du pilote ni ses gestes. Le contrôle `withoutframecomparisons` retire la mesure. Reproduction par `node scripts/unified/variation-frames.mjs --check U309a`.
