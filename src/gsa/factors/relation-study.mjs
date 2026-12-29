@@ -10,7 +10,7 @@ export const relationCounts=()=>({frames:0,seen:0,missing:0,clash:0,changes:0,co
   falseAlarm:0,repaired:0,broken:0,revised:0,withdrawn:0,timed:0,reused:0,credited:0});
 
 const makeScope=(record,op)=>conditionFamily(record.k,{op,subjects:Object.keys(record.who)});
-const active=b=>b?.event==='state'&&b.delay===0;
+const active=b=>b?.event==='state'&&b.delay===0&&typeof b.subject==='string';
 export class RelationStudy{
   constructor(counts=relationCounts()){
     this.counts=counts;

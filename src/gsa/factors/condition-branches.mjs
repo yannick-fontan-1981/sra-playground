@@ -3,6 +3,7 @@
 // time-ordered prefix of public counts, never a hidden state.
 import {applies,quantifiers} from './cohorts.mjs';
 import {variations} from './widen.mjs';
+import {subjectValue} from './condition-pairs.mjs';
 import {family,specialize,contrastPlans,experiment} from './plan-contrast.mjs';
 
 const events=['state','arrival','departure','repeated'];
@@ -44,7 +45,7 @@ export function conditionFamily(k,{op='all',subjects=['any'],delays=[0,1],respon
 // effect cannot be used as evidence against one of the explanations.
 export function responseAt(child,k,history,last=history.length-1){
   const {subject,op,delay,event}=child.bindings;
-  const at=i=>history[i]?.[subject];
+  const at=i=>subjectValue(subject,history[i],k);
   const p=last-delay,prev=at(p-1),now=at(p);
   if(!Number.isSafeInteger(now)||now<0||now>k)return;
   const active=applies(op,now,k);

@@ -12884,3 +12884,18 @@ Le [contrôle ajouté après gel de U387e](evidence/U387f-unfamiliar.json) confr
 La lecture du retour ne produit plus qu’un gain net avec les décisions futures, et une perte de vingt avec le test le moins cher. L’objectif est de détecter les dépendances manquantes. Le vocabulaire actuel peut changer le groupe choisi sans savoir exprimer une interaction entre groupes. Surtout, tester exclusivement chaque groupe isolément laisse certaines interactions invisibles, quelle que soit la quantité de variantes.
 
 Le [pilote de retour](../../src/gsa/factors/condition-return.mjs) sait maintenant inclure le chemin inverse dans la proposition, interrompre ce chemin en cas d’ouverture visible et vérifier les positions au retour. Les variantes `returnactivation` et `returninduction` restent expérimentales. La vérification des positions n’atteste aucune restauration interne. Aucun gain natif attribué à cette adaptation. 145 tests passent.
+
+### U388a et U388b · Élargir aussi le chemin de retour
+
+Le premier [croisement contrôlé](evidence/U388a-pairs.json) ajoute les cinq réponses à deux facteurs distinctes à complémentation près, tirées de la bibliothèque existante, et permet indépendamment de faire varier les deux rôles ensemble. Les quatre configurations restent à 324 réussites sur les 444 possibles. Les deux changements simultanés introduisent un gain et une perte sur les mêmes 540 cas. Proposer la loi et permettre la combinaison ne suffit donc pas à améliorer cette décision.
+
+Le [retour par un autre ordre](../../src/gsa/factors/return-rectangle.mjs) vérifie que les actions A puis B et B puis A atteignent la même configuration dans la représentation disponible. Il simule ensuite le retrait de A, vérifie l’état B seul et revient à l’origine. Le parcours teste les quatre configurations en un seul trajet. L’égalité porte sur ce que mesure la représentation. La validation de la réversibilité en jeu reste nécessaire.
+
+| Choix sur les 540 cas de [U388b](evidence/U388b-rectangle.json) | Efficaces sur 444 | Au plus court | Coût des essais | Coût des plans | Cas avec détour |
+| --- | --- | --- | --- | --- | --- |
+| Retour par le même chemin, hypothèses couplées | 324 | 203 | 4 164 | 1 427 | 0 |
+| Autre chemin facultatif, hypothèses couplées | 334 | 236 | 4 188 | 1 383 | 66 |
+| Premier détour prioritaire, hypothèses simples | 180 | 124 | 4 060 | 864 | 540 |
+| Premier détour prioritaire, hypothèses couplées | 269 | 201 | 4 112 | 1 000 | 540 |
+
+Le détour facultatif améliore dix configurations sans en perdre. Il tente aussi une action dans 93 des 96 cas sans issue contre 92 avant. Le détour prioritaire avec hypothèses couplées récupère 66 cas et en perd 121. Les nombres de cas ne sont ni des jeux, ni des mécanismes indépendants. Ces essais orientent le développement sur un banc déjà connu. Les 149 tests de code passent. La qualification native demeure indépendante.

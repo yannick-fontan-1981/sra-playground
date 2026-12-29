@@ -31,7 +31,7 @@ function* ordinary(){
     yield {subject,predicate,lag};
 }
 export function compareQuestions(k,design,cache,{cases=ordinary,judge=result,estimate=proposal,
-  actions=excursions,generate=conditionFamily,encode=x=>x}={}){
+  actions=excursions,generate=conditionFamily,encode=x=>x,prefer}={}){
   const {op,useBack,strategy,limit,selector}=design;
   const scope=generate(k,{op,subjects:['any','active','material']});
   assert(!scope.truncated);
@@ -39,7 +39,8 @@ export function compareQuestions(k,design,cache,{cases=ordinary,judge=result,est
   const queries=actions(k,useBack).map(pack),goals=starts(k).map(t=>({prefix:t.prefix.map(encode),choices:t.choices.map(pack)}));
   const budget=2*(k+1);
   function decide(prefix,rows,available,cost){
-    const best=queries.filter(q=>available.includes(q)&&q.cost+q.restore<=cost);
+    let best=queries.filter(q=>available.includes(q)&&q.cost+q.restore<=cost);
+    if(prefer)best=prefer(best,rows);
     if(!best.length)return;
     if(strategy==='short')return best[0];
     if(strategy==='dispute'){
