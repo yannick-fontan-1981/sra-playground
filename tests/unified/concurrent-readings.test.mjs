@@ -67,3 +67,11 @@ test('the observational control leaves predictions and preferences untouched',()
   assert.deepEqual(configuration('factoredsharedroutewithoutlearnroute'),configuration('factoredmeasuredroute'));
   assert.deepEqual(configuration('factoredmeasuredroutewithoutmeasureroute'),configuration('factoredreservedarrival'));
 });
+test('the simple arrival and the shared witness are independent of prerequisites',()=>{
+  const passive=configuration('factoredobservedcontact'),active=configuration('factoredlearnedcontact');
+  assert.equal(active.conditionalArrival,false);
+  assert.equal(active.learnRoute,true);
+  assert.equal(passive.learnRoute,false);
+  assert.deepEqual(configuration('factoredlearnedcontactwithoutlearnroute'),passive);
+  assert.deepEqual(configuration('factoredobservedcontactwithoutmeasureroute'),configuration('factoredcontactintent'));
+});
