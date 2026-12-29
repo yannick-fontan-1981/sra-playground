@@ -7,6 +7,10 @@ import {inquiryRoutes,purpose} from './possible-contacts.mjs';
 export const terrainCounts=()=>Object.fromEntries(
   'considered regions imagined feasible different protected split issued chosen matched passed contradicted undecided before credited'.split(' ').map(k=>[k,0]));
 export function depends(s,actor,ctx,route,allowed){
+  return preconditions(s,actor,ctx,route,allowed,true)?.[0];
+}
+export function preconditions(s,actor,ctx,route,allowed,first=false){
+  const visited=new Set(),needs=[];
   const root=[actor.x,actor.y];
   const taken=new Set(actor.mask.map(p=>key(at(root,p))));
   const successors=new Map(ctx.rules.map(r=>[r.d,r.vector]));
@@ -20,12 +24,21 @@ export function depends(s,actor,ctx,route,allowed){
       if(taken.has(key(q)))continue;
       const tone=s.rows[q[1]]?.[q[0]];
       if(ctx.fits(delta,tone,q))continue;
-      if(allowed.has(s.label(q)?.i))
-        return {index:j,position:next,d,origin,where:q,region:s.label(q).i};
-      return;
+      const region=s.label(q)?.i;
+      if(!allowed.has(region))return;
+      if(visited.has(region))continue;
+      visited.add(region);
+      needs.push({index:j,position:next,d,origin,where:q,region});
+      if(first)return needs;
     }
     origin=next;
   }
+  return needs;
+}
+export function materials(s,actor,ctx,denied){
+  return s.all.filter(t=>t.color!==actor.color&&!ctx.materials.has(t.color)&&
+    !denied.some(a=>a.tone===t.color&&s.label(a.point)?.i===t.i)&&t.a>=actor.a&&t.b>=actor.b&&t.area>=actor.area*2)
+    .sort((x,y)=>y.area-x.area);
 }
 const strength=t=>t.support+t.rarity;
 function preferred(a,b){
@@ -38,9 +51,7 @@ export function suppose(s,model,menu,left,history,options,known,contexts,stats,d
   stats.considered++;
   const [ctx]=contexts,base=known.routes[0];
   if(base?.support>0){stats.protected++;return}
-  const pool=s.all.filter(t=>t.color!==actor.color&&!ctx.materials.has(t.color)&&
-    !denied.some(a=>a.tone===t.color&&s.label(a.point)?.i===t.i)&&t.a>=actor.a&&t.b>=actor.b&&t.area>=actor.area*2);
-  pool.sort((x,y)=>y.area-x.area);
+  const pool=materials(s,actor,ctx,denied);
   stats.regions+=pool.length;
   const already=new Set(known.routes.map(t=>t.site.name));
   const entries=[];

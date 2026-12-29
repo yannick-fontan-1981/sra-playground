@@ -12548,3 +12548,23 @@ Ces observations sur des parcours de réussite mesurent un accord. Elles ne perm
 [La nouvelle autorisation](../../src/gsa/factors/route-authority.mjs) demande un rôle déjà associé à un crédit, une direction observée deux fois, un vecteur qui mène à la position annoncée et un avantage sur les routes proposant un autre geste. Elle ne touche ni une commande remappée ni une expérience réservée. Une cible contredite perd ce droit jusqu’à la prochaine frontière d’épisode. Dans `earnedroute`, seuls les choix exploratoires sans plan engagé sont remplaçables.
 
 Les 168 tests passent. Sur les cinq témoins, 268 propositions, 28 destinations soutenues par l’apprentissage et 114 commandes déjà reproduites. Les deux conditions sont réunies 12 fois. Dix fois le geste est déjà retenu par le pilote. Sept déplacements sont exacts et trois crédits sont obtenus par le raisonnement en place. Les deux désaccords concernent un plan engagé. Aucun geste remplacé. 33 niveaux en 512 gestes. Tester la fréquence et la contribution de ces autorisations sur le panel.
+
+### U374a–b · Raisonner sur un détour encore possible après un refus
+
+[U369z, pilote autonome](evidence/U369z-verdict.json) garde les 61 jeux et 448 niveaux de U350p, en 16 052 gestes (+16). La compétence formule 476 propositions et en fait sélectionner 244. Sur 322 accords de commande, elle apprend 175 déplacements et révise 34 hypothèses après un refus explicite. Aucun crédit direct. Le score et les niveaux sont conservés, le coût en gestes ne s’améliore pas.
+
+[Exercices de détour](evidence/U374a-detours.json) après un premier mouvement. Deux régions ont l’apparence de passages possibles. Leur permission est inconnue. Il peut y avoir deux choix successifs. Une même géométrie est testée avec plusieurs orientations et distributions de permissions. La lecture qui s’en tient aux supports connus atteint 196 buts sur 384. Imaginer une seule région porte ce nombre à 244 (+48, −0).
+
+[Le calcul des alternatives](../../src/gsa/factors/support-detours.mjs) cherche jusqu’à huit régions candidates, projette un monde optimiste, puis recalcule jusqu’à deux mondes où une première hypothèse est refusée. Il conserve la position où l’agent resterait et le coût du refus. Si deux préconditions différentes servent la même fin, la décision peut privilégier celle qui laisse encore un essai possible. Une région peut aussi être un destinataire direct du contact. Les possibilités simultanées et successives sont distinguées. Le calcul est borné et son évaluation de la solution de recours ne garantit pas la vérité des autres conditions.
+
+[Comparaison à la version précédente](evidence/U374b-detours.json) avec les mêmes permis et les mêmes premières observations. Les variantes sont corrélées. La faisabilité est contrôlée indépendamment du raisonnement du pilote.
+
+| Intervention | Avant | Après | Atteignables dans le budget | Gains | Pertes | Gestes avant → après |
+|---|---:|---:|---:|---:|---:|---:|
+| Jusqu’à 42 gestes | 244 | 384 | 384 / 384 | 140 | 0 | 9 920 → 9 536 |
+| Un passage est lui-même la fin | 132 | 168 | 192 / 192 | 36 | 0 | 1 342 → 2 164 |
+| Jusqu’à 25 gestes | 44 | 104 | 144 / 192 | 60 | 0 | 3 216 → 3 836 |
+
+Avec 42 gestes, les 240 épisodes avec refus aboutissent tous, sans répétition du refus. 144 trajets sont au minimum physique. Le budget court provoque 160 retours sur des régions ayant déjà opposé un refus, y compris des tentatives d’interaction. Une continuation imaginée peut donc encore échouer alors qu’un autre essai aurait été préférable.
+
+Les 173 tests passent. Sur les cinq témoins de développement, `routedetours` conserve 33 niveaux en 512 gestes et formule 28 propositions de détour. Deux font dépendre un même pas de plusieurs régions, aucune ne combine des permissions sur des pas successifs. Onze disposent d’une estimation de recours. Ces nombres ne mesurent aucun gain natif.

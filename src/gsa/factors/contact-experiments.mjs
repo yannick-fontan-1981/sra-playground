@@ -1,5 +1,6 @@
 // The hypotheses describe a set of experiments. In particular, contact
 // with a landmark is not intrinsically a prediction of victory.
+import {alternatives,detourCounts} from './support-detours.mjs';
 import {suppose,terrainCounts} from './speculative-surface.mjs';
 import {SurfaceMemory,consistentSupport} from './surface-memory.mjs';
 import {translationRules} from './translation-rules.mjs';
@@ -12,7 +13,8 @@ import {precedent} from './contact-intent.mjs';
 export const inquiryCounts=()=>Object.fromEntries(
   'observed models origins searches cells cuts edges proposed planned switches alternatives inferred tried disputed stopped measured moved turned learned revised transferred selected paid sustained tested rejected mixed discoveries credited direct newGoal'.split(' ').map(k=>[k,0]));
 export class ContactExperiments{
-  constructor({reconsider=true,together=false,order,surface=false,extend=false,terrain=false}={}){
+  constructor({reconsider=true,together=false,order,surface=false,extend=false,terrain=false,detours=false}={}){
+    if(detours)this.detours=detourCounts();
     if(terrain)this.terrain=terrainCounts();
     if(extend)this.extensions={compared:0,preserved:0,added:0,blocked:0,allowed:0,reopened:0,withdrawn:0};
     if(surface){
@@ -77,7 +79,9 @@ export class ContactExperiments{
     let assumption;
     if(this.terrain&&this.surface&&!this.queue?.length){
       const systems=attempted??this.surface.contexts(actor,menu,{locations:false});
-      assumption=suppose(s,this.grammar,menu,left,this.examples,options,all,systems,this.terrain,this.denied);
+      assumption=this.detours&&alternatives(s,this.grammar,menu,left,this.examples,options,all,
+        systems,this.detours,this.denied,this.focus);
+      assumption??=suppose(s,this.grammar,menu,left,this.examples,options,all,systems,this.terrain,this.denied);
       if(assumption){
         all=assumption.all;
         if(!inferred){
@@ -133,6 +137,8 @@ export class ContactExperiments{
     if(assumption){
       const q=assumption.condition;
       proposal.proof.premise={effect:'entry',after:q.index+1,command:q.d,area:assumption.area};
+      if(assumption.count)proposal.proof.premise.requirements=assumption.requirements.map(x=>x.index+1);
+      if(assumption.recovery!=null)proposal.proof.premise.afterRefusal=assumption.recovery;
       this.terrain.issued++;
     }
     this.pending={proposal,all,inferred,assumption};
