@@ -152,7 +152,7 @@ const overlays={
   factoredactiverestoration:['factoredmovingframe',{hideActor:true}],
   factoredarchivedcontingency:['factoredarchivedactivation',{contingentActivation:true}],
   factoredpreservedinduction:['factoredinducedactivation',{archiveActivation:true,verifyActivation:true,prefixActivation:true,contingentActivation:true}],
-  factoredprojectedinquiry:['factoredarchivedcontingency',{motionView:true,inferVacancy:true,testActivation:true}],
+  factoredinquiredframe:['factoredarchivedcontingency',{motionView:true,inferVacancy:true,testActivation:true}],
   factoredlearnedframe:['factoredmovingframe',{recurrentRole:true}],
   factoredrepeatedrestoration:['factoredlearnedframe',{hideActor:true}]
 };
