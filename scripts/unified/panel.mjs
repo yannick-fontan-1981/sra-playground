@@ -190,7 +190,7 @@ export function inputs() {
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8',windowsHide:true}).trim();
   const code=git('ls-files','--cached','--others','--exclude-standard','--',
     'src/gsa','src/logos-engine','src/sic',
-    'scripts/hid/transfer-run.mjs','scripts/hid/native.mjs','scripts/hid/strategy-views.mjs',
+    'scripts/unified/algebra-source.mjs','scripts/hid/transfer-run.mjs','scripts/hid/native.mjs','scripts/hid/strategy-views.mjs',
     'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs','scripts/unified/operations.mjs',
     lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
     'scripts/unified/sources.mjs','scripts/unified/panel.mjs','scripts/unified/restrict.mjs',

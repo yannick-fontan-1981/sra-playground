@@ -11275,3 +11275,9 @@ La politique expérimentale `counted-factoredpulses` prolonge U277a. Après deux
 Un contraste neuf peut départager deux sondes disponibles de même nature, de valeur voisine et sans trajet engagé, avec une réserve de gestes. Le résultat est relu exactement à l’emplacement prévu. Une lecture manquante ou un passage de niveau n’apporte aucune confirmation. Une contradiction interrompt la série, tout comme un retour en arrière. Le retrait `withoutpulses` rétablit les options de la référence.
 
 Les 2 220 tests de la sélection passent. Le pilote reçoit des images construites, y compris tournées, agrandies et recolorées. Le test de choix vérifie séparément qu’une nouvelle commande peut l’emporter, et les contrôles de coût, d’itinéraire et d’interruption l’empêchent. Deux procédures ont ce raccordement substantiel à ce stade. La présente vérification ne mesure encore ni la fréquence native ni un gain de niveau.
+
+### U292b · Contrat d’import du pilote autonome et référence U277z
+
+Le rejeu masqué de U277a sur les 138 jeux retrouve 61 jeux, 447 niveaux, 16 031 gestes, 32 annulations et 5 réinitialisations, sans perte. L’empreinte de répartition est identique à U276z. Les réservations examinent 50 solutions et redistribuent des affectations deux fois, sans nouvelle réussite. M0R0 reste une récupération connue. Voir [U277z](evidence/U277z-verdict.json).
+
+La tentative de mesure de U292a s’est arrêtée au chargement. La reproduction sur un acquis permet d’isoler la cause sans ouvrir une partie en échec. Le filtre ne reconnaissait aucun sous-répertoire de l’algèbre. Les deux chargeurs partagent maintenant une liste fermée de noms exécutables, incluse dans l’empreinte des sources. Le laboratoire documentaire, les fichiers de réponses, les données du panel et les autres répertoires demeurent exclus. Ce correctif ne change aucune décision. Le premier lancement ne constitue pas une mesure.

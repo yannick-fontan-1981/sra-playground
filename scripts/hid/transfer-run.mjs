@@ -1,6 +1,7 @@
 // HID-07. Only the parent process knows the identity of the native environment.
 // One fresh autonomous process per game. No action trace enters the pilot.
 import assert from 'node:assert/strict';
+import {algebraSource} from '../unified/algebra-source.mjs';
 import {surface} from './public-variant.mjs';
 import { createHash } from 'node:crypto';
 import { fork, execFileSync } from 'node:child_process';
@@ -92,7 +93,7 @@ async function decide() {
       throw Error('Unexpected dependency '+url);
     if (url.includes('/src/')) {
       const path=url.split('/src/').at(-1);
-      if(factored&&!/^(?:gsa\/factors\/[a-z-]+\.mjs|gsa\/(?:knowledge|revisable-world|observable-properties|learn-motion|world-schema|ontology|skill-planning|protected-intervals|quantized-reserve)\.mjs|gsa\/world-ontology\.json|logos-engine\/(?:v6-native-observer|canonical|bounded-weak-cache|sharded-weak-set)\.ts)$/.test(path))
+      if(factored&&!algebraSource(path))
         throw Error('Outside the common algebra: '+path);
       modules.add(path);
     }

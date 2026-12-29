@@ -1,6 +1,7 @@
 // Evaluation apparatus only. The worker never gets an expected command,
 // a sample ID, a game list, a schedule or a game engine. Replacing these
 // priors must not undo what the agent experienced before the boundary.
+import {algebraSource} from './algebra-source.mjs';
 import {parentPort} from 'node:worker_threads';
 import {registerHooks} from 'node:module';
 
@@ -8,7 +9,7 @@ const modules=new Set();
 registerHooks({load(url,context,next){
   if(url.startsWith('node:'))return next(url,context);
   const name=url.split('/src/').at(-1);
-  if(!/^(?:gsa\/factors\/[a-z-]+\.mjs|gsa\/(?:knowledge|revisable-world|observable-properties|learn-motion|world-schema|ontology|skill-planning|protected-intervals|quantized-reserve)\.mjs|gsa\/world-ontology\.json|logos-engine\/(?:v6-native-observer|canonical|bounded-weak-cache|sharded-weak-set)\.ts)$/.test(name))
+  if(!algebraSource(name))
     throw Error('Unexpected dependency '+url);
   modules.add(name);
   return next(url,context);
