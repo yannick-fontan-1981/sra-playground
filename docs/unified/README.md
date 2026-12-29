@@ -12899,3 +12899,9 @@ Le [retour par un autre ordre](../../src/gsa/factors/return-rectangle.mjs) véri
 | Premier détour prioritaire, hypothèses couplées | 269 | 201 | 4 112 | 1 000 | 540 |
 
 Le détour facultatif améliore dix configurations sans en perdre. Il tente aussi une action dans 93 des 96 cas sans issue contre 92 avant. Le détour prioritaire avec hypothèses couplées récupère 66 cas et en perd 121. Les nombres de cas ne sont ni des jeux, ni des mécanismes indépendants. Ces essais orientent le développement sur un banc déjà connu. Les 149 tests de code passent. La qualification native demeure indépendante.
+
+### U380q et U384c · Deux transformations des commandes et coût de la protection
+
+Sur la seconde permutation `keysbcda`, les deux bras issus de `01b75f31` passent de 45 à 48 parties complètes sur 60, de 307 à 336 niveaux sur 400. Cinq parties progressent, aucune ne perd de niveau. Le coût total passe de 8 357 à 9 556 gestes et celui des niveaux déjà franchis de 7 666 à 7 526. Le résultat [U380q](evidence/U380q-open.json) reproduit le sens du gain sur une permutation différente du même groupe.
+
+Sur la première permutation `keyscadb`, la protection des prévisions principales de `2a1ac9e8` maintient les six parties et les 45 niveaux récupérés par rapport aux 44 parties et 295 niveaux du socle. Elle ramène le coût de 9 703 à 9 562 gestes, dont 7 167 sur le périmètre commun au socle, contre 7 141 sans protection et 7 223 pour le socle. [U384c](evidence/U384c-open.json) compare des départs appariés et des rejeux complets sur deux versions distinctes. Les parcours de 37 parties sont identiques à ceux du socle. Aucun de ces gains ne compte comme une nouvelle victoire sur un univers inconnu.
