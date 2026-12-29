@@ -1,0 +1,402 @@
+{
+  "C028525": {
+    "system": "movingAddress",
+    "reference": "9674a8e81f6e3f0c8218bddf347d480e812cf918418c233bed75fa92c1640548"
+  },
+  "C215658": {
+    "system": "quantizedArrival",
+    "reference": "6821d4950dd90fc1346184d27fe311ef4be79d45ec2170290ebf0cb5f3b01c5f"
+  },
+  "C095111": {
+    "system": "mirrorCandidates",
+    "reference": "af3bf512073e9839d69e0ee6009c9c9ab07dd9b49884a6e7f3a100ab14edaf51"
+  },
+  "C028469": {
+    "system": "localOrigin",
+    "reference": "5787e764be83a1ac785a19fd643c76c21fb7e0659fd441a40c77960d6426ae04"
+  },
+  "C264664": {
+    "system": "maintenanceCut",
+    "reference": "ef25cf2ffe7216f7aa651cd5ce2adb1c27cac1f5ffbde73ca2cb444d9b74b29f"
+  },
+  "C140501": {
+    "system": "delayedStop",
+    "reference": "1d41bf150443a885e6e9e3271cda4d9b11532187dbc0546bca35e7e69819da34"
+  },
+  "C056751": {
+    "system": "finalAssignment",
+    "reference": "e28f9af7981807d99b96bf912137795a4d82fd1c9689c7bb5bb43b541c45c303"
+  },
+  "C336145": {
+    "system": "neutralLoop",
+    "reference": "883271c8848af39b95a387ab00c75c87f9b0e259c34eb257e8e5d46c1bad450b"
+  },
+  "C261017": {
+    "system": "worldDirection",
+    "reference": "3b66c8f1030b9364eb860b5e88b3ef0588f5cf81bfc4940689e95828db0fff36"
+  },
+  "C006871": {
+    "system": "displacedMask",
+    "reference": "84b65956512dce145bc762ca727c48da5ba0f720d95dd076c95247cd5c3dee7f"
+  },
+  "C006676": {
+    "system": "proximityCost",
+    "reference": "206b3cb3c96aed4189a4e27f250a32ebc8b1367a99265b0fe55cef2c3ed4543d"
+  },
+  "C009525": {
+    "system": "approachSide",
+    "reference": "d5481e9f4585fee8810ab3226091027c23fdade9f883fbbfe545a3d59af04538"
+  },
+  "C009443": {
+    "system": "restClock",
+    "reference": "f377b8b39049a8d03671eceb664c955a7dbb6e0308b5c626a7ecec62e9823d9b"
+  },
+  "C009301": {
+    "system": "reciprocalCharge",
+    "reference": "a1f165717ad96bf69353c0ca81f3aa07dca3ffb5d403e29251917517e685ddb0"
+  },
+  "C236656": {
+    "system": "rightsAtHandoff",
+    "reference": "4ef05b244a771d35851d7eba5044ffb8c519c0c8c740dbf3d7ff37cf5c2e0611"
+  },
+  "C012823": {
+    "system": "mandatoryStations",
+    "reference": "f826a8a60e9ecd134f55066a15fc4fdd568eca76cedc0c4555e290b2c0a959f6"
+  },
+  "C012936": {
+    "system": "returnTicket",
+    "reference": "b075d5825c61714d0b70ffb22c5320b320ec87842570b4c56a6950f3c88f6a51"
+  },
+  "C015559": {
+    "system": "exceptionExit",
+    "reference": "a7565c158cd1953adb68077a18666a3d602284692051c8b5c780719a75ba707f"
+  },
+  "C128787": {
+    "system": "freeOrKnown",
+    "reference": "c0a6d05369c4edbc6a34f9f16638ef7479b3fbb93787408e1d990b5813c20be0"
+  },
+  "C017445": {
+    "system": "restoredLiability",
+    "reference": "b391f61bf04a0eeb33652c333c99e818be64063e67fcc5928c45ed99312f88db"
+  },
+  "C017655": {
+    "system": "lastGrant",
+    "reference": "a9d564993d692d4960cb260cf616cfbf6632313f52db7bcada2b47ae49c5b63c"
+  },
+  "C104735": {
+    "system": "overlap",
+    "reference": "0da2c9f5914df137ef818e612d9f734520c2f6252777057495d3625d24f3c35e"
+  },
+  "C016590": {
+    "system": "sustaining",
+    "reference": "69c37c8e0a95edc8a1e9637253391eb92712a5c2a66cb8a84b788a321357fd5d"
+  },
+  "C021219": {
+    "system": "shiftRadius",
+    "reference": "69b4c827178dd093ff1e773b027fe4972f22d18382466ecb11dd1557a179fcb4"
+  },
+  "C021833": {
+    "system": "informationAtPost",
+    "reference": "6e566254594ea7a0c21bae7ff2cc6b0f5cca3e296daceeae478cac8ef10749b4"
+  },
+  "C088568": {
+    "system": "inheritedPermission",
+    "reference": "ee00a1714241e517a3422ed9b31b38cfea0d05799fd99465971857814283ba7c"
+  },
+  "C023844": {
+    "system": "deliveryWindow",
+    "reference": "589e51ca1e97fcda30122dcdb1052f8804b2e5e7af62be242a19952d70325481"
+  },
+  "C054498": {
+    "system": "continuingDebt",
+    "reference": "475cba4fee09a5fbf8e2cec17407cedbed99776fde2a93bb013e2f899200be1b"
+  },
+  "C060558": {
+    "system": "doubleDuty",
+    "reference": "f937814cb6ba3cd218aa545546ecb01946c7a6fa5a113ef185b45996340af2d6"
+  },
+  "C022443": {
+    "system": "delayedCoverage",
+    "reference": "a45379c401b95a4df07d2be4a1dc0de55d1363a188bee3a45d1eb9ddefde8259"
+  },
+  "C025845": {
+    "system": "sharedRegistration",
+    "reference": "e3fb9ee542f0f015053c1fbd07e65177816450a9d2b09b092664bf2a7e0db61f"
+  },
+  "C026170": {
+    "system": "minorityRuns",
+    "reference": "209fd06a95cc1ecfc7a3ec21c293fb7d129a7e2284807706ac31be031e02f8e8"
+  },
+  "C027424": {
+    "system": "closeBlock",
+    "reference": "3d31fc088b86b017e808227b2b9d0795436d29abb335bc0b9b987f41e32ac290"
+  },
+  "C027762": {
+    "system": "oldDebt",
+    "reference": "ab5c9537cd05046a6d66e57779d753fb75076ad3273d71a10943ca1308a9692d"
+  },
+  "C093182": {
+    "system": "boundaryBilling",
+    "reference": "562de2971e0a2f448f8aa5aa7cd1a0bec4a2c0045c0daffcf68014a8640524a2"
+  },
+  "C224191": {
+    "system": "diagnosticCharge",
+    "reference": "b6ce5b42a5059f0639dc1c0118f96e41a0bb627cd645ec45f79bd611b5b1a558"
+  },
+  "C335327": {
+    "system": "duplicateSensors",
+    "reference": "18498a6395f855452589b1a13c973276cdf5f4762366155c2f0788b9d794139e"
+  },
+  "C335215": {
+    "system": "jointLimit",
+    "reference": "8bb0fbea5f3e2706914231aa4dcc92e5980dc096c106825bc62a735ac261e9ca"
+  },
+  "C121340": {
+    "system": "travelRipening",
+    "reference": "afbdb7d6fddb3f6246a5fc7599136ab7b8647a6be0eb1a3f62781febf5b74d73"
+  },
+  "C242741": {
+    "system": "closingHandoff",
+    "reference": "3e11541342f03c0ac64a1eecd868575ca36b8c2b1e12d93decb147a9ba4cbe49"
+  },
+  "C121218": {
+    "system": "armedEntry",
+    "reference": "4235c55ade998797fcb83226c2f4b2cae81966a9509b0dae3b78507fac63da4f"
+  },
+  "C220182": {
+    "system": "waitingPriority",
+    "reference": "0edcfb87529afef7575118774b55ada55738ca6a4e04aa2aaabd4197b30b146f"
+  },
+  "C220033": {
+    "system": "rosterOrder",
+    "reference": "dafb9a556c8fbb3e807c3b6b73adeb60a6fad9ea4fb451082f14fe3a710a3547"
+  },
+  "C036931": {
+    "system": "offerRadius",
+    "reference": "6c36e3b6ca9f85aad6ddb9372a8efcabe96498e83b5a0e7dfa0d08e08bd196ef"
+  },
+  "C062907": {
+    "system": "closingDebit",
+    "reference": "6bbbcd7e742dd6dd1a07384b46415cb5ac970c1e78f88fd7d1e9dc0947118856"
+  },
+  "C063150": {
+    "system": "restartWindow",
+    "reference": "b1828d21e08399b5e6febe2643327d14e5547c4bccb71663d012150519ca3d1c"
+  },
+  "C123864": {
+    "system": "deferredDisplay",
+    "reference": "a3e05af0589026f4e09147a12a3bf137d8c5edd87ddc4ef3f360af6875ab9478"
+  },
+  "C123971": {
+    "system": "endOfTurn",
+    "reference": "85f1fcc48cb69c023fc49f1a4ccacce01a03a989d152b905456ad0f7ebca6006"
+  },
+  "C272612": {
+    "system": "repairAndReturn",
+    "reference": "f51d623059c9f065cdfd4df75d3bf0b489b1c2cf549bd6b9a28148744324cb4b"
+  },
+  "C065012": {
+    "system": "exitDirection",
+    "reference": "33e06cedd0b7828110f5549f308fdf723e0d67d8dd8107717cb2f07fdf460dd3"
+  },
+  "C272496": {
+    "system": "returnCapacity",
+    "reference": "d43a5ced1b4456787ce68709ab9b958163c5ede37436981a438d4baed7cc4700"
+  },
+  "C101202": {
+    "system": "priorReservation",
+    "reference": "7b7fb78377c6b43ce0093f371f37c2361a55093a90db9ab0cb4d713b534d0584"
+  },
+  "C101401": {
+    "system": "joinDeadline",
+    "reference": "5098acc895f6191df74c2cdff8d2cc7fe37e37cfae7cbae10cd5977c2a140e3d"
+  },
+  "C067727": {
+    "system": "fallbackLoss",
+    "reference": "f50993740660e1b1e97b33acfe9803ac711d2ef47a5cdfba3f741c6b533812d9"
+  },
+  "C102411": {
+    "system": "majorityThreshold",
+    "reference": "9994430362c69f944188fc087790f53d3279cd930ced2f50be58c81648d48073"
+  },
+  "C070889": {
+    "system": "reserveRecycling",
+    "reference": "f146ced1bb86026d74a26fbdcd6a1c5022e58963844d14a2943e833b6aba8ad6"
+  },
+  "C109882": {
+    "system": "originOfCredit",
+    "reference": "ebabef328a311a23c78ef1db4409a2e40605126d59dcb0b2b29db478c659cc8e"
+  },
+  "C110557": {
+    "system": "priceOnArrival",
+    "reference": "518b72de714190798e9202ad30a3d1aa3989072ea9d22967d8b716826d21165a"
+  },
+  "C229874": {
+    "system": "blockedFeedback",
+    "reference": "c041e49af68f3bb2adf521c10c0f8abe07eb1ddef862319bb2060530f3fed06c"
+  },
+  "C072766": {
+    "system": "reserveRelay",
+    "reference": "b3312a5bb5ef7302d31a3841580847a991bec659557de0bb4db60ac6bbd3f409"
+  },
+  "C073428": {
+    "system": "relayLifetime",
+    "reference": "97097341a34a7052f1c12ecd56c16d00779a5db598697a8206afc73619ec5dc9"
+  },
+  "C117584": {
+    "system": "transformedHandoff",
+    "reference": "2bf3f5205680faf04582511a43b5ac3bec136b03494bfb53a9299ca039f13771"
+  },
+  "C052463": {
+    "system": "launchThenCoast",
+    "reference": "6fe2bdba98ff13199a409d1176d32d68f27f2b79f29fc3263abab51eee0775d6"
+  },
+  "C062582": {
+    "system": "sampleGap",
+    "reference": "ce3704311087e334dbb926bdf9e9271429a02b299335b9b4060f2d76b65460aa"
+  },
+  "C355091": {
+    "system": "finalUse",
+    "reference": "cf19dcf3b3dbe0edfc11bbbfb24c5feff73267ba001c9791e0ce20e9ee47fefe"
+  },
+  "C089960": {
+    "system": "firstContact",
+    "reference": "cc6ff35ce838f94989865ff42710916c400bbc75c80ab44cbc4929f00efbd549"
+  },
+  "C090097": {
+    "system": "cancelAfterThreshold",
+    "reference": "b8cf5d7f2a49ac16fdf7d9e0ff86b691f357c31cba04101b7bd9aa50ff0d1170"
+  },
+  "C089310": {
+    "system": "runningClock",
+    "reference": "c75f268eeaaa4a6a5d161b675265c49a3e9b2494687abfb841695db4d73b0b7f"
+  },
+  "C112197": {
+    "system": "meansFailure",
+    "reference": "0bab79d728d86f0c45404cd9c4a732a5b16724ad6b6bd889e3c2ad3d6efb086c"
+  },
+  "C221648": {
+    "system": "sharingSetup",
+    "reference": "1fe72a7ae4200815e2b71599403b0fa3212035e994f50ee47398f2ab1c9abf87"
+  },
+  "C348975": {
+    "system": "sharedEntrance",
+    "reference": "fd54ff053dde1c3a7dc54afcf340c4b6b38f123d7c7952aceeb7f00ccb8ce8d6"
+  },
+  "C349042": {
+    "system": "crossingCapacity",
+    "reference": "e5e6527c43d33d9fb6fb73faf4a4ac56bc011c3cc3db0b3bdc49f46e1a2555fa"
+  },
+  "C081434": {
+    "system": "sharedAuthority",
+    "reference": "12e1ec57d63791af5569b8dc58c41ccce8fa785d1ed9f6a3773e35959675fabd"
+  },
+  "C087557": {
+    "system": "commonRelay",
+    "reference": "edd271612be3c297d54851234b96171aa7d86751b9ee492f9db8a77a3c708917"
+  },
+  "C087791": {
+    "system": "transparentOperand",
+    "reference": "120fa7ca586e0bbd99202a6ebb684e95b9d5d175c3c52310c44fe5a9560afe9c"
+  },
+  "C222806": {
+    "system": "pulseDirection",
+    "reference": "3d61a0d7b5cf5bf1826f1f8c9427fb7f6089f9a6c196d20e3fd421e3a4e3e942"
+  },
+  "C128874": {
+    "system": "ripeLoop",
+    "reference": "33a083aaa6e8b6340bc57045bc1f041a26a0d00a6390bbee6de78f2f18981d76"
+  },
+  "C129660": {
+    "system": "lateRecharge",
+    "reference": "97d5515ea08551d712ef209adb49b94891cc6c797357ec5c9b4cf5fe8005223d"
+  },
+  "C243245": {
+    "system": "retainedVeto",
+    "reference": "12830daec5966a235d3eb2b5a1e3d7a3cbc23765b94e953edf81e1b43240976f"
+  },
+  "C225548": {
+    "system": "eventFlag",
+    "reference": "adba4057b355af823bb65ee2f2dacc14e90779346509db5d98511c69dd648d3d"
+  },
+  "C225418": {
+    "system": "deliveredBeforeUndo",
+    "reference": "0d68302990e7680d19998412684b88cffd852ba5fd61abd5be6215e9a5596048"
+  },
+  "C346528": {
+    "system": "restoredDuties",
+    "reference": "3bc69c38e804e515ef3e32d525280168d5537e927e11107b86b9c809192862a5"
+  },
+  "C259675": {
+    "system": "rateComponents",
+    "reference": "354084d3966b3107c18d4538419e573f464109ab1e135de46751818351118e55"
+  },
+  "C258894": {
+    "system": "instructionFragments",
+    "reference": "f836f3066a167d15a137890e90694fbd3d730c9f0818c1f177b539e77c6ad7cd"
+  },
+  "C259645": {
+    "system": "predictionInterval",
+    "reference": "5526e0bfef2ebbec49661c5a61b1c681ad11138f9f2b70ad4d7a1f0db3b7f9e7"
+  },
+  "C259546": {
+    "system": "alignedHeight",
+    "reference": "0931f05706dd8080b6a24cc07e688a42e127bbc289691ac2ad50f121fbb94677"
+  },
+  "C116174": {
+    "system": "restoredExpiry",
+    "reference": "cac547896668cd519f28365f57420eddef5a4ff41a7d7a7dc531b7d0fa2a3b2d"
+  },
+  "C116253": {
+    "system": "deferredDebit",
+    "reference": "cc095a1e613e3e2061d6b4f6aa77d1af49fe96c337972bbdaa014233b3fb4015"
+  },
+  "C109628": {
+    "system": "continuityOfRoute",
+    "reference": "ebf0c81549660e305603dffa683879d90c3c8dd9dc795e60dd4d94eb9be87965"
+  },
+  "C116359": {
+    "system": "secondaryLevel",
+    "reference": "a7493597fcd305c3b978ba29402086b4932d71d2a5550d02ee89de01335928f3"
+  },
+  "C135323": {
+    "system": "residualAssignment",
+    "reference": "151a910a5b83025da7a156beb4c97396e2e998d2c7a37db1ae5b6866dd1105ea"
+  },
+  "C175836": {
+    "system": "controlledTogether",
+    "reference": "963df2a650aeb91b16267e100ef392f58fd8f2af1ca0cdf281c3b718bff3cbcb"
+  },
+  "C082977": {
+    "system": "suffixResources",
+    "reference": "3ef5253e8b286274a06c2752fc79d4c0a69db8dbc63a785749563e1d6bd7c16c"
+  },
+  "C175935": {
+    "system": "sharedSegment",
+    "reference": "4aae8a40eedc673966c4dd7d929858cf13b68daa30713606d4693e62d50d6b17"
+  },
+  "C338112": {
+    "system": "coupledRepair",
+    "reference": "20e1c4d2575599efff57855faed2335d33243c2abcef823f8a67a6f8eff8f320"
+  },
+  "C099416": {
+    "system": "clipOrCancel",
+    "reference": "df8993083930124dde3b0841baa120c58932c9b55a7f371b3e7b9e2e970ccb1b"
+  },
+  "C337199": {
+    "system": "localAndGlobal",
+    "reference": "125806b86f107dc2a5b5817cae8b3e675d80246ff33dfb39252c57bea8a2418f"
+  },
+  "C075385": {
+    "system": "crossingRows",
+    "reference": "2c90a9f72c92127b9f9779b00510fd5b1b15554a9222a8e0bdb96401f10def3f"
+  },
+  "C075507": {
+    "system": "nonLocalNeighbor",
+    "reference": "4227df4ef1923335461b89c1d5a6931e05b6a2f8590d4b4a38352ee7f0be6fd0"
+  },
+  "C075425": {
+    "system": "landmarkDrift",
+    "reference": "91e792bd07594c1dacd9b53cd3f292f379185d897cbf6e7477cc3d16f252f65a"
+  }
+}
