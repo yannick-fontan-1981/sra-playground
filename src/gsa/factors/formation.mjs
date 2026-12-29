@@ -4,6 +4,7 @@ import {slot,put,sides,spin,reverse,turnPorts} from './joints.mjs';
 import {unit} from './scene.mjs';
 import {mechanisms} from './relativity.mjs';
 import {applies,Connections} from './cohorts.mjs';
+import {relayReach,supportsWave} from './variations/recursion.mjs';
 import {jointlyAvailable} from './admission.mjs';
 
 const count=(a,f)=>a.reduce((v,x)=>v+Number(f(x)),0);
@@ -233,6 +234,56 @@ function compatible(g,s,previous,u){
  }
  return s;
 }
+// W068. A geometric neighbour, an engaged contact and a participant
+// transmitting this command are three distinct observations.
+export function directedEffort(g,s,j,u){
+ const near=sides.map(d=>s.a.indexOf(g.steps[d][s.b[j]])).filter(k=>k>=0);
+ const possible=attachments(g,s,j,true);
+ const linked=possible.filter(t=>!s.free?.includes(pair(s,t.k,j)));
+ const oriented=linked.filter(t=>permits(g,t.form,t.d,u));
+ const active=oriented.filter(t=>project(g,t.form,t.d,u));
+ const force=[...new Set(active.map(t=>t.k))];
+ const required=g.need[j];
+ return {near,possible,linked,oriented,active,force,required,
+    enough:supportsWave(force,required),undetermined:active.length!==oriented.length};
+}
+// W067. Freeze the transmitting network before the intervention. A member
+// that arrives at a new neighbour cannot transmit via that neighbour yet.
+export function initialTeam(g,s,u,silent){
+ const links=[],channels=[];
+ for(let j=0;j<s.b.length;j++){
+   const e=directedEffort(g,s,j,u);
+   channels.push(e);
+   if(!e.enough||e.undetermined)continue;
+   for(const k of e.force)links.push([k,s.a.length+j],[s.a.length+j,k]);
+ }
+ const set=relayReach(links,s.turn,k=>k!==silent);
+ const actors=set.filter(p=>p<s.a.length);
+ const loads=set.filter(p=>p>=s.a.length).map(p=>p-s.a.length);
+ return {actors,loads,channels};
+}
+export function transmit(g,s,u,team=initialTeam(g,s,u)){
+ if(team.loads.length<2)return;
+ const move=(items,ids)=>items.map((v,j)=>ids.includes(j)?g.steps[u][v]:v);
+ const a=move(s.a,team.actors),b=move(s.b,team.loads);
+ if(!jointlyAvailable(a.concat(b)))return;
+ if(team.actors.some(i=>blocked(g,s,a[i]))||team.loads.some(i=>blocked(g,s,b[i])))return;
+ return retention(g,compatible(g,{...s,a,b},s,u));
+}
+// Each contrast switches off just the outgoing effects. The actor still
+// receives the incoming push and all unrelated links remain in place.
+export function relayWitnesses(g,s,u){
+ const model=initialTeam(g,s,u),future=transmit(g,s,u,model);
+ if(!future)return;
+ const removals=[];
+ for(const k of model.actors){
+   const less=initialTeam(g,s,u,k);
+   const lost=model.loads.filter(j=>!less.loads.includes(j));
+   if(lost.length)removals.push({k,lost,still:less.actors.includes(k)});
+ }
+ return {future,proof:{actors:model.actors,loads:model.loads,removals,
+   contacts:model.loads.map(j=>model.channels[j].force),questions:['Q14.042','Q14.049']}};
+}
 export function moveGroup(g,s,u){
  if(u===5)return retention(g,toggle(g,s));
  if(u<0){
@@ -243,6 +294,10 @@ export function moveGroup(g,s,u){
  }
  const k=s.turn,p=s.a[k],to=g.steps[u][p];
  if(blocked(g,s,to))return;
+ if(g.distributed){
+   const team=initialTeam(g,s,u);
+   if(team.loads.length>1)return transmit(g,s,u,team);
+ }
  const active=intent(g,s,u);
  if(active?.resisted)return;
  if(active){

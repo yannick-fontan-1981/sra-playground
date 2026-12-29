@@ -322,6 +322,7 @@ export function configuration(policy){
     curveTest:!!checkpoint.curveTest&&!cut.includes('sampling'),
     compareRoutes:!!checkpoint.compareRoutes&&!cut.includes('pairedroutes'),
     operatorVisits:!!checkpoint.operatorVisits&&!cut.includes('operatorvisits'),
+    distributedContacts:!!checkpoint.distributedContacts&&!cut.includes('effortnet'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -446,6 +447,7 @@ export class Reasoner{
       if(options.actionLessons)this.change=tree;
     }
     if(options.inferences)this.inferences=new Inferences(inferences??[],options);
+    if(this.inferences?.distribution)this.stats.jointEffort=this.inferences.distribution;
     else if(inferences!=null)throw Error('Unexpected inferences');
     if(identity)this.identity=checkIdentity(identity);
     if(entry)this.entry=checkEntry(entry);

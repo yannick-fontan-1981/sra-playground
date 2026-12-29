@@ -17,6 +17,8 @@ export function groupForecasts(forecasts,revise=true,limit=Infinity){
 
 export const reusedExamples=(development,evaluation)=>evaluation.filter(t=>development.includes(t));
 export const supportedRelations=(links,current)=>links.filter(t=>current.some(q=>same(q,t)));
+export const relayReach=(links,start,allowed)=>closure([start],x=>allowed(x)?neighbors(links,x):[]);
+export const supportsWave=(senders,need)=>singleMessages(senders).length>=need;
 export const reachableAgain=(links,start)=>closure([start],x=>neighbors(links,x));
 export const recursion={
   1: function closedDomain(next,reusable,n){
@@ -195,7 +197,7 @@ export const recursion={
     return compare('Intensité au dernier relais visé',trace.last,'>=',1,trace.states);
   },
   42: function repeatingRelay(recur,active,n){
-    const network=[[0,1],[1,n]],members=closure([0],x=>x===0||recur&&active?neighbors(network,x):[]);
+    const network=[[0,1],[1,n]],members=relayReach(network,0,x=>x===0||recur&&active);
     return compare('Destination du deuxième saut',n,'∈',members,network);
   },
   43: function repeatedNodes(recur,cycle,n){
@@ -227,7 +229,7 @@ export const recursion={
   },
   49: function thresholdCascade(recur,group,n){
     const initial=group?range(n):[0],neighbors=initial.filter(i=>i<n);
-    const wave=recur&&neighbors.length>=n?[n]:[];
+    const wave=recur&&supportsWave(neighbors,n)?[n]:[];
     return compare('Membre activé à la vague suivante',n,'∈',wave,initial);
   },
   50: function emergingEdges(recur,extend,n){

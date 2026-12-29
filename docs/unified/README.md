@@ -8,26 +8,26 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U299a** · [Détail des réponses, croisements et fonctions exercées](evidence/U299a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U308a** · [Détail des réponses, croisements et fonctions exercées](evidence/U308a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 118 d’entre eux, dont 111 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 120 d’entre eux, dont 113 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 3 / 0 / 0 | 0 / 0 |
+| Abstraction | 207 | 104 | 0 | 0 | — | 4 / 0 / 0 | 0 / 0 |
 | Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 10 / 11 / 4 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 32 / 13 / 10 | 3 / 0 |
-| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 12 / 4 / 1 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 3 / 8 / 3 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 22 / 49 / 12 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 34 / 5 / 3 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 35 / 72 / 24 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 40 / 36 / 23 | 5 / 0 |
+| Quantification | 207 | 118 | 0 | 0 | — | 33 / 13 / 10 | 3 / 0 |
+| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 12 / 5 / 1 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 3 / 10 / 3 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 23 / 49 / 12 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 34 / 6 / 3 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 37 / 72 / 24 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 41 / 36 / 23 | 5 / 0 |
 | Variabilité | 179 | 78 | 0 | 28 | — | 21 / 1 / 1 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 6 / 21 / 3 | 0 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 6 / 23 / 3 | 0 / 0 |
 | Échelle | 82 | 54 | 0 | 125 | — | 7 / 1 / 0 | 0 / 0 |
 | Transposition | 207 | 104 | 0 | 0 | — | 10 / 9 / 5 | 1 / 0 |
-| Récursivité | 207 | 104 | 0 | 0 | — | 3 / 13 / 1 | 0 / 1 |
+| Récursivité | 207 | 104 | 0 | 0 | — | 4 / 14 / 2 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
 
@@ -74,8 +74,13 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U292z](evidence/U292z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 | [U293z](evidence/U293z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 | [U294z](evidence/U294z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U298z](evidence/U298z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U299z](evidence/U299z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U300z](evidence/U300z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U301z](evidence/U301z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
+| [U303z](evidence/U303z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U299a W016` lit un dossier, `--check U299a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U308a W016` lit un dossier, `--check U308a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11505,3 +11510,11 @@ Dans les témoins U306a la seconde vue a bien appris sur PORT à partir de 14 ob
 La transmission d’un contact indirect dans `bindings` recopiait une mise à un et perdait le cas d’une inversion. La projection parallèle dans `Transit` écartait elle-même une inversion faute de trouver une mise à un. Or l’autre membre d’une paire peut avoir une condition de progression persistante ou réversible. Le nouvel opérateur `projectedVisit` transmet le type d’opération sur la seule condition de visite. Il refuse une ressource ou une commande arbitraire attachée à ce site. Si le destinataire coïncide avec le point d’arrivée et qu’une mise à jour est déjà prévue à l’arrivée, une seule application suffit. Le test de répétition rejoint la question Q03.084 sur les bascules. Toutes les simulations restent en compétition.
 
 Édition `counted-factoredoperatorvisits`. On croise la transmission typée et l’autorisation de modifier le choix de trajet. L’identification des scénarios qui écartent chaque trajet permet de vérifier ou de réfuter le diagnostic. Tests de parité, de position relative, de non-duplication et de cloisonnement des effets dans `tests/unified/variation-visit-operators.test.mjs`.
+
+### U308a · W067 et W068, force dirigée et participation collective
+
+Le contact est-il seulement visible, engagé, utile pour cette commande ou capable de transmettre l’effort ? Le graphe est figé avant l’action. À partir du participant actif, les objets qui ont assez d’appuis utiles peuvent transmettre le mouvement à leurs autres appuis. Les membres arrivant sur place feront partie de l’essai suivant. L’évaluation vérifie simultanément murs, positions réservées, contacts incompatibles et effet sur les autres charges. Elle distingue la réception d’un mouvement et la capacité à le relayer. Les calculs Q14.042 et Q14.049 sont communs aux exercices de récursion et à cette branche du planificateur.
+
+La simulation d’un déplacement solidaire reste une hypothèse. Elle peut être confrontée à un geste disponible ou proposée en l’absence de plan existant. Il faut que la lecture publique distingue le déplacement de l’ensemble des déplacements isolés et de l’immobilité pour que le collectif soit retenu. Une réponse contraire le suspend. Les essais font varier direction et engagement à centres fixes, puis vérifient les réceptacles supposés quand les charges se retirent. Une nouvelle occupation conserve le doute.
+
+Édition `counted-factoredeffortnet`. Les six tests ciblés de `tests/unified/expansion-effortnet.test.mjs` comprennent la lecture d’images construites avec et sans mouvement du groupe. [Recensement](evidence/U308a-expansion.json) et [appels vérifiés](evidence/U308a-questions.json.gz) atteignent 113 couples sur 207 et les sept compléments. Il s’agit de fonctions élargies et testées des deux côtés, soit 54,59 % du premier ensemble. Cela ne mesure ni l’activation spontanée des 1 400 variations ni les victoires transférées.

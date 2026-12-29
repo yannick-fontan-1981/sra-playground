@@ -9,7 +9,8 @@ import {move} from './scene.mjs';
 import {Connections,applies} from './cohorts.mjs';
 import {joints,style,sides,slot} from './joints.mjs';
 import {mechanisms} from './relativity.mjs';
-import {connect,calibrate,moveGroup,utility,goal,name} from './formation.mjs';
+import {parts} from './facets.mjs';
+import {connect,calibrate,moveGroup,utility,goal,name,pair,directedEffort,relayWitnesses} from './formation.mjs';
 import {arrange,prepare,sequence,delegate} from './seating.mjs';
 import {probe,trials,relationFrom} from './tension.mjs';
 
@@ -176,8 +177,38 @@ function projectPlan(g,v,left,avoid,room){
  }
  return candidate;
 }
+// Observe the same supports under interventions on the engagement and
+// direction. A missing technique is not evidence of a failed threshold.
+export function distinguishEffort(g,s,u){
+ const cases=[];
+ for(let j=0;j<s.b.length;j++){
+   const e=directedEffort(g,s,j,u);
+   if(!e.active.some(t=>t.k===s.turn))continue;
+   const direction=sides.filter(d=>d!==u).map(d=>({d,model:directedEffort(g,s,j,d)}))
+     .filter(t=>!t.model.undetermined&&t.model.enough!==e.enough).map(t=>t.d);
+   const pivotal=e.force.filter(k=>e.enough&&!directedEffort(g,
+     {...s,free:[...(s.free??[]),pair(s,k,j)]},j,u).enough);
+   cases.push({j,neighbors:e.near.length,attached:e.linked.length,force:e.force.length,
+     required:e.required,unresolved:e.undetermined,pivotal,direction});
+ }
+ return cases;
+}
+export function inspectVacancies(g,from,to,cells){
+ const facts=[];
+ for(const socket of g.sockets){
+   const {i,color,conjecture}=socket;
+   if(!conjecture||!cells?.[i]||to.a.includes(i)||to.b.includes(i))continue;
+   if(!from.a.includes(i)&&!from.b.includes(i))continue;
+   const cell={...cells[i]};parts(cell);
+   if(cell.corners&&cell.enclosed&&cell.center===g.floor&&cell.dominant===cell.rim)
+     facts.push({i,color,seen:cell.rim,confirmed:color===cell.rim});
+   else if(cell.flat&&cell.center===g.floor)facts.push({i,color,confirmed:false});
+ }
+ return facts;
+}
 export class Formation{
- constructor(lessons){
+ constructor(lessons,distribution){
+   this.distribution=distribution;
    this.lessons=lessons;
    this.evidence=new Connections(lessons);
    this.effort=new Connections(lessons);
@@ -282,6 +313,16 @@ export class Formation{
        expanded+=sample?.expanded??0;this.expansions+=sample?.expanded??0;this.complete=false;
      }
    }
+   if(!this.path?.length&&this.distribution&&!g.distributionDenied&&!g.distributed&&left>0){
+     for(const d of sides){
+       if(!menu.includes(d)||avoid.has(d))continue;
+       const relay=relayWitnesses(g,v,d);
+       if(!relay)continue;
+       this.path=[{command:d,edge:{state:relay.future},probe:true}];
+       this.schedule=undefined;this.complete=false;this.distribution.experiments++;
+       break;
+     }
+   }
    if(!this.path?.length)return;
    const {command:u,edge,probe:experiment}=this.path[0],future=edge.state;
    const command=u<0?{d:6,p:g.m.cells[v.a[-u-1]].source}:{d:u};
@@ -295,6 +336,23 @@ export class Formation{
      guessed:g.sockets.some(d=>d.conjecture),targets:g.sockets.length,
      delivered:utility(g,projection),speculative:this.speculative,winning:this.complete,schedule:expanded?this.schedule:undefined,expanded,remaining:this.path.length};
    const score=2+Math.log2(1+this.path.length)+utility(g,projection)+Number(this.complete);
+   if(this.distribution&&move(u)){
+     const effort=distinguishEffort(g,v,u);
+     const relay=relayWitnesses(g,v,u);
+     this.distribution.asked++;
+     if(effort.length){
+       proof.effortTests=effort;
+       for(const e of effort){
+         if(e.force!==e.neighbors)this.distribution.filtered++;
+         if(e.pivotal.length)this.distribution.pivotal++;
+         if(e.direction.length)this.distribution.directional++;
+       }
+     }
+     if(relay){
+       this.distribution.predicted++;
+       proof.transmission=relay.proof;
+     }
+   }
    if(this.basis)proof.frame=this.basis.axes;
    return {command:this.basis?.command(command)??command,proof,terminal,future,link,baseline:link?.proof.selection?(this.basis?.view(s)??s):undefined,utility:score};
  }
@@ -309,6 +367,11 @@ export class Formation{
    const g=this.g,old=this.state;
    if(!g)return;
    this.paid++;
+   if(this.distribution&&test?.proof?.transmission){
+     this.distribution.selected++;
+     if(test.proof.phase==='contrast')this.distribution.chosen++;
+     if(credit)this.distribution.terminal++;
+   }
    if(this.basis){
      n=this.basis.view(n);
      c=this.basis.command(c,true);
@@ -340,7 +403,25 @@ export class Formation{
      v=turn.flip;
    }
    let learned=false,negated=false;
-   if(move(u)){
+   const relay=this.distribution&&move(u)&&relayWitnesses(g,old,u);
+   let group;
+   if(relay){
+     const single=moveGroup({...g,distributed:false},old,u);
+     const joint=agrees(g,relay.future,cells,old);
+     const separate=agrees(g,single,cells,old)||agrees(g,old,cells);
+     const stats=this.distribution;
+     if(joint&&!separate){
+       stats.supported++;group='joint';
+       if(!g.distributed){learned=true;g.distributed=true;g.distributionDenied=false}
+       v=relay.future;
+     }else if(!joint&&separate){
+       stats.denied++;group='separate';negated=!!g.distributed;
+       if(negated)learned=true;
+       g.distributed=false;g.distributionDenied=true;
+       v=agrees(g,single,cells,old)?single:old;
+     }else stats.uncertain++;
+   }
+   if(move(u)&&!group){
      const contrasts=trials(g,old,u);
      const t=contrasts.find(t=>agrees(g,t.future,cells,old));
      if(t){
@@ -375,6 +456,15 @@ export class Formation{
      if(agrees(g,old,cells))v=old;
      else{this.g=undefined;return {ok:false,unexplained:true}}
    }
+   const exposed=this.distribution&&inspectVacancies(g,old,v,cells);
+   for(const fact of exposed??[]){
+     this.distribution[fact.confirmed?'uncovered':'mistaken']++;
+     const i=g.sockets.findIndex(t=>t.i===fact.i&&t.conjecture);
+     if(i<0)continue;
+     if(fact.seen==null)g.sockets.splice(i,1);
+     else g.sockets[i]={i:fact.i,color:fact.seen};
+     learned=true;
+   }
    const effort=this.effort.relation();
    const revised=amend(g,this.evidence,old,v,cells)||effort.op!==g.effort.op;
    g.effort=effort;
@@ -385,6 +475,6 @@ export class Formation{
    }else this.path.shift();
    this.previous=old;this.newInformation=learned||negated||revised;
    this.state=v;
-   return {ok:matched,learned,negated,revised,...selecting&&{signal},...rival&&{contradicted},...tools?.length&&{tools},...turn&&{rotation:{support:turn.support,oppose:turn.oppose,inverted}},completed:utility(g,v)};
+   return {ok:matched,learned,negated,revised,...group&&{group},...exposed?.length&&{exposed},...selecting&&{signal},...rival&&{contradicted},...tools?.length&&{tools},...turn&&{rotation:{support:turn.support,oppose:turn.oppose,inverted}},completed:utility(g,v)};
  }
 }

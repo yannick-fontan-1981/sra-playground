@@ -65,6 +65,8 @@
   "W064": {"M":{"entry":"factors/commitments#recipients","axes":["decomposition","temporality"]},"P":{"entry":"factors/commitments#recipients","axes":["conditionality","controllability"]}},
   "W065": {"M":{"entry":"factors/commitments#recipients","axes":["composition","temporality"]},"P":{"entry":"factors/commitments#recipients","axes":["inversion","controllability"]}},
   "W066": {"M":{"entry":"factors/subdivision#fragments","axes":["decomposition","recursion"]},"P":{"entry":"factors/subdivision#expandGroup","axes":["recursion","substitution"]}},
+  "W067": {"M":{"entry":"factors/formation#initialTeam","axes":["composition","conditionality","temporality","recursion"]},"P":{"entry":"factors/formation#relayWitnesses","axes":["inversion","decomposition","controllability","recursion"]}},
+  "W068": {"M":{"entry":"factors/formation#directedEffort","axes":["abstraction","quantification","conditionality"]},"P":{"entry":"factors/joining#distinguishEffort","axes":["reciprocity","inversion","controllability"]}},
   "W069": {"M":{"entry":"factors/enclosure-inference#nesting","axes":["abstraction","scale","transposition"]},"P":{"entry":"factors/enclosure-inference#translateContours","axes":["substitution","controllability","transposition"]}},
   "W070": {"M":{"entry":"factors/crossing-plan#observeDuration","axes":["conditionality","temporality","recursion"]},"P":{"entry":"factors/crossing-plan#retime","axes":["composition","conditionality","temporality"]}},
   "W071": {"M":{"entry":"factors/crossing-plan#scopeMasks","axes":["decomposition","conditionality","controllability"]},"P":{"entry":"factors/crossing-plan#confirmScope","axes":["inversion","controllability","recursion"]}},
