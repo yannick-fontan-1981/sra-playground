@@ -340,6 +340,7 @@ export function configuration(policy){
     scopedPrograms:!!checkpoint.scopedPrograms&&!cut.includes('scopedprograms'),
     sequenceTrials:!!checkpoint.sequenceTrials&&!cut.includes('sequencetrials'),
     mobilityTrials:!!checkpoint.mobilityTrials&&!cut.includes('mobilitytrials'),
+    tapeTests:!!checkpoint.tapeTests&&!cut.includes('tapetrials'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),

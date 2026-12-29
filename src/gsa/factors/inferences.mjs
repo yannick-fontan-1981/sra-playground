@@ -80,7 +80,7 @@ export class Inferences{
       scaffolds:options.scaffolds,views:this.views}));
     if(options.crossing)this.probes.push(this.contactStudy=new ContactStudy({...options.crossingStudy,contactLaws:options.contactLaws,focusTests:options.focusTests,
       residualTests:options.attritionTests,stationTests:options.stationTests}));
-    if(options.registers)this.probes.push(new RegisterStudy({...options.registerStudy,registerTests:options.registerTests,
+    if(options.registers)this.probes.push(new RegisterStudy({...options.registerStudy,tapeTests:options.tapeTests,registerTests:options.registerTests,
       occlusionTests:options.occlusionTests,backwardPush:options.backwardPush,
       suffixTests:options.suffixTests}));
     if(options.settings&&options.lexicon)this.probes.push(new SettingStudy({...options.settingsStudy,reservations:options.reservations,performerTests:options.performerTests,correctionTests:options.correctionTests}));

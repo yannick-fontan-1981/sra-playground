@@ -8,26 +8,26 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U321a** · [Détail des réponses, croisements et fonctions exercées](evidence/U321a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U322a** · [Détail des réponses, croisements et fonctions exercées](evidence/U322a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 196 d’entre eux, dont 189 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 210 d’entre eux, dont 203 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 22 / 1 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 18 / 33 / 9 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 53 / 20 / 13 | 3 / 0 |
-| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 20 / 16 / 2 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 5 / 35 / 4 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 47 / 60 / 17 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 57 / 22 / 6 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 61 / 101 / 34 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 84 / 70 / 45 | 5 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 25 / 13 / 2 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 74 / 4 | 0 / 0 |
-| Échelle | 82 | 54 | 0 | 125 | — | 20 / 4 / 3 | 0 / 0 |
-| Transposition | 207 | 104 | 0 | 0 | — | 22 / 15 / 8 | 1 / 0 |
-| Récursivité | 207 | 104 | 0 | 0 | — | 10 / 18 / 4 | 0 / 1 |
+| Abstraction | 207 | 104 | 0 | 0 | — | 24 / 1 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 18 / 38 / 9 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 57 / 21 / 14 | 3 / 0 |
+| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 23 / 16 / 2 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 6 / 39 / 5 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 48 / 63 / 17 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 63 / 22 / 6 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 67 / 105 / 35 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 94 / 81 / 54 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 25 / 14 / 2 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 84 / 4 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 23 / 4 / 3 | 0 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 24 / 17 / 10 | 1 / 0 |
+| Récursivité | 207 | 104 | 0 | 0 | — | 11 / 20 / 5 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
 
@@ -85,7 +85,7 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U309c](evidence/U309c-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U313z](evidence/U313z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U321a W016` lit un dossier, `--check U321a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U322a W016` lit un dossier, `--check U322a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11724,3 +11724,13 @@ Les contrôles de dépendance sont des simulations sous hypothèses. L’applica
 - L’étude des interactions mesure les pertes de matière, les nouveaux appuis et les effets de traction, de déviation, de portée et de permutation. Les essais comparent les ordres de deux opérations et les effets de la portée à bénéficiaires constants puis des bénéficiaires à portée constante. Sans règle de déplacement disponible, une action accessible qui sépare des projections concurrentes peut devenir une question du moteur.
 - La simulation vérifie les effets indirects d’un déclencheur avec et sans médiateur, le délai de disponibilité d’un appui, la continuité d’une relation pendant la relève et les rôles de remplacement possibles. Les attributions abstraites ne garantissent pas l’accès physique. Les reprises et les départs sont donc également essayés par des transitions du monde modélisé.
 - Un contrôle construit produit deux changements de passages et un appui sous un même déclencheur. La suppression d’un objet intermédiaire fait disparaître l’appui seul. Ce résultat concerne le simulateur du moteur. Le test masqué attend la couverture complète.
+
+### U322a · W180 à W193, représentation et exécution des instructions
+
+[203 modèles et 203 principes sur 207](evidence/U322a-questions.json.gz), soit 98,07 % du socle. [Essais distincts](evidence/U322a-expansion.json) dans `counted-factoredtapetrials`. L’ancienne lecture reste disponible en retirant cette option.
+
+- Le registre distingue les marques jointives quand plusieurs graduations régulières les matérialisent. La lecture locale du porteur et celle du panneau peuvent alors corroborer l’édition, avec une vérification des autres participants. L’expérience de repère reconstruit les voisinages après changement de base.
+- La séquence est réévaluée avec permutations ou suppressions. On distingue les effets matériels, les rangs consommés et la place mémoire libérée. Un refus, une perte de capacité et une réapparition ont des suites spécifiques. La détection de boucle compare réserve, programme et phase.
+- Les épreuves de coopération inversent l’ordre des tours, cherchent une préparation compatible, reconstruisent les contacts en sens inverse, changent le sol de réception et comparent les réactions après une obstruction provisoire. La répétition d’un circuit exige une progression sûre au retour. La réussite intermédiaire reste provisoire jusqu’au terme des opérations imposées.
+
+Les simulations se rapportent aux hypothèses actuelles du moteur. Aucune performance sur le panel ne s’en déduit.

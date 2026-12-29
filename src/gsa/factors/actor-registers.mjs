@@ -29,7 +29,7 @@ function margin(s,w,u){
   const ticks=[];
   for(let y=0;y<limit;y++)if(sample(s,point(start,y))===w.ink)ticks.push(y);
   const slots=ticks.length>=2&&ticks.every((t,i)=>t===ticks[0]+i*(ticks[1]-ticks[0]))?ticks.length:0;
-  return {point:y=>point(column,y),slots,start,border,limit};
+  return {point:y=>point(column,y),slots,start,border,limit,ticks:slots?ticks:[]};
 }
 export function cards(s,d){
   const {register:r,symbols}=d;
@@ -39,7 +39,10 @@ export function cards(s,d){
     if(!symbols.has(c)){i--;continue}
     const last=i;
     while(i>=0&&sample(s,r.point(i))===c)i--;
-    entries.push({c,p:r.point(Math.floor((i+1+last)/2))});
+    const markers=d.tapeTests&&r.ticks?.filter(t=>t>i&&t<=last);
+    if(markers?.length>1){
+      for(const n of markers.reverse())entries.push({c,p:r.point(n)});
+    }else entries.push({c,p:r.point(Math.floor((i+1+last)/2))});
   }
   return entries;
 }
@@ -80,6 +83,10 @@ function sites(s,board,source,initial,symbols){
   }));
   return {pads,risks,positions,index,site,radial};
 }
+export function bodyRecord(field,state,scene,i=0){
+  const p=field.board.field[state.p[i]]?.p;
+  return p?stack(scene,field.source,p,field.symbols):[];
+}
 export function occupants(s,d){
   const {board,source,symbols}=d;
   const found=footprints(s,board,source);
@@ -97,7 +104,7 @@ export function occupants(s,d){
   const editable=source.labels.every(t=>sample(s,t.p)===t.c);
   return {actors,editable,record};
 }
-function interpret(s,board,source,memory){
+function interpret(s,board,source,memory,tapeTests){
   const register=margin(s,board,source);
   if(!register)return;
   const symbols=new Map(),vocabulary=new Map();
@@ -120,7 +127,7 @@ function interpret(s,board,source,memory){
   // current controls. Its use is passive and remains falsifiable.
   for(const [c,entry]of memory)if(!current.has(c)&&c!==source.actor&&c!==board.ink)
     symbols.set(c,{...entry,passive:true});
-  const d={board,source,register,symbols,vocabulary};
+  const d={board,source,register,symbols,vocabulary,...tapeTests&&{tapeTests}};
   const initial=occupants(s,d);
   if(!initial?.editable||initial.actors.length<2)return;
   const world=sites(s,board,source,initial.actors[0].site,symbols);
@@ -134,13 +141,13 @@ function interpret(s,board,source,memory){
   const records=initial.actors.map(t=>t.word);
   return {...d,...world,initial,capacity,alphabet,records};
 }
-export function instructionFields(s,memory=new Map()){
+export function instructionFields(s,memory=new Map(),tapeTests=false){
   const results=[];
   const candidates=[...wireBoards(s)].sort((a,b)=>b.observed-a.observed);
   for(const board of candidates){
     if(results.length&&board.observed<results[0].board.observed)break;
     for(const source of compasses(s,board)){
-      const field=interpret(s,board,source,memory);
+      const field=interpret(s,board,source,memory,tapeTests)??(tapeTests&&interpret(s,board,source,memory));
       if(field)results.push(field);
     }
   }

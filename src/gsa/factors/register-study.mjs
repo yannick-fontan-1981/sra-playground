@@ -1,4 +1,5 @@
 import {RevisableStudy} from './revisable-study.mjs';
+import {views,checkViews,executionTests} from './execution-study.mjs';
 import {instructionFields,cards} from './actor-registers.mjs';
 import {copy,initialState,tick,agreement,success,readout,stamp} from './instructions.mjs';
 import {synthesize} from './programs.mjs';
@@ -29,7 +30,7 @@ function models(field,memory){
   return answers.sort((a,b)=>a.conflict-b.conflict);
 }
 function hypotheses(s,left,memory,flags){
-  const fields=instructionFields(s,memory);
+  const fields=instructionFields(s,memory,flags.tapeTests);
   if(fields.length!==1)return;
   const candidates=models(fields[0],memory);
   let chosen,examined=0,trials=0;
@@ -124,6 +125,10 @@ export class RegisterStudy extends RevisableStudy{
       bindings:[...field.symbols].flatMap(([c,t])=>t.form?[{c,form:t.form,role:t.role,passive:!!t.passive,
         seen:[...this.memory.values()].find(u=>u.form===t.form&&u.role===t.role)?.count??0}]:[]),
       contrasts:tests.map(({c,role,other,states})=>({c,role,other,outcomes:states.map(n=>describe(field,n))}))};
+    if(this.flags.tapeTests){
+      if(input.execute)proof.execution=executionTests(field,this.current,s);
+      else proof.register={before:views(field,this.current,s),input};
+    }
     if(best.supports){
       proof.supports=best.supports;
       if(input.execute)proof.landings=landingTests(field,this.current,best.supports);
@@ -181,6 +186,8 @@ export class RegisterStudy extends RevisableStudy{
     }
     const runs=t.motion&&readMotion(t.field,t.motion,film,credit);
     const visible=t.reserves&&checkVisibility(t.field,t.reserves,t.proof.projected,n?.raw??n,credit);
-    return {ok,learned,...runs&&{runs},...visible&&{visible}};
+    const observed=t.proof.register;
+    const register=observed&&!credit&&n&&checkViews(observed.before,t.field,t.next,n.raw??n,observed.input);
+    return {ok,learned,...register&&{register},...runs&&{runs},...visible&&{visible}};
   }
 }
