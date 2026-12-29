@@ -1,6 +1,19 @@
 import {range,sum,unique,sorted,same,turns,measure,compare,unambiguous,components,
   frequencies,everyPair,walk,route,neighbors,closure,run} from './core.mjs';
 
+// Equal forecasts of the next observation cast one vote. Sharing
+// subsequent evidence requires equality over every supplied contrast.
+export function groupForecasts(forecasts,revise=true,limit=Infinity){
+  if(!revise)return forecasts.map(f=>[f]);
+  const groups=new Map();
+  for(const f of forecasts){
+    const key=JSON.stringify(f.slice(0,limit));
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(f);
+  }
+  return [...groups.values()];
+}
+
 export const recursion={
   1: function closedDomain(next,reusable,n){
     const input={type:'actif',size:n},output={type:reusable?'actif':'final',size:n+1};
@@ -283,8 +296,7 @@ export const recursion={
   },
   65: function predictionMerge(revise,equal,n,{testBoth=true}={}){
     const forecasts=[[n,n+1],[n,equal?n+1:n-1]];
-    const inspected=forecasts.map(f=>f.slice(0,testBoth?2:1));
-    const groups=revise&&same(...inspected)?[forecasts]:forecasts.map(t=>[t]);
+    const groups=groupForecasts(forecasts,revise,testBoth?2:1);
     return measure('Groupes intérieurement contradictoires',groups.filter(g=>!everyPair(g,same)),[],forecasts);
   },
   66: function deferredRanking(revise,delay,n){

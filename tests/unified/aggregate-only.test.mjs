@@ -22,3 +22,20 @@ test('the diagnostic boundary rejects non-counter payloads before recording a ve
     assert.throws(()=>aggregateOnly([facts(1,{chosen}),facts(2)],2));
   assert.throws(()=>aggregateOnly([facts(Number.MAX_SAFE_INTEGER),facts(1)],2));
 });
+
+test('projection statistics count the union by question and disclose no source identities',async()=>{
+  const {materialCoverage}=await import('../../src/gsa/factors/variations/situations.mjs');
+  const a=materialCoverage(),b=materialCoverage();
+  a.compatible[180]=a.exclusive[180]=a.confirmed[180]=1;
+  b.compatible[180]=b.compatible[181]=1;
+  const rows=[a,b].map(t=>({learning:{projectionUsage:t}}));
+  const all=aggregateOnly(rows,2);
+  assert.equal(all.projections.length,14);
+  assert.deepEqual(all.projections[1],{compatible:2,exclusive:1,confirmed:1,altered:0});
+  assert.equal(all.projections[0].compatible,0);
+  assert.throws(()=>aggregateOnly([rows[0],{learning:{}}],2));
+  b.confirmed[181]=1;
+  assert.throws(()=>aggregateOnly(rows,2));
+  b.confirmed[181]=0;b.compatible[0]=42;
+  assert.throws(()=>aggregateOnly(rows,2));
+});

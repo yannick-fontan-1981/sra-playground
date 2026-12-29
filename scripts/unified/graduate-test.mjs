@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['likeness','likeness','observed conflicts matched proposed selected switched repeated disputed measured correct alternative outside better worse tied unread interrupted credit distinctScales'],
   ['pulse','pulse','pairs eligible issued novel contested switched pulse still unknown distinct isolated separated rejected continued interrupted credit'],
   ['reservations','reservations','examined alternatives replaced fragments assignments trials reassigned delayed compared decisive'],
   ['precursors','precursors','evaluated inferred plans selected stable changed unexpected credit'],
@@ -93,9 +94,27 @@ const measurements=[
   ['opportunity','opportunities','prepared established mismatch unknown early unavailable interrupted followed reordered predicted contradicted unreadable credit'],
   ['interaction','interaction','selected matched missed unknown early interrupted changed followed reordered verified refuted missing credit']
 ];
+export function materialTotals(records){
+  const fields=['compatible','exclusive','confirmed','altered'];
+  const totals=Array.from({length:14},()=>Object.fromEntries(fields.map(k=>[k,0])));
+  for(const record of records)for(const k of fields)
+    assert(Array.isArray(record[k])&&record[k].length===1400&&record[k].every(t=>t===0||t===1));
+  for(let i=0;i<1400;i++){
+    for(const t of records){
+      assert(t.altered[i]<=t.exclusive[i]&&t.confirmed[i]<=t.exclusive[i]&&t.exclusive[i]<=t.compatible[i]);
+    }
+    for(const k of fields)totals[Math.floor(i/100)][k]+=Number(records.some(t=>t[k][i]===1));
+  }
+  return totals;
+}
 export function aggregateOnly(rows,expected){
   assert(Number.isSafeInteger(expected)&&expected>1&&rows.length===expected);
   const answer={};
+  const usage=rows.map(t=>t.learning.projectionUsage).filter(Boolean);
+  if(usage.length){
+    assert.equal(usage.length,expected);
+    answer.projections=materialTotals(usage);
+  }
   for(const [target,source,names] of measurements){
     const raw=rows.map(t=>t.learning[source]).filter(Boolean);
     if(!raw.length)continue;
