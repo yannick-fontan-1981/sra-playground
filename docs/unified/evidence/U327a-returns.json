@@ -1,0 +1,117 @@
+{
+  "scope": "Small synthetic grids. One movable participant and one item. All other positions tested independently as goals under six alternative laws. No step deadline in the reachability check.",
+  "reference": {
+    "sizes": [
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "walls": "none or one",
+    "layouts": 26,
+    "considered": 2904,
+    "offered": 1256,
+    "reachable": 106812,
+    "lost": 2496,
+    "affected": 292,
+    "roles": 568,
+    "reversible": 916,
+    "avoidable": 92,
+    "admitted": 808,
+    "revised": 0,
+    "replayed": 4848,
+    "retained": 67092,
+    "atRisk": 0,
+    "affectedAfter": 0,
+    "byCost": {
+      "2": 456,
+      "4": 352
+    },
+    "firstChecked": 216680,
+    "firstLimited": 0,
+    "unprovenReversible": 108,
+    "six": {
+      "checked": 1779816,
+      "limited": 0,
+      "admitted": 808
+    },
+    "counters": {
+      "opportunities": 1256,
+      "alternatives": 1364,
+      "admissible": 808,
+      "redirected": 0,
+      "abstained": 448,
+      "bounded": 0,
+      "uncertain": 0,
+      "examined": 257114,
+      "chosen": 0,
+      "observed": 0,
+      "consistent": 0,
+      "contrary": 0,
+      "credit": 0
+    }
+  },
+  "extension": {
+    "sizes": [
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "walls": "none or two adjacent",
+    "layouts": 71,
+    "considered": 11892,
+    "offered": 4692,
+    "reachable": 489908,
+    "lost": 8552,
+    "affected": 832,
+    "roles": 1632,
+    "reversible": 3548,
+    "avoidable": 364,
+    "admitted": 3028,
+    "revised": 0,
+    "replayed": 18168,
+    "retained": 312652,
+    "atRisk": 0,
+    "affectedAfter": 0,
+    "byCost": {
+      "2": 1796,
+      "4": 1232
+    },
+    "firstChecked": 788392,
+    "firstLimited": 0,
+    "unprovenReversible": 520,
+    "six": {
+      "checked": 6551688,
+      "limited": 0,
+      "admitted": 3028
+    },
+    "counters": {
+      "opportunities": 4692,
+      "alternatives": 5276,
+      "admissible": 3028,
+      "redirected": 0,
+      "abstained": 1664,
+      "bounded": 0,
+      "uncertain": 0,
+      "examined": 1008460,
+      "chosen": 0,
+      "observed": 0,
+      "consistent": 0,
+      "contrary": 0,
+      "credit": 0
+    }
+  }
+}

@@ -1,0 +1,4024 @@
+{
+  "scope": "Reference paths through functions and containing declarations. No evidence of runtime use.",
+  "functions": 347,
+  "reachable": 347,
+  "missing": [],
+  "pairsMissing": [],
+  "entries": [
+    {
+      "fn": "factors/admission#jointlyAvailable",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/field-study#FieldStudy",
+        "factors/motion-field#projectMotion",
+        "factors/admission#releases",
+        "factors/admission#jointlyAvailable"
+      ]
+    },
+    {
+      "fn": "factors/allocation#arrange",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/allocation#Permutations",
+        "factors/allocation#arrange"
+      ]
+    },
+    {
+      "fn": "factors/balance#minimize",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/junctions#proposals",
+        "factors/junctions#rotations",
+        "factors/balance#minimize"
+      ]
+    },
+    {
+      "fn": "factors/balance#solve",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/junctions#proposals",
+        "factors/junctions#branches",
+        "factors/balance#solve"
+      ]
+    },
+    {
+      "fn": "factors/balance#support",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/junctions#proposals",
+        "factors/junctions#branches",
+        "factors/marginal-plan#marginalPlan",
+        "factors/balance#support"
+      ]
+    },
+    {
+      "fn": "factors/binding-probes#currentAddress",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/sequences#Sequences",
+        "factors/binding-probes#currentAddress"
+      ]
+    },
+    {
+      "fn": "factors/binding-probes#diagnosticQuery",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/sequences#Sequences",
+        "factors/sequences#resolve",
+        "factors/binding-probes#diagnosticQuery"
+      ]
+    },
+    {
+      "fn": "factors/binding-probes#probeClasses",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/sequences#Sequences",
+        "factors/sequences#resolve",
+        "factors/binding-probes#diagnosticQuery",
+        "factors/binding-probes#probeClasses"
+      ]
+    },
+    {
+      "fn": "factors/binding-probes#remainingPalette",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/sequences#Sequences",
+        "factors/binding-probes#remainingPalette"
+      ]
+    },
+    {
+      "fn": "factors/binding-probes#reservation",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/sequences#Sequences",
+        "factors/sequences#resolve",
+        "factors/binding-probes#reservationTests",
+        "factors/binding-probes#reservation"
+      ]
+    },
+    {
+      "fn": "factors/binding-probes#reservationTests",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/sequences#Sequences",
+        "factors/sequences#resolve",
+        "factors/binding-probes#reservationTests"
+      ]
+    },
+    {
+      "fn": "factors/capacity-routes#accessPrices",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inventory#reviseInventory",
+        "factors/inventory#compare",
+        "factors/inventory#solve",
+        "factors/capacity-routes#capacityPlan",
+        "factors/capacity-routes#accessPrices"
+      ]
+    },
+    {
+      "fn": "factors/capacity-routes#capacityPlan",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inventory#reviseInventory",
+        "factors/inventory#compare",
+        "factors/inventory#solve",
+        "factors/capacity-routes#capacityPlan"
+      ]
+    },
+    {
+      "fn": "factors/capacity-routes#compareRoutes",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/inventory#combine",
+        "factors/inventory#suggest",
+        "factors/inventory#extensions",
+        "factors/capacity-routes#compareRoutes"
+      ]
+    },
+    {
+      "fn": "factors/capacity-routes#sharedDomains",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/insets#proposal",
+        "factors/insets#mural",
+        "factors/capacity-routes#sharedDomains"
+      ]
+    },
+    {
+      "fn": "factors/capacity-routes#signedChannels",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inventory#reviseInventory",
+        "factors/inventory#compare",
+        "factors/capacity-routes#signedChannels"
+      ]
+    },
+    {
+      "fn": "factors/cases#caseExperiment",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/examples#suggest",
+        "factors/examples#answers",
+        "factors/cases#caseExperiment"
+      ]
+    },
+    {
+      "fn": "factors/cases#induceCases",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/forecaster#Forecaster",
+        "factors/case-evidence#Experiments",
+        "factors/cases#induceCases"
+      ]
+    },
+    {
+      "fn": "factors/checkpoints#groupChecks",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/occupation#Occupation",
+        "factors/checkpoints#groupChecks"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#agreement",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#timings",
+        "factors/clock-trials#agreement"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#clocks",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#clocks"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#compareStrands",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#timings",
+        "factors/clock-trials#compareStrands"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#differences",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#timings",
+        "factors/clock-trials#differences"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#edgeLaws",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#timings",
+        "factors/clock-trials#edgeLaws"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#endpoints",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#timings",
+        "factors/clock-trials#endpoints"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#newDeparture",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#timings",
+        "factors/clock-trials#newDeparture"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#nextChange",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#nextChange"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#reconstruct",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#timings",
+        "factors/clock-trials#reconstruct"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#reserveSeam",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#timings",
+        "factors/clock-trials#reserveSeam"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#strands",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#timings",
+        "factors/clock-trials#strands"
+      ]
+    },
+    {
+      "fn": "factors/clock-trials#wrapped",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/clock-trials#timings",
+        "factors/clock-trials#wrapped"
+      ]
+    },
+    {
+      "fn": "factors/collective-goals#demands",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/allocation#Permutations",
+        "factors/collective-goals#demands"
+      ]
+    },
+    {
+      "fn": "factors/collective-goals#stagedCosts",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/allocation#Permutations",
+        "factors/collective-goals#stagedCosts"
+      ]
+    },
+    {
+      "fn": "factors/collective-goals#stagedOrder",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/allocation#Permutations",
+        "factors/collective-goals#stagedOrder"
+      ]
+    },
+    {
+      "fn": "factors/commitments#recipients",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/delivery#Delivery",
+        "factors/commitments#Commitments",
+        "factors/commitments#nominate",
+        "factors/commitments#recipients"
+      ]
+    },
+    {
+      "fn": "factors/completion#assemble",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/spatial#Spatial",
+        "factors/transport#destinations",
+        "factors/transport#roadmap",
+        "factors/transport#construct",
+        "factors/completion#assemble"
+      ]
+    },
+    {
+      "fn": "factors/completion#quota",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/spatial#Spatial",
+        "factors/transport#destinations",
+        "factors/transport#roadmap",
+        "factors/transport#construct",
+        "factors/completion#quota"
+      ]
+    },
+    {
+      "fn": "factors/completion#useLimit",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/spatial#Spatial",
+        "factors/transport#destinations",
+        "factors/transport#roadmap",
+        "factors/transport#construct",
+        "factors/availability#restrict",
+        "factors/completion#useLimit"
+      ]
+    },
+    {
+      "fn": "factors/consumer-relations#implementations",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/network#network",
+        "factors/network#Network",
+        "factors/network#choose",
+        "factors/consumer-relations#verifyConsumers",
+        "factors/consumer-relations#implementations"
+      ]
+    },
+    {
+      "fn": "factors/consumer-relations#preparationRoles",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/network#network",
+        "factors/network#Network",
+        "factors/network#choose",
+        "factors/consumer-relations#verifyConsumers",
+        "factors/consumer-relations#preparationRoles"
+      ]
+    },
+    {
+      "fn": "factors/consumer-relations#restoreBy",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/network#network",
+        "factors/network#Network",
+        "factors/network#choose",
+        "factors/consumer-relations#verifyConsumers",
+        "factors/consumer-relations#restoreBy"
+      ]
+    },
+    {
+      "fn": "factors/consumer-relations#sharedForecast",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/network#network",
+        "factors/network#Network",
+        "factors/network#choose",
+        "factors/consumer-relations#reviseJoint",
+        "factors/consumer-relations#sharedForecast"
+      ]
+    },
+    {
+      "fn": "factors/consumer-relations#silentConsumers",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/network#network",
+        "factors/network#Network",
+        "factors/network#choose",
+        "factors/consumer-relations#verifyConsumers",
+        "factors/consumer-relations#preparationRoles",
+        "factors/consumer-relations#silentConsumers"
+      ]
+    },
+    {
+      "fn": "factors/consumer-relations#testIndependence",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/network#network",
+        "factors/network#Network",
+        "factors/network#choose",
+        "factors/consumer-relations#verifyConsumers",
+        "factors/consumer-relations#testIndependence"
+      ]
+    },
+    {
+      "fn": "factors/contact-phases#activation",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/references-history#Reentries",
+        "factors/contact-phases#Activations",
+        "factors/contact-phases#activation"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#affected",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#affected"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#boundary",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#varyRecipients",
+        "factors/contact-trials#boundary"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#capability",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#capability"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#conversionDelta",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#conversionDelta"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#deposits",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#deposits"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#firstReceiver",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#firstReceiver"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#following",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#following"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#jointLanding",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#jointLanding"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#jointOrder",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#jointOrder"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#newUse",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#newUse"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#permutation",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#permutation"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#takeover",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#takeover"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#turnAway",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#turnAway"
+      ]
+    },
+    {
+      "fn": "factors/contact-trials#varyRecipients",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/contact-trials#varyRecipients"
+      ]
+    },
+    {
+      "fn": "factors/contests#admitted",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/occupation#Occupation",
+        "factors/contests#contrastRoles",
+        "factors/contests#admitted"
+      ]
+    },
+    {
+      "fn": "factors/contests#counters",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/occupation#Occupation",
+        "factors/contests#reconsiderPlay",
+        "factors/contests#counters"
+      ]
+    },
+    {
+      "fn": "factors/contests#exchangeRoles",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/occupation#Occupation",
+        "factors/contests#contrastRoles",
+        "factors/contests#exchangeRoles"
+      ]
+    },
+    {
+      "fn": "factors/contests#parries",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/occupation#Occupation",
+        "factors/contests#reconsiderPlay",
+        "factors/contests#parries"
+      ]
+    },
+    {
+      "fn": "factors/contests#reconsiderPlay",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/occupation#Occupation",
+        "factors/contests#reconsiderPlay"
+      ]
+    },
+    {
+      "fn": "factors/contests#responses",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/occupation#Occupation",
+        "factors/contests#reconsiderPlay",
+        "factors/contests#parries",
+        "factors/contests#responses"
+      ]
+    },
+    {
+      "fn": "factors/controlled-pairs#separatingWord",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/superposition#Contributions",
+        "factors/superposition#testChannels",
+        "factors/controlled-pairs#compareChannels",
+        "factors/controlled-pairs#separatingWord"
+      ]
+    },
+    {
+      "fn": "factors/crossing-plan#confirmScope",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/topology#observe",
+        "factors/crossing-plan#confirmScope"
+      ]
+    },
+    {
+      "fn": "factors/crossing-plan#crossingPlan",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/topology#propose",
+        "factors/crossing-plan#reconsiderRoute",
+        "factors/crossing-plan#crossingPlan"
+      ]
+    },
+    {
+      "fn": "factors/crossing-plan#observeDuration",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/topology#observe",
+        "factors/crossing-plan#observeDuration"
+      ]
+    },
+    {
+      "fn": "factors/crossing-plan#reconsiderRoute",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/topology#propose",
+        "factors/crossing-plan#reconsiderRoute"
+      ]
+    },
+    {
+      "fn": "factors/crossing-plan#retime",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/topology#propose",
+        "factors/crossing-plan#reconsiderRoute",
+        "factors/crossing-plan#retime"
+      ]
+    },
+    {
+      "fn": "factors/crossing-plan#scopeMasks",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/topology#observe",
+        "factors/crossing-plan#confirmScope",
+        "factors/crossing-plan#scopeMasks"
+      ]
+    },
+    {
+      "fn": "factors/decision-intervals#handover",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/survival#Survival",
+        "factors/decision-intervals#handover"
+      ]
+    },
+    {
+      "fn": "factors/decision-intervals#stillness",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/survival#Survival",
+        "factors/decision-intervals#stillness"
+      ]
+    },
+    {
+      "fn": "factors/decision-tree#inquiry",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/partial-figures#MaskedChoice",
+        "factors/glyph-sight#survey",
+        "factors/decision-tree#inquiry"
+      ]
+    },
+    {
+      "fn": "factors/diagnosis#calibrated",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/diagnosis#Diagnosis",
+        "factors/diagnosis#calibrated"
+      ]
+    },
+    {
+      "fn": "factors/diagnosis#paidDecision",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/diagnosis#Diagnosis",
+        "factors/diagnosis#paidDecision"
+      ]
+    },
+    {
+      "fn": "factors/diagnosis#transient",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/diagnosis#Diagnosis",
+        "factors/diagnosis#transient"
+      ]
+    },
+    {
+      "fn": "factors/diagnosis#transplant",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/diagnosis#Diagnosis",
+        "factors/diagnosis#transplant"
+      ]
+    },
+    {
+      "fn": "factors/dispatch-checks#compareRoutes",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/dispatch-checks#compareRoutes"
+      ]
+    },
+    {
+      "fn": "factors/dispatch-checks#credits",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/dispatch-checks#interruptions",
+        "factors/dispatch-checks#credits"
+      ]
+    },
+    {
+      "fn": "factors/dispatch-checks#interruptions",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/dispatch-checks#interruptions"
+      ]
+    },
+    {
+      "fn": "factors/dispatch-checks#overlap",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/dispatch-checks#compareRoutes",
+        "factors/dispatch-checks#overlap"
+      ]
+    },
+    {
+      "fn": "factors/dispatch-checks#propagation",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/dispatch-checks#propagation"
+      ]
+    },
+    {
+      "fn": "factors/dispatch-checks#recipients",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/dispatch-checks#propagation",
+        "factors/dispatch-checks#recipients"
+      ]
+    },
+    {
+      "fn": "factors/drawing-checks#contrastDrawing",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/writing#Writing",
+        "factors/drawing-checks#readDrawing",
+        "factors/drawing-checks#contrastDrawing"
+      ]
+    },
+    {
+      "fn": "factors/drawing-checks#dependency",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/writing#Writing",
+        "factors/diagram-plan#strategy",
+        "factors/drawing-checks#drawingChecks",
+        "factors/drawing-checks#dependency"
+      ]
+    },
+    {
+      "fn": "factors/drawing-checks#emitters",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/writing#Writing",
+        "factors/diagram-plan#strategy",
+        "factors/drawing-checks#drawingChecks",
+        "factors/drawing-checks#resizeContrast",
+        "factors/drawing-checks#emitters"
+      ]
+    },
+    {
+      "fn": "factors/drawing-checks#products",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/writing#Writing",
+        "factors/diagram-plan#strategy",
+        "factors/drawing-checks#drawingChecks",
+        "factors/drawing-checks#products"
+      ]
+    },
+    {
+      "fn": "factors/drawing-checks#resizeContrast",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/writing#Writing",
+        "factors/diagram-plan#strategy",
+        "factors/drawing-checks#drawingChecks",
+        "factors/drawing-checks#resizeContrast"
+      ]
+    },
+    {
+      "fn": "factors/drawing-checks#transcription",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/writing#Writing",
+        "factors/drawing-checks#readDrawing",
+        "factors/drawing-checks#transcription"
+      ]
+    },
+    {
+      "fn": "factors/effect-lenses#ConditionalEffects",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/superposition#Contributions",
+        "factors/effect-lenses#ConditionalEffects"
+      ]
+    },
+    {
+      "fn": "factors/effect-lenses#account",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/superposition#Contributions",
+        "factors/effect-lenses#account"
+      ]
+    },
+    {
+      "fn": "factors/effect-lenses#displacement",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/superposition#Contributions",
+        "factors/effect-lenses#ConditionalEffects",
+        "factors/effect-lenses#displacement"
+      ]
+    },
+    {
+      "fn": "factors/effect-lenses#fitSources",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/superposition#Contributions",
+        "factors/superposition#broadenReadings",
+        "factors/effect-lenses#fitSources"
+      ]
+    },
+    {
+      "fn": "factors/effect-lenses#transformTable",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/superposition#Contributions",
+        "factors/superposition#broadenReadings",
+        "factors/effect-lenses#fitSources",
+        "factors/effect-lenses#transformTable"
+      ]
+    },
+    {
+      "fn": "factors/enclosure-inference#boundaryCandidates",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/topology#propose",
+        "factors/topology#sources",
+        "factors/topology#derivedSources",
+        "factors/enclosure-inference#impliedFrame",
+        "factors/enclosure-inference#boundaryCandidates"
+      ]
+    },
+    {
+      "fn": "factors/enclosure-inference#boundaryQuestion",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/topology#propose",
+        "factors/topology#sources",
+        "factors/topology#derivedSources",
+        "factors/enclosure-inference#impliedFrame",
+        "factors/enclosure-inference#boundaryQuestion"
+      ]
+    },
+    {
+      "fn": "factors/enclosure-inference#nesting",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/topology#propose",
+        "factors/topology#sources",
+        "factors/topology#derivedSources",
+        "factors/enclosure-inference#translateContours",
+        "factors/enclosure-inference#nesting"
+      ]
+    },
+    {
+      "fn": "factors/enclosure-inference#translateContours",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/topology#propose",
+        "factors/topology#sources",
+        "factors/topology#derivedSources",
+        "factors/enclosure-inference#translateContours"
+      ]
+    },
+    {
+      "fn": "factors/episode-reference#countCounterparts",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/episode-reference#countCounterparts"
+      ]
+    },
+    {
+      "fn": "factors/episode-reference#maskOrbit",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/episode-reference#countCounterparts",
+        "factors/episode-reference#maskOrbit"
+      ]
+    },
+    {
+      "fn": "factors/episode-reference#reacquire",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/episode-reference#reacquire"
+      ]
+    },
+    {
+      "fn": "factors/episode-reference#referenceSets",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/episode-reference#referenceTest",
+        "factors/episode-reference#referenceSets"
+      ]
+    },
+    {
+      "fn": "factors/episode-reference#referenceTest",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/episode-reference#referenceTest"
+      ]
+    },
+    {
+      "fn": "factors/episode-reference#restoredSituation",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/episode-reference#restoredSituation"
+      ]
+    },
+    {
+      "fn": "factors/exchange#partition",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/spatial#Spatial",
+        "factors/transport#revise",
+        "factors/exchange#observePartition",
+        "factors/exchange#partition"
+      ]
+    },
+    {
+      "fn": "factors/field-laws#nextClocks",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/field-study#FieldStudy",
+        "factors/motion-field#projectMotion",
+        "factors/field-laws#nextClocks"
+      ]
+    },
+    {
+      "fn": "factors/field-laws#retentionKeys",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/field-study#FieldStudy",
+        "factors/field-study#fieldRoute",
+        "factors/motion-field#keyOf",
+        "factors/field-laws#retentionKeys"
+      ]
+    },
+    {
+      "fn": "factors/field-laws#transferAt",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/field-study#FieldStudy",
+        "factors/motion-field#projectMotion",
+        "factors/field-laws#transferAt"
+      ]
+    },
+    {
+      "fn": "factors/field-study#fieldRoute",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/field-study#FieldStudy",
+        "factors/field-study#fieldRoute"
+      ]
+    },
+    {
+      "fn": "factors/field-study#reopenField",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/field-study#FieldStudy",
+        "factors/field-study#reopenField"
+      ]
+    },
+    {
+      "fn": "factors/formation#directedEffort",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/joining#Formation",
+        "factors/joining#distinguishEffort",
+        "factors/formation#directedEffort"
+      ]
+    },
+    {
+      "fn": "factors/formation#initialTeam",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/joining#Formation",
+        "factors/formation#relayWitnesses",
+        "factors/formation#initialTeam"
+      ]
+    },
+    {
+      "fn": "factors/formation#relayWitnesses",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/joining#Formation",
+        "factors/formation#relayWitnesses"
+      ]
+    },
+    {
+      "fn": "factors/framed-counts#matchesPopulation",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/relay-claims#studyRelays",
+        "factors/relay-claims#relayProblem",
+        "factors/line-contact#contactGoal",
+        "factors/framed-counts#matchesPopulation"
+      ]
+    },
+    {
+      "fn": "factors/grouping#jointLoss",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/examples#suggest",
+        "factors/examples#answers",
+        "factors/cases#caseExperiment",
+        "factors/grouping#jointLoss"
+      ]
+    },
+    {
+      "fn": "factors/grouping#multiplicity",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/forecaster#Forecaster",
+        "factors/case-evidence#Experiments",
+        "factors/cases#induceCases",
+        "factors/cases#grammar",
+        "factors/cases#measure",
+        "factors/grouping#multiplicity"
+      ]
+    },
+    {
+      "fn": "factors/induced-effects#consider",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/prescribed#Prescribed",
+        "factors/induced-effects#consider"
+      ]
+    },
+    {
+      "fn": "factors/induced-effects#inducedStep",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/prescribed#Prescribed",
+        "factors/induced-effects#consider",
+        "factors/induced-effects#inducedStep"
+      ]
+    },
+    {
+      "fn": "factors/insets#reflect",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/insets#reflect"
+      ]
+    },
+    {
+      "fn": "factors/interventions#proposeInterventions",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/insets#proposal",
+        "factors/insets#realization",
+        "factors/interventions#proposeInterventions"
+      ]
+    },
+    {
+      "fn": "factors/interventions#relayEffects",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/insets#reflect",
+        "factors/interventions#courses",
+        "factors/interventions#relayEffects"
+      ]
+    },
+    {
+      "fn": "factors/interventions#togglePlan",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inventory#reviseInventory",
+        "factors/inventory#compare",
+        "factors/inventory#solve",
+        "factors/interventions#fillPlan",
+        "factors/interventions#togglePlan"
+      ]
+    },
+    {
+      "fn": "factors/inventory#extensions",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/inventory#combine",
+        "factors/inventory#suggest",
+        "factors/inventory#extensions"
+      ]
+    },
+    {
+      "fn": "factors/inverse-images#backwardCosts",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/allocation#Permutations",
+        "factors/collective-goals#stagedCosts",
+        "factors/inverse-images#backwardCosts"
+      ]
+    },
+    {
+      "fn": "factors/joining#distinguishEffort",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/joining#Formation",
+        "factors/joining#distinguishEffort"
+      ]
+    },
+    {
+      "fn": "factors/journey#acceptsEntry",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/traversals#Traversals",
+        "factors/journey#journey",
+        "factors/journey#acceptsEntry"
+      ]
+    },
+    {
+      "fn": "factors/journey#blocks",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/traversals#Traversals",
+        "factors/journey#blocks"
+      ]
+    },
+    {
+      "fn": "factors/journey#bound",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/traversals#Traversals",
+        "factors/journey#journey"
+      ],
+      "container": "factors/journey#journey"
+    },
+    {
+      "fn": "factors/journey#debit",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/traversals#Traversals",
+        "factors/journey#journey",
+        "factors/journey#debit"
+      ]
+    },
+    {
+      "fn": "factors/journey#grant",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/traversals#Traversals",
+        "factors/journey#journey",
+        "factors/journey#grant"
+      ]
+    },
+    {
+      "fn": "factors/journey#journey",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/traversals#Traversals",
+        "factors/journey#journey"
+      ]
+    },
+    {
+      "fn": "factors/journey#planJourney",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/visits#proposals",
+        "factors/journey-study#alternateJourney",
+        "factors/journey#planJourney"
+      ]
+    },
+    {
+      "fn": "factors/journey-study#rebindRoute",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/visits#proposals",
+        "factors/journey-study#JourneyStudy",
+        "factors/journey-study#rebindRoute"
+      ]
+    },
+    {
+      "fn": "factors/junctions#rotations",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/junctions#proposals",
+        "factors/junctions#rotations"
+      ]
+    },
+    {
+      "fn": "factors/lattice-history#compareAccess",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-history#hiddenTests",
+        "factors/lattice-history#compareAccess"
+      ]
+    },
+    {
+      "fn": "factors/lattice-history#continuationKey",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-study#build",
+        "factors/lattice-growth#compose",
+        "factors/lattice-history#continuationKey"
+      ]
+    },
+    {
+      "fn": "factors/lattice-history#occlusion",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-history#reveal",
+        "factors/lattice-history#occlusion"
+      ]
+    },
+    {
+      "fn": "factors/lattice-history#rebuild",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-study#build",
+        "factors/lattice-history#rebuild"
+      ]
+    },
+    {
+      "fn": "factors/lattice-history#reveal",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-history#reveal"
+      ]
+    },
+    {
+      "fn": "factors/lattice-history#supportLife",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-history#hiddenTests",
+        "factors/lattice-history#supportLife"
+      ]
+    },
+    {
+      "fn": "factors/lattice-views#addressOptions",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-history#hiddenTests",
+        "factors/lattice-views#addressOptions"
+      ]
+    },
+    {
+      "fn": "factors/lattice-views#compatibleAxes",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-study#build",
+        "factors/lattice-views#compatibleAxes"
+      ]
+    },
+    {
+      "fn": "factors/lattice-views#fitOrigins",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-study#build",
+        "factors/lattice-study#plan",
+        "factors/lattice-views#workspace",
+        "factors/lattice-views#fitOrigins"
+      ]
+    },
+    {
+      "fn": "factors/lattice-views#resolutionGroups",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-study#build",
+        "factors/lattice-views#resolutionGroups"
+      ]
+    },
+    {
+      "fn": "factors/lattice-views#retarget",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-study#build",
+        "factors/lattice-views#retarget"
+      ]
+    },
+    {
+      "fn": "factors/lattice-views#testDisplacement",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-views#inspectStep",
+        "factors/lattice-views#testDisplacement"
+      ]
+    },
+    {
+      "fn": "factors/lattice-views#unequalReadings",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-study#build",
+        "factors/lattice-views#unequalReadings"
+      ]
+    },
+    {
+      "fn": "factors/lattice-views#workingSet",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/lattice-study#LatticeStudy",
+        "factors/lattice-study#build",
+        "factors/lattice-study#plan",
+        "factors/lattice-views#workspace",
+        "factors/lattice-views#fitOrigins",
+        "factors/lattice-views#workingSet"
+      ]
+    },
+    {
+      "fn": "factors/layers#perspectives",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/keyed-motion#KeyedMotion",
+        "factors/layers#perspectives"
+      ]
+    },
+    {
+      "fn": "factors/line-contact#accessDiff",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/contact-study#explanation",
+        "factors/line-contact#accessDiff"
+      ]
+    },
+    {
+      "fn": "factors/line-contact#applyContact",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/line-contact#displacementEvidence",
+        "factors/line-contact#applyContact"
+      ]
+    },
+    {
+      "fn": "factors/line-contact#captureSearch",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/contact-study#explanation",
+        "factors/line-contact#captureSearch"
+      ]
+    },
+    {
+      "fn": "factors/line-contact#crossings",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/line-contact#displacementEvidence",
+        "factors/line-contact#crossings"
+      ]
+    },
+    {
+      "fn": "factors/line-contact#displacementEvidence",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/line-contact#displacementEvidence"
+      ]
+    },
+    {
+      "fn": "factors/line-contact#occupancyOrder",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/line-contact#displacementEvidence",
+        "factors/line-contact#crossings",
+        "factors/line-contact#occupancyOrder"
+      ]
+    },
+    {
+      "fn": "factors/line-contact#ranges",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/line-contact#displacementEvidence",
+        "factors/line-contact#crossings",
+        "factors/line-contact#ranges"
+      ]
+    },
+    {
+      "fn": "factors/line-contact#spans",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/line-contact#revisionLaws",
+        "factors/line-contact#spans"
+      ]
+    },
+    {
+      "fn": "factors/maneuver-tests#afterDeposit",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/companion#Companions",
+        "factors/arrangements#plan",
+        "factors/maneuver-tests#examineManeuvers",
+        "factors/maneuver-tests#afterDeposit"
+      ]
+    },
+    {
+      "fn": "factors/maneuver-tests#alternativeExit",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/companion#Companions",
+        "factors/arrangements#plan",
+        "factors/maneuver-tests#examineManeuvers",
+        "factors/maneuver-tests#alternativeExit"
+      ]
+    },
+    {
+      "fn": "factors/maneuver-tests#denyOne",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/companion#Companions",
+        "factors/arrangements#plan",
+        "factors/maneuver-tests#examineManeuvers",
+        "factors/maneuver-tests#denyOne"
+      ]
+    },
+    {
+      "fn": "factors/maneuver-tests#freedom",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/companion#Companions",
+        "factors/arrangements#plan",
+        "factors/maneuver-tests#examineManeuvers",
+        "factors/maneuver-tests#afterDeposit",
+        "factors/maneuver-tests#freedom"
+      ]
+    },
+    {
+      "fn": "factors/maneuver-tests#maneuver",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/companion#Companions",
+        "factors/arrangements#plan",
+        "factors/maneuver-tests#examineManeuvers",
+        "factors/maneuver-tests#denyOne",
+        "factors/maneuver-tests#maneuver"
+      ]
+    },
+    {
+      "fn": "factors/maneuver-tests#pinnedUses",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/companion#Companions",
+        "factors/arrangements#plan",
+        "factors/maneuver-tests#examineManeuvers",
+        "factors/maneuver-tests#pinnedUses"
+      ]
+    },
+    {
+      "fn": "factors/marginal-plan#aggregate",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/junctions#proposals",
+        "factors/junctions#branches",
+        "factors/marginal-plan#marginalPlan",
+        "factors/marginal-plan#aggregate"
+      ]
+    },
+    {
+      "fn": "factors/marginal-plan#marginalPlan",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/junctions#proposals",
+        "factors/junctions#branches",
+        "factors/marginal-plan#marginalPlan"
+      ]
+    },
+    {
+      "fn": "factors/marginal-plan#reachRules",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/propagation#observeProcess",
+        "factors/marginal-plan#reachRules"
+      ]
+    },
+    {
+      "fn": "factors/material-flow#custody",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/material-study#MaterialStudy",
+        "factors/material-flow#custody"
+      ]
+    },
+    {
+      "fn": "factors/material-flow#netProducts",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/material-study#MaterialStudy",
+        "factors/material-study#obligations",
+        "factors/material-flow#netProducts"
+      ]
+    },
+    {
+      "fn": "factors/material-flow#reserveRoles",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/ordered-exchange#OrderedExchange",
+        "factors/ordered-exchange#compose",
+        "factors/ordered-resources#provision",
+        "factors/ordered-resources#eligible",
+        "factors/material-flow#reserveRoles"
+      ]
+    },
+    {
+      "fn": "factors/material-flow#resumeBatch",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/material-study#MaterialStudy",
+        "factors/material-study#obligations",
+        "factors/material-flow#resumeBatch"
+      ]
+    },
+    {
+      "fn": "factors/metered#duration",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/survival#Survival",
+        "factors/metered#duration"
+      ]
+    },
+    {
+      "fn": "factors/motion-field#projectMotion",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/field-study#FieldStudy",
+        "factors/motion-field#projectMotion"
+      ]
+    },
+    {
+      "fn": "factors/observation-cost#afterVerdict",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/partial-figures#MaskedChoice",
+        "factors/observation-cost#SurveyLog",
+        "factors/observation-cost#afterVerdict"
+      ]
+    },
+    {
+      "fn": "factors/observation-cost#contrastAssignments",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/partial-figures#MaskedChoice",
+        "factors/observation-cost#contrastAssignments"
+      ]
+    },
+    {
+      "fn": "factors/observation-cost#exposureCost",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/partial-figures#MaskedChoice",
+        "factors/observation-cost#exposureCost"
+      ]
+    },
+    {
+      "fn": "factors/ordered-resources#eligible",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/ordered-exchange#OrderedExchange",
+        "factors/ordered-exchange#compose",
+        "factors/ordered-resources#provision",
+        "factors/ordered-resources#eligible"
+      ]
+    },
+    {
+      "fn": "factors/ordered-resources#examineSuffix",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/ordered-exchange#OrderedExchange",
+        "factors/ordered-exchange#compose",
+        "factors/ordered-resources#examineSuffix"
+      ]
+    },
+    {
+      "fn": "factors/ordered-resources#optimizeQueues",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/ordered-exchange#OrderedExchange",
+        "factors/ordered-exchange#compose",
+        "factors/ordered-resources#optimizeQueues"
+      ]
+    },
+    {
+      "fn": "factors/ordered-resources#provision",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/ordered-exchange#OrderedExchange",
+        "factors/ordered-exchange#compose",
+        "factors/ordered-resources#provision"
+      ]
+    },
+    {
+      "fn": "factors/ordered-resources#reduceFront",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/ordered-exchange#OrderedExchange",
+        "factors/ordered-resources#reduceFront"
+      ]
+    },
+    {
+      "fn": "factors/ordered-resources#separation",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/ordered-exchange#OrderedExchange",
+        "factors/ordered-exchange#compose",
+        "factors/ordered-resources#examineSuffix",
+        "factors/ordered-resources#separation"
+      ]
+    },
+    {
+      "fn": "factors/participant-motion#buildMotion",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/pursuit#Pursuit",
+        "factors/variable-controls#VariableControls",
+        "factors/variable-controls#compile",
+        "factors/role-field#compileField",
+        "factors/participant-motion#buildMotion"
+      ]
+    },
+    {
+      "fn": "factors/participant-motion#meets",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/processes#wins",
+        "factors/participant-motion#meets"
+      ]
+    },
+    {
+      "fn": "factors/participant-motion#satisfied",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/processes#wins",
+        "factors/participant-motion#meets",
+        "factors/participant-motion#satisfied"
+      ]
+    },
+    {
+      "fn": "factors/participant-motion#shift",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/pursuit#Pursuit",
+        "factors/variable-controls#VariableControls",
+        "factors/variable-controls#compile",
+        "factors/role-field#compileField",
+        "factors/participant-motion#buildMotion"
+      ],
+      "container": "factors/participant-motion#buildMotion"
+    },
+    {
+      "fn": "factors/participant-outcomes#bindOutcomes",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/pursuit#Pursuit",
+        "factors/variable-controls#VariableControls",
+        "factors/participant-outcomes#sceneBinding",
+        "factors/participant-outcomes#bindOutcomes"
+      ]
+    },
+    {
+      "fn": "factors/participant-plans#composeMotion",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/pursuit#Pursuit",
+        "factors/variable-controls#VariableControls",
+        "factors/participant-plans#composeMotion"
+      ]
+    },
+    {
+      "fn": "factors/participant-revision#repairMotion",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/pursuit#Pursuit",
+        "factors/variable-controls#VariableControls",
+        "factors/participant-revision#repairMotion"
+      ]
+    },
+    {
+      "fn": "factors/passage-context#addressed",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/spatial#Spatial",
+        "factors/passage-context#addressed"
+      ]
+    },
+    {
+      "fn": "factors/passage-context#attribute",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/spatial#Spatial",
+        "factors/transport#arrival",
+        "factors/passage-context#attribute"
+      ]
+    },
+    {
+      "fn": "factors/passage-context#edgesFor",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/spatial#Spatial",
+        "factors/transport#destinations",
+        "factors/transport#roadmap",
+        "factors/transport#construct",
+        "factors/passage-context#edgesFor"
+      ]
+    },
+    {
+      "fn": "factors/passage-context#releaseTests",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/spatial#Spatial",
+        "factors/transport#destinations",
+        "factors/transport#roadmap",
+        "factors/transport#verifyRoute",
+        "factors/passage-context#releaseTests"
+      ]
+    },
+    {
+      "fn": "factors/phase-classes#checkField",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/regularities#implied",
+        "factors/regularities#repairable",
+        "factors/regularities#recoveredField",
+        "factors/phase-classes#checkField"
+      ]
+    },
+    {
+      "fn": "factors/phase-classes#phasePartitions",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/regularities#implied",
+        "factors/regularities#repairable",
+        "factors/regularities#recoveredField",
+        "factors/phase-classes#proposeField",
+        "factors/phase-classes#phasePartitions"
+      ]
+    },
+    {
+      "fn": "factors/phase-classes#phaseScopes",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/insets#proposal",
+        "factors/insets#realization",
+        "factors/response-patterns#reviseIntervention",
+        "factors/response-patterns#scopeFamilies",
+        "factors/phase-classes#phaseScopes"
+      ]
+    },
+    {
+      "fn": "factors/phase-classes#proposeField",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/regularities#implied",
+        "factors/regularities#repairable",
+        "factors/regularities#recoveredField",
+        "factors/phase-classes#proposeField"
+      ]
+    },
+    {
+      "fn": "factors/preceding-effects#restore",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/allocation#Permutations",
+        "factors/preceding-effects#Precedents"
+      ],
+      "container": "factors/preceding-effects#Precedents"
+    },
+    {
+      "fn": "factors/preceding-effects#shortestHistory",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/allocation#Permutations",
+        "factors/preceding-effects#Precedents",
+        "factors/preceding-effects#shortestHistory"
+      ]
+    },
+    {
+      "fn": "factors/program-trace#checkDemand",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/delivery#Delivery",
+        "factors/commitments#Commitments",
+        "factors/references#inferReferences",
+        "factors/program-trace#analyseCalls",
+        "factors/program-trace#checkDemand"
+      ]
+    },
+    {
+      "fn": "factors/program-trace#compareReuse",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/delivery#Delivery",
+        "factors/commitments#Commitments",
+        "factors/references#inferReferences",
+        "factors/program-trace#analyseCalls",
+        "factors/program-trace#compareReuse"
+      ]
+    },
+    {
+      "fn": "factors/program-trace#exchangeArguments",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/delivery#Delivery",
+        "factors/commitments#Commitments",
+        "factors/references#inferReferences",
+        "factors/program-trace#analyseCalls",
+        "factors/program-trace#exchangeArguments"
+      ]
+    },
+    {
+      "fn": "factors/program-trace#physical",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/delivery#Delivery",
+        "factors/commitments#Commitments",
+        "factors/references#inferReferences",
+        "factors/program-trace#analyseCalls",
+        "factors/program-trace#physical"
+      ]
+    },
+    {
+      "fn": "factors/program-trace#production",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/delivery#Delivery",
+        "factors/commitments#Commitments",
+        "factors/references#inferReferences",
+        "factors/program-trace#analyseCalls",
+        "factors/program-trace#production"
+      ]
+    },
+    {
+      "fn": "factors/program-trace#scopes",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/delivery#Delivery",
+        "factors/commitments#Commitments",
+        "factors/references#inferReferences",
+        "factors/program-trace#analyseCalls",
+        "factors/program-trace#scopes"
+      ]
+    },
+    {
+      "fn": "factors/propagation#distributionTest",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/propagation#observeProcess",
+        "factors/propagation#distributionTest"
+      ]
+    },
+    {
+      "fn": "factors/propagation#extension",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/propagation#operate",
+        "factors/propagation#extension"
+      ]
+    },
+    {
+      "fn": "factors/propagation#focusPath",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/junctions#proposals",
+        "factors/propagation#viaFocus",
+        "factors/propagation#focusPath"
+      ]
+    },
+    {
+      "fn": "factors/propagation#operate",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/propagation#operate"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#approach",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#approach"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#damage",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#damage"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#deferredRisk",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#deferredRisk"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#mandatory",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#mandatory"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#receiving",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#varyGround",
+        "factors/reaction-trials#receiving"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#repeatIfUseful",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#repeatIfUseful"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#responseWindow",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#turnDetours",
+        "factors/reaction-trials#responseWindow"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#reviseTail",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#reviseTail"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#roundTrip",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#repeatIfUseful",
+        "factors/reaction-trials#roundTrip"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#settlement",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#settlement"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#supportChain",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#supportChain"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#temporaryBlock",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#temporaryBlock"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#turnDetours",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#turnDetours"
+      ]
+    },
+    {
+      "fn": "factors/reaction-trials#varyGround",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/reaction-trials#varyGround"
+      ]
+    },
+    {
+      "fn": "factors/reassignments#priceHandovers",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/setting-study#SettingStudy",
+        "factors/reassignments#priceHandovers"
+      ]
+    },
+    {
+      "fn": "factors/regularities#recoveredField",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/regularities#implied",
+        "factors/regularities#repairable",
+        "factors/regularities#recoveredField"
+      ]
+    },
+    {
+      "fn": "factors/relative-keys#localKeys",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/keyed-motion#KeyedMotion",
+        "factors/relative-keys#localKeys"
+      ]
+    },
+    {
+      "fn": "factors/relay-claims#reserveRelays",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/contact-study#explanation",
+        "factors/relay-claims#reserveRelays"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#alternatives",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#substitutions",
+        "factors/relay-trials#alternatives"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#carriers",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#varyMediator",
+        "factors/relay-trials#carriers"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#cascade",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#cascade"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#delaySupply",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#delaySupply"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#departure",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#departure"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#finalExit",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#finalExit"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#meeting",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#delaySupply",
+        "factors/relay-trials#meeting"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#passengers",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#passengers"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#replacement",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#replacement"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#substitutions",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#substitutions"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#supports",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#supports"
+      ]
+    },
+    {
+      "fn": "factors/relay-trials#varyMediator",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/relational-motion#Relative",
+        "factors/motion-study#testMotion",
+        "factors/relay-trials#varyMediator"
+      ]
+    },
+    {
+      "fn": "factors/residual-stock#excise",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/delivery#Delivery",
+        "factors/commitments#Commitments",
+        "factors/residual-stock#Stock",
+        "factors/residual-stock#examineRepair",
+        "factors/residual-stock#excise"
+      ]
+    },
+    {
+      "fn": "factors/residual-stock#origins",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/delivery#Delivery",
+        "factors/commitments#Commitments",
+        "factors/residual-stock#Stock",
+        "factors/residual-stock#examineRepair",
+        "factors/residual-stock#origins"
+      ]
+    },
+    {
+      "fn": "factors/response-patterns#reviseIntervention",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/insets#proposal",
+        "factors/insets#realization",
+        "factors/response-patterns#reviseIntervention"
+      ]
+    },
+    {
+      "fn": "factors/response-patterns#scopeFamilies",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/insets#proposal",
+        "factors/insets#realization",
+        "factors/response-patterns#reviseIntervention",
+        "factors/response-patterns#scopeFamilies"
+      ]
+    },
+    {
+      "fn": "factors/role-field#compileField",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/pursuit#Pursuit",
+        "factors/variable-controls#VariableControls",
+        "factors/variable-controls#compile",
+        "factors/role-field#compileField"
+      ]
+    },
+    {
+      "fn": "factors/scope-study#assessDetour",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/setting-study#SettingStudy",
+        "factors/setting-pairs#repeatedInput",
+        "factors/scope-study#assessDetour"
+      ]
+    },
+    {
+      "fn": "factors/scope-study#repeatTest",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/insets#offer",
+        "factors/insets#inferred",
+        "factors/scope-study#repeatTest"
+      ]
+    },
+    {
+      "fn": "factors/selection#compatibleSelections",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/selection#compatibleSelections"
+      ]
+    },
+    {
+      "fn": "factors/selection#recipients",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/contact-study#ContactStudy",
+        "factors/selection#compatibleSelections",
+        "factors/selection#recipients"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#axes",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/sequence-trials#axes"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#balances",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/sequence-trials#balances"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#collision",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/sequence-trials#collision"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#contourGrowth",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#occupancy",
+        "factors/sequence-trials#contourGrowth"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#front",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#occupancy",
+        "factors/sequence-trials#contourGrowth",
+        "factors/sequence-trials#front"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#images",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/sequence-trials#images"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#placements",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/sequence-trials#placements"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#preimages",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/sequence-trials#preimages"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#recombine",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/sequence-trials#recombine"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#redistribute",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/sequence-trials#redistribute"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#returned",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/sequence-trials#returned"
+      ]
+    },
+    {
+      "fn": "factors/sequence-trials#suffixChecks",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#direct",
+        "factors/ribbons#reading",
+        "factors/phrases#conclusion",
+        "factors/phrases#continuations",
+        "factors/series-study#studySeries",
+        "factors/series-study#readColumn",
+        "factors/sequence-trials#suffixChecks"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#alternativesAt",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#investigateView",
+        "factors/service-evidence#alternativesAt"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#clarifyReference",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#investigateView",
+        "factors/service-evidence#clarifyReference"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#creditContrast",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#ServiceEvidence",
+        "factors/service-evidence#creditContrast"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#creditState",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#ServiceEvidence",
+        "factors/service-evidence#creditState"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#dateTrigger",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#ServiceEvidence",
+        "factors/service-evidence#dateTrigger"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#encounter",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#ServiceEvidence",
+        "factors/service-evidence#encounter"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#inspectNeed",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#investigateView",
+        "factors/service-evidence#inspectNeed"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#pendingTargets",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#ServiceEvidence",
+        "factors/service-evidence#pendingTargets"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#relationRecord",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#ServiceEvidence",
+        "factors/service-evidence#relationRecord"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#rememberedNeed",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#investigateView",
+        "factors/service-evidence#rememberedNeed"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#separateRoles",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#ServiceEvidence",
+        "factors/service-evidence#separateRoles"
+      ]
+    },
+    {
+      "fn": "factors/service-evidence#visualDifference",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#ServiceEvidence",
+        "factors/service-evidence#visualDifference"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#bestOrder",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#checkOrders",
+        "factors/service-paths#bestOrder"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#closure",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#closure"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#cycleComparison",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#cycleComparison"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#deadlineTests",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#deadlineTests"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#delegatedStep",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#delegatedStep"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#firingCandidates",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#ServiceEvidence",
+        "factors/service-paths#firingCandidates"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#meetingAt",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#safeMeeting",
+        "factors/service-paths#meetingAt"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#missingChanges",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#missingChanges"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#rearmingLoops",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#rearmingLoops"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#releaseComparison",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#releaseComparison"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#repeatExperiment",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#repeatExperiment"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#resolveDeadline",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#deadlineTests",
+        "factors/service-paths#resolveDeadline"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#safeMeeting",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#safeMeeting"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#serviceCosts",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/service-study#checkOrders",
+        "factors/service-paths#serviceCosts"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#sourceDependence",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#sourceDependence"
+      ]
+    },
+    {
+      "fn": "factors/service-paths#supplySegments",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/accord#Accord",
+        "factors/accord#compose",
+        "factors/service-study#forecastServices",
+        "factors/service-paths#sourceDependence",
+        "factors/service-paths#supplySegments"
+      ]
+    },
+    {
+      "fn": "factors/setting-pairs#compareSettlement",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/setting-study#SettingStudy",
+        "factors/setting-pairs#compareSettlement"
+      ]
+    },
+    {
+      "fn": "factors/setting-pairs#transition",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/setting-study#SettingStudy",
+        "factors/setting-pairs#transition"
+      ]
+    },
+    {
+      "fn": "factors/setting-plans#program",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/setting-study#SettingStudy",
+        "factors/setting-study#prepare",
+        "factors/setting-plans#program"
+      ]
+    },
+    {
+      "fn": "factors/sign-experiments#carriedEffect",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/sign-experiments#carriedEffect"
+      ]
+    },
+    {
+      "fn": "factors/sign-experiments#exchangeGroups",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/sign-experiments#exchangeGroups"
+      ]
+    },
+    {
+      "fn": "factors/sign-experiments#groupMeaning",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/sign-experiments#groupMeaning"
+      ]
+    },
+    {
+      "fn": "factors/sign-experiments#isolateCarry",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/sign-experiments#isolateCarry"
+      ]
+    },
+    {
+      "fn": "factors/sign-experiments#signParts",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/sign-experiments#signParts"
+      ]
+    },
+    {
+      "fn": "factors/sign-experiments#transplant",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/sign-experiments#transplant"
+      ]
+    },
+    {
+      "fn": "factors/subdivision#expandGroup",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/delivery#Delivery",
+        "factors/commitments#Commitments",
+        "factors/commitments#nominate",
+        "factors/commitments#grouped",
+        "factors/subdivision#expandGroup"
+      ]
+    },
+    {
+      "fn": "factors/subdivision#fragments",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/delivery#Delivery",
+        "factors/commitments#Commitments",
+        "factors/subdivision#fragments"
+      ]
+    },
+    {
+      "fn": "factors/superposition#atGoal",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/superposition#Contributions",
+        "factors/superposition#atGoal"
+      ]
+    },
+    {
+      "fn": "factors/superposition#broadenReadings",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/superposition#Contributions",
+        "factors/superposition#broadenReadings"
+      ]
+    },
+    {
+      "fn": "factors/superposition#operation",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/superposition#Contributions",
+        "factors/superposition#operation"
+      ]
+    },
+    {
+      "fn": "factors/superposition#orderedEffects",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/superposition#Contributions",
+        "factors/superposition#comparePrefixes",
+        "factors/superposition#orderedEffects"
+      ]
+    },
+    {
+      "fn": "factors/superposition#readout",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/superposition#Contributions",
+        "factors/superposition#readout"
+      ]
+    },
+    {
+      "fn": "factors/table-trials#compatiblePhases",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#selected",
+        "factors/reconstruction#intent",
+        "factors/reconstruction#objective",
+        "factors/synthesis#complete",
+        "factors/table-trials#priceWitness",
+        "factors/table-trials#compatiblePhases"
+      ]
+    },
+    {
+      "fn": "factors/table-trials#parses",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#selected",
+        "factors/reconstruction#intent",
+        "factors/reconstruction#objective",
+        "factors/equations#inferWord",
+        "factors/equations#routeStudy",
+        "factors/table-trials#parses"
+      ]
+    },
+    {
+      "fn": "factors/table-trials#priceWitness",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#selected",
+        "factors/reconstruction#intent",
+        "factors/reconstruction#objective",
+        "factors/synthesis#complete",
+        "factors/table-trials#priceWitness"
+      ]
+    },
+    {
+      "fn": "factors/table-trials#substituteStage",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#selected",
+        "factors/reconstruction#intent",
+        "factors/reconstruction#objective",
+        "factors/equations#inferWord",
+        "factors/equations#routeStudy",
+        "factors/table-trials#substituteStage"
+      ]
+    },
+    {
+      "fn": "factors/table-trials#symmetry",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#selected",
+        "factors/reconstruction#intent",
+        "factors/reconstruction#objective",
+        "factors/synthesis#complete",
+        "factors/table-trials#witness",
+        "factors/table-trials#symmetry"
+      ]
+    },
+    {
+      "fn": "factors/table-trials#typed",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#selected",
+        "factors/reconstruction#intent",
+        "factors/reconstruction#objective",
+        "factors/equations#inferWord",
+        "factors/equations#routeStudy",
+        "factors/table-trials#typed"
+      ]
+    },
+    {
+      "fn": "factors/table-trials#wholeWord",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#selected",
+        "factors/reconstruction#intent",
+        "factors/reconstruction#objective",
+        "factors/equations#inferWord",
+        "factors/equations#routeStudy",
+        "factors/table-trials#wholeWord"
+      ]
+    },
+    {
+      "fn": "factors/table-trials#witness",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/relations#propose",
+        "factors/missing#proposeValues",
+        "factors/missing#possibilities",
+        "factors/missing#selected",
+        "factors/reconstruction#intent",
+        "factors/reconstruction#objective",
+        "factors/synthesis#complete",
+        "factors/table-trials#witness"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#activationSeries",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#activationSeries"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#duration",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#duration"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#editOnly",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#checkViews",
+        "factors/tape-trials#editOnly"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#hiddenLengths",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#hiddenLengths"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#occurrences",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#duration",
+        "factors/tape-trials#occurrences"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#pauses",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#pauses"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#phaseState",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#activationSeries",
+        "factors/tape-trials#phaseState"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#reentry",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#reentry"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#registerViews",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#views",
+        "factors/tape-trials#registerViews"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#rejected",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#rejected"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#reorient",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#verifyBasis",
+        "factors/tape-trials#reorient"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#resumeFrom",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#resumeFrom"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#timingControl",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#timingControl"
+      ]
+    },
+    {
+      "fn": "factors/tape-trials#verifyBasis",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/register-study#RegisterStudy",
+        "factors/execution-study#executionTests",
+        "factors/tape-trials#verifyBasis"
+      ]
+    },
+    {
+      "fn": "factors/time-experiments#distinguishFuture",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/time-experiments#distinguishFuture"
+      ]
+    },
+    {
+      "fn": "factors/time-experiments#firstRefutation",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/time-experiments#firstRefutation"
+      ]
+    },
+    {
+      "fn": "factors/time-experiments#futureLayers",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/time-experiments#futureLayers"
+      ]
+    },
+    {
+      "fn": "factors/time-experiments#futureSignature",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/time-experiments#futureLayers",
+        "factors/time-experiments#futureSignature"
+      ]
+    },
+    {
+      "fn": "factors/time-experiments#priceRemainder",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/time-experiments#priceRemainder"
+      ]
+    },
+    {
+      "fn": "factors/time-experiments#recoverPlan",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/time-experiments#recoverPlan"
+      ]
+    },
+    {
+      "fn": "factors/time-experiments#retryOptions",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/time-experiments#retryOptions"
+      ]
+    },
+    {
+      "fn": "factors/time-experiments#terminalObligations",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/time-experiments#priceRemainder",
+        "factors/time-experiments#terminalObligations"
+      ]
+    },
+    {
+      "fn": "factors/time-experiments#verdictWindows",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/time-experiments#firstRefutation",
+        "factors/time-experiments#verdictWindows"
+      ]
+    },
+    {
+      "fn": "factors/time-experiments#viableFirst",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/rates#Reserves",
+        "factors/rate-inquiry#RateInquiry",
+        "factors/time-experiments#viableFirst"
+      ]
+    },
+    {
+      "fn": "factors/transport#passageTests",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/spatial#Spatial",
+        "factors/transport#destinations",
+        "factors/transport#roadmap",
+        "factors/transport#exclusions",
+        "factors/transport#passageTests"
+      ]
+    },
+    {
+      "fn": "factors/traversals#Traversals",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/traversals#Traversals"
+      ]
+    },
+    {
+      "fn": "factors/view-address#changeView",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/exemplars#Exemplar",
+        "factors/view-address#changeView"
+      ]
+    },
+    {
+      "fn": "factors/view-address#compareMargins",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/exemplars#examples",
+        "factors/view-address#compareMargins"
+      ]
+    },
+    {
+      "fn": "factors/view-address#verifyRecall",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/exemplars#Exemplar",
+        "factors/view-address#verifyRecall"
+      ]
+    },
+    {
+      "fn": "factors/view-address#verifyWindow",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/exemplars#Exemplar",
+        "factors/view-address#verifyWindow"
+      ]
+    },
+    {
+      "fn": "factors/view-address#viewpoint",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/exemplars#Exemplar",
+        "factors/view-address#viewpoint"
+      ]
+    },
+    {
+      "fn": "factors/view-address#windowHits",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/courses#Courses",
+        "factors/symbols-in-use#Symbols",
+        "factors/exemplars#Exemplar",
+        "factors/view-address#windowHits"
+      ]
+    },
+    {
+      "fn": "factors/witness-paths#afterRestore",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/survival#Survival",
+        "factors/witness-paths#afterRestore"
+      ]
+    },
+    {
+      "fn": "factors/witness-paths#resumeEvidence",
+      "path": [
+        "factors/agent#agent",
+        "factors/agent#Reasoner",
+        "factors/inferences#Inferences",
+        "factors/survival#Survival",
+        "factors/witness-paths#afterRestore",
+        "factors/witness-paths#resumeEvidence"
+      ]
+    }
+  ]
+}

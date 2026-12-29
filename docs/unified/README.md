@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U326a** · [Détail des réponses, croisements et fonctions exercées](evidence/U326a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U327a** · [Détail des réponses, croisements et fonctions exercées](evidence/U327a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -88,8 +88,9 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U313z](evidence/U313z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U323z](evidence/U323z-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U324z](evidence/U324z-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
+| [U325z](evidence/U325z-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U326a W016` lit un dossier, `--check U326a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U327a W016` lit un dossier, `--check U327a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11796,3 +11797,26 @@ Sur 339 fonctions du socle chargées, 296 ont été exécutées et 43 sont rest�
 **Lecture.** Le [registre](evidence/U326a-questions.json.gz) et le rapport hors ligne séparent les 207 familles des sept suivantes. Ouvrir `#activite` après génération par `node scripts/unified/variation-report.mjs chemin.html`. Les 488 liens modèle–question, 523 liens principe–question et 163 liens sur les deux côtés sont des attributions explicites de tests parmi 2 898 liens possibles par côté. Ils ne disent pas combien de variations sont pertinentes dans chaque situation.
 
 **Prochain contrôle.** Le compteur sait désormais séparer les questions par côté et dédupliquer les gestes. Les comparaisons isolant une option à configuration identique sont déclarées avant le résultat. Commencer par la mobilité, qui introduit une action exploratoire avant apprentissage d’une interaction, puis départager si nécessaire les épisodes, le temps, les séries et les réécritures. L’examinateur n’accepte ni filtre de jeu ni filtre de niveau.
+
+### U327a · Préserver les possibilités avant de connaître le but
+
+**Question.** Une action sépare deux explications, mais que sacrifie-t-elle pour l’apprendre ? Le pilote ne connaît pas encore les rôles décisifs. Au lieu de choisir une destination arbitraire, il recherche une stratégie de retour à la configuration publique de départ dans toutes les hypothèses retenues. Une même lecture publique doit donner la même suite tant que les explications restent indiscernables. Une disparition dangereuse, une transition non interprétée, un dépassement du budget ou de la limite de calcul ne prouvent jamais le retour.
+
+Le candidat `counted-factoredreturnchecks` utilise le planificateur conditionnel commun. Il ne modifie que la décision de proposer une exploration de contact sans règle de mouvement établie, après épuisement des expériences fondées sur une règle transférée. Les actions informatives sont classées par séparation. On conserve la première avec une issue de repli dans au plus quatre gestes, en gardant de quoi continuer. La stratégie de retour reste facultative. Aucune annulation gratuite, instruction d’oracle ou connaissance de l’objectif n’est fournie. Une éventuelle annulation réelle demeure soumise aux contrôles habituels du pilote.
+
+[Expérience reproductible](evidence/U327a-returns.json) par `node scripts/unified/return-controls.mjs --check U327a`. Les lois alternatives sont l’obstacle passif, deux formes de poussée, la traction et deux formes de permutation. Chaque position d’arrivée du mobile puis de la charge, différente de sa position de départ, devient un objectif de contrôle **après** le choix du geste. Une exploration exhaustive calcule les positions atteignables avant puis après le geste, sans limite de temps. Un essai est à risque si une seule de ces positions disparaît sous une seule loi.
+
+| Mesure | 4 × 3 et 3 × 4, au plus un mur | Extension 4 × 4, 5 × 3 et 3 × 5, zéro ou deux murs adjacents |
+|---|---:|---:|
+| Configurations | 2 904 | 11 892 |
+| Gestes informatifs initiaux | 1 256 | 4 692 |
+| Dont gestes à risque | 292 | 832 |
+| Dont un autre geste informatif évite la perte | 92 | 364 |
+| Gestes conservés par la règle de retour | 808 | 3 028 |
+| Retours rejoués dans les six hypothèses | 4 848 | 18 168 |
+| Gestes à risque conservés | 0 | 0 |
+| Retours individuels possibles non certifiés collectivement | 108 | 520 |
+
+**Limites.** La règle s’abstient dans 448 puis 1 664 cas. Aucun geste de remplacement n’est admis dans ces deux ensembles. La règle est donc conservatrice. La recherche à six gestes conserve exactement le même nombre d’essais qu’à quatre, avec 1 779 816 au lieu de 216 680 transitions de prévision pour vérifier le choix initial dans le premier ensemble. Un retour de configuration dans un modèle n’efface ni le temps dépensé ni un effet invisible. Les simulations utilisent le même moteur de transition pour émettre et contrôler les prédictions. Seul le panel autonome pourra établir une contribution aux scores.
+
+**[Panel U325z](evidence/U325z-verdict.json).** Les raccordements W014 et W024 de U325a laissent inchangés les scores par jeu et l’intégralité des commandes de U323z. Le candidat finit 60 jeux, 442 niveaux et 16 002 gestes, avec 33 annulations et 5 reprises. Temps cumulés 2 704,129 s, coût processeur 3 127,809 s. Aucune nouvelle admission. La perte d’un jeu et de cinq niveaux est antérieure à ces deux corrections. La version de référence reste U313z. U326x teste sur le même SHA la seule désactivation de la vague de mobilité. U327a doit être examiné séparément avec tous les élargissements actifs.

@@ -1,7 +1,7 @@
 import {move} from './scene.mjs';
-import {identify} from './processes.mjs';
-import {anticipate} from './contact-evidence.mjs';
-import {separation} from './opportunity.mjs';
+import {identify,transition} from './processes.mjs';
+import {anticipate,contacts} from './contact-evidence.mjs';
+import {separation,returnExperiment} from './opportunity.mjs';
 import {conversionDelta,newUse,following,turnAway,firstReceiver,jointLanding,varyRecipients,
   affected,jointOrder,deposits,takeover,permutation,capability} from './contact-trials.mjs';
 import {cascade,varyMediator,delaySupply,replacement,substitutions,supports,departure,
@@ -22,6 +22,51 @@ export function contactQuestion(g,s,menu,seen,live){
   }
   return best;
 }
+
+// An exploratory action with no established motion rule must leave a
+// common return policy under each surviving explanation. The certificate
+// is a fallback in the learned model. It never makes an undo free.
+export function probeReturns(g,s,d,menu,live,remaining,settings={}){
+  const worlds=live.map(k=>({s,law:contacts[k]}));
+  if(!worlds.length||worlds.some(w=>!w.law))return {status:'unknown',tested:0,expanded:0};
+  const advance=({s,law},action)=>{
+    const rules=[],watch={};
+    rules[s.turn]=law;
+    const next=transition(g,s,action,rules,watch);
+    // A hazardous or uninterpreted change cannot certify a standstill.
+    if(watch.risk)return null;
+    if(!next&&g.conditions.some(t=>t.linked.length))return;
+    return {law,s:next??s};
+  };
+  return returnExperiment(worlds,d,menu.filter(move),advance,t=>identify(t.s),
+    {remaining,reserve:1,...settings});
+}
+export function returnCounters(){
+  return {opportunities:0,alternatives:0,admissible:0,redirected:0,abstained:0,
+    bounded:0,uncertain:0,examined:0,chosen:0,observed:0,consistent:0,contrary:0,credit:0};
+}
+export function reversibleContact(g,s,menu,seen,live,left,counts){
+  const options=menu.filter(move).flatMap(d=>{
+    const t=contactQuestion(g,s,[d],seen,live);
+    return t?[t]:[];
+  }).sort((a,b)=>b.weight-a.weight);
+  if(!options.length)return;
+  counts.opportunities++;
+  for(const option of options){
+    const test=probeReturns(g,s,option.d,menu,live,left);
+    counts.alternatives++;counts.examined+=test.tested;
+    if(test.status==='limit')counts.bounded++;
+    if(test.status==='unknown')counts.uncertain++;
+    if(!test.plan)continue;
+    counts.admissible++;
+    if(option!==options[0])counts.redirected++;
+    const certificate={cost:test.cost,laws:live.length,groups:test.plan.branches.length,
+      expected:test.plan.branches.map(t=>t.reading)};
+    return {...option,certificate};
+  }
+  counts.abstained++;
+}
+
 export function testMotion(g,s,d,rules,z){
   if(!move(d))return;
   const op=rules[s.turn],receiver=op.permute&&firstReceiver(g,s,d,op.range);

@@ -129,6 +129,44 @@ export function contingentPlan(worlds,choices,predict,{remaining,cost=()=>1,limi
   return {status,plan,expanded,tested,blocked,unknown};
 }
 
+// Reserve a return to the initial public configuration before the goal is
+// known. All live explanations must permit it. Explanations with the same
+// observation need one common response. Here 'credit' inside contingentPlan
+// denotes local restoration only, never environment credit.
+export function returnExperiment(worlds,probe,options,advance,read,{
+  remaining,limit=768,reserve=0,maxCost=4,cost=()=>1
+}={}){
+  if(!Array.isArray(worlds)||!worlds.length||!Number.isSafeInteger(remaining)||!Number.isSafeInteger(reserve)||reserve<0||
+    !Number.isSafeInteger(maxCost)||maxCost<1||!Number.isSafeInteger(limit)||limit<1)
+    throw Error('Expected alternatives, a positive limit and a finite horizon');
+  const initial=read(worlds[0]),key=JSON.stringify(initial);
+  if(!observable(initial)||worlds.some(w=>JSON.stringify(read(w))!==key))
+    throw Error('Starting observations must agree');
+  const budget=Math.min(maxCost,remaining-reserve);
+  if(budget<1)return {status:'budget',tested:0,expanded:0};
+  const sources=worlds.map(world=>({world,start:true}));
+  const choose=states=>states[0].start?[probe]:options;
+  function predict({world},action){
+    const v=advance(world,action);
+    if(v==null)return v;
+    const reading=read(v);
+    if(!observable(reading))return;
+    return {reading,credit:JSON.stringify(reading)===key,next:{world:v,start:false}};
+  }
+  let tested=0,expanded=0,missing=false;
+  // Reuse the same limit across depths. A short plan is preferable even
+  // if an earlier direction could return via a longer detour.
+  for(let depth=1;depth<=budget;depth++){
+    if(Math.max(expanded,tested)>=limit)return {status:'limit',tested,expanded};
+    const t=contingentPlan(sources,choose,predict,{remaining:depth,cost,limit:limit-Math.max(expanded,tested)});
+    tested+=t.tested;expanded+=t.expanded;
+    if(t.plan)return {status:'restorable',tested,expanded,cost:t.plan.worst,plan:t.plan};
+    if(t.status==='limit')return {status:'limit',tested,expanded};
+    if(t.unknown)missing=true;
+  }
+  return {status:missing?'unknown':'no-return-within-horizon',tested,expanded};
+}
+
 // A pair of deterministic explanations can agree for a long time.
 // Search their product up to the first *public* disagreement. A hidden
 // distinction remains part of the search state but cannot end the test.

@@ -1,5 +1,5 @@
 import {handovers} from './handovers.mjs';
-import {contactQuestion,testMotion} from './motion-study.mjs';
+import {contactQuestion,testMotion,reversibleContact,returnCounters} from './motion-study.mjs';
 import {compareImages,assessImages} from './image-tests.mjs';
 import {deliveryExchange} from './delivery-exchange.mjs';
 import {transport} from './transport-cut.mjs';
@@ -137,6 +137,7 @@ function expose(g,s){
 export class Relative{
   constructor(memory,options={}){
     this.options=options;
+    if(options.returnChecks)this.returnCounts=returnCounters();
     const content=memory.find(t=>t.op==='relative');
     this.contacts=mechanisms(content?.contacts??[]);
     this.foreign=this.contacts.filter(t=>t.axial);
@@ -230,12 +231,13 @@ export class Relative{
         ![...(this.excluded.get(g.tones[i])??[])].some(p=>sameMode(t,p)));
       return choices[i].filter(t=>t.translation).sort((a,b)=>b.events-a.events)[0]??inherited??choices[i][0];
     });
-    let d,weight=0,expanded=0,phase;
+    let d,weight=0,expanded=0,phase,certificate;
     if(assigned.includes(undefined)){
       const test=experiment(g,state,choices,seen,rules)??
         (this.options.mobilityTrials&&!rules.some(Boolean)&&!scope&&this.episodes<4&&
-          contactQuestion(g,state,menu,seen,this.laws.best(held)));
-      if(test){d=test.d;weight=test.weight;phase='contrast'}
+          (this.returnCounts?reversibleContact(g,state,menu,seen,this.laws.best(held),left,this.returnCounts):
+            contactQuestion(g,state,menu,seen,this.laws.best(held))));
+      if(test){d=test.d;weight=test.weight;phase='contrast';certificate=test.certificate}
       else if(!rules.some(Boolean))return;
     }
     const model=assigned.map((t,i)=>this.single.has(g.tones[i])&&t?.translation?{...t,chain:false}:t??{});
@@ -323,6 +325,7 @@ export class Relative{
     const command=d<0?{d:6,p:g.cells[state.agents[-1-d]].source}:{d};
     const forecasts=scopeTest(g,state,d,scope);
     const trials=!scope&&anticipate(g,state,d);
+    if(certificate)proof.returnTest={cost:certificate.cost,laws:certificate.laws,groups:certificate.groups};
     if(this.options.mobilityTrials)proof.mobility=testMotion(g,state,d,model,future);
     if(exchange)proof.handover=exchange.report;
     if(comparison)proof.imagesTest=comparison;
@@ -332,7 +335,7 @@ export class Relative{
     if(this.landing)proof.landing=this.landing;
     if(this.contest)proof.comparison=this.contest;
     if(this.contactsAt)proof.requiredTogether=this.contactsAt;
-    return {command,proof,terminal,future,model,forecasts,trials,utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
+    return {command,proof,terminal,future,model,forecasts,trials,...certificate&&{certificate},utility:future?3+Math.log2(1+(this.path?.length??1)):1+origin.score+weight};
   }
   effect(n,test){
     const r=readOccupants(this.scene,n);
@@ -346,6 +349,10 @@ export class Relative{
     const action=c.d===6&&c.p?-1-old.agents.indexOf(g.m.cells.indexOf(g.m.hit(c.p))):c.d;
     this.seen.get(identify(old))?.add(action);
     this.episodes++;
+    if(test?.certificate&&this.returnCounts){
+      this.returnCounts.chosen++;
+      if(credit)this.returnCounts.credit++;
+    }
     if(credit){
       this.memory=remember(g);
       return {ok:!!test?.terminal,credit};
@@ -383,6 +390,11 @@ export class Relative{
     if(!this.simultaneous&&simultaneous(g,r)){
       g.simultaneous=this.simultaneous=true;
       this.path=undefined;
+    }
+    if(test?.certificate&&this.returnCounts){
+      this.returnCounts.observed++;
+      if(test.certificate.expected.includes(identify(next)))this.returnCounts.consistent++;
+      else this.returnCounts.contrary++;
     }
     const active=g.tones[old.turn],ring=this.outlines.get(active);
     const owner=g.tones[next.turn];
