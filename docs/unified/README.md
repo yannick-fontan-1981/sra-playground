@@ -12781,3 +12781,17 @@ Pendant les contrôles de U384–385, vérification de l’étape suivante. La [
 | Mobile, sept indices du dessin masqués | 30 | 14 | 43 | 58 / 87 |
 
 [Mesures](evidence/U386a-sites.json) et [lecteur commun](../../src/gsa/factors/site-hypotheses.mjs). Les 28 tests incluent une comparaison à l’énumération exhaustive sur 500 ensembles de rôles dans les deux ordres. Le branchement direct de l’ancien prédicteur ne suffit pas. Comparer maintenant des relations apprises entre marque, support, autres marques et mobile, en conservant les ambiguïtés. Le pilote de référence reste inchangé.
+
+### U386b · Quand trois avis combinés cachent une bonne hypothèse
+
+Le [calcul reproductible](../../scripts/unified/teach-site-hypotheses.mjs) réemploie la mesure U386a et apprend des contrastes d’une marque avec les autres sur la même grille. Les [arbres anonymes](evidence/U386b-sites.json.gz) ne contiennent que des tests relatifs. Trois mondes doivent soutenir une division. Les cinq partitions de U28 excluent le groupe de l’univers évalué. Seuls 23 des 60 univers de développement ont un témoin utilisable. Deux groupes concentrent 84 des 87 mobiles et 65 des 66 arrivées. Les résultats ne valent donc pas pour 87 univers indépendants.
+
+| Lecture | Mobile juste / faux / indécis | Arrivée juste / fausse / indécise | Arrivée parmi les premiers ex æquo ou seule |
+| --- | --- | --- | --- |
+| Répartition des matières | 35 / 14 / 38 | 1 / 14 / 51 | 1 |
+| Structure interne | 1 / 7 / 79 | 2 / 5 / 59 | 53 |
+| Voisinage | 0 / 12 / 75 | 0 / 15 / 51 | 15 |
+| Moyenne des trois | 6 / 40 / 41 | 0 / 41 / 25 | 0 |
+| Structure et voisinage | 0 / 28 / 59 | 4 / 26 / 36 | 15 |
+
+Le lien du centre avec le sol change très souvent de sens entre les deux principaux groupes. Le vote moyen détruit une incertitude informative. La structure conserve fréquemment le bon candidat sans pouvoir le sélectionner. Prochaine épreuve, conserver les possibilités et faire varier le rapport du mobile à son support, puis chercher une conséquence qui change la décision. Le témoin d’arrivée est une marque présente depuis l’ouverture, atteinte au geste crédité. Il ne prouve pas que cette marque a causé le succès. Aucun résultat de partie revendiqué ici. Les 33 tests incluent les huit orientations sur pas pairs et impairs avec recoloration et la distinction entre interaction et victoire nécessaire.

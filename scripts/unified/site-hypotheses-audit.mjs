@@ -46,13 +46,13 @@ export function witness(events){
   const finish=target&&target!==actor&&!target.flat&&target.code===end.at(point)?.code?target:undefined;
   return {m,actor,finish,opening};
 }
-const tally=()=>({n:0,available:0,decided:0,correct:0,incorrect:0,tied:0,includes:0,share:0});
+export const tally=()=>({n:0,available:0,decided:0,correct:0,incorrect:0,tied:0,includes:0,share:0});
 function trial(s,n,applies){
   s.n++;s.available+=+(n>0);s.decided+=+(n===1);s.tied+=+(n>1);
   s.includes+=+applies;s.share+=applies?1/n:0;
   s.correct+=+(applies&&n===1);s.incorrect+=+(!applies&&n===1);
 }
-function observe(r,candidates,{actor,finish}){
+export function observe(r,candidates,{actor,finish}){
   const a=leaders(candidates,'actor');
   trial(r.actor,a.top.length,a.top.some(t=>t.item===actor));
   if(!finish)return;
