@@ -164,10 +164,13 @@ export function panelFingerprints(rows){
   }
   return {footprint:digest(results),trajectory:digest(runs)};
 }
-function quiet(cwd,args){
-  execFileSync(process.execPath,args,{cwd,windowsHide:true,stdio:'ignore'});
+function quiet(cwd,args,families=false){
+  const env={...process.env};
+  delete env.SRA_FAMILY_METER;
+  if(families)env.SRA_FAMILY_METER='1';
+  execFileSync(process.execPath,args,{cwd,windowsHide:true,stdio:'ignore',env});
 }
-export async function evaluate(cwd,policy,tag,workers=3){
+export async function evaluate(cwd,policy,tag,workers=3,families=false){
   cwd=resolve(cwd);
   assert((/^U\d+[a-z]+$/.test(tag)||['counted-factoredselfauditwithoutreadhistory','counted-factoredselfaudit','counted-factoredreadability'].includes(policy)&&/^M\d+$/.test(tag))&&supportedPolicy(policy));
   assert(Number.isInteger(workers)&&workers>=1&&workers<=16);
@@ -186,7 +189,8 @@ export async function evaluate(cwd,policy,tag,workers=3){
   let stage='execution';
   try{
     const folder=join(scratch,'native',policy);
-    quiet(cwd,['scripts/unified/panel.mjs',scratch,policy,'native','all',String(workers)]);
+    if(families)quiet(cwd,['scripts/unified/compile-family-spans.mjs']);
+    quiet(cwd,['scripts/unified/panel.mjs',scratch,policy,'native','all',String(workers)],families);
     stage='replay';
     quiet(cwd,['scripts/unified/replay.mjs',join(folder,'panel.json.gz'),join(folder,'checked.json.gz')]);
     frozen();assert.equal(git(cwd,'rev-parse','HEAD'),source);
@@ -203,6 +207,12 @@ export async function evaluate(cwd,policy,tag,workers=3){
     const code=codeAudit(cwd,source,Object.values(arm.modules).flat());
     assert.equal(code.literalMatches.length,0);
     const diagnostics=aggregateOnly(arm.rows,ref.rows.length);
+    if(families){
+      stage='aggregate';
+      const {wholePanel}=await import('./family-activity.mjs');
+      const {bindings}=await import('./compile-family-spans.mjs');
+      diagnostics.families=wholePanel(folder,arm.rows,bindings());
+    }
     const result=outcomes(ref.rows,arm.rows,prior);
     assert.equal(digest(loadRegister()),digest(prior));
     stage='registration';
@@ -234,9 +244,10 @@ export async function evaluate(cwd,policy,tag,workers=3){
   }
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  const [cwd,policy,tag,n]=process.argv.slice(2);
+  const [cwd,policy,tag,n,extra]=process.argv.slice(2);
   try{
-    const v=await evaluate(cwd,policy,tag,n?Number(n):undefined);
+    assert(extra==null||extra==='--families');
+    const v=await evaluate(cwd,policy,tag,n?Number(n):undefined,extra==='--families');
     const {examined,candidates,recovered,enrolled,lostGames,lostLevels,independentGeneralization}=v;
     console.log({examined,candidates,recovered,enrolled,lostGames,lostLevels,independentGeneralization});
   }catch{

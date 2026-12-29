@@ -88,6 +88,8 @@ async function decide() {
   const factored=/^factored[a-z]*$/.test(process.env.GSA_UNIFIED??'');
   if(factored)assert(!priors&&!samples&&process.env.GSA_FOLD==='0');
   const telemetry=process.env.GSA_UNIFIED && (await import('../unified/meter.mjs')).meter();
+  const counter=profiling&&factored&&process.env.SRA_FAMILY_METER==='1'?
+    (await import('../unified/family-meter.mjs')).familyMeter():undefined;
   registerHooks({load(url,context,next) {
     if (/v6-native-runtime|[sg][is][ca]-action-loop|\/scripts\/hid|\/games\/|oracle|\/runtime\/|\/replay|an228c-native/i.test(url))
       throw Error('Unexpected dependency '+url);
@@ -181,6 +183,7 @@ async function decide() {
     watch=undefined;
   };
   globalThis.i2Record=(kind,v)=>{
+    counter?.event(kind);
     telemetry?.event(kind,v);
     if (kind==='pilot') {
       if(v.simulation) simulations.push({ticket:v.ticket,rule:v.strategy,...v.simulation});
@@ -227,6 +230,7 @@ async function decide() {
   // action. Exclude environment and IPC waits. Never feed time to the pilot.
   const decisionUs=[];
   let received=performance.now();
+  counter?.start();
   const summary=await solo('anonymous',perceive(board),async request=>{
     if(profiling)decisionUs.push(Math.round((performance.now()-received)*1000));
     process.send({kind:'act',request:sensor?sensor.send(request):request});
@@ -238,7 +242,7 @@ async function decide() {
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
   process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,competitions,revisions,impact:audit?.(),...(simulations.length?{simulations}:{}),
-    ...(telemetry?{unified:{...telemetry.close(),...(profiling?{decisionUs}:{}),...(operations?operations():{})}}:{}),
+    ...(telemetry?{unified:{...telemetry.close(),...counter&&{familyMeter:counter.close()},...(profiling?{decisionUs}:{}),...(operations?operations():{})}}:{}),
     ...(auditTables?{separation:auditTables()}:{}),...(sensor?{observations}:{}),
     ...(factored?{factorModules:[...modules].sort()}:{}),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
@@ -286,7 +290,7 @@ export async function play(game,fold,budgets,lens,examples,priors,engine,seed,sa
   assert.equal(current.levelCount,game.levels);
   const opening=hash(view(current)),steps=[];
   const mode=priors?(await import('../unified/restrict.mjs')).preset(process.env.GSA_UNIFIED):process.env.GSA_UNIFIED;
-  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,GSA_COMPOSE:process.env.GSA_COMPOSE,GSA_UNIFIED:mode,REVISION_CONTROL:process.env.REVISION_CONTROL,COMPETITION_CONTROL:process.env.COMPETITION_CONTROL,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:priors||/^(?:counted-)?factored/.test(mode??'')?'0':String(fold),
+  const child=fork(file,[],{env:{...process.env.SRA_FAMILY_METER==='1'&&{SRA_FAMILY_METER:'1'},SystemRoot:process.env.SystemRoot,GSA_COMPOSE:process.env.GSA_COMPOSE,GSA_UNIFIED:mode,REVISION_CONTROL:process.env.REVISION_CONTROL,COMPETITION_CONTROL:process.env.COMPETITION_CONTROL,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:priors||/^(?:counted-)?factored/.test(mode??'')?'0':String(fold),
     GSA_A11:'1',GSA_A12:'1',GSA_AN:'1',GSA_NIGHT:'228c',GSA_I16:'1',GSA_I11:'1',GSA_GOAL:'1',
     GSA_ADMISSION:'1',GSA_ROUTING:'1',GSA_I3:'1'}});
   try {

@@ -192,6 +192,7 @@ export function inputs() {
     'src/gsa','src/logos-engine','src/sic',
     'scripts/unified/algebra-source.mjs','scripts/hid/transfer-run.mjs','scripts/hid/native.mjs','scripts/hid/strategy-views.mjs',
     'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs','scripts/unified/operations.mjs',
+    'scripts/unified/family-meter.mjs','scripts/unified/family-spans.json',
     lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
     'scripts/unified/sources.mjs','scripts/unified/panel.mjs','scripts/unified/restrict.mjs',
     'scripts/unified/registry.mjs','scripts/unified/teaching-removals.mjs','scripts/unified/refit.mjs','scripts/unified/reliability.mjs','scripts/unified/self-training.mjs',
