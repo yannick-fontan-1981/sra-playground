@@ -8,23 +8,23 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U310a** · [Détail des réponses, croisements et fonctions exercées](evidence/U310a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U311a** · [Détail des réponses, croisements et fonctions exercées](evidence/U311a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 127 d’entre eux, dont 120 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 130 d’entre eux, dont 123 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 9 / 0 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 11 / 12 / 5 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 33 / 13 / 10 | 3 / 0 |
+| Abstraction | 207 | 104 | 0 | 0 | — | 10 / 0 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 12 / 13 / 6 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 34 / 13 / 10 | 3 / 0 |
 | Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 12 / 7 / 1 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 3 / 14 / 3 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 25 / 50 / 12 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 36 / 8 / 3 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 40 / 74 / 24 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 44 / 36 / 23 | 5 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 22 / 2 / 1 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 6 / 27 / 3 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 3 / 16 / 3 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 27 / 50 / 12 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 38 / 9 / 4 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 41 / 75 / 24 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 45 / 38 / 24 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 22 / 3 / 1 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 6 / 29 / 3 | 0 / 0 |
 | Échelle | 82 | 54 | 0 | 125 | — | 9 / 2 / 1 | 0 / 0 |
 | Transposition | 207 | 104 | 0 | 0 | — | 11 / 11 / 5 | 1 / 0 |
 | Récursivité | 207 | 104 | 0 | 0 | — | 4 / 15 / 2 | 0 / 1 |
@@ -82,7 +82,7 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U305z](evidence/U305z-verdict.json) | 61 / 138 | 447 / 931 | 16031 | 0 / 0 | 0 |
 | [U307z](evidence/U307z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U310a W016` lit un dossier, `--check U310a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U311a W016` lit un dossier, `--check U311a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11582,3 +11582,13 @@ Correction du protocole de comparaison. Jusqu’ici `footprint` condensait les s
 - W078 à W080 simulent la levée et le retour du premier plan, distinguent visibilité et dernière utilisation d’un appui et recherchent un ordre de construction réalisable en l’absence d’une prise. Un démontage n’est disponible qu’avec une intervention et un coût fournis explicitement. Les propriétaires qui se disputent une même coordonnée à profondeur égale sont pris en compte dans la recherche. La comparaison des continuations vérifie les droits, inventaires et coûts séparément de l’image finale.
 
 L’édition `counted-factoredlatticeviews` garde les treillis séparés du lexique de glyphes. Les essais dans `tests/unified/expansion-latticeviews.test.mjs` utilisent des formes construites indépendamment du panel. Les retraitements géométriques ne garantissent ni un transfert sur un autre univers ni une victoire.
+
+### U311a · W081 à W083, transmettre la dépendance entre les effets
+
+**[Appels contrôlés](evidence/U311a-questions.json.gz) et [tests séparés](evidence/U311a-expansion.json)** de 123 modèles et 123 principes sur 207 (59,42 %), plus les sept compléments de calibration. Contrôle des 1 400 fiches du laboratoire inchangé. Le dénominateur compte les familles historiques. Les appels observés dans des tests ne décrivent pas les activations dans des parties.
+
+- W081. Les copies d’un signal incertain ne sont pas des causes indépendantes. Un événement de probabilité 0,5 suivi de sa copie donne 0,5 pour l’obtention simultanée. Suivi de son inverse il donne 0. L’ancienne multiplication donnait 0,25 dans les deux cas. Le nouveau calcul propage chaque issue unique à tous ses consommateurs avant de comparer les états finaux. La probabilité de chaque issue d’une porte non mesurée reste une estimation, et deux portes distinctes peuvent encore partager une cause non représentée. Si le câblage reste ambigu ou le budget ne permet pas de traiter toutes les alternatives, le classement initial est conservé. La comparaison d’interventions Q07.033 distingue les combinaisons exclues par les réglages disponibles de celles qui restent sans mesure. Le compteur `redirected` compare le premier geste proposé avec et sans le recalcul, avant arbitrage global.
+- W082. Pour chaque consommateur dont la lecture est restée stable, le contrôle cherche un effet ultérieur, retire la préparation puis réinsère la même opération après le déclencheur. Un résultat absent ou une fin anticipée ne démontre pas une nécessité d’ordre. Dans un réseau de commutateurs commutatifs seules les fenêtres intermédiaires peuvent dépendre de l’ordre. Les tests incluent un cas à mémoire non commutatif.
+- W083. Q01.073 regroupe les états qui satisfont le même prédicat. La recherche confronte les réalisations aux autres sorties et vérifie le retour dans le délai, avec et sans obligation de maintien. Dans ce lot, seul le recalcul probabiliste de W081 intervient dans le classement. Les deux autres diagnostics sont joints à la proposition. Ils ne sont pas comptés comme des décisions changées.
+
+Reproduction ciblée par `node --test tests/unified/expansion-consumers.test.mjs tests/unified/network.test.mjs tests/unified/variation-startup.test.mjs`. Édition `counted-factoredconsumers`, retrait par `withoutconsumers`.

@@ -11,6 +11,8 @@ test('The pilot starts twice on the same frozen packet with all active and withd
     ['operatorvisits',[false,false,false]],
     ['framecomparisons',[true,false,true]],
     ['latticeviews',[true,true,true]],
+    ['consumers',[true,true,true]],
+    ['consumerswithoutconsumers',[true,true,true]],
     ['latticeviewswithouteffortnet',[false,true,true]],
     ['latticeviewswithoutframecomparisonslatticeviews',[true,false,false]],
     ['latticeviewswithouteffortnetframecomparisonslatticeviews',[false,false,false]]
@@ -21,6 +23,7 @@ test('The pilot starts twice on the same frozen packet with all active and withd
       a.boundary();
       const stats=a.report().factored;
       assert.deepEqual([!!stats.jointEffort,!!stats.latticeViews,!!stats.frameSeries],expected);
+      assert.equal(!!stats.consumerCounts,suffix==='consumers');
       if(prior&&expected[0])assert.equal(prior,stats.jointEffort);
       prior=stats.jointEffort;
     }

@@ -1,6 +1,7 @@
 // A clean decision entry. No programme registry, definition of a level,
 // preset recognizer or fallback decision engine is loaded on this path.
 import {reference,inFrame,release} from './reference-frame.mjs';
+import {consumerCounts} from './consumer-relations.mjs';
 import {readings as measurableEffects} from './conditions.mjs';
 import {PossibleEnds} from './possible-ends.mjs';
 import {ContinuationTests,testCounts} from './continuation-tests.mjs';
@@ -326,6 +327,7 @@ export function configuration(policy){
     distributedContacts:!!checkpoint.distributedContacts&&!cut.includes('effortnet'),
     frameComparisons:!!checkpoint.frameComparisons&&!cut.includes('framecomparisons'),
     latticeViews:!!checkpoint.latticeViews&&!cut.includes('latticeviews'),
+    consumerTests:!!checkpoint.consumerTests&&!cut.includes('consumers'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -555,6 +557,7 @@ export class Reasoner{
     if(this.inferences){this.world.inferences=this.inferences;this.inferences.boundary()}
     if(this.options.access)this.access=new Access(this.options);
     if(this.options.itinerary){
+      if(this.options.consumerTests)this.options.consumerCounts=this.stats.consumerCounts??=consumerCounts();
       this.world.courses=this.courses??=new Courses(this.options);
       this.courses.boundary();
     }

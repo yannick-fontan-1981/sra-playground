@@ -3,6 +3,11 @@ import {range,sum,unique,sorted,mod,measure,compare,unambiguous,components,add,
 
 const design=(isolate,n)=>isolate?[[n,0],[0,n]]:[[n,n]];
 
+// Q07.033. Compare what was requested with what the shared controls produce.
+export function actualSettings(requests,project){
+  return requests.map(t=>project(t));
+}
+
 export const decomposition={
   1: function separatedOrder(split,contrary,n){
     const sequence=split&&contrary?['doubler','ajouter']:['ajouter','doubler'];
@@ -144,7 +149,7 @@ export const decomposition={
     return compare('Meilleure réponse observée',Math.max(...totals),'>=',required,totals);
   },
   33: function coupledFactors(isolate,auto,n){
-    const requests=design(isolate,n),realized=requests.map(t=>auto?t.map(()=>Math.max(...t)):t);
+    const requests=design(isolate,n),realized=actualSettings(requests,t=>auto?t.map(()=>Math.max(...t)):t);
     return measure('Facteurs effectivement modifiés',realized,requests);
   },
   34: function nonlinearGain(isolate,boost,n){

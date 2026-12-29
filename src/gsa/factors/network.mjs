@@ -3,6 +3,7 @@
 // each observation before adding any examples to longer lived memory.
 import {total as dose} from './collections.mjs';
 import {links,wiring,evidence} from './signals.mjs';
+import {reviseJoint,verifyConsumers} from './consumer-relations.mjs';
 import {witness} from './witness.mjs';
 import {planEvidence} from './plan-tests.mjs';
 import {settingStudy} from './sequence-conditions.mjs';
@@ -178,13 +179,14 @@ function composition(here,all,path){
    initial:here,advance:(i,j)=>i^(1<<j),accept:read
  });
 }
-function choose(m,seen,left,share,comparisons,programTests){
+function choose(m,seen,left,share,comparisons,programTests,counts){
  const count=2**m.g.inputs.length;
  const all=Array.from({length:count},(_,i)=>predict(m,i));
  const distance=t=>dose(bits(t,m.g.inputs.length));
  const here=m.current;
  const options=all.filter(v=>!seen.has(v.state)&&distance(v.state^here)<=left);
  if(!options.length)return;
+ if(counts)reviseJoint(m,all,counts);
  for(const t of options)t.rank=score(t)*2/Math.sqrt(distance(t.state^here));
  options.sort((a,b)=>b.rank-a.rank||a.state-b.state);
  const guide=share&&compromise(all,here,seen,left);
@@ -198,13 +200,22 @@ function choose(m,seen,left,share,comparisons,programTests){
    path.push({factor,state:step.state,ordinal:(step.state>>factor)&1});
    i=step.state;
  }
- return {path,proof:{...trace(m,all[path[0].state],t,all),...comparisons&&{contrast:comparison(m,all,path)},...programTests&&{assembly:composition(here,all,path)},...guide?.first&&{convergence:{overlap:guide.overlap,information:guide.information}}}};
+ const uses=counts&&verifyConsumers(all,here,m.g.inputs.length,left,path,counts,seen);
+ if(counts&&all.some(q=>q.independent!=null)){
+   const reference=choose(m,seen,left,share,false,false);
+   if(reference){
+     counts.compared++;
+     if(path[0].state!==reference.path[0].state)counts.redirected++;
+   }
+ }
+ return {path,proof:{...trace(m,all[path[0].state],t,all),...uses&&{consumers:uses},...comparisons&&{contrast:comparison(m,all,path)},...programTests&&{assembly:composition(here,all,path)},...guide?.first&&{convergence:{overlap:guide.overlap,information:guide.information}}}};
 }
 export class Network{
  constructor(g,memory,options={}){
    this.share=!options.noSignalAgreement;this.comparisons=options.comparisons;this.programTests=options.programTests;
    this.g=g;this.memory=memory;this.history=[];this.visited=new Set();
    if(options.componentTests)this.settings=[];
+   if(options.consumerTests)this.counts=options.consumerCounts;
  }
  learn(s){
    const row=evidence(this.g,s);
@@ -225,7 +236,7 @@ export class Network{
    return this.model=m;
  }
  plan(left){
-   return this.model&&choose(this.model,this.visited,left,this.share,this.comparisons,this.programTests);
+   return this.model&&choose(this.model,this.visited,left,this.share,this.comparisons,this.programTests,this.counts);
  }
  finish(){
    const m=this.model;
@@ -271,7 +282,12 @@ export function checkNetwork(net,prediction,scene,credit,confirmed,film){
  const expected=prediction.supported.every(Boolean)?prediction.outputs.every(x=>x===1):
    prediction.outputs.some((x,j)=>x===0&&prediction.supported[j])?false:undefined;
  const result={expected,credit,invariant:prediction.invariant.every(Boolean),...expected!=null&&{matched:credit===expected}};
+ if(net.counts)net.counts.chosen++;
  if(!confirmed)return result;
+ if(net.counts){
+   net.counts.confirmed++;
+   if(expected!=null&&result.invariant){net.counts.expected++;if(expected===credit)net.counts.matched++}
+ }
  if(credit){
    const end=closing(net,prediction.state,film);
    if(!end){

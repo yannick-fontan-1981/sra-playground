@@ -2,6 +2,11 @@ import {range,sum,unique,sorted,same,mod,turns,measure,compare,unambiguous,
   components,manhattan,add,subtract,rotate,route,neighbors,mutual,pairs,run} from './core.mjs';
 
 
+// Q01.073. A terminal requirement can admit several implementations.
+export function realizationsOf(candidates,target,measure,equals=Object.is){
+  const wanted=measure(target);
+  return candidates.filter(t=>equals(measure(t),wanted));
+}
 export function commonCandidates(universe,left,right){
   return universe.filter(i=>left.includes(i)&&right.includes(i));
 }
@@ -389,7 +394,7 @@ export const abstraction={
   73: function realizations(broad,second,n){
     const examples=[[n,0],[n-1,1]],target=examples[0];
     const candidates=examples.slice(0,second+1);
-    const accepted=candidates.filter(t=>broad?sum(t)===sum(target):same(t,target));
+    const accepted=broad?realizationsOf(candidates,target,sum):realizationsOf(candidates,target,t=>t,same);
     return compare('Réalisations distinctes',accepted.length,'>',1,accepted);
   },
   74: function flexiblePrice(broad,discount,n){
