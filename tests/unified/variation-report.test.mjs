@@ -13,6 +13,11 @@ test('the offline report retains both sides, each distinct proposal and its sepa
   assert.deepEqual(Object.keys(decoded),Object.keys(data));
   for(const k of Object.keys(data))assert(isDeepStrictEqual(decoded[k],data[k]),'Export mismatch in '+k);
   assert.equal(data.grounding.length,2);
+  assert.deepEqual(data.grounding.map(t=>t.combined),[0,3]);
+  assert.equal(data.diversity.projections,230);
+  assert.equal(data.diversity.items,1399);
+  assert.equal(data.diversity.classes[data.diversity.groups['Q01.042']].length,35);
+  assert.equal(data.diversity.curve.length,6);
   assert(data.grounding.every(t=>t.trials.length>=18));
   assert.equal(data.joined.native.find(t=>t.tag==='U300z').activity.original,118);
   assert.equal(data.joined.native.find(t=>t.tag==='U301z').outcomes.installed,16);

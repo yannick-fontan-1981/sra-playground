@@ -25,7 +25,7 @@ export function assemble(folder,policy,code){
   const {steps,unified,memoryDigest}=q,{decisions,knowledge}=unified;
   assert.equal(steps.length,decisions.length);
   assert.equal(digest(decisions),r.audit);
-  const {likeness,pulse,signalTests,activity,extrapolations,visitCopies}=knowledge.factored;
+  const {likeness,pulse,signalTests,activity,extrapolations,visitCopies,retained,rechecks}=knowledge.factored;
   return {code,policy,source:manifest.source,memory:memoryDigest,run,steps,
     decisions:decisions.map(({modeling,modelReceipt},i)=>({plan:modeling?.question?.steps,
       destination:modeling?.question?.spatial?.target,relay:modelReceipt?.spatial?.relay,
@@ -33,7 +33,7 @@ export function assemble(folder,policy,code){
       ...modeling?.question?.spatial?.extrapolation&&{extrapolation:modeling.question.spatial.extrapolation},
       ...modelReceipt?.spatial?.revision&&{revision:modelReceipt.spatial.revision},
       ...modelReceipt?.spatial?.extrapolation&&{result:modelReceipt.spatial.extrapolation}})),
-    likeness,pulse,signalTests,activity,extrapolations,visitCopies};
+    likeness,pulse,signalTests,activity,extrapolations,visitCopies,retained,rechecks};
 }
 const first=(a,b)=>a.findIndex((r,i)=>digest(r)!==digest(b[i]??null));
 function compare(firstArm,second){

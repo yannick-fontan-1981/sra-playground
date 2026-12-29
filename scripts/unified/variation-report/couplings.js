@@ -12,7 +12,7 @@ function bindingPanel(row,v){
     '</select></label><label>Sens du lien<select id="bindingSign"><option value="0">Direct</option><option value="1">Inversé</option></select></label></div>'+
     '<div id="bindingResult" aria-live="polite"></div>'+
     '<p class="hint">Ce lien a été construit pour isoler une dépendance. Il demande une observation indépendante avant de pouvoir être admis dans un univers.</p>'+
-    box('Prédire une quatrième mesure sans les variantes de cette question',
+    profileBox(v)+box('Prédire une quatrième mesure sans les variantes de cette question',
       '<p>Sur les tailles et les mesures quantitatives comparables, le classement a retenu le bon résultat '+fmt(order.ranked)+' fois sur '+fmt(order.asked)+
       ' contre '+fmt(order.simple)+' pour la règle simple. Les lectures des deux méthodes peuvent concerner une même situation.</p>'+
       '<p>Lorsqu’aucune des trois valeurs connues ne donnait la réponse, le classement a anticipé '+fmt(order.novelRanked)+' des '+fmt(order.novel)+' valeurs nouvelles. Une absence d’essai ne constitue pas un échec.</p>')+
@@ -99,6 +99,27 @@ function signalPanel(native){
       '<p>Dans les simulations, la première hypothèse de la bibliothèque complétée par la règle simple trouve '+fmt(a.correct)+' mesures sur '+fmt(a.examined)+
       ' après exclusion de la famille du cas observé. La règle simple seule en trouve '+fmt(a.simple)+'. Sur les témoins où le lien est coupé, '+fmt(f.flatWrong)+' fausses alertes après trois lectures identiques sur '+fmt(f.flat)+' cas. Une ressemblance justifie de comparer deux possibilités. Elle ne suffit pas à prouver que le signal agit.</p>')+'</div>';
 }
+function profileBox(v){
+  const book=data.diversity;
+  const group=book.classes[book.groups[v.id]];
+  const members=group?.filter(t=>t!==v.id);
+  return box('Quelle distinction le classement numérique conserve-t-il ?',
+    !group?'<p>Aucune projection quantitative utilisable pour cette fiche.</p>':
+    members.length?'<p>Sur les sept tailles testées, la fiche partage ses projections numériques avec '+fmt(members.length)+' autres fiches. Elles peuvent avoir des rôles très différents.</p>'+
+      '<p class="hint">'+members.map(k=>qr(k)).join(' ')+'</p>':
+      '<p>Sa combinaison de projections numériques est unique sur les sept tailles testées.</p>');
+}
+function sizesPanel(){
+  const {curve,projections,largest,items}=data.diversity;
+  const rows=c=>table(['Idées par question','Bonne valeur possible','Classée première','Inédite possible','Inédite première'],c.map(t=>[
+    fmt(t.width),percent(t.covered,t.pairs),percent(t.first,t.pairs),percent(t.newCovered,t.newCases),percent(t.newFirst,t.newCases)]));
+  return '<details id="sizeProof"><summary>Y a-t-il trop peu de variations ?</summary>'+
+    '<p>Le classement numérique voit '+fmt(projections)+' profils pour '+fmt(items)+' fiches indexables. Le plus grand groupe en réunit '+fmt(largest)+
+    '. Une projection commune peut cacher des programmes très différents. Chaque fiche indique ses voisines.</p>'+
+    '<h4>Laboratoire · '+fmt(curve[0].pairs)+' mesures, dont '+fmt(curve[0].newCases)+' inédites</h4>'+rows(curve)+
+    '<p>Pour chaque mesure à deviner on exclut sa famille entière. À chaque largeur, vingt sélections équilibrées se relaient. La même valeur à deviner est conservée dans tous les essais. Une valeur est inédite si les trois mesures de départ ne la contiennent pas. On peut retrouver une bonne possibilité et ne jamais la classer première.</p>'+
+    '</details>';
+}
 function flowPanel(native){
   const z=native.find(v=>v.tag==='U300z'),d=z?.activity;
   if(!d)return '';
@@ -118,7 +139,7 @@ function flowPanel(native){
     '<details id="repeatedProof"><summary>Que se passe-t-il si le pilote déclenche plus souvent ?</summary>'+
     '<p>Sur le même parcours, on dissimule à la méthode une valeur déjà rencontrée. Le rappel direct reste disponible au témoin. Les '+fmt(d.recovered)+' prévisions supplémentaires ne donnent aucune commande au pilote.</p>'+
     bar('Analogie',d.correct,d.tested)+bar('Dernière valeur',d.repeat,d.tested)+bar('Règle simple sur trois mesures',d.stableSimple,d.tested)+
-    '<p>'+fmt(d.tested)+' résultats lisibles. Face au rappel direct, l’analogie corrige '+fmt(d.rightMore)+' prévisions et en dégrade '+fmt(d.lostMore)+'. Cette intervention teste la précision à gestes constants.</p></details></section>';
+    '<p>'+fmt(d.tested)+' résultats lisibles. Face au rappel direct, l’analogie corrige '+fmt(d.rightMore)+' prévisions et en dégrade '+fmt(d.lostMore)+'. Cette intervention teste la précision à gestes constants.</p></details>'+sizesPanel()+'</section>';
 }
 function roleSummary(){
   return '<section id="roleProof"><div class="barline"><h3>Que change la conséquence dans le plan ?</h3><span class="badge">Deux témoins connus</span></div>'+
@@ -126,12 +147,12 @@ function roleSummary(){
     '<div class="role-settings"><label>Jeu témoin<select id="trackGame"></select></label>'+
     '<label>Branchement des variations<select id="trackEdition"></select></label>'+
     '<label>Étape du parcours<select id="trackStage"></select></label></div>'+
-    '<div aria-live="polite" id="trackNumbers"></div>'+
+    '<div aria-live="polite" id="trackNumbers"></div><div id="trackJoint"></div>'+
     '<div class="stepper"><button id="trackPrev" aria-label="Geste précédent">−</button>'+
     '<input type="range" id="trackPosition" min="1" value="1" aria-label="Geste du niveau">'+
     '<button id="trackNext" aria-label="Geste suivant">+</button><span id="trackIndex"></span></div>'+
     '<div id="trackEvents"></div><div class="tools"><button id="trackEffect">Première prédiction utilisée</button>'+
-    '<button id="trackChange">Premier geste différent</button></div>'+
+    '<button id="trackChange">Premier geste différent</button><button id="trackRebind">Première paire réévaluée</button></div>'+
     '<details><summary>Protocole et limites</summary><p>Les chiffres indiquent des niveaux cumulés depuis le début, puis tous les gestes de la partie, y compris le dernier niveau essayé. La comparaison au même numéro de geste ne correspond à une situation identique que tant que les parcours restent communs. Après divergence, chacun montre sa propre histoire. Un geste inchangé peut provenir d’une autre prévision.</p>'+
     '<p id="trackTests"></p></details></section>';
 }
@@ -149,6 +170,9 @@ function prepareControl(){
   const outcomes=(a,k)=>a.decisions.map((d,j)=>({...d,...a.steps[j]})).filter(t=>t.level===k);
   game.replaceChildren(...runs.map((r,i)=>option(i,r.code)));
   if(runs[0].trials.length>11)arms.splice(5,0,[12,'Tester chaque sens séparément'],[13,'Mémoriser pour la prochaine scène'],[11,'Réunir mémoire et vérification des deux sens']);
+  if(runs[0].trials.length>18)arms.splice(arms.length-1,0,
+    [22,'Mémoire seule · aucun des deux ajouts'],[21,'Réévaluer les partenaires'],[19,'Distinguer les sens du trajet'],
+    [18,'Réunir sens du trajet et partenaires actuels'],[20,'Les deux sans souvenir antérieur']);
   profile.replaceChildren(...arms.map(([i,n])=>option(i,n)));
   const copy=t=>t.won+' / 6 · '+fmt(t.count)+' gestes';
   const pos=t=>t?'('+t.join(', ')+')':'—';
@@ -160,7 +184,7 @@ function prepareControl(){
     const proof=d=>{
       if(!d)return '<p>Niveau ou geste non atteint.</p>';
       const x=d.extrapolation?.find(t=>t.index===0),v=d.result,f=d.revision;
-      const message=x?'Arrivée prévue en '+pos(x.landing)+' · '+({proposed:'retour supposé',measured:'liaison mesurée',transferred:x.borrowed?'scène antérieure':'autres objets'})[x.status]:
+      const message=x?'Arrivée prévue en '+pos(x.landing)+' · '+({proposed:'retour supposé',measured:'liaison mesurée',transferred:x.borrowed?'scène antérieure':'autres objets',rebound:x.status==='rebound'?(x.changed?'partenaire modifié':'sites déjà visités')+' · ajout prévu de '+fmt(x.increment)+' · total prévu de '+fmt(x.total):undefined})[x.status]:
         d.extrapolation?.length?'Une liaison est envisagée plus loin dans le trajet.':'Aucune liaison issue de cette voie au départ du geste.';
       return '<h4>Geste '+command(d)+'</h4><p>'+(d.plan?.length?fmt(d.plan.length)+' étape'+(d.plan.length>1?'s':'')+' prévue'+(d.plan.length>1?'s':''):'Longueur non consignée')+
         (d.destination?' · objectif '+pos(d.destination):'')+'</p><p>'+message+'</p>'+
@@ -168,9 +192,13 @@ function prepareControl(){
         (v?.distinct?'<p><b>Après le geste</b><br>Site '+pos(v.entry)+' · repère '+pos(v.carrier)+' · arrivée '+pos(v.landing)+'</p>':
         d.relay?'<p><b>Après le geste</b><br>Site '+pos(d.relay.from)+' · arrivée '+pos(d.relay.to)+'</p>':'')+
         (f?'<p>Compte local de '+fmt(f.count)+' · compteur lu à '+fmt(f.read)+'. '+(f.explanation?
-          'Le calcul par objet distingue '+fmt(f.explanation.units)+' exemplaires pour '+fmt(f.explanation.types)+' type. '+(f.explanation.transfer?'Autres objets prévus avant le geste.':''):'Le groupe d’obligations est abandonné.')+'</p>':'');
+          f.explanation.role==='revisited'?'Ajout mesuré de '+fmt(f.explanation.units)+' après réévaluation de la paire. ':
+          'Le calcul par objet distingue '+fmt(f.explanation.units)+' exemplaire'+(f.explanation.units>1?'s':'')+' pour '+fmt(f.explanation.types)+' type. '+(f.explanation.transfer?'Autres objets prévus avant le geste.':''):'Le groupe d’obligations est abandonné.')+'</p>':'');
     };
     $('trackNumbers').innerHTML='<div class="gap-numbers">'+[[copy(test),'Témoin bloqué'],[copy(selected),'Variante choisie'],[copy(r.trials[4]),'Témoin complet']].map(([v,text])=>'<div><b>'+v+'</b><span>'+text+'</span></div>').join('')+'</div>';
+    const both=+profile.value>=18;
+    $('trackJoint').innerHTML=both?'<p>Les essais croisés avec mémoire donnent '+[22,19,21,18].map((id,i)=>fmt(r.trials[id].won)+' sur 6 '+['sans les ajouts','avec la direction seule','avec la réévaluation seule','avec les deux'][i]).join(', ')+
+      '. Interaction de '+(r.combined>0?'+':'')+fmt(r.combined)+' niveau'+(Math.abs(r.combined)>1?'x':'')+' sur un parcours séquentiel.</p>':'';
     const prefix=old&&selected.steps.filter(t=>t.level===level).slice(0,i).every((s,j)=>s.after===control[j]?.after);
     $('trackEvents').innerHTML='<p class="hint">'+(prefix?'Même départ pour ce geste.':old?'Trajectoires déjà séparées.':'Le témoin bloqué ne va pas jusque-là.')+
       '</p><div class="gap-grid"><div><h3>Témoin bloqué</h3>'+proof(old)+'</div><div><h3>Variante choisie</h3>'+proof(item)+'</div></div>';
@@ -178,7 +206,9 @@ function prepareControl(){
     $('trackPrev').disabled=!i;$('trackNext').disabled=i+1===rows.length;
     const first=rows.findIndex(t=>t.extrapolation?.some(p=>!p.index));
     const swap=rows.findIndex((t,j)=>control[j]&&command(t)!==command(control[j]));
-    for(const [id,d]of [['trackEffect',first],['trackChange',swap]]){
+    const pair=rows.findIndex(t=>t.extrapolation?.some(p=>!p.index&&p.status==='rebound'));
+    $('trackRebind').hidden=pair<0;
+    for(const [id,d]of [['trackEffect',first],['trackChange',swap],['trackRebind',pair]]){
       $(id).disabled=d<0;$(id).onclick=()=>{slider.value=d+1;draw()};
     }
     $('trackTests').textContent=selected.policy+' · '+selected.source.slice(0,12)+' · '+fmt(selected.count)+' gestes vérifiés en rejeu. Au même numéro de geste, les décisions des deux politiques ne sont jamais communiquées au moteur.';

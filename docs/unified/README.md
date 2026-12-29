@@ -11470,3 +11470,22 @@ Pour mesurer l’effet de la quantité, on conserve exactement les mêmes mesure
 | 100 | 96,52 % | 68,85 % | 75,48 % | 20,26 % |
 
 L’enrichissement apporte des possibilités. Le premier choix bénéficie peu de cette augmentation sur cet ensemble construit, et se dégrade sur les cas inédits entre les deux extrêmes. Cette courbe ne prédit pas le comportement à 200 ni le taux de réussite d’un jeu. L’édition `counted-factoredsampling` effectue les six comparaisons sur les gestes du pilote U304a à trajectoire constante, sans agir et sans modifier la mémoire de classement. Les mesures de jeu portent uniquement sur les situations qui ont atteint l’étage d’analogie. Un essai est conservé dans les vingt rotations, dont la moyenne est utilisée. Les essais U298a des cent compositions constituent une autre expérience. Reproduction par `node scripts/unified/variation-richness.mjs --check U305a` et `node --test tests/unified/variation-richness.test.mjs`.
+
+### U305b · expérience sur le blocage provoqué, du compteur à l’action
+
+[56 parties et 4 605 gestes vérifiés en rejeu natif](evidence/U305b-grounded.json.gz), dont les 36 parties conservées dans U303b. Les deux jeux étaient gagnés avant l’essai. Dans les quatre cases, seule la liaison historique est suspendue. La mémoire acquise sur place, la transmission entre scènes et le reste de l’agent sont disponibles. Chaque parcours repart du premier geste. On fait varier la prise en compte des différences de sens et le recalcul des relations. Pas de scène non résolue du panel ouverte.
+
+| Traitement | CAVA · niveaux / gestes | PORT · niveaux / gestes |
+|---|---:|---:|
+| Aucun des deux | 6 / 86 | 2 / 67 |
+| Distinguer chaque sens | 6 / 86 | 3 / 84 |
+| Recalculer les partenaires | 6 / 86 | 2 / 67 |
+| Les deux | 6 / 86 | 6 / 114 |
+| Les deux, mémoire entre scènes retirée | 6 / 86 | 6 / 116 |
+| Les deux, export aux autres exemplaires retiré | 6 / 86 | 2 / 69 |
+| Les deux, règle de comptage retirée | 6 / 86 | 0 / 21 |
+| Pilote intact avec ou sans réévaluation | 6 / 84 | 6 / 117 |
+
+Sur le parcours provoqué de PORT, l’interaction vaut 6 − 3 − 2 + 2 = +3 niveaux cumulatifs. Le niveau suivant dépend du déblocage du précédent. Le gain de trois niveaux ne donne pas trois réplications indépendantes. Six réévaluations agissent aussitôt. L’arrivée et la variation du compteur sont toutes deux vérifiées sur chacune, dont quatre gains d’une unité et deux passages sans gain. Au niveau 4, geste 6, la paire dont le partenaire a changé donne un passage de 2 à 3 annoncé avant le geste. Au niveau 2, geste 12, les deux supports ont déjà été comptés, ce qui permet un déplacement à compte constant. Le rapport local permet de feuilleter les prévisions puis les lectures de ces gestes.
+
+La priorité historique conserve ses trajectoires dans les deux témoins intacts. Le coût de la solution reconstruite est tantôt inférieur, tantôt supérieur. Un gain sur un témoin privé d’un mécanisme ne prouve aucun gain de jeu inconnu. Pour contrôler chaque série, lancer `node scripts/unified/variation-grounding.mjs --check U305b` et `node --test tests/unified/variation-grounding.test.mjs`.

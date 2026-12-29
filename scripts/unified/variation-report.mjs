@@ -98,7 +98,7 @@ function joinedTrials(book,ideas){
 }
 function groundDisplay(result){
   const {rows,results}=result;
-  return results.summary.map(({code,cells})=>({code,trials:cells.map(item=>{
+  return results.summary.map(({code,cells,combined})=>({code,combined,trials:cells.map(item=>{
     const row=rows.find(r=>r.code===code&&r.policy===item.policy);
     if(!row||item.count!==row.steps.length||item.won!==row.run.won)throw Error('Inconsistent control');
     return {...item,source:row.source,
@@ -139,7 +139,10 @@ export function packet(){
     t.checks=points;
   }
   const signals={active:conditioned.active,frozen:conditioned.frozen};
-  const data={grounding:groundDisplay(evidence('U303b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const {curve,classes}=evidence('U305a','richness');
+  const diversity={curve,projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
+    groups:Object.fromEntries(classes.flatMap((t,i)=>t.map(k=>[k,i]))),classes};
+  const data={diversity,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js','couplings.js','priorities.js','experiments.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);

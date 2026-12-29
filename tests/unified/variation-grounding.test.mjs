@@ -35,3 +35,27 @@ test('A rewritten prospective address is detected against the two observed subje
   claim.extrapolation[0].entry=[900,900];
   assert.throws(()=>scope(rows));
 });
+const current=()=>read(evidence+'U305b-grounded.json.gz');
+test('The joint effect of local exit selection and refreshing the graph survives the replay check',()=>{
+  const {rows,results}=current();
+  assert.deepEqual(scope(rows),results);
+  assert.equal(rows.length,56);
+  const [c,p]=results.summary;
+  assert.deepEqual([c.combined,p.combined],[0,3]);
+  assert.deepEqual([22,21,19,18].map(j=>p.cells[j].won),[2,2,3,6]);
+  const r=rows.filter(t=>t.code===p.code)[18];
+  const {issued,verified,one,none}=r.rechecks;
+  assert.deepEqual([issued,verified,one,none],[6,6,4,2]);
+  assert.equal(p.cells[18].count,114);
+  assert.equal(p.cells[26].count,117);
+  assert.equal(c.cells[18].count,86);
+  assert.equal(c.cells[26].count,84);
+});
+test('A fabricated arrival or a credited unit on an already counted pair fails attestation',()=>{
+  for(const edit of [q=>q.increment++,q=>q.landing[0]++]){
+    const {rows}=current();
+    const decision=rows.find(t=>t.rechecks?.none)?.decisions.find(d=>d.extrapolation?.some(x=>x.index===0&&x.status==='rebound'&&!x.increment));
+    edit(decision.extrapolation[0]);
+    assert.throws(()=>scope(rows));
+  }
+});

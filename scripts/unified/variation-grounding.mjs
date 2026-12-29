@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {read,save,evidence,digest} from './harness.mjs';
 import {experiments,assemble} from './variation-control.mjs';
-export const designs=[["extrapolations",["redirect","redirectreversals","redirectextrapolations","","extrapolations"]],["copycredits",["redirect","redirectcreditexport","redirectcopycredits","redirectreversals","","copycredits"]],["retainedcredits",["redirect","redirectpriorevidence","redirectdirectionalexit","redirectpriorevidencedirectionalexit","redirectretainedcredits","","retainedcredits"]]];
+export const designs=[["extrapolations",["redirect","redirectreversals","redirectextrapolations","","extrapolations"]],["copycredits",["redirect","redirectcreditexport","redirectcopycredits","redirectreversals","","copycredits"]],["retainedcredits",["redirect","redirectpriorevidence","redirectdirectionalexit","redirectpriorevidencedirectionalexit","redirectretainedcredits","","retainedcredits"]],
+  ["liveconnections",["redirect","redirectliveconnections","redirectpriorevidence","redirectdirectionalexit","redirectdirectionalexitliveconnections","redirectcreditexport","redirectcopycredits","redirectreversals","","liveconnections"]]];
 export function policies(design){
   const [name,switches]=design;
   return switches.map(k=>'counted-factored'+name+(k?'without'+k:''));
@@ -19,7 +20,8 @@ const difference=(before,after)=>{
   const level=a[first].level;
   return {level,gesture:first+1-a.findIndex(t=>t.level===level)};
 };
-export function scope(rows,count=designs.length){
+export function scope(rows,count=designs.findIndex(([policy])=>rows.at(-1)?.policy.startsWith('counted-factored'+policy))+1){
+  assert(count>0&&count<=designs.length);
   const batch=designs.slice(0,count);
   assert.equal(rows.length,2*batch.reduce((k,[,suffixes])=>k+suffixes.length,0));
   const summary=[];
@@ -37,6 +39,21 @@ export function scope(rows,count=designs.length){
         assert.equal(used.length,t.extrapolations.immediate);
         assert.equal(t.extrapolations.correct+t.extrapolations.wrong,t.extrapolations.checked);
         assert.equal(t.extrapolations.plans,t.decisions.filter(d=>d.extrapolation?.length).length);
+      }
+      if(t.rechecks){
+        const swaps=used.filter(d=>d.extrapolation[0]?.status==='rebound');
+        const count=t.rechecks;
+        assert.equal(count.issued,swaps.length);
+        assert.equal(count.checked,count.verified+count.rejected);
+        assert.equal(count.issued,count.checked+count.incomplete);
+        assert.equal(count.verified,swaps.filter(d=>d.revision?.explanation?.role==='revisited').length);
+        for(const d of swaps){
+          const q=d.extrapolation[0],x=d.revision?.explanation;
+          if(x?.role!=='revisited')continue;
+          assert.deepEqual([q.entry,q.exit,q.landing],[d.result.entry,d.result.carrier,d.result.landing]);
+          assert.deepEqual([q.total,q.increment],[x.after,x.units]);
+          assert.equal(x.before+x.units,x.after);
+        }
       }
       if(t.visitCopies){
         const transfers=used.filter(d=>d.extrapolation[0]?.status==='transferred');
@@ -59,15 +76,20 @@ export function scope(rows,count=designs.length){
         assert.deepEqual(r.steps,normal.steps);
       }
     }
-    const [a,b,c]=byStudy;
+    const [a,b,c,d]=byStudy;
     assert.deepEqual(a[0].steps,a[1].steps);
     if(b)assert.deepEqual(b[2].steps,a[0].steps);
     if(c)assert.deepEqual(c[4].steps,b[0].steps);
+    if(d){
+      assert.deepEqual(d[1].steps,c[0].steps);
+      assert.deepEqual(d[4].steps,c[2].steps);
+    }
     const cells=arm.map(v=>({policy:v.policy,won:v.run.won,count:v.run.count,
       cost:v.run.reached.map((k,j,z)=>k-(z[j-1]??0)),
       ...difference(original,v)&&{first:difference(original,v)}}));
     const interaction=c?c[0].run.won-c[1].run.won-c[2].run.won+c[3].run.won:undefined;
-    summary.push({code,cells,...c&&{interaction}});
+    const combined=d?d[0].run.won-d[1].run.won-d[3].run.won+d[4].run.won:undefined;
+    summary.push({code,cells,...c&&{interaction},...d&&{combined}});
   }
   return {summary,gestures:rows.reduce((n,t)=>n+t.run.count,0)};
 }
@@ -83,5 +105,5 @@ if(fileURLToPath(import.meta.url)===process.argv[1]){
   const {rows,count,results}=read(path);
   assert.deepEqual(scope(rows,count),results);
   console.log(results.gestures);
-  for(const r of results.summary)console.log(r.code,r.cells.map(t=>t.won+'/'+t.count).join(' '),r.interaction);
+  for(const r of results.summary)console.log(r.code,r.cells.map(t=>t.won+'/'+t.count).join(' '),r.interaction,r.combined);
 }
