@@ -5,7 +5,7 @@ import {reconnect} from './revisit-relation.mjs';
 import {analogueShape} from './credit-transfer.mjs';
 import {testCredits,updateCredit,newCreditRule,unseenCredit} from './credit-association.mjs';
 import {OutcomeGraph} from './role-composition.mjs';
-import {contract,siteId} from './completion.mjs';
+import {contract,siteId,projectedVisit} from './completion.mjs';
 import {key,at} from './scene.mjs';
 
 const same=(p,q)=>p&&q&&key(p)===key(q);
@@ -200,12 +200,13 @@ export class Transit{
       // propagate an arbitrary switch, cost or credit from another rule.
       const needsVisit=!trace.visits.has(address(b));
       const bit=needsVisit?pool?.bit('visited/'+assign):0n;
-      if(needsVisit&&(!bit||!laws.get(assign)?.effects.some(t=>(t.set??0n)&bit))){
+      const visit=this.operatorVisits?projectedVisit(laws,assign,destination,bit):{set:bit};
+      if(needsVisit&&(!bit||!visit||!this.operatorVisits&&!laws.get(assign)?.effects.some(t=>(t.set??0n)&bit))){
         stats.withheld++;continue;
       }
       const output=contract(laws,siteId(a));
       if(output.blocked){stats.disallowed++;continue}
-      output.effects.push({redirect:destination,set:bit,...mask&&{exclude:mask}});
+      output.effects.push({redirect:destination,...visit,...mask&&{exclude:mask}});
       relays.set(a,landing);
       if(rebound)this.rechecks.applied++;
       traces.set(a,{status:rebound?'rebound':'transferred',entry:a.source,exit:b.source,landing:landing.source,

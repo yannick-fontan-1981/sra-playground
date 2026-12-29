@@ -117,7 +117,7 @@ function construct(memory,page,h,left,settings,unexplained,alternative){
     exchanges(area,new Set(h.list.map(t=>t.base)),page.contradictions).map(r=>selective(r,page.context?.parts));
   let mask=0n;
   for(const change of exchangesHere)mask|=install(pool,laws,change);
-  const relays=settings.noRedirect?new Map():bindings(memory.relays,page.occluded,h,laws);
+  const relays=settings.noRedirect?new Map():bindings(memory.relays,page.occluded,h,laws,page.transit?.operatorVisits?pool:undefined);
   const mode=page.context&&situation(h,exchangesHere);
   const observed=!settings.noRedirect&&edgesFor(page.context,h,mode,laws,relays,mask);
   const recomposed=page.transit?.mount(h,laws,relays,mask,pool);
@@ -165,7 +165,8 @@ function construct(memory,page,h,left,settings,unexplained,alternative){
     const form=t===x?(page.standing?.address===key(x.source)&&page.standing.form):t.pattern;
     return form&&!memory.limited.has(form)&&!memory.landmarks.has(form)&&!laws.has(siteId(t));
   }));
-  return {search,obligations,exchangesHere,relays,limits,unknown,makeModel,options,laws,batches,mode,observed,recomposed};
+  const variation=alternative?.mode??alternative?.op??(unexplained?'depletion':'event');
+  return {search,obligations,exchangesHere,relays,limits,unknown,makeModel,options,laws,batches,mode,observed,recomposed,variation};
 }
 // Translate sites into roles in the current model. Keep the entry and
 // the resulting position: a redirection can consume either endpoint.

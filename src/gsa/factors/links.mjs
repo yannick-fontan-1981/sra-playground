@@ -3,7 +3,7 @@
 // correspondence. Predict the inverse only as a hypothesis. No stable
 // position is transmitted across episodes.
 import {key,at} from './scene.mjs';
-import {contract,siteId} from './completion.mjs';
+import {contract,siteId,projectedVisit} from './completion.mjs';
 
 export function learnLink(memory,page,field,actual,scoped=false){
   const {offer:h,cell,redirect}=field;
@@ -23,7 +23,7 @@ export function learnLink(memory,page,field,actual,scoped=false){
     return {evidence:'refused counterpart',from:cell.source,to:actual};
   }
 }
-export function bindings(memory,page,h,laws){
+export function bindings(memory,page,h,laws,pool){
   const links=new Map();
   // When a pair has independent support in a display, both contacts
   // are candidates for credit. A directed outlet is a further prediction.
@@ -39,8 +39,11 @@ export function bindings(memory,page,h,laws){
       // A pairing is symmetric, an arrival need not be. An outlet
       // projected beyond accessible support cannot be entered as floor.
       if(!target){contract(laws,siteId(x)).blocked=true;continue}
-      const credit=contract(laws,siteId(peer)).effects.reduce((sum,t)=>sum|(t.set??0n),0n);
-      contract(laws,siteId(x)).effects.push({redirect:siteId(target),set:credit});
+      const id=siteId(peer),destination=siteId(target);
+      const rule=contract(laws,id);
+      const visit=pool?projectedVisit(laws,id,destination,pool.bit('visited/'+id)):
+        {set:rule.effects.reduce((sum,t)=>sum|(t.set??0n),0n)};
+      contract(laws,siteId(x)).effects.push({redirect:destination,...visit});
       x.counterpart=peer;
       links.set(x,target);
     }

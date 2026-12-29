@@ -321,6 +321,7 @@ export function configuration(policy){
     passivePairs:cut.includes('pairchoice'),
     curveTest:!!checkpoint.curveTest&&!cut.includes('sampling'),
     compareRoutes:!!checkpoint.compareRoutes&&!cut.includes('pairedroutes'),
+    operatorVisits:!!checkpoint.operatorVisits&&!cut.includes('operatorvisits'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),

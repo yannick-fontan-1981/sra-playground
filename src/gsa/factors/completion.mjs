@@ -68,13 +68,34 @@ export function complete(pool,laws,group,target){
   let require=0n;
   for(const id of group){
     const bit=pool.bit('visited/'+id);
-    contract(laws,id).effects.push({set:bit});
+    const entry=contract(laws,id);
+    (entry.directVisits??=new Set()).add(bit);
+    entry.effects.push({set:bit});
     require|=bit;
   }
   contract(laws,target).require|=require;
   return require;
 }
 export const siteId=x=>x.id??x.t.i;
+// A remote contact and a physical arrival may designate the same
+// member. Relay its visit operator exactly once. A general switch,
+// unrelated target or resource modifier is never part of that operator.
+export function projectedVisit(laws,recipient,landing,bit){
+  if(!bit)return {};
+  const rule=laws.get(recipient);
+  if(!rule)return;
+  const grants=rule.grants?.has(bit);
+  if(!grants&&!rule.directVisits?.has(bit))return;
+  const effects=grants?rule.landing??[]:rule.effects;
+  const active=effects.filter(t=>((t.set??0n)|(t.flip??0n))&bit);
+  if(active.length!==1)return;
+  const [effect]=active;
+  if(Object.keys(effect).length!==1)return;
+  if(recipient===landing&&rule.landing?.includes(effect))return {};
+  if(effect.set===bit)return {set:bit};
+  if(grants&&effect.flip===bit)return {flip:bit};
+}
+
 
 // A counted condition can outlive an event, require a continuous
 // occupation, or be undone by the next operation on the same member.

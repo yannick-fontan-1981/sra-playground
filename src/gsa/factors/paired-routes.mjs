@@ -16,7 +16,9 @@ export function certify(models,goal,path,remaining){
   const steps=path.map(siteId);
   const trial=deliberate(models.map(m=>m.makeModel(goal)),[steps],{remaining})[0];
   const valid=trial?.reports.filter(t=>t.success&&t.readings.length===path.length)??[];
-  return {accepted:valid.length,total:models.length,
+  const refused=models.flatMap(({variation},i)=>trial?.reports[i]?.success&&
+    trial.reports[i].readings.length===path.length?[]:[variation??'undetermined']);
+  return {accepted:valid.length,total:models.length,refused,
     results:singleMessages(valid.map(t=>JSON.stringify(t.readings)))};
 }
 export function arbitrate(original,candidate){

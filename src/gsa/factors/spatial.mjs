@@ -62,6 +62,7 @@ export class Spatial{
       this.priors,this.retention,{oneSided:!this.options.noExitTest});
     if(this.rechecks)this.page.transit.rechecks=this.rechecks;
     if(this.paired)this.page.transit.paired=this.paired;
+    if(this.rechecks&&this.options.operatorVisits)this.page.transit.operatorVisits=true;
     if(this.access)this.page.context={...ledger(),observedOnly:!!this.ownership,
       ...this.permission&&{qualification:qualification(this.permission)}};
     this.hint=undefined;this.triedSpaces=new Set();this.probe=undefined;this.surveys=new Set()}
