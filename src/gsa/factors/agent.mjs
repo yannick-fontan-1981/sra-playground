@@ -352,6 +352,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    functionalRoles:!!checkpoint.functionalRoles&&!cut.includes('functionalroles'),
     addressSpace:!!checkpoint.addressSpace&&!cut.includes('addressspace'),
     meaningFrozen:!!checkpoint.meaningFrozen&&!cut.includes('meaningfrozen'),
     meaningPrior:!!checkpoint.meaningPrior&&!cut.includes('meaningprior'),
@@ -524,7 +525,9 @@ export class Reasoner{
     if(options.meaningBranches){
       if(options.meaningPrior&&!meaningPrior)throw Error('Missing anonymous role paths');
       this.meaningChoice=new MeaningChoice(options.meaningPrior?meaningPrior:[],
-        this.stats.meaningBranches=meaningCounts(),{frozen:!!options.meaningFrozen});
+        this.stats.meaningBranches=meaningCounts(),{frozen:!!options.meaningFrozen,
+          roles:options.functionalRoles&&(this.stats.functionalRoles=Object.fromEntries(
+            'governed guessed responded effects invoked choices rivals exact displaced incomplete passed confirmed contradicted selected earned'.split(' ').map(k=>[k,0])))});
     }
   }
   boundary(){

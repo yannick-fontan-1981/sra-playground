@@ -1,6 +1,7 @@
 // The active path begins at the current world graph, before an action
 // is proposed. The prior and the local learner use the same reader.
 // Co-occurring labels do not provide independent votes for one event.
+import {aftermath,hypotheses} from './functional-roles.mjs';
 import {MeaningTree,recognize,readings,measureBasis} from './meaning-branches.mjs';
 import {opKey} from './effects.mjs';
 import {move,displacements} from './scene.mjs';
@@ -29,10 +30,14 @@ export function interpret(tree,claims){
   }
   return {answers,claims,value,leaders:[...leaders.values()]};
 }
-export function previousView(view,n,command,claims,credit){
+export function previousView(view,n,command,claims,credit,functions=false){
   if(credit||!n)return;
   const focus=claims[0]?.subject;
   const positive=!!focus&&measureBasis(claims[0],n,false).local;
+  if(functions){
+    const window=aftermath(view.scene,n,command,view.previous?.functions);
+    return {focus,positive,functions:window,actor:window.actor,rate:window.rate};
+  }
   const motion=move(command.d)?displacements(view.scene,n).pairs:[];
   const pair=motion.length===1?motion[0]:undefined;
   return {focus,positive,actor:pair?.now,rate:pair&&Math.abs(pair.d[0])+Math.abs(pair.d[1])};
@@ -49,11 +54,20 @@ export class MeaningChoice{
     r.steps++;r.models+=graph.models.length;r.bound+=this.view.marked.size;
   }
   decide(initial,options,left,tried,actual){
-    const r=this.counts,view=this.view;
+    const r=this.counts,view=this.view,counts=this.options.roles;
     if(!view)return;
+    if(counts){
+      const w=this.previous?.functions;
+      if(w?.authority)counts.governed++;
+      else if(w?.actor)counts.guessed++;
+      if(w?.index.size)counts.responded++;
+      counts.effects+=w?.index.size??0;
+    }
     const examine=p=>{
       const c=actual(p.command,p);
-      const reasoning=interpret(this.tree,readings(view,c,p));
+      const plan=counts&&!p.bodies?{...p,bodies:initial.bodies}:p;
+      const reasoning=interpret(this.tree,readings(view,c,plan));
+      if(counts&&reasoning.claims.some(t=>Object.hasOwn(hypotheses,t.path[2])))counts.invoked++;
       return {...reasoning,p,c};
     };
     const current=examine(initial),seen=new Set([opKey(current.c)]);
@@ -81,6 +95,16 @@ export class MeaningChoice{
     if(this.options.measureOnly){chosen=current;gain=0}
     r.selected+=Number(gain>0);r.recognized+=Number(!!chosen.claims.length);
     this.pending={chosen,switched:gain>0};
+    if(counts){
+      const forms=chosen.claims.filter(t=>Object.hasOwn(hypotheses,t.path[2]));
+      const grounded=chosen.leaders.filter(t=>forms.includes(t.claim));
+      counts.choices+=Number(!!forms.length);
+      counts.rivals+=Number(forms.length>1);
+      counts.exact+=grounded.filter(t=>!t.r.inherited).length;
+      counts.incomplete+=grounded.filter(t=>t.r.inherited).length;
+      if(gain>0&&grounded.length)counts.selected++;
+      if(gain>0&&current.leaders.some(t=>Object.hasOwn(hypotheses,t.claim.path[2])))counts.displaced++;
+    }
     if(!chosen.claims.length)return;
     r.roots+=chosen.claims.length;r.forecasts+=chosen.leaders.length;
     for(const {r:h}of chosen.leaders){
@@ -117,6 +141,9 @@ export class MeaningChoice{
         if(h.inherited&&match)r.inheritedRight++;
         if(h.acquired&&match)r.localRight++;
         if(t.switched)r.uses++;
+        if(this.options.roles&&Object.hasOwn(hypotheses,claim.path[2])){
+          this.options.roles[match?'confirmed':'contradicted']++;
+        }
         if(!match&&!this.options.frozen){
           const revised=this.tree.expect(claim.path,h.channel);
           if(revised&&revised.probability!==h.probability)r.adjustments++;
@@ -130,6 +157,10 @@ export class MeaningChoice{
       if(first?.related)r.remoteChanges++;
       if(first?.local===false&&first?.related!==true)r.repeated++;
     }
-    this.previous=over?undefined:previousView(view,n,c,claims,credit);
+    if(this.options.roles&&credit&&leaders.some(t=>Object.hasOwn(hypotheses,t.claim.path[2]))){
+      this.options.roles.passed++;
+      if(t.switched)this.options.roles.earned++;
+    }
+    this.previous=over?undefined:previousView(view,n,c,claims,credit,!!this.options.roles);
   }
 }

@@ -10,7 +10,8 @@ import {decode,inspect} from './distill-records.mjs';
 import {scan,representation} from '../../src/gsa/factors/scene.mjs';
 import {MeaningTree,recognize,readings,measureBasis} from '../../src/gsa/factors/meaning-branches.mjs';
 import {previousView} from '../../src/gsa/factors/meaning-choice.mjs';
-const results=evidence+'U352c-branches.json.gz';
+const functions=process.argv.includes('--roles');
+const results=evidence+(functions?'U354a':'U352c')+'-branches.json.gz';
 const bank=read(evidence+'U28-bank.json.gz');
 const n=(a,f)=>a.reduce((s,t)=>s+Number(f(t)),0);
 function record(counts,keys,measure,positive){
@@ -54,7 +55,7 @@ export function samples({trace,source,audit}){
     }
     const command={d:t.d,...t.xy&&{p:t.xy}};
     const main=evaluate(command,t.credit,future,after.state==='GAME_OVER');
-    previous=previousView(v,future,command,main,t.credit);
+    previous=after.state==='GAME_OVER'&&functions?undefined:previousView(v,future,command,main,t.credit,functions);
     s=future;
   }
   return {code:source.code,proof:audit.proof,actions,bound,
@@ -90,7 +91,7 @@ export function extract(){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const r=train(extract());
-  if(process.argv[2]==='--save')save(results,r);
+  if(process.argv.includes('--save'))save(results,r);
   else assert.deepEqual(read(results),r);
   console.log(JSON.stringify(r.summary));
 }

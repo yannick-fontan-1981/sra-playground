@@ -1,6 +1,7 @@
 // A visible mark can play several roles. Describe each by its relations,
 // then specialize it with the current circumstances. Coordinates and ink
 // identities are used to bind a role but never enter the inherited path.
+import {applyRoles,hypotheses,anticipate} from './functional-roles.mjs';
 import {KnowledgeBranches} from '../knowledge-branches.mjs';
 import {scenes} from '../world-families.mjs';
 import {locus,move,at,unit,contains} from './scene.mjs';
@@ -120,6 +121,7 @@ function ground(view,t,operation){
     const peers=(s.shapes.get(t.shape)??[]).filter(o=>o.color!==t.color);
     add('pair','C20','counterpart','similarity','activation','shape is incidental',peers,'effect comparison');
   }
+  if(previous?.functions)applyRoles(previous.functions,t,add);
   if(!matches.length){
     const peer=choose(s.inks.get(t.color)??[],t);
     add('actor','C09','candidate','unassigned','transformation',
@@ -137,9 +139,19 @@ export function readings(view,command,plan={}){
     const first=plan.bodies?.[0],t=view.active??first?.t;
     if(!t||!t.bounded)return [];
     const speed=view.previous?.rate||first?.rate||t.scale;
-    const q=at(t.p,unit[command.d],speed),other=locus(s,q);
+    const window=view.previous?.functions;
+    const q=at(t.p,unit[command.d],speed);
+    const other=window?.actor?anticipate(s,window,command.d)?.target:locus(s,q);
     const own=ground(view,t,'movement');
-    if(other&&other.i!==t.i)own.push(...ground(view,other,'contact'));
+    if(other&&other.i!==t.i){
+      own.push(...ground(view,other,'contact'));
+      if(window?.actor){
+        const [family,cue,role,expects,rival]=hypotheses.approached;
+        own.push({path:[family,cue,'approached',role,'contact',place(s,other),texture(other),
+          countClass(other.copies),countClass(t.copies),contextOf(view.previous,other)],
+          subject:other,other:[t],expects,rival,missing:'a verified arrival',frame:view.graph.frame});
+      }
+    }
     return own;
   }
   if(command.d===5){
@@ -177,9 +189,12 @@ function valid(path){
   if(!Array.isArray(path)||path.length<5||path.length>length)return false;
   const [family,cue,schema,role,action,position,material,size,others,history]=path;
   if(!Object.hasOwn(scenes,family)||!scenes[family].links.includes(cue))return false;
-  if(!Object.hasOwn(roleOf,schema)&&!['cohort','similarity','unassigned'].includes(schema))return false;
+  if(Object.hasOwn(hypotheses,schema)){
+    const row=hypotheses[schema];
+    if(row[0]!==family||row[1]!==cue||row[2]!==role)return false;
+  }else if(!Object.hasOwn(roleOf,schema)&&!['cohort','similarity','unassigned'].includes(schema))return false;
   if(!['member','exception','marker','container','candidate','counterpart','participant',
-    'destination','instrument','indicator'].includes(role)||!types.includes(action))return false;
+    'destination','instrument','indicator','traveller','product'].includes(role)||!types.includes(action))return false;
   if(position&&!['edge','inside','open','around'].includes(position))return false;
   if(material&&!['solid','outline','marked'].includes(material))return false;
   for(const k of [size,others])if(k&&!['one','pair','several'].includes(k))return false;
