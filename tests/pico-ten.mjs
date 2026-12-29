@@ -3,7 +3,23 @@ import assert from 'node:assert/strict';
 import { createPicoBackend } from '../src/games/pico/backend.ts';
 import { createTransportPortfolio } from '../src/sic/transport-portfolio.ts';
 
-test('Native transport family earns ten successive credits from public frames offline', async (t) => {
+import { policies } from '../src/gsa/feature-search.ts';
+import { planPushes } from '../src/gsa/push-portfolio.ts';
+
+async function campaign(t, strategy, count) {
+  const forced =
+    strategy === 'auto'
+      ? undefined
+      : async (scene) => {
+          // Leave time for both HF phases before the inverse frontier solves the opening.
+          const limit = strategy === 'hf' ? 18000 : 60000;
+          const plan = planPushes(scene, scene.start, limit, strategy);
+          assert.equal(plan.status, 'solved', strategy);
+          assert.ok(plan.moves.length <= 600);
+          for (const mode of strategy === 'features' ? policies : [strategy])
+            assert.ok(plan.stats[mode] > 0, mode);
+          return plan;
+        };
   t.mock.method(globalThis, 'fetch', () => assert.fail('unexpected network request'));
   const game = createPicoBackend();
   let obs = game.dispatch({ type: 'load', code: 'PICO', level: 1 }),
@@ -15,14 +31,15 @@ test('Native transport family earns ten successive credits from public frames of
     levels_completed: obs.levelsCompleted,
     state: obs.state,
   });
-  let family = createTransportPortfolio();
-  for (let level = 1; level <= 10; level++) {
+  let family = createTransportPortfolio(forced);
+  for (let level = 1; level <= count; level++) {
     let moves = 0;
     while (obs.level === level) {
       const o = snapshot();
       const inputs = o.available_action_refs.map((action_ref) => ({ action_ref, data: {} }));
       const p = await family.propose(o, obs.frame, inputs, 600 - moves);
       assert.equal(p?.status, 'proposed', 'level ' + level);
+      assert.equal(p.strategy, strategy === 'auto' ? 'compact-meet' : strategy);
       assert.ok(p.actions.length >= 1 && p.actions.length <= 16);
       for (const [i, cmd] of p.actions.entries()) {
         const before = snapshot(),
@@ -38,11 +55,19 @@ test('Native transport family earns ten successive credits from public frames of
         if (check.seal_prefix) break;
       }
       const saved = family.state();
-      family = createTransportPortfolio();
+      family = createTransportPortfolio(forced);
       family.restore(saved);
     }
     assert.equal(obs.level, level + 1);
     assert.equal(obs.levelsCompleted, level);
-    t.diagnostic('Level ' + level + ' in ' + moves + ' actions');
+    t.diagnostic(strategy + ' level ' + level + ' in ' + moves + ' actions');
   }
-});
+}
+
+test('Native transport family earns ten successive credits from public frames offline', (t) =>
+  campaign(t, 'auto', 10));
+
+test('Feature queues earn the same ten credits without the compact engine', (t) =>
+  campaign(t, 'features', 10));
+
+for (const policy of policies) test('Opening with ' + policy + ' selected', (t) => campaign(t, policy, 1));
