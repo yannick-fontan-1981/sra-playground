@@ -11243,3 +11243,9 @@ Les procédures mesurent des instants de contrôle, des arrivées, des durées e
 Les hypothèses variables sont testées avec une grandeur mesurée ou une prévision que l’on peut confronter à un calcul séparé. Une réservation non débitée, une rotation accumulée, une réflexion ou une nouvelle mesure après une différence fortuite changent les conclusions. Q10.090 traite expressément le risque de spécialiser deux domaines à partir d’un écart qui ne se reproduit pas.
 
 [Procédures](../../src/gsa/factors/variations/variability.mjs) et [mesures séparées](evidence/U287a-coding.json.gz). 100 variations sur 100 exécutées, 95 en accord avec la prévision initiale sur tous les réglages et 5 avec au moins un écart. Cumul de 1000 sur 1 400. Ces mesures portent sur des expériences construites.
+
+### U288a · Contrôlabilité
+
+Les témoins dissocient une émission, son débit, l’activité du milieu et le passage par un médiateur. Une correction absolue peut aggraver une relation restée exacte après une perturbation commune. Plusieurs essais vérifient que l’expérience reste réversible et abordable même sur une issue adverse. Les gestes étudiés n’entraînent aucun essai sur une partie native.
+
+[Procédures](../../src/gsa/factors/variations/controllability.mjs) et [mesures séparées](evidence/U288a-coding.json.gz). 100 variations sur 100 exécutées, 92 en accord avec la prévision initiale sur tous les réglages et 8 avec au moins un écart. Cumul de 1100 sur 1 400. Ces mesures portent sur des expériences construites.
