@@ -14,6 +14,7 @@ import {separation} from './opportunity.mjs';
 import {unit,move} from './scene.mjs';
 import {scopeTest,discriminate} from './scope.mjs';
 import {Connections} from './cohorts.mjs';
+import {circuitCounts} from './condition-circuit.mjs';
 import {returnStats,revisionOnReturn} from './condition-return.mjs';
 import {askToOpen,testCounts} from './condition-travel.mjs';
 import {RelationStudy,differentConditions} from './relation-study.mjs';
@@ -155,6 +156,7 @@ export class Relative{
     if(options.reviseActivation)this.activation=new RelationStudy();
     if(options.testActivation)this.queryCounts=testCounts();
     if(options.returnActivation)this.routeStudy=returnStats();
+    if(options.circuitActivation)this.circuitStudy=circuitCounts();
     this.confirmed=new Map();this.laws=new Comparisons();
     this.fragmentEvidence={support:0,contradictions:0};
     this.single=new Set();this.areas=new Map();this.outlines=new Map();
@@ -315,7 +317,7 @@ export class Relative{
           else{
             const probe=rules.includes(undefined)&&experiment(g,state,choices,seen,rules);
             const q=!probe&&this.queryCounts&&assigned.every(Boolean)&&
-              askToOpen(g,state,menu,model,seen,left,this.activation,this.queryCounts,this.routeStudy);
+              askToOpen(g,state,menu,model,seen,left,this.activation,this.queryCounts,this.routeStudy,this.circuitStudy);
             if(q){
               this.path=q.path;this.via='question';this.investigation=q.proof;
               if(q.outputs)this.measureRoute={outputs:q.outputs,origin:identify(state)};
@@ -393,6 +395,7 @@ export class Relative{
       this.queryCounts.selected++;
       if(this.measureRoute){
         this.routeStudy.started+=+(test.proof.remaining===question.cost);
+        if(question.circuit&&test.proof.remaining===question.cost)this.circuitStudy.started++;
         this.routeStudy.reverse+=+(test.proof.remaining<=question.outward);
       }
       if(test.proof.remaining===1)this.queryCounts.cycles++;

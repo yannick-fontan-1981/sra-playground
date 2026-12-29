@@ -13,10 +13,7 @@ import {encoded} from './collections.mjs';
 export const testCounts=()=>({opportunities:0,blocked:0,expanded:0,guarded:0,candidates:0,
   questions:0,conflicts:0,separated:0,proposals:0,selected:0,cycles:0,expected:0,adverse:0,credited:0});
 
-function exposed(g,s){
-  const all=s.agents.concat(s.mirrors,s.crates,s.threats);
-  return all.some(p=>g.barrier[p])||s.covered?.length;
-}
+import {circuits,exposed,uniqueCircuits} from './condition-circuit.mjs';
 // In this adapter, a return must be simulated, with every involved
 // body back in place. No route is allowed to use the disputed doors.
 export function roundTrips(g,s,menu,rules,avoid,left,stats=testCounts(),{limit=128,depth=7}={}){
@@ -49,7 +46,7 @@ export function roundTrips(g,s,menu,rules,avoid,left,stats=testCounts(),{limit=1
   }
   return out;
 }
-export function askToOpen(g,s,menu,rules,avoid,left,study,stats,returning){
+export function askToOpen(g,s,menu,rules,avoid,left,study,stats,returning,routeCounts){
   stats.opportunities++;
   const relevant=g.conditions.filter(c=>c.plates.length&&c.plates.length<=16&&
     c.linked.some(t=>closed(s,t)&&!t.submerged));
@@ -58,6 +55,7 @@ export function askToOpen(g,s,menu,rules,avoid,left,study,stats,returning){
   const local=testCounts();
   const routes=roundTrips(g,s,menu,rules,avoid,left,local);
   stats.expanded+=local.expanded;stats.guarded+=local.guarded;
+  const other=returning&&routeCounts?circuits(g,s,rules,routes,left,routeCounts):[];
   let best;
   for(const c of relevant){
     const entry=study?.memo.get(c);
@@ -79,7 +77,9 @@ export function askToOpen(g,s,menu,rules,avoid,left,study,stats,returning){
     stats.candidates+=choices.length;stats.questions++;
     if(returning){
       returning.considered++;
-      const candidate=returningQuestion(scope,records,prefix,choices,s,left);
+      const more=uniqueCircuits(other,v=>counts(c,v,who));
+      if(routeCounts)routeCounts.offered+=more.length;
+      const candidate=returningQuestion(scope,records,prefix,choices,s,left,more);
       if(candidate&&(!best||candidate.value>best.value)){
         candidate.outputs=c.linked.filter(t=>closed(s,t)).map(t=>t.i);
         best=candidate;
@@ -95,6 +95,7 @@ export function askToOpen(g,s,menu,rules,avoid,left,study,stats,returning){
       best={value,path:test.choice.path,proof:{cost,separated,total,worst,outcomes}};
     }
   }
+  if(best?.proof.circuit)routeCounts.preferred++;
   if(best){stats.proposals++;if(returning)returning.proposed++}
   return best;
 }
