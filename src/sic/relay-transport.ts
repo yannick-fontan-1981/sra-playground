@@ -1,7 +1,8 @@
 import { createTransportPortfolio } from './transport-portfolio.ts';
 import { hubRace } from '../gsa/hub-race.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
-import { packingTrial } from '../gsa/packing-trial.ts';
+import { sideTable } from '../gsa/transport-zones.ts';
+import { packingStream, packingTrial } from '../gsa/packing-trial.ts';
 import { finish } from '../gsa/search-coordinator.ts';
 import { relayPortfolio, type Trial } from '../gsa/relay-portfolio.ts';
 import { pushSteps, transportGraph, type Push, type PushSpace, type Tuning } from '../gsa/push-portfolio.ts';
@@ -9,7 +10,13 @@ import type { State } from '../gsa/push-step.ts';
 
 // A single-worker alternative to parallel lanes. Both macro engines search
 // the same public graph, but with separate target orders and open queues.
-export function relayTransport(b: PushSpace, start: State, limit: number, bytes: number, race = false) {
+export function relayTransport(
+  b: PushSpace,
+  start: State,
+  limit: number,
+  bytes: number,
+  race: boolean | 'stream' = false,
+) {
   const { reach } = transportGraph(b);
   const key = (s: State) =>
     s.boxes
@@ -66,9 +73,26 @@ export function relayTransport(b: PushSpace, start: State, limit: number, bytes:
       });
     };
   }
-  const model = { key, restore, apply, solved: b.solved };
+  const fromStart = sideTable(b, start.boxes, start.player);
+  const model = {
+    key,
+    restore,
+    apply,
+    solved: b.solved,
+    canReach: fromStart?.possible,
+    group({ boxes }: State) {
+      const locked = new Set(boxes);
+      const free = (p: number) => b.floor.has(p) && !locked.has(p);
+      let previous;
+      do {
+        previous = locked.size;
+        for (const p of locked) if (b.directions.some((d) => free(p + d) && free(p - d))) locked.delete(p);
+      } while (previous !== locked.size);
+      return b.goals.filter((p) => locked.has(p)).join(',');
+    },
+  };
   const result = finish(
-    race
+    race === true
       ? hubRace(
           { ...model, ...hubMetrics(b) },
           start,
@@ -84,9 +108,9 @@ export function relayTransport(b: PushSpace, start: State, limit: number, bytes:
               policies: ['macro', 'pull', 'toward'],
               experiments: { corral: 'frontier', sideMatching: true, freeGoal: true },
             }),
-            packingTrial(b),
+            race === 'stream' ? packingStream(b) : packingTrial(b),
           ],
-          { limit, bytes },
+          { limit, bytes, freshFirst: true },
         ),
   );
   if (result.status !== 'solved') return;
@@ -98,10 +122,18 @@ export function relayTransport(b: PushSpace, start: State, limit: number, bytes:
     state = next;
   }
   if (!b.solved(moves.reduce((s, id) => b.step(s, id), start))) return;
-  return { strategy: race ? 'hub-race' : 'relay', moves, expanded: result.expanded };
+  return {
+    strategy: race === 'stream' ? 'plan-stream' : race ? 'hub-race' : 'relay',
+    moves,
+    expanded: result.expanded,
+  };
 }
 
-export function createRelayTransportPortfolio(limit = 60000, bytes = 96 * 1024 * 1024, race = false) {
+export function createRelayTransportPortfolio(
+  limit = 60000,
+  bytes = 96 * 1024 * 1024,
+  race: boolean | 'stream' = false,
+) {
   return createTransportPortfolio(async (scene) => relayTransport(scene, scene.start, limit, bytes, race));
 }
 
