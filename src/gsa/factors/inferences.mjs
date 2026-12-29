@@ -55,6 +55,7 @@ export class Inferences{
     this.lessons=checkInferences(received);
     if(options.distributedContacts)this.distribution={asked:0,filtered:0,pivotal:0,directional:0,predicted:0,
       experiments:0,selected:0,chosen:0,terminal:0,supported:0,denied:0,uncertain:0,uncovered:0,mistaken:0};
+    if(this.distribution)this.confirmations={retained:0,discarded:0,reevaluated:0};
     if(options.layerLaws){
       this.layerCounts={steps:0,mixed:0,onlyPoint:0,contrast:0,exposed:0,uncertain:0,endurance:0,remote:0,rechecked:0,delayed:0,exhausted:0,credit:0};
       options={...options,layerCounts:this.layerCounts};
@@ -97,7 +98,7 @@ export class Inferences{
     if(options.relative){
       const Reader=options.lexicon&&options.glyphStudy?.links?LinkedReserves:Reserves;
       this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons,options),
-        new Formation(this.lessons,this.distribution),new Reader({...options.glyphStudy,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
+        new Formation(this.lessons,this.distribution,options.preserveConfirmation,this.confirmations),new Reader({...options.glyphStudy,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
     }
     this.boundary();
   }

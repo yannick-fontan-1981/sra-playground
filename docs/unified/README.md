@@ -11604,3 +11604,25 @@ Le coût d’un autre geste, la variété des valeurs possibles et le nombre d�
 Mesurer séparément les prévisions rattachables à une attente, les conséquences correctement prédites malgré une erreur de quantité, les choix sensibles à l’inversion de la prévision et les gestes modifiés par rapport au pilote. La somme économisée par geste reste bornée par la fenêtre existante de 0,08. Les protections de trajet et les menus admissibles sont conservés. Une anticipation exacte d’un effet local n’établit pas la découverte d’un objectif de victoire.
 
 Reproduction par `node --test tests/unified/variation-needs.test.mjs tests/unified/variation-analogies.test.mjs tests/unified/variation-startup.test.mjs`. 2 665 contrôles réussis dans la suite élargie.
+
+### U313a · régression détectée et hypothèse de confirmation
+
+**[U309z](evidence/U309z-verdict.json) écarté.** L’examinateur masqué a vérifié les 138 jeux. 60 terminés et 446 niveaux gagnés sur 931, un jeu et un niveau perdus. 16 052 gestes, 32 annulations et 5 reprises, 2 618,442 s cumulées, 3 138,066 s de processeur. Pas de nouvelle admission. L’édition regroupe la modification des contacts U308a, la mesure des repères U309a et la correction du démarrage U310a. La mesure des analogies ne commande pas les actions. La campagne seule ne permet pas d’attribuer la régression à l’un de ces changements. La référence conservée est [U307z](evidence/U307z-verdict.json), 61 jeux, 447 niveaux et 16 028 gestes.
+
+**Effet des changements de repère sur le même parcours.** Les 123 prévisions contrôlables comprennent 35 résultats absents des trois valeurs déjà connues. Le tableau compare des classements à froid. Il s’agit de situations qui avaient déjà déclenché l’analogie initiale, ce qui exclut les déclenchements que l’élargissement du repère aurait pu créer.
+
+| Transformations des contrastes | Quantités proposées | Possibles sur 123 | Premières exactes | Possibles sur 35 | Premières inédites exactes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Aucune | 483 | 95 | 45 | 7 | 1 |
+| Échange | 560 | 96 | 46 | 8 | 1 |
+| Inversions | 666 | 97 | 47 | 9 | 1 |
+| Huit symétries | 722 | 99 | 47 | 11 | 1 |
+| Symétries et signe | 765 | 99 | 47 | 11 | 0 |
+| Sept échelles | 905 | 98 | 45 | 10 | 1 |
+| Toutes | 1 583 | 105 | 46 | 17 | 1 |
+
+L’élargissement complet corrige six premières réponses et en dégrade cinq. Sur l’inédit, dix valeurs de plus sont proposées, avec toujours une première réponse exacte. Les mêmes 1 400 idées ont été utilisées. Le calcul d’une projection différente rend possible une réponse sans fournir le critère qui permet de la choisir.
+
+**Une hypothèse vérifiable sans ouvrir un échec.** Les compteurs des contacts indiquent 1 411 interrogations, aucune proposition par relais, deux supports révélés conformes à l’attente et aucun support démenti. En lisant le code, une confirmation enlevait l’étiquette de conjecture et invalidait le trajet même si aucune condition de sa réussite n’avait changé. Le témoin construit dans `tests/unified/variation-confirmation.test.mjs` reproduit cette interruption. La nouvelle règle conserve la suite prévue uniquement quand l’état est conforme et les autres conditions ne la démentent pas. Une cible absente ou de couleur différente exige encore une révision. Un défaut séparé, découvert dans ce test, permettait de confondre un sol uniforme et un cadre de même couleur que son centre. Leur distinction se fait désormais sur le contraste. Ce cas n’a pas été observé dans les confirmations du panel.
+
+Mesures prévues avec retrait indépendant de la conservation du trajet (`withoutconfirmations`) et retrait de toute l’extension de contacts (`withouteffortnet`). Les trois compteurs `retained`, `discarded` et `reevaluated` distinguent une suite effectivement conservée ou abandonnée d’une réévaluation sans suite à exécuter. La comparaison doit couvrir les 138 jeux et leurs rejeux. Aucune consultation des situations individuelles en échec.

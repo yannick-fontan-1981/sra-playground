@@ -326,6 +326,7 @@ export function configuration(policy){
     compareRoutes:!!checkpoint.compareRoutes&&!cut.includes('pairedroutes'),
     operatorVisits:!!checkpoint.operatorVisits&&!cut.includes('operatorvisits'),
     distributedContacts:!!checkpoint.distributedContacts&&!cut.includes('effortnet'),
+    preserveConfirmation:!!checkpoint.distributedContacts&&!cut.includes('effortnet')&&!cut.includes('confirmations'),
     frameComparisons:!!checkpoint.frameComparisons&&!cut.includes('framecomparisons'),
     latticeViews:!!checkpoint.latticeViews&&!cut.includes('latticeviews'),
     consumerTests:!!checkpoint.consumerTests&&!cut.includes('consumers'),
@@ -489,6 +490,7 @@ export class Reasoner{
     this.world=episode();
     if(this.inferences?.views)this.stats.latticeViews=this.inferences.views;
     if(this.inferences?.distribution)this.stats.jointEffort=this.inferences.distribution;
+    if(this.inferences?.confirmations)this.stats.confirmations=this.inferences.confirmations;
     if(this.space?.extrapolations)this.stats.extrapolations=this.space.extrapolations;
     if(this.space?.rechecks)this.stats.rechecks=this.space.rechecks;
     if(this.space?.paired)this.stats.paired=this.space.paired;

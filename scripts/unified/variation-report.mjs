@@ -13,6 +13,7 @@ import {catalogue,shortlist} from './variation-selection.mjs';
 import {axes,criteria} from './variation-book.mjs';
 import {requirements} from './variation-feasibility.mjs';
 import {decode} from './variation-richness.mjs';
+import {describeFrames} from '../../src/gsa/factors/contrast-frames.mjs';
 import {linkedExperiment,measureCorrespondence} from '../../src/gsa/factors/linked-experiments.mjs';
 
 const here=name=>readFileSync(new URL('./variation-report/'+name,import.meta.url),'utf8').replaceAll('\r\n','\n');
@@ -87,10 +88,10 @@ function joinedTrials(book,ideas){
   }));
   const interventions=Object.fromEntries(ideas.map(p=>[p.id,batch.scales.map(size=>
     prepareIntervention(p.key,Number(p.id.slice(4)),{size}).readings.map(t=>[t.value,t.actual]))]));
-  const native=['U277z','U292z','U293z','U294z','U298z','U299z','U300z','U301z','U303z','U305z'].map(tag=>{
+  const native=['U277z','U292z','U293z','U294z','U298z','U299z','U300z','U301z','U303z','U305z','U307z','U309z'].map(tag=>{
     const t=evidence(tag);
     return {tag,totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
-      additions:t.enrolled.length,source:t.source,...t.pulse&&{pulse:t.pulse},
+      additions:t.enrolled.length,source:t.source,trajectory:t.trajectory??null,paired:t.paired??null,effort:t.jointEffort??null,needs:t.needs??null,...t.pulse&&{pulse:t.pulse},
       ...t.likeness&&{likeness:t.likeness,projections:t.projections},
       ...t.analogyOrder&&{ordering:t.analogyOrder},...t.signalTests&&{signals:t.signalTests},...t.activity&&{activity:t.activity},...t.extrapolations&&{outcomes:t.extrapolations}};
   });
@@ -141,7 +142,8 @@ export function packet(){
   }
   const signals={active:conditioned.active,frozen:conditioned.frozen};
   const {curve,classes}=evidence('U305a','richness');
-  const diversity={curve,native:decode(evidence('U305z').curve),projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
+  const frames={lab:evidence('U309a','frames').results,native:describeFrames(evidence('U309z').frameSeries)};
+  const diversity={frames,curve,native:decode(evidence('U305z').curve),projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
     groups:Object.fromEntries(classes.flatMap((t,i)=>t.map(k=>[k,i]))),classes};
   const routeEvidence=evidence('U308b','cooperation').results;
   const data={diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};

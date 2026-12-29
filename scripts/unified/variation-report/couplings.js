@@ -59,14 +59,18 @@ function fieldSummary(){
   return '<h2>Du laboratoire à la décision</h2><section class="card" id="fieldSummary">'+
     '<div class="barline"><h3>Dernier panel masqué · '+last.tag+'</h3><span class="badge">'+last.totals.finished+' jeux sur 138</span></div>'+
     '<p>'+fmt(last.totals.won)+' niveaux gagnés sur 931 · '+fmt(last.totals.gestures)+' gestes · '+last.additions+' nouvelle admission · '+last.lostLevels+' niveau perdu face à la référence historique.</p>'+
+    (last.lostGames?'<p class="caution">Essai écarté · '+last.lostGames+' jeu perdu. Dernière référence avant régression sur ce parcours · U307z, 61 jeux et 447 niveaux.</p>':'')+
     flowPanel(native)+jointEffects()+roleSummary()+signalPanel(native)+native.map(r=>{
       const pulse=r.pulse,z=r.likeness,u=r.ordering;
       const notes=[];
+      if(r.lostGames||r.lostLevels)notes.push('Essai écarté · '+fmt(r.lostGames)+' jeu et '+fmt(r.lostLevels)+' niveau perdus.');
       if(pulse)notes.push('Compteur · '+fmt(pulse.issued)+' prévisions dont '+fmt(pulse.pulse)+' avancées vérifiées, '+fmt(pulse.still)+' contradictions et '+fmt(pulse.unknown)+' lectures indisponibles. '+fmt(pulse.separated)+' essais discriminants et '+fmt(pulse.switched)+' choix changés.');
       if(z)notes.push('Analogie · '+fmt(z.selected)+' prévisions, '+fmt(z.measured)+' lectures, '+fmt(z.correct)+' premiers choix corrects, '+fmt(z.outside)+' résultats hors propositions et '+fmt(z.switched)+' gestes changés.');
       if(u)notes.push('Classement · '+fmt(u.right)+' réponses exactes contre '+fmt(u.simple)+' pour la règle simple, dont '+fmt(u.newRight)+' sur '+fmt(u.novel)+' valeurs nouvelles.');
       const v=r.outcomes;
       if(v)notes.push('Transit · '+fmt(v.hypotheses)+' liaisons envisagées, dont '+fmt(v.compatible)+' en accord avec la voie existante et '+fmt(v.disagreed)+' en désaccord. '+fmt(v.installed)+' ajouts dans la simulation. '+fmt(v.plans)+' plans choisis les empruntent. Les recalculs sont inclus.');
+      if(r.paired)notes.push('Trajets · '+fmt(r.paired.alternatives)+' comparaisons, dont '+fmt(r.paired.same)+' propositions identiques et '+fmt(r.paired.changed)+' changements.');
+      if(r.effort)notes.push('Effort collectif · '+fmt(r.effort.asked)+' demandes, '+fmt(r.effort.predicted)+' prévisions et '+fmt(r.effort.chosen)+' choix.');
       const h=r.signals;
       if(h)notes.push('Signal avant le geste · '+fmt(h.issued)+' essais proposés, '+fmt(h.changed)+' changement de geste, '+fmt(h.read)+' retours utilisables. '+fmt(h.rival)+' effets rivaux confirmés, '+fmt(h.neutral)+' réponses du témoin et '+fmt(h.other)+' autres effets.');
       return '<p><b>'+r.tag+' · '+fmt(r.totals.finished)+' jeux et '+fmt(r.totals.won)+' niveaux</b><br>'+notes.join('<br>')+'<br>'+qr(r.source.slice(0,12))+'</p>';
@@ -144,6 +148,27 @@ function sizesPanel(){
     '<p>Dans cet essai de laboratoire on exclut la question entière du cas à prédire. À chaque largeur, vingt sélections équilibrées se relaient. La même valeur à deviner est conservée dans tous les essais. Une valeur est inédite si les trois mesures de départ ne la contiennent pas. On peut retrouver une bonne possibilité et ne jamais la classer première.</p>'+
     '</details>';
 }
+function framePanel(native){
+  const frames=data.diversity.frames;
+  if(!frames)return '';
+  const names={original:'Initial',exchanged:'Échange des facteurs',inverted:'Inversions',square:'Huit symétries',
+    signed:'Symétries et signe',scales:'Sept échelles',together:'Tous les changements'};
+  const show=rows=>table(['Repère','Propositions','Bonne valeur présente','Classée première','Inédite présente','Inédite première','Corrections','Erreurs introduites'],
+    rows.map(r=>[names[r.frame],fmt(r.answers),fmt(r.covered),fmt(r.first),fmt(r.available),fmt(r.newFirst),fmt(r.gain),fmt(r.loss)]));
+  const [a]=frames.native,f=frames.native.at(-1);
+  const baseline=native.find(t=>t.trajectory),matches=native.filter(t=>t.trajectory&&t.trajectory===baseline?.trajectory);
+  const signed=n=>n>0?'+'+fmt(n):fmt(n);
+  return '<details id="frameProof"><summary>Changer le repère avec les mêmes 1 400 idées</summary>'+
+    '<p>Les deux facteurs peuvent échanger leurs rôles, inverser leur présence ou changer de taille. On autorise aussi un autre signe pour mesurer l’effet. Ces transformations s’appliquent aux contrastes de l’expérience, sans modifier les images du panel.</p>'+
+    '<h4>Panel masqué U309z · '+fmt(a.pairs)+' mesures dont '+fmt(a.novel)+' inédites</h4>'+show(frames.native)+
+    '<p>En croisant tous les repères, la bonne valeur devient accessible dans '+fmt(f.newAdded)+' cas inédits supplémentaires. La variation du nombre de premières réponses inédites correctes est de '+signed(f.newFirst-a.newFirst)+'. Les colonnes de droite mesurent les changements dans les deux sens sur toutes les lectures face au repère initial.</p>'+
+    '<p class="hint">Les résultats portent seulement sur les gestes retenus par la voie d’analogie. Tous les classements sont calculés avant de recevoir l’effet du geste. Ces comparaisons restent sans commande sur le pilote.</p>'+
+    '<h4>Laboratoire · '+fmt(frames.lab[0].pairs)+' mesures dont '+fmt(frames.lab[0].novel)+' inédites</h4>'+show(frames.lab)+
+    '<p>La question cible entière est retirée des sources de l’analogie. Le croisement rend possibles 1 312 résultats inédits de plus et en classe correctement 132 de moins. Ces lectures proviennent des programmes du laboratoire. Elles ne sont pas des niveaux de jeu.</p>'+
+    (baseline?'<p class="hint">Même empreinte des actions et observations que '+baseline.tag+' · '+matches.map(t=>t.tag).join(', ')+
+      '. Les campagnes antérieures conservent seulement une empreinte des scores par jeu.</p>':'')+
+    '</details>';
+}
 function flowPanel(native){
   const z=native.find(v=>v.tag==='U300z'),d=z?.activity;
   if(!d)return '';
@@ -163,7 +188,7 @@ function flowPanel(native){
     '<details id="repeatedProof"><summary>Que se passe-t-il si le pilote déclenche plus souvent ?</summary>'+
     '<p>Sur le même parcours, on dissimule à la méthode une valeur déjà rencontrée. Le rappel direct reste disponible au témoin. Les '+fmt(d.recovered)+' prévisions supplémentaires ne donnent aucune commande au pilote.</p>'+
     bar('Analogie',d.correct,d.tested)+bar('Dernière valeur',d.repeat,d.tested)+bar('Règle simple sur trois mesures',d.stableSimple,d.tested)+
-    '<p>'+fmt(d.tested)+' résultats lisibles. Face au rappel direct, l’analogie corrige '+fmt(d.rightMore)+' prévisions et en dégrade '+fmt(d.lostMore)+'. Cette intervention teste la précision à gestes constants.</p></details>'+sizesPanel()+'</section>';
+    '<p>'+fmt(d.tested)+' résultats lisibles. Face au rappel direct, l’analogie corrige '+fmt(d.rightMore)+' prévisions et en dégrade '+fmt(d.lostMore)+'. Cette intervention teste la précision à gestes constants.</p></details>'+sizesPanel()+framePanel(native)+'</section>';
 }
 function roleSummary(){
   return '<section id="roleProof"><div class="barline"><h3>Que change la conséquence dans le plan ?</h3><span class="badge">Deux témoins connus</span></div>'+

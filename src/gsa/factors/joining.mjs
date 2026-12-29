@@ -200,14 +200,16 @@ export function inspectVacancies(g,from,to,cells){
    if(!conjecture||!cells?.[i]||to.a.includes(i)||to.b.includes(i))continue;
    if(!from.a.includes(i)&&!from.b.includes(i))continue;
    const cell={...cells[i]};parts(cell);
-   if(cell.corners&&cell.enclosed&&cell.center===g.floor&&cell.dominant===cell.rim)
+   if(cell.corners&&cell.enclosed&&cell.center===g.floor&&cell.rim!==cell.center&&cell.dominant===cell.rim)
      facts.push({i,color,seen:cell.rim,confirmed:color===cell.rim});
    else if(cell.flat&&cell.center===g.floor)facts.push({i,color,confirmed:false});
  }
  return facts;
 }
 export class Formation{
- constructor(lessons,distribution){
+ constructor(lessons,distribution,preserveConfirmation=true,confirmations){
+   this.confirmations=confirmations;
+   this.preserveConfirmation=preserveConfirmation;
    this.distribution=distribution;
    this.lessons=lessons;
    this.evidence=new Connections(lessons);
@@ -457,17 +459,25 @@ export class Formation{
      else{this.g=undefined;return {ok:false,unexplained:true}}
    }
    const exposed=this.distribution&&inspectVacancies(g,old,v,cells);
+   let confirmed=false;
    for(const fact of exposed??[]){
      this.distribution[fact.confirmed?'uncovered':'mistaken']++;
      const i=g.sockets.findIndex(t=>t.i===fact.i&&t.conjecture);
      if(i<0)continue;
      if(fact.seen==null)g.sockets.splice(i,1);
      else g.sockets[i]={i:fact.i,color:fact.seen};
-     learned=true;
+     if(fact.confirmed)confirmed=true;
+     if(!this.preserveConfirmation||!fact.confirmed)learned=true;
    }
    const effort=this.effort.relation();
    const revised=amend(g,this.evidence,old,v,cells)||effort.op!==g.effort.op;
    g.effort=effort;
+   // Removing the uncertainty tag does not change requirements. Keep
+   // the agreed suffix unless a different observation invalidates it.
+   if(this.confirmations&&confirmed&&matched&&test&&!revised){
+     if(this.path?.length>1)this.confirmations[learned?'discarded':'retained']++;
+     else if(learned)this.confirmations.reevaluated++;
+   }
    if(!matched||!test||revised||learned){
      this.path=undefined;
      calibrate(g,this.measures);
