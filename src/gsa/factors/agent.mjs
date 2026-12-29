@@ -4,6 +4,7 @@ import {reference,inFrame,release,offsetReference} from './reference-frame.mjs';
 import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
+import {PreferenceRecall} from './preference-recall.mjs';
 import {SemanticSearch} from './semantic-search.mjs';
 import {RouteAuthority} from './route-authority.mjs';
 import {RecurringPaths} from './recurring-paths.mjs';
@@ -359,6 +360,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    centeredRecall:!!checkpoint.centeredRecall&&!cut.includes('centeredrecall'),
+    preferenceRecall:!!checkpoint.preferenceRecall&&!cut.includes('preferencerecall'),
     offsetCompass:!!checkpoint.offsetCompass&&!cut.includes('offsetcompass'),
     semanticSearch:!!checkpoint.semanticSearch&&!cut.includes('semanticsearch'),
     routePermission:!!checkpoint.routePermission&&!cut.includes('routepermission'),
@@ -564,6 +567,10 @@ export class Reasoner{
     if(options.relativeEdits){
       this.edits=new RelativeEdits();this.stats.localized=this.edits.counts;
     }
+    if(options.preferenceRecall){
+      this.recall=new PreferenceRecall(this.responsePrior,options.centeredRecall);
+      this.stats.preferenceRecall=this.recall.counts;
+    }
     if(options.semanticSearch){
       this.semanticSearch=new SemanticSearch();
       this.stats.semanticSearch=this.semanticSearch.counts;
@@ -599,6 +606,7 @@ export class Reasoner{
     this.debate?.boundary();
     this.authority?.boundary();
     this.semanticSearch?.boundary();
+    this.recall?.boundary();
     this.world=episode();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
@@ -844,11 +852,12 @@ export class Reasoner{
     for(const [i,link] of agreements.entries())link.model=bindMatch(graph,link,i);
     this.meaningChoice?.before(s,graph);
     this.semanticSearch?.before(s,graph);
+    this.recall?.prepare(s.raw??s,menu);
     this.inferences?.intentStudy?.share(e.companion);
     const test=this.study?.next(b);
     let available;
-    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
-      if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch)available=plans;
+    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
+      if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall)available=plans;
       if(this.options.branchAccess&&this.access)this.access.catalogue(o,plans);
     };
     if(this.peers&&this.access)e.peers=this.peers.trial(s.raw??s,this.access.anchor(o));
@@ -937,6 +946,11 @@ export class Reasoner{
       responseChoice?.proof.switched||conditional?.proof.switched||signalTrial?.proof.changed||
       likeness?.proof.switched||pulse?.proof.switched?undefined:open,left,tried,actualInput);
     if(learnedTest)plan={...learnedTest.choice,bodies:plan.bodies,options:plan.options,margin:learnedTest.proof.margin};
+    const echo=this.recall?.propose(plan,
+      departure||vote||handover||learnedTest||semantic?.proof.switched||finishing?.proof.changed||
+      responseChoice?.proof.switched||conditional?.proof.switched||signalTrial?.proof.changed||
+      likeness?.proof.switched||pulse?.proof.switched?undefined:open,tried,actualInput);
+    if(echo)plan={...echo.choice,bodies:plan.bodies,options:plan.options,margin:echo.proof.gain};
     const c=plan.command,a=action(c);
     if(this.stats.marginals&&plan.course){
       const proof=plan.course.proof;
@@ -1074,6 +1088,7 @@ export class Reasoner{
     if(departure)question.recurrence=departure.proof;
     if(handover)question.routeAuthority=handover.proof;
     if(learnedTest)question.semanticSearch=learnedTest.proof;
+    if(echo)question.preferenceRecall=echo.proof;
     if(conditional)question.conditional=conditional.proof;
     if(responseChoice)question.responseChoice=responseChoice.proof;
     if(finishing)question.finishing=finishing.proof;
@@ -1127,6 +1142,7 @@ export class Reasoner{
       this.debate?.boundary();
       this.authority?.boundary();
       this.semanticSearch?.boundary();
+      this.recall?.boundary();
       this.world.accessChanges?.interrupt();
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
@@ -1200,6 +1216,7 @@ export class Reasoner{
     this.terminalChoice?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,o.state==='GAME_OVER');
     this.meaningChoice?.observe(n,observedInput,credit,o.state==='GAME_OVER');
     this.semanticSearch?.observe(observedInput,n,credit,o.state==='GAME_OVER');
+    this.recall?.observe(observedInput,n?.raw??n,credit,o.state==='GAME_OVER');
     const likeness=e.likeness?.observe(measured,observedInput,p.likeness,credit);
     const continuationTest=e.continuations?.observe(p.s.raw??p.s,p.observation.available_action_refs.map(k=>Number(k.slice(6))),
       o.state==='NOT_FINISHED'?n?.raw??n:undefined,o.available_action_refs.map(k=>Number(k.slice(6))),
