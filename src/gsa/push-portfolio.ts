@@ -61,6 +61,9 @@ export type Tuning = {
   experiments?: TransportExperiments;
   policies?: Policy[];
   maxCommands?: number;
+  // Rebuild the neighborhood around an improved witness when the route
+  // would consume most of the remaining execution budget.
+  refineUntil?: number;
 };
 function* route(
   b: PushSpace,
@@ -261,9 +264,24 @@ function* route(
           }
         },
       };
-      const refined = yield* refineWitness(nearby, start, actions, price, limit - used, tuning.lease, used);
-      used += refined.expanded;
-      if (refined.actions) actions = refined.actions;
+      let ceiling = price;
+      for (let pass = 0; pass < 3 && used < limit; pass++) {
+        arrivals.clear();
+        const refined = yield* refineWitness(
+          nearby,
+          start,
+          actions,
+          ceiling,
+          limit - used,
+          tuning.lease,
+          used,
+        );
+        used += refined.expanded;
+        if (!refined.actions) break;
+        actions = refined.actions;
+        ceiling = commands(b, start, actions).length;
+        if (tuning.refineUntil === undefined || ceiling <= tuning.refineUntil) break;
+      }
     }
   }
   return { ...result, actions, expanded: used, strategy: policies?.[0] ?? 'features' };
