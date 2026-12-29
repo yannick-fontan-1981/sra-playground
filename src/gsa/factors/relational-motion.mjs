@@ -17,6 +17,7 @@ import {Connections} from './cohorts.mjs';
 import {circuitCounts} from './condition-circuit.mjs';
 import {returnStats,revisionOnReturn} from './condition-return.mjs';
 import {askToOpen,testCounts} from './condition-travel.mjs';
+import {preserveSuffix} from './condition-validation.mjs';
 import {RelationStudy,differentConditions} from './relation-study.mjs';
 import {siteCounts} from './vacant-sites.mjs';
 import {survey,skeleton} from './grounds.mjs';
@@ -153,7 +154,7 @@ export class Relative{
     this.roles=content?.roles;
     this.connections=new Connections(options.maskActivation?[]:memory);
     if(options.fixedActivation)this.fixedRelation=this.connections.relation();
-    if(options.reviseActivation)this.activation=new RelationStudy(undefined,options.pairedActivation);
+    if(options.reviseActivation)this.activation=new RelationStudy(undefined,options.pairedActivation,options.verifyActivation);
     if(options.testActivation)this.queryCounts=testCounts();
     if(options.returnActivation)this.routeStudy=returnStats();
     if(options.circuitActivation)this.circuitStudy=circuitCounts();
@@ -540,7 +541,9 @@ export class Relative{
     const hypothesis=forecasts?{area:ring.radius}:this.confirmed.get(g.tones[old.turn]);
     const reconstruction=retrospective(g,old,c.d,hypothesis,next,added);
     const shared=this.fixedRelation??this.connections.relation();
-    const relation=this.activation?this.activation.apply(g,shared):shared;
+    const proposal=this.activation?this.activation.apply(g,shared):shared;
+    const relation=this.activation?.validations?
+      preserveSuffix(g,next,shared,proposal,this.activation,this.path,test,this.activation.validations):proposal;
     const changed=this.activation?differentConditions(relation,g.relation):relation.op!==g.relation.op;
     configure(g,next,relation);
     const findings=evaluateFragments(this.fragmentEvidence,this.marks,g,added);

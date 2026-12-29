@@ -1,5 +1,6 @@
 // Local amendments to an inherited condition. Evidence about one
 // dependency must not silently change a second, independent linkage.
+import {prospective,validationCounts} from './condition-validation.mjs';
 import {couple} from './condition-pairs.mjs';
 import {encoded} from './collections.mjs';
 import {conditionFamily,responseAt} from './condition-branches.mjs';
@@ -23,9 +24,10 @@ export function localPatch(binding,who){
   if(groups.every(v=>v?.length))return {op,pair:{subject,groups}};
 }
 export class RelationStudy{
-  constructor(counts=relationCounts(),paired=false){
+  constructor(counts=relationCounts(),paired=false,verify=false){
     this.counts=counts;
     if(paired)this.pairs=pairCounts();
+    if(verify)this.validations=validationCounts();
     this.boundary();
   }
   scopeFor(record,op){
@@ -64,6 +66,7 @@ export class RelationStudy{
       t.contexts++;
       const call=prediction(item.scope,item.preferred,row.history);
       const original=responseAt(item.scope.children[0],record.k,row.history);
+      if(this.validations)prospective(item,row,call,original,this.validations);
       if(call!=null){
         t.offered++;
         if(this.pairs&&item.preferred.some(h=>typeof h.bindings.subject==='object'))this.pairs.predicted++;
