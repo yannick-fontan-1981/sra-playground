@@ -106,7 +106,9 @@ const overlays={
   factoredsemanticsearch:['factoredchoiceprior',{semanticSearch:true}],
   factoredoffsetcompass:['factoredchoiceprior',{offsetCompass:true}],
   factoredpreferencerecall:['factoredchoiceprior',{preferenceRecall:true}],
-  factoredcenteredrecall:['factoredpreferencerecall',{centeredRecall:true}]
+  factoredcenteredrecall:['factoredpreferencerecall',{centeredRecall:true}],
+  factoredrolecontrols:['factoredchoiceprior',{functionInquiry:true}],
+  factoredjointcontrols:['factoredrolecontrols',{sparseInputs:true,turnInquiry:true}]
 };
 export const checkpointNames=Object.freeze([...checkpoints,'factoredselfaudit','factoredreadability',...Object.keys(overlays)]);
 export function edition(name){

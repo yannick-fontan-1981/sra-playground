@@ -25,7 +25,7 @@ const rotations=['keysdacb','keysbacd'];
 export const profiles=tag=>tag==='U228d'?rotations:variants;
 const file=tag=>evidence+tag+'-interchanged.json.gz';
 const policy=mode=>'counted-factored'+mode;
-function notes(decisions){
+export function notes(decisions){
   return decisions.flatMap((t,i)=>{
     const q=t.modeling?.question,h=t.modelReceipt?.keyStudy;
     const m=q?.meaning,p=q?.meaningTest;
@@ -53,7 +53,7 @@ export function collect(tag,dir,views=profiles(tag)){
   }
   return data;
 }
-function directions(t){
+export function directions(t){
   const basis=t.frame&&coordinates(t.frame,64,64);
   return d=>{
     const physical=basis?basis.external(d):d;
