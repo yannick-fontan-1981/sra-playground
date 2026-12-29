@@ -8,25 +8,25 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U317a** · [Détail des réponses, croisements et fonctions exercées](evidence/U317a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U318a** · [Détail des réponses, croisements et fonctions exercées](evidence/U318a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 150 d’entre eux, dont 143 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 158 d’entre eux, dont 151 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 14 / 1 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 12 / 18 / 6 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 40 / 16 / 11 | 3 / 0 |
-| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 12 / 9 / 1 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 3 / 22 / 3 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 32 / 51 / 13 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 44 / 14 / 5 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 49 / 80 / 26 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 58 / 49 / 33 | 5 / 0 |
+| Abstraction | 207 | 104 | 0 | 0 | — | 17 / 1 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 13 / 20 / 6 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 40 / 17 / 11 | 3 / 0 |
+| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 12 / 11 / 1 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 4 / 26 / 4 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 35 / 51 / 13 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 47 / 15 / 5 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 52 / 84 / 29 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 64 / 54 / 37 | 5 / 0 |
 | Variabilité | 179 | 78 | 0 | 28 | — | 23 / 6 / 1 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 43 / 4 | 0 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 48 / 4 | 0 / 0 |
 | Échelle | 82 | 54 | 0 | 125 | — | 12 / 3 / 2 | 0 / 0 |
-| Transposition | 207 | 104 | 0 | 0 | — | 16 / 14 / 8 | 1 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 16 / 15 / 8 | 1 / 0 |
 | Récursivité | 207 | 104 | 0 | 0 | — | 7 / 16 / 3 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
@@ -85,7 +85,7 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U309c](evidence/U309c-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U313z](evidence/U313z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U317a W016` lit un dossier, `--check U317a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U318a W016` lit un dossier, `--check U318a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11686,3 +11686,13 @@ Reproduction par `node --test tests/unified/expansion-serviceconditions.test.mjs
 - Le produit et les adresses sont relus séparément pendant la saisie. La réservation des appariements exacts est confrontée à une attribution dans l’ordre de présentation. En l’absence de plan conditionnel certifié, une enquête bornée compare les partitions perceptibles des réponses, la plus grande branche restante et le prix d’une autre tentative.
 
 Le [dernier panel déjà lancé U313z](evidence/U313z-verdict.json) a pris fin pendant cette vague. Résultat du code U313a, 61 jeux, 447 niveaux sur 931, 16 028 gestes, aucune perte ni nouvelle admission. Les deux confirmations ont conservé la suite prévue. Empreintes des scores et des parcours identiques au témoin U309c. 2 698,175 s cumulées et 3 161,680 s de processeur. Ce contrôle ne porte pas sur les familles ajoutées après U313a. La comparaison de causalité stricte à révision constante reste différée avec les autres campagnes.
+
+### U318a · W124 à W131, sorties relatives et trajectoires sous contraintes temporelles
+
+[151 modèles et 151 principes sur 207](evidence/U318a-questions.json.gz), soit 72,95 % du socle. [Essais du modèle et du principe séparés](evidence/U318a-expansion.json). L’édition facultative `counted-factoredtimeconditions` transmet les mesures du lecteur à une enquête spécifique au contexte courant et efface les comparaisons locales à la frontière d’un épisode.
+
+- Comparer les permutations entre groupes et les effets à l’intérieur d’un groupe, séparer la modification déjà installée de celle du geste courant puis tester le transfert des composantes d’un signe.
+- Distinguer le franchissement d’un seuil du moment où il est vérifié. Deux états identiques à l’écran peuvent annoncer des suites distinctes. Une propagation à rebours sur les suites bornées permet d’écarter des premiers gestes sans suite viable dans l’espace étudié.
+- Une annulation et un redémarrage sont chiffrés avec la suite restante. Le choix exige de retrouver l’état de préparation nécessaire. Le calcul du reliquat peut s’arrêter après un crédit final attesté.
+
+La présence de ces enquêtes dans GSA et les contrôles locaux ne mesurent pas leur fréquence sur le panel natif. Le contrôle masqué reste différé jusqu’à la couverture des 207 familles.

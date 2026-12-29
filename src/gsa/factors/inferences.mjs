@@ -98,7 +98,7 @@ export class Inferences{
     if(options.relative){
       const Reader=options.lexicon&&options.glyphStudy?.links?LinkedReserves:Reserves;
       this.probes.push(new Relative(this.lessons,options),new KeyedMotion(this.lessons,options),
-        new Formation(this.lessons,this.distribution,options.preserveConfirmation,this.confirmations),new Reader({...options.glyphStudy,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
+        new Formation(this.lessons,this.distribution,options.preserveConfirmation,this.confirmations),new Reader({...options.glyphStudy,timeTests:options.timeTests,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
     }
     this.boundary();
   }

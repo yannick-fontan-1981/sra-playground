@@ -7,6 +7,8 @@ import {PhraseReading} from './compound-signs.mjs';
 import {separation,separate} from './emergent-units.mjs';
 import {pulses,admissible} from './tides.mjs';
 import {horizon} from './horizon.mjs';
+import {RateInquiry} from './rate-inquiry.mjs';
+import {recoverPlan,retryOptions} from './time-experiments.mjs';
 import {TimingStudy,envelope} from './checkpoints.mjs';
 import {GlyphDynamics,explanation} from './glyph-dynamics.mjs';
 const identity=t=>[t.form,...t.roles].join(':');
@@ -16,6 +18,7 @@ const same=(a,b)=>a.length===b?.length&&a.every((v,i)=>v===b[i]);
 export class Rates{
  constructor(options={}){
    this.observations=new Map();
+   if(options.timeTests)this.inquiry=new RateInquiry();
    if(options.checkpointTests)this.timing=new TimingStudy();
    if(options.enabled)this.study=new GlyphDynamics(options);
    this.stableOnly=options.stableOnly;
@@ -31,6 +34,7 @@ export class Rates{
    const {evidence,other,final,peak}=pulses(g,this.stableOnly?undefined:film);
    const incoming=g.choices[0][selected],expected=incoming.concat(g.stock);
    const complete=!other.length&&!!final&&stamp(expected)===stamp(evidence);
+   const inquiry=this.inquiry?.measure(g,this,selected,evidence,final,credit,next,complete);
    let learned=0,opposed=0,repeated=0;
    let timing;
    if(this.timing&&credit!=null&&film?.length){
@@ -47,7 +51,7 @@ export class Rates{
      const initial=new Set(expected.filter(t=>!this.study.forecast(t)).map(t=>this.study.key(t)));
      const analysis=this.study.observe(g,selected,next,complete?evidence:undefined);
      const acquired=new Set(expected.filter(t=>initial.has(this.study.key(t))&&this.study.forecast(t)).map(t=>this.study.key(t)));
-     return {complete:complete||analysis.paired,learned:acquired.size,changes:evidence.length,
+     return {complete:complete||analysis.paired,learned:acquired.size,changes:evidence.length,...inquiry&&{inquiry},
        final:final??(analysis.paired?next.values:undefined),peak,analysis,...timing&&{timing}};
    }
    if(complete){
@@ -62,7 +66,7 @@ export class Rates{
        records.set(key,fact);
      }
    }
-   return {complete,learned,opposed,repeated,changes:evidence.length,final,peak,...timing&&{timing}};
+   return {complete,learned,opposed,repeated,changes:evidence.length,final,peak,...inquiry&&{inquiry},...timing&&{timing}};
  }
  combined(g,marks,{once=false,onlyDirect=false,resolve}={}){
    const impulse=g.values.map(()=>0),rate=g.values.map(()=>0);
@@ -169,6 +173,7 @@ function select(g,book,left,avoid){
    ...book.timing&&count<=32&&{timing:compareTimes(g,book,problem)},
    recurring:problem?.state.rate,remaining:count,novelty:novelty[i],viable:plans.map(p=>g.directions[p.choice[0].i]),
    ...opening&&{opening},...experiment&&{experiment},projection,winning:!!plan,forecast:plan?.predictions.map(t=>t.values),nodes:plan?.nodes,reductions:plan?.reductions};
+ if(book.inquiry)proof.inquiry=book.inquiry.decision(g,book,i,problem,plan,proof);
  return {command,proof,projection,terminal:!!plan&&count===1,
    utility:2+Math.log2(1+(plan?count:novelty[i]))+Number(!!plan)};
 }
@@ -185,6 +190,7 @@ export class Reserves{
  }
  boundary(){
    this.active=undefined;this.visited=new Map();this.retry=undefined;
+   for(const book of [this.book,this.derived?.book])if(book?.inquiry)book.inquiry=new RateInquiry();
    this.book.study?.orders?.boundary();
    this.derived?.book.study?.orders?.boundary();
  }
@@ -268,6 +274,14 @@ export class Reserves{
  }
  recovery(b,initial,previous){
    const length=this.retry;this.retry=undefined;
+   if(this.book.inquiry&&length&&previous){
+     const choices=retryOptions(b,initial,previous,b.left,length,Infinity);
+     const recovery=recoverPlan(choices,t=>t.before.hash===previous.hash);
+     if(!recovery)return;
+     return {host:recovery.host,before:recovery.before,
+       question:{cost:recovery.cost,eligible:choices.map(t=>t.host)},
+       rationale:'a measured alternate sequence fits after restoring its required preparation'};
+   }
    if(!length||!previous||!b.canUndo||length>=b.left||b.o.frame_hash===previous.hash)return;
    return {host:'undo',before:previous,rationale:'test an admissible continuation after measuring a new effect'};
  }
