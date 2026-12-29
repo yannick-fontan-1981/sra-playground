@@ -49,10 +49,17 @@ function bindExperiment(row){
       '<p>L’effet de A vaut '+fmt(diff[0])+' en B0 et '+fmt(diff[1])+' en B1. L’interaction vaut <b>'+fmt(t.interaction)+
       '</b>. En imposant le même signal aux deux interventions d’un contexte, l’effet est nul.</p>':
       '<p>Comparer les choix avant de révéler la mesure E'+(at+1)+'.</p>';
+    const probe=t.checks[at];
+    const input=probe.active;
+    const conditioned=input.supported?'<p><b>Signal disponible avant le geste</b> · En excluant cette fois toute la famille de la simulation, le témoin à contexte constant propose '+fmt(input.neutral)+
+      (input.ask?' et l’analogie propose de tester '+fmt(input.rival)+'.':'. Les deux essais ne sont pas départagés.')+'</p>':
+      '<p>La comparaison avec les signaux des autres familles ne propose pas d’expérience ici.</p>';
+    const follow=visible&&input.ask?'<p>La mesure '+fmt(input.actual)+' '+(input.actual===input.rival?'confirme la possibilité rivale.':input.actual===input.neutral?'confirme la réponse du témoin.':'contredit les deux prévisions.')+
+      ' Quand on coupe la transmission et qu’on maintient le signal visible, la valeur devient '+fmt(probe.frozen.actual)+'.</p>':'';
     $('experimentReadout').innerHTML='<p><b>Signal</b> · '+escapeHtml(q.via)+'<br><b>Mesure</b> · '+escapeHtml(q.quantity)+'</p>'+
       table(['Essai','Conditions','Signal','Mesure','Signal figé'],t.rows.map(render),'challengeData')+
       '<p><b>Premier choix de GSA</b> · '+fmt(actual.ranked)+' &nbsp; <b>Règle simple</b> · '+fmt(actual.simple)+'</p>'+
-      '<p class="hint">Valeurs proposées par analogie ('+actual.possible.length+') · '+possible+'</p>'+detail;
+      '<p class="hint">Valeurs proposées par analogie ('+actual.possible.length+') · '+possible+'</p>'+conditioned+detail+follow;
     el.textContent=visible?'Masquer de nouveau':'Révéler la réponse';
     marker(el,visible);
   }

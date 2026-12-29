@@ -86,12 +86,12 @@ function joinedTrials(book,ideas){
   }));
   const interventions=Object.fromEntries(ideas.map(p=>[p.id,batch.scales.map(size=>
     prepareIntervention(p.key,Number(p.id.slice(4)),{size}).readings.map(t=>[t.value,t.actual]))]));
-  const native=['U277z','U292z','U293z','U294z'].map(tag=>{
+  const native=['U277z','U292z','U293z','U294z','U298z'].map(tag=>{
     const t=evidence(tag);
     return {tag,totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
       additions:t.enrolled.length,source:t.source,...t.pulse&&{pulse:t.pulse},
       ...t.likeness&&{likeness:t.likeness,projections:t.projections},
-      ...t.analogyOrder&&{ordering:t.analogyOrder}};
+      ...t.analogyOrder&&{ordering:t.analogyOrder},...t.signalTests&&{signals:t.signalTests}};
   });
   return {links,order,interventions,scales:batch.scales,all:batch.all,primary:batch.primary,
     byQuestion:batch.byQuestion,adversarial:batch.adversarial,native};
@@ -121,7 +121,16 @@ export function packet(){
   if(experiments.rows.length!==priority.rows.length||experiments.rows.some((t,j)=>
     t.id!==priority.rows[j].id||t.results.length!==7||t.results.some(r=>r.forecasts.length!==4)))
       throw Error('Missing counterexample');
-  const data={bindings,coding,priority,experiments,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const conditioned=evidence('U298a','conditioned');
+  const trials=new Map(conditioned.rows.map(t=>[t.system+'/'+t.n,t.trials]));
+  for(const row of experiments.rows)for(const t of row.results){
+    const points=trials.get(row.system+'/'+t.n);
+    if(!points||points.length!==4||points.some((p,i)=>p.active.actual!==t.rows[i].actual||
+      p.frozen.actual!==t.fixed[i]))throw Error('Mismatched upstream proof');
+    t.checks=points;
+  }
+  const signals={active:conditioned.active,frozen:conditioned.frozen};
+  const data={bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js','couplings.js','priorities.js','experiments.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);

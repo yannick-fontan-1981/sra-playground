@@ -14,6 +14,9 @@ test('the offline report retains both sides, each distinct proposal and its sepa
   assert.equal(data.priority.rows.length,100);
   assert.equal(data.priority.totals.trials,700);
   assert.equal(data.experiments.rows.length,100);
+  assert.equal(data.joined.native.find(t=>t.tag==='U298z').signals.rival,16);
+  assert.equal(data.signals.frozen.flatWrong,924);
+  assert.equal(data.experiments.rows[0].results[0].checks.length,4);
   assert.equal(data.experiments.counts.tested,2800);
   assert(html.includes('id="physicalSize"')&&html.includes('id="seeAnswer"'));
   assert(html.includes('id="studyMode"')&&html.includes('id="priorityChoice"'));

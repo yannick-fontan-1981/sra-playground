@@ -59,12 +59,14 @@ function fieldSummary(){
   return '<h2>Du laboratoire à la décision</h2><section class="card" id="fieldSummary">'+
     '<div class="barline"><h3>Dernier panel masqué · '+last.tag+'</h3><span class="badge">'+last.totals.finished+' jeux sur 138</span></div>'+
     '<p>'+fmt(last.totals.won)+' niveaux gagnés sur 931 · '+fmt(last.totals.gestures)+' gestes · '+last.additions+' nouvelle admission · '+last.lostLevels+' niveau perdu face à la référence historique.</p>'+
-    native.map(r=>{
+    signalPanel(native)+native.map(r=>{
       const pulse=r.pulse,z=r.likeness,u=r.ordering;
       const notes=[];
       if(pulse)notes.push('Compteur · '+fmt(pulse.issued)+' prévisions dont '+fmt(pulse.pulse)+' avancées vérifiées, '+fmt(pulse.still)+' contradictions et '+fmt(pulse.unknown)+' lectures indisponibles. '+fmt(pulse.separated)+' essais discriminants et '+fmt(pulse.switched)+' choix changés.');
       if(z)notes.push('Analogie · '+fmt(z.selected)+' prévisions, '+fmt(z.measured)+' lectures, '+fmt(z.correct)+' premiers choix corrects, '+fmt(z.outside)+' résultats hors propositions et '+fmt(z.switched)+' gestes changés.');
       if(u)notes.push('Classement · '+fmt(u.right)+' réponses exactes contre '+fmt(u.simple)+' pour la règle simple, dont '+fmt(u.newRight)+' sur '+fmt(u.novel)+' valeurs nouvelles.');
+      const h=r.signals;
+      if(h)notes.push('Signal avant le geste · '+fmt(h.issued)+' essais proposés, '+fmt(h.changed)+' changement de geste, '+fmt(h.read)+' retours utilisables. '+fmt(h.rival)+' effets rivaux confirmés, '+fmt(h.neutral)+' réponses du témoin et '+fmt(h.other)+' autres effets.');
       return '<p><b>'+r.tag+' · '+fmt(r.totals.finished)+' jeux et '+fmt(r.totals.won)+' niveaux</b><br>'+notes.join('<br>')+'<br>'+qr(r.source.slice(0,12))+'</p>';
     }).join('')+
     (last.projections?table(['Question','Compatibles','Valeur exclusive','Exclusive confirmée'],last.projections.map((v,i)=>
@@ -80,4 +82,18 @@ function fieldSummary(){
     '<p>Sur '+fmt(t.novel)+' valeurs inédites, le classement en trouve '+fmt(t.novelRanked)+', la règle simple '+fmt(t.novelSimple)+' et l’addition systématique '+fmt(t.novelAdditive)+'. La série a servi au développement du classement.</p>'+
     table(['Question','Mesures','Justes','Taux','Écart face à la règle simple'],joined.order.byQuestion.map((d,i)=>
       [questions[i][1],fmt(d.asked),fmt(d.ranked),percent(d.ranked,d.asked),(d.ranked>d.simple?'+':'')+fmt(d.ranked-d.simple)]));
+}
+
+function signalPanel(native){
+  const latest=native.find(t=>t.tag==='U298z'&&t.signals);
+  if(!latest)return '';
+  const h=latest.signals,{active:a,frozen:f}=data.signals;
+  return '<div class="callout" id="signalSummary"><h3>Une ressemblance a-t-elle changé le geste ?</h3>'+
+    '<p>Dans '+latest.tag+', les 100 simulations ont fourni '+fmt(h.issued)+' comparaisons avant le geste. '+
+    fmt(h.read)+' retours sont lisibles. '+fmt(h.rival)+' confirment exactement l’effet rival, '+fmt(h.neutral)+' donnent la même mesure à contexte constant et '+fmt(h.other)+' donnent une autre réponse.</p>'+
+    '<p>Sur '+fmt(h.flatRead)+' essais où les trois exemples avaient la même valeur, '+fmt(h.flatRival)+' confirment l’effet rival. Le premier choix du pilote donne '+fmt(h.correct)+' valeurs exactes au total, autant que la règle simple. Sur les '+fmt(h.novel)+' valeurs nouvelles, '+fmt(h.newCorrect)+' sont retrouvées au premier choix.</p>'+
+    '<p>Le nouveau mécanisme a modifié '+fmt(h.changed)+' geste. La réponse observée a confirmé le témoin. Le total de niveaux reste identique.</p>'+
+    box('Pourquoi le pilote garde deux possibilités',
+      '<p>Dans les simulations, la première hypothèse de la bibliothèque complétée par la règle simple trouve '+fmt(a.correct)+' mesures sur '+fmt(a.examined)+
+      ' après exclusion de la famille du cas observé. La règle simple seule en trouve '+fmt(a.simple)+'. Sur les témoins où le lien est coupé, '+fmt(f.flatWrong)+' fausses alertes après trois lectures identiques sur '+fmt(f.flat)+' cas. Une ressemblance justifie de comparer deux possibilités. Elle ne suffit pas à prouver que le signal agit.</p>')+'</div>';
 }
