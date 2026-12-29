@@ -9,9 +9,10 @@ import {costGoal,alternatives,reconsider,untilChange} from './search.mjs';
 import {priorities} from './substances.mjs';
 import {immobile,accessFrom} from './viability.mjs';
 import {assign} from './permutation.mjs';
+import {examineManeuvers} from './maneuver-tests.mjs';
 
 export function sign(moves){return moves.join(',')}
-export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassigned=false,release=true,resume}={}){
+export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassigned=false,release=true,resume,mobilityTrials=false}={}){
   const {actor,places,target,ids,floors,m,contract}=model;
   const {h,k}=contract,count=places.length;
   const reaching=!!contract.entry;
@@ -118,6 +119,9 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
   const lb=fixed&&trapped(actor,places)?Infinity:estimate(initial);
   if(lb>budget)return {blocked:true,lb,cut:false,expanded:0};
   const contractGoal=costGoal(holds,{worth:1});
+  const scrutinize=path=>mobilityTrials&&fixed&&path?.length?
+    {maneuver:[initial,...path.flatMap(({edge},j)=>edge.state.items!==(j?path[j-1].edge.state:initial).items?[edge.state]:[])].slice(0,6)
+      .map(s=>examineManeuvers(s,adjacent,departures,target))}:{};
   const avoid=op=>attempted?.has(String(op.command));
   const candidate=resume?.commands??(reaching?suffix:undefined);
   if(candidate?.length){
@@ -125,7 +129,7 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
     const checked=reconsider(continuation,initial,operations,contractGoal,candidate,{remaining:budget,avoid});
     const path=continuation.paths[0]?.path;
     if(checked.selected&&(!resume||resume.proof(path)))
-      return {path,expanded:0,cut:false,checked,lb,...resume&&{resumed:true}};
+      return {path,expanded:0,cut:false,checked,lb,...scrutinize(path),...resume&&{resumed:true}};
   }
   const approaches=contract.search?.approaches??[false,true];
   const prioritiesOf=need&&approaches.length?approaches.map(occupied=>{
@@ -141,7 +145,7 @@ export function plan(model,actions,budget,attempted,{limit=30000,suffix,unassign
   const checked=reconsider(result,initial,operations,contractGoal,suffix,{remaining:budget,avoid});
   const path=result.paths[0]?.path;
   const cut=result.cut||!!effort.cut;
-  return {path,expanded:result.expanded,cut,blocked:!path&&!cut,
+  return {path,expanded:result.expanded,cut,blocked:!path&&!cut,...scrutinize(path),
     checked,possible:estimates.size,lb,...grouped&&{effort:effort.expanded}};
 }
 

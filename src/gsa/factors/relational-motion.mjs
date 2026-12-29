@@ -1,4 +1,5 @@
 import {handovers} from './handovers.mjs';
+import {contactQuestion,testMotion} from './motion-study.mjs';
 import {compareImages,assessImages} from './image-tests.mjs';
 import {deliveryExchange} from './delivery-exchange.mjs';
 import {transport} from './transport-cut.mjs';
@@ -231,7 +232,9 @@ export class Relative{
     });
     let d,weight=0,expanded=0,phase;
     if(assigned.includes(undefined)){
-      const test=experiment(g,state,choices,seen,rules);
+      const test=experiment(g,state,choices,seen,rules)??
+        (this.options.mobilityTrials&&!rules.some(Boolean)&&!scope&&this.episodes<4&&
+          contactQuestion(g,state,menu,seen,this.laws.best(held)));
       if(test){d=test.d;weight=test.weight;phase='contrast'}
       else if(!rules.some(Boolean))return;
     }
@@ -320,6 +323,7 @@ export class Relative{
     const command=d<0?{d:6,p:g.cells[state.agents[-1-d]].source}:{d};
     const forecasts=scopeTest(g,state,d,scope);
     const trials=!scope&&anticipate(g,state,d);
+    if(this.options.mobilityTrials)proof.mobility=testMotion(g,state,d,model,future);
     if(exchange)proof.handover=exchange.report;
     if(comparison)proof.imagesTest=comparison;
     if(this.via)proof.via=this.via;
@@ -478,6 +482,7 @@ export class Relative{
     }else if(!ok||added.length||changed||test?.proof.phase!=='projection')this.path=undefined;
     else this.path?.shift();
     const imagesTest=test?.proof.imagesTest&&assessImages(test.proof.imagesTest,next);
-    return {ok,induced,...imagesTest&&{imagesTest},...findings.length&&{findings},...comparison&&{comparison},...repair&&{repair},...reconstruction!=null&&{reconstruction},...contest&&{contest},...contradicted&&{contradicted},revealed:added,observed:next.agents};
+    const predicted=test?.proof.mobility?.projected;
+    return {ok,induced,...predicted!=null&&{mobilityMatched:predicted===identify(next)},...imagesTest&&{imagesTest},...findings.length&&{findings},...comparison&&{comparison},...repair&&{repair},...reconstruction!=null&&{reconstruction},...contest&&{contest},...contradicted&&{contradicted},revealed:added,observed:next.agents};
   }
 }

@@ -219,12 +219,13 @@ function shift(g,s,d,op){
 // A pole can advertise its reach by a moving contour. Lift the
 // observed unit translation to each position in the indicated area.
 // The leading objects resolve first so an occupied site may clear.
-function spread(g,s,d,radius,diamond,watch){
+function spread(g,s,d,radius,diamond,watch,ignore){
   const u=s.agents[s.turn],x=u%g.w,y=(u/g.w)|0;
   if(g.wall[g.step[d][u]])return;
   const [a,b]=g.axis[d],queue=[];
   for(const k of ['agents','crates','threats','bridges']){
     for(const [j,i] of s[k].entries()){
+      if(k===ignore&&i!==u)continue;
       const h=i%g.w-x,v=((i/g.w)|0)-y;
       const distance=diamond?Math.abs(h)+Math.abs(v):Math.max(Math.abs(h),Math.abs(v));
       if(distance>radius)continue;
@@ -350,7 +351,7 @@ export function transition(g,s,d,rules,watch){
   }
   const op=rules[s.turn];
   if(!op||d>5)return;
-  const next=d===5?exchange(g,s,watch):op.area?spread(g,s,d,op.area,op.diamond,watch):shift(g,s,d,op);
+  const next=d===5?exchange(g,s,watch):op.area?spread(g,s,d,op.area,op.diamond,watch,op.ignore):shift(g,s,d,op);
   if(!next)return;
   return settle(g,s,next,watch);
 }

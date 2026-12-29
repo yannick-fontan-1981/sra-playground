@@ -300,7 +300,7 @@ export class Companions extends MotionEvents{
     const resume=restored?.commands&&{commands:restored.commands,
       proof:path=>restored.verify(prove(a,path).future)};
     const answer=done?access(a,menu,left,e.tried,this.junctions):
-      plan(a,menu,left,e.tried,{resume,suffix:this.suffix,limit:a.requirement?24000:a.contract.entry?65000:30000,unassigned:this.options.relaxAssignment});
+      plan(a,menu,left,e.tried,{resume,mobilityTrials:this.options.mobilityTrials,suffix:this.suffix,limit:a.requirement?24000:a.contract.entry?65000:30000,unassigned:this.options.relaxAssignment});
     if(!answer?.path){
       if(a.contract.entry){
         this.back=this.suffix=undefined;
@@ -315,6 +315,7 @@ export class Companions extends MotionEvents{
       proof.uses=itineraryUses([proof.actor,proof.objects],proof.future);
       if(restored)proof.reentry={...restored.review,used:!!answer.resumed};
     }
+    if(answer.maneuver)proof.maneuver=answer.maneuver;
     if(answer.effort!=null)proof.crossed=answer.effort;
     if(done)proof.extension=answer.extension;
     else Object.assign(proof,{bound:answer.lb,checked:answer.checked});

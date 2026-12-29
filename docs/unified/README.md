@@ -8,25 +8,25 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U320a** · [Détail des réponses, croisements et fonctions exercées](evidence/U320a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U321a** · [Détail des réponses, croisements et fonctions exercées](evidence/U321a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 180 d’entre eux, dont 173 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 196 d’entre eux, dont 189 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 20 / 1 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 14 / 27 / 6 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 46 / 20 / 13 | 3 / 0 |
-| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 15 / 11 / 1 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 5 / 31 / 4 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 41 / 56 / 16 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 54 / 20 / 6 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 56 / 93 / 31 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 79 / 63 / 44 | 5 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 25 / 12 / 2 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 63 / 4 | 0 / 0 |
-| Échelle | 82 | 54 | 0 | 125 | — | 18 / 4 / 3 | 0 / 0 |
-| Transposition | 207 | 104 | 0 | 0 | — | 19 / 15 / 8 | 1 / 0 |
+| Abstraction | 207 | 104 | 0 | 0 | — | 22 / 1 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 18 / 33 / 9 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 53 / 20 / 13 | 3 / 0 |
+| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 20 / 16 / 2 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 5 / 35 / 4 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 47 / 60 / 17 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 57 / 22 / 6 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 61 / 101 / 34 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 84 / 70 / 45 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 25 / 13 / 2 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 74 / 4 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 20 / 4 / 3 | 0 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 22 / 15 / 8 | 1 / 0 |
 | Récursivité | 207 | 104 | 0 | 0 | — | 10 / 18 / 4 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
@@ -85,7 +85,7 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U309c](evidence/U309c-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U313z](evidence/U313z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U320a W016` lit un dossier, `--check U320a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U321a W016` lit un dossier, `--check U321a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11715,3 +11715,12 @@ Les contrôles de dépendance sont des simulations sous hypothèses. L’applica
 - L’énumération modulaire sépare vitesse et accélération y compris sans triplet consécutif visible. Une période mesurée de 5 peut imposer une réponse unique là où une période de 6 en laisse trois. La réponse commune, les conditions initiales discriminantes et l’instant du prochain changement restent distincts.
 - Les bilans autorisent plusieurs débits couplés sous conservation globale. La restitution des identités après un contact est confrontée au retour sans étiquette. Une valeur inscrite est vérifiée sur son support, indépendamment des prédictions intermédiaires.
 - La lecture de secours n’intervient qu’en l’absence de réponse des règles précédentes et lorsqu’un seul choix satisfait les nouvelles contraintes discriminantes. Le test de raccordement obtient une décision nouvelle après croissance multiple, vérifie l’inversion des adresses puis l’abstention en cas de réponses identiques. Ce résultat est local. L’effet natif reste à éprouver.
+
+### U321a · W164 à W179, manœuvres, effets indirects et relève
+
+[189 modèles et 189 principes sur 207](evidence/U321a-questions.json.gz), soit 91,30 % du socle. [Essais de référence](evidence/U321a-expansion.json) dans `counted-factoredmobilitytrials`.
+
+- Le plan d’une manutention compare la place de l’opérateur, le point de réception, les dépôts de même production et les reprises possibles. Les destinations terminales et les emplacements qui servent encore sont séparés.
+- L’étude des interactions mesure les pertes de matière, les nouveaux appuis et les effets de traction, de déviation, de portée et de permutation. Les essais comparent les ordres de deux opérations et les effets de la portée à bénéficiaires constants puis des bénéficiaires à portée constante. Sans règle de déplacement disponible, une action accessible qui sépare des projections concurrentes peut devenir une question du moteur.
+- La simulation vérifie les effets indirects d’un déclencheur avec et sans médiateur, le délai de disponibilité d’un appui, la continuité d’une relation pendant la relève et les rôles de remplacement possibles. Les attributions abstraites ne garantissent pas l’accès physique. Les reprises et les départs sont donc également essayés par des transitions du monde modélisé.
+- Un contrôle construit produit deux changements de passages et un appui sous un même déclencheur. La suppression d’un objet intermédiaire fait disparaître l’appui seul. Ce résultat concerne le simulateur du moteur. Le test masqué attend la couverture complète.
