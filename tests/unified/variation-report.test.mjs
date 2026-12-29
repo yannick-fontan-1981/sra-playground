@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {isDeepStrictEqual} from 'node:util';
 import {Script} from 'node:vm';
 import {read} from '../../scripts/unified/harness.mjs';
-import {checkMeter,packet,render} from '../../scripts/unified/variation-report.mjs';
+import {checkMeter,packet,render,usage,pairedVerdicts} from '../../scripts/unified/variation-report.mjs';
 
 test('the offline report retains both sides, each distinct proposal and its separate controls',()=>{
   const data=packet(),html=render(data);
@@ -98,4 +98,23 @@ test('the offline report retains both sides, each distinct proposal and its sepa
 test('text from a card cannot close the data element in the report',()=>{
   const report=render({unsafe:'</script><script>malicious()</script>'});
   assert(!report.includes('<script>malicious()'));
+});
+
+test('equal totals do not certify identical results, interventions or a neutral meter',()=>{
+  const from=tag=>{
+    const v=read('docs/unified/evidence/'+tag+'-verdict.json');
+    return {...v,tag,cohort:v.reference,history:v.prior,manifest:v.code.manifest};
+  };
+  const a=from('U323z'),b=from('U324z');
+  assert.deepEqual(usage(b),[162,21,8,16]);
+  const compare=changed=>pairedVerdicts([a,{...b,...changed}],a.tag)[1];
+  assert(compare({}).identical);
+  assert(!compare({trajectory:'1'.repeat(64)}).moves);
+  assert(!compare({footprint:'a'.repeat(64)}).scores);
+  assert(!compare({history:'new'}).control);
+  assert(!compare({manifest:'c'.repeat(64)}).control);
+  assert.throws(()=>compare({cohort:'other'}));
+  assert.throws(()=>compare({tag:a.tag}));
+  assert.throws(()=>compare({totals:{...a.totals,gestures:a.totals.gestures+1}}));
+  assert.throws(()=>usage({families:{initial:{...b.families.initial,both:b.families.initial.model+1}}}));
 });

@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U327a** · [Détail des réponses, croisements et fonctions exercées](evidence/U327a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U329a** · [Détail des réponses, croisements et fonctions exercées](evidence/U329a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -89,8 +89,9 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U323z](evidence/U323z-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U324z](evidence/U324z-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U325z](evidence/U325z-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
+| [U326x](evidence/U326x-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U327a W016` lit un dossier, `--check U327a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U329a W016` lit un dossier, `--check U329a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11830,3 +11831,11 @@ Le rapport local ouvre maintenant `#familles`. Chaque entrée donne le texte du 
 **Ce que la prudence empêche d’apprendre.** Les 12 gestes qui séparent la poussée simple de la poussée en chaîne disparaissent. On évalue les 556 situations où le geste change ou est refusé. Avec une annulation disponible après l’essai, payée et renvoyant exactement la même vue, les mêmes commandes, le même niveau et le même statut, les 12 contrastes redeviennent accessibles. Les 3 336 interventions sous six hypothèses demandent 2 476 annulations, soit 5 812 gestes. Un redémarrage simulé ne suffit ici que s’il retrouve la situation étudiée. Avec budget insuffisant, autre origine de redémarrage ou menu modifié, aucune restauration collective n’est attestée. Une tentative sans succès reste facturée.
 
 Reproduire par `node scripts/unified/return-cargo.mjs --check U328a`. Les commandes de reprise sont fournies artificiellement à ce contrôle. On ne doit pas présumer leur disponibilité future en partie. La mesure du coût d’une reprise ne vaut pas autorisation de l’exécuter dans le pilote. Aucun changement de la politique de décision n’accompagne ce contrôle.
+
+### U329a · Une première hypothèse rejetée par contrôle masqué
+
+[U326x](evidence/U326x-verdict.json) et [U325z](evidence/U325z-verdict.json) partent du commit `1c59e5985`, du même registre des admissions, des mêmes 451 modules et des mêmes critères de victoire. Une seule option de configuration varie, `mobilityTrials`. Les résultats individuels et les trajectoires ont les mêmes empreintes agrégées. Les 16 002 gestes ont été rejoués dans chaque bras. Les deux terminent 60 jeux et 442 niveaux, avec 33 annulations et 5 reprises. U326x consomme 2 673,952 s cumulées et 3 117,231 s processeur. Aucune admission. Le retrait de la vague de mobilité ne rétablit aucun des cinq niveaux perdus. U327a reste une expérience sur la réversibilité. Son efficacité native ne peut être inférée des contrôles synthétiques.
+
+Le lien `#panel` du rapport compare les scores et les suites de gestes aux empreintes de U313z. Il ne rapproche un compteur de son témoin que si les politiques, les manifestes des sources et les admissions antérieures correspondent. Sur U324z, la partition de 207 donne 162 familles dont les deux fonctions ont été appelées, 21 avec le seul modèle, 8 avec le seul principe et 16 sans appel détecté. Une même fonction peut remplir les deux rôles.
+
+**Reprise.** U326e isole l’utilisation des épisodes par les deux voies de raisonnement sur les occurrences et les affectations. Conserver les contrôles du même SHA, puis réévaluer le candidat complet sans supprimer une vague entière.

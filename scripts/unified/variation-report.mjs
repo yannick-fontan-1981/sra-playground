@@ -70,6 +70,37 @@ export function anchored(selection,rows){
   }
   return {counts,both,totals};
 }
+// Only aggregate comparisons. Equal totals can hide different scores or
+// different moves. A metered session is paired with the same policy and
+// module manifest; it is never another independent replication.
+export function usage(v){
+  const u=v.families?.initial;
+  if(!u)return;
+  const parts=[u.both,u.model-u.both,u.principle-u.both,u.pairs-u.model-u.principle+u.both];
+  if(!parts.every(n=>Number.isSafeInteger(n)&&n>=0)||
+     !(u.pairs>=u.both&&u.both>=u.sameGame&&u.sameGame>=u.together&&
+       u.together>=u.twoAddressesTogether&&u.twoAddressesTogether>=u.twoAddressesDecision&&
+       u.twoAddressesTogether>=u.unsharedTogether&&u.unshared>=u.unsharedTogether))
+    throw Error('Inconsistent family coverage');
+  return parts;
+}
+export function pairedVerdicts(rows,baseline){
+  const ref=rows.find(v=>v.tag===baseline);
+  if(!ref)throw Error('Missing native baseline');
+  const fingerprints=t=>[t.trajectory,t.footprint,t.manifest].every(k=>/^[a-f0-9]{64}$/.test(k));
+  if(!rows.every(t=>fingerprints(t)&&t.totals.games===ref.totals.games&&t.totals.levels===ref.totals.levels&&
+    t.cohort&&t.cohort===ref.cohort&&t.history))throw Error('Incomparable masked populations');
+  if(new Set(rows.map(t=>t.tag)).size!==rows.length)throw Error('Duplicate verdict');
+  return rows.map(v=>{
+    const t=rows.find(t=>!t.families&&v.families&&t.policy===v.policy&&t.manifest===v.manifest&&t.history===v.history);
+    const scores=v.footprint===ref.footprint,moves=v.trajectory===ref.trajectory;
+    if(scores&&(v.totals.finished!==ref.totals.finished||v.totals.won!==ref.totals.won)||
+       moves&&v.totals.gestures!==ref.totals.gestures)throw Error('Fingerprints disagree with totals');
+    return {tag:v.tag,...v.families&&{parts:usage(v)},scores,moves,sameHistory:v.history===ref.history,...t&&{control:t.tag,
+      identical:t.trajectory===v.trajectory&&t.footprint===v.footprint}};
+  });
+}
+
 export function checkMeter(v,review){
   if(!v.families)return;
   const data=v.families,{initial,extra}=review.groups;
@@ -110,13 +141,14 @@ function joinedTrials(book,ideas,review){
     const t=evidence(tag);
     checkMeter(t,review);
     return {tag,totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
-      additions:t.enrolled.length,source:t.source,manifest:t.code.manifest,footprint:t.footprint,
+      additions:t.enrolled.length,source:t.source,cohort:t.reference,history:t.prior,cost:t.cost,manifest:t.code.manifest,footprint:t.footprint,
       ...t.families&&{families:t.families},trajectory:t.trajectory??null,paired:t.paired??null,effort:t.jointEffort??null,needs:t.needs??null,...t.pulse&&{pulse:t.pulse},
       ...t.likeness&&{likeness:t.likeness,projections:t.projections},
       ...t.analogyOrder&&{ordering:t.analogyOrder},...t.signalTests&&{signals:t.signalTests},...t.activity&&{activity:t.activity},...t.extrapolations&&{outcomes:t.extrapolations}};
   });
   return {links,order,interventions,scales:batch.scales,all:batch.all,primary:batch.primary,
-    byQuestion:batch.byQuestion,adversarial:batch.adversarial,native};
+    byQuestion:batch.byQuestion,adversarial:batch.adversarial,native,
+    comparison:pairedVerdicts(native.slice(native.findIndex(t=>t.tag==='U313z')),'U313z')};
 }
 function groundDisplay(result){
   const {rows,results}=result;

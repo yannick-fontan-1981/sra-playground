@@ -112,6 +112,23 @@ function bindRoutes(){
   apply(byId.get('W014'));
 }
 
+function panelHistory(native){
+  const paired=joined.comparison;
+  const summary=t=>native.find(v=>v.tag===t.tag);
+  const usage=paired.filter(t=>t.parts);
+  const coverage=usage.length?'<h4>Répartition des familles par passage mesuré</h4>'+
+    table(['Passage','Deux côtés','Modèle seul','Principe seul','Aucun appel','Deux fonctions avant le geste','Témoin sans compteur'],
+      usage.map(t=>[qr(t.tag),...t.parts.map(fmt),fmt(summary(t).families.initial.twoAddressesDecision),
+        t.control?(t.identical?'Identique à ':'Diffère de ')+t.control:'En attente']))+
+    '<p class="hint">Les quatre premières catégories sont disjointes. La colonne des deux fonctions avant un geste est incluse dans la première.</p>':'';
+  return '<section class="lab-gap" id="panelHistory"><h3>Les résultats du panel changent-ils ?</h3>'+
+    '<p>Chaque ligne porte sur les mêmes 138 jeux. Les deux dernières colonnes comparent chaque score et toute la suite des gestes à la référence U313z. Une égalité des totaux seule ne suffit pas.</p>'+
+    table(['Passage','Jeux','Niveaux','Gestes','Annulations','Reprises','Scores identiques','Gestes identiques'],paired.map(t=>{
+      const r=summary(t),mark=v=>v?'Oui':'Non';
+      return [qr(t.tag),fmt(r.totals.finished),fmt(r.totals.won),fmt(r.totals.gestures),fmt(r.cost.undo),fmt(r.cost.reset),mark(t.scores),mark(t.moves)];
+    }))+coverage+'<p class="hint">Les résultats avec et sans compteur servent à contrôler la mesure. Les passages répétés sur ce panel ne sont pas des évaluations sur de nouveaux univers.</p></section>';
+}
+
 function activityPanel(native){
   const group=data.review.groups,base=group.initial,extra=group.extra;
   const v=native.findLast(t=>t.families);
@@ -134,8 +151,9 @@ function activityPanel(native){
     row('Familles avec un appel côté modèle',a.model,a.pairs)+
     row('Familles avec un appel côté principe',a.principle,a.pairs)+
     row('Même geste, fonctions distinctes',a.twoAddressesTogether,a.pairs)+'</div></div>':'';
-  const control=v&&native.find(t=>!t.families&&t.policy===v.policy&&t.manifest&&t.manifest===v.manifest&&t.trajectory);
-  const checked=control&&control.trajectory===v.trajectory&&control.footprint===v.footprint;
+  const pair=v&&joined.comparison.find(t=>t.tag===v.tag);
+  const control=pair?.control&&native.find(t=>t.tag===pair.control);
+  const checked=control&&pair.identical;
   const comparison=checked?'<p class="hint">Contrôle de mesure · mêmes modules, mêmes scores et mêmes gestes que '+control.tag+' sans compteur.</p>':
     control?'<p class="caution">Le témoin '+control.tag+' diffère du passage mesuré.</p>':'';
   const count=(n,txt)=>'<div><b>'+fmt(n)+'</b><span>'+txt+'</span></div>';
@@ -164,7 +182,7 @@ function fieldSummary(){
     '<div class="barline"><h3>Dernier panel masqué · '+last.tag+'</h3><span class="badge">'+last.totals.finished+' jeux sur 138</span></div>'+
     '<p>'+fmt(last.totals.won)+' niveaux gagnés sur 931 · '+fmt(last.totals.gestures)+' gestes · '+last.additions+' nouvelle'+(last.additions>1?'s admissions':' admission')+'.</p>'+
     (last.lostGames||last.lostLevels?'<p class="caution">Essai écarté · '+losses(last)+'. Dernier passage sans perte · '+reference.tag+', '+fmt(reference.totals.finished)+' jeux et '+fmt(reference.totals.won)+' niveaux.</p>':'<p>Aucune perte de jeu ou de niveau relevée par l’examinateur.</p>')+
-    flowPanel(native)+jointEffects()+roleSummary()+signalPanel(native)+native.map(r=>{
+    panelHistory(native)+flowPanel(native)+jointEffects()+roleSummary()+signalPanel(native)+native.map(r=>{
       const pulse=r.pulse,z=r.likeness,u=r.ordering;
       const notes=[];
       if(r.lostGames||r.lostLevels)notes.push('Essai écarté · '+losses(r)+'.');
