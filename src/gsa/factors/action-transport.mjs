@@ -2,18 +2,18 @@
 // and moving the resulting operation are different hypotheses. A point
 // outside the transformed support need not have a corresponding image.
 import {key,unit,move,vector,at} from './scene.mjs';
-import {indices} from './collections.mjs';
-import {displace,geometry,propose,shifts,same} from './permutation.mjs';
+import {indices,modulo} from './collections.mjs';
+import {inverse,displace,geometry,propose,shifts,same} from './permutation.mjs';
 import {opKey} from './effects.mjs';
 
 const aspect=([x,y],t)=>{
   const [u,v]=t&1?[y,x]:[x,y];
   return [(t&2?-1:1)*u,(t&4?-1:1)*v];
 };
-export function carry(points,p,from,to,view=0){
+export function carry(points,p,from,to,view=0,normalize=p=>p){
   if(!from||!to||points.length!==p.length)return;
   const lookup=new Map(points.map((q,i)=>[key(q),i]));
-  const world=i=>lookup.get(key(at(to,aspect(vector(from,points[i]),view))));
+  const world=i=>lookup.get(key(normalize(at(to,aspect(vector(from,points[i]),view)))));
   const image=indices(p.length),source=new Set(),dest=new Set();
   for(const [i,j]of p.entries()){
     if(i===j)continue;
@@ -24,6 +24,62 @@ export function carry(points,p,from,to,view=0){
   }
   if(!source.size||[...source].some(i=>!dest.has(i)))return;
   return image;
+}
+
+// A repeated finite layout suggests a second geometry. Keep the cut
+// open unless the samples fill its rectangular product and there is a
+// visible wrap from the far side. An incomplete support cannot invent
+// the missing sites of that product.
+export function periodicSupport(points){
+  const axes=[0,1].map(j=>[...new Set(points.map(p=>p[j]))].sort((a,b)=>a-b));
+  const sizes=axes.map(a=>a.length);
+  if(sizes[0]*sizes[1]!==points.length||sizes.some(n=>n<2))return;
+  const step=axes.map(a=>a[1]-a[0]);
+  if(!axes.every((a,j)=>a.every((t,i)=>t===a[0]+i*step[j])))return;
+  const reduce=p=>p.map((v,j)=>axes[j][0]+modulo(v-axes[j][0],sizes[j]*step[j]));
+  const wraps=p=>p.some((j,i)=>[0,1].some(k=>sizes[k]>2&&
+    Math.abs(points[i][k]-points[j][k])===(sizes[k]-1)*step[k]));
+  return {step,reduce,wraps};
+}
+// A facing, orientation or phase can be relative to the address. Test
+// the common sign first, then alternate signs on either or both axes.
+// Which gestures are homologous comes from observations, not the goal.
+function neighbours(points,controls,grouped,a,p,lattice){
+  const joint=[];
+  let counter=false;
+  const close=lattice?.wraps(p)?lattice.reduce:undefined;
+  for(const [j,b]of controls.entries()){
+    if(a.role!==b.role||!a.command.p||!b.command.p)continue;
+    const direct=carry(points,p,a.anchor,b.anchor);
+    const next=direct??(close&&carry(points,p,a.anchor,b.anchor,0,close));
+    if(!next)continue;
+    const reverse=inverse(next);
+    const d=vector(a.anchor,b.anchor);
+    const grade=q=>grouped[j].every(r=>same(displace(r.before,q),r.after));
+    const plus=grade(next),minus=grade(reverse);
+    if(!plus&&minus)counter=true;
+    joint.push({j,next,reverse,plus,minus,closed:!direct,d});
+  }
+  if(!joint.length)return [];
+  // Never choose the inverse because it happens to lead to a desired
+  // result. Require an observed counterexample to the common sign.
+  const coefficients=counter&&lattice?[0,1,2,3]:[0];
+  const variants=[];
+  for(const mask of coefficients){
+    const nodes=[];
+    let accepted=true;
+    for(const {j,next,reverse,plus,minus,closed,d}of joint){
+      const diff=lattice?d.map((n,i)=>n/lattice.step[i]):d;
+      if(mask&&diff.some(x=>!Number.isInteger(x)))continue;
+      const flip=Number(!!(mask&1))*diff[0]+Number(!!(mask&2))*diff[1];
+      const invert=flip%2!==0;
+      if(invert?!minus:!plus){accepted=false;break}
+      nodes.push({j,p:invert?reverse:next,kind:mask?'conditionalSign':closed?'periodic':'translation',
+        extra:(mask ? .13 : 0)+(closed ? .05 : 0)});
+    }
+    if(accepted)variants.push(...nodes);
+  }
+  return variants;
 }
 
 function framesFor(experiment,control){
@@ -61,6 +117,7 @@ function grades(records,i,models){
 }
 export function projectControls(points,controls,history,values,stats,transfer=true){
   const geometryOf=geometry(points),predictions=controls.map(()=>new Map());
+  const lattice=periodicSupport(points);
   const grouped=controls.map((_,i)=>history.filter(t=>t.variable===i));
   const emit=(index,p,cost,origin,kind,measured)=>{
     const {shown,refuted}=grades(history,index,p);
@@ -82,10 +139,20 @@ export function projectControls(points,controls,history,values,stats,transfer=tr
       const cost=(t.form==='order'?0:.1)+.2/(1+rows.length*t.support);
       emit(i,t.p,cost,i,t.form,true);
       if(!transfer)continue;
+      const a=controls[i];
+      const project=a.command.p&&transfer!=='independent';
+      if(project){
+        for(const z of neighbours(points,controls,grouped,a,t.p,lattice))
+          if(i!==z.j)emit(z.j,z.p,cost+.2+z.extra,i,z.kind,false);
+        // Relocating the very same role on the support is an
+        // intervention. A change of its axes requires independent
+        // evidence on an external control.
+        if(a.role==='site')continue;
+      }
       for(const [j,b]of controls.entries()){
         if(i===j)continue;
-        const a=controls[i];
         for(const turn of framesFor(a,b)){
+          if(project&&turn===0)continue;
           const p=carry(points,t.p,a.anchor,b.anchor,turn);
           if(!p)continue;
           // A reflected geometry is cheaper if the observed inputs

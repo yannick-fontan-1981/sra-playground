@@ -89,3 +89,30 @@ test('an exact match without credit rules out a proposed end, allowing a separat
   assert.equal(pilot.propose(next,[5,6],4),undefined);
   assert.equal(pilot.counts.credited,0);
 });
+
+import {periodicSupport} from '../../src/gsa/factors/action-transport.mjs';
+test('a periodic support needs a full product and observed closure',()=>{
+  const points=[[-2,-1],[0,-1],[2,-1],[-2,1],[0,1],[2,1]];
+  assert.equal(periodicSupport(points.slice(1)),undefined);
+  const chart=periodicSupport(points);
+  assert.ok(chart.wraps([1,2,0,3,4,5]));
+  assert(!chart.wraps([1,0,2,3,4,5]));
+  assert.deepEqual(chart.reduce([4,-1]),[-2,-1]);
+  assert.deepEqual(carry(points,[1,2,0,3,4,5],points[0],points[4],0,chart.reduce),[0,1,2,4,5,3]);
+});
+test('a reversal is inferred from a witnessed disagreement independently of a goal',()=>{
+  const s=boards(a,b),n=boards(c,b);
+  const [{field,before,after}]=fieldsInMotion(s,n);
+  const controls=tools(s,field,{d:6,p:[2,2]},[6]);
+  const history=[{variable:0,before,after}];
+  const first=projectControls(field.points,controls,history,after);
+  assert.equal(first.actions.find(t=>t.index===3).form,'translation');
+  assert.ok(!first.actions.some(t=>t.form==='conditionalSign'));
+  const updated=[2,0,1,4,5,3,6,7,8];
+  history.push({variable:3,before:after,after:updated});
+  const next=projectControls(field.points,controls,history,updated);
+  const onThird=next.actions.find(t=>t.index===6);
+  assert.equal(onThird.form,'conditionalSign');
+  assert.deepEqual(displace(updated,onThird.p),[2,0,1,4,5,3,8,6,7]);
+  assert.ok(!next.actions.some(t=>t.index===3&&!t.measured&&displace(after,t.p)[3]!==4));
+});

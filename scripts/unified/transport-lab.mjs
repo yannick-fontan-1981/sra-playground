@@ -51,7 +51,7 @@ function trial({w,h,axis,mixed,u,v,side,n,center,mode},enable){
   const here=grid=>render(grid,target,u,v,side,ink);
   const study=new TransportStudy(),menu=[6];
   // No transport beyond witnessed inputs in the comparison arm.
-  if(!enable)study.transfer=false;
+  study.transfer=enable;
   const start=here(a),dist=Math.floor((u-1)/2);
   let value=turn(a,0),view=here(value);
   const xy=(x,y)=>[start.x0+dist+x*(u+2),3+dist+y*(u+2)];
@@ -96,7 +96,7 @@ export function measure(){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const r=measure();console.log(JSON.stringify(r.total));
-  const file=evidence+'U358a-transport.json';
+  const file=evidence+'U358b-transport.json';
   if(process.argv.includes('--save'))save(file,r);
   else assert.deepEqual(read(file),r);
 }
