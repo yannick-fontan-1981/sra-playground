@@ -1,0 +1,702 @@
+[
+  {
+    "id": "C028525",
+    "pair": "W012.M.Q13.082~W021.P.Q06.085",
+    "group": "frame",
+    "hypothesis": "Une commande traduite doit viser le point que le récepteur occupera quand l’ordre arrivera.",
+    "challenge": "Faire tourner le récepteur après l’émission en conservant la commande traduite. Une visée figée doit alors échouer."
+  },
+  {
+    "id": "C215658",
+    "pair": "W108.M.Q13.058~W021.M.Q06.084",
+    "group": "frame",
+    "hypothesis": "Une réduction de distance calculée sur un profil décalé doit survivre à l’arrondi dans la grille d’arrivée.",
+    "challenge": "Translater le profil d’une demi-unité près du bord de deux cellules et contrôler la cellule réellement atteinte."
+  },
+  {
+    "id": "C095111",
+    "pair": "W041.M.Q13.057~W021.M.Q06.088",
+    "group": "frame",
+    "hypothesis": "Quand deux orientations restent admissibles, la projection doit conserver les deux jusqu’à une lecture dissymétrique.",
+    "challenge": "Ajouter un repère latéral sur une seule image réfléchie. Les réponses ne doivent plus se confondre."
+  },
+  {
+    "id": "C028469",
+    "pair": "W012.M.Q07.067~W021.M.Q06.087",
+    "group": "frame",
+    "hypothesis": "Le destinataire reconnu détermine l’origine locale à partir de laquelle exprimer le point transmis.",
+    "challenge": "Changer le destinataire en gardant le point absolu fixe. La coordonnée locale doit changer."
+  },
+  {
+    "id": "C264664",
+    "pair": "W137.P.Q12.079~W042.P.Q08.087",
+    "group": "frame",
+    "hypothesis": "Si le coût d’entretien absorbe la réserve, arrêter une tâche peut libérer le moyen requis par une autre.",
+    "challenge": "Décaler un seul prélèvement après la dernière tâche et vérifier si le remplacement devient superflu."
+  },
+  {
+    "id": "C140501",
+    "pair": "W065.M.Q06.023~W042.P.Q08.089",
+    "group": "frame",
+    "hypothesis": "Un moyen encore actif après le premier usage permet de différer l’arrêt jusqu’à la dernière correction.",
+    "challenge": "Intercaler une durée d’usure sans déplacer le moyen et comparer la dernière occasion de rectifier."
+  },
+  {
+    "id": "C056751",
+    "pair": "W022.M.Q03.072~W042.P.Q08.090",
+    "group": "frame",
+    "hypothesis": "Une permutation qui évite un trajet ne permet de conclure que si le dernier poste reste occupé au contrôle.",
+    "challenge": "Déplacer le dernier participant entre l’affectation et la lecture finale, à coût de trajet inchangé."
+  },
+  {
+    "id": "C336145",
+    "pair": "W196.P.Q14.026~W042.P.Q08.086",
+    "group": "frame",
+    "hypothesis": "Un détour qui respecte la dernière échéance doit rester candidat tant qu’aucune borne ne l’exclut.",
+    "challenge": "Insérer un cycle visuellement neutre qui consomme une unité. Tester si une seule continuation devient impossible."
+  },
+  {
+    "id": "C261017",
+    "pair": "W133.P.Q02.035~W047.P.Q11.030",
+    "group": "frame",
+    "hypothesis": "Deux commandes relatives peuvent désigner la même action une fois les déplacements ramenés au repère extérieur.",
+    "challenge": "Inverser seulement la seconde vue et répéter la commande locale. Comparer les deux vecteurs dans le premier repère."
+  },
+  {
+    "id": "C006871",
+    "pair": "W003.P.Q14.082~W047.P.Q11.030",
+    "group": "frame",
+    "hypothesis": "Deux gestes de même effet doivent rester équivalents si seule la marque de destination masque le déplacement.",
+    "challenge": "Déplacer le masque de lecture après les deux gestes et contrôler la position physique retrouvée."
+  },
+  {
+    "id": "C006676",
+    "pair": "W003.P.Q08.011~W047.M.Q09.040",
+    "group": "frame",
+    "hypothesis": "Une présence voisine peut ouvrir une interaction sans mouvement. La tentative peut malgré tout consommer une unité.",
+    "challenge": "Intercaler le même geste au bord puis hors de la portée, avec la même réserve initiale."
+  },
+  {
+    "id": "C009525",
+    "pair": "W004.P.Q05.015~W019.M.Q09.046",
+    "group": "frame",
+    "hypothesis": "Après un aller à sens unique, le côté depuis lequel on reprend l’objet peut interdire son nouvel usage.",
+    "challenge": "Revenir par l’autre face à durée égale. Un réarmement purement temporel ne devrait pas dépendre de la face."
+  },
+  {
+    "id": "C009443",
+    "pair": "W004.M.Q05.012~W019.P.Q09.042",
+    "group": "frame",
+    "hypothesis": "Le délai de réactivation peut courir à partir de l’immobilisation effective du porteur après un glissement.",
+    "challenge": "Allonger le glissement à intervalle de commandes constant et comparer l’instant du premier retour efficace."
+  },
+  {
+    "id": "C009301",
+    "pair": "W004.M.Q04.027~W019.M.Q09.049",
+    "group": "frame",
+    "hypothesis": "Une liaison qui ne devient réciproque qu’après activation peut rendre accessible une recharge à rapporter.",
+    "challenge": "Conserver la liaison ouverte à l’aller et couper seulement le retour. Comparer le stock à la seconde utilisation."
+  },
+  {
+    "id": "C236656",
+    "pair": "W118.P.Q06.007~W019.P.Q09.043",
+    "group": "frame",
+    "hypothesis": "La propriété rapportée peut changer de bénéficiaire lorsque le trajet de retour se termine par une remise.",
+    "challenge": "Permuter les porteurs uniquement à la remise puis vérifier lequel peut déclencher l’usage suivant."
+  },
+  {
+    "id": "C012823",
+    "pair": "W005.M.Q04.022~W036.M.Q02.052",
+    "group": "access",
+    "hypothesis": "Un passage alternatif dépend de l’existence des deux extrémités d’une liaison et du maintien de chaque étape obligatoire.",
+    "challenge": "Ouvrir le raccourci en déconnectant un relais imposé. Une arrivée directe ne suffit plus à valider le trajet."
+  },
+  {
+    "id": "C012936",
+    "pair": "W005.M.Q04.024~W036.P.Q02.051",
+    "group": "access",
+    "hypothesis": "Une voie de retour réutilisable rend abordable un détour auparavant trop long.",
+    "challenge": "Comparer deux itinéraires de même longueur apparente en consommant le droit de retour avant le second."
+  },
+  {
+    "id": "C015559",
+    "pair": "W005.P.Q08.014~W211.P.Q06.063",
+    "group": "access",
+    "hypothesis": "Une exception locale peut permettre l’accès tout en imposant le point de reprise à la sortie.",
+    "challenge": "Entrer grâce à une exception puis tenter de reprendre depuis chacun des deux côtés du passage."
+  },
+  {
+    "id": "C128787",
+    "pair": "W058.M.Q10.067~W211.P.Q06.069",
+    "group": "access",
+    "hypothesis": "Immobiliser un objet peut libérer le passage ou seulement révéler sa position. Les deux lectures modifient le coût estimé de sortie.",
+    "challenge": "Donner la même information sans immobiliser l’objet et comparer les voies matériellement libres."
+  },
+  {
+    "id": "C017445",
+    "pair": "W006.M.Q07.083~W049.P.Q09.095",
+    "group": "access",
+    "hypothesis": "Une réinitialisation partielle peut conserver un débit différé qui sera imputé avant le prochain verdict.",
+    "challenge": "Rétablir la même réserve visible avec et sans dette antérieure et relire le solde immédiatement après le contrôle."
+  },
+  {
+    "id": "C017655",
+    "pair": "W006.P.Q06.074~W049.P.Q09.097",
+    "group": "access",
+    "hypothesis": "La confirmation qui arrête une source périodique peut laisser son dernier crédit expirer avant la lecture suivante.",
+    "challenge": "Décaler la confirmation d’une impulsion, sans changer la date du verdict, et contrôler la présence du crédit."
+  },
+  {
+    "id": "C104735",
+    "pair": "W047.M.Q11.060~W039.P.Q09.051",
+    "group": "access",
+    "hypothesis": "Si une réaction spontanée va annuler le premier effet, anticiper le second geste peut créer une fenêtre de recouvrement.",
+    "challenge": "Garder les deux gestes et intercaler une impulsion neutre. Vérifier la coexistence au même instant."
+  },
+  {
+    "id": "C016590",
+    "pair": "W006.P.Q06.071~W039.P.Q09.051",
+    "group": "access",
+    "hypothesis": "Un dispositif qui s’entretient seul peut rester actif jusqu’au déclenchement du second appui.",
+    "challenge": "Couper l’entretien après la première activation et garder le même délai avant le second appui."
+  },
+  {
+    "id": "C021219",
+    "pair": "W007.M.Q09.024~W037.M.Q10.002",
+    "group": "access",
+    "hypothesis": "La portée utile d’un porteur peut être bornée à la fois par son autonomie de déplacement et par sa durée de service.",
+    "challenge": "À dépense identique, retarder la relève puis comparer la distance encore franchissable."
+  },
+  {
+    "id": "C021833",
+    "pair": "W007.P.Q14.048~W138.M.Q02.001",
+    "group": "access",
+    "hypothesis": "Une information reçue au poste peut autoriser le remplaçant uniquement si le droit suit le poste.",
+    "challenge": "Faire circuler l’information avant puis après la relève, et tester le même geste avec le nouvel occupant."
+  },
+  {
+    "id": "C088568",
+    "pair": "W038.M.Q08.073~W138.M.Q02.001",
+    "group": "access",
+    "hypothesis": "Une autorisation renouvelée durant un service peut ou non survivre au changement de titulaire.",
+    "challenge": "Échanger les titulaires juste après le renouvellement en maintenant les fonctions et les échéances fixes."
+  },
+  {
+    "id": "C023844",
+    "pair": "W008.M.Q09.057~W214.M.Q06.031",
+    "group": "access",
+    "hypothesis": "Un apport extérieur doit couvrir toute la période où l’appui est requis, y compris le transfert de responsabilité.",
+    "challenge": "Retarder la livraison d’un seul instant tout en conservant le total livré et la situation finale."
+  },
+  {
+    "id": "C054498",
+    "pair": "W020.P.Q03.056~W214.M.Q06.031",
+    "group": "access",
+    "hypothesis": "La première validation peut créer une dette qui doit rester acquittée pendant la préparation suivante.",
+    "challenge": "Effectuer les mêmes préparations en ordre inverse et relever le premier instant où une dette réapparaît."
+  },
+  {
+    "id": "C060558",
+    "pair": "W023.P.Q08.077~W214.P.Q06.039",
+    "group": "access",
+    "hypothesis": "La relève peut maintenir la fonction de garde et simultanément neutraliser l’effet du nouveau gardien.",
+    "challenge": "Effectuer la relève avec puis sans chevauchement et mesurer séparément le maintien et le nouvel effet."
+  },
+  {
+    "id": "C022443",
+    "pair": "W008.P.Q09.024~W016.M.Q03.057",
+    "group": "access",
+    "hypothesis": "Le tableau de couverture peut encore afficher un appui dont la durée individuelle est déjà dépassée.",
+    "challenge": "Comparer la dernière lecture avant expiration à la première après rafraîchissement, avec et sans relève."
+  },
+  {
+    "id": "C025845",
+    "pair": "W009.P.Q08.013~W200.M.Q03.059",
+    "group": "count",
+    "hypothesis": "La couverture de chaque région peut dépendre de l’ordre d’enregistrement des groupes qui la composent.",
+    "challenge": "Permuter l’ordre de deux régions sans modifier leur contenu et relire les contributions acceptées."
+  },
+  {
+    "id": "C026170",
+    "pair": "W010.M.Q01.088~W035.P.Q03.050",
+    "group": "count",
+    "hypothesis": "Compter une série comme une occurrence unique peut faire passer une minorité sous son quota de représentation.",
+    "challenge": "Séparer une série en deux par une frontière sans changer les effectifs et recalculer la proportion."
+  },
+  {
+    "id": "C027424",
+    "pair": "W010.M.Q01.088~W200.M.Q03.054",
+    "group": "count",
+    "hypothesis": "Un bloc de répétitions peut solder une obligation globale seulement lors de sa clôture.",
+    "challenge": "Fermer deux blocs de même contenu à des instants différents et observer quand la couverture devient complète."
+  },
+  {
+    "id": "C027762",
+    "pair": "W010.P.Q08.026~W200.P.Q03.051",
+    "group": "count",
+    "hypothesis": "Un dernier élément apparemment facultatif peut servir à réparer une obligation créée par un événement antérieur.",
+    "challenge": "Omettre ce dernier élément dans deux historiques qui diffèrent uniquement par l’apparition de la dette."
+  },
+  {
+    "id": "C093182",
+    "pair": "W040.M.Q07.082~W011.P.Q08.093",
+    "group": "count",
+    "hypothesis": "Une observation qui appartient à deux épisodes ne doit être facturée qu’une fois avant de décider si une seconde mesure est abordable.",
+    "challenge": "Déplacer la coupure des épisodes de part et d’autre de la même lecture et comparer la réserve calculée."
+  },
+  {
+    "id": "C224191",
+    "pair": "W112.P.Q11.025~W011.P.Q08.093",
+    "group": "count",
+    "hypothesis": "Un geste refusé au centre peut payer une information périphérique utile tout en consommant une unité du budget.",
+    "challenge": "Comparer deux tentatives immobiles dont une seule modifie l’indicateur de coût et vérifier la réserve pour la suite."
+  },
+  {
+    "id": "C335327",
+    "pair": "W195.P.Q06.091~W011.P.Q08.096",
+    "group": "count",
+    "hypothesis": "Une contradiction indépendante peut justifier la révision d’un critère malgré plusieurs témoignages issus de la même source.",
+    "challenge": "Dupliquer une lecture existante puis la remplacer par un second capteur réellement indépendant."
+  },
+  {
+    "id": "C335215",
+    "pair": "W195.M.Q07.032~W011.P.Q08.092",
+    "group": "count",
+    "hypothesis": "Un franchissement de seuil peut éliminer une hypothèse additive si les actions isolées et leur combinaison sont mesurées séparément.",
+    "challenge": "Conserver le total en retirant un des deux contributeurs et vérifier si la prévision rivale redevient possible."
+  },
+  {
+    "id": "C121340",
+    "pair": "W054.P.Q09.002~W207.M.Q06.016",
+    "group": "count",
+    "hypothesis": "Préparer une ressource avant une autre tâche peut laisser sa maturation se terminer pendant le trajet.",
+    "challenge": "Inverser les tâches à trajet constant puis déterminer si une attente ou un retour devient nécessaire."
+  },
+  {
+    "id": "C242741",
+    "pair": "W121.M.Q04.006~W207.M.Q06.015",
+    "group": "count",
+    "hypothesis": "Une remise irréversible peut condamner le passage dont dépend encore une région. Il faut alors dégager cette région en premier.",
+    "challenge": "Inverser la sortie et la remise sans changer le contenu livré puis mesurer les zones encore accessibles."
+  },
+  {
+    "id": "C121218",
+    "pair": "W054.M.Q08.051~W207.M.Q06.011",
+    "group": "count",
+    "hypothesis": "Quand le détecteur exige une entrée, occuper la zone avant l’armement ne remplit pas la précondition suivante.",
+    "challenge": "Comparer une présence continue à une sortie suivie d’une entrée après armement."
+  },
+  {
+    "id": "C220182",
+    "pair": "W109.P.Q07.069~W123.M.Q02.002",
+    "group": "count",
+    "hypothesis": "La priorité acquise par attente peut changer le bénéficiaire, à condition que le relais soit accessible au nouveau titulaire.",
+    "challenge": "Intervertir seulement les durées d’attente puis éloigner le bénéficiaire prioritaire hors de portée."
+  },
+  {
+    "id": "C220033",
+    "pair": "W109.M.Q12.047~W123.M.Q02.005",
+    "group": "count",
+    "hypothesis": "Une relève réalisable en nombre peut échouer si l’ordre des tours interdit de choisir le remplaçant libre.",
+    "challenge": "Rendre un seul participant indisponible avant puis après son tour et comparer la continuité du service."
+  },
+  {
+    "id": "C036931",
+    "pair": "W015.P.Q07.038~W043.P.Q02.002",
+    "group": "count",
+    "hypothesis": "La même offre peut concerner plusieurs porteurs. La portée du relais permet de choisir une position qui distingue les bénéficiaires.",
+    "challenge": "Déplacer seulement le relais pour exclure un candidat et observer quel porteur répond à l’offre."
+  },
+  {
+    "id": "C062907",
+    "pair": "W025.M.Q09.095~W051.M.Q05.026",
+    "group": "conclusion",
+    "hypothesis": "Un solde visible à l’arrivée peut être débité avant qu’un second participant ait eu le temps de répondre.",
+    "challenge": "Permuter le dernier débit et la réaction attendue sans changer le trajet ni le prix total."
+  },
+  {
+    "id": "C063150",
+    "pair": "W025.P.Q09.004~W051.M.Q05.026",
+    "group": "conclusion",
+    "hypothesis": "Une reprise autorisée pendant un état intermédiaire peut avancer la dernière réaction avant la clôture.",
+    "challenge": "Commencer la reprise juste avant puis juste après la disparition de cet état et dater le verdict."
+  },
+  {
+    "id": "C123864",
+    "pair": "W056.P.Q09.064~W051.M.Q05.028",
+    "group": "conclusion",
+    "hypothesis": "Un affichage retardé peut faire croire qu’une ressource terminale a déjà été employée ou qu’elle reste disponible.",
+    "challenge": "Comparer une lecture immédiate et une lecture stabilisée du même stock sans émettre de commande supplémentaire."
+  },
+  {
+    "id": "C123971",
+    "pair": "W056.P.Q09.091~W051.P.Q05.026",
+    "group": "conclusion",
+    "hypothesis": "Une réaction de fin de tour peut défaire la condition finale entre son apparition et sa validation.",
+    "challenge": "Produire le même état une fois avant et une fois après la réaction automatique puis comparer le verdict."
+  },
+  {
+    "id": "C272612",
+    "pair": "W141.P.Q06.062~W004.M.Q04.024",
+    "group": "conclusion",
+    "hypothesis": "Réparer une branche par une substitution peut consommer le droit de retour nécessaire à la suite.",
+    "challenge": "Substituer deux producteurs de même capacité dont un seul impose une traversée supplémentaire."
+  },
+  {
+    "id": "C065012",
+    "pair": "W027.P.Q08.089~W004.M.Q04.030",
+    "group": "conclusion",
+    "hypothesis": "Une dernière correction n’est sûre que si la sortie de secours est repérée depuis la bonne entrée.",
+    "challenge": "Prendre la même liaison depuis l’autre extrémité et contrôler le point exact où la reprise sera possible."
+  },
+  {
+    "id": "C272496",
+    "pair": "W141.M.Q02.001~W004.M.Q04.025",
+    "group": "conclusion",
+    "hypothesis": "Le remplaçant peut posséder le droit du poste sans disposer de la place requise pour revenir.",
+    "challenge": "Bloquer la place de réception après la relève sans modifier le droit exercé au départ."
+  },
+  {
+    "id": "C101202",
+    "pair": "W045.M.Q03.077~W027.P.Q06.028",
+    "group": "conclusion",
+    "hypothesis": "Le respect de chaque quota local peut exiger de réserver le moyen commun avant le début de la deuxième tâche.",
+    "challenge": "Garder chaque quota constant et laisser la première tâche occuper la dernière place de la seconde."
+  },
+  {
+    "id": "C101401",
+    "pair": "W045.P.Q08.100~W027.P.Q06.029",
+    "group": "conclusion",
+    "hypothesis": "Un segment commun raccourcit le trajet seulement si les deux participants peuvent encore le rejoindre à temps.",
+    "challenge": "Décaler la deuxième décision sans changer les distances et vérifier si la jonction reste profitable."
+  },
+  {
+    "id": "C067727",
+    "pair": "W028.P.Q06.026~W197.M.Q03.029",
+    "group": "conclusion",
+    "hypothesis": "Une distribution qui suffit aux tâches courantes peut laisser une réserve de secours insuffisante en cas de perte du premier bénéficiaire.",
+    "challenge": "Garder le total identique et retirer tour à tour le plus grand puis le plus petit bénéficiaire."
+  },
+  {
+    "id": "C102411",
+    "pair": "W045.M.Q06.051~W197.P.Q03.025",
+    "group": "conclusion",
+    "hypothesis": "Une somme qui franchit le seuil collectif peut être trop concentrée pour satisfaire une majorité de destinataires.",
+    "challenge": "Redistribuer la même quantité entre les membres et compter les seuils individuels franchis."
+  },
+  {
+    "id": "C070889",
+    "pair": "W030.P.Q06.028~W140.P.Q06.062",
+    "group": "conclusion",
+    "hypothesis": "Réserver à l’avance un emplacement peut rendre possible une réparation après un recyclage incomplet.",
+    "challenge": "Affecter la dernière place à une autre tâche au moment du recyclage et tester la réparation en aval."
+  },
+  {
+    "id": "C109882",
+    "pair": "W049.M.Q09.094~W031.M.Q02.028",
+    "group": "conclusion",
+    "hypothesis": "Une compensation peut rétablir le montant requis en utilisant un lot dont l’origine interdit l’usage suivant.",
+    "challenge": "Échanger seulement les provenances des deux lots à total égal et tester les deux destinations."
+  },
+  {
+    "id": "C110557",
+    "pair": "W049.M.Q10.022~W140.P.Q06.070",
+    "group": "conclusion",
+    "hypothesis": "Le tarif induit par la commande précédente peut rendre incompatible une réservation déjà prise pour la destination.",
+    "challenge": "Atteindre le même embranchement avec le même solde mais par deux commandes finales différentes."
+  },
+  {
+    "id": "C229874",
+    "pair": "W115.M.Q04.025~W053.P.Q11.043",
+    "group": "resources",
+    "hypothesis": "Une réception saturée peut maintenir actif un relais de retour qui inhibe la commande utile.",
+    "challenge": "Laisser la réception pleine et neutraliser seulement la liaison de retour. Vérifier si la commande passe."
+  },
+  {
+    "id": "C072766",
+    "pair": "W031.P.Q09.012~W053.P.Q11.047",
+    "group": "resources",
+    "hypothesis": "Si l’émission directe est refusée, un relais déjà chargé peut encore fournir la réponse attendue.",
+    "challenge": "Vider le relais sans rétablir l’autorisation directe puis tenter exactement la même émission."
+  },
+  {
+    "id": "C073428",
+    "pair": "W031.M.Q03.058~W116.M.Q06.047",
+    "group": "resources",
+    "hypothesis": "Une classe insuffisamment couverte peut dépendre du même relais à plusieurs moments. Sa persistance détermine la couverture finale.",
+    "challenge": "Conserver les demandes et remplacer le relais permanent par un relais à usage unique."
+  },
+  {
+    "id": "C117584",
+    "pair": "W053.M.Q01.029~W116.M.Q06.050",
+    "group": "resources",
+    "hypothesis": "Quand un raccourci cesse d’être le meilleur chemin, la remise par un intermédiaire peut modifier la forme livrée.",
+    "challenge": "Comparer deux trajets de même coût dont un seul traverse la station de transformation."
+  },
+  {
+    "id": "C052463",
+    "pair": "W019.M.Q09.028~W212.P.Q08.079",
+    "group": "resources",
+    "hypothesis": "Un appui qui expire après un certain temps peut cesser avant l’arrivée sans interrompre le mouvement déjà engagé.",
+    "challenge": "Interrompre l’appui juste avant puis juste après la mise en mouvement et comparer les positions finales."
+  },
+  {
+    "id": "C062582",
+    "pair": "W024.M.Q06.046~W212.P.Q08.072",
+    "group": "resources",
+    "hypothesis": "Des appuis attribués aux bons groupes peuvent suffire lors des lectures périodiques malgré une brève interruption entre elles.",
+    "challenge": "Décaler la phase des lectures en préservant exactement les intervalles d’occupation."
+  },
+  {
+    "id": "C355091",
+    "pair": "W211.M.Q02.007~W038.P.Q08.020",
+    "group": "resources",
+    "hypothesis": "Un dernier usage du porteur peut libérer un appui utile mais rendre le reste du trajet trop cher.",
+    "challenge": "Conserver la taxe de passage et donner au porteur une utilisation de plus. Mesurer si le détour évité compense la taxe."
+  },
+  {
+    "id": "C089960",
+    "pair": "W039.M.Q08.051~W060.M.Q09.051",
+    "group": "resources",
+    "hypothesis": "Deux occupations simultanées peuvent donner un seul effet si le premier contact a été enregistré avant l’ouverture de la fenêtre.",
+    "challenge": "Comparer une présence anticipée et une entrée pendant la fenêtre avec la même occupation à la lecture."
+  },
+  {
+    "id": "C090097",
+    "pair": "W039.M.Q08.074~W060.P.Q09.058",
+    "group": "resources",
+    "hypothesis": "Des apports opposés peuvent atteindre un seuil avant de s’annuler si la fenêtre de maintien reste ouverte.",
+    "challenge": "Inverser l’ordre des apports à somme constante et mesurer le franchissement avant la clôture."
+  },
+  {
+    "id": "C089310",
+    "pair": "W039.P.Q08.071~W006.M.Q09.004",
+    "group": "resources",
+    "hypothesis": "Une alimentation continue peut faire progresser l’horloge du terrain pendant l’attente du porteur et déplacer le créneau de reprise.",
+    "challenge": "Suspendre seulement l’alimentation pendant l’attente puis dater séparément les deux horloges."
+  },
+  {
+    "id": "C112197",
+    "pair": "W050.P.Q11.030~W062.M.Q03.078",
+    "group": "resources",
+    "hypothesis": "Deux commandes qui conduisent au même point peuvent constituer deux solutions de secours ou utiliser le même moyen fragile.",
+    "challenge": "Retirer un seul moyen d’action et chercher une attribution complète qui reproduise les deux vues."
+  },
+  {
+    "id": "C221648",
+    "pair": "W110.P.Q06.030~W062.M.Q03.072",
+    "group": "resources",
+    "hypothesis": "Permuter deux affectations peut permettre aux services de partager un réglage tout en respectant le verdict global.",
+    "challenge": "Fixer la première affectation, varier seulement le droit de partager le réglage et comparer le coût minimal."
+  },
+  {
+    "id": "C348975",
+    "pair": "W208.M.Q02.002~W062.M.Q03.078",
+    "group": "resources",
+    "hypothesis": "Plusieurs affectations paraissent possibles mais peuvent toutes dépendre du même accès local.",
+    "challenge": "Supprimer le relais commun sans modifier les distances aux postes et recalculer les affectations possibles."
+  },
+  {
+    "id": "C349042",
+    "pair": "W208.M.Q02.084~W062.P.Q03.076",
+    "group": "resources",
+    "hypothesis": "Une nouvelle place disponible peut lever la saturation sans autoriser toutes les associations si les trajets se croisent.",
+    "challenge": "Permuter les postes d’arrivée en maintenant leurs capacités et comparer les affectations réalisables."
+  },
+  {
+    "id": "C081434",
+    "pair": "W034.P.Q09.012~W208.M.Q03.017",
+    "group": "memory",
+    "hypothesis": "L’autorisation d’un second porteur peut maintenir le service si le premier devient indisponible au moment de la commande.",
+    "challenge": "Retirer le premier porteur après l’autorisation commune et comparer une sélection cumulative à une sélection exclusive."
+  },
+  {
+    "id": "C087557",
+    "pair": "W037.M.Q10.006~W208.M.Q03.012",
+    "group": "memory",
+    "hypothesis": "Deux participants joints par des chemins courts peuvent constituer une seule source de confirmation si leurs chemins partagent un relais.",
+    "challenge": "Couper le relais commun puis l’une des deux branches séparément et comparer les signaux survivants."
+  },
+  {
+    "id": "C087791",
+    "pair": "W037.P.Q10.075~W208.P.Q06.052",
+    "group": "memory",
+    "hypothesis": "Un support transparent permet parfois à la commande de toucher un second participant dont la réponse annule la première.",
+    "challenge": "Masquer uniquement le second participant puis mesurer la contribution du premier à position et commande fixes."
+  },
+  {
+    "id": "C222806",
+    "pair": "W111.P.Q02.042~W055.P.Q06.077",
+    "group": "memory",
+    "hypothesis": "L’ordre des impulsions de retour peut indiquer à la source comment réorienter la prochaine commande.",
+    "challenge": "Permuter les deux dernières impulsions sans déplacer les destinations et contrôler la direction suivante."
+  },
+  {
+    "id": "C128874",
+    "pair": "W059.M.Q09.002~W055.M.Q06.074",
+    "group": "memory",
+    "hypothesis": "Un cycle peut devenir utile quand il permet à une préparation de mûrir puis de confirmer l’arrêt de la source.",
+    "challenge": "Raccourcir le cycle sans modifier l’état de retour et observer si la confirmation arrive encore à temps."
+  },
+  {
+    "id": "C129660",
+    "pair": "W059.P.Q09.071~W119.P.Q14.026",
+    "group": "memory",
+    "hypothesis": "Un tour de recharge n’est utile que s’il rétablit la source avant la dernière occasion de l’utiliser.",
+    "challenge": "Ajouter un délai de recharge sur une seule source et repérer la première répétition qui rend l’échéance inaccessible."
+  },
+  {
+    "id": "C243245",
+    "pair": "W122.P.Q09.083~W054.M.Q08.027",
+    "group": "memory",
+    "hypothesis": "Une réinitialisation peut recharger une ressource tout en conservant un événement qui interdit la préparation suivante.",
+    "challenge": "Repartir du même stock visible après une réinitialisation et après une recharge ordinaire puis réessayer la préparation."
+  },
+  {
+    "id": "C225548",
+    "pair": "W113.M.Q07.090~W054.M.Q08.023",
+    "group": "memory",
+    "hypothesis": "Un événement isolé peut changer le droit au second départ sans modifier le réglage visible à l’arrivée.",
+    "challenge": "Construire deux historiques de même état final en omettant une seule occurrence de cet événement."
+  },
+  {
+    "id": "C225418",
+    "pair": "W113.P.Q09.015~W048.M.Q09.083",
+    "group": "memory",
+    "hypothesis": "Une émission déjà reçue peut conserver son effet après rétablissement matériel et éviter de payer une nouvelle émission.",
+    "challenge": "Annuler juste avant puis juste après la réception et contrôler la première action encore nécessaire."
+  },
+  {
+    "id": "C346528",
+    "pair": "W206.M.Q09.084~W010.M.Q01.034",
+    "group": "memory",
+    "hypothesis": "Après une annulation partielle, la mémoire doit distinguer les obligations rétablies de celles qui restent soldées.",
+    "challenge": "Comparer deux retours à l’image initiale qui diffèrent par une seule conséquence persistante."
+  },
+  {
+    "id": "C259675",
+    "pair": "W132.P.Q06.089~W108.P.Q13.059",
+    "group": "memory",
+    "hypothesis": "Un signe peut fournir séparément l’intervalle de lecture et la variation de hauteur nécessaires pour estimer un débit.",
+    "challenge": "Doubler l’intervalle en gardant le même écart de hauteur puis vérifier que le débit estimé est divisé par deux."
+  },
+  {
+    "id": "C258894",
+    "pair": "W132.P.Q06.089~W003.P.Q08.045",
+    "group": "memory",
+    "hypothesis": "Les deux parties d’une commande peuvent être visibles à des moments distincts sans jamais composer une instruction valide.",
+    "challenge": "Faire apparaître les mêmes fragments ensemble puis successivement et comparer la réponse."
+  },
+  {
+    "id": "C259645",
+    "pair": "W132.P.Q08.049~W108.M.Q13.057",
+    "group": "memory",
+    "hypothesis": "Une plage de positions compatibles avec une vue décalée doit être prédite avant de dévoiler la mesure suivante.",
+    "challenge": "Masquer la lecture de contrôle puis vérifier si la valeur révélée se situe dans l’intervalle annoncé."
+  },
+  {
+    "id": "C259546",
+    "pair": "W132.M.Q09.083~W108.M.Q13.051",
+    "group": "memory",
+    "hypothesis": "Une hauteur après redémarrage renseigne sur le stock récupéré seulement si les origines des deux vues sont alignées.",
+    "challenge": "Décaler la vue verticalement à stock inchangé puis créditer une unité sans décaler la vue."
+  },
+  {
+    "id": "C116174",
+    "pair": "W052.M.Q07.066~W206.M.Q09.082",
+    "group": "structure",
+    "hypothesis": "Une annulation peut libérer un crédit déjà engagé sans en repousser la date d’expiration.",
+    "challenge": "Restaurer une même quantité à deux dates et tenter la réutilisation avant puis après l’échéance initiale."
+  },
+  {
+    "id": "C116253",
+    "pair": "W052.M.Q11.079~W206.P.Q09.090",
+    "group": "structure",
+    "hypothesis": "Une dette reportée peut rester indétectable sur l’image restaurée et apparaître dans le résidu de la première opération suivante.",
+    "challenge": "Comparer cette première opération après deux restaurations qui diffèrent par une seule dépense antérieure."
+  },
+  {
+    "id": "C109628",
+    "pair": "W048.P.Q06.031~W206.M.Q09.087",
+    "group": "structure",
+    "hypothesis": "Une preuve conservée ne permet la reprise d’un trajet que si son point d’entrée et sa précondition continue sont encore valides.",
+    "challenge": "Conserver les objets visibles mais rétablir la position depuis l’autre côté et contrôler le premier pas du trajet."
+  },
+  {
+    "id": "C116359",
+    "pair": "W052.P.Q06.060~W206.M.Q09.083",
+    "group": "structure",
+    "hypothesis": "Une recharge après reprise peut être masquée sur le canal habituel par une mise à jour distante.",
+    "challenge": "Lire un second indicateur de réserve et comparer les droits d’usage après rétablissement du premier canal."
+  },
+  {
+    "id": "C135323",
+    "pair": "W062.M.Q03.078~W066.P.Q14.018",
+    "group": "structure",
+    "hypothesis": "Une tâche ne peut être séparée du reste que si une affectation complète subsiste après le retrait de ses moyens.",
+    "challenge": "Résoudre le plus petit groupe puis retirer les ressources qu’il consomme et tester la faisabilité du complément."
+  },
+  {
+    "id": "C175836",
+    "pair": "W086.P.Q11.063~W066.M.Q14.018",
+    "group": "structure",
+    "hypothesis": "Des participants dont les directions se commandent séparément peuvent permettre de scinder une opération collective.",
+    "challenge": "Réunir deux commandes sous un seul contrôle et vérifier si le sous-problème reste indépendant."
+  },
+  {
+    "id": "C082977",
+    "pair": "W036.P.Q02.051~W066.M.Q14.016",
+    "group": "structure",
+    "hypothesis": "Un détour peut préserver le préfixe déjà construit à condition de laisser la réserve nécessaire pour finir.",
+    "challenge": "Garder la longueur du détour et occuper le relais nécessaire au suffixe, puis tester la continuité du plan."
+  },
+  {
+    "id": "C175935",
+    "pair": "W086.P.Q06.029~W066.P.Q14.018",
+    "group": "structure",
+    "hypothesis": "Un segment commun à deux trajets peut rendre une décomposition coûteuse même si chaque partie est faisable isolément.",
+    "challenge": "Compter le segment partagé une fois puis deux, et contrôler si le découpage respecte encore le budget."
+  },
+  {
+    "id": "C338112",
+    "pair": "W198.P.Q08.026~W052.P.Q06.053",
+    "group": "structure",
+    "hypothesis": "Deux réparations peuvent libérer ensemble un préfixe que chacune laisse bloqué séparément.",
+    "challenge": "Exécuter les quatre combinaisons de réparations en repartant du même engagement puis comparer la longueur libérée."
+  },
+  {
+    "id": "C099416",
+    "pair": "W044.M.Q07.031~W052.P.Q06.057",
+    "group": "structure",
+    "hypothesis": "Un second apport peut sembler inactif par compensation ou parce que la mesure a atteint son plafond.",
+    "challenge": "Éloigner la mesure du plafond puis inverser seulement le signe du second apport et relever les deux écarts."
+  },
+  {
+    "id": "C337199",
+    "pair": "W197.P.Q03.027~W052.P.Q06.051",
+    "group": "structure",
+    "hypothesis": "Une répartition équilibrée peut franchir un seuil commun tout en préservant plusieurs totaux locaux.",
+    "challenge": "Déplacer une unité entre deux composantes sans modifier la somme globale et contrôler chaque égalité puis le seuil."
+  },
+  {
+    "id": "C075385",
+    "pair": "W032.M.Q10.009~W134.P.Q08.013",
+    "group": "structure",
+    "hypothesis": "L’alignement d’une rangée dans une base oblique peut imposer des contraintes de vide dans plusieurs régions traversées.",
+    "challenge": "Occuper seulement une position intermédiaire auparavant vide et vérifier l’effet sur les alignements qui la traversent."
+  },
+  {
+    "id": "C075507",
+    "pair": "W032.P.Q06.049~W134.M.Q08.011",
+    "group": "structure",
+    "hypothesis": "Une liaison orientée de la trame peut étendre le voisinage utile d’une position à un site éloigné en pixels.",
+    "challenge": "Inverser un seul lien de la trame à géométrie fixe et vérifier de quel côté la présence voisine reste efficace."
+  },
+  {
+    "id": "C075425",
+    "pair": "W032.M.Q10.039~W134.P.Q08.016",
+    "group": "structure",
+    "hypothesis": "Une référence externe stabilisée peut révéler une rupture de régularité que la vue locale en mouvement dissimule.",
+    "challenge": "Déplacer la vue seule puis déplacer un seul voisin en gardant la vue fixe et comparer les ruptures détectées."
+  }
+]

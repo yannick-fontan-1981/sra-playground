@@ -22,10 +22,10 @@ const evidence=(tag,kind='verdict')=>{
 // Attach the most recent reviewed snapshot, never infer a relationship
 // from a title, a proposed variation or a game's outcome. The trace is
 // anchored to a test of a family, not to any of its future experiments.
-function scopeOf(book){
+export function scopeOf(book,pinned){
   const reference=readFileSync('docs/unified/README.md','utf8').match(/\*\*Registre (U\d+[a-z]*)\*\*.*?questions\.json\.gz/);
   if(!reference)throw Error('Missing review reference');
-  const tag=reference[1],review=evidence(tag,'questions');
+  const tag=pinned??reference[1],review=evidence(tag,'questions');
   const checks=JSON.parse(readFileSync('docs/unified/evidence/'+tag+'-expansion.json','utf8'));
   const byId=new Map(checks.checked.map(t=>[t.id,t]));
   if(review.cards!==book.length||checks.total.both!==review.pairedTests||
@@ -86,7 +86,7 @@ function joinedTrials(book,ideas){
   }));
   const interventions=Object.fromEntries(ideas.map(p=>[p.id,batch.scales.map(size=>
     prepareIntervention(p.key,Number(p.id.slice(4)),{size}).readings.map(t=>[t.value,t.actual]))]));
-  const native=['U277z','U292z','U293z'].map(tag=>{
+  const native=['U277z','U292z','U293z','U294z'].map(tag=>{
     const t=evidence(tag);
     return {tag,totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
       additions:t.enrolled.length,source:t.source,...t.pulse&&{pulse:t.pulse},
