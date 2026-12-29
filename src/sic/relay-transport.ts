@@ -1,4 +1,6 @@
 import { createTransportPortfolio } from './transport-portfolio.ts';
+import { hubRace } from '../gsa/hub-race.ts';
+import { minimumAssignment } from './minimum-assignment.ts';
 import { packingTrial } from '../gsa/packing-trial.ts';
 import { finish } from '../gsa/search-coordinator.ts';
 import { relayPortfolio, type Trial } from '../gsa/relay-portfolio.ts';
@@ -7,7 +9,7 @@ import type { State } from '../gsa/push-step.ts';
 
 // A single-worker alternative to parallel lanes. Both macro engines search
 // the same public graph, but with separate target orders and open queues.
-export function relayTransport(b: PushSpace, start: State, limit: number, bytes: number) {
+export function relayTransport(b: PushSpace, start: State, limit: number, bytes: number, race = false) {
   const { reach } = transportGraph(b);
   const key = (s: State) =>
     s.boxes
@@ -64,19 +66,28 @@ export function relayTransport(b: PushSpace, start: State, limit: number, bytes:
       });
     };
   }
+  const model = { key, restore, apply, solved: b.solved };
   const result = finish(
-    relayPortfolio(
-      { key, restore, apply, solved: b.solved },
-      start,
-      [
-        engine({
-          policies: ['macro', 'pull', 'toward'],
-          experiments: { corral: 'frontier', sideMatching: true, freeGoal: true },
-        }),
-        packingTrial(b),
-      ],
-      { limit, bytes },
-    ),
+    race
+      ? hubRace(
+          { ...model, ...hubMetrics(b) },
+          start,
+          engine({ policies: ['hub-pull', 'hub-gen', 'toward'] }),
+          engine({ experiments: { sideMatching: true, freeGoal: true } }),
+          { limit, bytes },
+        )
+      : relayPortfolio(
+          model,
+          start,
+          [
+            engine({
+              policies: ['macro', 'pull', 'toward'],
+              experiments: { corral: 'frontier', sideMatching: true, freeGoal: true },
+            }),
+            packingTrial(b),
+          ],
+          { limit, bytes },
+        ),
   );
   if (result.status !== 'solved') return;
   const moves: number[] = [];
@@ -87,11 +98,50 @@ export function relayTransport(b: PushSpace, start: State, limit: number, bytes:
     state = next;
   }
   if (!b.solved(moves.reduce((s, id) => b.step(s, id), start))) return;
-  return { strategy: 'relay', moves, expanded: result.expanded };
+  return { strategy: race ? 'hub-race' : 'relay', moves, expanded: result.expanded };
 }
 
-export function createRelayTransportPortfolio(limit = 60000, bytes = 96 * 1024 * 1024) {
-  return createTransportPortfolio(async (scene) => relayTransport(scene, scene.start, limit, bytes));
+export function createRelayTransportPortfolio(limit = 60000, bytes = 96 * 1024 * 1024, race = false) {
+  return createTransportPortfolio(async (scene) => relayTransport(scene, scene.start, limit, bytes, race));
+}
+
+// Room counts are used for diversity only. Slot distances ignore other
+// loads, so even an unreachable relaxed target never proves a dead end here.
+function hubMetrics({ floor, directions, goals }: PushSpace) {
+  const rooms = new Map<number, number>();
+  let count = 0;
+  for (const p of floor) {
+    if (rooms.has(p) || directions.filter((d) => floor.has(p + d)).length < 3) continue;
+    const area = new Set([p]);
+    count++;
+    for (const q of area) {
+      rooms.set(q, count);
+      for (const d of directions) {
+        const n = q + d;
+        if (floor.has(n) && directions.filter((delta) => floor.has(n + delta)).length >= 3) area.add(n);
+      }
+    }
+  }
+  return {
+    stratum({ boxes }: State) {
+      const totals = Array<number>(count + 1).fill(0);
+      for (const p of boxes) totals[rooms.get(p) ?? 0]!++;
+      return goals.filter((p) => boxes.includes(p)).join(',') + '/' + totals.join(',');
+    },
+    measure({ boxes }: State) {
+      const targets = boxes.map((goal) => {
+        const dist = new Map([[goal, 0]]);
+        for (const [p, cost] of dist)
+          for (const d of directions)
+            if (floor.has(p + d) && floor.has(p + 2 * d) && !dist.has(p + d)) dist.set(p + d, cost + 1);
+        return dist;
+      });
+      return (s: State) => ({
+        remaining: boxes.filter((p) => !s.boxes.includes(p)).length,
+        distance: minimumAssignment(s.boxes, targets, floor.size + 1),
+      });
+    },
+  };
 }
 
 // Some domains require a nonempty cycle even when every slot is already

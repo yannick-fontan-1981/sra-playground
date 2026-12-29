@@ -1,6 +1,8 @@
 import { minimumAssignment } from '../sic/minimum-assignment.ts';
+import { diagonalChain } from './diagonal-chain.ts';
 import { closedBranches } from './closed-branches.ts';
 import { Queue } from './portfolio.ts';
+import { featureCells } from './feature-cells.ts';
 import { transportGraph, type PushSpace, type Push } from './push-portfolio.ts';
 import type { State } from './push-step.ts';
 import { pushFeatures } from './transport-features.ts';
@@ -13,7 +15,17 @@ export function evacuationPlan(
   b: PushSpace,
   start: State,
   limit: number,
-  options: { separation?: number; keepParks?: number; beam?: number; roomSeparation?: boolean } = {},
+  options: {
+    separation?: number;
+    keepParks?: number;
+    beam?: number;
+    roomSeparation?: boolean;
+    weighted?: boolean;
+    macro?: boolean;
+    connectivity?: boolean;
+    explorer?: boolean;
+    pullFreeze?: boolean;
+  } = {},
 ) {
   const { floor, directions, goals } = b;
   const { reach, edges } = transportGraph(b);
@@ -29,7 +41,7 @@ export function evacuationPlan(
     return dist;
   };
   const origins = new Map(start.boxes.map((p) => [p, steps(p, new Set())]));
-  const walk = new Map(goals.map((p) => [p, steps(p, new Set(), true)]));
+  const walk = new Map(start.boxes.map((p) => [p, steps(p, new Set(), true)]));
   const rooms = new Map<number, number>();
   const open = new Set([...floor].filter((p) => directions.filter((d) => floor.has(p + d)).length >= 3));
   for (const seed of open) {
@@ -50,8 +62,63 @@ export function evacuationPlan(
     const candidates = free.filter((_, i) => sizes[i] === largest);
     return new Set(candidates.every((p) => area.has(p)) ? candidates : []);
   }
-  type Node = { state: State; labels: number[]; bases: number[]; removed: number[]; depth: number };
+  // A macro moves only one load, allowing the operator to walk between
+  // pulls. Preserve distinct player components even at the same endpoint.
+  function* pulls(s: State) {
+    if (options.macro === false) {
+      for (const [a, next] of edges(s, true))
+        yield { base: a.from, i: s.boxes.indexOf(a.from + a.delta), next };
+      return;
+    }
+    for (let i = 0; i < s.boxes.length; i++) {
+      const frontier = [s],
+        visited = new Set<string>();
+      for (const pos of frontier) {
+        const { anchor, parent } = reach(pos);
+        const id = pos.boxes[i] + '/' + anchor;
+        if (visited.has(id)) continue;
+        visited.add(id);
+        if (pos !== s) yield { base: pos.boxes[i]!, i, next: pos };
+        for (const [a, next] of edges(pos, true, parent))
+          if (a.from + a.delta === pos.boxes[i]) frontier.push(next);
+      }
+    }
+  }
+  function regions(s: State) {
+    const unseen = new Set([...floor].filter((p) => !s.boxes.includes(p)));
+    let count = 0;
+    for (const player of unseen) {
+      count++;
+      for (const p of reach({ player, boxes: s.boxes }).parent.keys()) unseen.delete(p);
+    }
+    return count;
+  }
+  function frozen(s: State, bases: number[]) {
+    const stuck = new Set(s.boxes);
+    const clear = (p: number) => floor.has(p) && !stuck.has(p);
+    let before;
+    do {
+      before = stuck.size;
+      for (const p of stuck)
+        if (
+          directions.some(
+            (d) => clear(p + d) && clear(p + 2 * d) && bases.some((q) => origins.get(q)!.has(p + d)),
+          )
+        )
+          stuck.delete(p);
+    } while (stuck.size < before);
+    return [...stuck].some((p) => !bases.includes(p));
+  }
+  type Node = {
+    state: State;
+    labels: number[];
+    bases: number[];
+    removed: number[];
+    depth: number;
+    weight: number;
+  };
   const queue = new Queue<Node>(),
+    cells = featureCells<Node>(),
     seen = new Set<string>();
   let best: number[] = [],
     expanded = 0;
@@ -68,19 +135,29 @@ export function evacuationPlan(
       state.boxes,
       bases.map((p) => origins.get(p)!),
     );
-    if (Number.isFinite(cost)) queue.push(node, state.boxes.length * (floor.size + 1) + cost + depth / 64);
+    if (!Number.isFinite(cost)) return;
+    const priority = state.boxes.length * (floor.size + 1) + cost + depth / 64;
+    if (!options.weighted) queue.push(node, priority);
+    else
+      cells.push(
+        node,
+        priority,
+        [bases.length, regions(state), state.boxes.filter((p) => bases.includes(p)).length].join('/'),
+        node.weight,
+      );
   }
   const pending = new Set([...floor].filter((p) => !goals.includes(p)));
   for (const player of pending) {
     const state = { player, boxes: goals };
     for (const p of reach(state).parent.keys()) pending.delete(p);
-    add({ state, labels: goals, bases: start.boxes, removed: [], depth: 0 });
+    add({ state, labels: goals, bases: start.boxes, removed: [], depth: 0, weight: 0 });
   }
   while (expanded < limit) {
-    const node = queue.pop();
+    const node = options.weighted ? cells.pop() : queue.pop();
     if (!node) break;
     expanded++;
     const { state, bases, labels, removed } = node;
+    if (options.pullFreeze && frozen(state, bases)) continue;
     const area = reach(state).parent;
     if (removed.length > best.length) best = removed;
     if (!labels.length || (state.boxes.every((p) => bases.includes(p)) && area.has(start.player))) {
@@ -90,19 +167,21 @@ export function evacuationPlan(
     const parks: Node[] = [],
       sinks: Node[] = [],
       sunk = new Set<number>();
-    for (const [action, next] of edges(state, true)) {
-      const base = action.from;
-      const i = state.boxes.indexOf(base + action.delta);
+    let advised: Node | undefined;
+    let sinkRank = Infinity;
+    for (const { base, i, next } of pulls(state)) {
       const source = labels[i]!;
       const depth = node.depth + 1;
-      parks.push({ ...node, state: next, depth });
+      parks.push({ ...node, state: next, depth, weight: node.weight + 1 });
       if (sunk.has(source) || !eligible.has(base)) continue;
+      const current = state.boxes[i]!;
       const separate =
         options.roomSeparation &&
-        rooms.has(source) &&
+        rooms.has(current) &&
         rooms.has(base) &&
-        rooms.get(source) !== rooms.get(base);
-      if (!separate && (walk.get(source)!.get(base) ?? 0) < (options.separation ?? 6)) continue;
+        rooms.get(current) !== rooms.get(base);
+      const distance = walk.get(base)!.get(current) ?? 0;
+      if (!separate && distance < (options.separation ?? 6)) continue;
       const rest = bases.filter((q) => q !== base),
         boxes = next.boxes.filter((q) => q !== base);
       if (
@@ -115,17 +194,45 @@ export function evacuationPlan(
       )
         continue;
       sunk.add(source);
-      sinks.push({
+      const sink = {
         state: { player: next.player, boxes },
         bases: rest,
         labels: labels.filter((q) => q !== source),
         removed: removed.concat(source),
         depth,
-      });
+        weight: node.weight + 1,
+      };
+      sinks.push(sink);
+      if (options.weighted) {
+        const rank = goals.includes(current) ? regions(next) * (floor.size + 1) - distance : -1;
+        if (rank < sinkRank) {
+          sinkRank = rank;
+          advised = sink;
+        }
+      }
     }
+    if (advised) advised.weight = node.weight;
     for (const child of sinks) add(child);
     const keep = sinks.length ? (options.keepParks ?? 0) : (options.beam ?? Infinity);
-    for (const child of parks.slice(0, keep)) add(child);
+    const retained = parks.slice(0, keep);
+    if (options.weighted && retained.length) {
+      if (options.connectivity) {
+        const parent = regions(state);
+        const link = retained.find((c) => regions(c.state) < parent);
+        if (link) link.weight = node.weight;
+      }
+      if (options.explorer) {
+        const opener = retained.find(
+          (c) =>
+            c.weight > node.weight &&
+            [...edges(c.state, true)].some(
+              ([a]) => state.boxes.includes(a.from + a.delta) && !area.has(a.from),
+            ),
+        );
+        if (opener) opener.weight = node.weight;
+      }
+    }
+    for (const child of retained) add(child);
   }
   return {
     order: goals.filter((p) => !best.includes(p)).concat(best.slice().reverse()),
@@ -181,7 +288,15 @@ export function packingTrial(b: PushSpace): Trial<State, Push> {
       : b.solved;
     const space = { ...b, goals, solved };
     const planning = Math.min(Math.floor(limit / 5), Math.floor(lease.bytes / 32768), 4096);
-    const plan = evacuationPlan(space, start, planning, { roomSeparation: true, keepParks: 1 });
+    const plan = evacuationPlan(space, start, planning, {
+      roomSeparation: true,
+      keepParks: 1,
+      macro: true,
+      weighted: true,
+      connectivity: true,
+      explorer: true,
+      pullFreeze: true,
+    });
     function distances(xs: number[], forward: boolean) {
       return xs.map((p) => {
         const map = new Map([[p, 0]]);
@@ -208,10 +323,11 @@ export function packingTrial(b: PushSpace): Trial<State, Push> {
       { sideMatching: true, corral: 'grow', corridorFlow: true, linkedZones: true },
     );
     const score = model.features;
+    const chain = diagonalChain(space);
     const pair = pairSideProof(space, Math.min(4096, Math.floor(lease.bytes / 16384)));
     const moves = model.moves;
     model.moves = function* (s, r) {
-      if (r || !pair(s)) yield* moves(s, r);
+      if (r || (!chain(s) && !pair(s))) yield* moves(s, r);
     };
     model.features = (s, r) => {
       const f = score(s, r);
