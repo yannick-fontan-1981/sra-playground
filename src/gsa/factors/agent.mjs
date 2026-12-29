@@ -7,6 +7,7 @@ import {ContinuationTests,testCounts} from './continuation-tests.mjs';
 import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
+import {PulseStudy,pulseCounts} from './variations/pulse.mjs';
 import {FutureChoice,decisionCounts} from './future-choice.mjs';
 import {Opportunities,identity as useIdentity,opportunityCounts} from './possible-uses.mjs';
 import {DeferredUses} from './deferred-uses.mjs';
@@ -301,6 +302,7 @@ export function configuration(policy){
     capacityLaws:!!checkpoint.capacityLaws&&!cut.includes('balances'),
     eventLaws:!!checkpoint.eventLaws&&!cut.includes('precursors'),
     reservationLaws:!!checkpoint.reservationLaws&&!cut.includes('reservations'),
+    pulseLaws:!!checkpoint.pulseLaws&&!cut.includes('pulses'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -457,6 +459,7 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    if(this.options.pulseLaws)this.world.pulse=new PulseStudy(this.stats.pulse??=pulseCounts());
     if(this.options.eventLaws)
       this.world.precursors=this.stats.precursors??={evaluated:0,inferred:0,plans:0,selected:0,stable:0,changed:0,unexpected:0,credit:0};
     if(this.options.capacityLaws)
@@ -636,7 +639,11 @@ export class Reasoner{
     const agreements=this.options.noForms?[]:correspondences(e,s);
     for(const [i,link] of agreements.entries())link.model=bindMatch(graph,link,i);
     const test=this.study?.next(b);
-    if(this.options.branchAccess&&this.access)e.registerExperiments=plans=>this.access.catalogue(o,plans);
+    let available;
+    if(e.pulse||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
+      if(e.pulse)available=plans;
+      if(this.options.branchAccess&&this.access)this.access.catalogue(o,plans);
+    };
     if(this.peers&&this.access)e.peers=this.peers.trial(s.raw??s,this.access.anchor(o));
     let plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements,this.space,this.sequence,test?.act,this.study,this.delivery,this.revision,this.transactions);
     if(plan?.course?.live?.retry&&!this.options.noRecovery&&this.initial.hash!==o.frame_hash){
@@ -668,6 +675,15 @@ export class Reasoner{
         rationale:'a verified earlier branch still offers a new experiment',question:access.proof});
       if(access)plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
     }
+    const pulse=e.pulse?.propose(s,plan,access||test||continuation?undefined:available,
+      left,p=>this.predictor.question(p.forecast.b,'region').probability,c=>e.tried.has(opKey(c)),
+      (c,p)=>{
+        if(!this.meanings||!move(c.d)||!axes.every(d=>menu.includes(d)))return opKey(c);
+        const d=p.inputProjection?.control??(this.keyStudy??this.meanings).advise(c.d).key??c.d;
+        return opKey({...c,d});
+      });
+    if(pulse?.proof.switched)plan={...pulse.choice,bodies:plan.bodies,
+      options:plan.options,margin:pulse.proof.gain};
     const c=plan.command,a=action(c);
     if(this.stats.marginals&&plan.course){
       const proof=plan.course.proof;
@@ -801,12 +817,13 @@ export class Reasoner{
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
+    if(pulse)question.pulse=pulse.proof;
     const judgements=this.appraisal&&question.hypotheses.map(h=>{
       const evaluation=this.appraisal.ask(h,c.d,plan.relation);
       h.appraisal=evaluation.proof;
       return evaluation;
     });
-    this.pending={ref,c,s,peerForecast,classForecast,anticipatedChange,test,witnesses,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
+    this.pending={ref,c,s,pulse:pulse?.proof,peerForecast,classForecast,anticipatedChange,test,witnesses,field,inventory,previous,passage,judgements,observation:o,facts,plan,forecasts,prior,completed:o.levels_completed,terms:plan.terms,
       immediate:!!term||plan.relation==='contact'&&plan.route?.length===1,
       snapshot:{competition:plan.receipt?.competition,hash:o.frame_hash,status:o.state,menu:o.available_action_refs.join(','),tracks:new Map(e.tracks),ref}};
     this.stats.made++;
@@ -838,6 +855,7 @@ export class Reasoner{
       this.inferences?.restore(restored,p.host);
       this.world.continuations?.interrupt();
       this.world.accessChanges?.interrupt();
+      this.world.pulse?.interrupt();
       this.world.futureChoice?.interrupt();
       this.world.opportunities?.interrupt();
       this.world.possibleEnds?.interrupt();
@@ -888,6 +906,8 @@ export class Reasoner{
     e.permutations?.observe(p.c,p.s.raw??p.s,n?.raw??n,p.plan,p.ref,e.precursors);
     if(e.precursors&&p.plan.movement?.depth&&credit)e.precursors.credit++;
     const event=transition(p.s,p.c,n,p.ref);
+    const pulse=e.pulse?.observe(o.state==='NOT_FINISHED'?event:undefined,
+      opKey(p.meaning?{...p.c,d:p.meaning.pressed}:p.c),p.pulse,credit);
     const continuationTest=e.continuations?.observe(p.s.raw??p.s,p.observation.available_action_refs.map(k=>Number(k.slice(6))),
       o.state==='NOT_FINISHED'?n?.raw??n:undefined,o.available_action_refs.map(k=>Number(k.slice(6))),
       p.c,event?.public.facts,credit,ref,p.plan.continuationTest);
@@ -981,7 +1001,7 @@ export class Reasoner{
     const assignment=observeOptions(e,p,n,credit,ref);
     const scopeReadings=observeField(e,p.field?.requests,n,remaining);
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
-    this.last={...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...pulse&&{pulse},...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }
