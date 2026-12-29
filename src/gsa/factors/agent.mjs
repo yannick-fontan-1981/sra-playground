@@ -11,6 +11,7 @@ import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
 import {frameCounts} from './contrast-frames.mjs';
+import {AddressSpace,addressCounts} from './possible-addresses.mjs';
 import {MeaningChoice,meaningCounts} from './meaning-choice.mjs';
 import {TerminalChoice,terminalCounts} from './terminal-choice.mjs';
 import {ResponseLearning,checkLesson,learningCounts} from './response-learning.mjs';
@@ -351,6 +352,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    addressSpace:!!checkpoint.addressSpace&&!cut.includes('addressspace'),
     meaningFrozen:!!checkpoint.meaningFrozen&&!cut.includes('meaningfrozen'),
     meaningPrior:!!checkpoint.meaningPrior&&!cut.includes('meaningprior'),
     meaningBranches:!!checkpoint.meaningBranches&&!cut.includes('meaningbranches'),
@@ -518,6 +520,7 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.addressSpace)this.addresses=new AddressSpace(this.stats.addresses=addressCounts());
     if(options.meaningBranches){
       if(options.meaningPrior&&!meaningPrior)throw Error('Missing anonymous role paths');
       this.meaningChoice=new MeaningChoice(options.meaningPrior?meaningPrior:[],
@@ -527,6 +530,7 @@ export class Reasoner{
   boundary(){
     this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.world=episode();
+    this.addresses?.boundary();
     this.meaningChoice?.boundary();
     if(this.options.terminalGrowth){
       this.terminalChoice??=new TerminalChoice(this.responsePrior,this.stats.terminalChoices??=terminalCounts());
@@ -779,9 +783,10 @@ export class Reasoner{
     }
     const experiment=this.study?.initiate(this.sequence,b,plan,this.history.at(-1),this.initial,this.history.length);
     if(experiment)return returnTo(experiment);
-    let access;
+    let access=!test&&!continuation&&this.addresses?.propose(s.raw??s,menu,plan,left,c=>e.tried.has(opKey(c)));
+    if(access)plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
     const exhausted=!plan||!test&&plan.utility<-.8;
-    if(exhausted||!test&&this.access?.repeated(o,plan)){
+    if(!access&&(exhausted||!test&&this.access?.repeated(o,plan))){
       access=this.access?.request(b,this.initial,this.history.at(-1));
       if(!access&&exhausted)return;
       if(access?.host)return returnTo({...access,ref,
@@ -1004,6 +1009,7 @@ export class Reasoner{
       this.world.responseLearning?.restore();
       this.terminalChoice?.boundary();
       this.meaningChoice?.boundary();
+      this.addresses?.boundary();
       this.world.pulse?.interrupt();
       this.world.futureChoice?.interrupt();
       this.world.opportunities?.interrupt();
@@ -1058,6 +1064,7 @@ export class Reasoner{
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
     const measured=o.state==='NOT_FINISHED'?event:undefined;
     const pulse=e.pulse?.observe(measured,opKey(observedInput),p.pulse,credit);
+    this.addresses?.observe(p.s.raw??p.s,observedInput,measured,credit);
     const signalTest=e.signalTests?.observe(measured,observedInput,p.signalTrial,credit);
     e.conditional?.observe(p.s.raw??p.s,observedInput,measured,credit);
     e.responseLearning?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,o.state==='GAME_OVER');
