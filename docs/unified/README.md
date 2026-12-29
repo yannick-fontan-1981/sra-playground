@@ -13076,3 +13076,25 @@ La combinaison améliore la note globale de 19 jeux et la dégrade sur 13. Pour 
 Le [conseiller](../../src/gsa/factors/pair-advice.mjs) peut intervenir sur les essais que le classement U350p n’a pas déjà réorientés. Les méthodes comparativeprior, comparativelive et comparativeboth séparent les deux apports. Deux gestes exécutés à partir d’une même situation publique, d’un même menu et d’un même historique récent fournissent une comparaison locale. Une contradiction retire les votes correspondants. La mémoire de signes relatifs est partagée entre les niveaux. La table des états et des gestes est recréée à chaque niveau.
 
 Le premier lancement a été invalidé par la vérification des empreintes lors de la correction d’un nom d’import. Après correction, 222 tests passent et la régénération U392b est identique. Le [contrôle natif sur huit témoins](evidence/U392c-advice.json) conserve 49 niveaux sur 49 avec 610 gestes rejoués. Douze décisions exploratoires offrent 78 gestes. Six reçoivent un avis, aucune ne change. Aucun retour dans une situation comparable n’alimente la mémoire locale. Ce résultat indique où mesurer la suite, notamment les décisions prises au sein des planificateurs et les retours effectivement réalisables. Aucun gain attribué au conseiller.
+
+### U386e et U389a2 · Contrôles terminés sur le développement
+
+[Comparaison de l’inférence de destination](evidence/U386e-roles.json) sur les 17 témoins sélectionnés avant l’intervention. Le masquage laisse 5 parties et 37 niveaux. L’inférence retrouve 9 parties et 84 niveaux, pour atteindre 14 parties et 121 niveaux. Les 121 niveaux communs avec le pilote complet coûtent exactement 6 372 gestes dans les deux cas. À destination non masquée, l’extension conserve les 17 parties, 132 niveaux et 7 037 gestes. Tous les gestes ont été rejoués. Le [prolongement à épuisement](evidence/U389a2-frontier.json) ne reçoit aucune demande en vue native sur les 60 témoins. Il conserve 400 niveaux et 10 593 gestes.
+
+### U392d–f · Où le classement exploratoire peut-il intervenir ?
+
+Le [recensement](../../scripts/unified/comparison-reach.mjs) compte les décisions où au moins une autre commande était effectivement comparable avec la proposition initiale. Les propositions internes d’un plan déjà construit ne sont pas toutes admissibles ici.
+
+| Vue, 60 témoins | Gestes | Décisions comparables | Commandes alternatives | Substitutions | Franchissements avec possibilité de comparaison |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Native](evidence/U392d-reach.json) | 10 593 | 59 | 312 | 0 | 0 sur 400 |
+| [Permutation A](evidence/U392e-reach.json) | 8 061 | 213 | 3 137 | 27 | 4 sur 295 |
+| [Permutation B](evidence/U392f-reach.json) | 8 357 | 184 | 4 052 | 17 | 3 sur 307 |
+
+Sur les 60 réussites natives, 5 641 gestes viennent du raisonnement relatif, dont 108 franchissements. Le classement exploratoire n’entre dans aucune de ces décisions. Cette mesure ne s’étend pas aux 138 jeux. Sur ce panel, U386z compte 39 854 autres commandes comparées, 267 substitutions, 94 états nouveaux après substitution et aucun crédit immédiat. Aucun détail individuel du panel n’est requis pour constater cette différence.
+
+### U393a · Un résultat défavorable à l’apprentissage conditionnel entre situations
+
+Le [test](evidence/U393a-prospective.json) apprend, parmi les donneurs, comment l’effet d’un troisième geste modifie la préférence entre les deux premiers. Il exige les deux réponses possibles au sein de chaque donneur et au moins deux donneurs. Les situations employées ont toutes au moins trois interventions documentées. Un résultat absent ne permet aucune mise à jour. Les conditions de référence du receveur restent exclues par groupe.
+
+À partir de 10 780 situations, 33 890 premières lectures sont suivies d’alternatives. Dans 13 327 comparaisons utiles, la note de classement passe de 10 988 à 10 651 après lecture. Parmi les 546 possibilités de franchissement, elle passe de 404,5 à 386,5. Avec deux essais possibles à l’origine, dans les 5 771 situations où les résultats diffèrent, le choix actif seul laisse 383 crédits pondérés sur 390. La mise à jour après lecture ramène ce nombre à 365. Cinq jeux se dégradent et aucun ne s’améliore. Le calcul suppose ici que la deuxième tentative à l’origine est possible et ne mesure pas son coût de retour. **Décision de ne pas donner d’autorité à cette mise à jour.** Les 26 tests des relations et du recensement passent. Prochaine voie, soumettre les lectures concurrentes au simulateur avant le classement des gestes et n’employer une révision qu’après confrontation à des prédictions vérifiables.
