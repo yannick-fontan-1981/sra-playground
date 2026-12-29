@@ -1,4 +1,5 @@
 import {sameSequence as same} from './collections.mjs';
+import {parses,wholeWord,typed,substituteStage} from './table-trials.mjs';
 // A finite relation can send blocks to blocks. At every boundary all
 // segmentations are possible. A proof records the chosen witnesses
 // for each block, including through intermediate types.
@@ -54,6 +55,51 @@ export function transduce(items,route,read,{limit=1024,width=128,match=compatibl
   expand(items);
   return {work,cut,answers};
 }
+
+// A shortest simple type path can be insufficient when the first
+// translation changes the word but leaves its alphabet unchanged.
+export function throughRepeatedType(links,words,from,to,read,limit=4096){
+  const kinds=new Set(words.map(t=>t.kind));
+  const nodes=[{kind:words[from].kind,word:read(from),route:[],visits:[]}];
+  const key=t=>JSON.stringify([t.kind,t.word]);
+  const seen=new Set([key(nodes[0])]),answers=[];
+  let work=0;
+  for(const node of nodes){
+    if(node.route.length===4||answers.length&&node.route.length>=answers[0].route.length)break;
+    for(const kind of kinds){
+      const [op]=paths(links,words,node.kind,kind,1)[0]??[];
+      if(!op)continue;
+      const result=transduce(node.word,[op],read,{limit:limit-work});
+      if(result.cut)return;
+      work+=result.work;
+      for(const t of result.answers){
+        const child={kind,word:t.word,route:node.route.concat(op),visits:node.visits.concat(t.visits)};
+        if(kind===words[to].kind&&child.word.length===words[to].members.length){
+          answers.push(child);continue;
+        }
+        const id=key(child);
+        if(!seen.has(id)){seen.add(id);nodes.push(child)}
+      }
+    }
+  }
+  if(!answers.length||answers.some(t=>!same(t.word,answers[0].word)))return;
+  return {answer:answers[0],count:answers.length,work};
+}
+export function routeStudy(items,route,read,desired){
+  const trials=parses(items,route,read,transduce);
+  const segmentation=wholeWord(trials,desired);
+  const types=typed(route,read);
+  const alternatives=route.slice(0,4).map((stage,index)=>{
+    if(stage.edges.length<2)return;
+    // Test each restricted instruction in its original type context.
+    return stage.edges.slice(0,4).map(edge=>{
+      const outputs=substituteStage(items,route,index,{...stage,edges:[edge]},read,transduce);
+      return {edge,agrees:outputs&&!!outputs.length&&outputs.every(w=>same(w,desired))};
+    });
+  });
+  return {types,segmentation,alternatives,cut:trials?.cut};
+}
+
 export function inferWord(data,letter,from,to,options={}){
   const {words,links}=data;
   const start=words[from],goal=words[to];
@@ -66,10 +112,19 @@ export function inferWord(data,letter,from,to,options={}){
     const search=transduce(input,route,get);
     if(search.cut)return;
     work+=search.work;
-    for(const row of search.answers)if(row.word.length===goal.members.length)matches.push(row);
+    for(const row of search.answers)if(row.word.length===goal.members.length)matches.push({...row,route});
+  }
+  if(!matches.length&&options.tableTrials&&!options.noCompose){
+    const revised=throughRepeatedType(links,words,from,to,get);
+    if(revised){
+      const {word,route,visits}=revised.answer;
+      return {from,to,letter,work:work+revised.work,desired:word,visits,explanations:revised.count,
+        study:{...routeStudy(input,route,get,word),repeatedType:true}};
+    }
   }
   if(!matches.length)return;
   const desired=matches[0].word;
   if(matches.some(t=>!same(t.word,desired)))return;
-  return {from,to,letter,work,desired,visits:matches[0].visits,explanations:matches.length};
+  return {from,to,letter,work,desired,visits:matches[0].visits,explanations:matches.length,
+    ...options.tableTrials&&{study:routeStudy(input,matches[0].route,get,desired)}};
 }

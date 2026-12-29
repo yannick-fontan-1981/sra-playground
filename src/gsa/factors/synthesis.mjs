@@ -3,7 +3,8 @@
 // known. Domains are reachable whole values, so a coupled change never
 // turns into several fictitious independent choices.
 import {indices} from './collections.mjs';
-import {paths,transduce} from './equations.mjs';
+import {paths,transduce,routeStudy} from './equations.mjs';
+import {witness,priceWitness} from './table-trials.mjs';
 
 function propagate(domains,constraints){
   let changed;
@@ -60,7 +61,9 @@ export function complete(data,domains,options={}){
   const read=i=>slots[i];
   const routes=paths(links,words,words[from].kind,words[to].kind,options.noCompose?1:4);
   const stats={work:0,combinations:0,feasible:0,cut:false,limit:options.limit??30000};
-  let best,score=Infinity;
+  let best,score=Infinity,selected;
+  const alternatives=[],reverseChecks=[],seen=new Set();
+  let sampled=0;
   for(const route of routes){
     if(best&&best.visits.length<route.length)break;
     const accept=(state,output,visits)=>{
@@ -77,17 +80,28 @@ export function complete(data,domains,options={}){
         const consistent=(proof,index)=>!!proof&&!proof.cut&&!!proof.answers.length&&
           proof.answers.every(t=>JSON.stringify(t.word)===JSON.stringify(read(index)));
         const reciprocal=consistent(converse,from);
-        if(!reciprocal&&best?.reciprocal)return;
+        const record=options.tableTrials&&sampled++<64&&alternatives.length<24;
+        const inferior=!reciprocal&&best?.reciprocal;
+        if(!record&&inferior)return;
         const edits=assignments.reduce((n,t)=>n+t.cost,0);
         const travel=options.price?.(assignments)??0;
         const cost=edits+travel;
-        if(!Number.isFinite(cost)||(cost>score&&!!best?.reciprocal===reciprocal))return;
+        const expensive=cost>score&&!!best?.reciprocal===reciprocal;
+        if(!Number.isFinite(cost)||!record&&expensive)return;
         // Check competing parses, including rules unused in this proof.
         const proof=transduce(read(from),route,read);
         if(!consistent(proof,to))return;
         if(options.excluded?.has(JSON.stringify(assignments.map(t=>t.word))))return;
+        if(record){
+          const code=JSON.stringify(assignments.map(t=>t.word));
+          if(!seen.has(code)){
+            alternatives.push(assignments);reverseChecks.push(reciprocal);seen.add(code);
+          }
+        }
+        if(inferior||expensive)return;
         stats.feasible++;
         if(cost>=score&&!!best?.reciprocal===reciprocal)return;
+        selected=route;
         score=cost;
         best={assignments,visits,cost,reciprocal,...options.price&&{edits,travel}};
       });
@@ -95,6 +109,13 @@ export function complete(data,domains,options={}){
     const r=transduce(slots[from],route,read,{initial:{domains,constraints:[]},match:constrain,accept,limit:stats.limit-stats.work});
     stats.work+=r.work;
     if(r.cut||stats.cut)return;
+  }
+  if(best&&options.tableTrials){
+    const read=i=>best.assignments[i].word;
+    best.study={...routeStudy(read(from),selected,read,read(to)),
+      contrast:witness(alternatives.map(a=>a.map(t=>t.word)),reverseChecks),
+      offers:priceWitness(alternatives,domains,options.price),
+      bounded:sampled>64||alternatives.length===24};
   }
   if(best)return {...best,stats};
 }

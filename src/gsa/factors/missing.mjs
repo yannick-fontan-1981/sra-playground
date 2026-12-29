@@ -36,6 +36,7 @@ function selected(s,menu,state,history,options){
   const proof={box:z.words[f.word].bbox,letter:task.letter,focus:[f.word,f.affected],
     axis:z.axis,bands:z.words.map(w=>w.bbox),question:z.question,links:z.links,
     observed:terms.map(abstract),desired:task.targets?.map(abstract),visits:task.visits,
+    ...task.proof?.study&&{table:task.proof.study},
     ambiguity:task.proof?.explanations,work:task.proof?.work??task.proof?.stats?.work,
     reciprocal:task.proof?.reciprocal,missing:goals.length,
     change:abstract(edit?.word),probe:edit?.probe,assumed:edit?.assumed,

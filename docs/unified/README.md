@@ -8,24 +8,24 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U322a** · [Détail des réponses, croisements et fonctions exercées](evidence/U322a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U323a** · [Détail des réponses, croisements et fonctions exercées](evidence/U323a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 210 d’entre eux, dont 203 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
 | Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 24 / 1 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 18 / 38 / 9 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 57 / 21 / 14 | 3 / 0 |
-| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 23 / 16 / 2 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 6 / 39 / 5 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 48 / 63 / 17 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 63 / 22 / 6 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 67 / 105 / 35 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 94 / 81 / 54 | 5 / 0 |
+| Abstraction | 207 | 104 | 0 | 0 | — | 26 / 1 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 18 / 39 / 9 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 57 / 22 / 14 | 3 / 0 |
+| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 25 / 16 / 2 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 6 / 41 / 5 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 51 / 65 / 19 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 65 / 22 / 6 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 69 / 107 / 35 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 94 / 82 / 54 | 5 / 0 |
 | Variabilité | 179 | 78 | 0 | 28 | — | 25 / 14 / 2 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 84 / 4 | 0 / 0 |
-| Échelle | 82 | 54 | 0 | 125 | — | 23 / 4 / 3 | 0 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 87 / 4 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 24 / 4 / 3 | 0 / 0 |
 | Transposition | 207 | 104 | 0 | 0 | — | 24 / 17 / 10 | 1 / 0 |
 | Récursivité | 207 | 104 | 0 | 0 | — | 11 / 20 / 5 | 0 / 1 |
 
@@ -85,7 +85,7 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U309c](evidence/U309c-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U313z](evidence/U313z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U322a W016` lit un dossier, `--check U322a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U323a W016` lit un dossier, `--check U323a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11734,3 +11734,15 @@ Les contrôles de dépendance sont des simulations sous hypothèses. L’applica
 - Les épreuves de coopération inversent l’ordre des tours, cherchent une préparation compatible, reconstruisent les contacts en sens inverse, changent le sol de réception et comparent les réactions après une obstruction provisoire. La répétition d’un circuit exige une progression sûre au retour. La réussite intermédiaire reste provisoire jusqu’au terme des opérations imposées.
 
 Les simulations se rapportent aux hypothèses actuelles du moteur. Aucune performance sur le panel ne s’en déduit.
+
+### U323a · W201 à W204 et clôture du premier passage sur 207 familles
+
+**207 modèles et 207 principes sur 207, soit 100 % des familles du corpus historique.** [Registre des 471 essais](evidence/U323a-expansion.json) et [preuves d’appel individuelles](evidence/U323a-questions.json.gz). Aucune paire historique en attente. Les sept paires d’extension sont vérifiées séparément. L’édition candidate `counted-factoredtabletrials` rassemble les élargissements. La politique par défaut est conservée.
+
+- Les unités de longueur variable sont confrontées à la production de l’ensemble de la chaîne. Un chemin simple entre types peut échouer si une opération intermédiaire change les valeurs tout en conservant l’alphabet. La recherche de secours borne les réapplications par la profondeur, le travail et les états distincts du mot et de son type.
+- Les opérateurs de remplacement doivent respecter les interfaces. On vérifie qu’une période de réglage déjà mesurée peut être retirée sans confondre le coût de sa découverte avec sa valeur pour l’exécution.
+- Une comparaison bornée des affectations compatibles dans les deux sens relève les égalités invariantes, les positions encore libres et les coûts de déplacement et d’édition dans les domaines couplés. Elle conserve le choix antérieur quand aucune distinction n’est justifiée.
+
+**Unité du compte.** Les 414 liens historiques ciblent 339 fonctions distinctes de 81 modules. 287 fonctions n’ont qu’un rattachement dans le corpus historique. Chaque modèle et principe a une épreuve distincte qui a effectivement appelé la fonction répertoriée. Une fonction mutualisée peut servir plusieurs contrats. Le comptage n’affirme ni l’exhaustivité des 14 axes par contrat ni 289 800 mécanismes distincts dans le pilote. Le laboratoire de 1 400 variations garde 1 323 accords et 77 divergences sur son témoin.
+
+**Reprise.** Geler cette édition, rejouer le panel masqué de 138 jeux puis vérifier l’usage réel des fonctions en distinguant exercice local, participation en partie et contribution au résultat. Dernière référence masquée acceptée avant cette série, U313z avec 61 jeux et 447 niveaux.

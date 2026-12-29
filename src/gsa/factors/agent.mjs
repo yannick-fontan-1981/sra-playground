@@ -341,6 +341,7 @@ export function configuration(policy){
     sequenceTrials:!!checkpoint.sequenceTrials&&!cut.includes('sequencetrials'),
     mobilityTrials:!!checkpoint.mobilityTrials&&!cut.includes('mobilitytrials'),
     tapeTests:!!checkpoint.tapeTests&&!cut.includes('tapetrials'),
+    tableTrials:!!checkpoint.tableTrials&&!cut.includes('tabletrials'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),

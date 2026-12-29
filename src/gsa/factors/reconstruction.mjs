@@ -1,6 +1,7 @@
 import {scripts,attention} from './notation.mjs';
 import {inferWord} from './equations.mjs';
 import {complete} from './synthesis.mjs';
+import {separateCosts} from './table-trials.mjs';
 import {unit} from './scene.mjs';
 import {record,orbit,change,same,adjustments} from './operators.mjs';
 import {visits} from './cyclic-controls.mjs';
@@ -151,6 +152,10 @@ export function intent(s,menu,state,memory,options={}){
     const wanted=targets&&desired(f),step=change(space,wanted);
     if(!step)return;
     if(options.calendarTests)result.periods=adjustments(alphabet(state,result.kind),controls,result.before,wanted);
+    if(options.tableTrials&&task.proof?.study&&result.periods?.length){
+      task.proof.study.controls=result.periods.map(t=>t.stop>=t.transient?
+        separateCosts([t],t.stop+t.period,t.samples.length):undefined);
+    }
     return {...result,d:step.d,edit:step,wanted,done:!!(goals.length===1&&step.word&&wanted&&same(step.word,wanted))};
   }
   const shift=walk(locations,f,goals,z.axis,movement,memory,options.calendarTests&&!!targets);
