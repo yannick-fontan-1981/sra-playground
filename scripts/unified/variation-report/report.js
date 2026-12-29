@@ -54,6 +54,29 @@ function choices(){
   $('pos').textContent=fmt(state.i+1)+' sur '+fmt(v.length);
   $('next').disabled=state.i===v.length-1;$('prev').disabled=state.i===0;
 }
+const causes={'prévision':'Prévision contredite',cadre:'Résultat lié au cadre',lecture:'Mesure incomplète'};
+function exceptionCard(v){
+  const t=data.exceptions.rows[v.id];
+  if(!t)return '';
+  const pair=data.exceptions.cases[v.id];
+  const proof=pair?.find(r=>r.size===3);
+  const evidence=proof?box('Voir les deux situations au paramètre 3',
+    '<p>Les deux exemples satisfont la mesure initiale. Le contrôle complémentaire les sépare. Il peut demander une seconde observation ou une modification du contexte.</p>'+
+    table(['Contrôle complémentaire','Essai initial','Données du contrôle'],
+      [[proof.sufficient,'Satisfait'],[proof.insufficient,'Non satisfait']].map(([r,label])=>[label,'E'+(1+r.reading.cell),qr(JSON.stringify(r.evidence))]))+
+    '<p class="hint">Séparation retrouvée pour les valeurs de 2 à 8 du paramètre. Ces répétitions ne sont pas sept jeux indépendants.</p>'):'';
+  return '<section id="exceptionDetail" class="card"><div class="barline"><h3>'+causes[t.category]+'</h3><span class="badge">'+
+    t.changed.map(k=>'E'+(k+1)).join(' · ')+'</span></div><p>'+escapeHtml(t.reason)+'</p>'+evidence+
+    '<p><b>Expérience proposée</b> · '+escapeHtml(t.proposed)+'</p>'+
+    '<p class="hint">Cette interprétation concerne la variation commune. Elle ne dépend pas de la famille sélectionnée.</p></section>';
+}
+function exceptionSummary(){
+  const {counts,missed,additional}=data.exceptions;
+  return '<section class="lab-gap" id="exceptionList"><h3>Pourquoi la mesure diffère-t-elle de la prévision ?</h3>'+
+    '<p>Relecture des '+fmt(Object.keys(data.exceptions.rows).length)+' variations en désaccord avec la fiche initiale. Parmi leurs quatre conditions, '+fmt(missed)+' résultats attendus manquent et '+fmt(additional)+' résultats inattendus apparaissent.</p>'+
+    '<div class="tools">'+Object.entries(counts).map(([key,n])=>'<button type="button" data-cause="'+key+'">'+causes[key]+' · '+n+'</button>').join('')+'</div>'+
+    '<p class="hint">Classement proposé par relecture. Les mesures incomplètes ont en plus un contrôle qui sépare deux cas initialement acceptés. Les autres expériences proposées restent à faire. Aucun score de jeu ne découle de ce classement.</p></section>';
+}
 function variationRecord(v){
   const trial=data.coding.rows[v.id];
   if(!trial)return '<p class="hint">Exécution indépendante de cette idée en attente.</p>';
@@ -62,7 +85,7 @@ function variationRecord(v){
     ' · '+pill(t.value?'Satisfait':'Non satisfait',t.value)+
     (t.trace!=null?'<div class="hint">Trace · '+readout(t.trace)+'</div>':'')+'</li>').join('');
   return '<section class="card run"><div class="barline"><h3>Essai calculé de la variation</h3>'+
-    pill(trial.disagree?'Écart à examiner':'Accord local',!trial.disagree)+'</div>'+
+    pill(trial.disagree?'Écart analysé':'Accord local',!trial.disagree)+'</div>'+
     '<p>'+qr(trial.method)+' · Prévision '+qr(v.bits)+' · Mesure '+qr(trial.response[0])+'</p>'+
     '<p class="hint">Les quatre chiffres suivent l’ordre E1 à E4. Un 1 indique que le critère est satisfait. Ce cas construit est commun aux fiches utilisant cette idée. Son application au jeu reste à vérifier.</p>'+
     '<details><summary>Lire les mesures et les contrôles</summary><ol>'+contrast+'</ol>'+
@@ -76,7 +99,7 @@ function progress(){
     '<div class="meter-grid">'+questions.map(([,label],i)=>{
       const t=data.coding.totals[i];
       return '<button type="button" class="meter" data-angle="'+i+'"><span>'+label+'</span><b>'+t.coded+' %</b><progress max="100" value="'+t.coded+'"></progress><small>'+t.agree+' accord'+(t.agree>1?'s':'')+' · '+t.diverge+' écart'+(t.diverge>1?'s':'')+'</small></button>';
-    }).join('')+'</div><div class="tools"><label>Résultats<select id="resultType"><option value="all">Toutes les variations codées</option><option value="disagree">Écarts à examiner</option><option value="changes">Sensibles à la taille</option></select></label>'+
+    }).join('')+'</div>'+exceptionSummary()+'<div class="tools"><label>Résultats<select id="resultType"><option value="all">Toutes les variations codées</option><option value="disagree">Tous les écarts</option>'+Object.entries(causes).map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('')+'<option value="changes">Sensibles à la taille</option></select></label>'+
     '<select id="resultCode" aria-label="Variation calculée"></select><button id="openResult">Lire l’essai</button></div>';
 }
 function bindProgress(){
@@ -84,12 +107,15 @@ function bindProgress(){
   function choose(){
     const eligible=Object.values(variants).flat().filter(v=>{
       const record=data.coding.rows[v.id];
-      return record&&(input.value==='all'||record[input.value]);
+      return record&&(input.value==='all'||record[input.value]||data.exceptions.rows[v.id]?.category===input.value);
     });
     select.replaceChildren(...eligible.map(v=>option(v.id,v.id+' · '+v.name)));
     select.disabled=open.disabled=!eligible.length;
   }
   input.onchange=choose;
+  document.querySelectorAll('[data-cause]').forEach(button=>button.onclick=()=>{
+    input.value=button.dataset.cause;choose();select.focus();
+  });
   open.onclick=()=>{
     const id=select.value;
     if(id)go({view:'read',a:+id.slice(1,3)-1,i:+id.slice(-3)-1});
@@ -198,7 +224,7 @@ function renderCard(){
       '<h3 class="subhead">Lecture indépendante dans la situation</h3><p>1 · '+escapeHtml(cap(c.hit))+'.<br>2 · '+escapeHtml(cap(c.miss))+'.</p>'+
       '<div class="tools">'+[0,1,2,3].map(k=>'<label>E'+(k+1)+' <select id="world'+k+'"><option value="?">Non lu</option><option value="1">Issue 1</option><option value="0">Issue 2</option></select></label>').join('')+'</div>'+
       '<p id="mapped" aria-live="polite"></p>')+
-    variationRecord(v)+bindingPanel(row,v)+codeRecord(w,s,a)+
+    variationRecord(v)+exceptionCard(v)+bindingPanel(row,v)+codeRecord(w,s,a)+
     box('Origine et portée du contrôle','<p>Cette fiche applique une idée commune à '+escapeHtml(c.carrier)+'. Sa faisabilité dans cet univers reste à établir. Les programmes symboliques contrôlent séparément la distinction des réponses et le choix entre deux exemples historiques. Ils ne vérifient aucune partie de jeu pour cette variation.</p>'+
       '<p>Méthode du couple · '+qr(row.contract.method)+' · Relation · '+qr(row.contract.formula)+'.</p>'+
       '<p>Pour chaque essai omis à tour de rôle, deux règles restent compatibles. Une réponse contradictoire au même essai invalide l’hypothèse d’un résultat déterministe pour ce contexte.</p>'+
@@ -329,8 +355,8 @@ function jump(entry){
   if(id.includes('~')){jumpPair(id);return}
   if(/^C\d{1,6}$/.test(id)&&+id.slice(1)>0&&+id.slice(1)<=selected.stats.retained){openSerial(+id.slice(1)-1);return}
   if(id==='BILAN'){go({view:'totals'});return}
-  if(id==='PANEL'||id==='FAMILLES'||id==='ACTIVITE'||id==='DIAGNOSTIC'||id==='TEMOINS'||id==='TRAJET'||id==='REPERES'||id==='CLASSEMENT'){
-    go({view:'totals'});const block=id==='PANEL'?'panelHistory':id==='FAMILLES'?'familyRoutes':id==='ACTIVITE'?'activityPanel':id==='CLASSEMENT'?'orderProof':id==='REPERES'?'frameProof':id==='DIAGNOSTIC'?'gapPanel':id==='TRAJET'?'operatorProof':'roleProof';
+  if(id==='ECARTS'||id==='PANEL'||id==='FAMILLES'||id==='ACTIVITE'||id==='DIAGNOSTIC'||id==='TEMOINS'||id==='TRAJET'||id==='REPERES'||id==='CLASSEMENT'){
+    go({view:'totals'});const block=id==='ECARTS'?'exceptionList':id==='PANEL'?'panelHistory':id==='FAMILLES'?'familyRoutes':id==='ACTIVITE'?'activityPanel':id==='CLASSEMENT'?'orderProof':id==='REPERES'?'frameProof':id==='DIAGNOSTIC'?'gapPanel':id==='TRAJET'?'operatorProof':'roleProof';
     if(id==='REPERES'||id==='CLASSEMENT'||id==='FAMILLES')$(block).open=true;
     requestAnimationFrame(()=>$('content').querySelector('#'+block)?.scrollIntoView({block:'start'}));return;
   }

@@ -11873,3 +11873,26 @@ Dans le premier ensemble seulement, les deux confirmations augmentent les compat
 Ce point intermédiaire n’active pas les cinq dernières options. Des interactions entre elles ou avec une option précédente restent possibles. U326s isole les séries à partir de la version complète. U326x et U326e ont déjà mesuré un effet marginal nul pour les retraits séparés de la mobilité et des épisodes.
 
 Le [registre](evidence/U332a-questions.json.gz) conserve les [207 paires et sept compléments](evidence/U332a-expansion.json), les 477 contrôles et les mêmes 1 400 expériences. Le rapport hors ligne, section `#panel`, donne le changement obtenu en soustrayant les résultats sans l’option de ceux avec l’option sur la même source. Les différences de code, de population, d’historique des admissions ou de compteur empêchent ce rapprochement. Les empreintes portent sur tous les scores et toutes les commandes. Ne pas attribuer un gain de cette comparaison à un nouveau jeu sans validation de la nouveauté.
+
+### U333a · La variation calcule-t-elle la propriété annoncée ?
+
+Les 1 400 programmes du laboratoire ont été rejoués sur quatre conditions chacun. Pour une valeur donnée du paramètre, 119 réponses sur 5 600 divergent de la première proposition. Parmi elles, 75 effets attendus sont absents et 44 effets inattendus sont présents. Les 77 fiches concernées ont les mêmes réponses aux quatre tailles de contrôle historiques. [Chaque dossier](distillation/variation-exceptions.json) rattache la critique et le prochain essai proposé aux empreintes de la proposition et des mesures originales. Aucun essai n’est réécrit pour lui faire reproduire la réponse attendue.
+
+**Relecture de Codex, sur ces 77 dossiers uniquement.** Dans 47 cas la prévision est contredite par la règle essayée. Par exemple, en Q01.023 une ouverture peut supprimer une poche fermée sans que celle-ci doive aussi être déformée. Dans 22 cas le résultat dépend d’un choix de simulation, par exemple un budget nul en Q03.100. Dans huit cas la mesure admet des situations qui ne suffisent pas à établir le principe affiché. Cette répartition repose sur une interprétation des dossiers. Un accord avec la prévision ne garantit pas que les 1 323 autres mesures soient suffisantes.
+
+**[Huit contrôles supplémentaires](evidence/U333a-exceptions.json)** par `node scripts/unified/variation-exceptions.mjs --check U333a`. Pour chaque mécanisme on cherche deux situations qui satisfont le contrôle initial et qui se séparent sur une propriété plus exigeante. On peut varier les conditions de départ ou ajouter une intervention sur le contexte d’un même essai. Les 56 paires des tailles 2 à 8 séparent bien les deux lectures. Les répétitions en taille ne sont pas des univers indépendants.
+
+| Variation | Ce que la première mesure garantit | Contrôle ajouté |
+|---|---|---|
+| Q01.019 | Deux événements distincts | Distinguer aussi les observateurs |
+| Q06.019 | Retrouver la valeur d’une opération nommée | Retrouver l’état intermédiaire après permutation |
+| Q07.037 | Deux dates distinctes | Énumérer les émetteurs compatibles avec les délais |
+| Q12.067 | Rencontrer un indice | Changer l’indice et observer si le plan en dépend |
+| Q12.098 | Deux représentants distincts | Rejouer l’ordre des priorités |
+| Q13.022 | Calculer le retour à période donnée | Prédire une date réservée sans recevoir la période |
+| Q13.062 | Mesurer une réaction sur un contour | Déplacer la source pour écarter un déclencheur fixe |
+| Q14.068 | Recevoir séparément les contributions | Retrouver les effets isolés et leur interaction à partir de quatre mesures |
+
+Le rapport local affiche les trois filtres en `#ecarts`, les raisons de chaque classification, les expériences proposées et les paires de contrôle. Les expériences proposées restent à distinguer des mesures réalisées. Le pilote de jeu ne reçoit aucun de ces diagnostics. La perte native demande un contrôle séparé.
+
+**Vérification.** Avec les archives versionnées, les 4 340 tests unifiés de U331a passent sur la révision figée, sans exclusion. Les 1 439 tests de la sélection de U333a passent également.

@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
+import {reviewExceptions} from './variation-exceptions.mjs';
 import {questionGroups,contrasts} from './review-subsets.mjs';
 import {subjects,questions,patterns,lawTest} from './variation-book.mjs';
 import {transportOutcome} from '../../src/gsa/factors/relation-transport.mjs';
@@ -185,7 +186,8 @@ export function packet(){
   });
   const selection=shortlist({catalog:catalogue({book,ideas})});
   const anchors=anchored(selection,review.rows);
-  const coding=slim(codingReview(undefined,ideas));
+  const checked=codingReview(undefined,ideas);
+  const coding=slim(checked),exceptions=reviewExceptions(checked);
   const priority=evidence('U296a','priorities');
   if(priority.rows.length!==100||priority.rows.some(r=>r.results.length!==7||!selection.blocks.some(t=>
     t.w===r.w&&t.z===r.z&&t.role===r.role&&r.i>=t.start&&t.codes[r.i-t.start]===1400*r.a+r.b)))throw Error('Invalid priority selection');
@@ -207,7 +209,7 @@ export function packet(){
   const diversity={frames,bounds:evidence('U314a','ambiguity'),neighbors:evidence('U314a','neighbors'),curve,native:decode(evidence('U305z').curve),projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
     groups:Object.fromEntries(classes.flatMap((t,i)=>t.map(k=>[k,i]))),classes};
   const routeEvidence=evidence('U308b','cooperation').results;
-  const data={references:routeTable(review,'U327a'),diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas,review),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const data={exceptions,references:routeTable(review,'U327a'),diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas,review),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js','couplings.js','priorities.js','experiments.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);

@@ -1,0 +1,618 @@
+[
+  {
+    "id": "Q01.019",
+    "category": "lecture",
+    "reason": "La mesure compte les événements différents. Un seul lecteur peut en rapporter deux et faire valider à tort le témoin indépendant.",
+    "proposed": "Observer deux couples lecteur–événement, puis échanger les lecteurs sans changer les événements.",
+    "proposal": "554c423d09f163b80c4abfe41697aee007f202946189d80802d5e70c0a1026c8",
+    "evidence": "fda7af68257aeec55b37e057cb4dd162cd0987d47662ded8de262a9b736a31ac"
+  },
+  {
+    "id": "Q01.021",
+    "category": "prévision",
+    "reason": "Intervertir les deux premiers contacts inverse déjà leur ordre, même à écart constant.",
+    "proposed": "Comparer une transformation strictement croissante et une permutation locale à distances égales.",
+    "proposal": "dcc8ac4fa1f0b11998d93e4bc929bdaa9a4cba35fb8c9c8bbb2150784a7c5916",
+    "evidence": "8af23cce763339acae313c89ba7236b067940de4a1741037425cddca4a2d0329"
+  },
+  {
+    "id": "Q01.023",
+    "category": "prévision",
+    "reason": "Ouvrir la poche raccorde son intérieur à la composante extérieure quelle que soit sa largeur.",
+    "proposed": "Élargir la poche puis enlever un segment extérieur sans toucher sa paroi.",
+    "proposal": "9ea3466962972254273507d281e04802c5c222891b46a9722e3988dd7713fa6f",
+    "evidence": "5117efe5a404ae8c71eaf5ad5aacef045ac23a9031e12bbb47212ef756fb028c"
+  },
+  {
+    "id": "Q01.024",
+    "category": "prévision",
+    "reason": "Le premier arc inversé supprime le seul départ de la chaîne, même sans déformer les distances.",
+    "proposed": "Ajouter un deuxième chemin dirigé et vérifier la réapparition de la destination.",
+    "proposal": "c8bf21b70ee483662c9749b54937e062e18495880d19cca44c182698e3d07f53",
+    "evidence": "7d6a6077f0b2e8a611ce3096e8db7fcc84e08a2a812ec8256e96ae4837c8c556"
+  },
+  {
+    "id": "Q01.030",
+    "category": "prévision",
+    "reason": "La réflexion renverse le sens de parcours même sur un cercle sans allongement.",
+    "proposed": "Tourner sans réfléchir et comparer l’ordre cyclique à une origine près.",
+    "proposal": "cf4b67bf66b799e86c28d72621f6972a36ff24b7fb6efce89e02d4e792adb928",
+    "evidence": "1df07f6e13cc7fa4e889272603841ae8f9432ab49dcd0e7e94960ec5597184b9"
+  },
+  {
+    "id": "Q01.042",
+    "category": "prévision",
+    "reason": "Quand aucun arc ne repart de la position, l’examen des conséquences prédit lui aussi une arrivée.",
+    "proposed": "Donner une sortie sans progression puis une sortie qui conduit plus loin.",
+    "proposal": "29841da97f60570430d016e04d4534790de3c2d4c1d8e8dd93182a936447005b",
+    "evidence": "f161b07e27a6a83b8c4d91fe277ea1587a873968d8ac23f4410ae401da36ac4a"
+  },
+  {
+    "id": "Q01.057",
+    "category": "prévision",
+    "reason": "Retirer le souvenir force une nouvelle localisation. Celle-ci reste correcte si la source est immobile.",
+    "proposed": "Déplacer la source, puis masquer sa nouvelle position pour rendre la relocalisation incertaine.",
+    "proposal": "6386e44050f0c948eee997184983067047b854ded839602e60d28bb225364571",
+    "evidence": "998542abf9a7b4920401f35620249074bcac1eb8cbb98799e87b755a188ae437"
+  },
+  {
+    "id": "Q01.061",
+    "category": "prévision",
+    "reason": "La compensation de la rotation nulle laisse la commande inchangée. Elle ne peut provoquer à elle seule un échec.",
+    "proposed": "Comparer deux orientations non nulles et un demi-tour.",
+    "proposal": "c22dc4e4014771173a30d1a43edb034589231e09bd02eb86503591065d3fcfce",
+    "evidence": "f95d7bd6ffaad9396b37423a83b8d466a8f5e006185af6844de34f8725131aae"
+  },
+  {
+    "id": "Q01.062",
+    "category": "prévision",
+    "reason": "Recentrer sur un porteur déjà à l’origine laisse la différence de positions intacte.",
+    "proposed": "Choisir deux porteurs différents à la même position puis les séparer.",
+    "proposal": "6e1fe45544cc6759b39b5331b9b7fd568282e762ac1ef0cce278d11907fcad66",
+    "evidence": "8060b0c77b2ab82a24a1a2b9eab444c0fb02becd3583dc1b2e60186704d0500c"
+  },
+  {
+    "id": "Q01.065",
+    "category": "prévision",
+    "reason": "Le changement de base inverse agit comme l’identité si la vue de départ est conservée.",
+    "proposed": "Composer deux changements de base différents qui s’annulent.",
+    "proposal": "22f7fd6d40fb9832899ca56e16e76a859871acf663f6c409be82e4bc556c5c31",
+    "evidence": "06d9503b065bff099921c6fe602fa33db4731144945b18fb9280f411d78df847"
+  },
+  {
+    "id": "Q01.083",
+    "category": "cadre",
+    "reason": "La confirmation finale fusionne les gestes identiques dans un paquet seulement. La perte vient de la déduplication introduite par la simulation.",
+    "proposed": "Distinguer une confirmation globale avec multiplicité et une confirmation par ensemble de valeurs.",
+    "proposal": "eeb5c128387ed2555980c6ef34418a626f18415cce9b2386ebbf68c146cfa26b",
+    "evidence": "6706e50d68fbc16b3e94d437e6826a931301f6316ccaf00e5f0bcdac57971a66"
+  },
+  {
+    "id": "Q01.087",
+    "category": "cadre",
+    "reason": "Le programme suppose un propriétaire unique par bloc et un propriétaire différent par geste séparé. Un refus est compté comme une infraction alors qu’il peut faire respecter le verrou.",
+    "proposed": "Conserver le même propriétaire entre blocs et vérifier les effets permis et interdits, indépendamment du nombre de refus.",
+    "proposal": "76d418ee66ffd56ecb14086dd28fb918355a1ce0a0ee05f610bf12714d52e40b",
+    "evidence": "c8293a9d1b432d0a95c1fb33a0f586651458118a8592ad22b1f3f4cca31a18f4"
+  },
+  {
+    "id": "Q02.020",
+    "category": "prévision",
+    "reason": "La règle testée est l’entrée dans le gabarit. Une ouverture plus large permet aussi le passage du support initial.",
+    "proposed": "Dissocier la possibilité d’entrer de la tenue en place après l’entrée.",
+    "proposal": "4b53e983d6cb6ab859402d467f88158393dd1236d9514fa984d345aa3f1078db",
+    "evidence": "9b656b795185fe21fd1ab353072405d6da0a0ce270cd0eda33ee38ad30d20faa"
+  },
+  {
+    "id": "Q02.034",
+    "category": "prévision",
+    "reason": "Le trajet continu rencontre le déclencheur intermédiaire, la commande discrète ne touche que les extrémités. La prévision attribuait le risque à la commande opposée.",
+    "proposed": "Déplacer le déclencheur sur une extrémité commune aux deux commandes.",
+    "proposal": "b77e557522ee9cbc9cd9c520310bad9ec79528c7ab3bf1d6249eabea5c5493f6",
+    "evidence": "ae288eec0398a7f67598bb14c85d9745b5b30f160a21bd1239d05854a5ace4ae"
+  },
+  {
+    "id": "Q02.061",
+    "category": "prévision",
+    "reason": "La répétition directe de la même mesure a la même origine. Le caractère direct du signal n’apporte aucune indépendance.",
+    "proposed": "Modifier la première acquisition avant et après la copie et tester la propagation.",
+    "proposal": "3ca6eb100b4dac7149e79701d6cecb5a2988571c21941cb066487a1e14ee15e6",
+    "evidence": "d6ae5d8773f5db922002e22a8f12c3704c2ed2aacc945bb1a017fca733a0ce3b"
+  },
+  {
+    "id": "Q03.079",
+    "category": "cadre",
+    "reason": "Le test fixe deux obligations même dans le cas à une liaison. Il faut deux liens et deux sens comptés séparément pour les couvrir.",
+    "proposed": "Faire varier le nombre d’obligations indépendamment du regroupement et remplacer le retour par un lien vers un tiers.",
+    "proposal": "a83cba96c31aa7376e2f14e1227a485a479776986cf68abe450ccd7bfb8a0bde",
+    "evidence": "71c757b85a7ec0b1da36ae090bb7cf01b9efb63257acf62078e279f178d70db7"
+  },
+  {
+    "id": "Q03.100",
+    "category": "cadre",
+    "reason": "Avec un budget nul, seul le débit net d’une réserve pleine est admissible. La mesure ne dit rien du débit qui serait admis avec une unité de crédit.",
+    "proposed": "Répéter le même envoi avec plusieurs budgets et une capacité résiduelle partielle.",
+    "proposal": "a92e14a225f1f60d6afe7264fe56e144b133e1a56cb89ec7d1e0fcd9ca304350",
+    "evidence": "4622b5d85b2ecd888df636ffaa90fef86fba0bc4e78744c33a846dd042a46026"
+  },
+  {
+    "id": "Q04.019",
+    "category": "prévision",
+    "reason": "La paroi derrière le second reçoit l’impulsion du premier. L’impulsion du second rencontre la paroi opposée qui est inactive dans le témoin.",
+    "proposed": "Activer chaque paroi à tour de rôle et inverser le sens initial de l’impulsion.",
+    "proposal": "24939121bac27637a9d85893ece549a51ab6042d99b42c99c72ed0ce9c4c4af4",
+    "evidence": "870b8f2e73e9f04d561e4c27afef4d99efd0a9c70399f3bf605b7347bc8744e7"
+  },
+  {
+    "id": "Q04.063",
+    "category": "prévision",
+    "reason": "Deux avis issus de la même acquisition demeurent corrélés dans les deux directions. L’ordre du contrôle ne crée pas une deuxième source.",
+    "proposed": "Permuter deux lecteurs en gardant la provenance, puis remplacer une seule acquisition.",
+    "proposal": "f0d92553afa9806d85463aa3558db348e515bf83e7ffd0fe8a5ff7e6ffdfd08b",
+    "evidence": "db6a1c35830be78a4b5b035fb43ef18595ad5562d133fd97d21ab19003329295"
+  },
+  {
+    "id": "Q05.004",
+    "category": "prévision",
+    "reason": "Quand le compteur augmente avec le temps, le seuil et l’échéance coïncident. Retarder le compteur sépare les deux explications.",
+    "proposed": "Suspendre le compteur et faire progresser l’horloge, puis faire l’inverse.",
+    "proposal": "dcd8ff0d90cbf6e5b7ce45ff86d678f44073f8439b441a8628c384a286e37ba7",
+    "evidence": "e55fc3a59c0309dc8369b554dd44b0615e87763a0588cff97dcd624ac114c5ac"
+  },
+  {
+    "id": "Q05.005",
+    "category": "cadre",
+    "reason": "Le témoin vérifie la transmission, possible sous les deux explications si le canal est déjà ouvert. Une transmission ne prouve pas quelle intervention était nécessaire.",
+    "proposed": "Comparer le même signal avec et sans chaque intervention, canal ouvert puis fermé.",
+    "proposal": "d7540d7e785cb588315724f012a79a68b1e7091b554c7125b81f28ba504be025",
+    "evidence": "d7cf616da7e60758261afe287a8e3fdc28ffc1fe0d7c37c6ed51db244d8cda0e"
+  },
+  {
+    "id": "Q05.022",
+    "category": "prévision",
+    "reason": "Sans acquis, les deux plans satisfont chaque obligation exactement une fois. Une obligation déjà satisfaite rend le plan intégral redondant.",
+    "proposed": "Remplacer une obligation acquise par une obligation expirée avant l’exécution.",
+    "proposal": "a9e2d89ee0d7a81549bfaaf75e7499e58247d2d4928d77157bdb7dd7e14d415c",
+    "evidence": "3d73e90254f52e6032ffbe73d29aee28e71539c92b37e1251504c75306012d28"
+  },
+  {
+    "id": "Q05.081",
+    "category": "prévision",
+    "reason": "À gain unitaire, inverser l’amplification laisse l’entrée identique. La reconstruction devient nécessaire au changement du gain.",
+    "proposed": "Insérer un gain nul ou une saturation afin de tester l’absence ou la multiplicité d’antécédents.",
+    "proposal": "10a265df3a416d6b33c4abac0d22df17b7436e5284b87c4b5ec97c20b273718a",
+    "evidence": "6d3acc409b3b55550a2066b3a239dfbe54e160262890356c96d5725c3dc30830"
+  },
+  {
+    "id": "Q05.082",
+    "category": "prévision",
+    "reason": "La soustraction d’un décalage nul est neutre. La reconstruction donne donc encore la bonne sortie sans changement d’origine.",
+    "proposed": "Comparer les décalages opposés et introduire un domaine d’entrée borné.",
+    "proposal": "d6d7b8f72427b23f9973591cd48dce1354b1b42e51759c93dedf4ece28ac96af",
+    "evidence": "b5f5d492efe9ee0b37394c057523366e5e86fc2a3fdd8a2e80630f7115def664"
+  },
+  {
+    "id": "Q05.087",
+    "category": "prévision",
+    "reason": "Sous la permutation identité, l’image cherchée et sa préimage coïncident. Les deux méthodes réussissent.",
+    "proposed": "Comparer une permutation avec et sans point fixe au même endroit.",
+    "proposal": "6c91665718bb7cb405d2163e9b4bcd68de5b64279b844595be4f49add9f47bb7",
+    "evidence": "45cd599bfdbf1831dcd89794be8c3974dc12072eb50bee6e371e2d265339fd34"
+  },
+  {
+    "id": "Q05.100",
+    "category": "prévision",
+    "reason": "L’obstacle bloque toujours le deuxième participant, y compris quand tous doivent avancer. Il aide uniquement la demande de mouvement partiel.",
+    "proposed": "Déplacer l’obstacle devant le premier puis permuter le rôle du participant qui doit rester fixe.",
+    "proposal": "381d0685a00b4b676b89f584a0457229c0b4fc3600f73f7773a3cc715fa71c03",
+    "evidence": "3c675750ca7b946b616b82991dd5c88384e055fb420949824db4816f1801f1bb"
+  },
+  {
+    "id": "Q06.013",
+    "category": "prévision",
+    "reason": "Le débit est bloqué seulement après un solde positif. Appliqué en premier il crée un solde négatif que le crédit compense.",
+    "proposed": "Interdire le découvert à son tour puis tester les deux ordres.",
+    "proposal": "ec1843ca2b29bbdcf64b93eb139897e15bf6f4a8780d500b66d516c66b0d83c5",
+    "evidence": "45c2063c4f98244324a96df70e43aec624439f7639d7962d5054fd1991a10095"
+  },
+  {
+    "id": "Q06.018",
+    "category": "cadre",
+    "reason": "Le premier opérateur efface le support. Le second échoue après cet effacement uniquement s’il en dépend. Le contrôle observe la validité de la lecture, sans vérifier sa valeur.",
+    "proposed": "Fixer une valeur attendue et comparer lecture indépendante, lecture d’une copie et lecture du support effacé.",
+    "proposal": "d49213eb1282ba08d3f3ab325c5ba06225d1b0304983ac911909eb0b087dcc5f",
+    "evidence": "d2ed34e8002d114441532e3057842c41408352c013e67ee2ef7b0fa9e1fb46f0"
+  },
+  {
+    "id": "Q06.019",
+    "category": "lecture",
+    "reason": "La mesure recherche la valeur produite par une opération nommée, même si elle est la dernière. Après inversion cette valeur n’est plus l’état intermédiaire.",
+    "proposed": "Suivre séparément la position dans la séquence et l’identité de l’opération qui écrit la valeur.",
+    "proposal": "12296a874fa55e7f1f80e4ecb5f7e7891b2b6e9107297ac3cf5dace14fc79545",
+    "evidence": "a80048aad1958574cb9dfd766ded0371e4569be6c27945e916abafaa12bbd3c6"
+  },
+  {
+    "id": "Q06.081",
+    "category": "prévision",
+    "reason": "Projeter dans un repère identique conserve le bon axe. L’échange des axes est nécessaire pour distinguer le geste brut du geste converti.",
+    "proposed": "Composer une permutation et un changement de sens puis vérifier la direction physique.",
+    "proposal": "58a17d6686f0a2b044a4ed1a293b4113bbae12138608d7c9fdaea2f99a0f16fb",
+    "evidence": "0b995365014430bb64fd627ed3fd509458404466d67bca51e08eff3a54f1cb0b"
+  },
+  {
+    "id": "Q07.037",
+    "category": "lecture",
+    "reason": "Deux réponses à des dates différentes peuvent être attribuées aux mauvais facteurs si les délais sont inconnus. La mesure ne compare aucune attribution à son origine.",
+    "proposed": "Maintenir les dates et permuter les délais possibles. Conserver plusieurs attributions si elles expliquent les mêmes dates.",
+    "proposal": "423442b2bd705c47dcd3592002e00d3612b32f10e806a5dc73078c86696f394b",
+    "evidence": "e96d5fd6c2aaf830ba61661c9cb89b25f2b39e1c3aa5a0963d9c82fe1bca7fd8"
+  },
+  {
+    "id": "Q07.084",
+    "category": "cadre",
+    "reason": "Le découpage ne conserve ici que les succès. Il supprime la seule exclusion informative. Un refus sans information ne peut en outre éliminer aucune hypothèse.",
+    "proposed": "Conserver les refus dans chaque épisode et comparer les hypothèses éliminées avec un journal continu.",
+    "proposal": "a39e5309d0168b92508ce20ba6abd1bcd255fd86f8076849950991dc74837aee",
+    "evidence": "7011d932160001492376b22891b9914c0f92b23a4b81dfd73b08aa54590120bf"
+  },
+  {
+    "id": "Q08.007",
+    "category": "cadre",
+    "reason": "Le droit n’existe qu’après satisfaction de la condition et il est consommé par le premier demandeur. Sans voie indépendante la seule réussite exige les deux conditions favorables.",
+    "proposed": "Activer une voie indépendante, puis faire varier l’ordre des demandes et le nombre de droits.",
+    "proposal": "0ff5e3aafad5bc32e9024a53fd41007e0c587f0fafb56c837d478444882d56fd",
+    "evidence": "09812f2e659575adc9ce161ad989f7153003f762f8dfc1ffd69e51f37e9b335c"
+  },
+  {
+    "id": "Q09.016",
+    "category": "prévision",
+    "reason": "Sans retour, l’émission doit suivre l’ouverture du récepteur. Une nouvelle émission tardive réussit dans les deux ordres si le récepteur reste ouvert.",
+    "proposed": "Fermer le récepteur avant le retour puis donner une durée de vie au premier signal.",
+    "proposal": "c11d32dddb4b6e78558b7c76647c243aa9e1adf562afde327c71ac90174cd33c",
+    "evidence": "9cde998d7eb616f57ed5f6ecec29978c1895ff70244d859c1d2792301b801736"
+  },
+  {
+    "id": "Q09.026",
+    "category": "cadre",
+    "reason": "Le modèle ne déclenche rien à l’entrée. Le maintien et la sortie sont les deux seules sources, de sorte que seule leur présence exclusive donne un effet.",
+    "proposed": "Introduire un déclencheur d’entrée et différencier effet répété, cumul et remplacement.",
+    "proposal": "6b32d7303b083c38ca837215dc40686b056f7e5603f01e9de40b56b7b038ef88",
+    "evidence": "0cf29c5f74fae2d1127e2f44c1ddcb8b97f782fd6813d16ce2d0ac3739f3e757"
+  },
+  {
+    "id": "Q09.030",
+    "category": "prévision",
+    "reason": "Un consommateur retranche une unité par instant et ne peut jamais dépasser un gain positif. Seul un fournisseur maintenu franchit le seuil strict.",
+    "proposed": "Autoriser un changement de signe pendant le contact puis comparer le bilan net au pic.",
+    "proposal": "fc3aa700c14b1ad4220bd2458258d9798b9b6c6e5683db8c4cc6f30150bfe192",
+    "evidence": "6f0839849691010e21614f9aa92b01aa1f8e7e2e81f9b4e4da9b9fc1a236ddc9"
+  },
+  {
+    "id": "Q09.048",
+    "category": "cadre",
+    "reason": "Le rôle ne redevient disponible que si tous ses titulaires sont partis. Le modèle du retour retire une seule personne et ne simule pas la réattribution.",
+    "proposed": "Comparer une place libérée à un rôle collectif qui ne se libère qu’au dernier départ.",
+    "proposal": "ddf31caaed91a2282db6bdd64737bd3e5c480236bc8f87ea66bcdb4d9aa43d9d",
+    "evidence": "f1a7156c08a27cbb645c6b39cadd108c96c85e3875e4d8a457a073c624028d30"
+  },
+  {
+    "id": "Q09.060",
+    "category": "prévision",
+    "reason": "Le décalage positif d’une seconde action déjà postérieure préserve son ordre. Il sépare aussi deux actions initialement simultanées.",
+    "proposed": "Retarder à son tour la première réponse jusqu’au changement d’ordre.",
+    "proposal": "93e4dd5bc2122794281cd8408114e2db8fdcae18228d21c853c0ded50be1c5b7",
+    "evidence": "a309a4c2851c220255f51adb8bb1f36ed6b079731b5b1cad3ccc792e7177907d"
+  },
+  {
+    "id": "Q09.070",
+    "category": "prévision",
+    "reason": "La faveur disparaît à l’échéance même. Si la lecture ou le verdict atteint ce seuil, le dernier des deux arrive trop tard.",
+    "proposed": "Décaler l’expiration d’un instant et comparer une borne incluse à une borne exclue.",
+    "proposal": "8123b58933cda30444fcd1c3f1036d4d674aa90c85769bcf14dd7231d4d83635",
+    "evidence": "031d85b32f45a4617aabee777e93e65c9a0f8de459ac6835e843592070bd37bd"
+  },
+  {
+    "id": "Q09.099",
+    "category": "prévision",
+    "reason": "La vérification immédiate ne suffit que pour un épisode déjà clos. Le contrôle suivant atteint la clôture dans les deux cas.",
+    "proposed": "Décaler la clôture après le prochain contrôle et distinguer verdict annoncé et verdict définitif.",
+    "proposal": "f9148624766822610d4f74b7ab9f2e73e1db540d1c7ec771b932a309a1034fb1",
+    "evidence": "887342ebb8271e810b9aeb807fca0edf6d54a099687dc25d936a38a2bb63dd12"
+  },
+  {
+    "id": "Q10.025",
+    "category": "prévision",
+    "reason": "L’ancien calcul confond seulement une réservation avec un paiement. Quand la dépense devient ferme, les deux calculs déduisent la même somme.",
+    "proposed": "Mélanger réservations levées, paiements et annulations partielles dans un même solde.",
+    "proposal": "781f8cbe5607fab2b3e4a3e904ad42c437c87fcf5d317ae2e132fe3eb8cda698",
+    "evidence": "65cdb0624de45f02bd664b94430cb008d1f7ab74d58fab7732eb3eea122bc74f"
+  },
+  {
+    "id": "Q10.037",
+    "category": "cadre",
+    "reason": "Le premier destinataire reste orienté comme au départ. Le second exige une autre direction. Un ordre physique unique ne peut satisfaire les deux.",
+    "proposed": "Comparer l’envoi d’une direction commune et la conversion locale d’un même but.",
+    "proposal": "7892a78ff0dee594b2067ae0d76b9ad52893ebdca69cf72092c0ede93030ae6a",
+    "evidence": "3a65b480e0e4f99ff86341c6bb881496b174199ff1973caa61720af46a7af165"
+  },
+  {
+    "id": "Q10.038",
+    "category": "prévision",
+    "reason": "Les positions restent exactes quand la prévision et le déplacement appliquent la même rotation. L’erreur survient si un seul des deux change de repère.",
+    "proposed": "Faire converger deux trajets distincts vers le même point et comparer aussi les positions intermédiaires.",
+    "proposal": "d89ef40437219cd94c568943c5193ea7834a0fe2f858e9507f0733105a3c409c",
+    "evidence": "902cea90310f17a2aa07070448ac8a04b5f46118a34c01fc6df26a2ab2115438"
+  },
+  {
+    "id": "Q10.040",
+    "category": "cadre",
+    "reason": "Le test oppose une permutation avec signe inversé à une permutation simple. Les deux représentations ne s’accordent que lorsqu’aucune n’est appliquée.",
+    "proposed": "Varier séparément permutation et réflexion de chaque côté et comparer chacune des composantes.",
+    "proposal": "286288276dd4cb260009e1cb0c1b6f5d909b9037b314b5dec4e436dc5417ebe1",
+    "evidence": "bf682850c2efe8e4d785de0a3da4a3755061cd55db39732a06e5b104d5ca68aa"
+  },
+  {
+    "id": "Q10.090",
+    "category": "cadre",
+    "reason": "L’essai mesure la prédiction d’une répétition. Une partition peut être fausse mais la prévision uniforme correcte quand l’écart initial disparaît.",
+    "proposed": "Refaire plusieurs acquisitions indépendantes et dissocier la survie d’une différence de la précision du modèle choisi.",
+    "proposal": "d25f866c2aaadeac1cb6c48ad37f6d11f8ecd326336eadb8c6f0e2d58a9342c2",
+    "evidence": "3c7c663aa902a59f8ba7b72ab41ac9efab6e1d829a67034d1634c5f4fe509e66"
+  },
+  {
+    "id": "Q11.009",
+    "category": "cadre",
+    "reason": "L’action explicite choisit une autre option avant l’échéance. Seul le choix automatique sans action donne la référence. Le libellé suppose à tort une émission à l’échéance.",
+    "proposed": "Garder la même option et comparer une émission précoce, simultanée et tardive.",
+    "proposal": "e3fcd2fed14869df061d378c73d1ea522153316778922de690caf36f1f6d5fa3",
+    "evidence": "f06a4d4f338ca5a64030db9b0153711c653ef035e676940efc1a98e503520973"
+  },
+  {
+    "id": "Q11.021",
+    "category": "cadre",
+    "reason": "Le modèle accepte toutes les commandes ou aucune. Le contrôle et la commande candidate font donc avancer le même compteur ensemble.",
+    "proposed": "Ajouter une cause sélective puis comparer l’absence de commande au geste témoin.",
+    "proposal": "daf6b260df6573f5da5d69ed7be45fb506f62dfcc1a51d49620a0699844a32eb",
+    "evidence": "6bede0419acea4cd653d0dd67d171a3fca9f6043f3c72ebdb86537f23c7a0543"
+  },
+  {
+    "id": "Q11.024",
+    "category": "prévision",
+    "reason": "Les deux gestes coûtent une unité. Ce qui distingue les réponses est la distance initiale au seuil, jamais le nom du geste.",
+    "proposed": "Permuter des coûts distincts à dépense initiale identique.",
+    "proposal": "8f401925228d12ccfb242102708de5338c99dca07300ad4d3b140de13bfa1477",
+    "evidence": "8f2e4496594e8b0fd7a94970630f7ef650108615d5512b4fc5fd9ed3dec3bdb7"
+  },
+  {
+    "id": "Q11.029",
+    "category": "prévision",
+    "reason": "À la clôture, le choix de secours produit la référence même si la commande candidate attend encore. Cette réussite ne prouve pas son exécution.",
+    "proposed": "Déplacer le choix par défaut tout en maintenant la commande en attente.",
+    "proposal": "edbec03412ea197fdebf527021dfdf04b065da19b7b6de0b70f52f2a5b0f22ce",
+    "evidence": "6ff819bea8d18d8787f3473c26a94aabdc674fe895faa2caee4d0dab971416dd"
+  },
+  {
+    "id": "Q11.074",
+    "category": "prévision",
+    "reason": "Une grande erreur sans correction dépasse déjà la tolérance. Pour une petite erreur, le pas minimal de correction est excessif.",
+    "proposed": "Comparer abstention, pas minimal et réglage fin autour de la même tolérance.",
+    "proposal": "5da1ad82724af843cc34473ef9aff62bf0f9dd965aa9051647ade7a6f3abc1de",
+    "evidence": "783a4081976bab0a12cbd067293e707dd0a1554a707e71ca8d738a5e69ed12c1"
+  },
+  {
+    "id": "Q11.075",
+    "category": "prévision",
+    "reason": "Un déplacement commun préserve l’écart. Retirer le déplacement du porteur seul crée une erreur quand la cible s’est déplacée avec lui.",
+    "proposed": "Séparer dérive commune, dérive de la cible et dérive du porteur.",
+    "proposal": "4766f4bab2267f4b5db9f2cae7ff8c7d4d199ee0a1d7b29b4948d07380d99a38",
+    "evidence": "5e2f1bd18e69b0d7a2b80635d9b3655077bc8cf492b01efdb75f3b8a1304ad6d"
+  },
+  {
+    "id": "Q11.077",
+    "category": "prévision",
+    "reason": "L’erreur initiale est non nulle. L’abstention ne la résout pas, quelle que soit la polarité. Une correction inverse l’aggrave.",
+    "proposed": "Tester une petite impulsion pour apprendre le signe avant de décider de la correction complète.",
+    "proposal": "35d88b9f752d17be4279fd9e31bdc744d4001e23814cee5b8404eaababc1eb73",
+    "evidence": "7bbb698658ae8891b0057393f16b059171942d9f516b2cd045868d707bc3a788"
+  },
+  {
+    "id": "Q11.097",
+    "category": "prévision",
+    "reason": "Aucun des deux gestes pris seul n’atteint le but. La composition doit exister et son ordre favorable être autorisé.",
+    "proposed": "Permettre une répétition, puis un détour ramenant à la précondition manquante.",
+    "proposal": "e35936b4d1ac2c057fcbd418d59d13a941da38f824ba7946137d687b7810af9e",
+    "evidence": "41b229aaaf562e4748fe2bc184f8202fd8325a67313e7f446192c574d9d8e6cf"
+  },
+  {
+    "id": "Q12.009",
+    "category": "prévision",
+    "reason": "Le test par centres manque la collision des grands objets. L’intersection de leurs emprises reste exacte aux deux tailles.",
+    "proposed": "Choisir une distance juste avant, exactement sur et juste après la limite de contact.",
+    "proposal": "034d907b04a08513414f0dea9e7f2ac598f8f965621f070206bc8917e948d775",
+    "evidence": "ae9cd7e9e7ec657fd6fcff8f6a7eac23e807738fc396e021b8b2a008bcf5233c"
+  },
+  {
+    "id": "Q12.060",
+    "category": "cadre",
+    "reason": "Le décalage du parent peut être positif même pour un seul motif. Le modèle qui conditionne son emploi au nombre de motifs perd alors l’adresse.",
+    "proposed": "Donner deux parents distincts à des motifs de même taille et modifier leur origine.",
+    "proposal": "aeba5ea4eb8825bdaf63ade824af3c91290d4ad8959609affcc0219182902edb",
+    "evidence": "5a7c320aa221b8925a4df1a315b0fe08888c1dc84181b8daee22fdac383b0ba8"
+  },
+  {
+    "id": "Q12.067",
+    "category": "lecture",
+    "reason": "Le calcul établit seulement que le trajet passe par un indice. Aucune suite de décisions n’est recalculée pour montrer qu’il l’exploite.",
+    "proposed": "Proposer deux suites admissibles avant l’indice et vérifier si l’indice renverse leur classement.",
+    "proposal": "9005c063f9dde51e792636682ac7a131c00733452f51c8d8cf2748891dec022d",
+    "evidence": "3052a0093eb9dcc38296655c6df2146875434aa09d33fab5257fb11c4ef1e6e8"
+  },
+  {
+    "id": "Q12.092",
+    "category": "prévision",
+    "reason": "Somme et moyenne sont deux conventions différentes. La prévision est correcte lorsque son mode d’agrégation correspond à celui de l’effet réel.",
+    "proposed": "Faire varier l’effectif à moyenne constante puis à somme constante.",
+    "proposal": "60e8aa9ab3ed4c09f938798b3fb5887c81023e76c7f41708a4200e4b64e9a998",
+    "evidence": "7b27dc9adc9ba39c10bfd89776a002d6299f29ed72cda03f4f46af0ade0848ef"
+  },
+  {
+    "id": "Q12.093",
+    "category": "prévision",
+    "reason": "Chaque segment peut être disponible sans qu’un chemin chronologique existe. La comparaison collective des dates détecte précisément cette impossibilité.",
+    "proposed": "Insérer une étape intermédiaire avec plusieurs fenêtres dont une seule assure la continuité.",
+    "proposal": "713d95f7bcaf864a20f65c42ef36246542d62f1e3a251cb8261b5864dd21c496",
+    "evidence": "a0273032badee2032ed40514b983abfaa4533a2a3a70f768f78c7effc49b3a88"
+  },
+  {
+    "id": "Q12.094",
+    "category": "prévision",
+    "reason": "Une ressource unique ne couvre pas deux obligations simultanées exclusives. Changer le mode de désignation ne crée aucun moyen supplémentaire.",
+    "proposed": "Autoriser un usage séquentiel après libération, puis rendre les deux usages simultanés.",
+    "proposal": "e9fbac97208f77d836c493ac6a44b5d0cc379d2dd4ca3bbe013bf847cf130019",
+    "evidence": "43da5d37f784d3a21e6a734fd585a1fb4a358c762d451351783879e2c4241293"
+  },
+  {
+    "id": "Q12.098",
+    "category": "lecture",
+    "reason": "Deux représentants distincts ne garantissent pas le respect des priorités. Une affectation permutée peut être unique et cependant interdite.",
+    "proposed": "Inverser la priorité sans changer la liste des candidats et contrôler le bénéficiaire exact.",
+    "proposal": "9caa35d9dc10113556981363eedce681cc02a0c81f70d35e473d29f74441af43",
+    "evidence": "ac82f392ad04a7915c28fda010de5ec1a1e4891f0a0c5ccaa97e119512b29f0e"
+  },
+  {
+    "id": "Q12.100",
+    "category": "prévision",
+    "reason": "La copie du groupe inclut ses liens internes et restaure même les relations mémorisées. La simple copie des membres échoue dans ce cas.",
+    "proposed": "Modifier un lien interne sans déplacer les membres et comparer les actions encore admissibles.",
+    "proposal": "a709053a076bb41771a649373ad83323f9b0cdc0a79756a8609ec9a8314c5ab3",
+    "evidence": "54f94ac925eab0ed91c4fc4dbad03a297ef5472d52e05424d2d2700cca41f037"
+  },
+  {
+    "id": "Q13.007",
+    "category": "prévision",
+    "reason": "La mémoire des usages identifie l’indisponibilité d’une place consommée. C’est ignorer l’historique qui conduit à promettre un second passage.",
+    "proposed": "Comparer consommation, réapparition différée et disponibilité permanente.",
+    "proposal": "b942d1b7c0ef01e5ecae640a3c17220c6dd03e4e6c5d74654aa579a372a89965",
+    "evidence": "50f7c33938433afa21dda39007ccb1396a6729d6e3c890e7945144dfca563492"
+  },
+  {
+    "id": "Q13.009",
+    "category": "prévision",
+    "reason": "Le calcul qui réserve la position d’arrivée reste exact quand le support bouge. La réservation du lieu initial devient caduque.",
+    "proposed": "Changer le délai de remise après la réservation et mesurer la position réellement atteinte.",
+    "proposal": "f8d33115192200f2181339ee2e8133989031ed57c5e7a007364a7f623add0df7",
+    "evidence": "ee9d83c6d45652fb1d40d2cac4b8b1b7de7187c6f642b4e885f9b79b702c16dd"
+  },
+  {
+    "id": "Q13.012",
+    "category": "prévision",
+    "reason": "Un graphe fidèle au sens des arcs cesse d’annoncer un retour inexistant. La symétrisation systématique crée le retour erroné.",
+    "proposed": "Ajouter un trajet de retour indirect sans changer la liaison directe.",
+    "proposal": "6f8574761c5ec608f4490b27cf10e80f1b4167e9649d70aa24c1b688c54e55ec",
+    "evidence": "985efe43f370ba19f9b66ea8dbd5805c26753d130081d0357eae1505b6077fbc"
+  },
+  {
+    "id": "Q13.022",
+    "category": "lecture",
+    "reason": "Le modèle témoin copie les périodes fournies au générateur. Aucune période n’est inférée à partir des événements accessibles.",
+    "proposed": "Masquer les périodes, observer des dates, puis réserver les prochains retours pour la vérification.",
+    "proposal": "770130a1620fb9ae61238fb87fc1e702adea7de2157c7a5e22deafdb929e3839",
+    "evidence": "eb87f76ca69d60546d23f175b6a9c13f682eb08af89492359b581395a267c316"
+  },
+  {
+    "id": "Q13.037",
+    "category": "cadre",
+    "reason": "Le programme reçoit un indicateur de commande déjà connu. Il peut ainsi ignorer le commentaire sans découvrir pourquoi cette marque est explicative.",
+    "proposed": "Masquer les rôles, déplacer la marque et comparer ses effets avec ceux d’une instruction.",
+    "proposal": "8c0bc49156a84ae68c4a4e02f6871693fb92070129cc57ad2afa81b20167e9e2",
+    "evidence": "d03deccf26063aa66c4d35f4c2651baa797637dcd54be99d64f6aed815b3d984"
+  },
+  {
+    "id": "Q13.047",
+    "category": "cadre",
+    "reason": "L’ordre imposé par la simulation satisfait la seule dépendance testée. Il est fixé à l’avance et ne résulte pas d’une recherche d’ordre.",
+    "proposed": "Renverser la dépendance puis introduire un cycle et demander un ordre ou un constat d’impossibilité.",
+    "proposal": "2899195e0eba069c253103ef955ee495e5a8298dc00f43827ac63d1394b23e80",
+    "evidence": "9cb9a4d4ee10777df7a905ea688aafe8851c2247b9e13b0843d4c0b3af577592"
+  },
+  {
+    "id": "Q13.062",
+    "category": "lecture",
+    "reason": "La mesure retrouve le lieu d’une réaction. Elle ne distingue pas un effet de frontière d’une zone, d’un objet fixe ou d’un effet retardé.",
+    "proposed": "Déplacer la source supposée, répéter la traversée et comparer plusieurs zones qui se recouvrent.",
+    "proposal": "e15ddc1935511c86bf33e79446c3a608763c95b73ef560a5c5053a04187b2b65",
+    "evidence": "3badb4fab3871182a5dc5cbd5a813f5fdcc901aa64c03e603fe6c4415d467c80"
+  },
+  {
+    "id": "Q13.100",
+    "category": "prévision",
+    "reason": "Si les deux canaux de contrôle disparaissent, adapter l’expérience ne suffit plus à observer sa réfutation.",
+    "proposed": "Supprimer un seul canal puis chercher une manifestation indirecte mesurable.",
+    "proposal": "bd8ac471cdc50346a6f50cd72f3918695fa5731eeed0fe3061c4e83d3409cbfc",
+    "evidence": "d5c0ac5376f066f469d693b20ada268bc5d7b556deec7d8f388c77abf4698589"
+  },
+  {
+    "id": "Q14.029",
+    "category": "prévision",
+    "reason": "Avancer d’une phase est une erreur si la phase utile est la phase actuelle. Les états d’arrêt et de disponibilité doivent coïncider.",
+    "proposed": "Décaler la fenêtre utile de plusieurs phases puis ajouter un coût d’attente.",
+    "proposal": "8fb619bba896025d4bff5f4c305bccecdcc69c5d657230f830d7697f5b85e240",
+    "evidence": "93d7eb550487c4bebd8bab851cefeb865cc9d18a605a29e910e5c822764adf77"
+  },
+  {
+    "id": "Q14.053",
+    "category": "cadre",
+    "reason": "La mémorisation est relative et la translation connue est appliquée. Toutes les positions sont donc retrouvées, y compris après déplacement.",
+    "proposed": "Omettre le recalage, puis le remplacer par un recalage de signe opposé.",
+    "proposal": "72e32078abc83ff381bdf1b4ed6de5797aa4fe962f499f19fbd6f3090d6726bc",
+    "evidence": "fa15ad0e2c224479423e80125f3832d322b2cef3f9bd5d23b485df3262168df8"
+  },
+  {
+    "id": "Q14.057",
+    "category": "prévision",
+    "reason": "Le nombre de dépendances effectivement transférées est nul sans réemploi. Avec réemploi, seule la structure correspondante justifie ce transfert.",
+    "proposed": "Changer les identifiants, puis une seule dépendance fonctionnelle à structure apparente constante.",
+    "proposal": "88367c379581b26aa33ee4d6426a2a321e0fc6c74264f76255310718fe9e404e",
+    "evidence": "461191bfb243292db5db992bae09fcffaaae7fa833dde02cb37fe948db28953c"
+  },
+  {
+    "id": "Q14.059",
+    "category": "cadre",
+    "reason": "La borne mémorisée n’utilise que le prix minimal. Elle reste valide sur les deux tarifs testés, y compris quand la remise diminue le coût.",
+    "proposed": "Remplacer la borne par l’ancien coût complet et vérifier une baisse puis une hausse de tarif.",
+    "proposal": "ab440c98b6e45ab2f87c2f1e65abf0f14b4c95eed6b7fe96d203c31c0d86cf6f",
+    "evidence": "b259642db7300d2656a0299a63d0ef914e7fb90f39486c884fee9bd6ce2139c5"
+  },
+  {
+    "id": "Q14.065",
+    "category": "cadre",
+    "reason": "Deux prévisions sont comparées ensemble. Les méthodes qui paraissent équivalentes sur la première restent séparées si la seconde diffère.",
+    "proposed": "Comparer la première prévision seule, puis en réserver une seconde comme contrôle.",
+    "proposal": "91c6bee82221ebac7309aebc74ca5ec276d8a09426e29da9a0032cf278abfd98",
+    "evidence": "451c6a0a432f44e9755312cc1e688076759fef2fa48a3cb549612dfcc71bccda"
+  },
+  {
+    "id": "Q14.068",
+    "category": "lecture",
+    "reason": "La méthode révisée reçoit directement les effets individuels simulés. Elle ne les identifie pas à partir de mesures indépendantes.",
+    "proposed": "Comparer les effets de chaque révision et de leur combinaison à un témoin, sans fournir les contributions cachées.",
+    "proposal": "9b41b344adcdb3453bb3340981681a943b6b96299aa2bd6905cc1440294e9aac",
+    "evidence": "b795821c31ec674b17cd873f203e1548aaa2bc6390c302be10c471591af01c6f"
+  },
+  {
+    "id": "Q14.085",
+    "category": "prévision",
+    "reason": "Une recherche arrêtée au premier lien n’atteint jamais le moyen indépendant. La recherche complète ne l’atteint que si la chaîne sort du cycle.",
+    "proposed": "Ajouter une deuxième voie indépendante dans un cycle et tester sa suffisance.",
+    "proposal": "1000ea6a94705900a46e4a99b6c34d43131a5037e818524bdb7397a599f5850d",
+    "evidence": "fca26f04a45dc8e1612e8481cf49da71e7a543e63e173a927919e5afb7d0a6c6"
+  },
+  {
+    "id": "Q14.100",
+    "category": "cadre",
+    "reason": "La méthode conservée est fixée avant le contrôle. Le résultat indique si elle est la meilleure sur les exemples réservés et ne teste pas comment elle a été sélectionnée.",
+    "proposed": "Choisir sur un premier ensemble, valider sur un second, mesurer sur un troisième jamais utilisé pour choisir.",
+    "proposal": "f2e0760b49690f20cc61296eb02ff63974b1a26a8f9adaea04989f86047924ef",
+    "evidence": "eb32fe044bf6044bd9ef86a5fb079d4c6cbc4daad1a6b69c745c0fddb124b34b"
+  }
+]
