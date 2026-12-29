@@ -90,8 +90,51 @@ export function matchesStock(s,stock,state){
 // An acyclic agenda grounded on a physical stock. Keep an action
 // journal even across a sibling's intervention. Bind the next holding
 // from the verified screen, not from the proposed destination.
+
+// Logical provenance includes a passive displacement at either end.
+export function origins(initial,history){
+  const owner=initial.map(()=>null),facts=[];
+  let state=initial;
+  for(const [j,{from,to}]of history.entries()){
+    const item=state[from],other=state[to];
+    const after=exchange(state,from,to);
+    if(!after)return;
+    facts.push({item,other,from,to,via:owner[from],swapVia:owner[to]});
+    owner[from]=other==null?null:j;owner[to]=j;state=after;
+  }
+  return {facts,state};
+}
+export function excise(initial,trace,drop,swaps){
+  let state=initial;
+  const replay=[],changed=[];
+  for(const [j,t]of trace.facts.entries()){
+    if(drop.has(j))continue;
+    const from=state.indexOf(t.item);
+    if(from!==t.from)changed.push({j,before:t.from,after:from});
+    if(from===t.to)continue;
+    if(from<0||(!swaps&&state[t.to]!=null))return {ok:false,blocked:j,changed};
+    replay.push({from,to:t.to});state=exchange(state,from,t.to);
+  }
+  return {ok:sameSequence(state,trace.state),replay,changed,saved:trace.facts.length-replay.length};
+}
+function examineRepair(initial,moves,goals,swaps){
+  const trace=origins(initial,moves);
+  if(!trace)return;
+  const trials=[];
+  for(const [i,t]of trace.facts.entries()){
+    if(t.to===goals[t.item])continue;
+    const k=trace.facts.findIndex((q,k)=>k>i&&(q.item===t.item||q.other===t.item));
+    if(k<0)continue;
+    const result=excise(initial,trace,new Set([i,k]),swaps);
+    trials.push({pair:[i,k],...result});
+    if(trials.length===8)break;
+  }
+  return trials;
+}
+
 export class Stock{
-  constructor(contract){
+  constructor(contract,scopedPrograms=false){
+    this.scopedPrograms=scopedPrograms;
     this.contract=contract;this.state=contract.initial;this.events=[];
   }
   expect(from,to){
@@ -123,6 +166,7 @@ export class Stock{
     const merged=this.events.concat(draft.moves);
     const projection=simplify(initial,merged,goals,this.swaps);
     if(!projection)return;
+    if(this.scopedPrograms&&this.events.length)projection.repairs=examineRepair(initial,merged,goals,this.swaps);
     return {moves:draft.moves.map(t=>[t.from,t.to]),projection,
       observed:this.events.length,remaining:draft.moves.length};
   }

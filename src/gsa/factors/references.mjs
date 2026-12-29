@@ -5,6 +5,7 @@
 // have the same predicted projection.
 import {by,contains,inside,key,address} from './scene.mjs';
 import {infer} from './expansion.mjs';
+import {analyseCalls} from './program-trace.mjs';
 
 const bounded=(a,b)=>contains(a,[b[0],b[1]])&&contains(a,[b[2],b[3]]);
 function border(scene,g){
@@ -88,16 +89,22 @@ export function inferReferences(q,template,options={}){
   const reading=expressions(q,template);
   if(!reading)return [];
   const {problem,members,sample,holes,focus}=reading;
-  const result=infer(problem);
+  let result=infer(problem);
+  if(options.scopedPrograms&&!options.noCycle&&!result.cut&&!result.solutions.length){
+    problem.prefixDemand=true;
+    result=infer(problem);
+  }
   if(result.cut||!result.solutions.length||options.noRivals&&result.solutions.length>1)return [];
   const alternatives=result.solutions.filter(s=>!s.cycle||!options.noCycle);
   if(!alternatives.length)return [];
   const {bindings,root,visits,cycle}=alternatives[0];
+  const scopes=options.scopedPrograms&&analyseCalls(problem,alternatives[0]);
+  if(problem.prefixDemand&&!scopes?.verified)return [];
   const n=members.length,sites=members.concat(holes).map(address);
   return [{focus,sites,places:sites.map((_,i)=>i<n?[i]:[]),
     items:members.map((t,i)=>({tone:t.color,mass:t.area,where:[n+bindings[i]],admissible:[n+bindings[i]]})),
     capacity:sites.map((_,i)=>Number(i>=n)),approval:template.approval&&!options.noConfirmation,
-    explanation:{problem,root,visits,cycle,timing:template.timing,expanded:result.expanded,bindings,rivals:alternatives.length-1,
+    explanation:{problem,root,visits,cycle,...scopes&&{scopes},timing:template.timing,expanded:result.expanded,bindings,rivals:alternatives.length-1,
       alternatives:alternatives.slice(1).map(({bindings,root})=>({bindings,root}))},
     facts:{alignment:true,assignment:true,indirection:visits.length>1,cycle,
       groups:problem.groups.length,members:n,expected:sample.length,source:focus}}];

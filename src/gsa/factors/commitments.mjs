@@ -169,7 +169,7 @@ export class Commitments{
         this.current=possible[0];
         if(this.learned)this.current.effects=[this.current.places];
         const manifest=this.options.exchangeTests&&stockSignature(this.current.spec,context.old);
-        if(manifest)this.current.stock=new Stock(manifest);
+        if(manifest)this.current.stock=new Stock(manifest,this.options.scopedPrograms);
         if(this.options.trackContents)
           this.current.census=bindStock(context.old,this.current.claim.sites,this.current.places);
         if(this.current.spec.explanation){

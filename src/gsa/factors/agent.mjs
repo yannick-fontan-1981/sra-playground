@@ -337,6 +337,7 @@ export function configuration(policy){
     serviceTests:!!checkpoint.serviceTests&&!cut.includes('serviceconditions'),
     episodeTests:!!checkpoint.episodeTests&&!cut.includes('episodetests'),
     timeTests:!!checkpoint.timeTests&&!cut.includes('timeconditions'),
+    scopedPrograms:!!checkpoint.scopedPrograms&&!cut.includes('scopedprograms'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),

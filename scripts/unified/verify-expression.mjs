@@ -41,7 +41,12 @@ export function evaluate(problem,claim){
   if(stack.some(t=>t.pos<letters.get(t.name).length)){
     assert(cycle);
     const periods=Array.from({length:Math.floor(word.length/2)},(_,i)=>i+1);
-    assert(periods.some(n=>word.length%n===0&&word.every((v,i)=>v===word[i%n])));
+    if(problem.prefixDemand){
+      const first=calls.find(t=>t.recurrent);
+      const start=calls.find(t=>t.name===first.name&&t.at<first.at&&
+        word.slice(first.at).every((v,i)=>v===word[t.at+i%(first.at-t.at)]));
+      assert(start&&first.at<word.length);
+    }else assert(periods.some(n=>word.length%n===0&&word.every((v,i)=>v===word[i%n])));
   }
   return {calls,cycle,word};
 }

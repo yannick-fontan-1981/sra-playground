@@ -1,5 +1,6 @@
 import {costGoal,uniform,alternatives} from './search.mjs';
 import {fundRoute} from './route-finance.mjs';
+import {drawingChecks} from './drawing-checks.mjs';
 // Compose movements and observed sign effects in the same search.
 // Points inferred beyond an unobserved change are conditional.
 import {contains,move,unit} from './scene.mjs';
@@ -111,6 +112,7 @@ export function strategy(g,memory,menu,remaining,flags={},budget){
   const path=funded?.path??initial;
   if(!path?.length)return curious&&!related.length?{issue,explore:true}:undefined;
   return {issue:path[0].command,path,expanded:run.expanded,cut:run.cut,...funded&&{finance:funded.proof},
+    ...flags.scopedPrograms&&{checks:drawingChecks(start,path,moves,operators,g,memory,fits,line,budget)},
     arrives:arrive(path.at(-1).edge.state),expected:path[0].edge.state,
     assumptions:path.flatMap(({edge},i)=>edge.inverse?[{at:i,test:'inverse'}]:edge.uncertain?[{at:i,test:'candidate'}]:[])};
 }

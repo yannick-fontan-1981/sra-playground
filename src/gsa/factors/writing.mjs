@@ -24,6 +24,7 @@ function check({g,plan,tile,last},n){
   return {after,cleared,right:test?undefined:right,ok:test?!!change:exact};
 }
 
+import {readDrawing} from './drawing-checks.mjs';
 export class Writing{
   constructor(options={}){
     this.memory=new Interpretations(options);
@@ -34,6 +35,7 @@ export class Writing{
   }
   boundary(){
     this.context=undefined;
+    if(this.options.scopedPrograms)this.surveys=[];
     this.budget?.boundary();
     this.pending=undefined;
     this.stroke=undefined;
@@ -71,7 +73,7 @@ export class Writing{
     const steps=plan.path?.map(p=>p.command.kind??p.command.d);
     const proof={law:'diagram',phase:tile==null?'move':last?'apply':'write',
       effect:kind,form:card?.id,entry:tile,prior:issue.ref,at:issue.at??issue.aim,
-      ...ordering&&{ordering},...plan.finance&&{finance:plan.finance},
+      ...ordering&&{ordering},...plan.finance&&{finance:plan.finance},...plan.checks&&{checks:plan.checks},
       continued:!!this.stroke?.filled.length,registered:this.stroke?.filled.slice(),
       from:g.actor,expected:plan.expected,expanded:plan.expanded,cut:plan.cut,
       arrives:plan.arrives,steps,assumptions:plan.assumptions,last:this.last};
@@ -91,6 +93,7 @@ export class Writing{
     const after=n&&perception(n,this.context);
     const response=check(this.pending,after);
     if(!after){this.paused=true;return response}
+    if(last&&this.surveys&&this.stroke)response.drawing=readDrawing(this.surveys,g,after,this.stroke,response.cleared);
     if(tile==null)response.learned=this.memory.learn(g,after,c);
     else if(last&&response.cleared){
       const result=this.memory.learn(g,after,c,plan.issue.card);

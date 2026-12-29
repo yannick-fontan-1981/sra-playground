@@ -7,6 +7,7 @@ import {ResponsiveLetters} from './glyph-commands.mjs';
 import {phrases,advance,completed,assignments,finish} from './prefixes.mjs';
 import {explainPlan} from './sequence-conditions.mjs';
 import {compare,predict,checkProgress,inverse} from './joint-tasks.mjs';
+import {propagation,interruptions,compareRoutes} from './dispatch-checks.mjs';
 import {alternatives} from './counterparts.mjs';
 import {externalScale} from './quantity.mjs';
 import {move,contains} from './scene.mjs';
@@ -254,6 +255,8 @@ export class Symbols{
     const expected=effect?.next??intended;
     const proof={law:'sharedPrefix',...remap&&{remap},start:at,to:expected,places:words.map(w=>w.length),
       joint:path.map(k=>alphabet.indexOf(k)),choices,binding:bindings.get(letter)?.ref,
+      ...this.options.scopedPrograms&&{dispatch:{exposure:propagation(words,at,letter,interrupt),
+        interruption:interruptions(words,at,letter),overlap:compareRoutes(words,at,path,interrupt)}},
       ...this.options.componentTests&&{ordering:explainPlan(path,{
         initial:at,advance:(a,x)=>advance(words,a,x,interrupt),
         accept:a=>a.every((v,i)=>v===words[i].length),terminal:a=>a.every((v,i)=>v===words[i].length)
@@ -274,6 +277,8 @@ export class Symbols{
             this.options.noFilmEvidence?undefined:film);
           if(credit&&!ok||!credit&&(!n||effect.renewal||result.allowance===false))return;
           const observed=credit&&ok?intended:result.observed;
+          if(proof.dispatch&&!credit&&observed)
+            result.transmission=propagation(words,at,letter,interrupt,observed);
           const signal=this.dispatch?.note(words,at,observed,d,ref);
           if(signal)result.signal=signal;
           const cause=inverse(words,at,observed);

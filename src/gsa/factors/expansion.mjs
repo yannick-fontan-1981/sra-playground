@@ -10,14 +10,14 @@ export function period(word){
     if(word.length%n===0&&word.every((v,i)=>word[i%n]===v))return n;
   }
 }
-export function infer({groups,supply,expected,roots},limit=18000){
+export function infer({groups,supply,expected,roots,prefixDemand=false},limit=18000){
   const dictionary=new Map(groups.map(g=>[g.name,g.body]));
   const holes=groups.flatMap(g=>g.body.filter(variable).map(t=>t.hole));
   if(dictionary.size!==groups.length||supply.length!==holes.length||
     new Set(holes).size!==holes.length||!expected.length)return {solutions:[],expanded:0,cut:false};
   const assigned=new Map(),slots=supply.map((_,i)=>i),unused=new ResourcePool(slots);
   const solutions=new Map();
-  const cap=period(expected);
+  const cap=prefixDemand||period(expected);
   let expanded=0,cut=false;
   function solve(todo,index,root,active,visits){
     if(cut)return;
