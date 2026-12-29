@@ -15,7 +15,12 @@ export function meterTotals({functions,pairs},packets,expected){
   const pair=t=>[t.M.slot,t.P.slot];
   const stats=pairs.map(()=>({together:0,decision:0,receipt:0,split:0,sameGame:false}));
   const decision=new Set(),receipt=new Set(),loaded=new Set();
+  const initial=t=>Number(t.id.slice(1))<=207;
+  const frequency=Array(functions.length).fill(0);
+  for(const t of pairs)for(const k of pair(t))frequency[k]++;
   let actions=0,active=0,paired=0;
+  const stepsWith={initial:0,distinct:0,before:0,dedicated:0};
+  const hasSides=t=>frequency[t.M.slot]===1&&frequency[t.P.slot]===1;
   const slots=arr=>{
     assert(Array.isArray(arr)&&arr.every(i=>safe(i)&&i<counts.length));
     assert.equal(arr.length,new Set(arr).size);
@@ -37,16 +42,28 @@ export function meterTotals({functions,pairs},packets,expected){
       for(const j of b){receipt.add(j);seen[j]+=freq}
       n+=freq;
       if(a.size+b.size)active+=freq;
-      let any=false;
+      let any=false,atLeast=false,different=false,before=false,dedicated=false;
       for(const [i,t]of pairs.entries()){
         const [m,p]=pair(t);
         if(!(a.has(m)||b.has(m))||!(a.has(p)||b.has(p)))continue;
         const u=stats[i];u.together+=freq;any=true;
+        if(initial(t)){
+          atLeast=true;
+          if(m!==p){
+            different=true;
+            if(a.has(m)&&a.has(p))before=true;
+            if(hasSides(t))dedicated=true;
+          }
+        }
         if(a.has(m)&&a.has(p))u.decision+=freq;
         if(b.has(m)&&b.has(p))u.receipt+=freq;
         if(a.has(m)&&b.has(p)||a.has(p)&&b.has(m))u.split+=freq;
       }
       if(any)paired+=freq;
+      if(atLeast)stepsWith.initial+=freq;
+      if(different)stepsWith.distinct+=freq;
+      if(before)stepsWith.before+=freq;
+      if(dedicated)stepsWith.dedicated+=freq;
     }
     assert.equal(n,steps);actions+=n;
     for(const j of slots(tail))seen[j]++;
@@ -57,8 +74,6 @@ export function meterTotals({functions,pairs},packets,expected){
     }
     for(const [i,t]of pairs.entries())if(pair(t).every(j=>totals[j]>0))stats[i].sameGame=true;
   }
-  const frequency=Array(functions.length).fill(0);
-  for(const t of pairs)for(const k of pair(t))frequency[k]++;
   function summary(filter){
     const included=pairs.map((t,i)=>({t,i})).filter(({t})=>filter(t));
     const indices=unique(included.flatMap(({t})=>pair(t)));
@@ -76,10 +91,18 @@ export function meterTotals({functions,pairs},packets,expected){
       unshared:total((m,p)=>frequency[m]===1&&frequency[p]===1),
       unsharedTogether:total((m,p,t)=>frequency[m]===1&&frequency[p]===1&&t.together)};
   }
-  const initial=t=>Number(t.id.slice(1))<=207;
   const axes=unique(pairs.flatMap(t=>t.M.axes.concat(t.P.axes))).sort();
   const byAxis=Object.fromEntries(axes.map(k=>[k,summary(t=>initial(t)&&t.M.axes.includes(k)&&t.P.axes.includes(k))]));
-  return {schema,definition:'calls only, no claim of semantic attribution or influence on the action',
+  // Some model questions have no principle counterpart and conversely.
+  // Keep their denominators separate from the intersection in byAxis.
+  function axisSide(k,s){
+    const addresses=pairs.filter(t=>initial(t)&&t[s].axes.includes(k)).map(t=>t[s].slot);
+    return {contracts:addresses.length,called:addresses.filter(i=>counts[i]).length,
+      before:addresses.filter(i=>decision.has(i)).length,after:addresses.filter(i=>receipt.has(i)).length,
+      distinct:unique(addresses).length,distinctCalled:unique(addresses).filter(i=>counts[i]).length};
+  }
+  const sidesByAxis=Object.fromEntries(axes.map(k=>[k,{M:axisSide(k,'M'),P:axisSide(k,'P')}]));
+  return {schema,stepsWith,sidesByAxis,definition:'calls only, no claim of semantic attribution or influence on the action',
     panel:expected,actions,active,paired,initial:summary(initial),extra:summary(t=>!initial(t)),byAxis};
 }
 export function wholePanel(folder,rows,bindings){

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {isDeepStrictEqual} from 'node:util';
 import {Script} from 'node:vm';
-import {packet,render} from '../../scripts/unified/variation-report.mjs';
+import {read} from '../../scripts/unified/harness.mjs';
+import {checkMeter,packet,render} from '../../scripts/unified/variation-report.mjs';
 
 test('the offline report retains both sides, each distinct proposal and its separate controls',()=>{
   const data=packet(),html=render(data);
@@ -12,6 +13,22 @@ test('the offline report retains both sides, each distinct proposal and its sepa
   const decoded=JSON.parse(embedded);
   assert.deepEqual(Object.keys(decoded),Object.keys(data));
   for(const k of Object.keys(data))assert(isDeepStrictEqual(decoded[k],data[k]),'Export mismatch in '+k);
+  const {initial,extra}=data.review.groups;
+  assert.equal(initial.size,207);assert.equal(extra.size,7);
+  assert.equal(initial.possible,14*207);
+  assert.equal(initial.results.length,14);
+  assert.equal(extra.results.length,14);
+  const v=read('docs/unified/evidence/U324z-verdict.json');
+  checkMeter(v,data.review);
+  for(const mismatch of [{schema:'wrong'},{panel:12},{actions:1}])
+    assert.throws(()=>checkMeter({...v,families:{...v.families,...mismatch}},data.review));
+  const instrumented=data.joined.native.find(r=>r.tag==='U324z');
+  const prior=data.joined.native.find(r=>r.tag==='U323z');
+  assert.equal(instrumented.trajectory,prior.trajectory);
+  assert.equal(instrumented.footprint,prior.footprint);
+  assert.equal(instrumented.manifest,prior.manifest);
+  assert.equal(instrumented.families.initial.twoAddressesTogether,134);
+  assert.equal(instrumented.families.initial.twoAddressesDecision,109);
   assert.equal(data.grounding.length,2);
   assert.deepEqual(data.grounding.map(t=>t.combined),[0,3]);
   assert.equal(data.diversity.projections,230);

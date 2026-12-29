@@ -53,17 +53,62 @@ function bindResults(row,v){
   $('bindingSign').onchange=render;
   render();
 }
+function activityPanel(native){
+  const group=data.review.groups,base=group.initial,extra=group.extra;
+  const v=native.findLast(t=>t.families);
+  const label=(n,d)=>fmt(n)+' / '+fmt(d);
+  const ratio=(n,d)=>d?label(n,d)+' · '+percent(n,d):'—';
+  const top='<h2>Quelles familles le pilote mobilise-t-il ?</h2>'+
+    '<section id="activityPanel" class="card"><div class="barline"><h3>Du test isolé à la partie</h3>'+
+    '<span class="badge">'+data.review.tag+' · '+fmt(base.size)+' familles historiques</span></div>'+
+    '<p>Une famille est vérifiée localement quand deux essais distincts ont exercé le modèle et le principe. Le compteur en partie détecte seulement l’appel de leurs fonctions. Il ne sait pas quelle hypothèse a motivé le geste.</p>';
+  const access=v?.families,a=access?.initial;
+  const row=(name,n,total)=>'<div class="flow-step"><div><span>'+name+'</span><b>'+ratio(n,total)+'</b></div>'+
+    '<progress value="'+n+'" max="'+total+'" aria-label="'+name+'"></progress></div>';
+  const linked='<div><h4>Essais dans le code</h4><div class="flow-rows">'+
+    row('Familles avec les deux essais',data.review.initial,base.size)+
+    row('Modèles reliés aux questions',base.model,base.possible)+
+    row('Principes reliés aux questions',base.principle,base.possible)+
+    row('Même question des deux côtés',base.both,base.possible)+'</div></div>';
+  const shown=access?'<div><h4>'+v.tag+' · '+fmt(access.panel)+' jeux masqués</h4><div class="flow-rows">'+
+    row('Fonctions appelées',a.invoked,a.functions)+
+    row('Familles avec un appel côté modèle',a.model,a.pairs)+
+    row('Familles avec un appel côté principe',a.principle,a.pairs)+
+    row('Même geste, fonctions distinctes',a.twoAddressesTogether,a.pairs)+'</div></div>':'';
+  const control=v&&native.find(t=>!t.families&&t.policy===v.policy&&t.manifest&&t.manifest===v.manifest&&t.trajectory);
+  const checked=control&&control.trajectory===v.trajectory&&control.footprint===v.footprint;
+  const comparison=checked?'<p class="hint">Contrôle de mesure · mêmes modules, mêmes scores et mêmes gestes que '+control.tag+' sans compteur.</p>':
+    control?'<p class="caution">Le témoin '+control.tag+' diffère du passage mesuré.</p>':'';
+  const count=(n,txt)=>'<div><b>'+fmt(n)+'</b><span>'+txt+'</span></div>';
+  const detail=access?'<div class="gap-numbers">'+count(a.both,'familles appelées des deux côtés sur le panel')+
+    count(a.sameGame,'dans une même partie')+count(a.together,'autour du même geste')+count(a.twoAddressesTogether,'avec deux fonctions distinctes')+
+    count(a.unsharedTogether,'avec deux fonctions propres à la famille')+'</div>'+
+    '<p>Les deux essais de '+fmt(a.sameAddress)+' familles utilisent la même fonction. Un seul appel peut donc figurer des deux côtés. On compte '+fmt(a.twoAddressesDecision)+' familles avec deux fonctions distinctes appelées avant un même geste.</p>'+
+    (access.stepsWith?'<p>Sur '+fmt(access.actions)+' gestes, '+fmt(access.stepsWith.distinct)+' réunissent deux fonctions distinctes d’une famille historique, dont '+fmt(access.stepsWith.before)+' avant l’action. Un geste est compté une seule fois, même si plusieurs familles y participent.</p>':'')+comparison:'';
+  const side=(z,q)=>z?label(z.called,z.contracts):fmt(q);
+  return top+'<div class="gap-grid">'+linked+shown+'</div>'+detail+
+    '<h3>Quelles questions sont traitées dans le code ?</h3>'+
+    '<p>Un modèle ou un principe peut contribuer à plusieurs questions. Les '+fmt(extra.size)+' extensions restent séparées. Les '+fmt(base.possible)+' liens possibles par côté correspondent aux '+fmt(base.size)+' familles historiques multipliées par '+fmt(questions.length)+' questions.</p>'+
+    '<div id="activityQuestions">'+table(['Question',access?.sidesByAxis?'Modèles appelés / reliés':'Modèles reliés',access?.sidesByAxis?'Principes appelés / reliés':'Principes reliés',
+      'Deux côtés reliés','Deux fonctions au même geste','Extensions M / P'],questions.map(([key,title],i)=>{
+      const q=base.results[i],e=extra.results[i],m=access?.byAxis[key],s=access?.sidesByAxis?.[key];
+      return ['<button data-q="'+i+'">'+title+'</button>',side(s?.M,q.model),side(s?.P,q.principle),fmt(q.both),
+        m&&q.both?label(m.twoAddressesTogether,q.both):'—',label(e.model,e.principle)];
+    }))+'</div><p class="hint">Un tiret signifie que la comparaison est indisponible. Les fonctions peuvent être partagées. Les tests de famille ne valident pas automatiquement les cent variations de chaque question. Ces chiffres ne mesurent pas les victoires causées par les fonctions.</p></section>';
+}
+
 function fieldSummary(){
   const {primary:p,all,order:{total:t},native}=joined;
-  const last=native.at(-1);
+  const last=native.at(-1),reference=native.findLast(r=>!r.lostGames&&!r.lostLevels);
+  const losses=r=>fmt(r.lostGames)+' jeu'+(r.lostGames>1?'x':'')+' et '+fmt(r.lostLevels)+' niveau'+(r.lostLevels>1?'x':'')+' perdus';
   return '<h2>Du laboratoire à la décision</h2><section class="card" id="fieldSummary">'+
     '<div class="barline"><h3>Dernier panel masqué · '+last.tag+'</h3><span class="badge">'+last.totals.finished+' jeux sur 138</span></div>'+
-    '<p>'+fmt(last.totals.won)+' niveaux gagnés sur 931 · '+fmt(last.totals.gestures)+' gestes · '+last.additions+' nouvelle admission · '+last.lostLevels+' niveau perdu face à la référence historique.</p>'+
-    (last.lostGames?'<p class="caution">Essai écarté · '+last.lostGames+' jeu perdu. Dernière référence avant régression sur ce parcours · U307z, 61 jeux et 447 niveaux.</p>':'')+
+    '<p>'+fmt(last.totals.won)+' niveaux gagnés sur 931 · '+fmt(last.totals.gestures)+' gestes · '+last.additions+' nouvelle'+(last.additions>1?'s admissions':' admission')+'.</p>'+
+    (last.lostGames||last.lostLevels?'<p class="caution">Essai écarté · '+losses(last)+'. Dernier passage sans perte · '+reference.tag+', '+fmt(reference.totals.finished)+' jeux et '+fmt(reference.totals.won)+' niveaux.</p>':'<p>Aucune perte de jeu ou de niveau relevée par l’examinateur.</p>')+
     flowPanel(native)+jointEffects()+roleSummary()+signalPanel(native)+native.map(r=>{
       const pulse=r.pulse,z=r.likeness,u=r.ordering;
       const notes=[];
-      if(r.lostGames||r.lostLevels)notes.push('Essai écarté · '+fmt(r.lostGames)+' jeu et '+fmt(r.lostLevels)+' niveau perdus.');
+      if(r.lostGames||r.lostLevels)notes.push('Essai écarté · '+losses(r)+'.');
       if(pulse)notes.push('Compteur · '+fmt(pulse.issued)+' prévisions dont '+fmt(pulse.pulse)+' avancées vérifiées, '+fmt(pulse.still)+' contradictions et '+fmt(pulse.unknown)+' lectures indisponibles. '+fmt(pulse.separated)+' essais discriminants et '+fmt(pulse.switched)+' choix changés.');
       if(z)notes.push('Analogie · '+fmt(z.selected)+' prévisions, '+fmt(z.measured)+' lectures, '+fmt(z.correct)+' premiers choix corrects, '+fmt(z.outside)+' résultats hors propositions et '+fmt(z.switched)+' gestes changés.');
       if(u)notes.push('Classement · '+fmt(u.right)+' réponses exactes contre '+fmt(u.simple)+' pour la règle simple, dont '+fmt(u.newRight)+' sur '+fmt(u.novel)+' valeurs nouvelles.');
@@ -204,12 +249,12 @@ function framePanel(native){
     '</details>';
 }
 function flowPanel(native){
-  const z=native.find(v=>v.tag==='U300z'),d=z?.activity;
+  const z=native.findLast(v=>v.activity&&v.signals),d=z?.activity;
   if(!d)return '';
   const bar=(label,n,base)=>'<div class="flow-step"><div><span>'+label+'</span><b>'+fmt(n)+'</b></div>'+
     '<progress value="'+n+'" max="'+base+'" aria-label="'+label+'"></progress></div>';
   const gates=(labels,keys)=>'<div class="flow-rows">'+keys.map((k,i)=>bar(labels[i],d[k],d[keys[0]])).join('')+'</div>';
-  return '<section class="lab-gap" id="gapPanel"><div class="barline"><h3>Où une variation cesse-t-elle d’aider ?</h3><span class="badge">U300z · '+fmt(z.totals.games)+' jeux</span></div>'+
+  return '<section class="lab-gap" id="gapPanel"><div class="barline"><h3>Où une variation cesse-t-elle d’aider ?</h3><span class="badge">'+z.tag+' · '+fmt(z.totals.games)+' jeux</span></div>'+
     '<p>Les 100 compositions cherchent une conséquence mesurable. Un geste déjà prévu peut susciter une prédiction sans que la méthode puisse changer ce geste. Les deux colonnes posent donc deux questions indépendantes.</p>'+
     '<div class="gap-grid"><div><h4>Peut-on anticiper le résultat du geste initial ?</h4>'+
     gates(['Historique disponible','Une combinaison encore inconnue','Trois autres observations','Trois témoins stables','Prévision trouvée'],['prior','gap','ready','stable','original'])+

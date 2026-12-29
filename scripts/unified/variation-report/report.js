@@ -279,8 +279,8 @@ function renderTotals(){
     '<h1>Ce que mesure le rapport</h1>'+
     '<p>Chaque couple donne deux fiches. Les 207 couples historiques sont issus de 60 jeux. Sept couples ont été ajoutés avec M0R0. Une même idée est appliquée à différentes situations et tient en quatre essais comparables.</p>'+
     '<div class="metric">'+metrics.map(([label,v])=>'<div><span>'+fmt(v)+'</span>'+label+'</div>').join('')+'</div>'+
-    collectionTotals()+fieldSummary()+progress()+'<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
-    table(['Question','Idées de modèle','Protocoles','Applications','Essais prévus','Tests du modèle','Tests du principe'],questions.map((t,i)=>{
+    activityPanel(joined.native)+fieldSummary()+collectionTotals()+progress()+'<h2>Élargissement par question</h2><p>Les '+fmt(m)+' critères locaux définissent chacun une observation propre à une variation. Le lien avec un effet dans la situation se vérifie séparément. Les quatre essais font varier deux facteurs. Leurs réponses sont prévues et leur cohérence symbolique est contrôlée. Elles restent à éprouver sur des observations indépendantes.</p>'+
+    table(['Question','Idées de modèle','Protocoles','Applications','Essais prévus','Modèles sur '+n,'Principes sur '+n],questions.map((t,i)=>{
       const count=variants[i].length;
       return [count?'<button data-q="'+i+'">'+t[1]+'</button>':t[1],count||'En attente',count||'En attente',fmt(2*n*count),fmt(8*n*count),...data.anchors.totals[i].map(fmt)];
     }))+
@@ -328,8 +328,8 @@ function jump(entry){
   if(id.includes('~')){jumpPair(id);return}
   if(/^C\d{1,6}$/.test(id)&&+id.slice(1)>0&&+id.slice(1)<=selected.stats.retained){openSerial(+id.slice(1)-1);return}
   if(id==='BILAN'){go({view:'totals'});return}
-  if(id==='DIAGNOSTIC'||id==='TEMOINS'||id==='TRAJET'||id==='REPERES'||id==='CLASSEMENT'){
-    go({view:'totals'});const block=id==='CLASSEMENT'?'orderProof':id==='REPERES'?'frameProof':id==='DIAGNOSTIC'?'gapPanel':id==='TRAJET'?'operatorProof':'roleProof';
+  if(id==='ACTIVITE'||id==='DIAGNOSTIC'||id==='TEMOINS'||id==='TRAJET'||id==='REPERES'||id==='CLASSEMENT'){
+    go({view:'totals'});const block=id==='ACTIVITE'?'activityPanel':id==='CLASSEMENT'?'orderProof':id==='REPERES'?'frameProof':id==='DIAGNOSTIC'?'gapPanel':id==='TRAJET'?'operatorProof':'roleProof';
     if(id==='REPERES'||id==='CLASSEMENT')$(block).open=true;
     requestAnimationFrame(()=>$('content').querySelector('#'+block)?.scrollIntoView({block:'start'}));return;
   }

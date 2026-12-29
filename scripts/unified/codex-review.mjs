@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {gzipSync,gunzipSync} from 'node:zlib';
+import {questionGroups} from './review-subsets.mjs';
 import {corpus} from './expansion-coverage.mjs';
 
 const read=p=>readFileSync(p,'utf8').replaceAll('\r\n','\n');
@@ -226,6 +227,10 @@ const start='<!-- codex-questions -->',stop='<!-- /codex-questions -->';
 export function table(snapshot,name){
   const {initialSize,pairedTests,initialPaired,cards,angles,matrices,panels}=snapshot;
   const rows=Object.values(angles);
+  const {initial,extra}=questionGroups(snapshot.rows,dimensions);
+  assert.equal(initial.size,initialSize);assert.equal(extra.size,cards-initialSize);
+  for(const [i,t]of rows.entries())for(const side of ['model','principle','both'])
+    assert.equal(t[side],initial.results[i][side]+extra.results[i][side]);
   const total=k=>rows.reduce((a,r)=>a+r[k],0);
   const joint=snapshot.overlaps.find(t=>t.a==='abstraction'&&t.b==='transposition');
   const matrixCount=matrices.filter(t=>t.kind==='fixture').length;
@@ -235,10 +240,11 @@ export function table(snapshot,name){
     '**Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.','',
     '**Registre '+name+'** · [Détail des réponses, croisements et fonctions exercées](evidence/'+name+'-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)','',
     'Sur les '+initialSize+' couples historiques, '+total('separated')+' contrastes sont séparés, '+total('same')+' aboutissent à une égalité, '+total('unreadable')+' sont illisibles et '+total('noPair')+' n’ont pas deux réponses à comparer. Les '+(cards-initialSize)+' ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur '+cards+' couples. Pour '+pairedTests+' d’entre eux, dont '+initialPaired+' historiques, les deux tests ont exercé leur fonction annoncée.','',
-    '| Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |',
-    '|---|---:|---:|---:|---:|---:|---:|---:|',
-    ...rows.map(t=>'| '+[t.label,t.separated,t.shapes,t.same,t.noPair,
-      t.challenge?t.challenge.pairsRefuted+' / '+t.challenge.pairsTested:'—',bySide(t),
+    'Parmi les '+initial.possible+' liens possibles avec une question de ce registre, '+initial.model+' sont documentés côté modèle et '+initial.principle+' côté principe. Les deux côtés traitent la même question dans '+initial.both+' cas. Ces liens comptent des questions traitées explicitement dans les essais du code. Les '+extra.size+' familles ajoutées sont isolées dans leur propre colonne.','',
+    '| Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | M / P / les deux sur '+initial.size+' | M / P / les deux sur '+extra.size+' | Croisements simulés / en jeu |',
+    '|---|---:|---:|---:|---:|---:|---:|---:|---:|',
+    ...rows.map((t,i)=>'| '+[t.label,t.separated,t.shapes,t.same,t.noPair,
+      t.challenge?t.challenge.pairsRefuted+' / '+t.challenge.pairsTested:'—',bySide(initial.results[i]),bySide(extra.results[i]),
       t.fixtureCrosses.length+' / '+t.gameCrosses.length].join(' | ')+' |'),'',
     'Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour '+joint.sameShape+' des '+joint.joint+' couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.','',
     'M et P indiquent respectivement modèle et principe. Les axes sont attribués à la lecture du test. Une trace V8 confirme l’appel de la fonction. Un essai peut concerner deux questions. Un tiret indique une réfutation non chiffrée. Une réponse égale ne prouve aucune invariance générale.','',
@@ -256,7 +262,7 @@ export function table(snapshot,name){
     stop];
   return lines.join('\n');
 }
-function page(section){
+export function page(section){
   const content=read(root+'README.md');
   if(content.includes(start)){
     assert.equal(content.split(start).length,2);

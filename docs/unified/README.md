@@ -8,26 +8,28 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U325a** · [Détail des réponses, croisements et fonctions exercées](evidence/U325a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U326a** · [Détail des réponses, croisements et fonctions exercées](evidence/U326a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
-| Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | Tests M / P / les deux | Croisements simulés / en jeu |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 26 / 1 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 18 / 39 / 9 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 57 / 22 / 14 | 3 / 0 |
-| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 25 / 16 / 2 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 6 / 41 / 5 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 51 / 65 / 19 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 65 / 22 / 6 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 69 / 107 / 35 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 94 / 82 / 54 | 5 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 25 / 14 / 2 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 87 / 4 | 0 / 0 |
-| Échelle | 82 | 54 | 0 | 125 | — | 24 / 4 / 3 | 0 / 0 |
-| Transposition | 207 | 104 | 0 | 0 | — | 24 / 17 / 10 | 1 / 0 |
-| Récursivité | 207 | 104 | 0 | 0 | — | 11 / 20 / 5 | 0 / 1 |
+Parmi les 2898 liens possibles avec une question de ce registre, 488 sont documentés côté modèle et 523 côté principe. Les deux côtés traitent la même question dans 163 cas. Ces liens comptent des questions traitées explicitement dans les essais du code. Les 7 familles ajoutées sont isolées dans leur propre colonne.
+
+| Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | M / P / les deux sur 207 | M / P / les deux sur 7 | Croisements simulés / en jeu |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Abstraction | 207 | 104 | 0 | 0 | — | 26 / 1 / 0 | 0 / 0 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 16 / 38 / 8 | 2 / 1 / 1 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 53 / 22 / 14 | 4 / 0 / 0 | 3 / 0 |
+| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 23 / 16 / 2 | 2 / 0 / 0 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 6 / 41 / 5 | 0 / 0 / 0 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 49 / 62 / 18 | 2 / 3 / 1 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 65 / 22 / 6 | 0 / 0 / 0 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 66 / 101 / 32 | 3 / 6 / 3 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 93 / 81 / 54 | 1 / 1 / 0 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 25 / 14 / 2 | 0 / 0 / 0 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 87 / 4 | 0 / 0 / 0 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 24 / 4 / 3 | 0 / 0 / 0 | 0 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 24 / 15 / 10 | 0 / 2 / 0 | 1 / 0 |
+| Récursivité | 207 | 104 | 0 | 0 | — | 11 / 19 / 5 | 0 / 1 / 0 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
 
@@ -85,8 +87,9 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U309c](evidence/U309c-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U313z](evidence/U313z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U323z](evidence/U323z-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
+| [U324z](evidence/U324z-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U325a W016` lit un dossier, `--check U325a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U326a W016` lit un dossier, `--check U326a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -11770,3 +11773,26 @@ Le contrôle d’isolation de U230a reprend `factoredcontents`, conformément au
 L’enquête sur les variations émet 119 propositions, dont 118 sur le choix déjà prévu, 105 sur un choix protégé et une seule modifiant le choix local. Les 36 confrontations à un besoin donnent 26 réponses conformes et 10 contraires, sans changement imputable au classement des besoins. Dans une autre voie, les 39 itinéraires comparables sont identiques. Aucun de ces compteurs ne permet d’imputer la perte. Ces données ne justifient pas à elles seules une augmentation du nombre de variations.
 
 **Reprise masquée.** Comparer le compteur aux empreintes complètes de U323z. Contrôler le candidat corrigé, puis isoler les changements de choix par éditions réversibles sur toute la population. Conserver les seuils d’admission et l’interdiction de consulter les parcours en échec.
+
+### U326a · Combien de familles sont appelées par le pilote autonome ?
+
+[U324z](evidence/U324z-verdict.json) mesure U323a avant les deux corrections de U325a. Le contrôle [U323z](evidence/U323z-verdict.json) a la même empreinte des 451 modules de décision, les mêmes résultats par jeu et exactement les mêmes 16 002 gestes. La mesure ne modifie donc pas ces trajectoires. Elle consomme 3 364,841 s processeur contre 3 216,075 s dans le témoin, soit +4,63 % sur ces deux passages, sans estimation de la variance. Temps cumulés 2 852,087 s contre 2 722,742 s. Même régression, aucun jeu nouvellement admis.
+
+| Condition au moins une fois sur le panel | Familles du socle sur 207 |
+|---|---:|
+| Fonction référencée côté modèle | 183 |
+| Fonction référencée côté principe | 170 |
+| Deux côtés quelque part dans le panel | 162 |
+| Deux côtés dans une même partie | 159 |
+| Deux côtés avant ou après un même geste | 158 |
+| Deux fonctions distinctes autour du même geste | 134 |
+| Deux fonctions distinctes avant le même geste | 109 |
+| Deux fonctions propres à une seule attribution autour du même geste | 104 |
+
+Sur 339 fonctions du socle chargées, 296 ont été exécutées et 43 sont restées silencieuses. Les sept extensions ont leurs deux fonctions appelées autour d’un même geste pour chacune, dont trois avant un même geste. Les 14 255 gestes accompagnés d’une paire au sens large peuvent inclure un appel unique partagé entre les deux rôles. L’usage d’une fonction ne permet pas de déduire qu’elle a contribué sémantiquement au choix ou au succès.
+
+**Discrimination.** Sur les 1 400 variations communes du laboratoire, 1 386 sont compatibles avec au moins une mesure, 27 ont proposé au moins une valeur exclusive et deux ont vu cette valeur mesurée. Sur 25 issues inédites rencontrées par la voie des 100 compositions, 14 figurent dans les possibilités, quatre étaient le premier choix alternatif et aucune la prévision principale exacte. La politique de choix mérite autant d’attention que le nombre d’idées. Cette voie ne couvre pas toutes les décisions de GSA.
+
+**Lecture.** Le [registre](evidence/U326a-questions.json.gz) et le rapport hors ligne séparent les 207 familles des sept suivantes. Ouvrir `#activite` après génération par `node scripts/unified/variation-report.mjs chemin.html`. Les 488 liens modèle–question, 523 liens principe–question et 163 liens sur les deux côtés sont des attributions explicites de tests parmi 2 898 liens possibles par côté. Ils ne disent pas combien de variations sont pertinentes dans chaque situation.
+
+**Prochain contrôle.** Le compteur sait désormais séparer les questions par côté et dédupliquer les gestes. Les comparaisons isolant une option à configuration identique sont déclarées avant le résultat. Commencer par la mobilité, qui introduit une action exploratoire avant apprentissage d’une interaction, puis départager si nécessaire les épisodes, le temps, les séries et les réécritures. L’examinateur n’accepte ni filtre de jeu ni filtre de niveau.

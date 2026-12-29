@@ -67,3 +67,28 @@ test('a single shared address is not two distinct calls or an independent paired
   assert.equal(t.sameAddress,1);assert.equal(t.together,1);assert.equal(t.twoAddressesTogether,0);
   assert.equal(t.twoAddressesDecision,0);assert.equal(t.unsharedTogether,0);
 });
+
+test('per-question denominators and unique steps separate shared roles from simultaneous distinct calls',()=>{
+  const entry=(slot,...axes)=>({slot,axes});
+  const links={functions,pairs:[
+    {id:'W001',M:entry(0,'a'),P:entry(1,'b')},
+    {id:'W002',M:entry(1,'a'),P:entry(1,'a')},
+    {id:'W003',M:entry(2,'b'),P:entry(3,'b')},
+    {id:'W004',M:entry(0,'a'),P:entry(0,'a')},
+    {id:'W208',M:entry(4,'b'),P:entry(4,'b')}
+  ]};
+  const first=packet([[[0,1,2],[3]],[[1],[]],[[4],[]]]),second=packet([[[0,1],[]],[[2,3],[]]]);
+  const r=meterTotals(links,[first,second],2);
+  assert.equal(r.actions,5);assert.equal(r.paired,5);
+  assert.deepEqual(r.stepsWith,{initial:4,distinct:3,before:3,dedicated:2});
+  assert.equal(r.byAxis.a.pairs,2);
+  assert.equal(r.byAxis.b.pairs,1);
+  assert.deepEqual(r.sidesByAxis.a.M,{contracts:3,called:3,before:3,after:0,distinct:2,distinctCalled:2});
+  assert.equal(r.sidesByAxis.b.P.contracts,2);assert.equal(r.sidesByAxis.b.P.after,1);
+  const sparse=meterTotals(links,[packet([[[1],[]]]),packet([[[],[]]])],2);
+  assert.equal(sparse.sidesByAxis.a.M.called,1);
+  assert.equal(sparse.sidesByAxis.b.M.called,0);
+  assert.equal(sparse.sidesByAxis.b.P.called,1);
+  assert.equal(sparse.byAxis.b.together,0);
+  assert.equal(sparse.stepsWith.distinct,0);
+});

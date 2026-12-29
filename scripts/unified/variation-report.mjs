@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
+import {questionGroups} from './review-subsets.mjs';
 import {subjects,questions,patterns,lawTest} from './variation-book.mjs';
 import {transportOutcome} from '../../src/gsa/factors/relation-transport.mjs';
 import {prepareIntervention} from '../../src/gsa/factors/variation-interventions.mjs';
@@ -51,7 +52,7 @@ export function scopeOf(book,pinned){
     }
     return sides;
   });
-  return {tag,rows,initial:review.initialPaired,both:review.pairedTests,
+  return {tag,rows,groups:questionGroups(review.rows,axes),initial:review.initialPaired,both:review.pairedTests,
     panels:review.panels.map(t=>t.tag)};
 }
 export function anchored(selection,rows){
@@ -69,7 +70,22 @@ export function anchored(selection,rows){
   }
   return {counts,both,totals};
 }
-function joinedTrials(book,ideas){
+export function checkMeter(v,review){
+  if(!v.families)return;
+  const data=v.families,{initial,extra}=review.groups;
+  if(data.panel!==v.examined||data.panel!==v.totals.games||data.actions!==v.totals.gestures||
+    data.initial.pairs!==initial.size||data.extra.pairs!==extra.size)throw Error('Incomplete panel counter');
+  const functions=new Set(review.rows.flatMap(t=>[t.M.method,t.P.method].map(s=>s.split('@')[0])));
+  const hash=createHash('sha256').update(JSON.stringify([...functions].sort())).digest('hex');
+  if(data.schema!==hash)throw Error('Different function register');
+  for(const {axis,model,principle,both}of initial.results){
+    const sides=data.sidesByAxis?.[axis];
+    if(data.byAxis[axis]?.pairs!==both||data.sidesByAxis&&(sides?.M.contracts!==model||sides?.P.contracts!==principle))
+      throw Error('Different question counts');
+  }
+}
+function joinedTrials(book,ideas,review){
+  const {panels}=review;
   const batch=evidence('U295a','bindings');
   const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
   if(batch.source!==hash(book.map(t=>[t.id,t.contract,t.samples,t.expected]))||
@@ -88,10 +104,14 @@ function joinedTrials(book,ideas){
   }));
   const interventions=Object.fromEntries(ideas.map(p=>[p.id,batch.scales.map(size=>
     prepareIntervention(p.key,Number(p.id.slice(4)),{size}).readings.map(t=>[t.value,t.actual]))]));
-  const native=['U277z','U292z','U293z','U294z','U298z','U299z','U300z','U301z','U303z','U305z','U307z','U309z','U309c'].map(tag=>{
+  const start=panels.indexOf('U277z');
+  if(start<0)throw Error('Missing trial baseline');
+  const native=panels.slice(start).map(tag=>{
     const t=evidence(tag);
+    checkMeter(t,review);
     return {tag,totals:t.totals,policy:t.policy,lostGames:t.lostGames,lostLevels:t.lostLevels,
-      additions:t.enrolled.length,source:t.source,trajectory:t.trajectory??null,paired:t.paired??null,effort:t.jointEffort??null,needs:t.needs??null,...t.pulse&&{pulse:t.pulse},
+      additions:t.enrolled.length,source:t.source,manifest:t.code.manifest,footprint:t.footprint,
+      ...t.families&&{families:t.families},trajectory:t.trajectory??null,paired:t.paired??null,effort:t.jointEffort??null,needs:t.needs??null,...t.pulse&&{pulse:t.pulse},
       ...t.likeness&&{likeness:t.likeness,projections:t.projections},
       ...t.analogyOrder&&{ordering:t.analogyOrder},...t.signalTests&&{signals:t.signalTests},...t.activity&&{activity:t.activity},...t.extrapolations&&{outcomes:t.extrapolations}};
   });
@@ -146,7 +166,7 @@ export function packet(){
   const diversity={frames,bounds:evidence('U314a','ambiguity'),neighbors:evidence('U314a','neighbors'),curve,native:decode(evidence('U305z').curve),projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
     groups:Object.fromEntries(classes.flatMap((t,i)=>t.map(k=>[k,i]))),classes};
   const routeEvidence=evidence('U308b','cooperation').results;
-  const data={diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const data={diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas,review),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js','couplings.js','priorities.js','experiments.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);
