@@ -348,6 +348,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    obligationTours:!!checkpoint.obligationTours&&!cut.includes('obligationtours'),
     supportPlans:!!checkpoint.supportPlans&&!cut.includes('supportplans'),
     conditionalWorlds:!!checkpoint.conditionalWorlds&&!cut.includes('conditionalworlds'),
     possibilities:!!checkpoint.possibilities&&!cut.includes('possibilities'),
@@ -512,6 +513,7 @@ export class Reasoner{
     if(this.inferences?.returnCounts)this.stats.returnChecks=this.inferences.returnCounts;
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
     if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
+    if(this.inferences?.obligationStudy)this.stats.obligationStudy=this.inferences.obligationStudy.counts;
     if(this.inferences?.maskStudy)this.stats.maskStudy=this.inferences.maskStudy.counts;
     if(this.inferences?.views)this.stats.latticeViews=this.inferences.views;
     if(this.inferences?.distribution)this.stats.jointEffort=this.inferences.distribution;
