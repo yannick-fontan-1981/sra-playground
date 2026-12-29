@@ -11626,3 +11626,30 @@ L’élargissement complet corrige six premières réponses et en dégrade cinq.
 **Une hypothèse vérifiable sans ouvrir un échec.** Les compteurs des contacts indiquent 1 411 interrogations, aucune proposition par relais, deux supports révélés conformes à l’attente et aucun support démenti. En lisant le code, une confirmation enlevait l’étiquette de conjecture et invalidait le trajet même si aucune condition de sa réussite n’avait changé. Le témoin construit dans `tests/unified/variation-confirmation.test.mjs` reproduit cette interruption. La nouvelle règle conserve la suite prévue uniquement quand l’état est conforme et les autres conditions ne la démentent pas. Une cible absente ou de couleur différente exige encore une révision. Un défaut séparé, découvert dans ce test, permettait de confondre un sol uniforme et un cadre de même couleur que son centre. Leur distinction se fait désormais sur le contraste. Ce cas n’a pas été observé dans les confirmations du panel.
 
 Mesures prévues avec retrait indépendant de la conservation du trajet (`withoutconfirmations`) et retrait de toute l’extension de contacts (`withouteffortnet`). Les trois compteurs `retained`, `discarded` et `reevaluated` distinguent une suite effectivement conservée ou abandonnée d’une réévaluation sans suite à exécuter. La comparaison doit couvrir les 138 jeux et leurs rejeux. Aucune consultation des situations individuelles en échec.
+
+### U314a · quelle information manque au classement ?
+
+**[Borne descriptive](evidence/U314a-ambiguity.json.gz).** On reprend les 57 003 lectures non uniformes et les 22 142 requêtes numériques de U309a. À échelle, position masquée et famille retirée constantes, deux contextes observés identiques imposent le même choix à un classement déterministe utilisant uniquement ces données. On calcule après coup la fréquence de la réponse la plus courante par groupe, puis celle de la meilleure réponse déjà accessible dans les options, repli élémentaire compris. La différence avec le score de référence décompose ses erreurs. Cette borne est très optimiste, en particulier pour 13 066 groupes d’une seule lecture. Elle ne donne aucune commande au moteur.
+
+| Information visible dans le groupe | Groupes | Groupes en désaccord | Plafond empirique | Ambiguïté incompressible dans ce relevé | Manque d’options à ce plafond | Marge restante du classement |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trois valeurs | 22 142 | 3 482 | 50 948 | 6 055 | 1 092 | 10 607 |
+| Et nature de la mesure | 27 458 | 3 374 | 51 957 | 5 046 | 1 123 | 11 585 |
+| Et variations des mesures associées | 36 072 | 2 017 | 54 410 | 2 593 | 1 298 | 13 863 |
+| Et un second essai à une autre taille | 36 671 | 1 924 | 54 538 | 2 465 | 1 307 | 13 982 |
+
+Les trois dernières colonnes somment les mêmes 17 754 erreurs initiales. Leur répartition dépend de l’information considérée. La colonne des options compare deux maxima groupés. Ce n’est pas le nombre brut de valeurs absentes d’une liste. Séparer les cas inédits après le résultat n’est légitime que pour les diagnostics, car l’agent ignore encore si la réponse sera inédite.
+
+**[Test avant résultat](evidence/U314a-neighbors.json.gz).** Les quatorze exclusions de questions entières préservent les mêmes choix possibles. Une unité de confiance revient à l’ancien premier choix. Chaque autre famille ayant rencontré les mêmes lectures distribue une unité selon ses observations. Un raffinement ne reçoit que les votes disponibles au niveau de précision supplémentaire. Le nom de la question sert uniquement au retrait et au partage des voix. La valeur et le numéro de l’exemple cible sont exclus des caractéristiques. Les lectures complémentaires ne consultent que les trois interventions visibles, même à la seconde taille.
+
+| Classement | Exactes sur 57 003 | Corrections | Erreurs introduites | Inédites exactes sur 7 682 | Corrections inédites | Erreurs inédites introduites |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Référence | 39 249 | 0 | 0 | 1 556 | 0 | 0 |
+| Valeurs identiques | 40 818 | 2 898 | 1 329 | 1 815 | 323 | 64 |
+| Avec nature de la mesure | 41 295 | 4 868 | 2 822 | 2 202 | 831 | 185 |
+| Avec mesures associées | 42 501 | 6 516 | 3 264 | 2 895 | 1 528 | 189 |
+| Avec seconde taille | 42 528 | 6 619 | 3 340 | 3 004 | 1 638 | 190 |
+
+Le bilan final sur l’inédit progresse dans les quatorze exclusions. Toutes valeurs confondues, onze progressent et trois reculent, abstraction (−146), décomposition (−48) et transposition (−429). Le gain total du dernier raffinement par rapport au précédent n’est que de 27 lectures, avec 109 inédites supplémentaires au prix de pertes sur d’autres lectures. Ce laboratoire comporte des dépendances entre les programmes et les tailles. Ses résultats n’établissent pas un gain sur des univers inconnus. Les jeux ne fournissent pas sur demande une seconde taille pour la même intervention. Toute traduction en situation devra vérifier l’existence des grandeurs utilisées et isoler sa contribution.
+
+Reproduction par `node scripts/unified/variation-ambiguity.mjs --check U314a`, `node scripts/unified/variation-neighbors.mjs --check U314a` et `node --test tests/unified/variation-ambiguity.test.mjs`.
