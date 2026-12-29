@@ -2,6 +2,7 @@ import { createTransportPortfolio } from './transport-portfolio.ts';
 import { hubRace } from '../gsa/hub-race.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 import { sideTable } from '../gsa/transport-zones.ts';
+import { closeLeaves } from '../gsa/close-leaves.ts';
 import { packingStream, packingTrial } from '../gsa/packing-trial.ts';
 import { finish } from '../gsa/search-coordinator.ts';
 import { relayPortfolio, type Trial } from '../gsa/relay-portfolio.ts';
@@ -17,6 +18,17 @@ export function relayTransport(
   bytes: number,
   race: boolean | 'stream' = false,
 ) {
+  // A load cannot leave an empty leaf after being pushed into it. Nor
+  // can the operator get behind a load by walking into such a branch.
+  // Keep the original step function for final replay.
+  if (b.directions.every((d) => d !== 0 && b.directions.includes(-d))) {
+    const floor = closeLeaves(b.floor, (p) => b.directions.map((d) => p + d), [
+      start.player,
+      ...start.boxes,
+      ...b.goals,
+    ]);
+    b = { ...b, floor };
+  }
   const { reach } = transportGraph(b);
   const key = (s: State) =>
     s.boxes
