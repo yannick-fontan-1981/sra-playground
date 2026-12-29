@@ -19,7 +19,7 @@ const board=t=>scan(decode(t.frame,t.w));
 const init=()=>Object.fromEntries(('openings withKeys shape bound shared sameScale sameActors sameTarget extra '+
   'reads deferred tested covered observed correct moved held projected granted contrary missed ended').split(' ').map(k=>[k,0]));
 const add=(dest,row)=>{for(const k of Object.keys(row))dest[k]+=row[k]};
-export function experiment(events,roles,flags,counts=motionViewCounts()){
+export function experiment(events,roles,flags,counts=motionViewCounts(),beforeScoring){
   const r=init(),t=new MotionView(counts);
   r.openings++;t.eligible(events[0].menu);
   if(!t.menu)return r;
@@ -63,6 +63,7 @@ export function experiment(events,roles,flags,counts=motionViewCounts()){
     const state=current.state,model=state.agents.map(()=>({}));
     const forecast=transition(map,state,event.d,model);
     const terminal=!!forecast&&wins(map,forecast);
+    beforeScoring?.(map,state,event.menu,i);
     // From this point the real public response is available to the scorer.
     if(terminal){r.projected++;r[event.credit?'granted':'contrary']++}
     if(event.credit){r.ended++;if(!terminal)r.missed++;break}

@@ -13120,3 +13120,27 @@ Les trois politiques isolées sont staticmask, activerestoration et movingframe.
 Le [rôle mobile](../../src/gsa/factors/recurrent-motif.mjs) est conservé après un crédit prévu. Les observations qui soutiennent sa mobilité doivent provenir de positions distinctes. L’apprentissage garde la forme du fragment à rotation près et sa taille relative à la maille observable. Il ne mémorise aucune position, destination ou trajectoire. Une nouvelle teinte peut correspondre au fragment. Une nouvelle échelle est admise si les blocs d’appartenance sont entiers. Si deux positions ont la même plausibilité, l’agent revient à l’observation du mouvement. Une translation en désaccord avec la direction attendue remet en cause l’attribution.
 
 Les mêmes trois parcours de développement ont été rejoués. Sur la même empreinte, le [témoin privé de la reconnaissance initiale](evidence/U394n-motion.json) termine deux jeux et 12 niveaux sur 20 en 229 gestes, dont 0 sur 8 sur SS08. Avec [reconstruction puis rappel](evidence/U394b-motion.json), il termine les trois et 20 niveaux sur 20 en 462 gestes, dont SS08 en 284 gestes. Sur ce dernier, deux déplacements permettent d’acquérir le rôle au premier niveau. Les sept rappels suivants alimentent 250 décisions, 146 projections de position contrôlées et correctes et sept crédits prévus et obtenus. SERI et TR87 suivent exactement leurs trajectoires témoins. L’essai antérieur U394p sans rappel atteint 6 niveaux sur 8 sur SS08, avec une autre empreinte. La reprise sur la même empreinte doit encore isoler le rappel. Le changement de palette et d’échelle est vérifié dans des cas construits, sans prétendre qu’il a été nécessaire sur ces sept rappels. 258 tests réussis. Aucun gain natif hors développement enregistré.
+
+### U394c · Comparaison appariée de l’attribution du rôle
+
+La [reconstruction sans rappel](evidence/U394c-motion.json) rejoint U394n et U394b sur l’empreinte `2006d80b3e9a`. Sans la lecture initiale du mobile du seul planificateur relatif, la séquence sur SS08 est de 0, 6 puis 8 niveaux franchis sur 8. Le rappel apporte les deux derniers et réduit le parcours de 289 à 284 gestes. SERI et TR87 conservent leurs empreintes de gestes physiques dans les trois essais. Le rejeu des 467 gestes de ce contrôle complète la comparaison. Le rôle appris se réutilise dans le même univers connu. L’essai ne mesure pas encore le transfert inter-univers.
+
+Deux compléments de développement sur soixante réussites ont aussi été rejoués. L’[exploration des transitions](evidence/U389a3-frontier.json) garde 45 jeux et 307 niveaux sur la seconde permutation des commandes pour 8 389 gestes, soit 32 de plus. Le [comparateur U392](evidence/U392g-advice.json) atteint 43 jeux et 290 niveaux sur la première permutation en 8 003 gestes. Cela représente un jeu et cinq niveaux perdus face au témoin historique. L’ordre des propositions modifie 43 décisions et deux de ces gestes franchissent un niveau. Le solde impose de garder ce pilote expérimental. Ces deux témoins historiques ont une autre révision source.
+
+### U395a–b · Conserver un monde et départager ses lois de contact
+
+Chaque [table de prévisions](evidence/U395a-forecasts.json.gz) est produite avant de lire les réponses. La position, les obstacles, les acteurs et le but restent communs. Dix variantes croisent mouvement libre, poussée simple ou en chaîne, traction, échange local ou distant et quatre étendues d’effet. L’égalité porte sur les positions représentées et l’état des supports, ou sur le crédit terminal. Elle ne porte pas sur l’image entière. La [mise à jour](../../src/gsa/factors/contact-parents.mjs) conserve les ex æquo et les branches réfutées restent révisables. Une réponse inconnue, commune ou que personne n’explique ne pénalise aucun enfant.
+
+Le [bilan](evidence/U395b-laws.json) couvre 113 scènes de 18 jeux de développement, 4 215 origines successives et 12 247 essais de direction dont 12 187 lisibles. L’évaluation précède chaque nouvelle réponse. Les bras supplémentaires peuvent consulter au plus deux autres directions réelles par scène, à l’origine archivée après lecture du geste principal. Leur retour coûte conventionnellement un geste. Il faudra encore réussir ce retour en jeu.
+
+| Méthode | Position ou crédit juste | État représenté juste | Crédits anticipés sur 81 | Questions supplémentaires |
+| --- | ---: | ---: | ---: | ---: |
+| Mouvement libre | 10 930 | 9 674 | 72 | 0 |
+| Préférence des autres familles | 10 930 | 9 674 | 72 | 0 |
+| Apprentissage local | 11 824 | 11 596 | 78 | 0 |
+| Apprentissage et préférence | 11 824 | 11 594 | 78 | 0 |
+| Première divergence disponible | 11 846 | 11 628 | 78 | 122 |
+| Séparer les états distincts | 11 848 | 11 630 | 78 | 121 |
+| Départager les positions prévues | 11 851 | 11 622 | 78 | 75 |
+
+Les treize améliorations locales sur l’état appartiennent à une même famille tenue à l’écart dans U28. Elle fournit 2 640 des 2 645 réponses principales qui départagent les hypothèses. La loi la plus fréquente hors famille ne donne donc aucune garantie de transfert. Le choix actif dépasse de deux réponses exactes le premier désaccord disponible, pour une question de moins. Privilégier la position économise 46 questions et améliore trois localisations en sacrifiant huit états exacts. Aucun des dix enfants n’explique 355 réponses lisibles. Les prochaines mesures doivent dissocier la qualité du repère, la relation perdue lors du transfert et le choix de l’expérience. Ces prévisions sur parcours fixés ne mesurent aucune victoire additionnelle. 264 tests réussis.
