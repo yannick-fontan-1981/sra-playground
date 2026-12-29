@@ -10,7 +10,7 @@ Annuler restaure le dernier déplacement du niveau. Recommencer le niveau conser
 
 En mode manuel, Solve calcule depuis la position visible et Stop interrompt la recherche ou la lecture. Le worker lit les pixels et la géométrie. Chaque commande passe par le lecteur habituel. Une observation inattendue interrompt le plan. Aucun parcours du fichier YASC n’est chargé. Ce bouton ne mesure pas une réussite autonome de SIC.
 
-La recherche TypeScript est une adaptation indépendante de techniques présentées par [Andrew Healey](https://healeycodes.com/introducing-the-worlds-strongest-sokoban-solver) pour [soksolv](https://github.com/healeycodes/soksolv/tree/8664be2fd3c16f2334b25fd86a42aaf3fe57b850). Les priorités alternent dans un worker. Elle ne reproduit pas le portefeuille parallèle complet, les tables spécialisées ou les performances du programme Go.
+La recherche TypeScript est une adaptation indépendante de techniques présentées par [Andrew Healey](https://healeycodes.com/introducing-the-worlds-strongest-sokoban-solver) pour [soksolv](https://github.com/healeycodes/soksolv/tree/8664be2fd3c16f2334b25fd86a42aaf3fe57b850). Les recherches peuvent travailler en parallèle dans SRA Agent. Le mode manuel utilise le même noyau séquentiel.
 
 ### Déclarer un autre modèle
 
@@ -59,6 +59,31 @@ Pour vérifier une poche inaccessible, le modèle retire les charges étrangère
 
 Le [réordonnancement des tâches](../../gsa/improve-schedule.ts) essaie de déplacer une opération plus tôt dans une séquence. Pour accepter un changement, le modèle doit exécuter toutes les étapes, payer un coût total inférieur et retrouver le même état au point de reprise, ressources comprises.
 
-La réussite par recherche compacte ne mesure pas les autres stratégies. Le port reste partiel pour les variantes expérimentales, les règles spécialisées sur les zones enclavées, la coordination parallèle et la redistribution dynamique de mémoire du programme amont.
+La réussite par recherche compacte ne mesure pas les autres stratégies. La parité avec toutes les variantes amont reste à établir, notamment pour les tables spécialisées de blocage et les variantes de sélection des zones enclavées.
 
-Avec Node 24, lancer `node --test tests/pico-agent.mjs tests/pico-portfolio.mjs tests/pico-search.mjs tests/pico-ten.mjs`. Le dernier fichier vérifie les vingt crédits successifs en mode automatique et l’état final WIN. Il teste aussi le portefeuille général seul sur les dix premières grilles et chaque priorité sur la première. Pour la vérification dans le lecteur, ouvrir le niveau 1, choisir **SRA Agent** et cliquer une seule fois sur **Solve All**. Le sélecteur de niveau doit avancer sans intervention. À la fin, le compteur doit afficher 20 niveaux résolus.
+### Coordination de SRA Agent
+
+Le [coordinateur générique](../../gsa/search-coordinator.ts) reçoit des tâches clonables, une fabrique de workers et un prédicat de validation. Une tâche décrit le problème, sans transmettre de fonction. Le worker reconstruit ses règles, puis `serveSearch` pilote son générateur. Les messages contiennent uniquement une réservation, les progrès et des chemins. Pour un autre jeu, fournir un adaptateur de transitions et de coûts et une validation par rejeu. Les actions, les clés et les critères de victoire appartiennent au modèle.
+
+Le [portefeuille de transport](../../gsa/parallel-transport.ts) lance deux à quatre workers selon la capacité déclarée du navigateur. Sur les petits graphes, deux recherches exactes partagent le travail avec jusqu’à deux recherches guidées. Le budget total des voies parallèles est de 600 000 développements au maximum. La recherche de coût minimal est prioritaire si elle termine dans sa part. Les autres solutions sont conservées après rejeu. Si les workers sont indisponibles ou ne donnent aucune réponse admissible, une recherche séquentielle séparée peut prendre le relais. Le nombre d’actions autorisées reste celui de l’agent.
+
+Les recherches guidées d’un même problème peuvent échanger un préfixe depuis le départ et un suffixe exécutable vers le but. Le champ `channel` doit désigner le même espace de clés et les mêmes hypothèses. Une clé commune permet une jonction. Le modèle reconstruit les déplacements intermédiaires depuis les positions réelles. Un résultat n’est accepté qu’après vérification de chaque action. Le nombre de messages transmis ne mesure pas le nombre de jonctions réussies.
+
+La réservation par défaut est de 192 Mio, dont 20 % restent initialement disponibles. Les files et les chemins sont estimés en octets par enregistrement. Une voie suspendue conserve sa frontière et demande une extension. Les voies qui terminent rendent leur réservation. Une voie qui utilise moins que prévu peut aussi restituer son excédent lors d’un point de contrôle. Si toutes attendent, le coordinateur refuse une demande pour permettre une reprise ou un arrêt sur budget. Une limite de stockage ne démontre jamais une impasse. Ces réservations ne bornent pas la mémoire totale de Chrome, qui inclut aussi les workers, les messages, les données temporaires et le graphe de connaissances.
+
+### Variantes expérimentales
+
+Les options de [featureSteps](../../gsa/feature-search.ts) modifient l’ordre de recherche. La version amont de référence est celle indiquée plus haut.
+
+| Options TypeScript | Adaptation |
+| --- | --- |
+| accessNovelty | Ajouter les capacités de déplacement directionnel aux faits nouveaux |
+| bestAncestor, unweightedHF, singleAdvisor | Regrouper par meilleur ancêtre, suspendre les pénalités directes pendant les trois premiers quarts du budget, ou privilégier un seul critère de progrès |
+| hubRace | Alterner les cibles ordinaires avec des représentants de régions ou des ancêtres à mi-parcours |
+| diveA | Départager les évacuations par encombrement et espaces entre charges |
+| festivalOrder, planIndex | Choisir l’ordre de comparaison et le plan de remplissage de référence |
+| fixedTarget | Maintenir la première cible inverse choisie |
+
+Les variantes sont combinables et certaines ne sont activées que sur des graphes de plus grande taille. Une solution trouvée par une autre voie peut interrompre leur travail.
+
+Avec Node 24, lancer `node --test tests/pico-agent.mjs tests/pico-portfolio.mjs tests/pico-search.mjs tests/pico-parallel.mjs tests/pico-ten.mjs`. Le dernier fichier vérifie les vingt crédits successifs en mode automatique et l’état final WIN. Il teste aussi le portefeuille général seul sur les dix premières grilles et chaque priorité sur la première. Pour la vérification dans le lecteur, ouvrir le niveau 1, choisir **SRA Agent** et cliquer une seule fois sur **Solve All**. Le sélecteur de niveau doit avancer sans intervention. À la fin, le compteur doit afficher 20 niveaux résolus.

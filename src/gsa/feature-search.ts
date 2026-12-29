@@ -1,3 +1,4 @@
+import { finish, type Lease, type Witness, type Checkpoint } from './search-coordinator.ts';
 import { Queue } from './portfolio.ts';
 
 // Domain facts, independent of geometry. A reverse transition carries its
@@ -16,6 +17,10 @@ export type Features = {
   spread: number;
   prefixes: readonly number[];
   atoms: readonly number[];
+  capabilities?: readonly number[];
+  crowded?: number;
+  gaps?: number;
+  stratum?: string;
 };
 export type Transition<S, A> = { state: S; actions: A[]; subject?: number; destination?: number };
 export type FeatureModel<S, A> = {
@@ -51,6 +56,7 @@ type Node<S, A> = {
   weight: number;
   fresh: number;
   closed: boolean;
+  ancestor?: Features;
 };
 type Prioritized = { closed: boolean };
 function take<T extends Prioritized>(queue: Queue<T>) {
@@ -94,7 +100,20 @@ class Cells<T extends Prioritized> {
 }
 
 const backwards = new Set<Policy>(['pull', 'reverse', 'hub-gen', 'hub-pull', 'dive']);
+// Independent switches. None of these orderings proves impossibility.
+export type Experiments = {
+  accessNovelty?: boolean;
+  diveA?: boolean;
+  bestAncestor?: boolean;
+  unweightedHF?: boolean;
+  singleAdvisor?: boolean;
+  hubRace?: 'rooms' | 'midpoint';
+  planIndex?: number;
+  festivalOrder?: boolean;
+  fixedTarget?: boolean;
+};
 type Options = {
+  experiments?: Experiments;
   limit: number;
   restarts?: number;
   maxStored?: number;
@@ -102,6 +121,11 @@ type Options = {
   window?: number;
 };
 export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options: Options) {
+  return finish(featureSteps(model, start, options));
+}
+export function* featureSteps<S, A>(model: FeatureModel<S, A>, start: S, options: Options, lease?: Lease<A>) {
+  const variant = options.experiments ?? {};
+  const prefix = (v: Features) => v.prefixes[variant.planIndex ?? 0] ?? 0;
   // Memory-limited phases exchange only executable prefixes and suffixes.
   // A relay is an extra seed, never a substitute for the actual initial
   // state or for the complete set of terminal classes.
@@ -111,16 +135,26 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
   const maxRestarts = options.restarts ?? (options.policies ? 0 : 3);
   if (!Number.isSafeInteger(maxRestarts) || maxRestarts < 0) throw RangeError('Invalid restart count');
   let phase = 0;
+  let joins = 0;
   const stats: Partial<Record<Policy, number>> = {};
   let expanded = 0,
     generated = 0,
     duplicates = 0,
     pruned = 0,
     retargets = 0;
-  const report = () => ({ expanded, generated, duplicates, pruned, retargets, stats, restarts: phase });
+  const report = () => ({
+    expanded,
+    generated,
+    duplicates,
+    pruned,
+    retargets,
+    stats,
+    joins,
+    restarts: phase,
+  });
   for (;;) {
     const before = expanded;
-    const result = run();
+    const result = yield* run();
     if (
       result.status !== 'budget' ||
       expanded >= options.limit ||
@@ -130,7 +164,7 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
       return result;
     phase++;
   }
-  function run() {
+  function* run() {
     type N = Node<S, A>;
     const limit = options.limit,
       maxStored = options.maxStored ?? 200000;
@@ -151,12 +185,25 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
     const staged = requested.length === 1 && requested[0] === 'hf' && !!model.roots;
     if (staged) active.push('pull');
     let fixedTarget: N | undefined;
+    function hfOrder(x: Features, y: Features) {
+      return (
+        Number(!Number.isFinite(x.distance)) - Number(!Number.isFinite(y.distance)) ||
+        x.regions - y.regions ||
+        x.remaining - y.remaining ||
+        (x.hotspots ?? 0) - (y.hotspots ?? 0) ||
+        x.distance - y.distance
+      );
+    }
     function compare(a: N, b: N) {
       const x = a.f,
         y = b.f;
+      if (variant.festivalOrder) {
+        const rank = prefix(y) - prefix(x) || x.regions - y.regions || (x.rooms ?? 0) - (y.rooms ?? 0);
+        if (rank) return rank;
+      }
       return (
         (x.misplaced ?? x.remaining) - (y.misplaced ?? y.remaining) ||
-        (y.prefixes[0] ?? 0) - (x.prefixes[0] ?? 0) ||
+        prefix(y) - prefix(x) ||
         x.regions - y.regions ||
         (x.rooms ?? 0) - (y.rooms ?? 0) ||
         (x.hotspots ?? x.inaccessible) - (y.hotspots ?? y.inaccessible) ||
@@ -200,7 +247,7 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
       const access = v.inaccessible * 10 + v.regions * 3 - v.mobility / 10;
       switch (mode) {
         case 'macro':
-          return n.weight * 4 + v.distance + access - (v.prefixes[0] ?? 0) * 3;
+          return n.weight * 4 + v.distance + access - prefix(v) * 3;
         case 'novelty':
           return (n.fresh ? 0 : 1000) + n.weight * 2 + v.remaining * 4 + access;
         case 'full':
@@ -216,7 +263,7 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
         case 'reverse':
           return v.distance * 4 + v.remaining + n.depth / 4;
         case 'pull':
-          return v.remaining * 6 + access + n.weight - (v.prefixes[0] ?? 0) * 3;
+          return v.remaining * 6 + access + n.weight - prefix(v) * 3;
         case 'hf':
           return (
             v.regions * 10000 +
@@ -231,6 +278,14 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
         case 'hub-pull':
           return access * 5 + v.distance - v.spread / 2 + n.weight;
         case 'dive':
+          if (variant.diveA)
+            return (
+              v.landmarks * 10000 +
+              v.inaccessible * 100 +
+              (v.crowded ?? 0) * 10 -
+              (v.gaps ?? 0) * 3 -
+              v.spread / 100
+            );
           return v.landmarks
             ? 10000 + v.landmarks * 100 + v.inaccessible * 10 - v.spread
             : v.distance + v.remaining * 2 + access;
@@ -256,25 +311,30 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
         pruned++;
         return;
       }
-      const cell = [v.prefixes[0] ?? 0, v.regions, v.rooms ?? 0, v.misplaced ?? v.remaining].join('/');
+      const past = parent?.ancestor;
+      const ancestor = variant.bestAncestor && past && hfOrder(past, v) < 0 ? past : v;
+      const cell = variant.bestAncestor
+        ? [ancestor.regions, ancestor.remaining].join('/')
+        : [prefix(v), v.regions, v.rooms ?? 0, v.misplaced ?? v.remaining].join('/');
       let seen = here.novelty.get(cell);
       if (!seen) {
         seen = new Set<number>();
         here.novelty.set(cell, seen);
       }
       let fresh = 0;
-      for (const atom of v.atoms)
+      for (const atom of variant.accessNovelty && v.capabilities ? [...v.atoms, ...v.capabilities] : v.atoms)
         if (!seen.has(atom)) {
           seen.add(atom);
           fresh++;
         }
-      const preferred =
-        parent &&
-        ((edge?.subject !== undefined && parent.end === edge.subject) ||
-          v.remaining < parent.f.remaining ||
-          v.regions < parent.f.regions ||
-          v.distance < parent.f.distance ||
-          v.prefixes.some((n, i) => n > (parent.f.prefixes[i] ?? 0)));
+      const preferred = variant.singleAdvisor
+        ? parent && hfOrder(v, parent.f) < 0
+        : parent &&
+          ((edge?.subject !== undefined && parent.end === edge.subject) ||
+            v.remaining < parent.f.remaining ||
+            v.regions < parent.f.regions ||
+            v.distance < parent.f.distance ||
+            v.prefixes.some((n, i) => n > (parent.f.prefixes[i] ?? 0)));
       const n: N = {
         key,
         state,
@@ -283,11 +343,19 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
         via: edge?.actions ?? [],
         end: edge?.destination,
         depth: (parent?.depth ?? 0) + (edge?.actions.length ?? 0),
-        weight: (parent?.weight ?? 0) + (parent && !preferred ? 1 : 0),
+        ancestor,
+        weight:
+          (parent?.weight ?? 0) +
+          (parent && !preferred && !(variant.unweightedHF && !reverse && expanded < limit * 0.75) ? 1 : 0),
         fresh,
         closed: false,
       };
       here.seen.set(key, n);
+      const foreign = remote[reverse ? 0 : 1]!.get(key);
+      if (foreign) {
+        joins++;
+        return reverse ? foreign.concat(path(n, true)) : path(n, false).concat(foreign);
+      }
       const other = opposite.seen.get(key);
       if (other) return path(reverse ? other : n, false).concat(path(reverse ? n : other, true));
       if (!reverse && model.solved(state)) return path(n, false);
@@ -301,6 +369,17 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
       here.cells.add(cell, n, n.weight);
       if (reverse && n.depth) {
         const pool = here.hubs;
+        if (variant.hubRace) {
+          let tip = n;
+          if (variant.hubRace === 'midpoint') while (tip.parent && tip.depth > n.depth / 2) tip = tip.parent;
+          const signature =
+            variant.hubRace === 'midpoint'
+              ? tip.key
+              : (v.stratum ?? [v.regions, v.rooms, v.remaining].join('/'));
+          const previous = strata.get(signature);
+          if (previous ? priority('hub-gen', n) < priority('hub-gen', previous) : strata.size < 32)
+            strata.set(signature, n);
+        }
         const rank = (x: N) => priority('hub-gen', x) + x.f.distance;
         if (pool.length < 16 || rank(n) < rank(pool[pool.length - 1]!)) {
           pool.push(n);
@@ -309,11 +388,52 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
         }
       }
     }
+    const strata = new Map<string, N>(),
+      tried = new Set<string>();
+    const remote = [new Map<string, A[]>(), new Map<string, A[]>()];
     let leader: N | undefined;
+    // Estimate per retained record including queue references, feature
+    // arrays, novelty and macro paths. Debit before every insertion.
+    const bytesPerNode = 1536 + 128 * active.length;
+    const stored = () => (f.seen.size + r.seen.size + f.dead.size + r.dead.size) * bytesPerNode;
+    let joined: A[] | undefined;
+    const sent = new Set<string>();
+    function* exchange(): Generator<Checkpoint<A>, boolean, void> {
+      if (!lease) return true;
+      const witnesses: Witness<A>[] = [];
+      function publish(n: N | undefined, reverse: boolean) {
+        if (!n || !n.depth || n.depth > 512 || sent.has(Number(reverse) + n.key)) return;
+        if (sent.size >= 128) sent.delete(sent.values().next().value!);
+        sent.add(Number(reverse) + n.key);
+        witnesses.push({ key: n.key, reverse, actions: path(n, reverse) });
+      }
+      publish(leader, false);
+      for (const n of r.hubs.slice(0, 4)) publish(n, true);
+      const used = stored();
+      yield { stored: used, request: used + bytesPerNode * 256, expanded, witnesses };
+      for (const w of lease.mail.splice(0)) {
+        const other = side(!w.reverse).seen.get(w.key);
+        if (other) {
+          joins++;
+          joined = w.reverse ? path(other, false).concat(w.actions) : w.actions.concat(path(other, true));
+          return false;
+        }
+        const cache = remote[Number(w.reverse)]!;
+        if (cache.size >= 32) cache.delete(cache.keys().next().value!);
+        cache.set(w.key, w.actions);
+      }
+      return used + bytesPerNode <= lease.bytes;
+    }
+    if (lease && lease.bytes < bytesPerNode && !(yield* exchange()))
+      return { status: 'budget' as const, ...report() };
     if (model.solved(start)) return { status: 'solved' as const, actions: [] as A[], ...report() };
     let actions = insert(start, false);
     if (model.roots && r.modes.length)
       for (const root of model.roots()) {
+        if (lease && stored() + bytesPerNode > lease.bytes && !(yield* exchange())) {
+          if (joined) return { status: 'solved' as const, actions: joined, ...report() };
+          return { status: 'budget' as const, ...report() };
+        }
         if (!model.solved(root)) throw Error('Nonterminal reverse root');
         actions = insert(root, true);
         if (actions) break;
@@ -322,20 +442,26 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
     // A backward seed already carries a full, forward-executable suffix.
     if (!actions && phase) {
       const root = f.seen.get(model.key(start));
-      if (root && forward) actions = insert(forward.state, false, root, forward);
+      if (root && forward && (!lease || stored() + bytesPerNode <= lease.bytes))
+        actions = insert(forward.state, false, root, forward);
       for (const seed of inverse) {
         if (actions) break;
+        if (lease && stored() + bytesPerNode > lease.bytes) break;
         const end = r.seen.get(seed.root);
         if (end) actions = insert(seed.state, true, end, seed);
       }
     }
     function retarget() {
       if (!f.queues.has('toward') || !model.distance || !r.hubs.length || f.visits < f.until) return;
-      const pool = r.hubs.filter((n) => n !== f.target);
+      if (variant.fixedTarget && f.target) return;
+      const alternatives = [...strata.values()].filter((n) => !tried.has(n.key));
+      const pool =
+        alternatives.length && retargets % 2 === 1 ? alternatives : r.hubs.filter((n) => n !== f.target);
       if (!pool.length) return;
       const best = pool.reduce((a, b) =>
         model.distance!(start, a.state) < model.distance!(start, b.state) ? a : b,
       );
+      if (tried.size < 256) tried.add(best.key);
       f.target = best;
       f.until = f.visits + f.window;
       f.window *= 2;
@@ -344,13 +470,17 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
       f.queues.set('toward', next);
       retargets++;
     }
-    while (
+    scan: while (
       !actions &&
       expanded < limit &&
       f.seen.size + r.seen.size + f.dead.size + r.dead.size < maxStored
     ) {
       if ((f.modes.length && !f.pending) || (r.modes.length && model.roots && !r.pending))
         return { status: 'exhausted' as const, ...report() };
+      if (lease && expanded > 0 && expanded % 256 === 0 && !(yield* exchange())) {
+        actions = joined;
+        break;
+      }
       // In dedicated HF mode spend the first third building the inverse
       // perimeter. Freeze its best connected witness for the forward search.
       const reverse = staged
@@ -384,6 +514,10 @@ export function featureSearch<S, A>(model: FeatureModel<S, A>, start: S, options
       expanded++;
       stats[p] = (stats[p] ?? 0) + 1;
       for (const edge of model.moves(node.state, reverse)) {
+        if (lease && stored() + bytesPerNode > lease.bytes && !(yield* exchange())) {
+          actions = joined;
+          break scan;
+        }
         actions = insert(edge.state, reverse, node, edge);
         if (actions) break;
       }

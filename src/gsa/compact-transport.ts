@@ -1,3 +1,4 @@
+import type { Lease, Checkpoint } from './search-coordinator.ts';
 import { Queue } from './portfolio.ts';
 import type { PushSpace, Push } from './push-portfolio.ts';
 import type { State } from './push-step.ts';
@@ -5,12 +6,13 @@ import type { State } from './push-step.ts';
 // Exact bidirectional search on a product of a subset and an access region.
 // Only destinations on a relaxed origin -> goal path need an occupancy bit.
 // Every other vertex is still available as a stance or part of a walk.
-export function compactTransport(
+export function* compactSteps(
   b: PushSpace,
   start: State,
   sites: number[],
   limit: number,
   priceWalks = false,
+  lease?: Lease<Push>,
 ) {
   const cells = [...b.floor],
     n = cells.length,
@@ -95,6 +97,14 @@ export function compactTransport(
     }
     return out;
   }
+  // Account for index, parent and command records including obsolete
+  // price labels still in the heap. Reserve before allocating a child.
+  const recordBytes = priceWalks ? 192 : 128;
+  function pressure(expanded: number): Checkpoint<Push> {
+    const stored = (f.keys.length + r.keys.length) * recordBytes;
+    return { stored, request: stored + 4096 * recordBytes, expanded, witnesses: [] };
+  }
+  if (lease && lease.bytes < n * recordBytes) return { status: 'budget' as const, expanded: 0 };
   const initial = mask(start.boxes),
     final = mask(b.goals);
   if (priceWalks) {
@@ -132,6 +142,11 @@ export function compactTransport(
           const cost = costs[i]! + distance[edge.test]! + 1;
           const prior = r.seen.get(dest);
           if (prior !== undefined && costs[prior]! <= cost) continue;
+          if (lease && (f.keys.length + r.keys.length + 1) * recordBytes > lease.bytes) {
+            const checkpoint = pressure(expanded);
+            yield checkpoint;
+            if (lease.bytes < checkpoint.request) return { status: 'budget' as const, expanded };
+          }
           const id = add(r, dest, i, edge.move);
           costs.push(cost);
           queue.push(id, cost);
@@ -169,6 +184,11 @@ export function compactTransport(
         const next = occupied ^ e.flip;
         const k = next * n + region(e.at, next);
         if (a.seen.has(k)) continue;
+        if (lease && (f.keys.length + r.keys.length + 1) * recordBytes > lease.bytes) {
+          const checkpoint = pressure(expanded);
+          yield checkpoint;
+          if (lease.bytes < checkpoint.request) return { status: 'budget' as const, expanded };
+        }
         const j = add(a, k, parent, e.move),
           meet = other.seen.get(k);
         if (meet !== undefined) {
