@@ -12919,3 +12919,20 @@ L’interface `Inferences` transmet maintenant les deux compteurs du détour et 
 ### U378z · Résultat masqué du repère décalé
 
 Le [verdict](evidence/U378z-verdict.json) confirme 61 parties sur 138, 448 niveaux sur 931 et 16 036 gestes, dont 27 annulations et 5 remises à zéro. Le compteur indique une transformation, avec un parcours agrégé différent. Aucun écart de score individuel par rapport à U350p. Le processeur cumulé (4 402 s) dépend de la charge concurrente. Aucune promotion et aucune nouvelle réussite hors développement.
+
+### U388e · Retrouver une parenté quand il manque la transformation et la méthode
+
+[Recensement par leçon](evidence/U388e-roles.json) parmi les 207 contrats de départ des 60 sources autorisées. Pour chaque contrat on retire toute sa composante U28, y compris les origines et ouvertures équivalentes. Selon le pli, 39 à 55 sources restent disponibles. L’interrogation reçoit les deux rôles et les conventions d’entrée et sortie déjà reconnues. La loi, l’énoncé, les exemples cibles et les identifiants restent chez l’examinateur. Les 139 paires de rôles décrivent 188 triplets rôles–opération et 204 signatures complètes, sur 22 opérations et 16 méthodes. Les mêmes signatures peuvent recouvrir deux savoirs différents.
+
+| Règle d’admission | Paires proposées au total | Opération dans les parents | Méthode dans les parents | Les deux ensemble | Dont recombinées | Seules en tête |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Même relation | 65 | 27 | 10 | 6 | 0 | 4 |
+| Un rôle variable | 1 179 | 153 | 88 | 47 | 0 | 8 |
+| Deux parents couvrant ensemble les deux rôles | 2 645 | 153 | 88 | 47 | 41 | 4 |
+| Recombinaison libre à un rôle variable | 4 606 | 153 | 88 | 79 | 32 | 8 |
+| Méthodes transposables entre unités | 7 468 | 153 | 157 | 125 | 78 | 8 |
+| Deux rôles variables et méthodes transposables | 21 696 | 204 | 207 | 204 | 105 | 8 |
+
+Les colonnes de rappel et de classement portent sur 207 leçons. La transformation reste compatible avec les unités observées. Une méthode peut comparer des alternatives d’une autre unité. Fréquence des noms et copies d’une même signature ne donnent aucune voix supplémentaire. Le coût classe les propositions par nombre de changements, en payant aussi la recombinaison et le passage entre unités. Dès la troisième ligne, les colonnes « dans les parents » précèdent le contrôle de jonction.
+
+La réussite du petit test inverse après avoir révélé la bonne transformation ne discrimine pas convenablement les méthodes. Avec l’admission la plus large, une autre méthode passe les deux orientations pour chacun des 204 cas couverts. Le nom de la méthode d’origine ne fournit donc pas un critère de décision suffisant. Le prochain contrôle devra cacher les résultats, payer les demandes de lecture et juger un effet utile sur une autre situation. Cette étude hors ligne ne donne aucun crédit ARC.
