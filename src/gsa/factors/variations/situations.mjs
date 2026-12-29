@@ -199,6 +199,7 @@ export class MaterialAnalogies{
     const {match,choice,command}=selected;
     const proof={...match,initial:opKey(actual(initial.command,initial)),command:opKey(command),gain,switched:!!gain};
     if(contribution)proof.contribution=contribution;
+    if(this.possibilities)proof.possibilities=this.possibilities.propose(s,command,proof,this.previous);
     if(this.profiles){
       const rows=this.records.get(match.name),channels=rows.filter((_,j)=>j!==match.cell).map(t=>t?.channels);
       const prepared=proposeProfiles(this.provenance.get(match),match,channels);
@@ -249,6 +250,7 @@ export class MaterialAnalogies{
         situations(event.old.raw??event.old,command,this.previous)
           .some(t=>t.name===proof.name&&t.cell===proof.cell&&t.quantity===proof.quantity);
       const value=match?readings[proof.quantity]:undefined;
+      this.possibilities?.assess(proof,value);
       if(credit)c.credit++;
       if(!Number.isSafeInteger(value)){
         c.unread++;verdict={measured:false};
@@ -290,6 +292,7 @@ export class MaterialAnalogies{
     }
     if(!readings){this.interrupt();return verdict}
     const s=event.old.raw??event.old;
+    this.possibilities?.record(s,command,readings,this.previous);
     const cues=this.readCues?.(s,command,this.previous);
     for(const t of situations(s,command,this.previous))this.record(t,readings[t.quantity],event.ref,cues,this.profiles?readings:undefined);
     this.previous={command,readings,target:recipient(s,command)};

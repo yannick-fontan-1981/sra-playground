@@ -11,6 +11,7 @@ import {Readability,readCounts} from './readability.mjs';
 import {SelfAudit,auditCounts} from './self-audit.mjs';
 import {AccessChanges,inquiryCounts} from './access-changes.mjs';
 import {frameCounts} from './contrast-frames.mjs';
+import {EffectPossibilities,possibilityCounts} from './effect-possibilities.mjs';
 import {curveCounts} from './exposure-curve.mjs';
 import {MaterialAnalogies,comparisonCounts,materialCoverage,arbitrationCounts} from './variations/situations.mjs';
 import {InputStudy,inputCounts,activityCounts} from './variations/input-study.mjs';
@@ -346,6 +347,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    possibilities:!!checkpoint.possibilities&&!cut.includes('possibilities'),
     offerTargets:!!checkpoint.offerTargets&&!cut.includes('rolebinding'),
     variableControls:checkpoint.variableControls&&!cut.includes('adaptivegroups'),
     staticControls:checkpoint.staticControls&&!cut.includes('adaptivegroups'),
@@ -525,6 +527,8 @@ export class Reasoner{
     }
     if(this.world.likeness&&this.options.frameComparisons)
       this.world.likeness.frames=this.stats.frameSeries??=frameCounts();
+    if(this.world.likeness&&this.options.possibilities)
+      this.world.likeness.possibilities=new EffectPossibilities(this.stats.possibilities??=possibilityCounts());
     if(this.world.likeness&&this.options.curveTest)
       this.world.likeness.curve=this.stats.curve??=curveCounts();
     if(this.options.signalTests&&this.world.likeness)this.world.signalTests=new InputStudy(
