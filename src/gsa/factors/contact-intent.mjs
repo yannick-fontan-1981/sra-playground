@@ -22,7 +22,7 @@ export function silhouette(t){
 }
 const hint=(t,r)=>[compare(t.scale,r.scale),compare(t.area,r.area),
   t.color===r.color,t.shape===r.shape].join('/');
-function describe(s,r,scale,items){
+export function describe(s,r,scale,items){
   const t=minBy(items,x=>-x.area);
   const p=t.p;
   const neighbours=[...t.neighbors].map(i=>s.all[i]).filter(Boolean);

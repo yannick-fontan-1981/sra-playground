@@ -9,7 +9,7 @@ const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 const center=o=>[o.x+o.r,o.y+o.s];
 const twice=p=>[2*p[0],2*p[1]];
 const reflect=([x,y],k)=>[k&2?-x:x,k&4?-y:y];
-const aspect=([x,y],k)=>reflect(k&1?[y,x]:[x,y],k);
+export const aspect=([x,y],k)=>reflect(k&1?[y,x]:[x,y],k);
 const branch=(word,kind,op)=>{
   const [family,cue]=hypotheses[word];return [family,cue,word,kind,op];
 };
