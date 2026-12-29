@@ -104,3 +104,52 @@ export function interactions(rows){
     return [{source:base.source,tags,scores,moves,games,levels,gestures,undo,reset}];
   });
 }
+
+// Comparisons on the same source may replay older settings *after*
+// qualification of their successor. Do not treat these controls as new
+// candidates. Selection depends on lineage, never on a score or a loss.
+const fullPolicies=['coupledchecks','unitchecks','partialunits'].map(k=>'counted-factored'+k);
+export function familyCandidate(native){
+  const base=native.find(v=>v.tag==='U313z');
+  assert(base,'Missing native reference');
+  const candidates=native.filter(v=>!v.families&&fullPolicies.includes(v.policy));
+  const newest=candidates.at(-1);
+  if(!newest)return {base};
+  const sameBatch=v=>v.source&&v.source===newest.source&&v.manifest===newest.manifest&&
+    v.history===newest.history&&v.cohort===newest.cohort;
+  const last=candidates.reduce((p,v)=>sameBatch(v)&&fullPolicies.indexOf(v.policy)>fullPolicies.indexOf(p.policy)?v:p,newest);
+  assert(last.cohort&&last.cohort===base.cohort&&last.totals.games===base.totals.games&&
+    last.totals.levels===base.totals.levels,'Candidate needs a matched reference');
+  const meter=native.findLast(t=>t.families&&t.policy===last.policy&&t.source===last.source&&t.cohort===last.cohort&&
+    t.manifest===last.manifest&&t.history===last.history&&t.footprint===last.footprint&&t.trajectory===last.trajectory);
+  return {base,last,meter};
+}
+
+// A single intervention at each step on the same frozen source.
+// No historical substitute, no meter, no comparison across populations.
+export function compareUnitSteps(rows){
+  const {last}=familyCandidate(rows);
+  if(!last)return [];
+  const comparable=t=>!t.families&&t.totals.games===last.totals.games&&t.totals.levels===last.totals.levels&&
+    ['source','manifest','cohort','history'].every(k=>last[k]&&t[k]===last[k]);
+  const arms=fullPolicies.map(k=>rows.filter(t=>t.policy===k&&comparable(t)));
+  for(const group of arms)for(const t of group){
+    assert.match(t.footprint,/^[0-9a-f]{64}$/);
+    assert.match(t.trajectory,/^[0-9a-f]{64}$/);
+    for(const key of ['footprint','trajectory'])assert.equal(t[key],group[0][key]);
+    for(const key of ['won','finished','gestures'])assert.equal(t.totals[key],group[0].totals[key]);
+  }
+  const controls=arms.map(group=>group.at(-1));
+  return controls.flatMap((on,i)=>{
+    const off=controls[i-1];
+    if(!off||!on)return [];
+    assert.notEqual(on.tag,off.tag);
+    const sameScores=on.footprint===off.footprint,sameMoves=on.trajectory===off.trajectory;
+    const delta=k=>on.totals[k]-off.totals[k];
+    const games=delta('finished'),levels=delta('won'),gestures=delta('gestures');
+    if(sameScores)assert(!games&&!levels);
+    if(sameMoves)assert(!gestures);
+    return [{on:on.tag,off:off.tag,sameScores,sameMoves,games,levels,gestures,
+      step:i===1?'Unité mesurée sur le registre':'Réutilisation locale des unités connues'}];
+  });
+}

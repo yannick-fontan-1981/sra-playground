@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {gzipSync,gunzipSync} from 'node:zlib';
-import {questionGroups} from './review-subsets.mjs';
+import {questionGroups,familyCandidate} from './review-subsets.mjs';
 import {corpus} from './expansion-coverage.mjs';
 
 const read=p=>readFileSync(p,'utf8').replaceAll('\r\n','\n');
@@ -198,7 +198,9 @@ function history(tags){
     const {policy,source,footprint,totals,lostGames,lostLevels}=v;
     assert.equal(v.examined,totals.games);
     assert(v.replay.length);
-    return {tag,policy,source,footprint,totals,lostGames,lostLevels,newGames:v.candidates.length};
+    return {tag,policy,source,footprint,totals,lostGames,lostLevels,newGames:v.candidates.length,
+      additions:v.enrolled.length,trajectory:v.trajectory,cohort:v.reference,manifest:v.code?.manifest,history:v.prior,
+      ...v.families&&{families:v.families}};
   };
   return tags.map(arm);
 }
@@ -224,6 +226,46 @@ export function report(tags,receipts=trace()){
     initialSize:cases.size,angles,overlaps:overlaps(rows),matrices,panels:history(tags),rows};
 }
 const start='<!-- codex-questions -->',stop='<!-- /codex-questions -->';
+// Keep the same candidate, test baseline and instrumented twin as the
+// standalone report. An unattributed function call proves no decision.
+export function qualification(rows,initial,angles){
+  if(!rows.some(t=>t.tag==='U313z'))return [];
+  const {base,last,meter}=familyCandidate(rows);
+  if(!last)return [];
+  const badge=t=>'['+t.tag+'](evidence/'+t.tag+'-verdict.json)';
+  const ratio=(n,d)=>n+' / '+d;
+  const pct=(n,d)=>d?ratio(n,d)+' ('+(100*n/d).toFixed(1).replace('.',',')+' %)':'—';
+  const score=t=>ratio(t.totals.finished,t.totals.games)+' jeux, '+ratio(t.totals.won,t.totals.levels)+' niveaux et '+
+    t.totals.gestures+' gestes';
+  const losses=last.lostGames||last.lostLevels?'Le pilote perd '+last.lostGames+' jeu'+(last.lostGames>1?'x':'')+
+    ' et '+last.lostLevels+' niveau'+(last.lostLevels>1?'x':'')+'.':'Aucune perte de jeu ou de niveau.';
+  const enrollment=last.additions?last.additions+' nouvelle'+(last.additions>1?'s admissions.':' admission.'):'Aucune nouvelle admission.';
+  const lines=['**Candidat intégral '+badge(last)+'** · '+score(last)+'. Référence '+badge(base)+' avec '+score(base)+
+    '. '+losses+' '+enrollment,''];
+  if(!meter)return lines.concat('L’activité des fonctions sur cette version reste à contrôler. Les résultats des variantes antérieures sont archivés ci-dessous.','');
+  const f=meter.families,h=f.initial;
+  assert.equal(f.panel,last.totals.games);assert.equal(f.actions,last.totals.gestures);
+  assert.equal(h.pairs,initial.size);
+  assert.equal(meter.totals.finished,last.totals.finished);assert.equal(meter.totals.won,last.totals.won);
+  assert.equal(meter.totals.gestures,last.totals.gestures);
+  lines.push('**Appels observés sur '+badge(meter)+'** · Les empreintes des scores et des gestes sont identiques à celles du candidat sans compteur sur la même version. Sur les '+initial.size+' familles historiques, '+
+    pct(h.model,h.pairs)+' ont un appel côté modèle et '+pct(h.principle,h.pairs)+' côté principe. Les deux sont présents dans '+
+    h.both+' familles sur le panel. Pour '+h.twoAddressesDecision+' familles, deux fonctions distinctes sont appelées avant un même geste. Un appel ne démontre pas que la fonction a changé le geste.','');
+  if(!f.sidesByAxis)return lines;
+  lines.push('<details><summary>Quelles fonctions reliées aux 14 questions ont été appelées en jeu ?</summary>','',
+    'Le dénominateur compte les familles dont l’essai porte explicitement sur la question. Le numérateur compte celles dont la fonction a été appelée au moins une fois sur le panel. Une fonction peut servir plusieurs questions. Un appel ne précise pas la question effectivement traitée. Les cent variations par question correspondent à un autre relevé.','',
+    '| Question | Modèles appelés / reliés | Principes appelés / reliés | Deux fonctions distinctes avant un même geste / familles reliées des deux côtés |',
+    '|---|---:|---:|---:|');
+  for(const {axis,model,principle,both}of initial.results){
+    const {M,P}=f.sidesByAxis[axis],a=f.byAxis[axis];
+    assert.equal(M.contracts,model);assert.equal(P.contracts,principle);assert.equal(a.pairs,both);
+    for(const [n,d]of [[M.called,model],[P.called,principle],[a.twoAddressesDecision,both]])
+      assert(Number.isSafeInteger(n)&&n>=0&&n<=d);
+    lines.push('| '+[angles[axis].label,pct(M.called,model),pct(P.called,principle),pct(a.twoAddressesDecision,both)].join(' | ')+' |');
+  }
+  lines.push('','</details>','');
+  return lines;
+}
 export function table(snapshot,name){
   const {initialSize,pairedTests,initialPaired,cards,angles,matrices,panels}=snapshot;
   const rows=Object.values(angles);
@@ -239,6 +281,7 @@ export function table(snapshot,name){
     start,'<a id="questions-codex"></a>','## Suivi ouvert de l’élargissement côté Codex','',
     '**Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.','',
     '**Registre '+name+'** · [Détail des réponses, croisements et fonctions exercées](evidence/'+name+'-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)','',
+    ...qualification(panels,initial,angles),
     'Sur les '+initialSize+' couples historiques, '+total('separated')+' contrastes sont séparés, '+total('same')+' aboutissent à une égalité, '+total('unreadable')+' sont illisibles et '+total('noPair')+' n’ont pas deux réponses à comparer. Les '+(cards-initialSize)+' ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur '+cards+' couples. Pour '+pairedTests+' d’entre eux, dont '+initialPaired+' historiques, les deux tests ont exercé leur fonction annoncée.','',
     'Parmi les '+initial.possible+' liens possibles avec une question de ce registre, '+initial.model+' sont documentés côté modèle et '+initial.principle+' côté principe. Les deux côtés traitent la même question dans '+initial.both+' cas. Ces liens comptent des questions traitées explicitement dans les essais du code. Les '+extra.size+' familles ajoutées sont isolées dans leur propre colonne.','',
     '| Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | M / P / les deux sur '+initial.size+' | M / P / les deux sur '+extra.size+' | Croisements simulés / en jeu |',

@@ -8,7 +8,11 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U341a** · [Détail des réponses, croisements et fonctions exercées](evidence/U341a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U342a** · [Détail des réponses, croisements et fonctions exercées](evidence/U342a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+
+**Candidat intégral [U340z](evidence/U340z-verdict.json)** · 61 / 138 jeux, 447 / 931 niveaux et 16028 gestes. Référence [U313z](evidence/U313z-verdict.json) avec 61 / 138 jeux, 447 / 931 niveaux et 16028 gestes. Aucune perte de jeu ou de niveau. Aucune nouvelle admission.
+
+L’activité des fonctions sur cette version reste à contrôler. Les résultats des variantes antérieures sont archivés ci-dessous.
 
 Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
@@ -97,8 +101,9 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U326q](evidence/U326q-verdict.json) | 60 / 138 | 442 / 931 | 16002 | 1 / 5 | 0 |
 | [U326b](evidence/U326b-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U337z](evidence/U337z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
+| [U340z](evidence/U340z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U341a W016` lit un dossier, `--check U341a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U342a W016` lit un dossier, `--check U342a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -12010,3 +12015,15 @@ Le [verdict natif U337z](evidence/U337z-verdict.json) de `counted-factoredunitch
 **De la quantité à la décision.** La comparaison équilibrée des tailles d’index porte sur 123 prévisions, dont 35 valeurs absentes des trois observations de départ. Avec cinq variantes par question on dispose en moyenne de la valeur correcte dans 1,15 de ces 35 cas. Avec cent elle devient possible dans sept. Le classement initial la place en tête dans un seul cas à chacune des six tailles. Les 1 386 variantes compatibles, 27 prévisions exclusives et deux confirmations recensées dans une autre mesure n’y changent directement aucun choix. Dans l’étude des compositions, une expérience différente est retenue. Pour 25 résultats inédits, 14 sont présents parmi les options et aucune prévision principale n’est exacte. Ces dénominateurs concernent des mesures différentes. Le seul volume des variantes ne permet pas de conclure sur le transfert.
 
 **Contrôle indépendant.** Avec le même lecteur partiel U340a, les [576 nouvelles suites](../../tests/unified/partial-units.test.mjs) à quatre signes de largeurs distinctes passent les douze opérations. Elles couvrent les 24 ordres d’introduction, trois positions de répétition, quatre espacements et deux présentations. Le [registre des essais](evidence/U341a-questions.json.gz) distingue le test natif de la correction U337a du contrôle synthétique de son extension. Qualifier l’extension séparément et mesurer les appels sur la version effectivement retenue.
+
+### U342a · Lecture composée sur le panel intégral et suivi des quatorze questions
+
+Le [passage U340z](evidence/U340z-verdict.json) sur la source U340a produit 61 jeux terminés sur 138, 447 niveaux franchis sur 931 et 16 028 gestes, avec 32 annulations et 5 reprises. Durée cumulée 2 720,43 s, temps processeur 3 128,964 s. Les empreintes des scores et des commandes reproduisent celles de U337z et de la référence U313z. Aucun nouveau jeu et aucune perte.
+
+**Effet du fragment inconnu.** Le lecteur effectue 76 lectures. Parmi les 35 effets comparés, il rétablit 33 accords avec la prévision initiale par rapport au lecteur de graduations. Pour la règle locale, on dénombre une proposition exploitant une calibration partielle avant le geste et 9 comparaisons après le geste. Aucun accord retrouvé ou perdu par rapport à l’exigence de calibration complète. Le nombre de lectures appuyées sur une largeur établie passe de 52 à 62. Ces observations concernent l’interprétation de la conséquence et ne permettent pas d’attribuer une victoire à cette règle. Le gain sur les suites artificielles ne donne donc pas de victoire supplémentaire.
+
+**Lecture du rapport.** Le résumé en tête de ce document et le rapport hors ligne utilisent la même sélection du candidat complet. La comparaison de cinq à cent variations par question est recalculée sur son verdict et contrôle séparément le classement initial et le classement appris. Les [207 paires historiques](evidence/U342a-expansion.json) restent séparées des sept ajouts et les [14 questions](evidence/U342a-questions.json.gz) conservent leurs dénominateurs propres. Le compteur doit reproduire les gestes sans fournir aucune observation au pilote.
+
+**Contrôle de spécificité.** L’examinateur n’a trouvé aucun identifiant littéral du panel dans les 452 modules chargés. Entre la source de U313z et celle de U340z, les 54 fichiers modifiés sous `src` sont tous dans `gsa/factors`. La lecture syntaxique des lignes nouvelles trouve 74 déclarations d’import ou de réexport, toutes relatives à des modules internes, et aucun import dynamique. Le contrôle des identifiants ajoutés ne trouve pas de sélecteur par jeu ou numéro de niveau, de consultation de SIC ou d’un oracle. Ces contrôles ont une portée limitée. Une spécialisation implicite peut exister sans aucun identifiant. Les passages sur ce panel déjà connu ne sont pas des preuves indépendantes de généralisation.
+
+**Contrôles prévus sur la source U340a.** Rejouer le candidat avec le compteur des familles puis ses prédécesseurs immédiats sur la même révision, sans modifier les historiques de référence. Comparer les trois politiques `counted-factoredcoupledchecks`, `counted-factoredunitchecks` et `counted-factoredpartialunits`. Le compteur est exclu de cette comparaison. Une égalité des totaux ne suffit pas pour conclure à l’identité des trajectoires.

@@ -164,3 +164,18 @@ test('partial unit counts concern a subset of measured edits, with no extra deta
     assert.throws(()=>read(changes));
   }
 });
+
+test('balanced rotations count one observation per target at full width and keep learned ranking separate',async()=>{
+  const {forecastSizes}=await import('../../scripts/unified/variation-report.mjs');
+  const {readFileSync}=await import('node:fs');
+  const receipt=JSON.parse(readFileSync('docs/unified/evidence/U337z-verdict.json'));
+  const study=forecastSizes(receipt),full=study.native.at(-1);
+  assert.equal(full.width,100);
+  assert.equal(full.pairs,123);assert.equal(full.newCases,35);
+  assert.equal(full.newCovered,7);assert.equal(full.newFirst,1);
+  assert.equal(study.right,48);assert.equal(full.first,45);assert.equal(study.baseline,42);
+  const change=curve=>forecastSizes({...receipt,curve:{...receipt.curve,...curve}});
+  for(const mutation of [{newCases100:701},{newCovered100:2},{newFirst100:200},{pairs5:0}])
+    assert.throws(()=>change(mutation));
+  assert.equal(change({supported100:2400,newCovered100:0}).ranked,false);
+});

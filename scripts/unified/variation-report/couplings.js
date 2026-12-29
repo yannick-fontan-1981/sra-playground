@@ -136,6 +136,14 @@ function factorialPanel(){
       '<p class="hint">Une interaction nulle sur les totaux peut masquer des effets opposés. Les scores et les gestes sont aussi comparés intégralement dans le tableau principal.</p>';
   }).join('');
 }
+function compareReaders(){
+  if(!joined.unitSteps.length)return '';
+  const signed=n=>(n>0?'+':'')+fmt(n),yn=value=>value?'Oui':'Non';
+  return '<h4>Que change chaque correction sur le même code ?</h4>'+
+    '<p>À chaque ligne, seule la règle indiquée change. Le code, les admissions antérieures et les jeux sont identiques. Les deux dernières colonnes comparent toutes les parties après et avant l’activation.</p>'+
+    table(['Règle ajoutée','Avant','Après','Δ jeux','Δ niveaux','Δ gestes','Scores identiques','Gestes identiques'],
+      joined.unitSteps.map(t=>[t.step,qr(t.off),qr(t.on),signed(t.games),signed(t.levels),signed(t.gestures),yn(t.sameScores),yn(t.sameMoves)]));
+}
 function panelHistory(native){
   const paired=joined.comparison;
   const summary=t=>native.find(v=>v.tag===t.tag);
@@ -156,7 +164,7 @@ function panelHistory(native){
     table(['Passage','Jeux','Niveaux','Gestes','Annulations','Reprises','Scores identiques','Gestes identiques'],paired.map(t=>{
       const r=summary(t),mark=v=>v?'Oui':'Non';
       return [qr(t.tag),fmt(r.totals.finished),fmt(r.totals.won),fmt(r.totals.gestures),fmt(r.cost.undo),fmt(r.cost.reset),mark(t.scores),mark(t.moves)];
-    }))+isolated+factorialPanel()+coverage+'<p class="hint">Les résultats avec et sans compteur servent à contrôler la mesure. Les passages répétés sur ce panel ne sont pas des évaluations sur de nouveaux univers.</p></section>';
+    }))+isolated+factorialPanel()+compareReaders()+coverage+'<p class="hint">Les résultats avec et sans compteur servent à contrôler la mesure. Les passages répétés sur ce panel ne sont pas des évaluations sur de nouveaux univers.</p></section>';
 }
 
 function partialReport(rows){
@@ -317,15 +325,18 @@ function profileBox(v){
       '<p>Sa combinaison de projections numériques est unique sur les sept tailles testées.</p>');
 }
 function sizesPanel(){
-  const {curve,native,projections,largest,items}=data.diversity;
+  const {curve,native,projections,largest,items,exposure,ranked,right,baseline,firstNovel}=data.diversity;
+  const full=native.at(-1);
   const rows=c=>table(['Idées par question','Bonne valeur possible','Classée première','Inédite possible','Inédite première'],c.map(t=>[
     fmt(t.width),percent(t.covered,t.pairs),percent(t.first,t.pairs),percent(t.newCovered,t.newCases),percent(t.newFirst,t.newCases)]));
   return '<details id="sizeProof"><summary>Y a-t-il trop peu de variations ?</summary>'+
     '<p>Le classement numérique voit '+fmt(projections)+' profils pour '+fmt(items)+' fiches indexables. Le plus grand groupe en réunit '+fmt(largest)+
     '. Une projection commune peut cacher des programmes très différents. Chaque fiche indique ses voisines.</p>'+
     '<h4>Panel natif · '+fmt(native[0].pairs)+' mesures, dont '+fmt(native[0].newCases)+' inédites</h4>'+rows(native)+
-    '<p>Sur les 35 valeurs inédites, l’index complet ne propose pas la réponse dans 28 cas. Il la propose sans la classer première dans 6 autres. Une seule arrive première. Le pilote, qui peut aussi apprendre un classement en cours de partie, trouve également une valeur inédite et 48 bonnes réponses sur 123. Le tableau compare les tailles à classement initial constant.</p>'+
-    '<p class="hint">U305z · 138 jeux, gestes inchangés. Seuls les cas où cette voie a pu émettre puis vérifier une prévision sont mesurés. Les 25 valeurs inédites de la voie des compositions relèvent d’une autre étude.</p>'+
+    '<p>Sur les '+fmt(full.newCases)+' valeurs inédites, l’index complet ne propose pas la réponse dans '+fmt(full.newCases-full.newCovered)+' cas. '+
+    (ranked?'Il la propose sans la classer première dans '+fmt(full.newCovered-full.newFirst)+' autres. ':'')+
+    'Le nombre de prévisions exactes sur ces valeurs atteint '+fmt(full.newFirst)+' sur '+fmt(full.newCases)+'. Après prise en compte de l’apprentissage en cours de partie, le pilote en trouve '+fmt(firstNovel)+'. Au total il donne '+fmt(right)+' bonnes réponses sur '+fmt(full.pairs)+', contre '+fmt(baseline)+' avec la prévision simple.</p>'+
+    '<p class="hint">'+qr(exposure)+' · Le classement initial est commun aux six tailles. Le tableau présente des moyennes sur vingt sous-ensembles équilibrés. À taille maximale chaque cas ne compte qu’une fois. Les mesures de composition relèvent d’une autre étude.</p>'+
     '<h4>Laboratoire · '+fmt(curve[0].pairs)+' mesures, dont '+fmt(curve[0].newCases)+' inédites</h4>'+rows(curve)+
     '<p>Dans cet essai de laboratoire on exclut la question entière du cas à prédire. À chaque largeur, vingt sélections équilibrées se relaient. La même valeur à deviner est conservée dans tous les essais. Une valeur est inédite si les trois mesures de départ ne la contiennent pas. On peut retrouver une bonne possibilité et ne jamais la classer première.</p>'+
     '</details>';
@@ -386,7 +397,7 @@ function framePanel(native){
     '</details>';
 }
 function flowPanel(native){
-  const z=native.findLast(v=>v.activity&&v.signals),d=z?.activity;
+  const z=native.find(v=>v.tag===joined.headline.tag&&v.activity&&v.signals)??native.findLast(v=>v.activity&&v.signals),d=z?.activity;
   if(!d)return '';
   const bar=(label,n,base)=>'<div class="flow-step"><div><span>'+label+'</span><b>'+fmt(n)+'</b></div>'+
     '<progress value="'+n+'" max="'+base+'" aria-label="'+label+'"></progress></div>';

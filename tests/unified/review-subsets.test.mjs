@@ -92,3 +92,54 @@ test('signed factorial contrasts require four independent arms from the same dec
   assert.throws(()=>check({tag:'2'}));
   assert.throws(()=>interactions([base,a,b,both,{...a,trajectory:b.trajectory}]));
 });
+
+test('the same-source reference and unit controls never replace the candidate or its measured twin',async()=>{
+  const {familyCandidate}=await import('../../scripts/unified/review-subsets.mjs');
+  const {qualification}=await import('../../scripts/unified/codex-review.mjs');
+  const t={source:'p',cohort:'a',history:'h',manifest:'b',trajectory:'c',footprint:'d',lostGames:0,lostLevels:0,
+    additions:0,totals:{finished:2,games:3,won:6,levels:9,gestures:18}};
+  const base={...t,tag:'U313z',policy:'counted-factoredframecomparisons'};
+  const first={...t,tag:'base',policy:'counted-factoredcoupledchecks'};
+  const next={...t,tag:'unit',policy:'counted-factoredunitchecks'};
+  const full={...t,tag:'complete',policy:'counted-factoredpartialunits'};
+  const family={panel:3,actions:18,initial:{model:1,principle:1,pairs:2,both:1,twoAddressesDecision:1},
+    byAxis:{a:{pairs:1,twoAddressesDecision:1}},sidesByAxis:{a:{M:{called:1,contracts:2},P:{called:1,contracts:1}}}};
+  const meter={...full,tag:'meter',families:family};
+  const view=[base,full,first,meter,next],initial={size:2,results:[{axis:'a',model:2,principle:1,both:1}]};
+  const display=records=>qualification(records,initial,{a:{label:'Question'}}).join('\n');
+  const selected=familyCandidate(view);
+  assert.equal(selected.last,full);assert.equal(selected.meter,meter);
+  assert.match(display(view),/1 \/ 2 \(50,0 %\)/);
+  assert.match(display(view),/1 \/ 1 \(100,0 %\)/);
+  assert.match(display([base,next,meter]),/reste à contrôler/);
+  for(const k of ['cohort','policy','history','source','manifest','trajectory','footprint']){
+    const row={...meter,[k]:'unrelated'};
+    assert(!familyCandidate([base,full,row]).meter);
+  }
+  const altered={...meter,totals:{...meter.totals,gestures:17}};
+  assert.throws(()=>display([base,full,altered]));
+  assert.throws(()=>display([base,full,{...meter,families:{...family,panel:4}}]));
+  assert.throws(()=>display([base,full,{...meter,families:{...family,byAxis:{a:{pairs:2,twoAddressesDecision:1}}}}]));
+  assert.throws(()=>display([base,full,{...meter,families:{...family,sidesByAxis:{a:{M:{called:3,contracts:2},P:{called:1,contracts:1}}}}}]));
+});
+
+test('unit step controls use exactly the same code, population and history and exclude counters',async()=>{
+  const {compareUnitSteps}=await import('../../scripts/unified/review-subsets.mjs');
+  const totals={games:5,levels:15,finished:2,won:9,gestures:80};
+  const group={source:'v',cohort:'cohort',manifest:'a',history:'s',footprint:'4'.repeat(64),trajectory:'6'.repeat(64)};
+  const base={...group,tag:'U313z',totals,policy:'counted-factoredframecomparisons'};
+  const reader={...group,tag:'r',totals,policy:'counted-factoredcoupledchecks'};
+  const corrected={...reader,tag:'c',footprint:'b'.repeat(64),trajectory:'7'.repeat(64),
+    totals:{...totals,finished:3,won:10,gestures:83},policy:'counted-factoredunitchecks'};
+  const partial={...corrected,tag:'p',policy:'counted-factoredpartialunits'};
+  const meter={...partial,tag:'m',families:{}};
+  const score=records=>compareUnitSteps([base,...records]);
+  const [one,two]=score([reader,corrected,partial,meter]);
+  assert.equal(one.games,1);assert.equal(one.levels,1);assert.equal(one.gestures,3);assert(!one.sameMoves);
+  assert.equal(two.games,0);assert(two.sameScores&&two.sameMoves);
+  assert.deepEqual(score([reader,partial,corrected,meter]),[one,two]);
+  for(const k of ['source','history','manifest','cohort'])assert.deepEqual(score([reader,{...corrected,[k]:'old'},partial]),[]);
+  assert.deepEqual(score([reader,meter,partial]),[]);
+  assert.throws(()=>score([reader,corrected,{...partial,totals}]));
+  assert.throws(()=>score([reader,corrected,{...corrected,tag:'z',footprint:'8'.repeat(64)},partial]));
+});

@@ -5,7 +5,7 @@ import {dirname,resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {reviewExceptions} from './variation-exceptions.mjs';
-import {questionGroups,contrasts,interactions} from './review-subsets.mjs';
+import {questionGroups,contrasts,interactions,familyCandidate,compareUnitSteps} from './review-subsets.mjs';
 import {subjects,questions,patterns,lawTest} from './variation-book.mjs';
 import {transportOutcome} from '../../src/gsa/factors/relation-transport.mjs';
 import {prepareIntervention} from '../../src/gsa/factors/variation-interventions.mjs';
@@ -105,9 +105,7 @@ export function pairedVerdicts(rows,baseline){
 // Fixed completed checkpoints, without single-mechanism controls or
 // instrumented runs. Never choose the best score after looking at it.
 export function headline(review,native){
-  const base=native.find(t=>t.tag==='U313z');
-  const full=new Set(['counted-factoredcoupledchecks','counted-factoredunitchecks','counted-factoredpartialunits']);
-  const last=native.findLast(t=>full.has(t.policy)&&!t.families);
+  const {base,last,meter}=familyCandidate(native);
   const n=review.groups.initial.size;
   const bindings=review.rows.slice(0,n);
   const count=k=>bindings.filter(r=>r?.[k]?.test&&r[k].method).length;
@@ -116,13 +114,26 @@ export function headline(review,native){
     throw Error('Incomplete headline evidence');
   const result={n,models,principles};
   if(!last)return result;
-  if(base.cohort!==last.cohort||base.totals.games!==last.totals.games||base.totals.levels!==last.totals.levels)
-    throw Error('Candidate needs a matched reference');
-  const meter=native.findLast(t=>t.families&&t.policy===last.policy&&t.manifest===last.manifest&&
-    t.history===last.history&&t.footprint===last.footprint&&t.trajectory===last.trajectory);
   return {...result,tag:last.tag,base:base.tag,meter:meter?.tag??null};
 }
 
+// Counts at the final width are full-sample counts, not 20 independent
+// replications. At smaller widths the balanced subsamples are averaged.
+export function forecastSizes(t){
+  const native=decode(t.curve),order=t.analogyOrder;
+  const full=native.at(-1);
+  if(full.width!==100||!order||!native.every(s=>s.pairs===order.measured&&s.newCases===order.novel&&
+      s.covered>=0&&s.covered<=s.pairs&&s.first>=0&&s.first<=s.pairs&&s.newCovered>=0&&s.newCovered<=s.newCases&&
+      s.newFirst>=0&&s.newFirst<=s.newCases)||
+      ![full.newCases,full.newCovered,full.newFirst,full.covered,full.first,order.right,order.newRight,order.simple].every(k=>Number.isSafeInteger(k)&&k>=0)||
+      order.right>full.pairs||order.newRight>order.right||order.newRight>full.newCases||order.simple>full.pairs)
+    throw Error('Incoherent forecast size controls');
+  // If no ranking exists, the policy may fall back to a simple guess.
+  // Only decompose first place into hits and misses when all were ranked.
+  const ranked=full.supported===full.pairs;
+  if(ranked&&(full.newCovered<full.newFirst||full.covered<full.first))throw Error('Unreachable first place');
+  return {native,ranked,right:order.right,baseline:order.simple,firstNovel:order.newRight};
+}
 export function checkedPartial(t){
   if(!t.partialUnits)return;
   const counts=checkedUnits(t),p=t.partialUnits;
@@ -194,7 +205,7 @@ function joinedTrials(book,ideas,review){
   });
   return {links,order,interventions,scales:batch.scales,all:batch.all,primary:batch.primary,
     byQuestion:batch.byQuestion,adversarial:batch.adversarial,native,
-    headline:headline(review,native),contrasts:contrasts(native),interactions:interactions(native),comparison:pairedVerdicts(native.slice(native.findIndex(t=>t.tag==='U313z')),'U313z')};
+    headline:headline(review,native),unitSteps:compareUnitSteps(native),contrasts:contrasts(native),interactions:interactions(native),comparison:pairedVerdicts(native.slice(native.findIndex(t=>t.tag==='U313z')),'U313z')};
 }
 function groundDisplay(result){
   const {rows,results}=result;
@@ -249,12 +260,15 @@ export function packet(){
     t.checks=points;
   }
   const signals={active:conditioned.active,frozen:conditioned.frozen};
+  const joined=joinedTrials(book,ideas,review);
+  const exposure=joined.headline.tag??'U305z';
+  const sizes=forecastSizes(evidence(exposure));
   const {curve,classes}=evidence('U305a','richness');
   const frames={lab:evidence('U309a','frames').results,native:describeFrames(evidence('U309z').frameSeries)};
-  const diversity={frames,bounds:evidence('U314a','ambiguity'),neighbors:evidence('U314a','neighbors'),curve,native:decode(evidence('U305z').curve),projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
+  const diversity={frames,bounds:evidence('U314a','ambiguity'),neighbors:evidence('U314a','neighbors'),curve,exposure,...sizes,projections:classes.length,largest:Math.max(...classes.map(t=>t.length)),items:classes.flat().length,
     groups:Object.fromEntries(classes.flatMap((t,i)=>t.map(k=>[k,i]))),classes};
   const routeEvidence=evidence('U308b','cooperation').results;
-  const data={edits:JSON.parse(readFileSync('docs/unified/evidence/U340a-dialogues.json','utf8')),exceptions,references:routeTable(review,'U340a'),diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined:joinedTrials(book,ideas,review),review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
+  const data={edits:JSON.parse(readFileSync('docs/unified/evidence/U340a-dialogues.json','utf8')),exceptions,references:routeTable(review,'U340a'),diversity,routeEvidence,grounding:groundDisplay(evidence('U305b','grounded')),bindings,coding,priority,experiments,signals,joined,review,anchors,criteria:criteria(ideas),questions,variants:spans,structures,fields,stats,nodes,rows,releases,selection,guards:requirements(selection.transmission)};
   const files=['report.html','report.css','report.js','selection.js','couplings.js','priorities.js','experiments.js'].map(here);
   const checks=[linkedExperiment,measureCorrespondence].map(f=>f.toString().replaceAll('\r\n','\n'));
   const version=createHash('sha256').update(JSON.stringify([data,files,checks])).digest('hex').slice(0,12);
