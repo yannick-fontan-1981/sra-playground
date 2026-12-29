@@ -1,6 +1,5 @@
 import type { JsonObject, JsonValue } from './ir.ts';
 import { BoundedWeakCache } from './bounded-weak-cache.ts';
-import { ShardedWeakSet } from './sharded-weak-set.ts';
 
 /**
  * Portable V7 scalar contract for this first browser port.
@@ -15,7 +14,22 @@ import { ShardedWeakSet } from './sharded-weak-set.ts';
  */
 export const PORTABLE_SCALAR_DOMAIN = 'strings, booleans and safe integers (no negative zero); structural null';
 
-const immutableObjects = new ShardedWeakSet();
+// Brand the newly constructed container itself, before freezing it. With a
+// sharded weak index every miss had to scan the full publication history.
+// The base constructor returns the plain record or array so the derived
+// private field lands on that object without changing its prototype, keys
+// or serialized value. Never brand an input supplied by a caller.
+class JsonContainer {
+  constructor(container: object) { return container; }
+}
+class OwnedJson extends JsonContainer {
+  #validated = true;
+  static has(value: object): boolean { return #validated in value; }
+  static close<T extends object>(container: T): T {
+    new OwnedJson(container);
+    return Object.freeze(container);
+  }
+}
 // Only deeply immutable, fully validated trees enter this cache. Size and
 // height are retained so reuse cannot evade the original structural limits.
 // Historical V7 nodes deliberately remain alive. Weak keys alone therefore do
@@ -34,7 +48,7 @@ const surrogateUnits = /[\ud800-\udfff]/;
 
 /** Read-only ownership test; a foreign or merely frozen object is not certified. */
 export function isOwnedImmutableJson(value: unknown): boolean {
-  return value !== null && typeof value === 'object' && immutableObjects.has(value);
+  return value !== null && typeof value === 'object' && OwnedJson.has(value);
 }
 
 function jsonEntries(item: object): [string, unknown][] {
@@ -167,7 +181,7 @@ export function immutableJson(value: unknown): JsonValue {
       return item;
     }
     if (typeof item !== 'object') throw new TypeError('Only explicit JSON values are accepted');
-    if (immutableObjects.has(item)) return item as JsonValue;
+    if (OwnedJson.has(item)) return item as JsonValue;
     if (ancestors.has(item)) throw new TypeError('Cyclic JSON value');
     ancestors.add(item);
     const entries = jsonEntries(item);
@@ -181,9 +195,7 @@ export function immutableJson(value: unknown): JsonValue {
       result = Object.fromEntries(members) as JsonObject;
     }
     ancestors.delete(item);
-    Object.freeze(result);
-    immutableObjects.add(result as object);
-    return result;
+    return OwnedJson.close(result);
   }
   return visit(value, 0);
 }
@@ -194,7 +206,7 @@ function closedJsonChild(value: JsonValue): JsonValue {
   if (value === null || typeof value === 'boolean') return value;
   if (typeof value === 'string') { assertUnicode(value); return value; }
   if (typeof value === 'number' && Number.isFinite(value)) return value;
-  if (value !== null && typeof value === 'object' && immutableObjects.has(value)) return value;
+  if (value !== null && typeof value === 'object' && OwnedJson.has(value)) return value;
   throw new TypeError('A constructed JSON container requires validated children');
 }
 
@@ -204,7 +216,7 @@ export function immutableJsonArray(children: Iterable<JsonValue>): readonly Json
     if (result.length + 2 > MAX_JSON_NODES) throw new TypeError('JSON size/nesting limit exceeded');
     result.push(closedJsonChild(value));
   }
-  Object.freeze(result); immutableObjects.add(result); return result;
+  return OwnedJson.close(result);
 }
 
 export function immutableJsonRecord(children: Iterable<readonly [string, JsonValue]>): JsonObject {
@@ -216,7 +228,7 @@ export function immutableJsonRecord(children: Iterable<readonly [string, JsonVal
   entries.sort(([a], [b]) => compareUnicode(a, b));
   if (entries.some(([name], index) => index > 0 && name === entries[index - 1]![0])) throw new TypeError('Duplicate constructed JSON member');
   const result = Object.fromEntries(entries) as JsonObject;
-  Object.freeze(result); immutableObjects.add(result); return result;
+  return OwnedJson.close(result);
 }
 
 /** Only the new entries require ingress validation. The record and its keys
@@ -240,9 +252,7 @@ export function updateImmutableJsonRecord<T extends JsonValue>(base: Readonly<Re
     const updated = updates.get(key);
     return [key, updated === undefined ? base[key]! : updated] as const;
   }));
-  Object.freeze(result);
-  immutableObjects.add(result);
-  return result;
+  return OwnedJson.close(result);
 }
 
 /** Extend a validated dense array without enumerating the old entries again. */
@@ -251,9 +261,7 @@ export function appendImmutableJsonArray<T extends JsonValue>(base: readonly T[]
   const added = immutableJson(tail);
   if (!Array.isArray(added)) throw new TypeError('Expected a JSON array to append');
   if (base.length + added.length + 1 > MAX_JSON_NODES) throw new TypeError('JSON size/nesting limit exceeded');
-  const result = Object.freeze([...base, ...added]) as readonly T[];
-  immutableObjects.add(result);
-  return result;
+  return OwnedJson.close([...base, ...added]);
 }
 
 /** Direct decimal rendering for dense owned arrays in the portable number domain. */
@@ -290,7 +298,7 @@ export function canonical(value: unknown): string {
       if (nodes > MAX_JSON_NODES || depth + cached.height > MAX_DEPTH) throw new TypeError('JSON size/nesting limit exceeded');
       lastHeight = cached.height; return cached.text;
     }
-    const owned = immutableObjects.has(item);
+    const owned = OwnedJson.has(item);
     if (!owned) {
       if (ancestors.has(item)) throw new TypeError('Cyclic JSON value');
       ancestors.add(item);
