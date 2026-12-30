@@ -14528,3 +14528,26 @@ Les [trois](../../scripts/unified/substitute-preparations.mjs) [expériences](..
 **Lecture.** Les 2 402 résultats nouveaux couvrent 21 des 22 familles. Parmi eux, 699 introduisent une valeur de position, un membre ou une cardinalité absente des observations isolées. Les autres recombinent des propriétés déjà rencontrées. Sur les 30 résultats qui exigent de croiser deux changements séparément invisibles, 14 ont aussi un fait élémentaire inédit. Les 16 méthodes du registre interviennent dans le dispositif. Pour les 1 996 rivalités séparables, la méthode associée à la fiche a proposé une expérience informative. L’examinateur a fourni successivement chacun des deux résultats prédits puis une lecture absente, et contrôlé le refus sans budget. Les 61 fiches sans épreuve discriminante incluent 34 fiches sans règle concurrente indiscernable au départ dans le voisinage essayé, et 27 où les nouvelles entrées ne suffisent pas à séparer les concurrentes.
 
 **Portée.** Ces calculs utilisent les 22 projections symboliques et le choix d’expérience de chaque fiche. Ce ne sont ni 2 402 stratégies exécutées en jeu ni 226 programmes natifs complètement élargis. [53 tests ciblés](../../tests/unified/open-relations.test.mjs) passent avec les contrôles de relations finies et de liaison. Pour le transposer en jeu, il faut identifier les points où deux circonstances encore confondues ont des conséquences différentes pour une même suite et tester si l’agent sait les départager avant le geste.
+
+<a id="perte-de-distinction"></a>
+### U457 · Où l’élargissement perd-il les moyens d’agir ?
+
+[Protocole](evidence/U457a-protocol.json) · [Mesure](../../scripts/unified/condition-resolution.mjs) · [Résultats](evidence/U457b-resolution.json) · [Détail](evidence/U457b-resolution.json.gz)
+
+Sur les 400 questions de préparation de 60 univers admis, une même suite W est donnée pour toutes les options d’une question. On sépare trois pertes. Le geste utile peut manquer. La représentation peut confondre une option qui rend la suite gagnante avec une autre qui la fait échouer. Enfin on peut disposer d’une différence et ignorer le sens dans lequel s’en servir.
+
+| Ce que le choix peut distinguer avant le geste | Paires d’issues opposées confondues | Questions avec une classe entièrement gagnante | Meilleur score théorique sur 400 |
+|---|---:|---:|---:|
+| Aucune différence | 1 505 | 0 | 47,48 |
+| Rôle du geste | 680 | 36 | 95,48 |
+| Relation avec le premier geste de W | 160 | 155 | 198,58 |
+| Relation avec toute la suite | 75 | 213 | 230,42 |
+| Ajout de la région parcourue | 62 | 226 | 236,92 |
+
+Pour une question donnée, on regroupe les options de description identique. On calcule, **après les essais**, la proportion de succès dans chaque classe et on retient la plus haute. Cette borne suppose qu’on devine toujours la meilleure classe et qu’on tire au sort en cas d’égalité interne. Les étiquettes ne sont jamais communiquées au pilote.
+
+**Décomposition.** Sur 2 828 propositions, 146 questions n’offrent aucune solution. Les confusions dans la description la plus riche coûtent encore 17,08 points sur les 254 possibles. L’écart entre la borne et les 113,50 points du classement U453 vaut 123,42. Rien ne garantit que cet écart entier puisse s’apprendre sur les données accessibles. Une description presque unique par geste peut distinguer beaucoup de cas sans indiquer la moindre préférence utile ailleurs.
+
+**Après intervention**, 2 825 réponses ordinaires restent comparables. « L’image a changé » confond 833 des 1 502 paires discordantes. La relation avec le premier geste suivant en confond 33, toute la suite 4 et le parcours 3. L’image finale complète n’en confond aucune ici. En réintégrant les témoins historiques, 622 des 3 506 paires de même image ont des films différents mais aucune n’a d’issue finale ou de crédit différent sous ce prolongement précis. Cela laisse ouverte une dépendance invisible pour d’autres prolongements.
+
+**Conséquence pour les modèles et principes.** Pour chaque propriété proposée, demander si elle sépare réellement deux issues à contexte identique, puis si son orientation reste apprenable dans d’autres circonstances. Conserver séparément le manque de moyens, la perte de distinction et l’erreur de choix. Générer davantage de distinctions attaque seulement le deuxième terme. La suite W et le préfixe sont fournis dans cette étude, qui ne mesure aucune victoire autonome supplémentaire.
