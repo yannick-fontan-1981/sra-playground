@@ -15387,3 +15387,25 @@ Le premier exercice donne 1 789 paires de commandes distinctes déjà offertes d
 Le pilote autonome utilise les intentions de son menu réel, dont les plus importantes peuvent déjà avoir un programme en cours. La nouvelle comparaison préserve ces programmes. Pour au plus 32 autres commandes, examiner le même choix dans la situation effective et en supposant que l'intervention précédente n'a pas changé les pixels. Le candidat doit dépasser le choix courant et son avantage d'utilité, sans égalité. Tester séparément une préférence apparue après l'intervention, toutes les préférences et l'absence d'effet. L'option qui exige aussi la présence du second geste dans le menu antérieur travaille dans le repère de décision local. Aucune identité de jeu, suite de commandes ou coordonnée empruntée aux donneurs. Aucune décision d'un professeur pendant le jeu.
 
 **Contrôles avant le jury.** L'observateur seul a reproduit les 60 parties et 400 niveaux, 10 593 gestes rejoués à l'identique. [Diagnostic exposé DC22](evidence/U506c-diagnostic.json) avec préférence apparue après l'intervention, 6/6 en 525 gestes vérifiés. Une décision modifiée, sans effet visible, parmi 12 comparaisons sur 519 occasions après un premier geste. Ce résultat ne constitue aucun gain. U447z reste la référence. Les observations détaillées des listes et le test de classement seront reliés aux résultats des permutations lorsque ceux-ci seront vérifiés.
+
+<a id="plusieurs-lectures"></a>
+### U507 · Combien de réponses peut-on essayer ?
+
+[Question et choix annoncés](evidence/U507a-protocol.json) · [Sélection](../../src/gsa/factors/alternative-roles.mjs) · [Examen](../../scripts/unified/hedge-roles.mjs) · [Résultats](evidence/U507b-hedge.json) · [Témoins](evidence/U507b-hedge.json.gz) · [Contrôles](../../tests/unified/alternative-roles.test.mjs)
+
+Sur les 1 789 questions U503, laisser le même modèle U506 estimer quelle commande serait une suite plausible, avec ou sans changement des pixels lors du geste précédent. Les commandes à classer sont rigoureusement les mêmes. La seconde lecture peut donc encore voir dans sa liste les positions rendues disponibles après le geste. Elle isole la contribution des propriétés lues, sans supprimer cette information de position. Les donneurs de chaque table excluent la provenance du jeu évalué. La réponse cherchée est un geste précis qui a été utilisé. Son absence dans la liste rapporte zéro. Réussir avec un autre geste reste possible.
+
+| Points, sur 1 789 | Premier choix | Deux places | Trois places | Huit places |
+| --- | ---: | ---: | ---: | ---: |
+| Lire le résultat réel | 490,3 | 785,8 | 926,5 | 1 199,5 |
+| Supposer les pixels inchangés | 412,5 | 766,8 | 962,1 | 1 230,8 |
+| Moyenne des probabilités calculées dans chaque liste | 481,1 | 798,3 | 943,5 | 1 211,3 |
+| Favoriser le meilleur des deux scores normalisés | 485,0 | 792,3 | 946,5 | 1 209,3 |
+| Moyenne des deux scores logarithmiques | 478,1 | 797,8 | 946,8 | 1 213,3 |
+| Réduire le pire des deux rangs | 469,6 | 791,5 | 948,2 | 1 196,2 |
+| Réserver le premier choix au résultat puis une place à son concurrent | 490,1 | 795,0 | 946,5 | 1 211,8 |
+| Résultat seul, mêmes tirages que la réservation | 490,1 | 786,4 | 926,6 | 1 199,5 |
+
+Les six premières lignes attribuent aux égalités leur valeur fractionnaire exacte. Pour la réservation, chaque menu est départagé 64 fois avec les mêmes tirages que ses témoins. Choisir une première commande d'après le résultat, conserver la meilleure commande distincte de l'autre lecture, puis reprendre la moyenne des probabilités. Départager d'abord les ex æquo par le second score donne ici les mêmes résultats. Sur trois places, écart de +19,9 face à la seule lecture du résultat, progression dans 18 univers, recul dans 13. En enlevant le plus grand gain, l'écart reste de +11,1. Mais la lecture sans changement fait mieux à ce budget. Sur une seule place la lecture du résultat apporte +77,8 face à la lecture sans changement, dans 33 univers contre 14, avec 13 autres à égalité.
+
+**Déduction pour l'enrichissement.** Appliquer la même question à la procédure de recherche. Quel renseignement justifierait de changer d'avis si je ne peux essayer qu'un seul geste ? Quelle autre explication dois-je conserver si je peux en tester plusieurs ? L'information récente peut améliorer le premier choix tout en rapprochant les autres choix au point de perdre des alternatives utiles. L'essai documente un changement de classement selon le budget. Il ne prouve pas la cause de ce changement. Un taux de récupération de gestes démontrés ne mesure aucune victoire autonome. Les U493 et U496 traiteront à part les paires réellement sensibles à l'ordre.

@@ -1,0 +1,18 @@
+{
+  "phase": "U507",
+  "question": "If acting on an observed effect improves the first option but pushes other relevant options out of a short list, how should the learner hedge?",
+  "scope": "All U503 development questions. U505 fixed all/observed models frozen as U506. The first choice and its public consequence are supplied. Preliminary measurements of observed and unchanged rankings were already seen. Other rules are defined here before comparing. Do not promote on these results.",
+  "methods": [
+    "Convert each eligible command's score into a normalized probability *within its current menu*. Do this under the public response and an unchanged scene, preserving duplicate descriptions as separate possible commands. Compare the two pure readings, their posterior mean, maximum, mean log score and worse rank. No target, menu-order or teacher metadata used to break ties.",
+    "An explicit hedge reserves the first position for the observed reading, then allocates one position to a distinct rival preferred by the static reading before resuming the posterior mean. A second hedge gives precedence to the changed reading if there is a unique leader, otherwise keeps live alternatives and breaks first-position ties by the static reading. Report deterministic random tie averaging with paired common draws where sequential reservations require it. Also compare the analytic fractional scores for static rankings.",
+    "Inspect the distribution across entire worlds and keep the three-guess pool fixed. Compare to the diagnostic upper bound in which one could always choose the better of the two rankings, and to the union with twice the number of permitted guesses. Report separately when both single-branch readings produce equal scores for all candidate actions. No new claim based on teacher-pair retrieval. Use U28 provenance exclusions."
+  ],
+  "limits": [
+    1,
+    2,
+    3,
+    8
+  ],
+  "seed": 22095,
+  "repeats": 64
+}
