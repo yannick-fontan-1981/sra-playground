@@ -1,3 +1,7 @@
+import { replayEvents } from './event-replay.ts';
+import { EventPolicy } from './event-policy.ts';
+import type { State } from '../push-step.ts';
+import { diagnosePath } from './path-diagnostic.ts';
 import type { Engine, Resolved } from './options.ts';
 import { Run, type Trial, type Session, type Outcome } from './run.ts';
 import type { World, Endpoint } from './world.ts';
@@ -15,7 +19,7 @@ import { dive, diveLane } from './dive.ts';
 import { full } from './full.ts';
 import { reverse } from './reverse.ts';
 import { hf } from './hf.ts';
-import { fa2 } from './fa2.ts';
+import { fa2, eventPlan } from './fa2.ts';
 import { toward } from './toward.ts';
 import { factor } from './factor.ts';
 import { refuteBest } from './refute.ts';
@@ -23,6 +27,8 @@ import type { FourOptions } from './plan-four.ts';
 import type { SearchTree } from './tree.ts';
 
 export interface LaneData {
+  frames?: State[];
+  reference?: number[];
   savedPlan?: SavedPlan;
   targets?: TargetBoard[];
   injections?: Endpoint[];
@@ -90,6 +96,9 @@ export function* nativeLane(engine: Engine, w: World, cfg: Resolved, t: LaneTria
     };
   };
   switch (engine) {
+    case 'pathdiag':
+      if (!t.reference) throw Error('A reference path is required');
+      return yield* diagnosePath(w, cfg, t.reference, t, (r) => report?.('pathdiag', r));
     case 'full':
       return yield* full(w, cfg, t);
     case 'reverse':
@@ -107,6 +116,13 @@ export function* nativeLane(engine: Engine, w: World, cfg: Resolved, t: LaneTria
     case 'toward':
       return yield* toward(w, cfg, { ...t, targets: t.manual, listen: t.listen });
     case 'fa2':
+      if (t.frames) {
+        const run = new Run(w, cfg, 'fa2', t);
+        const rows = replayEvents(new EventPolicy(run, eventPlan(run, t)), t.frames);
+        report?.('fa2-replay', rows);
+        run.stats.details = { replay: rows };
+        return run.end('observed');
+      }
       return yield* fa2(w, cfg, t);
     case 'hub':
     case 'hub-gen':

@@ -179,13 +179,21 @@ export function selectBarrier(
   dist: Int32Array,
   cfg: Resolved,
   hf: boolean,
+  note?: (kind: string) => void,
 ) {
   if (hf && cfg['hub-nocorral']) return;
-  if (hf && cfg['hf-fest-corral']) return expandedBarrier(g, occ, reach, dist);
+  if (hf && cfg['hf-fest-corral']) {
+    note?.('corral-fest');
+    return expandedBarrier(g, occ, reach, dist);
+  }
   if (cfg['corral-frontier']) {
     const barrier = firstBarrier(g.w, occ, reach, dist);
-    if (barrier) return barrier;
+    if (barrier) {
+      note?.('corral-frontier');
+      return barrier;
+    }
   }
+  note?.('corral-pi');
   return inward(g.w, occ, reach, (p) => dist[p]! >= 0);
 }
 

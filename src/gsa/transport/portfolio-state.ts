@@ -278,6 +278,8 @@ export class PortfolioState {
       report: !!opts.report,
       write: !!opts.write,
       data: {
+        frames: opts.frames,
+        reference: opts.reference,
         targets: opts.targets,
         manual: opts.manual,
         injections: opts.injections,

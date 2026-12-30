@@ -115,15 +115,21 @@ export class EventPolicy {
       cfg['fa2-dist'] ? -clamp(this.mobility(boxes, walk), wide ? 1048575 : 16777215) : 0,
     ];
   }
-  root(state: State) {
+  root(state: State, replay = false) {
     const { boxes, player } = state;
-    return this.score(
+    const rank = this.score(
       boxes,
       this.w.mask(boxes),
       this.w.walk(state),
       this.hot.counts(boxes).filter((n) => n > 0).length,
-      this.hall?.parent(boxes, player),
+      replay ? undefined : this.hall?.parent(boxes, player),
     );
+    if (replay && this.run.cfg['fa2-dist'])
+      rank[5] = -clamp(
+        boxes.reduce((d, p) => d + this.dist[p]!, 0),
+        this.run.cfg['fa2-wide'] || this.run.cfg.plan4 ? 1048575 : 16777215,
+      );
+    return rank;
   }
   private explores(state: State, b: number, before: Walk, after: Walk, occ: Uint8Array) {
     const { w } = this;
