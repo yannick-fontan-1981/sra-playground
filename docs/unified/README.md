@@ -13653,3 +13653,36 @@ Le gain sur l’image de départ vaut 32,7 % contre les classes avant révision,
 node scripts/unified/context-questions.mjs events.json.gz donors.json.gz priors.json.gz questions.json
 node scripts/unified/context-revision.mjs events.json.gz donors.json.gz priors.json.gz revision.json
 ```
+
+### U414c · Contrôler le maintien des acquis
+
+[Comparaison complète](evidence/U414c-persistence.json) sur le même SHA pour neuf pilotes. Sur les deux jeux de développement, les quatre combinaisons avec la capacité d’arrivée rétablie reproduisent chacune les 747 gestes du témoin intact. La coopération de U414p compense une capacité masquée. Elle apporte zéro niveau supplémentaire au témoin.
+
+### U417a–c · Quelle observation justifie le réemploi d’une correction ?
+
+Enregistrer les prévisions conditionnelles, puis les éprouver à la première occasion qui conserve les circonstances demandées. L’[index](../../src/gsa/factors/context-registration.mjs) ne sert qu’au sein d’une partie. Les couleurs, commandes, positions et étiquettes numériques restent locales. L’[enregistrement](../../src/gsa/factors/conditioned-forecasts.mjs) est consommé au premier résultat lisible. Une prévision plus récente remplace la précédente si le contexte coïncide.
+
+[25 critères testés](evidence/U417b-lifetime.json) sur 477 prévisions modifiées. Le lecteur témoin dispose ici de toutes les observations intervenues avant chaque mesure ultérieure. Les lignes peuvent se recouvrir et portent sur des ensembles de difficulté différente. Comparer les deux erreurs au sein de la même ligne.
+
+| Condition supplémentaire au chemin sémantique commun | Cas | Jeux | Erreur du lecteur à cet instant | Erreur de la correction conservée |
+| --- | ---: | ---: | ---: | ---: |
+| Aucune | 229 | 40 | 0,1324 | 0,1810 |
+| Même geste | 31 | 15 | 0,1375 | 0,3201 |
+| Même objet apparent à la même position | 123 | 21 | 0,0883 | 0,0743 |
+| Même voisinage en position relative | 74 | 12 | 0,0759 | 0,0477 |
+| Mêmes arguments liés au sujet en position relative | 73 | 19 | 0,0867 | 0,0210 |
+| Idem avec au moins un autre objet | 65 | 16 | 0,0855 | 0,0189 |
+
+[Contrôle des cas sans autre objet](evidence/U417c-split.json). Sur les 65 lectures liées, 58 sont plus précises, sept moins précises. L’erreur diminue dans treize jeux et augmente dans trois. Six seulement changent de côté au seuil de 0,5. La forme, la couleur apparente et le déplacement relatif des arguments sont ici conservés. Ce résultat ne démontre pas encore une invariance à leur changement. Le corpus contient quinze annulations et quatre réinitialisations, mais seulement cinq comparaisons ultérieures traversent un retour, dont une dans le même niveau. Aucune conclusion sur leur usage général.
+
+Le cumul indifférencié de quatre critères donne une erreur de 0,0821 contre 0,0915 sur 134 lectures, avec dégradation sur les effets à distance. Retenir la relation aux arguments comme hypothèse exploratoire à éprouver en jeu. Les 22 tests du lecteur et des comparateurs passent. Tous les résultats communs des deux calculs ont été comparés à l’identique.
+
+```sh
+node scripts/unified/context-registration.mjs events.json.gz bindings.json.gz
+node scripts/unified/context-lifetime.mjs events.json.gz bindings.json.gz priors.json.gz lifetime.json
+node scripts/unified/context-lifetime.mjs events.json.gz bindings.json.gz priors.json.gz split.json --split
+```
+
+### U410z · Révision en jeu et portée des prédictions partagées
+
+[138 jeux et rejeu natif masqué](evidence/U410z-verdict.json). 61 parties terminées, 448 niveaux et 16 036 gestes, dont 25 annulations et cinq réinitialisations. Aucune variation de score sur aucun jeu face à U350p. 31 conseils après révision, aucun retenu directement. Trois visites pertinentes, assurées par d’autres décisions, confirment la condition. Parmi les 35 trajets qui utilisent le déplacement partagé, treize sont prévus plus courts, mais aucun déplacement transmis n’est commandé immédiatement par ce lecteur. Coût cumulé du pilote de 4 196 secondes CPU sous charge concurrente. Aucune nouvelle réussite à inscrire au registre HID.
