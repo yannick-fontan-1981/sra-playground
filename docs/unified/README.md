@@ -15136,3 +15136,27 @@ Les quatre témoins avec 0 et 1 au départ laissent les lois d'accord. L'expéri
 Sur les 226, 842 oppositions possèdent au moins deux changements communs et 596 admettent au moins une paire recevable. 1 505 paires révèlent un contraste réparti sur **95 oppositions**, dont 67 à l'entrée initiale. Un témoin à trois changements existe pour 52 oppositions, dont 24 ont aussi un autre moyen à l'entrée initiale. Au total 74 couples de lois distincts après dédoublonnage littéral et inversion, 33 destinataires, 13 méthodes de questionnement et cinq familles de fonctions. Les deux modifications portent toujours sur des constituants distincts d'un même champ de premier niveau. Aucune nouvelle fiche entièrement privée de test ne reçoit ici son premier test.
 
 **Interprétation.** Avec les 1 004 contrastes précédents, on distingue 1 099 oppositions sur 2 249 dans ce domaine. L'algorithme a ici énuméré les paires. Le raisonnement sur la disparition d'une différence est tiré de cette expérience. Il reste à mesurer s'il peut guider la recherche plus économiquement, puis à trouver des opérations réellement disponibles pour produire ces circonstances. Aucune victoire imputée à ces calculs.
+
+<a id="proposer-et-arbitrer"></a>
+### U480z, U480x et U485b · Quelle part du problème reste dans la proposition ?
+
+**Quand agir en autonomie.** Deux campagnes et rejeux complets depuis l'ouverture native sur [02fc2674f](https://github.com/yannick-fontan-1981/sra-playground/commit/02fc2674f22dbf873512be95965073bbbad27f66) imposent le même contrôle du rôle présent après le premier geste. Les deux donnent 62 jeux sur 138 et 455 niveaux sur 931, 16 541 gestes dont 27 annulations et 5 réinitialisations. Les 138 scores sont égaux à U447z. Les trois empreintes de trajectoire sont distinctes. DC22 reste exposé et exclu du gain. Aucune réussite admissible supplémentaire.
+
+* [U480z](evidence/U480z-verdict.json) demande une indication du moment favorable pour les deux gestes. 631 occasions avec un précédent utilisable parmi les occasions non protégées, sept requêtes, deux premières actions, deux suites refusées. 3 729 secondes CPU cumulées.
+* [U480x](evidence/U480x-verdict.json) retire cette indication au second geste. Deux suites émises, dont une coïncide avec le geste du pilote de base à ce moment. Aucun crédit immédiat. 3 899 secondes CPU cumulées. Le contrôle de moment explique les deux renoncements dans la comparaison, sans effet mesurable sur le score.
+
+**Où agir sur une trajectoire de développement.** [U485b](evidence/U485b-addresses.json) et [rejeux](evidence/U485b-addresses.json.gz). Avant chaque clic, les propositions sont faites à partir des observations précédentes uniquement. Sur les 2 330 clics effectués, viser le centre d'un changement retrouve 88 premiers choix exacts, transporter le déplacement entre commandes 392 et transporter celui depuis la région changée 349. À possibilités communes sur 1 462 clics, les nombres deviennent 59, 392 et 298. La projection depuis l'effet retrouve seule face à celle depuis la commande 138 premiers choix, la réciproque 232. Le geste de la démonstration peut avoir des substituts.
+
+**La suite est-elle réalisable ?** L'examinateur reprend les 400 questions U452–U454, offre 2 828 options au total par bras, maintient les commandes ordinaires et complète les places libres avec la mémoire locale de U454. La suite fixe sert uniquement à juger la proposition. Les colonnes gains et pertes comparent le fait de disposer d'au moins une solution dans le menu. La colonne du premier clic porte sur les 199 questions pour lesquelles la démonstration a cliqué. Elle ignore donc les commandes ordinaires placées avant les clics.
+
+| Offres | Une solution proposée sur 400 | Gains / pertes face à la mémoire | Première option brute sur 400 | Premier clic sur 199 |
+| --- | ---: | ---: | ---: | ---: |
+| Menu initial | 254 | 4 / 102 | 73 | 17 |
+| Mémoire locale | 352 | 0 / 0 | 91 | 58 |
+| Centres de changement | 323 | 4 / 33 | 78 | 27 |
+| Déplacement entre commandes | 328 | 2 / 26 | 86 | 52 |
+| Repère de la réponse | 316 | 4 / 40 | 92 | 47 |
+| Mémoire et repère de la réponse | 344 | 3 / 11 | 92 | 61 |
+| Tous les points de vue combinés | 337 | 3 / 18 | 86 | 51 |
+
+Au-delà des branches déjà vérifiées, 1 727 moyens essayés dont 78 avec issue positive. Coût total de 147 601 gestes, dont 126 027 répétitions, 6 270 tentatives de retour et 7 846 gestes des branches expérimentales et témoins. La différence correspond au rejeu de la source. 5 829 annulations confirmées, aucune réinitialisation confirmée dans le compteur de cette procédure. Les 78 résultats positifs se produisent tous sur des questions où les cinq anciens menus réunis avaient déjà au moins une solution, y compris les bras connaissant la suite. **Union inchangée à 379 sur 400.** La réutilisation d'un repère élargit le choix local à certains moments et en écarte d'autres. Aucune justification pour un remplacement général.
