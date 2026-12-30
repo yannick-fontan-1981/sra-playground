@@ -272,6 +272,8 @@ export function panelFingerprints(rows){
   }
   return {footprint:digest(results),trajectory:digest(runs)};
 }
+export const pairedPolicy=policy=>['counted-factoredmeasuredfocus','counted-factoredtestedfocus'].includes(policy)?
+  'counted-factoredrequestedfocus':undefined;
 function quiet(cwd,args,families=false){
   const env={...process.env};
   delete env.SRA_FAMILY_METER;
@@ -320,6 +322,35 @@ export async function evaluate(cwd,policy,tag,workers=3,families=false,session){
       const {wholePanel}=await import('./family-activity.mjs');
       const {bindings}=await import('./compile-family-spans.mjs');
       diagnostics.families=wholePanel(folder,arm.rows,bindings());
+    }
+    if(diagnostics.effectQuestions){
+      stage='effect-questions';
+      const {examine}=await import('./effect-acquisition.mjs');
+      let control;
+      const paired=pairedPolicy(policy);
+      if(paired&&diagnostics.effectQuestions.switched){
+        // Rerun every member, including the cases whose actions coincide.
+        // No names from a particular outcome or trace enter the command.
+        const target=join(scratch,'native',paired);
+        quiet(cwd,['scripts/unified/panel.mjs',scratch,paired,'native','all',String(workers)],families);
+        quiet(cwd,['scripts/unified/replay.mjs',join(target,'panel.json.gz'),join(target,'checked.json.gz')]);
+        frozen();assert.equal(git(cwd,'rev-parse','HEAD'),source);
+        [control]=joint([collect(target)]).arms;
+        assert.equal(control.manifest.source,source);
+        assert.equal(control.manifest.policy,paired);
+        assert.equal(control.manifest.fingerprint,arm.manifest.fingerprint);
+        const records=verifyArm(control);
+        for(const r of records.values()){
+          assert.equal(digest(await trainingPacket(paired,r.code)),r.memoryDigest);
+          assert.equal(digest(control.modules[r.modules]),r.modules);
+        }
+        const audit=codeAudit(cwd,source,Object.values(control.modules).flat());
+        assert.equal(audit.literalMatches.length,0);
+        diagnostics.questionControl={policy:paired,source,code:audit,examined:records.size,
+          replay:control.proof,...panelFingerprints(control.rows),totals:totals(control.rows),
+          cost:{cpuUs:control.summary.cpuUs,undo:control.summary.undo,reset:control.summary.reset}};
+      }
+      diagnostics.acquisition=examine(arm.rows,control?.rows,session);
     }
     const result=outcomes(ref.rows,arm.rows,prior);
     assert.equal(digest(loadRegister()),digest(prior));
