@@ -19,6 +19,7 @@ import { fa2 } from './fa2.ts';
 import { toward } from './toward.ts';
 import { factor } from './factor.ts';
 import { refuteBest } from './refute.ts';
+import type { FourOptions } from './plan-four.ts';
 import type { SearchTree } from './tree.ts';
 
 export interface LaneData {
@@ -28,6 +29,7 @@ export interface LaneData {
   manual?: Endpoint[];
 }
 export interface LaneTrial extends Trial, LaneData {
+  planning?: FourOptions;
   shareDive?: boolean;
   idleAlternate?: boolean;
   ledger?: RaceLedger;
@@ -56,6 +58,37 @@ function add(out: Outcome, key: string, data: unknown) {
 }
 
 export function* nativeLane(engine: Engine, w: World, cfg: Resolved, t: LaneTrial = {}): Session {
+  const report = t.report;
+  if (report && cfg['plan4-out']) {
+    const prior = t.planning?.inspect;
+    const inspect: FourOptions['inspect'] = (search, plan) => {
+      prior?.(search, plan);
+      if (!plan.order) return;
+      const { W, E, init } = plan.order.write(w);
+      report('plan4', {
+        plan: { W, E: E.map(([a, b]) => [a, b]), init, P: null },
+        stats: {
+          exp: search.expanded,
+          nodes: search.visited.size,
+          remaining: plan.remaining,
+          complete: plan.complete,
+          events: E.length,
+          init,
+          cells: search.cell.size,
+          ...search.stats,
+        },
+      });
+    };
+    t = { ...t, planning: { ...t.planning, inspect } };
+  }
+  const targets = (lane: 'hub-pull' | 'hub-gen') => {
+    const commit = lane === 'hub-pull' && cfg['hub-race'];
+    let runs = 0;
+    return (target: Endpoint, work: number, challenger: boolean) => {
+      if (commit === challenger && cfg['hub-dump'])
+        report?.('target', { lane, target, work, commit, runs: ++runs });
+    };
+  };
   switch (engine) {
     case 'full':
       return yield* full(w, cfg, t);
@@ -78,14 +111,19 @@ export function* nativeLane(engine: Engine, w: World, cfg: Resolved, t: LaneTria
     case 'hub':
     case 'hub-gen':
       if (t.idleAlternate || (engine === 'hub-gen' && !cfg.hub))
-        return yield* hubPull(w, cfg, { ...t, shared: t.ledger, source: 'hub-gen' });
+        return yield* hubPull(w, cfg, {
+          ...t,
+          shared: t.ledger,
+          source: 'hub-gen',
+          onTarget: targets('hub-gen'),
+        });
       return yield* hubGen(w, cfg, {
         ...t,
         shared: t.ledger,
         onCommit: (c, target) => t.report?.('commit', { c, target }),
       });
     case 'hub-pull':
-      return yield* hubPull(w, cfg, { ...t, shared: t.ledger });
+      return yield* hubPull(w, cfg, { ...t, shared: t.ledger, onTarget: targets('hub-pull') });
     case 'hub-strata': {
       let snapshot: ReturnType<typeof strataSnapshot> | undefined;
       const result = yield* hubStrata(w, cfg, {
@@ -94,7 +132,7 @@ export function* nativeLane(engine: Engine, w: World, cfg: Resolved, t: LaneTria
           snapshot = strataSnapshot(tree, sets);
         },
       });
-      if (snapshot) {
+      if (snapshot && !result.route) {
         add(result, 'strata', snapshot);
         t.report?.('strata', snapshot);
       }

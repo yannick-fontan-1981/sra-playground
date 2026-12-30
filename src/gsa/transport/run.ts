@@ -54,6 +54,7 @@ export interface Metrics {
   best_h?: number;
   best_packed?: number;
   improvements: number[][];
+  samples?: number[][];
   extra: Record<string, number>;
   details?: Record<string, unknown>;
 }
@@ -95,6 +96,8 @@ export class Run {
   private readonly mail = [new Map<string, Shift[]>(), new Map<string, Shift[]>()] as const;
   private pending: Witness<Shift>[] = [];
   private lastWork = 0;
+  private sampleFrom = 0;
+  private stepMs = 500;
   private local?: LocalVerdicts;
   get verdicts() {
     return (this.local ??= this.trial.local?.w === this.w ? this.trial.local : new LocalVerdicts(this.w));
@@ -135,8 +138,11 @@ export class Run {
     if (s.best_h === undefined || s.best_h > h || s.best_packed === undefined || k > s.best_packed) {
       s.best_h = Math.min(s.best_h ?? Infinity, h);
       s.best_packed = Math.max(s.best_packed ?? -Infinity, k);
-      if (this.cfg.trace)
-        s.improvements.push([Math.trunc(performance.now() - this.started), s.nodes, s.best_h, s.best_packed]);
+      const events = s.improvements;
+      events.push([Math.trunc(performance.now() - this.started), s.nodes, s.best_h, s.best_packed]);
+      // Keep both endpoints when compacting the history of improvements.
+      if (events.length > 24)
+        s.improvements = events.filter((_, i) => !i || i === events.length - 1 || i % 2 === 1);
     }
   }
   /** Work includes exploratory walks or nested searches even when they
@@ -157,6 +163,18 @@ export class Run {
   }
   *checkpoint(estimate: number, reserve: number): Generator<Checkpoint<Shift>, End | undefined, void> {
     this.lastWork = this.stats.work;
+    if (this.cfg.trace) {
+      const ms = performance.now() - this.started;
+      if (ms >= this.sampleFrom) {
+        this.sampleFrom = ms + this.stepMs;
+        const samples = (this.stats.samples ??= []);
+        samples.push([Math.trunc(ms), this.stats.nodes, this.stats.stored, Math.floor(estimate / 1048576)]);
+        if (samples.length >= 48) {
+          this.stats.samples = samples.filter((_, i) => i % 2 === 0);
+          this.stepMs *= 2;
+        }
+      }
+    }
     if (this.bytes(estimate) && !(this.trial.elastic && this.trial.lease)) return 'memory';
     const reason = this.stop(true);
     if (reason) return reason;

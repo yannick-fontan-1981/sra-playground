@@ -1,0 +1,219 @@
+import type { State } from '../push-step.ts';
+import { decodeRoute, encodeRoute } from './collection.ts';
+import { drawBoard, exportTargetPlan, readTargets } from './hub-io.ts';
+import type { LaneData } from './native-lane.ts';
+import type { Resolved } from './options.ts';
+import { EventOrder } from './placement.ts';
+import type { Writer } from './refute.ts';
+import type { Summary } from './portfolio-state.ts';
+import type { Outcome } from './run.ts';
+import type { strataSnapshot } from './strata.ts';
+import type { Endpoint, World } from './world.ts';
+
+/** The graph engine has no filesystem dependency. Input and output adapters
+ * can use a file, a recorder in a worker host, or a caller-owned buffer. */
+export type Files = {
+  read(path: string): string;
+  write: Writer;
+  append: Writer;
+  log(line: string): void;
+};
+export function prepareFiles(w: World, cfg: Resolved, { read }: Pick<Files, 'read'>) {
+  const data: LaneData & { seed?: number[] } = {};
+  if (cfg['plan-file']) {
+    data.savedPlan = JSON.parse(read(cfg['plan-file']));
+    EventOrder.read(w, data.savedPlan!);
+  }
+  if (cfg['target-file']) data.targets = readTargets(w, read(cfg['target-file']));
+  if (cfg.strategy === 'tfwd' && !data.targets?.at(cfg['target-index']))
+    throw Error('tfwd needs -target-file with a valid -target-index');
+  if (cfg['hub-inject'])
+    data.injections = readTargets(w, read(cfg['hub-inject']), true).map((row) => row.target);
+  if (cfg['revive-root-seed']) {
+    const seed = decodeRoute(w.problem, read(cfg['revive-root-seed']).trim());
+    if (!seed) throw Error('Invalid revival prefix');
+    data.seed = seed;
+  }
+  return data;
+}
+
+function fingerprint(s: string) {
+  if (s === '0') return '0';
+  if (s.startsWith('at/')) return Number(s.slice(3)).toString(16);
+  let code = 14695981039346656037n;
+  for (const n of s.split(/[,/]/)) code = BigInt.asUintN(64, (code ^ BigInt(n)) * 1099511628211n);
+  return code.toString(16);
+}
+export function fileReporter(w: World, cfg: Resolved, files: Files, data: LaneData = {}) {
+  const start = performance.now();
+  const { write, append, log } = files;
+  return (type: string, value: unknown) => {
+    switch (type) {
+      case 'target': {
+        const { lane, target, work, commit, runs } = value as {
+          lane: string;
+          target: Endpoint;
+          work: number;
+          commit: boolean;
+          runs: number;
+        };
+        const elapsed = Math.trunc(performance.now() - start);
+        append(
+          cfg['hub-dump'],
+          `HUB lane=${lane} t_ms=${elapsed} back_exp=${work} run=${runs} tail=${target.actions.length} commit=${commit}\n` +
+            drawBoard(w, target.state),
+        );
+        break;
+      }
+      case 'strata': {
+        const rows = value as ReturnType<typeof strataSnapshot>;
+        const prefix = cfg['hub-strata-plans'];
+        const blocks = rows.map(
+          ({ group, i, id, signature, depth, on, regions, rooms, hot, distance, target }, j) => {
+            if (prefix)
+              write(prefix + '.' + j + '.json', JSON.stringify({ ...exportTargetPlan(w, target), P: null }));
+            return (
+              `HUB strata=${group} k=${i} sig=${fingerprint(signature)} id=${id} depth=${depth} on_goal=${on} reg=${regions} rooms=${rooms} hot=${hot} dist=${distance}\n` +
+              drawBoard(w, target.state)
+            );
+          },
+        );
+        if (cfg['hub-strata-dump']) write(cfg['hub-strata-dump'], blocks.join(''));
+        break;
+      }
+      case 'probe': {
+        const { chain, data: probe } = value as { chain?: { id: number; state: State }[]; data: unknown };
+        log('HUBWALLDIFF ' + (data.targets?.at(cfg['target-index'])?.wallChanges ?? 0));
+        if (cfg['hub-line'] && chain?.length)
+          write(
+            cfg['hub-line'],
+            chain
+              .map(({ id, state }, i) => `; ${i + 1} depth=${i} id=${id}\n` + drawBoard(w, state, true))
+              .join(''),
+          );
+        log((cfg['hub-char'] ? 'HUBCHAR ' : 'TFWD ') + JSON.stringify(probe));
+        break;
+      }
+      case 'plan4': {
+        const { plan, stats } = value as { plan: unknown; stats: Record<string, unknown> };
+        if (cfg['plan4-out']) write(cfg['plan4-out'], JSON.stringify(plan));
+        log(
+          'plan4 ' +
+            Object.entries(stats)
+              .map(([k, v]) => k + '=' + v)
+              .join(' '),
+        );
+        break;
+      }
+      case 'refute_best':
+        log('REFUTE ' + JSON.stringify(value));
+        break;
+    }
+  };
+}
+
+export function describe(level: string, w: World, out: Outcome, elapsed = out.stats.ms, measured = 0) {
+  const { stats: s, route } = out;
+  const { winner, portfolio, memory, meet, exchange, relay, errors, ...other } = s.details ?? {};
+  const circular = w.solved(w.start.boxes);
+  const solution = route && encodeRoute(w.problem, route.commands, circular);
+  if (route && !solution) throw Error('Solution failed verification');
+  const strategy = winner || s.engine;
+  const edges = meet as { posted: number; confirmed: number } | undefined;
+  const peak = (memory as { peak?: number } | undefined)?.peak ?? 0;
+  const reason =
+    out.end === 'memory' && Array.isArray(errors) && errors.includes('memory (fuse)')
+      ? 'memory (fuse)'
+      : out.end === 'observed'
+        ? s.engine + ' done'
+        : out.end;
+  const extra = s.extra;
+  const summaries: Record<string, unknown> = {};
+  let leader = '',
+    maximum = -1;
+  for (const [name, item] of Object.entries((portfolio ?? {}) as Record<string, Summary>)) {
+    const { stats, ...meta } = item;
+    if (!stats) {
+      summaries[name] = meta;
+      continue;
+    }
+    const { h0, best_h = h0, best_packed, improvements, stored, ms, samples } = stats;
+    const progress = h0 && best_h !== undefined ? Math.round((1 - best_h / h0) * 1000) / 1000 : 0;
+    if (progress > maximum) {
+      maximum = progress;
+      leader = name;
+    }
+    summaries[name] = {
+      ...meta,
+      ms,
+      h0,
+      best_h,
+      best_packed,
+      improvements,
+      stored,
+      samples,
+      progress,
+      last_improve_ms: improvements.at(-1)?.[0] ?? 0,
+      tracked_mb: Math.round(stats.bytes / 104857.6) / 10,
+      extra: { ...stats.extra, ...stats.details },
+    };
+  }
+  const advisors = Array.from({ length: 8 }, (_, i) => extra['advisor_' + i] ?? 0);
+  const expanded = s.engine === 'macro' && extra.work_alternate !== undefined ? s.work : s.nodes;
+  return {
+    level,
+    solved: !!route,
+    ...(!route ? { reason } : {}),
+    time_ms: Math.round(elapsed * 10) / 10,
+    moves: solution?.length ?? 0,
+    pushes: solution?.match(/[UDLR]/g)?.length ?? 0,
+    nodes_expanded: expanded,
+    peak_memory_mb: Math.ceil(Math.max(s.bytes, peak, measured) / 104857.6) / 10,
+    solution,
+    strategy,
+    stats: {
+      generated: 0,
+      duplicates: 0,
+      ...extra,
+      stored: s.stored,
+      plan_complete: extra.plan_complete === undefined ? undefined : !!extra.plan_complete,
+      plan4_exp: extra.plan4_expanded,
+      pruned_dead_square: extra.dead_square ?? 0,
+      pruned_2x2: extra.square ?? 0,
+      pruned_goal_area: extra['goal-area'] ?? 0,
+      pruned_side_dead: extra.side ?? 0,
+      pruned_inefficient: extra.inefficient ?? 0,
+      pruned_cluster: extra.cluster ?? 0,
+      regrel_targets: extra.regrel_targets ?? 0,
+      regrel_adjusted: extra.regrel_adjusted ?? 0,
+      pruned_freeze: extra.freeze ?? 0,
+      pruned_assignment: extra.assignment ?? 0,
+      pruned_corridor_flow: extra['corridor-flow'],
+      pruned_frozen_hall: extra['frozen-hall'],
+      pruned_diag: extra.diagonal,
+      pruned_pair: (extra.pair ?? 0) + (extra['pair-side'] ?? 0),
+      pruned_corral_dead: extra.zone,
+      novel_moves: extra.novel,
+      goal_macros: advisors[0],
+      conn_advisor: advisors[1],
+      room_advisor: advisors[2],
+      advisors,
+      corral_expansions: extra.corrals,
+      h0: s.h0,
+      best_h: s.best_h,
+      best_packed: s.best_packed,
+      improvements: s.improvements,
+      nodes_per_sec: elapsed > 0 ? Math.round((expanded * 1000) / elapsed) : 0,
+      portfolio: summaries,
+      furthest: winner || leader || undefined,
+      meet_posted: edges?.posted || undefined,
+      meet_confirmed: edges?.confirmed || undefined,
+      memory,
+      meet,
+      exchange,
+      relay,
+      errors,
+      ...other,
+    },
+  };
+}
